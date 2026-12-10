@@ -1218,17 +1218,6 @@
       "D_004E1AC0"
     ]
   },
-  "SFOGame/Source/GuiTitleScreen": {
-    "merge_data/d_004A9670": [
-      "@18"
-    ],
-    "merge_data/d_004A9680": [
-      "@28"
-    ],
-    "merge_data/d_004DD0A0": [
-      "D_004DD0A0"
-    ]
-  },
   "SFOGame/Source/NetNPCMsgs": {
     "merge_data/d_004AD5C0": [
       "@371"
@@ -4389,6 +4378,17 @@
     ],
     "merge_data/d_004A98C0": [
       "dat_004A98C0"
+    ]
+  },
+  "SFOGame/Source/GuiTitleScreen": {
+    "merge_data/d_004A9670": [
+      "@18"
+    ],
+    "merge_data/d_004A9680": [
+      "@28"
+    ],
+    "merge_data/d_004DD0A0": [
+      "D_004DD0A0"
     ]
   }
 }

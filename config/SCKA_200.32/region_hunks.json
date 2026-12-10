@@ -144345,75 +144345,57 @@
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 144,
+  "line": 139,
   "before": [
-   "#define GuiTitleScreen_VerifyMemCard(a0, a1) ((void)GuiTitleScreen_VerifyMemCard((void *)(a0), (a1))) /* merge_units */",
-   "",
-   "",
    "extern void FrontEnd_StopSplashThread(Ui287E00*);",
    "extern void FrontEnd_StartSplashThread(Ui287E00*);",
    "extern void cGameFrontEnd_PopMessageBox(Ui287E00*, int);"
   ],
   "old": [
-   "extern int cGameFrontEnd_PushMessageBox(Ui287E00*, int, char*, int, int, int REGION_PAL_ARG(int));"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern int cGameFrontEnd_PushMessageBox(Ui287E00*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));"
   ],
   "after": [
    "extern int cTimer_GetMillisecondTime(void);",
    "extern int Gui_Manager(void);",
-   "extern int Gui_Canvas(void);",
-   "extern void GuiCanvas_Transition(int, Obj287E00*, int);",
-   "extern int GuiManager_OpenGui(int, char*, char*);",
-   "extern int GuiWidget_onMessage(Obj287E00*, Msg287E00*, unsigned short, int, int);"
+   "extern int Gui_Canvas(void);"
   ],
   "after_new": [
    "extern int cTimer_GetMillisecondTime(void);",
    "extern int Gui_Manager(void);",
-   "extern int Gui_Canvas(void);",
-   "extern void GuiCanvas_Transition(int, Obj287E00*, int);",
-   "extern int GuiManager_OpenGui(int, char*, char*);",
-   "extern int GuiWidget_onMessage(Obj287E00*, Msg287E00*, unsigned short, int, int);"
+   "extern int Gui_Canvas(void);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 189,
+  "line": 199,
   "before": [
-   "            unsigned char open = !D_004FFC04->f260;",
-   "            int tok = -2;",
-   "            if (open) {",
    "                Ui287E00* ui;",
    "                FrontEnd_StartSplashThread(D_004FFC04);",
    "                ui = D_004FFC04;"
   ],
   "old": [
-   "                tok = cGameFrontEnd_PushMessageBox(ui, 0, D_004A9578, nGlobalization_GetString_charP(D_004A9580), 0, 0 REGION_PAL_ARG(0));"
+   "                tok = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004A9578), (const char*)(nGlobalization_GetString_charP(D_004A9580)), 0, 0 REGION_PAL_ARG(0));"
   ],
   "new": [
-   "                tok = cGameFrontEnd_PushMessageBox(ui, 0, D_004A9578, nGlobalization_GetString_charP(D_004A9580), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));"
+   "                tok = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004A9578), (const char*)(nGlobalization_GetString_charP(D_004A9580)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
    "            }",
    "            r = GuiManager_OpenGui(Gui_Manager(), D_004A9590, D_004A95A0);",
-   "            if (open) {",
-   "                cGameFrontEnd_PopMessageBox(D_004FFC04, tok);",
-   "                FrontEnd_StopSplashThread(D_004FFC04);",
-   "            }"
+   "            if (open) {"
   ],
   "after_new": [
    "            }",
    "            r = GuiManager_OpenGui(Gui_Manager(), D_004A9590, D_004A95A0);",
-   "            if (open) {",
-   "                cGameFrontEnd_PopMessageBox(D_004FFC04, tok);",
-   "                FrontEnd_StopSplashThread(D_004FFC04);",
-   "            }"
+   "            if (open) {"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 266,
+  "line": 278,
   "before": [
    "    Ent288060* x20;",
    "    char pad24[8];",
@@ -144447,11 +144429,11 @@
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 290,
+  "line": 309,
   "before": [
-   "extern \"C\" unsigned char D_004FFBB8;",
    "#endif /* merge_units */",
    "#define D_004FFBB8 (*(unsigned char*)&D_004FFBB8) /* merge_units */",
+   "",
    "",
    "",
    "extern \"C\" unsigned char D_004FFBB1;"
@@ -144481,7 +144463,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 325,
+  "line": 347,
   "before": [
    "extern \"C\" void Libc_Strcpy(char* dst, const char* src);",
    "extern \"C\" void GuiWidget_onAdvanceTime(Self288060* self, float dt);",
@@ -144515,7 +144497,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 341,
+  "line": 363,
   "before": [
    "            e->x14 |= 4;",
    "        } else {",
@@ -144551,7 +144533,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 421,
+  "line": 452,
   "before": [
    "",
    "",
@@ -144576,27 +144558,33 @@
   "after": [
    "#if REGION_PAL",
    "typedef struct SPal287D60 { char d[0xC]; } SPal287D60;",
+   "void std_basic_string_char_char_traits_char_ctor_charP(void* s, const char* text);",
+   "char* std_basic_string_char_char_traits_char_c_str(void* s);",
+   "void* String_Dtor(void* s, short flags);",
+   "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(SPal287D60* dst, int src);",
-   "extern char* std_basic_string_char_char_traits_char_c_str(SPal287D60* s);",
-   "extern void String_Dtor(SPal287D60* s, int f);",
-   "extern unsigned char D_pal_00492170;"
+   "#endif /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (char *)(a1))) /* merge_units */"
   ],
   "after_new": [
    "#if REGION_PAL",
    "typedef struct SPal287D60 { char d[0xC]; } SPal287D60;",
+   "void std_basic_string_char_char_traits_char_ctor_charP(void* s, const char* text);",
+   "char* std_basic_string_char_char_traits_char_c_str(void* s);",
+   "void* String_Dtor(void* s, short flags);",
+   "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(SPal287D60* dst, int src);",
-   "extern char* std_basic_string_char_char_traits_char_c_str(SPal287D60* s);",
-   "extern void String_Dtor(SPal287D60* s, int f);",
-   "extern unsigned char D_pal_00492170;"
+   "#endif /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (char *)(a1))) /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 465,
+  "line": 508,
   "before": [
    "}",
    "#else",
-   "int GuiTitleScreen_onWake(Unk288A80* self) {",
+   "void GuiTitleScreen_onWake(Unk288A80* self) {",
    "    GuiWidget_onWake(self);",
    "    cAgentData_Clear(cGameSystem_GetAgentData(&g_Game, -1));",
    "    cGameFrontEnd_PlayMusic(D_004FFC04, 0);"
@@ -144610,7 +144598,7 @@
    "        KorStr288A80 s;",
    "        std_basic_string_char_char_traits_char_ctor_charP(&t, (char*)nGlobalization_GetString_charP(\"MC_ALERT\"));",
    "        std_basic_string_char_char_traits_char_ctor_charP(&s, (char*)nGlobalization_GetString_charP(\"MC_ISAUTOSAVE\"));",
-   "        { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox((Ui287E00*)D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&t), (int)txt, 0, 0 REGION_KARG(0)); }",
+   "        { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox((void*)((Ui287E00*)D_004FFC04), 2, (const char*)(std_basic_string_char_char_traits_char_c_str(&t)), (const char*)((int)txt), 0, 0 REGION_KARG(0)); }",
    "        String_Dtor(&s, 0);",
    "        String_Dtor(&t, 0);",
    "    }",
@@ -144620,32 +144608,32 @@
    "#else"
   ],
   "after": [
-   "    return GuiTitleScreen_VerifyMemCard(self, 0);",
+   "    GuiTitleScreen_VerifyMemCard(self, 0);",
+   "#endif",
    "}",
    "#endif",
-   "#undef D_004FFC04 /* merge_units */",
-   "#undef GuiTitleScreen_VerifyMemCard /* merge_units */",
-   "static inline void merge_flush_func_002882B0(void) {} /* merge_units */"
+   "#undef g_Game /* merge_units */",
+   "#undef D_004FFC04 /* merge_units */"
   ],
   "after_new": [
-   "    return GuiTitleScreen_VerifyMemCard(self, 0);",
+   "    GuiTitleScreen_VerifyMemCard(self, 0);",
    "#endif",
    "}",
    "#endif",
-   "#undef D_004FFC04 /* merge_units */",
-   "#undef GuiTitleScreen_VerifyMemCard /* merge_units */"
+   "#undef g_Game /* merge_units */",
+   "#undef D_004FFC04 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiTitleScreen.c",
-  "line": 481,
+  "line": 524,
   "before": [
    "    }",
    "    KOR_004979F8 = 0;",
    "    KOR_005134E0 = 0;",
    "    KOR_004979F0 = -4;",
    "#else",
-   "    return GuiTitleScreen_VerifyMemCard(self, 0);"
+   "    GuiTitleScreen_VerifyMemCard(self, 0);"
   ],
   "old": [],
   "new": [
@@ -144654,29 +144642,29 @@
   "after": [
    "}",
    "#endif",
+   "#undef g_Game /* merge_units */",
    "#undef D_004FFC04 /* merge_units */",
-   "#undef GuiTitleScreen_VerifyMemCard /* merge_units */",
-   "static inline void merge_flush_func_002882B0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */"
   ],
   "after_new": [
    "}",
    "#endif",
+   "#undef g_Game /* merge_units */",
    "#undef D_004FFC04 /* merge_units */",
-   "#undef GuiTitleScreen_VerifyMemCard /* merge_units */",
-   "static inline void merge_flush_func_002882B0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiTitleScreen_5.c",
-  "line": 13,
+  "file": "src/SFOGame/Source/GuiTitleScreen.c",
+  "line": 540,
   "before": [
-   "#include \"region.h\"",
+   "/* merge_units: end func_002882B0 */",
+   "",
    "/* merge_units: begin GuiTitleScreen_288310 */",
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
-   "",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct Cfg288310 {"
   ],
   "old": [],
@@ -144707,8 +144695,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiTitleScreen_5.c",
-  "line": 26,
+  "file": "src/SFOGame/Source/GuiTitleScreen.c",
+  "line": 553,
   "before": [
    "    char pad[0x59D];",
    "    unsigned char x59D;",
@@ -144739,48 +144727,36 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiTitleScreen_5.c",
-  "line": 52,
+  "file": "src/SFOGame/Source/GuiTitleScreen.c",
+  "line": 139,
   "before": [
-   "extern char D_004A9618[];",
-   "extern char D_004A9628[];",
-   "",
-   "extern void cMemCard_FullCheck(Mgr288310* m);",
-   "extern int GuiTitleScreen_SavedAgentExists(void);",
-   "extern char* nGlobalization_GetString_charP(const char* key);"
+   "extern void FrontEnd_StopSplashThread(Ui287E00*);",
+   "extern void FrontEnd_StartSplashThread(Ui287E00*);",
+   "extern void cGameFrontEnd_PopMessageBox(Ui287E00*, int);"
   ],
   "old": [
-   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* a, const char* b, Self288310* owner, int flag REGION_PAL_ARG(int));"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* a, const char* b, Self288310* owner, int flag REGION_PAL_ARG(int) REGION_KARG(int));"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));"
   ],
   "after": [
-   "extern int cGameSystem_GetAgentData(void* list, int idx);",
-   "extern int cAgentData_GetNumSavedBytes(int agent);",
-   "extern int cMemCard_GetClustersNeeded(Mgr288310* m, int v);",
-   "extern int sprintf(char* buf, const char* fmt, ...);",
-   "extern char* strstr(const char* s, const char* sub);",
-   "extern char* strncpy(char* d, const char* s, unsigned int n);"
+   "extern int cTimer_GetMillisecondTime(void);",
+   "extern int Gui_Manager(void);",
+   "extern int Gui_Canvas(void);"
   ],
   "after_new": [
-   "extern int cGameSystem_GetAgentData(void* list, int idx);",
-   "extern int cAgentData_GetNumSavedBytes(int agent);",
-   "extern int cMemCard_GetClustersNeeded(Mgr288310* m, int v);",
-   "extern int sprintf(char* buf, const char* fmt, ...);",
-   "extern char* strstr(const char* s, const char* sub);",
-   "extern char* strncpy(char* d, const char* s, unsigned int n);"
+   "extern int cTimer_GetMillisecondTime(void);",
+   "extern int Gui_Manager(void);",
+   "extern int Gui_Canvas(void);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiTitleScreen_5.c",
-  "line": 62,
+  "file": "src/SFOGame/Source/GuiTitleScreen.c",
+  "line": 616,
   "before": [
-   "extern int sprintf(char* buf, const char* fmt, ...);",
-   "extern char* strstr(const char* s, const char* sub);",
-   "extern char* strncpy(char* d, const char* s, unsigned int n);",
-   "extern void Libc_Strcat(char* d, const char* s);",
-   "extern void Libc_Strcpy(char* d, const char* s);",
+   "#define Libc_Strcpy(a0, a1) (Libc_Strcpy((a0), (a1))) /* merge_units */",
+   "",
    ""
   ],
   "old": [],
@@ -144789,9 +144765,21 @@
    "/* Korean: the messages are Strings whose space marker KOR_002A55E0 fills in (-1: computed there);",
    "   the \"checked\" flag is set at the end and the no-card message needs the flag or `force`. */",
    "typedef struct KStr288310 { char b[0x10]; } KStr288310;",
+   "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(KStr288310* s, const char* t);",
+   "#endif /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (char *)(a1))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "extern char* std_basic_string_char_char_traits_char_c_str(KStr288310* s);",
+   "#endif /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "extern void String_Dtor(KStr288310* s, int f);",
+   "#endif /* merge_units */",
+   "#define String_Dtor(a0, a1) ((void)String_Dtor((void *)(a0), (short)(a1))) /* merge_units */",
+   "",
    "extern void KOR_002A55E0(KStr288310* s, int n);",
    "",
    "void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)",
@@ -144811,7 +144799,7 @@
    "                    KOR_002A55E0(&s, -1);",
    "                    t = std_basic_string_char_char_traits_char_c_str(&s);",
    "                    ui = D_004FFC04;",
-   "                    self->x50 = cGameFrontEnd_PushMessageBox(ui, 5, nGlobalization_GetString_charP(D_004A95F0), t, self, 1, 0);",
+   "                    self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), 5, (const char*)(nGlobalization_GetString_charP(D_004A95F0)), (const char*)(t), (int)(self), 1, 0);",
    "                    String_Dtor(&s, 0);",
    "                }",
    "            } else if (m->cfg->x59E) {",
@@ -144825,7 +144813,7 @@
    "                    KOR_002A55E0(&s, need);",
    "                    t = std_basic_string_char_char_traits_char_c_str(&s);",
    "                    ui = D_004FFC04;",
-   "                    self->x50 = cGameFrontEnd_PushMessageBox(ui, 5, nGlobalization_GetString_charP(D_004A95F0), t, self, 1, 0);",
+   "                    self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), 5, (const char*)(nGlobalization_GetString_charP(D_004A95F0)), (const char*)(t), (int)(self), 1, 0);",
    "                    String_Dtor(&s, 0);",
    "                }",
    "            }",
@@ -144838,91 +144826,67 @@
   "after": [
    "void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)",
    "{",
-   "    char buf[0x108];",
-   "    char num[8];",
-   "    Mgr288310* m;",
-   ""
+   "    char buf[0x108];"
   ],
   "after_new": [
    "void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)",
    "{",
-   "    char buf[0x108];",
-   "    char num[8];",
-   "    Mgr288310* m;",
-   ""
+   "    char buf[0x108];"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiTitleScreen_5.c",
-  "line": 126,
+  "file": "src/SFOGame/Source/GuiTitleScreen.c",
+  "line": 692,
   "before": [
-   "    m = &g_MemCard;",
-   "    cMemCard_FullCheck(m);",
-   "    if (!GuiTitleScreen_SavedAgentExists()) {",
    "        if (!m->cfg->x59D) {",
    "            void* ui = D_004FFC04;",
    "            char* a = nGlobalization_GetString_charP(D_004A95F0);"
   ],
   "old": [
-   "            self->x50 = cGameFrontEnd_PushMessageBox(ui, REGION_SEL(4, 5), a, nGlobalization_GetString_charP(D_004A9600), self, 1 REGION_PAL_ARG(0));"
+   "            self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), REGION_SEL(4, 5), (const char*)(a), (const char*)(nGlobalization_GetString_charP(D_004A9600)), (int)(self), 1 REGION_PAL_ARG(0));"
   ],
   "new": [
-   "            self->x50 = cGameFrontEnd_PushMessageBox(ui, REGION_SEL(4, 5), a, nGlobalization_GetString_charP(D_004A9600), self, 1 REGION_PAL_ARG(0) REGION_KARG(0));"
+   "            self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), REGION_SEL(4, 5), (const char*)(a), (const char*)(nGlobalization_GetString_charP(D_004A9600)), (int)(self), 1 REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
    "        } else if (m->cfg->x59E) {",
    "            int have = m->cfg->x5A4;",
-   "            int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));",
-   "            if (have < need) {",
-   "                char* text;",
-   "                char* p;"
+   "            int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));"
   ],
   "after_new": [
    "        } else if (m->cfg->x59E) {",
    "            int have = m->cfg->x5A4;",
-   "            int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));",
-   "            if (have < need) {",
-   "                char* text;",
-   "                char* p;"
+   "            int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiTitleScreen_5.c",
-  "line": 147,
+  "file": "src/SFOGame/Source/GuiTitleScreen.c",
+  "line": 713,
   "before": [
-   "                    Libc_Strcat(buf, num);",
-   "                    Libc_Strcat(buf, p + 4);",
-   "                } else {",
    "                    Libc_Strcpy(buf, text);",
    "                }",
    "                ui = D_004FFC04;"
   ],
   "old": [
-   "                self->x50 = cGameFrontEnd_PushMessageBox(ui, REGION_SEL(4, 5), nGlobalization_GetString_charP(D_004A95F0), buf, self, 1 REGION_PAL_ARG(0));"
+   "                self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), REGION_SEL(4, 5), (const char*)(nGlobalization_GetString_charP(D_004A95F0)), (const char*)(buf), (int)(self), 1 REGION_PAL_ARG(0));"
   ],
   "new": [
-   "                self->x50 = cGameFrontEnd_PushMessageBox(ui, REGION_SEL(4, 5), nGlobalization_GetString_charP(D_004A95F0), buf, self, 1 REGION_PAL_ARG(0) REGION_KARG(0));"
+   "                self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), REGION_SEL(4, 5), (const char*)(nGlobalization_GetString_charP(D_004A95F0)), (const char*)(buf), (int)(self), 1 REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
    "            }",
    "#if !REGION_PAL",
-   "            else {",
-   "                g_CardSlotId = m->cfg->x5A8;",
-   "            }",
-   "#endif"
+   "            else {"
   ],
   "after_new": [
    "            }",
    "#if !REGION_PAL",
-   "            else {",
-   "                g_CardSlotId = m->cfg->x5A8;",
-   "            }",
-   "#endif"
+   "            else {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiTitleScreen_5.c",
-  "line": 160,
+  "file": "src/SFOGame/Source/GuiTitleScreen.c",
+  "line": 726,
   "before": [
    "        }",
    "    }",
@@ -144936,14 +144900,20 @@
    "#endif"
   ],
   "after": [
-   "static inline void merge_flush_GuiTitleScreen_288310(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end GuiTitleScreen_288310 */"
+   "#undef g_MemCard /* merge_units */",
+   "#undef D_004FFC04 /* merge_units */",
+   "#undef g_Game /* merge_units */",
+   "#undef GuiTitleScreen_SavedAgentExists /* merge_units */",
+   "#undef nGlobalization_GetString_charP /* merge_units */",
+   "#undef cGameSystem_GetAgentData /* merge_units */"
   ],
   "after_new": [
-   "static inline void merge_flush_GuiTitleScreen_288310(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end GuiTitleScreen_288310 */"
+   "#undef g_MemCard /* merge_units */",
+   "#undef D_004FFC04 /* merge_units */",
+   "#undef g_Game /* merge_units */",
+   "#undef GuiTitleScreen_SavedAgentExists /* merge_units */",
+   "#undef nGlobalization_GetString_charP /* merge_units */",
+   "#undef cGameSystem_GetAgentData /* merge_units */"
   ]
  },
  {

@@ -1,13 +1,14 @@
 /*
- * SFOGame/Source/GuiTitleScreen: 7 files, 00287D60-00287DD0
+ * SFOGame/Source/GuiTitleScreen: 8 files, 00287D60-00288310
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin tank_287D60 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
+#include "region.h"
+
 #pragma cplusplus on
 
 #include "types.h"
@@ -15,18 +16,10 @@
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
 extern "C" {
-#if 0 /* merge_units */
-extern "C" void GuiTitleScreen_GetClassName();
-#endif /* merge_units */
-int GuiTitleScreen_GetClassName(void); /* merge_units */
-#define GuiTitleScreen_GetClassName() ((void)GuiTitleScreen_GetClassName()) /* merge_units */
+extern "C" int GuiTitleScreen_GetClassName(void);
 
 
-#if 0 /* merge_units */
-extern "C" void GuiTitleScreen_IsClass();
-#endif /* merge_units */
-int GuiTitleScreen_IsClass(void* self, const char* name); /* merge_units */
-#define GuiTitleScreen_IsClass(a0, a1) ((void)GuiTitleScreen_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
+extern "C" int GuiTitleScreen_IsClass(void* self, const char* name);
 
 #if 0 /* merge_units */
 extern "C" void GuiTitleScreen_onMessage();
@@ -35,11 +28,13 @@ struct Obj287E00; /* merge_units */
 struct Msg287E00; /* merge_units */
 int GuiTitleScreen_onMessage(Obj287E00* self, Msg287E00* msg, unsigned short id, int a3, int a4); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiTitleScreen_onAdvanceTime();
 #endif /* merge_units */
 struct Self288060; /* merge_units */
 void GuiTitleScreen_onAdvanceTime(Self288060* self, float dt); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiTitleScreen_onInput();
@@ -47,12 +42,14 @@ extern "C" void GuiTitleScreen_onInput();
 int GuiTitleScreen_onInput(int arg0); /* merge_units */
 #define GuiTitleScreen_onInput(a0) ((void)GuiTitleScreen_onInput((int)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiTitleScreen_onWake();
 #endif /* merge_units */
 struct Unk288A80; /* merge_units */
-int GuiTitleScreen_onWake(Unk288A80* self); /* merge_units */
-#define GuiTitleScreen_onWake(a0) ((void)GuiTitleScreen_onWake((Unk288A80 *)(a0))) /* merge_units */
+void GuiTitleScreen_onWake(Unk288A80* self); /* merge_units */
+#define GuiTitleScreen_onWake(a0) (GuiTitleScreen_onWake((Unk288A80 *)(a0))) /* merge_units */
+
 
 extern "C" void GuiTitleScreen_onAdd();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -82,8 +79,6 @@ extern "C" VtableObject* GuiTitleScreen_dtor(VtableObject* self, short deleteFla
     return self;
 }
 void * const D_004DD0A0[24] = { (void*)0x0, (void*)0x0, (void*)GuiTitleScreen_dtor, (void*)GuiTitleScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiTitleScreen_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiTitleScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiTitleScreen_onAdvanceTime, (void*)GuiTitleScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiTitleScreen_GetClassName, (void*)GuiTitleScreen_IsClass, (void*)0x0 };
-#undef GuiTitleScreen_GetClassName /* merge_units */
-#undef GuiTitleScreen_IsClass /* merge_units */
 #undef GuiTitleScreen_onInput /* merge_units */
 #undef GuiTitleScreen_onWake /* merge_units */
 static inline void merge_flush_tank_287D60(void) {} /* merge_units */
@@ -134,14 +129,14 @@ extern float _f_ulltof(int);
 #if 0 /* merge_units */
 extern void GuiTitleScreen_VerifyMemCard(Obj287E00*, int);
 #endif /* merge_units */
-int GuiTitleScreen_VerifyMemCard(void*, int); /* merge_units */
-#define GuiTitleScreen_VerifyMemCard(a0, a1) ((void)GuiTitleScreen_VerifyMemCard((void *)(a0), (a1))) /* merge_units */
+void GuiTitleScreen_VerifyMemCard(); /* merge_units */
+
 
 
 extern void FrontEnd_StopSplashThread(Ui287E00*);
 extern void FrontEnd_StartSplashThread(Ui287E00*);
 extern void cGameFrontEnd_PopMessageBox(Ui287E00*, int);
-extern int cGameFrontEnd_PushMessageBox(Ui287E00*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));
 extern int cTimer_GetMillisecondTime(void);
 extern int Gui_Manager(void);
 extern int Gui_Canvas(void);
@@ -149,7 +144,12 @@ extern void GuiCanvas_Transition(int, Obj287E00*, int);
 extern int GuiManager_OpenGui(int, char*, char*);
 extern int GuiWidget_onMessage(Obj287E00*, Msg287E00*, unsigned short, int, int);
 extern char* D_0048B3E8;
+#if 0 /* merge_units */
 extern char* D_0048B3F0;
+#endif /* merge_units */
+extern char D_0048B3F0 []; /* merge_units */
+#define D_0048B3F0 (*(char **)&D_0048B3F0) /* merge_units */
+
 extern char* D_0048B3F8;
 extern char D_004A9578[];
 extern char D_004A9580[];
@@ -159,8 +159,18 @@ extern char D_004A95B0[];
 extern char D_004A95C0[];
 extern char D_004A95D0[];
 extern char D_004A95E0[];
+#if 0 /* merge_units */
 extern char D_004FFBB8;
+#endif /* merge_units */
+extern char D_004FFBB8 []; /* merge_units */
+#define D_004FFBB8 (*(char*)&D_004FFBB8) /* merge_units */
+
+#if 0 /* merge_units */
 extern Ui287E00* D_004FFC04;
+#endif /* merge_units */
+extern char D_004FFC04 []; /* merge_units */
+#define D_004FFC04 (*(Ui287E00 **)&D_004FFC04) /* merge_units */
+
 
 int GuiTitleScreen_onMessage(Obj287E00* self, Msg287E00* msg, unsigned short id, int a3, int a4)
 {
@@ -186,7 +196,7 @@ int GuiTitleScreen_onMessage(Obj287E00* self, Msg287E00* msg, unsigned short id,
                 Ui287E00* ui;
                 FrontEnd_StartSplashThread(D_004FFC04);
                 ui = D_004FFC04;
-                tok = cGameFrontEnd_PushMessageBox(ui, 0, D_004A9578, nGlobalization_GetString_charP(D_004A9580), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
+                tok = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004A9578), (const char*)(nGlobalization_GetString_charP(D_004A9580)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
             }
             r = GuiManager_OpenGui(Gui_Manager(), D_004A9590, D_004A95A0);
             if (open) {
@@ -204,7 +214,9 @@ int GuiTitleScreen_onMessage(Obj287E00* self, Msg287E00* msg, unsigned short id,
     }
     return GuiWidget_onMessage(self, msg, id, a3, a4);
 }
-#undef GuiTitleScreen_VerifyMemCard /* merge_units */
+#undef D_0048B3F0 /* merge_units */
+#undef D_004FFBB8 /* merge_units */
+#undef D_004FFC04 /* merge_units */
 static inline void merge_flush_func_00287E00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00287E00 */
@@ -279,11 +291,18 @@ extern "C" int D_0048B3F0;
 #define D_0048B3F0 (*(int*)&D_0048B3F0) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern "C" Cfg288060* g_MemCard;
+#endif /* merge_units */
+extern char g_MemCard []; /* merge_units */
+#define g_MemCard (*(Cfg288060 **)&g_MemCard) /* merge_units */
+
 #if 0 /* merge_units */
 extern "C" unsigned char D_004FFBB8;
 #endif /* merge_units */
 #define D_004FFBB8 (*(unsigned char*)&D_004FFBB8) /* merge_units */
+
 
 
 extern "C" unsigned char D_004FFBB1;
@@ -294,6 +313,7 @@ extern "C" int D_pal_004F1C30;
 extern "C" Ui288060* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(Ui288060 **)&D_004FFC04) /* merge_units */
+
 
 
 extern "C" char D_004A95E8[];
@@ -308,12 +328,14 @@ extern "C" Game288060* Gui_Canvas(void);
 #define Gui_Canvas() ((Game288060 *)Gui_Canvas()) /* merge_units */
 
 
+
 extern "C" void GuiCanvas_SetFocus(Game288060* g, int v);
 extern "C" int cTimer_GetMillisecondTime(void);
 #if 0 /* merge_units */
 extern "C" float _f_ulltof(int t);
 #endif /* merge_units */
 #define _f_ulltof(a0) (_f_ulltof((a0))) /* merge_units */
+
 
 
 extern "C" void Libc_Strcpy(char* dst, const char* src);
@@ -357,6 +379,7 @@ extern "C" void GuiTitleScreen_onAdvanceTime(Self288060* self, float dt)
     GuiWidget_onAdvanceTime(self, dt);
 }
 #undef D_0048B3F0 /* merge_units */
+#undef g_MemCard /* merge_units */
 #undef D_004FFBB8 /* merge_units */
 #undef D_004FFC04 /* merge_units */
 #undef Gui_Canvas /* merge_units */
@@ -375,6 +398,7 @@ float _f_ulltof(int);
 int cTimer_GetMillisecondTime();
 #endif /* merge_units */
 #define cTimer_GetMillisecondTime() (cTimer_GetMillisecondTime()) /* merge_units */
+
 
 
                                 
@@ -400,7 +424,12 @@ static inline void merge_flush_func_00288260(void) {} /* merge_units */
 #include "loose01_types.h"
 
 extern int cGameSystem_GetAgentData(void*, int);
+#if 0 /* merge_units */
 extern void* g_Game;
+#endif /* merge_units */
+extern char g_Game []; /* merge_units */
+#define g_Game (*(void **)&g_Game) /* merge_units */
+
 #if 0 /* merge_units */
 extern int D_004FFC04;
 #endif /* merge_units */
@@ -408,10 +437,12 @@ extern int D_004FFC04;
 
 
 
+
 #if 0 /* merge_units */
-extern int GuiTitleScreen_VerifyMemCard(Unk288A80*, int);
+extern void GuiTitleScreen_VerifyMemCard(Unk288A80*, int);
 #endif /* merge_units */
-#define GuiTitleScreen_VerifyMemCard(a0, a1) (GuiTitleScreen_VerifyMemCard((void *)(a0), (a1))) /* merge_units */
+void GuiTitleScreen_VerifyMemCard(); /* merge_units */
+
 
 
 extern int cGameFrontEnd_PlayMusic(int, int);
@@ -430,14 +461,29 @@ void* String_Dtor(void* s, short flags);
 #endif
 #if REGION_PAL
 typedef struct SPal287D60 { char d[0xC]; } SPal287D60;
+void std_basic_string_char_char_traits_char_ctor_charP(void* s, const char* text);
+char* std_basic_string_char_char_traits_char_c_str(void* s);
+void* String_Dtor(void* s, short flags);
+#if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(SPal287D60* dst, int src);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (char *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 extern char* std_basic_string_char_char_traits_char_c_str(SPal287D60* s);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
 extern void String_Dtor(SPal287D60* s, int f);
+#endif /* merge_units */
+#define String_Dtor(a0, a1) ((void)String_Dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 extern unsigned char D_pal_00492170;
 extern char D_pal_004B06F0[];
 extern char D_pal_004B0700[];
 /* PAL: after the memory-card check, a pending autosave notice is shown once. */
-int GuiTitleScreen_onWake(Unk288A80* self) {
+void GuiTitleScreen_onWake(Unk288A80* self) {
     GuiWidget_onWake(self);
     cAgentData_Clear(cGameSystem_GetAgentData(&g_Game, -1));
     cGameFrontEnd_PlayMusic(D_004FFC04, 0);
@@ -451,14 +497,14 @@ int GuiTitleScreen_onWake(Unk288A80* self) {
         std_basic_string_char_char_traits_char_ctor_charP(&msg, nGlobalization_GetString_charP(D_pal_004B0700));
         m = std_basic_string_char_char_traits_char_c_str(&msg);
         t = std_basic_string_char_char_traits_char_c_str(&title);
-        cGameFrontEnd_PushMessageBox((Ui287E00*)D_004FFC04, 2, t, (int)m, 0, 0, 0);
+        cGameFrontEnd_PushMessageBox((void*)((Ui287E00*)D_004FFC04), 2, (const char*)(t), (const char*)((int)m), 0, 0, 0);
         String_Dtor(&msg, 0);
         String_Dtor(&title, 0);
     }
     D_pal_00492170 = 0;
 }
 #else
-int GuiTitleScreen_onWake(Unk288A80* self) {
+void GuiTitleScreen_onWake(Unk288A80* self) {
     GuiWidget_onWake(self);
     cAgentData_Clear(cGameSystem_GetAgentData(&g_Game, -1));
     cGameFrontEnd_PlayMusic(D_004FFC04, 0);
@@ -469,7 +515,7 @@ int GuiTitleScreen_onWake(Unk288A80* self) {
         KorStr288A80 s;
         std_basic_string_char_char_traits_char_ctor_charP(&t, (char*)nGlobalization_GetString_charP("MC_ALERT"));
         std_basic_string_char_char_traits_char_ctor_charP(&s, (char*)nGlobalization_GetString_charP("MC_ISAUTOSAVE"));
-        { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox((Ui287E00*)D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&t), (int)txt, 0, 0 REGION_KARG(0)); }
+        { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox((void*)((Ui287E00*)D_004FFC04), 2, (const char*)(std_basic_string_char_char_traits_char_c_str(&t)), (const char*)((int)txt), 0, 0 REGION_KARG(0)); }
         String_Dtor(&s, 0);
         String_Dtor(&t, 0);
     }
@@ -477,12 +523,220 @@ int GuiTitleScreen_onWake(Unk288A80* self) {
     KOR_005134E0 = 0;
     KOR_004979F0 = -4;
 #else
-    return GuiTitleScreen_VerifyMemCard(self, 0);
+    GuiTitleScreen_VerifyMemCard(self, 0);
 #endif
 }
 #endif
+#undef g_Game /* merge_units */
 #undef D_004FFC04 /* merge_units */
-#undef GuiTitleScreen_VerifyMemCard /* merge_units */
+#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
+#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
+#undef String_Dtor /* merge_units */
 static inline void merge_flush_func_002882B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002882B0 */
+
+/* merge_units: begin GuiTitleScreen_288310 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct Cfg288310 {
+#if REGION_KOR
+    char pad[0x5A1];
+    unsigned char x59D; /* Korean: 0x5A1 */
+    unsigned char x59E; /* 0x5A2 */
+    char pad5A3[5];
+    int x5A4; /* 0x5A8 */
+#else
+    char pad[0x59D];
+    unsigned char x59D;
+    unsigned char x59E;
+    char pad59F[5];
+    int x5A4;
+    int x5A8;
+#endif
+} Cfg288310;
+
+typedef struct Mgr288310 {
+    Cfg288310* cfg;
+} Mgr288310;
+
+typedef struct Self288310 {
+    char pad[0x50];
+    int x50;
+} Self288310;
+
+extern unsigned char D_00506330;
+#if 0 /* merge_units */
+extern Mgr288310 g_MemCard;
+#endif /* merge_units */
+#define g_MemCard (*(Mgr288310*)&g_MemCard) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* D_004FFC04;
+#endif /* merge_units */
+#define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
+
+extern int g_CardSlotId;
+#if 0 /* merge_units */
+extern char g_Game[];
+#endif /* merge_units */
+#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+
+extern char D_004A95F0[];
+extern char D_004A9600[];
+extern char D_004A9610[];
+extern char D_004A9618[];
+extern char D_004A9628[];
+
+extern void cMemCard_FullCheck(Mgr288310* m);
+#if 0 /* merge_units */
+extern int GuiTitleScreen_SavedAgentExists(void);
+#endif /* merge_units */
+#define GuiTitleScreen_SavedAgentExists() ((int)GuiTitleScreen_SavedAgentExists()) /* merge_units */
+
+#if 0 /* merge_units */
+extern char* nGlobalization_GetString_charP(const char* key);
+#endif /* merge_units */
+#define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((char *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cGameSystem_GetAgentData(void* list, int idx);
+#endif /* merge_units */
+#define cGameSystem_GetAgentData(a0, a1) (cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
+
+extern int cAgentData_GetNumSavedBytes(int agent);
+extern int cMemCard_GetClustersNeeded(Mgr288310* m, int v);
+extern int sprintf(char* buf, const char* fmt, ...);
+extern char* strstr(const char* s, const char* sub);
+extern char* strncpy(char* d, const char* s, unsigned int n);
+extern void Libc_Strcat(char* d, const char* s);
+#if 0 /* merge_units */
+extern void Libc_Strcpy(char* d, const char* s);
+#endif /* merge_units */
+#define Libc_Strcpy(a0, a1) (Libc_Strcpy((a0), (a1))) /* merge_units */
+
+
+#if REGION_KOR
+/* Korean: the messages are Strings whose space marker KOR_002A55E0 fills in (-1: computed there);
+   the "checked" flag is set at the end and the no-card message needs the flag or `force`. */
+typedef struct KStr288310 { char b[0x10]; } KStr288310;
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_charP(KStr288310* s, const char* t);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (char *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern char* std_basic_string_char_char_traits_char_c_str(KStr288310* s);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void String_Dtor(KStr288310* s, int f);
+#endif /* merge_units */
+#define String_Dtor(a0, a1) ((void)String_Dtor((void *)(a0), (short)(a1))) /* merge_units */
+
+extern void KOR_002A55E0(KStr288310* s, int n);
+
+void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
+{
+    Mgr288310* m;
+
+    if (!D_00506330 || force) {
+        m = &g_MemCard;
+        cMemCard_FullCheck(m);
+        if (!GuiTitleScreen_SavedAgentExists()) {
+            if (!m->cfg->x59D) {
+                if (D_00506330 || force) {
+                    KStr288310 s;
+                    char* t;
+                    void* ui;
+                    { char* q = nGlobalization_GetString_charP(D_004A9600); KStr288310* ps = &s; std_basic_string_char_char_traits_char_ctor_charP(ps, q ? q : ""); }
+                    KOR_002A55E0(&s, -1);
+                    t = std_basic_string_char_char_traits_char_c_str(&s);
+                    ui = D_004FFC04;
+                    self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), 5, (const char*)(nGlobalization_GetString_charP(D_004A95F0)), (const char*)(t), (int)(self), 1, 0);
+                    String_Dtor(&s, 0);
+                }
+            } else if (m->cfg->x59E) {
+                int have = m->cfg->x5A4;
+                int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));
+                if (have < need) {
+                    KStr288310 s;
+                    char* t;
+                    void* ui;
+                    { char* q = nGlobalization_GetString_charP(D_004A9618); KStr288310* ps = &s; std_basic_string_char_char_traits_char_ctor_charP(ps, q ? q : ""); }
+                    KOR_002A55E0(&s, need);
+                    t = std_basic_string_char_char_traits_char_c_str(&s);
+                    ui = D_004FFC04;
+                    self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), 5, (const char*)(nGlobalization_GetString_charP(D_004A95F0)), (const char*)(t), (int)(self), 1, 0);
+                    String_Dtor(&s, 0);
+                }
+            }
+        }
+    }
+    D_00506330 = 1;
+}
+#else
+void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
+{
+    char buf[0x108];
+    char num[8];
+    Mgr288310* m;
+
+    if (D_00506330 && !force)
+        return;
+    D_00506330 = 1;
+    m = &g_MemCard;
+    cMemCard_FullCheck(m);
+    if (!GuiTitleScreen_SavedAgentExists()) {
+        if (!m->cfg->x59D) {
+            void* ui = D_004FFC04;
+            char* a = nGlobalization_GetString_charP(D_004A95F0);
+            self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), REGION_SEL(4, 5), (const char*)(a), (const char*)(nGlobalization_GetString_charP(D_004A9600)), (int)(self), 1 REGION_PAL_ARG(0) REGION_KARG(0));
+        } else if (m->cfg->x59E) {
+            int have = m->cfg->x5A4;
+            int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));
+            if (have < need) {
+                char* text;
+                char* p;
+                void* ui;
+                sprintf(num, D_004A9610, need);
+                text = nGlobalization_GetString_charP(D_004A9618);
+                p = strstr(text, D_004A9628);
+                if (p) {
+                    int n = p - text;
+                    strncpy(buf, text, n);
+                    buf[n] = 0;
+                    Libc_Strcat(buf, num);
+                    Libc_Strcat(buf, p + 4);
+                } else {
+                    Libc_Strcpy(buf, text);
+                }
+                ui = D_004FFC04;
+                self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), REGION_SEL(4, 5), (const char*)(nGlobalization_GetString_charP(D_004A95F0)), (const char*)(buf), (int)(self), 1 REGION_PAL_ARG(0) REGION_KARG(0));
+            }
+#if !REGION_PAL
+            else {
+                g_CardSlotId = m->cfg->x5A8;
+            }
+#endif
+        }
+    }
+#if !REGION_PAL
+    g_CardSlotId = m->cfg->x5A8;
+#endif
+}
+#endif
+#undef g_MemCard /* merge_units */
+#undef D_004FFC04 /* merge_units */
+#undef g_Game /* merge_units */
+#undef GuiTitleScreen_SavedAgentExists /* merge_units */
+#undef nGlobalization_GetString_charP /* merge_units */
+#undef cGameSystem_GetAgentData /* merge_units */
+#undef Libc_Strcpy /* merge_units */
+#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
+#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
+#undef String_Dtor /* merge_units */
+static inline void merge_flush_GuiTitleScreen_288310(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiTitleScreen_288310 */

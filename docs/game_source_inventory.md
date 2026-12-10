@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Current verified game-source merges | 271 | 164 | 107 | 755 | 484 |
+| Current verified game-source merges | 271 | 165 | 106 | 754 | 483 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -11,17 +11,17 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ## Verification
 
-The project went from 3,529 to 3,399 compilation units. The rebuilt US executable matches the retail file byte for byte. All 304 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
+The project went from 3,529 to 3,398 compilation units. The rebuilt US executable matches the retail file byte for byte. All 304 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
 
 ## Newly in one source file
 
-`frontCharacter`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentModify`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiGameOptions`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionStatistics`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineOfflineSelect`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `hud_netlobby`, `hud_weapon`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `pickup_menu`, `playerCamera`, `taser`.
+`frontCharacter`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentModify`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiGameOptions`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionStatistics`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineOfflineSelect`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `GuiTitleScreen`, `hud_netlobby`, `hud_weapon`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `pickup_menu`, `playerCamera`, `taser`.
 
 ## By source area
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 92 | 59 | 445 |
+| SFOGame | 93 | 58 | 444 |
 | SFOLib | 57 | 43 | 282 |
 | SFOLobby | 12 | 4 | 23 |
 | Legacy named game modules | 3 | 1 | 5 |
@@ -30,8 +30,8 @@ The project went from 3,529 to 3,399 compilation units. The rebuilt US executabl
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 164 |
-| 2 | 22 |
+| 1 | 165 |
+| 2 | 21 |
 | 3 | 18 |
 | 4–5 | 31 |
 | 6–9 | 26 |
@@ -146,7 +146,6 @@ The project went from 3,529 to 3,399 compilation units. The rebuilt US executabl
 | `SFOGame/Source/GuiEquipmentModify` | 2 | 2 |
 | `SFOGame/Source/GuiNetContacts` | 2 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
-| `SFOGame/Source/GuiTitleScreen` | 2 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
 
 ## In one file
@@ -270,6 +269,7 @@ The project went from 3,529 to 3,399 compilation units. The rebuilt US executabl
 | `SFOGame/Source/GuiRanks` | 1 | `src/SFOGame/Source/GuiRanks.c` |
 | `SFOGame/Source/GuiRatings` | 2 | `src/SFOGame/Source/GuiRatings.c` |
 | `SFOGame/Source/GuiSlideShow` | 2 | `src/SFOGame/Source/GuiSlideShow.c` |
+| `SFOGame/Source/GuiTitleScreen` | 2 | `src/SFOGame/Source/GuiTitleScreen.c` |
 | `SFOGame/Source/GuiZeusShell` | 1 | `src/SFOGame/Source/GuiZeusShell.c` |
 | `SFOGame/Source/hud_loading` | 1 | `src/SFOGame/Source/hud_loading.c` |
 | `SFOGame/Source/hud_netlobby` | 3 | `src/SFOGame/Source/hud_netlobby.c` |
@@ -964,11 +964,6 @@ The project went from 3,529 to 3,399 compilation units. The rebuilt US executabl
 - `src/SFOGame/Source/GuiSubTitleDisplay_5.c`
 - `src/SFOGame/Source/GuiSubTitleDisplay_6.c`
 - `src/SFOGame/Source/GuiSubTitleDisplay_2.c`
-
-### SFOGame/Source/GuiTitleScreen
-
-- `src/SFOGame/Source/GuiTitleScreen.c`
-- `src/SFOGame/Source/GuiTitleScreen_5.c`
 
 ### SFOGame/Source/GuiWeaponDisplay
 

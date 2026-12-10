@@ -920,7 +920,6 @@
   "SFOGame/Source/bullet": "cwps2-3.0b38",
   "SFOGame/Source/NetGrenadeMsg": "cwps2-3.0b38",
   "SFOGame/Source/tank_10": "cwps2-3.0b38",
-  "SFOGame/Source/GuiTitleScreen_5": "cwps2-3.0b38",
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentCreate_10": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentLoad_3": "cwps2-3.0b38",
@@ -1382,7 +1381,6 @@
   "SFOGame/Source/playerControls_4": "cwps2-3.0b38",
   "SFOGame/Source/tank_2": "cwps2-3.0b38",
   "SFOGame/Source/tank_6": "cwps2-3.0b38",
-  "SFOGame/Source/GuiTitleScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentCreate_3": "cwps2-3.0b38",
   "lib/medius/medius_76": "ee-gcc2.96",
   "lib/medius/medius_77": "ee-gcc2.96-G0",
@@ -1766,5 +1764,6 @@
   "SFOGame/Source/hud_weapon": "cwps2-3.0b38",
   "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38",
-  "SFOGame/Source/NetCopyMsg": "cwps2-3.0b38"
+  "SFOGame/Source/NetCopyMsg": "cwps2-3.0b38",
+  "SFOGame/Source/GuiTitleScreen": "cwps2-3.0b38"
 }

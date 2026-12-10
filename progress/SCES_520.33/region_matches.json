@@ -1410,7 +1410,7 @@
   {
    "name": "GuiTitleScreen_VerifyMemCard",
    "symbol": "GuiTitleScreen_VerifyMemCard",
-   "unit": "SFOGame/Source/GuiTitleScreen_5",
+   "unit": "SFOGame/Source/GuiTitleScreen",
    "region_address": "0x00287E60",
    "us_address": "0x00288310",
    "size": 468,

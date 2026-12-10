@@ -447,7 +447,7 @@
   {
    "name": "cMachine_UnloadLoadingScreen",
    "symbol": "cMachine_UnloadLoadingScreen",
-   "unit": "SFOGame/Source/machine_3",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x00176910",
    "us_address": "0x00166190",
    "size": 668,
@@ -456,7 +456,7 @@
   {
    "name": "cMachine_SetLoadingScreen",
    "symbol": "cMachine_SetLoadingScreen",
-   "unit": "SFOGame/Source/machine_3",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x00176BB0",
    "us_address": "0x00166430",
    "size": 536,
@@ -465,7 +465,7 @@
   {
    "name": "RegisterVBLANKThread",
    "symbol": "RegisterVBLANKThread",
-   "unit": "SFOGame/Source/machine_3",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x00176E10",
    "us_address": "0x00166690",
    "size": 300,
@@ -474,7 +474,7 @@
   {
    "name": "cMachine_DestroyNetworkLobbyScreen",
    "symbol": "cMachine_DestroyNetworkLobbyScreen",
-   "unit": "SFOGame/Source/machine_5",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x001776A0",
    "us_address": "0x00166F20",
    "size": 180,
@@ -483,7 +483,7 @@
   {
    "name": "cMachine_CreateNetworkLobbyScreen",
    "symbol": "cMachine_CreateNetworkLobbyScreen",
-   "unit": "SFOGame/Source/machine_5",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x00177C60",
    "us_address": "0x001674E0",
    "size": 328,
@@ -492,7 +492,7 @@
   {
    "name": "cMachine_ChooseNetworkServer",
    "symbol": "cMachine_ChooseNetworkServer",
-   "unit": "SFOGame/Source/machine_5",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x00177DB0",
    "us_address": "0x00167630",
    "size": 1548,
@@ -2013,7 +2013,7 @@
   {
    "name": "FrontEnd_SetLoadingScreen",
    "symbol": "FrontEnd_SetLoadingScreen",
-   "unit": "main/gameFrontEnd/gameFrontEnd_2",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
    "region_address": "0x002A41B0",
    "us_address": "0x002C7D90",
    "size": 648,
@@ -2022,7 +2022,7 @@
   {
    "name": "FrontEnd_StopSplashThread",
    "symbol": "FrontEnd_StopSplashThread",
-   "unit": "main/gameFrontEnd/gameFrontEnd_2",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
    "region_address": "0x002A4650",
    "us_address": "0x002C81D0",
    "size": 284,
@@ -2031,7 +2031,7 @@
   {
    "name": "FrontEnd_StartSplashThread",
    "symbol": "FrontEnd_StartSplashThread",
-   "unit": "main/gameFrontEnd/gameFrontEnd_2",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
    "region_address": "0x002A4770",
    "us_address": "0x002C82F0",
    "size": 364,
@@ -5368,13 +5368,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/machine_2",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/machine_5",
+   "unit": "SFOGame/Source/machine_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -5428,12 +5428,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/taser_6",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/terrain",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -5476,7 +5470,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/gameFrontEnd/gameFrontEnd_2",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
    "region_address": "0x0012F7A0",
    "size": 120
   },

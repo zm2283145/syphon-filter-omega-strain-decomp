@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/taser: 17 files, 002629C0-00264BB0
+ * SFOGame/Source/taser: 30 files, 002629C0-00266200
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -8,7 +8,12 @@
 #pragma push /* merge_units */
 #include "types.h"
 extern int D_004F8354;
+#if 0 /* merge_units */
 extern void** D_004F8358;
+#endif /* merge_units */
+extern char D_004F8358 []; /* merge_units */
+#define D_004F8358 (*(void * **)&D_004F8358) /* merge_units */
+
 #if 0 /* merge_units */
 extern void cAirTaser_Render(void* p);
 #endif /* merge_units */
@@ -19,6 +24,7 @@ struct Held_2A20; /* merge_units */
 void cAirTaser_Render(struct Held_2A20* self); /* merge_units */
 
 
+
 #pragma push
 #pragma opt_strength_reduction off
 void cAirTaser_RenderAll(void)
@@ -27,6 +33,7 @@ void cAirTaser_RenderAll(void)
     for (i = 0; i < D_004F8354; i++) cAirTaser_Render(D_004F8358[i]);
 }
 #pragma pop
+#undef D_004F8358 /* merge_units */
 static inline void merge_flush_func_002629C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002629C0 */
@@ -93,6 +100,7 @@ void* cVector_ctor_float_float_float_float(void*, float, float, float, float); /
 namespace mu_func_00262A20 { extern "C" V4_2A20* cVector_ctor_float_float_float_float(V4_2A20* o, float x, float y, float z, float w); } /* merge_units */
 #define cVector_ctor_float_float_float_float mu_func_00262A20::cVector_ctor_float_float_float_float /* merge_units */
 
+
 void XLib_DrawSprites2(void* s);
 }
 #define D_00539224 (D_00539210.f24)
@@ -137,6 +145,7 @@ namespace mu_func_00262A20 { extern "C" Head_2A20* details_compressed_pair_imp_c
 
 
 
+
 #if 0 /* merge_units */
 Node_2A20* std_list_deleter_TaserPulse_tail(int* l);
 #endif /* merge_units */
@@ -146,12 +155,14 @@ namespace mu_func_00262A20 { extern "C" Node_2A20* std_list_deleter_TaserPulse_t
 
 
 
+
 #if 0 /* merge_units */
 void std_list_deleter_TaserPulse_generic_iterator_ctor(Iter_2A20* it, Node_2A20* n);
 #endif /* merge_units */
 Word* std_list_deleter_TaserPulse_generic_iterator_ctor(Word* self, int value); /* merge_units */
 namespace mu_func_00262A20 { extern "C" void std_list_deleter_TaserPulse_generic_iterator_ctor(Iter_2A20* it, Node_2A20* n); } /* merge_units */
 #define std_list_deleter_TaserPulse_generic_iterator_ctor mu_func_00262A20::std_list_deleter_TaserPulse_generic_iterator_ctor /* merge_units */
+
 
 
 
@@ -272,6 +283,7 @@ struct HeldItem_00264E10; /* merge_units */
 #pragma pop /* merge_units */
 void cAirTaser_UpdateShot(struct HeldItem_00264E10* self, float dt); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cAirTaser_UpdateShock(Obj262D* s);
 #endif /* merge_units */
@@ -281,6 +293,7 @@ struct HeldItem; /* merge_units */
 #pragma pop /* merge_units */
 void cAirTaser_UpdateShock(struct HeldItem* s, float dt); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cAirTaser_UpdateRetract(Obj262D* s);
 #endif /* merge_units */
@@ -289,6 +302,7 @@ extern void cAirTaser_UpdateRetract(Obj262D* s);
 struct A2S262; /* merge_units */
 #pragma pop /* merge_units */
 void cAirTaser_UpdateRetract(struct A2S262* s, float dt); /* merge_units */
+
 
 void cAirTaser_NextFrame(Obj262D* s) { extern void cAirTaser_UpdateShot(Obj262D* s); extern void cAirTaser_UpdateShock(Obj262D* s); extern void cAirTaser_UpdateRetract(Obj262D* s); /* merge_units */
     switch (s->state) {
@@ -320,6 +334,7 @@ extern "C" void cAirTaser_PointsToLocal(Obj* s, V_00264720* p); /* merge_units *
 namespace mu_func_00262E00 { extern "C" void cAirTaser_PointsToLocal(A2S262* s, void* b); } /* merge_units */
 #define cAirTaser_PointsToLocal mu_func_00262E00::cAirTaser_PointsToLocal /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void cAirTaser_AddWhipAction(A2S262* s, float dt);
 #endif /* merge_units */
@@ -327,6 +342,7 @@ struct Rope; /* merge_units */
 extern "C" void cAirTaser_AddWhipAction(Rope* r, float dt); /* merge_units */
 namespace mu_func_00262E00 { extern "C" void cAirTaser_AddWhipAction(A2S262* s, float dt); } /* merge_units */
 #define cAirTaser_AddWhipAction mu_func_00262E00::cAirTaser_AddWhipAction /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -338,7 +354,9 @@ extern "C" void cAirTaser_PointsToWorld(Path* s, V_00264530* org); /* merge_unit
 namespace mu_func_00262E00 { extern "C" void cAirTaser_PointsToWorld(A2S262* s, void* b); } /* merge_units */
 #define cAirTaser_PointsToWorld mu_func_00262E00::cAirTaser_PointsToWorld /* merge_units */
 
-extern "C" void cAirTaser_SmoothLine(A2S262* s, float f, int x);
+
+struct cAirTaser;
+extern "C" void cAirTaser_SmoothLine(struct cAirTaser* self, bool decay, float amount);
 extern "C" void cAirTaser_UpdateRetract(A2S262* s, float dt) {
     int n = s->n14;
     int i = 0;
@@ -358,7 +376,7 @@ extern "C" void cAirTaser_UpdateRetract(A2S262* s, float dt) {
         if ((float)n < (*(float*)dat_0048B140)) cAirTaser_AddWhipAction(s, dt);
         cAirTaser_PointsToWorld(s, po);
     }
-    cAirTaser_SmoothLine(s, 1.0f, 1);
+    cAirTaser_SmoothLine((struct cAirTaser*)s, true, 1.0f);
     if (n == 0) s->b8 = 0;
 }
 #undef cAirTaser_PointsToLocal /* merge_units */
@@ -559,6 +577,7 @@ void cHuman_SetParticleEffect(void*, int, int, float); /* merge_units */
 namespace mu_func_00263080 { extern "C" void cHuman_SetParticleEffect(HTarget_263080* a, int kind, int b, float f); } /* merge_units */
 #define cHuman_SetParticleEffect mu_func_00263080::cHuman_SetParticleEffect /* merge_units */
 
+
 extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(HSnd_263080* e, void* preset, void* owner);
 extern void* cFileMan_dtor(void* s, short flag);
 #if 0 /* merge_units */
@@ -567,11 +586,13 @@ extern HHead_263080* details_compressed_pair_imp_cAllocator_node_node_base_1_sec
 namespace mu_func_00263080 { extern "C" HHead_263080* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6(HHead_263080* p); } /* merge_units */
 #define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6 mu_func_00263080::details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6 /* merge_units */
 
+
 #if 0 /* merge_units */
 extern HNode_263080* std_list_deleter_TaserPulse_tail(int* list);
 #endif /* merge_units */
 namespace mu_func_00263080 { extern "C" HNode_263080* std_list_deleter_TaserPulse_tail(int* list); } /* merge_units */
 #define std_list_deleter_TaserPulse_tail mu_func_00263080::std_list_deleter_TaserPulse_tail /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void std_list_deleter_TaserPulse_generic_iterator_ctor(HIter_263080* it, HNode_263080* n);
@@ -579,12 +600,16 @@ extern void std_list_deleter_TaserPulse_generic_iterator_ctor(HIter_263080* it, 
 namespace mu_func_00263080 { extern "C" void std_list_deleter_TaserPulse_generic_iterator_ctor(HIter_263080* it, HNode_263080* n); } /* merge_units */
 #define std_list_deleter_TaserPulse_generic_iterator_ctor mu_func_00263080::std_list_deleter_TaserPulse_generic_iterator_ctor /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_list_deleter_TaserPulse_erase_listdeleter(HIter_263080* res, int* list, HIter_263080* pos);
 #endif /* merge_units */
-void std_list_deleter_TaserPulse_erase_listdeleter(void*, int*, void*); /* merge_units */
+struct EraseFileNode; /* merge_units */
+struct EraseFileList; /* merge_units */
+void std_list_deleter_TaserPulse_erase_listdeleter(EraseFileNode** result, EraseFileList* list, EraseFileNode** pos); /* merge_units */
 namespace mu_func_00263080 { extern "C" void std_list_deleter_TaserPulse_erase_listdeleter(HIter_263080* res, int* list, HIter_263080* pos); } /* merge_units */
 #define std_list_deleter_TaserPulse_erase_listdeleter mu_func_00263080::std_list_deleter_TaserPulse_erase_listdeleter /* merge_units */
+
 
 extern void cParticle_dtor(void* p, int flag);
 extern void cMemMan_Deallocate(int pool, void* p, char* file, int line);
@@ -894,6 +919,7 @@ extern void cHuman_SetParticleEffect(HTarget* a, int kind, int b, float f);
 namespace mu_func_00263890 { extern "C" void cHuman_SetParticleEffect(HTarget* a, int kind, int b, float f); } /* merge_units */
 #define cHuman_SetParticleEffect mu_func_00263890::cHuman_SetParticleEffect /* merge_units */
 
+
 extern void cPlaySoundMsg_ctor_cSndFxR(HSnd* e, void* preset, void* owner);
 #if 0 /* merge_units */
 extern LHead* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6(LHead* p);
@@ -901,11 +927,13 @@ extern LHead* details_compressed_pair_imp_cAllocator_node_node_base_1_second_voi
 namespace mu_func_00263890 { extern "C" LHead* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6(LHead* p); } /* merge_units */
 #define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6 mu_func_00263890::details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6 /* merge_units */
 
+
 #if 0 /* merge_units */
 extern LNode* std_list_deleter_TaserPulse_tail(int* list);
 #endif /* merge_units */
 namespace mu_func_00263890 { extern "C" LNode* std_list_deleter_TaserPulse_tail(int* list); } /* merge_units */
 #define std_list_deleter_TaserPulse_tail mu_func_00263890::std_list_deleter_TaserPulse_tail /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void std_list_deleter_TaserPulse_generic_iterator_ctor(It* it, LNode* n);
@@ -913,13 +941,26 @@ extern void std_list_deleter_TaserPulse_generic_iterator_ctor(It* it, LNode* n);
 namespace mu_func_00263890 { extern "C" void std_list_deleter_TaserPulse_generic_iterator_ctor(It* it, LNode* n); } /* merge_units */
 #define std_list_deleter_TaserPulse_generic_iterator_ctor mu_func_00263890::std_list_deleter_TaserPulse_generic_iterator_ctor /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_list_deleter_TaserPulse_erase_listdeleter(It* res, int* list, It* pos);
 #endif /* merge_units */
+struct EraseFileNode; /* merge_units */
+struct EraseFileList; /* merge_units */
 namespace mu_func_00263890 { extern "C" void std_list_deleter_TaserPulse_erase_listdeleter(It* res, int* list, It* pos); } /* merge_units */
 #define std_list_deleter_TaserPulse_erase_listdeleter mu_func_00263890::std_list_deleter_TaserPulse_erase_listdeleter /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void std_list_deleter_TaserPulse_insert(It* res, int* list, It* pos, Seg_00263890* e);
+#endif /* merge_units */
+struct Node_66960; /* merge_units */
+struct List_66960; /* merge_units */
+struct Val_66960; /* merge_units */
+int std_list_deleter_TaserPulse_insert(Node_66960** result, List_66960* list, Node_66960** pos, const Val_66960* value); /* merge_units */
+namespace mu_func_00263890 { extern "C" void std_list_deleter_TaserPulse_insert(It* res, int* list, It* pos, Seg_00263890* e); } /* merge_units */
+#define std_list_deleter_TaserPulse_insert mu_func_00263890::std_list_deleter_TaserPulse_insert /* merge_units */
+
 extern void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #if 0 /* merge_units */
 extern void cAirTaser_Release(HeldItem* s);
@@ -927,12 +968,15 @@ extern void cAirTaser_Release(HeldItem* s);
 namespace mu_func_00263890 { extern "C" void cAirTaser_Release(HeldItem* s); } /* merge_units */
 #define cAirTaser_Release mu_func_00263890::cAirTaser_Release /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int cAirTaser_LosBlocked(HeldItem* s);
 #endif /* merge_units */
-int cAirTaser_LosBlocked(void*); /* merge_units */
+struct HeldItem_00265910; /* merge_units */
+int cAirTaser_LosBlocked(HeldItem_00265910* h); /* merge_units */
 namespace mu_func_00263890 { extern "C" int cAirTaser_LosBlocked(HeldItem* s); } /* merge_units */
 #define cAirTaser_LosBlocked mu_func_00263890::cAirTaser_LosBlocked /* merge_units */
+
 
 extern int* cSystem_GetObjectID_void(HTarget* t);
 extern int opEq(int* a, int* b);
@@ -942,6 +986,7 @@ extern int cSKM_GOBJ_GetSkeleton_void(HTarget* t);
 int cSKM_GOBJ_GetSkeleton_void(void*); /* merge_units */
 namespace mu_func_00263890 { extern "C" int cSKM_GOBJ_GetSkeleton_void(HTarget* t); } /* merge_units */
 #define cSKM_GOBJ_GetSkeleton_void mu_func_00263890::cSKM_GOBJ_GetSkeleton_void /* merge_units */
+
 
 extern M cSkeleton_GetBoneToWorldMatrix(int model, int node);
 extern void cSkeleton_GetBoneToWorldTranslation(V_00263890* out, int model, int node);
@@ -953,6 +998,7 @@ struct V_00264720; /* merge_units */
 namespace mu_func_00263890 { extern "C" void cAirTaser_PointsToLocal(HeldItem* s, V_00263890* p); } /* merge_units */
 #define cAirTaser_PointsToLocal mu_func_00263890::cAirTaser_PointsToLocal /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cAirTaser_AddTension(HeldItem* s, int flag, float dt);
 #endif /* merge_units */
@@ -960,6 +1006,7 @@ struct V264370; /* merge_units */
 void cAirTaser_AddTension(V264370* v, float dt, int flag); /* merge_units */
 namespace mu_func_00263890 { extern "C" void cAirTaser_AddTension(HeldItem* s, int flag, float dt); } /* merge_units */
 #define cAirTaser_AddTension mu_func_00263890::cAirTaser_AddTension /* merge_units */
+
 
 #if 0 /* merge_units */
 extern Pt* std_vector_TaserPoint_opIndex(int* v, int i);
@@ -970,6 +1017,7 @@ TaserEntry* std_vector_TaserPoint_opIndex(TaserVec* v, int i); /* merge_units */
 namespace mu_func_00263890 { extern "C" Pt* std_vector_TaserPoint_opIndex(int* v, int i); } /* merge_units */
 #define std_vector_TaserPoint_opIndex mu_func_00263890::std_vector_TaserPoint_opIndex /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cAirTaser_PointsToWorld(HeldItem* s, V_00263890* p);
 #endif /* merge_units */
@@ -978,11 +1026,9 @@ struct V_00264530; /* merge_units */
 namespace mu_func_00263890 { extern "C" void cAirTaser_PointsToWorld(HeldItem* s, V_00263890* p); } /* merge_units */
 #define cAirTaser_PointsToWorld mu_func_00263890::cAirTaser_PointsToWorld /* merge_units */
 
-#if 0 /* merge_units */
-extern void cAirTaser_SmoothLine(HeldItem* s, int a, float f);
-#endif /* merge_units */
-namespace mu_func_00263890 { extern "C" void cAirTaser_SmoothLine(HeldItem* s, int a, float f); } /* merge_units */
-#define cAirTaser_SmoothLine mu_func_00263890::cAirTaser_SmoothLine /* merge_units */
+
+struct cAirTaser;
+extern void cAirTaser_SmoothLine(struct cAirTaser* self, bool decay, float amount);
 
 #if 0 /* merge_units */
 extern void cParticle_NextFrame(void* t, float dt, M* m, int z);
@@ -990,6 +1036,7 @@ extern void cParticle_NextFrame(void* t, float dt, M* m, int z);
 void cParticle_NextFrame(void*, float, void*, int); /* merge_units */
 namespace mu_func_00263890 { extern "C" void cParticle_NextFrame(void* t, float dt, M* m, int z); } /* merge_units */
 #define cParticle_NextFrame mu_func_00263890::cParticle_NextFrame /* merge_units */
+
 
 extern void* cParticle_ctor(void* p, int id, M* m, float f);
 extern int cParticleSystem_GetEffectID(void* a, char* b);
@@ -1082,7 +1129,7 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
         cAirTaser_AddTension(s, 1, dt);
         Integrate(s, dt);
         cAirTaser_PointsToWorld(s, &mtx.t);
-        cAirTaser_SmoothLine(s, 0, D_0048B1C0);
+        cAirTaser_SmoothLine((struct cAirTaser*)s, false, D_0048B1C0);
         float big = 2147483648.0f; float r = (float)Libc_Rand() / (1.0f + big);
         C3 c;
         c.x = r;
@@ -1171,6 +1218,7 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
 #undef std_list_deleter_TaserPulse_tail /* merge_units */
 #undef std_list_deleter_TaserPulse_generic_iterator_ctor /* merge_units */
 #undef std_list_deleter_TaserPulse_erase_listdeleter /* merge_units */
+#undef std_list_deleter_TaserPulse_insert /* merge_units */
 #undef cAirTaser_Release /* merge_units */
 #undef cAirTaser_LosBlocked /* merge_units */
 #undef cSKM_GOBJ_GetSkeleton_void /* merge_units */
@@ -1178,7 +1226,6 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
 #undef cAirTaser_AddTension /* merge_units */
 #undef std_vector_TaserPoint_opIndex /* merge_units */
 #undef cAirTaser_PointsToWorld /* merge_units */
-#undef cAirTaser_SmoothLine /* merge_units */
 #undef cParticle_NextFrame /* merge_units */
 static inline void merge_flush_func_00263890(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1298,20 +1345,11 @@ namespace mu_func_00264530 { extern "C" V_00264530* cVector_ctor_float_float_flo
 #define cVector_ctor_float_float_float_float mu_func_00264530::cVector_ctor_float_float_float_float /* merge_units */
 
 
-#if 0 /* merge_units */
+
 void cVector_GetNormalized_void(V_00264530* out, V_00264530* v);
-#endif /* merge_units */
-void cVector_GetNormalized_void(void*, void*); /* merge_units */
-namespace mu_func_00264530 { extern "C" void cVector_GetNormalized_void(V_00264530* out, V_00264530* v); } /* merge_units */
-#define cVector_GetNormalized_void mu_func_00264530::cVector_GetNormalized_void /* merge_units */
 
 
-#if 0 /* merge_units */
 void cVector_Cross(V_00264530* out, V_00264530* a, V_00264530* b);
-#endif /* merge_units */
-void cVector_Cross(void*, void*, void*); /* merge_units */
-namespace mu_func_00264530 { extern "C" void cVector_Cross(V_00264530* out, V_00264530* a, V_00264530* b); } /* merge_units */
-#define cVector_Cross mu_func_00264530::cVector_Cross /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1322,12 +1360,14 @@ namespace mu_func_00264530 { extern "C" V_00264530* cVector_Normalize_void(V_002
 #define cVector_Normalize_void mu_func_00264530::cVector_Normalize_void /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V_00264530* cVector_ctor_cVectorR(V_00264530* d, V_00264530* s);
 #endif /* merge_units */
 void* cVector_ctor_cVectorR(void*, void*); /* merge_units */
 namespace mu_func_00264530 { extern "C" V_00264530* cVector_ctor_cVectorR(V_00264530* d, V_00264530* s); } /* merge_units */
 #define cVector_ctor_cVectorR mu_func_00264530::cVector_ctor_cVectorR /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1338,12 +1378,14 @@ namespace mu_func_00264530 { extern "C" int cVector_IsZeroXYZ(V_00264530* v); } 
 #define cVector_IsZeroXYZ mu_func_00264530::cVector_IsZeroXYZ /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M_00264530* m, V_00264530* a, V_00264530* b, V_00264530* c, V_00264530* t);
 #endif /* merge_units */
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(void*, void*, void*, void*, void*); /* merge_units */
 namespace mu_func_00264530 { extern "C" void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M_00264530* m, V_00264530* a, V_00264530* b, V_00264530* c, V_00264530* t); } /* merge_units */
 #define cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR mu_func_00264530::cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1354,12 +1396,14 @@ namespace mu_func_00264530 { extern "C" void cMatrix_MakeLookAtMatrix_cVectorR(M
 #define cMatrix_MakeLookAtMatrix_cVectorR mu_func_00264530::cMatrix_MakeLookAtMatrix_cVectorR /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMatrix_SetUnit(M_00264530* m);
 #endif /* merge_units */
 void cMatrix_SetUnit(void*); /* merge_units */
 namespace mu_func_00264530 { extern "C" void cMatrix_SetUnit(M_00264530* m); } /* merge_units */
 #define cMatrix_SetUnit mu_func_00264530::cMatrix_SetUnit /* merge_units */
+
 
 
 }
@@ -1401,8 +1445,6 @@ extern "C" void cAirTaser_PointsToWorld(Path* s, V_00264530* org)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cVector_ctor_float_float_float_float /* merge_units */
-#undef cVector_GetNormalized_void /* merge_units */
-#undef cVector_Cross /* merge_units */
 #undef cVector_Normalize_void /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
 #undef cVector_IsZeroXYZ /* merge_units */
@@ -1449,11 +1491,13 @@ namespace mu_func_00264720 { extern "C" V_00264720* cVector_ctor_float_float_flo
 #define cVector_ctor_float_float_float_float mu_func_00264720::cVector_ctor_float_float_float_float /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cVector_GetNormalized_void(V_00264720* out, V_00264720* v);
 #endif /* merge_units */
 namespace mu_func_00264720 { extern "C" void cVector_GetNormalized_void(V_00264720* out, V_00264720* v); } /* merge_units */
 #define cVector_GetNormalized_void mu_func_00264720::cVector_GetNormalized_void /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1463,11 +1507,13 @@ namespace mu_func_00264720 { extern "C" void cVector_Cross(V_00264720* out, V_00
 #define cVector_Cross mu_func_00264720::cVector_Cross /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int cVector_IsZeroXYZ(V_00264720* v);
 #endif /* merge_units */
 namespace mu_func_00264720 { extern "C" int cVector_IsZeroXYZ(V_00264720* v); } /* merge_units */
 #define cVector_IsZeroXYZ mu_func_00264720::cVector_IsZeroXYZ /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1477,11 +1523,13 @@ namespace mu_func_00264720 { extern "C" V_00264720* cVector_Normalize_void(V_002
 #define cVector_Normalize_void mu_func_00264720::cVector_Normalize_void /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V_00264720* cVector_ctor_cVectorR(V_00264720* d, V_00264720* s);
 #endif /* merge_units */
 namespace mu_func_00264720 { extern "C" V_00264720* cVector_ctor_cVectorR(V_00264720* d, V_00264720* s); } /* merge_units */
 #define cVector_ctor_cVectorR mu_func_00264720::cVector_ctor_cVectorR /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1491,11 +1539,13 @@ namespace mu_func_00264720 { extern "C" void cMatrix_Set_cVectorR_cVectorR_cVect
 #define cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR mu_func_00264720::cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMatrix_MakeLookAtMatrix_cVectorR(M_00264720* m, V_00264720* a);
 #endif /* merge_units */
 namespace mu_func_00264720 { extern "C" void cMatrix_MakeLookAtMatrix_cVectorR(M_00264720* m, V_00264720* a); } /* merge_units */
 #define cMatrix_MakeLookAtMatrix_cVectorR mu_func_00264720::cMatrix_MakeLookAtMatrix_cVectorR /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1505,12 +1555,14 @@ namespace mu_func_00264720 { extern "C" void cMatrix_SetUnit(M_00264720* m); } /
 #define cMatrix_SetUnit mu_func_00264720::cMatrix_SetUnit /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMatrix_InvertRot(M_00264720* m);
 #endif /* merge_units */
 void cMatrix_InvertRot(void*); /* merge_units */
 namespace mu_func_00264720 { extern "C" void cMatrix_InvertRot(M_00264720* m); } /* merge_units */
 #define cMatrix_InvertRot mu_func_00264720::cMatrix_InvertRot /* merge_units */
+
 
 #if 0 /* merge_units */
 int cMatrix_IsZeroTranslation(M_00264720* m);
@@ -1519,12 +1571,14 @@ int cMatrix_IsZeroTranslation(void*); /* merge_units */
 namespace mu_func_00264720 { extern "C" int cMatrix_IsZeroTranslation(M_00264720* m); } /* merge_units */
 #define cMatrix_IsZeroTranslation mu_func_00264720::cMatrix_IsZeroTranslation /* merge_units */
 
+
 #if 0 /* merge_units */
 V_00264720* cMatrix_GetTranslation(M_00264720* m);
 #endif /* merge_units */
 void* cMatrix_GetTranslation(void*); /* merge_units */
 namespace mu_func_00264720 { extern "C" V_00264720* cMatrix_GetTranslation(M_00264720* m); } /* merge_units */
 #define cMatrix_GetTranslation mu_func_00264720::cMatrix_GetTranslation /* merge_units */
+
 
 #if 0 /* merge_units */
 void cVector_NegateXYZ(V_00264720* v);
@@ -1533,6 +1587,7 @@ void cVector_NegateXYZ(void*); /* merge_units */
 namespace mu_func_00264720 { extern "C" void cVector_NegateXYZ(V_00264720* v); } /* merge_units */
 #define cVector_NegateXYZ mu_func_00264720::cVector_NegateXYZ /* merge_units */
 
+
 #if 0 /* merge_units */
 void cVector_Rotate_cMatrixR(V_00264720* v, M_00264720* m);
 #endif /* merge_units */
@@ -1540,12 +1595,14 @@ void cVector_Rotate_cMatrixR(void*, void*); /* merge_units */
 namespace mu_func_00264720 { extern "C" void cVector_Rotate_cMatrixR(V_00264720* v, M_00264720* m); } /* merge_units */
 #define cVector_Rotate_cMatrixR mu_func_00264720::cVector_Rotate_cMatrixR /* merge_units */
 
+
 #if 0 /* merge_units */
 void cMatrix_SetTranslation(M_00264720* m, V_00264720* v);
 #endif /* merge_units */
 void cMatrix_SetTranslation(void*, void*); /* merge_units */
 namespace mu_func_00264720 { extern "C" void cMatrix_SetTranslation(M_00264720* m, V_00264720* v); } /* merge_units */
 #define cMatrix_SetTranslation mu_func_00264720::cMatrix_SetTranslation /* merge_units */
+
 
 void cAirTaser_PointsToLocal(Obj* s, V_00264720* p);
 }
@@ -1625,7 +1682,8 @@ extern "C" void* cMessage_dtor(void* msg, short flags);
 #if 0 /* merge_units */
 extern "C" char D_004D92A0[];
 #endif /* merge_units */
-#define D_004D92A0 ((char*)&D_004D92A0) /* merge_units */
+#define D_004D92A0 (*(char (*)[])&D_004D92A0) /* merge_units */
+
 
 #pragma define_section ALLOC_GUARD_DTOR ".dtors_drop" far_absolute RX
 struct AiMsg : HNoiseMsg { __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = D_004D92A0; cMessage_dtor(this, 0); } };
@@ -1666,6 +1724,7 @@ extern void cHuman_SetParticleEffect(HTarget_00264980* a, int kind, int b, float
 namespace mu_func_00264980 { extern "C" void cHuman_SetParticleEffect(HTarget_00264980* a, int kind, int b, float f); } /* merge_units */
 #define cHuman_SetParticleEffect mu_func_00264980::cHuman_SetParticleEffect /* merge_units */
 
+
 extern void* cHuman_GetFloorAnchor_void_2(HTarget_00264980* a);
 extern V_00264980* cSkaAnimAnchor_GetPosition(void* r);
 #if 0 /* merge_units */
@@ -1675,11 +1734,13 @@ namespace mu_func_00264980 { extern "C" V_00264980* cVector_ctor_cVectorR(V_0026
 #define cVector_ctor_cVectorR mu_func_00264980::cVector_ctor_cVectorR /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern AiMsg cAISoundSystemGOBJPositionMessage_ctor(const int& id, const V_00264980& pos, int kind, float a, float b);
 #endif /* merge_units */
 namespace mu_func_00264980 { extern "C" AiMsg cAISoundSystemGOBJPositionMessage_ctor(const int& id, const V_00264980& pos, int kind, float a, float b); } /* merge_units */
 #define cAISoundSystemGOBJPositionMessage_ctor mu_func_00264980::cAISoundSystemGOBJPositionMessage_ctor /* merge_units */
+
 
 
 void cAirTaser_BeginShocking_cHumanP_int_cVector(HeldItem_00264980* s, HTarget_00264980* t, void* a2, V_00264980* pos);
@@ -1756,11 +1817,13 @@ extern void* cSKM_GOBJ_GetSkeleton_void(Tgt* t);
 namespace mu_func_00264BB0 { extern "C" void* cSKM_GOBJ_GetSkeleton_void(Tgt* t); } /* merge_units */
 #define cSKM_GOBJ_GetSkeleton_void mu_func_00264BB0::cSKM_GOBJ_GetSkeleton_void /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkeleton_GetBoneToWorldMatrix(M_00264BB0* out, void* skel, signed char code);
 #endif /* merge_units */
 namespace mu_func_00264BB0 { extern "C" void cSkeleton_GetBoneToWorldMatrix(M_00264BB0* out, void* skel, signed char code); } /* merge_units */
 #define cSkeleton_GetBoneToWorldMatrix mu_func_00264BB0::cSkeleton_GetBoneToWorldMatrix /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cMatrix_InvertRot(M_00264BB0* m);
@@ -1768,11 +1831,13 @@ extern void cMatrix_InvertRot(M_00264BB0* m);
 namespace mu_func_00264BB0 { extern "C" void cMatrix_InvertRot(M_00264BB0* m); } /* merge_units */
 #define cMatrix_InvertRot mu_func_00264BB0::cMatrix_InvertRot /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int cMatrix_IsZeroTranslation(M_00264BB0* m);
 #endif /* merge_units */
 namespace mu_func_00264BB0 { extern "C" int cMatrix_IsZeroTranslation(M_00264BB0* m); } /* merge_units */
 #define cMatrix_IsZeroTranslation mu_func_00264BB0::cMatrix_IsZeroTranslation /* merge_units */
+
 
 #if 0 /* merge_units */
 extern V_00264BB0* cMatrix_GetTranslation(M_00264BB0* m);
@@ -1780,11 +1845,13 @@ extern V_00264BB0* cMatrix_GetTranslation(M_00264BB0* m);
 namespace mu_func_00264BB0 { extern "C" V_00264BB0* cMatrix_GetTranslation(M_00264BB0* m); } /* merge_units */
 #define cMatrix_GetTranslation mu_func_00264BB0::cMatrix_GetTranslation /* merge_units */
 
+
 #if 0 /* merge_units */
 extern V_00264BB0* cVector_ctor_cVectorR(V_00264BB0* d, V_00264BB0* s);
 #endif /* merge_units */
 namespace mu_func_00264BB0 { extern "C" V_00264BB0* cVector_ctor_cVectorR(V_00264BB0* d, V_00264BB0* s); } /* merge_units */
 #define cVector_ctor_cVectorR mu_func_00264BB0::cVector_ctor_cVectorR /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cVector_NegateXYZ(V_00264BB0* v);
@@ -1792,11 +1859,13 @@ extern void cVector_NegateXYZ(V_00264BB0* v);
 namespace mu_func_00264BB0 { extern "C" void cVector_NegateXYZ(V_00264BB0* v); } /* merge_units */
 #define cVector_NegateXYZ mu_func_00264BB0::cVector_NegateXYZ /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cVector_Rotate_cMatrixR(V_00264BB0* v, M_00264BB0* m);
 #endif /* merge_units */
 namespace mu_func_00264BB0 { extern "C" void cVector_Rotate_cMatrixR(V_00264BB0* v, M_00264BB0* m); } /* merge_units */
 #define cVector_Rotate_cMatrixR mu_func_00264BB0::cVector_Rotate_cMatrixR /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cMatrix_SetTranslation(M_00264BB0* m, V_00264BB0* v);
@@ -1804,12 +1873,14 @@ extern void cMatrix_SetTranslation(M_00264BB0* m, V_00264BB0* v);
 namespace mu_func_00264BB0 { extern "C" void cMatrix_SetTranslation(M_00264BB0* m, V_00264BB0* v); } /* merge_units */
 #define cMatrix_SetTranslation mu_func_00264BB0::cMatrix_SetTranslation /* merge_units */
 
+
 extern void cGameSystem_PushWeaponCam(void* w, Tgt* t, Ctl* c);
 #if 0 /* merge_units */
 extern void cAirTaser_BeginShocking_cHumanP_int_cVector(HeldItem_00264BB0* h, Tgt* t, int part, V_00264BB0 pos);
 #endif /* merge_units */
 namespace mu_func_00264BB0 { extern "C" void cAirTaser_BeginShocking_cHumanP_int_cVector(HeldItem_00264BB0* h, Tgt* t, int part, V_00264BB0 pos); } /* merge_units */
 #define cAirTaser_BeginShocking_cHumanP_int_cVector mu_func_00264BB0::cAirTaser_BeginShocking_cHumanP_int_cVector /* merge_units */
+
 
 extern int D_0048B1D0;
 void cAirTaser_BeginShocking_cHumanP_int(HeldItem_00264BB0* h, Tgt* t, int part);
@@ -2040,18 +2111,26 @@ void cAirTaser_Release(HeldItem_00264E10* h);
 namespace mu_func_00264E10 { extern "C" void cAirTaser_Release(HeldItem_00264E10* h); } /* merge_units */
 #define cAirTaser_Release mu_func_00264E10::cAirTaser_Release /* merge_units */
 
+
 float COS(float);
 float SIN(float);
 void cMatrix_Set_ColumnMajorForm(Mtx* m, float a, float b, float c, float d, float e, float f, float g, float h, float i);
 void CheckBulletCollisions(Query* q);
 int cHuman_IsInvulnerable(Tgt* t);
 void cHud_SetCallout(float a, float b, int c, void* pos, void* name, int d, int e, int f);
+#if 0 /* merge_units */
 void std_vector_imp_TaserPoint_insert(void* a, Mtx* m, int n, Seg_00264E10* s);
+#endif /* merge_units */
+void std_vector_imp_TaserPoint_insert(void*, void*, int, void*); /* merge_units */
+namespace mu_func_00264E10 { extern "C" void std_vector_imp_TaserPoint_insert(void* a, Mtx* m, int n, Seg_00264E10* s); } /* merge_units */
+#define std_vector_imp_TaserPoint_insert mu_func_00264E10::std_vector_imp_TaserPoint_insert /* merge_units */
+
 #if 0 /* merge_units */
 void cParticle_NextFrame(float dt, int a, Mtx* m, int b);
 #endif /* merge_units */
 namespace mu_func_00264E10 { extern "C" void cParticle_NextFrame(float dt, int a, Mtx* m, int b); } /* merge_units */
 #define cParticle_NextFrame mu_func_00264E10::cParticle_NextFrame /* merge_units */
+
 
 #if 0 /* merge_units */
 void cAirTaser_BeginShocking_cHumanP_int(HeldItem_00264E10* h, Tgt* t, int part);
@@ -2060,17 +2139,17 @@ namespace mu_func_00264E10 { extern "C" void cAirTaser_BeginShocking_cHumanP_int
 #define cAirTaser_BeginShocking_cHumanP_int mu_func_00264E10::cAirTaser_BeginShocking_cHumanP_int /* merge_units */
 
 
-#if 0 /* merge_units */
-void cAirTaser_SmoothLine(float a, HeldItem_00264E10* h, int b);
-#endif /* merge_units */
-namespace mu_func_00264E10 { extern "C" void cAirTaser_SmoothLine(float a, HeldItem_00264E10* h, int b); } /* merge_units */
-#define cAirTaser_SmoothLine mu_func_00264E10::cAirTaser_SmoothLine /* merge_units */
+
+struct cAirTaser;
+void cAirTaser_SmoothLine(struct cAirTaser* self, bool decay, float amount);
 
 #if 0 /* merge_units */
 int cAirTaser_LosBlocked(HeldItem_00264E10* h);
 #endif /* merge_units */
+struct HeldItem_00265910; /* merge_units */
 namespace mu_func_00264E10 { extern "C" int cAirTaser_LosBlocked(HeldItem_00264E10* h); } /* merge_units */
 #define cAirTaser_LosBlocked mu_func_00264E10::cAirTaser_LosBlocked /* merge_units */
+
 
 }
 static inline float Abs(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
@@ -2235,17 +2314,1019 @@ extern "C" void cAirTaser_UpdateShot(HeldItem_00264E10* self, float dt) {
         *(V4_00264E10*)self->Segs() = *(V4_00264E10*)m.m[3];
     }
     if (self->trail) self->trail->Update(&b);
-    cAirTaser_SmoothLine(1.0f, self, 1);
+    cAirTaser_SmoothLine((struct cAirTaser*)self, true, 1.0f);
     if (live && self->b8 == 1 && !(self->xB0 <= (float)self->owner->x3C)) {
         self->Clear();
         cAirTaser_Release(self);
     }
 }
 #undef cAirTaser_Release /* merge_units */
+#undef std_vector_imp_TaserPoint_insert /* merge_units */
 #undef cParticle_NextFrame /* merge_units */
 #undef cAirTaser_BeginShocking_cHumanP_int /* merge_units */
-#undef cAirTaser_SmoothLine /* merge_units */
 #undef cAirTaser_LosBlocked /* merge_units */
 static inline void merge_flush_func_00264E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00264E10 */
+
+/* merge_units: begin func_00265790 */
+#pragma push /* merge_units */
+/* 00265790 cAirTaser::SmoothLine(float amt, bool decay) (taser.cc) */
+#pragma cplusplus on
+#pragma inline_depth(8)
+#pragma opt_propagation off
+
+struct V_00265790;
+// VU0 macro-mode vector op (COP2), not expressible in C
+static inline void ScaleV(V_00265790* rp, const V_00265790* tp, float k) { __int128 t = 0; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(rp), "r"(tp), "f"(k) : "memory"); }
+struct V_00265790 {
+    float x, y, z, w;
+    V_00265790() {}
+    // 128-bit lq/sq quadword copy idiom
+    V_00265790(const V_00265790& o) { __int128* d = (__int128*)this; const __int128* s = (const __int128*)&o; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; }
+    // 128-bit lq/sq quadword copy idiom
+    V_00265790& operator=(const V_00265790& o) { __int128* d = (__int128*)this; const __int128* s = (const __int128*)&o; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; return *this; }
+    V_00265790 operator*(float k) const { return Scaled(k); }
+    V_00265790 Scaled(float k) const { V_00265790 r; ScaleV(&r, this, k); return r; }
+} __attribute__((aligned(16)));
+
+// VU0 macro-mode vector op (COP2), not expressible in C
+static inline V_00265790 operator+(const V_00265790& a, const V_00265790& b) { V_00265790 r; V_00265790* rp = &r; const V_00265790* ap = &a; const V_00265790* bp = &b; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(rp), "r"(ap), "r"(bp) : "memory"); return r; }
+struct Seg_00265790 { V_00265790 p; char pad[0x30]; };
+struct cArray { char pad0[4]; int count; Seg_00265790* data; char padC[4]; Seg_00265790& operator[](int i) { return data[i]; } int Count() { return count; } };
+struct cAirTaser { char pad0[0x10]; cArray mPoints; void SmoothLine(float amt, bool decay); };
+
+extern "C" {
+extern float D_0048B1A8;
+extern float D_0048B1B0;
+void cAirTaser_SmoothLine(cAirTaser* self, bool decay, float amt);
+}
+
+void cAirTaser_SmoothLine(cAirTaser* self, bool decay, float amt)
+{
+    int cnt = self->mPoints.Count() - 1;
+    if (decay) {
+        cnt = (int)((float)cnt * D_0048B1A8);
+    }
+    for (int i = 1; i < cnt; i++) {
+        V_00265790 mid = (self->mPoints.data[i - 1].p + self->mPoints.data[i + 1].p) * 0.5f;
+        float factor;
+        if (decay) {
+            factor = (float)(cnt - i) / (float)(cnt - 1);
+        } else {
+            factor = 1.0f;
+        }
+        factor *= D_0048B1B0;
+        float adjustPct = amt * factor;
+        self->mPoints[i].p.x = mid.x * adjustPct + (1.0f - adjustPct) * self->mPoints[i].p.x;
+        self->mPoints[i].p.y = (1.0f - adjustPct) * self->mPoints[i].p.y + mid.y * adjustPct;
+        self->mPoints[i].p.z = (1.0f - adjustPct) * self->mPoints[i].p.z + mid.z * adjustPct;
+    }
+}
+static inline void merge_flush_func_00265790(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00265790 */
+
+/* merge_units: begin func_00265910 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* cAirTaser_LosBlocked: LOS ray from just behind the first trail segment to the last one; returns the hit flag */
+#include "vslot_pad.h"
+#pragma inline_depth(8)
+#pragma opt_propagation off
+
+struct V_00265910;
+// VU0 macro-mode vector op (COP2), not expressible in C
+static inline void ScaleV_00265910(V_00265910* rp, const V_00265910* tp, float k) { __int128 t = 0; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(rp), "r"(tp), "f"(k) : "memory"); }
+static inline void SubV(V_00265910* d, V_00265910* a, V_00265910* b);
+struct V_00265910 {
+    float x, y, z, w;
+    V_00265910() {}
+    // 128-bit lq/sq quadword copy idiom
+    V_00265910(const V_00265910& o) { __int128* d = (__int128*)this; const __int128* s = (const __int128*)&o; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; }
+    // 128-bit lq/sq quadword copy idiom
+    V_00265910& operator=(const V_00265910& o) { __int128* d = (__int128*)this; const __int128* s = (const __int128*)&o; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; return *this; }
+    // VU0 macro-mode vector op (COP2), not expressible in C
+    V_00265910 operator-(const V_00265910& o) const { V_00265910 r; V_00265910* rp = &r; const V_00265910* tp = this; const V_00265910* op = &o; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(rp), "r"(tp), "r"(op) : "memory"); return r; }
+    V_00265910 operator*(float k) const { V_00265910 r; ScaleV_00265910(&r, this, k); return r; }
+    // VU0 macro-mode vector op (COP2), not expressible in C
+    V_00265910& operator-=(V_00265910 o) { SubV(this, this, &o); return *this; }
+    void Set(V_00265910 o) { *this = o; }
+} __attribute__((aligned(16)));
+// VU0 macro-mode vector op (COP2), not expressible in C
+static inline void SubV(V_00265910* d, V_00265910* a, V_00265910* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
+static inline void SubV2(V_00265910* d, V_00265910* a, V_00265910* b) { SubV(d, a, b); }
+static inline V_00265910 operator/(V_00265910 v, float s) { V_00265910* pv = &v; return *pv * (1.0f / s); }
+
+// VU0 macro-mode vector op (COP2), not expressible in C
+static inline float Len0(V_00265910* a) { int rv0; float ret = 0.0f; asm { lqc2 vf1, 0x0(a); vmul.xyz vf2, vf1, vf1; vmulax.w ACC, vf0, vf2x; vmadday.w ACC, vf0, vf2y; vmaddz.w vf3, vf0, vf2z; vsqrt Q, vf3w; vwaitq; vaddq.x vf4, vf0, Q; qmfc2.ni rv0, vf4; mtc1 rv0, ret } return ret; }
+
+static inline float Len(V_00265910* a) { return Len0(a); }
+struct VP { float x, y, z, w; } __attribute__((aligned(16)));
+struct LosHit {
+    VP arr[3];
+    V_00265910 normal;
+    unsigned char b40; char p41; unsigned char b42; char p43[0x1D];
+    int x60;
+    void* x64;
+    char pad68[0x18];
+    void Init() { LosHit* q = this; VP* i = q->arr; do { i++; } while (i != q->arr + 3); q->b40 = 0; q->b42 = 0; q->x60 = 0; q->x64 = 0; }
+};
+struct LosRes {
+    bool hit;
+    char pad1[0xF];
+    V_00265910 pt;
+    LosHit h;
+    LosRes() { LosRes* p = this; p->h.Init(); }
+};
+struct Svc { VPAD1(a) virtual void Post(void* m); };
+struct Seg_00265910 { V_00265910 p; char pad[0x30]; };
+struct HeldItem_00265910 { char pad0[4]; void* ctl; char pad8[0xC]; int idx; Seg_00265910* segs; Seg_00265910* Back() { Seg_00265910** d = &segs; return *d + idx - 1; } };
+
+extern "C" {
+extern float D_0048B1C8;
+extern char g_LosRequestMsgClass[];
+extern char D_004D9180[];
+extern char g_LosCheckService[];
+void cMessage_ctor_cMessageNameR(void*, void*);
+void* cMessage_dtor(void*, short);
+#if 0 /* merge_units */
+Svc* cSystemContainer_GetSystem(void* a, void* b);
+#endif /* merge_units */
+namespace mu_func_00265910 { extern "C" Svc* cSystemContainer_GetSystem(void* a, void* b); } /* merge_units */
+#define cSystemContainer_GetSystem mu_func_00265910::cSystemContainer_GetSystem /* merge_units */
+
+int cAirTaser_LosBlocked(HeldItem_00265910* h);
+}
+
+#pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
+struct MsgB {
+    void* vtable; void* type; int pad8[5]; int flags; unsigned char kind; char pad21[3];
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgB() { cMessage_dtor(this, 0); }
+};
+struct LosMsg : MsgB {
+    int x24;
+    int x28;
+    LosRes* res;
+    V_00265910 from;
+    V_00265910 dir;
+    void* self;
+    int x54;
+    int mask;
+    unsigned char b5C;
+    LosMsg(LosRes* r, const V_00265910& f, const V_00265910& d, void* o)
+    {
+        LosMsg* m = this;
+        cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
+        m->vtable = D_004D9180;
+        m->x24 = 0;
+        m->x28 = 0;
+        m->res = r;
+        m->from = f;
+        m->dir = d;
+        m->self = o;
+        m->x54 = 0;
+        m->mask = 0x10;
+        m->b5C = 0;
+        m->from.w = 1.0f;
+        m->dir.w = 0.0f;
+    }
+    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = D_004D9180; }
+};
+
+int cAirTaser_LosBlocked(HeldItem_00265910* h)
+{
+    int hit = 0;
+    if (h->idx > 1) {
+        V_00265910 from = h->segs[0].p;
+        V_00265910* last = &h->Back()->p;
+        V_00265910 d = *last - from;
+        float len = Len(&d);
+        from -= d * D_0048B1C8 / len;
+        d.Set(*last - from);
+        LosRes res;
+        LosMsg msg(&res, from, d, h->ctl);
+        cSystemContainer_GetSystem(g_Game, g_LosCheckService)->Post(&msg);
+        hit = res.hit;
+    }
+    return hit;
+}
+#undef cSystemContainer_GetSystem /* merge_units */
+static inline void merge_flush_func_00265910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00265910 */
+
+/* merge_units: begin func_00265B90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(8)
+struct V_00265B90 {
+    float x, y, z, w;
+    V_00265B90() {}
+    V_00265B90(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V_00265B90(float a, float b, float c, float d, int) { V_00265B90* t = this; x = a; y = b; z = c; w = d; }
+    V_00265B90(const V_00265B90& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(&o)); asm { sq t, 0(this) } }
+    V_00265B90& operator=(const V_00265B90& o) { __int128* d = (__int128*)this; const __int128* s = (const __int128*)&o; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; return *this; }
+    float GetLength() const { int t; float r = 0.0f; __asm__ volatile("lqc2 $vf1, 0x0(%2); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vsqrt $Q, $vf3w; vwaitq; vaddq.x $vf4, $vf0, $Q; qmfc2.ni %1, $vf4; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this) : "memory"); return r; }
+    float GetLengthSq() const { int t; float r = 0.0f; __asm__ volatile("lqc2 $vf1, 0x0(%2); vaddw.x $vf3, $vf0, $vf0w; vmul.xyz $vf2, $vf1, $vf1; vmulax.x $ACC, $vf3, $vf2x; vmadday.x $ACC, $vf3, $vf2y; vmaddz.x $vf4, $vf3, $vf2z; qmfc2.ni %1, $vf4; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this) : "memory"); return r; }
+    static void VU0Subtract(V_00265B90& vecOut, const V_00265B90& vecIn0, const V_00265B90& vecIn1) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&vecOut), "r"(&vecIn0), "r"(&vecIn1) : "memory"); }
+    V_00265B90 operator-(const V_00265B90& vector) const { V_00265B90 result; VU0Subtract(result, *this, vector); return result; }
+    void CopyFrom(const __int128* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); asm { sq t, 0(this) } }
+} __attribute__((aligned(16)));
+struct M_00265B90 { V_00265B90 r0, r1, r2, r3; };
+struct RGB { float r, g, b; };
+struct RGBA { float r, g, b, a;
+    RGBA() {}
+    RGBA(float r_, float g_, float b_, float a_) { r = r_; g = g_; b = b_; a = a_; }
+    RGBA(const struct RGB& c, float a_);
+};
+inline RGBA::RGBA(const RGB& c, float a_) { r = c.r; g = c.g; b = c.b; a = a_; }
+static inline float Min(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
+
+struct Ctl_00265B90 { VPAD16(a) VPAD4(b) VPAD2(c) VPAD1(d) virtual void GetXform(M_00265B90* m, int a, int b); };
+struct Human { char pad[0x58]; Ctl_00265B90* mController; };
+struct GOBJ { char pad0[0xC]; int serial; char pad10[0x3C]; int mSubclassId; };
+struct LightBase { int pad0; };
+struct Light : LightBase {
+    VPAD8(a) VPAD1(b) virtual void Update();
+    char pad8[0xC]; float f14; float f18; char pad1C[4]; RGBA col;
+};
+struct Pt_00265B90 { V_00265B90 pos; V_00265B90 vel; V_00265B90 b; V_00265B90 c;
+    Pt_00265B90(const V_00265B90& p) {
+        const __int128* s = (const __int128*)&p;
+        c.x = 0.65f;
+        c.y = 0.65f;
+        c.z = 1.0f;
+        b.x = 0.0f;
+        b.y = 0.0f;
+        b.z = 0.0f;
+        b.w = 0.0f;
+        c.w = 1.0f;
+        pos.CopyFrom(s);
+    }
+};
+struct Arr_00265B90;
+#if 0 /* merge_units */
+extern "C" void std_vector_imp_TaserPoint_insert(struct Arr_00265B90* a, struct Pt_00265B90* where, int n, struct Pt_00265B90* p);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void std_vector_imp_TaserPoint_insert(struct Arr_00265B90* a, struct Pt_00265B90* where, int n, struct Pt_00265B90* p); } /* merge_units */
+#define std_vector_imp_TaserPoint_insert mu_func_00265B90::std_vector_imp_TaserPoint_insert /* merge_units */
+
+struct Arr_00265B90 { int a; int count; Pt_00265B90* data; int d; Pt_00265B90*& Data() { return data; } Pt_00265B90* End() { return Data() + count; } void PushBack(const Pt_00265B90& p) { std_vector_imp_TaserPoint_insert(this, End(), 1, (Pt_00265B90*)&p); } };
+struct SafePtr { GOBJ* p; int serial; };
+struct Euler { float x, y, z, w; };
+struct cAirTaser_00265B90 {
+    void* mWpnEntry; Human* mOwner; unsigned char mMode; Light* mLight;
+    Arr_00265B90 mPoints; char mPulses[0xC]; SafePtr mTarget; unsigned char mManualAim; int mSubTarget; int mHitBone;
+    V_00265B90 mHitBoneOffset; Euler mLastSteerAng; M_00265B90 mAimMat; V_00265B90 mTargetPos; float mDistTraveled; float f[3]; void* mTipGlowParticle;
+};
+struct Msg { char pad[0x20]; unsigned char send; char pad21[0xF3]; char p114[0x9C]; char p1B0[0x10]; } __attribute__((aligned(16)));
+
+extern "C" {
+extern float D_0048B0F8;
+extern float D_0048B130;
+extern float D_0048B180;
+extern char D_004D9200[];
+extern char D_004F1130[];
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+extern char g_LightMgr[];
+void Alloc_Lock(int id);
+void EnableIntc(int id);
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#if 0 /* merge_units */
+V_00265B90 cVector_Cross(V_00265B90*, V_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" V_00265B90 cVector_Cross(V_00265B90*, V_00265B90*); } /* merge_units */
+#define cVector_Cross mu_func_00265B90::cVector_Cross /* merge_units */
+
+#if 0 /* merge_units */
+int cVector_IsZeroXYZ(V_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" int cVector_IsZeroXYZ(V_00265B90*); } /* merge_units */
+#define cVector_IsZeroXYZ mu_func_00265B90::cVector_IsZeroXYZ /* merge_units */
+
+#if 0 /* merge_units */
+V_00265B90 cVector_GetNormalized_void(V_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" V_00265B90 cVector_GetNormalized_void(V_00265B90*); } /* merge_units */
+#define cVector_GetNormalized_void mu_func_00265B90::cVector_GetNormalized_void /* merge_units */
+
+#if 0 /* merge_units */
+V_00265B90* cVector_Normalize_void(V_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" V_00265B90* cVector_Normalize_void(V_00265B90*); } /* merge_units */
+#define cVector_Normalize_void mu_func_00265B90::cVector_Normalize_void /* merge_units */
+
+#if 0 /* merge_units */
+void cVector_ctor_cVectorR(V_00265B90*, V_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void cVector_ctor_cVectorR(V_00265B90*, V_00265B90*); } /* merge_units */
+#define cVector_ctor_cVectorR mu_func_00265B90::cVector_ctor_cVectorR /* merge_units */
+
+#if 0 /* merge_units */
+V_00265B90* cVector_ctor_float_float_float_float(V_00265B90*, float, float, float, float);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" V_00265B90* cVector_ctor_float_float_float_float(V_00265B90*, float, float, float, float); } /* merge_units */
+#define cVector_ctor_float_float_float_float mu_func_00265B90::cVector_ctor_float_float_float_float /* merge_units */
+
+#if 0 /* merge_units */
+void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M_00265B90*, V_00265B90*, V_00265B90*, V_00265B90*, V_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M_00265B90*, V_00265B90*, V_00265B90*, V_00265B90*, V_00265B90*); } /* merge_units */
+#define cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR mu_func_00265B90::cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR /* merge_units */
+
+#if 0 /* merge_units */
+void cMatrix_MakeLookAtMatrix_cVectorR(M_00265B90*, V_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void cMatrix_MakeLookAtMatrix_cVectorR(M_00265B90*, V_00265B90*); } /* merge_units */
+#define cMatrix_MakeLookAtMatrix_cVectorR mu_func_00265B90::cMatrix_MakeLookAtMatrix_cVectorR /* merge_units */
+
+#if 0 /* merge_units */
+void cMatrix_SetUnit(M_00265B90*);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void cMatrix_SetUnit(M_00265B90*); } /* merge_units */
+#define cMatrix_SetUnit mu_func_00265B90::cMatrix_SetUnit /* merge_units */
+
+void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(Msg* m, void* preset, V_00265B90* pos);
+#if 0 /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* svc, int k);
+#endif /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */
+namespace mu_func_00265B90 { extern "C" void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* svc, int k); } /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int mu_func_00265B90::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
+#if 0 /* merge_units */
+void std_vector_deleter_TaserPoint_clear(Arr_00265B90* a);
+#endif /* merge_units */
+void std_vector_deleter_TaserPoint_clear(PtrVec* v); /* merge_units */
+namespace mu_func_00265B90 { extern "C" void std_vector_deleter_TaserPoint_clear(Arr_00265B90* a); } /* merge_units */
+#define std_vector_deleter_TaserPoint_clear mu_func_00265B90::std_vector_deleter_TaserPoint_clear /* merge_units */
+
+#if 0 /* merge_units */
+void std_vector_imp_TaserPoint_insert(Arr_00265B90* a, Pt_00265B90* where, int n, Pt_00265B90* p);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void std_vector_imp_TaserPoint_insert(Arr_00265B90* a, Pt_00265B90* where, int n, Pt_00265B90* p); } /* merge_units */
+#define std_vector_imp_TaserPoint_insert mu_func_00265B90::std_vector_imp_TaserPoint_insert /* merge_units */
+
+Light* cLightMan_AddLight(void* mgr, int k);
+V_00265B90* tRGBA_ctor_tRGBR_float(float w, V_00265B90* out, RGB* v);
+void cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(Light* l, int k, V_00265B90* c, Pt_00265B90* seg, int n);
+void LightEffect_SetInner(float f, Light* l);
+void LightEffect_SetOuter(float f, Light* l);
+#if 0 /* merge_units */
+void* cParticleSystem_GetEffectID(void* a, void* b);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void* cParticleSystem_GetEffectID(void* a, void* b); } /* merge_units */
+#define cParticleSystem_GetEffectID mu_func_00265B90::cParticleSystem_GetEffectID /* merge_units */
+
+#if 0 /* merge_units */
+void* cParticle_ctor(float f, void* mem, void* tex, M_00265B90* m);
+#endif /* merge_units */
+namespace mu_func_00265B90 { extern "C" void* cParticle_ctor(float f, void* mem, void* tex, M_00265B90* m); } /* merge_units */
+#define cParticle_ctor mu_func_00265B90::cParticle_ctor /* merge_units */
+
+void* cFileMan_dtor(void* p, short k);
+void* cMessage_dtor(void* p, short k);
+}
+
+static inline void LookAt2(M_00265B90* mat, V_00265B90& dir, V_00265B90& up)
+{
+    V_00265B90 side = cVector_Cross(&dir, &up);
+    if (!cVector_IsZeroXYZ(&side)) {
+        V_00265B90 fwd = cVector_GetNormalized_void(&dir);
+        V_00265B90 right; cVector_ctor_cVectorR(&right, cVector_Normalize_void(&side));
+        V_00265B90 up2 = cVector_Cross(&right, &fwd);
+        V_00265B90 w;
+        cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(mat, &right, &fwd, &up2, cVector_ctor_float_float_float_float(&w, 0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (!cVector_IsZeroXYZ(&dir)) {
+        cMatrix_MakeLookAtMatrix_cVectorR(mat, &dir);
+    } else {
+        cMatrix_SetUnit(mat);
+    }
+}
+static inline void LookAt3(M_00265B90* mat, V_00265B90& dir, V_00265B90& up) { LookAt2(mat, dir, up); }
+static inline void LookAt4(M_00265B90* mat, V_00265B90& dir, V_00265B90& up) { LookAt3(mat, dir, up); }
+static inline void LookAt(M_00265B90* mat, V_00265B90& dir, V_00265B90 up) { LookAt4(mat, dir, up); }
+
+static inline bool IEq(int a, int b) { return a == b; }
+static inline bool HValid_00265B90(SafePtr* h) { return !h->p || IEq(h->p->serial, h->serial); }
+static inline GOBJ* Get(SafePtr* h) { return HValid_00265B90(h) ? h->p : 0; }
+static inline bool IEq2(int a, int b) { return b == a; }
+static inline GOBJ* IsA(GOBJ* g) { bool ok = false; if (g) { if (IEq2(g_HumanActorClassKey, g->mSubclassId) != false) ok = true; } if (ok) return g; return 0; }
+
+static inline void SetColor(Light* l, const RGB& c)
+{
+    RGBA lc(c, 0.0f);
+    l->col = lc;
+    V_00265B90 lc2;
+    lc2.w = 0.0f;
+    lc2.z = c.b;
+    float g = c.g;
+    lc2.y = g;
+    lc2.x = c.r;
+    l->f18 = 1.0f / lc2.GetLengthSq();
+}
+static inline void LBody0(Light* m, RGB& black, Arr_00265B90* pts)
+{
+        float f;
+        Pt_00265B90* seg;
+        V_00265B90 col;
+        black.r = 0;
+        black.g = 0;
+        black.b = 0;
+        f = D_0048B180;
+        seg = pts->data + pts->count - 1;
+        cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(m, 4, tRGBA_ctor_tRGBR_float(0.0f, &col, &black), seg, 3);
+        *(void**)((char*)m + 4) = D_004D9200;
+        LightEffect_SetInner(0.0f, m);
+        LightEffect_SetOuter(f, m);
+}
+static inline void LBody1(Light* m, RGB& black, Arr_00265B90* pts) { LBody0(m, black, pts); }
+static inline void LBody2(Light* m, RGB& black, Arr_00265B90* pts) { LBody1(m, black, pts); }
+inline void* operator new(unsigned int, void* p) { return p; }
+struct TLight { TLight(RGB& black, Arr_00265B90* pts) { LBody2((Light*)this, black, pts); } };
+extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(cAirTaser_00265B90* self, GOBJ* target, unsigned char manualAim, int subTarget, V_00265B90& targetPos)
+{
+    int none __attribute__((aligned(8)));
+    RGB black __attribute__((aligned(8)));
+    RGB c __attribute__((aligned(8)));
+    self->mMode = 1;
+    self->mTargetPos = targetPos;
+    self->mLastSteerAng.x = self->mLastSteerAng.y = self->mLastSteerAng.z = 0.0f;
+    self->mOwner->mController->GetXform(&self->mAimMat, 0, 0);
+    V_00265B90 pos(self->mAimMat.r3);
+    V_00265B90 dir = self->mTargetPos - pos;
+    float len = dir.GetLength();
+    float adj = D_0048B0F8 * dir.GetLengthSq();
+    adj = Min(adj, D_0048B130 * len);
+    dir.z += adj;
+    LookAt(&self->mAimMat, dir, V_00265B90(0.0f, 0.0f, 1.0f, 1.0f, 0));
+    self->mAimMat.r3 = pos;
+    Msg msg;
+    cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, D_004F1130, &pos);
+    msg.send = 1;
+    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+    std_vector_deleter_TaserPoint_clear(&self->mPoints);
+    self->mPoints.PushBack(Pt_00265B90(self->mAimMat.r3));
+    self->mDistTraveled = 0.0f;
+    target = IsA(target);
+    self->mTarget.p = target;
+    {
+        int* id;
+        if (target != 0) id = &target->serial;
+        else { none = -1; id = &none; }
+        self->mTarget.serial = *id;
+        self->mSubTarget = subTarget;
+        self->mManualAim = manualAim || !Get(&self->mTarget);
+    }
+    if (self->mLight == 0) {
+        self->mLight = (Light*)new (cLightMan_AddLight(g_LightMgr, 4)) TLight(black, &self->mPoints);
+    }
+    if (self->mLight != 0) {
+        self->mLight->f14 = D_0048B180;
+        c.r = 0.5f;
+        c.g = 0.5f;
+        c.b = 1.0f;
+        SetColor(self->mLight, c);
+        self->mLight->Update();
+    }
+    {
+        void* p;
+        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        g_ProfileLockDepth++;
+        p = cMemMan_Allocate(0, 0x70, D_004A81E8, REGION_KSEL(0xC6, 0xc8));
+        if (g_ProfileLockEnabled) EnableIntc(9);
+        g_ProfileLockDepth--;
+        if (p != 0) p = cParticle_ctor(D_0048B1A0, p, cParticleSystem_GetEffectID(D_0053B540, D_004A8200), &self->mAimMat);
+        self->mTipGlowParticle = p;
+    }
+    *(void**)&msg = D_004DAE30;
+    cFileMan_dtor(msg.p114, -1);
+    cFileMan_dtor((char*)&msg + 0x78, -1);
+    cMessage_dtor(&msg, 0);
+}
+#undef std_vector_imp_TaserPoint_insert /* merge_units */
+#undef cVector_Cross /* merge_units */
+#undef cVector_IsZeroXYZ /* merge_units */
+#undef cVector_GetNormalized_void /* merge_units */
+#undef cVector_Normalize_void /* merge_units */
+#undef cVector_ctor_cVectorR /* merge_units */
+#undef cVector_ctor_float_float_float_float /* merge_units */
+#undef cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR /* merge_units */
+#undef cMatrix_MakeLookAtMatrix_cVectorR /* merge_units */
+#undef cMatrix_SetUnit /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef std_vector_deleter_TaserPoint_clear /* merge_units */
+#undef std_vector_imp_TaserPoint_insert /* merge_units */
+#undef cParticleSystem_GetEffectID /* merge_units */
+#undef cParticle_ctor /* merge_units */
+static inline void merge_flush_func_00265B90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00265B90 */
+
+/* merge_units: begin func_00266200 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "cmessage.h"
+#pragma always_inline on
+#pragma inline_depth(8)
+struct V_00266200 {
+    float x, y, z, w;
+    V_00266200() {}
+    V_00266200(float a, float b, float c, float d) { void* xx = this; x = a; y = b; z = c; w = d; }
+    V_00266200(const V_00266200& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); }
+    V_00266200& operator=(const V_00266200& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+struct M_00266200 {
+    V_00266200 r0, r1, r2, t;
+    M_00266200() {}
+};
+// VU0 macro-mode matrix * vector (COP2)
+static inline void MulV_00266200(V_00266200* v, M_00266200* m) { __asm__ volatile("lqc2 $vf8, 0x0(%0); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)" : : "r"(v), "r"(m) : "memory"); }
+
+struct Tgt_00266200 {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45();
+    virtual V_00266200 GetPos(int k);
+};
+struct Iface {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22();
+    virtual void GetMatrix(M_00266200* m, int a, bool b);
+};
+struct Sub { char pad[0xF4]; float fF4; };
+struct Actor { char pad[0x58]; Iface* p58; char pad5C[0x3524 - 0x5C]; Sub* p3524; };
+struct Def { char pad[0x3C]; int i3C; };
+struct HeldItem_00266200 { Def* def; Actor* actor; unsigned char state; };
+
+extern "C" {
+}
+struct DartMsg {
+    CMSG_HEADER;
+    unsigned char b24;
+    char pad25[3];
+    Tgt_00266200* tgt;
+    int pad2C;
+    unsigned char b30;
+    char pad31[3];
+    int i34;
+    int pad38[2];
+    V_00266200 v;
+    DartMsg(Tgt_00266200* tgt, bool a, int b, V_00266200 v) {
+        DartMsg* m = this;
+        cMessage_ctor_cMessageNameR(m, D_00504050);
+        m->vtable = D_004DCF10;
+        m->vtable = D_004DCDA0;
+        m->b24 = 0;
+        m->tgt = tgt;
+        m->b30 = a;
+        m->i34 = b;
+        m->v = v;
+    }
+};
+
+extern "C" {
+#if 0 /* merge_units */
+void cAirTaser_Shoot_cGOBJP_bool_int_cVector(HeldItem_00266200* self, Tgt_00266200* tgt, bool a, int b, V_00266200 v);
+#endif /* merge_units */
+namespace mu_func_00266200 { extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(HeldItem_00266200* self, Tgt_00266200* tgt, bool a, int b, V_00266200 v); } /* merge_units */
+#define cAirTaser_Shoot_cGOBJP_bool_int_cVector mu_func_00266200::cAirTaser_Shoot_cGOBJP_bool_int_cVector /* merge_units */
+
+}
+
+extern "C" bool cAirTaser_Shoot_cGOBJP_bool_int(HeldItem_00266200* self, Tgt_00266200* tgt, bool a, int b) {
+    bool fired = false;
+    if (!self->state) {
+        V_00266200 v(0.0f, 0.0f, 0.0f, 1.0f);
+        if (!tgt || a) {
+            float f;
+            M_00266200 m;
+            if (a) f = self->actor->p3524->fF4;
+            else f = (float)self->def->i3C;
+            self->actor->p58->GetMatrix(&m, 0, a);
+            v.y = f;
+            MulV_00266200(&v, &m);
+        } else {
+            v = tgt->GetPos(b);
+        }
+        cAirTaser_Shoot_cGOBJP_bool_int_cVector(self, tgt, a, b, v);
+        fired = true;
+        if (g_IsMultiplayer) {
+            DartMsg msg(tgt, a, b, v);
+            msg.kind = 4;
+            msg.flags = 0x40;
+            QueueMessage_cMessageR_cSystemP_int(&msg, self->actor, 0);
+            msg.vtable = D_004DCF10;
+            cMessage_dtor(&msg, 0);
+        }
+    }
+    return fired;
+}
+#undef cAirTaser_Shoot_cGOBJP_bool_int_cVector /* merge_units */
+static inline void merge_flush_func_00266200(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266200 */
+
+/* merge_units: begin func_00266410 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+class O266 { public: int pad; virtual ~O266(); };
+typedef struct S266 { int a; int b; unsigned char flag; char pad[3]; O266* child; char sub[4]; } S266;
+#if 0 /* merge_units */
+extern "C" void cAirTaser_Release(S266*);
+#endif /* merge_units */
+namespace mu_func_00266410 { extern "C" void cAirTaser_Release(S266*); } /* merge_units */
+#define cAirTaser_Release mu_func_00266410::cAirTaser_Release /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern "C" void std_vector_deleter_TaserPoint_clear(void*);
+#endif /* merge_units */
+namespace mu_func_00266410 { extern "C" void std_vector_deleter_TaserPoint_clear(void*); } /* merge_units */
+#define std_vector_deleter_TaserPoint_clear mu_func_00266410::std_vector_deleter_TaserPoint_clear /* merge_units */
+
+
+extern "C" void cAirTaser_Reset(S266* p) {
+    p->flag = 0;
+    cAirTaser_Release(p);
+    std_vector_deleter_TaserPoint_clear(&p->sub);
+    if (p->child) {
+        delete p->child;
+        p->child = 0;
+    }
+}
+#undef cAirTaser_Release /* merge_units */
+#undef std_vector_deleter_TaserPoint_clear /* merge_units */
+static inline void merge_flush_func_00266410(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266410 */
+
+/* merge_units: begin func_00266470 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" void operator_delete(void* allocation);
+struct Vec266 { int cap; int count; int* data; };
+struct VObj266 { int head; virtual ~VObj266(); };
+struct Obj266 {
+    int f0, f4;
+    char f8;
+    char pad9[3];
+    VObj266* fC;
+    char m10[0x10];
+    char m20[0x10];
+};
+extern "C" {
+#if 0 /* merge_units */
+extern Vec266 D_004F8350;
+#endif /* merge_units */
+extern char D_004F8350 []; /* merge_units */
+#define D_004F8350 (*(Vec266*)&D_004F8350) /* merge_units */
+#if 0 /* merge_units */
+extern int* D_004F8358;
+#endif /* merge_units */
+#define D_004F8358 (*(int **)&D_004F8358) /* merge_units */
+
+void std_vector_pod_int_resize(Vec266* v, int n, int* fill);
+#if 0 /* merge_units */
+void cAirTaser_Release(Obj266* self);
+#endif /* merge_units */
+namespace mu_func_00266470 { extern "C" void cAirTaser_Release(Obj266* self); } /* merge_units */
+#define cAirTaser_Release mu_func_00266470::cAirTaser_Release /* merge_units */
+
+
+
+
+#if 0 /* merge_units */
+void std_vector_deleter_TaserPoint_clear(void* p);
+#endif /* merge_units */
+namespace mu_func_00266470 { extern "C" void std_vector_deleter_TaserPoint_clear(void* p); } /* merge_units */
+#define std_vector_deleter_TaserPoint_clear mu_func_00266470::std_vector_deleter_TaserPoint_clear /* merge_units */
+
+
+
+
+#if 0 /* merge_units */
+void std_list_TaserPulse_dtor(void* p, short flag);
+#endif /* merge_units */
+struct TreeHolder; /* merge_units */
+TreeHolder* std_list_TaserPulse_dtor(TreeHolder* self, short deleteFlag); /* merge_units */
+namespace mu_func_00266470 { extern "C" void std_list_TaserPulse_dtor(void* p, short flag); } /* merge_units */
+#define std_list_TaserPulse_dtor mu_func_00266470::std_list_TaserPulse_dtor /* merge_units */
+
+
+
+void std_vector_deleter_TaserPoint_dtor(void* p, short flag);
+}
+#pragma opt_strength_reduction off
+extern "C" Obj266* cAirTaser_dtor(Obj266* self, short deleteFlag) {
+    if (self) {
+        self->f8 = 0;
+        cAirTaser_Release(self);
+        std_vector_deleter_TaserPoint_clear(self->m10);
+        {
+            VObj266* m = self->fC;
+            if (m) {
+                delete m;
+                self->fC = 0;
+            }
+        }
+        {
+            int i;
+            int last = D_004F8354 - 1;
+            int fill;
+#if REGION_KOR
+            for (i = 0; i <= last; i++) {
+#else
+            for (i = 0; last >= i; i++) {
+#endif
+                int* e = &D_004F8358[i];
+                if (*e == (int)self) {
+                    *e = D_004F8358[last];
+                    last--;
+                }
+            }
+            fill = 0;
+            std_vector_pod_int_resize(&D_004F8350, last + 1, &fill);
+        }
+        {
+            void* a = self->m20;
+            if (a) std_list_TaserPulse_dtor(a, 0);
+        }
+        {
+            void* b = self->m10;
+            if (b) { if (b) { if (b) std_vector_deleter_TaserPoint_dtor(b, 0); } }
+        }
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+#pragma opt_strength_reduction reset
+#undef D_004F8350 /* merge_units */
+#undef D_004F8358 /* merge_units */
+#undef cAirTaser_Release /* merge_units */
+#undef std_vector_deleter_TaserPoint_clear /* merge_units */
+#undef std_list_TaserPulse_dtor /* merge_units */
+static inline void merge_flush_func_00266470(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266470 */
+
+/* merge_units: begin func_002665B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct TreeNode2;
+struct TreeHolder { int head; int header; TreeNode2* first; };
+#if 0 /* merge_units */
+extern "C" void std_list_deleter_TaserPulse_erase_listdeleter_listdeleter(TreeNode2** result, TreeHolder* self, TreeNode2** first, TreeNode2** last);
+#endif /* merge_units */
+struct EraseListNode; /* merge_units */
+struct EraseList; /* merge_units */
+extern "C" void std_list_deleter_TaserPulse_erase_listdeleter_listdeleter(EraseListNode** result, EraseList* list, EraseListNode** first, EraseListNode** last); /* merge_units */
+namespace mu_func_002665B0 { extern "C" void std_list_deleter_TaserPulse_erase_listdeleter_listdeleter(TreeNode2** result, TreeHolder* self, TreeNode2** first, TreeNode2** last); } /* merge_units */
+#define std_list_deleter_TaserPulse_erase_listdeleter_listdeleter mu_func_002665B0::std_list_deleter_TaserPulse_erase_listdeleter_listdeleter /* merge_units */
+
+
+extern "C" TreeHolder* std_list_TaserPulse_dtor(TreeHolder* self, short deleteFlag) {
+    if (self) {
+        if (self) {
+            if (self) {
+                TreeNode2* result;
+                TreeNode2* first;
+                TreeNode2* last;
+                last = (TreeNode2*)&self->header;
+                first = self->first;
+                std_list_deleter_TaserPulse_erase_listdeleter_listdeleter(&result, self, &first, &last);
+            }
+        }
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+#undef std_list_deleter_TaserPulse_erase_listdeleter_listdeleter /* merge_units */
+static inline void merge_flush_func_002665B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002665B0 */
+
+/* merge_units: begin func_00266630 */
+#pragma push /* merge_units */
+typedef struct Sub_00266630 { char pad[0xC]; unsigned char ready; } Sub_00266630;
+typedef struct S {
+    int unk0;           /* 0x00 */
+    int owner;          /* 0x04 */
+    unsigned char flag; /* 0x08 */
+    char pad9[3];
+    int unkC;           /* 0x0C */
+    Sub_00266630 sub;            /* 0x10 */
+    char pad1D[3];
+    char list[0xC];     /* 0x20 */
+    int count;          /* 0x2C */
+    int state;          /* 0x30 */
+    char pad34[0x8C];
+    int unkC0;          /* 0xC0 */
+} S;
+#if 0 /* merge_units */
+extern char D_004F8350[];
+#endif /* merge_units */
+#define D_004F8350 (*(char (*)[])&D_004F8350) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_vector_TaserPoint_ctor(Sub_00266630*);
+#endif /* merge_units */
+Rel * std_vector_TaserPoint_ctor(); /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void std_list_deleter_TaserPulse_ctor(void*);
+#endif /* merge_units */
+List * std_list_deleter_TaserPulse_ctor(); /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void std_vector_cAirTaserPtr_push_back(void* registry, S** self);
+#endif /* merge_units */
+int std_vector_cAirTaserPtr_push_back(); /* merge_units */
+
+
+/* Constructor: initialises members and registers the object in the global registry. */
+S* cAirTaser_ctor(S* self, int owner)
+{
+    Sub_00266630* sub = &self->sub;
+    std_vector_TaserPoint_ctor(sub);
+    sub->ready = 1;
+    std_list_deleter_TaserPulse_ctor(self->list);
+    self->state = -2;
+    self->count = 0;
+    self->owner = owner;
+    self->flag = 0;
+    self->unk0 = 0;
+    self->unkC = 0;
+    self->unkC0 = 0;
+    std_vector_cAirTaserPtr_push_back(D_004F8350, &self);
+    return self;
+}
+#undef D_004F8350 /* merge_units */
+static inline void merge_flush_func_00266630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266630 */
+
+/* merge_units: begin func_002666D0 */
+#pragma push /* merge_units */
+extern int std_vector_pod_int_insert(PtrVec*, int*, int, int*);
+
+/* push_back */
+int std_vector_cAirTaserPtr_push_back(PtrVec* v, int* value) {
+    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
+}
+
+Rel* std_vector_TaserPoint_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+
+void std_vector_deleter_TaserPoint_clear(PtrVec* v) {
+    v->count = 0;
+}
+static inline void merge_flush_func_002666D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002666D0 */
+
+/* merge_units: begin func_00266720 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define D_0049AE80 D_004A8280
+#include "object_list_erase_range.h"
+extern "C" { char D_004A8280[] = "allocator.hh"; }
+
+DEFINE_OBJECT_LIST_ERASE_RANGE(std_list_deleter_TaserPulse_erase_listdeleter_listdeleter)
+static inline void merge_flush_func_00266720(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266720 */
+
+/* merge_units: begin func_00266860 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "object_list_erase_file.h"
+
+DEFINE_OBJECT_LIST_ERASE_ONE_FILE(std_list_deleter_TaserPulse_erase_listdeleter, D_004A8280)
+static inline void merge_flush_func_00266860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266860 */
+
+/* merge_units: begin func_00266960 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+
+extern "C" {
+extern char D_004A8270[];
+extern char D_004A8280[];
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
+#endif /* merge_units */
+namespace mu_func_00266960 { extern "C" void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_00266960::cMemMan_Allocate /* merge_units */
+
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
+}
+struct M_66960 {
+    float m[4][4];
+    M_66960(const M_66960& o) { void* xx = this; __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(this), "r"(&o) : "memory"); }
+} __attribute__((aligned(16)));
+struct Val_66960 { int a; float b; M_66960 m; };
+struct Node_66960 { Node_66960* prev; Node_66960* next; Val_66960 value; };
+struct List_66960 { int count; int alloc; };
+struct Flag_66960 {
+    char c;
+    Flag_66960() { c = 0; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Flag_66960() {}
+};
+struct E_66960 {};
+struct Ptr_66960 : E_66960 { Node_66960* p; Ptr_66960(const E_66960& e, Node_66960* n) : E_66960(e), p(n) {} };
+struct Holder_66960;
+#if 0 /* merge_units */
+extern "C" void details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6(Holder_66960* h);
+#endif /* merge_units */
+extern "C" void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6(char* self); /* merge_units */
+namespace mu_func_00266960 { extern "C" void details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6(Holder_66960* h); } /* merge_units */
+#define details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6 mu_func_00266960::details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6 /* merge_units */
+
+
+
+struct Holder_66960 {
+    int* alloc;
+    Node_66960* node;
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Holder_66960()
+    {
+        if (node) {
+            details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6(this);
+            Node_66960* p = node;
+            if (p) {
+                AllocGuard guard;
+                cMemMan_Deallocate(0, p, D_004A8280, 0x64);
+            }
+        }
+    }
+};
+
+static inline Node_66960* NewNode() { AllocGuard guard; return (Node_66960*)cMemMan_Allocate(0, 0x60, D_004A8270, 0x5C); }
+#pragma push
+#pragma opt_propagation off
+extern "C" int std_list_deleter_TaserPulse_insert(Node_66960** result, List_66960* list, Node_66960** pos, const Val_66960* value)
+{
+    Node_66960* n;
+    int* alloc = &list->alloc;
+    Flag_66960 flag;
+    E_66960 f1 = *(E_66960*)&flag;
+    n = NewNode();
+    {
+    Holder_66960 h;
+    Ptr_66960 t(f1, n);
+    h.node = t.p;
+    h.alloc = alloc;
+    Val_66960* v = &h.node->value;
+    new (v) Val_66960(*value);
+    Node_66960* m = h.node;
+    Node_66960* p;
+    h.node = 0;
+    p = *pos;
+    p->prev->next = m;
+    m->prev = p->prev;
+    p->prev = m;
+    m->next = p;
+    list->count++;
+    *result = m;
+    }
+    return 0;
+}
+#pragma pop
+#undef cMemMan_Allocate /* merge_units */
+#undef details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6 /* merge_units */
+static inline void merge_flush_func_00266960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266960 */
+
+/* merge_units: begin func_00266B70 */
+#pragma push /* merge_units */
+void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_6(char* self) {
+    return self + 4;
+}
+
+List* std_list_deleter_TaserPulse_ctor(List* l) {
+    l->count = 0;
+    l->first = l->last = &l->first;
+    return l;
+}
+static inline void merge_flush_func_00266B70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00266B70 */

@@ -279435,7 +279435,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 194,
+  "line": 209,
   "before": [
    "    } else {",
    "        g->videoMode = 0;",
@@ -279467,7 +279467,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 196,
+  "line": 211,
   "before": [
    "        g->width = 0x280;",
    "        g->height = 0x1C0;",
@@ -279499,7 +279499,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 210,
+  "line": 225,
   "before": [
    "    ukEnglish = String_CompareNoCase(cSFOini_GetKeyValue(\"BOOT_USE_UK_ENGLISH\"), (char*)L\"1\") == 0;",
    "    s = cSFOini_GetKeyValue(\"BOOT_LANGUAGE\");",
@@ -279533,7 +279533,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 215,
+  "line": 230,
   "before": [
    "        } else {",
    "            for (i = 0; i < REGION_KSEL(7, 8); i++) { /* Korean: eight languages */",
@@ -279567,7 +279567,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 227,
+  "line": 242,
   "before": [
    "    } else {",
    "        Language_FromSystem(ukEnglish);",
@@ -279601,7 +279601,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 233,
+  "line": 248,
   "before": [
    "            for (j = 0; j < REGION_KSEL(7, 8); j++) {",
    "                char* name = nGlobalization_GetLanguageName_eLanguage(j);",
@@ -279748,8 +279748,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_3.c",
-  "line": 74,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 795,
   "before": [
    "        D_0048A058 = -1;",
    "        h = D_004EE4E8;",
@@ -279762,7 +279762,7 @@
    "        cMemMan_Deallocate(0, h, &D_0049C390, REGION_SEL(0x7F3, 0x82d));"
   ],
   "new": [
-   "        cMemMan_Deallocate(0, h, &D_0049C390, REGION_KSEL(REGION_SEL(0x7F3, 0x82d), 0x848));"
+   "        cMemMan_Deallocate(0, (void*)h, D_0049C390, REGION_KSEL(REGION_SEL(0x7F3, 0x82d), 0x848));"
   ],
   "after": [
    "        if (g_ProfileLockEnabled != 0) {",
@@ -279782,8 +279782,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_3.c",
-  "line": 89,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 810,
   "before": [
    "            h = arg0->f274;",
    "            if (g_ProfileLockEnabled != 0) {",
@@ -279796,7 +279796,7 @@
    "            cMemMan_Deallocate(0, h, &D_0049C390, REGION_SEL(0x7FD, 0x837));"
   ],
   "new": [
-   "            cMemMan_Deallocate(0, h, &D_0049C390, REGION_KSEL(REGION_SEL(0x7FD, 0x837), 0x852));"
+   "            cMemMan_Deallocate(0, (void*)h, D_0049C390, REGION_KSEL(REGION_SEL(0x7FD, 0x837), 0x852));"
   ],
   "after": [
    "            if (g_ProfileLockEnabled != 0) {",
@@ -279816,8 +279816,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_3.c",
-  "line": 160,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 892,
   "before": [
    "            cHogList_Open(&D_004FFB8C, arg2, 0, 1);",
    "            arg0->f270 = cHogList_Get(&D_004FFB8C, arg2);",
@@ -279830,7 +279830,7 @@
    "            var_s2 = cMemMan_Allocate(0, 0x3C, &D_0049C390, REGION_SEL(0x7A9, 0x7e3));"
   ],
   "new": [
-   "            var_s2 = cMemMan_Allocate(0, 0x3C, &D_0049C390, REGION_KSEL(REGION_SEL(0x7A9, 0x7e3), 0x7FE));"
+   "            var_s2 = cMemMan_Allocate(0, 0x3C, D_0049C390, REGION_KSEL(REGION_SEL(0x7A9, 0x7e3), 0x7FE));"
   ],
   "after": [
    "            if (g_ProfileLockEnabled != 0) {",
@@ -279850,8 +279850,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_3.c",
-  "line": 259,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 991,
   "before": [
    "",
    "    size = D_0048A040 + 0x10;",
@@ -279864,7 +279864,7 @@
    "    mem = cMemMan_Allocate(0, size, &D_0049C390, REGION_SEL(0x770, 0x7aa));"
   ],
   "new": [
-   "    mem = cMemMan_Allocate(0, size, &D_0049C390, REGION_KSEL(REGION_SEL(0x770, 0x7aa), 0x7c5));"
+   "    mem = cMemMan_Allocate(0, size, D_0049C390, REGION_KSEL(REGION_SEL(0x770, 0x7aa), 0x7c5));"
   ],
   "after": [
    "    if (g_ProfileLockEnabled != 0) {",
@@ -280507,8 +280507,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_5.c",
-  "line": 22,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 1294,
   "before": [
    "{",
    "    void* m = self->m;",
@@ -280541,8 +280541,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_5.c",
-  "line": 234,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 1545,
   "before": [
    "        if (!(cFileMan_Open(sp40) & 0xFF)) {",
    "            temp_s0 = cHogList_Open(&D_004FFB8C, spE0, 0, 0);",
@@ -280555,7 +280555,7 @@
    "            var_s2 = (char *)(cMemMan_Allocate(0, 0x58, &D_0049C390, REGION_SEL(0x5B7, 0x5f1)));"
   ],
   "new": [
-   "            var_s2 = (char *)(cMemMan_Allocate(0, 0x58, &D_0049C390, REGION_KSEL(REGION_SEL(0x5B7, 0x5f1), 0x60C)));"
+   "            var_s2 = (char *)(cMemMan_Allocate(0, 0x58, D_0049C390, REGION_KSEL(REGION_SEL(0x5B7, 0x5f1), 0x60C)));"
   ],
   "after": [
    "            if (g_ProfileLockEnabled != 0) {",
@@ -280575,8 +280575,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_5.c",
-  "line": 410,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 1739,
   "before": [
    "        cFileMan_ctor_charP_cFileIOP_bool(ar, path, 0, 0);",
    "        if (!(cFileMan_Open(ar) & 0xFF)) {",
@@ -280609,8 +280609,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_5.c",
-  "line": 484,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 1813,
   "before": [
    "            g_PrevGameState = g_GameState;",
    "            o = D_004EE498;",
@@ -346867,7 +346867,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 1101,
+  "line": 1148,
   "before": [
    "        s->xB8 += dt;",
    "        for (It it = Begin(&s->head); it != End(&s->list); ) {",
@@ -346901,7 +346901,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 1118,
+  "line": 1165,
   "before": [
    "                it.n = it.n->next;",
    "            }",
@@ -346935,7 +346935,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 715,
+  "line": 740,
   "before": [
    "            cMessage_dtor(&sm, 0);",
    "        }",
@@ -346969,7 +346969,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 721,
+  "line": 746,
   "before": [
    "                Del_263080(p, REGION_KSEL(REGION_SEL(0x295, 0x298), 0x29a));",
    "                it = Erase1263(&s->list, it);",
@@ -347003,7 +347003,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 1213,
+  "line": 1260,
   "before": [
    "extern float D_0048B128;",
    "extern float D_0048B138;",
@@ -347040,7 +347040,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 1220,
+  "line": 1267,
   "before": [
    "/* Korean: the element accessor takes the embedded array object (x0, count, data) and reads its data pointer through its address; the address is hoisted out of the loop. */",
    "typedef struct A264370 { int x0; int n; E264370* d; } A264370;",
@@ -347071,8 +347071,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/taser_5.c",
-  "line": 398,
+  "file": "src/SFOGame/Source/taser.c",
+  "line": 2798,
   "before": [
    "        self->mLight->Update();",
    "    }",
@@ -347105,8 +347105,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/taser_6.c",
-  "line": 207,
+  "file": "src/SFOGame/Source/taser.c",
+  "line": 3044,
   "before": [
    "            }",
    "        }",
@@ -347139,8 +347139,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/taser_6.c",
-  "line": 211,
+  "file": "src/SFOGame/Source/taser.c",
+  "line": 3048,
   "before": [
    "            int last = D_004F8354 - 1;",
    "            int fill;",
@@ -347172,7 +347172,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 2031,
+  "line": 2102,
   "before": [
    "extern \"C\" {",
    "extern float D_0048B0F0;",
@@ -347206,7 +347206,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 2214,
+  "line": 2293,
   "before": [
    "            VObj58* o = t->x58;",
    "            bool blocked = false;",
@@ -375032,7 +375032,7 @@
  },
  {
   "file": "src/main/GuiKeyboard/GuiKeyboard.c",
-  "line": 273,
+  "line": 340,
   "before": [
    "static inline void merge_flush_func_0032AC20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -380217,8 +380217,8 @@
   "after_new": []
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_2.c",
-  "line": 289,
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 406,
   "before": [
    "            D_0048C350 = -1;",
    "        }",
@@ -380251,8 +380251,8 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_2.c",
-  "line": 343,
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 460,
   "before": [
    "    if (!o->active) {",
    "        Thp82F0 tp;",
@@ -381306,7 +381306,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_4.c",
+  "file": "src/main/human/human_3.c",
   "line": 2,
   "before": [
    "/*"
@@ -381315,7 +381315,7 @@
    " * main/human: 3 files, 001BE870-001BEAA0"
   ],
   "new": [
-   " * main/human: 7 files, 001BE560-001BE870"
+   " * main/human: 13 files, 001BE560-001BEB20"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -381335,11 +381335,11 @@
   ]
  },
  {
-  "file": "src/main/human/human_4.c",
+  "file": "src/main/human/human_3.c",
   "line": 7,
   "before": [
    "/*",
-   " * main/human: 7 files, 001BE560-001BE870",
+   " * main/human: 13 files, 001BE560-001BEB20",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -381427,7 +381427,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_4.c",
+  "file": "src/main/human/human_3.c",
   "line": 71,
   "before": [
    "#pragma pop /* merge_units */",
@@ -381446,20 +381446,20 @@
    "struct N_1BE870;",
    "struct T_1BE870 { int count; N_1BE870* header; int pad8; N_1BE870* leftmost; };",
    "extern \"C\" { void std_red_black_tree_1_increment(N_1BE870** it); void std_red_black_tree_1_balance_erase(N_1BE870* n, N_1BE870* header);",
-   "void cMemMan_Deallocate(int pool, void* p, char* file, int line); }",
-   "extern \"C\" { char D_0049ED08[] = \"allocator.hh\"; }"
+   "extern \"C\" { char D_0049ED08[] = \"allocator.hh\"; }",
+   "}"
   ],
   "after_new": [
    "#include \"alloc_guard.h\"",
    "struct N_1BE870;",
    "struct T_1BE870 { int count; N_1BE870* header; int pad8; N_1BE870* leftmost; };",
    "extern \"C\" { void std_red_black_tree_1_increment(N_1BE870** it); void std_red_black_tree_1_balance_erase(N_1BE870* n, N_1BE870* header);",
-   "#if 0 /* merge_units */",
-   "void cMemMan_Deallocate(int pool, void* p, char* file, int line);"
+   "void cMemMan_Deallocate(int pool, void* p, char* file, int line);",
+   "}"
   ]
  },
  {
-  "file": "src/main/human/human_4.c",
+  "file": "src/main/human/human_3.c",
   "line": 75,
   "before": [
    "#pragma push /* merge_units */",
@@ -381473,10 +381473,7 @@
    "void cMemMan_Deallocate(int pool, void* p, char* file, int line); }"
   ],
   "new": [
-   "#if 0 /* merge_units */",
    "void cMemMan_Deallocate(int pool, void* p, char* file, int line);",
-   "#endif /* merge_units */",
-   "#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */",
    "}"
   ],
   "after": [
@@ -381497,8 +381494,8 @@
   ]
  },
  {
-  "file": "src/main/human/human_4.c",
-  "line": 96,
+  "file": "src/main/human/human_3.c",
+  "line": 93,
   "before": [
    "    if (n) {",
    "        AllocGuard guard;",
@@ -381509,27 +381506,27 @@
   ],
   "old": [],
   "new": [
-   "#undef cMemMan_Deallocate /* merge_units */"
+   "static inline void merge_flush_func_001BE870(void) {} /* merge_units */"
   ],
   "after": [
-   "static inline void merge_flush_func_001BE870(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001BE870 */",
    "",
    "/* merge_units: begin std_deque_deleter_common_cSkaSystem_Request_make_iterator_2 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on"
   ],
   "after_new": [
-   "static inline void merge_flush_func_001BE870(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001BE870 */",
    "",
    "/* merge_units: begin std_deque_deleter_common_cSkaSystem_Request_make_iterator_2 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on"
   ]
  },
  {
-  "file": "src/main/human/human_4.c",
+  "file": "src/main/human/human_3.c",
   "line": 152,
   "before": [
    "    out->ring.cur = c0; out->ring.begin = c1; out->ring.x8 = c2; out->ring.end = c3;",

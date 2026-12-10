@@ -1,5 +1,5 @@
 /*
- * main/gameFrontEnd: 3 files, 002C7C00-002C7C40
+ * main/gameFrontEnd: 9 files, 002C7C00-002C7D90
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -10,10 +10,14 @@
 
 extern int D_0051EF98;
 unsigned int D_0048C368[2] = { 0x1F40, 0x0 };
+#if 0 /* merge_units */
 extern unsigned long long cTimer_GetMillisecondTime(void);
+#endif /* merge_units */
+long long cTimer_GetMillisecondTime(unsigned char on); /* merge_units */
+
 
 /* Returns whether D_0051EF98 + (*(int*)D_0048C368) is below cTimer_GetMillisecondTime(). */
-int func_002C7C00(void) {
+int func_002C7C00(void) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */
     unsigned long long limit = cTimer_GetMillisecondTime();
     return (unsigned long long)(D_0051EF98 + (*(int*)D_0048C368)) < limit;
 }
@@ -30,17 +34,18 @@ int sprintf(void *, const void *, ...);
 #if 0 /* merge_units */
 extern long long cTimer_GetMillisecondTime(void);
 #endif /* merge_units */
-#define cTimer_GetMillisecondTime() ((long long)cTimer_GetMillisecondTime()) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int D_0048C368;
 #endif /* merge_units */
 #define D_0048C368 (*(int*)&D_0048C368) /* merge_units */
 
+
 extern char* Loc_GetCurrentLanguageName_Thunk(void);
 extern void cGameFrontEnd_DisplayAndFlushImage(char* s);
 void cGameFrontEnd_DisplayLocalizedImage(int a, int b)
-{
+{ extern long long cTimer_GetMillisecondTime(void); /* merge_units */
     char buf[0x100];
     char* fmt;
     int t = cTimer_GetMillisecondTime();
@@ -52,7 +57,6 @@ void cGameFrontEnd_DisplayLocalizedImage(int a, int b)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002C7C40(void) {}
-#undef cTimer_GetMillisecondTime /* merge_units */
 #undef D_0048C368 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cGameFrontEnd_DisplayLocalizedImage */
@@ -65,9 +69,13 @@ extern int D_0051EF88;
 extern int D_0051EF90;
 
 extern int Gui_Canvas(void);
+#if 0 /* merge_units */
 extern void GuiWidget_SendMessage(int, int, int, int, int);
+#endif /* merge_units */
+int GuiWidget_SendMessage(int, int, int, int, int); /* merge_units */
 
-int func_002C7CB0(char* self) {
+
+int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */
     float f;
     long long t;
     int h;
@@ -90,6 +98,408 @@ int func_002C7CB0(char* self) {
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002C7CB0(void) {}
+static inline void merge_flush_func_002C7CB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C7CB0 */
+
+/* merge_units: begin func_002C7D90 */
+#pragma push /* merge_units */
+#include "region.h"
+#pragma push
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+#include "SFOLobby_helpers.h"
+int cMemMan_Deallocate();
+
+#pragma push
+#pragma cplusplus on
+struct Obj81D0 { char pad[0x310]; unsigned char active; };
+extern "C" void FrontEnd_StopSplashThread(Obj81D0* o); /* gsynth: defined below */
+#pragma pop
+#pragma cplusplus on
+class VObj {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void f64(int h, int n);
+    virtual void f68(int h);
+};
+
+typedef struct Prop {
+    char pad[0xC];
+    unsigned char type;
+    char padD[0x14 - 0xD];
+    int value;
+} Prop;
+
+typedef struct Self7D90 {
+    char pad[0x29];
+    unsigned char f29;
+    char pad2A[0x2D - 0x2A];
+    unsigned char f2D;
+    char pad2E[0x37 - 0x2E];
+    unsigned char f37;
+} Self7D90;
+
+extern "C" {
+#if 0 /* merge_units */
+extern void cGameFrontEnd_DisplayLocalizedImage(char* s, int n);
+#endif /* merge_units */
+namespace mu_func_002C7D90 { extern "C" void cGameFrontEnd_DisplayLocalizedImage(char* s, int n); } /* merge_units */
+#define cGameFrontEnd_DisplayLocalizedImage mu_func_002C7D90::cGameFrontEnd_DisplayLocalizedImage /* merge_units */
+
+#if 0 /* merge_units */
+extern void FrontEnd_StopSplashThread(Self7D90* self);
+#endif /* merge_units */
+void FrontEnd_StopSplashThread(Obj81D0* o); /* merge_units */
+namespace mu_func_002C7D90 { extern "C" void FrontEnd_StopSplashThread(Self7D90* self); } /* merge_units */
+#define FrontEnd_StopSplashThread mu_func_002C7D90::FrontEnd_StopSplashThread /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void FrontEnd_StartSplashThread(Self7D90* self);
+#endif /* merge_units */
+struct Obj82F0; /* merge_units */
+void FrontEnd_StartSplashThread(Obj82F0* o); /* merge_units */
+namespace mu_func_002C7D90 { extern "C" void FrontEnd_StartSplashThread(Self7D90* self); } /* merge_units */
+#define FrontEnd_StartSplashThread mu_func_002C7D90::FrontEnd_StartSplashThread /* merge_units */
+
+
+extern long long cTimer_GetMillisecondTime(unsigned char on);
+extern int Gui_Manager(void);
+#if 0 /* merge_units */
+extern VObj* Gui_Canvas(void);
+#endif /* merge_units */
+namespace mu_func_002C7D90 { extern "C" VObj* Gui_Canvas(void); } /* merge_units */
+#define Gui_Canvas mu_func_002C7D90::Gui_Canvas /* merge_units */
+
+extern int GuiManager_OpenGui(int a, char* b, char* c);
+extern void GuiManager_NextFrame(int a, float f);
+extern int GuiWidget_FindChild_charP(int h, char* name);
+#if 0 /* merge_units */
+extern int GuiWidget_SendMessage(VObj* o, int h, int n, int name, int out);
+#endif /* merge_units */
+namespace mu_func_002C7D90 { extern "C" int GuiWidget_SendMessage(VObj* o, int h, int n, int name, int out); } /* merge_units */
+#define GuiWidget_SendMessage mu_func_002C7D90::GuiWidget_SendMessage /* merge_units */
+
+extern char D_004ACEA8[];
+extern char D_004ACEB0[];
+extern char D_004ACEB8[];
+extern char D_004ACEC8[];
+extern char D_004ACED8[];
+extern unsigned char D_004FFBB2;
+extern int D_0051EF80;
+extern unsigned char g_GuiSoundGate;
+}
+
+extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char* b)
+{
+    if (self->f37) {
+        return;
+    }
+    if ((unsigned char)on == self->f2D) {
+        return;
+    }
+    if (!self->f29) {
+        return;
+    }
+    if (on) {
+        D_0051EF78 = cTimer_GetMillisecondTime((unsigned char)on);
+    }
+    if (!D_004FFBB2) {
+        if (on) {
+            cGameFrontEnd_DisplayLocalizedImage(D_004ACEA8, 3000);
+        }
+        return;
+    }
+    if (on) {
+        g_GuiSoundGate = 1;
+#if REGION_PAL
+        {
+            char* aa = a ? a : D_004ACEB0;
+            char* bb = b ? b : D_004ACEB8;
+            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), bb, aa);
+        }
+        if (!D_0051EF80 && a) {
+            b = b ? b : D_004ACEB8;
+            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, D_004ACEB0);
+        }
+#else
+        a = a ? a : D_004ACEB0;
+        b = b ? b : D_004ACEB8;
+        D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, a);
+#endif
+        {
+            VObj* o = Gui_Canvas();
+            o->f64(D_0051EF80, 1000);
+        }
+        self->f2D = 1;
+        D_0051EF90 = 0;
+        if (D_0051EF80) {
+            D_0051EF88 = GuiWidget_FindChild_charP(D_0051EF80, D_004ACEC8);
+            {
+                int h = D_0051EF88;
+                if (h) {
+                    Prop* p = 0;
+                    if (GuiWidget_SendMessage(Gui_Canvas(), h, 4, (int)D_004ACED8, (int)&p) && p->type == 1) {
+                        D_0051EF90 = p->value;
+                    }
+                }
+            }
+        }
+        FrontEnd_StartSplashThread(self);
+    } else {
+        FrontEnd_StopSplashThread(self);
+        {
+            VObj* o = Gui_Canvas();
+            o->f68(D_0051EF80);
+        }
+        GuiManager_NextFrame(Gui_Manager(), 0.0f);
+        g_GuiSoundGate = 0;
+        D_0051EF80 = 0;
+        D_0051EF88 = 0;
+        self->f2D = 0;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cGameFrontEnd_DisplayLocalizedImage /* merge_units */
+#undef FrontEnd_StopSplashThread /* merge_units */
+#undef FrontEnd_StartSplashThread /* merge_units */
+#undef Gui_Canvas /* merge_units */
+#undef GuiWidget_SendMessage /* merge_units */
+static inline void merge_flush_func_002C7D90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002C7D90 */
+
+/* merge_units: begin cGameFrontEnd_FlushLobbyMessages */
+#pragma push /* merge_units */
+extern char* cDME_GetLobby(void);
+extern char g_Game[];
+extern void* cGameSystem_GetAgentData(char* name, int index);
+extern int D_0052FE80;
+extern void* AgentData_GetQueuedLobbyMessage(void* agent, int i);
+extern void SFOLobbyList_Append(void* list, void* item);
+int cGameFrontEnd_FlushLobbyMessages(void)
+{
+    char* owner = cDME_GetLobby();
+    void* agent = cGameSystem_GetAgentData(g_Game, -1);
+    void* list;
+    int i;
+    if (!owner || !agent)
+        return 0;
+    list = owner + 0x1C;
+    if (!list)
+        return 0;
+    for (i = 0; i < D_0052FE80; i++)
+        SFOLobbyList_Append(list, AgentData_GetQueuedLobbyMessage(agent, i));
+    return 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002C7FC0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end cGameFrontEnd_FlushLobbyMessages */
+
+/* merge_units: begin func_002C8090 */
+#pragma push /* merge_units */
+typedef struct E2C8090 { int type; } E2C8090;
+typedef struct L2C8090 { int a; int count; } L2C8090;
+typedef struct A2C8090 { char pad[0xB73]; unsigned char flag; } A2C8090;
+#if 0 /* merge_units */
+extern A2C8090* cGameSystem_GetAgentData(void*, int);
+#endif /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern char g_Game;
+#endif /* merge_units */
+extern char g_Game []; /* merge_units */
+#define g_Game (*(char*)&g_Game) /* merge_units */
+
+
+
+extern void AgentData_QueueLobbyMessage(A2C8090*, E2C8090*);
+int FrontEnd_FlushMessages(void) { extern A2C8090* cGameSystem_GetAgentData(void*, int); /* merge_units */
+    char* g = cDME_GetLobby();
+    A2C8090* ag = cGameSystem_GetAgentData(&g_Game, -1);
+    int i;
+    L2C8090* l;
+    int n;
+    if (!g || !ag) return 0;
+    l = (L2C8090*)(g + 0x1C);
+    if (!l) return 0;
+    if (l->count != 0 || D_0052FE80 != 0) ag->flag = 1;
+    D_0052FE80 = 0;
+    n = l->count;
+    if (n > 0x40) return 0;
+    for (i = 0; i < n; i++) {
+        E2C8090* e = SFOLobbyList_GetSlot(l, i);
+        if (e) {
+            switch (e->type) {
+            case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 11:
+                AgentData_QueueLobbyMessage(ag, e);
+                break;
+            }
+        }
+    }
+    return 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef g_Game /* merge_units */
+static inline void merge_flush_func_002C8090(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002C8090 */
+
+/* merge_units: begin func_002C81D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern int D_0048C358;
+extern int D_0048C350;
+extern int D_0048C348;
+extern void* g_SplashThreadStack;
+void RemoveIntcHandler(int id, int sema);
+void TerminateThread(int thread);
+void DeleteThread(int thread);
+}
+
+extern "C" void FrontEnd_StopSplashThread(Obj81D0* o)
+{
+    if (o->active) {
+        Alloc_Lock(2);
+        RemoveIntcHandler(2, D_0048C358);
+        D_0048C348 = -1;
+        if (D_0048C350 != -1) {
+            TerminateThread(D_0048C350);
+            DeleteThread(D_0048C350);
+            D_0048C350 = -1;
+        }
+        D_0048C358 = -1;
+        {
+            void* p = g_SplashThreadStack;
+            AllocGuard guard;
+            cMemMan_Deallocate(0, p, "gameFrontEnd.cc", REGION_KSEL(REGION_SEL(0x89C, 0x94c), 0x974));
+        }
+        g_SplashThreadStack = 0;
+        o->active = 0;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002C81D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002C81D0 */
+
+/* merge_units: begin func_002C82F0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+#pragma cplusplus on
+struct Thp82F0 {
+    int status;
+    void* entry;
+    void* stack;
+    int stackSize;
+    void* gpReg;
+    int initPriority;
+    int currentPriority;
+    unsigned int attr;
+    unsigned int option;
+    int waitType;
+    int waitId;
+    int wakeupCount;
+};
+extern "C" {
+static const unsigned int dat_0048C340[2] = { 0x18000, 0x0 };
+extern char D_004ACF10[];
+extern char D_004E9B70[];
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void FrontEnd_SplashThreadMain(void);
+int FrontEnd_SplashVblankHandler(void);
+int GetThreadId(void);
+void ChangeThreadPriority(int thread, int prio);
+int CreateThread(Thp82F0* p);
+void StartThread(int thread, void* arg);
+int AddIntcHandler(int id, void* fn, int arg);
+}
+struct Obj82F0 { char pad[0x310]; unsigned char active; };
+extern "C" void FrontEnd_StartSplashThread(Obj82F0* o)
+{
+    if (!o->active) {
+        Thp82F0 tp;
+        void* p;
+        int size = (*(int*)dat_0048C340) + 0x10;
+        {
+            AllocGuard guard;
+            p = cMemMan_Allocate(0, size, D_004ACF10, REGION_KSEL(REGION_SEL(0x862, 0x912), 0x93a));
+        }
+        tp.status = 0x10;
+        g_SplashThreadStack = p;
+        tp.entry = (void*)FrontEnd_SplashThreadMain;
+        tp.stack = (void*)((unsigned int)p & ~0xF);
+        tp.waitType = 0;
+        tp.wakeupCount = 0;
+        tp.gpReg = D_004E9B70;
+        tp.initPriority = 5;
+        tp.stackSize = (*(int*)dat_0048C340);
+        D_0048C348 = GetThreadId();
+        ChangeThreadPriority(D_0048C348, 10);
+        D_0048C350 = CreateThread(&tp);
+        StartThread(D_0048C350, o);
+        D_0048C358 = AddIntcHandler(2, (void*)FrontEnd_SplashVblankHandler, 0);
+        EnableIntc(2);
+        o->active = 1;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002C82F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002C82F0 */
+
+/* merge_units: begin func_002C8460 */
+#pragma push /* merge_units */
+extern unsigned char D_0051EE90;
+extern void iWakeupThread(int id);
+#pragma push
+#pragma optimization_level 2
+#pragma peephole on
+#pragma optimization_level 3
+int FrontEnd_SplashVblankHandler(void) {
+    if (D_0048C350 != -1 && !D_0051EE90) iWakeupThread(D_0048C350);
+    asm {
+        sync
+        ei
+    }
+    asm { .set reorder } /* barrier: keeps retail block layout */ return -1;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002C8460(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002C8460 */

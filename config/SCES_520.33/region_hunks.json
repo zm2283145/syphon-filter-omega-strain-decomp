@@ -35489,7 +35489,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 232,
+  "line": 249,
   "before": [
    "                char* name = nGlobalization_GetLanguageName_eLanguage(j);",
    "                if (Libc_Strncmp(v, name, strlen(name)) == 0) {",
@@ -35527,7 +35527,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 240,
+  "line": 257,
   "before": [
    "                        Loc_SetLanguage(1);",
    "                    } else {",
@@ -36818,7 +36818,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 1126,
+  "line": 1173,
   "before": [
    "            PushBack2(&s->list, &s->head, SegT(p, mtx));",
    "",
@@ -36860,7 +36860,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 1160,
+  "line": 1207,
   "before": [
    "                cFileMan_dtor(&b.s78, -1);",
    "                cMessage_dtor(&b, 0);",
@@ -36892,7 +36892,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 2031,
+  "line": 2102,
   "before": [
    "extern \"C\" {",
    "extern float D_0048B0F0;",
@@ -36927,7 +36927,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 2214,
+  "line": 2293,
   "before": [
    "            VObj58* o = t->x58;",
    "            bool blocked = false;",
@@ -36966,7 +36966,7 @@
  },
  {
   "file": "src/SFOGame/Source/taser.c",
-  "line": 2223,
+  "line": 2302,
   "before": [
    "                    char* pos = (char*)t + 0xC;",
    "                    hud = g_Hud;",
@@ -38596,7 +38596,7 @@
  },
  {
   "file": "src/main/GuiKeyboard/GuiKeyboard.c",
-  "line": 273,
+  "line": 340,
   "before": [
    "static inline void merge_flush_func_0032AC20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -38663,8 +38663,8 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_2.c",
-  "line": 129,
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 242,
   "before": [
    "            cGameFrontEnd_DisplayLocalizedImage(D_004ACEA8, 3000);",
    "        }",
@@ -38705,8 +38705,8 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_2.c",
-  "line": 143,
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 256,
   "before": [
    "            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, D_004ACEB0);",
    "        }",

@@ -58,24 +58,6 @@
       "@64"
     ]
   },
-  "SFOGame/Source/machine": {
-    "merge_data/d_0049C2A8": [
-      "@138",
-      "@139",
-      "@140",
-      "@141",
-      "@142",
-      "@143",
-      "@144",
-      "@145",
-      "@146",
-      "@147",
-      "@148"
-    ],
-    "merge_data/d_004C1FC8": [
-      "D_004C1FC8"
-    ]
-  },
   "SFOGame/Source/player_5": {
     "merge_data/d_0049CB60": [
       "@427"
@@ -340,23 +322,6 @@
     ],
     "merge_data/d_004AC8C0": [
       "@414"
-    ]
-  },
-  "main/gameFrontEnd/gameFrontEnd": {
-    "merge_data/d_0048C368": [
-      "D_0048C368"
-    ],
-    "merge_data/d_004ACE80": [
-      "@18"
-    ]
-  },
-  "main/gameFrontEnd/gameFrontEnd_2": {
-    "merge_data/d_0048C340": [
-      "dat_0048C340"
-    ],
-    "merge_data/d_004ACEE0": [
-      "@143",
-      "@167"
     ]
   },
   "SFOGame/Source/gameFrontEnd_4": {
@@ -1594,20 +1559,6 @@
       "months_init"
     ]
   },
-  "main/GuiKeyboard/GuiKeyboard": {
-    "merge_data/d_004B8830": [
-      "@93"
-    ],
-    "merge_data/d_004B8850": [
-      "D_004B8850"
-    ],
-    "merge_data/d_004B8880": [
-      "D_004B8880"
-    ],
-    "merge_data/d_004DE790": [
-      "D_004DE790"
-    ]
-  },
   "Libs/SFOLib/Source/ActivateMsg": {
     "merge_data/d_004BF868": [
       "D_004BF868"
@@ -1929,14 +1880,6 @@
     ],
     "merge_data/d_0049AE30": [
       "@97"
-    ]
-  },
-  "main/human/human_4": {
-    "merge_data/d_0049ED08": [
-      "D_0049ED08"
-    ],
-    "merge_data/d_0049ED18": [
-      "D_0049ED18"
     ]
   },
   "main/NIEvent/NIEvent": {
@@ -4336,6 +4279,85 @@
     ],
     "merge_data/d_004C25E0": [
       "@132"
+    ]
+  },
+  "main/human/human_3": {
+    "merge_data/d_0049ECF8": [
+      "D_0049ECF8"
+    ],
+    "merge_data/d_0049ED08": [
+      "D_0049ED08"
+    ],
+    "merge_data/d_0049ED18": [
+      "D_0049ED18"
+    ]
+  },
+  "main/gameFrontEnd/gameFrontEnd": {
+    "merge_data/d_0048C340": [
+      "dat_0048C340"
+    ],
+    "merge_data/d_0048C368": [
+      "D_0048C368"
+    ],
+    "merge_data/d_004ACE80": [
+      "@18"
+    ],
+    "merge_data/d_004ACEE0": [
+      "@188",
+      "@212"
+    ]
+  },
+  "main/GuiKeyboard/GuiKeyboard": {
+    "merge_data/d_004B8830": [
+      "@185"
+    ],
+    "merge_data/d_004B8850": [
+      "D_004B8850"
+    ],
+    "merge_data/d_004B8880": [
+      "D_004B8880"
+    ],
+    "merge_data/d_004B8890": [
+      "D_004B8890"
+    ],
+    "merge_data/d_004DE790": [
+      "D_004DE790"
+    ]
+  },
+  "SFOGame/Source/machine": {
+    "merge_data/d_0049C2A8": [
+      "@139",
+      "@140",
+      "@141",
+      "@142",
+      "@143",
+      "@144",
+      "@145",
+      "@146",
+      "@147",
+      "@148",
+      "@149"
+    ],
+    "merge_data/d_0049C3A0": [
+      "@389",
+      "@390",
+      "@391",
+      "@392"
+    ],
+    "merge_data/d_0049C430": [
+      "@772",
+      "@773"
+    ],
+    "merge_data/d_004C1FC8": [
+      "D_004C1FC8"
+    ]
+  },
+  "SFOGame/Source/taser": {
+    "merge_data/d_0048B140": [
+      "dat_0048B140"
+    ],
+    "merge_data/d_004A8280": [
+      "D_004A8280"
     ]
   }
 }

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/frontCharacter: 5 files, 00229EB0-0022A200
+ * SFOGame/Source/frontCharacter: 8 files, 00229EB0-0022A360
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -13,7 +13,7 @@
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
-int cMemMan_Deallocate();
+void cMemMan_Deallocate(int pool, void* memory, char* file, int line);
 
 #pragma cplusplus on
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -27,7 +27,7 @@ int cHuman_UnInitStatics(...);
 int cHogFile_CloseHog(...);                            
 int cSkaAnimationSet_dtor(...);                            
 int Monster_dtor(...);                            
-extern int D_004F77A0;
+extern char* D_004F77A0;
 extern unsigned char g_ProfileLockEnabled;
 extern char g_AgentPartCache;
 extern int D_005712F0;
@@ -35,7 +35,7 @@ extern int D_005712F4;
 }
 #pragma opt_common_subs off
 extern "C" void CCI_Screen_ScreenCleanup(char * arg0) {
-    int temp_s0;
+    char* temp_s0;
     char * temp_a0;
     char * temp_a0_2;
     char * temp_a0_3;
@@ -87,37 +87,41 @@ static inline void merge_flush_func_00229EB0(void) {} /* merge_units */
 /* merge_units: begin func_0022A040 */
 #pragma push /* merge_units */
 #include "fileman_entry.h"
+#if 0 /* merge_units */
 void LoadIdleAnim(void); /* gsynth: defined below */
+#endif /* merge_units */
+int LoadIdleAnim(void); /* merge_units */
+
 #pragma cplusplus on
 #pragma mpwc_relax on
 
 
 extern "C" {
-char * cMemMan_Allocate(int, int, char *, int);                      
+#if 0 /* merge_units */
+char * cMemMan_Allocate(int, int, char *, int);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+namespace mu_func_0022A040 { extern "C" char * cMemMan_Allocate(int, int, char *, int); } /* merge_units */
+#define cMemMan_Allocate mu_func_0022A040::cMemMan_Allocate /* merge_units */
+                      
 int cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(char * );                            
 int cArray_cSkaNodePtr_ctor(char * );                            
 int cAssocArray_cString16N_3_int_ctor(char * );                            
 int cArray_charPtr_ctor(char * );                            
 int cArray_cString4_ctor(char * );                            
-#if 0 /* merge_units */
 int LoadIdleAnim();
-#endif /* merge_units */
-void LoadIdleAnim(void); /* merge_units */
-#define LoadIdleAnim() (LoadIdleAnim()) /* merge_units */
 
                                   
 #if 0 /* merge_units */
 int CCI_Screen_myTexWads(int, int);
 #endif /* merge_units */
 struct PS0_0022A220; /* merge_units */
-void CCI_Screen_myTexWads(PS0_0022A220* arg0, int arg1); /* merge_units */
-#define CCI_Screen_myTexWads(a0, a1) (CCI_Screen_myTexWads((PS0_0022A220 *)(a0), (a1))) /* merge_units */
+int CCI_Screen_myTexWads(PS0_0022A220* arg0, int arg1); /* merge_units */
+namespace mu_func_0022A040 { extern "C" int CCI_Screen_myTexWads(int, int); } /* merge_units */
+#define CCI_Screen_myTexWads mu_func_0022A040::CCI_Screen_myTexWads /* merge_units */
+
                             
 extern char D_004A6320;
-#if 0 /* merge_units */
-extern char * D_004F77A0;
-#endif /* merge_units */
-#define D_004F77A0 (*(char **)&D_004F77A0) /* merge_units */
 
 
 }
@@ -143,9 +147,8 @@ extern "C" void CCI_Screen_ScreenInit(int arg0, int arg1) {
     CCI_Screen_myTexWads(arg0, arg1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef LoadIdleAnim /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
 #undef CCI_Screen_myTexWads /* merge_units */
-#undef D_004F77A0 /* merge_units */
 static inline void merge_flush_func_0022A040(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022A040 */
@@ -160,17 +163,14 @@ extern int cArray_cString4_PushBackActual(void* v, void* value);
 #endif /* merge_units */
 int cArray_cString4_PushBackActual(); /* merge_units */
 
+
 extern char D_004A6340[];
 extern char D_004A6360[];
-#if 0 /* merge_units */
-extern char* D_004F77A0;
-#endif /* merge_units */
-#define D_004F77A0 (*(char **)&D_004F77A0) /* merge_units */
 
 
 
 /* Loads the front-end idle animation and pushes an empty 4-char tag onto the character list. */
-void LoadIdleAnim(void)
+int LoadIdleAnim(void)
 {
     char tag[4];
     FileManEntry e;
@@ -193,7 +193,6 @@ void LoadIdleAnim(void)
     cFileMan_dtor(&e, -1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F77A0 /* merge_units */
 static inline void merge_flush_func_0022A140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022A140 */
@@ -208,10 +207,22 @@ static inline void merge_flush_func_0022A140(void) {} /* merge_units */
 
 #include "frontCharacter_types.h"
 
+#if 0 /* merge_units */
 extern int std_vector_imp_cString4_insert(FcVec* v, int* pos, int n, int value);  /* vector insert */
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct std_vector_imp_cString4_insert_V; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct E_0022A360; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_imp_cString4_insert(struct std_vector_imp_cString4_insert_V* v, struct E_0022A360* pos, unsigned int n, const struct E_0022A360* value); /* merge_units */
+
 
 /* push_back(v, value) */
-int cArray_cString4_PushBackActual(FcVec* v, int value) {
+int cArray_cString4_PushBackActual(FcVec* v, int value) { extern int std_vector_imp_cString4_insert(FcVec* v, int* pos, int n, int value); /* merge_units */
     return std_vector_imp_cString4_insert(v, v->data + v->count, 1, value);
 }
 static inline void merge_flush_func_0022A200(void) {} /* merge_units */
@@ -231,7 +242,7 @@ int Monster_LoadTexHog(char *, char * );
 int Monster_LoadParts(char *, char * );
 
 typedef struct PS0_0022A220 { char p0[4]; int f4; int f8; int fC; int f10; int f14; } PS0_0022A220;
-void CCI_Screen_myTexWads(PS0_0022A220 *arg0, int arg1) {
+int CCI_Screen_myTexWads(PS0_0022A220 *arg0, int arg1) {
     char * temp_a0;
     char * temp_a1;
     char * temp_a1_2;
@@ -268,3 +279,97 @@ void CCI_Screen_myTexWads(PS0_0022A220 *arg0, int arg1) {
 static inline void merge_flush_func_0022A220(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022A220 */
+
+/* merge_units: begin frontCharacter_22A360 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_insert_fill_cse.h"
+#define VIFC_ASSIGN(d, s) (*(d) = *(s))
+#define VIFC_COPY(d, s) (*(d) = *(s))
+struct E_0022A360 { int f0; };
+static char D_004A6440[] = "vector::insert length error\n";
+DEFINE_VECTOR_INSERT_FILL_CSE(std_vector_imp_cString4_insert, E_0022A360, 0x1800000, 0xC00000, D_004A6440, D_004A6460, 0x5C, std_swap_vectordeleterR_vectordeleterR_18, void std_vector_deleter_cString4_dtor(std_vector_imp_cString4_insert_V* v, int flags);, std_vector_deleter_cString4_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)
+static inline void merge_flush_frontCharacter_22A360(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end frontCharacter_22A360 */
+
+/* merge_units: begin func_0022A770 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+/* Declared by DEFINE_VECTOR_INSERT_FILL_* with the vector type of std_vector_imp_cString4_insert. */
+struct std_vector_imp_cString4_insert_V;
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0022A770 { extern "C" /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_18(struct std_vector_imp_cString4_insert_V* av, struct std_vector_imp_cString4_insert_V* bv) {
+    PtrVec* a = (PtrVec*)av;
+    PtrVec* b = (PtrVec*)bv;
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_18 mu_func_0022A770::std_swap_vectordeleterR_vectordeleterR_18 /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_18 /* merge_units */
+static inline void merge_flush_func_0022A770(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022A770 */
+
+/* merge_units: begin func_0022A7B0 */
+#pragma push /* merge_units */
+extern void cSystem_ScriptGetObjectId();
+extern void cSystem_ScriptGetRealObj();
+extern void cSystem_SendCreated();
+extern void cSystem_NetActivate();
+extern void cSystem_NetDeactivate();
+extern void cSystem_NetEnable();
+extern void cSystem_NetDisable();
+extern void cSystem_IsDeliverable();
+extern void cSystem_IsNetworked();
+extern void cTargetManager_HandleMessage();
+extern void cSystem_getSOBJClassId();
+extern void cSystem_ScriptHandleMessage();
+extern void * const D_004DB850[];
+extern void std_list_cSafePtr_cGOBJ_dtor(void* p, int flag);
+extern void std_list_LosReqElem_dtor(void* p, int flag);
+extern void* cSystem_dtor(void* self, short flag);
+extern void operator_delete(void* p);
+typedef struct S_D170 { void* vt; } S_D170;
+S_D170* cTargetManager_dtor(S_D170* self, short flag)
+{
+    if (self) {
+        void* m;
+        self->vt = ((char*)D_004DB850);
+        m = (char*)self + 0x11C;
+        if (m)
+            std_list_cSafePtr_cGOBJ_dtor(m, 0);
+        m = (char*)self + 0x110;
+        if (m)
+            std_list_LosReqElem_dtor(m, 0);
+        cSystem_dtor(self, 0);
+        if (flag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004DB850[16] = { (void*)0x0, (void*)0x0, (void*)cTargetManager_dtor, (void*)cTargetManager_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+static inline void merge_flush_func_0022A7B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022A7B0 */

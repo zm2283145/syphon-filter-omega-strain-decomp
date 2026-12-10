@@ -2229,7 +2229,7 @@
   {
    "name": "GuiGameOptions_onAdd",
    "symbol": "GuiGameOptions_onAdd",
-   "unit": "SFOGame/Source/GuiGameOptions_11",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029D690",
    "us_address": "0x0029B360",
    "size": 1492,
@@ -2238,7 +2238,7 @@
   {
    "name": "GuiGameOptions_onAdvanceTime",
    "symbol": "GuiGameOptions_onAdvanceTime",
-   "unit": "SFOGame/Source/GuiGameOptions_11",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029DC70",
    "us_address": "0x0029B920",
    "size": 228,
@@ -2247,7 +2247,7 @@
   {
    "name": "GuiGameOptions_ctor",
    "symbol": "GuiGameOptions_ctor",
-   "unit": "SFOGame/Source/GuiGameOptions_11",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029DD60",
    "us_address": "0x0029BA10",
    "size": 292,
@@ -2256,7 +2256,7 @@
   {
    "name": "cDME_DoQuit",
    "symbol": "cDME_DoQuit",
-   "unit": "SFOGame/Source/GuiGameOptions_11",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029E050",
    "us_address": "0x0029BD00",
    "size": 136,
@@ -2265,7 +2265,7 @@
   {
    "name": "cGameSystem_GetPlayer",
    "symbol": "cGameSystem_GetPlayer",
-   "unit": "SFOGame/Source/GuiGameOptions_2",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029E110",
    "us_address": "0x0029BDA0",
    "size": 8,
@@ -2274,7 +2274,7 @@
   {
    "name": "cNetKickMsg_Clone",
    "symbol": "cNetKickMsg_Clone",
-   "unit": "SFOGame/Source/GuiGameOptions_2",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029E2F0",
    "us_address": "0x0029BF80",
    "size": 280,
@@ -3588,7 +3588,7 @@
   {
    "name": "Vector_Insert_345110",
    "symbol": "Vector_Insert_345110",
-   "unit": "SFOGame/Source/GuiAgentModify_3",
+   "unit": "SFOGame/Source/GuiAgentModify",
    "region_address": "0x0034D080",
    "us_address": "0x00345110",
    "size": 1200,
@@ -3597,7 +3597,7 @@
   {
    "name": "Vector_Reserve_3455E0",
    "symbol": "Vector_Reserve_3455E0",
-   "unit": "SFOGame/Source/GuiAgentModify_3",
+   "unit": "SFOGame/Source/GuiAgentModify",
    "region_address": "0x0034D530",
    "us_address": "0x003455E0",
    "size": 576,
@@ -3606,7 +3606,7 @@
   {
    "name": "std_vector_imp_cSkaSwitchValue_erase_5",
    "symbol": "std_vector_imp_cSkaSwitchValue_erase_5",
-   "unit": "SFOGame/Source/GuiAgentModify_3",
+   "unit": "SFOGame/Source/GuiAgentModify",
    "region_address": "0x0034E280",
    "us_address": "0x00346340",
    "size": 336,
@@ -7183,7 +7183,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiAgentModify_3",
+   "unit": "SFOGame/Source/GuiAgentModify",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7258,12 +7258,6 @@
    "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x00138810",
    "size": 88
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiGameOptions_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",

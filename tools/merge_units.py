@@ -608,7 +608,8 @@ def object_macro(name, vals):
     if not dims:
         return f"#define {name} (*({t}*)&{name})"
     if len(dims) == 1:
-        return f"#define {name} (({t}*)&{name})"
+        # An array lvalue rather than a pointer rvalue, so `&D` still compiles.
+        return f"#define {name} (*({t} (*){dims_str(dims)})&{name})"
     return f"#define {name} (({t} (*){dims_str(dims[1:])})&{name})"
 
 
@@ -737,8 +738,15 @@ def is_cpp(text):
 def untag(lines):
     """lines without the generated (TAG-ended) ones; a function's opening line that
     with_local_decls extended keeps its own text."""
+    # Old cxx_local output could span several lines. Recognize only a full
+    # generated namespace declaration, ending at its own tagged closing brace.
+    source = "\n".join(lines)
+    source = re.sub(
+        r'^namespace mu_\w+ \{ extern "C" [^{};#]+;[ \t]*\}[ \t]*'
+        + re.escape(TAG) + r'[ \t]*(?:\n|$)', "", source, flags=re.M,
+    )
     out = []
-    for x in lines:
+    for x in source.split("\n"):
         if not x.rstrip().endswith(TAG):
             out.append(x)
             continue
@@ -1560,6 +1568,10 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if not new:
                 break
             mapping.update(new)
+        # a header this block includes defines the type again: later blocks use the
+        # header's type, not an earlier block's renamed one
+        for n in hdr_types[ci] - own_types:
+            type_carried.pop(n, None)
         for n in own_types:
             if n in mapping:
                 type_carried[n] = mapping[n]

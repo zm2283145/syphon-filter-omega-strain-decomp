@@ -1,122 +1,39 @@
 /*
- * SFOGame/Source/game: 8 files, 0012F0D0-0012F280
+ * SFOGame/Source/game: 17 files, 001322F0-00132530
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
-/* merge_units: begin func_0012F0D0 */
+/* merge_units: begin func_001322F0 */
 #pragma push /* merge_units */
+#pragma peephole off
 #include "types.h"
-typedef struct Msg_12F0D0 {
-    void* vt;
-    char pad04[0x18];
-    int f1C;
-    signed char kind;
-    char pad21[3];
-    signed char id;
-    char pad25[3];
-    char* agent;
-    unsigned char flag;
-    unsigned char b2D;
-} Msg_12F0D0;
-extern char D_004EA098[];
-extern char D_004D91A0[];
-extern char D_004DCF10[];
-extern char g_Game[];
-extern void cMessage_ctor_cMessageNameR(Msg_12F0D0* m, void* type);
-extern void* cMessage_dtor(void* m, short f);
-#if 0 /* merge_units */
-extern void Stream_ReadByte(signed char* out);
-#endif /* merge_units */
-void Stream_ReadByte(); /* merge_units */
-
-#if 0 /* merge_units */
-extern void cNetMsg_GetChar(unsigned char* out);
-#endif /* merge_units */
-void cNetMsg_GetChar(); /* merge_units */
-
-extern char* cGameSystem_GetAgentData(void*, int);
-extern void cAgentData_NetUnpackStats(char*);
-extern void cAgentData_NetUnpack(char*, int);
-extern char* cNetObj_GetPlayer(int);
-#if 0 /* merge_units */
-extern int cGOBJ_GetGobjClientIndex(char*);
-#endif /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-struct O_0012F2E0; /* merge_units */
-#pragma pop /* merge_units */
-int cGOBJ_GetGobjClientIndex(struct O_0012F2E0* o); /* merge_units */
-#define cGOBJ_GetGobjClientIndex(a0) (cGOBJ_GetGobjClientIndex((void *)(a0))) /* merge_units */
-
-#if 0 /* merge_units */
-extern char* pString_ctor(char*);
-#endif /* merge_units */
-char * pString_ctor(); /* merge_units */
-
-extern void Hud_AppendCalloutName(char*, char*, int, int);
-#if 0 /* merge_units */
-extern int cGameSystem_GetHud(void*);
-#endif /* merge_units */
-int cGameSystem_GetHud(); /* merge_units */
-
-#if 0 /* merge_units */
-extern char* cSystem_GetObjectID_void(char*);
-#endif /* merge_units */
-void * cSystem_GetObjectID_void(); /* merge_units */
-
-#if 0 /* merge_units */
-extern char* pString_CStr(char*);
-#endif /* merge_units */
-void * pString_CStr(); /* merge_units */
-
-extern void cHud_SetCallout(int, char*, char*, int, int, int, float, float);
-#if 0 /* merge_units */
-extern float AgentData_GetFloat212(char*);
-#endif /* merge_units */
-float AgentData_GetFloat212(); /* merge_units */
-
-extern void AgentData_SetFloat212(char*, float);
-
-void cNetAgentUpdateMsg_NetReceive(void)
+typedef struct { float v[4]; } __attribute__((aligned(16))) V4D4;
+typedef struct MtxD4 { float m[3][4]; V4D4 pos; } MtxD4;
+MtxD4* cMatrix_Set_cMatrixR_cVectorR(MtxD4* d, MtxD4* b, V4D4* p)
 {
-    Msg_12F0D0 m;
-    char buf[0x90];
-    int i;
-    cMessage_ctor_cMessageNameR(&m, D_004EA098);
-    m.vt = D_004D91A0;
-    Stream_ReadByte(&m.id);
-    cNetMsg_GetChar(&m.flag);
-    cNetMsg_GetChar(&m.b2D);
-    m.agent = cGameSystem_GetAgentData(g_Game, m.id);
-    if (m.flag) {
-        cAgentData_NetUnpackStats(m.agent);
-    } else {
-        cAgentData_NetUnpack(m.agent, m.b2D);
-        for (i = 0; i < 4; i++) {
-            char* p = cNetObj_GetPlayer(i);
-            if (p && m.id == cGOBJ_GetGobjClientIndex(p)) {
-                pString_ctor(buf);
-                Hud_AppendCalloutName(buf, p, m.id, 1);
-                cHud_SetCallout(cGameSystem_GetHud(g_Game), cSystem_GetObjectID_void(p), pString_CStr(buf), 0, 0, 0, -1.0f, 0.0f);
-                break;
-            }
-        }
-        if (!m.id) {
-            char* g = cGameSystem_GetAgentData(g_Game, -1);
-            AgentData_SetFloat212(g, AgentData_GetFloat212(m.agent));
-        }
-    }
-    m.vt = D_004DCF10;
-    cMessage_dtor(&m, 0);
+    
+    d->m[0][0] = b->m[0][0];
+    d->m[0][1] = b->m[0][1];
+    d->m[0][2] = b->m[0][2];
+    d->m[1][0] = b->m[1][0];
+    d->m[1][1] = b->m[1][1];
+    d->m[1][2] = b->m[1][2];
+    d->m[2][0] = b->m[2][0];
+    d->m[2][1] = b->m[2][1];
+    d->m[2][2] = b->m[2][2];
+    d->m[0][3] = b->m[0][3];
+    d->m[1][3] = b->m[1][3];
+    d->m[2][3] = b->m[2][3];
+    d->pos = *p;
+    return d;
 }
-#undef cGOBJ_GetGobjClientIndex /* merge_units */
-static inline void merge_flush_func_0012F0D0(void) {} /* merge_units */
+#pragma peephole reset
+static inline void merge_flush_func_001322F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012F0D0 */
+/* merge_units: end func_001322F0 */
 
-/* merge_units: begin AgentData_SetFloat212 */
+/* merge_units: begin func_00132370 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -125,229 +42,588 @@ static inline void merge_flush_func_0012F0D0(void) {} /* merge_units */
  */
 
 
-void AgentData_SetFloat212(char* self, float value) {
-    *(float*)(self + 212) = value;
+void* cQuatVec_Translation(char* self) {
+    return self + 16;
 }
-
-float AgentData_GetFloat212(char* self) {
-    return *(float*)(self + 212);
-}
-
-void* pString_CStr(char* self) {
-    return self + 1;
-}
-
-void* cSystem_GetObjectID_void(char* self) {
-    return self + 12;
-}
-
-int cGameSystem_GetHud(char* self) {
-    return *(int*)(self + REGION_KSEL(REGION_SEL(220, 0xe4), 0xe4));
-}
-
-/* Empties a string buffer. */
-char* pString_ctor(char* str) {
-    str[0] = 0;
-    return str;
-}
-static inline void merge_flush_func_0012F280(void) {} /* merge_units */
+static inline void merge_flush_func_00132370(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end AgentData_SetFloat212 */
+/* merge_units: end func_00132370 */
 
-/* merge_units: begin func_0012F2E0 */
+/* merge_units: begin func_00132380 */
+#pragma push /* merge_units */
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+V4* cMatrix_ctor_cQuaternionR(V4* a, V4* b) {
+    asm {
+        lqc2 vf1, 0x0(b)
+        vadd.xyzw vf2, vf1, vf1
+        vaddw.xyz vf3, vf0, vf0w
+        vmulx.w vf8, vf0, vf0x
+        vmulx.w vf9, vf0, vf0x
+        vmuly.xyzw vf5, vf1, vf2y
+        vmulz.xyzw vf6, vf1, vf2z
+        vmulx.xyzw vf4, vf1, vf2x
+        vmulx.w vf10, vf0, vf0x
+        vsubay.x ACC, vf3, vf5y
+        vmsubz.x vf8, vf3, vf6z
+        vsubw.x vf9, vf5, vf6w
+        vaddw.x vf10, vf6, vf5w
+        vaddw.y vf8, vf4, vf6w
+        vsubax.y ACC, vf3, vf4x
+        vmsubz.y vf9, vf3, vf6z
+        vsubw.y vf10, vf6, vf4w
+        vsubw.z vf8, vf4, vf5w
+        vaddw.z vf9, vf5, vf4w
+        vsubax.z ACC, vf3, vf4x
+        vmsuby.z vf10, vf3, vf5y
+        sqc2 vf0, 0x30(a)
+        sqc2 vf8, 0x0(a)
+        sqc2 vf9, 0x10(a)
+        sqc2 vf10, 0x20(a)
+    }
+    return a;
+}
+static inline void merge_flush_func_00132380(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132380 */
+
+/* merge_units: begin func_001323F0 */
+#pragma push /* merge_units */
+void* cQuatVec_Rotation(void* self) {
+    return self;
+}
+static inline void merge_flush_func_001323F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001323F0 */
+
+/* merge_units: begin func_00132400 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+V4* cQuatVec_Translate(V4* a, V4* b); /* gsynth: defined below */
+#endif /* merge_units */
+V4 * cQuatVec_Translate(); /* merge_units */
+typedef struct F8Plc { Vec4 q; Vec4 pos; } F8Plc;
+typedef struct F8RootW { F8Plc world; char pad20[0x30]; F8Plc local; } F8RootW;
+typedef struct F8Root { char pad0[0xA0]; unsigned char dirty; char padA1[0xF]; struct F8Root* parent; } F8Root;
+#if 0 /* merge_units */
+extern F8RootW* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* self);
+#endif /* merge_units */
+void * cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(); /* merge_units */
+#define cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(...) ((F8RootW *)cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(F8Root* r);
+#endif /* merge_units */
+int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cSkaAnimAnchor_TreeNode_UpdateTransform(F8Root* r);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct F8Root_00132610; /* merge_units */
+#pragma pop /* merge_units */
+void cSkaAnimAnchor_TreeNode_UpdateTransform(struct F8Root_00132610* r); /* merge_units */
+#define cSkaAnimAnchor_TreeNode_UpdateTransform(a0) (cSkaAnimAnchor_TreeNode_UpdateTransform((void *)(a0))) /* merge_units */
+
+extern Vec4* cQuaternion_opAssign(Vec4* d, Vec4* s);
+extern Vec4* cVector_opAssign(Vec4* d, Vec4* s);
+#if 0 /* merge_units */
+extern void* cQuatVec_Rotation(F8Plc* p);
+#endif /* merge_units */
+#define cQuatVec_Rotation(a0) (cQuatVec_Rotation((void *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void* cQuatVec_Translation(F8Plc* p);
+#endif /* merge_units */
+#define cQuatVec_Translation(a0) (cQuatVec_Translation((char *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cQuatVec_Rotate(F8RootW* w, void* q);
+#endif /* merge_units */
+struct P_2530; struct P_2530 * cQuatVec_Rotate(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cQuatVec_Translate(F8RootW* w, void* pos);
+#endif /* merge_units */
+V4 * cQuatVec_Translate(); /* merge_units */
+
+
+
+static inline void F8PlcCopy(F8Plc* d, F8Plc* s)
+{
+    cQuaternion_opAssign(&d->q, &s->q);
+    cVector_opAssign(&d->pos, &s->pos);
+}
+F8RootW* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(F8Root* r)
+{
+    F8Root* p = r->parent;
+    if (p != 0) {
+        if (p && r->dirty) {
+            F8Plc* pp;
+            F8Plc* local;
+            F8RootW* world;
+            F8RootW* w;
+            if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(p)) {
+                cSkaAnimAnchor_TreeNode_UpdateTransform(p);
+                pp = &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(p)->world;
+            } else {
+                pp = &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(p)->local;
+            }
+            F8PlcCopy(&cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->world, &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->local);
+            w = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r);
+            cQuatVec_Rotate(w, cQuatVec_Rotation(pp));
+            cQuatVec_Translate(w, cQuatVec_Translation(pp));
+            r->dirty = 0;
+        }
+        return (F8RootW*)r;
+    }
+    return (F8RootW*)&((F8RootW*)r)->local;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void /* merge_units */
+#undef cSkaAnimAnchor_TreeNode_UpdateTransform /* merge_units */
+#undef cQuatVec_Rotation /* merge_units */
+#undef cQuatVec_Translation /* merge_units */
+static inline void merge_flush_func_00132400(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132400 */
+
+/* merge_units: begin func_00132510 */
+#pragma push /* merge_units */
+V4* cQuatVec_Translate(V4* a, V4* b) {
+    char* pv0 = (char*)a + 0x10;
+    asm {
+        lqc2 vf1, 0x0(pv0)
+        lqc2 vf2, 0x0(b)
+        vadd.xyz vf1, vf1, vf2
+        sqc2 vf1, 0x0(pv0)
+    }
+    return a;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00132510(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132510 */
+
+/* merge_units: begin func_00132530 */
+#pragma push /* merge_units */
+#include "region.h"
+#include "vu0_quat_rot.h"
+
+typedef struct P_2530 { V4 rot; V4 pos; } P_2530;
+#pragma push
+#pragma peephole off
+#pragma opt_propagation off
+#pragma opt_common_subs off
+P_2530* cQuatVec_Rotate(P_2530* p, V4* q) {
+    V4 u; V4 t;
+    V4* vp;
+    V4* s2;
+    V4* rq;
+    V4* s1x;
+    V4* d1;
+    rq = &t;
+    asm {
+        lqc2 vf1, 0x0(q)
+        lqc2 vf2, 0x0(p)
+        vmul.xyzw vf3, vf1, vf2
+        vopmula.xyz ACC, vf1, vf2
+        vmaddaw.xyz ACC, vf1, vf2w
+        vmaddaw.xyz ACC, vf2, vf1w
+        vopmsub.xyz vf4, vf2, vf1
+        vsubaz.w ACC, vf3, vf3z
+        vmsubay.w ACC, vf0, vf3y
+        vmsubx.w vf4, vf0, vf3x
+        sqc2 vf4, 0x0(rq)
+    }
+    d1 = &u;
+    vp = &p->pos;
+    s2 = &u;
+    s1x = &t;
+    *d1 = *s1x;
+    p->rot = *s2;
+    VU0_QROT(vp, q, vp)
+    return p;
+}
+#pragma pop
+static inline void merge_flush_func_00132530(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132530 */
+
+/* merge_units: begin func_001325E0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+Vec4* cVector_opAssign(Vec4* d, Vec4* s) {
+    *d = *s;
+    return d;
+}
+
+Vec4* cQuaternion_opAssign(Vec4* d, Vec4* s) {
+    *d = *s;
+    return d;
+}
+
+void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* self) {
+    return self;
+}
+static inline void merge_flush_func_001325E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001325E0 */
+
+/* merge_units: begin func_00132610 */
+#pragma push /* merge_units */
+typedef struct F8Plc_00132610 { V4 q; V4 pos; } F8Plc_00132610;
+typedef struct F8RootW_00132610 { F8Plc_00132610 world; char pad20[0x30]; F8Plc_00132610 local; } F8RootW_00132610;
+typedef struct F8Root_00132610 { F8Plc_00132610 world; char pad20[0x30]; F8Plc_00132610 local; char pad70[0x30]; unsigned char dirty; char padA1[0xF]; struct F8Root_00132610* parent; } F8Root_00132610;
+#if 0 /* merge_units */
+extern F8RootW_00132610* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* self);
+#endif /* merge_units */
+#define cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(a0) ((F8RootW_00132610 *)cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void((a0))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(F8Root_00132610* r);
+#endif /* merge_units */
+int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(); /* merge_units */
+
+
+#if 0 /* merge_units */
+extern V4* cQuaternion_opAssign(V4* d, V4* s);
+#endif /* merge_units */
+#define cQuaternion_opAssign(a0, a1) ((V4 *)cQuaternion_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern V4* cVector_opAssign(V4* d, V4* s);
+#endif /* merge_units */
+#define cVector_opAssign(a0, a1) ((V4 *)cVector_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void* cQuatVec_Rotation(F8Plc_00132610* p);
+#endif /* merge_units */
+#define cQuatVec_Rotation(a0) (cQuatVec_Rotation((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cQuatVec_Translation(F8Plc_00132610* p);
+#endif /* merge_units */
+#define cQuatVec_Translation(a0) (cQuatVec_Translation((char *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cQuatVec_Rotate(F8RootW_00132610* w, void* q);
+#endif /* merge_units */
+#define cQuatVec_Rotate(a0, a1) ((void)cQuatVec_Rotate((void *)(a0), (void *)(a1))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void cQuatVec_Translate(F8RootW_00132610* w, void* pos);
+#endif /* merge_units */
+#define cQuatVec_Translate(a0, a1) ((void)cQuatVec_Translate((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern V4* cQuaternion_ctor_void(V4* self);
+#endif /* merge_units */
+void * cQuaternion_ctor_void(); /* merge_units */
+#define cQuaternion_ctor_void(...) ((V4 *)cQuaternion_ctor_void(__VA_ARGS__)) /* merge_units */
+
+
+extern void cQuaternion_VU0Multiply(V4* a, V4* b, V4* c);
+#if 0 /* merge_units */
+extern V4* cQuaternion_ctor_cQuaternionR(V4* d, V4* s);
+#endif /* merge_units */
+Vec4 * cQuaternion_ctor_cQuaternionR(); /* merge_units */
+#define cQuaternion_ctor_cQuaternionR(...) ((V4 *)cQuaternion_ctor_cQuaternionR(__VA_ARGS__)) /* merge_units */
+
+
+void cSkaAnimAnchor_TreeNode_UpdateTransform(F8Root_00132610* r);
+static inline void F8PlcCopy_00132610(F8Plc_00132610* d, F8Plc_00132610* s)
+{
+    cQuaternion_opAssign(&d->q, &s->q);
+    cVector_opAssign(&d->pos, &s->pos);
+}
+static inline F8Plc_00132610* ParentPlc_(F8Root_00132610* p)
+{
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(p)) {
+        cSkaAnimAnchor_TreeNode_UpdateTransform(p);
+        return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(p)->world;
+    }
+    return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(p)->local;
+}
+static inline F8Plc_00132610* RootWorld_(F8Root_00132610* r)
+{
+    F8Root_00132610* p = r->parent;
+    if (p != 0) {
+        if (p && r->dirty) {
+            F8Plc_00132610* pp = ParentPlc_(p);
+            F8RootW_00132610* w;
+            F8PlcCopy_00132610(&cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->world, &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->local);
+            w = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r);
+            cQuatVec_Rotate(w, cQuatVec_Rotation(pp));
+            cQuatVec_Translate(w, cQuatVec_Translation(pp));
+            r->dirty = 0;
+        }
+        return (F8Plc_00132610*)r;
+    }
+    return &r->local;
+}
+/* GCC-style lq/sq quad copy: acts as a CSE barrier so MW recomputes addresses,
+   and keeps a following dead address local alive (retail's dead addiu). */
+static inline void Q6(void* d,const void* s){ __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); }
+#pragma opt_propagation off
+#pragma opt_common_subs off
+void cSkaAnimAnchor_TreeNode_UpdateTransform(F8Root_00132610* r)
+{
+    F8Root_00132610* p = r->parent;
+    if (p && r->dirty) {
+        F8Plc_00132610* pp = RootWorld_(p);
+        V4 u;
+        V4 t;
+        V4* vp;
+        V4* pq;
+        V4* pv;
+        { V4* s = &r->local.q; Q6(&r->world.q,s); Q6(&r->world.pos,s+1); }
+        cQuaternion_ctor_void(&t);
+        cQuaternion_VU0Multiply(&t, &pp->q, &r->world.q);
+        cQuaternion_ctor_cQuaternionR(&u, &t);
+        r->world.q = u;
+        { void* xx = &u; } /* dead: retail's duplicate addiu v1,sp,0x70 */
+        vp = &r->world.pos;
+        pq = &pp->q;
+        VU0_QROT(vp, pq, vp)
+        pv = &r->world.pos;
+        vp = &pp->pos;
+        asm {
+            lqc2 vf1, 0x0(pv)
+            lqc2 vf2, 0x0(vp)
+            vadd.xyz vf1, vf1, vf2
+            sqc2 vf1, 0x0(pv)
+        }
+        r->dirty = 0;
+    }
+}
+#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void /* merge_units */
+#undef cQuaternion_opAssign /* merge_units */
+#undef cVector_opAssign /* merge_units */
+#undef cQuatVec_Rotation /* merge_units */
+#undef cQuatVec_Translation /* merge_units */
+#undef cQuatVec_Rotate /* merge_units */
+#undef cQuatVec_Translate /* merge_units */
+#undef cQuaternion_ctor_void /* merge_units */
+#undef cQuaternion_ctor_cQuaternionR /* merge_units */
+static inline void merge_flush_func_00132610(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132610 */
+
+/* merge_units: begin func_00132800 */
+#pragma push /* merge_units */
+Vec4* cQuaternion_ctor_cQuaternionR(Vec4* d, Vec4* s) {
+    *d = *s;
+    return d;
+}
+static inline void merge_flush_func_00132800(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132800 */
+
+/* merge_units: begin func_00132810 */
+#pragma push /* merge_units */
+void cQuaternion_VU0Multiply(V4* a, V4* b, V4* c) {
+    asm {
+        lqc2 vf1, 0x0(b)
+        lqc2 vf2, 0x0(c)
+        vmul.xyzw vf3, vf1, vf2
+        vopmula.xyz ACC, vf1, vf2
+        vmaddaw.xyz ACC, vf1, vf2w
+        vmaddaw.xyz ACC, vf2, vf1w
+        vopmsub.xyz vf4, vf2, vf1
+        vsubaz.w ACC, vf3, vf3z
+        vmsubay.w ACC, vf0, vf3y
+        vmsubx.w vf4, vf0, vf3x
+        sqc2 vf4, 0x0(a)
+    }
+}
+static inline void merge_flush_func_00132810(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132810 */
+
+/* merge_units: begin func_00132840 */
+#pragma push /* merge_units */
+void* cQuaternion_ctor_void(void* self) {
+    return self;
+}
+
+int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(char* self) {
+    return *(int*)(self + 176);
+}
+static inline void merge_flush_func_00132840(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132840 */
+
+/* merge_units: begin func_00132860 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-class V_0012F2E0 {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual int f();
-};
-struct O_0012F2E0 { char pad[0xC]; unsigned int xC; char pad2[0x58-0x10]; V_0012F2E0* x58; };
-extern "C" { extern unsigned char g_IsMultiplayer; }
-extern "C" int cGOBJ_GetGobjClientIndex(O_0012F2E0* o)
+#include "vslot_pad.h"
+#include "vc_copy.h"
+#include "v4_asm_copy.h"
+typedef struct V_2860 { __int128 q; } V_2860;
+struct Mdl_2860 { VPAD16(a) VPAD4(b) virtual void Update(); int pad4[3]; V_2860 m[4]; unsigned char dirty; };
+struct Ctx_2860 { char pad[0x2E78]; Mdl_2860* model; char pad2e7c[0x24]; V_2860 pos; };
+/* anchor point (sibling of cSkeleton_GetCenterOfMass): refresh the model if dirty, transform pos by its matrix (VU0) */
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
+extern "C" V_2860 cSKM_GOBJ_GetCenterOfMass(Ctx_2860* self)
 {
-    int r;
-    if (g_IsMultiplayer) {
-        bool ok = false;
-        if (o->x58 && o->x58->f()) ok = true;
-        r = ok ? (int)((o->xC & 0x7F000000) >> 24) - 1 : -1;
-    } else {
-        r = 0;
+    Mdl_2860* m = self->model;
+    if (m->dirty) m->Update();
+    V_2860 p;
+    V_2860* mm;
+    V_2860* pp;
+    VCopyF(&p, &self->pos);
+    mm = m->m;
+    pp = &p;
+    asm {
+        lqc2 vf8, 0x0(pp)
+        lqc2 vf4, 0x0(mm)
+        lqc2 vf5, 0x10(mm)
+        lqc2 vf6, 0x20(mm)
+        lqc2 vf7, 0x30(mm)
+        vmulax.xyzw ACC, vf4, vf8x
+        vmadday.xyzw ACC, vf5, vf8y
+        vmaddaz.xyzw ACC, vf6, vf8z
+        vmaddw.xyzw vf12, vf7, vf8w
+        sqc2 vf12, 0x0(pp)
     }
-    return r;
+    return *pp;
 }
-static inline void merge_flush_func_0012F2E0(void) {} /* merge_units */
+#pragma pop
+static inline void merge_flush_func_00132860(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012F2E0 */
+/* merge_units: end func_00132860 */
 
-/* merge_units: begin func_0012F370 */
+/* merge_units: begin func_00132900 */
 #pragma push /* merge_units */
-extern signed char* D_005061D0; /* read cursor into a byte stream */
-
-int cGobjController_IsPlayer(void) {
-    return 0;
+void cXform_UpdateTreeNode(char* self) {
+    self[80] = 0;
 }
-
-/* Reads one byte from the stream and stores it as a bool (nonzero -> 1). */
-void cNetMsg_GetChar(char* out) {
-    signed char* p;
-    signed char b;
-
-    p = D_005061D0;
-    b = *p;
-    D_005061D0 = p + 1;
-    *out = b != 0;
-}
-
-/* Reads one byte from the stream. */
-void Stream_ReadByte(char* out) {
-    signed char* p;
-    signed char b;
-
-    p = D_005061D0;
-    b = *p;
-    D_005061D0 = p + 1;
-    *out = b;
-}
-static inline void merge_flush_func_0012F370(void) {} /* merge_units */
+static inline void merge_flush_func_00132900(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012F370 */
+/* merge_units: end func_00132900 */
 
-/* merge_units: begin func_0012F3D0 */
+/* merge_units: begin func_00132910 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct V_910 { __int128 q; V_910() {} V_910(const V_910& o) { V_910* pd = this; const V_910* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } } };
+static inline void VCp(V_910* pd, const V_910* ps) { asm volatile { lq ps, 0(ps); sq ps, 0(pd) } }
+struct Node_910 { VPAD16(a) VPAD4(b) virtual void Update(); int pad4[3]; V_910 m[4]; unsigned char dirty; char pad51[0x1D0 - 0x51]; };
+struct Mdl_910 { char pad[0x14]; unsigned char hasSkel; char pad15[0xB]; Node_910* nodes; char pad24[4]; Node_910* root; };
+
+extern "C" V_910 cSkeleton_GetBoneToWorldTranslation(Mdl_910* self, int idx)
+{
+    if (self->hasSkel) {
+        Node_910* r = self->root;
+        if (r->dirty) r->Update();
+        V_910* mm = r->m;
+        Node_910* n = &self->nodes[idx];
+        if (n->dirty) n->Update();
+        V_910 p; VCp(&p, &n->m[3]);
+        V_910* pp = &p;
+        asm {
+            lqc2 vf8, 0x0(pp)
+            lqc2 vf4, 0x0(mm)
+            lqc2 vf5, 0x10(mm)
+            lqc2 vf6, 0x20(mm)
+            lqc2 vf7, 0x30(mm)
+            vmulax.xyzw ACC, vf4, vf8x
+            vmadday.xyzw ACC, vf5, vf8y
+            vmaddaz.xyzw ACC, vf6, vf8z
+            vmaddw.xyzw vf12, vf7, vf8w
+            sqc2 vf12, 0x0(pp)
+        }
+        return *pp;
+    }
+    Node_910* r = self->root;
+    if (r->dirty) r->Update();
+    return r->m[3];
+}
+static inline void merge_flush_func_00132910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132910 */
+
+/* merge_units: begin func_00132A30 */
+#pragma push /* merge_units */
+void* cSKM_GOBJ_GetSkeleton_void(char* self) {
+    return self + 11856;
+}
+static inline void merge_flush_func_00132A30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132A30 */
+
+/* merge_units: begin func_00132A40 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-#define NULL 0
-#pragma mpwc_relax on
 
-#pragma opt_common_subs off
+struct AlEq_c { char c; };
+struct AlPred_c { AlEq_c op; void** ref; AlPred_c(const AlEq_c& e, void** r) : op(e), ref(r) {} };
 
 extern "C" {
-int cMemMan_Allocate(int, int, char *, int);                      
-int cMemMan_Deallocate(int, int, char *, int);                         
-int Libc_Strcpy(int, int);                            
-int strlen(int);                                    
-extern unsigned char g_ProfileLockEnabled;
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+void nGobjManager_RemoveGOBJ(void*);
+void cTargetManager_RemoveGobj(void*, void*);
+void cSystem_ActualScheduleDelete(void*, float);
+void* GetSceneManager(void);
+void cLList_cScenePtr_Clear(void*);
+extern void std_list_imp_voidPtr_remove_if(int* list, AlPred_c pred);
+extern char D_0049A890[];
+extern char g_TargetVisMgr[];
 }
-extern "C" void cGameSystem_SetPlayerFilename(char * arg0, int arg1) {
-    int temp_s2;
-    int temp_s2_2;
-    int temp_s2_3;
 
-    temp_s2 = F_(arg0, REGION_KSEL(REGION_SEL(0x1C0, 0x1c8), 0x1c8), int);
-    if (temp_s2 != 0) {
+struct World132A40 {
+    char pad[REGION_KSEL(REGION_SEL(0xC0, 0xc8), 0xc8)];
+    void* c0;
+    int list;
+    char padc8[8];
+    void* d0;
+    void* d4;
+};
+
+static inline void Erase_c(int* l, void** r) { AlEq_c eq; std_list_imp_voidPtr_remove_if(l, AlPred_c(eq, r)); }
+extern "C" void cGameSystem_DestroyPlayerCameraAndScene(World132A40* w)
+{
+    void* p;
+    Erase_c(&w->list, &w->c0);
+    cTargetManager_RemoveGobj(g_TargetVisMgr, w->c0);
+    nGobjManager_RemoveGOBJ(w->c0);
+    nGobjManager_RemoveGOBJ(w->d4);
+    if (w->c0) {
+        cSystem_ActualScheduleDelete(w->c0, 0.1f);
+        w->c0 = 0;
+    }
+    if (w->d4) {
+        cSystem_ActualScheduleDelete(w->d4, 0.1f);
+        w->d4 = 0;
+    }
+    p = w->d0;
+    if (p) {
         {
             AllocGuard g;
-        cMemMan_Deallocate(0, temp_s2, "game.cc", REGION_KSEL(0xC1A, 0xc54));
+            cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(REGION_SEL(0x563, 0x56d), 0x584));
         }
-        F_(arg0, REGION_KSEL(REGION_SEL(0x1C0, 0x1c8), 0x1c8), int) = 0;
-    }
-    if (arg1 != 0) {
-        temp_s2_2 = strlen(arg1) + 1;
-        {
-            AllocGuard g;
-        temp_s2_3 = cMemMan_Allocate(0, temp_s2_2, "game.cc", REGION_KSEL(0xC20, 0xc5a));
-        }
-        F_(arg0, REGION_KSEL(REGION_SEL(0x1C0, 0x1c8), 0x1c8), int) = temp_s2_3;
-        Libc_Strcpy(F_(arg0, REGION_KSEL(REGION_SEL(0x1C0, 0x1c8), 0x1c8), int), arg1);
+        cLList_cScenePtr_Clear(GetSceneManager());
     }
 }
-static inline void merge_flush_func_0012F3D0(void) {} /* merge_units */
+static inline void merge_flush_func_00132A40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012F3D0 */
-
-/* merge_units: begin func_0012F530 */
-#pragma push /* merge_units */
-extern int g_ProfileLockDepth;
-void EnableIntc(int id);
-void operator_delete(void* p);
-void* cTimerDisable_dtor(void* self, short flags)
-{
-    if (self) {
-        if (g_ProfileLockEnabled)
-            EnableIntc(9);
-        g_ProfileLockDepth--;
-        if (flags > 0)
-            operator_delete(self);
-    }
-    return self;
-}
-static inline void merge_flush_func_0012F530(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0012F530 */
-
-/* merge_units: begin func_0012F5B0 */
-#pragma push /* merge_units */
-#include "game_types.h"
-
-extern int strncpy(char* dst, const char* src, int n); /* bounded string copy */
-
-int cGameSystem_GetClientPlayerLocation(NameSlotTable* t, int i) {
-    return t->values[i];
-}
-
-void cGameSystem_SetClientPlayerLocation(NameSlotTable* t, int i, int value) {
-    t->values[i] = value;
-}
-
-char* cGameSystem_GetClientPlayerName(NameSlotTable* t, int i) {
-    return t->names[i];
-}
-
-/* Copies up to 15 characters of name into slot i and terminates it. */
-int cGameSystem_SetClientPlayerName(NameSlotTable* t, int i, const char* name) {
-    int ret;
-
-    ret = strncpy(t->names[i], name, 15);
-    t->names[i][15] = 0;
-    return ret;
-}
-static inline void merge_flush_func_0012F5B0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0012F5B0 */
-
-/* merge_units: begin func_0012F630 */
-#pragma push /* merge_units */
-typedef struct Cfg_F630 { char pad[0x24C]; int level; } Cfg_F630;
-typedef struct O_F630 { char pad[REGION_KSEL(REGION_SEL(0xB4, 0xbc), 0xbc)]; Cfg_F630* cfg; } O_F630;
-void cSFOini_GetKeyValue(char* buf);
-int sprintf(char*, const char*, ...);
-void printf(char*, int);
-void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
-extern float D_004ACC90[];
-/* size a memory pool from the configured level (MB table), log it and create it */
-void cGameSystem_InitMEM(O_F630* o)
-{
-    char buf[0x40];
-    int size;
-    int lvl = o->cfg->level;
-    if (lvl < 0) lvl = 0;
-    cSFOini_GetKeyValue(buf);
-    size = (int)(1024.0f * (1024.0f * D_004ACC90[lvl]));
-    if (!size) size = 0x800000;
-    sprintf(buf, "streamBufSize: 0x%x", size);
-    printf("streamBufSize: 0x%x\n\n", size);
-    cMemMan_Init_int_uint_uint(1, size, 16);
-}
-static inline void merge_flush_func_0012F630(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0012F630 */
+/* merge_units: end func_00132A40 */

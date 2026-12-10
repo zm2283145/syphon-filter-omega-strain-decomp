@@ -105,6 +105,12 @@ merged group never takes a skipped name either, so a stale manifest entry
 for a file that no longer exists cannot start applying to a new merged
 file.
 
+Instead of skipping units the manifests name, you can merge them and then
+run `tools/region_retarget.py --base <rev before the merge>`. It rewrites the
+region manifests to point at the merged files and units; see
+[region_retarget.md](region_retarget.md). Units whose region compiler
+overrides differ still have to be skipped.
+
 `--permute-locals N` (default 0, off) lets a Metrowerks block built with
 another MW kind join a group by reordering its leading local declarations;
 see "Compiler alternation" below.

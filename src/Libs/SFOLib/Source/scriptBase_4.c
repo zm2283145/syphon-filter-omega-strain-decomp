@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/scriptBase: 22 files, 003D7590-003D8A10
+ * Libs/SFOLib/Source/scriptBase: 27 files, 003D7590-003D8E10
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -43,7 +43,12 @@ static inline void merge_flush_func_003D7590(void) {} /* merge_units */
 
 #include "scriptBase_types.h"
 
+#if 0 /* merge_units */
 extern PtrVec* D_00554F30;  /* global enum table, ids start at 10 */
+#endif /* merge_units */
+extern char D_00554F30 []; /* merge_units */
+#define D_00554F30 (*(PtrVec **)&D_00554F30) /* merge_units */
+
 
 /* Returns the global enum descriptor for enum id 'id'. */
 int cScriptBase_getEnum(int id) {
@@ -51,6 +56,7 @@ int cScriptBase_getEnum(int id) {
 
     return D_00554F30->data[i];
 }
+#undef D_00554F30 /* merge_units */
 static inline void merge_flush_func_003D75C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D75C0 */
@@ -103,7 +109,13 @@ int std_vector_FuncDefPtr_push_back(PtrVec* v, int value); /* merge_units */
 #define std_vector_FuncDefPtr_push_back(a0, a1) ((void)std_vector_FuncDefPtr_push_back((PtrVec *)(a0), (int)(a1))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern int D_00554F20;
+#endif /* merge_units */
+extern char D_00554F20 []; /* merge_units */
+#define D_00554F20 (*(int*)&D_00554F20) /* merge_units */
+
 }
 static inline int* At(V76D0* v, unsigned int i) { return &v->data[i]; }
 static inline void* SD_Alloc_003D76D0(int n, int line)
@@ -127,6 +139,7 @@ extern "C" void cScriptBase_addGameFunc(char* name, int a, int x4, int n, int* s
     std_vector_FuncDefPtr_push_back(D_00554F20, &o);
 }
 #undef std_vector_FuncDefPtr_push_back /* merge_units */
+#undef D_00554F20 /* merge_units */
 static inline void merge_flush_func_003D76D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D76D0 */
@@ -171,23 +184,32 @@ typedef struct A_3D7960 { void* buf; char m4[0x10]; void* p14; } A_3D7960;
 typedef struct C_3D7960 { void* buf; char pad4[0x10]; void* p14; } C_3D7960;
 struct G_3D7960;
 extern "C" {
+#if 0 /* merge_units */
 extern Pool_3D7960* volatile D_00554F18;
+#endif /* merge_units */
+extern char D_00554F18 []; /* merge_units */
+#define D_00554F18 (*(Pool_3D7960 * volatile*)&D_00554F18) /* merge_units */
+
 #if 0 /* merge_units */
 extern Pool_3D7960* volatile D_00554F20;
 #endif /* merge_units */
 #define D_00554F20 (*(Pool_3D7960 * volatile*)&D_00554F20) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern Pool_3D7960* volatile D_00554F28;
 #endif /* merge_units */
+extern char D_00554F28 []; /* merge_units */
 #define D_00554F28 (*(Pool_3D7960 * volatile*)&D_00554F28) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern Pool_3D7960* volatile D_00554F30;
 #endif /* merge_units */
 #define D_00554F30 (*(Pool_3D7960 * volatile*)&D_00554F30) /* merge_units */
+
 
 
 extern int D_00554F38;
@@ -243,6 +265,7 @@ extern "C" void cScriptBase_FreeScriptSyms(void)
         D_00554F28->count--;
     }
 }
+#undef D_00554F18 /* merge_units */
 #undef D_00554F20 /* merge_units */
 #undef D_00554F28 /* merge_units */
 #undef D_00554F30 /* merge_units */
@@ -265,10 +288,12 @@ extern Node4* D_00554F18;
 
 
 
+
 #if 0 /* merge_units */
 extern Node4* D_00554F20;
 #endif /* merge_units */
 #define D_00554F20 (*(Node4 **)&D_00554F20) /* merge_units */
+
 
 
 
@@ -281,10 +306,12 @@ extern Node4* D_00554F28;
 
 
 
+
 #if 0 /* merge_units */
 extern Node4* D_00554F30;
 #endif /* merge_units */
 #define D_00554F30 (*(Node4 **)&D_00554F30) /* merge_units */
+
 
 
 
@@ -327,6 +354,7 @@ char * cMemMan_Allocate(int, int, char *, int);
 #endif /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) ((char *)cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
 
+
                       
 int cArrayCapacity_Int(int *);                           
 #if 0 /* merge_units */
@@ -335,12 +363,14 @@ int std_vector_VarDefPtr_reserve(char * , int);
 int std_vector_VarDefPtr_reserve(int a0, int a1); /* merge_units */
 #define std_vector_VarDefPtr_reserve(a0, a1) (std_vector_VarDefPtr_reserve((int)(a0), (a1))) /* merge_units */
 
+
                        
 #if 0 /* merge_units */
 int std_vector_VarDefPtr_ctor(char * );
 #endif /* merge_units */
 Rel* std_vector_VarDefPtr_ctor(Rel* r); /* merge_units */
 #define std_vector_VarDefPtr_ctor(a0) ((int)std_vector_VarDefPtr_ctor((Rel *)(a0))) /* merge_units */
+
 
                             
 #if 0 /* merge_units */
@@ -349,12 +379,14 @@ int std_vector_FuncDefPtr_reserve(char * , int);
 int std_vector_FuncDefPtr_reserve(int a0, int a1); /* merge_units */
 #define std_vector_FuncDefPtr_reserve(a0, a1) (std_vector_FuncDefPtr_reserve((int)(a0), (a1))) /* merge_units */
 
+
                        
 #if 0 /* merge_units */
 int std_vector_FuncDefPtr_ctor(char * );
 #endif /* merge_units */
 Rel* std_vector_FuncDefPtr_ctor(Rel* r); /* merge_units */
 #define std_vector_FuncDefPtr_ctor(a0) ((int)std_vector_FuncDefPtr_ctor((Rel *)(a0))) /* merge_units */
+
 
                             
 #if 0 /* merge_units */
@@ -363,12 +395,14 @@ int std_vector_EnumDefPtr_reserve(char * , int);
 int std_vector_EnumDefPtr_reserve(int a0, int a1); /* merge_units */
 #define std_vector_EnumDefPtr_reserve(a0, a1) (std_vector_EnumDefPtr_reserve((int)(a0), (a1))) /* merge_units */
 
+
                        
 #if 0 /* merge_units */
 int std_vector_EnumDefPtr_ctor(char * );
 #endif /* merge_units */
 Rel* std_vector_EnumDefPtr_ctor(Rel* r); /* merge_units */
 #define std_vector_EnumDefPtr_ctor(a0) ((int)std_vector_EnumDefPtr_ctor((Rel *)(a0))) /* merge_units */
+
 
                             
 #if 0 /* merge_units */
@@ -377,6 +411,7 @@ int std_vector_ClassDefPtr_reserve(char * , int);
 int std_vector_ClassDefPtr_reserve(int a0, int a1); /* merge_units */
 #define std_vector_ClassDefPtr_reserve(a0, a1) (std_vector_ClassDefPtr_reserve((int)(a0), (a1))) /* merge_units */
 
+
                        
 #if 0 /* merge_units */
 int std_vector_ClassDefPtr_ctor(char * );
@@ -384,11 +419,14 @@ int std_vector_ClassDefPtr_ctor(char * );
 Rel* std_vector_ClassDefPtr_ctor(Rel* r); /* merge_units */
 #define std_vector_ClassDefPtr_ctor(a0) ((int)std_vector_ClassDefPtr_ctor((Rel *)(a0))) /* merge_units */
 
+
                             
 #if 0 /* merge_units */
 extern char D_004BD3B0;
 #endif /* merge_units */
+extern char D_004BD3B0 []; /* merge_units */
 #define D_004BD3B0 (*(char*)&D_004BD3B0) /* merge_units */
+
 
 
 
@@ -401,10 +439,12 @@ extern char * D_00554F18;
 
 
 
+
 #if 0 /* merge_units */
 extern char * D_00554F20;
 #endif /* merge_units */
 #define D_00554F20 (*(char **)&D_00554F20) /* merge_units */
+
 
 
 
@@ -415,6 +455,7 @@ extern char * D_00554F28;
 
 
 
+
 #if 0 /* merge_units */
 extern char * D_00554F30;
 #endif /* merge_units */
@@ -422,8 +463,9 @@ extern char * D_00554F30;
 
 
 
+
 }
-extern "C" void cScriptBase_checkInitTypes(void) {
+extern "C" int cScriptBase_checkInitTypes(void) {
     int sp3C;
     int sp38;
     int sp34;
@@ -600,12 +642,22 @@ extern ScrMgr* D_00554F28;
 #define D_00554F28 (*(ScrMgr **)&D_00554F28) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void Alloc_Lock(int id);
+#endif /* merge_units */
+#define Alloc_Lock(a0) ((void)Alloc_Lock((a0))) /* merge_units */
+
+#if 0 /* merge_units */
 void EnableIntc(int id);
+#endif /* merge_units */
+#define EnableIntc(a0) ((void)EnableIntc((a0))) /* merge_units */
+
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int a, int size, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 void* MemberFunc_ctor(void* p, int a3, int a1, int a2, int count, int* args);
@@ -616,10 +668,12 @@ int std_vector_MemberFuncPtr_push_back(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 void cScriptBase_addGameFunc(int a3, int a1, int a2, int count, int* args, int flag);
 #endif /* merge_units */
 #define cScriptBase_addGameFunc(a0, a1, a2, a3, a4, a5) (cScriptBase_addGameFunc((char *)(a0), (a1), (a2), (a3), (a4), (signed char)(a5))) /* merge_units */
+
 
 
 
@@ -649,6 +703,8 @@ int cScriptBase_registerFunc_int_intPintPint_intP_charP_etc(int id, int a1, int 
     return 0;
 }
 #undef D_00554F28 /* merge_units */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef cScriptBase_addGameFunc /* merge_units */
 static inline void merge_flush_func_003D84F0(void) {} /* merge_units */
@@ -673,13 +729,18 @@ static inline void merge_flush_func_003D8720(void) {} /* merge_units */
 
 /* library prototypes shared by the blocks below (C linkage) */
 int sprintf(void *, const void *, ...);
+#if 0 /* merge_units */
 extern void cScriptBase_checkInitTypes(void);
+#endif /* merge_units */
+#define cScriptBase_checkInitTypes() ((void)cScriptBase_checkInitTypes()) /* merge_units */
+
 extern char* strrchr(const char*, int);
 extern int buildNameWithPrefix(const char*);
 #if 0 /* merge_units */
 extern void cScriptBase_addGameFunc(char*, int, int, int, int*, int);
 #endif /* merge_units */
 #define cScriptBase_addGameFunc(a0, a1, a2, a3, a4, a5) (cScriptBase_addGameFunc((a0), (a1), (a2), (a3), (a4), (signed char)(a5))) /* merge_units */
+
 
 
 
@@ -705,6 +766,7 @@ int cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(int a0, int a1, cons
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cScriptBase_checkInitTypes /* merge_units */
 #undef cScriptBase_addGameFunc /* merge_units */
 static inline void merge_flush_func_003D8740(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -724,11 +786,18 @@ extern Pt2_NReg* D_00554F28;
 
 
 
+
+#if 0 /* merge_units */
 extern signed char D_00499C71[];
+#endif /* merge_units */
+extern char D_00499C71 []; /* merge_units */
+#define D_00499C71 (*(signed char (*)[])&D_00499C71) /* merge_units */
+
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int, int, char*, int);
 #endif /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -737,6 +806,7 @@ void std_vector_FieldDefPtr_push_back(void*, Pt2_NEnt**);
 #endif /* merge_units */
 int std_vector_FieldDefPtr_push_back(PtrVec* v, int value); /* merge_units */
 #define std_vector_FieldDefPtr_push_back(a0, a1) ((void)std_vector_FieldDefPtr_push_back((PtrVec *)(a0), (int)(a1))) /* merge_units */
+
 
 }
 extern "C" void cScriptBase_registerField(int type, char* name, int a, int b) {
@@ -759,6 +829,7 @@ extern "C" void cScriptBase_registerField(int type, char* name, int a, int b) {
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_00554F28 /* merge_units */
+#undef D_00499C71 /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef std_vector_FieldDefPtr_push_back /* merge_units */
 static inline void merge_flush_func_003D88E0(void) {} /* merge_units */
@@ -783,61 +854,74 @@ static inline void merge_flush_func_003D8A10(void) {} /* merge_units */
 int Alloc_Lock(int);
 #endif /* merge_units */
 #define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
                                     
 #if 0 /* merge_units */
 int EnableIntc(int);
 #endif /* merge_units */
 #define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+
                                   
 #if 0 /* merge_units */
 char * cMemMan_Allocate(int, int, char *, int);
 #endif /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) ((char *)cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
+
                     
 #if 0 /* merge_units */
 int cScriptBase_checkInitTypes();
 #endif /* merge_units */
 #define cScriptBase_checkInitTypes() (cScriptBase_checkInitTypes()) /* merge_units */
+
                                   
 #if 0 /* merge_units */
 int std_vector_VarDefPtr_push_back(int, void **);
 #endif /* merge_units */
 int std_vector_VarDefPtr_push_back(); /* merge_units */
 
+
                       
 #if 0 /* merge_units */
 int memcpy(char * , char *, int);
 #endif /* merge_units */
-#define memcpy(a0, a1, a2) ((int)memcpy((void *)(a0), (const void *)(a1), (a2))) /* merge_units */
+#define memcpy(a0, a1, a2) ((int)memcpy((void *)(a0), (const void *)(a1), (unsigned int)(a2))) /* merge_units */
+
                          
 #if 0 /* merge_units */
 int sprintf(char *, char *, char * );
 #endif /* merge_units */
+
                         
 #if 0 /* merge_units */
 int strlen(const char*);
 #endif /* merge_units */
-#define strlen(a0) (strlen((const char *)(a0))) /* merge_units */
+#define strlen(a0) (strlen((a0))) /* merge_units */
+
                                     
 #if 0 /* merge_units */
 extern char D_00499C71;
 #endif /* merge_units */
 #define D_00499C71 (*(char*)&D_00499C71) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_004BD3B0;
 #endif /* merge_units */
 #define D_004BD3B0 (*(char*)&D_004BD3B0) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_004BD3C8;
 #endif /* merge_units */
+extern char D_004BD3C8 []; /* merge_units */
 #define D_004BD3C8 (*(char*)&D_004BD3C8) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int D_00554F18;
 #endif /* merge_units */
 #define D_00554F18 (*(int*)&D_00554F18) /* merge_units */
+
 
 
 #pragma push
@@ -919,22 +1003,52 @@ static inline void merge_flush_func_003D8C30(void) {} /* merge_units */
 
 /* merge_units: begin func_003D8C50 */
 #pragma push /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) ((char *)cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+#define cScriptBase_checkInitTypes() (cScriptBase_checkInitTypes()) /* merge_units */
+#define D_00499C71 (*(signed char (*)[])&D_00499C71) /* merge_units */
 #pragma mpwc_relax on
                       
 int cArrayCapacity_ctor(char *, int);                                  
-int std_vector_ClassDefPtr_push_back(char * , void **);                   
-int cArray_int_ctor(char * );                            
-int cArray_MemberFuncPtr_ctor(char * , int, int);                    
-int cArray_FieldDefPtr_ctor(char * , int, int);                    
+#if 0 /* merge_units */
+int std_vector_ClassDefPtr_push_back(char * , void **);
+#endif /* merge_units */
+int std_vector_ClassDefPtr_push_back(); /* merge_units */
+                   
+#if 0 /* merge_units */
+int cArray_int_ctor(char * );
+#endif /* merge_units */
+OwnedVec * cArray_int_ctor(); /* merge_units */
+#define cArray_int_ctor(...) ((int)cArray_int_ctor(__VA_ARGS__)) /* merge_units */
+                            
+#if 0 /* merge_units */
+int cArray_MemberFuncPtr_ctor(char * , int, int);
+#endif /* merge_units */
+struct ObjC0; struct ObjC0 * cArray_MemberFuncPtr_ctor(); /* merge_units */
+#define cArray_MemberFuncPtr_ctor(...) ((int)cArray_MemberFuncPtr_ctor(__VA_ARGS__)) /* merge_units */
+                    
+#if 0 /* merge_units */
+int cArray_FieldDefPtr_ctor(char * , int, int);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Obj003D8EF0; /* merge_units */
+#pragma pop /* merge_units */
+struct Obj003D8EF0* cArray_FieldDefPtr_ctor(struct Obj003D8EF0* obj, int* src, unsigned char flag); /* merge_units */
+#define cArray_FieldDefPtr_ctor(a0, a1, a2) ((int)cArray_FieldDefPtr_ctor((void *)(a0), (int *)(a1), (unsigned char)(a2))) /* merge_units */
+                    
 #if 0 /* merge_units */
 int strrchr(char * , int);
 #endif /* merge_units */
 #define strrchr(a0, a1) ((int)strrchr((const char *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char * D_00554F28;
 #endif /* merge_units */
 #define D_00554F28 (*(char **)&D_00554F28) /* merge_units */
+
 
 
 #pragma push
@@ -983,8 +1097,134 @@ int cScriptBase_addClass(char * arg0, int arg1, signed char arg2, signed char ar
     return F_(sl.f6C, 0x38, int);
 }
 #pragma pop
+#undef cMemMan_Allocate /* merge_units */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef cScriptBase_checkInitTypes /* merge_units */
+#undef D_00499C71 /* merge_units */
+#undef cArray_int_ctor /* merge_units */
+#undef cArray_MemberFuncPtr_ctor /* merge_units */
+#undef cArray_FieldDefPtr_ctor /* merge_units */
 #undef strrchr /* merge_units */
 #undef D_00554F28 /* merge_units */
 static inline void merge_flush_func_003D8C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D8C50 */
+
+/* merge_units: begin func_003D8E10 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+Rel* std_vector_imp_int_1_ctor(Rel* r); /* gsynth: defined below */
+#endif /* merge_units */
+Rel * std_vector_imp_int_1_ctor(); /* merge_units */
+
+#if 0 /* merge_units */
+extern OwnedVec* std_vector_imp_int_1_ctor(OwnedVec* v);
+#endif /* merge_units */
+Rel * std_vector_imp_int_1_ctor(); /* merge_units */
+#define std_vector_imp_int_1_ctor(...) ((OwnedVec *)std_vector_imp_int_1_ctor(__VA_ARGS__)) /* merge_units */
+
+
+
+/* push_back: inserts one value at the end. */
+int std_vector_ClassDefPtr_push_back(PtrVec* v, int value) {
+    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
+}
+
+OwnedVec* cArray_int_ctor(OwnedVec* v) {
+    std_vector_imp_int_1_ctor(v);
+    v->unk0C = 1;
+    return v;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_imp_int_1_ctor /* merge_units */
+static inline void merge_flush_func_003D8E10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D8E10 */
+
+/* merge_units: begin func_003D8E60 */
+#pragma push /* merge_units */
+Rel* std_vector_imp_int_1_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003D8E60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D8E60 */
+
+/* merge_units: begin func_003D8E80 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+Rel* std_vector_imp_MemberFuncPtr_1_ctor(Rel* r); /* gsynth: defined below */
+#endif /* merge_units */
+Rel * std_vector_imp_MemberFuncPtr_1_ctor(); /* merge_units */
+
+typedef struct ObjC0 {
+    char pad[0xC];
+    signed char flag;
+} ObjC0;
+
+#if 0 /* merge_units */
+extern void std_vector_imp_MemberFuncPtr_1_ctor(ObjC0*);
+#endif /* merge_units */
+Rel * std_vector_imp_MemberFuncPtr_1_ctor(); /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void std_vector_pod_int_reserve(ObjC0*, int);
+#endif /* merge_units */
+#define std_vector_pod_int_reserve(a0, a1) ((void)std_vector_pod_int_reserve((int)(a0), (a1))) /* merge_units */
+
+
+/* Constructor: base init, then std_vector_pod_int_reserve(self, *src) and flag byte at +0xC. */
+ObjC0* cArray_MemberFuncPtr_ctor(ObjC0* o, int* src, int flag) {
+    std_vector_imp_MemberFuncPtr_1_ctor(o);
+    std_vector_pod_int_reserve(o, *src);
+    o->flag = flag;
+    return o;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_pod_int_reserve /* merge_units */
+static inline void merge_flush_func_003D8E80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D8E80 */
+
+/* merge_units: begin func_003D8ED0 */
+#pragma push /* merge_units */
+Rel* std_vector_imp_MemberFuncPtr_1_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003D8ED0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D8ED0 */
+
+/* merge_units: begin func_003D8EF0 */
+#pragma push /* merge_units */
+typedef struct Obj003D8EF0 { char pad[0xC]; unsigned char flag; } Obj003D8EF0;
+extern void std_vector_imp_FieldDefPtr_1_ctor(Obj003D8EF0* obj, int* src, unsigned char flag);
+#if 0 /* merge_units */
+extern void std_vector_pod_int_reserve(Obj003D8EF0* obj, int value);
+#endif /* merge_units */
+#define std_vector_pod_int_reserve(a0, a1) ((void)std_vector_pod_int_reserve((int)(a0), (a1))) /* merge_units */
+
+
+/* Construct from src and flag; returns obj. */
+Obj003D8EF0* cArray_FieldDefPtr_ctor(Obj003D8EF0* obj, int* src, unsigned char flag)
+{
+    std_vector_imp_FieldDefPtr_1_ctor(obj, src, flag);
+    std_vector_pod_int_reserve(obj, *src);
+    obj->flag = flag;
+    return obj;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_pod_int_reserve /* merge_units */
+static inline void merge_flush_func_003D8EF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D8EF0 */

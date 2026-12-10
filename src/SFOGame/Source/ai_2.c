@@ -1,12 +1,43 @@
 /*
- * SFOGame/Source/ai: 17 files, 0016A970-0016B420
+ * SFOGame/Source/ai: 24 files, 0016A020-0016A970
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0016A970 */
+/* merge_units: begin func_0016A020 */
 #pragma push /* merge_units */
 #include "types.h"
+#pragma global_optimizer off
+/* Script_TeamEnemy: true when team a treats team b as an enemy (16x16 relation table) */
+typedef struct Pt1TeRel { unsigned char enemy : 1; unsigned char rest : 7; } Pt1TeRel;
+#if 0 /* merge_units */
+extern Pt1TeRel (*D_004EE620)[16];
+#endif /* merge_units */
+extern char D_004EE620 []; /* merge_units */
+#define D_004EE620 (*(Pt1TeRel (**)[16])&D_004EE620) /* merge_units */
+
+
+static inline int Pt1Te_IsEnemy(int a, int b)
+{
+    if (D_004EE620 && a > -1 && a < 16 && b > -1 && b < 16)
+        return D_004EE620[a][b].enemy;
+    return 0;
+}
+unsigned char Script_TeamEnemy(int* args)
+{
+    int a[1];
+    int b[1];
+    b[0] = args[1];
+    a[0] = args[0];
+    return Pt1Te_IsEnemy(*(int*)a, *(int*)b);
+}
+#undef D_004EE620 /* merge_units */
+static inline void merge_flush_func_0016A020(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A020 */
+
+/* merge_units: begin func_0016A0A0 */
+#pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
 #include "alloc_guard.h"
@@ -16,6 +47,292 @@
 int cMemMan_Deallocate();
 
 #pragma cplusplus on
+struct P_A0A0 { char pad[0x1C]; void* data; };
+extern "C" {
+#if 0 /* merge_units */
+extern void* D_004EE620;
+#endif /* merge_units */
+#define D_004EE620 (*(void **)&D_004EE620) /* merge_units */
+
+
+extern unsigned char D_004EE628;
+extern int D_004EE618;
+extern int D_004EE610;
+extern unsigned char D_005721C0;
+extern unsigned char g_IsMultiplayer;
+extern unsigned char D_005721D0;
+extern char D_0049C800[];
+extern char D_0049C650[];
+extern char D_0049C648[];
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+int cMemMan_Allocate(...); /* merge_units */
+namespace mu_func_0016A0A0 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_0016A0A0::cMemMan_Allocate /* merge_units */
+
+int NetCreateObject(int* out, int a, int b, int c, int d, int e, int f, void* g, char* h, int i);
+#if 0 /* merge_units */
+int NetGetObject(P_A0A0** out, int id);
+#endif /* merge_units */
+int NetGetObject(...); /* merge_units */
+namespace mu_func_0016A0A0 { extern "C" int NetGetObject(P_A0A0** out, int id); } /* merge_units */
+#define NetGetObject mu_func_0016A0A0::NetGetObject /* merge_units */
+
+
+
+}
+/* 0x100-byte relation matrix, allocated through a class operator new
+   (lock/unlock written out rather than AllocGuard). The non-POD
+   new-expression ends the allocation in its own block, which gives the
+   retail nop and the empty delay slot after it. */
+struct Blk_A0A0 {
+    char d[0x100];
+    Blk_A0A0() {}
+    static void* operator new(unsigned int sz, int line)
+    {
+        void* p;
+        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        g_ProfileLockDepth++;
+        p = cMemMan_Allocate(0, sz, D_0049C650, line);
+        if (g_ProfileLockEnabled) EnableIntc(9);
+        g_ProfileLockDepth--;
+        return p;
+    }
+};
+static inline void* Alloc_A0A0(int line) { return new (line) Blk_A0A0; }
+static inline void Set_A0A0(void* nv)
+{
+    void* old = D_004EE620;
+    if (old && !D_004EE628)
+    {
+        AllocGuard g;
+        cMemMan_Deallocate(0, old, D_0049C800, 0x1FE);
+    }
+    D_004EE620 = nv;
+}
+extern "C" int cTeam_TeamNetCreate(void)
+{
+    
+    if (g_IsMultiplayer ? D_005721C0 : 1) {
+        if (D_005721D0 && !D_004EE618) {
+            int id;
+            P_A0A0* p;
+            if (!NetCreateObject(&id, 1, 4, 0, 0, 0, 0, D_004EE620, D_0049C648, D_004EE610)
+                && !NetGetObject(&p, id)) {
+                void* old = D_004EE620;
+                void* nv = p->data;
+                if (old && !D_004EE628) {
+                    AllocGuard g;
+                    cMemMan_Deallocate(0, old, D_0049C800, 0x1FE);
+                }
+                D_004EE620 = nv;
+                D_004EE628 = 1;
+            }
+        } else if (!D_005721D0) {
+            { void* nv = Alloc_A0A0(0x806); Set_A0A0(nv); }
+        }
+    } else {
+        { void* nv = Alloc_A0A0(0x80B); Set_A0A0(nv); }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004EE620 /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
+#undef NetGetObject /* merge_units */
+static inline void merge_flush_func_0016A0A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A0A0 */
+
+/* merge_units: begin func_0016A450 */
+#pragma push /* merge_units */
+#define D_004EE620 (*(void **)&D_004EE620) /* merge_units */
+#pragma cplusplus on
+extern "C" {
+unsigned int D_0048A100[4] = { 0x1, 0x0, 0x0, 0x0 };
+#if 0 /* merge_units */
+extern unsigned char D_005723C8;
+#endif /* merge_units */
+extern char D_005723C8 []; /* merge_units */
+#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+
+
+}
+extern "C" void cTeam_TeamDeleteCallback(void)
+{
+    if (!D_005723C8)
+        D_005723C8 = 1;
+    {
+    void* p = D_004EE620;
+    if (p && !D_004EE628) {
+        AllocGuard g;
+        cMemMan_Deallocate(0, p, D_0049C650, 0x6FE);
+    }
+    D_004EE620 = 0;
+    D_004EE628 = 0;
+    (*(signed char*)D_0048A100) = 1;
+    }
+    D_005723C8 = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004EE620 /* merge_units */
+#undef D_005723C8 /* merge_units */
+static inline void merge_flush_func_0016A450(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A450 */
+
+/* merge_units: begin func_0016A550 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern char D_005723C8[];
+#endif /* merge_units */
+#define D_005723C8 ((char*)&D_005723C8) /* merge_units */
+
+
+
+
+
+void cTeam_TeamUpdateCallback(void) {
+    int v1;
+    int cond;
+
+    v1 = *(unsigned char*)(char*)D_005723C8;
+    cond = v1 != 0;
+    v1 = 0 + 1;
+    if (cond) goto L0016A568;
+    *(char*)(char*)D_005723C8 = v1;
+L0016A568:;
+    *(char*)(char*)D_005723C8 = 0;
+    goto ret;
+ret:;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_005723C8 /* merge_units */
+static inline void merge_flush_func_0016A550(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A550 */
+
+/* merge_units: begin func_0016A580 */
+#pragma push /* merge_units */
+#define D_004EE620 (*(void **)&D_004EE620) /* merge_units */
+#pragma cplusplus on
+struct P_A580 { char pad[0x1C]; void* data; };
+extern "C" {
+#if 0 /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#endif /* merge_units */
+namespace mu_func_0016A580 { extern "C" void cMemMan_Deallocate(int pool, void* p, char* file, int line); } /* merge_units */
+#define cMemMan_Deallocate mu_func_0016A580::cMemMan_Deallocate /* merge_units */
+
+
+
+#if 0 /* merge_units */
+int NetGetObject(P_A580** out);
+#endif /* merge_units */
+namespace mu_func_0016A580 { extern "C" int NetGetObject(P_A580** out); } /* merge_units */
+#define NetGetObject mu_func_0016A580::NetGetObject /* merge_units */
+
+
+
+}
+#pragma define_section REENT_DTOR ".dtors_drop" far_absolute RX
+struct Reent_A580 { Reent_A580() { if (!(*(unsigned char*)&D_005723C8)) (*(unsigned char*)&D_005723C8) = 1; } __declspec(weak) __declspec(REENT_DTOR) ~Reent_A580() { (*(unsigned char*)&D_005723C8) = 0; } };
+extern "C" void cTeam_TeamCreationCallback(void)
+{
+    Reent_A580 r;
+    {
+        P_A580* p;
+        if (!NetGetObject(&p)) {
+            void* old = D_004EE620;
+            void* nv = p->data;
+            if (old && !D_004EE628) {
+                AllocGuard g;
+                cMemMan_Deallocate(0, old, D_0049C800, 0x1FE);
+            }
+            D_004EE620 = nv;
+            D_004EE628 = 1;
+        }
+    }
+}
+#undef D_004EE620 /* merge_units */
+#undef cMemMan_Deallocate /* merge_units */
+#undef NetGetObject /* merge_units */
+static inline void merge_flush_func_0016A580(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A580 */
+
+/* merge_units: begin func_0016A690 */
+#pragma push /* merge_units */
+typedef struct ThreadParams { int priority; int count; int flags; unsigned char attr; } ThreadParams;
+extern int NetRegisterObjectStart(int a);
+extern int NetObjectField(int* out, int a, int b, int c, int size, ThreadParams* params);
+extern int NetRegisterStructure(int* out, char* name, int size);
+extern int NetRegisterRemoteObjectCallback(int handle, void* f1, void* f2, void* f3);
+extern void cTeam_TeamCreationCallback(void);
+extern void cTeam_TeamUpdateCallback(void);
+extern void cTeam_TeamDeleteCallback(void);
+
+/* Initialises the service: creates its worker and handle and installs the callbacks; returns 1 on success. */
+unsigned char cTeam_InitNet(int a)
+{
+    unsigned char result;
+    ThreadParams params;
+    int worker;
+    int handle;
+    params.priority = 100;
+    result = 0;
+    params.flags = 0;
+    params.count = 1;
+    params.attr = 0x40;
+    if (NetRegisterObjectStart(a) == 0 &&
+        NetObjectField(&worker, 0, 1, 1, 0x100, &params) == 0 &&
+        NetRegisterStructure(&handle, "cTeamDataStruct", 0x100) == 0 &&
+        NetRegisterRemoteObjectCallback(handle, cTeam_TeamCreationCallback, cTeam_TeamUpdateCallback, cTeam_TeamDeleteCallback) == 0) {
+        result = 1;
+        D_004EE610 = handle;
+    }
+    return result;
+}
+static inline void merge_flush_func_0016A690(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A690 */
+
+/* merge_units: begin func_0016A750 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct TeamRel {
+    unsigned char hostile : 1;
+};
+
+extern "C" void cTeam_InitTeamData(TeamRel (*r)[16])
+{
+    int i, j;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++)
+            r[i][j].hostile = 0;
+        for (j = 4; j < 16; j++)
+            r[i][j].hostile = 1;
+    }
+    for (i = 4; i < 16; i++) {
+        for (j = 0; j < 4; j++)
+            r[i][j].hostile = 1;
+        for (j = 4; j < 16; j++)
+            r[i][j].hostile = 0;
+    }
+}
+static inline void merge_flush_func_0016A750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A750 */
+
+/* merge_units: begin func_0016A970 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+
+#pragma cplusplus on
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
@@ -23,13 +340,23 @@ int cMemMan_Deallocate();
 
 extern "C" {
 int cMemMan_Allocate(...);
+#if 0 /* merge_units */
 int cTeam_TeamNetCreate(...);
+#endif /* merge_units */
+namespace mu_func_0016A970 { extern "C" int cTeam_TeamNetCreate(...); } /* merge_units */
+#define cTeam_TeamNetCreate mu_func_0016A970::cTeam_TeamNetCreate /* merge_units */
+
+#if 0 /* merge_units */
 int cTeam_InitTeamData(...);
+#endif /* merge_units */
+namespace mu_func_0016A970 { extern "C" int cTeam_InitTeamData(...); } /* merge_units */
+#define cTeam_InitTeamData mu_func_0016A970::cTeam_InitTeamData /* merge_units */
+
 #if 0 /* merge_units */
 extern unsigned char D_0048A100;
 #endif /* merge_units */
-extern char D_0048A100 []; /* merge_units */
 #define D_0048A100 (*(unsigned char*)&D_0048A100) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern char D_0049C650;
@@ -37,15 +364,13 @@ extern char D_0049C650;
 extern char D_0049C650 []; /* merge_units */
 #define D_0049C650 (*(char*)&D_0049C650) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int D_004EE620;
 #endif /* merge_units */
-extern char D_004EE620 []; /* merge_units */
 #define D_004EE620 (*(int*)&D_004EE620) /* merge_units */
 
-extern unsigned char D_004EE628;
 extern unsigned char g_ProfileLockEnabled;
-extern unsigned char g_IsMultiplayer;
 }
 extern "C" void cTeam_Init(void) {
     int temp_s0;
@@ -71,6 +396,8 @@ extern "C" void cTeam_Init(void) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cTeam_TeamNetCreate /* merge_units */
+#undef cTeam_InitTeamData /* merge_units */
 #undef D_0048A100 /* merge_units */
 #undef D_0049C650 /* merge_units */
 #undef D_004EE620 /* merge_units */
@@ -91,6 +418,7 @@ extern void* D_004EE620;
 
 
 
+
 #if 0 /* merge_units */
 extern signed char D_0048A100;
 #endif /* merge_units */
@@ -100,11 +428,12 @@ extern signed char D_0048A100;
 
 
 
-extern unsigned char D_005723C8;
+
 #if 0 /* merge_units */
-extern char D_0049C650[];
+extern unsigned char D_005723C8;
 #endif /* merge_units */
-#define D_0049C650 ((char*)&D_0049C650) /* merge_units */
+#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+
 
 
 
@@ -125,7 +454,7 @@ extern "C" void cTeam_Reset(void)
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004EE620 /* merge_units */
 #undef D_0048A100 /* merge_units */
-#undef D_0049C650 /* merge_units */
+#undef D_005723C8 /* merge_units */
 static inline void merge_flush_func_0016AA80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016AA80 */
@@ -384,6 +713,7 @@ extern MName D_004EE5C8;
 extern char D_004EE5C8 []; /* merge_units */
 #define D_004EE5C8 (*(MName*)&D_004EE5C8) /* merge_units */
 
+
 extern char g_NpcThinkList[];
 MName* cMessage_Name(Msg* m);
 Actor* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
@@ -396,7 +726,9 @@ void std_list_cActiveListItemPtr_begin_void_2(It* r, void* l);
 struct IterRet; /* merge_units */
 struct IterContainer; /* merge_units */
 void std_list_cActiveListItemPtr_begin_void_2(IterRet* out, IterContainer* c); /* merge_units */
-#define std_list_cActiveListItemPtr_begin_void_2(a0, a1) (std_list_cActiveListItemPtr_begin_void_2((IterRet *)(a0), (IterContainer *)(a1))) /* merge_units */
+namespace mu_func_0016ADB0 { extern "C" void std_list_cActiveListItemPtr_begin_void_2(It* r, void* l); } /* merge_units */
+#define std_list_cActiveListItemPtr_begin_void_2 mu_func_0016ADB0::std_list_cActiveListItemPtr_begin_void_2 /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -405,14 +737,18 @@ void std_list_cActiveListItemPtr_end_void_2(It* r, void* l);
 struct IterRet; /* merge_units */
 struct IterContainer; /* merge_units */
 void std_list_cActiveListItemPtr_end_void_2(IterRet* out, IterContainer* c); /* merge_units */
-#define std_list_cActiveListItemPtr_end_void_2(a0, a1) (std_list_cActiveListItemPtr_end_void_2((IterRet *)(a0), (IterContainer *)(a1))) /* merge_units */
+namespace mu_func_0016ADB0 { extern "C" void std_list_cActiveListItemPtr_end_void_2(It* r, void* l); } /* merge_units */
+#define std_list_cActiveListItemPtr_end_void_2 mu_func_0016ADB0::std_list_cActiveListItemPtr_end_void_2 /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void cConstLListIterator_cActiveListItemPtr_ctor(It* d, It* s);
 #endif /* merge_units */
 Word* cConstLListIterator_cActiveListItemPtr_ctor(Word* dst, Word* src); /* merge_units */
-#define cConstLListIterator_cActiveListItemPtr_ctor(a0, a1) ((void)cConstLListIterator_cActiveListItemPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
+namespace mu_func_0016ADB0 { extern "C" void cConstLListIterator_cActiveListItemPtr_ctor(It* d, It* s); } /* merge_units */
+#define cConstLListIterator_cActiveListItemPtr_ctor mu_func_0016ADB0::cConstLListIterator_cActiveListItemPtr_ctor /* merge_units */
+
 
 
 }
@@ -550,11 +886,12 @@ extern char D_004EE5C8[];
 #define D_004EE5C8 ((char*)&D_004EE5C8) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int cMessage_ctor_cMessageNameR(cActionMsg*, int);
 #endif /* merge_units */
 int cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 extern int cSystem_ctor(void*, int);
 
@@ -565,7 +902,7 @@ void* cAISoundSystem_ctor(void* self) {
 }
 
 /* Builds an action message carrying sender and target identities (event byte ends as 2). */
-cActionMsg* cAISoundSystemGobjToGobjMessage_ctor(cActionMsg* msg, int* sender, int* target, int action) {
+cActionMsg* cAISoundSystemGobjToGobjMessage_ctor(cActionMsg* msg, int* sender, int* target, int action) { extern int cMessage_ctor_cMessageNameR(cActionMsg*, int); /* merge_units */
     cMessage_ctor_cMessageNameR(msg, (int)D_004EE5C8);
     msg->base.vtable = D_004D92A0;
     msg->event = 0;
@@ -580,7 +917,6 @@ cActionMsg* cAISoundSystemGobjToGobjMessage_ctor(cActionMsg* msg, int* sender, i
     return msg;
 }
 #undef D_004EE5C8 /* merge_units */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
 static inline void merge_flush_func_0016B340(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016B340 */
@@ -608,18 +944,19 @@ extern char D_004EE5C8[];
 #endif /* merge_units */
 #define D_004EE5C8 ((char*)&D_004EE5C8) /* merge_units */
 
+
 extern void cAISoundSystemGOBJPositionMessage_dtor();
 extern void cAISoundSystemGOBJPositionMessage_Clone();
 void * const D_004D9850[8] = { (void*)0x0, (void*)0x0, (void*)cAISoundSystemGOBJPositionMessage_dtor, (void*)cAISoundSystemGOBJPositionMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(M_B420* m, void* type);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 
 static inline void C1_B420(M_B420* m, float a, float b, signed char k)
-{
+{ extern void cMessage_ctor_cMessageNameR(M_B420* m, void* type); /* merge_units */
     cMessage_ctor_cMessageNameR(m, D_004EE5C8);
     m->vt = D_004D92A0;
     m->on = 0;
@@ -644,7 +981,6 @@ M_B420* cAISoundSystemGOBJPositionMessage_ctor(M_B420* self, float a, float b, i
 }
 #pragma peephole reset
 #undef D_004EE5C8 /* merge_units */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
 static inline void merge_flush_func_0016B420(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016B420 */
@@ -661,12 +997,12 @@ static inline void merge_flush_func_0016B420(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern int cMessage_ctor_cMessageNameR(cActionMsg*, int);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (void *)(a1))) /* merge_units */
 
 
 
 
-cActionMsg* cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(cActionMsg* msg, int* sender, int action, float amplitude, float f2C) {
+
+cActionMsg* cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(cActionMsg* msg, int* sender, int action, float amplitude, float f2C) { extern int cMessage_ctor_cMessageNameR(cActionMsg*, int); /* merge_units */
     cMessage_ctor_cMessageNameR(msg, (int)D_004EE5C8);
     msg->base.vtable = D_004D92A0;
     msg->event = 0;
@@ -678,7 +1014,6 @@ cActionMsg* cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_f
     return msg;
 }
 #undef D_004EE5C8 /* merge_units */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
 static inline void merge_flush_func_0016B4F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016B4F0 */
@@ -705,7 +1040,9 @@ void cAITarget_UpdateLOS(SfAiPerception*,Actor_0016B580*);
 struct Perc; /* merge_units */
 struct AObj; /* merge_units */
 void cAITarget_UpdateLOS(Perc* self, AObj* obj); /* merge_units */
-#define cAITarget_UpdateLOS(a0, a1) (cAITarget_UpdateLOS((Perc *)(a0), (AObj *)(a1))) /* merge_units */
+namespace mu_func_0016B580 { extern "C" void cAITarget_UpdateLOS(SfAiPerception*,Actor_0016B580*); } /* merge_units */
+#define cAITarget_UpdateLOS mu_func_0016B580::cAITarget_UpdateLOS /* merge_units */
+
 
 
 void __register_global_object(void*,void*,void*);
@@ -713,21 +1050,27 @@ void __register_global_object(void*,void*,void*);
 void std_list_cTargetAwarenessPtr_end_void(void*,void*);
 #endif /* merge_units */
 void std_list_cTargetAwarenessPtr_end_void(Iter* out, Tree* t); /* merge_units */
-#define std_list_cTargetAwarenessPtr_end_void(a0, a1) (std_list_cTargetAwarenessPtr_end_void((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+namespace mu_func_0016B580 { extern "C" void std_list_cTargetAwarenessPtr_end_void(void*,void*); } /* merge_units */
+#define std_list_cTargetAwarenessPtr_end_void mu_func_0016B580::std_list_cTargetAwarenessPtr_end_void /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void cLListIterator_cTargetAwarenessPtr_ctor(void*,void*);
 #endif /* merge_units */
 Word* cLListIterator_cTargetAwarenessPtr_ctor(Word* dst, Word* src); /* merge_units */
-#define cLListIterator_cTargetAwarenessPtr_ctor(a0, a1) ((void)cLListIterator_cTargetAwarenessPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
+namespace mu_func_0016B580 { extern "C" void cLListIterator_cTargetAwarenessPtr_ctor(void*,void*); } /* merge_units */
+#define cLListIterator_cTargetAwarenessPtr_ctor mu_func_0016B580::cLListIterator_cTargetAwarenessPtr_ctor /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void std_list_cTargetAwarenessPtr_begin(void*,void*);
 #endif /* merge_units */
 void std_list_cTargetAwarenessPtr_begin(Iter* out, PtrVec* v); /* merge_units */
-#define std_list_cTargetAwarenessPtr_begin(a0, a1) (std_list_cTargetAwarenessPtr_begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+namespace mu_func_0016B580 { extern "C" void std_list_cTargetAwarenessPtr_begin(void*,void*); } /* merge_units */
+#define std_list_cTargetAwarenessPtr_begin mu_func_0016B580::std_list_cTargetAwarenessPtr_begin /* merge_units */
+
 
 
 void cPlane_dtor(void*,int);
@@ -1009,7 +1352,9 @@ int cTargetManager_IsLosBlocked(void* mgr, AObj* a, AObj* b, int c, int d);
 unsigned char cAITarget_TestPointInViewCone(Perc* self, V_0016BBB0* p, int x, int mode);
 #endif /* merge_units */
 unsigned char cAITarget_TestPointInViewCone(void*, void*, int, int); /* merge_units */
-#define cAITarget_TestPointInViewCone(a0, a1, a2, a3) (cAITarget_TestPointInViewCone((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_0016BBB0 { extern "C" unsigned char cAITarget_TestPointInViewCone(Perc* self, V_0016BBB0* p, int x, int mode); } /* merge_units */
+#define cAITarget_TestPointInViewCone mu_func_0016BBB0::cAITarget_TestPointInViewCone /* merge_units */
+
 
 
 void cAITarget_SetAwarenessVisible(Perc* self, AObj* o, unsigned char a, unsigned char b);
@@ -1017,7 +1362,9 @@ AObj* cHuman_GetFlashlightGobj(AObj* o);
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void*, void*);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((a0), (a1))) /* merge_units */
+namespace mu_func_0016BBB0 { extern "C" void cMessage_ctor_cMessageNameR(void*, void*); } /* merge_units */
+#define cMessage_ctor_cMessageNameR mu_func_0016BBB0::cMessage_ctor_cMessageNameR /* merge_units */
+
 
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 void* cMessage_dtor(void*, short);
@@ -1170,7 +1517,9 @@ struct S_C1E0 { char pad[0x3C]; H_C1E0* h; };
 #if 0 /* merge_units */
 extern "C" void cAITarget_TestPointInViewCone(S_C1E0* self, R_C1E0* r, int x, int mode);
 #endif /* merge_units */
-#define cAITarget_TestPointInViewCone(a0, a1, a2, a3) ((void)cAITarget_TestPointInViewCone((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_0016C1E0 { extern "C" void cAITarget_TestPointInViewCone(S_C1E0* self, R_C1E0* r, int x, int mode); } /* merge_units */
+#define cAITarget_TestPointInViewCone mu_func_0016C1E0::cAITarget_TestPointInViewCone /* merge_units */
+
 
 
 

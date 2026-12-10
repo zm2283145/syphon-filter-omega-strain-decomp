@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiQuickChat: 10 files, 002B0E80-002B1350
+ * SFOGame/Source/GuiQuickChat: 13 files, 002B0E80-002B1B30
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -53,6 +53,7 @@ void Global_SetLocation(struct Hum_2B0F00* h, int key); /* merge_units */
 
 
 
+
 /* Script native: SetLocation(object, location). */
 int Script_SetLocation(ScriptArg* args) {
     int loc[1];
@@ -87,11 +88,13 @@ void cMessage_ctor_cMessageNameR(Msg_2B0F00* m, void* type);
 void cMessage_ctor_cMessageNameR(void* msg, void* type); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(Msg_2B0F00* m, Hum_2B0F00* h, int a);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+
 
 void* cMessage_dtor(void* m, short flags);
 
@@ -150,6 +153,7 @@ extern void Libc_Strcpy(char* d, const char* s);
 char* Libc_Strcpy(char*, const char*); /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (a1))) /* merge_units */
 
+
 extern void cInfoBar_AddMessage(void* list, char* text, void* a, int b, int c);
 #pragma opt_propagation off
 void GuiQuickChat_HandleMessage(int a, int b, int id)
@@ -194,6 +198,7 @@ extern G_2B1280* g_LocalPlayer;
 #endif /* merge_units */
 extern char g_LocalPlayer []; /* merge_units */
 #define g_LocalPlayer (*(G_2B1280 **)&g_LocalPlayer) /* merge_units */
+
 int cGameSystem_GetClientPlayerLocation(void* list, int idx); }
 static inline unsigned char Has_2B1280(O_2B1280* o)
 {
@@ -244,11 +249,13 @@ char* nGlobalization_GetString_int(int);
 #endif /* merge_units */
 #define nGlobalization_GetString_int(a0) (nGlobalization_GetString_int((a0))) /* merge_units */
 
+
     
 #if 0 /* merge_units */
 char* nGlobalization_GetString_charP(char*);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) (nGlobalization_GetString_charP((a0))) /* merge_units */
+
 
     void cInfoBar_AddMessage(void*,char*,void*,int,int=0);
     char* Libc_Strcpy(char*, const char*);
@@ -258,12 +265,14 @@ int cGameSystem_GetClientPlayerLocation(void*,int);
 #endif /* merge_units */
 #define cGameSystem_GetClientPlayerLocation(a0, a1) (cGameSystem_GetClientPlayerLocation((a0), (a1))) /* merge_units */
 
+
     void cHud_DeactivateQuickChat(void*);
     
 #if 0 /* merge_units */
 char* nGlobalization_GetStringTag(int);
 #endif /* merge_units */
 #define nGlobalization_GetStringTag(a0) (nGlobalization_GetStringTag((a0))) /* merge_units */
+
 
     void GuiTextWidget_SetText(void*,char*,int);
     void GuiWidget_SendMessage(void*,void*,int,int,int=0);
@@ -275,12 +284,14 @@ extern unsigned char D_0048BD10[];
 extern char D_0048BD10 []; /* merge_units */
 #define D_0048BD10 ((unsigned char*)&D_0048BD10) /* merge_units */
 
+
     extern char D_0048BD14[],D_004ABEB8[],D_004ABEC8[],D_004ABED0[],D_004ABED8[],D_004ABEE8[],D_004ABEF8[],D_004DCF10[],D_004DE630[],g_Game[],D_0052ACD8[],D_00587C90[];
     
 #if 0 /* merge_units */
 extern State* g_LocalPlayer;
 #endif /* merge_units */
 #define g_LocalPlayer (*(State **)&g_LocalPlayer) /* merge_units */
+
 
 }
 static inline unsigned char B13Has(Entity* e) {
@@ -452,12 +463,14 @@ static inline void merge_flush_func_002B1350(void) {} /* merge_units */
 
 /* merge_units: begin func_002B1970 */
 #pragma push /* merge_units */
+#define nGlobalization_GetString_charP(a0) (nGlobalization_GetString_charP((a0))) /* merge_units */
 typedef struct Row2B1970 { unsigned char flag; char p1[3]; int vals[4]; } Row2B1970;
 typedef struct S2B1970 { char p0[0x48]; int sel; void* labels[4]; } S2B1970;
 #if 0 /* merge_units */
 extern Row2B1970 D_0048BD10[];
 #endif /* merge_units */
 #define D_0048BD10 ((Row2B1970*)&D_0048BD10) /* merge_units */
+
 
 
 extern char D_004ABEE8[];
@@ -467,6 +480,7 @@ extern char D_004ABEF8[];
 extern void GuiTextWidget_SetText(void* w, char* text, int flags);
 #endif /* merge_units */
 #define GuiTextWidget_SetText(a0, a1, a2) (GuiTextWidget_SetText((a0), (a1), (a2))) /* merge_units */
+
 
 
 /* Resets the selection and relabels the four value buttons from the table row. */
@@ -484,6 +498,7 @@ void GuiQuickChat_Reset(S2B1970* s)
         }
     }
 }
+#undef nGlobalization_GetString_charP /* merge_units */
 #undef D_0048BD10 /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 static inline void merge_flush_func_002B1970(void) {} /* merge_units */
@@ -492,6 +507,7 @@ static inline void merge_flush_func_002B1970(void) {} /* merge_units */
 
 /* merge_units: begin func_002B1A50 */
 #pragma push /* merge_units */
+#define nGlobalization_GetString_charP(a0) (nGlobalization_GetString_charP((a0))) /* merge_units */
 typedef struct Row2B1A50 { unsigned char flag; char p1[3]; int vals[4]; } Row2B1A50;
 typedef struct S2B1A50 { char p0[0x48]; int sel; void* labels[4]; } S2B1A50;
 #if 0 /* merge_units */
@@ -500,10 +516,12 @@ extern Row2B1A50 D_0048BD10[];
 #define D_0048BD10 ((Row2B1A50*)&D_0048BD10) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiTextWidget_SetText(void* w, char* text, int flags);
 #endif /* merge_units */
 #define GuiTextWidget_SetText(a0, a1, a2) (GuiTextWidget_SetText((a0), (a1), (a2))) /* merge_units */
+
 
 
 /* Relabels the four value buttons from the table row. */
@@ -520,8 +538,68 @@ void GuiQuickChat_UpdateDirText(S2B1A50* s)
         }
     }
 }
+#undef nGlobalization_GetString_charP /* merge_units */
 #undef D_0048BD10 /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 static inline void merge_flush_func_002B1A50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002B1A50 */
+
+/* merge_units: begin func_002B1B30 */
+#pragma push /* merge_units */
+typedef struct Slot { char pad[0x4C]; int id; } Slot;
+extern int GuiWidget_FindChild_charP(void* self, const char* name);
+extern void GuiWidget_onAdd(void* self);
+
+/* Looks up four numbered children by name into the ids at +0x4C, then finishes setup. */
+void GuiQuickChat_onAdd(void* self)
+{
+    char buf[0x20];
+    int i;
+    Slot* slot;
+    for (i = 0, slot = (Slot*)self; i < 4; i++) {
+        sprintf(buf, "dpad%d", i);
+        slot->id = GuiWidget_FindChild_charP(self, buf);
+        slot = (Slot*)((int*)slot + 1);
+    }
+    GuiWidget_onAdd(self);
+}
+static inline void merge_flush_func_002B1B30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B1B30 */
+
+/* merge_units: begin func_002B1BB0 */
+#pragma push /* merge_units */
+extern char D_004DDE60[];   /* GuiQuickChat vtable */
+#if 0 /* merge_units */
+extern void GuiWidget_ctor(GuiWidget* self);
+#endif /* merge_units */
+void GuiWidget_ctor(void* self); /* merge_units */
+#define GuiWidget_ctor(a0) (GuiWidget_ctor((void *)(a0))) /* merge_units */
+
+
+
+/* GuiQuickChat constructor. */
+GuiQuickChat* GuiQuickChat_ctor(GuiQuickChat* self) {
+    GuiWidget_ctor(&self->base);
+    self->base.vtable = D_004DDE60;
+    self->unk48 = 0;
+    return self;
+}
+#undef GuiWidget_ctor /* merge_units */
+static inline void merge_flush_func_002B1BB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B1BB0 */
+
+/* merge_units: begin func_002B1BF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new_init.h"
+
+/* Factory: allocate, run the base constructor, set the vtable and members. */
+extern "C" { char D_004ABF30[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiQuickChat_Create, 0x5C, D_004ABF30, GuiWidget_ctor, D_004DDE60,
+                           GN_W(0x48, 0))
+static inline void merge_flush_func_002B1BF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B1BF0 */

@@ -1,14 +1,20 @@
 /*
- * main/MoviePlayer: 23 files, 003F6FA0-003F8220
+ * Libs/SFOLib/Source/MoviePlayer: 30 files, 003F6FA0-003F8390
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_003F6FA0 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #include "types.h"
+#if 0 /* merge_units */
 extern unsigned char D_0055C740;
+#endif /* merge_units */
+extern char D_0055C740 []; /* merge_units */
+#define D_0055C740 (*(unsigned char*)&D_0055C740) /* merge_units */
+
 extern volatile int D_0055C210;
 extern volatile int D_0055C218;
 extern int sceGsSyncV(int);
@@ -22,6 +28,8 @@ void startDisplay(int id)
     D_0055C210 = 1;
     D_0055C218 = 0;
 }
+#undef D_0055C740 /* merge_units */
+static inline void merge_flush_func_003F6FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F6FA0 */
 
@@ -46,6 +54,7 @@ int handler_endimage(void)
     return 0;
 }
 #pragma pop
+static inline void merge_flush_func_003F7010(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7010 */
 
@@ -59,13 +68,16 @@ extern char D_0055C380[];
 #if 0 /* merge_units */
 extern T5EA0 D_0055C460;
 #endif /* merge_units */
+extern char D_0055C460 []; /* merge_units */
 #define D_0055C460 (*(T5EA0*)&D_0055C460) /* merge_units */
+
 
 extern volatile int D_0055C5A8;
 #if 0 /* merge_units */
 extern volatile unsigned char D_0055C740;
 #endif /* merge_units */
 #define D_0055C740 (*(volatile unsigned char*)&D_0055C740) /* merge_units */
+
 
 extern char D_00571CF0[];
 extern int sceGsSyncPath(int, int);
@@ -136,11 +148,13 @@ int vblankHandler(void)
 }
 #undef D_0055C460 /* merge_units */
 #undef D_0055C740 /* merge_units */
+static inline void merge_flush_func_003F7060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7060 */
 
 /* merge_units: begin func_003F72D0 */
 #pragma push /* merge_units */
+#define D_0055C740 (*(unsigned char*)&D_0055C740) /* merge_units */
 typedef unsigned long u_long64;
 typedef unsigned int u_int;
 typedef __int128 u_long128;
@@ -223,6 +237,8 @@ u_long128* setImageTag(void* buf, u_long128* tex, int skip, int w, int h)
     sceGifPkTerminate(&pk);
     return ret;
 }
+#undef D_0055C740 /* merge_units */
+static inline void merge_flush_func_003F72D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F72D0 */
 
@@ -235,6 +251,7 @@ int readBufEndGet(T76C0* t, int n)
     t->count -= k;
     return k;
 }
+static inline void merge_flush_func_003F76C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F76C0 */
 
@@ -248,6 +265,7 @@ int readBufBeginGet(T7710* t, char** out)
         *out = t->data + (t->size + (t->head - c)) % t->size;
     return t->count;
 }
+static inline void merge_flush_func_003F7710(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7710 */
 
@@ -262,6 +280,7 @@ int readBufEndPut(T7770* t, int n)
     t->count += k;
     return k;
 }
+static inline void merge_flush_func_003F7770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7770 */
 
@@ -275,6 +294,7 @@ int readBufBeginPut(T77F0* t, char** out)
         *out = t->data + t->head;
     return f;
 }
+static inline void merge_flush_func_003F77F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F77F0 */
 
@@ -289,6 +309,7 @@ int readBufBeginPut(T77F0* t, char** out)
 
 void readBufDelete(void) {
 }
+static inline void merge_flush_func_003F7830(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7830 */
 
@@ -303,6 +324,7 @@ void readBufCreate(BigBuf* self)
     self->unk50000 = 0;
     self->capacity = 0x50000;
 }
+static inline void merge_flush_func_003F7840(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7840 */
 
@@ -331,6 +353,7 @@ int strFileRead(Stream3F7* s, void* data, int size)
     }
     return result;
 }
+static inline void merge_flush_func_003F7870(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7870 */
 
@@ -349,6 +372,7 @@ int strFileClose(S78F0* s) {
     }
     return 1;
 }
+static inline void merge_flush_func_003F78F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F78F0 */
 
@@ -364,14 +388,18 @@ typedef struct FileInfo {
     char file[4];
 } FileInfo;
 
+#if 0 /* merge_units */
 extern void cFileMan_EncodeFilename_charP_cFileManR(void* file, char* name, char* src);
+#endif /* merge_units */
+int cFileMan_EncodeFilename_charP_cFileManR(void*, void*, int*); /* merge_units */
+
 extern int cFileMan_Open(void* file);
 extern int cFileMan_GetSize(void* file);
 extern int sceSifAllocIopHeap(int size);
 extern int cFileMan_GetCDSector(void* file);
 
 /* Opens the file named at src+4 and caches its size/buffer/handle; returns success. */
-unsigned char strFileOpen(FileInfo* self, char* src) {
+unsigned char strFileOpen(FileInfo* self, char* src) { extern void cFileMan_EncodeFilename_charP_cFileManR(void* file, char* name, char* src); /* merge_units */
     cFileMan_EncodeFilename_charP_cFileManR(self->file, src + 4, src);
     self->ok = (unsigned char)cFileMan_Open(self->file) == 0;
     if (self->ok) {
@@ -387,6 +415,7 @@ unsigned char strFileOpen(FileInfo* self, char* src) {
     }
     return self->ok;
 }
+static inline void merge_flush_func_003F7950(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7950 */
 
@@ -436,13 +465,19 @@ static inline void Kick_3F79F0(void* tag, int qwc)
     Kick_3F79F0((void*)0x70000000, 0xA);
     D_005382C0 = 1;
 }
+static inline void merge_flush_func_003F79F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F79F0 */
 
 /* merge_units: begin func_003F7BD0 */
 #pragma push /* merge_units */
 typedef unsigned int u32;
+#if 0 /* merge_units */
 extern char D_0055C540;
+#endif /* merge_units */
+extern char D_0055C540 []; /* merge_units */
+#define D_0055C540 (*(char*)&D_0055C540) /* merge_units */
+
 void audioDecBeginPut(void* q, char** p1, int* n1, char** p2, int* n2);
 void audioDecEndPut(void* q, int n);
 void* memcpy(void* d, const void* s, unsigned int n);
@@ -509,6 +544,8 @@ int cMoviePlayer_PcmCallback(void* self, struct Hdr_F7BD0* h, char* ring)
     audioDecEndPut(&D_0055C540, total);
     return total > 0;
 }
+#undef D_0055C540 /* merge_units */
+static inline void merge_flush_func_003F7BD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7BD0 */
 
@@ -565,6 +602,7 @@ int cMoviePlayer_VideoCallback(void* self, Pkt_7D90* p, Ring_7D90* r)
     videoDecEndPut(D_0055C480, total);
     return total > 0;
 }
+static inline void merge_flush_func_003F7D90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7D90 */
 
@@ -578,6 +616,7 @@ void cMoviePlayer_DefMain(void) {
         RotateThreadReadyQueue(5);
     }
 }
+static inline void merge_flush_func_003F7F80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7F80 */
 
@@ -590,6 +629,7 @@ extern int D_0055C748;
 void Subtitles_SetEnabled(int value) {
     D_0055C748 = value;
 }
+static inline void merge_flush_func_003F7FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7FA0 */
 
@@ -603,6 +643,7 @@ void Subtitles_SelectTrack(int value)
         D_0055C750 = value;
     }
 }
+static inline void merge_flush_func_003F7FB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7FB0 */
 
@@ -615,16 +656,21 @@ void cMoviePlayer_SetMovieDims(int a, int b) {
     D_0055C5B0 = a;
     D_0055C5B8 = b;
 }
+static inline void merge_flush_func_003F7FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7FD0 */
 
 /* merge_units: begin func_003F7FF0 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void RotateThreadReadyQueue();
+#endif /* merge_units */
+
 void cMoviePlayer_SwitchThread(void)
-{
+{ extern void RotateThreadReadyQueue(); /* merge_units */
     RotateThreadReadyQueue(5);
 }
+static inline void merge_flush_func_003F7FF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7FF0 */
 
@@ -648,13 +694,11 @@ typedef struct Buf3F8000 { char pad[0x50008]; int f50008; } Buf3F8000;
 #if 0 /* merge_units */
 extern char D_0055C540[];
 #endif /* merge_units */
-#define D_0055C540 ((char*)&D_0055C540) /* merge_units */
+#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+
 
 int sceMpegDemuxPssRing(Hdr3F8000* h, int p, int n, Buf3F8000* b, int x);
-#if 0 /* merge_units */
 void RotateThreadReadyQueue(int n);
-#endif /* merge_units */
-#define RotateThreadReadyQueue(a0) (RotateThreadReadyQueue((a0))) /* merge_units */
 
 void videoDecSetState(char* p, int n);
 void videoDecAbort(char* p);
@@ -665,38 +709,35 @@ void audioDecStart(char* p);
 void audioDecResume(char* p);
 void audioDecPause(char* p);
 void endDisplay(void);
-#if 0 /* merge_units */
 void startDisplay(int n);
-#endif /* merge_units */
-#define startDisplay(a0) (startDisplay((a0))) /* merge_units */
 
 #if 0 /* merge_units */
 void readBufEndGet(Buf3F8000* b, int n);
 #endif /* merge_units */
-#define readBufEndGet(a0, a1) ((void)readBufEndGet((T76C0 *)(a0), (a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int readBufBeginGet(Buf3F8000* b, int* out);
 #endif /* merge_units */
-#define readBufBeginGet(a0, a1) (readBufBeginGet((T7710 *)(a0), (char * *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void readBufEndPut(Buf3F8000* b, int n);
 #endif /* merge_units */
-#define readBufEndPut(a0, a1) ((void)readBufEndPut((T7770 *)(a0), (a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int readBufBeginPut(Buf3F8000* b, int* out);
 #endif /* merge_units */
-#define readBufBeginPut(a0, a1) (readBufBeginPut((T77F0 *)(a0), (char * *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int strFileRead(void* s, int p, int n);
 #endif /* merge_units */
-#define strFileRead(a0, a1, a2) (strFileRead((Stream3F7 *)(a0), (void *)(a1), (a2))) /* merge_units */
+
 
 void cMoviePlayer_ReadMpeg(Ply3F8000* self, Hdr3F8000* hdr, Buf3F8000* buf, void* strm)
-{
+{ extern void readBufEndGet(Buf3F8000* b, int n); extern int readBufBeginGet(Buf3F8000* b, int* out); extern void readBufEndPut(Buf3F8000* b, int n); extern int readBufBeginPut(Buf3F8000* b, int* out); extern int strFileRead(void* s, int p, int n); /* merge_units */
     int p1;
     int p2;
     int n;
@@ -743,13 +784,7 @@ void cMoviePlayer_ReadMpeg(Ply3F8000* self, Hdr3F8000* hdr, Buf3F8000* buf, void
     }
 }
 #undef D_0055C540 /* merge_units */
-#undef RotateThreadReadyQueue /* merge_units */
-#undef startDisplay /* merge_units */
-#undef readBufEndGet /* merge_units */
-#undef readBufBeginGet /* merge_units */
-#undef readBufEndPut /* merge_units */
-#undef readBufBeginPut /* merge_units */
-#undef strFileRead /* merge_units */
+static inline void merge_flush_func_003F8000(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F8000 */
 
@@ -770,7 +805,8 @@ typedef struct Sys3F82 {
 #if 0 /* merge_units */
 extern char D_0055C540[];
 #endif /* merge_units */
-#define D_0055C540 ((char*)&D_0055C540) /* merge_units */
+#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+
 
 extern "C" {
 extern void cMovieSubtitles_NextFrame(void* p);
@@ -778,19 +814,32 @@ extern int videoDecGetState(void* p);
 #if 0 /* merge_units */
 extern void cMoviePlayer_ReadMpeg(Sys3F82* s, void* r, int a, void* b);
 #endif /* merge_units */
-#define cMoviePlayer_ReadMpeg(a0, a1, a2, a3) (cMoviePlayer_ReadMpeg((Ply3F8000 *)(a0), (Hdr3F8000 *)(a1), (Buf3F8000 *)(a2), (a3))) /* merge_units */
+namespace mu_func_003F8220 { extern "C" void cMoviePlayer_ReadMpeg(Sys3F82* s, void* r, int a, void* b); } /* merge_units */
+#define cMoviePlayer_ReadMpeg mu_func_003F8220::cMoviePlayer_ReadMpeg /* merge_units */
+
 
 extern bool videoDecFlush(void* p);
 extern bool videoDecIsFlushed(void* p);
-#if 0 /* merge_units */
 extern void RotateThreadReadyQueue(int n);
-#endif /* merge_units */
-#define RotateThreadReadyQueue(a0) (RotateThreadReadyQueue((a0))) /* merge_units */
 
 extern void endDisplay(void);
 extern void audioDecReset(void* p);
+#if 0 /* merge_units */
 extern void cMoviePlayer_Purge(Sys3F82* s);
+#endif /* merge_units */
+struct Sys3F83; /* merge_units */
+void cMoviePlayer_Purge(Sys3F83* sys); /* merge_units */
+namespace mu_func_003F8220 { extern "C" void cMoviePlayer_Purge(Sys3F82* s); } /* merge_units */
+#define cMoviePlayer_Purge mu_func_003F8220::cMoviePlayer_Purge /* merge_units */
+
+#if 0 /* merge_units */
 extern void cMoviePlayer_Init(Sys3F82* s);
+#endif /* merge_units */
+struct Sys8450; /* merge_units */
+int cMoviePlayer_Init(Sys8450* s); /* merge_units */
+namespace mu_func_003F8220 { extern "C" void cMoviePlayer_Init(Sys3F82* s); } /* merge_units */
+#define cMoviePlayer_Init mu_func_003F8220::cMoviePlayer_Init /* merge_units */
+
 bool cMoviePlayer_NextFrame(Sys3F82* s);
 }
 
@@ -829,6 +878,500 @@ bool cMoviePlayer_NextFrame(Sys3F82* s)
 }
 #undef D_0055C540 /* merge_units */
 #undef cMoviePlayer_ReadMpeg /* merge_units */
-#undef RotateThreadReadyQueue /* merge_units */
+#undef cMoviePlayer_Purge /* merge_units */
+#undef cMoviePlayer_Init /* merge_units */
+static inline void merge_flush_func_003F8220(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F8220 */
+
+/* merge_units: begin func_003F8390 */
+#pragma push /* merge_units */
+typedef struct Sys3F83 {
+    char pad00[0x30];
+    void* device;      /* 0x30 */
+    char pad34[0x1C];
+    int sema50;        /* 0x50 */
+    int sema54;        /* 0x54 */
+    char part58[4];    /* 0x58 */
+} Sys3F83;
+#if 0 /* merge_units */
+extern char D_0055C540[];
+#endif /* merge_units */
+#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+
+extern int D_0055C530;
+#if 0 /* merge_units */
+extern void readBufDelete(void* device);
+#endif /* merge_units */
+
+extern void voBufDelete(void* obj);
+extern void TerminateThread(int sema);
+extern void DeleteThread(int sema);
+extern void DisableDmac(int channel);
+extern void RemoveDmacHandler(int channel, int handler);
+extern void sceGsSyncVCallback(int arg);
+extern void videoDecDelete(void* obj);
+extern void audioDecDelete(void* obj);
+#if 0 /* merge_units */
+extern void strFileClose(void* part);
+#endif /* merge_units */
+
+extern void snd_CloseMovieSound(void);
+extern void cMovieSubtitles_Purge(void* obj);
+
+/* Shuts the subsystem down: stops the device, releases semaphores and handlers, clears the DMA flag. */
+void cMoviePlayer_Purge(Sys3F83* sys) { extern void readBufDelete(void* device); extern void strFileClose(void* part); /* merge_units */
+    readBufDelete(sys->device);
+    voBufDelete(D_0055C460);
+    TerminateThread(sys->sema50);
+    DeleteThread(sys->sema50);
+    TerminateThread(sys->sema54);
+    DeleteThread(sys->sema54);
+    DisableDmac(2);
+    RemoveDmacHandler(2, D_0055C530);
+    sceGsSyncVCallback(0);
+    videoDecDelete(D_0055C480);
+    audioDecDelete(D_0055C540);
+    strFileClose(sys->part58);
+    *(volatile unsigned int*)0x1000E000 &= ~2;
+    snd_CloseMovieSound();
+    cMovieSubtitles_Purge(D_00571CF0);
+}
+#undef D_0055C540 /* merge_units */
+static inline void merge_flush_func_003F8390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F8390 */
+
+/* merge_units: begin func_003F8450 */
+#pragma push /* merge_units */
+#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+typedef struct ThreadParam8450 {
+    int status;
+    void* entry;
+    void* stack;
+    int stackSize;
+    void* gpReg;
+    int initPriority;
+    int currentPriority;
+    unsigned int attr;
+    unsigned int option;
+} ThreadParam8450;
+typedef struct Obj8450 { char pad[0xA0]; } Obj8450;
+typedef struct Sys8450 {
+    unsigned int f0;
+    int pad4;
+    int f8;
+    int padC;
+    int f10;
+    int pad14;
+    int f18;
+    int pad1C;
+    int f20;
+    int pad24;
+    void* f28;
+    int pad2C;
+    int f30;
+    int pad34;
+    int f38;
+    int pad3C;
+    void* f40;
+    int pad44;
+    int f48;
+    int pad4C;
+    int f50;
+    int f54;
+    char part58[8];
+    int f60;
+    char pad64[0x188 - 0x64];
+    int f188;
+    int f18C;
+    char part190[4];
+    char name[0x22C - 0x194];
+#if REGION_KOR
+    char subFile[0x9C]; /* Korean only: cFileMan of the subtitle file (built by the constructor) */
+#endif
+    int f22C;
+    unsigned char f230;
+    char pad231[4];
+    unsigned char f235;
+    unsigned char f236;
+} Sys8450;
+extern int g_Video;
+#if 0 /* merge_units */
+extern unsigned char D_0055C740;
+#endif /* merge_units */
+#define D_0055C740 (*(unsigned char*)&D_0055C740) /* merge_units */
+
+#if REGION_PAL || REGION_KOR
+extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */
+#endif
+extern int g_TextureMgr;
+extern char D_004BE1D8[];
+extern int D_00538200;
+extern int D_00538204;
+extern char D_004E9B70[];
+#if 0 /* merge_units */
+extern void ClearVram(int a, int b, int c, int d);
+#endif /* merge_units */
+
+extern void cTexMan_AllocStaticVram(int a, int b, int c, int d);
+extern int strlen(const char* s);
+extern char* strncpy(char* d, const char* s, unsigned int n);
+extern void Libc_Strcpy(char* d, const char* s);
+extern void cFileMan_ctor_charP_cFileManR(Obj8450* o, char* path, void* p);
+extern void* cFileMan_dtor(void* o, short f);
+
+extern void cMovieSubtitles_Init(void* a, Obj8450* o, int b);
+extern void Alloc_Lock(int id);
+extern int GetThreadId(void);
+extern void ChangeThreadPriority(int tid, int prio);
+extern void sceGsSetDefDBuff(void* db, int psm, short w, short h, int ztest, int zpsm, int clear);
+extern void FlushCache(int a);
+#if 0 /* merge_units */
+extern void readBufCreate(int a);
+#endif /* merge_units */
+
+extern void sceMpegInit(void);
+extern void videoDecCreate(void* a, int b, int c, int d, int e, int f, int g, int h);
+extern void audioDecCreate(void* a, int b, int c, int d);
+extern void videoDecSetStream(void* a, int b, int c, void* d, int e);
+extern void voBufCreate(void* a, unsigned int b, int c, int d);
+extern int CreateThread(ThreadParam8450* tp);
+extern void StartThread(int tid, void* arg);
+#if 0 /* merge_units */
+extern void sceGsSyncVCallback(void* f);
+#endif /* merge_units */
+
+
+
+
+extern int AddDmacHandler(int a, void* f, int b);
+extern void EnableDmac(int a);
+#if 0 /* merge_units */
+extern int strFileOpen(void* a, void* b);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMoviePlayer_VideoCallback(void);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMoviePlayer_PcmCallback(void);
+#endif /* merge_units */
+
+extern void cMoviePlayer_DefMain(void);
+extern void videoDecMain(void);
+#if 0 /* merge_units */
+extern void vblankHandler(void);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void handler_endimage(void);
+#endif /* merge_units */
+
+int cMoviePlayer_Init(Sys8450* s)
+{ extern void ClearVram(int a, int b, int c, int d); extern void readBufCreate(int a); extern void sceGsSyncVCallback(void* f); extern int strFileOpen(void* a, void* b); extern void cMoviePlayer_VideoCallback(void); extern void cMoviePlayer_PcmCallback(void); extern void vblankHandler(void); extern void handler_endimage(void); /* merge_units */
+#if !REGION_KOR
+    char path[0x80];
+    Obj8450 obj;
+#endif
+    ThreadParam8450 tp;
+#if !REGION_KOR
+    int len;
+    char* name;
+#endif
+    int n;
+    D_0055C740 = (g_Video & 4) != 0;
+#if REGION_PAL || REGION_KOR
+    D_pal_00567888 = (g_Video & 2) != 0;
+#endif
+    ClearVram(0, 0, 0, 0x80);
+    cTexMan_AllocStaticVram(g_TextureMgr, 0x2D0, 0x240, 0x20);
+#if REGION_KOR
+    /* Korean: the subtitle file is a member set up by the constructor */
+    cMovieSubtitles_Init(D_00571CF0, (Obj8450*)s->subFile, s->f22C);
+#else
+    name = s->name;
+    len = strlen(name);
+    strncpy(path, name, len);
+    Libc_Strcpy(path + len - 3, D_004BE1D8);
+    cFileMan_ctor_charP_cFileManR(&obj, path, s->part190);
+    cMovieSubtitles_Init(D_00571CF0, &obj, s->f22C);
+#endif
+    *(volatile int*)0x10003010 = 0;
+    Alloc_Lock(5);
+    ChangeThreadPriority(GetThreadId(), 5);
+    if (D_0055C740) {
+        sceGsSetDefDBuff(D_0055C230, 0, D_00538200, D_00538204, 0, 0, 1);
+    } else {
+        sceGsSetDefDBuff(D_0055C230, 0, D_00538200, D_00538204 / 2, 0, 0, 1);
+    }
+    FlushCache(0);
+    *(volatile unsigned int*)0x1000E000 |= 3;
+    *(volatile unsigned int*)0x1000E010 = 4;
+    readBufCreate(s->f30);
+    n = 2;
+    switch (D_0055C748) {
+    case 0:
+        n = 2;
+        break;
+    case 1:
+        n = 3;
+        break;
+    case 2:
+        n = 4;
+        break;
+    }
+    sceMpegInit();
+    videoDecCreate(D_0055C480, s->f18, 0x1CA200, s->f38, s->f10, 0x100, s->f48, 0x200);
+    audioDecCreate(D_0055C540, s->f20, 0xC000, n);
+    videoDecSetStream(D_0055C480, 0, 0, cMoviePlayer_VideoCallback, s->f30);
+    if (s->f236) {
+        videoDecSetStream(D_0055C480, (unsigned char)n, D_0055C750, cMoviePlayer_PcmCallback, s->f30);
+    }
+    voBufCreate(D_0055C460, (s->f0 & 0x0FFFFFFF) | 0x20000000, s->f8, 2);
+    tp.entry = cMoviePlayer_DefMain;
+    tp.stack = s->f28;
+    tp.stackSize = 0x800;
+    tp.initPriority = 5;
+    tp.gpReg = D_004E9B70;
+    tp.option = 0;
+    s->f54 = CreateThread(&tp);
+    StartThread(s->f54, 0);
+    tp.entry = videoDecMain;
+    tp.stack = s->f40;
+    tp.stackSize = 0x4000;
+    tp.initPriority = 5;
+    tp.gpReg = D_004E9B70;
+    tp.option = 0;
+    s->f50 = CreateThread(&tp);
+    StartThread(s->f50, D_0055C480);
+    sceGsSyncVCallback(vblankHandler);
+    D_0055C530 = AddDmacHandler(2, handler_endimage, 0);
+    EnableDmac(2);
+    if (!strFileOpen(s->part58, s->part190)) {
+        s->f235 = 1;
+    }
+    s->f188 = s->f60;
+    s->f18C = s->f60;
+    s->f230 = 0;
+#if !REGION_KOR
+    cFileMan_dtor(&obj, -1);
+#endif
+}
+#undef D_0055C540 /* merge_units */
+#undef D_0055C740 /* merge_units */
+static inline void merge_flush_func_003F8450(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F8450 */
+
+/* merge_units: begin func_003F8840 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+#include "movie_player.h"
+extern "C" {
+void cMemMan_Deallocate(int heap, void* p, char* file, int line);
+}
+/* cMemMan_Deallocate from heap 1 under the allocator lock; line is the MoviePlayer.cc source line. */
+static inline void MovieFree(void* p, int line) { AllocGuard g; cMemMan_Deallocate(1, p, "MoviePlayer.cc", line); }
+/* Releases the ten work buffers allocated by MoviePlayer_AllocBuffers. */
+extern "C" void cMoviePlayer_PurgeBuffers(MovieBuffers* self)
+{
+    MovieFree(self->buf[0].raw, REGION_KSEL(REGION_SEL(0x7E, 0x7f), 0x81));
+    MovieFree(self->buf[1].raw, REGION_KSEL(REGION_SEL(0x7F, 0x80), 0x82));
+    MovieFree(self->buf[2].raw, REGION_KSEL(REGION_SEL(0x80, 0x81), 0x83));
+    MovieFree(self->buf[3].raw, REGION_KSEL(REGION_SEL(0x82, 0x83), 0x85));
+    MovieFree(self->buf[4].raw, REGION_KSEL(REGION_SEL(0x83, 0x84), 0x86));
+    MovieFree(self->buf[5].raw, REGION_KSEL(REGION_SEL(0x85, 0x86), 0x88));
+    MovieFree(self->buf[6].raw, REGION_KSEL(REGION_SEL(0x86, 0x87), 0x89));
+    MovieFree(self->buf[7].raw, REGION_KSEL(REGION_SEL(0x87, 0x88), 0x8a));
+    MovieFree(self->buf[8].raw, REGION_KSEL(REGION_SEL(0x88, 0x89), 0x8b));
+    MovieFree(self->buf[9].raw, REGION_KSEL(REGION_SEL(0x89, 0x8a), 0x8c));
+}
+static inline void merge_flush_func_003F8840(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F8840 */
+
+/* merge_units: begin func_003F8D20 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern char MoviePlayer_srcFile[];
+void* cMemMan_Allocate(int heap, int size, char* file, int line);
+}
+/* cMemMan_Allocate from heap 1 under the allocator lock; line is the MoviePlayer.cc source line. */
+static inline char* MovieAlloc(int size, int line) { AllocGuard g; return (char*)cMemMan_Allocate(1, size, MoviePlayer_srcFile, line); }
+/* Allocates the ten work buffers (64-byte aligned except the last). */
+extern "C" int MoviePlayer_AllocBuffers(MovieBuffers* self)
+{
+    self->buf[0].raw = MovieAlloc(MOVIE_BUF_SIZE_0, REGION_KSEL(REGION_SEL(0x51, 0x52), 0x54));
+    self->buf[0].aligned = MOVIE_ALIGN64(self->buf[0].raw);
+    self->buf[1].raw = MovieAlloc(MOVIE_BUF_SIZE_1, REGION_KSEL(REGION_SEL(0x55, 0x56), 0x58));
+    self->buf[1].aligned = MOVIE_ALIGN64(self->buf[1].raw);
+    self->buf[2].raw = MovieAlloc(MOVIE_BUF_SIZE_2, REGION_KSEL(REGION_SEL(0x59, 0x5a), 0x5c));
+    self->buf[2].aligned = MOVIE_ALIGN64(self->buf[2].raw);
+    self->buf[3].raw = MovieAlloc(MOVIE_BUF_SIZE_3, REGION_KSEL(REGION_SEL(0x5E, 0x5f), 0x61));
+    self->buf[3].aligned = MOVIE_ALIGN64(self->buf[3].raw);
+    self->buf[4].raw = MovieAlloc(MOVIE_BUF_SIZE_4, REGION_KSEL(REGION_SEL(0x62, 0x63), 0x65));
+    self->buf[4].aligned = MOVIE_ALIGN64(self->buf[4].raw);
+    self->buf[5].raw = MovieAlloc(MOVIE_BUF_SIZE_5, REGION_KSEL(REGION_SEL(0x67, 0x68), 0x6a));
+    self->buf[5].aligned = MOVIE_ALIGN64(self->buf[5].raw);
+    self->buf[6].raw = MovieAlloc(MOVIE_BUF_SIZE_6, REGION_KSEL(REGION_SEL(0x6B, 0x6c), 0x6e));
+    self->buf[6].aligned = MOVIE_ALIGN64(self->buf[6].raw);
+    self->buf[7].raw = MovieAlloc(MOVIE_BUF_SIZE_7, REGION_KSEL(REGION_SEL(0x6F, 0x70), 0x72));
+    self->buf[7].aligned = MOVIE_ALIGN64(self->buf[7].raw);
+    self->buf[8].raw = MovieAlloc(MOVIE_BUF_SIZE_8, REGION_KSEL(REGION_SEL(0x73, 0x74), 0x76));
+    self->buf[8].aligned = MOVIE_ALIGN64(self->buf[8].raw);
+    self->buf[9].raw = MovieAlloc(MOVIE_BUF_SIZE_9, REGION_KSEL(REGION_SEL(0x77, 0x78), 0x7a));
+    self->buf[9].aligned = self->buf[9].raw;
+}
+static inline void merge_flush_func_003F8D20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F8D20 */
+
+/* merge_units: begin func_003F9300 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void cMoviePlayer_Purge(void* self);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cMoviePlayer_PurgeBuffers(void* self);
+#endif /* merge_units */
+
+
+extern void* cFileMan_dtor(void* p, short del);
+extern void operator_delete(void* p);
+void* cMoviePlayer_dtor(void* self, short del)
+{ extern void cMoviePlayer_Purge(void* self); extern void cMoviePlayer_PurgeBuffers(void* self); /* merge_units */
+    if (self) {
+        void* m;
+        cMoviePlayer_Purge(self);
+        cMoviePlayer_PurgeBuffers(self);
+#if REGION_KOR
+        cFileMan_dtor((char*)self + 0x22C, -1);
+#endif
+        cFileMan_dtor((char*)self + 0x190, -1);
+        m = (char*)self + 0x58;
+        if (m)
+            cFileMan_dtor((char*)self + 0x6C, -1);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_func_003F9300(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F9300 */
+
+/* merge_units: begin func_003F9380 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet (calls into MoviePlayer.cc);
+ * functions are named by address until real names are known.
+ */
+
+
+extern int cFileMan_EncodeFilename_charP_cFileManR(void*, void*, int*);
+extern int cFileMan_ctor_void(void*);
+#if 0 /* merge_units */
+extern int cMoviePlayer_Init(Unk3F9380*);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+extern int MoviePlayer_AllocBuffers(Unk3F9380*);
+#endif /* merge_units */
+
+
+
+/* Constructor: clears the object, copies *src into the second sub-object, then runs two setup passes.
+ * Korean: a second source record names the subtitle file. */
+#if REGION_KOR
+#define REGION_KOR_PARAM int* subSrc,
+#else
+#undef REGION_KOR_PARAM /* merge_units */
+#define REGION_KOR_PARAM
+#endif
+Unk3F9380* cMoviePlayer_ctor(Unk3F9380* self, int* src, REGION_KOR_PARAM int arg) { extern int cMoviePlayer_Init(Unk3F9380*); extern int MoviePlayer_AllocBuffers(Unk3F9380*); /* merge_units */
+    self->unk00[0] = 0;
+    self->unk00[1] = 0;
+    self->unk00[2] = 0;
+    self->unk00[3] = 0;
+    self->unk00[4] = 0;
+    self->unk00[5] = 0;
+    self->unk00[6] = 0;
+    self->unk00[7] = 0;
+    self->unk00[8] = 0;
+    self->unk00[9] = 0;
+    self->unk00[10] = 0;
+    self->unk00[11] = 0;
+    self->unk00[12] = 0;
+    self->unk00[13] = 0;
+    self->unk00[14] = 0;
+    self->unk00[15] = 0;
+    self->unk00[16] = 0;
+    self->unk00[17] = 0;
+    self->unk00[18] = 0;
+    self->unk00[19] = 0;
+    cFileMan_ctor_void(self->unk6C);
+    self->unk188 = 0;
+    self->unk18C = 0;
+    cFileMan_ctor_void(self->unk190);
+#if REGION_KOR
+    cFileMan_ctor_void(self->korSubFile);
+#endif
+    self->unk22C = arg;
+    self->unk230 = 0;
+    self->unk231 = 0;
+    self->unk232 = 0;
+    self->unk233 = 0;
+    self->unk234 = 0;
+    self->unk235 = 0;
+    self->unk236 = 1;
+    cFileMan_EncodeFilename_charP_cFileManR(self->unk190, src + 1, src);
+#if REGION_KOR
+    cFileMan_EncodeFilename_charP_cFileManR(self->korSubFile, subSrc + 1, subSrc);
+#endif
+    MoviePlayer_AllocBuffers(self);
+    cMoviePlayer_Init(self);
+    return self;
+}
+static inline void merge_flush_func_003F9380(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F9380 */
+
+/* merge_units: begin func_003F9470 */
+#pragma push /* merge_units */
+typedef struct O9470 { char pad[0x14C]; unsigned char active; } O9470;
+typedef struct N9470 { int m0; struct N9470* next; O9470 obj; char pad[0x170 - 0x8 - sizeof(O9470)]; unsigned char keep; } N9470;
+typedef struct T9470 { int m0; int list; } T9470;
+extern N9470* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_11(void* list);
+extern void cHogFile_CloseHog(O9470* o);
+extern void std_list_deleter_cHogFile_erase_listdeleter(N9470** out, T9470* self, N9470** pos);
+void cHogList_CloseAll(T9470* self)
+{
+    N9470* end;
+    N9470* n = details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_11(&self->list)->next;
+    end = details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_11(&self->list);
+    while (n != end) {
+        O9470* o = &n->obj;
+        if (!n->keep || !o->active) {
+            N9470* r;
+            N9470* pos;
+            if (o->active)
+                cHogFile_CloseHog(o);
+            pos = n;
+            std_list_deleter_cHogFile_erase_listdeleter(&r, self, &pos);
+            n = r;
+        } else {
+            n = n->next;
+        }
+    }
+}
+static inline void merge_flush_func_003F9470(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F9470 */

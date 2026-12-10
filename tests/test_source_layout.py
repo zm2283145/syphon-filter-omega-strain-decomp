@@ -129,11 +129,16 @@ class LookaheadTests(unittest.TestCase):
         overrides = {s[2]: kind for s, kind in zip(segs, kinds) if kind != "mw"}
         calls = []
 
-        def check(text, kind, directory, members, pieces):
+        def check(text, kind, directory, members, pieces, earlier):
+            self.assertEqual(earlier, [])
             calls.append(tuple(members))
             return None if tuple(members) == accepted else "link: missing later definition"
 
-        checker = SimpleNamespace(section_aware=True, section_layouts={}, check=check)
+        checker = SimpleNamespace(
+            section_aware=True, section_layouts={}, permute_limit=0, check=check,
+            invocation=lambda names, kind, start: ([], None),
+            dependents_ok=lambda text, directory, names: None,
+        )
         with tempfile.TemporaryDirectory() as tmp, \
                 patch.object(mu, "files_dir", return_value=Path(tmp)), \
                 patch.object(mu, "read_chunks", return_value=[]), \

@@ -1,12 +1,13 @@
 /*
- * SFOGame/Source/GuiSaveAgentWidget: 2 files, 00441270-00441370
+ * SFOGame/Source/GuiSaveAgentWidget: 3 files, 00441270-004415A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_00441270 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #pragma peephole off
 #pragma cplusplus on
 #include "types.h"
@@ -102,7 +103,12 @@ extern int g_CardSlotId;
 extern unsigned char D_004FFBB8;
 extern int D_pal_004F1C30;
 #endif
+#if 0 /* merge_units */
 extern Net_441370 g_MemCard;
+#endif /* merge_units */
+extern char g_MemCard []; /* merge_units */
+#define g_MemCard (*(Net_441370*)&g_MemCard) /* merge_units */
+
 extern char D_004C0448[]; extern char D_004C0458[]; extern char D_004C0468[];
 extern char D_004C0478[]; extern char D_004C0488[];
 int cGameSystem_GetAgentData(void*, int);
@@ -162,6 +168,83 @@ extern "C" void GuiSaveAgentWidget_Write(Obj_441370* self)
         cGameFrontEnd_PopMessageBox(D_004FFC04, old);
     }
 }
+#undef g_MemCard /* merge_units */
 static inline void merge_flush_GuiSaveAgentWidget_441370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_441370 */
+
+/* merge_units: begin GuiSaveAgentWidget_4415A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct NetImpl_4415A0 { char pad[0x59F]; unsigned char f59F; char pad5A0[8]; int f5A8; };
+struct Net_4415A0 { NetImpl_4415A0* impl; };
+
+struct Obj_4415A0 {
+    void* vtable;
+    char pad04[0x44];
+    int dlg;
+    unsigned char mode;
+    int f50;
+    unsigned char shown;
+    char name[1];
+};
+
+extern "C" {
+#if 0 /* merge_units */
+extern Net_4415A0 g_MemCard;
+#endif /* merge_units */
+#define g_MemCard (*(Net_4415A0*)&g_MemCard) /* merge_units */
+
+extern char D_004C0498[]; extern char D_004C04A8[];
+int cMemCard_MakeGameDir(Net_4415A0*);
+#if 0 /* merge_units */
+int SaveAgentWidget_SpaceCheck();
+#endif /* merge_units */
+namespace mu_GuiSaveAgentWidget_4415A0 { extern "C" int SaveAgentWidget_SpaceCheck(); } /* merge_units */
+#define SaveAgentWidget_SpaceCheck mu_GuiSaveAgentWidget_4415A0::SaveAgentWidget_SpaceCheck /* merge_units */
+
+#if 0 /* merge_units */
+void GuiSaveAgentWidget_Write(Obj_4415A0*);
+#endif /* merge_units */
+namespace mu_GuiSaveAgentWidget_4415A0 { extern "C" void GuiSaveAgentWidget_Write(Obj_4415A0*); } /* merge_units */
+#define GuiSaveAgentWidget_Write mu_GuiSaveAgentWidget_4415A0::GuiSaveAgentWidget_Write /* merge_units */
+
+}
+
+extern "C" void SaveAgentWidget_Prepare(Obj_4415A0* self)
+{
+    Net_4415A0* net = &g_MemCard;
+    if (!g_MemCard.impl->f59F) {
+        if (!SaveAgentWidget_SpaceCheck()) return;
+        if (!self->shown) {
+            self->shown = 1;
+            self->dlg = ShowDlg(D_004FFC04, 0, D_004C0448, D_004C0458, self, 0);
+        }
+        if (!cMemCard_MakeGameDir(net)) {
+            int old = self->dlg;
+            self->dlg = ShowDlg(D_004FFC04, 2, D_004C0468, D_004C04A8, self, 2);
+            cGameFrontEnd_PopMessageBox(D_004FFC04, old);
+            return;
+        }
+    }
+    {
+        char* agent = (char*)cGameSystem_GetAgentData(g_Game, -1);
+        bool other = g_MemCard.impl->f5A8 != g_CardSlotId;
+        if (self->mode != 4) {
+            char* name = 0;
+            if (self->mode != 0 && !other) name = (self->mode == 3) ? self->name : agent + 0x8AC;
+            if (SaveAgentWidget_FindSlotFile(self->f50, name, 0)) {
+                self->dlg = ShowDlg(D_004FFC04, 5, D_004C0448, D_004C0498, self, 1);
+                return;
+            }
+        }
+        GuiSaveAgentWidget_Write(self);
+    }
+}
+#undef g_MemCard /* merge_units */
+#undef SaveAgentWidget_SpaceCheck /* merge_units */
+#undef GuiSaveAgentWidget_Write /* merge_units */
+static inline void merge_flush_GuiSaveAgentWidget_4415A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiSaveAgentWidget_4415A0 */

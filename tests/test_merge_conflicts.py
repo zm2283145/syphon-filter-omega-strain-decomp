@@ -16,6 +16,18 @@ def chunk(label, text, cpp=False):
     return mu.Chunk(label, text, "mw38", cpp)
 
 
+class TestLegacyGeneratedDeclarations(unittest.TestCase):
+    def test_untag_removes_only_complete_generated_namespace(self):
+        lines = [
+            'namespace mu_part { extern "C" int f(',
+            '    int a, int b); } /* merge_units */',
+            'namespace mu_user { extern "C" int keep(int x); }',
+            '#undef f /* merge_units */',
+            'int preserved = 1;',
+        ]
+        self.assertEqual(mu.untag(lines), [lines[2], lines[4]])
+
+
 class ClassifyTests(unittest.TestCase):
     def kinds(self, text):
         return [(i.kind, i.names) for i in mu.split_items(text)]
@@ -63,7 +75,11 @@ class CallMacroTests(unittest.TestCase):
 class ObjectMacroTests(unittest.TestCase):
     def test_c_linkage_is_not_part_of_array_cast_type(self):
         vals = [value for _, value in mu.sig('extern "C" char D[];')]
-        self.assertEqual(mu.object_macro("D", vals), "#define D ((char*)&D)")
+        self.assertEqual(mu.object_macro("D", vals), "#define D (*(char (*)[])&D)")
+
+    def test_fixed_array_cast_preserves_its_extent_and_address(self):
+        vals = [value for _, value in mu.sig("extern short data[3];")]
+        self.assertEqual(mu.object_macro("data", vals), "#define data (*(short (*)[3])&data)")
 
     def test_c_linkage_is_not_part_of_scalar_cast_type(self):
         vals = [value for _, value in mu.sig('extern "C" unsigned int D;')]
@@ -183,7 +199,7 @@ class PinnedPrototypeTests(unittest.TestCase):
         b = chunk("func_00100010", '#pragma cplusplus on\nextern "C" char D[];\n'
                   'extern "C" char* k(void) { return D; }\n', True)
         text = self.synth([a, b])
-        self.assertIn("#define D ((char*)&D)", text)
+        self.assertIn("#define D (*(char (*)[])&D)", text)
         self.assertNotIn('(("C" char', text)
 
     def test_c_declaration_after_scoped_cplusplus_is_pinned(self):
@@ -215,7 +231,7 @@ class PinnedPrototypeTests(unittest.TestCase):
         c = chunk("func_00100020", "char* m(void) { return D + 1; }\n")
         d = chunk("func_00100030", "extern char D;\nchar* n(void) { return &D; }\n")
         text = self.synth([a, b, c, d])
-        mac = "#define D ((char*)&D) /* merge_units */\n"
+        mac = "#define D (*(char (*)[])&D) /* merge_units */\n"
         blocks = text.split("/* merge_units: begin ")
         self.assertIn(mac, blocks[2])
         self.assertIn(mac, blocks[3])
@@ -264,7 +280,7 @@ class PinnedPrototypeTests(unittest.TestCase):
         blocks = self.synth([a, b]).split("/* merge_units: begin ")
         self.assertIn("extern char D_00500000 []; /* merge_units */\n"
                       "#define D_00500000 (*(int*)&D_00500000) /* merge_units */\n", blocks[1])
-        self.assertIn("#define D_00500000 ((short*)&D_00500000) /* merge_units */\n", blocks[2])
+        self.assertIn("#define D_00500000 (*(short (*)[])&D_00500000) /* merge_units */\n", blocks[2])
         self.assertNotIn("extern char D_00500000 []", blocks[2])
 
     def test_object_pins_handle_pointers_to_arrays_and_two_dimensional_arrays(self):

@@ -1,12 +1,13 @@
 /*
- * Libs/SFOLobby/SFOLobby/SFOLobby_Main: 5 files, 00451BE0-00451D70
+ * Libs/SFOLobby/SFOLobby/SFOLobby_Main: 7 files, 00451BE0-004526D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_00451BE0 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #include "types.h"
 typedef struct S451BE0 {
     char p0[0x1B38]; int f1B38; char p1B3C[0x1B80 - 0x1B3C]; int f1B80;
@@ -20,7 +21,7 @@ extern char D_004C0FA8[];
 extern void Libc_Strcpy(char*, const char*);
 #endif /* merge_units */
 int Libc_Strcpy(char*, char*); /* merge_units */
-#define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (a1))) /* merge_units */
+
 
 extern char* strrchr(const char*, int);
 extern int sprintf(char*, const char*, ...);
@@ -29,15 +30,18 @@ extern int SFOLobby_ChannelInfoRequest(S451BE0*, int);
 #endif /* merge_units */
 int SFOLobby_ChannelInfoRequest(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int SFOLobby_FindChannel(S451BE0*, char*);
 #endif /* merge_units */
 int SFOLobby_FindChannel(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int SFOLobby_CreateChannel(S451BE0*, char*, char*);
 #endif /* merge_units */
 int SFOLobby_CreateChannel(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int SFOLobby_JoinChannel(S451BE0*, int, int);
@@ -45,8 +49,9 @@ extern int SFOLobby_JoinChannel(S451BE0*, int, int);
 int SFOLobby_JoinChannel(); /* merge_units */
 
 
+
 int SFOLobby_HandleOverflowJoinChannel(S451BE0* s, int id)
-{
+{ extern void Libc_Strcpy(char*, const char*); /* merge_units */
     char buf[0x40];
     int i;
     char* p;
@@ -79,7 +84,6 @@ int SFOLobby_HandleOverflowJoinChannel(S451BE0* s, int id)
     }
     return 0;
 }
-#undef Libc_Strcpy /* merge_units */
 static inline void merge_flush_func_00451BE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00451BE0 */
@@ -119,7 +123,7 @@ typedef struct Lobby_451D70 {
 int SFOLobby_Poll(Lobby_451D70*, int, int, int);
 #endif /* merge_units */
 int SFOLobby_Poll(void*, int, int, int); /* merge_units */
-#define SFOLobby_Poll(a0, a1, a2, a3) (SFOLobby_Poll((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 static inline void SetErr_451D70(Lobby_451D70* self, unsigned char code, char* file, int line)
@@ -132,7 +136,7 @@ static inline void SetErr_451D70(Lobby_451D70* self, unsigned char code, char* f
 }
 
 int SFOLobby_ChannelInfoRequest(Lobby_451D70* self, int id)
-{
+{ extern int SFOLobby_Poll(Lobby_451D70*, int, int, int); /* merge_units */
     struct { char name[0x15]; char ip[0x13]; int f28; } req;
 
     memset(&req, 0, sizeof(req));
@@ -158,7 +162,6 @@ int SFOLobby_ChannelInfoRequest(Lobby_451D70* self, int id)
     }
     return 1;
 }
-#undef SFOLobby_Poll /* merge_units */
 static inline void merge_flush_func_00451D70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00451D70 */
@@ -197,7 +200,7 @@ typedef struct Lobby_451ED0 {
 #if 0 /* merge_units */
 int SFOLobby_Poll(Lobby_451ED0*, int, int, int);
 #endif /* merge_units */
-#define SFOLobby_Poll(a0, a1, a2, a3) (SFOLobby_Poll((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -211,7 +214,7 @@ static inline void SetErr_451ED0(Lobby_451ED0* self, unsigned char code, char* f
 }
 
 int SFOLobby_FindChannel(Lobby_451ED0* self, char* room)
-{
+{ extern int SFOLobby_Poll(Lobby_451ED0*, int, int, int); /* merge_units */
     struct { char name[0x15]; Ip_451ED0 ip; char room[0x42]; int f68; } req;
 
     memset(&req, 0, sizeof(req));
@@ -239,7 +242,6 @@ int SFOLobby_FindChannel(Lobby_451ED0* self, char* room)
     }
     return self->f1B54 != 1;
 }
-#undef SFOLobby_Poll /* merge_units */
 static inline void merge_flush_func_00451ED0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00451ED0 */
@@ -290,7 +292,7 @@ typedef struct Lobby_452050 {
 #if 0 /* merge_units */
 int SFOLobby_Poll(Lobby_452050*, int, int, int);
 #endif /* merge_units */
-#define SFOLobby_Poll(a0, a1, a2, a3) (SFOLobby_Poll((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 int SFOLobby_MediusDisconnectMAS(Lobby_452050*);
@@ -298,7 +300,7 @@ int SFOLobby_UpdateClientState(Lobby_452050*, int);
 #if 0 /* merge_units */
 int SFOLobby_ChannelInfoRequest(Lobby_452050*, int);
 #endif /* merge_units */
-#define SFOLobby_ChannelInfoRequest(a0, a1) (SFOLobby_ChannelInfoRequest((Lobby_451D70 *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -320,7 +322,7 @@ static inline void Pump_452050(Lobby_452050* self)
 }
 
 int SFOLobby_JoinChannel(Lobby_452050* self, int id, int unused)
-{
+{ extern int SFOLobby_Poll(Lobby_452050*, int, int, int); extern int SFOLobby_ChannelInfoRequest(Lobby_452050*, int); /* merge_units */
     char tail[8];
     struct { char p0[0xA0]; int fA0; char pA4[0xF0 - 0xA4]; int fF0; char* fF4; char* fF8; char* fFC; } buf;
     struct { char name[0x15]; Ip_452050 ip; char p26[2]; int f28; char name2[0x20]; } req;
@@ -397,8 +399,6 @@ int SFOLobby_JoinChannel(Lobby_452050* self, int id, int unused)
         self->err = 0;
     return 1;
 }
-#undef SFOLobby_Poll /* merge_units */
-#undef SFOLobby_ChannelInfoRequest /* merge_units */
 static inline void merge_flush_func_00452050(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00452050 */
@@ -436,7 +436,7 @@ typedef struct Lobby_4524C0 {
 #if 0 /* merge_units */
 int SFOLobby_Poll(Lobby_4524C0*, int, int, int);
 #endif /* merge_units */
-#define SFOLobby_Poll(a0, a1, a2, a3) (SFOLobby_Poll((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -450,7 +450,7 @@ static inline void SetErr_4524C0(Lobby_4524C0* self, unsigned char code, char* f
 }
 
 int SFOLobby_CreateChannel(Lobby_4524C0* self, char* user, char* pass)
-{
+{ extern int SFOLobby_Poll(Lobby_4524C0*, int, int, int); /* merge_units */
     char tail[8];
     char buf[0x100];
     struct { char name[0x15]; Ip_4524C0 ip; int f68; int f6C; char user[0x40]; char pass[0x24]; } sl;
@@ -487,7 +487,162 @@ int SFOLobby_CreateChannel(Lobby_4524C0* self, char* user, char* pass)
     }
     return 1;
 }
-#undef SFOLobby_Poll /* merge_units */
 static inline void merge_flush_func_004524C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004524C0 */
+
+/* merge_units: begin SFOLobby_FindAndJoinChannel */
+#pragma push /* merge_units */
+int* SFOLobby_MemAlloc(int);
+void SFOLobby_MemFree(int*);
+void SFOLobby_InitHeadsetAudioParams(char*);
+int sprintf(char*, const char*, ...);
+extern int D_00585F90;
+extern char D_004C0FD0[];
+extern char SFOLobby_Callback_FindWorldByName;
+
+typedef struct Ip_4526D0 { char c[0x11]; } Ip_4526D0;
+typedef void (*CbFn_4526D0)(int, int);
+typedef struct Lobby_4526D0 {
+    char pad0[0x244];
+    unsigned char f244;
+    char pad245[3];
+    int* f248;
+    int f24C;
+    char pad250[0x1B38 - 0x250];
+    int f1B38;
+    char pad1B3C[0x1EB4 - 0x1B3C];
+    int f1EB4;
+    char f1EB8[0x40];
+    char pad1EF8[0x2409 - 0x1EF8];
+    char f2409;
+    char pad240A[0x2410 - 0x240A];
+    int f2410;
+    char pad2414[4];
+    Ip_4526D0 ip;
+    char pad2429[0x2550 - 0x2429];
+    CbFn_4526D0 cb;
+    char pad2554[0x2564 - 0x2554];
+    unsigned char err;
+    char pad2565[3];
+    char* errFile;
+    int errLine;
+} Lobby_4526D0;
+#if 0 /* merge_units */
+int SFOLobby_Poll(Lobby_4526D0*, int, int, int);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+int SFOLobby_JoinChannel(Lobby_4526D0*, int, char*);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+int SFOLobby_CreateChannel(Lobby_4526D0*, char*, char*);
+#endif /* merge_units */
+
+
+static inline void SetErr_4526D0(Lobby_4526D0* self, unsigned char code, char* file, int line)
+{
+    if (self->err != 5) {
+        self->err = code;
+        self->errFile = file;
+        self->errLine = line;
+    }
+}
+
+static inline void Free_4526D0(Lobby_4526D0* self)
+{
+    SFOLobby_MemFree(self->f248);
+    self->f248 = 0;
+}
+
+int SFOLobby_FindAndJoinChannel(Lobby_4526D0* self, char* room)
+{ extern int SFOLobby_Poll(Lobby_4526D0*, int, int, int); extern int SFOLobby_JoinChannel(Lobby_4526D0*, int, char*); extern int SFOLobby_CreateChannel(Lobby_4526D0*, char*, char*); /* merge_units */
+    struct { char name[0x15]; Ip_4526D0 ip; char room[0x42]; int f68; } req;
+    char info[0x60];
+    char pass[0x100];
+    char name[0x40];
+    int j;
+    int i;
+    int id;
+
+    memset(&req, 0, sizeof(req));
+    Libc_Strcpy(req.name, D_004C0FA8);
+    Libc_Strcpy(req.ip.c, self->ip.c);
+    Libc_Strcpy(req.room, room);
+    req.f68 = 1;
+    self->f244 = 0;
+    self->f2410 = SFOLobby_GetMillisecs();
+    self->f248 = SFOLobby_MemAlloc(D_00585F90 * 4);
+    for (i = 0; i < D_00585F90; i++)
+        self->f248[i] = -1;
+    self->f24C = MediusFindWorldByName(&req, &SFOLobby_Callback_FindWorldByName);
+    while (self->f244 == 0) {
+        self->f2409 = 1;
+        if (self->cb)
+            self->cb(0, 0);
+        self->f2409 = 0;
+        if (self->f24C) {
+            SetErr_4526D0(self, 0x18, D_004C0FB0, REGION_KSEL(REGION_SEL(0x4C1, 0x4d1), 0x4d9));
+            Free_4526D0(self);
+            return 0;
+        }
+        if (!SFOLobby_Poll(self, self->f2410, D_00497890, 0)) {
+            SetErr_4526D0(self, 2, D_004C0FB0, REGION_KSEL(REGION_SEL(0x4CC, 0x4dc), 0x4e4));
+            Free_4526D0(self);
+            return 0;
+        }
+    }
+    SFOLobby_InitHeadsetAudioParams(info);
+    Libc_Strcpy(pass, D_004C0FA8);
+    for (j = 0; j < D_00585F90; j++) {
+        id = self->f248[j];
+        if (id != -1) {
+            if (SFOLobby_JoinChannel(self, id, info)) {
+                self->f1EB4 = id;
+                sprintf(self->f1EB8, D_004C0FD0, room, j);
+                Free_4526D0(self);
+                return 1;
+            }
+        } else {
+            sprintf(name, D_004C0FD0, room, j);
+            if (!SFOLobby_CreateChannel(self, name, pass)) {
+                SetErr_4526D0(self, 0x17, D_004C0FB0, REGION_KSEL(REGION_SEL(0x4F6, 0x506), 0x50e));
+                Free_4526D0(self);
+                return 0;
+            }
+            if (!SFOLobby_JoinChannel(self, self->f1B38, info)) {
+                SetErr_4526D0(self, 0x16, D_004C0FB0, REGION_KSEL(REGION_SEL(0x4FF, 0x50f), 0x517));
+                Free_4526D0(self);
+                return 0;
+            }
+            self->f1EB4 = self->f1B38;
+            Libc_Strcpy(self->f1EB8, name);
+            Free_4526D0(self);
+            return 1;
+        }
+    }
+    Free_4526D0(self);
+    return 0;
+}
+static inline void merge_flush_SFOLobby_FindAndJoinChannel(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end SFOLobby_FindAndJoinChannel */
+
+/* merge_units: begin SFOLobby_UsesNumberedChannels */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+
+/* True when D_00585F90 is nonzero. */
+int SFOLobby_UsesNumberedChannels(void) {
+    return D_00585F90 != 0;
+}
+static inline void merge_flush_SFOLobby_UsesNumberedChannels(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end SFOLobby_UsesNumberedChannels */

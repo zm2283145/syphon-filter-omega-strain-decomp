@@ -1,12 +1,368 @@
 /*
- * SFOGame/Source/tank: 26 files, 00285710-00287420
+ * SFOGame/Source/tank: 40 files, 00284750-00285710
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00285710 */
+/* merge_units: begin func_00284750 */
 #pragma push /* merge_units */
 #include "types.h"
+
+typedef struct S_00284D80 { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x18]; int c; } S_00284D80;
+void cTurret_NetPack(S_00284D80* p); /* gsynth: defined below */
+#pragma cplusplus on
+extern unsigned char* D_005061D0;
+static inline void W16_00284750(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W32_00284750(int v) { W16_00284750((unsigned short)v); W16_00284750(v >> 16); }
+static inline void WF_00284750(float f) { W32_00284750(*(int*)&f); }
+static inline short R16_00284750(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline int R32_00284750(void) { unsigned short lo = R16_00284750(); return lo + ((unsigned short)R16_00284750() << 16); }
+static inline float RF_00284750(void) { int i = R32_00284750(); return *(float*)&i; }
+typedef struct P_00284750 { void* a; void* b; void* c; } P_00284750;
+typedef struct T_00284750 { char pad[0x64]; P_00284750* s0; P_00284750* s1; P_00284750* turret; unsigned char b70; } T_00284750;
+extern "C" void cNetMsg_PutGOBJ(void* o);
+#if 0 /* merge_units */
+extern "C" void cTurret_NetPack(P_00284750* p);
+#endif /* merge_units */
+extern "C" void cTurret_NetPack(S_00284D80* p); /* merge_units */
+namespace mu_func_00284750 { extern "C" void cTurret_NetPack(P_00284750* p); } /* merge_units */
+#define cTurret_NetPack mu_func_00284750::cTurret_NetPack /* merge_units */
+
+
+
+extern "C" void cTank_NetPack(T_00284750* t) {
+    bool n = t->s0 && t->s1;
+    bool tu = t->turret != 0;
+    *D_005061D0++ = n;
+    *D_005061D0++ = tu;
+    *D_005061D0++ = t->b70;
+    if (n) {
+        cNetMsg_PutGOBJ(t->s0->a);
+        cNetMsg_PutGOBJ(t->s0->b);
+        cNetMsg_PutGOBJ(t->s1->a);
+        cNetMsg_PutGOBJ(t->s1->b);
+    }
+    if (tu) {
+        cNetMsg_PutGOBJ(t->turret->a);
+        cNetMsg_PutGOBJ(t->turret->b);
+        cNetMsg_PutGOBJ(t->turret->c);
+        cTurret_NetPack(t->turret);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cTurret_NetPack /* merge_units */
+static inline void merge_flush_func_00284750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00284750 */
+
+/* merge_units: begin func_00284870 */
+#pragma push /* merge_units */
+extern void* g_WeaponDatabase;
+extern void* cWeaponDB_GetEntry(void* db, int id);
+static inline short R16_00284870(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline int R32_00284870(void) { unsigned short lo = R16_00284870(); return lo + ((unsigned short)R16_00284870() << 16); }
+static inline float RF_00284870(void) { int i = R32_00284870(); return *(float*)&i; }
+typedef struct S_00284870 { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x14]; void* w; int id; } S_00284870;
+static inline void SetW_00284870(S_00284870* p, int id) { void* db = g_WeaponDatabase; p->id = id; p->w = cWeaponDB_GetEntry(db, id); }
+void cTurret_NetUnpack(S_00284870* p) {
+    p->a[0] = RF_00284870();
+    p->a[1] = RF_00284870();
+    p->a[2] = RF_00284870();
+    p->a[3] = RF_00284870();
+    p->a[4] = RF_00284870();
+    p->a[5] = RF_00284870();
+    p->b = RF_00284870();
+    p->id = R32_00284870();
+    SetW_00284870(p, p->id);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00284870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00284870 */
+
+/* merge_units: begin func_00284D80 */
+#pragma push /* merge_units */
+static inline void W16_00284D80(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W32_00284D80(int v) { W16_00284D80((unsigned short)v); W16_00284D80(v >> 16); }
+static inline void WF_00284D80(float f) { W32_00284D80(*(int*)&f); }
+
+void cTurret_NetPack(S_00284D80* p) {
+    WF_00284D80(p->a[0]);
+    WF_00284D80(p->a[1]);
+    WF_00284D80(p->a[2]);
+    WF_00284D80(p->a[3]);
+    WF_00284D80(p->a[4]);
+    WF_00284D80(p->a[5]);
+    WF_00284D80(p->b);
+    W32_00284D80(p->c);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00284D80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00284D80 */
+
+/* merge_units: begin func_002852F0 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+int cTank_GetHitpoints(int arg0) {
+    return F_(F_(arg0, 0x60, int), 0x40, float);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002852F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002852F0 */
+
+/* merge_units: begin func_00285310 */
+#pragma push /* merge_units */
+#include "tank_types.h"
+
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cTank script class: script natives, type registration and turret helpers.
+ */
+
+
+
+extern int cGOBJ_SetHitpoints(void* gobj, int hitpoints, int unk);
+
+/* Sets the hitpoints of the tank's game object. */
+int cTank_SetHitpoints(cTank* tank, int hitpoints) {
+    return cGOBJ_SetHitpoints(tank->gobj, hitpoints, 0);
+}
+
+/* Selects the turret weapon (no-op without a turret). */
+void cTank_SetWeapon(cTank* tank, int weaponId) {
+    cTankTurret* turret = tank->turret;
+
+    if (turret != 0) {
+        void* table = g_WeaponDatabase;
+
+        turret->weaponId = weaponId;
+        turret->weaponDef = cWeaponDB_GetEntry(table, weaponId);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00285310(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00285310 */
+
+/* merge_units: begin func_00285360 */
+#pragma push /* merge_units */
+typedef struct Ang5360 { char pad[0x50]; float angle; } Ang5360;
+typedef struct AngOwner5360 { char pad[0x6C]; Ang5360* angles; } AngOwner5360;
+void cTank_SetFiringCone(AngOwner5360* self, float deg) {
+    Ang5360* a = self->angles;
+    if (a) {
+        a->angle = 0.017453292f * deg;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00285360(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00285360 */
+
+/* merge_units: begin func_00285390 */
+#pragma push /* merge_units */
+/* Sets the turret acceleration (no-op without a turret). */
+void cTank_SetTurretAccel(cTank* tank, float accel) {
+    cTankTurret* turret = tank->turret;
+
+    if (turret != 0) {
+        turret->accel = accel;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00285390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00285390 */
+
+/* merge_units: begin func_002853B0 */
+#pragma push /* merge_units */
+typedef struct Angles {
+    char pad[0x18];
+    float pitch;
+    float yaw;
+} Angles;
+
+typedef struct AngleOwner {
+    char pad[0x6C];
+    Angles* angles;
+} AngleOwner;
+
+/* Stores two angles given in degrees as radians into the attached angle block. */
+void cTank_SetPitchLimit(AngleOwner* self, float pitchDeg, float yawDeg) {
+    Angles* angles = self->angles;
+    if (angles) {
+        angles->pitch = 0.017453292f * pitchDeg;
+        angles->yaw = 0.017453292f * yawDeg;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002853B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002853B0 */
+
+/* merge_units: begin func_002853E0 */
+#pragma push /* merge_units */
+typedef struct Target20 {
+    char pad[0x20];
+    float x;
+    float y;
+} Target20;
+
+typedef struct Obj6C {
+    char pad[0x6C];
+    Target20* target;
+} Obj6C;
+
+/* Stores (x, y) scaled by 0.0174533 (degrees to radians) into the target. */
+void cTank_SetRotLimit(Obj6C* o, float x, float y) {
+    Target20* t = o->target;
+    if (t != 0) {
+        float k = 0.017453292f;
+        t->x = k * x;
+        t->y = k * y;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002853E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002853E0 */
+
+/* merge_units: begin func_00285410 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Sub285410 { char p[0x54]; unsigned char b54; };
+struct Tank285410 { char p[0x6C]; Sub285410* sub; };
+struct Msg285410 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; int f28; int f2C; };
+extern "C" {
+extern unsigned char g_IsMultiplayer;
+extern unsigned char D_005721C0;
+extern char D_00506260[];
+extern char D_004DCF50[];
+extern char D_004DCF10[];
+void cMessage_ctor_cMessageNameR(void* m, void* type);
+void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
+void* cMessage_dtor(void* m, short flags);
+}
+static inline int IsAuth285410(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+extern "C" void cTank_StopFiring(Tank285410* self) {
+    if (self->sub) self->sub->b54 = 1;
+    if (g_IsMultiplayer && IsAuth285410()) {
+        Msg285410 m;
+        cMessage_ctor_cMessageNameR(&m, D_00506260);
+        m.vtable = D_004DCF50;
+        m.b24 = 4;
+m.b20 = 4;
+m.f1C = 0x40;
+m.f2C = 0;
+m.f28 = 0;
+        QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
+        m.vtable = D_004DCF10;
+        cMessage_dtor(&m, 0);
+    }
+}
+static inline void merge_flush_func_00285410(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00285410 */
+
+/* merge_units: begin func_002854D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Sub2854D0 { char p[0x54]; unsigned char b54; };
+struct Tank2854D0 { char p[0x6C]; Sub2854D0* sub; unsigned char b70; };
+struct Msg2854D0 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; int f28; int f2C; };
+extern "C" {
+}
+static inline int IsAuth2854D0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+extern "C" void cTank_ResumeAiming(Tank2854D0* self) {
+    if (self->sub) self->sub->b54 = 0;
+    self->b70 = 1;
+    if (g_IsMultiplayer && IsAuth2854D0()) {
+        Msg2854D0 m;
+        cMessage_ctor_cMessageNameR(&m, D_00506260);
+        m.vtable = D_004DCF50;
+        m.f2C = 0;
+m.b24 = 2;
+m.f28 = 0;
+m.b20 = 4;
+m.f1C = 0x40;
+        QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
+        m.vtable = D_004DCF10;
+        cMessage_dtor(&m, 0);
+    }
+}
+static inline void merge_flush_func_002854D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002854D0 */
+
+/* merge_units: begin func_00285590 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Obj285590 { char p[0xC]; int id; };
+struct Sub285590 { char p[0x54]; unsigned char b54; char p55[7]; Obj285590* tgt; int tid; };
+struct Tank285590 { char p[0x6C]; Sub285590* sub; unsigned char b70; };
+struct Msg285590 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; Obj285590* f28; int f2C; };
+extern "C" {
+}
+static inline int IsAuth285590(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline void SetT285590(Sub285590* s, Obj285590* t) { int none; s->tgt = t; s->tid = *(t ? &t->id : (none = -1, &none)); }
+extern "C" void cTank_AimAt(Tank285590* self, Obj285590* t) {
+    if (self->sub) {
+        self->sub->b54 = 0;
+        SetT285590(self->sub, t);
+    }
+    self->b70 = 0;
+    if (g_IsMultiplayer && IsAuth285590()) {
+        Msg285590 m;
+        cMessage_ctor_cMessageNameR(&m, D_00506260);
+        m.vtable = D_004DCF50;
+        m.f28 = t;
+m.b20 = 4;
+m.b24 = 0;
+m.f1C = 0x40;
+m.f2C = 0;
+        QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
+        m.vtable = D_004DCF10;
+        cMessage_dtor(&m, 0);
+    }
+}
+static inline void merge_flush_func_00285590(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00285590 */
+
+/* merge_units: begin func_00285690 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tank_reset.h"
+
+/* cTank: reset controller and aim. */
+extern "C" void cTank_Reset(TankResetTank* self) { TankReset_Do(self); }
+static inline void merge_flush_func_00285690(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00285690 */
+
+/* merge_units: begin func_002856E0 */
+#pragma push /* merge_units */
+typedef struct T { char pad[0x54]; char on; } T;
+typedef struct S { char pad[0x6C]; T* t; } S;
+#if 0 /* merge_units */
+extern void cTurret_Fire(T*);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Turret; /* merge_units */
+#pragma pop /* merge_units */
+void cTurret_Fire(struct Turret* t, void* tgt, unsigned char valid, unsigned char r); /* merge_units */
+
+/* Clears the child's active flag and notifies it, if a child exists. */
+void cTank_Fire_2(S* s) { extern void cTurret_Fire(T*); /* merge_units */ if (s->t) { s->t->on = 0; cTurret_Fire(s->t); } }
+static inline void merge_flush_func_002856E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002856E0 */
+
+/* merge_units: begin func_00285710 */
+#pragma push /* merge_units */
 #include "vslot_pad.h"
 #pragma push
 #pragma cplusplus on
@@ -22,21 +378,13 @@ struct Sub285710 { Gun285710* gun; };
 struct Tank285710 { char p[0x60]; Gun285710* turret; char p64[8]; Sub285710* sub; };
 struct Msg285710 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; int f28; float f2C; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
-extern char D_00506260[];
-extern char D_004DCF50[];
-extern char D_004DCF10[];
 #if 0 /* merge_units */
 void cNIEventBase_SetSpeed(Gun285710*, float);
 #endif /* merge_units */
 void cNIEventBase_SetSpeed(void*, float); /* merge_units */
-#define cNIEventBase_SetSpeed(a0, a1) (cNIEventBase_SetSpeed((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00285710 { extern "C" void cNIEventBase_SetSpeed(Gun285710*, float); } /* merge_units */
+#define cNIEventBase_SetSpeed mu_func_00285710::cNIEventBase_SetSpeed /* merge_units */
 
-
-void cMessage_ctor_cMessageNameR(void* m, void* type);
-void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void* cMessage_dtor(void* m, short flags);
 }
 static inline int IsAuth285710(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 extern "C" void cTank_Move(Tank285710* self, float v) {
@@ -109,7 +457,9 @@ extern unsigned char cTurret_Aim(Turret_285810* t, float dt);
 #endif /* merge_units */
 struct cTurret; /* merge_units */
 unsigned char cTurret_Aim(cTurret* self, float timeStep); /* merge_units */
-#define cTurret_Aim(a0, a1) (cTurret_Aim((cTurret *)(a0), (a1))) /* merge_units */
+namespace mu_func_00285810 { extern "C" unsigned char cTurret_Aim(Turret_285810* t, float dt); } /* merge_units */
+#define cTurret_Aim mu_func_00285810::cTurret_Aim /* merge_units */
+
 
 
 
@@ -117,8 +467,9 @@ unsigned char cTurret_Aim(cTurret* self, float timeStep); /* merge_units */
 extern void cTurret_Fire(Turret_285810* t, Target_285810* tgt, unsigned char valid, unsigned char r);
 #endif /* merge_units */
 struct Turret; /* merge_units */
-void cTurret_Fire(Turret* t, void* tgt, unsigned char valid, unsigned char r); /* merge_units */
-#define cTurret_Fire(a0, a1, a2, a3) (cTurret_Fire((Turret *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_00285810 { extern "C" void cTurret_Fire(Turret_285810* t, Target_285810* tgt, unsigned char valid, unsigned char r); } /* merge_units */
+#define cTurret_Fire mu_func_00285810::cTurret_Fire /* merge_units */
+
 
 
 
@@ -128,15 +479,24 @@ extern int cTurret_GetClosestEnemy(Turret_285810* t);
 struct Tgt; /* merge_units */
 struct Self; /* merge_units */
 Tgt* cTurret_GetClosestEnemy(Self* self); /* merge_units */
-#define cTurret_GetClosestEnemy(a0) ((int)cTurret_GetClosestEnemy((Self *)(a0))) /* merge_units */
+namespace mu_func_00285810 { extern "C" int cTurret_GetClosestEnemy(Turret_285810* t); } /* merge_units */
+#define cTurret_GetClosestEnemy mu_func_00285810::cTurret_GetClosestEnemy /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void cTank_AimAt(Tank_285810* self, int v);
+#endif /* merge_units */
+namespace mu_func_00285810 { extern "C" void cTank_AimAt(Tank_285810* self, int v); } /* merge_units */
+#define cTank_AimAt mu_func_00285810::cTank_AimAt /* merge_units */
+
 #if 0 /* merge_units */
 extern int cTread_ctor(Part_285810* p);
 #endif /* merge_units */
 struct SelfAB0; /* merge_units */
 unsigned char cTread_ctor(SelfAB0* s); /* merge_units */
-#define cTread_ctor(a0) ((int)cTread_ctor((SelfAB0 *)(a0))) /* merge_units */
+namespace mu_func_00285810 { extern "C" int cTread_ctor(Part_285810* p); } /* merge_units */
+#define cTread_ctor mu_func_00285810::cTread_ctor /* merge_units */
+
 
 
 }
@@ -197,6 +557,7 @@ extern "C" void cTank_NextFrame(Tank_285810* self, float dt)
 #undef cTurret_Aim /* merge_units */
 #undef cTurret_Fire /* merge_units */
 #undef cTurret_GetClosestEnemy /* merge_units */
+#undef cTank_AimAt /* merge_units */
 #undef cTread_ctor /* merge_units */
 static inline void merge_flush_func_00285810(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -205,7 +566,6 @@ static inline void merge_flush_func_00285810(void) {} /* merge_units */
 /* merge_units: begin func_00285AA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
@@ -216,13 +576,16 @@ extern "C" {
 char * cMemMan_Allocate(...);
 #endif /* merge_units */
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
-#define cMemMan_Allocate(a0, a1, a2, a3) ((char *)cMemMan_Allocate((int)(a0), (unsigned int)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+namespace mu_func_00285AA0 { extern "C" char * cMemMan_Allocate(...); } /* merge_units */
+#define cMemMan_Allocate mu_func_00285AA0::cMemMan_Allocate /* merge_units */
+
                       
 #if 0 /* merge_units */
 extern char D_004A93D0;
 #endif /* merge_units */
 extern char D_004A93D0 []; /* merge_units */
 #define D_004A93D0 (*(char*)&D_004A93D0) /* merge_units */
+
 
 
 extern unsigned char g_ProfileLockEnabled;
@@ -260,7 +623,11 @@ static inline void merge_flush_func_00285AA0(void) {} /* merge_units */
 
 /* merge_units: begin func_00285C00 */
 #pragma push /* merge_units */
-#define cMemMan_Allocate(a0, a1, a2, a3) ((char *)cMemMan_Allocate((int)(a0), (unsigned int)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00285C00 { extern "C" char * cMemMan_Allocate(...); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_00285C00::cMemMan_Allocate /* merge_units */
 #define D_004A93D0 (*(char*)&D_004A93D0) /* merge_units */
 #pragma cplusplus on
 #pragma mpwc_relax on
@@ -313,7 +680,9 @@ extern "C" {
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #endif /* merge_units */
-#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_00285D60 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_00285D60::cMemMan_Allocate /* merge_units */
+
 
 
 
@@ -323,12 +692,15 @@ void* cTurret_ctor(void* t, void* a, void* b, void* c, void* d, void* owner);
 #endif /* merge_units */
 struct Turret_00287950; /* merge_units */
 Turret_00287950* cTurret_ctor(Turret_00287950* t, int a, int b, int c, int d, int e); /* merge_units */
-#define cTurret_ctor(a0, a1, a2, a3, a4, a5) ((void *)cTurret_ctor((Turret_00287950 *)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5))) /* merge_units */
+namespace mu_func_00285D60 { extern "C" void* cTurret_ctor(void* t, void* a, void* b, void* c, void* d, void* owner); } /* merge_units */
+#define cTurret_ctor mu_func_00285D60::cTurret_ctor /* merge_units */
+
 
 #if 0 /* merge_units */
 extern char D_004A93D0[];
 #endif /* merge_units */
 #define D_004A93D0 ((char*)&D_004A93D0) /* merge_units */
+
 
 
 
@@ -405,7 +777,9 @@ extern "C" {
 void cTargetManager_AddGobj(void* list, int arg);
 #endif /* merge_units */
 void cTargetManager_AddGobj(...); /* merge_units */
-#define cTargetManager_AddGobj(a0, a1) (cTargetManager_AddGobj((void *)(a0), (int)(a1))) /* merge_units */
+namespace mu_func_002860F0 { extern "C" void cTargetManager_AddGobj(void* list, int arg); } /* merge_units */
+#define cTargetManager_AddGobj mu_func_002860F0::cTargetManager_AddGobj /* merge_units */
+
 
 
 
@@ -413,7 +787,9 @@ void cTargetManager_AddGobj(...); /* merge_units */
 void nGobjManager_AddGOBJ(Tank_60F0* o);
 #endif /* merge_units */
 void nGobjManager_AddGOBJ(void*); /* merge_units */
-#define nGobjManager_AddGOBJ(a0) (nGobjManager_AddGOBJ((void *)(a0))) /* merge_units */
+namespace mu_func_002860F0 { extern "C" void nGobjManager_AddGOBJ(Tank_60F0* o); } /* merge_units */
+#define nGobjManager_AddGOBJ mu_func_002860F0::nGobjManager_AddGOBJ /* merge_units */
+
 
 
 
@@ -422,7 +798,9 @@ void nGobjManager_AddGOBJ(void*); /* merge_units */
 int cNetObj_AddSystem(int id, int owner, Tank_60F0* o);
 #endif /* merge_units */
 int cNetObj_AddSystem(int, int, void*); /* merge_units */
-#define cNetObj_AddSystem(a0, a1, a2) (cNetObj_AddSystem((a0), (a1), (void *)(a2))) /* merge_units */
+namespace mu_func_002860F0 { extern "C" int cNetObj_AddSystem(int id, int owner, Tank_60F0* o); } /* merge_units */
+#define cNetObj_AddSystem mu_func_002860F0::cNetObj_AddSystem /* merge_units */
+
 
 
 
@@ -431,7 +809,9 @@ int cNetObj_AddSystem(int, int, void*); /* merge_units */
 void cGOBJ_ctor(Tank_60F0* o, void* id, int a, int* b);
 #endif /* merge_units */
 void cGOBJ_ctor(void*, void*, int, int*); /* merge_units */
-#define cGOBJ_ctor(a0, a1, a2, a3) (cGOBJ_ctor((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+namespace mu_func_002860F0 { extern "C" void cGOBJ_ctor(Tank_60F0* o, void* id, int a, int* b); } /* merge_units */
+#define cGOBJ_ctor mu_func_002860F0::cGOBJ_ctor /* merge_units */
+
 
 
 
@@ -477,7 +857,11 @@ static inline void merge_flush_func_002860F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00286270 */
 #pragma push /* merge_units */
-#define cTargetManager_AddGobj(a0, a1) (cTargetManager_AddGobj((void *)(a0), (int)(a1))) /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00286270 { extern "C" void cTargetManager_AddGobj(void* list, int arg); } /* merge_units */
+#pragma pop /* merge_units */
+#define cTargetManager_AddGobj mu_func_00286270::cTargetManager_AddGobj /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
 extern "C" {}
@@ -490,7 +874,9 @@ extern "C" {
 #if 0 /* merge_units */
 void nGobjManager_AddGOBJ(Tank_6270* o);
 #endif /* merge_units */
-#define nGobjManager_AddGOBJ(a0) (nGobjManager_AddGOBJ((void *)(a0))) /* merge_units */
+namespace mu_func_00286270 { extern "C" void nGobjManager_AddGOBJ(Tank_6270* o); } /* merge_units */
+#define nGobjManager_AddGOBJ mu_func_00286270::nGobjManager_AddGOBJ /* merge_units */
+
 
 
 
@@ -499,7 +885,9 @@ void nGobjManager_AddGOBJ(Tank_6270* o);
 #if 0 /* merge_units */
 int cNetObj_AddSystem(int id, int owner, Tank_6270* o);
 #endif /* merge_units */
-#define cNetObj_AddSystem(a0, a1, a2) (cNetObj_AddSystem((a0), (a1), (void *)(a2))) /* merge_units */
+namespace mu_func_00286270 { extern "C" int cNetObj_AddSystem(int id, int owner, Tank_6270* o); } /* merge_units */
+#define cNetObj_AddSystem mu_func_00286270::cNetObj_AddSystem /* merge_units */
+
 
 
 
@@ -508,7 +896,9 @@ int cNetObj_AddSystem(int id, int owner, Tank_6270* o);
 #if 0 /* merge_units */
 void cGOBJ_ctor(Tank_6270* o, void* id, int a, int* b);
 #endif /* merge_units */
-#define cGOBJ_ctor(a0, a1, a2, a3) (cGOBJ_ctor((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+namespace mu_func_00286270 { extern "C" void cGOBJ_ctor(Tank_6270* o, void* id, int a, int* b); } /* merge_units */
+#define cGOBJ_ctor mu_func_00286270::cGOBJ_ctor /* merge_units */
+
 
 
 
@@ -564,21 +954,27 @@ extern "C" {
 #if 0 /* merge_units */
 void cTargetManager_AddGobj(void* list);
 #endif /* merge_units */
-#define cTargetManager_AddGobj(a0) (cTargetManager_AddGobj((void *)(a0))) /* merge_units */
+namespace mu_func_002863E0 { extern "C" void cTargetManager_AddGobj(void* list); } /* merge_units */
+#define cTargetManager_AddGobj mu_func_002863E0::cTargetManager_AddGobj /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 void nGobjManager_AddGOBJ(Obj_63E0* o);
 #endif /* merge_units */
-#define nGobjManager_AddGOBJ(a0) (nGobjManager_AddGOBJ((void *)(a0))) /* merge_units */
+namespace mu_func_002863E0 { extern "C" void nGobjManager_AddGOBJ(Obj_63E0* o); } /* merge_units */
+#define nGobjManager_AddGOBJ mu_func_002863E0::nGobjManager_AddGOBJ /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 int cNetObj_AddSystem(int id, int owner, Obj_63E0* o);
 #endif /* merge_units */
-#define cNetObj_AddSystem(a0, a1, a2) (cNetObj_AddSystem((a0), (a1), (void *)(a2))) /* merge_units */
+namespace mu_func_002863E0 { extern "C" int cNetObj_AddSystem(int id, int owner, Obj_63E0* o); } /* merge_units */
+#define cNetObj_AddSystem mu_func_002863E0::cNetObj_AddSystem /* merge_units */
+
 
 
 
@@ -641,13 +1037,6 @@ static inline void merge_flush_func_00286520(void) {} /* merge_units */
 
 /* merge_units: begin func_00286560 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * cTank script class: script natives, type registration and turret helpers.
- */
-
-#include "tank_types.h"
-
 void cTurret_Reset(cTankTurret* self) {
     self->unk64 = 0;
 }
@@ -677,7 +1066,9 @@ typedef struct Turret_286570 {
 extern unsigned char cTurret_Aim(Turret_286570* t, float dt);
 #endif /* merge_units */
 struct cTurret; /* merge_units */
-#define cTurret_Aim(a0, a1) (cTurret_Aim((cTurret *)(a0), (a1))) /* merge_units */
+namespace mu_func_00286570 { extern "C" unsigned char cTurret_Aim(Turret_286570* t, float dt); } /* merge_units */
+#define cTurret_Aim mu_func_00286570::cTurret_Aim /* merge_units */
+
 
 
 
@@ -685,7 +1076,9 @@ struct cTurret; /* merge_units */
 extern void cTurret_Fire(Turret_286570* t, Target_286570* tgt, unsigned char valid, unsigned char r);
 #endif /* merge_units */
 struct Turret; /* merge_units */
-#define cTurret_Fire(a0, a1, a2, a3) (cTurret_Fire((Turret *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_00286570 { extern "C" void cTurret_Fire(Turret_286570* t, Target_286570* tgt, unsigned char valid, unsigned char r); } /* merge_units */
+#define cTurret_Fire mu_func_00286570::cTurret_Fire /* merge_units */
+
 
 
 
@@ -751,13 +1144,17 @@ struct Gun;
 #if 0 /* merge_units */
 void cNIEventBase_SetSpeed(Gun* g, float f);
 #endif /* merge_units */
-#define cNIEventBase_SetSpeed(a0, a1) (cNIEventBase_SetSpeed((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00286690 { extern "C" void cNIEventBase_SetSpeed(Gun* g, float f); } /* merge_units */
+#define cNIEventBase_SetSpeed mu_func_00286690::cNIEventBase_SetSpeed /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* m, int target, int immediate);
 #endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (void *)(a1), (a2))) /* merge_units */
+namespace mu_func_00286690 { extern "C" void QueueMessage_cMessageR_cSystemP_int(void* m, int target, int immediate); } /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int mu_func_00286690::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 
 
 struct Turret;
@@ -879,8 +1276,6 @@ static inline void merge_flush_func_00286900(void) {} /* merge_units */
 
 /* merge_units: begin func_00286950 */
 #pragma push /* merge_units */
-extern void* g_WeaponDatabase; /* weapon definition table */
-
 /* Sets the turret weapon id and caches its definition. */
 void cTurret_SetWeapon(cTankTurret* turret, int weaponId) {
     void* table = g_WeaponDatabase;
@@ -989,27 +1384,20 @@ void cTurret_Achieve(cTurret* self, float des, float* vel, float* ang, float tim
 #endif /* merge_units */
 struct cTurret_00287540; /* merge_units */
 void cTurret_Achieve(cTurret_00287540* self, float desRot, float* curVel, float* curAng, float timeStep, float minAng, float maxAng); /* merge_units */
-#define cTurret_Achieve(a0, a1, a2, a3, a4, a5, a6) (cTurret_Achieve((cTurret_00287540 *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */
+namespace mu_func_00286990 { extern "C" void cTurret_Achieve(cTurret* self, float des, float* vel, float* ang, float timeStep, float minA, float maxA); } /* merge_units */
+#define cTurret_Achieve mu_func_00286990::cTurret_Achieve /* merge_units */
+
 
 float COS(float a);
 float SIN(float a);
 void cMatrix_Set_ColumnMajorForm(M* m, float a, float b, float c, float d, float e, float f, float g, float h, float i);
 void cSndFx_ctor_int_charP_cGOBJP_int(void* req, int type, const char* name, void* voice, int x180);
-#if 0 /* merge_units */
 void cPlaySoundMsg_ctor_cSndFxR(void* ev, void* req, void* owner);
-#endif /* merge_units */
-#define cPlaySoundMsg_ctor_cSndFxR(a0, a1, a2) (cPlaySoundMsg_ctor_cSndFxR((a0), (a1), (a2))) /* merge_units */
 
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(void* ev, void* req, void* owner);
-#if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* ev, void* to, int f);
-#endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */
 
-#if 0 /* merge_units */
 void* cMessage_dtor(void* msg, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 }
 
@@ -1177,9 +1565,6 @@ extern "C" unsigned char cTurret_Aim(cTurret* self, float timeStep)
     return aimed;
 }
 #undef cTurret_Achieve /* merge_units */
-#undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00286990(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00286990 */
@@ -1499,7 +1884,9 @@ struct SelfA20 { void* obj; OwnA20* own; EntA20 e[2]; int n; float last; unsigne
 extern "C" unsigned char cTread_ctor(SelfA20*);
 #endif /* merge_units */
 struct SelfAB0; /* merge_units */
-#define cTread_ctor(a0) (cTread_ctor((SelfAB0 *)(a0))) /* merge_units */
+namespace mu_func_00287A20 { extern "C" unsigned char cTread_ctor(SelfA20*); } /* merge_units */
+#define cTread_ctor mu_func_00287A20::cTread_ctor /* merge_units */
+
 
 
 extern "C" void cTread_NextFrame(SelfA20* s)

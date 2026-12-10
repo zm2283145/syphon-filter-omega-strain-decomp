@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanLadder: 10 files, 00472740-00475B40
+ * SFOGame/Source/humanLadder: 15 files, 00472740-00475EE0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -142,7 +142,15 @@ extern "C" {
 }
 struct Msg;
 extern "C" {
+#if 0 /* merge_units */
 V cHuman_CalculateClosestLadderRungToStopAt(Lad* l, int i);
+#endif /* merge_units */
+struct V_00475EE0; /* merge_units */
+struct Ladder_00475EE0; /* merge_units */
+V_00475EE0 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475EE0* l, int i); /* merge_units */
+namespace mu_func_004728D0 { extern "C" V cHuman_CalculateClosestLadderRungToStopAt(Lad* l, int i); } /* merge_units */
+#define cHuman_CalculateClosestLadderRungToStopAt mu_func_004728D0::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
+
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
 #if 0 /* merge_units */
 V* cQuatVec_Translation(void*);
@@ -150,6 +158,7 @@ V* cQuatVec_Translation(void*);
 float* cQuatVec_Translation(void* p); /* merge_units */
 namespace mu_func_004728D0 { extern "C" V* cQuatVec_Translation(void*); } /* merge_units */
 #define cQuatVec_Translation mu_func_004728D0::cQuatVec_Translation /* merge_units */
+
 
 V* cQuatVec_Rotation(void*);
 float cSkaParams_GetSliderValue(char* owner, int i);
@@ -218,6 +227,7 @@ void cHuman_DismountFromLadder(Lad* a)
         }
     }
 }
+#undef cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
 #undef cQuatVec_Translation /* merge_units */
 static inline void merge_flush_func_004728D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -326,12 +336,15 @@ namespace mu_func_00472E10 { extern "C" float cSkaParams_GetSliderValue(void* p,
 
 
 
+
 #if 0 /* merge_units */
 int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f);
 #endif /* merge_units */
-int cHuman_ShouldLeftHandBeGraspingTheHigherRung(void*, int); /* merge_units */
+struct H1Actor6120; /* merge_units */
+int cHuman_ShouldLeftHandBeGraspingTheHigherRung(H1Actor6120* self, int invert); /* merge_units */
 namespace mu_func_00472E10 { extern "C" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f); } /* merge_units */
 #define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_func_00472E10::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
+
 
 void cMessage_ctor_cMessageNameR(void* m, void* t);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
@@ -686,11 +699,14 @@ namespace mu_NetMsgThrottle_474050 { extern "C" float cSkaParams_GetSliderValue(
 #define cSkaParams_GetSliderValue mu_NetMsgThrottle_474050::cSkaParams_GetSliderValue /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f);
 #endif /* merge_units */
+struct H1Actor6120; /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f); } /* merge_units */
 #define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_NetMsgThrottle_474050::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
+
 
 
 }static inline void NameAssignT_L(Name_L* dst, Name_L* tmp, char* src) {
@@ -835,7 +851,14 @@ extern "C" {
 extern char D_004C35B0[]; extern char D_004C35D0[]; extern char D_004C35F0[]; extern char D_004C3610[]; extern char D_004C3630[];
 extern char D_004C3650[]; extern char D_004C3670[];
 void cHuman_ClearMotionSettings(Act_L_gThrottle_474050* a, int b, int c, int d, int e);
+#if 0 /* merge_units */
 void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z);
+#endif /* merge_units */
+struct H1Actor62A0; /* merge_units */
+void cHuman_GetLadderMotionRequests(H1Actor62A0* self, unsigned char* outSlide, unsigned char* outUp, unsigned char* outDown, unsigned char* slide, unsigned char* up, unsigned char* down); /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z); } /* merge_units */
+#define cHuman_GetLadderMotionRequests mu_NetMsgThrottle_474050::cHuman_GetLadderMotionRequests /* merge_units */
+
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);
 
 float* cQuatVec_Translation(void* p);
@@ -848,6 +871,7 @@ struct H1Anim; /* merge_units */
 unsigned char cSkaParams_HasJustArrivedAtTarget(H1Anim* a, int ch, float thr); /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" unsigned char cSkaParams_HasJustArrivedAtTarget(void* a, int ch, float thr); } /* merge_units */
 #define cSkaParams_HasJustArrivedAtTarget mu_NetMsgThrottle_474050::cSkaParams_HasJustArrivedAtTarget /* merge_units */
+
 
 void cHuman_HandleLadderStepEvent(Act_L_gThrottle_474050* a);
 void cSkaParams_SetSliderValue_int_float(void* a, int ch, float v);
@@ -866,6 +890,7 @@ int cHuman_LadderClearOneRungOff(Char475BB0* self); /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_LadderClearOneRungOff(Act_L_gThrottle_474050* a); } /* merge_units */
 #define cHuman_LadderClearOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderClearOneRungOff /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHuman_LadderSetOneRungOff(Act_L_gThrottle_474050* a, bool top);
 #endif /* merge_units */
@@ -873,6 +898,7 @@ struct Ladder; /* merge_units */
 void cHuman_LadderSetOneRungOff(Ladder* l, int top); /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_LadderSetOneRungOff(Act_L_gThrottle_474050* a, bool top); } /* merge_units */
 #define cHuman_LadderSetOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderSetOneRungOff /* merge_units */
+
 
 #if 0 /* merge_units */
 void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Act_L_gThrottle_474050* a, float t);
@@ -882,11 +908,13 @@ void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingO
 namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Act_L_gThrottle_474050* a, float t); } /* merge_units */
 #define cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary mu_NetMsgThrottle_474050::cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a);
 #endif /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a); } /* merge_units */
 #define cHuman_DismountFromLadder mu_NetMsgThrottle_474050::cHuman_DismountFromLadder /* merge_units */
+
 
 
 }
@@ -1227,6 +1255,7 @@ extern "C" void cHuman_LadderMotion_NextFrame(Act_L_gThrottle_474050* actor, flo
 #pragma pop
 #undef cSkaParams_GetSliderValue /* merge_units */
 #undef cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
+#undef cHuman_GetLadderMotionRequests /* merge_units */
 #undef cSkaParams_HasJustArrivedAtTarget /* merge_units */
 #undef cHuman_LadderClearOneRungOff /* merge_units */
 #undef cHuman_LadderSetOneRungOff /* merge_units */
@@ -1308,12 +1337,14 @@ namespace mu_func_00475C00 { extern "C" V_00475C00* cQuatVec_Translation(void*);
 #define cQuatVec_Translation mu_func_00475C00::cQuatVec_Translation /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*);
 #endif /* merge_units */
 extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, void*); /* merge_units */
 namespace mu_func_00475C00 { extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*); } /* merge_units */
 #define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475C00::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+
 
 
 extern "C" int AnimChannel_SetTarget_(void* channel, int anim, int arg, float weight, float blend, float start);
@@ -1371,8 +1402,11 @@ struct Ladder_00475D80 { char pad[0x3298]; void* root; char pad2[0x3310 - 0x329C
 #if 0 /* merge_units */
 extern "C" V_00475D80 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475D80* l, int i);
 #endif /* merge_units */
+struct V_00475EE0; /* merge_units */
+struct Ladder_00475EE0; /* merge_units */
 namespace mu_func_00475D80 { extern "C" V_00475D80 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475D80* l, int i); } /* merge_units */
 #define cHuman_CalculateClosestLadderRungToStopAt mu_func_00475D80::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" V_00475D80* cQuatVec_Translation(void*);
@@ -1381,11 +1415,13 @@ namespace mu_func_00475D80 { extern "C" V_00475D80* cQuatVec_Translation(void*);
 #define cQuatVec_Translation mu_func_00475D80::cQuatVec_Translation /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*);
 #endif /* merge_units */
 namespace mu_func_00475D80 { extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*); } /* merge_units */
 #define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475D80::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+
 
 
 extern "C" void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Ladder_00475D80* l, float t);
@@ -1422,3 +1458,262 @@ void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingO
 static inline void merge_flush_func_00475D80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00475D80 */
+
+/* merge_units: begin func_00475EE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+/* cHuman_CalculateClosestLadderRungToStopAt: the root position snapped to the rung pitch. The climb distance is rounded to
+ * a whole number of rung pairs and clamped to the ladder's travel; when i == 0 the travel limits
+ * themselves are snapped inward to the pitch. Without a valid rung it returns the root position.
+ * Types follow cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary (cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary.c). */
+
+struct V_00475EE0 {
+    float x, y, z, w;
+    V_00475EE0() {}
+    V_00475EE0(const V_00475EE0& o) { Q16(this, &o); }
+    V_00475EE0& operator=(const V_00475EE0& o) { Q16(this, &o); return *this; }
+} __attribute__((aligned(16)));
+struct Rung_00475EE0 { char pad[0x980]; V_00475EE0 base; float f990; float f994; float f998; };
+struct Ladder_00475EE0 { char pad[0x3298]; void* root; char pad2[0x3310 - 0x329C]; Rung_00475EE0* rung; };
+struct H1Actor;
+extern "C" {
+V_00475EE0 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475EE0* l, int i);
+#if 0 /* merge_units */
+V_00475EE0* cQuatVec_Translation(void*);
+#endif /* merge_units */
+namespace mu_func_00475EE0 { extern "C" V_00475EE0* cQuatVec_Translation(void*); } /* merge_units */
+#define cQuatVec_Translation mu_func_00475EE0::cQuatVec_Translation /* merge_units */
+
+
+#if 0 /* merge_units */
+float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* l, int i);
+#endif /* merge_units */
+struct H1Actor; /* merge_units */
+float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(H1Actor* self, int unused); /* merge_units */
+namespace mu_func_00475EE0 { extern "C" float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* l, int i); } /* merge_units */
+#define cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs mu_func_00475EE0::cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs /* merge_units */
+
+
+float Libc_Floorf(float x);
+float Libc_Ceilf(float x);
+}
+/* the accessor inlines (and the inner pos assignment) give retail's float register colouring */
+static inline float Rung_Lo(Rung_00475EE0* r) { return r->f998 + D_004A0410; }
+static inline float Rung_Hi(Rung_00475EE0* r) { return r->f990; }
+static inline float Pitch() { return D_004A0418; }
+static inline bool Rung_Valid_00475EE0(Rung_00475EE0* r) { return r->f990 > -3.4028235e38f && r->f998 < 3.4028235e38f; }
+
+V_00475EE0 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475EE0* l, int i)
+{
+    if (l->rung && Rung_Valid_00475EE0(l->rung)) {
+        float pos = cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs((struct H1Actor*)l, 0);
+        pos = Libc_Floorf(0.5f + (pos = pos / 2.0f));
+        pos = pos * 2.0f;
+        V_00475EE0 base = l->rung->base;
+        float z = base.z;
+        float lo = Rung_Lo(l->rung) - z;
+        float hi = Rung_Hi(l->rung) - z;
+        if (!i) {
+            lo = lo - 0.5f * Pitch();
+            lo = lo / 2.0f;
+            lo = Libc_Ceilf(lo);
+            lo = lo * 2.0f;
+            hi = hi + 0.5f * Pitch();
+            hi = hi / 2.0f;
+            hi = Libc_Floorf(hi);
+            hi = hi * 2.0f;
+        }
+        if (lo <= hi) {
+            if (pos < lo)
+                pos = lo;
+            else if (pos > hi)
+                pos = hi;
+        }
+        V_00475EE0 r = base;
+        r.z += pos;
+        return r;
+    }
+    return *cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(l->root));
+}
+#undef cQuatVec_Translation /* merge_units */
+#undef cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs /* merge_units */
+static inline void merge_flush_func_00475EE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00475EE0 */
+
+/* merge_units: begin func_00476120 */
+#pragma push /* merge_units */
+typedef struct H1Actor6120 {
+    char pad0000[0x3248];
+    int flags;               /* 0x3248 */
+    char pad324C[0x3310 - 0x324C];
+    void* phys;              /* 0x3310 */
+} H1Actor6120;
+struct H1Actor;
+#if 0 /* merge_units */
+extern float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* self, int unused);
+#endif /* merge_units */
+
+
+
+extern float Libc_Floorf(float x);
+extern float Libc_Fmodf(float x, float y);
+static inline float h1_fabs_00476120(float x) { asm { abs.s x, x } return x; }
+
+static inline unsigned char h1_aligning(H1Actor6120* s) { unsigned char r = 1; if (!((s->flags >> 25) & 1) && !((s->flags >> 26) & 1)) r = 0; return r; }
+/* Hand parity on the ladder (left hand when true), optionally inverted while aligning. */
+int cHuman_ShouldLeftHandBeGraspingTheHigherRung(H1Actor6120* self, int invert) { extern float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* self, int unused); /* merge_units */
+    if (self->phys != 0) {
+        int r = (unsigned char)(Libc_Fmodf(Libc_Floorf(0.5f + h1_fabs_00476120(cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs((struct H1Actor*)self, 0)) / (2.0f * D_004A0418)), 2.0f) < 0.999f);
+        unsigned char flip = 0;
+        if (invert) {
+            if (h1_aligning(self)) flip = 1;
+        }
+        if (flip) r = !r;
+        return r;
+    }
+    return 1;
+}
+static inline void merge_flush_func_00476120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00476120 */
+
+/* merge_units: begin func_00476230 */
+#pragma push /* merge_units */
+typedef struct H1Phys { char pad000[0x980]; Vec4 ladderRef; } H1Phys;
+typedef struct H1Actor {
+    char pad0000[0x3298];
+    void* laddRoot;
+    char pad329C[0x3310 - 0x329C];
+    H1Phys* phys;
+} H1Actor;
+extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* root);
+
+#if 0 /* merge_units */
+extern Vec4* cQuatVec_Translation(void* placement);
+#endif /* merge_units */
+
+
+static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }
+#pragma peephole off
+#pragma opt_propagation off
+float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(H1Actor* self, int unused) { extern Vec4* cQuatVec_Translation(void* placement); /* merge_units */
+    H1Actor* s = self;
+    if (self->phys != 0) {
+        float z = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(s->laddRoot))->z;
+        Vec4 ref;
+        h1_cp(&ref, &s->phys->ladderRef);
+        return z - ref.z;
+    }
+    return 0.0f;
+}
+#pragma opt_propagation reset
+#pragma peephole reset
+static inline void merge_flush_func_00476230(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00476230 */
+
+/* merge_units: begin func_004762A0 */
+#pragma push /* merge_units */
+typedef struct H1LadPhys {
+    char pad000[0x99C];
+    unsigned char blockTop;      /* 0x99C */
+    unsigned char blockBottom;   /* 0x99D */
+    unsigned char pad99E;
+    unsigned char snapped;       /* 0x99F */
+} H1LadPhys;
+typedef struct H1Actor62A0 {
+    char pad0000[0x31B5];
+    unsigned char slideHeld;     /* 0x31B5 */
+    unsigned char exitHeld;      /* 0x31B6 */
+    char pad31B7[0x31C8 - 0x31B7];
+    float stickY;                /* 0x31C8 */
+    char pad31CC[0x31D8 - 0x31CC];
+    float slideAmount;           /* 0x31D8 */
+    char pad31DC[0x3210 - 0x31DC];
+    int padFlags;                /* 0x3210 */
+    char pad3214[0x3310 - 0x3214];
+    H1LadPhys* phys;             /* 0x3310 */
+} H1Actor62A0;
+
+/* Climb intent: slide / up / down, plus the three requested values. */
+void cHuman_GetLadderMotionRequests(H1Actor62A0* self, unsigned char* outSlide, unsigned char* outUp, unsigned char* outDown,
+                   unsigned char* slide, unsigned char* up, unsigned char* down) {
+    H1LadPhys* p = self->phys;
+    unsigned char centered;
+    unsigned char blockTop;
+    unsigned char blockBottom;
+    unsigned char onRung;
+    unsigned char aligned;
+    blockTop = 0;
+    if (p != 0 && p->blockTop) blockTop = 1;
+    blockBottom = 0;
+    if (p != 0 && p->blockBottom) blockBottom = 1;
+    onRung = p != 0 && p->snapped;
+    aligned = onRung; if (aligned) aligned = ((self->padFlags >> 13) & 1) != 0;
+    centered = aligned; if (aligned) centered = h1_fabs(self->stickY) < 0.5f;    *slide = (self->slideHeld || self->slideAmount > 0.75f) && !self->exitHeld;
+    *up = !*slide && self->stickY > 0.0f && !centered && !self->exitHeld;
+    *down = !*slide && self->stickY < 0.0f && !centered && !self->exitHeld;
+    *outSlide = *slide && !blockTop;
+    *outUp = *up && !blockBottom;
+    *outDown = *down && !blockTop;
+}
+static inline void merge_flush_func_004762A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004762A0 */
+
+/* merge_units: begin func_00476490 */
+#pragma push /* merge_units */
+typedef struct NavDirMsg_h5 {
+    void* vtable;
+    char base[0x1C];
+    unsigned char b20;  /* 0x20 */
+    char pad21[3];
+    int action;         /* 0x24 */
+    unsigned char b28;  /* 0x28 */
+} NavDirMsg_h5;
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(NavDirMsg_h5* msg, void* name);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(NavDirMsg_h5* msg, void* target, int flags);
+#endif /* merge_units */
+
+extern void* cMessage_dtor(void* msg, short flags);
+
+static inline float h5_fabs(float x) { float r; asm { abs.s r, x } return r; }
+int cHuman_TriggerGetOffLadderRequest(void* actor, float* dir)
+{ extern void cMessage_ctor_cMessageNameR(NavDirMsg_h5* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(NavDirMsg_h5* msg, void* target, int flags); /* merge_units */
+    float x = dir[0];
+    signed char action = -1;
+    if (h5_fabs(x) < 0.5f) {
+        if (dir[2] < 0.0f) {
+            action = 0x1F;
+        } else if (!(dir[2] <= 0.0f)) {
+            action = 0x20;
+        }
+    } else if (x < 0.0f) {
+        action = 0x21;
+    } else {
+        action = 0x22;
+    }
+    if (action != -1) {
+        NavDirMsg_h5 msg;
+        cMessage_ctor_cMessageNameR(&msg, g_ActorActionMsgClass);
+        msg.vtable = D_004E0840;
+        msg.action = action;
+        msg.b20 = 1;
+        msg.b28 = 0;
+        QueueMessage_cMessageR_cSystemP_int(&msg, actor, 1);
+        msg.vtable = D_004E0840;
+        cMessage_dtor(&msg, 0);
+        return 1;
+    }
+    return 0;
+}
+static inline void merge_flush_func_00476490(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00476490 */

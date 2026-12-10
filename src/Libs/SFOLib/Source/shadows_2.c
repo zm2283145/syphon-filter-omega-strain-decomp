@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/shadows: 19 files, 003D35D0-003D5750
+ * Libs/SFOLib/Source/shadows: 26 files, 003D35D0-003D57A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -201,12 +201,14 @@ void cShadowMan_AddReflectionSource(S5600* s, Q5600* pos, Q5600* v, float dist);
 #define cShadowMan_AddReflectionSource(a0, a1, a2, a3) (cShadowMan_AddReflectionSource((S5600 *)(a0), (Q5600 *)(a1), (Q5600 *)(a2), (a3))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cShadowMan_ProcessCaster(Shadow* sh, int idx);
 #endif /* merge_units */
 struct Shadow_003D4810; /* merge_units */
 void cShadowMan_ProcessCaster(Shadow_003D4810* sh, int idx); /* merge_units */
 #define cShadowMan_ProcessCaster(a0, a1) (cShadowMan_ProcessCaster((Shadow_003D4810 *)(a0), (a1))) /* merge_units */
+
 
 
 void cShadowMan_ProcessShadows(Shadow* sh);
@@ -475,6 +477,7 @@ extern "C" int g_DrawMode;
 #define g_DrawMode (*(int*)&g_DrawMode) /* merge_units */
 
 
+
 static inline void Add(V_003D40D0* r, const V_003D40D0* a, const V_003D40D0* b);
 static inline void Add(V_003D40D0* r, const V_003D40D0* a, const V_003D40D0* b) { __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory"); }
 inline V_003D40D0 Box_003D40D0::Sum() const { V_003D40D0 c; Add(&c, &mn, &mx); return c; }
@@ -577,10 +580,12 @@ int cShadowMan_AddReceiver(Shadow_003D4350* sh, Obj* o, int force);
 #define cShadowMan_AddReceiver(a0, a1, a2) (cShadowMan_AddReceiver((Shadow_003D40D0 *)(a0), (Obj_003D40D0 *)(a1), (a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 float XLib_GetFogVal(Renderer* r, const V_003D4350* p);
 #endif /* merge_units */
 #define XLib_GetFogVal(a0, a1) (XLib_GetFogVal((a0), (const V *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -591,6 +596,7 @@ void BuildLookatMatrix(void*, void*, void*); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 void BuildProjection(M_003D4350* out, float* a, float* b, float fov, float f13, float f14, float f15, float f16, float n, float f, float f19, float s0, float s8);
 #endif /* merge_units */
@@ -598,11 +604,13 @@ void BuildProjection(void*, float*, float*, float, float, float, float, float, f
 #define BuildProjection(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12) (BuildProjection((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8), (a9), (a10), (a11), (a12))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern M_003D4350 D_00539070;
 #endif /* merge_units */
 extern char D_00539070 []; /* merge_units */
 #define D_00539070 (*(M_003D4350*)&D_00539070) /* merge_units */
+
 
 int cShadowMan_AddProjTex(Shadow_003D4350* sh, Obj* o, V_003D4350* pos, V_003D4350* dir, int id, float size, float strength);
 }
@@ -753,10 +761,12 @@ void BuildLookatMatrix(V_003D4810* pos, V_003D4810* dir, M_003D4810* m);
 
 
 
+
 #if 0 /* merge_units */
 void BuildProjection(M_003D4810* out, float* a, float* b, float fov, float f13, float f14, float f15, float f16, float n, float f, float f19, float s0, float s8);
 #endif /* merge_units */
 #define BuildProjection(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12) (BuildProjection((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8), (a9), (a10), (a11), (a12))) /* merge_units */
+
 
 
 
@@ -766,11 +776,13 @@ void cShadowMan_AssignShadow(Shadow_003D4810* sh, int idx, V_003D4810* c);
 #define cShadowMan_AssignShadow(a0, a1, a2) (cShadowMan_AssignShadow((Shadow_003D3D50 *)(a0), (a1), (V_003D3D50 *)(a2))) /* merge_units */
 
 
+
 extern int D_00538C64;
 #if 0 /* merge_units */
 extern M_003D4810 D_00539070;
 #endif /* merge_units */
 #define D_00539070 (*(M_003D4810*)&D_00539070) /* merge_units */
+
 
 
 
@@ -921,6 +933,7 @@ typedef struct F6Sys { int x0; int max; char pad[8]; F6Ent ents[219]; char pad2[
 extern "C" int g_DrawMode;
 #endif /* merge_units */
 #define g_DrawMode (*(int*)&g_DrawMode) /* merge_units */
+
 
 
 extern "C" void cShadowMan_AddCaster(F6Sys* s, F6Act* a, int arg)
@@ -1136,3 +1149,210 @@ void cShadowMan_Purge(char* self)
 static inline void merge_flush_func_003D5750(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D5750 */
+
+/* merge_units: begin func_003D57A0 */
+#pragma push /* merge_units */
+#pragma push
+
+extern void std_list_deleter_int_insert(int* out, void* list, ListHead** pos, int* value);
+
+typedef struct SMElemA { int a, b, c; char pad[0x130 - 0xC]; } SMElemA;
+typedef struct SMElemB { int a; char pad[0x60]; int b; char pad2[0x80 - 0x68]; } SMElemB;
+
+typedef struct ShadowMgr {
+    int f0, f4, f8, fC;
+    SMElemA ea[4];
+    SMElemB eb[0x200];
+    int c0, c4, c8, pad;
+    int d0, d4, d8, dC;
+    char pad2[0x11744 - 0x104F0];
+    float scale;
+    char pad3[0x1175C - 0x11748];
+    int list;
+    ListHead head;
+} ShadowMgr;
+
+void cShadowMan_Init(ShadowMgr* self)
+{
+    int i;
+    int result;
+    int value;
+    ListHead* headp;
+    int j;
+    ListHead* head;
+
+    self->f0 = 6;
+    self->f4 = 4;
+    self->f8 = 0x20;
+    self->fC = 0x50;
+    for (j = 0; j < 4; j++) {
+        self->ea[j].a = 0;
+        self->ea[j].b = 0;
+        self->ea[j].c = 0;
+    }
+    for (j = 0; j < 0x200; j++) {
+        self->eb[j].a = 0;
+        self->eb[j].b = 0;
+    }
+    self->c0 = 0;
+    self->c4 = 0;
+    self->c8 = 0;
+    self->d0 = 0;
+    self->d4 = 0;
+    self->d8 = 0;
+    self->dC = 0;
+    head = &self->head;
+    headp = head;
+    value = head->value;
+    std_list_deleter_int_erase_listdeleter_listdeleter(&result, &self->list, &value, &headp);
+    i = 0;
+    goto tramp;
+body:
+    {
+        int r2;
+        ListHead* pos = head;
+        std_list_deleter_int_insert(&r2, &self->list, &pos, &i);
+    }
+    i++;
+test:
+    if (i < 5) goto body;
+    self->scale = 0.33f;
+    return;
+tramp:
+    asm { nop }
+    goto test;
+}
+#pragma pop
+static inline void merge_flush_func_003D57A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D57A0 */
+
+/* merge_units: begin func_003D5970 */
+#pragma push /* merge_units */
+extern void std_list_int_dtor(void* self, short del);
+#if 0 /* merge_units */
+extern void cShadowMan_tShadow_dtor(void);
+#endif /* merge_units */
+void* cShadowMan_tShadow_dtor(void* self, short deleteFlag); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void cShadowMan_tReceiver_dtor(void);
+#endif /* merge_units */
+void* cShadowMan_tReceiver_dtor(void* self, short deleteFlag); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void cShadowMan_tCaster_dtor(void);
+#endif /* merge_units */
+void* cShadowMan_tCaster_dtor(void* self, short deleteFlag); /* merge_units */
+
+
+
+extern void __destroy_array(void* arr, void* dtor, int size, int n);
+extern void operator_delete(void* p);
+void* cShadowMan_dtor(void* self, short del)
+{
+    if (self) {
+        void* m = (char*)self + 0x1175C;
+        if (m)
+            std_list_int_dtor(m, 0);
+        __destroy_array((char*)self + 0x10540, (void*)cShadowMan_tShadow_dtor, 0xC0, 0x18);
+        __destroy_array((char*)self + 0x4D0, (void*)cShadowMan_tReceiver_dtor, 0x80, 0x200);
+        __destroy_array((char*)self + 0x10, (void*)cShadowMan_tCaster_dtor, 0x130, 4);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_func_003D5970(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D5970 */
+
+/* merge_units: begin scriptBase_3D5A30 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" { 
+#if 0 /* merge_units */
+void __destroy_array(void* p, void* dtor, int size, int n);
+#endif /* merge_units */
+#define __destroy_array(a0, a1, a2, a3) (__destroy_array((a0), (a1), (a2), (a3))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void cShadowMan_tSource_dtor(void);
+#endif /* merge_units */
+void* cShadowMan_tSource_dtor(void* self, short deleteFlag); /* merge_units */
+
+
+void operator_delete(void* p); }
+extern "C" void* cShadowMan_tCaster_dtor(void* self, short deleteFlag)
+{
+    if (self) {
+        __destroy_array((char*)self + 0x10, (void*)cShadowMan_tSource_dtor, 0x30, 6);
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+#undef __destroy_array /* merge_units */
+static inline void merge_flush_scriptBase_3D5A30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end scriptBase_3D5A30 */
+
+/* merge_units: begin func_003D5AA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "trivial_dtor.h"
+
+/* Deleting destructor with nothing to destroy. */
+DEFINE_TRIVIAL_DTOR(cShadowMan_tSource_dtor)
+static inline void merge_flush_func_003D5AA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D5AA0 */
+
+/* merge_units: begin func_003D5AF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor with nothing to destroy. */
+DEFINE_TRIVIAL_DTOR(cShadowMan_tReceiver_dtor)
+static inline void merge_flush_func_003D5AF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D5AF0 */
+
+/* merge_units: begin func_003D5B40 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor with nothing to destroy. */
+DEFINE_TRIVIAL_DTOR(cShadowMan_tShadow_dtor)
+static inline void merge_flush_func_003D5B40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D5B40 */
+
+/* merge_units: begin scriptBase_3D5B90 */
+#pragma push /* merge_units */
+typedef struct Obj003D5B90 { char pad[0x1175C]; char tail[1]; } Obj003D5B90;
+extern void __construct_array(void* arr, void* ctor, void* dtor, int size, int count);
+extern void cShadowMan_tCaster_ctor(void);
+extern void* cShadowMan_tCaster_dtor(void* self, short deleteFlag);
+extern void cShadowMan_tReceiver_ctor(void);
+extern void* cShadowMan_tReceiver_dtor(void* self, short deleteFlag);
+extern void cShadowMan_tShadow_ctor(void);
+extern void* cShadowMan_tShadow_dtor(void* self, short deleteFlag);
+extern void std_list_deleter_int_ctor(void* p);
+/* Constructor: build the three member arrays and the trailing member. */
+Obj003D5B90* cShadowMan_ctor(Obj003D5B90* obj)
+{
+    __construct_array(obj->pad + 0x10, (void*)cShadowMan_tCaster_ctor, (void*)cShadowMan_tCaster_dtor, 0x130, 4);
+    __construct_array(obj->pad + 0x4D0, (void*)cShadowMan_tReceiver_ctor, (void*)cShadowMan_tReceiver_dtor, 0x80, 0x200);
+    __construct_array(obj->pad + 0x10540, (void*)cShadowMan_tShadow_ctor, (void*)cShadowMan_tShadow_dtor, 0xC0, 0x18);
+    std_list_deleter_int_ctor(obj->tail);
+    return obj;
+}
+static inline void merge_flush_scriptBase_3D5B90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end scriptBase_3D5B90 */

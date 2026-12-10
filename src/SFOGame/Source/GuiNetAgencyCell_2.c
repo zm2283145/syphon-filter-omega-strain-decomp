@@ -1,12 +1,13 @@
 /*
- * SFOGame/Source/GuiNetAgencyCell: 4 files, 002AFA20-002AFDC0
+ * SFOGame/Source/GuiNetAgencyCell: 6 files, 002AFA20-002AFF80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_002AFA20 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #include "types.h"
 #include "active_flag_release.h"
 
@@ -48,6 +49,7 @@ G_002AFA80* cDME_GetLobby(void);
 #define cDME_GetLobby() ((G_002AFA80 *)cDME_GetLobby()) /* merge_units */
 
 
+
 void SFOLobby_MissionScreenExit(G_002AFA80* g);
 void cGameFrontEnd_LobbyCallback(void);
 int SFOLobby_CellScreenStart(G_002AFA80* g, void* cb, void* a, void* b);
@@ -66,6 +68,7 @@ void* GuiWidget_FindChild_charP(Self_002AFA80* self, char* name);
 #endif /* merge_units */
 void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
 #define GuiWidget_FindChild_charP(a0, a1) (GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
+
 
 char* nGlobalization_GetString_charP(char* key);
 #if REGION_PAL || REGION_KOR
@@ -200,6 +203,7 @@ void* GuiWidget_FindChild_charP(S_002AFDC0* self, char* name);
 #endif /* merge_units */
 #define GuiWidget_FindChild_charP(a0, a1) (GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
 
+
 void GuiTextWidget_SetStateRecursive(W_002AFDC0* w, int a);
 }
 static inline W_002AFDC0* FindAs_002AFDC0(S_002AFDC0* self, char* name, char* type)
@@ -253,3 +257,39 @@ GuiNetAgencyCell* GuiNetAgencyCell_ctor(GuiNetAgencyCell* self) {
 static inline void merge_flush_GuiNetAgencyCell_2AFF20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiNetAgencyCell_2AFF20 */
+
+/* merge_units: begin func_002AFF80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "triple_member_dtor_de8a0.h"
+
+/* Destructor: members, base, optionally delete. */
+DEFINE_TRIPLE_MEMBER_DTOR_DE8A0(GuiMissionLobbyScreen_dtor_3)
+static inline void merge_flush_func_002AFF80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AFF80 */
+
+/* merge_units: begin func_002B0020 */
+#pragma push /* merge_units */
+typedef struct Alloc { char unused; } Alloc;
+typedef struct String { int w0; int w1; int w2; } String;
+extern int strlen(const char* s);
+extern void std_basic_string_char_char_traits_char_reserve(String* str, int capacity);
+extern void std_basic_string_char_char_traits_char_do_replace(String* str, int pos, int n, const char* first, const char* last, Alloc alloc);
+
+/* String constructor from a C string. */
+String* String_CtorCStr_2B0020(String* self, const char* cstr)
+{
+    Alloc alloc;
+    int len;
+    self->w0 = 0;
+    self->w1 = 0;
+    self->w2 = 0;
+    len = strlen(cstr);
+    std_basic_string_char_char_traits_char_reserve(self, len);
+    std_basic_string_char_char_traits_char_do_replace(self, 0, 0, cstr, cstr + len, alloc);
+    return self;
+}
+static inline void merge_flush_func_002B0020(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B0020 */

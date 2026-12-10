@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/NIEvent: 12 files, 0023E180-0023EB70
+ * SFOGame/Source/NIEvent: 30 files, 0023E180-0023F530
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -88,11 +88,13 @@ int std_vector_pod_int_size(Vec*);
 int std_vector_pod_int_size(char* self); /* merge_units */
 #define std_vector_pod_int_size(a0) (std_vector_pod_int_size((char *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int std_vector_imp_cNIEventBasePtr_1_size(Vec*);
 #endif /* merge_units */
 int std_vector_imp_cNIEventBasePtr_1_size(char* self); /* merge_units */
 #define std_vector_imp_cNIEventBasePtr_1_size(a0) (std_vector_imp_cNIEventBasePtr_1_size((char *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int std_vector_cNIEventBasePtr_size(Vec*);
@@ -100,11 +102,13 @@ int std_vector_cNIEventBasePtr_size(Vec*);
 int std_vector_cNIEventBasePtr_size(void*); /* merge_units */
 #define std_vector_cNIEventBasePtr_size(a0) (std_vector_cNIEventBasePtr_size((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cArray_cNIEventBasePtr_Size(Vec*);
 #endif /* merge_units */
 int cArray_cNIEventBasePtr_Size(void*); /* merge_units */
 #define cArray_cNIEventBasePtr_Size(a0) (cArray_cNIEventBasePtr_Size((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 Obj_0023E3D0** std_vector_imp_cNIEventBasePtr_1_opIndex(Vec*, int);
@@ -112,12 +116,14 @@ Obj_0023E3D0** std_vector_imp_cNIEventBasePtr_1_opIndex(Vec*, int);
 void* std_vector_imp_cNIEventBasePtr_1_opIndex(void*, int); /* merge_units */
 #define std_vector_imp_cNIEventBasePtr_1_opIndex(a0, a1) ((Obj_0023E3D0 * *)std_vector_imp_cNIEventBasePtr_1_opIndex((void *)(a0), (a1))) /* merge_units */
 
+
 Obj_0023E3D0** std_vector_cNIEventBasePtr_opIndex(Vec*, int);
 #if 0 /* merge_units */
 Obj_0023E3D0** cArray_cNIEventBasePtr_opIndex(Vec*, int);
 #endif /* merge_units */
 void* cArray_cNIEventBasePtr_opIndex(void*, int); /* merge_units */
 #define cArray_cNIEventBasePtr_opIndex(a0, a1) ((Obj_0023E3D0 * *)cArray_cNIEventBasePtr_opIndex((void *)(a0), (a1))) /* merge_units */
+
 
 void cNIEventBase_SetSpeed(Obj_0023E3D0* o, float t);
 }
@@ -243,11 +249,13 @@ extern void cMessage_ctor_cMessageNameR(Msg0023E720* ev, void* desc);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg0023E720* ev, void* target, int flags);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 extern void* cMessage_dtor(void* ev, short flags);
 /* Send a type-2 message to the target. */
@@ -277,6 +285,7 @@ extern void cMessage_ctor_cMessageNameR(Msg0023E790* m, void* name);
 
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg0023E790* m, void* target, int a);
 #endif /* merge_units */
@@ -284,10 +293,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg0023E790* m, void* target, in
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -325,6 +336,7 @@ extern void cMessage_ctor_cMessageNameR(EventMsg24* msg, void* type);
 
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(EventMsg24* msg, void* target, int flags);
 #endif /* merge_units */
@@ -332,10 +344,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(EventMsg24* msg, void* target, i
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -386,6 +400,7 @@ extern cMessageName D_004F7C28;
 #endif /* merge_units */
 extern char D_004F7C28 []; /* merge_units */
 #define D_004F7C28 (*(cMessageName*)&D_004F7C28) /* merge_units */
+
 
 
 cMessageName* cMessage_Name(const cMessage* m);
@@ -478,16 +493,19 @@ void cMessage_ctor_cMessageNameR(Msg*, void*);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(Msg*, void*, int);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 void cGOBJ_NextFrame(Obj_0023EA50*, float);
@@ -551,22 +569,32 @@ int std_vector_cNIEventBasePtr_size(Vec_0023EB70*);
 #endif /* merge_units */
 #define std_vector_cNIEventBasePtr_size(a0) (std_vector_cNIEventBasePtr_size((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cArray_cNIEventBasePtr_Size(Vec_0023EB70*);
 #endif /* merge_units */
 #define cArray_cNIEventBasePtr_Size(a0) (cArray_cNIEventBasePtr_Size((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 Node_0023EB70** cArray_cNIEventBasePtr_opIndex(Vec_0023EB70*, int);
 #endif /* merge_units */
 #define cArray_cNIEventBasePtr_opIndex(a0, a1) ((Node_0023EB70 * *)cArray_cNIEventBasePtr_opIndex((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 Node_0023EB70** std_vector_imp_cNIEventBasePtr_1_opIndex(Vec_0023EB70*, int);
 #endif /* merge_units */
 #define std_vector_imp_cNIEventBasePtr_1_opIndex(a0, a1) ((Node_0023EB70 * *)std_vector_imp_cNIEventBasePtr_1_opIndex((void *)(a0), (a1))) /* merge_units */
 
+
+#if 0 /* merge_units */
 Node_0023EB70* cNIEventBase_GetFirstVUM(Node_0023EB70*);
+#endif /* merge_units */
+class Node_0023EEA0; /* merge_units */
+Node_0023EEA0* cNIEventBase_GetFirstVUM(Node_0023EEA0* x); /* merge_units */
+#define cNIEventBase_GetFirstVUM(a0) ((Node_0023EB70 *)cNIEventBase_GetFirstVUM((Node_0023EEA0 *)(a0))) /* merge_units */
+
 Node_0023EB70* cNIEventBase_GetVUMInTree(Node_0023EB70*);
 }
 static inline Node_0023EB70* G(Node_0023EB70* x)
@@ -608,6 +636,750 @@ extern "C" Node_0023EB70* cNIEventBase_GetVUMInTree(Node_0023EB70* o)
 #undef cArray_cNIEventBasePtr_Size /* merge_units */
 #undef cArray_cNIEventBasePtr_opIndex /* merge_units */
 #undef std_vector_imp_cNIEventBasePtr_1_opIndex /* merge_units */
+#undef cNIEventBase_GetFirstVUM /* merge_units */
 static inline void merge_flush_func_0023EB70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023EB70 */
+
+/* merge_units: begin func_0023EE90 */
+#pragma push /* merge_units */
+#include "region.h"
+
+int cNIEventBase_GetVUM(void) {
+    return 0;
+}
+static inline void merge_flush_func_0023EE90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023EE90 */
+
+/* merge_units: begin func_0023EEA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Node_0023EEA0;
+struct Vec_0023EEA0 { int cap; int n; Node_0023EEA0** p; };
+class Node_0023EEA0 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B(); virtual void v1C(); virtual void v1D();
+    virtual void v1E(); virtual void v1F(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v2A(); virtual void v2B(); virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v3A(); virtual void v3B();
+    virtual void v3C(); virtual void v3D(); virtual void v3E(); virtual void v3F(); virtual void v40(); virtual void v41();
+    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+    virtual void v46();
+    virtual Node_0023EEA0* Find();
+    char pad04[0x90];
+    Node_0023EEA0* parent;
+    int pad98;
+    Vec_0023EEA0 kids;
+};
+extern "C" {
+#if 0 /* merge_units */
+int std_vector_cNIEventBasePtr_size(Vec_0023EEA0*);
+#endif /* merge_units */
+#define std_vector_cNIEventBasePtr_size(a0) (std_vector_cNIEventBasePtr_size((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+int cArray_cNIEventBasePtr_Size(Vec_0023EEA0*);
+#endif /* merge_units */
+#define cArray_cNIEventBasePtr_Size(a0) (cArray_cNIEventBasePtr_Size((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+Node_0023EEA0** cArray_cNIEventBasePtr_opIndex(Vec_0023EEA0*, int);
+#endif /* merge_units */
+#define cArray_cNIEventBasePtr_opIndex(a0, a1) ((Node_0023EEA0 * *)cArray_cNIEventBasePtr_opIndex((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+Node_0023EEA0** std_vector_imp_cNIEventBasePtr_1_opIndex(Vec_0023EEA0*, int);
+#endif /* merge_units */
+#define std_vector_imp_cNIEventBasePtr_1_opIndex(a0, a1) ((Node_0023EEA0 * *)std_vector_imp_cNIEventBasePtr_1_opIndex((void *)(a0), (a1))) /* merge_units */
+
+Node_0023EEA0* cNIEventBase_GetFirstVUM(Node_0023EEA0*);
+#if 0 /* merge_units */
+Node_0023EEA0* cNIEventBase_GetVUMInTree(Node_0023EEA0*);
+#endif /* merge_units */
+#define cNIEventBase_GetVUMInTree(a0) ((Node_0023EEA0 *)cNIEventBase_GetVUMInTree((Node_0023EB70 *)(a0))) /* merge_units */
+
+}
+static inline Node_0023EEA0* G_0023EEA0(Node_0023EEA0* x)
+{
+    if (x->Find()) return x->Find();
+    for (int k = 0; k < cArray_cNIEventBasePtr_Size(&x->kids); k++) {
+        if (!!cNIEventBase_GetFirstVUM(*cArray_cNIEventBasePtr_opIndex(&x->kids, k)))
+            return cNIEventBase_GetFirstVUM(*cArray_cNIEventBasePtr_opIndex(&x->kids, k));
+    }
+    return 0;
+}
+static inline Node_0023EEA0* H(Node_0023EEA0* o)
+{
+    if (o->Find()) return o->Find();
+    for (int j = 0; j < std_vector_cNIEventBasePtr_size(&o->kids); j++) {
+        if (G_0023EEA0(*std_vector_imp_cNIEventBasePtr_1_opIndex(&o->kids, j)))
+            return G_0023EEA0(*std_vector_imp_cNIEventBasePtr_1_opIndex(&o->kids, j));
+    }
+    return 0;
+}
+#pragma push
+#pragma inline_depth(8)
+#pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+static inline Node_0023EEA0**& KidData_0023EEA0(Vec_0023EEA0* v) { return v->p; }
+#define KIDS_0023EEA0(x) KidData_0023EEA0(&(x)->kids)
+#else
+#undef KIDS_0023EEA0 /* merge_units */
+#define KIDS_0023EEA0(x) ((x)->kids.p)
+#endif
+extern "C" Node_0023EEA0* cNIEventBase_GetFirstVUM(Node_0023EEA0* x)
+{
+    if (x->Find()) return x->Find();
+    for (int i = 0; i < x->kids.n; i++) {
+        if (H(KIDS_0023EEA0(x)[i]))
+            return H(KIDS_0023EEA0(x)[i]);
+    }
+    return 0;
+}
+#pragma pop
+#undef std_vector_cNIEventBasePtr_size /* merge_units */
+#undef cArray_cNIEventBasePtr_Size /* merge_units */
+#undef cArray_cNIEventBasePtr_opIndex /* merge_units */
+#undef std_vector_imp_cNIEventBasePtr_1_opIndex /* merge_units */
+#undef cNIEventBase_GetVUMInTree /* merge_units */
+static inline void merge_flush_func_0023EEA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023EEA0 */
+
+/* merge_units: begin func_0023F350 */
+#pragma push /* merge_units */
+typedef struct Part { char pad[0xC]; unsigned char enabled; } Part;
+typedef struct Obj_0023F350 {
+    void* vtable;
+    char pad[0x98];
+    Part a;
+    char padA[0xAC - 0x9C - sizeof(Part)];
+    Part b;
+    char padB[0xC4 - 0xAC - sizeof(Part)];
+    Part c;
+    char padC[0x134 - 0xC4 - sizeof(Part)];
+    float scale;
+} Obj_0023F350;
+extern void* const D_004DC190[];
+extern void cGOBJ_ctor(Obj_0023F350* self, int* id, int a2, int a3);
+#if 0 /* merge_units */
+extern void std_vector_cNIEventBasePtr_ctor(Part* p);
+#endif /* merge_units */
+struct NIEventVec3; struct NIEventVec3 * std_vector_cNIEventBasePtr_ctor(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_vector_VectorKey_ctor(Part* p);
+#endif /* merge_units */
+struct NIEventVec3; struct NIEventVec3 * std_vector_VectorKey_ctor(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_vector_VisKey_ctor(Part* p);
+#endif /* merge_units */
+struct NIEventVec3; struct NIEventVec3 * std_vector_VisKey_ctor(); /* merge_units */
+
+
+/* Constructor: base GOBJ init, then three enabled parts and unit scale. */
+Obj_0023F350* cNIEventBase_ctor(Obj_0023F350* self, int a2, int a3)
+{
+    Part* pa;
+    Part* pb;
+    Part* pc;
+    int id = -1;
+    cGOBJ_ctor(self, &id, a2, a3);
+    self->vtable = ((char*)D_004DC190);
+    pa = &self->a;
+    std_vector_cNIEventBasePtr_ctor(pa);
+    pa->enabled = 1;
+    pb = &self->b;
+    std_vector_VectorKey_ctor(pb);
+    pb->enabled = 1;
+    pc = &self->c;
+    std_vector_VisKey_ctor(pc);
+    pc->enabled = 1;
+    self->scale = 1.0f;
+    return self;
+}
+static inline void merge_flush_func_0023F350(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F350 */
+
+/* merge_units: begin func_0023F3F0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "member_dtor_chain.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+#pragma pop
+
+#pragma cplusplus on
+
+DEFINE_MEMBER_DTOR_CHAIN(cArray_VisKey_dtor, std_vector_deleter_VisKey_dtor)
+static inline void merge_flush_func_0023F3F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F3F0 */
+
+/* merge_units: begin func_0023F460 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_MEMBER_DTOR_CHAIN(cArray_VectorKey_dtor, std_vector_deleter_VectorKey_dtor)
+static inline void merge_flush_func_0023F460(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F460 */
+
+/* merge_units: begin func_0023F4D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_BASE_DTOR_CHAIN(cArray_cNIEventBasePtr_dtor, std_vector_imp_cNIEventBasePtr_1_dtor)
+static inline void merge_flush_func_0023F4D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F4D0 */
+
+/* merge_units: begin func_0023F530 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "buf_holder_dtor.h"
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cNIEventBasePtr_1_dtor)
+static inline void merge_flush_func_0023F530(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F530 */
+
+/* merge_units: begin func_0023F620 */
+#pragma push /* merge_units */
+#include "NIEvent_types.h"
+
+/* Constructs an empty vector. */
+NIEventVec3* std_vector_VisKey_ctor(NIEventVec3* vec) {
+    vec->begin = 0;
+    vec->end = 0;
+    vec->cap = 0;
+    return vec;
+}
+
+/* Constructs an empty vector. */
+NIEventVec3* std_vector_VectorKey_ctor(NIEventVec3* vec) {
+    vec->begin = 0;
+    vec->end = 0;
+    vec->cap = 0;
+    return vec;
+}
+
+/* Constructs an empty vector. */
+NIEventVec3* std_vector_cNIEventBasePtr_ctor(NIEventVec3* vec) {
+    vec->begin = 0;
+    vec->end = 0;
+    vec->cap = 0;
+    return vec;
+}
+static inline void merge_flush_func_0023F620(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F620 */
+
+/* merge_units: begin func_0023F680 */
+#pragma push /* merge_units */
+/* Net receive handler: look up the object by id and (de)activate its event camera,
+   then re-broadcast a toggle event when hosting. */
+#pragma cplusplus on
+#include "net_recv_guard.h"
+#include "npc_auth.h"
+typedef struct EvF680 { void* vt; char p4[0x20]; unsigned char b24; char p25[0x3]; } EvF680;
+typedef struct ObjF680 { char p0[0xC]; int id; char p10[0x50]; int kind; char p64[0xDC]; void* cam; } ObjF680;
+typedef struct NodeF680 { char pad[0x10]; ObjF680* val; } NodeF680;
+typedef struct ArgF680 { char q0[0x4]; int id; unsigned char off; } ArgF680;
+extern "C" {
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(EvF680* e, void* type);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+
+extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, EvF680* e, int a, int b);
+#if 0 /* merge_units */
+extern void* cMessage_dtor(void* e, short f);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+
+extern void cGameCamera_PushCurrent(void* c);
+extern void cGameCamera_RemoveCamera(void* c);
+extern char D_0055C7A0[];
+#if 0 /* merge_units */
+extern void std_tree_pair_int_value_compare_find_intR(NodeF680** out, void* map, int* key);
+#endif /* merge_units */
+void std_tree_pair_int_value_compare_find_intR(void*, void*, int*); /* merge_units */
+#define std_tree_pair_int_value_compare_find_intR(a0, a1, a2) (std_tree_pair_int_value_compare_find_intR((void *)(a0), (a1), (a2))) /* merge_units */
+
+
+extern void std_map_int_netSystemField_end(void* out, void* map);
+#if 0 /* merge_units */
+extern void cAssocArray_int_netSystemField_Iterator_ctor(NodeF680** out, void* in);
+#endif /* merge_units */
+void cAssocArray_int_netSystemField_Iterator_ctor(void*, void*); /* merge_units */
+#define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
+
+
+
+extern void* const D_004DC2D0[];
+extern char D_004F7C38[];
+extern unsigned char D_005721D0;
+}
+static inline int EqF680(NodeF680* a, NodeF680* b) { return a == b; }
+#pragma push
+#pragma bool off
+#pragma opt_propagation off
+extern "C" int cNICameraMsg_NICameraCallback(int a0, int a1, int a2, ArgF680* arg) {
+    NetRecvGuard g;
+    if (D_005721D0) {
+        int k[1];
+        NodeF680* end[1];
+        NodeF680* it[1];
+        int tmp[1];
+        NodeF680* n;
+        ArgF680* a = arg;
+        k[0] = a->id;
+        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        n = it[0];
+        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
+        if (EqF680(n, end[0]) ^ 1) {
+            ObjF680* o = n->val;
+            if (o) {
+                if (!a->off) {
+                    if (o->kind == 5 && o->cam) {
+                        cGameCamera_PushCurrent(o->cam);
+                        if (g_IsMultiplayer && NpcAuth_IsLocal()) {
+                            EvF680 e;
+                            cMessage_ctor_cMessageNameR(&e, D_004F7C38);
+                            e.vt = ((char*)D_004DC2D0);
+                            e.b24 = 0;
+                            cNetObj_SendMessage_int_cMessageR_int_int(o->id, &e, -1, -1);
+                            e.vt = ((char*)D_004DC2D0);
+                            cMessage_dtor(&e, 0);
+                        }
+                    }
+                } else {
+                    if (o->kind == 5 && o->cam) {
+                        cGameCamera_RemoveCamera(o->cam);
+                        if (g_IsMultiplayer && NpcAuth_IsLocal()) {
+                            EvF680 e;
+                            cMessage_ctor_cMessageNameR(&e, D_004F7C38);
+                            e.vt = ((char*)D_004DC2D0);
+                            e.b24 = 1;
+                            cNetObj_SendMessage_int_cMessageR_int_int(o->id, &e, -1, -1);
+                            e.vt = ((char*)D_004DC2D0);
+                            cMessage_dtor(&e, 0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0xC;
+}
+#pragma pop
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef std_tree_pair_int_value_compare_find_intR /* merge_units */
+#undef cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
+static inline void merge_flush_func_0023F680(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F680 */
+
+/* merge_units: begin func_0023F890 */
+#pragma push /* merge_units */
+#include "net_register_type.h"
+
+typedef struct Proto_0023F890 { char a; } Proto_0023F890;
+#if 0 /* merge_units */
+extern char D_004F7C48[];
+#endif /* merge_units */
+extern int D_004F7C48; /* merge_units */
+#define D_004F7C48 ((char*)&D_004F7C48) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cNICameraMsg_NICameraCallback(void);
+#endif /* merge_units */
+#define cNICameraMsg_NICameraCallback(a0, a1, a2, a3) ((void)cNICameraMsg_NICameraCallback((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
+
+
+NETREG_BEGIN_KEEP(cNICameraMsg_InitNet, Proto_0023F890)
+NETREG_FIELD(a, 1, 1)
+NETREG_END(D_004F7C48, cNICameraMsg_NICameraCallback)
+#undef D_004F7C48 /* merge_units */
+#undef cNICameraMsg_NICameraCallback /* merge_units */
+static inline void merge_flush_func_0023F890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F890 */
+
+/* merge_units: begin func_0023F920 */
+#pragma push /* merge_units */
+#include "message_pack.h"
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+#define PACK_PRE(e) MP_I(e, 0x1C) = 0x40;
+#define PACK_BODY(e, b) MP_S(b, 8) = MP_S(e, 0x24);
+
+DEFINE_MESSAGE_PACK_PRE(cNICameraMsg_Pack, 12, D_004F7C48, PACK_PRE, PACK_BODY)
+static inline void merge_flush_func_0023F920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F920 */
+
+/* merge_units: begin func_0023F9A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct Node0023F9A0 { char pad[0x10]; void* val; } Node0023F9A0;
+typedef struct Evt0023F9A0 { void* vt; char p4[0x20]; int f24; char p28[0x4]; } Evt0023F9A0;
+typedef struct Arg0023F9A0 { char q0[0x4]; int a4; int a8; } Arg0023F9A0;
+extern "C" {
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Evt0023F9A0* e, void* type);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+
+extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0023F9A0* e, void* obj, int a, int b);
+#if 0 /* merge_units */
+extern void* cMessage_dtor(void* e, short f);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void std_tree_pair_int_value_compare_find_intR(Node0023F9A0** out, void* map, int* key);
+#endif /* merge_units */
+#define std_tree_pair_int_value_compare_find_intR(a0, a1, a2) (std_tree_pair_int_value_compare_find_intR((void *)(a0), (a1), (a2))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0023F9A0** out, void* in);
+#endif /* merge_units */
+#define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
+
+}
+static inline int Eq0023F9A0(Node0023F9A0* a, Node0023F9A0* b) { return a == b; }
+#pragma push
+#pragma bool off
+#pragma opt_propagation off
+extern "C" int cNIShuttle_NIShuttleCallback(int a0, int a1, int a2, Arg0023F9A0* arg) {
+    NetRecvGuard g;
+    if (D_005721D0) {
+        Evt0023F9A0 e;
+        int k[1];
+        Node0023F9A0* end[1];
+        Node0023F9A0* it[1];
+        int tmp[1];
+        Node0023F9A0* n;
+        Arg0023F9A0* a = arg;
+        cMessage_ctor_cMessageNameR(&e, D_004F7C28);
+        e.vt = D_004DC2F0;
+        e.f24 = a->a8;
+        k[0] = a->a4;
+        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        n = it[0];
+        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
+        if (Eq0023F9A0(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
+        e.vt = D_004DC2F0;
+        cMessage_dtor(&e, 0);
+    }
+    return 0xC;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef std_tree_pair_int_value_compare_find_intR /* merge_units */
+#undef cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
+static inline void merge_flush_func_0023F9A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023F9A0 */
+
+/* merge_units: begin func_0023FAA0 */
+#pragma push /* merge_units */
+typedef struct Proto_0023FAA0 { int a; } Proto_0023FAA0;
+#if 0 /* merge_units */
+extern char D_004F7C40[];
+#endif /* merge_units */
+extern int D_004F7C40; /* merge_units */
+#define D_004F7C40 ((char*)&D_004F7C40) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cNIShuttle_NIShuttleCallback(void);
+#endif /* merge_units */
+#define cNIShuttle_NIShuttleCallback(a0, a1, a2, a3) ((void)cNIShuttle_NIShuttleCallback((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
+
+
+NETREG_BEGIN_KEEP(cNIShuttle_InitNet, Proto_0023FAA0)
+NETREG_FIELD(a, 4, 1)
+NETREG_END(D_004F7C40, cNIShuttle_NIShuttleCallback)
+#undef D_004F7C40 /* merge_units */
+#undef cNIShuttle_NIShuttleCallback /* merge_units */
+static inline void merge_flush_func_0023FAA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023FAA0 */
+
+/* merge_units: begin func_0023FB30 */
+#pragma push /* merge_units */
+#undef PACK_BODY /* merge_units */
+#define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x24);
+
+DEFINE_MESSAGE_PACK_PRE(cNIShuttle_Pack, 12, D_004F7C40, PACK_PRE, PACK_BODY)
+static inline void merge_flush_func_0023FB30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023FB30 */
+
+/* merge_units: begin func_0023FBB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(10)
+struct VBase_23FBB0 { int x; };
+
+struct VObj_23FBB0 : VBase_23FBB0 { virtual void Destroy(int f); };
+typedef struct Light_23FBB0 {
+    void* vt;
+    char pad04[0x98];
+    char m9C[0x10];
+    char mAC[0x18];
+    char mC4[0xAC];
+    char m170[0x20];
+    char m190[0x4];
+    char m194[0x1C];
+} Light_23FBB0;
+typedef struct LightP_23FBB0 { char pad[0x140]; VObj_23FBB0* obj; } LightP_23FBB0;
+extern "C" {
+extern char D_004DBED0[];
+extern void std_vector_deleter_FloatKey_dtor(void* p, int f);
+#if 0 /* merge_units */
+extern void cArray_VisKey_dtor(void* p, int f);
+#endif /* merge_units */
+#define cArray_VisKey_dtor(a0, a1) ((void)cArray_VisKey_dtor((a0), (short)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cArray_VectorKey_dtor(void* p, int f);
+#endif /* merge_units */
+#define cArray_VectorKey_dtor(a0, a1) ((void)cArray_VectorKey_dtor((a0), (short)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cArray_cNIEventBasePtr_dtor(void* p, int f);
+#endif /* merge_units */
+#define cArray_cNIEventBasePtr_dtor(a0, a1) ((void)cArray_cNIEventBasePtr_dtor((a0), (short)(a1))) /* merge_units */
+
+extern void* cGOBJ_dtor(void* p, short f);
+#if 0 /* merge_units */
+extern void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+}
+static inline void L4_23FBB0(void* p) { if (p) std_vector_deleter_FloatKey_dtor(p, 0); }
+static inline void L3_23FBB0(void* p) { if (p) L4_23FBB0(p); }
+static inline void L2_23FBB0(void* p) { if (p) L3_23FBB0(p); }
+static inline void L2b_23FBB0(void* p) { if (p) L2_23FBB0(p); }
+static inline void L1_23FBB0(char* p) { if (p) L2_23FBB0(p + 4); }
+static inline void Del_23FBB0(VObj_23FBB0* p) { if (p) p->Destroy(1); }
+static inline void Base_23FBB0(Light_23FBB0* l)
+{
+    if (l) {
+        l->vt = ((char*)D_004DC190);
+        cArray_VisKey_dtor(l->mC4, -1);
+        cArray_VectorKey_dtor(l->mAC, -1);
+        cArray_cNIEventBasePtr_dtor(l->m9C, -1);
+        cGOBJ_dtor(l, 0);
+    }
+}
+extern "C" Light_23FBB0* cNIEventLight_dtor(Light_23FBB0* l, short flag)
+{
+    if (l) {
+        VObj_23FBB0* o;
+        l->vt = D_004DBED0;
+        o = ((LightP_23FBB0*)l)->obj;
+        if (o)
+            Del_23FBB0(o);
+        L1_23FBB0(l->m190);
+        L1_23FBB0(l->m170);
+        Base_23FBB0(l);
+        if (flag > 0)
+            operator_delete(l);
+    }
+    return l;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cArray_VisKey_dtor /* merge_units */
+#undef cArray_VectorKey_dtor /* merge_units */
+#undef cArray_cNIEventBasePtr_dtor /* merge_units */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_0023FBB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023FBB0 */
+
+/* merge_units: begin func_0023FCD0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void* cNIEventBase_GetChildList_void(char* self) {
+    return self + 156;
+}
+
+void* cNIEventBase_GetChildList_void_2(char* self) {
+    return self + 156;
+}
+
+int cNIEventBase_IsNetworked(void) {
+    return 1;
+}
+static inline void merge_flush_func_0023FCD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023FCD0 */
+
+/* merge_units: begin func_0023FD00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma inline_depth(10)
+struct VObj_23FD00 { virtual void Destroy(int f); };
+struct Obj_23FD00 {
+    void* vt;
+    char pad04[0x98];
+    char m9C[0x10];
+    char mAC[0x18];
+    char mC4[0x7C];
+    VObj_23FD00* obj;
+    char m144[0x20];
+    char m164[0x20];
+    char m184[0x20];
+    char m1A4[0x10];
+};
+extern "C" {
+extern char cNIEventOBJ_vtable[];
+#if 0 /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+
+void cNIEventFXTrack_dtor(void* p, int f);
+void std_vector_deleter_FloatKey_dtor(void* p, int f);
+#if 0 /* merge_units */
+void cArray_VisKey_dtor(void* p, int f);
+#endif /* merge_units */
+#define cArray_VisKey_dtor(a0, a1) ((void)cArray_VisKey_dtor((a0), (short)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+void cArray_VectorKey_dtor(void* p, int f);
+#endif /* merge_units */
+#define cArray_VectorKey_dtor(a0, a1) ((void)cArray_VectorKey_dtor((a0), (short)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+void cArray_cNIEventBasePtr_dtor(void* p, int f);
+#endif /* merge_units */
+#define cArray_cNIEventBasePtr_dtor(a0, a1) ((void)cArray_cNIEventBasePtr_dtor((a0), (short)(a1))) /* merge_units */
+
+void* cGOBJ_dtor(void* p, short f);
+#if 0 /* merge_units */
+void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+}
+static inline void L4_23FD00(void* p) { if (p) std_vector_deleter_FloatKey_dtor(p, 0); }
+static inline void L3_23FD00(void* p) { if (p) L4_23FD00(p); }
+static inline void L2_23FD00(void* p) { if (p) L3_23FD00(p); }
+static inline void L1_23FD00(char* p) { if (p) L2_23FD00(p + 4); }
+static inline void Base_23FD00(Obj_23FD00* l)
+{
+    if (l) {
+        l->vt = ((char*)D_004DC190);
+        cArray_VisKey_dtor(l->mC4, -1);
+        cArray_VectorKey_dtor(l->mAC, -1);
+        cArray_cNIEventBasePtr_dtor(l->m9C, -1);
+        cGOBJ_dtor(l, 0);
+    }
+}
+extern "C" Obj_23FD00* cNIEventOBJ_dtor(Obj_23FD00* l, short flag)
+{
+    if (l) {
+        VObj_23FD00* o;
+        l->vt = cNIEventOBJ_vtable;
+        o = l->obj;
+        if (o) {
+            AllocGuard g;
+            o->Destroy(-1);
+            cMemMan_Deallocate(0, o, "NIEvent.hh", 0x166);
+        }
+        cNIEventFXTrack_dtor(l->m1A4, -1);
+        L1_23FD00(l->m184);
+        L1_23FD00(l->m164);
+        L1_23FD00(l->m144);
+        Base_23FD00(l);
+        if (flag > 0)
+            operator_delete(l);
+    }
+    return l;
+}
+#undef cMemMan_Deallocate /* merge_units */
+#undef cArray_VisKey_dtor /* merge_units */
+#undef cArray_VectorKey_dtor /* merge_units */
+#undef cArray_cNIEventBasePtr_dtor /* merge_units */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_0023FD00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023FD00 */
+
+/* merge_units: begin func_0023FED0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+class Tgt0023FED0 {
+public:
+    VPAD32(a)
+    VPAD8(b)
+    VPAD4(c)
+    virtual int run();
+};
+struct Ev0023FED0 {
+    char pad00[0x2C];
+    unsigned char b2C;
+    unsigned char b2D;
+    unsigned char b2E;
+    char pad2F[0xDC - 0x2F];
+    unsigned char enabled;
+    char padDD[0x140 - 0xDD];
+    Tgt0023FED0* target;
+};
+extern "C" int cNIEventOBJ_GetCollisionModel(Ev0023FED0* self)
+{
+    Tgt0023FED0* t;
+    return (self->enabled && (t = self->target) != 0 && !(self->b2D == 0) && self->b2C && !self->b2E)
+        ? t->run() : 0;
+}
+static inline void merge_flush_func_0023FED0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0023FED0 */

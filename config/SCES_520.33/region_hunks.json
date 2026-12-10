@@ -34488,11 +34488,11 @@
  },
  {
   "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 212,
+  "line": 439,
   "before": [
-   "#include \"hotbox_types.h\"",
-   "#include \"sfo_common_types.h\"",
    "#include \"cmessage.h\"",
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */",
    "struct EnableMsg { CMSG_HEADER; int player; } __attribute__((aligned(16)));",
    "struct HotMsg { CMSG_HEADER; int action; unsigned int code; int value; void* who; } __attribute__((aligned(16)));",
    "struct TeleportMsg { CMSG_HEADER; signed char mode; char pad25[0xB]; float matrix[16]; } __attribute__((aligned(16)));"
@@ -34523,7 +34523,7 @@
  },
  {
   "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 217,
+  "line": 444,
   "before": [
    "struct TeleportMsg { CMSG_HEADER; signed char mode; char pad25[0xB]; float matrix[16]; } __attribute__((aligned(16)));",
    "#if REGION_PAL",

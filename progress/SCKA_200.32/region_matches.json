@@ -501,7 +501,7 @@
   {
    "name": "cNPC_SystemInit",
    "symbol": "cNPC_SystemInit",
-   "unit": "SFOGame/Source/npc_31",
+   "unit": "SFOGame/Source/npc_4",
    "region_address": "0x0015BE80",
    "us_address": "0x00158A80",
    "size": 128,
@@ -519,7 +519,7 @@
   {
    "name": "cPathSystem_Init",
    "symbol": "cPathSystem_Init",
-   "unit": "SFOGame/Source/path_19",
+   "unit": "SFOGame/Source/path_2",
    "region_address": "0x00167740",
    "us_address": "0x001644B0",
    "size": 356,
@@ -528,7 +528,7 @@
   {
    "name": "cHotbox_HandleInteract",
    "symbol": "cHotbox_HandleInteract",
-   "unit": "SFOGame/Source/hotbox_17",
+   "unit": "SFOGame/Source/hotbox_4",
    "region_address": "0x001707E0",
    "us_address": "0x00171C90",
    "size": 532,
@@ -7746,20 +7746,26 @@
    "size": 120
   },
   {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/npc_4",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
    "symbol": "__dt__4MsgAFv",
-   "unit": "SFOGame/Source/npc_31",
+   "unit": "SFOGame/Source/npc_4",
    "region_address": "0x00150A40",
    "size": 96
   },
   {
    "symbol": "__dt__4MsgBFv",
-   "unit": "SFOGame/Source/npc_31",
+   "unit": "SFOGame/Source/npc_4",
    "region_address": "0x0015D790",
    "size": 96
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/path_19",
+   "unit": "SFOGame/Source/path_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },

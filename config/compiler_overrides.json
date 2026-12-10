@@ -1429,7 +1429,6 @@
   "SFOGame/Source/game": "cwps2-3.0b38",
   "SFOGame/Source/game_6": "cwps2-3.0b38",
   "lib/usbkb/usbkb": "ee-gcc2.9-991111",
-  "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38",
   "SFOGame/Source/GuiCommandCenter_6": "cwps2-3.0b38",
   "lib/medius/medius_22": "ee-gcc2.96-G0",
   "lib/medius/medius_56": "ee-gcc2.96-G0",
@@ -1766,5 +1765,6 @@
   "SFOGame/Source/GuiMessageBox": "cwps2-3.0b38",
   "SFOGame/Source/pickup_menu": "cwps2-3.0b50",
   "SFOGame/Source/hud_weapon": "cwps2-3.0b38",
-  "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38"
+  "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
+  "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38"
 }

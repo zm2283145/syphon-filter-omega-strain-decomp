@@ -1526,32 +1526,6 @@
       "D_004E1040"
     ]
   },
-  "SFOGame/Source/GuiAccountLogin": {
-    "merge_data/d_004A96F8": [
-      "@29",
-      "@30",
-      "@31",
-      "@32",
-      "D_004A9730",
-      "@124",
-      "@125"
-    ],
-    "merge_data/d_004A9770": [
-      "@455",
-      "@456"
-    ],
-    "merge_data/d_004A97C0": [
-      "D_004A97C0",
-      "D_004A97E0",
-      "D_004A9800"
-    ],
-    "merge_data/d_004A9840": [
-      "D_004A9840"
-    ],
-    "merge_data/d_004A98C0": [
-      "@7"
-    ]
-  },
   "lib/medius/medius_22": {
     "merge_data/d_00490900": [
       "D_00490900"
@@ -4386,6 +4360,35 @@
     ],
     "merge_data/d_004B9BB0": [
       "@479"
+    ]
+  },
+  "SFOGame/Source/GuiAccountLogin": {
+    "merge_data/d_004A96F8": [
+      "@35",
+      "@36",
+      "@37",
+      "@38",
+      "D_004A9730",
+      "@130",
+      "@131"
+    ],
+    "merge_data/d_004A9770": [
+      "@461",
+      "@462"
+    ],
+    "merge_data/d_004A97C0": [
+      "D_004A97C0",
+      "D_004A97E0",
+      "D_004A9800"
+    ],
+    "merge_data/d_004A9840": [
+      "D_004A9840"
+    ],
+    "merge_data/d_004A98B0": [
+      "dat_004A98B0"
+    ],
+    "merge_data/d_004A98C0": [
+      "dat_004A98C0"
     ]
   }
 }

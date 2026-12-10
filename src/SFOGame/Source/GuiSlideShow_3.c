@@ -1,8 +1,86 @@
 /*
- * SFOGame/Source/GuiSlideShow: 8 files, 00328570-00328810
+ * SFOGame/Source/GuiSlideShow: 12 files, 003283F0-00328570
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_003283F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" void operator_delete(void*);
+extern "C" void* String_Dtor(void*, short);
+extern "C" void* std_vector_deleter_Slide_dtor(void*, short);
+extern "C" void* GuiSlideShow_Section_dtor(void* self, short del)
+{
+    if (self) {
+        char* m = (char*)self + 0xC;
+        if (m) {
+            if (m) {
+                if (m) std_vector_deleter_Slide_dtor(m, 0);
+            }
+        }
+        if (self) String_Dtor(self, 0);
+        if (del > 0) operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_func_003283F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003283F0 */
+
+/* merge_units: begin func_00328470 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "nested_null_dtor.h"
+
+#if 0 /* merge_units */
+extern "C" void* std_vector_deleter_Slide_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define std_vector_deleter_Slide_dtor(a0, a1) (std_vector_deleter_Slide_dtor((a0), (a1))) /* merge_units */
+
+DEFINE_NESTED_NULL_DTOR3_DECLARED_BASE(cArray_Slide_dtor, std_vector_deleter_Slide_dtor)
+#undef std_vector_deleter_Slide_dtor /* merge_units */
+static inline void merge_flush_func_00328470(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00328470 */
+
+/* merge_units: begin func_003284E0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+#include "loose02_types.h"
+
+extern Rel* std_vector_imp_Slide_ctor(Rel* r);
+
+/* Owning vector constructor. */
+OwnedRel* cArray_Slide_ctor(OwnedRel* self) {
+    std_vector_imp_Slide_ctor(&self->vec);
+    self->owned = 1;
+    return self;
+}
+static inline void merge_flush_func_003284E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003284E0 */
+
+/* merge_units: begin func_00328510 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" void* std_vector_deleter_Slide_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define std_vector_deleter_Slide_dtor(a0, a1) (std_vector_deleter_Slide_dtor((a0), (a1))) /* merge_units */
+
+DEFINE_NESTED_NULL_DTOR2_DECLARED_BASE(std_vector_Slide_dtor, std_vector_deleter_Slide_dtor)
+#undef std_vector_deleter_Slide_dtor /* merge_units */
+static inline void merge_flush_func_00328510(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00328510 */
 
 /* merge_units: begin func_00328570 */
 #pragma push /* merge_units */
@@ -16,14 +94,6 @@ static inline void merge_flush_func_00328570(void) {} /* merge_units */
 
 /* merge_units: begin func_003285D0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-#include "types.h"
-
 Rel* std_vector_imp_Slide_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
@@ -48,8 +118,6 @@ static inline void merge_flush_func_003285F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00328630 */
 #pragma push /* merge_units */
-#include "loose02_types.h"
-
 extern void std_vector_deleter_Section_clear(void* rec);
 
 void GuiSlideShow_Clear(Obj328630* self) {
@@ -88,10 +156,12 @@ extern void std_vector_Section_ctor(void* p);
 #endif /* merge_units */
 Rel * std_vector_Section_ctor(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_vector_deleter_Section_clear(void* p);
 #endif /* merge_units */
 #define std_vector_deleter_Section_clear(a0) (std_vector_deleter_Section_clear((a0))) /* merge_units */
+
 
 static inline void Req_Init_328660(SoundRequest* p, int type, __int128 name, Voice_328660* voice, int x180) {
     int tmp; int* r = &tmp;
@@ -138,7 +208,6 @@ static inline void merge_flush_func_00328660(void) {} /* merge_units */
 /* merge_units: begin func_00328740 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "nested_null_dtor.h"
 
 DEFINE_NESTED_NULL_DTOR3(cArray_Section_dtor, std_vector_deleter_Section_dtor)
 static inline void merge_flush_func_00328740(void) {} /* merge_units */

@@ -455,6 +455,27 @@ How each block is put together:
   - *Function-local declarations* (cast=LOCAL) drop trailing comments before
     the `;` is normalised, so `extern f(...); /* c */` no longer leaves an
     empty statement that ends the C declaration list (GenInfoObject).
+- **gm3 consistency fixes** (each still only accepted through the byte check):
+  - *C-block namespace definitions.* A C block that defines a function an
+    earlier block declared with a different prototype gets the same
+    `namespace mu_<label> { extern "C" ... }` treatment as C++ blocks (under a
+    block-local `#pragma cplusplus on`; the symbol is unchanged). Function-local
+    `extern` declarations the tool inserts into the body then sit inside the
+    `extern "C"` block and keep C linkage (989snd, main/human).
+  - *Disabled declarations are not carried.* Names whose declarations an
+    already-merged file had put inside `#if 0 /* merge_units */` are not
+    added to the carried function-local state of later blocks.
+  - *Per-file object macros.* When re-merging an already-merged file, a
+    carried object macro (`#define X (*(T*)&X)`) is emitted for a block only
+    if that block's own original file had a TAG `#define` for `X`, or else the
+    macro of `X`'s first declaration in that same original file is used
+    (backpack_4 `D_004A7B50` int vs char[], backpack_5 `g_HotboxTracker`).
+  - *Macro-defined struct types.* Structs defined by a macro call (also the
+    struct part of a macro that defines helpers as well, e.g.
+    `DEFINE_RESIZE_ELEMENT`) are deduplicated when identical and renamed
+    `<name>_<address>` when an earlier block or a later block's header has a
+    different definition. The macros only name `extern "C"` functions, so
+    the rename is symbol-neutral (GameGOBJ `Elem16`, human `Elem60`).
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

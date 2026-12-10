@@ -716,6 +716,14 @@ class Chunk:
 
     def __init__(self, label, text, kind, cpp):
         self.label, self.text, self.kind, self.cpp = label, text, kind, cpp
+        # functions whose declaration in this block an earlier merge disabled (`#if 0`):
+        # in the merged source file, later blocks did not see that declaration
+        self.disabled = set()
+        # names the block's merged source file redefined with generated macros (None: the
+        # block is no merged file's): a block of a merged file without such a macro saw
+        # the file's own declaration there, not one carried from an earlier block
+        self.tag_defs = None
+        self.src = None  # the merged source file the block was read from
 
     @property
     def addr(self):
@@ -768,6 +776,19 @@ def read_chunks(path, kind):
             body = [x for x in body if not flush.fullmatch(x)]
             t = "\n".join(body).strip("\n") + "\n"
             chunks.append(Chunk(label, t, kind, is_cpp(t)))
+            off, dis = False, []
+            for x in cur:
+                if x.strip() == f"#if 0 {TAG}":
+                    off = True
+                elif x.strip() == f"#endif {TAG}":
+                    off = False
+                elif off:
+                    dis.append(x)
+            chunks[-1].disabled = {n for it in split_items("\n".join(dis) + "\n")
+                                   if not it.pp and it.kind == "decl" for n in it.names}
+            chunks[-1].tag_defs = {m.group(1) for x in cur if x.rstrip().endswith(TAG)
+                                   and (m := re.match(r"\s*#\s*define\s+(\w+)", x))}
+            chunks[-1].src = str(path)
             cur = None; continue
         if cur is not None:
             cur.append(l)
@@ -1125,10 +1146,12 @@ def common_proto(name, sigs):
     return ret + [name, "("] + (params or ["void"]) + [")"]
 
 
-def type_macro(call, macros):
+def type_macro(call, macros, partial=False):
     """[(normalized definition, type names)] of a file-scope macro invocation that
     expands only to struct/union definitions (DEFINE_COPY_ELEMENT(Elem60, 60)),
-    else None. Two blocks invoking such macros alike define the same types."""
+    else None. Two blocks invoking such macros alike define the same types.
+    With partial, the struct/union definitions of an expansion that also has
+    other items (DEFINE_RESIZE_ELEMENT's inline helper)."""
     m = re.match(r"\s*(\w+)\s*\((.*)\)\s*$", call, re.S)
     d = macros.get(m.group(1)) if m else None
     dm = re.match(r"#\s*define\s+(\w+)\s*\(([^)]*)\)(.*)", d or "", re.S)
@@ -1161,6 +1184,9 @@ def type_macro(call, macros):
     text = " ".join(out)
     text = re.sub(r"\s*##\s*", "", text)
     items = [it for it in split_items(text) if it.kind != "empty" and it.text.strip()]
+    if partial:
+        items = [it for it in items if not it.pp and it.kind == "type" and it.names]
+        return [(norm(it.text), it.names) for it in items] or None
     if not items or any(it.pp or it.kind != "type" or not it.names for it in items):
         return None
     return [(norm(it.text), it.names) for it in items]
@@ -1449,6 +1475,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         leaky.append({n for n in chunk_defs[ci] & later if n not in header_macros()})
     carried = {}  # function -> call macro of the latest block that declared it with one
     obj_carried = {}  # object -> object macro of the latest block that declared it with one
+    file_obj = {}  # (merged source file, object) -> macro of the file's first block declaring it
     local_carried = {}  # function -> prototype the latest block redeclared it with (cast=LOCAL)
     hdr_cast = {}  # function -> (pointer type, signature) of a header declaration renamed away
     hdr_types = []
@@ -1470,6 +1497,18 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         ids = set(re.findall(r"[A-Za-z_]\w*", text))
         # a block that uses a type an earlier block of its own file defined (merged
         # before, the duplicate definition dropped) uses that block's renamed type
+        # macros the block can invoke at file scope (earlier blocks', its headers'),
+        # for struct definitions written as DEFINE_X_ELEMENT(T, 60)
+        blk_macros = dict(macros)
+        for m in re.finditer(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', text, re.M):
+            hp = HEADERS.resolve(m.group(1), unit_dir)
+            if hp:
+                for n, d in HEADERS.defs(hp)[1].items():
+                    blk_macros.setdefault(n, d)
+        for it in split_items(text):
+            if it.kind == "macrocall":
+                for _, ns in type_macro(it.text, blk_macros, True) or ():
+                    own_types.update(ns)
         mapping = {n: r for n, r in type_carried.items()
                    if n not in own_types and n in ids and n not in hdr_types[ci]}
         for _ in range(8):
@@ -1477,6 +1516,19 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             new = {}
             for it in items:
                 if it.pp:
+                    continue
+                if it.kind == "macrocall":
+                    # a struct a macro defines (all its users are extern "C", so the C
+                    # type name is not part of any symbol) that conflicts with an earlier
+                    # or a later header's definition takes a block-local name
+                    for nt, ns in type_macro(it.text, blk_macros, True) or ():
+                        for n in ns:
+                            if n in mapping:
+                                continue
+                            if n in later_hdr[ci] and cast:
+                                new[n] = f"{n}_{c.label[5:]}"
+                            elif nt not in decl_seen and types.get(n) not in (None, nt):
+                                new[n] = f"{n}_{c.label[5:]}"
                     continue
                 if it.kind == "type":
                     nt = norm(it.text)
@@ -1579,6 +1631,13 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         block_objs = {n for it in items if it.kind in ("decl", "var") and not proto(it) for n in it.names}
         inc_text = None
         for n, mac in obj_carried.items():
+            if c.tag_defs is not None and n not in c.tag_defs:
+                # the block saw its own merged file's file-scope declaration (that of the
+                # file's first block declaring the object): its macro, if the merge gave
+                # that declaration one
+                mac = file_obj.get((c.src, n))
+                if mac is None:
+                    continue
             if n in block_objs or n in here or n in undefs \
                     or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
                 continue
@@ -1675,6 +1734,14 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                         lead = ""
                 if ex:
                     for nt, ns in ex:
+                        if nt not in decl_seen and not any(n in types for n in ns):
+                            decl_seen.add(nt)
+                            for n in ns:
+                                types[n] = nt
+                else:
+                    # a macro that also defines other items (an inline helper): its
+                    # structs are defined all the same (a later macro may repeat them)
+                    for nt, ns in type_macro(it.text, macros, True) or ():
                         if nt not in decl_seen and not any(n in types for n in ns):
                             decl_seen.add(nt)
                             for n in ns:
@@ -1853,7 +1920,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 nt = norm(it.text)
                 if cast == LOCAL and it.kind == "func" and p and not it.static and p[0] not in undefs \
                         and (in_c or '"C"' in [v for _, v in it.s] or not cxx) \
-                        and (p[0] in prev_named or (cxx and p[0] in protos and proto_sig(p[0], protos[p[0]]) is not None
+                        and (p[0] in prev_named or (p[0] in protos and proto_sig(p[0], protos[p[0]]) is not None
                                                      and proto_sig(p[0], protos[p[0]]) != proto_sig(p[0], p[1]))):
                     # an extern "C" definition of a function an earlier block declared with
                     # another prototype (itself, or a C++ macro it invokes): defined in a
@@ -1897,13 +1964,16 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         for n in block_plain:
             carried.pop(n, None)
             hdr_cast.pop(n, None)
-            local_carried.pop(n, None)
+            if n not in c.disabled:
+                local_carried.pop(n, None)
         carried.update(block_mac)
-        local_carried.update(block_local)
-        local_carried.update(block_local_x)
+        local_carried.update({n: d for n, d in block_local.items() if n not in c.disabled})
+        local_carried.update({n: d for n, d in block_local_x.items() if n not in c.disabled})
         hdr_cast.update(block_hdr)
         for n in block_objs:
             obj_carried.pop(n, None)
+            if c.src is not None:
+                file_obj.setdefault((c.src, n), block_obj.get(n))
         obj_carried.update(block_obj)
         out.append(f"\n/* merge_units: begin {c.label} */\n")
         if mw:

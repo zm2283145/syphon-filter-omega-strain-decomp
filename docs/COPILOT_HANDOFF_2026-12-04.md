@@ -1,5 +1,13 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Game merge batch gm3
+
+-18 units (3,664 -> 3,646). This batch has four more `merge_units.py`
+declaration fixes (see docs/merge_units.md) and two byte-neutral hand
+prototype edits. Of the 100 split points left, 53 are code differs/length.
+The rest, with next steps, are in the evidence REPORT.md/deferred.txt.
+Evidence: `build/agents/copilot_source_merge_20261204_goal/gm3/`.
+
 ## Game merge batch gm2
 
 -8 units (3,672 -> 3,664). This batch has hand prototype fixes and six

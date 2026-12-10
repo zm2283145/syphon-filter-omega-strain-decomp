@@ -303,7 +303,7 @@
   {
    "name": "cGameSystem_CreatePlayerCameraAndScene",
    "symbol": "cGameSystem_CreatePlayerCameraAndScene",
-   "unit": "SFOGame/Source/game_28",
+   "unit": "SFOGame/Source/game_27",
    "region_address": "0x00132E30",
    "us_address": "0x00132BC0",
    "size": 608,
@@ -5230,7 +5230,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/game_28",
+   "unit": "SFOGame/Source/game_27",
    "region_address": "0x0012F7A0",
    "size": 120
   },

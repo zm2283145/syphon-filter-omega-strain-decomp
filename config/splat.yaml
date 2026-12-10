@@ -289,7 +289,6 @@ segments:
       - [0x031E70, c, SFOGame/Source/game_18]
       - [0x0322F0, c, SFOGame/Source/game_3]
       - [0x032B80, c, SFOGame/Source/game_27]
-      - [0x032BC0, c, SFOGame/Source/game_28]
       - [0x032E20, c, SFOGame/Source/game_29]
       - [0x032E50, c, SFOGame/Source/game_6]
       - [0x033300, c, lib/game/func_00133300]

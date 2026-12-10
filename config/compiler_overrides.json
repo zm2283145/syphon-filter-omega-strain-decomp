@@ -888,7 +888,6 @@
   "Libs/SFOLib/Source/GenInfoObject_16": "cwps2-3.0b38",
   "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38",
   "SFOGame/Source/game_8": "cwps2-3.0b38",
-  "SFOGame/Source/game_28": "cwps2-3.0b38",
   "SFOGame/Source/game_47": "cwps2-3.0b38",
   "SFOGame/Source/Node_2": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_22": "cwps2-3.0b38",
@@ -1756,5 +1755,6 @@
   "SFOGame/Source/hudTargets_3": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineOptions_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiOnlineOptions_2": "cwps2-3.0b38",
+  "SFOGame/Source/game_27": "cwps2-3.0b38"
 }

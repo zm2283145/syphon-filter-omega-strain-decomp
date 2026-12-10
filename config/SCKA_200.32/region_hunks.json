@@ -192300,8 +192300,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_28.c",
-  "line": 33,
+  "file": "src/SFOGame/Source/game_27.c",
+  "line": 55,
   "before": [
    "void cLList_cScenePtr_PushBackActual(void*, void* const&);",
    "extern char D_0049A890[];",
@@ -192334,8 +192334,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_28.c",
-  "line": 48,
+  "file": "src/SFOGame/Source/game_27.c",
+  "line": 70,
   "before": [
    "{",
    "    void* o;",
@@ -192368,8 +192368,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_28.c",
-  "line": 60,
+  "file": "src/SFOGame/Source/game_27.c",
+  "line": 82,
   "before": [
    "    w->c0 = o;",
    "    nGobjManager_AddGOBJ(w->c0);",
@@ -192402,8 +192402,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_28.c",
-  "line": 72,
+  "file": "src/SFOGame/Source/game_27.c",
+  "line": 94,
   "before": [
    "    w->d4 = o;",
    "    nGobjManager_AddGOBJ(w->d4);",

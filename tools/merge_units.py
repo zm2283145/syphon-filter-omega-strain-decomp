@@ -745,6 +745,16 @@ def untag(lines):
         r'^namespace mu_\w+ \{ extern "C" [^{};#]+;[ \t]*\}[ \t]*'
         + re.escape(TAG) + r'[ \t]*(?:\n|$)', "", source, flags=re.M,
     )
+    # A C-linkage definition was moved into a generated namespace when two
+    # blocks declared different parameter types. Keep its linkage on remerge.
+    # A C block only enabled C++ to spell the namespace and needs no qualifier.
+    tag = re.escape(TAG)
+    source = re.sub(
+        rf'^(?P<from_c>\#pragma push {tag}\n\#pragma cplusplus on {tag}\n)?'
+        rf'namespace mu_\w+ \{{ extern "C" {tag}\n',
+        lambda m: '' if m.group("from_c") else 'extern "C" ',
+        source, flags=re.M,
+    )
     out = []
     for x in source.split("\n"):
         if not x.rstrip().endswith(TAG):

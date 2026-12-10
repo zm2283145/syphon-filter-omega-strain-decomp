@@ -2927,20 +2927,6 @@
       "D_004DC018"
     ]
   },
-  "SFOGame/Source/backpack_4": {
-    "merge_data/d_004A7B40": [
-      "@32"
-    ],
-    "merge_data/d_004A7B50": [
-      "@1358"
-    ],
-    "merge_data/d_004A7C68": [
-      "@2831"
-    ],
-    "merge_data/d_004DC350": [
-      "D_004DC350"
-    ]
-  },
   "Libs/SFOLib/Source/NetObj_3": {
     "merge_data/d_00493A18": [
       "dat_00493A18"
@@ -4359,6 +4345,23 @@
     "merge_data/d_004B8910": [
       "D_004B8910",
       "@14"
+    ]
+  },
+  "SFOGame/Source/backpack_4": {
+    "merge_data/d_004A7B40": [
+      "@32"
+    ],
+    "merge_data/d_004A7B50": [
+      "@1358"
+    ],
+    "merge_data/d_004A7C68": [
+      "@2831"
+    ],
+    "merge_data/d_004A7C78": [
+      "@2856"
+    ],
+    "merge_data/d_004DC350": [
+      "D_004DC350"
     ]
   }
 }

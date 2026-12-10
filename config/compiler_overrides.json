@@ -115,7 +115,6 @@
   "main/func_0033BFD0": "cwps2-3.0b38",
   "main/func_0033C030": "cwps2-3.0b38",
   "main/func_0033C190": "cwps2-3.0b38",
-  "main/backpack/func_00258CF0": "cwps2-3.0b38",
   "main/func_00288C70": "cwps2-3.0b38",
   "main/func_00288D40": "cwps2-3.0b38",
   "main/func_002A1B00": "cwps2-3.0b38",
@@ -1680,7 +1679,6 @@
   "SFOGame/Source/humanIk_9": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
-  "SFOGame/Source/backpack_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib": "cwps2-3.0b38",
   "Libs/SFOLib/Source/scriptBase_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj_3": "cwps2-3.0b38",
@@ -1772,5 +1770,6 @@
   "SFOGame/Source/AgentData_6": "cwps2-3.0b38",
   "SFOGame/Source/GuiObjectives": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_5": "cwps2-3.0b38",
-  "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38"
+  "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38",
+  "SFOGame/Source/backpack_4": "cwps2-3.0b38"
 }

@@ -28,6 +28,14 @@ class TestLegacyGeneratedDeclarations(unittest.TestCase):
         self.assertEqual(mu.untag(lines), [lines[2], lines[4]])
 
 
+    def test_regrouping_a_generated_definition_preserves_c_linkage(self):
+        body = ['bool equal(void* a, void* b)', '{', '    return a == b;', '}']
+        wrapped = ['namespace mu_part { extern "C" ' + mu.TAG, *body, '} ' + mu.TAG]
+        self.assertEqual(mu.untag(wrapped), ['extern "C" ' + body[0], *body[1:]])
+        temporary_cpp = ['#pragma push ' + mu.TAG, '#pragma cplusplus on ' + mu.TAG]
+        self.assertEqual(mu.untag([*temporary_cpp, *wrapped, '#pragma pop ' + mu.TAG]), body)
+
+
 class ClassifyTests(unittest.TestCase):
     def kinds(self, text):
         return [(i.kind, i.names) for i in mu.split_items(text)]

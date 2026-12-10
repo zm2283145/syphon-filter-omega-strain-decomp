@@ -107988,7 +107988,7 @@
    " * SFOGame/Source/Generator: 4 files, 0021C180-0021C190"
   ],
   "new": [
-   " * SFOGame/Source/Generator: 65 files, 0021C180-0021E0C0"
+   " * SFOGame/Source/Generator: 66 files, 0021C180-00222980"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",

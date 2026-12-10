@@ -332,7 +332,6 @@
   "lib/medius/medius_2FE5A8": "ee-gcc2.96-G0",
   "lib/medius/medius_2FFD70": "ee-gcc2.96-G0",
   "main/func_0015B9A0": "cwps2-3.0b38",
-  "main/Generator/Generator_222980": "cwps2-3.0b38",
   "main/func_002D7780": "cwps2-3.0b38",
   "main/func_0033D800": "cwps2-3.0b38",
   "main/func_003C62F0": "cwps2-3.0b38",
@@ -1708,7 +1707,6 @@
   "SFOGame/Source/path_2": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_4": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
-  "SFOGame/Source/Generator": "cwps2-3.0b38",
   "SFOGame/Source/backpack_2": "cwps2-3.0b38",
   "SFOGame/Source/map_3": "cwps2-3.0b38",
   "SFOGame/Source/map_4": "cwps2-3.0b38",
@@ -1764,5 +1762,6 @@
   "SFOGame/Source/NetCopyMsg": "cwps2-3.0b38",
   "SFOGame/Source/GuiTitleScreen": "cwps2-3.0b38",
   "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38"
+  "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
+  "SFOGame/Source/Generator": "cwps2-3.0b38"
 }

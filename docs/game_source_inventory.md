@@ -2,8 +2,8 @@
 
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Published gm4 baseline `a29f1dd1` | 271 | 127 | 144 | 976 | 705 |
-| Verified December 10 merge batch | 271 | 139 | 132 | 885 | 614 |
+| Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
+| Current verified game-source merges | 271 | 144 | 127 | 875 | 604 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -11,17 +11,17 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ## Verification
 
-The project fell from 3,626 to 3,529 units overall. The US rebuild has the retail SHA-256. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734. Comparing matched data byte addresses before and after found all 287,379 PAL and 285,615 Korean bytes at the same locations. The regional reports scale data credit per compilation unit. Regrouping the files lowered that credit by seven bytes in PAL and ten in Korean.
+The project went from 3,529 to 3,519 compilation units. The rebuilt US executable matches the retail file byte for byte. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
 
 ## Newly in one source file
 
-`fileman`, `font`, `gui`, `MoviePlayer`, `skeleton`, `SFOLobby_Support`, `activation`, `GameParticle`, `GuiQuickChat`, `humanLadder`, `scene`, `terrain`.
+`grenade`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiRatings`, `hud_netlobby`.
 
 ## By source area
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 67 | 84 | 575 |
+| SFOGame | 72 | 79 | 565 |
 | SFOLib | 57 | 43 | 282 |
 | SFOLobby | 12 | 4 | 23 |
 | Legacy named game modules | 3 | 1 | 5 |
@@ -30,9 +30,9 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 139 |
+| 1 | 144 |
 | 2 | 35 |
-| 3 | 22 |
+| 3 | 17 |
 | 4–5 | 31 |
 | 6–9 | 29 |
 | 10 or more | 15 |
@@ -42,15 +42,15 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
 | `SFOGame/Source/human` | 55 | 55 |
-| `SFOGame/Source/game` | 35 | 28 |
+| `SFOGame/Source/game` | 28 | 28 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 20 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
-| `SFOGame/Source/GameGOBJ` | 21 | 17 |
-| `SFOGame/Source/AgentData` | 20 | 16 |
+| `SFOGame/Source/GameGOBJ` | 17 | 17 |
+| `SFOGame/Source/AgentData` | 16 | 16 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 16 |
 | `SFOGame/Source/npc` | 15 | 15 |
 | `SFOGame/Source/GuiAgentCreate` | 14 | 14 |
-| `SFOGame/Source/humanIk` | 17 | 14 |
+| `SFOGame/Source/humanIk` | 14 | 14 |
 | `SFOGame/Source/scriptUtils` | 12 | 12 |
 | `SFOGame/Source/weapon` | 12 | 12 |
 | `SFOGame/Source/path` | 11 | 11 |
@@ -62,34 +62,34 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `SFOGame/Source/humanCollision` | 9 | 9 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 8 |
 | `Libs/SFOLib/Source/man` | 8 | 8 |
-| `SFOGame/Source/GuiKeyboard` | 10 | 8 |
-| `SFOGame/Source/GuiStartMenu` | 10 | 8 |
+| `SFOGame/Source/GuiKeyboard` | 8 | 8 |
+| `SFOGame/Source/GuiStartMenu` | 8 | 8 |
 | `SFOGame/Source/hud` | 8 | 8 |
-| `SFOGame/Source/NIEvent` | 15 | 8 |
+| `SFOGame/Source/NIEvent` | 8 | 8 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 7 |
 | `Libs/SFOLib/Source/texman` | 7 | 7 |
-| `Libs/SFOLib/Source/xlib` | 8 | 7 |
-| `SFOGame/Source/gameCamera` | 8 | 7 |
+| `Libs/SFOLib/Source/xlib` | 7 | 7 |
+| `SFOGame/Source/gameCamera` | 7 | 7 |
 | `SFOGame/Source/hotbox` | 7 | 7 |
-| `SFOGame/Source/humanAnimData` | 11 | 7 |
-| `SFOGame/Source/tank` | 8 | 7 |
+| `SFOGame/Source/humanAnimData` | 7 | 7 |
+| `SFOGame/Source/tank` | 7 | 7 |
 | `Libs/SFOLib/Source/character` | 6 | 6 |
 | `Libs/SFOLib/Source/DME` | 6 | 6 |
-| `Libs/SFOLib/Source/gameobj` | 7 | 6 |
+| `Libs/SFOLib/Source/gameobj` | 6 | 6 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 6 |
-| `Libs/SFOLib/Source/guiTextEditWidget` | 7 | 6 |
+| `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 6 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 6 |
-| `SFOGame/Source/gameFrontEnd` | 10 | 6 |
+| `SFOGame/Source/gameFrontEnd` | 6 | 6 |
 | `SFOGame/Source/GuiAgentInfo` | 6 | 6 |
-| `SFOGame/Source/GuiGameScreen` | 7 | 6 |
+| `SFOGame/Source/GuiGameScreen` | 6 | 6 |
 | `SFOGame/Source/GuiMissionList` | 6 | 6 |
 | `SFOGame/Source/Loader` | 6 | 6 |
-| `SFOGame/Source/map` | 7 | 6 |
+| `SFOGame/Source/map` | 6 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 5 |
-| `Libs/SFOLib/Source/NetObj` | 6 | 5 |
-| `SFOGame/Source/ai` | 8 | 5 |
-| `SFOGame/Source/backpack` | 6 | 5 |
+| `Libs/SFOLib/Source/NetObj` | 5 | 5 |
+| `SFOGame/Source/ai` | 5 | 5 |
+| `SFOGame/Source/backpack` | 5 | 5 |
 | `SFOGame/Source/gameSound` | 5 | 5 |
 | `SFOGame/Source/GuiAgentLoad` | 5 | 5 |
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | 5 |
@@ -100,79 +100,74 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `Libs/SFOLib/Source/globalization` | 4 | 4 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 4 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 4 |
-| `Libs/SFOLib/Source/interface_manager` | 5 | 4 |
+| `Libs/SFOLib/Source/interface_manager` | 4 | 4 |
 | `Libs/SFOLib/Source/materialProperties` | 4 | 4 |
 | `Libs/SFOLib/Source/MemCard` | 4 | 4 |
 | `Libs/SFOLib/Source/MovieSubtitles` | 4 | 4 |
-| `Libs/SFOLib/Source/NetObjectMgr` | 5 | 4 |
-| `Libs/SFOLib/Source/scriptBase` | 5 | 4 |
+| `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
+| `Libs/SFOLib/Source/scriptBase` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
-| `SFOGame/Source/GuiEndGameAwards` | 5 | 4 |
+| `SFOGame/Source/GuiEndGameAwards` | 4 | 4 |
 | `SFOGame/Source/GuiMissionLobbyScreen` | 4 | 4 |
 | `SFOGame/Source/GuiOnlineConnect` | 4 | 4 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 4 |
 | `SFOGame/Source/GuiSubTitleDisplay` | 4 | 4 |
 | `SFOGame/Source/inventory` | 4 | 4 |
-| `SFOGame/Source/NetNPC` | 6 | 4 |
+| `SFOGame/Source/NetNPC` | 4 | 4 |
 | `SFOGame/Source/player` | 4 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/mem` | 3 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 3 |
 | `SFOGame/Source/bullet` | 3 | 3 |
-| `SFOGame/Source/Generator` | 4 | 3 |
-| `SFOGame/Source/grenade` | 4 | 3 |
+| `SFOGame/Source/Generator` | 3 | 3 |
 | `SFOGame/Source/GuiAchievementScreen` | 3 | 3 |
 | `SFOGame/Source/GuiAgentModify` | 3 | 3 |
-| `SFOGame/Source/GuiEndGameObjectives` | 3 | 3 |
-| `SFOGame/Source/GuiGameOptions` | 4 | 3 |
-| `SFOGame/Source/GuiMissionSetup` | 4 | 3 |
-| `SFOGame/Source/GuiMissionStatistics` | 3 | 3 |
-| `SFOGame/Source/GuiNetAgencyCell` | 4 | 3 |
-| `SFOGame/Source/GuiNetJoinMission` | 4 | 3 |
+| `SFOGame/Source/GuiGameOptions` | 3 | 3 |
+| `SFOGame/Source/GuiMissionSetup` | 3 | 3 |
+| `SFOGame/Source/GuiNetAgencyCell` | 3 | 3 |
+| `SFOGame/Source/GuiNetJoinMission` | 3 | 3 |
 | `SFOGame/Source/GuiOnlineOptions` | 3 | 3 |
-| `SFOGame/Source/GuiSaveAgentWidget` | 4 | 3 |
+| `SFOGame/Source/GuiSaveAgentWidget` | 3 | 3 |
 | `SFOGame/Source/GuiWeaponDisplay` | 3 | 3 |
-| `SFOGame/Source/hud_netlobby` | 3 | 3 |
-| `SFOGame/Source/NetMsgThrottle` | 3 | 3 |
-| `SFOGame/Source/taser` | 7 | 3 |
+| `SFOGame/Source/taser` | 3 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
-| `Libs/SFOLib/Source/fstream` | 3 | 2 |
+| `Libs/SFOLib/Source/fstream` | 2 | 2 |
 | `Libs/SFOLib/Source/guiCanvas` | 2 | 2 |
 | `Libs/SFOLib/Source/guiInterfaceDecorator` | 2 | 2 |
 | `Libs/SFOLib/Source/guiTextListWidget` | 2 | 2 |
 | `Libs/SFOLib/Source/joystick` | 2 | 2 |
 | `Libs/SFOLib/Source/lights` | 2 | 2 |
 | `Libs/SFOLib/Source/message` | 2 | 2 |
-| `Libs/SFOLib/Source/shadows` | 3 | 2 |
+| `Libs/SFOLib/Source/shadows` | 2 | 2 |
 | `Libs/SFOLib/Source/specfx` | 2 | 2 |
 | `Libs/SFOLib/Source/vu0man` | 2 | 2 |
 | `Libs/SFOLib/Source/xdrawprim` | 2 | 2 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Lobby` | 2 | 2 |
-| `Libs/SFOLobby/SFOLobby/SFOLobby_Main` | 3 | 2 |
-| `main/GuiMissionStatList` | 3 | 2 |
+| `Libs/SFOLobby/SFOLobby/SFOLobby_Main` | 2 | 2 |
+| `main/GuiMissionStatList` | 2 | 2 |
 | `SFOGame/Source/frontCharacter` | 2 | 2 |
-| `SFOGame/Source/gameCanvas` | 4 | 2 |
+| `SFOGame/Source/gameCanvas` | 2 | 2 |
 | `SFOGame/Source/GuiAccountLogin` | 2 | 2 |
-| `SFOGame/Source/GuiEndGameStatistics` | 2 | 2 |
-| `SFOGame/Source/GuiEquipmentModify` | 3 | 2 |
+| `SFOGame/Source/GuiEquipmentModify` | 2 | 2 |
 | `SFOGame/Source/GuiLobbyScreen` | 2 | 2 |
 | `SFOGame/Source/GuiMessageBox` | 2 | 2 |
+| `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiNetContacts` | 2 | 2 |
 | `SFOGame/Source/GuiNetMessages` | 2 | 2 |
 | `SFOGame/Source/GuiObjectives` | 2 | 2 |
 | `SFOGame/Source/GuiOnlineOfflineSelect` | 2 | 2 |
-| `SFOGame/Source/GuiPersonnelMenu` | 4 | 2 |
-| `SFOGame/Source/GuiRatings` | 2 | 2 |
-| `SFOGame/Source/GuiSlideShow` | 3 | 2 |
+| `SFOGame/Source/GuiPersonnelMenu` | 2 | 2 |
+| `SFOGame/Source/GuiSlideShow` | 2 | 2 |
 | `SFOGame/Source/GuiTitleScreen` | 2 | 2 |
 | `SFOGame/Source/hud_weapon` | 2 | 2 |
 | `SFOGame/Source/netBackpackMsg` | 2 | 2 |
 | `SFOGame/Source/NetCopyMsg` | 2 | 2 |
 | `SFOGame/Source/NetMsg` | 2 | 2 |
+| `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
 | `SFOGame/Source/pickup_menu` | 2 | 2 |
-| `SFOGame/Source/playerCamera` | 3 | 2 |
+| `SFOGame/Source/playerCamera` | 2 | 2 |
 
 ## In one file
 
@@ -191,11 +186,11 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `Libs/SFOLib/Source/DeactivateMsg` | 1 | `src/Libs/SFOLib/Source/DeactivateMsg.c` |
 | `Libs/SFOLib/Source/DisableMsg` | 1 | `src/Libs/SFOLib/Source/DisableMsg.c` |
 | `Libs/SFOLib/Source/FileHalPS2` | 1 | `src/Libs/SFOLib/Source/FileHalPS2.c` |
-| `Libs/SFOLib/Source/fileman` | 2 | `src/Libs/SFOLib/Source/fileman.c` |
-| `Libs/SFOLib/Source/font` | 2 | `src/Libs/SFOLib/Source/font.c` |
+| `Libs/SFOLib/Source/fileman` | 1 | `src/Libs/SFOLib/Source/fileman.c` |
+| `Libs/SFOLib/Source/font` | 1 | `src/Libs/SFOLib/Source/font.c` |
 | `Libs/SFOLib/Source/gobj` | 1 | `src/Libs/SFOLib/Source/gobj.c` |
 | `Libs/SFOLib/Source/gobjController` | 1 | `src/Libs/SFOLib/Source/gobjController.c` |
-| `Libs/SFOLib/Source/gui` | 2 | `src/Libs/SFOLib/Source/gui.c` |
+| `Libs/SFOLib/Source/gui` | 1 | `src/Libs/SFOLib/Source/gui.c` |
 | `Libs/SFOLib/Source/guiBitmapWidget` | 1 | `src/Libs/SFOLib/Source/guiBitmapWidget.c` |
 | `Libs/SFOLib/Source/guiButtonWidget` | 1 | `src/Libs/SFOLib/Source/guiButtonWidget.c` |
 | `Libs/SFOLib/Source/guiDecorator` | 1 | `src/Libs/SFOLib/Source/guiDecorator.c` |
@@ -213,7 +208,7 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `Libs/SFOLib/Source/keyframe` | 1 | `src/Libs/SFOLib/Source/keyframe.c` |
 | `Libs/SFOLib/Source/libinit` | 1 | `src/Libs/SFOLib/Source/libinit.c` |
 | `Libs/SFOLib/Source/motionManager` | 1 | `src/Libs/SFOLib/Source/motionManager.c` |
-| `Libs/SFOLib/Source/MoviePlayer` | 2 | `src/Libs/SFOLib/Source/MoviePlayer.c` |
+| `Libs/SFOLib/Source/MoviePlayer` | 1 | `src/Libs/SFOLib/Source/MoviePlayer.c` |
 | `Libs/SFOLib/Source/mp_audiodec` | 1 | `src/Libs/SFOLib/Source/mp_audiodec.c` |
 | `Libs/SFOLib/Source/mp_vibuf` | 1 | `src/Libs/SFOLib/Source/mp_vibuf.c` |
 | `Libs/SFOLib/Source/mp_vobuf` | 1 | `src/Libs/SFOLib/Source/mp_vobuf.c` |
@@ -225,7 +220,7 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `Libs/SFOLib/Source/NetTransferMsg` | 1 | `src/Libs/SFOLib/Source/NetTransferMsg.c` |
 | `Libs/SFOLib/Source/physics` | 1 | `src/Libs/SFOLib/Source/physics.c` |
 | `Libs/SFOLib/Source/SFOini` | 1 | `src/Libs/SFOLib/Source/SFOini.c` |
-| `Libs/SFOLib/Source/skeleton` | 3 | `src/Libs/SFOLib/Source/skeleton.c` |
+| `Libs/SFOLib/Source/skeleton` | 1 | `src/Libs/SFOLib/Source/skeleton.c` |
 | `Libs/SFOLib/Source/skybox` | 1 | `src/Libs/SFOLib/Source/skybox.c` |
 | `Libs/SFOLib/Source/system` | 1 | `src/Libs/SFOLib/Source/system.c` |
 | `Libs/SFOLib/Source/texture` | 1 | `src/Libs/SFOLib/Source/texture.c` |
@@ -245,12 +240,12 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `Libs/SFOLobby/SFOLobby/SFOLobby_List` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_List.c` |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Mission` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Mission.c` |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Servers` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Servers.c` |
-| `Libs/SFOLobby/SFOLobby/SFOLobby_Support` | 2 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Support.c` |
+| `Libs/SFOLobby/SFOLobby/SFOLobby_Support` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Support.c` |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Wrap` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Wrap.c` |
 | `main/envSettings` | 1 | `src/main/envSettings/envSettings.c` |
 | `main/group` | 1 | `src/main/group/group_3976D0.c` |
 | `main/GuiFrontendCanvas` | 1 | `src/main/GuiFrontendCanvas/GuiFrontendCanvas.c` |
-| `SFOGame/Source/activation` | 2 | `src/SFOGame/Source/activation.c` |
+| `SFOGame/Source/activation` | 1 | `src/SFOGame/Source/activation.c` |
 | `SFOGame/Source/AIMsgs` | 1 | `src/SFOGame/Source/AIMsgs.c` |
 | `SFOGame/Source/BeamMsg` | 1 | `src/SFOGame/Source/BeamMsg.c` |
 | `SFOGame/Source/Checkpoint` | 1 | `src/SFOGame/Source/Checkpoint.c` |
@@ -267,22 +262,27 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `SFOGame/Source/gameGobjController` | 1 | `src/SFOGame/Source/gameGobjController.c` |
 | `SFOGame/Source/gamelight` | 1 | `src/SFOGame/Source/gamelight.c` |
 | `SFOGame/Source/gameOptions` | 1 | `src/SFOGame/Source/gameOptions.c` |
-| `SFOGame/Source/GameParticle` | 2 | `src/SFOGame/Source/GameParticle.c` |
+| `SFOGame/Source/GameParticle` | 1 | `src/SFOGame/Source/GameParticle.c` |
 | `SFOGame/Source/GameSky` | 1 | `src/SFOGame/Source/GameSky.c` |
 | `SFOGame/Source/gameSound_msg` | 1 | `src/SFOGame/Source/gameSound_msg.c` |
+| `SFOGame/Source/grenade` | 3 | `src/SFOGame/Source/grenade.c` |
 | `SFOGame/Source/GuiCharacterDisplay` | 1 | `src/SFOGame/Source/GuiCharacterDisplay.c` |
 | `SFOGame/Source/GuiChatWindow` | 1 | `src/SFOGame/Source/GuiChatWindow.c` |
 | `SFOGame/Source/GuiDossiers` | 1 | `src/SFOGame/Source/GuiDossiers.c` |
+| `SFOGame/Source/GuiEndGameObjectives` | 3 | `src/SFOGame/Source/GuiEndGameObjectives.c` |
+| `SFOGame/Source/GuiEndGameStatistics` | 2 | `src/SFOGame/Source/GuiEndGameStatistics.c` |
 | `SFOGame/Source/GuiMapScreen` | 1 | `src/SFOGame/Source/GuiMapScreen.c` |
 | `SFOGame/Source/GuiOmegaStrain` | 1 | `src/SFOGame/Source/GuiOmegaStrain.c` |
 | `SFOGame/Source/GuiPersonnelScreen` | 1 | `src/main/GuiPersonnelScreen/GuiPersonnelScreen.c` |
-| `SFOGame/Source/GuiQuickChat` | 2 | `src/SFOGame/Source/GuiQuickChat.c` |
+| `SFOGame/Source/GuiQuickChat` | 1 | `src/SFOGame/Source/GuiQuickChat.c` |
 | `SFOGame/Source/GuiRanks` | 1 | `src/SFOGame/Source/GuiRanks.c` |
+| `SFOGame/Source/GuiRatings` | 2 | `src/SFOGame/Source/GuiRatings.c` |
 | `SFOGame/Source/GuiZeusShell` | 1 | `src/SFOGame/Source/GuiZeusShell.c` |
 | `SFOGame/Source/hud_loading` | 1 | `src/SFOGame/Source/hud_loading.c` |
+| `SFOGame/Source/hud_netlobby` | 3 | `src/SFOGame/Source/hud_netlobby.c` |
 | `SFOGame/Source/hud_radar` | 1 | `src/SFOGame/Source/hud_radar.c` |
 | `SFOGame/Source/hud_util` | 1 | `src/SFOGame/Source/hud_util.c` |
-| `SFOGame/Source/humanLadder` | 2 | `src/SFOGame/Source/humanLadder.c` |
+| `SFOGame/Source/humanLadder` | 1 | `src/SFOGame/Source/humanLadder.c` |
 | `SFOGame/Source/Insignia` | 1 | `src/SFOGame/Source/Insignia.c` |
 | `SFOGame/Source/main` | 1 | `src/SFOGame/Source/main.c` |
 | `SFOGame/Source/NetAimWeapon` | 1 | `src/SFOGame/Source/NetAimWeapon.c` |
@@ -312,9 +312,9 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 | `SFOGame/Source/population` | 1 | `src/SFOGame/Source/population.c` |
 | `SFOGame/Source/RestoreBody` | 1 | `src/SFOGame/Source/RestoreBody.c` |
 | `SFOGame/Source/Rumble` | 1 | `src/SFOGame/Source/Rumble.c` |
-| `SFOGame/Source/scene` | 2 | `src/SFOGame/Source/scene.c` |
+| `SFOGame/Source/scene` | 1 | `src/SFOGame/Source/scene.c` |
 | `SFOGame/Source/SwitchBodies` | 1 | `src/SFOGame/Source/SwitchBodies.c` |
-| `SFOGame/Source/terrain` | 3 | `src/SFOGame/Source/terrain.c` |
+| `SFOGame/Source/terrain` | 1 | `src/SFOGame/Source/terrain.c` |
 | `SFOGame/Source/tremor` | 1 | `src/SFOGame/Source/tremor.c` |
 | `SFOGame/Source/VisionFxMan` | 1 | `src/SFOGame/Source/VisionFxMan.c` |
 
@@ -837,12 +837,6 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 - `src/SFOGame/Source/Generator_2.c`
 - `src/main/Generator/Generator_222980.c`
 
-### SFOGame/Source/grenade
-
-- `src/SFOGame/Source/grenade.c`
-- `src/SFOGame/Source/grenade_3.c`
-- `src/SFOGame/Source/grenade_2.c`
-
 ### SFOGame/Source/GuiAccountLogin
 
 - `src/SFOGame/Source/GuiAccountLogin_2.c`
@@ -912,17 +906,6 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 - `src/SFOGame/Source/GuiEndGameAwards_4.c`
 - `src/SFOGame/Source/GuiEndGameAwards_2.c`
 - `src/SFOGame/Source/GuiEndGameAwards_17.c`
-
-### SFOGame/Source/GuiEndGameObjectives
-
-- `src/SFOGame/Source/GuiEndGameObjectives.c`
-- `src/SFOGame/Source/GuiEndGameObjectives_2.c`
-- `src/SFOGame/Source/GuiEndGameObjectives_6.c`
-
-### SFOGame/Source/GuiEndGameStatistics
-
-- `src/SFOGame/Source/GuiEndGameStatistics.c`
-- `src/SFOGame/Source/GuiEndGameStatistics_2.c`
 
 ### SFOGame/Source/GuiEquipmentModify
 
@@ -998,7 +981,6 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 ### SFOGame/Source/GuiMissionStatistics
 
 - `src/SFOGame/Source/GuiMissionStatistics.c`
-- `src/SFOGame/Source/GuiMissionStatistics_2.c`
 - `src/SFOGame/Source/GuiMissionStatistics_15.c`
 
 ### SFOGame/Source/GuiNetAgencyCell
@@ -1050,11 +1032,6 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 
 - `src/SFOGame/Source/GuiPersonnelMenu.c`
 - `src/SFOGame/Source/GuiPersonnelMenu_4.c`
-
-### SFOGame/Source/GuiRatings
-
-- `src/SFOGame/Source/GuiRatings.c`
-- `src/SFOGame/Source/GuiRatings_7.c`
 
 ### SFOGame/Source/GuiSaveAgentWidget
 
@@ -1123,12 +1100,6 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 - `src/SFOGame/Source/hud_5.c`
 - `src/SFOGame/Source/hud_6.c`
 - `src/SFOGame/Source/hud_31.c`
-
-### SFOGame/Source/hud_netlobby
-
-- `src/SFOGame/Source/hud_netlobby.c`
-- `src/SFOGame/Source/hud_netlobby_2.c`
-- `src/SFOGame/Source/hud_netlobby_3.c`
 
 ### SFOGame/Source/hud_weapon
 
@@ -1291,7 +1262,6 @@ The project fell from 3,626 to 3,529 units overall. The US rebuild has the retai
 ### SFOGame/Source/NetMsgThrottle
 
 - `src/SFOGame/Source/NetMsgThrottle.c`
-- `src/SFOGame/Source/NetMsgThrottle_3.c`
 - `src/main/NetMsgThrottle/NetMsgThrottle.c`
 
 ### SFOGame/Source/NetNPC

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiEndGameStatistics: 17 files, 00462FA0-00464590
+ * SFOGame/Source/GuiEndGameStatistics: 20 files, 00462FA0-004645D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -14,6 +14,7 @@ typedef struct T462FA0 { char p[0xC]; unsigned char bC; char pD[3]; int f10; cha
 extern void std_vector_tQuip_ctor(T462FA0* t);
 #endif /* merge_units */
 Rel * std_vector_tQuip_ctor(); /* merge_units */
+
 
 
 
@@ -79,7 +80,12 @@ static inline void merge_flush_std_vector_tQuip_ctor(void) {} /* merge_units */
 int GuiScoresEquip_dtor(char **, int);                           
 void* cFileMan_dtor(void*, short);                         
 int std_vector_deleter_tQuip_dtor_461DC0(char * , int);                         
-int operator_delete(char **);                            
+#if 0 /* merge_units */
+int operator_delete(char **);
+#endif /* merge_units */
+void operator_delete(void* allocation); /* merge_units */
+#define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
+                            
 extern void GuiScoresEquip_onRender();
 extern void GuiScoresEquip_onAdd();
 extern void GuiWidget_FindPrevFocus();
@@ -99,10 +105,12 @@ extern void GuiEndGameStatistics_GetClassName();
 char * GuiEndGameStatistics_GetClassName(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiEndGameStatistics_IsType();
 #endif /* merge_units */
 int GuiEndGameStatistics_IsType(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void GuiEndGameStatistics_HandleInput();
@@ -118,15 +126,18 @@ struct Ev_463160; /* merge_units */
 int GuiEndGameStatistics_HandleInput(struct S_463160* self, struct Ev_463160* ev); /* merge_units */
 #define GuiEndGameStatistics_HandleInput(a0, a1) ((void)GuiEndGameStatistics_HandleInput((void *)(a0), (void *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiEndGameStatistics_onAdvanceTime();
 #endif /* merge_units */
 void GuiEndGameStatistics_onAdvanceTime(char* self, float dt); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiEndGameStatistics_FindFirstFocus();
 #endif /* merge_units */
 struct GuiWidget; struct GuiWidget * GuiEndGameStatistics_FindFirstFocus(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void GuiEndGameStatistics_onMessage();
@@ -134,11 +145,13 @@ extern void GuiEndGameStatistics_onMessage();
 int GuiEndGameStatistics_onMessage(char* arg0, int d1, int arg2); /* merge_units */
 #define GuiEndGameStatistics_onMessage(a0, a1, a2) ((void)GuiEndGameStatistics_onMessage((char *)(a0), (int)(a1), (int)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiEndGameStatistics_onWake();
 #endif /* merge_units */
 void GuiEndGameStatistics_onWake(char* arg0); /* merge_units */
 #define GuiEndGameStatistics_onWake(a0) (GuiEndGameStatistics_onWake((char *)(a0))) /* merge_units */
+
 
 extern void * const D_004E1840[];
 
@@ -169,6 +182,7 @@ char **GuiEndGameStatistics_dtor(char **arg0, long long arg1) {
 
 #pragma pop
 void * const D_004E1840[24] = { (void*)0x0, (void*)0x0, (void*)GuiEndGameStatistics_dtor, (void*)GuiScoresEquip_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiEndGameStatistics_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiEndGameStatistics_HandleInput, (void*)GuiScoresEquip_onRender, (void*)GuiWidget_onAction, (void*)GuiEndGameStatistics_onAdvanceTime, (void*)GuiEndGameStatistics_onMessage, (void*)GuiWidget_Load, (void*)GuiEndGameStatistics_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiEndGameStatistics_GetClassName, (void*)GuiEndGameStatistics_IsType, (void*)0x0 };
+#undef operator_delete /* merge_units */
 #undef GuiEndGameStatistics_HandleInput /* merge_units */
 #undef GuiEndGameStatistics_onMessage /* merge_units */
 #undef GuiEndGameStatistics_onWake /* merge_units */
@@ -221,11 +235,13 @@ void** Gui_Canvas(...); /* merge_units */
 #define Gui_Canvas() ((Ui_463160 *)Gui_Canvas()) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* Gui_Manager(void);
 #endif /* merge_units */
 int Gui_Manager(...); /* merge_units */
 #define Gui_Manager() ((void *)Gui_Manager()) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -235,11 +251,13 @@ int GuiManager_OpenGui(...); /* merge_units */
 #define GuiManager_OpenGui(a0, a1, a2) ((void *)GuiManager_OpenGui((void *)(a0), (char *)(a1), (char *)(a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void GuiCanvas_Transition(void* ui, S_463160* self, void* pg);
 #endif /* merge_units */
 int GuiCanvas_Transition(...); /* merge_units */
 #define GuiCanvas_Transition(a0, a1, a2) ((void)GuiCanvas_Transition((void *)(a0), (S_463160 *)(a1), (void *)(a2))) /* merge_units */
+
 
 
 int GuiScoresEquip_onInput(S_463160* self, Ev_463160* ev);
@@ -317,10 +335,12 @@ extern "C" Manager* Gui_Canvas(void);
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void* Gui_Manager(void);
 #endif /* merge_units */
 #define Gui_Manager() ((void *)Gui_Manager()) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -330,10 +350,12 @@ extern "C" void* GuiManager_OpenGui(void* root, char* a, char* b);
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_Transition(Manager* mgr, Screen* screen, void* item);
 #endif /* merge_units */
 #define GuiCanvas_Transition(a0, a1, a2) ((void)GuiCanvas_Transition((Manager *)(a0), (Screen *)(a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -399,11 +421,13 @@ void* cGameSystem_GetAgentData(void* registry, int agent); /* merge_units */
 #define cGameSystem_GetAgentData(a0, a1) ((Agent_463390 *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int cAgentData_GetStat(Agent_463390* agent, int stat);
 #endif /* merge_units */
 int cAgentData_GetStat(void* data, int stat); /* merge_units */
 #define cAgentData_GetStat(a0, a1) (cAgentData_GetStat((void *)(a0), (a1))) /* merge_units */
+
 
 
 extern int sprintf(char* buf, const char* fmt, ...);
@@ -615,11 +639,13 @@ extern char D_004C2780 []; /* merge_units */
 #define D_004C2780 (*(char*)&D_004C2780) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern char D_004C2798;
 #endif /* merge_units */
 extern char D_004C2798 []; /* merge_units */
 #define D_004C2798 (*(char*)&D_004C2798) /* merge_units */
+
 
 
 }
@@ -657,6 +683,7 @@ int GuiManager_ConstructWidget_charP_GuiWidgetP(...);
 int GuiEndGameStatistics_PlayQuips(...);
 #endif /* merge_units */
 #define GuiEndGameStatistics_PlayQuips(a0) (GuiEndGameStatistics_PlayQuips((Self_463390 *)(a0))) /* merge_units */
+
 
                             
 }
@@ -701,11 +728,12 @@ static inline void merge_flush_func_00463AB0(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "vector_insert_fill_cnt.h"
+struct DestroyVector;
 #define VIFC_ASSIGN(d, s) ((d)->m0 = (s)->m0, (d)->m1 = (s)->m1)
 #define VIFC_COPY(d, s) ((d)->m0 = (s)->m0, (d)->m1 = (s)->m1)
 struct B8_00463F80 { char a[8]; };
 struct E_00463F80 { B8_00463F80 m0; int m1; };
-DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_tQuip_insert_463F80, E_00463F80, 0x800000, 0x400000, D_004C27C0, D_004C2578, 0x5C, std_swap_vectordeleterR_vectordeleterR_52, extern char D_004C2568[]; void std_vector_deleter_tQuip_clear_void(std_vector_imp_tQuip_insert_463F80_V* v);, std_vector_deleter_tQuip_clear_void(&tmp); { E_00463F80* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004C2568, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
+DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_tQuip_insert_463F80, E_00463F80, 0x800000, 0x400000, D_004C27C0, D_004C2578, 0x5C, std_swap_vectordeleterR_vectordeleterR_52, extern char D_004C2568[]; void std_vector_deleter_tQuip_clear_void(DestroyVector* v);, std_vector_deleter_tQuip_clear_void((DestroyVector*)&tmp); { E_00463F80* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004C2568, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
 static inline void merge_flush_func_00463F80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00463F80 */
@@ -731,3 +759,72 @@ void std_swap_vectordeleterR_vectordeleterR_68(PtrVec* a, PtrVec* b) {
 static inline void merge_flush_func_00464590(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00464590 */
+
+/* merge_units: begin func_004645D0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tQuip_dtor_4645D0, std_vector_deleter_tQuip_clear_void, D_004C2568)
+static inline void merge_flush_func_004645D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004645D0 */
+
+/* merge_units: begin func_004646C0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+void Vector_Clear_4646C0(Word4* self) {
+    self->unk04 = 0;
+}
+static inline void merge_flush_func_004646C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004646C0 */
+
+/* merge_units: begin func_004646D0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+extern "C" {
+#if 0 /* merge_units */
+extern char D_004E1840[];
+#endif /* merge_units */
+#define D_004E1840 (*(char (*)[])&D_004E1840) /* merge_units */
+
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
+void GuiScoresEquip_ctor(void* self);
+#if 0 /* merge_units */
+void cQuipList_ctor(void* p);
+#endif /* merge_units */
+#define cQuipList_ctor(a0) ((void)cQuipList_ctor((T462FA0 *)(a0))) /* merge_units */
+
+}
+struct G004646D0 { void* vtable; };
+#define GW(off) (*(int*)((char*)p + (off)))
+#define GB(off) (*(char*)((char*)p + (off)))
+#define GH(off) (*(unsigned short*)((char*)p + (off)))
+extern "C" G004646D0* GuiEndGameStatistics_Create(void)
+{
+    G004646D0* p;
+    {
+        AllocGuard guard;
+        p = (G004646D0*)cMemMan_Allocate(0, 0x420, "guiWidget.hh", 0x2A);
+    }
+    if (p) {
+        GuiScoresEquip_ctor(p);
+        p->vtable = D_004E1840; cQuipList_ctor((char*)p + 0x260); GB(0x60) = 0;
+    }
+    return p;
+}
+#undef D_004E1840 /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
+#undef cQuipList_ctor /* merge_units */
+static inline void merge_flush_func_004646D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004646D0 */

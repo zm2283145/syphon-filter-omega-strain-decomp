@@ -1563,7 +1563,7 @@
   {
    "name": "AreaEffect_dtor",
    "symbol": "AreaEffect_dtor",
-   "unit": "SFOGame/Source/grenade_3",
+   "unit": "SFOGame/Source/grenade",
    "region_address": "0x00250250",
    "us_address": "0x0025A1D0",
    "size": 256,
@@ -1572,7 +1572,7 @@
   {
    "name": "cGrenade_NextFrame",
    "symbol": "cGrenade_NextFrame",
-   "unit": "SFOGame/Source/grenade_2",
+   "unit": "SFOGame/Source/grenade",
    "region_address": "0x00250E00",
    "us_address": "0x0025AD80",
    "size": 6340,
@@ -6414,7 +6414,7 @@
   {
    "name": "GuiEndGameObjectives_HandleInput",
    "symbol": "GuiEndGameObjectives_HandleInput",
-   "unit": "SFOGame/Source/GuiEndGameObjectives_2",
+   "unit": "SFOGame/Source/GuiEndGameObjectives",
    "region_address": "0x00470700",
    "us_address": "0x00462380",
    "size": 352,
@@ -6558,7 +6558,7 @@
   {
    "name": "cNetMsgThrottle_NextFrame",
    "symbol": "cNetMsgThrottle_NextFrame",
-   "unit": "SFOGame/Source/NetMsgThrottle_3",
+   "unit": "SFOGame/Source/NetMsgThrottle",
    "region_address": "0x0047E6B0",
    "us_address": "0x00472080",
    "size": 744,
@@ -7207,7 +7207,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiEndGameObjectives_2",
+   "unit": "SFOGame/Source/GuiEndGameObjectives",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7304,6 +7304,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiMissionSetup",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiMissionStatistics",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7441,7 +7447,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/NetMsgThrottle_3",
+   "unit": "SFOGame/Source/NetMsgThrottle",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7627,19 +7633,19 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/grenade_2",
+   "unit": "SFOGame/Source/grenade",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__5AiMsgFv",
-   "unit": "SFOGame/Source/grenade_2",
+   "unit": "SFOGame/Source/grenade",
    "region_address": "0x0014B080",
    "size": 96
   },
   {
    "symbol": "__dt__7FireMsgFv",
-   "unit": "SFOGame/Source/grenade_2",
+   "unit": "SFOGame/Source/grenade",
    "region_address": "0x0014B080",
    "size": 96
   },

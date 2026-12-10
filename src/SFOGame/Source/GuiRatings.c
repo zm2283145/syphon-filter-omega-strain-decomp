@@ -1,13 +1,14 @@
 /*
- * SFOGame/Source/GuiRatings: 21 files, 0034D1D0-0034D280
+ * SFOGame/Source/GuiRatings: 22 files, 0034D1D0-0034E370
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_0034D1D0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
+#include "region.h"
+
 #pragma cplusplus on
 
 #include "types.h"
@@ -27,6 +28,7 @@ struct Ev_34D2D0; /* merge_units */
 int GuiRatings_onInput(O_34D2D0* o, Ev_34D2D0* ev); /* merge_units */
 #define GuiRatings_onInput(a0, a1) ((void)GuiRatings_onInput((O_34D2D0 *)(a0), (Ev_34D2D0 *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiRatings_onMessage();
 #endif /* merge_units */
@@ -35,12 +37,14 @@ struct W34D; /* merge_units */
 int GuiRatings_onMessage(O34D* o, W34D* w, int ev, int x, int y); /* merge_units */
 #define GuiRatings_onMessage(a0, a1, a2, a3, a4) ((void)GuiRatings_onMessage((O34D *)(a0), (W34D *)(a1), (int)(a2), (int)(a3), (int)(a4))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiRatings_onRender();
 #endif /* merge_units */
 struct S_4D8C0; /* merge_units */
 void GuiRatings_onRender(S_4D8C0* s); /* merge_units */
 #define GuiRatings_onRender(a0) (GuiRatings_onRender((S_4D8C0 *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiRatings_onSleep();
@@ -49,12 +53,14 @@ struct O34DB10; /* merge_units */
 void GuiRatings_onSleep(O34DB10* o); /* merge_units */
 #define GuiRatings_onSleep(a0) (GuiRatings_onSleep((O34DB10 *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiRatings_FindFirstFocus();
 #endif /* merge_units */
 struct Obj34; /* merge_units */
 int GuiRatings_FindFirstFocus(Obj34* o); /* merge_units */
 #define GuiRatings_FindFirstFocus(a0) ((void)GuiRatings_FindFirstFocus((Obj34 *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiRatings_onWake();
@@ -63,12 +69,14 @@ struct S34DC20; /* merge_units */
 void GuiRatings_onWake(S34DC20* o); /* merge_units */
 #define GuiRatings_onWake(a0) (GuiRatings_onWake((S34DC20 *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiRatings_onAdd();
 #endif /* merge_units */
 struct Self_0034DD20; /* merge_units */
 void GuiRatings_onAdd(Self_0034DD20* self); /* merge_units */
 #define GuiRatings_onAdd(a0) (GuiRatings_onAdd((Self_0034DD20 *)(a0))) /* merge_units */
+
 
 extern "C" void GuiPersonnelScreen_PreviousScreen();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -197,7 +205,12 @@ typedef struct Sel_34D2D0 { char pad[0x10]; int f10; } Sel_34D2D0;
 typedef struct M_34D2D0 { char pad[0x20]; Sel_34D2D0* f20; } M_34D2D0;
 typedef struct G_34D2D0 { char pad[0x25C]; int f25C; } G_34D2D0;
 extern "C" {
+#if 0 /* merge_units */
 extern G_34D2D0* D_004FFC04;
+#endif /* merge_units */
+extern char D_004FFC04 []; /* merge_units */
+#define D_004FFC04 (*(G_34D2D0 **)&D_004FFC04) /* merge_units */
+
 char D_004BA818[] = "GuiSlideShow"; 
 #if 0 /* merge_units */
 void GuiRatings_MoveFocus(O_34D2D0* o, int k);
@@ -207,11 +220,13 @@ void GuiRatings_MoveFocus(Self* self, int dir); /* merge_units */
 #define GuiRatings_MoveFocus(a0, a1) (GuiRatings_MoveFocus((Self *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 M_34D2D0* Gui_Canvas(void);
 #endif /* merge_units */
 int Gui_Canvas(void); /* merge_units */
 #define Gui_Canvas() ((M_34D2D0 *)Gui_Canvas()) /* merge_units */
+
 
 
 void* Gui_Manager(void);
@@ -271,6 +286,7 @@ int GuiRatings_onInput(O_34D2D0* o, Ev_34D2D0* ev)
     return GuiPersonnelScreen_onInput(o, ev);
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef D_004FFC04 /* merge_units */
 #undef GuiRatings_MoveFocus /* merge_units */
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_0034D2D0(void) {} /* merge_units */
@@ -290,6 +306,7 @@ extern int Gui_Canvas(void);
 extern void GuiWidget_SendMessage(O34D*, int, int, int, int);
 #endif /* merge_units */
 #define GuiWidget_SendMessage(a0, a1, a2, a3, a4) (GuiWidget_SendMessage((void *)(a0), (void *)(a1), (a2), (a3), (a4))) /* merge_units */
+
 
 
 
@@ -336,10 +353,12 @@ extern Ui *Gui_Canvas(void);
 #define Gui_Canvas() ((Ui *)Gui_Canvas()) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiCanvas_SetFocus(Ui *ui, void *w);
 #endif /* merge_units */
 #define GuiCanvas_SetFocus(a0, a1) (GuiCanvas_SetFocus((int)(a0), (int)(a1))) /* merge_units */
+
 
 
 
@@ -399,6 +418,7 @@ void GuiWidget_onRender(S_4D8C0* s);
 #if 0 /* merge_units */
 int sprintf(char*, const char*, ...);
 #endif /* merge_units */
+
 
 
 void cTextArea_SetText(TO_4D8C0* t, char* s);
@@ -516,7 +536,12 @@ struct S34DC20 { char pad[0xDC]; R34DC20* aDC; };
 extern "C" {
 extern char D_004BA880[];
 extern char D_00587C80[];
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
 void GuiPersonnelScreen_onWake(S34DC20* o);
 void* GuiManager_GetFont(void* mgr, char* name);
 R34DC20* cTextArea_ctor(void* p, int a, int b, int c, int d, void* e, char* f);
@@ -536,6 +561,7 @@ void GuiRatings_onWake(S34DC20* o)
     o->aDC->a12 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 static inline void merge_flush_func_0034DC20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034DC20 */
@@ -579,6 +605,7 @@ extern char g_Game[];
 extern G *D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(G **)&D_004FFC04) /* merge_units */
+
 
 
 void GuiPersonnelScreen_onAdd(Self_0034DD20 *self);
@@ -630,8 +657,9 @@ typedef struct M34DF40 { char pad[0xC]; unsigned char aC; } M34DF40;
 typedef struct S34DF40 { void* vtable; char pad4[0x60]; int a64; int pad68; int a6C[24]; M34DF40 mCC; } S34DF40;
 extern void GuiPersonnelScreen_ctor(S34DF40* self);
 extern void std_vector_tAchievementInfo_ctor_void(M34DF40* m);
-S34DF40* GuiRatings_ctor(S34DF40* self)
+void* GuiRatings_ctor(void* raw)
 {
+    S34DF40* self = (S34DF40*)raw;
     int i;
     M34DF40* m;
     GuiPersonnelScreen_ctor(self);
@@ -749,3 +777,15 @@ DEFINE_CLEAR_BUFFER_DTOR(func_0034E280, D_004AA5B8)
 static inline void merge_flush_func_0034E280(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E280 */
+
+/* merge_units: begin func_0034E370 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+extern "C" { char D_004BA8C0[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiRatings_Create, 0xE0, D_004BA8C0, GuiRatings_ctor)
+static inline void merge_flush_func_0034E370(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0034E370 */

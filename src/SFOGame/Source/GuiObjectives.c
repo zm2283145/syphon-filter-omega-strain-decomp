@@ -1,8 +1,27 @@
 /*
- * SFOGame/Source/GuiObjectives: 10 files, 00367AF0-003680A0
+ * SFOGame/Source/GuiObjectives: 11 files, 00367AE0-00367AF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin GuiObjectives_367AE0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * GuiObjectives class-name getter (vtable D_004DF5C0 slot 19).
+ */
+
+#include "loose03_types.h"
+
+char D_004BBDB0[] = "GuiObjectives";       /* "GuiObjectives" */
+
+/* Returns the class name string "GuiObjectives". */
+const char* GuiObjectives_GetClassName(void) {
+    return D_004BBDB0;
+}
+static inline void merge_flush_GuiObjectives_367AE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiObjectives_367AE0 */
 
 /* merge_units: begin func_00367AF0 */
 #pragma push /* merge_units */
@@ -52,11 +71,13 @@ extern void GuiWidget_SendMessage(P* p, W* l, int a, int s, int b);
 void GuiWidget_SendMessage(void* w, void* m, int kind, int v, int f); /* merge_units */
 #define GuiWidget_SendMessage(a0, a1, a2, a3, a4) (GuiWidget_SendMessage((void *)(a0), (void *)(a1), (a2), (a3), (a4))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiArrayWidget_SetSelected(W* w, int a, int b);
 #endif /* merge_units */
 void GuiArrayWidget_SetSelected(void* list, int a, int b); /* merge_units */
 #define GuiArrayWidget_SetSelected(a0, a1, a2) (GuiArrayWidget_SetSelected((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 extern void* Gui_Canvas(void);
 extern void GuiCanvas_SetFocus(void* s, W* w);
@@ -256,7 +277,12 @@ struct S3680A0 { char pad[0x48]; void* w48; char pad4C[0x5C - 0x4C]; int sel; };
 struct Hud3680A0 { char pad[0x6A0]; int a6A0; };
 
 extern "C" {
+#if 0 /* merge_units */
 extern Hud3680A0* g_Hud;
+#endif /* merge_units */
+extern char g_Hud []; /* merge_units */
+#define g_Hud (*(Hud3680A0 **)&g_Hud) /* merge_units */
+
 extern char D_00587C90[];
 T3680A0* cObjectiveMan_GetObjective(void* mgr, int id);
 void std_list_deleter_voidPtr_begin_void_2(void* out, void* list);
@@ -314,6 +340,7 @@ extern "C" int GuiObjectives_onMessage(S3680A0* self, void* sender, unsigned sho
     }
     return GuiWidget_onMessage(self, sender, msg, a3, a4);
 }
+#undef g_Hud /* merge_units */
 static inline void merge_flush_func_003680A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003680A0 */
@@ -334,6 +361,7 @@ extern G_368300* g_Hud;
 
 
 
+
 #if 0 /* merge_units */
 void GuiObjectives_SetActiveTab(S_368300* o, int page, int f);
 #endif /* merge_units */
@@ -341,10 +369,12 @@ void GuiObjectives_SetActiveTab(S_368300* o, int page, int f);
 
 
 
+
 #if 0 /* merge_units */
 M_368300* Gui_Canvas(void);
 #endif /* merge_units */
 #define Gui_Canvas() ((M_368300 *)Gui_Canvas()) /* merge_units */
+
 
 void GuiWidget_SendMessage(void* w, void* m, int kind, int v, int f);
 void GuiStartMenu_ReturnToMenu(S_368300* o);
@@ -413,10 +443,12 @@ extern void GuiObjectives_UpdateObjectives(S368620* self);
 
 
 
+
 #if 0 /* merge_units */
 extern void GuiTextWidget_SetText(void* text, char* str, int flag);
 #endif /* merge_units */
 #define GuiTextWidget_SetText(a0, a1, a2) (GuiTextWidget_SetText((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 extern void GuiTextWidget_SetTextColor(void* text, void* color);
 extern void GuiWidget_onAdvanceTime(S368620* self, float dt);
@@ -427,6 +459,7 @@ extern char g_Game[];
 extern int g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(int*)&g_Hud) /* merge_units */
+
 
 
 
@@ -479,10 +512,12 @@ extern void GuiObjectives_UpdateObjectives(S368620_00368760* self);
 
 
 
+
 #if 0 /* merge_units */
 extern void GuiWidget_onWake(S368620_00368760* self);
 #endif /* merge_units */
 #define GuiWidget_onWake(a0) (GuiWidget_onWake((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void GuiObjectives_SetActiveTab(S368620_00368760* self, int a, int b);
@@ -491,10 +526,12 @@ extern void GuiObjectives_SetActiveTab(S368620_00368760* self, int a, int b);
 
 
 
+
 #if 0 /* merge_units */
 extern int g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(int*)&g_Hud) /* merge_units */
+
 
 
 
@@ -578,6 +615,7 @@ W_3688C0* GuiWidget_FindChild_charP(void* o, char* name);
 #endif /* merge_units */
 #define GuiWidget_FindChild_charP(a0, a1) ((W_3688C0 *)GuiWidget_FindChild_charP((a0), (a1))) /* merge_units */
 
+
 void GuiTextListWidget_SetFont(W_3688C0* w, char* s);
 void GuiArrayWidget_SetRowHeight(W_3688C0* w, int v);
 int cAgentData_GetParTime(void* p, unsigned char f);
@@ -590,10 +628,12 @@ void GuiTextWidget_SetText(W_3688C0* w, char* s, int f);
 
 
 
+
 #if 0 /* merge_units */
 char* nGlobalization_GetString_charP(char* k);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) (nGlobalization_GetString_charP((a0))) /* merge_units */
+
 
 void GuiTextWidget_SetDisableWrap(W_3688C0* w, int v);
 void GuiObjectives_onAdd(O_3688C0* o);
@@ -680,7 +720,6 @@ static inline void merge_flush_func_003688C0(void) {} /* merge_units */
  * GuiObjectives constructor (vtable D_004DF5C0).
  */
 
-#include "loose03_types.h"
 
 extern char D_004DF5C0[];       /* GuiObjectives vtable */
 #if 0 /* merge_units */
@@ -688,6 +727,7 @@ extern void GuiWidget_ctor(GuiObjectives*);
 #endif /* merge_units */
 void GuiWidget_ctor(void* self); /* merge_units */
 #define GuiWidget_ctor(a0) (GuiWidget_ctor((void *)(a0))) /* merge_units */
+
 
 
 

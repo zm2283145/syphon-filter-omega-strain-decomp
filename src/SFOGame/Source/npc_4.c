@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/npc: 28 files, 00158A80-0015A3A0
+ * SFOGame/Source/npc: 29 files, 00158A80-0015B800
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -15,6 +15,7 @@ extern int D_004EA358;
 #endif /* merge_units */
 extern char D_004EA358 []; /* merge_units */
 #define D_004EA358 (*(int*)&D_004EA358) /* merge_units */
+
 
 extern int D_004EA380;
 extern float WorthShootingThreshold;
@@ -82,6 +83,7 @@ void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
 namespace mu_func_00158BC0 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
 #define cMemMan_Allocate mu_func_00158BC0::cMemMan_Allocate /* merge_units */
+
 
 void cScriptVars_initScriptlet(void* p, int v);
 void* cAITarget_ctor(void* p, void* owner);
@@ -395,6 +397,7 @@ namespace mu_func_00159020 { extern "C" void std_list_cNPCPtr_begin(It_A* out, N
 #define std_list_cNPCPtr_begin mu_func_00159020::std_list_cNPCPtr_begin /* merge_units */
 
 
+
 void std_list_cNPCPtr_end(It_A* out, NpcList_A* l);
 It_A* cLListIterator_cNPCPtr_ctor_listR(It_A* dst, It_A* src);
 #if 0 /* merge_units */
@@ -405,6 +408,7 @@ namespace mu_func_00159020 { extern "C" CamHolder_A** cLList_cCAMERA_GOBJPtr_Fro
 #define cLList_cCAMERA_GOBJPtr_Front mu_func_00159020::cLList_cCAMERA_GOBJPtr_Front /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int cLList_cCAMERA_GOBJPtr_Size_2(void* v);
 #endif /* merge_units */
@@ -413,12 +417,14 @@ namespace mu_func_00159020 { extern "C" int cLList_cCAMERA_GOBJPtr_Size_2(void* 
 #define cLList_cCAMERA_GOBJPtr_Size_2 mu_func_00159020::cLList_cCAMERA_GOBJPtr_Size_2 /* merge_units */
 
 
+
 #if 0 /* merge_units */
 Actor_A* cNetObj_GetPlayer(int i);
 #endif /* merge_units */
 int cNetObj_GetPlayer(int); /* merge_units */
 namespace mu_func_00159020 { extern "C" Actor_A* cNetObj_GetPlayer(int i); } /* merge_units */
 #define cNetObj_GetPlayer mu_func_00159020::cNetObj_GetPlayer /* merge_units */
+
 
 float Libc_Cosf(float a);
 }
@@ -691,12 +697,14 @@ extern Tree g_NpcThinkList;
 extern char g_NpcThinkList []; /* merge_units */
 #define g_NpcThinkList (*(Tree*)&g_NpcThinkList) /* merge_units */
 
+
 extern int g_VideoFrameCounter;
 extern int D_004EA3A0;
 #if 0 /* merge_units */
 extern Npc* D_004EA358;
 #endif /* merge_units */
 #define D_004EA358 (*(Npc **)&D_004EA358) /* merge_units */
+
 
 
 extern unsigned char D_005721D0;
@@ -709,12 +717,14 @@ void* cLListIterator_cActiveListItemPtr_ctor(void*, void*); /* merge_units */
 namespace mu_func_00159590 { extern "C" Word* cLListIterator_cActiveListItemPtr_ctor(Word* dst, Word* src); } /* merge_units */
 #define cLListIterator_cActiveListItemPtr_ctor mu_func_00159590::cLListIterator_cActiveListItemPtr_ctor /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_cActiveListItemPtr_end_void(Iter* out, Tree* t);
 #endif /* merge_units */
 void std_list_cActiveListItemPtr_end_void(void*, void*); /* merge_units */
 namespace mu_func_00159590 { extern "C" void std_list_cActiveListItemPtr_end_void(Iter* out, Tree* t); } /* merge_units */
 #define std_list_cActiveListItemPtr_end_void mu_func_00159590::std_list_cActiveListItemPtr_end_void /* merge_units */
+
 
 void cAI_NextFrame(Npc* self, float dt);
 void cNPC_DoAction(Npc* self, unsigned char type, int prio, float f);
@@ -741,6 +751,7 @@ int cMoveMsg_Template_1_HasDeltaPosition(NpcAiMsg* msg); /* merge_units */
 namespace mu_func_00159590 { extern "C" int cMoveMsg_Template_1_HasDeltaPosition(void* m); } /* merge_units */
 #define cMoveMsg_Template_1_HasDeltaPosition mu_func_00159590::cMoveMsg_Template_1_HasDeltaPosition /* merge_units */
 
+
 V* cMatrix_GetTranslation(M* m);
 void cVector_Copy_WSet0(V* out, V* v);
 void cVector_Copy_WSet1(V* out, V* v);
@@ -755,6 +766,7 @@ int Npc_IsDeadRemovalAllowed(Npc* self);
 #endif /* merge_units */
 namespace mu_func_00159590 { extern "C" int Npc_IsDeadRemovalAllowed(Npc* self); } /* merge_units */
 #define Npc_IsDeadRemovalAllowed mu_func_00159590::Npc_IsDeadRemovalAllowed /* merge_units */
+
 
 
 void cNPC_NextFrame(Npc* self, float dt);
@@ -1072,6 +1084,7 @@ V4_ cVector_Copy_WSet0(const V4_* v) {
 #pragma pop /* merge_units */
 #define cVector_Copy_WSet0 mu_func_0015A400::cVector_Copy_WSet0 /* merge_units */
 
+
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
 #undef cVector_Copy_WSet0 /* merge_units */
@@ -1245,12 +1258,14 @@ namespace mu_func_0015A440 { extern "C" void std_list_deleter_voidPtr_begin_void
 
 
 
+
 #if 0 /* merge_units */
 void std_list_cEnabledListItemPtr_generic_iterator_ctor(Node_A440**, Raw_A440*);
 #endif /* merge_units */
 Word* std_list_cEnabledListItemPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
 namespace mu_func_0015A440 { extern "C" void std_list_cEnabledListItemPtr_generic_iterator_ctor(Node_A440**, Raw_A440*); } /* merge_units */
 #define std_list_cEnabledListItemPtr_generic_iterator_ctor mu_func_0015A440::std_list_cEnabledListItemPtr_generic_iterator_ctor /* merge_units */
+
 
 
 
@@ -1263,6 +1278,7 @@ namespace mu_func_0015A440 { extern "C" void std_list_cEnabledListItemPtr_end(Ra
 
 
 
+
 #if 0 /* merge_units */
 void cLListIterator_cEnabledListItemPtr_ctor(Node_A440**, Raw_A440*);
 #endif /* merge_units */
@@ -1272,12 +1288,14 @@ namespace mu_func_0015A440 { extern "C" void cLListIterator_cEnabledListItemPtr_
 
 
 
+
 #if 0 /* merge_units */
 void cNpcTransfer_ctor(void*);
 #endif /* merge_units */
 int cNpcTransfer_ctor(int a0); /* merge_units */
 namespace mu_func_0015A440 { extern "C" void cNpcTransfer_ctor(void*); } /* merge_units */
 #define cNpcTransfer_ctor mu_func_0015A440::cNpcTransfer_ctor /* merge_units */
+
 
 
 
@@ -1291,12 +1309,14 @@ namespace mu_func_0015A440 { extern "C" void cAiTransfer_ctor(void*); } /* merge
 
 
 
+
 #if 0 /* merge_units */
 void cAiTargetTransfer_ctor(void*);
 #endif /* merge_units */
 void* cAiTargetTransfer_ctor(void* self); /* merge_units */
 namespace mu_func_0015A440 { extern "C" void cAiTargetTransfer_ctor(void*); } /* merge_units */
 #define cAiTargetTransfer_ctor mu_func_0015A440::cAiTargetTransfer_ctor /* merge_units */
+
 
 
 
@@ -1309,6 +1329,7 @@ namespace mu_func_0015A440 { extern "C" void cPathNavigatorTransfer_ctor(void*);
 
 
 
+
 #if 0 /* merge_units */
 void cPathTransfer_ctor(void*);
 #endif /* merge_units */
@@ -1318,12 +1339,14 @@ namespace mu_func_0015A440 { extern "C" void cPathTransfer_ctor(void*); } /* mer
 
 
 
+
 #if 0 /* merge_units */
 void cObjectId_ctor_uint(void*, int);
 #endif /* merge_units */
 Word* cObjectId_ctor_uint(Word* self, int value); /* merge_units */
 namespace mu_func_0015A440 { extern "C" void cObjectId_ctor_uint(void*, int); } /* merge_units */
 #define cObjectId_ctor_uint mu_func_0015A440::cObjectId_ctor_uint /* merge_units */
+
 
 
 
@@ -1337,6 +1360,7 @@ namespace mu_func_0015A440 { extern "C" void cTargetAwareness_ctor(void*); } /* 
 
 
 
+
 void cNetworkTransferNpc_Get(void*, Npc_A440*);
 void cNPC_Restore_cNetworkTransferNpcR(Npc_A440*, void*);
 #if 0 /* merge_units */
@@ -1345,11 +1369,13 @@ void cMessage_ctor_cMessageNameR(Msg_A440*, void*);
 namespace mu_func_0015A440 { extern "C" void cMessage_ctor_cMessageNameR(Msg_A440*, void*); } /* merge_units */
 #define cMessage_ctor_cMessageNameR mu_func_0015A440::cMessage_ctor_cMessageNameR /* merge_units */
 
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(Msg_A440*, NpcObj_A440*, int);
 #endif /* merge_units */
 namespace mu_func_0015A440 { extern "C" void QueueMessage_cMessageR_cSystemP_int(Msg_A440*, NpcObj_A440*, int); } /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int mu_func_0015A440::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 
 void* cMessage_dtor(void*, short);
 
@@ -1712,6 +1738,7 @@ extern char g_NpcThinkList[];
 #endif /* merge_units */
 #define g_NpcThinkList (*(char (*)[])&g_NpcThinkList) /* merge_units */
 
+
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void std_list_deleter_voidPtr_begin_void(void*, void*);
 void std_list_cActiveListItemPtr_generic_iterator_ctor(void*, void*);
@@ -1722,6 +1749,7 @@ void cLListIterator_cActiveListItemPtr_ctor(void*, void*);
 namespace mu_func_0015AD70 { extern "C" void cLListIterator_cActiveListItemPtr_ctor(void*, void*); } /* merge_units */
 #define cLListIterator_cActiveListItemPtr_ctor mu_func_0015AD70::cLListIterator_cActiveListItemPtr_ctor /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(void*, void*);
 #endif /* merge_units */
@@ -1731,12 +1759,14 @@ namespace mu_func_0015AD70 { extern "C" void std_list_deleter_voidPtr_generic_it
 
 
 
+
 #if 0 /* merge_units */
 void std_list_cActiveListItemPtr_generic_iterator_opCast(void*, void*);
 #endif /* merge_units */
 void std_list_cActiveListItemPtr_generic_iterator_opCast(Word* dst, Word* src); /* merge_units */
 namespace mu_func_0015AD70 { extern "C" void std_list_cActiveListItemPtr_generic_iterator_opCast(void*, void*); } /* merge_units */
 #define std_list_cActiveListItemPtr_generic_iterator_opCast mu_func_0015AD70::std_list_cActiveListItemPtr_generic_iterator_opCast /* merge_units */
+
 
 
 
@@ -1808,12 +1838,14 @@ namespace mu_func_0015AF50 { extern "C" void* cMemMan_Allocate(int, int, char*, 
 #define cMemMan_Allocate mu_func_0015AF50::cMemMan_Allocate /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_cActiveListItemPtr_push_back(void*, Think_f4**);
 #endif /* merge_units */
 Iter* std_list_cActiveListItemPtr_push_back(Tree* t, int value); /* merge_units */
 namespace mu_func_0015AF50 { extern "C" void std_list_cActiveListItemPtr_push_back(void*, Think_f4**); } /* merge_units */
 #define std_list_cActiveListItemPtr_push_back mu_func_0015AF50::std_list_cActiveListItemPtr_push_back /* merge_units */
+
 
 
 }
@@ -1877,11 +1909,13 @@ namespace mu_func_0015B060 { extern "C" void* cMemMan_Allocate(int pool, int siz
 #define cMemMan_Allocate mu_func_0015B060::cMemMan_Allocate /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_begin_void(N_B060** out, void* list);
 #endif /* merge_units */
 namespace mu_func_0015B060 { extern "C" void std_list_deleter_voidPtr_begin_void(N_B060** out, void* list); } /* merge_units */
 #define std_list_deleter_voidPtr_begin_void mu_func_0015B060::std_list_deleter_voidPtr_begin_void /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1891,11 +1925,13 @@ namespace mu_func_0015B060 { extern "C" void std_list_cEnabledListItemPtr_generi
 #define std_list_cEnabledListItemPtr_generic_iterator_ctor mu_func_0015B060::std_list_cEnabledListItemPtr_generic_iterator_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_cEnabledListItemPtr_end(N_B060** out, void* list);
 #endif /* merge_units */
 namespace mu_func_0015B060 { extern "C" void std_list_cEnabledListItemPtr_end(N_B060** out, void* list); } /* merge_units */
 #define std_list_cEnabledListItemPtr_end mu_func_0015B060::std_list_cEnabledListItemPtr_end /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1905,12 +1941,14 @@ namespace mu_func_0015B060 { extern "C" void cLListIterator_cEnabledListItemPtr_
 #define cLListIterator_cEnabledListItemPtr_ctor mu_func_0015B060::cLListIterator_cEnabledListItemPtr_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_cEnabledListItemPtr_push_back(void* list, Ent_B060** e);
 #endif /* merge_units */
 Iter* std_list_cEnabledListItemPtr_push_back(Tree* t, int value); /* merge_units */
 namespace mu_func_0015B060 { extern "C" void std_list_cEnabledListItemPtr_push_back(void* list, Ent_B060** e); } /* merge_units */
 #define std_list_cEnabledListItemPtr_push_back mu_func_0015B060::std_list_cEnabledListItemPtr_push_back /* merge_units */
+
 
 
 }
@@ -1982,11 +2020,13 @@ namespace mu_func_0015B220 { extern "C" void std_list_deleter_voidPtr_begin_void
 #define std_list_deleter_voidPtr_begin_void mu_func_0015B220::std_list_deleter_voidPtr_begin_void /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_cEnabledListItemPtr_generic_iterator_ctor(N_B060** out, N_B060** in);
 #endif /* merge_units */
 namespace mu_func_0015B220 { extern "C" void std_list_cEnabledListItemPtr_generic_iterator_ctor(N_B060** out, N_B060** in); } /* merge_units */
 #define std_list_cEnabledListItemPtr_generic_iterator_ctor mu_func_0015B220::std_list_cEnabledListItemPtr_generic_iterator_ctor /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1996,6 +2036,7 @@ namespace mu_func_0015B220 { extern "C" void std_list_cEnabledListItemPtr_end(N_
 #define std_list_cEnabledListItemPtr_end mu_func_0015B220::std_list_cEnabledListItemPtr_end /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLListIterator_cEnabledListItemPtr_ctor(N_B060** out, N_B060** in);
 #endif /* merge_units */
@@ -2003,11 +2044,13 @@ namespace mu_func_0015B220 { extern "C" void cLListIterator_cEnabledListItemPtr_
 #define cLListIterator_cEnabledListItemPtr_ctor mu_func_0015B220::cLListIterator_cEnabledListItemPtr_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_cEnabledListItemPtr_push_back(void* list, Ent_B060** e);
 #endif /* merge_units */
 namespace mu_func_0015B220 { extern "C" void std_list_cEnabledListItemPtr_push_back(void* list, Ent_B060** e); } /* merge_units */
 #define std_list_cEnabledListItemPtr_push_back mu_func_0015B220::std_list_cEnabledListItemPtr_push_back /* merge_units */
+
 
 
 }
@@ -2093,6 +2136,7 @@ extern "C" char D_004D9300[];
 
 
 
+
 struct Msg_0023FF50 : ClonedMessageBase {
     char b24;
 };
@@ -2146,6 +2190,7 @@ static inline void merge_flush_func_0015B570(void) {} /* merge_units */
 extern "C" void* const D_004D9340[];
 #endif /* merge_units */
 #define D_004D9340 (*(void * const (*)[])&D_004D9340) /* merge_units */
+
 
 MSG_CLONE_BEGIN(cAIMessage_Clone, 0x30, "ai.hh", 0x191)
     p->vt = D_004DFD80;
@@ -2201,3 +2246,37 @@ void cNPC_ResumeAIFiring(cNPC* self) {
 static inline void merge_flush_func_0015B7E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015B7E0 */
+
+/* merge_units: begin npc_15B800 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose00_types.h"
+
+int cAI_Team(Unk001827A0* self) {
+    return self->unk54;
+}
+
+void cNPC_v24(Unk001827A0* self, char value) {
+    self->unk5D = value;
+}
+
+void cGobjController_UpdateMotion(void) {
+}
+
+void cGobjController_CleanUpAfterTeleportationOfGobj(void) {
+}
+
+int cGobjController_GetCopyMsg(void) {
+    return 0;
+}
+
+void cGobjController_NoticeEnvironmentalDanger(void) {
+}
+static inline void merge_flush_npc_15B800(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end npc_15B800 */

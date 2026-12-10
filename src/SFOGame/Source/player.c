@@ -1,19 +1,51 @@
 /*
- * SFOGame/Source/player: 40 files, 00175400-00176EB0
+ * SFOGame/Source/player: 42 files, 00175340-00175400
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_00175340 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "types.h"
+#include "player_ctl_level.h"
+
+/* Controller level of the player, -1 without an active controller. */
+DEFINE_PLAYER_CTL_LEVEL(cPlayer_Team)
+static inline void merge_flush_func_00175340(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00175340 */
+
+/* merge_units: begin func_001753D0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void Actor_VirtualNop1753D0(void) {
+}
+
+void Actor_VirtualNop1753E0(void) {
+}
+
+void cGobjController_SetRotation(void) {
+}
+static inline void merge_flush_func_001753D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001753D0 */
+
 /* merge_units: begin func_00175400 */
 #pragma push /* merge_units */
-#include "types.h"
-
 typedef struct Plr_5400 { char pad[0x4C]; int kind; char pad2[0x33B4 - 0x50]; int bodies; } Plr_5400;
 #if 0 /* merge_units */
 extern Plr_5400* cNetObj_GetPlayer(int i);
 #endif /* merge_units */
 void* cNetObj_GetPlayer(int); /* merge_units */
 #define cNetObj_GetPlayer(a0) ((Plr_5400 *)cNetObj_GetPlayer((a0))) /* merge_units */
+
 
 
 extern int g_HumanActorClassKey;
@@ -44,11 +76,13 @@ extern C3Ent175480* cNetObj_GetPlayer(int i);
 
 
 
+
 #if 0 /* merge_units */
 extern void cHuman_SetInvulnerable(C3Ent175480* e, int on);
 #endif /* merge_units */
 void cHuman_SetInvulnerable(void*, int); /* merge_units */
 #define cHuman_SetInvulnerable(a0, a1) (cHuman_SetInvulnerable((void *)(a0), (a1))) /* merge_units */
+
 
 int Script_SetPlayerInvulnerability(int* args)
 {
@@ -89,6 +123,7 @@ extern void cRestoreBodyMsg_dtor();
 void* cRestoreBodyMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 
+
 extern void cRestoreBodyMsg_Clone();
 extern void cRestoreBodyMsg_Pack();
 void * const D_004DC7D0[8] = { (void*)0x0, (void*)0x0, (void*)cRestoreBodyMsg_dtor, (void*)cRestoreBodyMsg_Clone, (void*)cRestoreBodyMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
@@ -99,11 +134,13 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_RB* msg, void* target, int flags);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 extern void* cMessage_dtor(void* msg, short flags);
@@ -112,6 +149,7 @@ extern Plr_RB* cGOBJ_SOBJ_convert(void* o);
 #endif /* merge_units */
 void* cGOBJ_SOBJ_convert(void*); /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((Plr_RB *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 int Script_RestoreBody(void** args)
@@ -174,6 +212,7 @@ extern void cSwitchBodiesMsg_dtor();
 void* cSwitchBodiesMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 
+
 extern void cSwitchBodiesMsg_Clone();
 extern void cSwitchBodiesMsg_Pack();
 void * const D_004DC7F0[8] = { (void*)0x0, (void*)0x0, (void*)cSwitchBodiesMsg_dtor, (void*)cSwitchBodiesMsg_Clone, (void*)cSwitchBodiesMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
@@ -183,10 +222,12 @@ extern void cMessage_ctor_cMessageNameR(Msg_SB* msg, void* name);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_SB* msg, void* target, int flags);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 
@@ -196,10 +237,12 @@ extern GObj_SB* cNPC_SOBJ_convert(void* o);
 void* cNPC_SOBJ_convert(int handle); /* merge_units */
 #define cNPC_SOBJ_convert(a0) ((GObj_SB *)cNPC_SOBJ_convert((int)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern GObj_SB* cGOBJ_SOBJ_convert(void* o);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((GObj_SB *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 int Script_SwitchBodies_2(void** args)
 {
@@ -250,16 +293,19 @@ extern void cMessage_ctor_cMessageNameR(Msg_SB* msg, void* name);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_SB* msg, void* target, int flags);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern GObj_SB* cGOBJ_SOBJ_convert(void* o);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((GObj_SB *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 extern GObj_SB* g_LocalPlayer;
 int Script_SwitchBodies(void** args)
@@ -311,6 +357,7 @@ extern Actor* cGOBJ_SOBJ_convert(void*);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((Actor *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
 
+
 extern int cInventory_GetCount_charP(void*, int);
 
 /* Script: PlayerGetItemCount(actor, item) -> count, 0 for non-players. */
@@ -344,6 +391,7 @@ typedef struct Obj_P { char pad[0x4C]; int kind; char pad2[0x3528 - 0x50]; void*
 extern Obj_P* cGOBJ_SOBJ_convert(void* o);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((Obj_P *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 extern void cInventory_Remove_charP_int(void* inv, int a, int b);
 static inline void Do_001758A0(int b, int a, void* o)
@@ -413,6 +461,7 @@ extern void cMaxActiveNpcCountMsg_dtor();
 void* cMaxActiveNpcCountMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 
+
 extern void cMaxActiveNpcCountMsg_Clone();
 extern void cMaxActiveNpcCountMsg_Pack();
 extern void cMaxActiveNpcCountMsg_GetMsgId();
@@ -424,10 +473,12 @@ extern void cMessage_ctor_cMessageNameR(Msg_SM* msg, void* name);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_SM* msg, void* target, int flags);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 static inline void SetMax(int n, Plr_SM* p)
 {
@@ -480,6 +531,7 @@ extern SoundMgr175* g_Hud;
 extern char g_Hud []; /* merge_units */
 #define g_Hud (*(SoundMgr175 **)&g_Hud) /* merge_units */
 
+
 extern int nGlobalization_GetString_charP(int id);
 extern void cHud_cHudTimer_ScheduleExpiration(void* timer, int obj, float time);
 
@@ -514,6 +566,7 @@ extern SoundMgr175B* g_Hud;
 #define g_Hud (*(SoundMgr175B **)&g_Hud) /* merge_units */
 
 
+
 int Script_cPlayer_SetTimer(ScriptArg175B* args) { float timeArg[1]; float time; int id; *(int*)timeArg = args[1].i; time = *timeArg; { char* t = 0; id = t ? nGlobalization_GetString_charP((int)t) : 0; } cHud_cHudTimer_ScheduleExpiration(g_Hud->timer, id, time + g_Hud->baseTime); return 0; }
 #undef g_Hud /* merge_units */
 static inline void merge_flush_func_00175B00(void) {} /* merge_units */
@@ -531,6 +584,7 @@ typedef struct Args_5B60 { GObj_P* o; unsigned char slot; } Args_5B60;
 extern void cPlayer_RemoveWeapon();
 #endif /* merge_units */
 void cPlayer_RemoveWeapon(); /* merge_units */
+
 
 
 int Script_cPlayer_RemoveWeaponFromSlot(Args_5B60* args)
@@ -562,6 +616,7 @@ void cPlayer_RemoveWeapon(); /* merge_units */
 
 
 
+
 int Script_cPlayer_RemoveWeapon(PlayerScriptArg* args) {
     int spill[1]; /* original stack temporary; the cast form keeps it in memory */
     int weapon;
@@ -588,6 +643,7 @@ Wdb_5BF0* cWeaponDB_GetEntry(int, int);
 #endif /* merge_units */
 void* cWeaponDB_GetEntry(...); /* merge_units */
 #define cWeaponDB_GetEntry(a0, a1) ((Wdb_5BF0 *)cWeaponDB_GetEntry((int)(a0), (int)(a1))) /* merge_units */
+
 
 
 int cWeapon_Add(void*, int, int, int, int, int);
@@ -661,6 +717,7 @@ extern Game_P* g_Hud;
 #define g_Hud (*(Game_P **)&g_Hud) /* merge_units */
 
 
+
 static inline Plr_P_00175CD0* AsPlayer(GObj_P_00175CD0* o) { Plr_P_00175CD0* p = o->ctl; if (p && p->kind == g_HumanActorClassKey) return p; return 0; }
 static inline int ActiveId(Inv_P_00175CD0* inv) { unsigned char c = inv->cur; if (c != 6) return inv->s[c].id; return -1; }
 static inline int GetW(GObj_P_00175CD0* o)
@@ -715,7 +772,8 @@ static inline void merge_flush_func_00175D30(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern char g_Hud[];
 #endif /* merge_units */
-#define g_Hud ((char*)&g_Hud) /* merge_units */
+#define g_Hud (*(char (*)[])&g_Hud) /* merge_units */
+
 
 
 
@@ -754,6 +812,7 @@ typedef struct Game_P_00175DA0 { char pad[0x6A4]; void* player; } Game_P_00175DA
 extern Game_P_00175DA0* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(Game_P_00175DA0 **)&g_Hud) /* merge_units */
+
 
 
 
@@ -816,6 +875,7 @@ extern Game_P_00175E20* g_Hud;
 
 
 
+
 static inline Plr_P* AsPlayer_00175E20(GObj_P* o) { Plr_P* p = o->ctl; return (p && p->kind == g_HumanActorClassKey) ? p : 0; }
 extern void GuiGameScreen_BeginChooseMenu(Plr_P* pl, Plr_P* who);
 int Script_cPlayer_LaunchChooseMenu(GObj_P** args)
@@ -847,12 +907,14 @@ extern int cWeapon_Select(void* inventory, int a1);
 
 
 
+
 extern int* cOutOfAmmoMsg_SOBJ_getClassId(void);
 extern void* cNPC_SOBJ_convert(int handle);
 #if 0 /* merge_units */
 extern void cHuman_SetInvulnerable(PlayerActor* actor, int invulnerable);
 #endif /* merge_units */
 #define cHuman_SetInvulnerable(a0, a1) (cHuman_SetInvulnerable((void *)(a0), (a1))) /* merge_units */
+
 
 extern int* cNotifyCheckpointMsg_SOBJ_getClassId(void);
 extern int* cGameGobjController_SOBJ_getClassId(void);
@@ -952,6 +1014,7 @@ char * cWeaponDB_GetEntry(int);
 #define cWeaponDB_GetEntry(a0) ((char *)cWeaponDB_GetEntry((int)(a0))) /* merge_units */
 
 
+
 int cWeapon_RemoveWeapon(char * , int, int, int, int);
 int cWeapon_GetWeaponSlot(int);
 
@@ -996,6 +1059,7 @@ extern Game_P_00176110* g_Hud;
 #define g_Hud (*(Game_P_00176110 **)&g_Hud) /* merge_units */
 
 
+
 static inline Plr_P_00176110* AsPlayer_00176110(GObj_P_00176110* o) { Plr_P_00176110* p = o->ctl; if (p && p->kind == g_HumanActorClassKey) return p; return 0; }
 static inline int ActiveId_00176110(Inv_P_00176110* inv) { unsigned char c = inv->cur; if (c != 6) return inv->s[c].id; return -1; }
 int cPlayer_GetActiveWeapon(GObj_P_00176110* o)
@@ -1017,7 +1081,8 @@ static inline void merge_flush_func_00176110(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern char g_Hud[];
 #endif /* merge_units */
-#define g_Hud ((char*)&g_Hud) /* merge_units */
+#define g_Hud (*(char (*)[])&g_Hud) /* merge_units */
+
 
 
 
@@ -1049,6 +1114,7 @@ extern Game_P_001761A0* g_Hud;
 #define g_Hud (*(Game_P_001761A0 **)&g_Hud) /* merge_units */
 
 
+
 void cPlayer_AddMenuChoice_2(int unused, int v)
 {
     void* p = g_Hud->player;
@@ -1066,7 +1132,8 @@ static inline void merge_flush_func_001761A0(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern char g_Hud[];
 #endif /* merge_units */
-#define g_Hud ((char*)&g_Hud) /* merge_units */
+#define g_Hud (*(char (*)[])&g_Hud) /* merge_units */
+
 
 
 
@@ -1099,6 +1166,7 @@ typedef struct Game_P_00176220 { char pad[0x6A4]; void* player; } Game_P_0017622
 extern Game_P_00176220* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(Game_P_00176220 **)&g_Hud) /* merge_units */
+
 
 
 void cPlayer_SetMenuTitle_2(int unused, int v)
@@ -1146,6 +1214,7 @@ typedef struct Game_62C0 { char pad[0x54]; L_62C0* list; } Game_62C0;
 extern "C" Game_62C0* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(Game_62C0 **)&g_Hud) /* merge_units */
+
 
 
 
@@ -1293,10 +1362,12 @@ extern int g_Hud;
 
 
 
+
 #if 0 /* merge_units */
 extern char* nGlobalization_GetString_charP(char* key);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((int)(a0))) /* merge_units */
+
 
 
 extern void cHud_SetCallout(int a, char* b, char* c, int d, int e, int f, float g, float h);
@@ -1366,6 +1437,7 @@ void cLList_cSafePtr_cGOBJ_Clear(void*);
 struct Container; /* merge_units */
 void cLList_cSafePtr_cGOBJ_Clear(Container* self); /* merge_units */
 #define cLList_cSafePtr_cGOBJ_Clear(a0) (cLList_cSafePtr_cGOBJ_Clear((Container *)(a0))) /* merge_units */
+
 
 void cPlayerControls_HandleRespawn(void*);
 }
@@ -1446,6 +1518,7 @@ typedef struct S_6E60 { int a; int b; void* vt; } S_6E60;
 extern void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
 
 S_6E60* cCBData_dtor(S_6E60* self, short flag)
 {

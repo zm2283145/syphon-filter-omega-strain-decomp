@@ -7919,7 +7919,7 @@
   },
   {
    "name": "GuiObjectives_GetClassName",
-   "unit": "main/GuiObjectives/GuiObjectives_367AE0",
+   "unit": "SFOGame/Source/GuiObjectives",
    "region_address": "0x0046C0F0",
    "us_address": "0x00367AE0",
    "size": 12,

@@ -61,7 +61,9 @@ typedef struct WeaponRec24Vec {
     WeaponRec24* data;
 } WeaponRec24Vec;
 
+#ifndef g_WeaponDatabase
 extern void* g_WeaponDatabase;     /* weapon definition table */
+#endif
 extern WeaponDef* cWeaponDB_GetEntry(void* table, int id);
 
 #endif

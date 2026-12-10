@@ -37,23 +37,6 @@
       "D_004988B8"
     ]
   },
-  "SFOGame/Source/game_5": {
-    "merge_data/d_0049A8E0": [
-      "@15"
-    ],
-    "merge_data/d_0049A900": [
-      "@244",
-      "@245",
-      "@246",
-      "@247",
-      "@248",
-      "@249",
-      "@250",
-      "@286",
-      "@315",
-      "@316"
-    ]
-  },
   "SFOGame/Source/game_13": {
     "merge_data/d_0049AEB0": [
       "D_0049AEB0",
@@ -299,15 +282,6 @@
     ],
     "merge_data/d_004AA5C8": [
       "D_004AA5C8"
-    ]
-  },
-  "SFOGame/Source/GuiOnlineOfflineSelect": {
-    "merge_data/d_004AAF50": [
-      "D_004AAF50",
-      "D_004AAF70"
-    ],
-    "merge_data/d_004DD6B0": [
-      "D_004DD6B0"
     ]
   },
   "SFOGame/Source/GuiMissionSetup": {
@@ -1126,14 +1100,6 @@
       "@7"
     ]
   },
-  "SFOGame/Source/GuiSaveAgentWidget_3": {
-    "merge_data/d_004C04E0": [
-      "@64"
-    ],
-    "merge_data/d_004C0588": [
-      "D_004C0588"
-    ]
-  },
   "SFOGame/Source/game_11": {
     "merge_data/d_0049AAD8": [
       "@563"
@@ -1853,23 +1819,6 @@
       "D_004E1040"
     ]
   },
-  "SFOGame/Source/game_2": {
-    "merge_data/d_0048B2F8": [
-      "@146"
-    ],
-    "merge_data/d_0049A980": [
-      "@91"
-    ],
-    "merge_data/d_0049A9A0": [
-      "@106",
-      "@107",
-      "@108"
-    ],
-    "merge_data/d_0049A9E8": [
-      "@135",
-      "@136"
-    ]
-  },
   "SFOGame/Source/GuiAccountLogin": {
     "merge_data/d_004A96F8": [
       "@29",
@@ -1945,25 +1894,6 @@
     ],
     "merge_data/d_004E08D0": [
       "D_004E08D0"
-    ]
-  },
-  "SFOGame/Source/weapon_9": {
-    "merge_data/d_0049B210": [
-      "@24",
-      "@37"
-    ],
-    "merge_data/d_0049B238": [
-      "@207",
-      "@208",
-      "@209"
-    ],
-    "merge_data/d_0049B250": [
-      "@479",
-      "@480",
-      "@481",
-      "@482",
-      "@483",
-      "@484"
     ]
   },
   "SFOGame/Source/gameSound_3": {
@@ -2994,18 +2924,6 @@
       "D_004E1AE0"
     ]
   },
-  "SFOGame/Source/weapon": {
-    "merge_data/d_0049B1B8": [
-      "@154",
-      "@155"
-    ],
-    "merge_data/d_0049B428": [
-      "@30"
-    ],
-    "merge_data/d_004D92C0": [
-      "D_004D92C0"
-    ]
-  },
   "SFOGame/Source/path_4": {
     "merge_data/d_0048A000": [
       "dat_0048A000"
@@ -3925,6 +3843,102 @@
     ],
     "merge_data/d_004BA1B0": [
       "@15"
+    ]
+  },
+  "SFOGame/Source/game_2": {
+    "merge_data/d_0048B2F8": [
+      "@447"
+    ],
+    "merge_data/d_0049A8E0": [
+      "@15"
+    ],
+    "merge_data/d_0049A900": [
+      "@244",
+      "@245",
+      "@246",
+      "@247",
+      "@248",
+      "@249",
+      "@250",
+      "@286",
+      "@315",
+      "@316"
+    ],
+    "merge_data/d_0049A980": [
+      "@392"
+    ],
+    "merge_data/d_0049A9A0": [
+      "@407",
+      "@408",
+      "@409"
+    ],
+    "merge_data/d_0049A9E8": [
+      "@436",
+      "@437"
+    ]
+  },
+  "SFOGame/Source/weapon": {
+    "merge_data/d_0049B1B8": [
+      "@154",
+      "@155"
+    ],
+    "merge_data/d_0049B1E0": [
+      "@901"
+    ],
+    "merge_data/d_0049B428": [
+      "@30"
+    ],
+    "merge_data/d_004D92C0": [
+      "D_004D92C0"
+    ]
+  },
+  "SFOGame/Source/weapon_3": {
+    "merge_data/d_00489C10": [
+      "D_00489C10"
+    ],
+    "merge_data/d_004DE610": [
+      "D_004DE610"
+    ]
+  },
+  "SFOGame/Source/weapon_5": {
+    "merge_data/d_0049B210": [
+      "@196",
+      "@209"
+    ],
+    "merge_data/d_0049B238": [
+      "@376",
+      "@377",
+      "@378"
+    ],
+    "merge_data/d_0049B250": [
+      "@648",
+      "@649",
+      "@650",
+      "@651",
+      "@652",
+      "@653"
+    ]
+  },
+  "SFOGame/Source/GuiOnlineOfflineSelect": {
+    "merge_data/d_004AAED8": [
+      "D_004AAED8",
+      "D_004AAEE8",
+      "D_004AAF00"
+    ],
+    "merge_data/d_004AAF50": [
+      "D_004AAF50",
+      "D_004AAF70"
+    ],
+    "merge_data/d_004DD6B0": [
+      "D_004DD6B0"
+    ]
+  },
+  "SFOGame/Source/GuiSaveAgentWidget": {
+    "merge_data/d_004C04E0": [
+      "@226"
+    ],
+    "merge_data/d_004C0588": [
+      "D_004C0588"
     ]
   }
 }

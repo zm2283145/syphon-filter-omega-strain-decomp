@@ -433,6 +433,28 @@ How each block is put together:
   already gave are dropped, and the rest are emitted as expanded text. Two
   blocks that both define `struct Elem60` through different macros then
   share one definition.
+- **gm2 consistency fixes** (each still only accepted through the byte check):
+  - *K&R vs upgraded definition.* When `--cast` upgrades a `void` function
+    whose result another block uses, the K&R `ret f();` declaration emitted for
+    it uses the upgraded result type too (scriptManager_13+14, human_98+32).
+  - *Leaky block macros.* A macro that a block defines, that a later block
+    names without defining, and that no header in `include/`/`src/` defines, is
+    `#undef`'d at the end of its block (path: `V4(n)` leaked into a later
+    `struct V4 { V4() {} }`).
+  - *Types a later header defines.* A C block's own type that a header
+    included by a later block also defines is renamed `T_<address>` (byte-neutral
+    in C, no symbols), so the later header's definition compiles.
+  - *Renamed types carry over.* A block that uses (but does not define) a type
+    an earlier block of its own original file defined uses that block's
+    renamed name; the duplicate definition was dropped when the file was first
+    merged (npc: `struct M` with `r[4]` vs another block's `M`).
+  - *Object macros vs headers.* A carried object macro (`#define X (*(T*)&X)`)
+    is not emitted for a block that includes a header declaring `X` itself;
+    the macro would otherwise expand inside that header (weapon:
+    `g_WeaponDatabase`).
+  - *Function-local declarations* (cast=LOCAL) drop trailing comments before
+    the `;` is normalised, so `extern f(...); /* c */` no longer leaves an
+    empty statement that ends the C declaration list (GenInfoObject).
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

@@ -1764,24 +1764,6 @@
       "D_004E09F0"
     ]
   },
-  "Libs/SFOLib/Source/NPCInfoObject_13": {
-    "merge_data/d_00494220": [
-      "dat_00494220",
-      "dat_00494228"
-    ],
-    "merge_data/d_004BFD10": [
-      "D_004BFD10"
-    ]
-  },
-  "Libs/SFOLib/Source/GenInfoObject_7": {
-    "merge_data/d_00497590": [
-      "dat_00497590",
-      "dat_00497598"
-    ],
-    "merge_data/d_004BFDB0": [
-      "D_004BFDB0"
-    ]
-  },
   "SFOGame/Source/inventory_4": {
     "merge_data/d_004C3400": [
       "D_004C3400"
@@ -2291,14 +2273,6 @@
     ],
     "merge_data/d_004BFD20": [
       "@276"
-    ]
-  },
-  "SFOGame/Source/weapon_2": {
-    "merge_data/d_00489CE0": [
-      "dat_00489CE0"
-    ],
-    "merge_data/d_0049B420": [
-      "@168"
     ]
   },
   "SFOGame/Source/GuiOnlineConnect_2": {
@@ -3734,6 +3708,48 @@
     ],
     "merge_data/d_004BEC48": [
       "D_004BEC48"
+    ]
+  },
+  "SFOGame/Source/weapon_2": {
+    "merge_data/d_00489CE0": [
+      "dat_00489CE0"
+    ],
+    "merge_data/d_0049B420": [
+      "@342"
+    ]
+  },
+  "main/ska/ska_2": {
+    "merge_data/d_004BCE20": [
+      "@487"
+    ],
+    "merge_data/d_004BCE80": [
+      "@672"
+    ]
+  },
+  "Libs/SFOLib/Source/NPCInfoObject_3": {
+    "merge_data/d_00494220": [
+      "dat_00494220",
+      "dat_00494228"
+    ],
+    "merge_data/d_004BFCE0": [
+      "D_004BFCE0",
+      "D_004BFD00"
+    ],
+    "merge_data/d_004BFD10": [
+      "D_004BFD10"
+    ]
+  },
+  "Libs/SFOLib/Source/GenInfoObject_7": {
+    "merge_data/d_00497590": [
+      "dat_00497590",
+      "dat_00497598"
+    ],
+    "merge_data/d_004BFD80": [
+      "D_004BFD80",
+      "D_004BFDA0"
+    ],
+    "merge_data/d_004BFDB0": [
+      "D_004BFDB0"
     ]
   }
 }

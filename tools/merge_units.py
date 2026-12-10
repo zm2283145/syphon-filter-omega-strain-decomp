@@ -1366,8 +1366,27 @@ def with_local_decls(text, local):
                      for n, d in local.items() if re.search(r"\b" + re.escape(n) + r"\b", body)]
             if not decls:
                 return text
+            decls = [re.sub(r"/\*.*?\*/|//[^\n]*", "", d, flags=re.S).strip() for d in decls]
             return text[:e] + " " + " ".join(d.rstrip(";").rstrip() + ";" for d in decls) + f" {TAG}" + text[e:]
     return text
+
+
+_HDR_MACROS = None
+
+
+def header_macros():
+    """Names that some header of the tree #defines (cached)."""
+    global _HDR_MACROS
+    if _HDR_MACROS is None:
+        _HDR_MACROS = set()
+        rx = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", re.M)
+        for d in ("include", "src"):
+            for p in (ROOT / d).rglob("*.h"):
+                try:
+                    _HDR_MACROS.update(rx.findall(p.read_text(errors="replace")))
+                except OSError:
+                    pass
+    return _HDR_MACROS
 
 
 def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
@@ -1402,6 +1421,11 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     if kr:
         chunks = anon_tags(chunks, kr)
     upgrades = void_upgrades(chunks) if cast else {}
+    for k, r in list(kr.items()):
+        if r == "void" and k[1] in upgrades:
+            # the void definition takes the upgraded result (see void_upgrades): so
+            # does the declaration without a prototype
+            kr[k] = " ".join(upgrades[k[1]])
     pinned, tags = {}, set()
     if cast:
         base = synthesize(chunks, unit_dir, mw, title)
@@ -1412,14 +1436,42 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if pv and len(pv) == 2 and n in pv[0] and (sp := split_proto(n, pv[0])) and sp[0] == ["void"]:
                 pinned[n] = (ret + pv[0][pv[0].index(n):], pv[1])
     pin_done = set()
+    # block macros that a later block names without defining them (and no header
+    # defines): #undef'd after the block, which only its own text used
+    def_rx = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", re.M)
+    chunk_ids = [set(re.findall(r"[A-Za-z_]\w*", re.sub(r"(?m)^[ \t]*#.*$", "", c.text))) for c in chunks]
+    chunk_defs = [set(def_rx.findall(c.text)) for c in chunks]
+    leaky = []
+    for ci in range(len(chunks)):
+        later = set()
+        for j in range(ci + 1, len(chunks)):
+            later |= chunk_ids[j] - chunk_defs[j]
+        leaky.append({n for n in chunk_defs[ci] & later if n not in header_macros()})
     carried = {}  # function -> call macro of the latest block that declared it with one
     obj_carried = {}  # object -> object macro of the latest block that declared it with one
     local_carried = {}  # function -> prototype the latest block redeclared it with (cast=LOCAL)
     hdr_cast = {}  # function -> (pointer type, signature) of a header declaration renamed away
+    hdr_types = []
+    for c in chunks:
+        ts = set()
+        for m in re.finditer(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', c.text, re.M):
+            hp = HEADERS.resolve(m.group(1), unit_dir)
+            if hp:
+                ts.update(HEADERS.defs(hp)[0])
+        hdr_types.append(ts)
+    # type names a C block defines that a later block's headers define too: the C
+    # block's own type takes a block-local name (C type names are not symbols)
+    later_hdr = [set().union(*hdr_types[ci + 1:]) - hdr_types[ci] for ci in range(len(chunks))]
+    type_carried = {}  # type name -> block-local name the latest block defining it renamed it to
     for ci, c in enumerate(chunks):
         text = c.text
         # rename conflicting type names and statics (to a fixpoint)
-        mapping = {}
+        own_types = {n for it in split_items(text) if it.kind == "type" and not it.pp for n in it.names}
+        ids = set(re.findall(r"[A-Za-z_]\w*", text))
+        # a block that uses a type an earlier block of its own file defined (merged
+        # before, the duplicate definition dropped) uses that block's renamed type
+        mapping = {n: r for n, r in type_carried.items()
+                   if n not in own_types and n in ids and n not in hdr_types[ci]}
         for _ in range(8):
             items = split_items(rename_text(text, mapping))
             new = {}
@@ -1428,6 +1480,9 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     continue
                 if it.kind == "type":
                     nt = norm(it.text)
+                    for n in it.names:
+                        if n in later_hdr[ci] and n not in mapping and not c.cpp and cast:
+                            new[n] = f"{n}_{c.label[5:]}"
                     if nt in decl_seen:
                         continue
                     for n in it.names:
@@ -1444,6 +1499,11 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if not new:
                 break
             mapping.update(new)
+        for n in own_types:
+            if n in mapping:
+                type_carried[n] = mapping[n]
+            else:
+                type_carried.pop(n, None)
         text = rename_text(text, mapping)
         items = split_items(text)
         block, undefs = [], []
@@ -1517,9 +1577,17 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         # likewise an object macro for a later block that uses the object without
         # declaring it
         block_objs = {n for it in items if it.kind in ("decl", "var") and not proto(it) for n in it.names}
+        inc_text = None
         for n, mac in obj_carried.items():
             if n in block_objs or n in here or n in undefs \
                     or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
+                continue
+            # a header the block includes declares the object itself
+            if inc_text is None:
+                inc_text = "\n".join(header_text(hp) for it in items if it.pp
+                                     and (m := re.match(r'\s*#\s*include\s*"([^"]+)"', it.text))
+                                     and (hp := HEADERS.resolve(m.group(1), unit_dir)))
+            if re.search(r"\b" + re.escape(n) + r"\b", inc_text):
                 continue
             # a macro invocation or linkage block that may declare the object itself
             if any(not it.pp and it.kind != "func" and re.search(r"\b" + re.escape(n) + r"\b", it.text)
@@ -1845,6 +1913,10 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         out.append(body)
         for n in undefs:
             out.append(f"#undef {n} {TAG}\n")
+        for n in sorted(leaky[ci]):
+            if n in macros and n not in undefs:
+                out.append(f"#undef {n} {TAG}\n")
+                macros.pop(n, None)
         if mw:
             if "merge_flush_" not in body:
                 # an empty inline function: MW generates the block's deferred code here,

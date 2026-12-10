@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/GenInfoObject: 4 files, 0043B180-0043B340
+ * Libs/SFOLib/Source/GenInfoObject: 6 files, 0043B180-0043B6F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -23,7 +23,7 @@ extern int std_tree_pair_tGenInfoPtr_value_compare_destroy(Map* m, int node);   
 struct TENode; /* merge_units */
 #pragma pop /* merge_units */
 void std_tree_pair_tGenInfoPtr_value_compare_destroy(void* t, struct TENode* x); /* merge_units */
-#define std_tree_pair_tGenInfoPtr_value_compare_destroy(a0, a1) (std_tree_pair_tGenInfoPtr_value_compare_destroy((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 void std_list_tGenInfoPtr_begin(Iter* out, PtrVec* v) {
@@ -36,7 +36,7 @@ int cGenInfoObject_ctor(int a0) {
 }
 
 /* clear(): frees all nodes and resets the map to empty. */
-void std_tree_pair_tGenInfoPtr_value_compare_clear(Map* m) {
+void std_tree_pair_tGenInfoPtr_value_compare_clear(Map* m) { extern int std_tree_pair_tGenInfoPtr_value_compare_destroy(Map* m, int node); /* merge_units */
     int root = m->head;
 
     if (root != 0) {
@@ -46,7 +46,6 @@ void std_tree_pair_tGenInfoPtr_value_compare_clear(Map* m) {
         m->hp = &m->head;
     }
 }
-#undef std_tree_pair_tGenInfoPtr_value_compare_destroy /* merge_units */
 static inline void merge_flush_func_0043B180(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043B180 */
@@ -78,8 +77,18 @@ static inline void merge_flush_func_0043B200(void) {} /* merge_units */
 extern "C" {
 static const unsigned int dat_00497590[2] = { 0x1, 0x0 };
 static const unsigned int dat_00497598[2] = { 0x0, 0x0 };
+#if 0 /* merge_units */
 TUNode* std_tree_pair_tGenInfoPtr_value_compare_insert_node_at(TUTree* t, TUNode* parent, bool left, bool first,
                  const unsigned int* v);
+#endif /* merge_units */
+struct std_tree_pair_tGenInfoPtr_value_compare_insert_node_at_Node; /* merge_units */
+struct std_tree_pair_tGenInfoPtr_value_compare_insert_node_at_Tree; /* merge_units */
+struct TIValueIB; /* merge_units */
+std_tree_pair_tGenInfoPtr_value_compare_insert_node_at_Node* std_tree_pair_tGenInfoPtr_value_compare_insert_node_at(std_tree_pair_tGenInfoPtr_value_compare_insert_node_at_Tree* tree, std_tree_pair_tGenInfoPtr_value_compare_insert_node_at_Node* parent, int left, int first, const TIValueIB* src); /* merge_units */
+namespace mu_func_0043B340 { extern "C" TUNode* std_tree_pair_tGenInfoPtr_value_compare_insert_node_at(TUTree* t, TUNode* parent, bool left, bool first,
+                 const unsigned int* v); } /* merge_units */
+#define std_tree_pair_tGenInfoPtr_value_compare_insert_node_at mu_func_0043B340::std_tree_pair_tGenInfoPtr_value_compare_insert_node_at /* merge_units */
+
 }
 extern "C" void std_tree_pair_tGenInfoPtr_value_compare_insert_one(TUPair* ret, TUTree* t, const unsigned int* v)
 {
@@ -109,6 +118,7 @@ extern "C" void std_tree_pair_tGenInfoPtr_value_compare_insert_one(TUPair* ret, 
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef std_tree_pair_tGenInfoPtr_value_compare_insert_node_at /* merge_units */
 static inline void merge_flush_func_0043B340(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043B340 */
@@ -121,3 +131,49 @@ DEFINE_TREE_ERASE3(std_tree_pair_tGenInfoPtr_value_compare_destroy, 0xC, std_tre
 static inline void merge_flush_func_0043B410(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043B410 */
+
+/* merge_units: begin func_0043B6F0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "tree_insert_v8.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "guarded_release.h"
+#pragma pop
+
+#pragma cplusplus on
+
+struct TIValueIB { int a; unsigned char b; };
+
+extern "C" {
+char D_004BFD80[] = "tree::insert length error\n";
+}
+extern "C" {
+char D_004BFDA0[] = "allocator.hh";
+}
+DEFINE_TREE_INSERT_V8(std_tree_pair_tGenInfoPtr_value_compare_insert_node_at, TIValueIB, D_004BFD80, D_004BFDA0, 0x5C, std_red_black_tree_1_balance_insert)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0043B6F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0043B6F0 */
+
+/* merge_units: begin func_0043B860 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Free an allocation under the allocator guard (TENode* as declared by tree_erase3.h). */
+struct TENode;
+namespace mu_func_0043B860 { extern "C" /* merge_units */
+void opDelete_nodeP_int_bool_charP_etc_18(TENode* allocation, int pool, int flags, char* file, int line)
+{
+    AllocGuard guard;
+    cMemMan_Deallocate(pool, allocation, file, line);
+}
+} /* merge_units */
+#define opDelete_nodeP_int_bool_charP_etc_18 mu_func_0043B860::opDelete_nodeP_int_bool_charP_etc_18 /* merge_units */
+#undef opDelete_nodeP_int_bool_charP_etc_18 /* merge_units */
+static inline void merge_flush_func_0043B860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0043B860 */

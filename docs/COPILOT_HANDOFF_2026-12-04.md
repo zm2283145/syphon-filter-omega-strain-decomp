@@ -1,5 +1,14 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Game merge batch gm2
+
+-8 units (3,672 -> 3,664). This batch has hand prototype fixes and six
+`merge_units.py` fixes (macro undef at part end, type renames carried
+across parts, header-vs-part type conflicts, K&R result types, stray `;`
+after commented externs). The remaining reasons are in the evidence
+REPORT.md/deferred.txt.
+Evidence: `build/agents/copilot_source_merge_20261204_goal/gm2/`.
+
 ## Game merge batch gm1
 
 -20 units (3,692 -> 3,672) from declaration unification in

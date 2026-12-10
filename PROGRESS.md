@@ -1,6 +1,31 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-10, game merge batch gm1)
+## Latest verified snapshot (2026-12-10, game merge batch gm2)
+
+Hand-unified declarations plus six more `merge_units.py` fixes:
+3,672 -> 3,664 units (-8). Merged pairs and groups:
+- weapon_2+8
+- npc_6+25
+- path_13+15
+- human_98+32
+- ska_2+3B71A0+5
+- NPCInfoObject_13+19
+- GenInfoObject_7+19
+
+The hand edits only correct prototypes to match their headers
+(`TENode*` release functions, `cWeaponDB_GetEntry`).
+
+119 game split points remain:
+- 53 code differs/length;
+- about 50 declaration conflicts: by-value vs pointer results,
+  header-vs-definition mismatches, `cMemMan_Allocate` variants;
+- the rest are other compile errors.
+
+US SHA-256 unchanged
+(`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`).
+PAL 14,342 / 14,342 (485); Korean 14,311 / 14,342 (734). No losses.
+
+## Previous verified snapshot (2026-12-10, game merge batch gm1)
 
 Game-code merging, using declaration unification in `merge_units.py`:
 3,692 -> 3,672 units (-20). The tool now:

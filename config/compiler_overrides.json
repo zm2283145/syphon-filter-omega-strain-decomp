@@ -1772,7 +1772,6 @@
   "SFOGame/Source/humanIk_3": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_3": "cwps2-3.0b38",
-  "SFOGame/Source/Generator_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_4": "cwps2-3.0b38",
   "main/ska/ska": "cwps2-3.0b38",
   "main/interface_model/interface_model": "cwps2-3.0b38",
@@ -1792,7 +1791,6 @@
   "SFOGame/Source/humanIk_2": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_6": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_9": "cwps2-3.0b38",
-  "SFOGame/Source/Generator": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
   "SFOGame/Source/backpack_4": "cwps2-3.0b38",
@@ -1846,5 +1844,6 @@
   "SFOGame/Source/path": "cwps2-3.0b38",
   "SFOGame/Source/path_2": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_4": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_3": "cwps2-3.0b38"
+  "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
+  "SFOGame/Source/Generator": "cwps2-3.0b38"
 }

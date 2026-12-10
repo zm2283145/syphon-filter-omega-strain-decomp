@@ -156322,7 +156322,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
   "line": 2,
   "before": [
    "/*"
@@ -156331,14 +156331,14 @@
    " * SFOGame/Source/NetCopyMsg: 3 files, 002C5AC0-002C5B80"
   ],
   "new": [
-   " * SFOGame/Source/NetCopyMsg: 10 files, 002C5AC0-002C5D90"
+   " * SFOGame/Source/NetCopyMsg: 11 files, 002C5A70-002C5AC0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_002C5AC0 */",
+   "/* merge_units: begin func_002C5A70 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -156346,13 +156346,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_002C5AC0 */",
+   "/* merge_units: begin func_002C5A70 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 16,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 54,
   "before": [
    "typedef struct Save5AC0 { char d[0x2E0]; } Save5AC0;",
    "extern void cNetworkTransferNpc_ctor_void(void* buf);",
@@ -156389,8 +156389,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 42,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 81,
   "before": [
    "    p = &L.buf;",
    "    cNetworkTransferNpc_ctor_void(p);",
@@ -156423,8 +156423,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 46,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 85,
   "before": [
    "        NetMessageField(&L.file, &L.version, 4, 1) == 0 &&",
    "        NetMessageField(&L.file, p, 0x2E0, 1) == 0 &&",
@@ -156455,8 +156455,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 69,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 108,
   "before": [
    "struct Src5B80 { int a; int b; int id; };",
    "struct Msg5B80 { void* vtable; char pad[0x2C]; char payload[0x2E0]; };",
@@ -156487,8 +156487,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 71,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 110,
   "before": [
    "extern \"C\" {",
    "extern unsigned char D_005723C8;",
@@ -156507,25 +156507,25 @@
    ""
   ],
   "after": [
+   "",
    "Obj5B80* nGobjManager_LookupGOBJ_cObjectIdR(int* id);",
    "void cNetNPC_ConvertToNpc(Ctl5B80* c, void* payload);",
    "void NetObjectMgr_RequestRemoveTransferTimer(int* id);",
    "void* cMessage_dtor(void* self, short flags);",
-   "}",
-   "extern \"C\" int cNetCopyMsg_CopyMsgCallback(int a, int b, int c, Src5B80* src)"
+   "}"
   ],
   "after_new": [
+   "",
    "Obj5B80* nGobjManager_LookupGOBJ_cObjectIdR(int* id);",
    "void cNetNPC_ConvertToNpc(Ctl5B80* c, void* payload);",
    "void NetObjectMgr_RequestRemoveTransferTimer(int* id);",
    "void* cMessage_dtor(void* self, short flags);",
-   "}",
-   "extern \"C\" int cNetCopyMsg_CopyMsgCallback(int a, int b, int c, Src5B80* src)"
+   "}"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 102,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 142,
   "before": [
    "        m.vtable = D_004DE110;",
    "        cMessage_dtor(&m, 0);",
@@ -156556,22 +156556,22 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 112,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 156,
   "before": [
-   "",
-   "/* merge_units: begin func_002C5C80 */",
-   "#pragma push /* merge_units */",
-   "#include \"message_pack.h\"",
    "typedef struct V4f_5C80 { float x, y, z, w; } V4f_5C80;",
-   "#define MP_F(p, off) (*(float*)((char*)(p) + (off)))"
+   "#define MP_F(p, off) (*(float*)((char*)(p) + (off)))",
+   "#pragma push",
+   "#pragma cplusplus on",
+   "struct Rec5F20;",
+   "#pragma pop"
   ],
   "old": [],
   "new": [
    "#if 0 /* merge_units */"
   ],
   "after": [
-   "extern void cNpcTransfer_opAssign(void* d, void* s);",
+   "extern struct Rec5F20* cNpcTransfer_opAssign(struct Rec5F20* d, struct Rec5F20* s);",
    "extern void cAiTargetTransfer_opAssign(void* d, void* s);",
    "extern void cPathNavigatorTransfer_opAssign(void* d, void* s);",
    "extern void cPathTransfer_opAssign(void* d, void* s);",
@@ -156579,7 +156579,7 @@
    "#define PACK_BODY(e, b) \\"
   ],
   "after_new": [
-   "extern void cNpcTransfer_opAssign(void* d, void* s);",
+   "extern struct Rec5F20* cNpcTransfer_opAssign(struct Rec5F20* d, struct Rec5F20* s);",
    "#endif /* merge_units */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on /* merge_units */",
@@ -156588,15 +156588,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 114,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 158,
   "before": [
-   "#pragma push /* merge_units */",
-   "#include \"message_pack.h\"",
-   "typedef struct V4f_5C80 { float x, y, z, w; } V4f_5C80;",
-   "#define MP_F(p, off) (*(float*)((char*)(p) + (off)))",
+   "#pragma push",
+   "#pragma cplusplus on",
+   "struct Rec5F20;",
+   "#pragma pop",
    "#if 0 /* merge_units */",
-   "extern void cNpcTransfer_opAssign(void* d, void* s);"
+   "extern struct Rec5F20* cNpcTransfer_opAssign(struct Rec5F20* d, struct Rec5F20* s);"
   ],
   "old": [],
   "new": [
@@ -156606,34 +156606,35 @@
    "struct Rec5F20; /* merge_units */",
    "#pragma pop /* merge_units */",
    "struct Rec5F20* cNpcTransfer_opAssign(struct Rec5F20* d, struct Rec5F20* s); /* merge_units */",
-   "#define cNpcTransfer_opAssign(a0, a1) ((void)cNpcTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "#define cNpcTransfer_opAssign(a0, a1) (cNpcTransfer_opAssign((a0), (a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern void cAiTargetTransfer_opAssign(void* d, void* s);",
-   "extern void cPathNavigatorTransfer_opAssign(void* d, void* s);",
-   "extern void cPathTransfer_opAssign(void* d, void* s);",
-   "extern void cTargetAwareness_opAssign(void* d, void* s);",
-   "#define PACK_BODY(e, b) \\",
-   "    MP_I(b, 0x8) = MP_I(e, 0x24); \\"
+   "#endif /* merge_units */",
+   "void* cAiTargetTransfer_opAssign(Rec22* dst, Rec22* src); /* merge_units */",
+   "#define cAiTargetTransfer_opAssign(a0, a1) ((void)cAiTargetTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   ""
   ],
   "after_new": [
    "extern void cAiTargetTransfer_opAssign(void* d, void* s);",
    "#endif /* merge_units */",
-   "void * cAiTargetTransfer_opAssign(); /* merge_units */",
+   "void* cAiTargetTransfer_opAssign(Rec22* dst, Rec22* src); /* merge_units */",
+   "#define cAiTargetTransfer_opAssign(a0, a1) ((void)cAiTargetTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cPathNavigatorTransfer_opAssign(void* d, void* s);"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 124,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 169,
   "before": [
-   "#pragma pop /* merge_units */",
    "struct Rec5F20* cNpcTransfer_opAssign(struct Rec5F20* d, struct Rec5F20* s); /* merge_units */",
-   "#define cNpcTransfer_opAssign(a0, a1) ((void)cNpcTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "#define cNpcTransfer_opAssign(a0, a1) (cNpcTransfer_opAssign((a0), (a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cAiTargetTransfer_opAssign(void* d, void* s);"
@@ -156641,34 +156642,36 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "void * cAiTargetTransfer_opAssign(); /* merge_units */",
+   "void* cAiTargetTransfer_opAssign(Rec22* dst, Rec22* src); /* merge_units */",
+   "#define cAiTargetTransfer_opAssign(a0, a1) ((void)cAiTargetTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern void cPathNavigatorTransfer_opAssign(void* d, void* s);",
-   "extern void cPathTransfer_opAssign(void* d, void* s);",
-   "extern void cTargetAwareness_opAssign(void* d, void* s);",
-   "#define PACK_BODY(e, b) \\",
-   "    MP_I(b, 0x8) = MP_I(e, 0x24); \\",
-   "    cNpcTransfer_opAssign((char*)(b) + 0x10, (char*)(e) + 0x30); \\"
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct Rec64; /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "extern void cPathNavigatorTransfer_opAssign(void* d, void* s);",
    "#endif /* merge_units */",
-   "void * cPathNavigatorTransfer_opAssign(); /* merge_units */",
-   "",
-   "#if 0 /* merge_units */",
-   "extern void cPathTransfer_opAssign(void* d, void* s);"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct Rec64; /* merge_units */",
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 129,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 176,
   "before": [
-   "extern void cAiTargetTransfer_opAssign(void* d, void* s);",
-   "#endif /* merge_units */",
-   "void * cAiTargetTransfer_opAssign(); /* merge_units */",
+   "void* cAiTargetTransfer_opAssign(Rec22* dst, Rec22* src); /* merge_units */",
+   "#define cAiTargetTransfer_opAssign(a0, a1) ((void)cAiTargetTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cPathNavigatorTransfer_opAssign(void* d, void* s);"
@@ -156676,34 +156679,40 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "void * cPathNavigatorTransfer_opAssign(); /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct Rec64; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "void* cPathNavigatorTransfer_opAssign(struct Rec64* dst, struct Rec64* src); /* merge_units */",
+   "#define cPathNavigatorTransfer_opAssign(a0, a1) ((void)cPathNavigatorTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern void cPathTransfer_opAssign(void* d, void* s);",
-   "extern void cTargetAwareness_opAssign(void* d, void* s);",
-   "#define PACK_BODY(e, b) \\",
-   "    MP_I(b, 0x8) = MP_I(e, 0x24); \\",
-   "    cNpcTransfer_opAssign((char*)(b) + 0x10, (char*)(e) + 0x30); \\",
-   "    *(V4f_5C80*)((char*)(b) + 0x100) = *(V4f_5C80*)((char*)(e) + 0x120); \\"
+   "#endif /* merge_units */",
+   "void* cPathTransfer_opAssign(Rec1C* dst, Rec1C* src); /* merge_units */",
+   "#define cPathTransfer_opAssign(a0, a1) ((void)cPathTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   ""
   ],
   "after_new": [
    "extern void cPathTransfer_opAssign(void* d, void* s);",
    "#endif /* merge_units */",
-   "void * cPathTransfer_opAssign(); /* merge_units */",
+   "void* cPathTransfer_opAssign(Rec1C* dst, Rec1C* src); /* merge_units */",
+   "#define cPathTransfer_opAssign(a0, a1) ((void)cPathTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cTargetAwareness_opAssign(void* d, void* s);"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 134,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 187,
   "before": [
-   "extern void cPathNavigatorTransfer_opAssign(void* d, void* s);",
-   "#endif /* merge_units */",
-   "void * cPathNavigatorTransfer_opAssign(); /* merge_units */",
+   "void* cPathNavigatorTransfer_opAssign(struct Rec64* dst, struct Rec64* src); /* merge_units */",
+   "#define cPathNavigatorTransfer_opAssign(a0, a1) ((void)cPathNavigatorTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cPathTransfer_opAssign(void* d, void* s);"
@@ -156711,34 +156720,36 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "void * cPathTransfer_opAssign(); /* merge_units */",
+   "void* cPathTransfer_opAssign(Rec1C* dst, Rec1C* src); /* merge_units */",
+   "#define cPathTransfer_opAssign(a0, a1) ((void)cPathTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern void cTargetAwareness_opAssign(void* d, void* s);",
-   "#define PACK_BODY(e, b) \\",
-   "    MP_I(b, 0x8) = MP_I(e, 0x24); \\",
-   "    cNpcTransfer_opAssign((char*)(b) + 0x10, (char*)(e) + 0x30); \\",
-   "    *(V4f_5C80*)((char*)(b) + 0x100) = *(V4f_5C80*)((char*)(e) + 0x120); \\",
-   "    MP_F(b, 0x110) = MP_F(e, 0x130); \\"
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct S2C5D90; /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "extern void cTargetAwareness_opAssign(void* d, void* s);",
    "#endif /* merge_units */",
-   "void * cTargetAwareness_opAssign(); /* merge_units */",
-   "",
-   "#define PACK_BODY(e, b) \\",
-   "    MP_I(b, 0x8) = MP_I(e, 0x24); \\"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct S2C5D90; /* merge_units */",
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 139,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 194,
   "before": [
-   "extern void cPathTransfer_opAssign(void* d, void* s);",
-   "#endif /* merge_units */",
-   "void * cPathTransfer_opAssign(); /* merge_units */",
+   "void* cPathTransfer_opAssign(Rec1C* dst, Rec1C* src); /* merge_units */",
+   "#define cPathTransfer_opAssign(a0, a1) ((void)cPathTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cTargetAwareness_opAssign(void* d, void* s);"
@@ -156746,13 +156757,19 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "void * cTargetAwareness_opAssign(); /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct S2C5D90; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "void* cTargetAwareness_opAssign(struct S2C5D90* d, struct S2C5D90* s); /* merge_units */",
+   "#define cTargetAwareness_opAssign(a0, a1) ((void)cTargetAwareness_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    ""
   ],
   "after": [
    "#define PACK_BODY(e, b) \\",
    "    MP_I(b, 0x8) = MP_I(e, 0x24); \\",
-   "    cNpcTransfer_opAssign((char*)(b) + 0x10, (char*)(e) + 0x30); \\",
+   "    cNpcTransfer_opAssign((struct Rec5F20*)((char*)(b) + 0x10), (struct Rec5F20*)((char*)(e) + 0x30)); \\",
    "    *(V4f_5C80*)((char*)(b) + 0x100) = *(V4f_5C80*)((char*)(e) + 0x120); \\",
    "    MP_F(b, 0x110) = MP_F(e, 0x130); \\",
    "    cAiTargetTransfer_opAssign((char*)(b) + 0x120, (char*)(e) + 0x140); \\"
@@ -156760,15 +156777,15 @@
   "after_new": [
    "#define PACK_BODY(e, b) \\",
    "    MP_I(b, 0x8) = MP_I(e, 0x24); \\",
-   "    cNpcTransfer_opAssign((char*)(b) + 0x10, (char*)(e) + 0x30); \\",
+   "    cNpcTransfer_opAssign((struct Rec5F20*)((char*)(b) + 0x10), (struct Rec5F20*)((char*)(e) + 0x30)); \\",
    "    *(V4f_5C80*)((char*)(b) + 0x100) = *(V4f_5C80*)((char*)(e) + 0x120); \\",
    "    MP_F(b, 0x110) = MP_F(e, 0x130); \\",
    "    cAiTargetTransfer_opAssign((char*)(b) + 0x120, (char*)(e) + 0x140); \\"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 156,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 217,
   "before": [
    "    MP_F(b, 0x1E0) = MP_F(e, 0x200); \\",
    "    cTargetAwareness_opAssign((char*)(b) + 0x1F0, (char*)(e) + 0x210); \\",
@@ -156782,26 +156799,29 @@
    "#undef cNpcTransfer_opAssign /* merge_units */"
   ],
   "after": [
+   "#undef cAiTargetTransfer_opAssign /* merge_units */",
+   "#undef cPathNavigatorTransfer_opAssign /* merge_units */",
+   "#undef cPathTransfer_opAssign /* merge_units */",
+   "#undef cTargetAwareness_opAssign /* merge_units */",
    "static inline void merge_flush_func_002C5C80(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_002C5C80 */"
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
+   "#undef cAiTargetTransfer_opAssign /* merge_units */",
+   "#undef cPathNavigatorTransfer_opAssign /* merge_units */",
+   "#undef cPathTransfer_opAssign /* merge_units */",
+   "#undef cTargetAwareness_opAssign /* merge_units */",
    "static inline void merge_flush_func_002C5C80(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_002C5C80 */",
-   "",
-   "/* merge_units: begin func_002C5D90 */",
-   "#pragma push /* merge_units */"
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetCopyMsg_2.c",
-  "line": 160,
+  "file": "src/SFOGame/Source/NetCopyMsg.c",
+  "line": 225,
   "before": [
-   "    cTargetAwareness_opAssign((char*)(b) + 0x2B0, (char*)(e) + 0x2D0);",
-   "DEFINE_MESSAGE_PACK(cNetCopyMsg_Pack, 0x2F0, D_0051EE50, PACK_BODY)",
-   "#undef cNpcTransfer_opAssign /* merge_units */",
+   "#undef cPathNavigatorTransfer_opAssign /* merge_units */",
+   "#undef cPathTransfer_opAssign /* merge_units */",
+   "#undef cTargetAwareness_opAssign /* merge_units */",
    "static inline void merge_flush_func_002C5C80(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002C5C80 */"
@@ -156838,14 +156858,6 @@
    "",
    "/* merge_units: begin func_002C5E20 */",
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */",
-   "",
-   "#include \"loose02_types.h\"",
-   "",
    "/* Rec1C copy (assignment). */",
    "void* cPathTransfer_opAssign(Rec1C* dst, Rec1C* src) {",
    "    Q q;",
@@ -157109,9 +157121,10 @@
    "extern void cObjectId_ctor_uint(void*, int);",
    "extern void cTargetAwareness_ctor(void*);",
    "#if 0 /* merge_units */",
-   "extern void cNpcTransfer_opAssign(void*, void*);",
+   "extern struct Rec5F20* cNpcTransfer_opAssign(struct Rec5F20* d, struct Rec5F20* s);",
    "#endif /* merge_units */",
-   "#define cNpcTransfer_opAssign(a0, a1) ((void)cNpcTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "#define cNpcTransfer_opAssign(a0, a1) ((struct Rec5F20 *)cNpcTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -157120,10 +157133,12 @@
    "#define cAiTargetTransfer_opAssign(a0, a1) ((void)cAiTargetTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cPathNavigatorTransfer_opAssign(void*, void*);",
    "#endif /* merge_units */",
    "#define cPathNavigatorTransfer_opAssign(a0, a1) ((void)cPathNavigatorTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -157132,10 +157147,12 @@
    "#define cPathTransfer_opAssign(a0, a1) ((void)cPathTransfer_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cTargetAwareness_opAssign(void*, void*);",
    "#endif /* merge_units */",
    "#define cTargetAwareness_opAssign(a0, a1) ((void)cTargetAwareness_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -157157,7 +157174,7 @@
    "        q += 0x40;",
    "    } while (q != p + 0x2E0);",
    "    m->x24 = s->x08;",
-   "    cNpcTransfer_opAssign(m->p.s000, s->p.s000);",
+   "    cNpcTransfer_opAssign((struct Rec5F20*)m->p.s000, (struct Rec5F20*)s->p.s000);",
    "    m->p.v0F0 = s->p.v0F0;",
    "    m->p.f100 = s->p.f100;",
    "    cAiTargetTransfer_opAssign(m->p.s110, s->p.s110);",
@@ -157223,8 +157240,12 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002C6240 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/SFOGame/Source/NetCreateBlastMsg.c",

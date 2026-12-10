@@ -1496,7 +1496,6 @@
   "SFOGame/Source/scriptUtils_5": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiBitmapWidget": "cwps2-3.0b38",
-  "SFOGame/Source/NetCopyMsg_2": "cwps2-3.0b38",
   "SFOGame/Source/tank_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character": "cwps2-3.0b50",
   "Libs/SFOLib/Source/character_3": "cwps2-3.0b38",
@@ -1766,5 +1765,6 @@
   "SFOGame/Source/pickup_menu": "cwps2-3.0b50",
   "SFOGame/Source/hud_weapon": "cwps2-3.0b38",
   "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
-  "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38"
+  "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38",
+  "SFOGame/Source/NetCopyMsg": "cwps2-3.0b38"
 }

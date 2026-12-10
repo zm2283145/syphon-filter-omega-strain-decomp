@@ -388,15 +388,6 @@
       "D_00497DEC"
     ]
   },
-  "SFOGame/Source/GuiSlideShow": {
-    "merge_data/d_004B8788": [
-      "@372"
-    ],
-    "merge_data/d_004B8910": [
-      "D_004B8910",
-      "@14"
-    ]
-  },
   "main/GuiKeyboard/GuiKeyboard_2": {
     "merge_data/d_004B8D10": [
       "D_004B8D10"
@@ -4358,6 +4349,15 @@
       "D_004BBDB0"
     ],
     "merge_data/d_004BBDC0": [
+      "@14"
+    ]
+  },
+  "SFOGame/Source/GuiSlideShow": {
+    "merge_data/d_004B8788": [
+      "@372"
+    ],
+    "merge_data/d_004B8910": [
+      "D_004B8910",
       "@14"
     ]
   }

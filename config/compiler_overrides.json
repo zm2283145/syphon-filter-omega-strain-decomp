@@ -343,7 +343,6 @@
   "main/func_00182290": "cwps2-3.0b38",
   "main/func_00306BF0": "cwps2-3.0b38",
   "main/func_0033AA80": "cwps2-3.0b50",
-  "main/gameCamera/gameCamera_1807A0": "cwps2-3.0b38",
   "main/func_001831F0": "cwps2-3.0b38",
   "main/func_0042CE10": "cwps2-3.0b38",
   "main/func_00442750": "cwps2-3.0b38",
@@ -1293,7 +1292,6 @@
   "lib/medius/medius_24": "ee-gcc2.96-G0",
   "lib/medius/medius_25": "ee-gcc2.96-G0",
   "lib/medius/medius_46": "ee-gcc2.96-G0",
-  "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38",
   "main/GuiKeyboard/GuiKeyboard_2": "cwps2-3.0b50",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
   "SFOGame/Source/GuiLobbyScreen_2": "cwps2-3.0b38",
@@ -1571,7 +1569,6 @@
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "main/envSettings/envSettings": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_2": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_5": "cwps2-3.0b38",
   "SFOGame/Source/Loader_4": "cwps2-3.0b38",
   "SFOGame/Source/gameSound": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_7": "cwps2-3.0b38",
@@ -1693,7 +1690,6 @@
   "main/GameGOBJ/GameGOBJ": "cwps2-3.0b38",
   "SFOGame/Source/playerCamera": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentModify": "cwps2-3.0b38",
-  "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
   "main/GuiMissionStatList/GuiMissionStatList": "cwps2-3.0b38",
   "Libs/SFOLib/Source/font": "cwps2-3.0b38",
   "Libs/SFOLib/Source/fileman": "cwps2-3.0b38",
@@ -1774,5 +1770,7 @@
   "SFOGame/Source/player": "cwps2-3.0b38",
   "SFOGame/Source/human": "cwps2-3.0b38",
   "SFOGame/Source/AgentData_6": "cwps2-3.0b38",
-  "SFOGame/Source/GuiObjectives": "cwps2-3.0b38"
+  "SFOGame/Source/GuiObjectives": "cwps2-3.0b38",
+  "SFOGame/Source/gameCamera_5": "cwps2-3.0b38",
+  "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38"
 }

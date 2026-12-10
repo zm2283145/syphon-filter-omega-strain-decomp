@@ -141618,9 +141618,9 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSlideShow.c",
-  "line": 64,
+  "line": 78,
   "before": [
-   "void GuiSlideShow_AddSection(Menu6DE0*, int);",
+   "",
    "void std_vector_deleter_Section_clear(void*);",
    "int cAgentData_HasZeusItem(int, int, int, int);",
    "int cHogFile_GetBlockIndex(int, char*, int);",
@@ -141635,6 +141635,7 @@
    "static inline Grp6DE0* GAt6DE0(A6DE0* a, unsigned int i) { return &a->d[i]; }",
    "#define GRP6DE0(m, i) GAt6DE0((A6DE0*)(m)->list, i)",
    "#else",
+   "#undef GRP6DE0 /* merge_units */",
    "#define GRP6DE0(m, i) G(m, i)",
    "#endif"
   ],
@@ -141657,7 +141658,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSlideShow.c",
-  "line": 104,
+  "line": 119,
   "before": [
    "                ok = 0;",
    "            }",
@@ -141690,7 +141691,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
   "line": 2,
   "before": [
    "/*"
@@ -141699,14 +141700,14 @@
    " * SFOGame/Source/GuiSlideShow: 6 files, 00327D90-003282A0"
   ],
   "new": [
-   " * SFOGame/Source/GuiSlideShow: 23 files, 00327890-003283F0"
+   " * SFOGame/Source/GuiSlideShow: 32 files, 00326DA0-00327890"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00327D90 */",
+   "/* merge_units: begin func_00326DA0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -141714,19 +141715,19 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin message_327890 */",
+   "/* merge_units: begin func_00326DA0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 7,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 459,
   "before": [
-   "/*",
-   " * SFOGame/Source/GuiSlideShow: 23 files, 00327890-003283F0",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "    }",
+   "}",
+   "static inline void merge_flush_func_00327530(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00327530 */",
    ""
   ],
   "old": [
@@ -141737,12 +141738,14 @@
    "#pragma push /* merge_units */",
    "typedef struct E27890 { char p0[0x10]; int active; char p14[8]; int arg; } E27890;",
    "typedef struct T27890 { char pad[0x4C]; int count; E27890* items; char p54[4]; int cur; } T27890;",
+   "#if 0 /* merge_units */",
    "extern void GuiSlideShow_SetCurrentSlide(T27890* self, int idx, int arg);",
+   "#endif /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "extern void GuiSlideShow_NextSlide(T27890* self, int flag);",
    "#endif /* merge_units */",
-   "int GuiSlideShow_NextSlide(void*, int); /* merge_units */",
-   "#define GuiSlideShow_NextSlide(a0, a1) ((void)GuiSlideShow_NextSlide((void *)(a0), (a1))) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -141752,7 +141755,7 @@
    "    return &self->items[i];",
    "}",
    "void GuiSlideShow_UpdateCurrentSlide(T27890* self)",
-   "{",
+   "{ extern void GuiSlideShow_SetCurrentSlide(T27890* self, int idx, int arg); extern void GuiSlideShow_NextSlide(T27890* self, int flag); /* merge_units */",
    "    int i = self->cur;",
    "    E27890* e = At27890(self, i);",
    "    if (e && e->active)",
@@ -141760,7 +141763,6 @@
    "    else",
    "        GuiSlideShow_NextSlide(self, 1);",
    "}",
-   "#undef GuiSlideShow_NextSlide /* merge_units */",
    "static inline void merge_flush_message_327890(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end message_327890 */",
@@ -141802,14 +141804,21 @@
    "#if 0 /* merge_units */",
    "extern \"C\" int GuiSlideShow_NextSlide(T27960* self, int flag);",
    "#endif /* merge_units */",
-   "#define GuiSlideShow_NextSlide(a0, a1) (GuiSlideShow_NextSlide((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00327960 { extern \"C\" int GuiSlideShow_NextSlide(T27960* self, int flag); } /* merge_units */",
+   "#define GuiSlideShow_NextSlide mu_func_00327960::GuiSlideShow_NextSlide /* merge_units */",
+   "",
    "",
    "",
    "",
    "extern \"C\" int Gui_Canvas(void);",
    "extern \"C\" int Gui_Manager(void);",
    "extern \"C\" void GuiWidget_SendMessage(T27960* self, int v, int f, int a, int b);",
+   "#if 0 /* merge_units */",
    "extern \"C\" int std_basic_string_char_char_traits_char_c_str(void* s);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00327960 { extern \"C\" int std_basic_string_char_char_traits_char_c_str(void* s); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_c_str mu_func_00327960::std_basic_string_char_char_traits_char_c_str /* merge_units */",
+   "",
    "extern \"C\" int GuiManager_OpenGui(int a, int b, int c);",
    "extern \"C\" void GuiCanvas_Transition(int a, T27960* self, int b);",
    "",
@@ -141862,6 +141871,7 @@
    "    return 0;",
    "}",
    "#undef GuiSlideShow_NextSlide /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
    "static inline void merge_flush_func_00327960(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00327960 */",
@@ -141870,36 +141880,34 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
-   "",
    "typedef struct String {",
    "    int a, b, c;",
-   "} String;"
+   "} String;",
+   "",
+   "typedef struct Obj84 {"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
-   "",
    "typedef struct String {",
    "    int a, b, c;",
-   "} String;"
+   "} String;",
+   "",
+   "typedef struct Obj84 {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 143,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 604,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00327960 */",
    "",
    "/* merge_units: begin func_00327C70 */",
    "#pragma push /* merge_units */",
-   "#include \"types.h\""
+   "typedef struct String {"
   ],
   "old": [],
   "new": [
-   "",
-   "typedef struct String {",
    "    int a, b, c;",
    "} String;",
    "",
@@ -141914,20 +141922,20 @@
    "extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*);",
    "#endif /* merge_units */",
    "void std_basic_string_char_char_traits_char_ctor_charP(void*, void*); /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_assign_basicstringR(String*, String*);",
    "#endif /* merge_units */",
    "void std_basic_string_char_char_traits_char_assign_basicstringR(void*, void*); /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "extern void* String_Dtor(void*, short);",
    "",
    "/* Sets two string fields and an int. */",
-   "void GuiSlideShow_SetInfo(Obj84* o, const char* name, const char* desc, int value) {",
+   "void GuiSlideShow_SetInfo(Obj84* o, const char* name, const char* desc, int value) { extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*); extern void std_basic_string_char_char_traits_char_assign_basicstringR(String*, String*); /* merge_units */",
    "    String tmp1;",
    "    String tmp2;",
    "    std_basic_string_char_char_traits_char_ctor_charP(&tmp1, name);",
@@ -141938,8 +141946,6 @@
    "    String_Dtor(&tmp2, 0);",
    "    o->value = value;",
    "}",
-   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
-   "#undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */",
    "static inline void merge_flush_func_00327C70(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00327C70 */",
@@ -141963,15 +141969,15 @@
    "    char ev[0x44];         /* +0x90 */",
    "    unsigned char active;  /* +0xD4 */",
    "} Screen;",
-   "extern char g_Game[];",
-   "extern char D_004DADF0[];",
    "extern void GuiWidget_onSleep(Screen* self);",
+   "#if 0 /* merge_units */",
    "extern void cStopSoundMsg_ctor_cSndFxR_bool(Event* e, void* src, int a2);",
+   "#endif /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "extern void QueueMessage_cMessageR_cSystemP_int(Event* e, const char* name, int enable);",
    "#endif /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */",
-   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */",
+   "",
    "",
    "extern void* cFileMan_dtor(void* s, short flags);",
    "extern void* cMessage_dtor(void* e, short flags);",
@@ -141981,7 +141987,7 @@
    "",
    "/* Closes the screen: base handler, dispatches a close event, then resets global state. */",
    "void GuiSlideShow_onSleep(Screen* self)",
-   "{",
+   "{ extern void cStopSoundMsg_ctor_cSndFxR_bool(Event* e, void* src, int a2); extern void QueueMessage_cMessageR_cSystemP_int(Event* e, const char* name, int enable); /* merge_units */",
    "    Event e;",
    "    GuiWidget_onSleep(self);",
    "    self->active = 0;",
@@ -141996,7 +142002,6 @@
    "    cMemMan_ReleaseBin(1);",
    "    self->state = -1;",
    "}",
-   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "static inline void merge_flush_func_00327CF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00327CF0 */",
@@ -142022,12 +142027,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 258,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 718,
   "before": [
-   "    char p68[0xD4 - 0x68]; unsigned char active;",
-   "} S327D90;",
-   "extern void* D_004FFC04;",
+   "#endif /* merge_units */",
+   "#define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */",
+   "",
    "extern char* D_00491560;",
    "extern char* D_00491568;",
    "extern void GuiWidget_onWake(S327D90* self);"
@@ -142042,7 +142047,7 @@
    "extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self);",
    "extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name);",
    "#pragma opt_strength_reduction off",
-   "#pragma opt_unroll_loops off"
+   ""
   ],
   "after_new": [
    "extern void cMemMan_Init_int_uint_uint(int a0, unsigned int a1, unsigned int a2);",
@@ -142050,14 +142055,14 @@
    "#if 0 /* merge_units */",
    "extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self);",
    "#endif /* merge_units */",
-   "#define GuiSlideShow_UpdateCurrentSlide(a0) (GuiSlideShow_UpdateCurrentSlide((void *)(a0))) /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 260,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 720,
   "before": [
-   "extern void* D_004FFC04;",
+   "",
    "extern char* D_00491560;",
    "extern char* D_00491568;",
    "extern void GuiWidget_onWake(S327D90* self);",
@@ -142071,7 +142076,7 @@
   "after": [
    "extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self);",
    "extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name);",
-   "#pragma opt_strength_reduction off",
+   "",
    "#pragma opt_unroll_loops off",
    "",
    "/* Total number of sub-items over all entries (inlined GuiSlideShow_GetNumSlides; the"
@@ -142079,15 +142084,15 @@
   "after_new": [
    "extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self);",
    "#endif /* merge_units */",
-   "#define GuiSlideShow_UpdateCurrentSlide(a0) (GuiSlideShow_UpdateCurrentSlide((void *)(a0))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 262,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 722,
   "before": [
    "extern char* D_00491568;",
    "extern void GuiWidget_onWake(S327D90* self);",
@@ -142099,7 +142104,7 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "#define GuiSlideShow_UpdateCurrentSlide(a0) (GuiSlideShow_UpdateCurrentSlide((void *)(a0))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
@@ -142108,7 +142113,7 @@
    "extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name);",
    "#endif /* merge_units */",
    "void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */",
-   "#define GuiWidget_FindChild_charP(a0, a1) ((W327D90 *)GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -142116,17 +142121,17 @@
    "extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name);",
    "#endif /* merge_units */",
    "void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */",
-   "#define GuiWidget_FindChild_charP(a0, a1) ((W327D90 *)GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */",
+   "",
    "",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 268,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 728,
   "before": [
    "#endif /* merge_units */",
-   "#define GuiSlideShow_UpdateCurrentSlide(a0) (GuiSlideShow_UpdateCurrentSlide((void *)(a0))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -142136,7 +142141,7 @@
   "new": [
    "#endif /* merge_units */",
    "void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */",
-   "#define GuiWidget_FindChild_charP(a0, a1) ((W327D90 *)GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -142157,8 +142162,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 322,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 782,
   "before": [
    "    w = GuiWidget_FindChild_charP(self, D_00491568);",
    "    if (w) {",
@@ -142169,29 +142174,29 @@
   ],
   "old": [],
   "new": [
-   "#undef GuiSlideShow_UpdateCurrentSlide /* merge_units */",
-   "#undef GuiWidget_FindChild_charP /* merge_units */"
+   "#undef D_004FFC04 /* merge_units */",
+   "static inline void merge_flush_func_00327D90(void) {} /* merge_units */"
   ],
   "after": [
-   "static inline void merge_flush_func_00327D90(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00327D90 */",
    "",
    "/* merge_units: begin func_00327F20 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "typedef struct E327F20 { char p0[0x10]; int n; char p14[0xC]; } E327F20;"
   ],
   "after_new": [
-   "static inline void merge_flush_func_00327D90(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00327D90 */",
    "",
    "/* merge_units: begin func_00327F20 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "typedef struct E327F20 { char p0[0x10]; int n; char p14[0xC]; } E327F20;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 370,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 829,
   "before": [
    "extern char D_004B88F0[];",
    "extern char D_004A7520[];",
@@ -142204,7 +142209,9 @@
    "#define GuiWidget_FindChild_charP(a0, a1) ((W327FD0 *)GuiWidget_FindChild_charP((S327D90 *)(a0), (a1))) /* merge_units */"
   ],
   "new": [
-   "#define GuiWidget_FindChild_charP(a0, a1) ((W327FD0 *)GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00327FD0 { extern \"C\" W327FD0* GuiWidget_FindChild_charP(S327FD0* a, char* b); } /* merge_units */",
+   "#define GuiWidget_FindChild_charP mu_func_00327FD0::GuiWidget_FindChild_charP /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -142225,14 +142232,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 411,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 871,
   "before": [
+   "typedef struct O_328140 {",
    "    char pad[0x4C];",
    "    int count;",
    "    G_328140* data;",
    "} O_328140;",
-   "extern char D_004B8790[];",
    "void cString_ctor_void(void* s);"
   ],
   "old": [],
@@ -142242,7 +142249,7 @@
   "after": [
    "void std_basic_string_char_char_traits_char_ctor_charP(Str_328140* s, char* c);",
    "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s);",
-   "void* String_Dtor(void* s, short f);",
+   "",
    "void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);",
    "",
    ""
@@ -142250,19 +142257,19 @@
   "after_new": [
    "void std_basic_string_char_char_traits_char_ctor_charP(Str_328140* s, char* c);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 413,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 873,
   "before": [
+   "    int count;",
    "    G_328140* data;",
    "} O_328140;",
-   "extern char D_004B8790[];",
    "void cString_ctor_void(void* s);",
    "#if 0 /* merge_units */",
    "void std_basic_string_char_char_traits_char_ctor_charP(Str_328140* s, char* c);"
@@ -142270,7 +142277,7 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
@@ -142278,26 +142285,26 @@
   "after": [
    "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   "",
+   "void* String_Dtor(void* s, short f);"
   ],
   "after_new": [
    "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   "",
+   "void* String_Dtor(void* s, short f);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 419,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 879,
   "before": [
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -142306,65 +142313,62 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
-  ],
-  "after": [
-   "void* String_Dtor(void* s, short f);",
-   "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
-   "",
-   "",
-   "void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);"
-  ],
-  "after_new": [
-   "void* String_Dtor(void* s, short f);",
-   "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
-   "",
-   "",
-   "void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 425,
-  "before": [
-   "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */",
-   "",
-   "",
-   "#if 0 /* merge_units */",
-   "void* String_Dtor(void* s, short f);"
-  ],
-  "old": [],
-  "new": [
-   "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
    ""
   ],
   "after": [
+   "void* String_Dtor(void* s, short f);",
+   "",
    "",
    "void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);",
    "",
-   "static inline void CtorE_328140(E_328140* e)",
-   "{",
-   "    cString_ctor_void(&e->name);"
+   "static inline void CtorE_328140(E_328140* e)"
   ],
   "after_new": [
+   "void* String_Dtor(void* s, short f);",
+   "",
    "",
    "void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);",
    "",
-   "static inline void CtorE_328140(E_328140* e)",
-   "{",
-   "    cString_ctor_void(&e->name);"
+   "static inline void CtorE_328140(E_328140* e)"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 471,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 883,
+  "before": [
+   "#if 0 /* merge_units */",
+   "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s);",
+   "#endif /* merge_units */",
+   "",
+   "",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "void* String_Dtor(void* s, short f);"
+  ],
+  "after": [
+   "",
+   "",
+   "void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);",
+   "",
+   "static inline void CtorE_328140(E_328140* e)",
+   "{"
+  ],
+  "after_new": [
+   "",
+   "",
+   "void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);",
+   "",
+   "static inline void CtorE_328140(E_328140* e)",
+   "{"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 928,
   "before": [
    "        r = g->count - 1;",
    "        DtorS_328140(&e.desc);",
@@ -142375,30 +142379,30 @@
   ],
   "old": [],
   "new": [
-   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
-   "#undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */",
-   "#undef String_Dtor /* merge_units */"
+   "static inline void merge_flush_func_00328140(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00328140 */"
   ],
   "after": [
-   "static inline void merge_flush_func_00328140(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00328140 */",
    "",
    "/* merge_units: begin func_003282A0 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "extern \"C\" void operator_delete(void*);",
+   "extern \"C\" void* String_Dtor(void*, short);"
   ],
   "after_new": [
-   "static inline void merge_flush_func_00328140(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00328140 */",
    "",
    "/* merge_units: begin func_003282A0 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "extern \"C\" void operator_delete(void*);",
+   "extern \"C\" void* String_Dtor(void*, short);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 482,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 936,
   "before": [
    "/* merge_units: end func_00328140 */",
    "",
@@ -142429,8 +142433,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 483,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 937,
   "before": [
    "",
    "/* merge_units: begin func_003282A0 */",
@@ -142462,8 +142466,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 494,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 948,
   "before": [
    "        if (m) String_Dtor(m, 0);",
    "        if (self) String_Dtor(self, 0);",
@@ -142494,73 +142498,71 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 517,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 994,
   "before": [
-   "#endif /* merge_units */",
-   "struct OwnedRel; struct OwnedRel * cArray_Slide_ctor(); /* merge_units */",
+   "void* std_vector_deleter_Slide_dtor(void* self, short deleteFlag); /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_ctor_charP(Str_328310* s, char* c);",
-   "#endif /* merge_units */"
+   "",
+   "",
+   "int GuiSlideShow_AddSection(O_328310* o, char* s)",
+   "{"
   ],
   "old": [
    "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((Str_328140 *)(a0), (a1))) /* merge_units */"
   ],
   "new": [
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (void *)(a1))) /* merge_units */",
-   ""
+   "    extern void std_basic_string_char_char_traits_char_ctor_charP(Str_328310* s, char* c); /* merge_units */"
   ],
   "after": [
-   "",
-   "",
-   "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s);",
-   "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((Str_328140 *)(a0), (Str_328140 *)(a1))) /* merge_units */"
+   "    extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s); /* merge_units */",
+   "    extern void std_vector_deleter_Slide_dtor(void* s, short f); /* merge_units */",
+   "    E_328310 e;",
+   "    Str_328310 t;",
+   "    int r;",
+   "    Sub_328310* m;"
   ],
   "after_new": [
-   "",
-   "",
-   "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s);",
-   "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */"
+   "    extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s); /* merge_units */",
+   "    extern void std_vector_deleter_Slide_dtor(void* s, short f); /* merge_units */",
+   "    E_328310 e;",
+   "    Str_328310 t;",
+   "    int r;",
+   "    Sub_328310* m;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSlideShow_2.c",
-  "line": 524,
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 995,
   "before": [
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s);",
-   "#endif /* merge_units */"
+   "int GuiSlideShow_AddSection(O_328310* o, char* s)",
+   "{",
+   "    extern void std_basic_string_char_char_traits_char_ctor_charP(Str_328310* s, char* c); /* merge_units */"
   ],
   "old": [
    "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((Str_328140 *)(a0), (Str_328140 *)(a1))) /* merge_units */"
   ],
   "new": [
-   "#define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */",
-   ""
+   "    extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s); /* merge_units */"
   ],
   "after": [
-   "",
-   "",
-   "",
-   "void std_vector_imp_Section_insert(void* v, E_328310* pos, int n, E_328310* e);",
-   "#if 0 /* merge_units */",
-   "void std_vector_deleter_Slide_dtor(void* s, short f);"
+   "    extern void std_vector_deleter_Slide_dtor(void* s, short f); /* merge_units */",
+   "    E_328310 e;",
+   "    Str_328310 t;",
+   "    int r;",
+   "    Sub_328310* m;",
+   "    cString_ctor_void(&e);"
   ],
   "after_new": [
-   "",
-   "",
-   "",
-   "void std_vector_imp_Section_insert(void* v, E_328310* pos, int n, E_328310* e);",
-   "#if 0 /* merge_units */",
-   "void std_vector_deleter_Slide_dtor(void* s, short f);"
+   "    extern void std_vector_deleter_Slide_dtor(void* s, short f); /* merge_units */",
+   "    E_328310 e;",
+   "    Str_328310 t;",
+   "    int r;",
+   "    Sub_328310* m;",
+   "    cString_ctor_void(&e);"
   ]
  },
  {
@@ -175828,7 +175830,7 @@
    " * SFOGame/Source/gameCamera: 13 files, 0017DBF0-0017E1B0"
   ],
   "new": [
-   " * SFOGame/Source/gameCamera: 16 files, 0017F8B0-0017F9F0"
+   " * SFOGame/Source/gameCamera: 18 files, 0017F8B0-001807A0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -175852,7 +175854,7 @@
   "line": 7,
   "before": [
    "/*",
-   " * SFOGame/Source/gameCamera: 16 files, 0017F8B0-0017F9F0",
+   " * SFOGame/Source/gameCamera: 18 files, 0017F8B0-001807A0",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -175943,11 +175945,13 @@
    "extern char D_004E1D88 []; /* merge_units */",
    "#define D_004E1D88 (*(signed char*)&D_004E1D88) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern V4 D_004E1D90;",
    "#endif /* merge_units */",
    "extern char D_004E1D90 []; /* merge_units */",
    "#define D_004E1D90 (*(V4*)&D_004E1D90) /* merge_units */",
+   "",
    "",
    "/* Inlined cVector_GetZero (cVector_GetZero): lazily zeroed shared vector. */",
    "static inline V4* Vec4_Zero(void) {",
@@ -175962,11 +175966,11 @@
   ],
   "after": [
    "}",
-   "static inline void merge_flush_func_0017DBF0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0017DBF0 */",
-   "",
-   "/* merge_units: begin func_0017DC00 */"
+   "/* Sets the flag and clears both vectors. */",
+   "Obj* func_0017F8B0(Obj* o) {",
+   "    o->on = 1;",
+   "    o->a = *Vec4_Zero();",
+   "    o->b = *Vec4_Zero();"
   ],
   "after_new": [
    "}",
@@ -175979,7 +175983,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 37,
+  "line": 39,
   "before": [
    "        D_004E1D90.y = 0;",
    "        D_004E1D90.z = 0;",
@@ -176023,7 +176027,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 49,
+  "line": 51,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -176057,7 +176061,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 51,
+  "line": 53,
   "before": [
    "#undef D_004E1D88 /* merge_units */",
    "#undef D_004E1D90 /* merge_units */",
@@ -176091,7 +176095,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 53,
+  "line": 55,
   "before": [
    "static inline void merge_flush_func_0017F8B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -176131,7 +176135,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 58,
+  "line": 60,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_0017F960;",
@@ -176171,7 +176175,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 62,
+  "line": 64,
   "before": [
    "    V4_0017F960* q1 = &l0;",
    "    asm {",
@@ -176224,7 +176228,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 65,
+  "line": 67,
   "before": [
    "    }",
    "    return l0;",
@@ -176258,7 +176262,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 67,
+  "line": 69,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -176292,7 +176296,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 69,
+  "line": 71,
   "before": [
    "static inline void merge_flush_func_0017F960(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -176320,30 +176324,30 @@
   ],
   "after": [
    "",
+   "",
    "/* merge_units: begin func_0017DD00 */",
    "#pragma push /* merge_units */",
    "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address"
+   " * Matched functions (byte-identical with the retail executable)."
   ],
   "after_new": [
+   "",
    "",
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
    " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */"
+   " * until real names are known."
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 74,
+  "line": 77,
   "before": [
-   "#pragma push /* merge_units */",
    "#if 0 /* merge_units */",
    "Rel* std_vector_imp_cVector_ctor(Rel* r); /* gsynth: defined below */",
    "#endif /* merge_units */",
    "Rel * std_vector_imp_cVector_ctor(); /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -176370,7 +176374,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 81,
+  "line": 84,
   "before": [
    " * Matched functions (byte-identical with the retail executable).",
    " * Original translation unit not identified yet; functions are named by address",
@@ -176391,6 +176395,7 @@
    "",
    "",
    "",
+   "",
    "/* Clears the three words and sets byte +0xC. */",
    "Rel* cArray_cVector_ctor(Rel* r) {",
    "    std_vector_imp_cVector_ctor(r);",
@@ -176400,9 +176405,9 @@
   "after": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0017DD00(void) {}",
+   "static inline void merge_flush_func_0017F980(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0017DD00 */",
+   "/* merge_units: end func_0017F980 */",
    ""
   ],
   "after_new": [
@@ -176416,7 +176421,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 95,
+  "line": 99,
   "before": [
    "Rel* cArray_cVector_ctor(Rel* r) {",
    "    std_vector_imp_cVector_ctor(r);",
@@ -176437,7 +176442,7 @@
    "",
    "/* merge_units: begin func_0017DD10 */",
    "#pragma push /* merge_units */",
-   "#pragma peephole off"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -176445,12 +176450,12 @@
    "",
    "/* merge_units: begin func_0017F9B0 */",
    "#pragma push /* merge_units */",
-   "extern void* const D_004DA330[]; /* vtable */"
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 97,
+  "line": 101,
   "before": [
    "    *((char*)r + 12) = 1;",
    "    return r;",
@@ -176469,22 +176474,22 @@
    "",
    "/* merge_units: begin func_0017DD10 */",
    "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "#pragma peephole off",
-   "typedef struct S { char pad[0x40]; Vec4 v; } S;",
-   "/* Sets the curve's target vector (+0x40). */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_0017F9B0 */",
    "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "extern void* const D_004DA330[]; /* vtable */",
-   "",
-   "Rel* std_vector_imp_cVector_ctor(Rel* r) {"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 99,
+  "line": 103,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -176501,31 +176506,31 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "#pragma peephole off",
-   "typedef struct S { char pad[0x40]; Vec4 v; } S;",
-   "/* Sets the curve's target vector (+0x40). */",
-   "void cSplinedMotion_cVector_SetTargetVal(S* dst, Vec4* src) { dst->v = *src; }",
-   "/* merge_units: generate this block's code under its own pragmas */"
+   "#endif /* merge_units */",
+   "extern char D_004DA330 []; /* merge_units */",
+   "#define D_004DA330 (*(void * const (*)[])&D_004DA330) /* merge_units */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "extern void* const D_004DA330[]; /* vtable */",
-   "",
-   "Rel* std_vector_imp_cVector_ctor(Rel* r) {",
-   "    r->a = 0;",
-   "    r->b = 0;"
+   "#endif /* merge_units */",
+   "extern char D_004DA330 []; /* merge_units */",
+   "#define D_004DA330 (*(void * const (*)[])&D_004DA330) /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 101,
+  "line": 106,
   "before": [
-   "static inline void merge_flush_func_0017F980(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017F980 */",
    "",
    "/* merge_units: begin func_0017F9B0 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "#pragma peephole off",
@@ -176535,6 +176540,10 @@
   ],
   "new": [
    "extern void* const D_004DA330[]; /* vtable */",
+   "#endif /* merge_units */",
+   "extern char D_004DA330 []; /* merge_units */",
+   "#define D_004DA330 (*(void * const (*)[])&D_004DA330) /* merge_units */",
+   "",
    "",
    "Rel* std_vector_imp_cVector_ctor(Rel* r) {",
    "    r->a = 0;",
@@ -176551,31 +176560,31 @@
   ],
   "after": [
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0017DD10(void) {}",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0017DD10 */",
-   "",
-   "/* merge_units: begin func_0017DD20 */"
-  ],
-  "after_new": [
-   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004DA330 /* merge_units */",
    "static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017F9B0 */",
-   "",
-   "/* merge_units: begin func_0017F9F0 */"
+   ""
+  ],
+  "after_new": [
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004DA330 /* merge_units */",
+   "static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0017F9B0 */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 116,
+  "line": 126,
   "before": [
-   "/* Sets the vtable pointer. */",
    "char* cCollisionRoutine_cBox_ctor(char* self) {",
    "    *(char**)self = ((char*)D_004DA330);",
    "    return self;",
    "}",
-   "/* merge_units: generate this block's code under its own pragmas */"
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004DA330 /* merge_units */"
   ],
   "old": [
    "static inline void merge_flush_func_0017DD10(void) {}"
@@ -176602,12 +176611,12 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 118,
+  "line": 128,
   "before": [
-   "    *(char**)self = ((char*)D_004DA330);",
    "    return self;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004DA330 /* merge_units */",
    "static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ],
@@ -176636,10 +176645,10 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 120,
+  "line": 130,
   "before": [
-   "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004DA330 /* merge_units */",
    "static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017F9B0 */",
@@ -176670,7 +176679,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 122,
+  "line": 132,
   "before": [
    "static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -176704,6 +176713,7 @@
    "void cCollisionRoutine_cBox_ctor(void*);",
    "#endif /* merge_units */",
    "",
+   "",
    "V4_0017F9F0* cVector_GetZero(void);",
    "void cVector_ctor_cVectorR(void*, V4_0017F9F0*);",
    "void cQuaternion_ctor_void(void*);",
@@ -176711,13 +176721,16 @@
    "void cArray_cVector_ctor(void*);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V4_0017F9F0 cVector_Get0001(void);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void func_0017F8B0(void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "float gameCamera_ConvertFov(float);",
    "V4_0017F9F0 cQuaternion_GetIdentity(void);",
@@ -176740,11 +176753,11 @@
   ],
   "after": [
    "{",
-   "    /* declaration order sets the saved FPR of each value (retail's f20-f24) */",
-   "    float czcy, cy, y, sz, szsy, z, sy, x, sx, cx, cz, czsy, szcy;",
-   "    y = angles->y;",
-   "    x = angles->x;",
-   "    z = angles->z;"
+   "    F(void*, b, 0) = 0;",
+   "    F(float, b, 0x10) = 3.4028235e38f;",
+   "    F(float, b, 0x14) = 3.4028235e38f;",
+   "    F(float, b, 0x18) = 3.4028235e38f;",
+   "    F(float, b, 0x1C) = 1.0f;"
   ],
   "after_new": [
    "{",
@@ -176757,7 +176770,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 172,
+  "line": 186,
   "before": [
    "void cActivationTracker_ctor(void*);",
    "",
@@ -176837,7 +176850,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 185,
+  "line": 199,
   "before": [
    "    F(float, b, 0x28) = -3.4028235e38f;",
    "    F(float, b, 0x2C) = 1.0f;",
@@ -176880,7 +176893,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 192,
+  "line": 206,
   "before": [
    "{",
    "    int z;",
@@ -176917,7 +176930,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 197,
+  "line": 211,
   "before": [
    "",
    "static inline void GObj_Init2(char* self, int a1)",
@@ -176972,7 +176985,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 217,
+  "line": 231,
   "before": [
    "    t2 = cVector_Get0001();",
    "    cVector_ctor_cVectorR(m + 0x70, &t2);",
@@ -177021,7 +177034,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 234,
+  "line": 248,
   "before": [
    "    F(int, m, 0x24) = 0;",
    "    t = cVector_Get0001();",
@@ -177064,7 +177077,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 245,
+  "line": 259,
   "before": [
    "    r = cQuaternion_GetZero();",
    "    cSplinedMotion_cQuaternion_ctor(m, &q, &r);",
@@ -177089,7 +177102,7 @@
   "after": [
    "}",
    "static inline void merge_flush_func_0017DE50(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
+   "static inline void CopyCameraVector(V4_0017F9F0* d, V4_0017F9F0* s)",
    "/* merge_units: end func_0017DE50 */",
    "",
    "/* merge_units: begin func_0017DEA0 */"
@@ -177097,7 +177110,7 @@
   "after_new": [
    "}",
    "",
-   "static inline void V4Copy(V4_0017F9F0* d, V4_0017F9F0* s)",
+   "static inline void CopyCameraVector(V4_0017F9F0* d, V4_0017F9F0* s)",
    "{",
    "    __int128 t;",
    "    __asm__ volatile(\"lq %0, 0(%1)\" : \"=r\"(t) : \"r\"(s));"
@@ -177105,7 +177118,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 253,
+  "line": 267,
   "before": [
    "    char* m = m0;",
    "    V4_0017F9F0 t;",
@@ -177122,7 +177135,7 @@
   "new": [],
   "after": [
    "",
-   "/* merge_units: begin func_0017DEA0 */",
+   "static inline void CopyCameraVector(V4_0017F9F0* d, V4_0017F9F0* s)",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
    "typedef struct DSeg { char pad[0x10]; float f10; } DSeg;",
@@ -177130,7 +177143,7 @@
   ],
   "after_new": [
    "",
-   "static inline void V4Copy(V4_0017F9F0* d, V4_0017F9F0* s)",
+   "static inline void CopyCameraVector(V4_0017F9F0* d, V4_0017F9F0* s)",
    "{",
    "    __int128 t;",
    "    __asm__ volatile(\"lq %0, 0(%1)\" : \"=r\"(t) : \"r\"(s));",
@@ -177139,7 +177152,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 254,
+  "line": 268,
   "before": [
    "    V4_0017F9F0 t;",
    "    t = cVector_Get0001();",
@@ -177186,7 +177199,7 @@
    "        }"
   ],
   "new": [
-   "static inline void V4Copy(V4_0017F9F0* d, V4_0017F9F0* s)",
+   "static inline void CopyCameraVector(V4_0017F9F0* d, V4_0017F9F0* s)",
    "{",
    "    __int128 t;",
    "    __asm__ volatile(\"lq %0, 0(%1)\" : \"=r\"(t) : \"r\"(s));",
@@ -177195,8 +177208,8 @@
    "",
    "static inline void VPCopy(VP* d, VP* s)",
    "{",
-   "    V4Copy(&d->a, &s->a);",
-   "    V4Copy(&d->b, &s->b);",
+   "    CopyCameraVector(&d->a, &s->a);",
+   "    CopyCameraVector(&d->b, &s->b);",
    "}",
    "",
    "static inline void Set4(V4_0017F9F0* d, float x, float y, float z, float w)",
@@ -177247,11 +177260,11 @@
   ],
   "after": [
    "    }",
-   "    p->f4 = p->f8;",
-   "    p->v4();",
-   "    cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_NextFrame(&p->f30, dt);",
-   "    if (cSplinedMotion_float_IsTransitionInProgress(p)) {",
-   "        p->f8 = cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Evaluate(&p->f30);"
+   "    return &D_00497F00;",
+   "}",
+   "",
+   "void* Camera_ConstructFov(char* self, int a1, float fov, int a2)",
+   "{"
   ],
   "after_new": [
    "    }",
@@ -177264,7 +177277,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 313,
+  "line": 327,
   "before": [
    "        V4_0017F9F0 q, o;",
    "        q = cQuaternion_GetIdentity();",
@@ -177345,7 +177358,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 355,
+  "line": 369,
   "before": [
    "    cQuatVec_ctor_cQuatVecR(&p, &D_00497F00);",
    "    { __int128 t2; V4_0017F9F0* ss = &p.a; char* dd = self + 0xAD0; __int128 t1; __asm__ volatile(\"lq %0, 0(%2); sq %0, 0(%1)\" : \"=&r\"(t1), \"+r\"(dd) : \"r\"(ss) : \"memory\"); __asm__ volatile(\"lq %0, 0(%2); sq %0, 0(%1)\" : \"=&r\"(t2) : \"r\"(self + 0xAE0), \"r\"(&p.b) : \"memory\"); }",
@@ -177406,7 +177419,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 384,
+  "line": 398,
   "before": [
    "    F(float, self, 0xA20) = 15.0f;",
    "    F(float, self, 0xAA4) = 15.0f;",
@@ -177441,7 +177454,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 386,
+  "line": 400,
   "before": [
    "    F(int, self, 0xCE0) = 0;",
    "    F(unsigned char, self, 0xCE4) = 0;",
@@ -177475,7 +177488,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 388,
+  "line": 402,
   "before": [
    "    return self;",
    "}",
@@ -177509,7 +177522,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 390,
+  "line": 404,
   "before": [
    "static inline void merge_flush_func_0017F9F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -177585,7 +177598,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 423,
+  "line": 437,
   "before": [
    "/* merge_units: begin func_001800A0 */",
    "#pragma push /* merge_units */",
@@ -177620,7 +177633,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 425,
+  "line": 439,
   "before": [
    "V4 cSplinedMotion_Vector_InitPos(void) {",
    "    V4 l0;",
@@ -177654,7 +177667,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 427,
+  "line": 441,
   "before": [
    "    V4* q1 = &l0;",
    "    asm {",
@@ -177713,10 +177726,12 @@
    "#endif /* merge_units */",
    "#define D_004E1D88 (*(char*)&D_004E1D88) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern Vec4 D_004E1D90;",
    "#endif /* merge_units */",
    "#define D_004E1D90 (*(Vec4*)&D_004E1D90) /* merge_units */",
+   "",
    "",
    "void cSplinedMotion_Vector_ZeroVel(Vec4* out) {",
    "    if (!D_004E1D88) {",
@@ -177728,11 +177743,11 @@
   ],
   "after": [
    "    }",
-   "    p->v6(dt, b);",
-   "    return done;",
+   "    *out = D_004E1D90;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0017DFF0(void) {}"
+   "#undef D_004E1D88 /* merge_units */",
+   "#undef D_004E1D90 /* merge_units */"
   ],
   "after_new": [
    "    }",
@@ -177745,7 +177760,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 452,
+  "line": 468,
   "before": [
    "        D_004E1D90.x = 0.0f;",
    "        D_004E1D88 = 1;",
@@ -177780,7 +177795,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 455,
+  "line": 471,
   "before": [
    "        D_004E1D90.z = 0.0f;",
    "        D_004E1D90.w = 0.0f;",
@@ -177826,7 +177841,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 469,
+  "line": 485,
   "before": [
    "/* Sets the float at +0x2C to 1.0f. */",
    "void cSplinedMotion_Vector_FixUpResultOfSplineEvaluation(char* self) {",
@@ -177860,7 +177875,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 471,
+  "line": 487,
   "before": [
    "    *(float*)(self + 44) = 1.0f;",
    "}",
@@ -177894,7 +177909,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 474,
+  "line": 490,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00180110 */",
@@ -177927,7 +177942,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 475,
+  "line": 491,
   "before": [
    "/* merge_units: end func_00180110 */",
    "",
@@ -178027,7 +178042,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 478,
+  "line": 494,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -178069,7 +178084,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 486,
+  "line": 502,
   "before": [
    "    float x, y, z, w;",
    "    cQuaternion() {}",
@@ -178117,7 +178132,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 500,
+  "line": 516,
   "before": [
    "            vsubaz.w ACC, vf3, vf3z",
    "            vmsubay.w ACC, vf0, vf3y",
@@ -178172,7 +178187,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 522,
+  "line": 538,
   "before": [
    "    prev = delta * prev;",
    "    curr = delta * curr;",
@@ -178214,7 +178229,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 527,
+  "line": 543,
   "before": [
    "}",
    "extern \"C\" void cSplinedMotion_QuaternionLERP_1_TeleportByDelta(cSplinedMotion_QuaternionLERP* o, const cQuaternion& d) { o->TeleportByDelta(d); }",
@@ -178255,7 +178270,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 531,
+  "line": 547,
   "before": [
    "/* merge_units: end func_00180120 */",
    "",
@@ -178320,7 +178335,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 540,
+  "line": 556,
   "before": [
    "    V4 l0;",
    "    V4* q1;",
@@ -178352,7 +178367,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 542,
+  "line": 558,
   "before": [
    "    q1 = &l0;",
    "    asm {",
@@ -178399,7 +178414,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 557,
+  "line": 573,
   "before": [
    "#pragma opt_common_subs off",
    "ZERO_QUAD_STORE(cSplinedMotion_QuaternionLERP_1_ZeroVel)",
@@ -178433,7 +178448,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 559,
+  "line": 575,
   "before": [
    "#pragma opt_common_subs reset",
    "#pragma opt_propagation reset",
@@ -178467,7 +178482,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 562,
+  "line": 578,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001802F0 */",
@@ -178501,7 +178516,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 564,
+  "line": 580,
   "before": [
    "",
    "/* merge_units: begin func_00180310 */",
@@ -178536,7 +178551,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 567,
+  "line": 583,
   "before": [
    "#pragma cplusplus on",
    "#pragma inline_depth(8)",
@@ -178572,7 +178587,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 571,
+  "line": 587,
   "before": [
    "struct V {",
    "    float x, y, z, w;",
@@ -178672,7 +178687,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 572,
+  "line": 588,
   "before": [
    "    float x, y, z, w;",
    "    V() {}",
@@ -178746,7 +178761,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 576,
+  "line": 592,
   "before": [
    "} __attribute__((aligned(16)));",
    "",
@@ -178787,7 +178802,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 581,
+  "line": 597,
   "before": [
    "{",
    "    int r;",
@@ -178825,7 +178840,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 585,
+  "line": 601,
   "before": [
    "    return ret;",
    "}",
@@ -178863,7 +178878,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 588,
+  "line": 604,
   "before": [
    "static inline void Neg(V* d, const V* s) { __asm__ volatile(\"lqc2 vf1, 0x0(%1); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(%0)\" : : \"r\"(d), \"r\"(s) : \"memory\"); }",
    "static inline void ScaleTo(V* d, const V* v, float k)",
@@ -178898,7 +178913,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 591,
+  "line": 607,
   "before": [
    "    int t;",
    "    __asm__ volatile(\".set noreorder; lqc2 vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%1); .set reorder\" : \"=&r\"(t) : \"r\"(d), \"r\"(v), \"f\"(k) : \"memory\");",
@@ -178936,7 +178951,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 595,
+  "line": 611,
   "before": [
    "static inline V Scaled(const V& v, float k)",
    "{",
@@ -179005,7 +179020,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 629,
+  "line": 645,
   "before": [
    "",
    "extern \"C\" {",
@@ -179040,7 +179055,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 632,
+  "line": 648,
   "before": [
    "void* opNew_uint_voidP(int size, void* p);",
    "void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V* a, V* b, V* c, V* d, float t);",
@@ -179099,7 +179114,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 658,
+  "line": 674,
   "before": [
    "            VY z = ZeroWY();",
    "            __int128 tt = 0; /* dead paddub */",
@@ -179141,7 +179156,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 663,
+  "line": 679,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -179217,7 +179232,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 679,
+  "line": 695,
   "before": [
    "        vmaddw.w vf3, vf0, vf2w",
    "        vrsqrt Q, vf0w, vf3w",
@@ -179286,7 +179301,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 713,
+  "line": 729,
   "before": [
    "    float x, y, z, w;",
    "    cQuaternion_00180580() {}",
@@ -179329,7 +179344,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 715,
+  "line": 731,
   "before": [
    "    cQuaternion_00180580(const cQuaternion_00180580& source) { cQuaternion_00180580& refThis = *this; __int128 reg; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(reg) : \"r\"(&refThis), \"r\"(&source) : \"memory\"); }",
    "    cQuaternion_00180580& operator=(const cQuaternion_00180580& o) { __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(q) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
@@ -179385,7 +179400,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 723,
+  "line": 739,
   "before": [
    "    cQuaternion_00180580 GetInverseUnitQuat() const { return cQuaternion_00180580(*this).Conjugate(); }",
    "    cQuaternion_00180580 GetConjugate() const { return GetInverseUnitQuat(); }",
@@ -179424,7 +179439,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 728,
+  "line": 744,
   "before": [
    "    {",
    "        int r;",
@@ -179468,7 +179483,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 731,
+  "line": 747,
   "before": [
    "        __asm__ volatile(\"lqc2 vf1, 0x0(%2); lqc2 vf2, 0x0(%3); vmul.xyzw vf3, vf1, vf2; mtsah $0, 0x6; vmulax.w ACC, vf0, vf3x; vmadday.w ACC, vf0, vf3y; vmaddaz.w ACC, vf0, vf3z; vmaddw.w vf4, vf0, vf3w; qmfc2.ni %1, vf4; qfsrv %1, %1, %1; mtc1 %1, %0\" : \"+f\"(ret), \"=&r\"(r) : \"r\"(this), \"r\"(&quaternion) : \"memory\");",
    "        return ret;",
@@ -179507,7 +179522,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 735,
+  "line": 751,
   "before": [
    "    cQuaternion_00180580 operator-(const cQuaternion_00180580& quaternion) const",
    "    {",
@@ -179544,7 +179559,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 737,
+  "line": 753,
   "before": [
    "        cQuaternion_00180580 result; cQuaternion_00180580* pr = &result; const cQuaternion_00180580* pa = this; const cQuaternion_00180580* pb = &quaternion;",
    "        __asm__ volatile(\"lqc2 vf1, 0x0(%0); lqc2 vf2, 0x0(%1); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%2)\" : : \"r\"(pa), \"r\"(pb), \"r\"(pr) : \"memory\");",
@@ -179588,7 +179603,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 741,
+  "line": 757,
   "before": [
    "    cQuaternion_00180580& operator*=(float scale)",
    "    {",
@@ -179654,7 +179669,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 771,
+  "line": 787,
   "before": [
    "    cQuaternion_00180580 deltaRot = mPrev.GetConjugate().Rotate(mRot);",
    "    cQuaternion_00180580 projectedRot = mRot.GetRotated(deltaRot);",
@@ -179701,7 +179716,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 774,
+  "line": 790,
   "before": [
    "        if (projectedRot.Dot(mRot) < 0.0f)",
    "            projectedRot.Negate();",
@@ -179736,7 +179751,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 777,
+  "line": 793,
   "before": [
    "    mVel = (projectedRot - mRot) * oneOverTimeStep;",
    "    mVel *= Max(0.0f, 1.0f - mDamping * timeStep);",
@@ -179770,7 +179785,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 779,
+  "line": 795,
   "before": [
    "}",
    "extern \"C\" void cSplinedMotion_QuaternionLERP_1_UpdateVelocity(cSplinedMotion_QuaternionLERP_00180580* o, float timeStep, float oneOverTimeStep) { o->UpdateVelocity(timeStep, oneOverTimeStep); }",
@@ -179804,7 +179819,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 781,
+  "line": 797,
   "before": [
    "static inline void merge_flush_func_00180580(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -179882,7 +179897,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 793,
+  "line": 809,
   "before": [
    "",
    "void cCAMERA_GOBJ_Init(void) {",
@@ -179908,7 +179923,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 795,
+  "line": 811,
   "before": [
    "}",
    "",

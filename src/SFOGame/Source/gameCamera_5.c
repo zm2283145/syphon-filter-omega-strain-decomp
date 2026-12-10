@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/gameCamera: 16 files, 0017F8B0-0017F9F0
+ * SFOGame/Source/gameCamera: 18 files, 0017F8B0-001807A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -17,11 +17,13 @@ extern signed char D_004E1D88;
 extern char D_004E1D88 []; /* merge_units */
 #define D_004E1D88 (*(signed char*)&D_004E1D88) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern V4 D_004E1D90;
 #endif /* merge_units */
 extern char D_004E1D90 []; /* merge_units */
 #define D_004E1D90 (*(V4*)&D_004E1D90) /* merge_units */
+
 
 /* Inlined cVector_GetZero (cVector_GetZero): lazily zeroed shared vector. */
 static inline V4* Vec4_Zero(void) {
@@ -71,6 +73,7 @@ Rel* std_vector_imp_cVector_ctor(Rel* r); /* gsynth: defined below */
 #endif /* merge_units */
 Rel * std_vector_imp_cVector_ctor(); /* merge_units */
 
+
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
@@ -82,6 +85,7 @@ Rel * std_vector_imp_cVector_ctor(); /* merge_units */
 extern Rel* std_vector_imp_cVector_ctor(Rel*);
 #endif /* merge_units */
 Rel * std_vector_imp_cVector_ctor(); /* merge_units */
+
 
 
 
@@ -98,7 +102,12 @@ static inline void merge_flush_func_0017F980(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F9B0 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void* const D_004DA330[]; /* vtable */
+#endif /* merge_units */
+extern char D_004DA330 []; /* merge_units */
+#define D_004DA330 (*(void * const (*)[])&D_004DA330) /* merge_units */
+
 
 Rel* std_vector_imp_cVector_ctor(Rel* r) {
     r->a = 0;
@@ -113,6 +122,7 @@ char* cCollisionRoutine_cBox_ctor(char* self) {
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef D_004DA330 /* merge_units */
 static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017F9B0 */
@@ -135,6 +145,7 @@ void cGOBJ_CreateXform(void*, void*, int);
 void cCollisionRoutine_cBox_ctor(void*);
 #endif /* merge_units */
 
+
 V4_0017F9F0* cVector_GetZero(void);
 void cVector_ctor_cVectorR(void*, V4_0017F9F0*);
 void cQuaternion_ctor_void(void*);
@@ -142,13 +153,16 @@ void cQuaternion_ctor_void(void*);
 void cArray_cVector_ctor(void*);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 V4_0017F9F0 cVector_Get0001(void);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 void func_0017F8B0(void*);
 #endif /* merge_units */
+
 
 float gameCamera_ConvertFov(float);
 V4_0017F9F0 cQuaternion_GetIdentity(void);
@@ -251,7 +265,7 @@ static inline void VCurve_Init(char* m0)
     F(void*, m, 0) = D_004DA410;
 }
 
-static inline void V4Copy(V4_0017F9F0* d, V4_0017F9F0* s)
+static inline void CopyCameraVector(V4_0017F9F0* d, V4_0017F9F0* s)
 {
     __int128 t;
     __asm__ volatile("lq %0, 0(%1)" : "=r"(t) : "r"(s));
@@ -260,8 +274,8 @@ static inline void V4Copy(V4_0017F9F0* d, V4_0017F9F0* s)
 
 static inline void VPCopy(VP* d, VP* s)
 {
-    V4Copy(&d->a, &s->a);
-    V4Copy(&d->b, &s->b);
+    CopyCameraVector(&d->a, &s->a);
+    CopyCameraVector(&d->b, &s->b);
 }
 
 static inline void Set4(V4_0017F9F0* d, float x, float y, float z, float w)
@@ -436,10 +450,12 @@ extern char D_004E1D88;
 #endif /* merge_units */
 #define D_004E1D88 (*(char*)&D_004E1D88) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern Vec4 D_004E1D90;
 #endif /* merge_units */
 #define D_004E1D90 (*(Vec4*)&D_004E1D90) /* merge_units */
+
 
 void cSplinedMotion_Vector_ZeroVel(Vec4* out) {
     if (!D_004E1D88) {
@@ -793,3 +809,104 @@ void cCAMERA_GOBJ_Load(void) {
 static inline void merge_flush_func_00180780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00180780 */
+
+/* merge_units: begin func_001807A0 */
+#pragma push /* merge_units */
+#include "v4_asm_copy.h"
+
+#pragma cplusplus on
+struct V1807A0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); };
+union Q1807A0 { __int128 q; struct { float x, y, z, w; } f; };
+struct Sub1807A0 { char pad[0x10]; Q1807A0 pos; };
+struct T1807A0 { V1807A0 v; char pad4[0xC]; Sub1807A0 sub; char pad40[0x20]; unsigned char b50; };
+struct A1807A0 { char pad[0x50]; T1807A0* t; char pad54[0x10]; float heading; };
+extern "C" {
+float Libc_Atan2f(float y, float x);
+void cGOBJ_NextFrame(A1807A0* a, float dt);
+}
+extern "C" void cCAMERA_GOBJ_NextFrame(A1807A0* a, float dt)
+{
+    T1807A0* t = a->t;
+    Q1807A0 p;
+    if (t->b50)
+        t->v.v20();
+    Sub1807A0* s = (Sub1807A0*)((char*)t + 0x10);
+    V4Copy(&p, &s->pos);
+    a->heading = Libc_Atan2f(p.f.x, *(volatile float*)&p.f.y);
+    cGOBJ_NextFrame(a, dt);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001807A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001807A0 */
+
+/* merge_units: begin func_00180820 */
+#pragma push /* merge_units */
+/* cGameCamera deleting destructor, written as plain C with explicit vtable stores:
+ * each inline member dtor stores the derived then base vtable, guarded by its address. */
+typedef struct VO { void* vt; } VO;extern char D_004DA380[]; extern char D_004DA3B0[];extern char D_004DA350[]; 
+#if 0 /* merge_units */
+extern char D_004DA330[];
+#endif /* merge_units */
+#define D_004DA330 (*(char (*)[])&D_004DA330) /* merge_units */
+
+void cActivationTracker_dtor(void*, int);
+void cCollisionModelList_dtor(void*, int);
+void cSplinedMotion_cVector_dtor(void*, int);
+void cCameraShake_cPulsedShakeMagnitude_dtor(void*, int);
+void cSplinedMotion_Scalar_dtor_void(void*, int);
+void std_vector_deleter_cVector_dtor(void*, short);
+void* cGOBJ_dtor(void*, short);
+void operator_delete(void*);
+
+static inline void BaseD(VO* o, void* vt) { if (o) o->vt = vt; }
+static inline void CrvD(VO* o, void* vt, void* bvt) { if (o) { o->vt = vt; BaseD(o, bvt); } }
+static inline void S1D(void* o) { if (o) std_vector_deleter_cVector_dtor(o, 0); }
+static inline void S2D(void* o) { if (o) S1D(o); }
+static inline void S3D(void* o) { if (o) S2D(o); }
+
+void* cGameCamera_dtor(char* self, short flag)
+{
+    if (self) {
+        ((VO*)self)->vt = D_004DA580;
+        if ((VO*)(self + 0xC70)) {
+            ((VO*)(self + 0xC70))->vt = D_004DA2F0;
+            cActivationTracker_dtor(self + 0xCB0, -1);
+            cCollisionModelList_dtor(self + 0xC70, 0);
+        }
+        if ((VO*)(self + 0xB20)) {
+            cSplinedMotion_cVector_dtor(self + 0xBA0, -1);
+            cCameraShake_cPulsedShakeMagnitude_dtor(self + 0xB58, -1);
+            cSplinedMotion_Scalar_dtor_void(self + 0xB20, -1);
+        }
+        CrvD((VO*)(self + 0xA90), D_004DA3E0, D_004DA380);
+        CrvD((VO*)(self + 0x9D0), D_004DA410, D_004DA3B0);
+        CrvD((VO*)(self + 0x910), D_004DA410, D_004DA3B0);
+        CrvD((VO*)(self + 0x850), D_004DA410, D_004DA3B0);
+        CrvD((VO*)(self + 0x780), D_004DA440, D_004DA350);
+        CrvD((VO*)(self + 0x6C0), D_004DA410, D_004DA3B0);
+        CrvD((VO*)(self + 0x600), D_004DA410, D_004DA3B0);
+        CrvD((VO*)(self + 0x530), D_004DA440, D_004DA350);
+        CrvD((VO*)(self + 0x460), D_004DA440, D_004DA350);
+        CrvD((VO*)(self + 0x3A0), D_004DA410, D_004DA3B0);
+        CrvD((VO*)(self + 0x2E0), D_004DA410, D_004DA3B0);
+        CrvD((VO*)(self + 0x210), D_004DA440, D_004DA350);
+        CrvD((VO*)(self + 0x170), D_004DAD70, D_004DA330);
+        if ((VO*)(self + 0x70)) {
+            ((VO*)(self + 0x70))->vt = D_004DAD90;
+            S3D(self + 0xA0);
+            BaseD((VO*)(self + 0x70), D_004DA330);
+        }
+        if (self) {
+            ((VO*)self)->vt = D_004DA470;
+            cGOBJ_dtor(self, 0);
+        }
+        if (flag > 0) operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DA330 /* merge_units */
+static inline void merge_flush_func_00180820(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00180820 */

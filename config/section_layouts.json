@@ -150,18 +150,6 @@
       "D_004DB810"
     ]
   },
-  "main/NIEvent/NIEvent_3": {
-    "merge_data/d_004A7188": [
-      "D_004A7188"
-    ],
-    "merge_data/d_004A7198": [
-      "D_004A7198"
-    ],
-    "merge_data/d_004A71B8": [
-      "D_004A71B8",
-      "D_004A71C8"
-    ]
-  },
   "SFOGame/Source/playerControls": {
     "merge_data/d_004A7980": [
       "@43"
@@ -4410,6 +4398,21 @@
     ],
     "merge_data/d_004DE650": [
       "D_004DE650"
+    ]
+  },
+  "SFOGame/Source/NIEvent_4": {
+    "merge_data/d_004A7188": [
+      "D_004A7188"
+    ],
+    "merge_data/d_004A7198": [
+      "D_004A7198"
+    ],
+    "merge_data/d_004A71A8": [
+      "@1653"
+    ],
+    "merge_data/d_004A71B8": [
+      "D_004A71B8",
+      "D_004A71C8"
     ]
   }
 }

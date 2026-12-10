@@ -206266,7 +206266,7 @@
    " * SFOGame/Source/hud_weapon: 1 file, 00258E10"
   ],
   "new": [
-   " * SFOGame/Source/hud_weapon: 5 files, 00258E10-00259250"
+   " * SFOGame/Source/hud_weapon: 6 files, 00258E10-00259420"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -328216,7 +328216,7 @@
    " * SFOGame/Source/pickup_menu: 10 files, 00250EE0-00251920"
   ],
   "new": [
-   " * SFOGame/Source/pickup_menu: 16 files, 00250EE0-002525A0"
+   " * SFOGame/Source/pickup_menu: 19 files, 00250EE0-002535E0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -328254,7 +328254,7 @@
    "extern float cTextArea_SetColor(PickupMenu* text, char* color);",
    "",
    "/* Applies the pickup-menu text colour to a model's text object (model +0x74),",
-   " * setting the two flags at +0x10/+0x11 first. */",
+   "",
    "float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) {",
    "    text->unk10 = 1;"
   ],
@@ -328262,7 +328262,7 @@
    "extern float cTextArea_SetColor(PickupMenu* text, char* color);",
    "#endif /* merge_units */",
    "float cTextArea_SetColor(void*, void*); /* merge_units */",
-   "#define cTextArea_SetColor(a0, a1) (cTextArea_SetColor((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    ""
   ]
@@ -328282,14 +328282,14 @@
   "new": [
    "#endif /* merge_units */",
    "float cTextArea_SetColor(void*, void*); /* merge_units */",
-   "#define cTextArea_SetColor(a0, a1) (cTextArea_SetColor((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    ""
   ],
   "after": [
    "",
    "/* Applies the pickup-menu text colour to a model's text object (model +0x74),",
    " * setting the two flags at +0x10/+0x11 first. */",
-   "float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) {",
+   "float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) { extern float cTextArea_SetColor(PickupMenu* text, char* color); /* merge_units */",
    "    text->unk10 = 1;",
    "    text->unk11 = 1;"
   ],
@@ -328297,7 +328297,7 @@
    "",
    "/* Applies the pickup-menu text colour to a model's text object (model +0x74),",
    " * setting the two flags at +0x10/+0x11 first. */",
-   "float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) {",
+   "float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) { extern float cTextArea_SetColor(PickupMenu* text, char* color); /* merge_units */",
    "    text->unk10 = 1;",
    "    text->unk11 = 1;"
   ]
@@ -328307,7 +328307,7 @@
   "line": 58,
   "before": [
    " * setting the two flags at +0x10/+0x11 first. */",
-   "float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) {",
+   "float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) { extern float cTextArea_SetColor(PickupMenu* text, char* color); /* merge_units */",
    "    text->unk10 = 1;",
    "    text->unk11 = 1;",
    "    return cTextArea_SetColor(text, g_PickupTextColour);",
@@ -328315,35 +328315,35 @@
   ],
   "old": [],
   "new": [
-   "#undef cTextArea_SetColor /* merge_units */"
+   "static inline void merge_flush_func_00251040(void) {} /* merge_units */"
   ],
   "after": [
-   "static inline void merge_flush_func_00251040(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00251040 */",
    "",
    "/* merge_units: begin func_00251060 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on"
   ],
   "after_new": [
-   "static inline void merge_flush_func_00251040(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00251040 */",
    "",
    "/* merge_units: begin func_00251060 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on"
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 88,
+  "line": 93,
   "before": [
-   "extern int D_004F7E90; /* interface model template of the first panel */",
-   "extern int D_004F7E98; /* interface model template of the second panel */",
-   "extern int D_0048AEF8;",
-   "extern char D_004A7998[]; /* \"pickup_menu.cc\" */",
-   "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
-   "PickupMenuModel* cInterfaceModel_CreateInstance(int tmpl);"
+   "PickupMenuModel* cInterfaceModel_CreateInstance(int tmpl);",
+   "#endif /* merge_units */",
+   "int cInterfaceModel_CreateInstance(void* p); /* merge_units */",
+   "namespace mu_func_00251060 { extern \"C\" PickupMenuModel* cInterfaceModel_CreateInstance(int tmpl); } /* merge_units */",
+   "#define cInterfaceModel_CreateInstance mu_func_00251060::cInterfaceModel_CreateInstance /* merge_units */",
+   ""
   ],
   "old": [
    "void cAnimator_SetFrame(float t, PickupMenuModel* m);",
@@ -328357,22 +328357,22 @@
    "#if 0 /* merge_units */",
    "void cPickupMenu_PickupEntry_SetupTextArea(int x);",
    "#endif /* merge_units */",
-   "#define cPickupMenu_PickupEntry_SetupTextArea(a0) ((void)cPickupMenu_PickupEntry_SetupTextArea((PickupMenu *)(a0))) /* merge_units */",
-   "",
+   "namespace mu_func_00251060 { extern \"C\" void cPickupMenu_PickupEntry_SetupTextArea(int x); } /* merge_units */",
+   "#define cPickupMenu_PickupEntry_SetupTextArea mu_func_00251060::cPickupMenu_PickupEntry_SetupTextArea /* merge_units */",
    ""
   ],
   "after_new": [
    "#if 0 /* merge_units */",
    "void cPickupMenu_PickupEntry_SetupTextArea(int x);",
    "#endif /* merge_units */",
-   "#define cPickupMenu_PickupEntry_SetupTextArea(a0) ((void)cPickupMenu_PickupEntry_SetupTextArea((PickupMenu *)(a0))) /* merge_units */",
-   "",
+   "namespace mu_func_00251060 { extern \"C\" void cPickupMenu_PickupEntry_SetupTextArea(int x); } /* merge_units */",
+   "#define cPickupMenu_PickupEntry_SetupTextArea mu_func_00251060::cPickupMenu_PickupEntry_SetupTextArea /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 110,
+  "line": 117,
   "before": [
    "{",
    "    void* p;",
@@ -328408,7 +328408,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 126,
+  "line": 133,
   "before": [
    "    if (t) {",
    "        cInterfaceModel_Activate(D_004F7E98, 0, 1);",
@@ -328444,7 +328444,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 146,
+  "line": 154,
   "before": [
    "/* merge_units: end func_00251060 */",
    "",
@@ -328461,7 +328461,7 @@
    "extern void cInterfaceElement_Destroy(void* s);",
    "extern void operator_delete(void* p);",
    "Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)",
-   "{",
+   "",
    "    if (o) {",
    "        if (o->fx0)"
   ],
@@ -328469,14 +328469,14 @@
    "extern void cInterfaceElement_Destroy(void* s);",
    "#endif /* merge_units */",
    "int cInterfaceElement_Destroy(int); /* merge_units */",
-   "#define cInterfaceElement_Destroy(a0) ((void)cInterfaceElement_Destroy((int)(a0))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 148,
+  "line": 156,
   "before": [
    "/* merge_units: begin func_00251290 */",
    "#pragma push /* merge_units */",
@@ -328489,34 +328489,34 @@
   "new": [
    "#endif /* merge_units */",
    "int cInterfaceElement_Destroy(int); /* merge_units */",
-   "#define cInterfaceElement_Destroy(a0) ((void)cInterfaceElement_Destroy((int)(a0))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern void operator_delete(void* p);",
-   "Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)",
-   "{",
-   "    if (o) {",
-   "        if (o->fx0)",
-   "            cSystem_ActualScheduleDelete(o->fx0, 0.1f);"
+   "#endif /* merge_units */",
+   "int operator_delete(void* allocation); /* merge_units */",
+   "",
+   "",
+   "Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)"
   ],
   "after_new": [
    "extern void operator_delete(void* p);",
    "#endif /* merge_units */",
    "int operator_delete(void* allocation); /* merge_units */",
-   "#define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */",
+   "",
    "",
    "Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)"
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 154,
+  "line": 162,
   "before": [
    "#endif /* merge_units */",
    "int cInterfaceElement_Destroy(int); /* merge_units */",
-   "#define cInterfaceElement_Destroy(a0) ((void)cInterfaceElement_Destroy((int)(a0))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void operator_delete(void* p);"
@@ -328525,12 +328525,12 @@
   "new": [
    "#endif /* merge_units */",
    "int operator_delete(void* allocation); /* merge_units */",
-   "#define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */",
+   "",
    ""
   ],
   "after": [
    "Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)",
-   "{",
+   "{ extern void cInterfaceElement_Destroy(void* s); extern void operator_delete(void* p); /* merge_units */",
    "    if (o) {",
    "        if (o->fx0)",
    "            cSystem_ActualScheduleDelete(o->fx0, 0.1f);",
@@ -328538,7 +328538,7 @@
   ],
   "after_new": [
    "Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)",
-   "{",
+   "{ extern void cInterfaceElement_Destroy(void* s); extern void operator_delete(void* p); /* merge_units */",
    "    if (o) {",
    "        if (o->fx0)",
    "            cSystem_ActualScheduleDelete(o->fx0, 0.1f);",
@@ -328547,7 +328547,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 174,
+  "line": 182,
   "before": [
    "            cInterfaceElement_Destroy(o->s1);",
    "        if (flag > 0)",
@@ -328558,29 +328558,29 @@
   ],
   "old": [],
   "new": [
-   "#undef cInterfaceElement_Destroy /* merge_units */",
-   "#undef operator_delete /* merge_units */"
+   "static inline void merge_flush_func_00251290(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after": [
-   "static inline void merge_flush_func_00251290(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
    "/* merge_units: end func_00251290 */",
    "",
    "/* merge_units: begin func_00251350 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "/*",
+   " * Matched functions (byte-identical with the retail executable)."
   ],
   "after_new": [
-   "static inline void merge_flush_func_00251290(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
    "/* merge_units: end func_00251290 */",
    "",
    "/* merge_units: begin func_00251350 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "/*",
+   " * Matched functions (byte-identical with the retail executable)."
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 240,
+  "line": 246,
   "before": [
    "void cFileMan_ctor_void(void* m);",
    "void* cFileMan_dtor(void* part, short flags);",
@@ -328597,22 +328597,22 @@
    "void EffectMsg_WrapRequest(Msg_251370* msg, void* action);",
    "}",
    "#pragma push",
-   "#pragma opt_propagation off",
-   "extern \"C\" void cPickupMenu_PrevWeapon(Self_251370* s)",
-   "{"
+   "namespace mu_func_00251370 { extern \"C\" void EffectMsg_WrapRequest(Msg_251370* msg, void* action); } /* merge_units */",
+   "#define EffectMsg_WrapRequest mu_func_00251370::EffectMsg_WrapRequest /* merge_units */",
+   ""
   ],
   "after_new": [
    "void EffectMsg_WrapRequest(Msg_251370* msg, void* action);",
    "#endif /* merge_units */",
    "void EffectMsg_WrapRequest(void*, void*); /* merge_units */",
-   "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */",
-   "",
-   "}"
+   "namespace mu_func_00251370 { extern \"C\" void EffectMsg_WrapRequest(Msg_251370* msg, void* action); } /* merge_units */",
+   "#define EffectMsg_WrapRequest mu_func_00251370::EffectMsg_WrapRequest /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 242,
+  "line": 248,
   "before": [
    "void* cMessage_dtor(void* msg, short flags);",
    "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);",
@@ -328625,7 +328625,9 @@
   "new": [
    "#endif /* merge_units */",
    "void EffectMsg_WrapRequest(void*, void*); /* merge_units */",
-   "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251370 { extern \"C\" void EffectMsg_WrapRequest(Msg_251370* msg, void* action); } /* merge_units */",
+   "#define EffectMsg_WrapRequest mu_func_00251370::EffectMsg_WrapRequest /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -328647,7 +328649,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 290,
+  "line": 298,
   "before": [
    "        s->e[s->cur].v = v;",
    "        cFileMan_dtor(pb, -1);",
@@ -328679,7 +328681,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 328,
+  "line": 336,
   "before": [
    "struct Ent_251500 { int a0; int pad4; int v; char pad0C[0x10]; };",
    "struct Self_251500 { Ent_251500 e[5]; char pad8C[4]; int count; int cur; };",
@@ -328692,7 +328694,9 @@
    "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((Msg_251370 *)(a0), (a1))) /* merge_units */"
   ],
   "new": [
-   "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251500 { extern \"C\" void EffectMsg_WrapRequest(Msg_251500* msg, void* action); } /* merge_units */",
+   "#define EffectMsg_WrapRequest mu_func_00251500::EffectMsg_WrapRequest /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -328714,7 +328718,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 414,
+  "line": 424,
   "before": [
    "};",
    "struct Self_251690 { char pad0[0x90]; int count; int cur; };",
@@ -328727,7 +328731,9 @@
    "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((Msg_251370 *)(a0), (a1))) /* merge_units */"
   ],
   "new": [
-   "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251690 { extern \"C\" void EffectMsg_WrapRequest(Msg_251690* msg, void* action); } /* merge_units */",
+   "#define EffectMsg_WrapRequest mu_func_00251690::EffectMsg_WrapRequest /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -328749,7 +328755,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 499,
+  "line": 511,
   "before": [
    "};",
    "struct Self_2517D0 { char pad0[0x90]; int count; int cur; };",
@@ -328762,7 +328768,9 @@
    "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((Msg_251370 *)(a0), (a1))) /* merge_units */"
   ],
   "new": [
-   "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_002517D0 { extern \"C\" void EffectMsg_WrapRequest(Msg_2517D0* msg, void* action); } /* merge_units */",
+   "#define EffectMsg_WrapRequest mu_func_002517D0::EffectMsg_WrapRequest /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -328784,7 +328792,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 841,
+  "line": 855,
   "before": [
    "extern char D_005061B0[];",
    "extern char D_004DCEF0[];",
@@ -328797,7 +328805,9 @@
    "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((Msg_251370 *)(a0), (a1))) /* merge_units */"
   ],
   "new": [
-   "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" void EffectMsg_WrapRequest(EMsg_251920* msg, void* action); } /* merge_units */",
+   "#define EffectMsg_WrapRequest mu_func_00251920::EffectMsg_WrapRequest /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -328819,7 +328829,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 850,
+  "line": 866,
   "before": [
    "void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(EMsg_251920* msg, void* snd, cVector_251920* pos);",
    "int cWeapon_GetWeaponSlot(int id);",
@@ -328836,22 +328846,22 @@
    "void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c);",
    "int cWeapon_PickupAmmo_eWpnSlot_int_bool(Weapon_251920* w, int slot, int ammo, int b);",
    "void cBackpack_TakeAmmo(Owner_251920* o, int id, int ammo);",
-   "int cWeapon_GetAmmo(Weapon_251920* w, int slot);",
-   "int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);",
-   "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);"
+   "namespace mu_func_00251920 { extern \"C\" void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c); } /* merge_units */",
+   "#define cBackpack_GetAmmoCounts mu_func_00251920::cBackpack_GetAmmoCounts /* merge_units */",
+   ""
   ],
   "after_new": [
    "void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c);",
    "#endif /* merge_units */",
    "void cBackpack_GetAmmoCounts(void*, int, int*, int*, int*); /* merge_units */",
-   "#define cBackpack_GetAmmoCounts(a0, a1, a2, a3, a4) (cBackpack_GetAmmoCounts((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */",
-   "",
-   "int cWeapon_PickupAmmo_eWpnSlot_int_bool(Weapon_251920* w, int slot, int ammo, int b);"
+   "namespace mu_func_00251920 { extern \"C\" void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c); } /* merge_units */",
+   "#define cBackpack_GetAmmoCounts mu_func_00251920::cBackpack_GetAmmoCounts /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 852,
+  "line": 868,
   "before": [
    "bool cBackpack_TakeWeapon(Owner_251920* o, int id, int which);",
    "bool cBackpack_SlotIsReplaceable(Owner_251920* o, int id);",
@@ -328864,16 +328874,18 @@
   "new": [
    "#endif /* merge_units */",
    "void cBackpack_GetAmmoCounts(void*, int, int*, int*, int*); /* merge_units */",
-   "#define cBackpack_GetAmmoCounts(a0, a1, a2, a3, a4) (cBackpack_GetAmmoCounts((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c); } /* merge_units */",
+   "#define cBackpack_GetAmmoCounts mu_func_00251920::cBackpack_GetAmmoCounts /* merge_units */",
+   "",
    ""
   ],
   "after": [
    "int cWeapon_PickupAmmo_eWpnSlot_int_bool(Weapon_251920* w, int slot, int ammo, int b);",
    "void cBackpack_TakeAmmo(Owner_251920* o, int id, int ammo);",
+   "#if 0 /* merge_units */",
    "int cWeapon_GetAmmo(Weapon_251920* w, int slot);",
-   "int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);",
-   "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);",
-   "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);"
+   "#endif /* merge_units */",
+   "int cWeapon_GetAmmo(void*, int); /* merge_units */"
   ],
   "after_new": [
    "int cWeapon_PickupAmmo_eWpnSlot_int_bool(Weapon_251920* w, int slot, int ammo, int b);",
@@ -328886,11 +328898,11 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 858,
+  "line": 876,
   "before": [
-   "#endif /* merge_units */",
-   "void cBackpack_GetAmmoCounts(void*, int, int*, int*, int*); /* merge_units */",
-   "#define cBackpack_GetAmmoCounts(a0, a1, a2, a3, a4) (cBackpack_GetAmmoCounts((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c); } /* merge_units */",
+   "#define cBackpack_GetAmmoCounts mu_func_00251920::cBackpack_GetAmmoCounts /* merge_units */",
+   "",
    "",
    "int cWeapon_PickupAmmo_eWpnSlot_int_bool(Weapon_251920* w, int slot, int ammo, int b);",
    "void cBackpack_TakeAmmo(Owner_251920* o, int id, int ammo);"
@@ -328903,24 +328915,24 @@
    "int cWeapon_GetAmmo(Weapon_251920* w, int slot);",
    "int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);",
    "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);",
-   "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);",
-   "void cWeapon_Add(Weapon_251920* w, int id, int a, int b, int c, int d);",
-   "void cWeapon_PickupClip(Weapon_251920* w, int slot, int clip, int b);"
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetAmmo mu_func_00251920::cWeapon_GetAmmo /* merge_units */",
+   ""
   ],
   "after_new": [
    "int cWeapon_GetAmmo(Weapon_251920* w, int slot);",
    "#endif /* merge_units */",
    "int cWeapon_GetAmmo(void*, int); /* merge_units */",
-   "#define cWeapon_GetAmmo(a0, a1) (cWeapon_GetAmmo((void *)(a0), (a1))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */"
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetAmmo mu_func_00251920::cWeapon_GetAmmo /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 860,
+  "line": 878,
   "before": [
-   "#define cBackpack_GetAmmoCounts(a0, a1, a2, a3, a4) (cBackpack_GetAmmoCounts((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */",
+   "",
    "",
    "int cWeapon_PickupAmmo_eWpnSlot_int_bool(Weapon_251920* w, int slot, int ammo, int b);",
    "void cBackpack_TakeAmmo(Owner_251920* o, int id, int ammo);",
@@ -328931,34 +328943,36 @@
   "new": [
    "#endif /* merge_units */",
    "int cWeapon_GetAmmo(void*, int); /* merge_units */",
-   "#define cWeapon_GetAmmo(a0, a1) (cWeapon_GetAmmo((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetAmmo mu_func_00251920::cWeapon_GetAmmo /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);",
-   "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);",
-   "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);",
-   "void cWeapon_Add(Weapon_251920* w, int id, int a, int b, int c, int d);",
-   "void cWeapon_PickupClip(Weapon_251920* w, int slot, int clip, int b);",
-   "#if 0 /* merge_units */"
+   "#endif /* merge_units */",
+   "int cWeapon_GetClipAmmo(void*, int); /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetClipAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetClipAmmo mu_func_00251920::cWeapon_GetClipAmmo /* merge_units */",
+   ""
   ],
   "after_new": [
    "int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);",
    "#endif /* merge_units */",
    "int cWeapon_GetClipAmmo(void*, int); /* merge_units */",
-   "#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */",
-   "",
-   "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);"
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetClipAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetClipAmmo mu_func_00251920::cWeapon_GetClipAmmo /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 866,
+  "line": 886,
   "before": [
-   "#endif /* merge_units */",
-   "int cWeapon_GetAmmo(void*, int); /* merge_units */",
-   "#define cWeapon_GetAmmo(a0, a1) (cWeapon_GetAmmo((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetAmmo mu_func_00251920::cWeapon_GetAmmo /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);"
@@ -328967,16 +328981,18 @@
   "new": [
    "#endif /* merge_units */",
    "int cWeapon_GetClipAmmo(void*, int); /* merge_units */",
-   "#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetClipAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetClipAmmo mu_func_00251920::cWeapon_GetClipAmmo /* merge_units */",
+   "",
    ""
   ],
   "after": [
    "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);",
-   "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);",
-   "void cWeapon_Add(Weapon_251920* w, int id, int a, int b, int c, int d);",
-   "void cWeapon_PickupClip(Weapon_251920* w, int slot, int clip, int b);",
    "#if 0 /* merge_units */",
-   "int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which);"
+   "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);",
+   "#endif /* merge_units */",
+   "void* cWeaponDB_GetEntry(int, int); /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" WeaponDef_251920* cWeaponDB_GetEntry(int db, int id); } /* merge_units */"
   ],
   "after_new": [
    "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);",
@@ -328984,17 +329000,17 @@
    "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);",
    "#endif /* merge_units */",
    "void* cWeaponDB_GetEntry(int, int); /* merge_units */",
-   "#define cWeaponDB_GetEntry(a0, a1) ((WeaponDef_251920 *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */"
+   "namespace mu_func_00251920 { extern \"C\" WeaponDef_251920* cWeaponDB_GetEntry(int db, int id); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 871,
+  "line": 893,
   "before": [
-   "int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);",
-   "#endif /* merge_units */",
    "int cWeapon_GetClipAmmo(void*, int); /* merge_units */",
-   "#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" int cWeapon_GetClipAmmo(Weapon_251920* w, int slot); } /* merge_units */",
+   "#define cWeapon_GetClipAmmo mu_func_00251920::cWeapon_GetClipAmmo /* merge_units */",
+   "",
    "",
    "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);"
   ],
@@ -329006,25 +329022,25 @@
    "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);",
    "void cWeapon_Add(Weapon_251920* w, int id, int a, int b, int c, int d);",
    "void cWeapon_PickupClip(Weapon_251920* w, int slot, int clip, int b);",
-   "#if 0 /* merge_units */",
-   "int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which);",
-   "#endif /* merge_units */"
+   "namespace mu_func_00251920 { extern \"C\" WeaponDef_251920* cWeaponDB_GetEntry(int db, int id); } /* merge_units */",
+   "#define cWeaponDB_GetEntry mu_func_00251920::cWeaponDB_GetEntry /* merge_units */",
+   ""
   ],
   "after_new": [
    "WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);",
    "#endif /* merge_units */",
    "void* cWeaponDB_GetEntry(int, int); /* merge_units */",
-   "#define cWeaponDB_GetEntry(a0, a1) ((WeaponDef_251920 *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */",
-   "",
-   "void cWeapon_Add(Weapon_251920* w, int id, int a, int b, int c, int d);"
+   "namespace mu_func_00251920 { extern \"C\" WeaponDef_251920* cWeaponDB_GetEntry(int db, int id); } /* merge_units */",
+   "#define cWeaponDB_GetEntry mu_func_00251920::cWeaponDB_GetEntry /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 873,
+  "line": 895,
   "before": [
-   "int cWeapon_GetClipAmmo(void*, int); /* merge_units */",
-   "#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */",
+   "#define cWeapon_GetClipAmmo mu_func_00251920::cWeapon_GetClipAmmo /* merge_units */",
+   "",
    "",
    "void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);",
    "#if 0 /* merge_units */",
@@ -329034,7 +329050,9 @@
   "new": [
    "#endif /* merge_units */",
    "void* cWeaponDB_GetEntry(int, int); /* merge_units */",
-   "#define cWeaponDB_GetEntry(a0, a1) ((WeaponDef_251920 *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */",
+   "namespace mu_func_00251920 { extern \"C\" WeaponDef_251920* cWeaponDB_GetEntry(int db, int id); } /* merge_units */",
+   "#define cWeaponDB_GetEntry mu_func_00251920::cWeaponDB_GetEntry /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -329043,7 +329061,7 @@
    "#if 0 /* merge_units */",
    "int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which);",
    "#endif /* merge_units */",
-   "#define cBackpack_GetNextWeapon(a0, a1, a2) (cBackpack_GetNextWeapon((int)(a0), (a1), (a2))) /* merge_units */"
+   "namespace mu_func_00251920 { extern \"C\" int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which); } /* merge_units */"
   ],
   "after_new": [
    "void cWeapon_Add(Weapon_251920* w, int id, int a, int b, int c, int d);",
@@ -329051,12 +329069,12 @@
    "#if 0 /* merge_units */",
    "int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which);",
    "#endif /* merge_units */",
-   "#define cBackpack_GetNextWeapon(a0, a1, a2) (cBackpack_GetNextWeapon((int)(a0), (a1), (a2))) /* merge_units */"
+   "namespace mu_func_00251920 { extern \"C\" int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 1227,
+  "line": 1253,
   "before": [
    "    cFileMan_dtor(pb, -1);",
    "    cFileMan_dtor(pa, -1);",
@@ -329089,7 +329107,7 @@
  },
  {
   "file": "src/SFOGame/Source/pickup_menu.c",
-  "line": 1235,
+  "line": 1261,
   "before": [
    "#undef cWeapon_GetClipAmmo /* merge_units */",
    "#undef cWeaponDB_GetEntry /* merge_units */",
@@ -329232,38 +329250,52 @@
    "#if 0 /* merge_units */",
    "extern void cBackpack_GetNextWeapon(Owner_2526F0* o, int id, int which);",
    "#endif /* merge_units */",
-   "#define cBackpack_GetNextWeapon(a0, a1, a2) ((void)cBackpack_GetNextWeapon((int)(a0), (a1), (a2))) /* merge_units */",
+   "namespace mu_func_002526F0 { extern \"C\" void cBackpack_GetNextWeapon(Owner_2526F0* o, int id, int which); } /* merge_units */",
+   "#define cBackpack_GetNextWeapon mu_func_002526F0::cBackpack_GetNextWeapon /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern bool cBackpack_TakeWeapon(Owner_2526F0* o, int id, int which);",
    "#endif /* merge_units */",
-   "#define cBackpack_TakeWeapon(a0, a1, a2) (cBackpack_TakeWeapon((Owner_251920 *)(a0), (a1), (a2))) /* merge_units */",
+   "namespace mu_func_002526F0 { extern \"C\" bool cBackpack_TakeWeapon(Owner_2526F0* o, int id, int which); } /* merge_units */",
+   "#define cBackpack_TakeWeapon mu_func_002526F0::cBackpack_TakeWeapon /* merge_units */",
+   "",
    "",
    "extern int cWeapon_HasAmmoCount(Inv_2526F0* inv, int id);",
    "#if 0 /* merge_units */",
    "extern bool cBackpack_SlotIsReplaceable(Owner_2526F0* o, int id);",
    "#endif /* merge_units */",
-   "#define cBackpack_SlotIsReplaceable(a0, a1) (cBackpack_SlotIsReplaceable((Owner_251920 *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_002526F0 { extern \"C\" bool cBackpack_SlotIsReplaceable(Owner_2526F0* o, int id); } /* merge_units */",
+   "#define cBackpack_SlotIsReplaceable mu_func_002526F0::cBackpack_SlotIsReplaceable /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cBackpack_GetAmmoCounts(Owner_2526F0* o, int id, int* a, int* b, int* c);",
    "#endif /* merge_units */",
-   "#define cBackpack_GetAmmoCounts(a0, a1, a2, a3, a4) (cBackpack_GetAmmoCounts((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */",
+   "namespace mu_func_002526F0 { extern \"C\" void cBackpack_GetAmmoCounts(Owner_2526F0* o, int id, int* a, int* b, int* c); } /* merge_units */",
+   "#define cBackpack_GetAmmoCounts mu_func_002526F0::cBackpack_GetAmmoCounts /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern WeaponDef_2526F0* cWeaponDB_GetEntry(int db, int id);",
    "#endif /* merge_units */",
-   "#define cWeaponDB_GetEntry(a0, a1) ((WeaponDef_2526F0 *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */",
+   "namespace mu_func_002526F0 { extern \"C\" WeaponDef_2526F0* cWeaponDB_GetEntry(int db, int id); } /* merge_units */",
+   "#define cWeaponDB_GetEntry mu_func_002526F0::cWeaponDB_GetEntry /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern int cWeapon_GetAmmo(Inv_2526F0* inv, int slot);",
    "#endif /* merge_units */",
-   "#define cWeapon_GetAmmo(a0, a1) (cWeapon_GetAmmo((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_002526F0 { extern \"C\" int cWeapon_GetAmmo(Inv_2526F0* inv, int slot); } /* merge_units */",
+   "#define cWeapon_GetAmmo mu_func_002526F0::cWeapon_GetAmmo /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern int cWeapon_GetClipAmmo(Inv_2526F0* inv, int slot);",
    "#endif /* merge_units */",
-   "#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_002526F0 { extern \"C\" int cWeapon_GetClipAmmo(Inv_2526F0* inv, int slot); } /* merge_units */",
+   "#define cWeapon_GetClipAmmo mu_func_002526F0::cWeapon_GetClipAmmo /* merge_units */",
+   "",
    "",
    "extern int cWeapon_AdjustMaxClips(Inv_2526F0* inv, int ammo);",
    "extern int sprintf(char* buf, const char* fmt, ...);",
@@ -329541,16 +329573,16 @@
    "#if 0 /* merge_units */",
    "int operator_delete(int );",
    "#endif /* merge_units */",
-   "#define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */",
+   "",
    "",
    "                          ",
    "#if 0 /* merge_units */",
    "extern struct Obj_251290* cPickupMenu_PickupEntry_dtor(struct Obj_251290*, short);",
    "#endif /* merge_units */",
-   "#define cPickupMenu_PickupEntry_dtor(a0, a1) ((struct Obj_251290 *)cPickupMenu_PickupEntry_dtor((void *)(a0), (a1))) /* merge_units */",
    "",
    "",
-   "int cPickupMenu_dtor(int arg0, long long arg1) {",
+   "",
+   "int cPickupMenu_dtor(int arg0, long long arg1) { extern int operator_delete(int ); extern struct Obj_251290* cPickupMenu_PickupEntry_dtor(struct Obj_251290*, short); /* merge_units */",
    "    int temp_a0;",
    "    int temp_a0_2;",
    "",
@@ -329577,8 +329609,6 @@
    "    return arg0;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef operator_delete /* merge_units */",
-   "#undef cPickupMenu_PickupEntry_dtor /* merge_units */",
    "static inline void merge_flush_func_00252FB0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00252FB0 */",
@@ -329666,40 +329696,64 @@
    "#if 0 /* merge_units */",
    "extern struct Unk251350* cPickupMenu_PickupEntry_ctor(struct Unk251350*);",
    "#endif /* merge_units */",
-   "#define cPickupMenu_PickupEntry_ctor(a0) ((struct Unk251350 *)cPickupMenu_PickupEntry_ctor((Unk251350 *)(a0))) /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" struct Unk251350* cPickupMenu_PickupEntry_ctor(struct Unk251350*); } /* merge_units */",
+   "#define cPickupMenu_PickupEntry_ctor mu_func_00253070::cPickupMenu_PickupEntry_ctor /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cPickupMenu_PickupEntry_Activate(Item_253070* it, int kind, int id, int flag);",
    "#endif /* merge_units */",
-   "#define cPickupMenu_PickupEntry_Activate(a0, a1, a2, a3) (cPickupMenu_PickupEntry_Activate((PickupMenuObj *)(a0), (signed char)(a1), (a2), (a3))) /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" void cPickupMenu_PickupEntry_Activate(Item_253070* it, int kind, int id, int flag); } /* merge_units */",
+   "#define cPickupMenu_PickupEntry_Activate mu_func_00253070::cPickupMenu_PickupEntry_Activate /* merge_units */",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "extern Widget_253070* CreateElement(void* root, char* name);",
+   "#endif /* merge_units */",
+   "int CreateElement(void* obj); /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" Widget_253070* CreateElement(void* root, char* name); } /* merge_units */",
+   "#define CreateElement mu_func_00253070::CreateElement /* merge_units */",
+   "",
    "extern int cBackpack_GetWeaponDbs(Owner_253070* o, int* out, int a, int n);",
    "extern int cBackpack_BodyIsPickupable(Owner_253070* o);",
    "extern int cBackpack_BodyHasDisguise(Owner_253070* o);",
+   "#if 0 /* merge_units */",
    "extern int cInterfaceModel_GetChild(void* root, char* name);",
+   "#endif /* merge_units */",
+   "int cInterfaceModel_GetChild(...); /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" int cInterfaceModel_GetChild(void* root, char* name); } /* merge_units */",
+   "#define cInterfaceModel_GetChild mu_func_00253070::cInterfaceModel_GetChild /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "extern void cAnimator_SetFrame(Widget_253070* w, float v);",
    "#endif /* merge_units */",
-   "#define cAnimator_SetFrame(a0, a1) (cAnimator_SetFrame((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" void cAnimator_SetFrame(Widget_253070* w, float v); } /* merge_units */",
+   "#define cAnimator_SetFrame mu_func_00253070::cAnimator_SetFrame /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cAnimator_AnimateTo(Widget_253070* w, float v);",
    "#endif /* merge_units */",
-   "#define cAnimator_AnimateTo(a0, a1) (cAnimator_AnimateTo((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" void cAnimator_AnimateTo(Widget_253070* w, float v); } /* merge_units */",
+   "#define cAnimator_AnimateTo mu_func_00253070::cAnimator_AnimateTo /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "extern void cInterfaceElement_SetText(Widget_253070* w, char* text);",
    "#endif /* merge_units */",
-   "#define cInterfaceElement_SetText(a0, a1) (cInterfaceElement_SetText((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" void cInterfaceElement_SetText(Widget_253070* w, char* text); } /* merge_units */",
+   "#define cInterfaceElement_SetText mu_func_00253070::cInterfaceElement_SetText /* merge_units */",
+   "",
    "",
    "",
    "extern char* cAgentData_GetUserName(int agent);",
    "#if 0 /* merge_units */",
    "extern void cTextArea_SetColor(Lbl_253070* l, void* color);",
    "#endif /* merge_units */",
-   "#define cTextArea_SetColor(a0, a1) ((void)cTextArea_SetColor((void *)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_00253070 { extern \"C\" void cTextArea_SetColor(Lbl_253070* l, void* color); } /* merge_units */",
+   "#define cTextArea_SetColor mu_func_00253070::cTextArea_SetColor /* merge_units */",
+   "",
    "",
    "",
    "extern int D_0048AEF0;",
@@ -329845,6 +329899,8 @@
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef cPickupMenu_PickupEntry_ctor /* merge_units */",
    "#undef cPickupMenu_PickupEntry_Activate /* merge_units */",
+   "#undef CreateElement /* merge_units */",
+   "#undef cInterfaceModel_GetChild /* merge_units */",
    "#undef cAnimator_SetFrame /* merge_units */",
    "#undef cAnimator_AnimateTo /* merge_units */",
    "#undef cInterfaceElement_SetText /* merge_units */",
@@ -329853,8 +329909,22 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00253070 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_002535E0 */",
+   "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
+   "extern void* cInterfaceModel_GetChild(void* obj);",
+   "#endif /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_002535E0 */",
+   "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
+   "extern void* cInterfaceModel_GetChild(void* obj);",
+   "#endif /* merge_units */"
+  ]
  },
  {
   "file": "src/SFOGame/Source/player.c",

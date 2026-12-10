@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/pickup_menu: 16 files, 00250EE0-002525A0
+ * SFOGame/Source/pickup_menu: 19 files, 00250EE0-002535E0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -45,17 +45,16 @@ extern char g_PickupTextColour[]; /* text colour (Vec4f; set by sinit and backpa
 extern float cTextArea_SetColor(PickupMenu* text, char* color);
 #endif /* merge_units */
 float cTextArea_SetColor(void*, void*); /* merge_units */
-#define cTextArea_SetColor(a0, a1) (cTextArea_SetColor((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 /* Applies the pickup-menu text colour to a model's text object (model +0x74),
  * setting the two flags at +0x10/+0x11 first. */
-float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) {
+float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) { extern float cTextArea_SetColor(PickupMenu* text, char* color); /* merge_units */
     text->unk10 = 1;
     text->unk11 = 1;
     return cTextArea_SetColor(text, g_PickupTextColour);
 }
-#undef cTextArea_SetColor /* merge_units */
 static inline void merge_flush_func_00251040(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00251040 */
@@ -84,13 +83,21 @@ extern int D_004F7E98; /* interface model template of the second panel */
 extern int D_0048AEF8;
 extern char D_004A7998[]; /* "pickup_menu.cc" */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#if 0 /* merge_units */
 PickupMenuModel* cInterfaceModel_CreateInstance(int tmpl);
+#endif /* merge_units */
+int cInterfaceModel_CreateInstance(void* p); /* merge_units */
+namespace mu_func_00251060 { extern "C" PickupMenuModel* cInterfaceModel_CreateInstance(int tmpl); } /* merge_units */
+#define cInterfaceModel_CreateInstance mu_func_00251060::cInterfaceModel_CreateInstance /* merge_units */
+
 void cAnimator_SetFrame(void* w, float v);
 void cAnimator_AnimateTo(void* label, float v);
 #if 0 /* merge_units */
 void cPickupMenu_PickupEntry_SetupTextArea(int x);
 #endif /* merge_units */
-#define cPickupMenu_PickupEntry_SetupTextArea(a0) ((void)cPickupMenu_PickupEntry_SetupTextArea((PickupMenu *)(a0))) /* merge_units */
+namespace mu_func_00251060 { extern "C" void cPickupMenu_PickupEntry_SetupTextArea(int x); } /* merge_units */
+#define cPickupMenu_PickupEntry_SetupTextArea mu_func_00251060::cPickupMenu_PickupEntry_SetupTextArea /* merge_units */
+
 
 
 
@@ -134,6 +141,7 @@ extern "C" void cPickupMenu_PickupEntry_Activate(PickupMenuObj* s, signed char k
         p = cHudWeapon_ctor(p);
     s->obj2 = p;
 }
+#undef cInterfaceModel_CreateInstance /* merge_units */
 #undef cPickupMenu_PickupEntry_SetupTextArea /* merge_units */
 static inline void merge_flush_func_00251060(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -147,16 +155,16 @@ extern void cSystem_ActualScheduleDelete(int fx, float t);
 extern void cInterfaceElement_Destroy(void* s);
 #endif /* merge_units */
 int cInterfaceElement_Destroy(int); /* merge_units */
-#define cInterfaceElement_Destroy(a0) ((void)cInterfaceElement_Destroy((int)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
 #endif /* merge_units */
 int operator_delete(void* allocation); /* merge_units */
-#define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
+
 
 Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)
-{
+{ extern void cInterfaceElement_Destroy(void* s); extern void operator_delete(void* p); /* merge_units */
     if (o) {
         if (o->fx0)
             cSystem_ActualScheduleDelete(o->fx0, 0.1f);
@@ -171,8 +179,6 @@ Obj_251290* cPickupMenu_PickupEntry_dtor(Obj_251290* o, short flag)
     }
     return o;
 }
-#undef cInterfaceElement_Destroy /* merge_units */
-#undef operator_delete /* merge_units */
 static inline void merge_flush_func_00251290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00251290 */
@@ -241,7 +247,9 @@ int cBackpack_GetNextWeapon(int a, int b, int c);
 void EffectMsg_WrapRequest(Msg_251370* msg, void* action);
 #endif /* merge_units */
 void EffectMsg_WrapRequest(void*, void*); /* merge_units */
-#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00251370 { extern "C" void EffectMsg_WrapRequest(Msg_251370* msg, void* action); } /* merge_units */
+#define EffectMsg_WrapRequest mu_func_00251370::EffectMsg_WrapRequest /* merge_units */
+
 
 }
 #pragma push
@@ -325,7 +333,9 @@ extern "C" {
 #if 0 /* merge_units */
 void EffectMsg_WrapRequest(Msg_251500* msg, void* action);
 #endif /* merge_units */
-#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00251500 { extern "C" void EffectMsg_WrapRequest(Msg_251500* msg, void* action); } /* merge_units */
+#define EffectMsg_WrapRequest mu_func_00251500::EffectMsg_WrapRequest /* merge_units */
+
 
 
 
@@ -411,7 +421,9 @@ extern "C" {
 #if 0 /* merge_units */
 void EffectMsg_WrapRequest(Msg_251690* msg, void* action);
 #endif /* merge_units */
-#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00251690 { extern "C" void EffectMsg_WrapRequest(Msg_251690* msg, void* action); } /* merge_units */
+#define EffectMsg_WrapRequest mu_func_00251690::EffectMsg_WrapRequest /* merge_units */
+
 
 
 
@@ -496,7 +508,9 @@ extern "C" {
 #if 0 /* merge_units */
 void EffectMsg_WrapRequest(Msg_2517D0* msg, void* action);
 #endif /* merge_units */
-#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_002517D0 { extern "C" void EffectMsg_WrapRequest(Msg_2517D0* msg, void* action); } /* merge_units */
+#define EffectMsg_WrapRequest mu_func_002517D0::EffectMsg_WrapRequest /* merge_units */
+
 
 
 
@@ -838,7 +852,9 @@ void cMessage_ctor_cMessageNameR(void* msg, void* name);
 #if 0 /* merge_units */
 void EffectMsg_WrapRequest(EMsg_251920* msg, void* action);
 #endif /* merge_units */
-#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00251920 { extern "C" void EffectMsg_WrapRequest(EMsg_251920* msg, void* action); } /* merge_units */
+#define EffectMsg_WrapRequest mu_func_00251920::EffectMsg_WrapRequest /* merge_units */
+
 
 
 void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(EMsg_251920* msg, void* snd, cVector_251920* pos);
@@ -851,7 +867,9 @@ int cAgentData_HasSpecialBonus(int agent, int what);
 void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c);
 #endif /* merge_units */
 void cBackpack_GetAmmoCounts(void*, int, int*, int*, int*); /* merge_units */
-#define cBackpack_GetAmmoCounts(a0, a1, a2, a3, a4) (cBackpack_GetAmmoCounts((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
+namespace mu_func_00251920 { extern "C" void cBackpack_GetAmmoCounts(Owner_251920* o, int id, int* a, int* b, int* c); } /* merge_units */
+#define cBackpack_GetAmmoCounts mu_func_00251920::cBackpack_GetAmmoCounts /* merge_units */
+
 
 int cWeapon_PickupAmmo_eWpnSlot_int_bool(Weapon_251920* w, int slot, int ammo, int b);
 void cBackpack_TakeAmmo(Owner_251920* o, int id, int ammo);
@@ -859,27 +877,35 @@ void cBackpack_TakeAmmo(Owner_251920* o, int id, int ammo);
 int cWeapon_GetAmmo(Weapon_251920* w, int slot);
 #endif /* merge_units */
 int cWeapon_GetAmmo(void*, int); /* merge_units */
-#define cWeapon_GetAmmo(a0, a1) (cWeapon_GetAmmo((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00251920 { extern "C" int cWeapon_GetAmmo(Weapon_251920* w, int slot); } /* merge_units */
+#define cWeapon_GetAmmo mu_func_00251920::cWeapon_GetAmmo /* merge_units */
+
 
 #if 0 /* merge_units */
 int cWeapon_GetClipAmmo(Weapon_251920* w, int slot);
 #endif /* merge_units */
 int cWeapon_GetClipAmmo(void*, int); /* merge_units */
-#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00251920 { extern "C" int cWeapon_GetClipAmmo(Weapon_251920* w, int slot); } /* merge_units */
+#define cWeapon_GetClipAmmo mu_func_00251920::cWeapon_GetClipAmmo /* merge_units */
+
 
 void cWeapon_RemoveWeapon(Weapon_251920* w, int slot, int a, int b, int c);
 #if 0 /* merge_units */
 WeaponDef_251920* cWeaponDB_GetEntry(int db, int id);
 #endif /* merge_units */
 void* cWeaponDB_GetEntry(int, int); /* merge_units */
-#define cWeaponDB_GetEntry(a0, a1) ((WeaponDef_251920 *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */
+namespace mu_func_00251920 { extern "C" WeaponDef_251920* cWeaponDB_GetEntry(int db, int id); } /* merge_units */
+#define cWeaponDB_GetEntry mu_func_00251920::cWeaponDB_GetEntry /* merge_units */
+
 
 void cWeapon_Add(Weapon_251920* w, int id, int a, int b, int c, int d);
 void cWeapon_PickupClip(Weapon_251920* w, int slot, int clip, int b);
 #if 0 /* merge_units */
 int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which);
 #endif /* merge_units */
-#define cBackpack_GetNextWeapon(a0, a1, a2) (cBackpack_GetNextWeapon((int)(a0), (a1), (a2))) /* merge_units */
+namespace mu_func_00251920 { extern "C" int cBackpack_GetNextWeapon(Owner_251920* o, int id, int which); } /* merge_units */
+#define cBackpack_GetNextWeapon mu_func_00251920::cBackpack_GetNextWeapon /* merge_units */
+
 
 
 char* nGlobalization_GetString_charP(char* key);
@@ -1364,38 +1390,52 @@ extern int cWeapon_GetWeaponSlot(int id);
 #if 0 /* merge_units */
 extern void cBackpack_GetNextWeapon(Owner_2526F0* o, int id, int which);
 #endif /* merge_units */
-#define cBackpack_GetNextWeapon(a0, a1, a2) ((void)cBackpack_GetNextWeapon((int)(a0), (a1), (a2))) /* merge_units */
+namespace mu_func_002526F0 { extern "C" void cBackpack_GetNextWeapon(Owner_2526F0* o, int id, int which); } /* merge_units */
+#define cBackpack_GetNextWeapon mu_func_002526F0::cBackpack_GetNextWeapon /* merge_units */
+
 
 #if 0 /* merge_units */
 extern bool cBackpack_TakeWeapon(Owner_2526F0* o, int id, int which);
 #endif /* merge_units */
-#define cBackpack_TakeWeapon(a0, a1, a2) (cBackpack_TakeWeapon((Owner_251920 *)(a0), (a1), (a2))) /* merge_units */
+namespace mu_func_002526F0 { extern "C" bool cBackpack_TakeWeapon(Owner_2526F0* o, int id, int which); } /* merge_units */
+#define cBackpack_TakeWeapon mu_func_002526F0::cBackpack_TakeWeapon /* merge_units */
+
 
 extern int cWeapon_HasAmmoCount(Inv_2526F0* inv, int id);
 #if 0 /* merge_units */
 extern bool cBackpack_SlotIsReplaceable(Owner_2526F0* o, int id);
 #endif /* merge_units */
-#define cBackpack_SlotIsReplaceable(a0, a1) (cBackpack_SlotIsReplaceable((Owner_251920 *)(a0), (a1))) /* merge_units */
+namespace mu_func_002526F0 { extern "C" bool cBackpack_SlotIsReplaceable(Owner_2526F0* o, int id); } /* merge_units */
+#define cBackpack_SlotIsReplaceable mu_func_002526F0::cBackpack_SlotIsReplaceable /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cBackpack_GetAmmoCounts(Owner_2526F0* o, int id, int* a, int* b, int* c);
 #endif /* merge_units */
-#define cBackpack_GetAmmoCounts(a0, a1, a2, a3, a4) (cBackpack_GetAmmoCounts((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
+namespace mu_func_002526F0 { extern "C" void cBackpack_GetAmmoCounts(Owner_2526F0* o, int id, int* a, int* b, int* c); } /* merge_units */
+#define cBackpack_GetAmmoCounts mu_func_002526F0::cBackpack_GetAmmoCounts /* merge_units */
+
 
 #if 0 /* merge_units */
 extern WeaponDef_2526F0* cWeaponDB_GetEntry(int db, int id);
 #endif /* merge_units */
-#define cWeaponDB_GetEntry(a0, a1) ((WeaponDef_2526F0 *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */
+namespace mu_func_002526F0 { extern "C" WeaponDef_2526F0* cWeaponDB_GetEntry(int db, int id); } /* merge_units */
+#define cWeaponDB_GetEntry mu_func_002526F0::cWeaponDB_GetEntry /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int cWeapon_GetAmmo(Inv_2526F0* inv, int slot);
 #endif /* merge_units */
-#define cWeapon_GetAmmo(a0, a1) (cWeapon_GetAmmo((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_002526F0 { extern "C" int cWeapon_GetAmmo(Inv_2526F0* inv, int slot); } /* merge_units */
+#define cWeapon_GetAmmo mu_func_002526F0::cWeapon_GetAmmo /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int cWeapon_GetClipAmmo(Inv_2526F0* inv, int slot);
 #endif /* merge_units */
-#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_002526F0 { extern "C" int cWeapon_GetClipAmmo(Inv_2526F0* inv, int slot); } /* merge_units */
+#define cWeapon_GetClipAmmo mu_func_002526F0::cWeapon_GetClipAmmo /* merge_units */
+
 
 extern int cWeapon_AdjustMaxClips(Inv_2526F0* inv, int ammo);
 extern int sprintf(char* buf, const char* fmt, ...);
@@ -1673,16 +1713,16 @@ int cInterfaceElement_Destroy(int);
 #if 0 /* merge_units */
 int operator_delete(int );
 #endif /* merge_units */
-#define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
+
 
                           
 #if 0 /* merge_units */
 extern struct Obj_251290* cPickupMenu_PickupEntry_dtor(struct Obj_251290*, short);
 #endif /* merge_units */
-#define cPickupMenu_PickupEntry_dtor(a0, a1) ((struct Obj_251290 *)cPickupMenu_PickupEntry_dtor((void *)(a0), (a1))) /* merge_units */
 
 
-int cPickupMenu_dtor(int arg0, long long arg1) {
+
+int cPickupMenu_dtor(int arg0, long long arg1) { extern int operator_delete(int ); extern struct Obj_251290* cPickupMenu_PickupEntry_dtor(struct Obj_251290*, short); /* merge_units */
     int temp_a0;
     int temp_a0_2;
 
@@ -1709,8 +1749,6 @@ int cPickupMenu_dtor(int arg0, long long arg1) {
     return arg0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef operator_delete /* merge_units */
-#undef cPickupMenu_PickupEntry_dtor /* merge_units */
 static inline void merge_flush_func_00252FB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00252FB0 */
@@ -1798,40 +1836,64 @@ extern void __construct_array(void* p, void* ctor, void* dtor, int size, int n);
 #if 0 /* merge_units */
 extern struct Unk251350* cPickupMenu_PickupEntry_ctor(struct Unk251350*);
 #endif /* merge_units */
-#define cPickupMenu_PickupEntry_ctor(a0) ((struct Unk251350 *)cPickupMenu_PickupEntry_ctor((Unk251350 *)(a0))) /* merge_units */
+namespace mu_func_00253070 { extern "C" struct Unk251350* cPickupMenu_PickupEntry_ctor(struct Unk251350*); } /* merge_units */
+#define cPickupMenu_PickupEntry_ctor mu_func_00253070::cPickupMenu_PickupEntry_ctor /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cPickupMenu_PickupEntry_Activate(Item_253070* it, int kind, int id, int flag);
 #endif /* merge_units */
-#define cPickupMenu_PickupEntry_Activate(a0, a1, a2, a3) (cPickupMenu_PickupEntry_Activate((PickupMenuObj *)(a0), (signed char)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_00253070 { extern "C" void cPickupMenu_PickupEntry_Activate(Item_253070* it, int kind, int id, int flag); } /* merge_units */
+#define cPickupMenu_PickupEntry_Activate mu_func_00253070::cPickupMenu_PickupEntry_Activate /* merge_units */
 
+
+#if 0 /* merge_units */
 extern Widget_253070* CreateElement(void* root, char* name);
+#endif /* merge_units */
+int CreateElement(void* obj); /* merge_units */
+namespace mu_func_00253070 { extern "C" Widget_253070* CreateElement(void* root, char* name); } /* merge_units */
+#define CreateElement mu_func_00253070::CreateElement /* merge_units */
+
 extern int cBackpack_GetWeaponDbs(Owner_253070* o, int* out, int a, int n);
 extern int cBackpack_BodyIsPickupable(Owner_253070* o);
 extern int cBackpack_BodyHasDisguise(Owner_253070* o);
+#if 0 /* merge_units */
 extern int cInterfaceModel_GetChild(void* root, char* name);
+#endif /* merge_units */
+int cInterfaceModel_GetChild(...); /* merge_units */
+namespace mu_func_00253070 { extern "C" int cInterfaceModel_GetChild(void* root, char* name); } /* merge_units */
+#define cInterfaceModel_GetChild mu_func_00253070::cInterfaceModel_GetChild /* merge_units */
+
 #if 0 /* merge_units */
 extern void cAnimator_SetFrame(Widget_253070* w, float v);
 #endif /* merge_units */
-#define cAnimator_SetFrame(a0, a1) (cAnimator_SetFrame((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00253070 { extern "C" void cAnimator_SetFrame(Widget_253070* w, float v); } /* merge_units */
+#define cAnimator_SetFrame mu_func_00253070::cAnimator_SetFrame /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cAnimator_AnimateTo(Widget_253070* w, float v);
 #endif /* merge_units */
-#define cAnimator_AnimateTo(a0, a1) (cAnimator_AnimateTo((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00253070 { extern "C" void cAnimator_AnimateTo(Widget_253070* w, float v); } /* merge_units */
+#define cAnimator_AnimateTo mu_func_00253070::cAnimator_AnimateTo /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cInterfaceElement_SetText(Widget_253070* w, char* text);
 #endif /* merge_units */
-#define cInterfaceElement_SetText(a0, a1) (cInterfaceElement_SetText((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00253070 { extern "C" void cInterfaceElement_SetText(Widget_253070* w, char* text); } /* merge_units */
+#define cInterfaceElement_SetText mu_func_00253070::cInterfaceElement_SetText /* merge_units */
+
 
 
 extern char* cAgentData_GetUserName(int agent);
 #if 0 /* merge_units */
 extern void cTextArea_SetColor(Lbl_253070* l, void* color);
 #endif /* merge_units */
-#define cTextArea_SetColor(a0, a1) ((void)cTextArea_SetColor((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_00253070 { extern "C" void cTextArea_SetColor(Lbl_253070* l, void* color); } /* merge_units */
+#define cTextArea_SetColor mu_func_00253070::cTextArea_SetColor /* merge_units */
+
 
 
 extern int D_0048AEF0;
@@ -1977,6 +2039,8 @@ extern "C" Self_253070* cPickupMenu_ctor(Self_253070* self, void* root, Owner_25
 /* merge_units: generate this block's code under its own pragmas */
 #undef cPickupMenu_PickupEntry_ctor /* merge_units */
 #undef cPickupMenu_PickupEntry_Activate /* merge_units */
+#undef CreateElement /* merge_units */
+#undef cInterfaceModel_GetChild /* merge_units */
 #undef cAnimator_SetFrame /* merge_units */
 #undef cAnimator_AnimateTo /* merge_units */
 #undef cInterfaceElement_SetText /* merge_units */
@@ -1984,3 +2048,84 @@ extern "C" Self_253070* cPickupMenu_ctor(Self_253070* self, void* root, Owner_25
 static inline void merge_flush_func_00253070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00253070 */
+
+/* merge_units: begin func_002535E0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void* cInterfaceModel_GetChild(void* obj);
+#endif /* merge_units */
+
+extern int cInterfaceModel_CreateInstance(void* p);
+
+/* Resolves obj via cInterfaceModel_GetChild and forwards to cInterfaceModel_CreateInstance (0 if none). */
+int CreateElement(void* obj) { extern void* cInterfaceModel_GetChild(void* obj); /* merge_units */
+    void* p = cInterfaceModel_GetChild(obj);
+    if (p) {
+        return cInterfaceModel_CreateInstance(p);
+    }
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002535E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002535E0 */
+
+/* merge_units: begin func_00253620 */
+#pragma push /* merge_units */
+void Global_SetPickupTextColor(int r, int g, int b, float a); /* gsynth: defined below */
+typedef struct ColorArgs {
+    int r, g, b;
+    int alpha; /* float passed as a raw word */
+} ColorArgs;
+
+extern void Global_SetPickupTextColor(int r, int g, int b, float alpha);
+
+
+/* Script native: SetPickupTextColor(r, g, b, alpha). */
+int Script_SetPickupTextColor(ColorArgs* args) {
+    float alpha;
+    int b, g, r;
+    volatile int wr, wg, wb, wa;
+    wa = args->alpha;
+    alpha = *(float*)&wa;
+    wb = args->b;
+    b = wb;
+    wg = args->g;
+    g = wg;
+    wr = args->r;
+    r = wr;
+    Global_SetPickupTextColor(r, g, b, alpha);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00253620(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00253620 */
+
+/* merge_units: begin func_00253670 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern float g_PickupTextColour;
+#endif /* merge_units */
+extern char g_PickupTextColour []; /* merge_units */
+#define g_PickupTextColour (*(float*)&g_PickupTextColour) /* merge_units */
+
+extern float D_004F7E74;
+extern float D_004F7E78;
+extern float D_004F7E7C;
+extern unsigned char D_004F7E80;
+
+/* Sets the pickup text colour from 0-255 RGB and a float alpha, and marks it overridden. */
+void Global_SetPickupTextColor(int r, int g, int b, float a)
+{
+    g_PickupTextColour = r / 255.0f;
+    D_004F7E74 = g / 255.0f;
+    D_004F7E78 = b / 255.0f;
+    D_004F7E7C = a;
+    D_004F7E80 = 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef g_PickupTextColour /* merge_units */
+static inline void merge_flush_func_00253670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00253670 */

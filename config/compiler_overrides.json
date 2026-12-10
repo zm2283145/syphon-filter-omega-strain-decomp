@@ -93,7 +93,6 @@
   "main/func_0020C1D0": "cwps2-3.0b38",
   "main/func_0020C230": "cwps2-3.0b38",
   "main/func_002AE010": "cwps2-3.0b38",
-  "main/func_002AFF80": "cwps2-3.0b38",
   "main/func_00462F40": "cwps2-3.0b38",
   "main/func_004645D0": "cwps2-3.0b38",
   "main/message/message_464790": "cwps2-3.0b38",
@@ -168,7 +167,7 @@
   "main/func_00165270": "cwps2-3.0b38",
   "main/func_00165310": "cwps2-3.0b38",
   "main/func_00165370": "cwps2-3.0b38",
-  "main/func_00177F60": "cwps2-3.0b38",
+  "SFOGame/Source/player/func_00177F60": "cwps2-3.0b38",
   "main/func_001810D0": "cwps2-3.0b38",
   "main/func_0020A610": "cwps2-3.0b38",
   "main/func_0020BAE0": "cwps2-3.0b38",
@@ -658,7 +657,6 @@
   "main/func_00180BD0": "cwps2-3.0b38",
   "main/AgentData/AgentData_337F50": "cwps2-3.0b38",
   "main/AgentData/AgentData_338560": "cwps2-3.0b38",
-  "main/func_00339270": "cwps2-3.0b38",
   "main/func_00339880": "cwps2-3.0b38",
   "main/func_00339E30": "cwps2-3.0b38",
   "main/func_0033AD90": "cwps2-3.0b38",
@@ -852,7 +850,6 @@
   "lib/func_002FF4D8": "ee-gcc2.96-G0",
   "main/func_003C5EA0": "cwps2-3.0b38",
   "main/func_003F6180": "cwps2-3.0b38",
-  "main/func_00338B60": "cwps2-3.0b38",
   "CW_PS2Support/gcc_wrapper": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd_2": "cwps2-3.0b38",
@@ -2039,5 +2036,7 @@
   "lib/medius/medius_122": "ee-gcc2.96-G0",
   "lib/rt_xmlparse/rt_xmlparse": "ee-gcc2.96",
   "lib/libinsck/libinsck_4": "ee-gcc2.9-991111",
-  "lib/libinsck/libinsck_5": "ee-gcc2.9-991111"
+  "lib/libinsck/libinsck_5": "ee-gcc2.9-991111",
+  "SFOGame/Source/GuiNetAgencyCell_3": "cwps2-3.0b38",
+  "main/AgentData/AgentData_2": "cwps2-3.0b38"
 }

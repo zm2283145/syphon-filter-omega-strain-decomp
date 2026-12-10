@@ -1,5 +1,17 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Orphan and sinit attribution (orph1)
+
+Every orphan `main/func_*` and `main/sinit/*` unit has a proposed module,
+confidence level and evidence in `attribution.tsv` (scripts
+`attrib_core.py`/`attrib2.py` are in the evidence folder). Only 6 units
+merged: 3,696 -> 3,692. What would unlock more:
+- **Region-aware merging.** Most high-confidence orphans border parts that
+  `region_hunks.json` references, so those hunks would have to be retargeted.
+- **A sinit section split.** Each sinit would need to be emitted into a
+  dedicated section that the linker script places in the sinit block.
+Evidence: `build/agents/copilot_source_merge_20261204_goal/orph1/`.
+
 ## Naming round 14
 
 Seven names applied (list and evidence in PROGRESS.md and the evidence

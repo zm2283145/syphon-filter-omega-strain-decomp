@@ -1,6 +1,33 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, naming round 14)
+## Latest verified snapshot (2026-12-10, orphan attribution orph1)
+
+All 535 orphan `main/func_*` units and all 203 `main/sinit/*` units now
+have a proposed source module:
+
+| | high | medium | low |
+|---|---|---|---|
+| orphans | 52 | 173 | 310 |
+| sinits | 90 | 32 | 81 |
+
+The table and its evidence are in the evidence folder (`attribution.tsv`).
+- 10 high-confidence orphans moved into `main/AgentData`, `GuiNetAgencyCell`,
+  `player`, `GuiAccountLogin` and `GuiOnlineOptions`.
+- 6 of those merged with neighbours: 3,696 -> 3,692 units. The other 4
+  border parts that are referenced by region manifests, so they stay as
+  single units for now.
+- The sinits are not merged. CW gives each function its own `.text`
+  section and ignores section pragmas, so a merged TU cannot put its
+  initializer back into the separate sinit block at 0x4C3700 without
+  configure and linker work.
+- The `lib/medius` MW stubs between GCC stubs cannot share a TU, so they
+  are attributed low.
+
+US SHA-256 unchanged
+(`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`).
+PAL 14,342 / 14,342 (485); Korean 14,311 / 14,342 (734). No losses.
+
+## Previous verified snapshot (2026-12-07, naming round 14)
 
 Seven more `func_` names recovered (3 high, 4 medium confidence):
 `std_vector_cAreaEffectPtr_ctor` (0x0025DBA0),

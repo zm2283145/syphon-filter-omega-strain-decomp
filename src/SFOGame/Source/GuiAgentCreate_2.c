@@ -1,12 +1,13 @@
 /*
- * SFOGame/Source/GuiAgentCreate: 5 files, 0028B390-0028BA90
+ * SFOGame/Source/GuiAgentCreate: 7 files, 0028B390-0028C0C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_0028B390 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #include "types.h"
 
 extern int strcmp(const char*, const char*);
@@ -47,7 +48,9 @@ extern char D_004A9920[];
 void SKL_RemoveBlanks(Blk_0028B3C0* b);
 #endif /* merge_units */
 void SKL_RemoveBlanks(void*); /* merge_units */
-#define SKL_RemoveBlanks(a0) (SKL_RemoveBlanks((void *)(a0))) /* merge_units */
+namespace mu_func_0028B3C0 { extern "C" void SKL_RemoveBlanks(Blk_0028B3C0* b); } /* merge_units */
+#define SKL_RemoveBlanks mu_func_0028B3C0::SKL_RemoveBlanks /* merge_units */
+
 
 void* cGameSystem_GetAgentData(void* a, int b);
 char* cAgentData_GetUserName(void* ag);
@@ -56,7 +59,9 @@ void GuiAgentCreate_NextScreen(Self_0028B3C0* self);
 #endif /* merge_units */
 struct Screen; /* merge_units */
 void GuiAgentCreate_NextScreen(Screen* self); /* merge_units */
-#define GuiAgentCreate_NextScreen(a0) (GuiAgentCreate_NextScreen((Screen *)(a0))) /* merge_units */
+namespace mu_func_0028B3C0 { extern "C" void GuiAgentCreate_NextScreen(Self_0028B3C0* self); } /* merge_units */
+#define GuiAgentCreate_NextScreen mu_func_0028B3C0::GuiAgentCreate_NextScreen /* merge_units */
+
 
 void* Gui_Manager(void);
 void* GuiManager_OpenGui(void* a, char* b, char* c);
@@ -65,13 +70,22 @@ void GuiKeyboard_Display(void* pg, char* title, char* text, Self_0028B3C0* self,
 void* Gui_Canvas(void);
 void GuiCanvas_Transition(void* a, void* b, void* c);
 void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
+#if 0 /* merge_units */
 void RecurseChildrenFocusable(void* p);
+#endif /* merge_units */
+class ChildWidget; /* merge_units */
+void RecurseChildrenFocusable(ChildWidget* o); /* merge_units */
+namespace mu_func_0028B3C0 { extern "C" void RecurseChildrenFocusable(void* p); } /* merge_units */
+#define RecurseChildrenFocusable mu_func_0028B3C0::RecurseChildrenFocusable /* merge_units */
+
 #if 0 /* merge_units */
 void RecurseChildrenNotFocusable(void* p);
 #endif /* merge_units */
 class ChildWidget; /* merge_units */
 void RecurseChildrenNotFocusable(ChildWidget* o); /* merge_units */
-#define RecurseChildrenNotFocusable(a0) (RecurseChildrenNotFocusable((ChildWidget *)(a0))) /* merge_units */
+namespace mu_func_0028B3C0 { extern "C" void RecurseChildrenNotFocusable(void* p); } /* merge_units */
+#define RecurseChildrenNotFocusable mu_func_0028B3C0::RecurseChildrenNotFocusable /* merge_units */
+
 
 void GuiCanvas_SetFocus(void* ui, void* w);
 void GuiAgentCreate_UserInterface(Self_0028B3C0* self, int a, int b);
@@ -167,6 +181,7 @@ extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
 }
 #undef SKL_RemoveBlanks /* merge_units */
 #undef GuiAgentCreate_NextScreen /* merge_units */
+#undef RecurseChildrenFocusable /* merge_units */
 #undef RecurseChildrenNotFocusable /* merge_units */
 static inline void merge_flush_func_0028B3C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -183,7 +198,7 @@ static inline void merge_flush_func_0028B3C0(void) {} /* merge_units */
 #if 0 /* merge_units */
 int strcmp(const void *, const void *);
 #endif /* merge_units */
-#define strcmp(a0, a1) (strcmp((const char *)(a0), (const char *)(a1))) /* merge_units */
+
 
 
 #pragma cplusplus on
@@ -220,45 +235,64 @@ struct Cfg { char pad[0x59D]; unsigned char b59D; };
 struct Holder { Cfg* cfg; };
 extern "C" {
 extern char D_004A9930[], D_004A9940[], D_004A9950[], D_004A9960[];
+#if 0 /* merge_units */
 extern int D_004FFC04;
+#endif /* merge_units */
+extern char D_004FFC04 []; /* merge_units */
+#define D_004FFC04 (*(int*)&D_004FFC04) /* merge_units */
+
 extern Holder g_MemCard;
 extern char g_AgentPartCache[];
 #if 0 /* merge_units */
 void SKL_RemoveBlanks(Look* l);
 #endif /* merge_units */
-#define SKL_RemoveBlanks(a0) (SKL_RemoveBlanks((void *)(a0))) /* merge_units */
+namespace mu_func_0028BA90 { extern "C" void SKL_RemoveBlanks(Look* l); } /* merge_units */
+#define SKL_RemoveBlanks mu_func_0028BA90::SKL_RemoveBlanks /* merge_units */
+
 
 void Monster_RestoreLockedPartsTex(void* p);
 #if 0 /* merge_units */
 Agent* cGameSystem_GetAgentData(void* p, int i);
 #endif /* merge_units */
-#define cGameSystem_GetAgentData(a0, a1) ((Agent *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
+namespace mu_func_0028BA90 { extern "C" Agent* cGameSystem_GetAgentData(void* p, int i); } /* merge_units */
+#define cGameSystem_GetAgentData mu_func_0028BA90::cGameSystem_GetAgentData /* merge_units */
+
 
 void cAgentData_SetSkl(Agent* a, Look* l);
 #if 0 /* merge_units */
 int Gui_Manager(void);
 #endif /* merge_units */
-#define Gui_Manager() ((int)Gui_Manager()) /* merge_units */
+namespace mu_func_0028BA90 { extern "C" int Gui_Manager(void); } /* merge_units */
+#define Gui_Manager mu_func_0028BA90::Gui_Manager /* merge_units */
+
 
 #if 0 /* merge_units */
 int Gui_Canvas(void);
 #endif /* merge_units */
-#define Gui_Canvas() ((int)Gui_Canvas()) /* merge_units */
+namespace mu_func_0028BA90 { extern "C" int Gui_Canvas(void); } /* merge_units */
+#define Gui_Canvas mu_func_0028BA90::Gui_Canvas /* merge_units */
+
 
 #if 0 /* merge_units */
 int GuiManager_OpenGui(int list, char* a, char* b);
 #endif /* merge_units */
-#define GuiManager_OpenGui(a0, a1, a2) ((int)GuiManager_OpenGui((void *)(a0), (a1), (a2))) /* merge_units */
+namespace mu_func_0028BA90 { extern "C" int GuiManager_OpenGui(int list, char* a, char* b); } /* merge_units */
+#define GuiManager_OpenGui mu_func_0028BA90::GuiManager_OpenGui /* merge_units */
+
 
 #if 0 /* merge_units */
 void GuiCanvas_Transition(int stack, Screen* s, int n);
 #endif /* merge_units */
-#define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+namespace mu_func_0028BA90 { extern "C" void GuiCanvas_Transition(int stack, Screen* s, int n); } /* merge_units */
+#define GuiCanvas_Transition mu_func_0028BA90::GuiCanvas_Transition /* merge_units */
+
 
 #if 0 /* merge_units */
 int nGlobalization_GetString_charP(char* s);
 #endif /* merge_units */
-#define nGlobalization_GetString_charP(a0) ((int)nGlobalization_GetString_charP((a0))) /* merge_units */
+namespace mu_func_0028BA90 { extern "C" int nGlobalization_GetString_charP(char* s); } /* merge_units */
+#define nGlobalization_GetString_charP mu_func_0028BA90::nGlobalization_GetString_charP /* merge_units */
+
 
 void cGameFrontEnd_PushMessageBox(int a, int b, int t1, int t2, Screen* s, int c REGION_PAL_ARG(int) REGION_KARG(int));
 }
@@ -290,7 +324,7 @@ extern "C" void GuiAgentCreate_NextScreen(Screen* self)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef strcmp /* merge_units */
+#undef D_004FFC04 /* merge_units */
 #undef SKL_RemoveBlanks /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef Gui_Manager /* merge_units */
@@ -304,7 +338,6 @@ static inline void merge_flush_func_0028BA90(void) {} /* merge_units */
 
 /* merge_units: begin func_0028BBE0 */
 #pragma push /* merge_units */
-#define strcmp(a0, a1) (strcmp((const char *)(a0), (const char *)(a1))) /* merge_units */
 #pragma cplusplus on
 struct W_0028BBE0 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -332,6 +365,7 @@ extern Ui_0028BBE0* D_004FFC04;
 #define D_004FFC04 (*(Ui_0028BBE0 **)&D_004FFC04) /* merge_units */
 
 
+
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 void GuiAgentCreate_UserInterfaceNextButton(Self_0028BBE0* self, char* n);
 void RecurseChildrenHide(void* p);
@@ -344,14 +378,18 @@ void GuiTextWidget_SetText(W_0028BBE0* w, char* s, int a);
 #if 0 /* merge_units */
 void GuiAgentCreate_NextScreen(Self_0028BBE0* self);
 #endif /* merge_units */
-#define GuiAgentCreate_NextScreen(a0) (GuiAgentCreate_NextScreen((Screen *)(a0))) /* merge_units */
+namespace mu_func_0028BBE0 { extern "C" void GuiAgentCreate_NextScreen(Self_0028BBE0* self); } /* merge_units */
+#define GuiAgentCreate_NextScreen mu_func_0028BBE0::GuiAgentCreate_NextScreen /* merge_units */
+
 
 void cAgentData_Create(void* ag, int a, int b);
 
 #if 0 /* merge_units */
 void GuiCanvas_Transition(void* ui, Self_0028BBE0* self, void* pg);
 #endif /* merge_units */
-#define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((a0), (void *)(a1), (a2))) /* merge_units */
+namespace mu_func_0028BBE0 { extern "C" void GuiCanvas_Transition(void* ui, Self_0028BBE0* self, void* pg); } /* merge_units */
+#define GuiCanvas_Transition mu_func_0028BBE0::GuiCanvas_Transition /* merge_units */
+
 
 
 int GuiWidget_onMessage(Self_0028BBE0* self, Src_0028BBE0* w, int msg, int sub, char* text);
@@ -437,7 +475,6 @@ extern "C" int GuiAgentCreate_onMessage(Self_0028BBE0* self, Src_0028BBE0* w, in
     return GuiWidget_onMessage(self, w, msg, sub, text);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef strcmp /* merge_units */
 #undef D_004FFC04 /* merge_units */
 #undef GuiAgentCreate_NextScreen /* merge_units */
 #undef GuiCanvas_Transition /* merge_units */
@@ -477,3 +514,86 @@ void RecurseChildrenNotFocusable(ChildWidget* o)
 static inline void merge_flush_func_0028BF90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0028BF90 */
+
+/* merge_units: begin func_0028C090 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: GuiAgentCreate.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0028C090 { extern "C" /* merge_units */
+Word* cLListIterator_GuiWidgetPtr_ctor_listR(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR mu_func_0028C090::cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0028C090 { extern "C" /* merge_units */
+void std_list_GuiWidgetPtr_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_list_GuiWidgetPtr_end mu_func_0028C090::std_list_GuiWidgetPtr_end /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0028C090 { extern "C" /* merge_units */
+Word* std_list_GuiWidgetPtr_generic_iterator_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor mu_func_0028C090::std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+static inline void merge_flush_func_0028C090(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0028C090 */
+
+/* merge_units: begin func_0028C0C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Set flags 4 and 0x80 on every other child of the given type. */
+extern "C" {
+void RecurseChildrenFocusable(ChildWidget* o);
+}
+static inline ChildWidget* cast28C0C0(ChildWidget* w)
+{
+    return (w && w->IsA(D_004A9870)) ? w : 0;
+}
+void RecurseChildrenFocusable(ChildWidget* o)
+{
+    ChildIter e;
+    void* l;
+    ChildNode* n;
+    if (o == 0) return;
+    n = ChildList_Begin(CHILD_LIST(o));
+    l = CHILD_LIST(o);
+    for (; ChildList_End(&e, l), n != e.p; n = n->next) {
+        ChildWidget* c = n->obj;
+        if (c != o) {
+            if (cast28C0C0(c)) {
+                n->obj->flags |= 4;
+                n->obj->flags |= 0x80;
+            }
+        }
+    }
+}
+static inline void merge_flush_func_0028C0C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0028C0C0 */

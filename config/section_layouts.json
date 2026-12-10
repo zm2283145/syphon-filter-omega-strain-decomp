@@ -624,17 +624,6 @@
       "D_004E10C0"
     ]
   },
-  "SFOGame/Source/GuiWeaponDisplay": {
-    "merge_data/d_004C0400": [
-      "@18"
-    ],
-    "merge_data/d_004C0420": [
-      "D_004C0420"
-    ],
-    "merge_data/d_004E11A0": [
-      "D_004E11A0"
-    ]
-  },
   "Libs/SFOLobby/SFOLobby/SFO_MGCL": {
     "merge_data/d_004976D8": [
       "D_004976D8"
@@ -4404,6 +4393,20 @@
     ],
     "merge_data/d_004AB6D8": [
       "D_004AB6D8"
+    ]
+  },
+  "SFOGame/Source/GuiWeaponDisplay": {
+    "merge_data/d_004976C8": [
+      "dat_004976C8"
+    ],
+    "merge_data/d_004C0400": [
+      "@18"
+    ],
+    "merge_data/d_004C0420": [
+      "D_004C0420"
+    ],
+    "merge_data/d_004E11A0": [
+      "D_004E11A0"
     ]
   }
 }

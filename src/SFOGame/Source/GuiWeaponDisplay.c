@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiWeaponDisplay: 7 files, 004404E0-00440550
+ * SFOGame/Source/GuiWeaponDisplay: 9 files, 004404E0-004411F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -31,17 +31,21 @@ extern "C" void GuiWeaponDisplay_GetClassName();
 char* GuiWeaponDisplay_GetClassName(void); /* merge_units */
 #define GuiWeaponDisplay_GetClassName() ((void)GuiWeaponDisplay_GetClassName()) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiWeaponDisplay_IsClass();
 #endif /* merge_units */
 int GuiWeaponDisplay_IsClass(void* self, const char* name); /* merge_units */
-#define GuiWeaponDisplay_IsClass() ((void)GuiWeaponDisplay_IsClass()) /* merge_units */
+#define GuiWeaponDisplay_IsClass(a0, a1) ((void)GuiWeaponDisplay_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiWeaponDisplay_onRender();
 #endif /* merge_units */
 struct Ent; /* merge_units */
 void GuiWeaponDisplay_onRender(Ent* e); /* merge_units */
+#define GuiWeaponDisplay_onRender(a0) (GuiWeaponDisplay_onRender((Ent *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiWeaponDisplay_onAdvanceTime();
@@ -49,7 +53,14 @@ extern "C" void GuiWeaponDisplay_onAdvanceTime();
 struct WeaponDisplay; /* merge_units */
 void GuiWeaponDisplay_onAdvanceTime(WeaponDisplay* self, float dt); /* merge_units */
 
+
+#if 0 /* merge_units */
 extern "C" void GuiWeaponDisplay_onAdd();
+#endif /* merge_units */
+struct Screen; /* merge_units */
+void GuiWeaponDisplay_onAdd(Screen* self); /* merge_units */
+#define GuiWeaponDisplay_onAdd(a0) (GuiWeaponDisplay_onAdd((Screen *)(a0))) /* merge_units */
+
 extern void * const D_004E11A0[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
@@ -66,6 +77,8 @@ extern "C" VtableObject* GuiWeaponDisplay_dtor(VtableObject* self, short deleteF
 void * const D_004E11A0[24] = { (void*)0x0, (void*)0x0, (void*)GuiWeaponDisplay_dtor, (void*)GuiWeaponDisplay_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiWeaponDisplay_onRender, (void*)GuiWidget_onAction, (void*)GuiWeaponDisplay_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiWeaponDisplay_GetClassName, (void*)GuiWeaponDisplay_IsClass, (void*)0x0 };
 #undef GuiWeaponDisplay_GetClassName /* merge_units */
 #undef GuiWeaponDisplay_IsClass /* merge_units */
+#undef GuiWeaponDisplay_onRender /* merge_units */
+#undef GuiWeaponDisplay_onAdd /* merge_units */
 static inline void merge_flush_guiMLTextWidget_4404E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end guiMLTextWidget_4404E0 */
@@ -338,6 +351,7 @@ void GuiTextWidget_SetText(int, char*, int);
 
 
 
+
 extern int g_WeaponDatabase;
 }
 
@@ -376,3 +390,82 @@ extern "C" void GuiWeaponDisplay_SetWeapon(char* self, int id) {
 static inline void merge_flush_func_00441060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00441060 */
+
+/* merge_units: begin func_00441180 */
+#pragma push /* merge_units */
+#pragma push
+#pragma optimize_for_size on
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+struct Widget {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual int IsA(void* type); /* +0x58 */
+};
+
+extern "C" char D_004C03A0[];
+static void * const dat_004976C8[2] = { (void*)D_004C03A0, (void*)0x0 };
+extern char D_004A7520[];
+extern "C" void GuiWidget_onAdd(void* self);
+extern "C" Widget* GuiWidget_FindChild_charP(void* self, int id);
+typedef struct Screen { char pad[0xA0]; Widget* child; /* +0xA0 */ } Screen;
+
+/* GuiWidget_onAdd, then caches the (*(int*)dat_004976C8) child at +0xA0 if it is of type D_004A7520 (virtual +0x58), else 0. */
+extern "C" void GuiWeaponDisplay_onAdd(Screen* self)
+{
+    Widget* child;
+    GuiWidget_onAdd(self);
+    child = GuiWidget_FindChild_charP(self, (*(int*)dat_004976C8));
+    if (!child || !child->IsA(D_004A7520))
+    child = 0;
+    self->child = child;
+}
+#pragma pop
+static inline void merge_flush_func_00441180(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00441180 */
+
+/* merge_units: begin func_004411F0 */
+#pragma push /* merge_units */
+#pragma peephole off
+#pragma cplusplus on
+/* VU0 identity-matrix store (vf0/qmfc2/pexcw): no C equivalent. gcc-style asm
+   (not asm{}) so the trailing stores schedule like retail. */
+static inline void UnitMtx(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
+
+typedef struct { float m[4][4]; } __attribute__((aligned(16))) Mtx_004411F0;
+
+typedef struct Obj4411F0 {
+    void* vtable;
+    char pad04[0x44];
+    int unk48;
+    int unk4C;
+    int unk50;
+    float unk54;
+    char pad58[0x8];
+    Mtx_004411F0 mtx;
+    int unkA0;
+    unsigned char unkA4;
+} Obj4411F0;
+
+extern "C" {
+void GuiWidget_ctor(void*);
+}
+extern "C" Obj4411F0* GuiWeaponDisplay_ctor(Obj4411F0* self) {
+    GuiWidget_ctor(self);
+    self->vtable = (void*)D_004E11A0;
+    self->unk48 = -1;
+    self->unk4C = 0;
+    self->unk50 = 0;
+    UnitMtx(&self->mtx);
+    self->unkA0 = 0;
+    self->unk54 = 0.0f;
+    self->unkA4 = 1;
+    return self;
+}
+static inline void merge_flush_func_004411F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004411F0 */

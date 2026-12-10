@@ -143820,7 +143820,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 53,
+  "line": 58,
   "before": [
    "extern Color D_00587D40;",
    "extern \"C\" void GuiWidget_onAdd(Screen* self);",
@@ -143854,7 +143854,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 59,
+  "line": 64,
   "before": [
    "#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */",
    "    return (obj && obj->IsA(D_004AA640)) ? obj : 0;",
@@ -143886,7 +143886,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 64,
+  "line": 69,
   "before": [
    "    return obj;",
    "#endif",
@@ -143920,7 +143920,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 70,
+  "line": 75,
   "before": [
    "#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */",
    "    return (obj && obj->IsA(D_004AAE00)) ? obj : 0;",
@@ -143952,7 +143952,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 75,
+  "line": 80,
   "before": [
    "    return obj;",
    "#endif",
@@ -143986,7 +143986,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 81,
+  "line": 86,
   "before": [
    "#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */",
    "    return (obj && obj->IsA(D_004C1D10)) ? obj : 0;",
@@ -144018,7 +144018,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 103,
+  "line": 108,
   "before": [
    "        SetColor(self->panel, D_00587D40);",
    "        self->panel->icon = AsIcon(GuiWidget_FindChild_charP(self, D_004C19B0));",
@@ -144037,22 +144037,22 @@
    "    }",
    "    self->list = AsList(GuiWidget_FindChild_charP(self, \"sub_titles\"));",
    "}",
+   "#pragma pop",
    "static inline void merge_flush_message_454910(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end message_454910 */"
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "    }",
    "    self->list = AsList(GuiWidget_FindChild_charP(self, \"sub_titles\"));",
    "}",
+   "#pragma pop",
    "static inline void merge_flush_message_454910(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end message_454910 */"
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_9.c",
-  "line": 100,
+  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
+  "line": 217,
   "before": [
    "        return 1;",
    "    }",

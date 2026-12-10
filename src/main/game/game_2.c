@@ -1,5 +1,5 @@
 /*
- * main/game: 10 files, 0013B0C0-0013B340
+ * main/game: 12 files, 0013B0C0-0013B500
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -74,10 +74,13 @@ static inline void merge_flush_func_0013B160(void) {} /* merge_units */
 /* merge_units: begin func_0013B190 */
 #pragma push /* merge_units */
 #pragma cplusplus on
+namespace game2_pmc { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); }
+#define cMemMan_Allocate game2_pmc::cMemMan_Allocate
 #include "payload_message_clone.h"
 
 extern "C" { char D_0049AED0[] = "los.hh"; }
 DEFINE_PAYLOAD_MESSAGE_CLONE(cLosResultReadyMessage_Clone, 0xD0, D_0049AED0, 0x1A8, D_004D91C0, cLosResult_ctor_cLosResultR)
+#undef cMemMan_Allocate
 static inline void merge_flush_func_0013B190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0013B190 */
@@ -97,11 +100,7 @@ static inline void merge_flush_func_0013B260(void) {} /* merge_units */
 #pragma cplusplus on
 struct E1EEEC0 { int w[4]; };
 struct V1EEEC0 { int capacity; int count; E1EEEC0* data; };
-#if 0 /* merge_units */
 extern "C" void* cArray_int_dtor(void* e, short flags);
-#endif /* merge_units */
-extern "C" void* cArray_int_dtor(void* self, short deleteFlag); /* merge_units */
-#define cArray_int_dtor(a0, a1) ((void)cArray_int_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 extern "C" void std_vector_deleter_cArray_int_clear(V1EEEC0* v)
 {
@@ -113,7 +112,6 @@ extern "C" void std_vector_deleter_cArray_int_clear(V1EEEC0* v)
     }
     v->count = 0;
 }
-#undef cArray_int_dtor /* merge_units */
 static inline void merge_flush_func_0013B270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0013B270 */
@@ -169,11 +167,20 @@ typedef struct StrObj {
 } StrObj;
 
 extern int strlen(const char* s); /* strlen */
+#if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_reserve(StrObj* str, int capacity);
-extern void std_basic_string_char_char_traits_char_do_replace(StrObj* str, int pos, int count, const char* first, const char* last, char alloc);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TStr; /* merge_units */
+#pragma pop /* merge_units */
+void std_basic_string_char_char_traits_char_reserve(struct TStr* self, unsigned int n); /* merge_units */
+#define std_basic_string_char_char_traits_char_reserve(a0, a1) (std_basic_string_char_char_traits_char_reserve((void *)(a0), (unsigned int)(a1))) /* merge_units */
+
 
 /* String constructor from a C string. */
 StrObj* std_basic_string_char_char_traits_char_ctor_charP(StrObj* self, const char* cstr) {
+    extern void std_basic_string_char_char_traits_char_do_replace(StrObj* str, int pos, int count, const char* first, const char* last, char alloc);
     volatile char alloc[4];
     int len;
     self->w0 = 0;
@@ -184,6 +191,30 @@ StrObj* std_basic_string_char_char_traits_char_ctor_charP(StrObj* self, const ch
     std_basic_string_char_char_traits_char_do_replace(self, 0, 0, cstr, cstr + len, alloc[0]);
     return self;
 }
+#undef std_basic_string_char_char_traits_char_reserve /* merge_units */
 static inline void merge_flush_func_0013B480(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0013B480 */
+
+/* merge_units: begin func_0013B500 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_replace_range_xd.h"
+
+extern "C" { char D_0049AD10[] = "basic_string: out_of_range"; }
+extern "C" { char D_0049AD30[] = "basic_string: length_error"; }
+DEFINE_STRING_REPLACE_RANGE_XD(std_basic_string_char_char_traits_char_do_replace, D_0049AD10, D_0049AD30, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00489BE8, D_00489BF0, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP, String_Dtor)
+static inline void merge_flush_func_0013B500(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013B500 */
+
+/* merge_units: begin func_0013B970 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_reserve.h"
+
+extern "C" { char D_0049AD50[] = "basic_string::reserve length_error"; }
+DEFINE_STRING_RESERVE(std_basic_string_char_char_traits_char_reserve, D_0049AD50, D_0049ADE0, 0x5C, D_0049AE90, 0x64)
+static inline void merge_flush_func_0013B970(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013B970 */

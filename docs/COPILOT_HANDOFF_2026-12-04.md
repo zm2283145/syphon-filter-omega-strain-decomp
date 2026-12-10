@@ -1,5 +1,12 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Game merge batch gm4
+
+-20 units (3,646 -> 3,626). This batch has byte-neutral hand fixes: a shared
+cMemMan_Allocate/Deallocate prototype with call-site casts, and per-part
+namespace aliases. Of the 79 split points left, 55 are code differs/length.
+Evidence: `build/agents/copilot_source_merge_20261204_goal/gm4/`.
+
 ## Game merge batch gm3
 
 -18 units (3,664 -> 3,646). This batch has four more `merge_units.py`

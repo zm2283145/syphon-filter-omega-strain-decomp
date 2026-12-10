@@ -1369,6 +1369,8 @@ def cxx_local(it, name, label):
     second extern "C" declaration with another type there)."""
     d = re.sub(r'^\s*extern\s+"C"\s*', "", it.text.strip())
     d = re.sub(r"^\s*extern\s+", "", d).rstrip().rstrip(";")
+    # one line, so that a later merge of the file drops all of it with the tagged lines
+    d = re.sub(r"\s*\n\s*", " ", d)
     ns = f"mu_{label}"
     return (f'namespace {ns} {{ extern "C" {d}; }} {TAG}\n'
             f"#define {name} {ns}::{name} {TAG}\n")
@@ -1392,7 +1394,7 @@ def with_local_decls(text, local):
                      for n, d in local.items() if re.search(r"\b" + re.escape(n) + r"\b", body)]
             if not decls:
                 return text
-            decls = [re.sub(r"/\*.*?\*/|//[^\n]*", "", d, flags=re.S).strip() for d in decls]
+            decls = [re.sub(r"\s*\n\s*", " ", re.sub(r"/\*.*?\*/|//[^\n]*", "", d, flags=re.S).strip()) for d in decls]
             return text[:e] + " " + " ".join(d.rstrip(";").rstrip() + ";" for d in decls) + f" {TAG}" + text[e:]
     return text
 
@@ -1470,8 +1472,15 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     leaky = []
     for ci in range(len(chunks)):
         later = set()
+        redefined = set()
         for j in range(ci + 1, len(chunks)):
-            later |= chunk_ids[j] - chunk_defs[j]
+            if chunks[ci].src is not None and chunks[j].src == chunks[ci].src:
+                # a later block of the same (already merged) file: it relied on the
+                # macro staying defined there (its own identical #define was dropped)
+                continue
+            # a block after a later redefinition uses that one, not this block's
+            later |= (chunk_ids[j] - chunk_defs[j]) - redefined
+            redefined |= chunk_defs[j]
         leaky.append({n for n in chunk_defs[ci] & later if n not in header_macros()})
     carried = {}  # function -> call macro of the latest block that declared it with one
     obj_carried = {}  # object -> object macro of the latest block that declared it with one
@@ -1862,6 +1871,20 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                         ftype = c_text(p[1][:k] + ["(", "*", ")"] + p[1][k + 1:])
                         block.append(f"#define {p[0]} (({ftype}){p[0]}) {TAG}\n")
                         undefs.append(p[0])
+                    block_plain.add(p[0])
+                    continue
+                elif cast == LOCAL and p and p[0] in prev_named and p[0] not in protos and p[0] not in macros \
+                        and p[0] not in hdr_sigs and (ci, p[0]) not in kr and local_ok(it, p, cxx, in_c, here):
+                    # an earlier block's macro invocation may declare the function with
+                    # another prototype (e.g. a vector clone's swap helper): the block
+                    # declares it again in its own scope, as for a conflicting prototype
+                    block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n")
+                    if cxx:
+                        block.append(cxx_local(it, p[0], c.label))
+                        undefs.append(p[0])
+                        block_local_x[p[0]] = it.text.strip()
+                    else:
+                        block_local[p[0]] = it.text.strip()
                     block_plain.add(p[0])
                     continue
                 elif cast and not p and (o := obj_form(it)) and len(pinned.get(o[0], ())) == 3 \

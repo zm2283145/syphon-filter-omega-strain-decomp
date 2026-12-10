@@ -476,6 +476,20 @@ How each block is put together:
     `<name>_<address>` when an earlier block or a later block's header has a
     different definition. The macros only name `extern "C"` functions, so
     the rename is symbol-neutral (GameGOBJ `Elem16`, human `Elem60`).
+- **gm4 consistency fixes** (each still only accepted through the byte check):
+  - *Macro-declared prototypes.* A prototype that an earlier block declared
+    only through a macro (e.g. `DEFINE_...` helpers) counts as the previous
+    named declaration when choosing the cast macro for a later block.
+  - *One-line local declarations.* `cxx_local` namespace declarations and
+    the function-local declarations of `with_local_decls` are joined onto
+    one line, so a multi-line source prototype cannot leave a dangling line
+    outside the tagged region.
+  - *Leaky block macros and re-merges.* When a block's `#define` is checked
+    for later use, later blocks of the same already-merged source file are
+    ignored (they relied on the macro staying defined; their own identical
+    define had been dropped as a duplicate), and names a later block
+    redefines itself stop counting as uses of this block's macro. Such a
+    macro is no longer `#undef`'d at the end of its block (Generator `V5`).
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

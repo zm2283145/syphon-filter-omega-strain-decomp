@@ -1,7 +1,30 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-10, game merge batch gm3)
+## Latest verified snapshot (2026-12-10, game merge batch gm4)
 
+More declaration fixes: 3,646 -> 3,626 units (-20). Modules merged:
+main/game, ai, humanIk, humanCollision, Generator, NIEvent,
+GuiEquipmentModify, gameobj, main/ska, main/interface_model,
+globalization and DME.
+
+The hand fixes are byte-neutral:
+- a shared `cMemMan_Allocate`/`cMemMan_Deallocate` prototype, with
+  casts at the call sites;
+- per-part namespace aliases.
+
+79 split points remain:
+- 55 code differs/length;
+- 11 overload conflicts;
+- 6 other compile errors;
+- 3 implicit declarations;
+- 3 redeclarations;
+- 1 section layout.
+
+US SHA-256 unchanged
+(`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`).
+PAL 14,342 / 14,342 (485); Korean 14,311 / 14,342 (734). No losses.
+
+## Previous verified snapshot (2026-12-10, game merge batch gm3)
 More declaration fixes: 3,664 -> 3,646 units (-18). Modules merged:
 hotbox, gameCamera, human, main/human, humanCollision, main/GameGOBJ,
 backpack, GuiEquipmentSetup, GuiMissionList, GuiSlideShow,

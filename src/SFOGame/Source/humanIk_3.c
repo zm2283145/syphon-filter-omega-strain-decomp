@@ -1,8 +1,323 @@
 /*
- * SFOGame/Source/humanIk: 9 files, 001DD6A0-001DF1F0
+ * SFOGame/Source/humanIk: 16 files, 001DD0C0-001DF4D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_001DD0C0 */
+#pragma push /* merge_units */
+/* Bounded push of a SegPair into a 6-entry list; member-wise copies (pointer-temp placement steers mw38 coloring). */
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+typedef struct Seg { V4 p; V4 q; signed char f; } Seg;
+typedef struct SegPair { Seg a; Seg b; } SegPair;
+typedef struct SegList { unsigned int n; SegPair e[6]; } SegList;
+#pragma peephole off
+#pragma opt_propagation off
+void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(SegList* l, const SegPair* s)
+{
+    if (l->n < 6) {
+        SegPair* e;
+        V4* dbq;
+        const V4* sbq;
+        V4* daq;
+        const V4* saq;
+        V4* dbp;
+        const V4* sbp;
+        e = &l->e[l->n];
+        asm { .set reorder } /* scheduling barrier */
+        e->a.p = s->a.p;
+        daq = &e->a.q;
+        saq = &s->a.q;
+        *daq = *saq;
+        dbp = &e->b.p;
+        sbp = &s->b.p;
+        e->a.f = s->a.f;
+        dbq = &e->b.q;
+        sbq = &s->b.q;
+        *dbp = *sbp;
+        *dbq = *sbq;
+        e->b.f = s->b.f;
+        l->n++;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001DD0C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DD0C0 */
+
+/* merge_units: begin func_001DD140 */
+#pragma push /* merge_units */
+#pragma peephole off
+#pragma opt_propagation off
+SegList* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(SegList* l, int unused, const SegPair* s)
+{
+    if (l->n < 6) {
+        SegPair* e;
+        V4* dbq;
+        const V4* sbq;
+        V4* daq;
+        const V4* saq;
+        V4* dbp;
+        const V4* sbp;
+        e = &l->e[l->n];
+        asm { .set reorder } /* scheduling barrier */
+        e->a.p = s->a.p;
+        daq = &e->a.q;
+        saq = &s->a.q;
+        *daq = *saq;
+        dbp = &e->b.p;
+        sbp = &s->b.p;
+        e->a.f = s->a.f;
+        dbq = &e->b.q;
+        sbq = &s->b.q;
+        *dbp = *sbp;
+        *dbq = *sbq;
+        e->b.f = s->b.f;
+        l->n++;
+    }
+    return l;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001DD140(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DD140 */
+
+/* merge_units: begin func_001DD1C0 */
+#pragma push /* merge_units */
+/* 001DD1C0 nHumanIk::cAimComponent::CalculateTargetRotation_WorldSpace(const cMatrix&, const cSkeleton&) const (humanIk.cc)
+   Prototype counterpart 0x1D2CA0 (lines 207-233, locals worldUpVector_SkelSpace, aimFromPosition_WorldSpace,
+   result_WorldSpace); retail replaces the prototype's Cross/Set block with the LookAt inline (same body as in
+   UpperBody_HandRotation, humanIk_48.c). The transposed-rotation idiom follows cParticleSpray_UpdateGravityVector.
+   Inline asm is used only for EE/VU0 instructions C cannot express: 128-bit lq/sq quadword copies, VU0 macro-mode
+   transforms (lqc2/sqc2/vmula...), cfc2 flag tests and the MtxToQuat sequence. No register pinning. */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+#include "vslot_pad.h"
+
+struct V {
+    float x, y, z, w;
+    V() {}
+    V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V(const V& o) { V* pd = this; const V* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } }
+    V(const V& o, int) { const V* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(this) } }
+    V& Rot(struct cMatrix m);
+} __attribute__((aligned(16)));
+struct cMatrix {
+    float m[4][4];
+    cMatrix() {}
+    cMatrix(const cMatrix& o) { __int128 qa, qb; asm volatile { lq qa, 0x0(&o); lq qb, 0x10(&o); sq qa, 0x0(this); lq qa, 0x20(&o); sq qb, 0x10(this); lq qb, 0x30(&o); sq qa, 0x20(this); sq qb, 0x30(this) } }
+    const V& GetTranslation() const { return *(const V*)m[3]; }
+} __attribute__((aligned(16)));
+
+extern "C" {
+cMatrix* cMatrix_ctor_void(cMatrix*);
+cMatrix* cMatrix_ctor_cMatrixR(cMatrix*, const cMatrix*);
+V cVector_GetNormalized_void(const V*);
+float cVector_Dot(const V*, const V*);
+float Math_Fabs(float);
+void cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(cMatrix*, const V*, const V*);
+const V* cMatrix_GetZAxis_1D3AC0(const cMatrix*);
+const V* cMatrix_GetXAxis(const cMatrix*);
+V* cVector_ctor_void(V*);
+void cMatrix_GetAxes(const cMatrix*, V*, V*, V*);
+V cQuaternion_opSub_2(const V*);
+void cMatrix_SetAxes(cMatrix*, const V*, const V*, const V*);
+extern cMatrix g_IdentityMatrix;
+}
+static inline void MtxToQuat(const cMatrix* m, V* out) {
+    const cMatrix* mp = m;
+    V* op = out;
+    int f;
+    int t;
+    asm {
+        .set noreorder
+        lqc2 vf1, 0x0(mp)
+        lqc2 vf2, 0x10(mp)
+        lqc2 vf3, 0x20(mp)
+        vmulax.w ACC, vf0, vf1x
+        vmadday.w ACC, vf0, vf2y
+        vmaddz.w vf4, vf0, vf3z
+        lui f, 0x3F00
+        qmtc2.ni f, vf5
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni f, vi17
+        andi f, f, 0x11
+        bnel f, zero, L1
+        nop
+        vaddw.w vf4, vf4, vf0w
+        vsuby.z vf6, vf2, vf3y
+        vsubz.x vf7, vf3, vf1z
+        vsubx.y vf8, vf1, vf2x
+        vsqrt Q, vf4w
+        vaddz.x vf9, vf0, vf6z
+        vaddx.y vf9, vf0, vf7x
+        vaddy.z vf9, vf0, vf8y
+        vwaitq
+        vmulq.w vf9, vf0, Q
+        vdiv Q, vf0w, vf9w
+        vmulx.xyzw vf9, vf9, vf5x
+        vwaitq
+        vmulq.xyz vf9, vf9, Q
+        j done
+        nop
+    L1:
+        vsubay.x ACC, vf1, vf2y
+        vsubaz.y ACC, vf2, vf3z
+        vsubax.z ACC, vf3, vf1x
+        vmadd.xyz vf10, vf0, vf0
+        vnop
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni f, vi17
+        andi t, f, 0x80
+        bnel t, zero, L3
+        nop
+        andi t, f, 0x20
+        bnel t, zero, L4
+        nop
+    L2:
+        vmulaz.w ACC, vf0, vf10z
+        vmsubay.w ACC, vf0, vf2y
+        vmaddw.w vf4, vf0, vf0w
+        vsubx.y vf6, vf1, vf2x
+        vaddx.z vf7, vf1, vf3x
+        vaddz.y vf8, vf3, vf2z
+        vsqrt Q, vf4w
+        vmuly.w vf9, vf0, vf6y
+        vaddz.x vf9, vf0, vf7z
+        vaddy.y vf9, vf0, vf8y
+        vwaitq
+        vaddq.z vf9, vf0, Q
+        vdiv Q, vf0w, vf9z
+        vmulx.xyzw vf9, vf9, vf5x
+        vwaitq
+        vmulq.xyw vf9, vf9, Q
+        j done
+        nop
+    L3:
+        andi t, f, 0x40
+        bnel t, zero, L2
+        nop
+        vmulay.w ACC, vf0, vf10y
+        vmsubax.w ACC, vf0, vf1x
+        vmaddw.w vf4, vf0, vf0w
+        vaddz.y vf6, vf3, vf2z
+        vsubz.x vf7, vf3, vf1z
+        vaddy.x vf8, vf2, vf1y
+        vsqrt Q, vf4w
+        vaddy.z vf9, vf0, vf6y
+        vmulx.w vf9, vf0, vf7x
+        vaddx.x vf9, vf0, vf8x
+        vwaitq
+        vaddq.y vf9, vf0, Q
+        vdiv Q, vf0w, vf9y
+        vmulx.xyzw vf9, vf9, vf5x
+        vwaitq
+        vmulq.xzw vf9, vf9, Q
+        j done
+        nop
+    L4:
+        vmulax.w ACC, vf0, vf10x
+        vmsubaz.w ACC, vf0, vf3z
+        vmaddw.w vf4, vf0, vf0w
+        vaddy.x vf6, vf2, vf1y
+        vaddx.z vf7, vf1, vf3x
+        vsuby.z vf8, vf2, vf3y
+        vsqrt Q, vf4w
+        vaddx.y vf9, vf0, vf6x
+        vaddz.z vf9, vf0, vf7z
+        vmulz.w vf9, vf0, vf8z
+        vwaitq
+        vaddq.x vf9, vf0, Q
+        vdiv Q, vf0w, vf9x
+        vmulx.xyzw vf9, vf9, vf5x
+        vwaitq
+        vmulq.yzw vf9, vf9, Q
+    done:
+        sqc2 vf9, 0x0(op)
+        .set reorder
+    }
+}
+
+/* VU0 macro-mode transforms (COP2), not expressible in C */
+inline V& V::Rot(cMatrix m) { V* p = this; __asm__ volatile("lqc2 vf8, 0x0(%0); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)" : : "r"(p), "r"(&m) : "memory"); return *p; }
+static inline void XformM(V* v, const cMatrix* m) { asm volatile { lqc2 vf8, 0x0(v); lqc2 vf4, 0x0(m); lqc2 vf5, 0x10(m); lqc2 vf6, 0x20(m); lqc2 vf7, 0x30(m); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; sqc2 vf12, 0x0(v) } }
+static inline void SubT(V* d, const V* p, const V* q) { asm volatile { lqc2 vf1, 0x0(p); lqc2 vf2, 0x0(q); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(d) } }
+static inline V operator-(const V& a, const V& b) { V r; SubT(&r, &a, &b); return r; }
+static inline V operator*(const cMatrix& m, const V& v) { V r(v, 0); V* p = &r; XformM(p, &m); return *p; }
+static inline cMatrix Transposed(const cMatrix& a)
+{
+    cMatrix r(a);
+    cMatrix& s = r;
+    float t;
+    t = s.m[0][1]; s.m[0][1] = s.m[1][0]; s.m[1][0] = t;
+    t = s.m[0][2]; s.m[0][2] = s.m[2][0]; s.m[2][0] = t;
+    t = s.m[1][2]; s.m[1][2] = s.m[2][1]; s.m[2][1] = t;
+    return s;
+}
+
+struct cMatrixC : cMatrix {
+    cMatrixC() { cMatrix_ctor_void(this); }
+    cMatrixC(const cMatrixC& o) { cMatrix_ctor_cMatrixR(this, &o); }
+};
+static inline cMatrixC LookAt(const V& aimDir, const V& up)
+{
+    cMatrixC m;
+    V n = cVector_GetNormalized_void(&aimDir);
+    if (Math_Fabs(cVector_Dot(&n, &up)) < 0.9999985f) {
+        cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &aimDir, &up);
+    } else {
+        const V* z = cMatrix_GetZAxis_1D3AC0(&g_IdentityMatrix);
+        if (Math_Fabs(cVector_Dot(&n, z)) < 0.9999985f) {
+            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, z);
+        } else {
+            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, cMatrix_GetXAxis(&g_IdentityMatrix));
+            V ax, ay, az;
+            cVector_ctor_void(&ax);
+            cVector_ctor_void(&ay);
+            cVector_ctor_void(&az);
+            cMatrix_GetAxes(&m, &ax, &ay, &az);
+            V nx = cQuaternion_opSub_2(&ax);
+            cMatrix_SetAxes(&m, &az, &ay, &nx);
+        }
+    }
+    return m;
+}
+
+struct cXform { VPAD16(a) VPAD4(b) virtual void UpdateTreeNode() const; int pad4[3]; cMatrix localToWorldMatrix; unsigned char needsUpdate;
+    const cMatrix& GetMatrix() const { if (needsUpdate) UpdateTreeNode(); return localToWorldMatrix; } };
+struct cBone;
+struct cBoneArray { int pad[4]; };
+struct cSkeleton { char pad0[0x14]; unsigned char hasBones; char pad15[3]; cBoneArray bones; cXform* xform; };
+extern "C" {
+cBone* cArray_cBone_opIndex_int(const cBoneArray*, int);
+cXform* cBone_Xform(const cBone*);
+const cMatrix* cXform_GetMatrix(const cXform*);
+}
+
+/* the reference to the temporary is taken before the transposed copy is built (retail sets up its address first) */
+static inline V& RotR(const V& v, const cMatrix& m) { V& w = (V&)v; return w.Rot(Transposed(m)); }
+struct QAim : V { QAim(const cMatrix& m) { MtxToQuat(&m, this); } };
+struct cAimComponent { signed char boneIdx; char pad1[0xF]; V target; };
+static inline const cMatrix& BoneMatrix(const cSkeleton& s, int i) { if (s.hasBones) return *cXform_GetMatrix(cBone_Xform(cArray_cBone_opIndex_int(&s.bones, i))); return *cXform_GetMatrix(s.xform); }
+
+extern "C" V UpperBodyLook_TargetQuat(const cAimComponent* self, const cMatrix& skelSpaceToWorldSpaceTransform, const cSkeleton& skeleton)
+{
+    V worldUpVector_SkelSpace = RotR(V(0.0f, 0.0f, 1.0f, 0.0f), skeleton.xform->GetMatrix());
+
+    V aimFromPosition_WorldSpace = skelSpaceToWorldSpaceTransform * BoneMatrix(skeleton, self->boneIdx).GetTranslation();
+    V result_WorldSpace = QAim(LookAt(self->target - aimFromPosition_WorldSpace, worldUpVector_SkelSpace));
+    return result_WorldSpace;
+}
+static inline void merge_flush_func_001DD1C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DD1C0 */
 
 /* merge_units: begin func_001DD6A0 */
 #pragma push /* merge_units */
@@ -25,13 +340,13 @@
 #include "types.h"
 
 struct cVector { float x, y, z, w; cVector() {} } __attribute__((aligned(16)));
-struct cMatrix { cVector r0; cVector r1; cVector r2; cVector r3; };
+struct cMatrix_001DD6A0 { cVector r0; cVector r1; cVector r2; cVector r3; };
 class cSkeleton;
 
 struct cQuaternion {
     float x, y, z, w;
     cQuaternion() {}
-    explicit cQuaternion(const cMatrix&);
+    explicit cQuaternion(const cMatrix_001DD6A0&);
     /* quadword copies (lq/sq) */
     cQuaternion(const cQuaternion& source) { cQuaternion& refThis = *this; __int128 reg; __asm__ __volatile__("lq %0,0(%1);sq %0,0(%2)" : "=&r"(reg) : "r"(&source), "r"(&refThis) : "memory"); }
     cQuaternion& operator=(const cQuaternion& source) { cQuaternion& refThis = *this; __int128 reg; __asm__ __volatile__("lq %0,0(%1);sq %0,0(%2)" : "=&r"(reg) : "r"(&source), "r"(&refThis) : "memory"); return refThis; }
@@ -81,7 +396,7 @@ struct cAimComponent {
 }
 
 extern "C" {
-cQuaternion UpperBodyLook_TargetQuat(const nHumanIk::cAimComponent* self, const cMatrix& skelSpaceToWorldSpaceTransform, const cSkeleton& skeleton);
+namespace hik_look { extern "C" cQuaternion UpperBodyLook_TargetQuat(const nHumanIk::cAimComponent* self, const cMatrix_001DD6A0& skelSpaceToWorldSpaceTransform, const cSkeleton& skeleton); }
 int cQuaternion_IsZeroXYZ(cQuaternion* q);
 void cQuaternion_opAssign(cQuaternion* d, cQuaternion* s);
 float cQuaternion_X_void_2(cQuaternion* q);
@@ -210,7 +525,7 @@ static inline float LimitEllipseInverse(cVector* v, const cJointLimits* sc) {
     return r;
 }
 
-static inline void MtxToQuat(cQuaternion* out, const cMatrix* m) {
+static inline void MtxToQuat_001DD6A0(cQuaternion* out, const cMatrix_001DD6A0* m) {
     int f;
     int t;
     asm {
@@ -330,7 +645,7 @@ static inline void MtxToQuat(cQuaternion* out, const cMatrix* m) {
 }
 
 
-inline cQuaternion::cQuaternion(const cMatrix& m) { MtxToQuat(this, &m); }
+inline cQuaternion::cQuaternion(const cMatrix_001DD6A0& m) { MtxToQuat_001DD6A0(this, &m); }
 
 /* nIk::ApplyJointLimits(result, rotation, limits) with result and rotation both the stored joint-space rotation */
 static inline void ApplyJointLimits(cQuaternion* q, const cJointLimits* limits)
@@ -361,7 +676,7 @@ static inline void ApplyLimits3(cQuaternion* q, const cJointLimits* limits) { Ap
 static inline void ApplyLimits2(cQuaternion* q, const cJointLimits* limits) { ApplyLimits3(q, limits); }
 static inline void ApplyLimits(cQuaternion* q, const cJointLimits* limits) { ApplyLimits2(q, limits); }
 
-extern "C" void cAimComponent_NextFrame(nHumanIk::cAimComponent* self, float timeStep, const cMatrix& skelSpaceToWorldSpaceTransform, const cSkeleton& skeleton, const cArray_FixedSize<nHumanIk::cBoneIk,21>& boneIkList)
+extern "C" void cAimComponent_NextFrame(nHumanIk::cAimComponent* self, float timeStep, const cMatrix_001DD6A0& skelSpaceToWorldSpaceTransform, const cSkeleton& skeleton, const cArray_FixedSize<nHumanIk::cBoneIk,21>& boneIkList)
 {
     float weightDelta;
     if (!self->mDoUpdates)
@@ -373,7 +688,7 @@ extern "C" void cAimComponent_NextFrame(nHumanIk::cAimComponent* self, float tim
             jointSpaceToWorldSpaceRotation.Rotate(boneIkList[self->mReferenceRotation_ParentBoneId].lookAt.Rot_SkelSpace());
         jointSpaceToWorldSpaceRotation.Rotate(cQuaternion(skelSpaceToWorldSpaceTransform));
         cQuaternion worldSpaceToJointSpaceRotation = jointSpaceToWorldSpaceRotation.GetInverseUnitQuat();
-        cQuaternion targetRotation_WorldSpace = UpperBodyLook_TargetQuat(self, skelSpaceToWorldSpaceTransform, skeleton);
+        cQuaternion targetRotation_WorldSpace = hik_look::UpperBodyLook_TargetQuat(self, skelSpaceToWorldSpaceTransform, skeleton);
         cQuaternion targetRotation_JointSpace = targetRotation_WorldSpace.GetRotated(worldSpaceToJointSpaceRotation);
         if (self->mWeight != 0.0f) {
             float lerpDelta = Min(1.0f, 3.0f * timeStep);
@@ -455,17 +770,9 @@ static inline void merge_flush_func_001DE2D0(void) {} /* merge_units */
 #include "alloc_guard.h"
 /* ReorderList_uint_cQuaternionP_uintP: reorder 16-byte elements in place by an order table (same family as ReorderList_uint_cJointLimitsP_uintP) */
 extern "C" {
-#if 0 /* merge_units */
-void* cMemMan_Allocate(int, int, char*, int);
-#endif /* merge_units */
-void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
-#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 
-#if 0 /* merge_units */
-int cMemMan_Deallocate(int, void*, char*, int);
-#endif /* merge_units */
-void cMemMan_Deallocate(int pool, void* p, char* file, int line); /* merge_units */
-#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 
 extern char D_004A0170[];
 }
@@ -506,8 +813,6 @@ extern "C" void ReorderList_uint_cQuaternionP_uintP(unsigned int n, Q1DE3B0* dat
         cMemMan_Deallocate(0, tmp, D_004A0170, 0x7C3);
     }
 }
-#undef cMemMan_Allocate /* merge_units */
-#undef cMemMan_Deallocate /* merge_units */
 static inline void merge_flush_func_001DE3B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DE3B0 */
@@ -519,9 +824,7 @@ static inline void merge_flush_func_001DE3B0(void) {} /* merge_units */
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
-#if 0 /* merge_units */
-int cMemMan_Deallocate();
-#endif /* merge_units */
+
 
 
 #pragma cplusplus on
@@ -724,7 +1027,132 @@ static inline void merge_flush_func_001DEF90(void) {} /* merge_units */
 #include "tree_erase3.h"
 
 extern "C" { char D_004A02F8[] = "allocator.hh"; }
+namespace hik3_te { extern "C" void opDelete_nodeP_int_bool_charP_etc_2(TENode* n, int a, int b, char* file, int ln); }
+#define opDelete_nodeP_int_bool_charP_etc_2 hik3_te::opDelete_nodeP_int_bool_charP_etc_2
 DEFINE_TREE_ERASE3(std_tree_pair_cWeaponSlotPair_value_compare_destroy, 0x10, std_tree_pair_cWeaponSlotPair_value_compare_alloc, std_tree_pair_cWeaponSlotPair_value_compare_node_alloc, cAllocator_pair_cWeaponSlotPair_destroy, cAllocator_node_deallocate_nodeP_uint_2, opDelete_nodeP_int_bool_charP_etc_2, D_004A02F8, 0x64)
+#undef opDelete_nodeP_int_bool_charP_etc_2
 static inline void merge_flush_func_001DF1F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DF1F0 */
+
+/* merge_units: begin func_001DF4D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_release.h"
+
+/* Free an allocation under the allocator guard. */
+DEFINE_GUARDED_RELEASE(opDelete_nodeP_int_bool_charP_etc_2)
+static inline void merge_flush_func_001DF4D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DF4D0 */
+
+/* merge_units: begin func_001DF580 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" { extern char D_004A02F8[]; }
+namespace mu_func_001DF580 { extern "C" /* merge_units */
+void cAllocator_node_deallocate_nodeP_uint_2(void* tree, void* node)
+{
+    if (node) {
+        AllocGuard guard;
+        cMemMan_Deallocate(0, node, D_004A02F8, 0x64);
+    }
+}
+} /* merge_units */
+#define cAllocator_node_deallocate_nodeP_uint_2 mu_func_001DF580::cAllocator_node_deallocate_nodeP_uint_2 /* merge_units */
+#undef cAllocator_node_deallocate_nodeP_uint_2 /* merge_units */
+static inline void merge_flush_func_001DF580(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DF580 */
+
+/* merge_units: begin func_001DF620 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001DF620 { extern "C" /* merge_units */
+void* std_tree_pair_cWeaponSlotPair_value_compare_node_alloc(char* self) {
+    return self + 4;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_tree_pair_cWeaponSlotPair_value_compare_node_alloc mu_func_001DF620::std_tree_pair_cWeaponSlotPair_value_compare_node_alloc /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001DF620 { extern "C" /* merge_units */
+void cAllocator_pair_cWeaponSlotPair_destroy(void) {
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define cAllocator_pair_cWeaponSlotPair_destroy mu_func_001DF620::cAllocator_pair_cWeaponSlotPair_destroy /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001DF620 { extern "C" /* merge_units */
+void* std_tree_pair_cWeaponSlotPair_value_compare_alloc(void* self) {
+    return self;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_tree_pair_cWeaponSlotPair_value_compare_alloc mu_func_001DF620::std_tree_pair_cWeaponSlotPair_value_compare_alloc /* merge_units */
+#undef std_tree_pair_cWeaponSlotPair_value_compare_node_alloc /* merge_units */
+#undef cAllocator_pair_cWeaponSlotPair_destroy /* merge_units */
+#undef std_tree_pair_cWeaponSlotPair_value_compare_alloc /* merge_units */
+static inline void merge_flush_func_001DF620(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DF620 */
+
+/* merge_units: begin func_001DF650 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct K1DF650 { unsigned char a; unsigned char b; };
+struct N1DF650 { N1DF650* left; N1DF650* right; int pad[2]; K1DF650 key; };
+struct T1DF650 { int count; N1DF650* root; };
+struct R1DF650 { N1DF650* node; unsigned char inserted; };
+extern "C" {
+static const unsigned int dat_0048A958[2] = { 0x1, 0x0 };
+static const unsigned int dat_0048A960[2] = { 0 };
+N1DF650* std_tree_pair_cWeaponSlotPair_value_compare_insert_node_at(T1DF650* t, N1DF650* parent, bool left, bool leftmost, const K1DF650* k); }
+static inline bool K1DF650_less(const K1DF650& x, const K1DF650& y)
+{
+    return x.a < y.a || (x.a == y.a && x.b < y.b);
+}
+extern "C" void std_tree_pair_cWeaponSlotPair_value_compare_insert_one(R1DF650* out, T1DF650* t, const K1DF650* k)
+{
+    bool left = true;
+    N1DF650* j = 0;
+    N1DF650* x = t->root;
+    N1DF650* y = (N1DF650*)&t->root;
+    bool leftmost = true;
+    while (x) {
+        y = x;
+        if (K1DF650_less(*k, x->key)) {
+            x = x->left;
+            left = true;
+        } else {
+            j = x;
+            x = x->right;
+            left = false;
+            leftmost = false;
+        }
+    }
+    if (j == 0 || K1DF650_less(j->key, *k)) {
+        out->node = std_tree_pair_cWeaponSlotPair_value_compare_insert_node_at(t, y, left, leftmost, k);
+        out->inserted = (*(unsigned char*)dat_0048A958);
+    } else {
+        out->node = j;
+        out->inserted = (*(unsigned char*)dat_0048A960);
+    }
+}
+static inline void merge_flush_func_001DF650(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DF650 */

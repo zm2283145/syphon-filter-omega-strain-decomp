@@ -2751,7 +2751,7 @@
   {
    "name": "GuiMissionSetup_CreateMission",
    "symbol": "GuiMissionSetup_CreateMission",
-   "unit": "SFOGame/Source/GuiMissionSetup_2",
+   "unit": "SFOGame/Source/GuiMissionSetup",
    "region_address": "0x002AD130",
    "us_address": "0x002A0F60",
    "size": 640,
@@ -2760,7 +2760,7 @@
   {
    "name": "GuiMissionSetup_onMessage",
    "symbol": "GuiMissionSetup_onMessage",
-   "unit": "SFOGame/Source/GuiMissionSetup_2",
+   "unit": "SFOGame/Source/GuiMissionSetup",
    "region_address": "0x002AD3B0",
    "us_address": "0x002A1140",
    "size": 420,
@@ -2769,7 +2769,7 @@
   {
    "name": "GuiMissionSetup_Activate",
    "symbol": "GuiMissionSetup_Activate",
-   "unit": "SFOGame/Source/GuiMissionSetup_3",
+   "unit": "SFOGame/Source/GuiMissionSetup",
    "region_address": "0x002AD9F0",
    "us_address": "0x002A1780",
    "size": 564,
@@ -3021,7 +3021,7 @@
   {
    "name": "GuiOnlineOptions_SaveDone",
    "symbol": "GuiOnlineOptions_SaveDone",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BBD40",
    "us_address": "0x002A97E0",
    "size": 12,
@@ -3030,7 +3030,7 @@
   {
    "name": "GuiOnlineOptions_onMessage",
    "symbol": "GuiOnlineOptions_onMessage",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BBD50",
    "us_address": "0x002A97F0",
    "size": 496,
@@ -3039,7 +3039,7 @@
   {
    "name": "GuiOnlineOptions_HandleInput",
    "symbol": "GuiOnlineOptions_HandleInput",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BBF40",
    "us_address": "0x002A98D0",
    "size": 348,
@@ -3048,7 +3048,7 @@
   {
    "name": "GuiOnlineOptions_ApplyChanges",
    "symbol": "GuiOnlineOptions_ApplyChanges",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BC0A0",
    "us_address": "0x002A9A20",
    "size": 556,
@@ -3057,7 +3057,7 @@
   {
    "name": "GuiOnlineOptions_Activate",
    "symbol": "GuiOnlineOptions_Activate",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BC320",
    "us_address": "0x002A9BA0",
    "size": 1276,
@@ -3075,7 +3075,7 @@
   {
    "name": "Vector_Insert_2C2770",
    "symbol": "Vector_Insert_2C2770",
-   "unit": "SFOGame/Source/GuiEquipmentModify_2",
+   "unit": "SFOGame/Source/GuiEquipmentModify",
    "region_address": "0x002CF060",
    "us_address": "0x002C2770",
    "size": 1200,
@@ -3084,7 +3084,7 @@
   {
    "name": "Vector_Reserve_2C2C40",
    "symbol": "Vector_Reserve_2C2C40",
-   "unit": "SFOGame/Source/GuiEquipmentModify_2",
+   "unit": "SFOGame/Source/GuiEquipmentModify",
    "region_address": "0x002CF510",
    "us_address": "0x002C2C40",
    "size": 576,
@@ -3093,7 +3093,7 @@
   {
    "name": "std_vector_imp_cSkaSwitchValue_erase_4",
    "symbol": "std_vector_imp_cSkaSwitchValue_erase_4",
-   "unit": "SFOGame/Source/GuiEquipmentModify_2",
+   "unit": "SFOGame/Source/GuiEquipmentModify",
    "region_address": "0x002D02C0",
    "us_address": "0x002C3A00",
    "size": 336,
@@ -3372,7 +3372,7 @@
   {
    "name": "cAgentData_Load",
    "symbol": "cAgentData_Load",
-   "unit": "SFOGame/Source/AgentData_28",
+   "unit": "SFOGame/Source/AgentData_27",
    "region_address": "0x0033C8F0",
    "us_address": "0x00334790",
    "size": 2416,
@@ -3381,7 +3381,7 @@
   {
    "name": "cAgentData_UpdateRatings",
    "symbol": "cAgentData_UpdateRatings",
-   "unit": "SFOGame/Source/AgentData_28",
+   "unit": "SFOGame/Source/AgentData_27",
    "region_address": "0x0033D3D0",
    "us_address": "0x003351E0",
    "size": 236,
@@ -7196,12 +7196,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiEquipmentModify",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiEquipmentModify_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },

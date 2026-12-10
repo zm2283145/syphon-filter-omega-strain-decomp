@@ -1,12 +1,13 @@
 /*
- * main/AgentData: 2 files, 0032EEA0-0032EED0
+ * SFOGame/Source/AgentData: 3 files, 0032EEA0-0032EF70
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_0032EEA0 */
 #pragma push /* merge_units */
+#include "region.h"
+
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
@@ -28,6 +29,7 @@ Pair* cAgentData_tParTimes_ctor(Pair* self, int first, int second) {
     self->second = second;
     return self;
 }
+static inline void merge_flush_func_0032EEA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032EEA0 */
 
@@ -57,24 +59,32 @@ extern void cArray_Record_PushBackActual(void*, void*);
 #if 0 /* merge_units */
 extern void* cAgentData_tParTimes_ctor(LevelKey*, int, int);
 #endif /* merge_units */
-#define cAgentData_tParTimes_ctor(a0, a1, a2) ((void *)cAgentData_tParTimes_ctor((Pair *)(a0), (a1), (a2))) /* merge_units */
+#define cAgentData_tParTimes_ctor(a0, a1, a2) ((void *)cAgentData_tParTimes_ctor((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cArray_tParTimes_PushBackActual(void*, void*);
 #endif /* merge_units */
-#define cArray_tParTimes_PushBackActual(a0, a1) ((void)cArray_tParTimes_PushBackActual((PairVec *)(a0), (Pair *)(a1))) /* merge_units */
+#define cArray_tParTimes_PushBackActual(a0, a1) ((void)cArray_tParTimes_PushBackActual((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 /* Script: cAgentData::_RegisterLevel(a, b, c) - registers a level and its key. */
 int Script_cAgentData__RegisterLevel(ScriptArg* args) {
     LevelReq req;
     LevelKey key;
+#if REGION_KOR
     int a[1];
     int b[1];
     int c[1];
+#else
+    int c[1];
+    int b[1];
+    int a[1];
+#endif
     int index;
-    int cv;
     int bv;
+    int cv;
     c[0] = args[2].i;
     index = D_004926E0;
     cv = *(int*)c;
@@ -93,5 +103,33 @@ int Script_cAgentData__RegisterLevel(ScriptArg* args) {
 }
 #undef cAgentData_tParTimes_ctor /* merge_units */
 #undef cArray_tParTimes_PushBackActual /* merge_units */
+static inline void merge_flush_func_0032EED0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032EED0 */
+
+/* merge_units: begin func_0032EF70 */
+#pragma push /* merge_units */
+typedef struct DossierArgs {
+    int agent;
+    int dossier;
+} DossierArgs;
+
+extern void cAgentData_RegisterDossier(int agent, int dossier);
+
+/* Script native: cAgentData._RegisterDossier(agent, dossier). */
+int Script_cAgentData__RegisterDossier(DossierArgs* args) {
+#if REGION_KOR
+    volatile int agent;
+    volatile int dossier;
+#else
+    volatile int dossier;
+    volatile int agent;
+#endif
+    dossier = args->dossier;
+    agent = args->agent;
+    cAgentData_RegisterDossier(agent, dossier);
+    return 0;
+}
+static inline void merge_flush_func_0032EF70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0032EF70 */

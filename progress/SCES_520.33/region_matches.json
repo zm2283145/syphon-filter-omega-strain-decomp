@@ -2211,7 +2211,7 @@
   {
    "name": "GuiMissionSetup_CreateMission",
    "symbol": "GuiMissionSetup_CreateMission",
-   "unit": "SFOGame/Source/GuiMissionSetup_2",
+   "unit": "SFOGame/Source/GuiMissionSetup",
    "region_address": "0x002AB430",
    "us_address": "0x002A0F60",
    "size": 640,
@@ -2220,7 +2220,7 @@
   {
    "name": "GuiMissionSetup_onMessage",
    "symbol": "GuiMissionSetup_onMessage",
-   "unit": "SFOGame/Source/GuiMissionSetup_2",
+   "unit": "SFOGame/Source/GuiMissionSetup",
    "region_address": "0x002AB6B0",
    "us_address": "0x002A1140",
    "size": 420,
@@ -2229,7 +2229,7 @@
   {
    "name": "GuiMissionSetup_Activate",
    "symbol": "GuiMissionSetup_Activate",
-   "unit": "SFOGame/Source/GuiMissionSetup_3",
+   "unit": "SFOGame/Source/GuiMissionSetup",
    "region_address": "0x002ABCF0",
    "us_address": "0x002A1780",
    "size": 564,
@@ -2391,7 +2391,7 @@
   {
    "name": "GuiOnlineOptions_SaveDone",
    "symbol": "GuiOnlineOptions_SaveDone",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002B9F10",
    "us_address": "0x002A97E0",
    "size": 12,
@@ -2400,7 +2400,7 @@
   {
    "name": "GuiOnlineOptions_onMessage",
    "symbol": "GuiOnlineOptions_onMessage",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002B9F20",
    "us_address": "0x002A97F0",
    "size": 496,
@@ -2409,7 +2409,7 @@
   {
    "name": "GuiOnlineOptions_HandleInput",
    "symbol": "GuiOnlineOptions_HandleInput",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BA110",
    "us_address": "0x002A98D0",
    "size": 348,
@@ -2418,7 +2418,7 @@
   {
    "name": "GuiOnlineOptions_ApplyChanges",
    "symbol": "GuiOnlineOptions_ApplyChanges",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BA270",
    "us_address": "0x002A9A20",
    "size": 556,
@@ -2427,7 +2427,7 @@
   {
    "name": "GuiOnlineOptions_Activate",
    "symbol": "GuiOnlineOptions_Activate",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "unit": "SFOGame/Source/GuiOnlineOptions",
    "region_address": "0x002BA4F0",
    "us_address": "0x002A9BA0",
    "size": 1276,
@@ -2652,7 +2652,7 @@
   {
    "name": "cAgentData_Load",
    "symbol": "cAgentData_Load",
-   "unit": "SFOGame/Source/AgentData_28",
+   "unit": "SFOGame/Source/AgentData_27",
    "region_address": "0x0033A730",
    "us_address": "0x00334790",
    "size": 2336,

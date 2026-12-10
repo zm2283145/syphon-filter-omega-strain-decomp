@@ -1,15 +1,18 @@
 {
  "_comment": "Region compiler for EE-GCC (SDK library) units, used by tools/region_match.py only (Korean build).",
+ "SFOGame/Source/AgentData_10": {
+  "compiler": "mwcps2-3.0b38-030307"
+ },
  "SFOGame/Source/AgentData_9": {
   "compiler": "mwcps2-3.0b38-030307"
  },
  "SFOGame/Source/GuiStartMenu": {
   "compiler": "mwcps2-3.0b38-030307"
  },
- "SFOGame/Source/machine_4": {
+ "SFOGame/Source/machine": {
   "alone": true
  },
- "SFOGame/Source/machine": {
+ "SFOGame/Source/machine_4": {
   "alone": true
  }
 }

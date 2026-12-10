@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanIk: 10 files, 001CA7D0-001CAB30
+ * SFOGame/Source/humanIk: 11 files, 001CA7D0-001CEA20
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -139,6 +139,7 @@ E20* cHermiteSpline_cQuaternion_ControlPoint(E20* base, int index);
 #endif /* merge_units */
 struct Elem20; struct Elem20 * cHermiteSpline_cQuaternion_ControlPoint(); /* merge_units */
 #define cHermiteSpline_cQuaternion_ControlPoint(...) ((E20 *)cHermiteSpline_cQuaternion_ControlPoint(__VA_ARGS__)) /* merge_units */
+
 
 char* cHermiteSpline_cVector_ControlPoint(char* base, int i);
 #pragma push
@@ -525,6 +526,7 @@ void* cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(void* layers, in
 
 
 
+
 void cIkTargetWithSplinedTransition_NextFrame(void* layer, void* s3, float dt, float inv);
 int cIkTargetWithSplinedTransition_HasTransitionEnded(void* layer);
 Q_L* cQuaternion_ctor_cQuaternionR(Q_L* d, const Q_L* s);
@@ -601,15 +603,26 @@ It_L std_vector_cBone_begin(void* s);
 void cArray_cBone_Iterator_ctor(It_L* o, const It_L& i);
 It_L std_vector_cBone_end(void* s);
 void cDrawAndHolsterWeapon_ActionManager_StartTransitionIfNecessary(void* a, void* b);
+#if 0 /* merge_units */
 int cHandIkTargetList_HasTransitionJustEndedForBothHands(void* a);
+#endif /* merge_units */
+int cHandIkTargetList_HasTransitionJustEndedForBothHands(Unk001CEA20* self); /* merge_units */
+#define cHandIkTargetList_HasTransitionJustEndedForBothHands(a0) (cHandIkTargetList_HasTransitionJustEndedForBothHands((Unk001CEA20 *)(a0))) /* merge_units */
+
 float cHandIkTargetList_GetTransitionTimeLeftForBothHands(void* a);
+#if 0 /* merge_units */
 void cDrawAndHolsterWeapon_ActionManager_SwitchStage(void* a, int n);
+#endif /* merge_units */
+void cDrawAndHolsterWeapon_ActionManager_SwitchStage(ByteBool* self, int value); /* merge_units */
+#define cDrawAndHolsterWeapon_ActionManager_SwitchStage(a0, a1) (cDrawAndHolsterWeapon_ActionManager_SwitchStage((ByteBool *)(a0), (a1))) /* merge_units */
+
 #if 0 /* merge_units */
 void cDrawAndHolsterWeapon_ActionManager_TriggerCallback(void* a);
 #endif /* merge_units */
 struct S_E980; /* merge_units */
 void cDrawAndHolsterWeapon_ActionManager_TriggerCallback(S_E980* s); /* merge_units */
 #define cDrawAndHolsterWeapon_ActionManager_TriggerCallback(a0) (cDrawAndHolsterWeapon_ActionManager_TriggerCallback((S_E980 *)(a0))) /* merge_units */
+
 
 
 extern float D_0049F718;
@@ -1948,6 +1961,8 @@ extern "C" void cHumanIkRoutine_NextFrame(Sec_L* self, float dt)
         if (done != 0) self->f312 = (eMode_L)self->f313;
     }}
 #undef cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex /* merge_units */
+#undef cHandIkTargetList_HasTransitionJustEndedForBothHands /* merge_units */
+#undef cDrawAndHolsterWeapon_ActionManager_SwitchStage /* merge_units */
 #undef cDrawAndHolsterWeapon_ActionManager_TriggerCallback /* merge_units */
 static inline void merge_flush_func_001CB160(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1977,3 +1992,29 @@ extern "C" void cDrawAndHolsterWeapon_ActionManager_TriggerCallback(S_E980* s)
 static inline void merge_flush_func_001CE980(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001CE980 */
+
+/* merge_units: begin func_001CEA20 */
+#pragma push /* merge_units */
+#pragma push
+#pragma optimize_for_size on
+
+/* True when byte +0x380 is clear and byte +0x381 is set. */
+int cHandIkTargetList_HasTransitionJustEndedForBothHands(Unk001CEA20* self) {
+    int v0;
+
+    v0 = (self->unk380 != 0) ^ 1;
+    if (v0 != 0) {
+        v0 = self->unk381 != 0;
+    }
+    return v0;
+}
+
+/* Store a byte and whether it is non-zero. */
+void cDrawAndHolsterWeapon_ActionManager_SwitchStage(ByteBool* self, int value) {
+    self->value = value;
+    self->nonZero = (value & 255) != 0;
+}
+#pragma pop
+static inline void merge_flush_func_001CEA20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CEA20 */

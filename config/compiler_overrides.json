@@ -1621,7 +1621,6 @@
   "lib/libinsck/libinsck_4": "ee-gcc2.9-991111",
   "lib/libinsck/libinsck_5": "ee-gcc2.9-991111",
   "main/game/game_7": "cwps2-3.0b38",
-  "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_2": "cwps2-3.0b38",
   "main/GuiKeyboard/GuiKeyboard_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/materialProperties_2": "cwps2-3.0b38",
@@ -1763,5 +1762,6 @@
   "SFOGame/Source/GuiTitleScreen": "cwps2-3.0b38",
   "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
-  "SFOGame/Source/Generator": "cwps2-3.0b38"
+  "SFOGame/Source/Generator": "cwps2-3.0b38",
+  "SFOGame/Source/humanIk": "cwps2-3.0b38"
 }

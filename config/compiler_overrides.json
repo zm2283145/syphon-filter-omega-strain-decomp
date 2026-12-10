@@ -973,8 +973,6 @@
   "SFOGame/Source/AgentData_28": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionLobbyScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionLobbyScreen_5": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionStatistics_15": "cwps2-3.0b38",
-  "SFOGame/Source/GuiAchievementScreen_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiWeaponDisplay_6": "cwps2-3.0b38",
   "SFOGame/Source/GuiSaveAgentWidget": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_9": "cwps2-3.0b38",
@@ -1372,8 +1370,6 @@
   "SFOGame/Source/GuiMissionLobbyScreen_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiAchievementScreen": "cwps2-3.0b38",
-  "SFOGame/Source/GuiAchievementScreen_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiPersonnelMenu": "cwps2-3.0b38",
   "main/GuiPersonnelScreen/GuiPersonnelScreen": "cwps2-3.0b38",
   "main/GuiScoresEquip/GuiScoresEquip": "cwps2-3.0b50",
   "SFOGame/Source/GuiAgentInfo": "cwps2-3.0b38",
@@ -1678,7 +1674,6 @@
   "SFOGame/Source/playerControls_7": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentCreate_7": "cwps2-3.0b38",
   "main/gameFrontEnd/gameFrontEnd_3": "cwps2-3.0b38",
-  "SFOGame/Source/GuiPersonnelMenu_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentInfo_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
@@ -1877,6 +1872,8 @@
   "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
   "SFOGame/Source/hud_netlobby": "cwps2-3.0b38",
   "SFOGame/Source/GuiRatings": "cwps2-3.0b38",
+  "SFOGame/Source/GuiEndGameObjectives": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionStatistics": "cwps2-3.0b38",
-  "SFOGame/Source/GuiEndGameObjectives": "cwps2-3.0b38"
+  "SFOGame/Source/GuiAchievementScreen_2": "cwps2-3.0b38",
+  "SFOGame/Source/GuiPersonnelMenu": "cwps2-3.0b38"
 }

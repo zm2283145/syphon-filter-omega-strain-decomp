@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Current verified game-source merges | 271 | 144 | 127 | 875 | 604 |
+| Current verified game-source merges | 271 | 146 | 125 | 872 | 601 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -11,17 +11,17 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ## Verification
 
-The project went from 3,529 to 3,519 compilation units. The rebuilt US executable matches the retail file byte for byte. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
+The project went from 3,529 to 3,516 compilation units. The rebuilt US executable matches the retail file byte for byte. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
 
 ## Newly in one source file
 
-`grenade`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiRatings`, `hud_netlobby`.
+`grenade`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiMissionStatistics`, `GuiPersonnelMenu`, `GuiRatings`, `hud_netlobby`.
 
 ## By source area
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 72 | 79 | 565 |
+| SFOGame | 74 | 77 | 562 |
 | SFOLib | 57 | 43 | 282 |
 | SFOLobby | 12 | 4 | 23 |
 | Legacy named game modules | 3 | 1 | 5 |
@@ -30,9 +30,9 @@ The project went from 3,529 to 3,519 compilation units. The rebuilt US executabl
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 144 |
-| 2 | 35 |
-| 3 | 17 |
+| 1 | 146 |
+| 2 | 34 |
+| 3 | 16 |
 | 4–5 | 31 |
 | 6–9 | 29 |
 | 10 or more | 15 |
@@ -122,7 +122,6 @@ The project went from 3,529 to 3,519 compilation units. The rebuilt US executabl
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 3 |
 | `SFOGame/Source/bullet` | 3 | 3 |
 | `SFOGame/Source/Generator` | 3 | 3 |
-| `SFOGame/Source/GuiAchievementScreen` | 3 | 3 |
 | `SFOGame/Source/GuiAgentModify` | 3 | 3 |
 | `SFOGame/Source/GuiGameOptions` | 3 | 3 |
 | `SFOGame/Source/GuiMissionSetup` | 3 | 3 |
@@ -150,15 +149,14 @@ The project went from 3,529 to 3,519 compilation units. The rebuilt US executabl
 | `SFOGame/Source/frontCharacter` | 2 | 2 |
 | `SFOGame/Source/gameCanvas` | 2 | 2 |
 | `SFOGame/Source/GuiAccountLogin` | 2 | 2 |
+| `SFOGame/Source/GuiAchievementScreen` | 3 | 2 |
 | `SFOGame/Source/GuiEquipmentModify` | 2 | 2 |
 | `SFOGame/Source/GuiLobbyScreen` | 2 | 2 |
 | `SFOGame/Source/GuiMessageBox` | 2 | 2 |
-| `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiNetContacts` | 2 | 2 |
 | `SFOGame/Source/GuiNetMessages` | 2 | 2 |
 | `SFOGame/Source/GuiObjectives` | 2 | 2 |
 | `SFOGame/Source/GuiOnlineOfflineSelect` | 2 | 2 |
-| `SFOGame/Source/GuiPersonnelMenu` | 2 | 2 |
 | `SFOGame/Source/GuiSlideShow` | 2 | 2 |
 | `SFOGame/Source/GuiTitleScreen` | 2 | 2 |
 | `SFOGame/Source/hud_weapon` | 2 | 2 |
@@ -272,7 +270,9 @@ The project went from 3,529 to 3,519 compilation units. The rebuilt US executabl
 | `SFOGame/Source/GuiEndGameObjectives` | 3 | `src/SFOGame/Source/GuiEndGameObjectives.c` |
 | `SFOGame/Source/GuiEndGameStatistics` | 2 | `src/SFOGame/Source/GuiEndGameStatistics.c` |
 | `SFOGame/Source/GuiMapScreen` | 1 | `src/SFOGame/Source/GuiMapScreen.c` |
+| `SFOGame/Source/GuiMissionStatistics` | 3 | `src/SFOGame/Source/GuiMissionStatistics.c` |
 | `SFOGame/Source/GuiOmegaStrain` | 1 | `src/SFOGame/Source/GuiOmegaStrain.c` |
+| `SFOGame/Source/GuiPersonnelMenu` | 2 | `src/SFOGame/Source/GuiPersonnelMenu.c` |
 | `SFOGame/Source/GuiPersonnelScreen` | 1 | `src/main/GuiPersonnelScreen/GuiPersonnelScreen.c` |
 | `SFOGame/Source/GuiQuickChat` | 1 | `src/SFOGame/Source/GuiQuickChat.c` |
 | `SFOGame/Source/GuiRanks` | 1 | `src/SFOGame/Source/GuiRanks.c` |
@@ -845,7 +845,6 @@ The project went from 3,529 to 3,519 compilation units. The rebuilt US executabl
 ### SFOGame/Source/GuiAchievementScreen
 
 - `src/SFOGame/Source/GuiAchievementScreen.c`
-- `src/SFOGame/Source/GuiAchievementScreen_3.c`
 - `src/SFOGame/Source/GuiAchievementScreen_2.c`
 
 ### SFOGame/Source/GuiAgentCreate
@@ -978,11 +977,6 @@ The project went from 3,529 to 3,519 compilation units. The rebuilt US executabl
 - `src/SFOGame/Source/GuiMissionSetup_2.c`
 - `src/SFOGame/Source/GuiMissionSetup_3.c`
 
-### SFOGame/Source/GuiMissionStatistics
-
-- `src/SFOGame/Source/GuiMissionStatistics.c`
-- `src/SFOGame/Source/GuiMissionStatistics_15.c`
-
 ### SFOGame/Source/GuiNetAgencyCell
 
 - `src/SFOGame/Source/GuiNetAgencyCell.c`
@@ -1027,11 +1021,6 @@ The project went from 3,529 to 3,519 compilation units. The rebuilt US executabl
 - `src/SFOGame/Source/GuiOnlineOptions.c`
 - `src/SFOGame/Source/GuiOnlineOptions_2.c`
 - `src/SFOGame/Source/GuiOnlineOptions_3.c`
-
-### SFOGame/Source/GuiPersonnelMenu
-
-- `src/SFOGame/Source/GuiPersonnelMenu.c`
-- `src/SFOGame/Source/GuiPersonnelMenu_4.c`
 
 ### SFOGame/Source/GuiSaveAgentWidget
 

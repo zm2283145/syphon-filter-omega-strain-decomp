@@ -4846,7 +4846,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiAchievementScreen_3",
+   "unit": "SFOGame/Source/GuiAchievementScreen_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -5047,6 +5047,12 @@
    "unit": "SFOGame/Source/GuiOnlineOfflineSelect_3",
    "region_address": "0x002A3BF0",
    "size": 448
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "region_address": "0x0012F7A0",
+   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",

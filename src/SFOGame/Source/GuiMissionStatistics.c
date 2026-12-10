@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiMissionStatistics: 41 files, 0034F2D0-0034F720
+ * SFOGame/Source/GuiMissionStatistics: 44 files, 0034F2D0-003513B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -21,6 +21,7 @@ const char* GuiMissionStatistics_GetClassName(void); /* merge_units */
 #define GuiMissionStatistics_GetClassName() ((void)GuiMissionStatistics_GetClassName()) /* merge_units */
 
 
+
 extern "C" void GuiPersonnelScreen_ItemGainFocus();
 extern "C" void GuiPersonnelScreen_PopulateList();
 #if 0 /* merge_units */
@@ -30,11 +31,13 @@ int GuiMissionStatistics_IsClass(void* self, const char* name); /* merge_units *
 #define GuiMissionStatistics_IsClass(a0, a1) ((void)GuiMissionStatistics_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void GuiMissionStatistics_ItemAction();
 #endif /* merge_units */
 void GuiMissionStatistics_ItemAction(void* self, int idx); /* merge_units */
 #define GuiMissionStatistics_ItemAction(a0, a1) (GuiMissionStatistics_ItemAction((void *)(a0), (int)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiMissionStatistics_onMessage();
@@ -42,6 +45,7 @@ extern "C" void GuiMissionStatistics_onMessage();
 struct GuiMissionStatistics; /* merge_units */
 int GuiMissionStatistics_onMessage(GuiMissionStatistics* self, int a1, int msg, int value); /* merge_units */
 #define GuiMissionStatistics_onMessage(a0, a1, a2, a3) ((void)GuiMissionStatistics_onMessage((GuiMissionStatistics *)(a0), (int)(a1), (int)(a2), (int)(a3))) /* merge_units */
+
 
 struct E34FA80;
 extern "C" bool GuiMissionStatistics_onInput(void* self, E34FA80* e);
@@ -52,6 +56,7 @@ struct GuiMissionStatistics; /* merge_units */
 int GuiMissionStatistics_onSleep(GuiMissionStatistics* self); /* merge_units */
 #define GuiMissionStatistics_onSleep(a0) ((void)GuiMissionStatistics_onSleep((GuiMissionStatistics *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiMissionStatistics_onWake();
 #endif /* merge_units */
@@ -59,12 +64,14 @@ struct S34FB50; /* merge_units */
 void GuiMissionStatistics_onWake(S34FB50* o); /* merge_units */
 #define GuiMissionStatistics_onWake(a0) (GuiMissionStatistics_onWake((S34FB50 *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiMissionStatistics_onAdd();
 #endif /* merge_units */
 struct S34FBA0; /* merge_units */
 void GuiMissionStatistics_onAdd(S34FBA0* o); /* merge_units */
 #define GuiMissionStatistics_onAdd(a0) (GuiMissionStatistics_onAdd((S34FBA0 *)(a0))) /* merge_units */
+
 
 extern "C" void GuiPersonnelScreen_PreviousScreen();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -179,11 +186,13 @@ extern char* D_0048C160[];
 extern char D_0048C160 []; /* merge_units */
 #define D_0048C160 (*(char * (*)[])&D_0048C160) /* merge_units */
 
+
 #if 0 /* merge_units */
 Agent* cGameSystem_GetAgentData(void* list, int idx);
 #endif /* merge_units */
 void* cGameSystem_GetAgentData(void* list, int idx); /* merge_units */
 #define cGameSystem_GetAgentData(a0, a1) ((Agent *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
+
 
 char* nGlobalization_GetString_charP(const char* key);
 int sprintf(char* buf, const char* fmt, ...);
@@ -201,6 +210,7 @@ struct Tbl; /* merge_units */
 #pragma pop /* merge_units */
 void GuiMissionStatList_StatsUpdated(struct Tbl* self); /* merge_units */
 #define GuiMissionStatList_StatsUpdated(a0) (GuiMissionStatList_StatsUpdated((void *)(a0))) /* merge_units */
+
 
 
 static inline void RngA(Rng* d, int lo, int hi) { if (lo == 0) lo = -1; d->v = lo != -1 && hi >= lo; d->lo = lo; d->hi = hi; }
@@ -276,10 +286,12 @@ extern void MissionStats_StatData_ctor(Ent34F670* e);
 #endif /* merge_units */
 Rec34F920 * MissionStats_StatData_ctor(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cArray_StatsRequirement_ctor(Sub34F670* s);
 #endif /* merge_units */
 FlaggedRel * cArray_StatsRequirement_ctor(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void std_vector_imp_MissionStats_resize(void* v, int n, T34F670* value);
@@ -295,16 +307,19 @@ struct Elem350FD0; /* merge_units */
 void std_vector_imp_MissionStats_resize(struct Elem350FD0ResizeVector* v, unsigned int n, const struct Elem350FD0* value); /* merge_units */
 #define std_vector_imp_MissionStats_resize(a0, a1, a2) (std_vector_imp_MissionStats_resize((void *)(a0), (unsigned int)(a1), (void *)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_vector_deleter_StatsRequirement_dtor(Sub34F670* s, int flags);
 #endif /* merge_units */
 void* std_vector_deleter_StatsRequirement_dtor(void* self, short deleteFlag); /* merge_units */
 #define std_vector_deleter_StatsRequirement_dtor(a0, a1) ((void)std_vector_deleter_StatsRequirement_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* String_Dtor(void* t, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -351,6 +366,7 @@ void* std_vector_deleter_StatsRequirement_dtor(void* self, short deleteFlag);
 void* String_Dtor(void* self, short deleteFlag);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
+
 
 void* MissionStats_dtor(void* self, short deleteFlag);
 }
@@ -400,6 +416,7 @@ extern int std_vector_imp_StatsRequirement_ctor(FlaggedRel*);
 #endif /* merge_units */
 Rel * std_vector_imp_StatsRequirement_ctor(); /* merge_units */
 #define std_vector_imp_StatsRequirement_ctor(...) ((int)std_vector_imp_StatsRequirement_ctor(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -462,16 +479,19 @@ extern void* D_0048C160[];
 #endif /* merge_units */
 #define D_0048C160 (*(void * (*)[])&D_0048C160) /* merge_units */
 
+
 extern void* cGameSystem_GetAgentData(void* list, int idx);
 #if 0 /* merge_units */
 extern __int128 nGlobalization_MakeTag(void* p);
 #endif /* merge_units */
 #define nGlobalization_MakeTag(a0) (nGlobalization_MakeTag((const char *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int HasBonusLevel__10cAgentDataF1(void* agent, __int128 v);
 #endif /* merge_units */
 #define HasBonusLevel__10cAgentDataF1(a0, a1) ((int)HasBonusLevel__10cAgentDataF1((void *)(a0), (a1))) /* merge_units */
+
 
 extern void* Gui_Canvas(void);
 extern void GuiWidget_SendMessage(void* self, void* mgr, int a, int b, int c);
@@ -569,6 +589,7 @@ extern void GuiMissionStatistics_UpdateMissionStats(S34FB50* o);
 #endif /* merge_units */
 #define GuiMissionStatistics_UpdateMissionStats(a0) (GuiMissionStatistics_UpdateMissionStats((void *)(a0))) /* merge_units */
 
+
 extern void GuiPersonnelScreen_onWake(S34FB50* o);
 extern void GuiArrayWidget_SetSelected(void* p, int a, int b);
 void GuiMissionStatistics_onWake(S34FB50* o)
@@ -607,11 +628,13 @@ void GuiMissionStatistics_SetupMissionStats(S34FBA0* o);
 #endif /* merge_units */
 #define GuiMissionStatistics_SetupMissionStats(a0) (GuiMissionStatistics_SetupMissionStats((S34F670 *)(a0))) /* merge_units */
 
+
 W34FBA0* GuiWidget_FindChild_charP(void* self, char* name);
 #if 0 /* merge_units */
 void GuiArrayWidget_SetSelected(void* w, int a, int b);
 #endif /* merge_units */
 #define GuiArrayWidget_SetSelected(a0, a1, a2) (GuiArrayWidget_SetSelected((a0), (a1), (a2))) /* merge_units */
+
 
 
 
@@ -662,6 +685,7 @@ extern int std_vector_MissionStats_ctor(Member34FE40*);
 #endif /* merge_units */
 Rel * std_vector_MissionStats_ctor(); /* merge_units */
 #define std_vector_MissionStats_ctor(...) ((int)std_vector_MissionStats_ctor(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -882,10 +906,12 @@ extern "C" void GuiArrayWidget_SetSelected(Widget* self, int a, int b);
 #define GuiArrayWidget_SetSelected(a0, a1, a2) (GuiArrayWidget_SetSelected((void *)(a0), (a1), (a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void GuiArrayWidget_SetColumnWidth(Widget* self, int index, int value);
 #endif /* merge_units */
 #define GuiArrayWidget_SetColumnWidth(a0, a1, a2) (GuiArrayWidget_SetColumnWidth((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 
@@ -921,10 +947,12 @@ extern void GuiMissionStatList_GetClassName();
 const char * GuiMissionStatList_GetClassName(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiMissionStatList_onElementRender();
 #endif /* merge_units */
 #define GuiMissionStatList_onElementRender(a0, a1, a2, a3) (GuiMissionStatList_onElementRender((void *)(a0), (unsigned int)(a1), (unsigned int)(a2), (int)(a3))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -933,10 +961,12 @@ extern void GuiMissionStatList_dtor();
 void* GuiMissionStatList_dtor(void* self, short deleteFlag); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiMissionStatList_IsClass();
 #endif /* merge_units */
 int GuiMissionStatList_IsClass(); /* merge_units */
+
 
 
 extern void GuiWidget_FindPrevFocus();
@@ -1043,7 +1073,7 @@ typedef struct String3 {
 
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(String3* str, int len);
-extern void std_basic_string_char_char_traits_char_do_replace(String3* str, int a, int b, const char* first, const char* last, signed char tag);
+extern String3* std_basic_string_char_char_traits_char_do_replace(String3* str, int a, int b, const char* first, const char* last, signed char tag);
 
 /* String constructor from a C string. */
 String3* String_CtorCStr_3505A0(String3* str, const char* s) {
@@ -1144,6 +1174,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
 
 
+
 void* cArray_StatType_dtor(void* self, short flags);
 void opDelete_StatsRequirementP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line);
 }
@@ -1205,3 +1236,59 @@ void std_vector_deleter_MissionStats_clear(void* self)
 static inline void merge_flush_func_00351320(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00351320 */
+
+/* merge_units: begin func_003513B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" { char D_004BACA8[] = "allocator.hh"; }
+DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_MissionStats_dtor, std_vector_deleter_MissionStats_clear, opDelete_MissionStatsP_int_bool_charP_etc, D_004BACA8)
+static inline void merge_flush_func_003513B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003513B0 */
+
+/* merge_units: begin func_00351430 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Allocator release(ptr, pool, destroy, file, line): destroy the element (member at +0x4C, then base), then cMemMan_Deallocate under the guard. */
+extern "C" {
+#if 0 /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+void* cArray_StatsRequirement_dtor(void* self, short flags);
+void* String_Dtor_138350(void* self, short flags);
+void opDelete_MissionStatsP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line);
+}
+void opDelete_MissionStatsP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line)
+{
+    AllocGuard guard;
+    if (destroy) {
+        if (allocation) {
+            cArray_StatsRequirement_dtor((char*)allocation + 0x4C, -1);
+            String_Dtor_138350(allocation, -1);
+        }
+    }
+    cMemMan_Deallocate(pool, allocation, file, line);
+}
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_00351430(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00351430 */
+
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define std_basic_string_char_char_traits_char_do_replace std_basic_string_char_char_traits_char_do_replace__mu_std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12 /* merge_units */
+#include "short_string_replace.h"
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+#define std_basic_string_char_char_traits_char_do_replace(a0, a1, a2, a3, a4, a5) ((ShortStr *)std_basic_string_char_char_traits_char_do_replace((String3 *)(a0), (int)(a1), (int)(a2), (a3), (a4), (*(signed char *)&(a5)))) /* merge_units */
+
+/* Replace a range of a string with another string. */
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12)
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+static inline void merge_flush_std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12 */

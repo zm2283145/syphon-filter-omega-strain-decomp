@@ -27340,7 +27340,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 582,
+  "line": 597,
   "before": [
    "",
    "extern void cSndFx_SetSndFx(void* action, int kind, char* voice, int a, int b);",
@@ -27375,7 +27375,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 640,
+  "line": 655,
   "before": [
    "",
    "/* merge_units: begin func_00355490 */",
@@ -27409,7 +27409,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 651,
+  "line": 666,
   "before": [
    "        if (self->w9C) self->w9C->flags &= ~2;",
    "        if (self->w98) {",
@@ -27447,7 +27447,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 669,
+  "line": 684,
   "before": [
    "        if (self->w98) {",
    "            GuiBitmapWidget_ClearBitmap(self->w98);",
@@ -27475,7 +27475,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 671,
+  "line": 686,
   "before": [
    "            self->w98->flags &= ~2;",
    "        }",

@@ -615,36 +615,6 @@
       "D_004DEF90"
     ]
   },
-  "SFOGame/Source/GuiAchievementScreen_2": {
-    "merge_data/d_004BB008": [
-      "@76"
-    ],
-    "merge_data/d_004DF020": [
-      "D_004DF020"
-    ]
-  },
-  "SFOGame/Source/GuiPersonnelMenu": {
-    "merge_data/d_00492C48": [
-      "D_00492C48"
-    ],
-    "merge_data/d_00492C50": [
-      "dat_00492C50",
-      "dat_00492C58",
-      "dat_00492C60",
-      "dat_00492C68"
-    ],
-    "merge_data/d_004BB0D0": [
-      "@119"
-    ],
-    "merge_data/d_004BB0E0": [
-      "@418",
-      "@419"
-    ],
-    "merge_data/d_004BB200": [
-      "D_004BB200",
-      "@14"
-    ]
-  },
   "main/GuiPersonnelScreen/GuiPersonnelScreen": {
     "merge_data/d_004BB2E8": [
       "D_004BB2E8",
@@ -2761,16 +2731,6 @@
       "D_004E0480"
     ]
   },
-  "SFOGame/Source/GuiPersonnelMenu_4": {
-    "merge_data/d_004BB100": [
-      "D_004BB100",
-      "D_004BB120",
-      "D_004BB140"
-    ],
-    "merge_data/d_004BB188": [
-      "@497"
-    ]
-  },
   "Libs/SFOLib/Source/gameobj_2": {
     "merge_data/d_004BC520": [
       "@393"
@@ -3806,6 +3766,27 @@
       "D_004DECC0"
     ]
   },
+  "SFOGame/Source/GuiEndGameObjectives": {
+    "merge_data/d_004C2538": [
+      "D_004C2538",
+      "@61"
+    ],
+    "merge_data/d_004C26D0": [
+      "D_004C26D0"
+    ],
+    "merge_data/d_004C2708": [
+      "@610"
+    ],
+    "merge_data/d_004C2740": [
+      "@129"
+    ],
+    "merge_data/d_004C2760": [
+      "D_004C2760"
+    ],
+    "merge_data/d_004E17C0": [
+      "D_004E17C0"
+    ]
+  },
   "SFOGame/Source/GuiMissionStatistics": {
     "merge_data/d_00492BD0": [
       "dat_00492BD0",
@@ -3827,6 +3808,9 @@
       "D_004BAB60",
       "D_004BAB80",
       "D_004BABA0"
+    ],
+    "merge_data/d_004BACA8": [
+      "D_004BACA8"
     ],
     "merge_data/d_004BACB8": [
       "D_004BACB8"
@@ -3851,25 +3835,53 @@
       "D_004DEEE0"
     ]
   },
-  "SFOGame/Source/GuiEndGameObjectives": {
-    "merge_data/d_004C2538": [
-      "D_004C2538",
-      "@61"
+  "SFOGame/Source/GuiAchievementScreen_2": {
+    "merge_data/d_004BAF40": [
+      "@19",
+      "@20",
+      "@21",
+      "@22",
+      "@23",
+      "dat_004BAF98",
+      "D_004BAFA0",
+      "D_004BAFC0",
+      "D_004BAFE0"
     ],
-    "merge_data/d_004C26D0": [
-      "D_004C26D0"
+    "merge_data/d_004BB008": [
+      "@581"
     ],
-    "merge_data/d_004C2708": [
-      "@610"
+    "merge_data/d_004DF020": [
+      "D_004DF020"
+    ]
+  },
+  "SFOGame/Source/GuiPersonnelMenu": {
+    "merge_data/d_00492C48": [
+      "D_00492C48"
     ],
-    "merge_data/d_004C2740": [
-      "@129"
+    "merge_data/d_00492C50": [
+      "dat_00492C50",
+      "dat_00492C58",
+      "dat_00492C60",
+      "dat_00492C68"
     ],
-    "merge_data/d_004C2760": [
-      "D_004C2760"
+    "merge_data/d_004BB0D0": [
+      "@119"
     ],
-    "merge_data/d_004E17C0": [
-      "D_004E17C0"
+    "merge_data/d_004BB0E0": [
+      "@418",
+      "@419"
+    ],
+    "merge_data/d_004BB100": [
+      "D_004BB100",
+      "D_004BB120",
+      "D_004BB140"
+    ],
+    "merge_data/d_004BB188": [
+      "@977"
+    ],
+    "merge_data/d_004BB200": [
+      "D_004BB200",
+      "@14"
     ]
   }
 }

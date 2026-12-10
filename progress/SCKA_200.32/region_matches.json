@@ -3822,7 +3822,7 @@
   {
    "name": "GuiAchievementScreen_PopulateList",
    "symbol": "GuiAchievementScreen_PopulateList",
-   "unit": "SFOGame/Source/GuiAchievementScreen_3",
+   "unit": "SFOGame/Source/GuiAchievementScreen_2",
    "region_address": "0x003656E0",
    "us_address": "0x00353700",
    "size": 144,
@@ -7135,7 +7135,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiAchievementScreen_3",
+   "unit": "SFOGame/Source/GuiAchievementScreen_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7384,6 +7384,12 @@
    "unit": "SFOGame/Source/GuiOnlineOfflineSelect_3",
    "region_address": "0x002A5190",
    "size": 448
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "region_address": "0x0012F7A0",
+   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",

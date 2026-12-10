@@ -867,15 +867,6 @@
       "D_004BEC68"
     ]
   },
-  "Libs/SFOLib/Source/GobjMan": {
-    "merge_data/d_00493C08": [
-      "dat_00493C08",
-      "dat_00493C10"
-    ],
-    "merge_data/d_004BEBD0": [
-      "D_004BEBD0"
-    ]
-  },
   "Libs/SFOLib/Source/MemCard_5": {
     "merge_data/d_00494020": [
       "D_00494020"
@@ -1206,17 +1197,6 @@
     ],
     "merge_data/d_004BFD38": [
       "@121"
-    ]
-  },
-  "SFOGame/Source/humanCollision_5": {
-    "merge_data/d_004A04C0": [
-      "D_004A04C0"
-    ],
-    "merge_data/d_004A0570": [
-      "@2110"
-    ],
-    "merge_data/d_004A0590": [
-      "@2089"
     ]
   },
   "SFOGame/Source/machine_2": {
@@ -3704,6 +3684,56 @@
     ],
     "merge_data/d_004AD880": [
       "section:8:.rodata"
+    ]
+  },
+  "main/game/game_7": {
+    "merge_data/d_0049ADF0": [
+      "@153"
+    ],
+    "merge_data/d_0049AE00": [
+      "D_0049AE00"
+    ]
+  },
+  "SFOGame/Source/humanCollision_2": {
+    "merge_data/d_004A04C0": [
+      "D_004A04C0"
+    ],
+    "merge_data/d_004A0570": [
+      "@2110"
+    ],
+    "merge_data/d_004A0590": [
+      "@2089"
+    ]
+  },
+  "main/GuiKeyboard/GuiKeyboard_3": {
+    "merge_data/d_004B88A0": [
+      "D_004B88A0"
+    ],
+    "merge_data/d_004B88B0": [
+      "D_004B88B0"
+    ]
+  },
+  "main/AgentData/AgentData": {
+    "merge_data/d_004B9938": [
+      "D_004B9938"
+    ],
+    "merge_data/d_004B9948": [
+      "D_004B9948"
+    ],
+    "merge_data/d_004B9958": [
+      "D_004B9958"
+    ]
+  },
+  "Libs/SFOLib/Source/GobjMan": {
+    "merge_data/d_00493C08": [
+      "dat_00493C08",
+      "dat_00493C10"
+    ],
+    "merge_data/d_004BEBD0": [
+      "D_004BEBD0"
+    ],
+    "merge_data/d_004BEC48": [
+      "D_004BEC48"
     ]
   }
 }

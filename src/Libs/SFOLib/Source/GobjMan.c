@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/GobjMan: 7 files, 0040AD30-0040B090
+ * Libs/SFOLib/Source/GobjMan: 9 files, 0040AD30-0040B200
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -35,11 +35,7 @@ static inline void merge_flush_func_0040AD30(void) {} /* merge_units */
 extern char D_004BEC68[];
 extern void cTimerDisable_ctor(int* g);
 extern void cTimerDisable_dtor(int* g, int del);
-#if 0 /* merge_units */
 extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
-#endif /* merge_units */
-void cMemMan_Deallocate(int pool, void* p, char* file, int line); /* merge_units */
-#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
 
 
 void cAllocator_node_deallocate_nodeP_uint_10(void* self, void* p)
@@ -51,7 +47,6 @@ void cAllocator_node_deallocate_nodeP_uint_10(void* self, void* p)
         cTimerDisable_dtor(g, -1);
     }
 }
-#undef cMemMan_Deallocate /* merge_units */
 static inline void merge_flush_func_0040AE10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040AE10 */
@@ -97,7 +92,15 @@ extern "C" {
 static const unsigned int dat_00493C08[2] = { 0x1, 0x0 };
 static const unsigned int dat_00493C10[2] = { 0 };
 int std_basic_string_char_char_traits_char_compare_basicstringR(const K1C4770* a, const K1C4770* b);
-N1C4770* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4(T1C4770* t, N1C4770* parent, bool left, bool leftmost, const K1C4770* k); }
+#if 0 /* merge_units */
+N1C4770* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4(T1C4770* t, N1C4770* parent, bool left, bool leftmost, const K1C4770* k);
+#endif /* merge_units */
+struct TONode; /* merge_units */
+struct TOTree; /* merge_units */
+TONode* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4(TOTree* tree, TONode* parent, int left, int first, const void* src); /* merge_units */
+namespace mu_func_0040AEC0 { extern "C" N1C4770* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4(T1C4770* t, N1C4770* parent, bool left, bool leftmost, const K1C4770* k); } /* merge_units */
+#define std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4 mu_func_0040AEC0::std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4 /* merge_units */
+}
 static inline int K1C4770_less(const K1C4770* a, const K1C4770* b) { int r = std_basic_string_char_char_traits_char_compare_basicstringR(a, b) < 0; return r; }
 extern "C" void std_tree_pair_cString_value_compare_insert_one_pairR_4(R1C4770* out, T1C4770* t, const K1C4770* k)
 {
@@ -132,6 +135,7 @@ extern "C" void std_tree_pair_cString_value_compare_insert_one_pairR_4(R1C4770* 
         out->inserted = (*(unsigned char*)dat_00493C10);
     }
 }
+#undef std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4 /* merge_units */
 static inline void merge_flush_func_0040AEC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040AEC0 */
@@ -178,3 +182,42 @@ DEFINE_TREE_INSERT_OBJ(std_tree_pair_cString_value_compare_insert_node_at_nodeP_
 static inline void merge_flush_materialProperties_40B090(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end materialProperties_40B090 */
+
+/* merge_units: begin func_0040B200 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "short_string_replace.h"
+extern "C" void std_basic_string_char_char_traits_char_reserve(ShortStr* self, unsigned int n);
+struct SB40B200 { ShortStr s; unsigned char c; };
+namespace mu_func_0040B200 { extern "C" /* merge_units */
+SB40B200* std_pair_cString_char_ctor(SB40B200* self, const SB40B200* src)
+{
+    if (!ShortStr_IsLong(&src->s)) {
+        self->s = src->s;
+    } else {
+        self->s.u.l.word = 0;
+        self->s.u.l.length = 0;
+        self->s.u.l.data = 0;
+        std_basic_string_char_char_traits_char_reserve(&self->s, src->s.u.l.length);
+        ShortStrIterTag tag;
+        std_basic_string_char_char_traits_char_do_replace(&self->s, 0, 0, src->s.u.l.data, src->s.u.l.data + src->s.u.l.length, tag);
+    }
+    self->c = src->c;
+    return self;
+}
+} /* merge_units */
+#define std_pair_cString_char_ctor mu_func_0040B200::std_pair_cString_char_ctor /* merge_units */
+#undef std_pair_cString_char_ctor /* merge_units */
+static inline void merge_flush_func_0040B200(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0040B200 */
+
+/* merge_units: begin func_0040B2A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" { char D_004BEC48[] = "allocator.hh"; }
+DEFINE_TREE_INSERT_OBJ(std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_4, 0x1C, 0x10, D_004BEBD0, D_004BEC48, 0x5C, opNew_uint_voidP, std_pair_cString_int_ctor, std_red_black_tree_1_balance_insert)
+static inline void merge_flush_func_0040B2A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0040B2A0 */

@@ -331,6 +331,15 @@ def split_items(text):
                     items.append(it); lead = ""; trail = it; linkage[0] -= 1; i += 1; continue
                 buf, depth, func, prev = "", 0, False, None
             buf += v
+            if k == "ws" and "\n" in v and depth == 0 and not func and MACRO_CALL.fullmatch(buf.strip()) \
+                    and [x for _, x in sig(buf)][-1:] == [")"]:
+                # a file-scope macro invocation without a semicolon (DEFINE_X(T, 60)):
+                # an item of its own, not the start of the next declaration
+                it = Item(lead, buf.rstrip(" \t\n") , False)
+                it.kind, it.names, it.static = "macrocall", [], False
+                items.append(it); lead = v[v.index("\n"):]; buf = None; trail = None
+                i += 1
+                continue
             if k not in ("ws", "cmt"):
                 if v == "{" and depth == 0 and prev == '"C"' and [x for _, x in sig(buf)] == ["extern", '"C"', "{"]:
                     # extern "C" { ... }: a linkage block, its contents are items of their own
@@ -363,6 +372,8 @@ def split_items(text):
 
 
 ASM_WORDS = ("asm", "__asm", "__asm__")
+# a file-scope invocation of an upper-case function-like macro (`DEFINE_X(T, 60)`)
+MACRO_CALL = re.compile(r"[A-Z][A-Z0-9]*_[A-Z0-9_]*\s*\(.*\)", re.S)
 # operands of Metrowerks asm statements that are registers, not C names: GPRs, FPRs,
 # VU0 float/integer registers (with a field suffix: vf0w), ACC/Q/P/I/R, $names
 ASM_REGISTER = re.compile(r"\$\w*|(?:vf|vi|f|\$f)\d+[xyzw]{0,4}|ACC|Q|P|I|R|zero|at|v[01]|a[0-3]"
@@ -776,12 +787,26 @@ def knr_declarations(chunks):
     prototype and with the definition's return type, `ret f();`, which C accepts
     before the definition; the build check decides whether the calls still give
     the retail code."""
-    defs, decls = {}, []
+    defs, decls, tags = {}, [], {}
     for ci, c in enumerate(chunks):
         if c.cpp:
             continue
         for it in split_items(c.text):
-            if it.pp or it.static:
+            if it.pp:
+                continue
+            if it.kind == "type":
+                # `typedef struct TAG {...} T;` / `typedef struct TAG T;`: T is struct TAG
+                v = [x for _, x in it.s]
+                if v[:2] in (["typedef", "struct"], ["typedef", "union"]) and len(v) > 3 \
+                        and re.fullmatch(r"[A-Za-z_]\w*", v[2]) and v[-1] == ";" \
+                        and re.fullmatch(r"[A-Za-z_]\w*", v[-2]) and (v[3] == "{" or len(v) == 5):
+                    tags.setdefault((ci, v[-2]), f"{v[1]} {v[2]}")
+                elif v[:3] in (["typedef", "struct", "{"], ["typedef", "union", "{"]) and v[-1] == ";" \
+                        and re.fullmatch(r"[A-Za-z_]\w*", v[-2]) and v[-3] == "}":
+                    # an anonymous one: synthesize gives it a tag (see anon_tags)
+                    tags.setdefault((ci, v[-2]), f"{v[1]} {v[-2]}__mu_tag")
+                continue
+            if it.static:
                 continue
             p = proto(it)
             if not p:
@@ -799,7 +824,52 @@ def knr_declarations(chunks):
             continue
         if any(set(t) & {"char", "short", "float", "_Bool", "bool"} and "*" not in t for t in b[1]):
             continue
-        out[(ci, n)] = " ".join(b[0])
+        ret = b[0]
+        if len(ret) > 1 and set(ret[1:]) == {"*"} and re.fullmatch(r"[A-Za-z_]\w*", ret[0]) \
+                and ret[0] not in BUILTIN_TYPE_WORDS:
+            # a pointer to a typedef'd struct of the defining block: an earlier block
+            # can name it through its tag (`struct TAG;` declares it there), which C
+            # treats as the same type as the typedef. A typedef a macro defines is
+            # assumed to be `struct T` (if not, the merged file does not compile)
+            tag = tags.get((defs[n][0], ret[0]), f"struct {ret[0]}")
+            out[(ci, n)] = (" ".join(ret), tag + " " + " ".join(ret[1:]), defs[n][0])
+        else:
+            out[(ci, n)] = " ".join(ret)
+    return out
+
+
+def kr_ret(ret, types):
+    """The result type a knr_declarations entry can be declared with where `types`
+    are in scope (the typedef itself, else its `struct TAG *` form), or None."""
+    plain, tagged = (ret[0], ret[1]) if isinstance(ret, tuple) else (ret, None)
+    if all(w in BUILTIN_TYPE_WORDS or w in types or not re.fullmatch(r"[A-Za-z_]\w*", w)
+           for w in plain.split()):
+        return plain
+    return tagged
+
+
+def anon_tags(chunks, kr):
+    """chunks with a tag given to the anonymous `typedef struct {...} T;` of each
+    knr_declarations result type an earlier block names as `struct T__mu_tag *`
+    (a C struct tag changes no code or data)."""
+    out = list(chunks)
+    for r in kr.values():
+        if not isinstance(r, tuple) or not r[1].split()[1].endswith("__mu_tag"):
+            continue
+        kw, tag = r[1].split()[:2]
+        name, ci = tag[:-len("__mu_tag")], r[2]
+        text = out[ci].text
+        if re.search(r"\b" + re.escape(tag) + r"\b", text):
+            continue
+        for it in split_items(text):
+            v = [x for _, x in it.s]
+            if it.kind == "type" and not it.pp and v[:3] == ["typedef", kw, "{"] and v[-2:] == [name, ";"]:
+                m = re.match(r"(\s*typedef\s+" + kw + r")(\s*\{)", it.text)
+                k = text.find(it.text)
+                if m and k >= 0:
+                    text = text[:k] + m.group(1) + " " + tag + it.text[m.end(1):] + text[k + len(it.text):]
+                    out[ci] = Chunk(out[ci].label, text, out[ci].kind, out[ci].cpp)
+                break
     return out
 
 
@@ -1055,6 +1125,47 @@ def common_proto(name, sigs):
     return ret + [name, "("] + (params or ["void"]) + [")"]
 
 
+def type_macro(call, macros):
+    """[(normalized definition, type names)] of a file-scope macro invocation that
+    expands only to struct/union definitions (DEFINE_COPY_ELEMENT(Elem60, 60)),
+    else None. Two blocks invoking such macros alike define the same types."""
+    m = re.match(r"\s*(\w+)\s*\((.*)\)\s*$", call, re.S)
+    d = macros.get(m.group(1)) if m else None
+    dm = re.match(r"#\s*define\s+(\w+)\s*\(([^)]*)\)(.*)", d or "", re.S)
+    if not dm:
+        return None
+    params = [x.strip() for x in dm.group(2).split(",") if x.strip()]
+    args, depth, cur = [], 0, []
+    for _, v in sig(m.group(2)):
+        if v == "," and depth == 0:
+            args.append(" ".join(cur)); cur = []
+            continue
+        depth += v in "([{"
+        depth -= v in ")]}"
+        cur.append(v)
+    args.append(" ".join(cur))
+    if len(args) != len(params) or "..." in params:
+        return None
+    body = [v for _, v in sig(dm.group(3)) if v != "\\"]
+    k = 0
+    while k + 1 < len(body):
+        if body[k] == body[k + 1] == "#":
+            body[k:k + 2] = ["##"]
+        k += 1
+    if "#" in body:
+        return None
+    sub = dict(zip(params, args))
+    out = []
+    for v in body:
+        out.append(sub.get(v, v))
+    text = " ".join(out)
+    text = re.sub(r"\s*##\s*", "", text)
+    items = [it for it in split_items(text) if it.kind != "empty" and it.text.strip()]
+    if not items or any(it.pp or it.kind != "type" or not it.names for it in items):
+        return None
+    return [(norm(it.text), it.names) for it in items]
+
+
 def struct_tags(text):
     """Names of the named structs/classes/unions the text defines at file scope
     (`struct X {`, `typedef struct X {...} X;`): a C++ block may declare them
@@ -1281,11 +1392,15 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     macros = {}      # macro -> normalized definition
     includes = set()
     statics = {}     # static name -> normalized text
+    inlines = set()  # normalized non-static inline function definitions emitted
+    mac_named = set()  # identifiers named in earlier blocks' file-scope macro invocations
     declared = set()  # names of objects and functions declared so far
     protos = {}      # function -> prototype tokens
     objdecls = {}    # object -> normalized first declaration
     comments = set()
     kr = knr_declarations(chunks) if cast else {}
+    if kr:
+        chunks = anon_tags(chunks, kr)
     upgrades = void_upgrades(chunks) if cast else {}
     pinned, tags = {}, set()
     if cast:
@@ -1415,6 +1530,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 undefs.append(n)
         block_obj = {}
         block_alias = set()
+        prev_named = set(mac_named)
         for it in items:
             lead = it.lead
             keep = True
@@ -1476,6 +1592,25 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     n = re.match(r"\s*#\s*undef\s+(\w+)", it.text)
                     if n:
                         macros.pop(n.group(1), None)
+            elif it.kind == "macrocall":
+                if cxx:
+                    mac_named.update(v for k, v in it.s if k == "id")
+                ex = type_macro(it.text, macros)
+                if ex and all(nt in decl_seen or not any(n in types for n in ns) for nt, ns in ex) \
+                        and any(nt in decl_seen for nt, _ in ex):
+                    # struct definitions from a macro, some exactly as an earlier block
+                    # defined them: the block keeps (the expansion of) only the others
+                    keep = False
+                    new = [nt for nt, _ in ex if nt not in decl_seen]
+                    if new:
+                        block.append(lead + "\n".join(new) + f" {TAG}\n")
+                        lead = ""
+                if ex:
+                    for nt, ns in ex:
+                        if nt not in decl_seen and not any(n in types for n in ns):
+                            decl_seen.add(nt)
+                            for n in ns:
+                                types[n] = nt
             elif it.kind == "type":
                 nt = norm(it.text)
                 if nt in decl_seen or (it.names and all(types.get(n) == nt for n in it.names)):
@@ -1508,13 +1643,14 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     if p:
                         block_plain.add(p[0])
                 elif p and (ci, p[0]) in kr and p[0] not in protos and p[0] not in macros \
-                        and all(w in BUILTIN_TYPE_WORDS or w in types or not re.fullmatch(r"[A-Za-z_]\w*", w)
-                                for w in kr[(ci, p[0])].split()):
+                        and (ret := kr_ret(kr[(ci, p[0])], types)):
                     # a later C block defines the function with another prototype: declare it
                     # without one here, so that the definition is compatible (its result
-                    # type must be in scope here)
-                    ret = kr[(ci, p[0])]
-                    block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{ret} {p[0]}(); {TAG}\n")
+                    # type must be in scope here, or be a pointer to a tagged struct)
+                    fwd = ""
+                    if ret.startswith(("struct ", "union ")):
+                        fwd = " ".join(ret.split()[:2]) + "; "
+                    block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{fwd}{ret} {p[0]}(); {TAG}\n")
                     own = split_proto(p[0], p[1])
                     if own and own[0] not in (ret.split(), ["void"]) and ret != "void":
                         # the block's calls keep their own result type (`*f(x)` loads
@@ -1647,8 +1783,34 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     p = (p[0], upgrades[p[0]] + p[1][p[1].index(p[0]):])
                     protos[p[0]] = p[1]
                 nt = norm(it.text)
+                if cast == LOCAL and it.kind == "func" and p and not it.static and p[0] not in undefs \
+                        and (in_c or '"C"' in [v for _, v in it.s] or not cxx) \
+                        and (p[0] in prev_named or (cxx and p[0] in protos and proto_sig(p[0], protos[p[0]]) is not None
+                                                     and proto_sig(p[0], protos[p[0]]) != proto_sig(p[0], p[1]))):
+                    # an extern "C" definition of a function an earlier block declared with
+                    # another prototype (itself, or a C++ macro it invokes): defined in a
+                    # namespace of the block, which MW accepts as the same C function (a C
+                    # block's definition is compiled as C++ for that; the byte check decides)
+                    ns = f"mu_{c.label}"
+                    d = re.sub(r'^\s*extern\s+"C"\s*', "", it.text.strip())
+                    on, off = ("", "") if cxx else (f"#pragma push {TAG}\n#pragma cplusplus on {TAG}\n",
+                                                    f"#pragma pop {TAG}\n")
+                    block.append(f"{lead}{bol(block, lead)}{on}namespace {ns} {{ extern \"C\" {TAG}\n{d}\n}} {TAG}\n"
+                                 f"{off}#define {p[0]} {ns}::{p[0]} {TAG}\n")
+                    undefs.append(p[0])
+                    for n in it.names:
+                        declared.add(n)
+                    if lead.strip():
+                        comments.add(lead.strip())
+                    continue
                 if it.static and it.kind == "func" and any(statics.get(n) == nt for n in it.names):
                     keep = False
+                if it.kind == "func" and not it.static and re.match(r"\s*inline\b", it.text):
+                    # an identical inline definition (e.g. placement operator new) that an
+                    # earlier block has already given
+                    if nt in inlines:
+                        keep = False
+                    inlines.add(nt)
                 for n in it.names:
                     if it.static:
                         statics[n] = nt

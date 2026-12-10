@@ -1,130 +1,55 @@
 /*
- * SFOGame/Source/humanCollision: 3 files, 001DFAC0-001DFB80
+ * SFOGame/Source/humanCollision: 14 files, 001ED8D0-001EF410
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin humanIk_1DFAC0 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-#include "types.h"
-#include "loose00_types.h"
-
-ByteBool* cBoneIk_cIntermediatePose_cAnimSource_ctor(ByteBool* self) {
-    self->value = 0;
-    self->nonZero = 0;
-    return self;
-}
-static inline void merge_flush_humanIk_1DFAC0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end humanIk_1DFAC0 */
-
-/* merge_units: begin func_001DFAD0 */
+/* merge_units: begin func_001ED8D0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#pragma peephole off
-/* cBoneIk_cPose_ctor: matched by c80nm. The copy address registers follow the order the
-   pointer locals are declared in (src, then the second dst, then the copy-src/dst). */
-typedef struct { int x, y, z, w; } __attribute__((aligned(16))) V4;
-struct V { float x, y, z, w; } __attribute__((aligned(16)));
-struct T { V m0; V m10; V4 m20; };
-extern "C" signed char D_004E1D88;
-extern "C" V4 D_004E1D90;
-static inline V4* Vec4_Zero(void) {
-    if (!D_004E1D88) {
-        D_004E1D90.x = 0;
-        D_004E1D88 = 1;
-        D_004E1D90.y = 0;
-        D_004E1D90.z = 0;
-        D_004E1D90.w = 0;
-    }
-    return &D_004E1D90;
+#include "types.h"
+struct BitsD8D0 {
+    int w[1];
+    BitsD8D0() {}
+    BitsD8D0(const BitsD8D0& o) { for (int i = 0; i < 1; i++) w[i] = o.w[i]; }
+    BitsD8D0& operator=(const BitsD8D0& o) { for (int i = 0; i < 1; i++) w[i] = o.w[i]; return *this; }
+    BitsD8D0& operator&=(const BitsD8D0& o) { for (int i = 0; i < 1; i++) w[i] &= o.w[i]; return *this; }
+};
+extern "C" int cBitArray_19_opAnd(BitsD8D0* out, const BitsD8D0& a, const BitsD8D0& b) {
+    BitsD8D0 t(a);
+    t &= b;
+    *out = t;
+    return 0;
 }
-static inline void VF0(void* d) { __asm__ volatile("sqc2 vf0, 0x0(%0)" : : "r"(d) : "memory"); }
-static inline void Cp0(void* d, const void* s) { __int128 t; asm { lq t, 0(s)
- sq t, 0(d) } }
-static inline void Cp1(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0(%1); sq %0, 0(%2)" : "=r"(t) : "r"(s), "r"(d) : "memory"); }
-extern "C" T* cBoneIk_cPose_ctor(T* d)
-{
-    V tC; V tD; V tA; V tB;
-    VF0(&tA);
-    {
-        void* s = &tA; void* u = &tC; void* t = &tC;
-        Cp1(t, s);
-        Cp0(&d->m0, u);
-    }
-    VF0(&tB);
-    {
-        void* s = &tB; void* m = &d->m10; void* u = &tD; void* t = &tD;
-        Cp1(t, s);
-        Cp0(m, u);
-    }
-    Cp0(&d->m20, Vec4_Zero());
-    return d;
-}
-static inline void merge_flush_func_001DFAD0(void) {} /* merge_units */
+static inline void merge_flush_func_001ED8D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001DFAD0 */
+/* merge_units: end func_001ED8D0 */
 
-/* merge_units: begin func_001DFB80 */
+/* merge_units: begin func_001ED910 */
 #pragma push /* merge_units */
-/* cHumanCollisionRoutine::UpdateClimbingEdge(cSystem&, const cArray<cCollisionFace>&) (humanCollision.cc) */
-/* Inline asm here is limited to EE instructions C cannot express: 128-bit lq/sq quadword copies,
-   VU0 macro-mode vector ops (lqc2/sqc2/vadd/vsub/vmul/...), and FPU abs.s/min.s/max.s. */
 #pragma cplusplus on
 #pragma always_inline on
-#pragma inline_depth(8)
-
-struct V_001DFB80 {
+struct V {
     float x, y, z, w;
-    V_001DFB80() {}
-    V_001DFB80(const V_001DFB80& o) { V_001DFB80* pd = this; const V_001DFB80* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } }
-    V_001DFB80(const V_001DFB80& o, short) { const V_001DFB80* ps = &o; asm volatile { lq ps, 0(ps); sq ps, 0(this) } }
-    V_001DFB80& SetW(float ww) { w = ww; return *this; }
-    V_001DFB80& SetZ(float zz) { z = zz; return *this; }
-    float Dot(const V_001DFB80& o) const;
-    V_001DFB80& operator=(const V_001DFB80& o) { V_001DFB80* pd = this; const V_001DFB80* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } return *this; }
+    V() {}
+    V(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    V(const V& o) { V* pd = this; const V* ps = &o; asm volatile { lq ps, 0(ps); sq ps, 0(pd) } }
+    V& operator=(const V& o) { V* pd = this; const V* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } return *this; }
 } __attribute__((aligned(16)));
-
-static inline float Abs(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
-static inline float Max(float a, float b) { float r = 0.0f; asm { max.s r, a, b } return r; }
-static inline float Min(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
-static inline void MulT(V_001DFB80* d, const V_001DFB80* p, float s) { const V_001DFB80* pa = p; __int128 t = 0; V_001DFB80* pd = d; asm volatile { .set noreorder; lqc2 vf1, 0(pa); mfc1 t, s; qmtc2.ni t, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0(pd); .set reorder } }
-static inline void AddT(V_001DFB80* d, const V_001DFB80* p, const V_001DFB80* q) { V_001DFB80* pd = d; const V_001DFB80* pa = p; const V_001DFB80* pb = q; asm volatile { lqc2 vf1, 0x0(pa); lqc2 vf2, 0x0(pb); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(pd) } }
-static inline void SubT(V_001DFB80* d, const V_001DFB80* p, const V_001DFB80* q) { V_001DFB80* pd = d; const V_001DFB80* pa = p; const V_001DFB80* pb = q; asm volatile { lqc2 vf1, 0x0(pa); lqc2 vf2, 0x0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(pd) } }
-static inline void NegT(V_001DFB80* d, const V_001DFB80* p) { asm volatile { lqc2 vf1, 0x0(p); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(d) } }
-static inline V_001DFB80 Mul0(const V_001DFB80& v, float s) { V_001DFB80 r; MulT(&r, &v, s); return r; }
-static inline V_001DFB80 Add0(const V_001DFB80& a, const V_001DFB80& b) { V_001DFB80 r; AddT(&r, &a, &b); return r; }
-static inline V_001DFB80 Sub0(const V_001DFB80& a, const V_001DFB80& b) { V_001DFB80 r; SubT(&r, &a, &b); return r; }
-static inline V_001DFB80 Neg0(const V_001DFB80& a) { V_001DFB80 r; const V_001DFB80* pa = &a; NegT(&r, pa); return r; }
-static inline V_001DFB80 Mul1(const V_001DFB80& v, float s) { return Mul0(v, s); }
-static inline V_001DFB80 Add1(const V_001DFB80& a, const V_001DFB80& b) { return Add0(a, b); }
-static inline V_001DFB80 Sub1(const V_001DFB80& a, const V_001DFB80& b) { return Sub0(a, b); }
-static inline V_001DFB80 Neg1(const V_001DFB80& a) { return Neg0(a); }
-static inline V_001DFB80 Sub2(const V_001DFB80& a, const V_001DFB80& b) { return Sub1(a, b); }
-static inline V_001DFB80 Sub3(const V_001DFB80& a, const V_001DFB80& b) { return Sub2(a, b); }
-static inline V_001DFB80 Sub4(const V_001DFB80& a, const V_001DFB80& b) { return Sub3(a, b); }
-static inline V_001DFB80 Sub5(const V_001DFB80& a, const V_001DFB80& b) { return Sub4(a, b); }
-static inline void MulTP(V_001DFB80* d, const V_001DFB80* p, float s) { const V_001DFB80* pa = p; V_001DFB80* pd = d; __int128 t = 0; asm volatile { .set noreorder; lqc2 vf1, 0(pa); mfc1 t, s; qmtc2.ni t, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0(pd); .set reorder } }
-static inline V_001DFB80 MulP0(const V_001DFB80& v, float s) { V_001DFB80 r; MulTP(&r, &v, s); return r; }
-static inline V_001DFB80 MulP1(const V_001DFB80& v, float s) { return MulP0(v, s); }
-static inline V_001DFB80 MulP2(const V_001DFB80& v, float s) { return MulP1(v, s); }
-static inline V_001DFB80 AddG0(const V_001DFB80& a, const V_001DFB80& b) { V_001DFB80 r; AddT(&r, &a, &b); return V_001DFB80(r, (short)0); }
-static inline V_001DFB80 AddG1(const V_001DFB80& a, const V_001DFB80& b) { return AddG0(a, b); }
-static inline V_001DFB80 AddG2(const V_001DFB80& a, const V_001DFB80& b) { return AddG1(a, b); }
-struct VP { const V_001DFB80& v; VP(const V_001DFB80& x) : v(x) {} };
-static inline V_001DFB80 operator*(const V_001DFB80& v, float s) { return Mul1(v, s); }
-static inline V_001DFB80 operator+(const V_001DFB80& a, const V_001DFB80& b) { return Add1(a, b); }
-static inline V_001DFB80 operator-(const V_001DFB80& a, const V_001DFB80& b) { return Sub1(a, b); }
-static inline V_001DFB80 operator-(const V_001DFB80& a) { return Neg1(a); }
-static inline void Normalize3(V_001DFB80* a)
-{
-    asm volatile {
+struct Edge { V a; V pad10; V b; V pad30; V n; };
+static inline void Cross(V* r, const V* a, const V* b) {
+    __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); vopmula.xyz ACC, vf1, vf2; vopmsub.xyz vf3, vf2, vf1; vsubw.w vf3, vf0, vf0w; sqc2 vf3, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory");
+}
+static inline void Sub(const V* a, V* r, const V* b) {
+    asm {
+        lqc2 vf1, 0x0(a)
+        lqc2 vf2, 0x0(b)
+        vsub.xyzw vf1, vf1, vf2
+        sqc2 vf1, 0x0(r)
+    }
+}
+static inline void Normalize(V* a) { V* r = a;
+    asm {
         lqc2 vf1, 0x0(a)
         vmul.xyz vf2, vf1, vf1
         vmulax.w ACC, vf0, vf2x
@@ -133,16 +58,13 @@ static inline void Normalize3(V_001DFB80* a)
         vrsqrt Q, vf0w, vf3w
         vwaitq
         vmulq.xyz vf1, vf1, Q
-        sqc2 vf1, 0x0(a)
+        sqc2 vf1, 0x0(r)
     }
 }
-static inline float Dot(const V_001DFB80& aa, const V_001DFB80& bb)
-{
-    const V_001DFB80* a = &aa;
-    const V_001DFB80* b = &bb;
+static inline float Dot3(const V* a, const V* b) {
     int rv0;
     float ret = 0.0f;
-    asm volatile {
+    asm {
         lqc2 vf1, 0x0(a)
         lqc2 vf2, 0x0(b)
         vmul.xyzw vf3, vf1, vf2
@@ -156,547 +78,740 @@ static inline float Dot(const V_001DFB80& aa, const V_001DFB80& bb)
     }
     return ret;
 }
-static inline float DotW1(const V_001DFB80& a, const V_001DFB80& b) { return Dot(a, b); }
-static inline float DotW2(const V_001DFB80& a, const V_001DFB80& b) { return DotW1(a, b); }
-static inline float DotW3(const V_001DFB80& a, const V_001DFB80& b) { return DotW2(a, b); }
-static inline float DotW4(const V_001DFB80& a, const V_001DFB80& b) { return DotW3(a, b); }
-static inline float DotW5(const V_001DFB80& a, const V_001DFB80& b) { return DotW4(a, b); }
-inline float V_001DFB80::Dot(const V_001DFB80& o) const { return DotW3(*this, o); }
-static inline V_001DFB80 Lerp(const V_001DFB80& a, const V_001DFB80& b, float t)
-{
-    V_001DFB80 r;
-    V_001DFB80* d = &r;
-    const V_001DFB80* p = &a;
-    const V_001DFB80* q = &b;
-    int tt;
-    asm volatile {
-        lqc2 vf1, 0x0(p)
-        lqc2 vf2, 0x0(q)
-        mfc1 tt, t
-        qmtc2.ni tt, vf3
-        vaddax.xyzw ACC, vf1, vf0x
-        vmaddax.xyzw ACC, vf2, vf3x
-        vmsubx.xyzw vf4, vf1, vf3x
-        sqc2 vf4, 0x0(d)
+static inline void Neg(V* r, const V* a) {
+    asm {
+        lqc2 vf1, 0x0(a)
+        vmulax.xyzw ACC, vf0, vf0x
+        vmsubw.xyzw vf1, vf1, vf0w
+        sqc2 vf1, 0x0(r)
+        .set noreorder
+        nop
+        .set reorder
     }
-    return r;
 }
-static inline V_001DFB80 QLerpN(const V_001DFB80& a, const V_001DFB80& b, float t)
+static inline V CrossV(const V& a, const V& b) { V r; Cross(&r, &a, &b); return r; }
+static inline V SubV(const V& a, const V& b) { V r; Sub(&a, &r, &b); return r; }
+static inline void SetNormalized(V* d, V v) { *d = v; Normalize(d); }
+static inline float DotV(const V& a, V b) { return Dot3(&a, &b); }
+#pragma opt_common_subs off
+extern "C" V CalculateUnitEdgeOutwardXYNormal(Edge* e)
 {
-    V_001DFB80 r;
-    V_001DFB80* d = &r;
-    const V_001DFB80* p = &a;
-    const V_001DFB80* q = &b;
-    int tt;
-    asm volatile {
-        lqc2 vf1, 0x0(p)
-        lqc2 vf2, 0x0(q)
-        mfc1 tt, t
-        qmtc2.ni tt, vf3
-        vaddax.xyzw ACC, vf1, vf0x
-        vmaddax.xyzw ACC, vf2, vf3x
-        vmsubx.xyzw vf4, vf1, vf3x
-        vmul.xyzw vf5, vf4, vf4
-        vmulax.w ACC, vf0, vf5x
-        vmadday.w ACC, vf0, vf5y
-        vmaddaz.w ACC, vf0, vf5z
-        vmaddw.w vf6, vf0, vf5w
-        vrsqrt Q, vf0w, vf6w
-        vwaitq
-        vmulq.xyzw vf7, vf4, Q
-        sqc2 vf7, 0x0(d)
-    }
-    return r;
+    V n; const V& en = e->n; V up(0.0f, 0.0f, 1.0f, 0.0f);
+    SetNormalized(&n, CrossV(en, up));
+    if (DotV(n, SubV(e->b, e->a)) > 0.0f) Neg(&n, &n);
+    return n;
+}
+static inline void merge_flush_func_001ED910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001ED910 */
+
+/* merge_units: begin func_001EDA40 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSubtypes: build the ledge-probe mask for a collision query mask. A rule table is
+ * built on first use (each element registered for destruction); every rule whose required
+ * bits are all set in the query and whose forbidden bits are all clear adds its bit. */
+
+struct Mask { int w[1]; };
+struct Rule { signed char bit; Mask need; Mask forbid; };
+
+extern "C" {
+extern signed char D_004F5310;   /* rule table built */
+extern Rule D_004A0380[];        /* rule table, terminated by bit -1 */
+extern Rule D_004A038C;
+extern Rule D_004A0398;
+extern Rule D_004A03A4;
+extern signed char D_0048A978;
+extern signed char D_0048A980;
+extern signed char D_0048A988;
+extern char D_004F5318[];        /* destruction records */
+extern char D_004F5328[];
+extern char D_004F5338[];
+extern char D_004F5348[];
+
+void __register_global_object(void* obj, void* dtor, void* rec);
+void* cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor(void* self, short flag);
+void* cBitArray_5_dtor(void* self, short flag);
+int cBitArray_5_opAnd(Mask* out, Mask* a, Mask* b);
+int cBitArray_5_opCompl(Mask* out, Mask* a);
+int cBitArray_5_opEq(Mask* a, Mask* b);
+int cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSubtypes(Mask* out, void* self, Mask* q);
 }
 
-struct cQuatVec;
-struct cMatrix {
-    V_001DFB80 r0, r1, r2, r3;
-    cMatrix() {}
-    cMatrix(const cQuatVec& q);
-    const V_001DFB80& GetAxis(int i) const { return (&r0)[i]; }
-} __attribute__((aligned(16)));
-struct cQuatVec {
-    V_001DFB80 rot; V_001DFB80 pos;
-    cQuatVec(const V_001DFB80& q, const V_001DFB80& p) : rot(q), pos(p) {}
-};
-extern "C" {
-const V_001DFB80* cQuatVec_Rotation(const cQuatVec*);
-const V_001DFB80* cQuatVec_Translation(const cQuatVec*);
-cMatrix* cMatrix_ctor_cQuaternionR(cMatrix*, const V_001DFB80*);
-void cMatrix_Set_cMatrixR_cVectorR(cMatrix*, const cMatrix*, const V_001DFB80*);
+/* the element initialisers write through the element's this pointer; the int round trip keeps
+ * MW from folding the constant address into each store (retail stores through a0) */
+static inline Rule* This(Rule* r) { return (Rule*)(int)r; }
+static inline Mask* MaskRef(Mask* m) { return (Mask*)(int)m; }
+
+static inline Mask* MaskBit(Mask* t, int set)
+{
+    t->w[0] = 0;
+    t->w[0] |= set;
+    return MaskRef(t);
 }
-static inline void MSet0(cMatrix* m, const cQuatVec& q) { cMatrix t; cMatrix_Set_cMatrixR_cVectorR(m, cMatrix_ctor_cQuaternionR(&t, cQuatVec_Rotation(&q)), cQuatVec_Translation(&q)); }
+
+static inline void RuleInit(Rule* r, signed char bit, Mask* f)
+{
+    int i;
+    r->bit = bit;
+    r->need.w[0] = 0;
+    for (i = 0; i < 1; i++) r->forbid.w[i] = f->w[i];
+}
+
+static inline bool MaskEq(Mask* a, Mask* b)
+{
+    int i;
+    for (i = 0; i < 1; i++) {
+        if (a->w[i] != b->w[i]) return false;
+    }
+    return true;
+}
+
+int cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSubtypes(Mask* out, void* self, Mask* q)
+{
+    Mask res;
+    Rule* e;
+    int i;
+    if (!D_004F5310) {
+        {
+            Mask t;
+            Mask* f = MaskBit(&t, 0x10);
+            Rule* r;
+            D_004A0380[0].bit = D_0048A978;
+            r = This(D_004A0380);
+            r->need.w[0] = 0;
+            for (i = 0; i < 1; i++) r->forbid.w[i] = f->w[i];
+        }
+        __register_global_object(D_004A0380, cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5318);
+        { Mask t; RuleInit(This(&D_004A038C), D_0048A980, MaskBit(&t, 0x4)); }
+        __register_global_object(This(&D_004A038C), cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5328);
+        { Mask t; RuleInit(This(&D_004A0398), D_0048A988, MaskBit(&t, 0x2)); }
+        __register_global_object(This(&D_004A0398), cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5338);
+        {
+            Rule* r = This(&D_004A03A4);
+            r->bit = -1;
+            r->need.w[0] = 0;
+            r->forbid.w[0] = 0;
+        }
+        __register_global_object(This(&D_004A03A4), cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5348);
+        D_004F5310 = 1;
+    }
+    res.w[0] = 0;
+    for (e = D_004A0380; e->bit != -1; e++) {
+        Mask t;
+        cBitArray_5_opAnd(&t, q, &e->need);
+        if (MaskEq(&t, &e->need)) {
+            Mask n;
+            Mask u;
+            unsigned char ok;
+            cBitArray_5_opCompl(&n, q);
+            cBitArray_5_opAnd(&u, &n, &e->forbid);
+            ok = cBitArray_5_opEq(&u, &e->forbid);
+            cBitArray_5_dtor(&u, -1);
+            cBitArray_5_dtor(&n, -1);
+            if (ok) res.w[e->bit / 32] |= 1 << (e->bit & 31);
+        }
+    }
+    for (i = 0; i < 1; i++) out->w[i] = res.w[i];
+    return 0;
+}
+static inline void merge_flush_func_001EDA40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EDA40 */
+
+/* merge_units: begin cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "trivial_dtor.h"
+
+/* Deleting destructor with nothing to destroy. */
+DEFINE_TRIVIAL_DTOR(cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor)
+static inline void merge_flush_cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor */
+
+/* merge_units: begin func_001EDD10 */
+#pragma push /* merge_units */
+/* 001EDD10 cLedgeValidator::cSingleResult::Validate(const cVector&, const cVector&, const cVector&,
+ * const cArray<cCollisionFace>&) (humanCollision.cc, 3716 bytes). Function-level official MATCH (mw38).
+ *
+ * Each probe is set with one plain statement `probe[i].Set(start, vector)`, where
+ *     inline void cCollisionProbe_Ray::Set(const cVector& start, const cVector& vec) { *this = cCollisionProbe_Ray(start, vec); }
+ * (the member's name is a guess: it is never emitted out of line).
+ *
+ * The unit is built with `#pragma inline_bottom_up on` (CodeWarrior "Bottom-up Inlining"; no always_inline, no
+ * inline_depth). In bottom-up mode mwccps2 b38 expands an inline call only when the callee's whole flattened body
+ * fits the size limit, runs eight rounds, and in the last round expands whatever inline call is still visible one
+ * level deep. Set never fits (its constructor and operator= are too big), so its two arguments are evaluated here
+ * left to right as ordinary temporaries; in the last round Set is expanded, its cCollisionProbe_Ray temporary is
+ * created after every other inlinee local, and the constructor, operator= and (empty) destructor stay real calls.
+ * That is the retail frame and call sequence; the same mode also reproduces the retail __defctor__ thunk at 001EEBD0.
+ *
+ * Integration idioms (not matching devices):
+ *  - extern "C" cLedgeValidator_cSingleResult_Validate(self, ...) for the configured symbol name;
+ *  - the inline constructor / destructor / operator= of cCollisionProbe_Ray are weak and placed in .dtors_drop
+ *    (DROPDTOR idiom, as in the cMachine::NextFrame unit) so only Validate lands in .text; config/extra.ld aliases
+ *    their native names to the retail routines (cCollisionProbe_Ray_ctor / _opAssign / _dtor);
+ *  - operator= is the memberwise copy the compiler would generate, written out so it can carry the DROPDTOR attribute;
+ *  - the function-local `static cCollisionProbe_Ray probe[7]` and its guard are written out on the retail labels
+ *    (D_004F5000 / D_004F4FF8 / D_004F4FE8), because uninitialised data cannot be linked from a C unit; a real
+ *    static local gives identical function bytes;
+ *  - cVector::GetZero()'s local static likewise uses the retail labels D_004E1D88 / D_004E1D90.
+ * Remaining non-plain element: operator+ returns through the tagged copy constructor cVector(const cVector&, short)
+ * (lq/sq through one register); the plain copy constructor leaves 46 words (register of the third sum's return copy).
+ * Inline asm only for lq/sq quadword copies and VU0 macro-mode arithmetic. */
+#pragma cplusplus on
+#pragma inline_bottom_up on
+#pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
+
+struct cVector {
+    float x, y, z, w;
+    cVector() {}
+    cVector(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    cVector(const cVector& o) { cVector* pd = this; const cVector* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } }
+    cVector(const cVector& o, short) { const cVector* ps = &o; asm volatile { lq ps, 0(ps); sq ps, 0(this) } }
+    cVector& operator=(const cVector& o) { cVector* pd = this; const cVector* ps = &o; __int128 q; asm volatile { lq q, 0(ps); sq q, 0(pd) } return *this; }
+    const float& operator[](int i) const { return i == 0 ? x : i == 1 ? y : i == 2 ? z : w; }
+    cVector operator*(float) const;
+    cVector operator+(const cVector&) const;
+    cVector operator-() const;
+} __attribute__((aligned(16)));
+
+static inline void MulT(cVector* d, const cVector* p, float s) { __int128 t = 0; asm volatile { .set noreorder; lqc2 vf1, 0(p); mfc1 t, s; qmtc2.ni t, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0(d); .set reorder } }
+inline cVector cVector::operator*(float s) const { cVector r; MulT(&r, this, s); return r; }
+static inline void AddM(cVector* d, const cVector* p, const cVector* q) { asm volatile { lqc2 vf1, 0x0(p); lqc2 vf2, 0x0(q); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(d) } }
+static inline void NegM(cVector* d, const cVector* p) { asm volatile { lqc2 vf1, 0x0(p); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(d) } }
+static inline void CrossM(cVector* d, const cVector* p, const cVector* q) { asm volatile { lqc2 vf1, 0x0(p); lqc2 vf2, 0x0(q); vopmula.xyz ACC, vf1, vf2; vopmsub.xyz vf3, vf2, vf1; vsubw.w vf3, vf0, vf0w; sqc2 vf3, 0x0(d) } }
+inline cVector cVector::operator+(const cVector& b) const { cVector r; const cVector* p = this; AddM(&r, p, &b); return cVector(r, (short)0); }
+inline cVector cVector::operator-() const { cVector r; NegM(&r, this); return r; }
+static inline cVector Cross(const cVector& a, const cVector& b) { cVector r; CrossM(&r, &a, &b); return r; }
 
 struct cBitArray {
     int chunks[1];
-    cBitArray() {}
-    void Copy(const cBitArray& o) { for (int i = 0; i < 1; i++) chunks[i] = o.chunks[i]; }
-    cBitArray(const cBitArray& o) { Copy(o); }
-    void ClearAll() { for (int i = 0; i < 1; i++) chunks[i] = 0; }
+    void Clear() { for (int i = 0; i < 1; i++) chunks[i] = 0; }
     int Test(int i) const { return (chunks[i >> 5] >> (i & 31)) & 1; }
-    void Set(int i) { chunks[i >> 5] |= 1 << (i & 31); }
+    void Set(int i) { chunks[i >> 5] |= 1U << (i & 31); }
 };
-struct tEdgeFlags {
-    unsigned char m_flags;
-    tEdgeFlags() {}
-    tEdgeFlags(unsigned char f) : m_flags(f) {}
-    tEdgeFlags(const tEdgeFlags& o) : m_flags(o.m_flags) {}
-    unsigned char IsLadder() const { return (m_flags & 1) != 0; }
-    int Type() const { return (m_flags >> 1) & 7; }
-    int Side() const { return (m_flags >> 5) & 3; }
-};
-struct cCollisionEdge {
-    V_001DFB80 mVertex0;
-    V_001DFB80 mVertex1;
-    V_001DFB80 mVertexOnFaceButNotOnEdge;
-    tEdgeFlags edgeFlags;
-    float mLength;
-    V_001DFB80 mUnitEdgeVector;
-    int edgeLocator[4];
-    const V_001DFB80& UnitEdgeVector() const { return mUnitEdgeVector; }
-};
-struct EdgeVec;
-struct cCollisionEdge;
-struct cEdgeGroup { char pad[0x10]; void PushBack(const cCollisionEdge* const& v); };
-struct EdgeGroupVec;
-struct cCollisionFaceArray;
-struct It { cCollisionEdge* p; It() {} It(const It& o) : p(o.p) {} };
-struct ConstIterator {
-    const cCollisionEdge* p;
-    ConstIterator() {}
-    ConstIterator(It i) : p(i.p) {}
-    bool operator==(const ConstIterator& o) const { const cCollisionEdge* q = o.p; return p == q; }
-    bool operator!=(const ConstIterator& o) const { return !(*this == o); }
-    ConstIterator& operator++() { p++; return *this; }
-    const cCollisionEdge& operator*() const { return *p; }
-    const cCollisionEdge* operator->() const { return p; }
-};
-struct GIt { cEdgeGroup* p; };
-struct CIt { const cCollisionEdge* p; };
 
-struct cSkaAnimAnchor { char pad[0xD0]; float weight; float GetWeight() const { return weight; } };
-extern "C" {
-cSkaAnimAnchor* RootCollection_FindByKey(void*, const void*);
-const cQuatVec* cSkaAnimAnchor_GetTransform(const cSkaAnimAnchor*);
-const cQuatVec* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(const cSkaAnimAnchor*);
-}
-struct cSkaSystem { char pad[0xB0]; char anchors[4]; cSkaAnimAnchor& Find(const void* n) { return *RootCollection_FindByKey(anchors, n); } };
-struct NodeC {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void Update();
-    char p4[0xC]; cMatrix mtx; unsigned char dirty;
-    const cMatrix& GetMatrix() { if (dirty) Update(); return mtx; }
+struct cCollisionFace {
+    cVector vertices[3];
+    cVector unitNormal;
+    unsigned char faceProperties[16];
+    char pad50[0x20];
 };
-struct cSkeleton { char pad[0x28]; NodeC* node; };
-
-struct cFinalLedgeSearchInfo {
-    unsigned char mIsLedgeSearchRequested;
-    unsigned char mOnlyReportFoundTypes;
-    unsigned char mIsLedgeFound;
-    char pad3[0xD];
-    cCollisionEdge foundLedge;
-    cBitArray mSubtypes;
-    char pad74[0xC];
-    V_001DFB80 rot, pos;
-    void Request(unsigned char only) { cFinalLedgeSearchInfo* t = this; if (t->mIsLedgeSearchRequested) t->mOnlyReportFoundTypes = t->mOnlyReportFoundTypes & only; else t->mOnlyReportFoundTypes = only; t->mIsLedgeSearchRequested = 1; }
-    void RequestX(unsigned char only) { if (mIsLedgeSearchRequested) mOnlyReportFoundTypes = mOnlyReportFoundTypes & only; else mOnlyReportFoundTypes = only; mIsLedgeSearchRequested = 1; }
-    const cCollisionEdge& FoundLedge() const { return foundLedge; }
-    void ResetResults() { mIsLedgeFound = 0; mSubtypes.ClearAll(); }
-};
-struct cLedgeValidator;
-struct cIntermediateLedgeSearchInfo {
-    char pad0[0x31];
-    unsigned char mIsLedgeSearchRequested;
-    unsigned char mClimbingEdgeFound;
-    char pad33[0xE0 - 0x33];
-    float mMaxZHeightSoFar;
-    char padE4[0xC];
-    void Reset(const cFinalLedgeSearchInfo& f) { mIsLedgeSearchRequested = f.mIsLedgeSearchRequested; mClimbingEdgeFound = 0; mMaxZHeightSoFar = -3.4028235e38f; }
-};
-struct cIntermediateLedgeSearchInfoList {
-    int count; int pad[3];
-    cIntermediateLedgeSearchInfo items[9];
-    cIntermediateLedgeSearchInfo* Begin() { return items; }
-    cIntermediateLedgeSearchInfo* End() { return items + count; }
-};
-struct cSingleResult { unsigned char mHaveTestsBeenPerformed; cBitArray mTestResults; void Init() { mHaveTestsBeenPerformed = 0; mTestResults.ClearAll(); } };
-struct cLedgeValidator {
-    cSingleResult mClimbUp;
-    cSingleResult mClimbDown;
-    const cCollisionFaceArray* mFaceList;
-    cLedgeValidator(const cCollisionFaceArray& f) { cLedgeValidator* t = this; t->mClimbUp.Init(); t->mClimbDown.Init(); t->mFaceList = &f; }
-};
-struct cSystem;
-struct cHumanCollisionRoutine;
-template <class T, int N> struct FA { T e[N]; T& operator[](unsigned int i) { return e[i]; } };
-struct States { unsigned char e[10]; void Init(const unsigned char& v) { int i = 0; goto t2; l2: e[(unsigned)i] = v; i++; t2: if (i <= 9) goto l2; } };
 
 extern "C" {
-extern cIntermediateLedgeSearchInfoList* g_HumanColPresetMgr;
-extern EdgeGroupVec* g_HumanColBufA;
-extern EdgeVec* g_HumanColBufB;
-extern char D_004F4FE0[];
-extern char D_004A03C8[];
-extern char D_004A03D0[];
-extern char D_004A03D8[];
-extern float D_004A0410;
-extern float D_004A0430;
-extern const unsigned char D_0048A998;
-void std_vector_deleter_cCollisionEdge_clear(EdgeVec*);
-void cCollisionEdgeCollector_GetAngledEdgesFromFaceList(void*, EdgeVec*, const cCollisionFaceArray*);
-void std_vector_deleter_cEdgeGroup_clear(EdgeGroupVec*);
-void cArray_cCollisionEdge_Begin(CIt*, EdgeVec*);
-void cArray_cCollisionEdge_End(CIt*, EdgeVec*);
-void cArray_cEdgeGroup_Begin_void(GIt*, EdgeGroupVec*);
-void cArray_cEdgeGroup_End_void(GIt*, EdgeGroupVec*);
-cEdgeGroup* cArray_cEdgeGroup_Iterator_opMul(const GIt*);
-const cCollisionEdge* cArray_cCollisionEdge_ConstIterator_opMul(const CIt*);
-unsigned char cEdgeGroup_DoesEdgeBelong(cEdgeGroup*, const cCollisionEdge*);
-void cEdgeGroup_Append(cEdgeGroup*, cEdgeGroup*);
-void cArray_cCollisionEdgePtr_Clear(cEdgeGroup*);
-void cArray_cCollisionEdgePtr_PushBackActual(cEdgeGroup*, const cCollisionEdge* const*);
-void cArray_cEdgeGroup_Iterator_opInc(GIt*);
-unsigned char cArray_cEdgeGroup_Iterator_opNe(const GIt*, const GIt*);
-void cEdgeGroup_ctor_cCollisionEdgeP(cEdgeGroup*, const cCollisionEdge*);
-void cArray_cEdgeGroup_PushBackActual(EdgeGroupVec*, const cEdgeGroup*);
-void* cEdgeGroup_dtor(void*, short);
-void cArray_cCollisionEdge_ConstIterator_opInc(CIt*);
-unsigned char cArray_cCollisionEdge_ConstIterator_opNe(const CIt*, const CIt*);
-int cArray_cEdgeGroup_Size(EdgeGroupVec*);
-cEdgeGroup* cArray_cEdgeGroup_opIndex(EdgeGroupVec*, int);
-unsigned char cArray_cCollisionEdgePtr_Empty(cEdgeGroup*);
-cEdgeGroup* cArray_cEdgeGroup_Back(EdgeGroupVec*);
-void cEdgeGroup_opAssign(cEdgeGroup*, cEdgeGroup*);
-void cArray_cEdgeGroup_PopBack(EdgeGroupVec*);
-cCollisionEdge* std_vector_imp_cCollisionEdge_begin(EdgeVec*);
-cCollisionEdge* std_vector_imp_cCollisionEdge_end(EdgeVec*);
-It std_vector_cCollisionEdge_pointer2iterator(EdgeVec*, cCollisionEdge* const&);
-void cVector_opSub(V_001DFB80*, const V_001DFB80*, const V_001DFB80*);
-float cVector_Dot(const V_001DFB80*, const V_001DFB80*);
-void cVector_opMul(V_001DFB80*, const V_001DFB80*, float);
-void cVector_opAdd(V_001DFB80*, const V_001DFB80*, const V_001DFB80*);
-void cVector_opAssign(V_001DFB80*, const V_001DFB80*);
-void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(cIntermediateLedgeSearchInfo*, cLedgeValidator&, cBitArray, const cCollisionEdge&, const V_001DFB80&, const V_001DFB80&, const V_001DFB80&, float, const V_001DFB80&, unsigned char, unsigned char);
-void cHumanCollisionRoutine_cFinalLedgeSearchInfo_RecordResults(cFinalLedgeSearchInfo*, cIntermediateLedgeSearchInfo*, EdgeGroupVec*);
-void cHumanCollisionRoutine_DetermineIfHasReachedTopOfLadder(cHumanCollisionRoutine*);
-void cHumanCollisionRoutine_DetermineIfHasReachedBottomOfLadder(cHumanCollisionRoutine*);
-void ActorPhys_SelectEdgeRequest(cHumanCollisionRoutine*, cSystem*);
-}
+extern signed char D_004E1D88;
+#if 0 /* merge_units */
+extern cVector D_004E1D90;
+#endif /* merge_units */
+extern char D_004E1D90 []; /* merge_units */
+#define D_004E1D90 (*(cVector*)&D_004E1D90) /* merge_units */
 
-struct cHumanCollisionRoutine {
-    void* vt;
-    void* mGobj;
-    cSkeleton* skeleton;
-    cSkaSystem* animationSystem;
-    char p10[0x20 - 0x10];
-    int mMode;
-    int mModeBits;
-    char p28[0xDC - 0x28];
-    unsigned char isInAir;
-    unsigned char bDD;
-    unsigned char bDE;
-    char pDF[0x310 - 0xDF];
-    V_001DFB80 pmV30;
-    char p320[0x394 - 0x320];
-    float f394;
-    char p398[0x3E0 - 0x398];
-    FA<cFinalLedgeSearchInfo, 9> mFinalLedgeSearchInfoList;
-    V_001DFB80 baseLadderPoint;
-    float ladderTopZ;
-    float ladderMiddleZ;
-    float ladderBottomZ;
-    States ladderStates;
-    char p9A6[0xA10 - 0x9A6];
-    V_001DFB80 mLedgeDir;
-    bool IsModeBit(int i) const { return (mModeBits >> i) & 1; }
-    bool IsLadderMode() const { return IsModeBit(9); }
-    bool NotLadder() const { return !IsLadderMode(); }
-    bool NotInAir() const { return !isInAir; }
-    bool NotDE() const { return !bDE; }
+#if 0 /* merge_units */
+void* const* std_vector_deleter_cCollisionFace_data_void(const void*);
+#endif /* merge_units */
+void* std_vector_deleter_cCollisionFace_data_void(char* self); /* merge_units */
+namespace mu_func_001EDD10 { extern "C" void* const* std_vector_deleter_cCollisionFace_data_void(const void*); } /* merge_units */
+#define std_vector_deleter_cCollisionFace_data_void mu_func_001EDD10::std_vector_deleter_cCollisionFace_data_void /* merge_units */
+
+
+}
+/* cVector::GetZero(): function-local static zero vector; its storage and guard are owned by another unit. */
+static inline const cVector& GetZero() { if (!D_004E1D88) { D_004E1D90.x = 0.0f; D_004E1D90.y = 0.0f; D_004E1D90.z = 0.0f; D_004E1D90.w = 0.0f; D_004E1D88 = 1; } return D_004E1D90; }
+static inline cVector Get0001() { cVector result; cVector* q = &result; asm { sqc2 vf0, 0x0(q) } return result; }
+struct cCollisionModel_FaceLocator { int a, b; cCollisionModel_FaceLocator() : a(0), b(0) {} } __attribute__((aligned(16)));
+
+struct cCollisionProbe_Ray {
+    __declspec(weak) __declspec(DROPDTOR) cCollisionProbe_Ray(const cVector& start, const cVector& vec)
+        : hit(0), collisionNormal(GetZero()), collisionPoint(Get0001()), rayVector(vec), rayStartPoint(start),
+          mRequiredFaceProperties(0), mRejectedFaceProperties(0), mCollideContinueProperties(0), mCollideContinueCallback(0) {}
+    __declspec(weak) __declspec(DROPDTOR) ~cCollisionProbe_Ray() {}
+    __declspec(weak) __declspec(DROPDTOR) cCollisionProbe_Ray& operator=(const cCollisionProbe_Ray& o) {
+        hit = o.hit; collisionNormal = o.collisionNormal; collisionPoint = o.collisionPoint; collisionFaceLocator = o.collisionFaceLocator;
+        rayVector = o.rayVector; rayStartPoint = o.rayStartPoint; mRequiredFaceProperties = o.mRequiredFaceProperties;
+        mRejectedFaceProperties = o.mRejectedFaceProperties; mCollideContinueProperties = o.mCollideContinueProperties;
+        mCollideContinueCallback = o.mCollideContinueCallback; return *this;
+    }
+    void Set(const cVector& start, const cVector& vec) { *this = cCollisionProbe_Ray(start, vec); }
+    unsigned char hit;
+    cVector collisionNormal;
+    cVector collisionPoint;
+    cCollisionModel_FaceLocator collisionFaceLocator;
+    cVector rayVector;
+    cVector rayStartPoint;
+    unsigned char mRequiredFaceProperties, mRejectedFaceProperties, mCollideContinueProperties;
+    void* mCollideContinueCallback;
 };
 
-inline void cEdgeGroup::PushBack(const cCollisionEdge* const& v) { const cCollisionEdge* const* pv = &v; cArray_cCollisionEdgePtr_PushBackActual(this, pv); }
-static inline void MSet1(cMatrix* m, const cQuatVec& q) { MSet0(m, q); }
-static inline void MSet2(cMatrix* m, const cQuatVec& q) { MSet1(m, q); }
-static inline void MSet3(cMatrix* m, const cQuatVec& q) { MSet2(m, q); }
-static inline void MSet4(cMatrix* m, const cQuatVec& q) { MSet3(m, q); }
-inline cMatrix::cMatrix(const cQuatVec& q) { MSet4(this, q); }
-static inline void NewGroup0(EdgeGroupVec& l, const cCollisionEdge* e)
-{
-    cEdgeGroup ng;
-    cEdgeGroup_ctor_cCollisionEdgeP(&ng, e);
-    cArray_cEdgeGroup_PushBackActual(&l, &ng);
-    cEdgeGroup_dtor(&ng, -1);
+template<class T> struct cAllocator {};
+namespace std {
+template<class Container,class Iter> class __wrap_iterator {
+    Iter it_;
+    explicit __wrap_iterator(const Iter& p):it_(p) {}
+    __wrap_iterator(const Container*,const Iter& p):it_(p) {}
+    friend class Container;
+public:
+    __wrap_iterator() {}
+    Iter base() const { return it_; }
+    typename Container::value_type& operator*() const { return *it_; }
+    __wrap_iterator& operator++() { ++it_; return *this; }
+};
+template<class C,class I> inline bool operator==(const __wrap_iterator<C,I>& a,const __wrap_iterator<C,I>& b) { return a.base()==b.base(); }
+template<class C,class I> inline bool operator!=(const __wrap_iterator<C,I>& a,const __wrap_iterator<C,I>& b) { return !(a==b); }
+template<class T,class Alloc> struct __vector_deleter {
+    unsigned int capacity_; unsigned int size_; T* data_;
+    T* const& data() const { return *(T* const*)std_vector_deleter_cCollisionFace_data_void(this); }
+};
+template<class T,class Alloc> struct __vector_imp : __vector_deleter<T,Alloc> {};
+template<class T,class Alloc> struct vector : __vector_imp<T,Alloc> {
+    typedef T value_type;
+    typedef __wrap_iterator<vector,T*> const_iterator;
+    const_iterator begin() const { return const_iterator(this,this->data()); }
+    const_iterator end() const { return const_iterator(this,this->data()+this->size_); }
+};
 }
-static inline void NewGroup1(EdgeGroupVec& l, const cCollisionEdge* e) { NewGroup0(l, e); }
-static inline void NewGroup2(EdgeGroupVec& l, const cCollisionEdge* e) { NewGroup1(l, e); }
-static inline void GroupEdges(EdgeGroupVec& edgeGroupList, EdgeVec& edgeList)
-{
-    CIt currEdge; cArray_cCollisionEdge_Begin(&currEdge, &edgeList);
-    CIt end; cArray_cCollisionEdge_End(&end, &edgeList);
-    for (; cArray_cCollisionEdge_ConstIterator_opNe(&currEdge, &end); cArray_cCollisionEdge_ConstIterator_opInc(&currEdge)) {
-        cEdgeGroup* group = 0;
-        GIt g; cArray_cEdgeGroup_Begin_void(&g, &edgeGroupList);
-        GIt gend; cArray_cEdgeGroup_End_void(&gend, &edgeGroupList);
-        for (; cArray_cEdgeGroup_Iterator_opNe(&g, &gend); cArray_cEdgeGroup_Iterator_opInc(&g)) {
-            cEdgeGroup* cg = cArray_cEdgeGroup_Iterator_opMul(&g);
-            if (cEdgeGroup_DoesEdgeBelong(cg, cArray_cCollisionEdge_ConstIterator_opMul(&currEdge))) {
-                if (!group) {
-                    group = cg;
-                } else {
-                    cEdgeGroup_Append(group, cg);
-                    cArray_cCollisionEdgePtr_Clear(cg);
-                }
-                group->PushBack(cArray_cCollisionEdge_ConstIterator_opMul(&currEdge));
-            }
-        }
-        if (!group) NewGroup2(edgeGroupList, cArray_cCollisionEdge_ConstIterator_opMul(&currEdge));
-    }
-    for (int i = cArray_cEdgeGroup_Size(&edgeGroupList) - 1; i >= 0; i--) {
-        if (cArray_cCollisionEdgePtr_Empty(cArray_cEdgeGroup_opIndex(&edgeGroupList, i))) {
-            cEdgeGroup_opAssign(cArray_cEdgeGroup_opIndex(&edgeGroupList, i), cArray_cEdgeGroup_Back(&edgeGroupList));
-            cArray_cEdgeGroup_PopBack(&edgeGroupList);
-        }
-    }
+template<class T> struct cArray {
+    typedef std::vector<T,cAllocator<T> > vector_type;
+    struct ConstIterator {
+        typename vector_type::const_iterator mIterator;
+        ConstIterator(const typename vector_type::const_iterator& w):mIterator(w) {}
+        const T& operator*() const { return *mIterator; }
+        ConstIterator& operator++() { ++mIterator; return *this; }
+        bool operator==(const ConstIterator& o) const { return mIterator==o.mIterator; }
+        bool operator!=(const ConstIterator& o) const { return !(*this==o); }
+    };
+    vector_type mArray;
+    unsigned char mCanExpand;
+    ConstIterator Begin() const { return ConstIterator(mArray.begin()); }
+    ConstIterator End() const { return ConstIterator(mArray.end()); }
+};
+typedef cArray<cCollisionFace>::ConstIterator ConstIterator;
+
+struct cLedgeValidator { struct cSingleResult {
+    unsigned char mHaveTestsBeenPerformed;
+    cBitArray mTestResults;
+}; };
+typedef cLedgeValidator::cSingleResult cSingleResult;
+
+extern "C" {
+extern signed char D_004F4FF8;
+#if 0 /* merge_units */
+extern cCollisionProbe_Ray D_004F5000[7];
+#endif /* merge_units */
+extern char D_004F5000 []; /* merge_units */
+#define D_004F5000 ((cCollisionProbe_Ray*)&D_004F5000) /* merge_units */
+
+extern char D_004F4FE8[];
+extern float D_004A03B0;
+void __construct_array(void* p, void* ctor, void* dtor, int size, int n);
+/* Original generated callback identity at1EEBD0. Only its code address is
+ * passed to the compiler runtime; no ordinary call through this declaration.
+ * Runtime1004B0 supplies object address/A0 and construction flag1/A1; the
+ * generated callback returns its object address, which the runtime ignores.
+ * Default-argument spelling is not recovered by this ABI view. */
+#if 0 /* merge_units */
+void* cCollisionProbe_Ray_defctor(cCollisionProbe_Ray*);
+#endif /* merge_units */
+struct T; /* merge_units */
+T* cCollisionProbe_Ray_defctor(T* o_); /* merge_units */
+namespace mu_func_001EDD10 { extern "C" void* cCollisionProbe_Ray_defctor(cCollisionProbe_Ray*); } /* merge_units */
+#define cCollisionProbe_Ray_defctor mu_func_001EDD10::cCollisionProbe_Ray_defctor /* merge_units */
+
+
+void* cCollisionProbe_Ray_dtor(void* p, short f);
+void __arraydtor_cCollisionProbe_Ray(void);
+int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_bool(cCollisionProbe_Ray* p, const cCollisionFace* f, int b);
+cBitArray* cLedgeValidator_cSingleResult_Validate(cSingleResult* self, const cVector& ledgeInteractionPoint, const cVector& unitLedgeXYNormal, const cVector& unitLedgeVector, const cArray<cCollisionFace>& faceList);
 }
 
-static inline It P2I(EdgeVec* v, cCollisionEdge* p) { cCollisionEdge* const& q = p; return std_vector_cCollisionEdge_pointer2iterator(v, q); }
-static inline It EBegin(EdgeVec* v) { It r = P2I(v, std_vector_imp_cCollisionEdge_begin(v)); return r; }
-static inline It EEnd(EdgeVec* v) { It r = P2I(v, std_vector_imp_cCollisionEdge_end(v)); return r; }
+static inline unsigned char Has(const unsigned char* p, int m) { return p[0] & m; }
+static inline bool Detect(cCollisionProbe_Ray& p, const cCollisionFace& f) { cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_bool(&p, &f, 0); return p.hit; }
 
-static inline void ProjectOntoEdge(bool& r, V_001DFB80& out, const V_001DFB80& point, const V_001DFB80& v0, const V_001DFB80& v1, const V_001DFB80& dir)
+#define probe D_004F5000
+
+cBitArray* cLedgeValidator_cSingleResult_Validate(cSingleResult* self, const cVector& ledgeInteractionPoint, const cVector& unitLedgeXYNormal, const cVector& unitLedgeVector, const cArray<cCollisionFace>& faceList)
 {
-    V_001DFB80 a; cVector_opSub(&a, &v1, &v0);
-    V_001DFB80 b; cVector_opSub(&b, &point, &v0);
-    V_001DFB80 s; V_001DFB80 m;
-    float da = cVector_Dot(&a, &dir);
-    float db = cVector_Dot(&b, &dir);
-    if (da < 0.0f) { da = -da; db = -db; }
-    if (db >= 0.0f && db <= da && da != 0.0f) {
-        cVector_opMul(&m, &a, db / da);
-        cVector_opAdd(&s, &v0, &m);
-        cVector_opAssign(&out, &s);
-        r = 1;
-    } else r = 0;
-}
+    if (!self->mHaveTestsBeenPerformed) {
+        self->mTestResults.Clear();
+        const cVector neg_unitLedgeVector = -unitLedgeVector;
+        cVector forward = -unitLedgeXYNormal;
+        cVector up(0.0f, 0.0f, 1.0f, 0.0f);
+        const cVector& right = (Cross(forward, unitLedgeVector).operator[](2) <= 0.0f) ? unitLedgeVector : neg_unitLedgeVector;
 
-static inline void GE1(EdgeGroupVec& a, EdgeVec& b) { GroupEdges(a, b); }
-static inline void GE2(EdgeGroupVec& a, EdgeVec& b) { GE1(a, b); }
-static inline void PE5(bool& r, V_001DFB80& out, const V_001DFB80& point, const V_001DFB80& v0, const V_001DFB80& v1, const V_001DFB80& dir) { ProjectOntoEdge(r, out, point, v0, v1, dir); }
-static inline void PE4(bool& r, V_001DFB80& out, const V_001DFB80& point, const V_001DFB80& v0, const V_001DFB80& v1, const V_001DFB80& dir) { PE5(r, out, point, v0, v1, dir); }
-static inline void PE1(bool& r, V_001DFB80& out, const V_001DFB80& point, const V_001DFB80& v0, const V_001DFB80& v1, const V_001DFB80& dir) { PE4(r, out, point, v0, v1, dir); }
-static inline void PE2(bool& r, V_001DFB80& out, const V_001DFB80& point, const V_001DFB80& v0, const V_001DFB80& v1, const V_001DFB80& dir) { PE1(r, out, point, v0, v1, dir); }
-static inline void PE3(bool& r, V_001DFB80& out, const V_001DFB80& point, const V_001DFB80& v0, const V_001DFB80& v1, const V_001DFB80& dir) { PE2(r, out, point, v0, v1, dir); }
-static inline const V_001DFB80& Sel(unsigned char c, const V_001DFB80& a, const V_001DFB80& b) { return c ? a : b; }
-static inline const V_001DFB80* SelP(unsigned char c, const V_001DFB80* a, const V_001DFB80* b) { return c ? a : b; }
-static inline unsigned char A1(cHumanCollisionRoutine* s) { unsigned char r = 0; if (s->NotLadder() && s->NotInAir()) r = 1; return r; }
-static inline unsigned char A2(cHumanCollisionRoutine* s) { unsigned char r = 0; if (A1(s) && s->NotDE()) r = 1; return r; }
-static inline unsigned char A3(cHumanCollisionRoutine* s) { unsigned char r = 0; if (A2(s) && s->f394 <= 0.2f) r = 1; return r; }
-
-static inline V_001DFB80 AsPoint(const V_001DFB80& v) { V_001DFB80 r = v; r.w = 1.0f; return r; }
-static inline V_001DFB80 Z0(V_001DFB80& r) { V_001DFB80* p = &r; p->z = 0.0f; return *p; }
-/* quadword copy one inline level deeper than the copy ctor (keeps retail's register order) */
-static inline void Cp0_001DFB80(V_001DFB80& d, const V_001DFB80& s) { V_001DFB80* pd = &d; const V_001DFB80* ps = &s; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } }
-static inline void Cp1_001DFB80(V_001DFB80& d, const V_001DFB80& s) { Cp0_001DFB80(d, s); }
-static inline V_001DFB80 AsXY0(const V_001DFB80& v) { V_001DFB80 r; Cp1_001DFB80(r, v); return Z0(r); }
-static inline V_001DFB80 AsXY1(const V_001DFB80& v) { return AsXY0(v); }
-static inline V_001DFB80 AsXY(const V_001DFB80& v) { return AsXY1(v); }
-static inline V_001DFB80 AsXY2(const V_001DFB80& v) { return AsXY(v); }
-static inline V_001DFB80 AsXY3(const V_001DFB80& v) { return AsXY2(v); }
-
-extern "C" void cHumanCollisionRoutine_UpdateClimbingEdge(cHumanCollisionRoutine* self, cSystem& eventReceiver, const cCollisionFaceArray& faceList)
-{
-    if (self->IsModeBit(1)) {
-        self->mFinalLedgeSearchInfoList[6].Request(0);
-    }
-    {
-        unsigned char wasLedgeSearchRequested = 0;
-        for (unsigned int i = 0; i < 9; i++) {
-            self->mFinalLedgeSearchInfoList[i].ResetResults();
-            wasLedgeSearchRequested = wasLedgeSearchRequested || self->mFinalLedgeSearchInfoList[i].mIsLedgeSearchRequested;
+        if (!D_004F4FF8) {
+            __construct_array(probe, (void*)cCollisionProbe_Ray_defctor, (void*)cCollisionProbe_Ray_dtor, 0x70, 7);
+            __register_global_object(0, (void*)__arraydtor_cCollisionProbe_Ray, D_004F4FE8);
+            D_004F4FF8 = 1;
         }
-        if ((self->mMode == 0 && wasLedgeSearchRequested) || self->IsModeBit(1) || self->mMode == 9) {
-            EdgeGroupVec& edgeGroupList = *g_HumanColBufA;
-            EdgeVec& edgeList = *g_HumanColBufB;
-            std_vector_deleter_cCollisionEdge_clear(&edgeList);
-            cCollisionEdgeCollector_GetAngledEdgesFromFaceList(D_004F4FE0, &edgeList, &faceList);
-            std_vector_deleter_cEdgeGroup_clear(&edgeGroupList);
-            GE2(edgeGroupList, edgeList);
-            {
-                cIntermediateLedgeSearchInfo* currIntermediate = g_HumanColPresetMgr->Begin();
-                cIntermediateLedgeSearchInfo* end = g_HumanColPresetMgr->End();
-                cFinalLedgeSearchInfo* currFinal = self->mFinalLedgeSearchInfoList.e;
-                for (; currIntermediate != end; currFinal++, currIntermediate++) {
-                    currIntermediate->Reset(*currFinal);
-                }
-            }
-            self->ladderTopZ = -3.4028235e38f;
-            self->ladderBottomZ = 3.4028235e38f;
-            self->ladderStates.Init(D_0048A998);
-            unsigned char isReadyToGetOnLadder = A3(self);
-            V_001DFB80 floorAnchorFacing;
-            V_001DFB80 ladderAnchorFacing;
-            V_001DFB80 ladderAnchorPosition;
-            V_001DFB80 edgeDetectionRefPos;
-            V_001DFB80 edgeDetectionRefPos_PlusOffset;
-            if (!self->IsModeBit(9)) {
-                float k = 0.1f;
-                cSkaAnimAnchor& floorAnchor = self->animationSystem->Find(D_004A03C8);
-                cMatrix floorAnchorMatrix(*cSkaAnimAnchor_GetTransform(&floorAnchor));
-                floorAnchorFacing = self->skeleton->node->GetMatrix().GetAxis(1);
-                edgeDetectionRefPos = floorAnchorMatrix.GetAxis(3);
-                edgeDetectionRefPos_PlusOffset = edgeDetectionRefPos + self->pmV30 * k;
-            } else {
-                cSkaAnimAnchor& ledgeAnchor = self->animationSystem->Find(D_004A03D0);
-                cSkaAnimAnchor& ladderAnchor = self->animationSystem->Find(D_004A03D8);
-                float sumOfWeights = ledgeAnchor.GetWeight() + ladderAnchor.GetWeight();
-                float lerpValue;
-                if (sumOfWeights != 0.0f) lerpValue = ladderAnchor.GetWeight() / sumOfWeights;
-                else lerpValue = 0.5f;
-                cMatrix ladderAnchorMatrix(cQuatVec(
-                    QLerpN(*cQuatVec_Rotation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ledgeAnchor)), *cQuatVec_Rotation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ladderAnchor)), lerpValue),
-                    Lerp(*cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ledgeAnchor)), *cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ladderAnchor)), lerpValue).SetW(1.0f)));
-                ladderAnchorFacing = ladderAnchorMatrix.GetAxis(1);
-                ladderAnchorPosition = ladderAnchorMatrix.GetAxis(3);
-                edgeDetectionRefPos = ladderAnchorPosition;
-                edgeDetectionRefPos_PlusOffset = edgeDetectionRefPos;
-            }
-            {
-                ConstIterator currEdge = EBegin(&edgeList);
-                ConstIterator end = EEnd(&edgeList);
-                for (; currEdge != end; ++currEdge) {
-                    tEdgeFlags edgeFlags; edgeFlags.m_flags = currEdge->edgeFlags.m_flags;
-                    unsigned char isLadderEdge = edgeFlags.IsLadder();
-                    const V_001DFB80& vertex0 = currEdge->mVertex0;
-                    const V_001DFB80& vertex1 = currEdge->mVertex1;
-                    const V_001DFB80& unitEdgeVector = currEdge->mUnitEdgeVector;
-                    if (!(Abs(unitEdgeVector.z) <= 0.70700002f)) continue;
-                    V_001DFB80 unitEdgeXYVector = unitEdgeVector;
-                    unitEdgeXYVector.z = 0.0f;
-                    Normalize3(&unitEdgeXYVector);
-                    V_001DFB80 currStartPointProjectedOnEdge;
-                    V_001DFB80 currClimbPoint;
-                    cBitArray ledgeSubtypes;
-                    ledgeSubtypes.ClearAll();
-                    if (isLadderEdge) {
-                        ledgeSubtypes.Set(12);
-                        if (isReadyToGetOnLadder) {
-                            float ledgeHeightZ = vertex0.z - edgeDetectionRefPos.z;
-                            if (edgeFlags.Type() == 3 && ledgeHeightZ > -0.75f && ledgeHeightZ < 0.75f) {
-                                ledgeSubtypes.Set(15);
-                            } else if (edgeFlags.Type() == 2 && ledgeHeightZ > -0.75f + D_004A0430 && ledgeHeightZ < 0.75f + D_004A0430) {
-                                ledgeSubtypes.Set(14);
-                            } else if (edgeFlags.Type() == 1 && ledgeHeightZ > -0.75f && ledgeHeightZ < 0.75f) {
-                                ledgeSubtypes.Set(13);
-                            } else {
-                                ledgeSubtypes.Set(18);
-                            }
-                        } else {
-                            ledgeSubtypes.Set(18);
-                        }
-                    }
-                    float ledgeExtensionDistance;
-                    if (ledgeSubtypes.Test(14)) ledgeExtensionDistance = 2.0f;
-                    else if (ledgeSubtypes.Test(15)) ledgeExtensionDistance = 3.5f;
-                    else if (ledgeSubtypes.Test(13)) ledgeExtensionDistance = 2.5f;
-                    else ledgeExtensionDistance = 0.0f;
-                    V_001DFB80 extension = unitEdgeVector * ledgeExtensionDistance;
-                    V_001DFB80 vertex0Extended = vertex0 - extension;
-                    V_001DFB80 vertex1Extended = vertex1 + extension;
-                    bool found; PE3(found, currStartPointProjectedOnEdge, Sel(isLadderEdge, edgeDetectionRefPos, edgeDetectionRefPos_PlusOffset), vertex0Extended, vertex1Extended, unitEdgeXYVector); unsigned char intersectionFound = found;
-                    currClimbPoint = currStartPointProjectedOnEdge;
-                    if (!intersectionFound) continue;
-                    if (self->IsModeBit(9)) {
-                        if (!isLadderEdge) continue;
-                        unsigned char isEdgeNearCoplanarToXZPlaneOfLadderAnchorTransform = Abs(DotW4(Sub3(vertex0, ladderAnchorPosition), ladderAnchorFacing)) < 0.5f;
-                        if (!isEdgeNearCoplanarToXZPlaneOfLadderAnchorTransform) continue;
-                        self->ladderTopZ = Max(self->ladderTopZ, currClimbPoint.z);
-                        self->ladderBottomZ = Min(self->ladderBottomZ, currClimbPoint.z);
-                        if (edgeFlags.m_flags & 0x10) self->ladderStates.e[9] = 1;
-                        V_001DFB80 currVectorToClimbPoint = currClimbPoint - edgeDetectionRefPos;
-                        float currZHeight = currVectorToClimbPoint.z;
-                        float currZHeight_Feet = currZHeight + D_004A0410;
-                        float kEndExitsOvershootFudge = 1.0f;
-                        float kSideExitUndershootFudge = 1.0f;
-                        if (currZHeight > -0.75f - kEndExitsOvershootFudge && currZHeight < 0.75f) {
-                            if (edgeFlags.Type() == 1) self->ladderStates.e[4] = 1;
-                        } else if (currZHeight_Feet > -0.75f && currZHeight_Feet < kSideExitUndershootFudge + (0.75f + kEndExitsOvershootFudge)) {
-                            if (edgeFlags.Type() == 2) {
-                                if (currZHeight_Feet > -0.75f && currZHeight_Feet < 0.75f + kEndExitsOvershootFudge) self->ladderStates.e[2] = 1;
-                            } else if (edgeFlags.Type() == 3) {
-                                if (currZHeight_Feet > -0.75f && currZHeight_Feet < 0.75f + kSideExitUndershootFudge) {
-                                    self->ladderStates.e[8] = 0;
-                                    self->ladderStates.e[3] = 1;
-                                    self->ladderMiddleZ = currClimbPoint.z;
-                                    switch (edgeFlags.Side()) {
-                                    case 0: self->ladderStates.e[7] = 1; break;
-                                    case 1: self->ladderStates.e[5] = 1; break;
-                                    case 2: self->ladderStates.e[6] = 1; break;
-                                    case 3: self->ladderStates.e[5] = 1; self->ladderStates.e[6] = 1; break;
-                                    }
-                                }
-                            } else if (edgeFlags.Type() == 4) {
-                                if (currZHeight_Feet > -0.75f && currZHeight_Feet < 0.75f) {
-                                    if (!self->ladderStates.e[3]) {
-                                        self->ladderStates.e[8] = 1;
-                                        switch (edgeFlags.Side()) {
-                                        case 0: self->ladderStates.e[7] = 1; break;
-                                        case 1: self->ladderStates.e[5] = 1; break;
-                                        case 2: self->ladderStates.e[6] = 1; break;
-                                        case 3: self->ladderStates.e[5] = 1; self->ladderStates.e[6] = 1; break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    } else if (self->mMode == 0 || self->IsModeBit(1)) {
-                        V_001DFB80 currVectorToClimbPoint = currClimbPoint - edgeDetectionRefPos;
-                        float currZHeight = currVectorToClimbPoint.z;
-                        float currDistFromClimbPoint = 0.0f;
-                        V_001DFB80 currLedgeXYPerpendicular = -AsXY(currVectorToClimbPoint);
-                        if (isLadderEdge) {
-                            if (ledgeSubtypes.Test(12)) {
-                                currClimbPoint = MulP2(AddG2(vertex0, vertex1), 0.5f);
-                                if (ledgeSubtypes.Test(14) || ledgeSubtypes.Test(15)) currClimbPoint.z += D_004A0410;
-                                currVectorToClimbPoint = currClimbPoint - edgeDetectionRefPos;
-                                currZHeight = currVectorToClimbPoint.z;
-                            }
-                        } else if (edgeFlags.m_flags & 4) {
-                            ledgeSubtypes.Set(4);
-                        }
-                        cLedgeValidator ledgeValidator(faceList);
-                        cIntermediateLedgeSearchInfo* curr = g_HumanColPresetMgr->Begin();
-                        cIntermediateLedgeSearchInfo* end = g_HumanColPresetMgr->End();
-                        for (int i = 0; curr != end; curr++, i++) {
-                            cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(curr, ledgeValidator, ledgeSubtypes, *currEdge, currLedgeXYPerpendicular, currStartPointProjectedOnEdge, currClimbPoint, currZHeight, floorAnchorFacing, self->isInAir, !isLadderEdge);
-                        }
-                    }
+        probe[0].Set(ledgeInteractionPoint + forward * -0.25f + up * 2.0f + right * -1.0f, up * -4.0f);
+        probe[1].Set(ledgeInteractionPoint + forward * -0.25f + up * 2.0f + right * 1.0f, up * -4.0f);
+        float kBlockingFloorPreventingHanging_TestStartPointOffsetHeight = 2.0f;
+        probe[2].Set(ledgeInteractionPoint + forward * -0.25f + up * kBlockingFloorPreventingHanging_TestStartPointOffsetHeight + right * 0.0f,
+                             up * (-7.5f - kBlockingFloorPreventingHanging_TestStartPointOffsetHeight));
+        probe[3].Set(ledgeInteractionPoint + forward * -2.0f + up * 2.0f + right * -1.0f, forward * 4.0f);
+        probe[4].Set(ledgeInteractionPoint + forward * -2.0f + up * 2.0f + right * 1.0f, forward * 4.0f);
+        probe[5].Set(ledgeInteractionPoint + forward * -2.0f + up * -2.0f + right * -1.0f, forward * 4.0f);
+        probe[6].Set(ledgeInteractionPoint + forward * -2.0f + up * -2.0f + right * 1.0f, forward * 4.0f);
+
+        for (ConstIterator curr = faceList.Begin(), end = faceList.End(); curr != end; ++curr) {
+            const cCollisionFace& face = *curr;
+            const unsigned char* properties = face.faceProperties;
+            if (Has(properties, 0x80) || Has(properties, 0)) continue;
+            if (!self->mTestResults.Test(0)) {
+                if (Detect(probe[0], face)) {
+                    self->mTestResults.Set(0); self->mTestResults.Set(1); self->mTestResults.Set(2);
+                } else if (Detect(probe[1], face)) {
+                    self->mTestResults.Set(0); self->mTestResults.Set(1); self->mTestResults.Set(2);
                 }
             }
-            {
-                cIntermediateLedgeSearchInfo* currIntermediate = g_HumanColPresetMgr->Begin();
-                cIntermediateLedgeSearchInfo* end = g_HumanColPresetMgr->End();
-                cFinalLedgeSearchInfo* currFinal = self->mFinalLedgeSearchInfoList.e;
-                for (; currIntermediate != end; currIntermediate++, currFinal++) {
-                    cHumanCollisionRoutine_cFinalLedgeSearchInfo_RecordResults(currFinal, currIntermediate, &edgeGroupList);
+            if (!self->mTestResults.Test(2) || !self->mTestResults.Test(1)) {
+                if (Detect(probe[2], face)) {
+                    self->mTestResults.Set(2);
+                    float sz = probe[2].rayStartPoint.z; float pz = probe[2].collisionPoint.z; if (sz - kBlockingFloorPreventingHanging_TestStartPointOffsetHeight - pz <= D_004A03B0)
+                        self->mTestResults.Set(1);
                 }
             }
-            if (self->mMode == 9) {
-                cHumanCollisionRoutine_DetermineIfHasReachedTopOfLadder(self);
-                cHumanCollisionRoutine_DetermineIfHasReachedBottomOfLadder(self);
+            if (!self->mTestResults.Test(3)) {
+                if (Detect(probe[3], face)) self->mTestResults.Set(3);
+                else if (Detect(probe[4], face)) self->mTestResults.Set(3);
             }
-            if (self->mFinalLedgeSearchInfoList[6].mIsLedgeFound) {
-                self->mLedgeDir = self->mFinalLedgeSearchInfoList[6].FoundLedge().UnitEdgeVector();
+            if (!self->mTestResults.Test(4)) {
+                if (Detect(probe[5], face)) self->mTestResults.Set(4);
+                else if (Detect(probe[6], face)) self->mTestResults.Set(4);
             }
         }
+        self->mHaveTestsBeenPerformed = 1;
     }
-    ActorPhys_SelectEdgeRequest(self, &eventReceiver);
-    for (unsigned int i = 0; i < 9; i++) self->mFinalLedgeSearchInfoList[i].mIsLedgeSearchRequested = 0;
+    return &self->mTestResults;
 }
-static inline void merge_flush_func_001DFB80(void) {} /* merge_units */
+
+typedef char VectorExtent[(sizeof(cVector)==16)?1:-1];
+typedef char FaceListExtent[(sizeof(cArray<cCollisionFace>)==16)?1:-1];
+
+typedef char RayExtent[(sizeof(cCollisionProbe_Ray)==0x70)?1:-1];
+typedef char ResultExtent[(sizeof(cLedgeValidator::cSingleResult)==8)?1:-1];
+#undef D_004E1D90 /* merge_units */
+#undef std_vector_deleter_cCollisionFace_data_void /* merge_units */
+#undef D_004F5000 /* merge_units */
+#undef cCollisionProbe_Ray_defctor /* merge_units */
+static inline void merge_flush_func_001EDD10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001DFB80 */
+/* merge_units: end func_001EDD10 */
+
+/* merge_units: begin func_001EEBA0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+#if 0 /* merge_units */
+extern char D_004F5000[];
+#endif /* merge_units */
+#define D_004F5000 ((char*)&D_004F5000) /* merge_units */
+
+
+extern void __destroy_array(int, int, int, int);
+#if 0 /* merge_units */
+extern int cCollisionProbe_Ray_dtor(int, int);
+#endif /* merge_units */
+
+
+
+void* std_vector_deleter_cCollisionFace_data_void(char* self) {
+    return self + 8;
+}
+
+void __arraydtor_cCollisionProbe_Ray(void) { extern int cCollisionProbe_Ray_dtor(int, int); /* merge_units */
+    __destroy_array((int)D_004F5000, (int)cCollisionProbe_Ray_dtor, 112, 7);
+}
+#undef D_004F5000 /* merge_units */
+static inline void merge_flush_func_001EEBA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EEBA0 */
+
+/* merge_units: begin func_001EEBD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct V_001EEBD0 { float x, y, z, w; } __attribute__((aligned(16)));
+typedef struct { int x, y, z, w; } __attribute__((aligned(16))) V4;
+struct T {
+    unsigned char b0;
+    char pad1[0xF];
+    V_001EEBD0 v10;
+    V_001EEBD0 v20;
+    V_001EEBD0 v30;
+    V_001EEBD0 v40;
+    V_001EEBD0 v50;
+    unsigned char b60;
+    unsigned char b61;
+    unsigned char b62;
+    char pad63;
+    int i64;
+};
+extern "C" {
+#if 0 /* merge_units */
+extern V4 D_004E1D90;
+#endif /* merge_units */
+#define D_004E1D90 (*(V4*)&D_004E1D90) /* merge_units */
+
+
+V_001EEBD0* cVector_GetZero(void);
+void cVector_ctor_cVectorR(V_001EEBD0* d, const void* s);
+void cVector_Get0001(V_001EEBD0* v);
+void cCollisionModel_FaceLocator_ctor(V_001EEBD0* v);
+T* cCollisionProbe_Ray_defctor(T* o);
+}
+static inline V4* Vec4_Zero(void) {
+    if (!D_004E1D88) {
+        D_004E1D90.x = 0;
+        D_004E1D88 = 1;
+        D_004E1D90.y = 0;
+        D_004E1D90.z = 0;
+        D_004E1D90.w = 0;
+    }
+    return &D_004E1D90;
+}
+static inline void VF0(void* d) { asm volatile { .set noreorder
+ sqc2 vf0, 0x0(d)
+ .set reorder } }
+static inline void Cp1(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0(%1); sq %0, 0(%2)" : "=r"(t) : "r"(s), "r"(d) : "memory"); }
+T* cCollisionProbe_Ray_defctor(T* o_)
+{
+    V4* z;
+    T* o;
+    const V_001EEBD0* rr;
+    V_001EEBD0 t;
+    V_001EEBD0 a;
+    V_001EEBD0 p;
+    {
+        void* s = &a;
+        VF0(s);
+        void* d = &t;
+        Cp1(d, s);
+    }
+    rr = &t; /* dead: retail keeps this addiu (in the guard bnez delay slot) */
+    z = Vec4_Zero();
+    o_->b0 = 0;
+    o = o_;
+    cVector_ctor_cVectorR(&o->v10, cVector_GetZero());
+    cVector_Get0001(&p);
+    cVector_ctor_cVectorR(&o->v20, &p);
+    cCollisionModel_FaceLocator_ctor(&o->v30);
+    cVector_ctor_cVectorR(&o->v40, z);
+    cVector_ctor_cVectorR(&o->v50, &t);
+    o->b60 = 0;
+    o->b61 = 0;
+    o->b62 = 0;
+    o->i64 = 0;
+    return o;
+}
+#undef D_004E1D90 /* merge_units */
+static inline void merge_flush_func_001EEBD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EEBD0 */
+
+/* merge_units: begin func_001EECB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+typedef struct CEv_f4 { void* vt; int f[7]; char b20; char pad21[3]; char b24; char pad25[3]; int w28; } CEv_f4;
+extern "C" {
+extern char D_004DFD80[];
+extern void* const D_004DAD20[];
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int, int, char*, int);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+namespace mu_func_001EECB0 { extern "C" void* cMemMan_Allocate(int, int, char*, int); } /* merge_units */
+#define cMemMan_Allocate mu_func_001EECB0::cMemMan_Allocate /* merge_units */
+
+
+
+}
+static inline void* AllocL_f4(int size, char* file, int line)
+{
+    AllocGuard g;
+    return cMemMan_Allocate(0, size, file, line);
+}
+extern "C" CEv_f4* cGameEventMsg_Clone(CEv_f4* src)
+{
+    CEv_f4* e = (CEv_f4*)AllocL_f4(sizeof(CEv_f4), "gameEventMsg.hh", 0x2C);
+    if (e) {
+        e->vt = D_004DFD80;
+        e->f[0] = src->f[0];
+        e->f[1] = src->f[1];
+        e->f[2] = src->f[2];
+        e->f[3] = src->f[3];
+        e->f[4] = src->f[4];
+        e->f[5] = src->f[5];
+        e->f[6] = src->f[6];
+        e->b20 = src->b20;
+        e->vt = ((char*)D_004DAD20);
+        e->b24 = src->b24;
+        e->w28 = src->w28;
+    }
+    return e;
+}
+#undef cMemMan_Allocate /* merge_units */
+static inline void merge_flush_func_001EECB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EECB0 */
+
+/* merge_units: begin func_001EEDC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+namespace mu_func_001EEDC0 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_001EEDC0::cMemMan_Allocate /* merge_units */
+
+
+
+
+
+extern char D_004DAD40[];
+}
+struct M1EEDC0 { void* vtable; int w4, w8, wC, w10, w14, w18, w1C; char b20; int w24; };
+extern "C" M1EEDC0* cFoundLedgeMsg_Clone(M1EEDC0* self)
+{
+    M1EEDC0* p;
+    {
+        AllocGuard guard;
+        p = (M1EEDC0*)cMemMan_Allocate(0, 0x28, "foundLedgeMsg.hh", 0x21);
+    }
+    if (p) {
+        p->vtable = D_004DFD80;
+        p->w4 = self->w4;
+        p->w8 = self->w8;
+        p->wC = self->wC;
+        p->w10 = self->w10;
+        p->w14 = self->w14;
+        p->w18 = self->w18;
+        p->w1C = self->w1C;
+        p->b20 = self->b20;
+        p->vtable = D_004DAD40;
+        p->w24 = self->w24;
+    }
+    return p;
+}
+#undef cMemMan_Allocate /* merge_units */
+static inline void merge_flush_func_001EEDC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EEDC0 */
+
+/* merge_units: begin func_001EEEC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct E1EEEC0 { int w[4]; };
+struct V1EEEC0 { int capacity; int count; E1EEEC0* data; };
+extern "C" void* cEdgeGroup_dtor(void* e, short flags);
+extern "C" void std_vector_deleter_cEdgeGroup_clear(V1EEEC0* v)
+{
+    E1EEEC0* first = v->data;
+    E1EEEC0* last = first + v->count;
+    while (first < last) {
+        --last;
+        cEdgeGroup_dtor(last, -1);
+    }
+    v->count = 0;
+}
+static inline void merge_flush_func_001EEEC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EEEC0 */
+
+/* merge_units: begin func_001EEF30 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_insert_fill_obj.h"
+
+extern "C" { char D_004A04C0[] = "vector::insert length error\n"; }
+DEFINE_VECTOR_INSERT_FILL_OBJ(std_vector_imp_cEdgeGroup_insert, 0x10, 0x600000, 0x300000, D_004A04C0, D_004A0558, 0x5C, opNew_uint_voidP, cEdgeGroup_ctor_cEdgeGroupR, std_copy_backward_cEdgeGroup_copy_backward, std_fill_n_cEdgeGroup_int_fill_n, std_swap_vectordeleterR_vectordeleterR_12, std_vector_deleter_cEdgeGroup_dtor)
+static inline void merge_flush_func_001EEF30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EEF30 */
+
+/* merge_units: begin func_001EF370 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001EF370 { extern "C" /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_12(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_12 mu_func_001EF370::std_swap_vectordeleterR_vectordeleterR_12 /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_12 /* merge_units */
+static inline void merge_flush_func_001EF370(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EF370 */
+
+/* merge_units: begin func_001EF3B0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void cArray_cCollisionEdgePtr_opAssign(void*, int);
+#endif /* merge_units */
+struct ObjVec; struct ObjVec * cArray_cCollisionEdgePtr_opAssign(); /* merge_units */
+
+typedef struct G6E1E { int a[4]; } G6E1E;
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001EF3B0 { extern "C" /* merge_units */
+void std_fill_n_cEdgeGroup_int_fill_n(G6E1E* p, int n, int x)
+{
+    while (n != 0) {
+        cArray_cCollisionEdgePtr_opAssign(p, x);
+        n--;
+        p++;
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_fill_n_cEdgeGroup_int_fill_n mu_func_001EF3B0::std_fill_n_cEdgeGroup_int_fill_n /* merge_units */
+#undef std_fill_n_cEdgeGroup_int_fill_n /* merge_units */
+static inline void merge_flush_func_001EF3B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EF3B0 */
+
+/* merge_units: begin func_001EF410 */
+#pragma push /* merge_units */
+#include "loose01_types.h"
+
+extern ObjVec* std_vector_imp_cCollisionEdgePtr_1_opAssign(ObjVec*, ObjVec*);
+
+/* Array copy constructor: copy contents, then the owns-storage flag. */
+ObjVec* cArray_cCollisionEdgePtr_opAssign(ObjVec* dst, ObjVec* src) {
+    std_vector_imp_cCollisionEdgePtr_1_opAssign(dst, src);
+    dst->owned = src->owned;
+    return dst;
+}
+static inline void merge_flush_func_001EF410(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EF410 */

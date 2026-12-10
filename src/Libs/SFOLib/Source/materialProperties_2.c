@@ -1,5 +1,5 @@
 /*
- * main/materialProperties: 7 files, 00409520-00409940
+ * Libs/SFOLib/Source/materialProperties: 9 files, 00409520-00409DF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -19,6 +19,7 @@ void* cMaterialPropertiesTable_dtor(void* self, short del)
     }
     return self;
 }
+static inline void merge_flush_func_00409520(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00409520 */
 
@@ -38,6 +39,7 @@ Unk409580* cMaterialPropertiesTable_ctor(Unk409580* self) {
     self->unk08 = 0;
     return self;
 }
+static inline void merge_flush_func_00409580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00409580 */
 
@@ -92,6 +94,7 @@ O409* cMaterialProperties_MatPropInfo_ctor_charP_int_charP_charP_etc(O409* o, ch
     }
     return o;
 }
+static inline void merge_flush_func_004095A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004095A0 */
 
@@ -114,6 +117,7 @@ Unk409750* cMaterialProperties_MatPropInfo_ctor_void(Unk409750* self) {
     self->unk34 = 0;
     return self;
 }
+static inline void merge_flush_func_00409750(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00409750 */
 
@@ -124,6 +128,7 @@ Unk409750* cMaterialProperties_MatPropInfo_ctor_void(Unk409750* self) {
 
 /* Find a key in a tree; end() when absent. */
 DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_3, std_basic_string_char_char_traits_char_compare_basicstringR)
+static inline void merge_flush_func_004097A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004097A0 */
 
@@ -133,6 +138,7 @@ DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_3, std_basic_
 
 /* Find a key in a tree; end() when absent. */
 DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_4, std_basic_string_char_char_traits_char_compare_basicstringR)
+static inline void merge_flush_func_00409870(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00409870 */
 
@@ -143,5 +149,67 @@ DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_4, std_basic_
 
 extern "C" { char D_004BEBB0[] = "vector::insert length error\n"; }
 DEFINE_VECTOR_INSERT_FILL_OBJ(std_vector_imp_cMaterialProperties_insert, 0x124, 0x542A1, 0x2A150, D_004BEBB0, D_004BEC98, 0x5C, opNew_uint_voidP, cMaterialProperties_ctor, std_copy_backward_cMaterialProperties_copy_backward, std_fill_n_cMaterialProperties_int_fill_n, std_swap_vectordeleterR_vectordeleterR_47, std_vector_deleter_cMaterialProperties_dtor)
+static inline void merge_flush_func_00409940(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00409940 */
+
+/* merge_units: begin func_00409DF0 */
+#pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00409DF0 { extern "C" /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_47(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_47 mu_func_00409DF0::std_swap_vectordeleterR_vectordeleterR_47 /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_47 /* merge_units */
+static inline void merge_flush_func_00409DF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409DF0 */
+
+/* merge_units: begin func_00409E30 */
+#pragma push /* merge_units */
+typedef struct E124 { char d[0x38]; } E124;
+typedef struct T124 { char base[0xC]; E124 e[5]; } T124;
+extern void cString_opAssign(T124* d, const T124* s);
+extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s);
+static inline void t124_assign(T124* d, const T124* s) {
+    E124* a;
+    const E124* b;
+    cString_opAssign(d, s);
+    a = d->e;
+    b = s->e;
+    do {
+        cMaterialProperties_MatPropInfo_opAssign(a, b);
+        a++;
+        b++;
+    } while (a != d->e + 5);
+}/* Fills n records with a copy of v. */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00409E30 { extern "C" /* merge_units */
+void std_fill_n_cMaterialProperties_int_fill_n(T124* d, unsigned int n, const T124* v) {
+    for (; n != 0; n--, d++)
+        t124_assign(d, v);
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_fill_n_cMaterialProperties_int_fill_n mu_func_00409E30::std_fill_n_cMaterialProperties_int_fill_n /* merge_units */
+#undef std_fill_n_cMaterialProperties_int_fill_n /* merge_units */
+static inline void merge_flush_func_00409E30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409E30 */

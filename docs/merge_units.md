@@ -398,6 +398,41 @@ How each block is put together:
   other. Neither pragma setting gives both, so these groups fail the section
   check ("data section N (.data) lacks a unique retail anchor": a pooled
   literal is referenced from two retail addresses).
+- **Definitions after a conflicting declaration** (cast=LOCAL). A block
+  defines an `extern "C"` function (in C++), or a C function, that an earlier
+  block declared with another prototype. Two cases count: the earlier
+  prototype is known and differs, as in C++, or the name appears in an
+  earlier C++ block's file-scope macro invocation (e.g. a
+  `DEFINE_VECTOR_INSERT_*(…, std_swap_vectordeleterR_vectordeleterR_29, …)`
+  that declares `void f(VIVec *, VIVec *)`, while the defining block uses
+  `PtrVec *`). The definition is then emitted as
+  `namespace mu_<block> { extern "C" <definition> }`, followed by
+  `#define f mu_<block>::f` until the end of the block. MWCC accepts this
+  second `extern "C"` declaration with another type, and the symbol stays
+  `f` (unmangled). A C block's definition is wrapped in
+  `#pragma push` / `#pragma cplusplus on` / `#pragma pop` for this, and the
+  byte check rejects it if C++ compilation changes the code or adds
+  exception data. Examples: AgentData, GuiMissionStatList, GuiKeyboard,
+  materialProperties and humanCollision (gm1).
+- **K&R declarations of typedef'd results.** In C, MW accepts an unprototyped
+  declaration followed by a prototyped definition with other pointer
+  parameter types, but not a different return type. When the knr form must
+  name a result type that the earlier block does not know (a pointer to a
+  later block's `typedef struct TAG {…} T`), the declaration uses
+  `struct TAG *f();` with a forward `struct TAG;`. An anonymous
+  `typedef struct {…} T` gets a tag `T__mu_tag` for this. If the typedef
+  cannot be traced, the declaration falls back to `struct W`; a wrong guess
+  fails to compile and is never accepted.
+- **Duplicate inline definitions.** A non-static `inline` function defined
+  identically by several blocks (e.g. placement `operator new`) is kept once.
+- **Type macros.** A file-scope invocation of an upper-case function-like
+  macro (`DEFINE_COPY_ELEMENT(Elem60, 60)`, `DEFINE_ERASE_ELEMENT(...)`,
+  `PB_DEFINE(...)`) is split into an item of its own, even without a
+  trailing `;`. If the macro expands only to struct/union definitions
+  (parameters substituted, `##` pasted), any definitions an earlier block
+  already gave are dropped, and the rest are emitted as expanded text. Two
+  blocks that both define `struct Elem60` through different macros then
+  share one definition.
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

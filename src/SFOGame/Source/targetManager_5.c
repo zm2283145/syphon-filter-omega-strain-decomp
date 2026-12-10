@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/targetManager: 4 files, 0022D4F0-0022D740
+ * SFOGame/Source/targetManager: 5 files, 0022D4F0-0022D820
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -204,3 +204,30 @@ extern "C" void std_list_imp_cSafePtr_cGOBJ_remove_if(List22D740* self, Pred22D7
 static inline void merge_flush_func_0022D740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022D740 */
+
+/* merge_units: begin func_0022D820 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct O0022D820 { char p[0xC]; int id; };
+struct H0022D820 { O0022D820* p; int id; };
+static inline O0022D820* Get0022D820(H0022D820* h) {
+    bool isNull;
+bool ok;
+O0022D820* t;
+    t = h->p;
+    isNull = !t;
+    ok = true;
+    if (!isNull) if (t->id != h->id) ok = false;
+    return ok ? t : 0;
+}
+namespace mu_func_0022D820 { extern "C" /* merge_units */
+bool std_equal_to_cSafePtr_cGOBJ_opCall(void* self, H0022D820* x, H0022D820* y)
+{
+    O0022D820* b = Get0022D820(y); return Get0022D820(x) == b;
+}
+} /* merge_units */
+#define std_equal_to_cSafePtr_cGOBJ_opCall mu_func_0022D820::std_equal_to_cSafePtr_cGOBJ_opCall /* merge_units */
+#undef std_equal_to_cSafePtr_cGOBJ_opCall /* merge_units */
+static inline void merge_flush_func_0022D820(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022D820 */

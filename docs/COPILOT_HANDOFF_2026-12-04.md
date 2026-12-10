@@ -1,5 +1,13 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Game merge batch gm1
+
+-20 units (3,692 -> 3,672) from declaration unification in
+`merge_units.py` (see docs/merge_units.md). The remaining game splits and
+their reasons are in the evidence REPORT.md. Next: hand-unify declarations
+in human, weapon, GenInfoObject, ska, path, npc and scriptManager.
+Evidence: `build/agents/copilot_source_merge_20261204_goal/gm1/`.
+
 ## Orphan and sinit attribution (orph1)
 
 Every orphan `main/func_*` and `main/sinit/*` unit has a proposed module,

@@ -1,20 +1,32 @@
 /*
- * main/GuiScoresEquip: 7 files, 0035E7A0-0035EDD0
+ * main/GuiScoresEquip: 8 files, 0035E670-0035E7A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin std_msl_copy_cSkaSliderValue_copy_7 */
+/* merge_units: begin func_0035E670 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "types.h"
+#include "vector_erase_destroy.h"
+
+/* Erase a range from a vector of 60-byte elements. */
+DEFINE_ERASE_ELEMENT(Elem60, 60)
+DEFINE_VECTOR_ERASE_DESTROY(std_vector_imp_cSkaSliderValue_erase_7, Elem60, std_msl_copy_cSkaSliderValue_copy, cSkaSliderValue_dtor)
+static inline void merge_flush_func_0035E670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0035E670 */
+
+/* merge_units: begin std_msl_copy_cSkaSliderValue_copy_7 */
+#pragma push /* merge_units */
+#pragma cplusplus on
 #include "range_copy_assign.h"
 
 /* Copy a range of 60-byte elements by assignment. */
-DEFINE_COPY_ELEMENT(Elem60, 60)
+
 DEFINE_RANGE_COPY_ASSIGN(std_msl_copy_cSkaSliderValue_copy_7, Elem60, cSplinedMotion_Scalar0To1_opAssign)
-static inline void merge_flush_func_0035E7A0(void) {} /* merge_units */
+static inline void merge_flush_std_msl_copy_cSkaSliderValue_copy_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_msl_copy_cSkaSliderValue_copy_7 */
 
@@ -41,7 +53,7 @@ Obj35E* cSplinedMotion_Scalar0To1_opAssign_7(Obj35E* self, Obj35E* src)
     self->flag = src->flag;
     return self;
 }
-static inline void merge_flush_func_0035E810(void) {} /* merge_units */
+static inline void merge_flush_cSplinedMotion_Scalar0To1_opAssign_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSplinedMotion_Scalar0To1_opAssign_7 */
 
@@ -54,7 +66,7 @@ void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_f
     if (x < 0.0f) x = b->f10;
     a->f = x;
 }
-static inline void merge_flush_func_0035E8A0(void) {} /* merge_units */
+static inline void merge_flush_cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7 */
 
@@ -81,7 +93,7 @@ Float6* cHermiteSplineWithScaledDuration_float_opAssign_7(Float6* dst, Float6* s
     dst->v[5] = src->v[5];
     return dst;
 }
-static inline void merge_flush_func_0035E8C0(void) {} /* merge_units */
+static inline void merge_flush_cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_6(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_6 */
 
@@ -113,7 +125,7 @@ void std_swap_vectordeleterR_vectordeleterR_67(PtrVec* a, PtrVec* b) {
         b->count = t;
     }
 }
-static inline void merge_flush_func_0035ED90(void) {} /* merge_units */
+static inline void merge_flush_std_swap_vectordeleterR_vectordeleterR_67(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_swap_vectordeleterR_vectordeleterR_67 */
 
@@ -125,6 +137,7 @@ extern void cSplinedMotion_Scalar0To1_opAssign(G4_E3C* d, void* v);
 #endif /* merge_units */
 #define cSplinedMotion_Scalar0To1_opAssign(a0, a1) ((void)cSplinedMotion_Scalar0To1_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
 
+
 void std_fill_n_cSkaSliderValue_int_fill_n_7(G4_E3C* p, unsigned int n, void* v)
 {
     for (; n != 0; n--, p++) {
@@ -132,6 +145,6 @@ void std_fill_n_cSkaSliderValue_int_fill_n_7(G4_E3C* p, unsigned int n, void* v)
     }
 }
 #undef cSplinedMotion_Scalar0To1_opAssign /* merge_units */
-static inline void merge_flush_func_0035EDD0(void) {} /* merge_units */
+static inline void merge_flush_std_fill_n_cSkaSliderValue_int_fill_n_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_fill_n_cSkaSliderValue_int_fill_n_7 */

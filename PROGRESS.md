@@ -1,6 +1,30 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-10, orphan attribution orph1)
+## Latest verified snapshot (2026-12-10, game merge batch gm1)
+
+Game-code merging, using declaration unification in `merge_units.py`:
+3,692 -> 3,672 units (-20). The tool now:
+- writes old-style declarations of struct-pointer results as `struct TAG *f();`;
+- keeps identical inline functions (e.g. placement `operator new`) once;
+- expands struct-defining macros and drops duplicate struct definitions;
+- puts a definition whose prototype conflicts with an earlier declaration
+  into a per-part namespace, which emits the same symbol.
+
+Modules merged: main/game, gameCamera, main/human, humanIk,
+humanCollision, targetManager, GuiKeyboard, AgentData, GuiMissionStatList,
+GuiScoresEquip, materialProperties, GobjMan and guiInterfaceDecorator.
+
+131 game split points remain:
+- 50 are code differs/length;
+- most of the rest are declaration conflicts that need hand edits, in
+  human, weapon, GenInfoObject, ska, path, npc and scriptManager.
+
+US SHA-256 unchanged
+(`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`).
+PAL 14,342 / 14,342 (485); Korean 14,311 / 14,342 (734). No losses. The
+region manifests are untouched.
+
+## Previous verified snapshot (2026-12-10, orphan attribution orph1)
 
 All 535 orphan `main/func_*` units and all 203 `main/sinit/*` units now
 have a proposed source module:

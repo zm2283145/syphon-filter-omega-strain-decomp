@@ -2715,7 +2715,7 @@
   {
    "name": "GuiLobbyScreen_ReturnToOnlineOfflineSelect",
    "symbol": "GuiLobbyScreen_ReturnToOnlineOfflineSelect",
-   "unit": "SFOGame/Source/GuiLobbyScreen_2",
+   "unit": "SFOGame/Source/GuiLobbyScreen",
    "region_address": "0x00343120",
    "us_address": "0x0033D0C0",
    "size": 636,
@@ -4930,13 +4930,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiLobbyScreen_2",
+   "unit": "SFOGame/Source/GuiLobbyScreen",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__9Str_3D0C0Fv",
-   "unit": "SFOGame/Source/GuiLobbyScreen_2",
+   "unit": "SFOGame/Source/GuiLobbyScreen",
    "region_address": "0x001386F0",
    "size": 88
   },

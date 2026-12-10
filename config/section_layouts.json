@@ -411,14 +411,6 @@
       "@60"
     ]
   },
-  "SFOGame/Source/GuiLobbyScreen_2": {
-    "merge_data/d_004928A8": [
-      "dat_004928A8"
-    ],
-    "merge_data/d_004B9BB0": [
-      "@180"
-    ]
-  },
   "SFOGame/Source/GuiMissionLobbyScreen_4": {
     "merge_data/d_004928E0": [
       "D_004928E0"
@@ -4362,6 +4354,38 @@
     ],
     "merge_data/d_004DD9D0": [
       "D_004DD9D0"
+    ]
+  },
+  "SFOGame/Source/GuiLobbyScreen": {
+    "merge_data/d_004928A8": [
+      "dat_004928A8"
+    ],
+    "merge_data/d_004B99E0": [
+      "@96",
+      "@97",
+      "@98",
+      "@99",
+      "@100",
+      "@101",
+      "@102",
+      "@103",
+      "@104",
+      "@105",
+      "@106",
+      "@107",
+      "@108",
+      "@109",
+      "@110",
+      "@111",
+      "@112",
+      "@113",
+      "@114",
+      "@219",
+      "@220",
+      "@240"
+    ],
+    "merge_data/d_004B9BB0": [
+      "@479"
     ]
   }
 }

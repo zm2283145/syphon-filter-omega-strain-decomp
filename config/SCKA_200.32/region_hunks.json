@@ -124384,80 +124384,80 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 68,
+  "line": 75,
   "before": [
-   "extern char* GuiLobbyScreen_GetLobbyString(O33*, int, char*, char*, int, int);",
    "#endif /* merge_units */",
    "char* GuiLobbyScreen_GetLobbyString(void* self, unsigned char id, char* a, char* b, int c, int d); /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (unsigned char)(a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_func_0033C320 { extern \"C\" char* GuiLobbyScreen_GetLobbyString(O33*, int, char*, char*, int, int); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0033C320::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "extern int cGameFrontEnd_PushMessageBox(G33*, int, char*, char*, int, int REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern int cGameFrontEnd_PushMessageBox(G33*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
    "",
    "extern void FrontEnd_StartSplashThread(G33*);",
-   "extern void FrontEnd_StopSplashThread(G33*);"
+   "extern void FrontEnd_StopSplashThread(G33*);",
+   "#if 0 /* merge_units */",
+   "extern void cGameFrontEnd_PopMessageBox(G33*, int);",
+   "#endif /* merge_units */"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
    "",
    "extern void FrontEnd_StartSplashThread(G33*);",
-   "extern void FrontEnd_StopSplashThread(G33*);"
+   "extern void FrontEnd_StopSplashThread(G33*);",
+   "#if 0 /* merge_units */",
+   "extern void cGameFrontEnd_PopMessageBox(G33*, int);",
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 70,
+  "line": 77,
   "before": [
-   "char* GuiLobbyScreen_GetLobbyString(void* self, unsigned char id, char* a, char* b, int c, int d); /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (unsigned char)(a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_func_0033C320 { extern \"C\" char* GuiLobbyScreen_GetLobbyString(O33*, int, char*, char*, int, int); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0033C320::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "extern int cGameFrontEnd_PushMessageBox(G33*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));",
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int)); /* merge_units */",
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "extern void FrontEnd_StartSplashThread(G33*);",
+   "extern void FrontEnd_StopSplashThread(G33*);"
   ],
   "after": [
-   "",
-   "extern void FrontEnd_StartSplashThread(G33*);",
-   "extern void FrontEnd_StopSplashThread(G33*);",
    "#if 0 /* merge_units */",
    "extern void cGameFrontEnd_PopMessageBox(G33*, int);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "int cGameFrontEnd_PopMessageBox(void* ui, int id); /* merge_units */",
+   "namespace mu_func_0033C320 { extern \"C\" void cGameFrontEnd_PopMessageBox(G33*, int); } /* merge_units */",
+   "#define cGameFrontEnd_PopMessageBox mu_func_0033C320::cGameFrontEnd_PopMessageBox /* merge_units */"
   ],
   "after_new": [
-   "",
-   "extern void FrontEnd_StartSplashThread(G33*);",
-   "extern void FrontEnd_StopSplashThread(G33*);",
    "#if 0 /* merge_units */",
    "extern void cGameFrontEnd_PopMessageBox(G33*, int);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "int cGameFrontEnd_PopMessageBox(void* ui, int id); /* merge_units */",
+   "namespace mu_func_0033C320 { extern \"C\" void cGameFrontEnd_PopMessageBox(G33*, int); } /* merge_units */",
+   "#define cGameFrontEnd_PopMessageBox mu_func_0033C320::cGameFrontEnd_PopMessageBox /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 87,
+  "line": 99,
   "before": [
-   "extern int Gui_Manager(void);",
-   "extern W33* GuiManager_OpenGui(int, char*, char*);",
+   "#define GuiManager_OpenGui mu_func_0033C320::GuiManager_OpenGui /* merge_units */",
+   "",
    "extern void GuiManager_CloseGui(int, W33*);",
    "extern int cDME_GetLobby(void);",
    "extern int SFOLobby_CheckMissionLobby(int, int);",
@@ -124475,7 +124475,7 @@
    "extern unsigned char SFOLobby_ContactUpdateMemberList(int, int);",
    "#endif",
    "#endif",
-   "extern V33* Gui_Canvas(void);"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "extern int SFOLobby_ContactListContainsAgent(int, int);",
@@ -124483,12 +124483,12 @@
    "extern unsigned char SFOLobby_ContactUpdateMemberList(int, int);",
    "#endif",
    "#endif",
-   "extern V33* Gui_Canvas(void);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 89,
+  "line": 101,
   "before": [
    "extern void GuiManager_CloseGui(int, W33*);",
    "extern int cDME_GetLobby(void);",
@@ -124507,22 +124507,22 @@
    "extern unsigned char SFOLobby_ContactUpdateMemberList(int, int);",
    "#endif",
    "#endif",
-   "extern V33* Gui_Canvas(void);",
    "#if 0 /* merge_units */",
-   "extern void GuiWidget_SendMessage(W33*, V33*, int, int, int);"
+   "extern V33* Gui_Canvas(void);",
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "extern unsigned char SFOLobby_ContactUpdateMemberList(int, int);",
    "#endif",
    "#endif",
-   "extern V33* Gui_Canvas(void);",
    "#if 0 /* merge_units */",
-   "extern void GuiWidget_SendMessage(W33*, V33*, int, int, int);"
+   "extern V33* Gui_Canvas(void);",
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 151,
+  "line": 171,
   "before": [
    "            if (!p || !SFOLobby_CellIsPlayerInCell(p)) {",
    "                if (h != -1) cGameFrontEnd_PopMessageBox(D_004FFC04, h);",
@@ -124556,7 +124556,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 195,
+  "line": 217,
   "before": [
    "#if 0 /* merge_units */",
    "extern void* D_004FFC04;",
@@ -124569,28 +124569,28 @@
    "extern int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   "#if 0 /* merge_units */"
   ],
   "after": [
-   "",
    "extern void cGameFrontEnd_PopMessageBox(void*, int);",
+   "#endif /* merge_units */",
+   "",
    "",
    "extern int SFOLobby_ContactInviteAgent(int, int);",
-   "extern unsigned char SFOLobby_GetErrorDetails(int, int);",
-   "extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*);"
+   "extern unsigned char SFOLobby_GetErrorDetails(int, int);"
   ],
   "after_new": [
-   "",
    "extern void cGameFrontEnd_PopMessageBox(void*, int);",
+   "#endif /* merge_units */",
+   "",
    "",
    "extern int SFOLobby_ContactInviteAgent(int, int);",
-   "extern unsigned char SFOLobby_GetErrorDetails(int, int);",
-   "extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*);"
+   "extern unsigned char SFOLobby_GetErrorDetails(int, int);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 218,
+  "line": 245,
   "before": [
    "    int lobby;",
    "    int h;",
@@ -124624,7 +124624,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 222,
+  "line": 249,
   "before": [
    "    {",
    "        void* g = D_004FFC04;",
@@ -124658,7 +124658,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 238,
+  "line": 265,
   "before": [
    "        default: c = 0x3F; break;",
    "        }",
@@ -124692,7 +124692,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 269,
+  "line": 296,
   "before": [
    "    int lobby;",
    "    int h;",
@@ -124726,7 +124726,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 273,
+  "line": 300,
   "before": [
    "    {",
    "        void* g = D_004FFC04;",
@@ -124760,7 +124760,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 276,
+  "line": 303,
   "before": [
    "    }",
    "    if (SFOLobby_CellInviteAgent(lobby, buddy)) {",
@@ -124794,7 +124794,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 283,
+  "line": 310,
   "before": [
    "            String a;",
    "            String b;",
@@ -124807,7 +124807,7 @@
    "                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), t, (int)self, REGION_SEL(0x13, 0x14) REGION_PAL_ARG(0));"
   ],
   "new": [
-   "                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), t, (int)self, REGION_KSEL(REGION_SEL(0x13, 0x14), 0x14) REGION_PAL_ARG(0) REGION_KARG(0));"
+   "                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), t, (int)((int)self), REGION_KSEL(REGION_SEL(0x13, 0x14), 0x14) REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
    "            }",
@@ -124828,7 +124828,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 296,
+  "line": 323,
   "before": [
    "            String b;",
    "            switch (r) {",
@@ -124862,7 +124862,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 305,
+  "line": 332,
   "before": [
    "            default: c = 0x4D; break;",
    "            }",
@@ -124896,10 +124896,10 @@
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 475,
+  "line": 503,
   "before": [
+   "extern void *cDME_GetLobby(void);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
    "",
    "",
    "",
@@ -124909,65 +124909,65 @@
    "extern int cGameFrontEnd_PushMessageBox(void *ui, int a, char *b, char *c, void *d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern int cGameFrontEnd_PushMessageBox(void *ui, int a, char *b, char *c, void *d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "extern int GuiLobbyScreen_ReturnToOnlineOfflineSelect(O *o, void *snd, unsigned short msg, int param, int extra);"
   ],
   "after": [
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self); /* merge_units */",
    "",
-   "extern int SFOLobby_CellRevokeAllInvites(void *p);",
    "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(void *ui, int id);"
+   "extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char *c, int d, int e);",
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self); /* merge_units */",
    "",
-   "extern int SFOLobby_CellRevokeAllInvites(void *p);",
    "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(void *ui, int id);"
+   "extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char *c, int d, int e);",
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 477,
+  "line": 505,
   "before": [
    "",
    "",
    "",
    "#if 0 /* merge_units */",
-   "extern int cGameFrontEnd_PushMessageBox(void *ui, int a, char *b, char *c, void *d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
+   "extern int GuiLobbyScreen_ReturnToOnlineOfflineSelect(O *o, void *snd, unsigned short msg, int param, int extra);",
    "#endif /* merge_units */"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self); /* merge_units */"
   ],
   "after": [
    "",
-   "extern int SFOLobby_CellRevokeAllInvites(void *p);",
    "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(void *ui, int id);",
+   "extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char *c, int d, int e);",
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) (cGameFrontEnd_PopMessageBox((a0), (a1))) /* merge_units */"
+   "",
+   ""
   ],
   "after_new": [
    "",
-   "extern int SFOLobby_CellRevokeAllInvites(void *p);",
    "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(void *ui, int id);",
+   "extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char *c, int d, int e);",
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) (cGameFrontEnd_PopMessageBox((a0), (a1))) /* merge_units */"
+   "",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiLobbyScreen.c",
-  "line": 493,
+  "line": 526,
   "before": [
    "int GuiLobbyScreen_onMessage(O *o, void *snd, unsigned short msg, int param, int extra)",
-   "{",
+   "{ extern void *cDME_GetLobby(void); extern int GuiLobbyScreen_ReturnToOnlineOfflineSelect(O *o, void *snd, unsigned short msg, int param, int extra); extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char *c, int d, int e); extern void cGameFrontEnd_PopMessageBox(void *ui, int id); /* merge_units */",
    "    if (msg == 0x2000) {",
    "        GuiLobbyScreen_ReturnToOnlineOfflineSelect(o, snd, msg, param, extra);",
    "        return 1;",
@@ -124983,7 +124983,7 @@
    "        void *owner = cDME_GetLobby();",
    "        if (owner) {",
    "            void *ui = D_004FFC04;",
-   "            int id = cGameFrontEnd_PushMessageBox(ui, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(o, 0x56, 0, 0, 0, 0), 0, 0);",
+   "            int id = cGameFrontEnd_PushMessageBox(ui, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(o, 0x56, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
    "            if (!SFOLobby_CellRevokeAllInvites(owner)) {",
    "                ui = D_004FFC04;"
   ],
@@ -124991,50 +124991,50 @@
    "        void *owner = cDME_GetLobby();",
    "        if (owner) {",
    "            void *ui = D_004FFC04;",
-   "            int id = cGameFrontEnd_PushMessageBox(ui, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(o, 0x56, 0, 0, 0, 0), 0, 0);",
+   "            int id = cGameFrontEnd_PushMessageBox(ui, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(o, 0x56, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
    "            if (!SFOLobby_CellRevokeAllInvites(owner)) {",
    "                ui = D_004FFC04;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiLobbyScreen_2.c",
-  "line": 37,
+  "file": "src/SFOGame/Source/GuiLobbyScreen.c",
+  "line": 587,
   "before": [
-   "extern char D_00532DD0[];",
-   "extern char D_004B9B80[];",
-   "extern char D_004B9B98[];",
-   "Stack_3D0C0* Gui_Canvas(void);",
    "void* Gui_Manager(void);",
+   "#endif /* merge_units */",
+   "namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern \"C\" void* Gui_Manager(void); } /* merge_units */",
+   "#define Gui_Manager mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::Gui_Manager /* merge_units */",
+   "",
    "int cGameFrontEnd_PopMessageBox(void* ui, int id);"
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));"
   ],
   "after": [
    "void* GuiManager_OpenGui(void* a, char* b, char* c);",
+   "#if 0 /* merge_units */",
    "char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);",
-   "void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t);",
-   "void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, const void* s);",
-   "void* String_Dtor(void* s, short f);",
-   "char* std_basic_string_char_char_traits_char_c_str(void* s);"
+   "#endif /* merge_units */",
+   "namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern \"C\" char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::GuiLobbyScreen_GetLobbyString /* merge_units */"
   ],
   "after_new": [
    "void* GuiManager_OpenGui(void* a, char* b, char* c);",
+   "#if 0 /* merge_units */",
    "char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);",
-   "void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t);",
-   "void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, const void* s);",
-   "void* String_Dtor(void* s, short f);",
-   "char* std_basic_string_char_char_traits_char_c_str(void* s);"
+   "#endif /* merge_units */",
+   "namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern \"C\" char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::GuiLobbyScreen_GetLobbyString /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiLobbyScreen_2.c",
-  "line": 45,
+  "file": "src/SFOGame/Source/GuiLobbyScreen.c",
+  "line": 600,
   "before": [
-   "char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);",
+   "",
    "void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t);",
    "void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, const void* s);",
    "void* String_Dtor(void* s, short f);",
@@ -125048,25 +125048,25 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
+   "#if 0 /* merge_units */",
    "char* nGlobalization_GetString_charP(const char* tag);",
-   "#endif",
-   "}",
-   "static inline void Zero3(int* p) { int* q = p; q[0] = 0; q[1] = 0; q[2] = 0; }",
-   "#pragma define_section DROPDTOR \".dtors_drop\" far_absolute RX",
-   "struct Str_3D0C0 {"
+   "#endif /* merge_units */",
+   "namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern \"C\" char* nGlobalization_GetString_charP(const char* tag); } /* merge_units */",
+   "#define nGlobalization_GetString_charP mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::nGlobalization_GetString_charP /* merge_units */",
+   ""
   ],
   "after_new": [
+   "#if 0 /* merge_units */",
    "char* nGlobalization_GetString_charP(const char* tag);",
-   "#endif",
-   "}",
-   "static inline void Zero3(int* p) { int* q = p; q[0] = 0; q[1] = 0; q[2] = 0; }",
-   "#pragma define_section DROPDTOR \".dtors_drop\" far_absolute RX",
-   "struct Str_3D0C0 {"
+   "#endif /* merge_units */",
+   "namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern \"C\" char* nGlobalization_GetString_charP(const char* tag); } /* merge_units */",
+   "#define nGlobalization_GetString_charP mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::nGlobalization_GetString_charP /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiLobbyScreen_2.c",
-  "line": 59,
+  "file": "src/SFOGame/Source/GuiLobbyScreen.c",
+  "line": 619,
   "before": [
    "    Str_3D0C0() { Zero3(&a); }",
    "    Str_3D0C0(char* s) { std_basic_string_char_char_traits_char_ctor_charP(this, s); }",
@@ -125099,8 +125099,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiLobbyScreen_2.c",
-  "line": 78,
+  "file": "src/SFOGame/Source/GuiLobbyScreen.c",
+  "line": 638,
   "before": [
    "            Str_3D0C0 title(GuiLobbyScreen_GetLobbyString(self, 0x14, 0, 0, 0, 0));",
    "            Str_3D0C0 text;",
@@ -125133,8 +125133,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiLobbyScreen_2.c",
-  "line": 86,
+  "file": "src/SFOGame/Source/GuiLobbyScreen.c",
+  "line": 646,
   "before": [
    "#endif",
    "                text = Str_3D0C0(GuiLobbyScreen_GetLobbyString(self, 0x86, 0, 0, 0, 0));",
@@ -125167,8 +125167,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiLobbyScreen_2.c",
-  "line": 90,
+  "file": "src/SFOGame/Source/GuiLobbyScreen.c",
+  "line": 650,
   "before": [
    "            {",
    "                char* tx = std_basic_string_char_char_traits_char_c_str(&text);",

@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Current verified game-source merges | 271 | 170 | 101 | 739 | 468 |
+| Current verified game-source merges | 271 | 170 | 101 | 738 | 467 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -11,7 +11,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ## Verification
 
-The project went from 3,529 to 3,383 compilation units. The rebuilt US executable matches the retail file byte for byte. All 304 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
+The project went from 3,529 to 3,382 compilation units. The rebuilt US executable matches the retail file byte for byte. All 304 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
 
 ## Newly in one source file
 
@@ -21,7 +21,7 @@ The project went from 3,529 to 3,383 compilation units. The rebuilt US executabl
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 98 | 53 | 429 |
+| SFOGame | 98 | 53 | 428 |
 | SFOLib | 57 | 43 | 282 |
 | SFOLobby | 12 | 4 | 23 |
 | Legacy named game modules | 3 | 1 | 5 |
@@ -31,8 +31,8 @@ The project went from 3,529 to 3,383 compilation units. The rebuilt US executabl
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 170 |
-| 2 | 18 |
-| 3 | 16 |
+| 2 | 19 |
+| 3 | 15 |
 | 4–5 | 31 |
 | 6–9 | 26 |
 | 10 or more | 10 |
@@ -118,7 +118,6 @@ The project went from 3,529 to 3,383 compilation units. The rebuilt US executabl
 | `SFOGame/Source/GuiMissionSetup` | 3 | 3 |
 | `SFOGame/Source/GuiNetAgencyCell` | 3 | 3 |
 | `SFOGame/Source/GuiOnlineConnect` | 4 | 3 |
-| `SFOGame/Source/GuiOnlineOptions` | 3 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/machine` | 5 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
@@ -140,6 +139,7 @@ The project went from 3,529 to 3,383 compilation units. The rebuilt US executabl
 | `main/GuiMissionStatList` | 2 | 2 |
 | `SFOGame/Source/GuiEquipmentModify` | 2 | 2 |
 | `SFOGame/Source/GuiNetJoinMission` | 3 | 2 |
+| `SFOGame/Source/GuiOnlineOptions` | 3 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
 
@@ -913,7 +913,6 @@ The project went from 3,529 to 3,383 compilation units. The rebuilt US executabl
 
 - `src/SFOGame/Source/GuiOnlineOptions.c`
 - `src/SFOGame/Source/GuiOnlineOptions_2.c`
-- `src/SFOGame/Source/GuiOnlineOptions_3.c`
 
 ### SFOGame/Source/GuiSaveAgentWidget
 

@@ -264,17 +264,6 @@
       "D_004DDAF0"
     ]
   },
-  "SFOGame/Source/GuiOnlineOptions_2": {
-    "merge_data/d_0048BC00": [
-      "dat_0048BC00",
-      "dat_0048BC08",
-      "dat_0048BC10"
-    ],
-    "merge_data/d_004AB810": [
-      "@248",
-      "@249"
-    ]
-  },
   "SFOGame/Source/GuiChatWindow": {
     "merge_data/d_004ABBA8": [
       "D_004ABBA8"
@@ -4413,6 +4402,17 @@
     ],
     "merge_data/d_004DAD20": [
       "D_004DAD20"
+    ]
+  },
+  "SFOGame/Source/GuiOnlineOptions_2": {
+    "merge_data/d_0048BC00": [
+      "dat_0048BC00",
+      "dat_0048BC08",
+      "dat_0048BC10"
+    ],
+    "merge_data/d_004AB810": [
+      "@248",
+      "@249"
     ]
   }
 }

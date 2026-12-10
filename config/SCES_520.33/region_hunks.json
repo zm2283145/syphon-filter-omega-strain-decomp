@@ -27704,7 +27704,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineOptions_2.c",
-  "line": 412,
+  "line": 127,
   "before": [
    "",
    "",
@@ -27987,7 +27987,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineOptions_2.c",
-  "line": 557,
+  "line": 558,
   "before": [
    "#if REGION_PAL",
    "        cGameFrontEnd_PopMessageBox(D_004FFC04, box);",

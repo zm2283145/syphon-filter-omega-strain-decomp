@@ -879,7 +879,6 @@ segments:
       - [0x1A9240, c, SFOGame/Source/GuiNetJoinMission_9]
       - [0x1A95F0, c, SFOGame/Source/GuiOnlineOptions]
       - [0x1A97E0, c, SFOGame/Source/GuiOnlineOptions_2]
-      - [0x1AA180, c, SFOGame/Source/GuiOnlineOptions_3]
       - [0x1AA200, c, main/func_002AA200]
       - [0x1AA6F0, c, main/func_002AA6F0]
       - [0x1AAA30, c, main/func_002AAA30]

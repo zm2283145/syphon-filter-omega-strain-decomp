@@ -1266,7 +1266,6 @@
   "main/GuiEquipmentSetup/GuiEquipmentSetup": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetJoinMission": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineOptions": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineOptions_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiChatWindow": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetAgencyCell_2": "cwps2-3.0b38",
   "SFOGame/Source/NetAimWeapon": "cwps2-3.0b38",
@@ -1756,5 +1755,6 @@
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets_3": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision": "cwps2-3.0b38"
+  "SFOGame/Source/humanCollision": "cwps2-3.0b38",
+  "SFOGame/Source/GuiOnlineOptions_2": "cwps2-3.0b38"
 }

@@ -1485,7 +1485,6 @@
   "SFOGame/Source/tank_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character": "cwps2-3.0b50",
   "Libs/SFOLib/Source/character_3": "cwps2-3.0b38",
-  "SFOGame/Source/hudTargets_2": "cwps2-3.0b38",
   "SFOGame/Source/main": "cwps2-3.0b38",
   "SFOGame/Source/GuiQuickChat": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextWidget": "cwps2-3.0b38",
@@ -1551,7 +1550,6 @@
   "SFOGame/Source/hud_3": "cwps2-3.0b38",
   "SFOGame/Source/hud_6": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
-  "SFOGame/Source/hudTargets_3": "cwps2-3.0b38",
   "SFOGame/Source/bullet_3": "cwps2-3.0b38",
   "SFOGame/Source/AgentData": "cwps2-3.0b38",
   "main/GuiMissionStatList/GuiMissionStatList_3": "cwps2-3.0b38",
@@ -1759,5 +1757,6 @@
   "SFOGame/Source/playerControls_11": "cwps2-3.0b38",
   "SFOGame/Source/gameSound": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38",
-  "SFOGame/Source/humanIk": "cwps2-3.0b38"
+  "SFOGame/Source/humanIk": "cwps2-3.0b38",
+  "SFOGame/Source/hudTargets_3": "cwps2-3.0b38"
 }

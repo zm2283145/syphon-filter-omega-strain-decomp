@@ -782,7 +782,6 @@ segments:
       - [0x172AC0, c, SFOGame/Source/hudTargets]
       - [0x173540, c, SFOGame/Source/hudTargets_5]
       - [0x173570, c, SFOGame/Source/hudTargets_3]
-      - [0x174750, c, SFOGame/Source/hudTargets_2]
       - [0x1754D0, c, SFOGame/Source/hudTargets_16]
       - [0x175550, c, SFOGame/Source/bullet]
       - [0x1756E0, c, SFOGame/Source/bullet_2]

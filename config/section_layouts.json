@@ -1942,14 +1942,6 @@
       "D_004BDDD8"
     ]
   },
-  "SFOGame/Source/hudTargets_2": {
-    "merge_data/d_004A8F78": [
-      "@120"
-    ],
-    "merge_data/d_004DE650": [
-      "D_004DE650"
-    ]
-  },
   "SFOGame/Source/main": {
     "merge_data/d_0049AD80": [
       "D_0049AD80"
@@ -4410,6 +4402,14 @@
     ],
     "merge_data/d_004C1D00": [
       "@15"
+    ]
+  },
+  "SFOGame/Source/hudTargets_3": {
+    "merge_data/d_004A8F78": [
+      "@839"
+    ],
+    "merge_data/d_004DE650": [
+      "D_004DE650"
     ]
   }
 }

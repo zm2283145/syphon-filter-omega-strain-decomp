@@ -131066,7 +131066,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 208,
+  "line": 226,
   "before": [
    "typedef struct Obj2AD { char pad[0x100]; int id; String name; } Obj2AD;",
    "extern void* D_004FFC04;",
@@ -131105,33 +131105,24 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 235,
+  "line": 255,
   "before": [
-   "#endif /* merge_units */",
-   "int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
-   "extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, const char* text, int b, Obj2AD* o, int c REGION_PAL_ARG(int));"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, const char* text, int b, Obj2AD* o, int c REGION_PAL_ARG(int) REGION_KARG(int));"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void*, int, void*, int, void*, int REGION_PAL_ARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
    "",
    "",
    ""
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void*, int, void*, int, void*, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
    "",
    "",
    ""
@@ -131139,43 +131130,74 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 237,
+  "line": 255,
   "before": [
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, const char* text, int b, Obj2AD* o, int c REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   ""
   ],
   "old": [
-   "int cGameFrontEnd_PushMessageBox(void*, int, void*, int, void*, int REGION_PAL_ARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int));",
+   "",
+   "",
+   "",
+   "/* Sets the id and name from rec, then registers the object (event 0x35) with the manager. */",
+   "void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)",
+   "{",
+   "    void* mgr;",
+   "    String tmp;",
+   "    int h;",
+   "    o->id = rec->id;",
+   "    std_basic_string_char_char_traits_char_ctor_charP(&tmp, rec->name);",
+   "    std_basic_string_char_char_traits_char_assign_basicstringR(&o->name, &tmp);",
+   "    String_Dtor(&tmp, 0);",
+   "#if REGION_PAL",
+   "    globalization_Utf8ToLocal_String(&o->name);",
+   "#elif REGION_KOR",
+   "    KOR_00423440(&o->name);",
+   "#endif",
+   "    h = std_basic_string_char_char_traits_char_c_str(&o->name);",
+   "    mgr = D_004FFC04;",
+   "    cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE) REGION_PAL_ARG(0));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void*, int, void*, int, void*, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));",
+   "",
+   "",
+   "",
+   "/* Sets the id and name from rec, then registers the object (event 0x35) with the manager. */",
+   "void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)",
+   "{",
+   "    void* mgr;",
+   "    String tmp;",
+   "    int h;",
+   "    o->id = rec->id;",
+   "    std_basic_string_char_char_traits_char_ctor_charP(&tmp, rec->name);",
+   "    std_basic_string_char_char_traits_char_assign_basicstringR(&o->name, &tmp);",
+   "    String_Dtor(&tmp, 0);",
+   "#if REGION_PAL",
+   "    globalization_Utf8ToLocal_String(&o->name);",
+   "#elif REGION_KOR",
+   "    KOR_00423440(&o->name);",
+   "#endif",
+   "    h = std_basic_string_char_char_traits_char_c_str(&o->name);",
+   "    mgr = D_004FFC04;",
+   "    cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE) REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
-   "",
-   "",
-   "",
-   "/* Sets the id and name from rec, then registers the object (event 0x35) with the manager. */",
-   "void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)",
-   "{"
+   "}",
+   "#undef String_Dtor /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */"
   ],
   "after_new": [
-   "",
-   "",
-   "",
-   "/* Sets the id and name from rec, then registers the object (event 0x35) with the manager. */",
-   "void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)",
-   "{"
+   "}",
+   "#undef String_Dtor /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 253,
+  "line": 270,
   "before": [
    "    int h;",
    "    o->id = rec->id;",
@@ -131196,7 +131218,7 @@
    "#endif",
    "    h = std_basic_string_char_char_traits_char_c_str(&o->name);",
    "    mgr = D_004FFC04;",
-   "    cGameFrontEnd_PushMessageBox(mgr, 5, ((char*)D_004ABB08), GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0), o, REGION_SEL(0xD, 0xE));",
+   "    cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE) REGION_PAL_ARG(0) REGION_KARG(0));",
    "}",
    "#undef String_Dtor /* merge_units */"
   ],
@@ -131204,53 +131226,44 @@
    "#endif",
    "    h = std_basic_string_char_char_traits_char_c_str(&o->name);",
    "    mgr = D_004FFC04;",
-   "    cGameFrontEnd_PushMessageBox(mgr, 5, ((char*)D_004ABB08), GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0), o, REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE));",
+   "    cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE) REGION_PAL_ARG(0) REGION_KARG(0));",
    "}",
    "#undef String_Dtor /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 259,
+  "line": 276,
   "before": [
-   "    globalization_Utf8ToLocal_String(&o->name);",
-   "#elif REGION_KOR",
-   "    KOR_00423440(&o->name);",
    "#endif",
    "    h = std_basic_string_char_char_traits_char_c_str(&o->name);",
    "    mgr = D_004FFC04;"
   ],
   "old": [
-   "    cGameFrontEnd_PushMessageBox(mgr, 5, ((char*)D_004ABB08), GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0), o, REGION_SEL(0xD, 0xE));"
+   "    cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_SEL(0xD, 0xE) REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "new": [
-   "    cGameFrontEnd_PushMessageBox(mgr, 5, ((char*)D_004ABB08), GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0), o, REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE));"
+   "    cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE) REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
    "}",
    "#undef String_Dtor /* merge_units */",
-   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
-   "#undef GuiLobbyScreen_GetLobbyString /* merge_units */",
-   "#undef cGameFrontEnd_PushMessageBox /* merge_units */",
-   "static inline void merge_flush_GuiMissionList_2ADA10(void) {} /* merge_units */"
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */"
   ],
   "after_new": [
    "}",
    "#undef String_Dtor /* merge_units */",
-   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
-   "#undef GuiLobbyScreen_GetLobbyString /* merge_units */",
-   "#undef cGameFrontEnd_PushMessageBox /* merge_units */",
-   "static inline void merge_flush_GuiMissionList_2ADA10(void) {} /* merge_units */"
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 290,
+  "line": 309,
   "before": [
-   "#if 0 /* merge_units */",
    "int GuiLobbyScreen_GetLobbyString(S_002ADAB0* self, int a, char* b, int c, int d, int e);",
    "#endif /* merge_units */",
    "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (int)(a2), (a3), (a4), (a5))) /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -131263,91 +131276,195 @@
   "after": [
    "void* cDME_GetLobby(void);",
    "char* std_basic_string_char_char_traits_char_c_str(void* s);",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_PAL_ARG(int));",
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
+   "int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));",
+   "",
+   "",
+   "int SFOLobby_ContactRemoveAgent(void* g, int a);"
   ],
   "after_new": [
    "void* cDME_GetLobby(void);",
    "char* std_basic_string_char_char_traits_char_c_str(void* s);",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));",
+   "",
+   "",
+   "int SFOLobby_ContactRemoveAgent(void* g, int a);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 294,
-  "before": [
-   "",
-   "",
-   "void GuiKeyboard_Display(void* pg, int a, char* b, S_002ADAB0* c, int d REGION_KARG(int), int e REGION_PAL_ARG(int n), int f);",
-   "void* cDME_GetLobby(void);",
-   "char* std_basic_string_char_char_traits_char_c_str(void* s);",
-   "#if 0 /* merge_units */"
-  ],
-  "old": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_PAL_ARG(int));"
-  ],
-  "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
-  ],
-  "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
-   "",
-   "",
-   "int SFOLobby_ContactRemoveAgent(void* g, int a);",
-   "void cGameFrontEnd_PopMessageBox(void* ui, int id);"
-  ],
-  "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
-   "",
-   "",
-   "int SFOLobby_ContactRemoveAgent(void* g, int a);",
-   "void cGameFrontEnd_PopMessageBox(void* ui, int id);"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 296,
+  "line": 312,
   "before": [
    "void GuiKeyboard_Display(void* pg, int a, char* b, S_002ADAB0* c, int d REGION_KARG(int), int e REGION_PAL_ARG(int n), int f);",
    "void* cDME_GetLobby(void);",
-   "char* std_basic_string_char_char_traits_char_c_str(void* s);",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "char* std_basic_string_char_char_traits_char_c_str(void* s);"
   ],
   "old": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
+   "int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int));"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));"
   ],
   "after": [
    "",
    "",
-   "int SFOLobby_ContactRemoveAgent(void* g, int a);",
-   "void cGameFrontEnd_PopMessageBox(void* ui, int id);",
-   "int SFOLobby_GetAgentID(void* g, char* t);",
-   "int SFOLobby_GetErrorDetails(void* g, int a);"
+   "int SFOLobby_ContactRemoveAgent(void* g, int a);"
   ],
   "after_new": [
    "",
    "",
-   "int SFOLobby_ContactRemoveAgent(void* g, int a);",
-   "void cGameFrontEnd_PopMessageBox(void* ui, int id);",
-   "int SFOLobby_GetAgentID(void* g, char* t);",
-   "int SFOLobby_GetErrorDetails(void* g, int a);"
+   "int SFOLobby_ContactRemoveAgent(void* g, int a);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 316,
+  "line": 342,
+  "before": [
+   "                int h;",
+   "                char* nm = std_basic_string_char_char_traits_char_c_str(self->s104);",
+   "                void* ui = D_004FFC04;"
+  ],
+  "old": [
+   "                h = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0));",
+   "                if (SFOLobby_ContactRemoveAgent(g, self->f100)) {",
+   "                    char* nm2 = std_basic_string_char_char_traits_char_c_str(self->s104);",
+   "                    void* ui2 = D_004FFC04;",
+   "                    cGameFrontEnd_PushMessageBox((void*)(ui2), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x37, nm2, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0));",
+   "                } else {",
+   "                    char* nm3 = std_basic_string_char_char_traits_char_c_str(self->s104);",
+   "                    void* ui3 = D_004FFC04;",
+   "                    cGameFrontEnd_PushMessageBox((void*)(ui3), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x38, nm3, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0));",
+   "                }",
+   "                cGameFrontEnd_PopMessageBox(D_004FFC04, h);",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_KSEL(REGION_SEL(0xC, 0xD), 0xD)) {",
+   "            if (text && *text) {",
+   "                void* g = cDME_GetLobby();",
+   "#if REGION_PAL",
+   "                if (g) {",
+   "                    String s;",
+   "                    int r;",
+   "                    unsigned char err;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&s, text);",
+   "                    r = -1;",
+   "                    if (func_pal_0041ED90(&s))",
+   "                        r = SFOLobby_GetAgentID(g, std_basic_string_char_char_traits_char_c_str(&s));",
+   "                    err = SFOLobby_GetErrorDetails(g, 0);",
+   "                    if (r < 0 || err) {",
+   "                        void* ui = D_004FFC04;",
+   "                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0));",
+   "                    } else {",
+   "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
+   "                    }",
+   "                    String_Dtor(&s, 0);",
+   "                }",
+   "#elif REGION_KOR",
+   "                if (g) {",
+   "                    String tmp;",
+   "                    int r;",
+   "                    int e;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&tmp, text);",
+   "                    r = SFOLobby_GetAgentID(g, std_basic_string_char_char_traits_char_c_str(&tmp));",
+   "                    e = (unsigned char)SFOLobby_GetErrorDetails(g, 0);",
+   "                    if (r < 0 || e) {",
+   "                        if (e == 0x1D) {",
+   "                            void* ui = D_004FFC04;",
+   "                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0));",
+   "                        } else {",
+   "                            void* ui = D_004FFC04;",
+   "                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x95, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0));",
+   "                        }",
+   "                    } else {",
+   "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
+   "                    }",
+   "                    String_Dtor(&tmp, 0);",
+   "                }",
+   "#else",
+   "                if (g) {",
+   "                    int r = SFOLobby_GetAgentID(g, text);",
+   "                    if ((unsigned char)SFOLobby_GetErrorDetails(g, 0)) {",
+   "                        void* ui = D_004FFC04;",
+   "                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0));"
+  ],
+  "new": [
+   "                h = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "                if (SFOLobby_ContactRemoveAgent(g, self->f100)) {",
+   "                    char* nm2 = std_basic_string_char_char_traits_char_c_str(self->s104);",
+   "                    void* ui2 = D_004FFC04;",
+   "                    cGameFrontEnd_PushMessageBox((void*)(ui2), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x37, nm2, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "                } else {",
+   "                    char* nm3 = std_basic_string_char_char_traits_char_c_str(self->s104);",
+   "                    void* ui3 = D_004FFC04;",
+   "                    cGameFrontEnd_PushMessageBox((void*)(ui3), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x38, nm3, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "                }",
+   "                cGameFrontEnd_PopMessageBox(D_004FFC04, h);",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_KSEL(REGION_SEL(0xC, 0xD), 0xD)) {",
+   "            if (text && *text) {",
+   "                void* g = cDME_GetLobby();",
+   "#if REGION_PAL",
+   "                if (g) {",
+   "                    String s;",
+   "                    int r;",
+   "                    unsigned char err;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&s, text);",
+   "                    r = -1;",
+   "                    if (func_pal_0041ED90(&s))",
+   "                        r = SFOLobby_GetAgentID(g, std_basic_string_char_char_traits_char_c_str(&s));",
+   "                    err = SFOLobby_GetErrorDetails(g, 0);",
+   "                    if (r < 0 || err) {",
+   "                        void* ui = D_004FFC04;",
+   "                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "                    } else {",
+   "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
+   "                    }",
+   "                    String_Dtor(&s, 0);",
+   "                }",
+   "#elif REGION_KOR",
+   "                if (g) {",
+   "                    String tmp;",
+   "                    int r;",
+   "                    int e;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&tmp, text);",
+   "                    r = SFOLobby_GetAgentID(g, std_basic_string_char_char_traits_char_c_str(&tmp));",
+   "                    e = (unsigned char)SFOLobby_GetErrorDetails(g, 0);",
+   "                    if (r < 0 || e) {",
+   "                        if (e == 0x1D) {",
+   "                            void* ui = D_004FFC04;",
+   "                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "                        } else {",
+   "                            void* ui = D_004FFC04;",
+   "                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x95, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "                        }",
+   "                    } else {",
+   "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
+   "                    }",
+   "                    String_Dtor(&tmp, 0);",
+   "                }",
+   "#else",
+   "                if (g) {",
+   "                    int r = SFOLobby_GetAgentID(g, text);",
+   "                    if ((unsigned char)SFOLobby_GetErrorDetails(g, 0)) {",
+   "                        void* ui = D_004FFC04;",
+   "                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));"
+  ],
+  "after": [
+   "                    } else {",
+   "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
+   "                    }"
+  ],
+  "after_new": [
+   "                    } else {",
+   "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
+   "                    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiNetContacts.c",
+  "line": 332,
   "before": [
    "extern \"C\" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int sub, char* text)",
    "{",
@@ -131381,7 +131498,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 320,
+  "line": 336,
   "before": [
    "        void* pg = GuiManager_OpenGui(Gui_Manager(), \"GuiKeyboard\", \"KEYBOARD\");",
    "        if (pg)",
@@ -131402,7 +131519,7 @@
    "                int h;",
    "                char* nm = std_basic_string_char_char_traits_char_c_str(self->s104);",
    "                void* ui = D_004FFC04;",
-   "                h = cGameFrontEnd_PushMessageBox(ui, 0, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0), 0, 0);"
+   "                h = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after_new": [
    "            void* g = cDME_GetLobby();",
@@ -131410,14 +131527,14 @@
    "                int h;",
    "                char* nm = std_basic_string_char_char_traits_char_c_str(self->s104);",
    "                void* ui = D_004FFC04;",
-   "                h = cGameFrontEnd_PushMessageBox(ui, 0, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0), 0, 0);"
+   "                h = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 340,
+  "line": 356,
   "before": [
-   "                    cGameFrontEnd_PushMessageBox(ui3, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x38, nm3, 0, 0, 0), 0, 0);",
+   "                    cGameFrontEnd_PushMessageBox((void*)(ui3), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x38, nm3, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
    "                }",
    "                cGameFrontEnd_PopMessageBox(D_004FFC04, h);",
    "            }",
@@ -131449,9 +131566,9 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetContacts.c",
-  "line": 361,
+  "line": 377,
   "before": [
-   "                        cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);",
+   "                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
    "                    } else {",
    "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
    "                    }",
@@ -131471,10 +131588,10 @@
    "                    if (r < 0 || e) {",
    "                        if (e == 0x1D) {",
    "                            void* ui = D_004FFC04;",
-   "                            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);",
+   "                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
    "                        } else {",
    "                            void* ui = D_004FFC04;",
-   "                            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x95, text, 0, 0, 0), 0, 0);",
+   "                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x95, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
    "                        }",
    "                    } else {",
    "                        GuiLobbyScreen_ContactInviteAgent(self, r, text);",
@@ -131488,7 +131605,7 @@
    "                    int r = SFOLobby_GetAgentID(g, text);",
    "                    if ((unsigned char)SFOLobby_GetErrorDetails(g, 0)) {",
    "                        void* ui = D_004FFC04;",
-   "                        cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);"
+   "                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after_new": [
    "#else",
@@ -131496,7 +131613,7 @@
    "                    int r = SFOLobby_GetAgentID(g, text);",
    "                    if ((unsigned char)SFOLobby_GetErrorDetails(g, 0)) {",
    "                        void* ui = D_004FFC04;",
-   "                        cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);"
+   "                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));"
   ]
  },
  {

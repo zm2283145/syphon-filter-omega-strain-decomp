@@ -1,12 +1,13 @@
 /*
- * SFOGame/Source/GuiNetContacts: 10 files, 002AD730-002ADA10
+ * SFOGame/Source/GuiNetContacts: 12 files, 002AD730-002ADF00
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_002AD730 */
 #pragma push /* merge_units */
+#include "region.h"
+
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
@@ -72,16 +73,19 @@ extern void GuiNetContacts_GetClassName();
 char * GuiNetContacts_GetClassName(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiNetContacts_IsClass();
 #endif /* merge_units */
 int GuiNetContacts_IsClass(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiNetContacts_SelectAgentRemove();
 #endif /* merge_units */
 void GuiNetContacts_SelectAgentRemove(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void GuiNetContacts_onMessage();
@@ -93,6 +97,7 @@ struct S_002ADAB0; /* merge_units */
 int GuiNetContacts_onMessage(struct S_002ADAB0* self, void* w, int msg, int sub, char* text); /* merge_units */
 #define GuiNetContacts_onMessage(a0, a1, a2, a3, a4) ((void)GuiNetContacts_onMessage((void *)(a0), (void *)(a1), (int)(a2), (int)(a3), (char *)(a4))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiNetContacts_Deactivate();
 #endif /* merge_units */
@@ -103,12 +108,23 @@ struct ActiveFlagObj; /* merge_units */
 void GuiNetContacts_Deactivate(struct ActiveFlagObj* self); /* merge_units */
 #define GuiNetContacts_Deactivate(a0) (GuiNetContacts_Deactivate((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiNetContacts_Activate();
 #endif /* merge_units */
 void GuiNetContacts_Activate(); /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void GuiNetContacts_onAdd();
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Screen; /* merge_units */
+#pragma pop /* merge_units */
+void GuiNetContacts_onAdd(struct Screen* self); /* merge_units */
+#define GuiNetContacts_onAdd(a0) (GuiNetContacts_onAdd((void *)(a0))) /* merge_units */
+
 extern void GuiScreen_PollLobby();
 extern void GuiMissionLobbyScreen_onInput();
 extern void GuiMissionLobbyScreen_onAdvanceTime();
@@ -140,6 +156,7 @@ extern void operator_delete(void* p);
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
 
+
 static inline void Base2AD920(O2AD920* p)
 {
     if (p) {
@@ -165,6 +182,7 @@ O2AD920* GuiNetContacts_dtor(O2AD920* self, short del)
 void * const D_004DDC20[32] = { (void*)0x0, (void*)0x0, (void*)GuiNetContacts_dtor, (void*)GuiNetContacts_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionLobbyScreen_onWake, (void*)GuiMissionLobbyScreen_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionLobbyScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionLobbyScreen_onAdvanceTime, (void*)GuiNetContacts_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetContacts_GetClassName, (void*)GuiNetContacts_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetContacts_Activate, (void*)GuiNetContacts_Deactivate, (void*)GuiMissionLobbyScreen_SelectAgentChat, (void*)GuiMissionLobbyScreen_SelectAgentInfo, (void*)GuiMenuScreen_JoinGame, (void*)GuiNetContacts_SelectAgentRemove, (void*)0x0 };
 #undef GuiNetContacts_onMessage /* merge_units */
 #undef GuiNetContacts_Deactivate /* merge_units */
+#undef GuiNetContacts_onAdd /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_GuiMissionList_2AD920(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -217,11 +235,13 @@ extern void* String_Dtor(void* s, short flag);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int std_basic_string_char_char_traits_char_c_str(String* s);
 #endif /* merge_units */
 char* std_basic_string_char_char_traits_char_c_str(void* s); /* merge_units */
 #define std_basic_string_char_char_traits_char_c_str(a0) ((int)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -231,11 +251,8 @@ int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_unit
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
 
 
-#if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, const char* text, int b, Obj2AD* o, int c REGION_PAL_ARG(int) REGION_KARG(int));
-#endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(void*, int, void*, int, void*, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
+
+extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));
 
 
 
@@ -256,18 +273,18 @@ void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)
 #endif
     h = std_basic_string_char_char_traits_char_c_str(&o->name);
     mgr = D_004FFC04;
-    cGameFrontEnd_PushMessageBox(mgr, 5, ((char*)D_004ABB08), GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0), o, REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE));
+    cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE) REGION_PAL_ARG(0) REGION_KARG(0));
 }
 #undef String_Dtor /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
-#undef cGameFrontEnd_PushMessageBox /* merge_units */
 static inline void merge_flush_GuiMissionList_2ADA10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiMissionList_2ADA10 */
 
 /* merge_units: begin func_002ADAB0 */
 #pragma push /* merge_units */
+#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 #pragma cplusplus on
 struct S_002ADAB0 {
     char pad0[0x88]; void* p88; char pad8C[0xC]; void* p98; char pad9C[0x64]; int f100; char s104[0x5C]; void* p160;
@@ -276,7 +293,8 @@ extern "C" {
 #if 0 /* merge_units */
 extern char D_004ABB08[];
 #endif /* merge_units */
-#define D_004ABB08 ((char*)&D_004ABB08) /* merge_units */
+#define D_004ABB08 (*(char (*)[])&D_004ABB08) /* merge_units */
+
 
 
 void* Gui_Manager(void);
@@ -287,13 +305,11 @@ int GuiLobbyScreen_GetLobbyString(S_002ADAB0* self, int a, char* b, int c, int d
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (int)(a2), (a3), (a4), (a5))) /* merge_units */
 
 
+
 void GuiKeyboard_Display(void* pg, int a, char* b, S_002ADAB0* c, int d REGION_KARG(int), int e REGION_PAL_ARG(int n), int f);
 void* cDME_GetLobby(void);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
-#if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
-#endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));
 
 
 int SFOLobby_ContactRemoveAgent(void* g, int a);
@@ -323,15 +339,15 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
                 int h;
                 char* nm = std_basic_string_char_char_traits_char_c_str(self->s104);
                 void* ui = D_004FFC04;
-                h = cGameFrontEnd_PushMessageBox(ui, 0, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0), 0, 0);
+                h = cGameFrontEnd_PushMessageBox((void*)(ui), 0, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x36, nm, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 if (SFOLobby_ContactRemoveAgent(g, self->f100)) {
                     char* nm2 = std_basic_string_char_char_traits_char_c_str(self->s104);
                     void* ui2 = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(ui2, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x37, nm2, 0, 0, 0), 0, 0);
+                    cGameFrontEnd_PushMessageBox((void*)(ui2), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x37, nm2, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 } else {
                     char* nm3 = std_basic_string_char_char_traits_char_c_str(self->s104);
                     void* ui3 = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(ui3, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x38, nm3, 0, 0, 0), 0, 0);
+                    cGameFrontEnd_PushMessageBox((void*)(ui3), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x38, nm3, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 }
                 cGameFrontEnd_PopMessageBox(D_004FFC04, h);
             }
@@ -352,7 +368,7 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
                     err = SFOLobby_GetErrorDetails(g, 0);
                     if (r < 0 || err) {
                         void* ui = D_004FFC04;
-                        cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);
+                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                     } else {
                         GuiLobbyScreen_ContactInviteAgent(self, r, text);
                     }
@@ -369,10 +385,10 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
                     if (r < 0 || e) {
                         if (e == 0x1D) {
                             void* ui = D_004FFC04;
-                            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);
+                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                         } else {
                             void* ui = D_004FFC04;
-                            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x95, text, 0, 0, 0), 0, 0);
+                            cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x95, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                         }
                     } else {
                         GuiLobbyScreen_ContactInviteAgent(self, r, text);
@@ -384,7 +400,7 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
                     int r = SFOLobby_GetAgentID(g, text);
                     if ((unsigned char)SFOLobby_GetErrorDetails(g, 0)) {
                         void* ui = D_004FFC04;
-                        cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);
+                        cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004ABB08), (const char*)(GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                     } else {
                         GuiLobbyScreen_ContactInviteAgent(self, r, text);
                     }
@@ -404,9 +420,9 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
     }
     return GuiMissionLobbyScreen_onMessage(self, w, msg, sub, text);
 }
+#undef String_Dtor /* merge_units */
 #undef D_004ABB08 /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
-#undef cGameFrontEnd_PushMessageBox /* merge_units */
 static inline void merge_flush_func_002ADAB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002ADAB0 */
@@ -433,6 +449,7 @@ extern G2ADE60* cDME_GetLobby(void);
 
 
 
+
 extern void SFOLobby_MissionScreenExit(G2ADE60* g);
 extern void cGameFrontEnd_LobbyCallback(void);
 extern void SFOLobby_ContactScreenStart(G2ADE60* g, void* cb, void* a, void* b);
@@ -456,3 +473,78 @@ void GuiNetContacts_Activate(S2ADE60* s)
 static inline void merge_flush_func_002ADE60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002ADE60 */
+
+/* merge_units: begin func_002ADF00 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+struct Widget {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual int IsA(void* type); /* +0x58 */
+};
+
+typedef struct Screen {
+    char pad[0x94];
+    unsigned char unk94;  /* +0x94 */
+    char pad95[0x160 - 0x95];
+    Widget* first;        /* +0x160 */
+    Widget* second;       /* +0x164 */
+} Screen;
+extern "C" char D_004ABAE8[];
+extern "C" char D_004ABAF8[];
+static void * const dat_0048BCB8[2] = { (void*)D_004ABAE8, (void*)0x0 };
+static void * const dat_0048BCC0[2] = { (void*)D_004ABAF8, (void*)0x0 };
+extern char D_004A9870[];
+extern "C" void GuiMissionLobbyScreen_onAdd(Screen* self);
+extern "C" Widget* GuiWidget_FindChild_charP(Screen* self, int id);
+
+/* Base init (GuiMissionLobbyScreen_onAdd), then caches the (*(int*)dat_0048BCB8) / (*(int*)dat_0048BCC0) children (+0x160/+0x164) when they are of type D_004A9870, and clears +0x94. */
+#pragma push
+#pragma optimize_for_size on
+extern "C" void GuiNetContacts_onAdd(Screen* self)
+{
+    Widget* child;
+    GuiMissionLobbyScreen_onAdd(self);
+    child = GuiWidget_FindChild_charP(self, (*(int*)dat_0048BCB8));
+    if (!child || !child->IsA(D_004A9870))
+    child = 0;
+    self->first = child;
+    child = GuiWidget_FindChild_charP(self, (*(int*)dat_0048BCC0));
+    if (!child || !child->IsA(D_004A9870))
+    child = 0;
+    self->second = child;
+    self->unk94 = 0;
+}
+#pragma pop
+static inline void merge_flush_func_002ADF00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002ADF00 */
+
+/* merge_units: begin GuiNetContacts_2ADFC0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose02_types.h"
+
+extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self);
+
+/* GuiNetContacts constructor. */
+GuiNetListScreen* GuiNetContacts_ctor(GuiNetListScreen* self) {
+    GuiMissionLobbyScreen_ctor(&self->base);
+    self->base.base.base.base.vtable = ((char*)D_004DDC20);
+    self->base.base.screenId = 4;
+    self->unk160 = 0;
+    self->unk164 = 0;
+    return self;
+}
+static inline void merge_flush_GuiNetContacts_2ADFC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiNetContacts_2ADFC0 */

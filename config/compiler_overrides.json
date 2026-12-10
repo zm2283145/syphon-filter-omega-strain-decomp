@@ -1365,7 +1365,6 @@
   "main/human/human_6": "cwps2-3.0b38",
   "SFOGame/Source/hud_2": "cwps2-3.0b38",
   "SFOGame/Source/decals": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentModify_2": "cwps2-3.0b50",
   "Libs/SFOLib/Source/GobjMan_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan_4": "cwps2-3.0b38",
@@ -1764,5 +1763,6 @@
   "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38",
   "SFOGame/Source/NetCopyMsg": "cwps2-3.0b38",
   "SFOGame/Source/GuiTitleScreen": "cwps2-3.0b38",
-  "SFOGame/Source/gameCanvas": "cwps2-3.0b38"
+  "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
+  "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38"
 }

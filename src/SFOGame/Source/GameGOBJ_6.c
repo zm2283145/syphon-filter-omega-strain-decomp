@@ -1,558 +1,33 @@
 /*
- * SFOGame/Source/GameGOBJ: 17 files, 002181C0-00219820
+ * SFOGame/Source/GameGOBJ: 24 files, 0021A200-0021ADD0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin std_vector_cQuaternion_opIndex_uint */
+/* merge_units: begin func_0021A200 */
 #pragma push /* merge_units */
-/*
- * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
- */
+#include "region.h"
 
-#include "gobj_types.h"
-
-Elem16* std_vector_cQuaternion_opIndex_uint(Elem16Vec* v, int i) {
-    return &v->data[i];
-}
-
-int cArray_cQuaternion_Size(Elem16Vec* v) {
-    return v->count;
-}
-
-int* SegVec_opIndex_2181E0(PtrVec* v, int i) {
-    return v->data + i;
-}
-
-int SegVec_Size_2181F0(PtrVec* v) {
-    return v->count;
-}
-static inline void merge_flush_std_vector_cQuaternion_opIndex_uint(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end std_vector_cQuaternion_opIndex_uint */
-
-/* merge_units: begin func_00218200 */
-#pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
-#include "vslot_pad.h"
-#include "cmessage.h"
+#include "alloc_guard.h"
+#pragma always_inline on
 #pragma inline_depth(8)
-/* cPathedGOBJ_TransformAttached: pass the path object's new placement on to the
- * attached objects (teleport message or direct set; dead handles are erased)
- * and to the child sources (their transform times the new placement). */
 struct V {
     float x, y, z, w;
     V() {}
-} __attribute__((aligned(16)));
-
-/* lq/sq: 128-bit quadword moves have no C equivalent (asm). */
-static inline void CopyM(void* dd, const void* ss) { void* d = dd; __int128 qa, qb; const void* s = ss; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
-struct M {
-    V r0, r1, r2, r3;
-    M() {}
-    M(const M& o) { CopyM(this, &o); }
-};
-static inline M MMul(M& a, M& b) { M r; M* rp = &r; M* bp = (M*)&b; M* ap = &a; __asm__ volatile("lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); lqc2 $vf8, 0x0(%2); lqc2 $vf9, 0x10(%2); lqc2 $vf10, 0x20(%2); lqc2 $vf11, 0x30(%2); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; vmulax.xyzw $ACC, $vf4, $vf9x; vmadday.xyzw $ACC, $vf5, $vf9y; vmaddaz.xyzw $ACC, $vf6, $vf9z; vmaddw.xyzw $vf13, $vf7, $vf9w; vmulax.xyzw $ACC, $vf4, $vf10x; vmadday.xyzw $ACC, $vf5, $vf10y; vmaddaz.xyzw $ACC, $vf6, $vf10z; vmaddw.xyzw $vf14, $vf7, $vf10w; vmulax.xyzw $ACC, $vf4, $vf11x; vmadday.xyzw $ACC, $vf5, $vf11y; vmaddaz.xyzw $ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w; sqc2 $vf12, 0x0(%0); sqc2 $vf13, 0x10(%0); sqc2 $vf14, 0x20(%0); sqc2 $vf15, 0x30(%0)" : : "r"(rp), "r"(ap), "r"(bp) : "memory"); return r; }
-
-struct PSrc {
-    VPAD16(a) VPAD4(b)
-    virtual void Refresh();
-    char pad4[0xC];
-    M xform;
-    unsigned char dirty;
-    M* Xform() { if (dirty) Refresh(); return &xform; }
-};
-struct PMover {
-    VPAD32(a) VPAD2(b) VPAD1(c)
-    virtual void SetPlacement(M* p);
-    VPAD4(d)
-    virtual void SetPosition(V* p);
-    char p04[0xC - 4]; int id;
-};
-struct PKid { char pad0[0x50]; PSrc* src; };
-struct PHandle { PMover* object; int id; };
-struct PHVec { int unk0; int count; PHandle* data; };
-struct PathObj {
-    char pad0[0x70];
-    int nKids;
-    PtrVec kidv;
-    char pad80[0x84 - 0x80];
-    PHVec hv;
-};
-struct PTeleMsg {
-    CMSG_HEADER;
-    signed char mode; char pad25[0xB];
-    M matrix;
-};
-extern "C" {
-extern char g_TeleportMsgClass[];
-extern char D_004D9360[];
-void* cMatrix_GetUnit();
-void* cMatrix_ctor_cMatrixR_cVectorR(void* d, void* r, void* t);
-V cVector_Copy_WSet0(const V& v);
-int* std_vector_cGOBJPtr_opIndex(PtrVec* v, int i);
-#if 0 /* merge_units */
-void cArray_cSafePtr_cGOBJ_PopBack(PHVec* v);
-#endif /* merge_units */
-void cArray_cSafePtr_cGOBJ_PopBack(IntFloatVec* v); /* merge_units */
-namespace mu_func_00218200 { extern "C" void cArray_cSafePtr_cGOBJ_PopBack(PHVec* v); } /* merge_units */
-#define cArray_cSafePtr_cGOBJ_PopBack mu_func_00218200::cArray_cSafePtr_cGOBJ_PopBack /* merge_units */
-
-
-#if 0 /* merge_units */
-PHandle* cSafePtr_cGOBJ_opAssign_cSafePtrR(PHandle* d, PHandle* s);
-#endif /* merge_units */
-IntFloat* cSafePtr_cGOBJ_opAssign_cSafePtrR(IntFloat* dst, IntFloat* src); /* merge_units */
-namespace mu_func_00218200 { extern "C" PHandle* cSafePtr_cGOBJ_opAssign_cSafePtrR(PHandle* d, PHandle* s); } /* merge_units */
-#define cSafePtr_cGOBJ_opAssign_cSafePtrR mu_func_00218200::cSafePtr_cGOBJ_opAssign_cSafePtrR /* merge_units */
-
-
-#if 0 /* merge_units */
-PHandle* std_vector_cSafePtr_cGOBJ_opIndex_uint(PHVec* v, int i);
-#endif /* merge_units */
-IntFloat* std_vector_cSafePtr_cGOBJ_opIndex_uint(IntFloatVec* v, int i); /* merge_units */
-namespace mu_func_00218200 { extern "C" PHandle* std_vector_cSafePtr_cGOBJ_opIndex_uint(PHVec* v, int i); } /* merge_units */
-#define std_vector_cSafePtr_cGOBJ_opIndex_uint mu_func_00218200::std_vector_cSafePtr_cGOBJ_opIndex_uint /* merge_units */
-
-
-#if 0 /* merge_units */
-int cArray_cSafePtr_cGOBJ_Size(PHVec* v);
-#endif /* merge_units */
-int cArray_cSafePtr_cGOBJ_Size(IntFloatVec* v); /* merge_units */
-namespace mu_func_00218200 { extern "C" int cArray_cSafePtr_cGOBJ_Size(PHVec* v); } /* merge_units */
-#define cArray_cSafePtr_cGOBJ_Size mu_func_00218200::cArray_cSafePtr_cGOBJ_Size /* merge_units */
-
-
-void cPathedGOBJ_TransformAttached(PathObj* self, M m, int msg);
-}
-static inline int IsNullNV(void* p) { return (p != 0) ^ 1; }
-static inline int EqNV(int a, int b) { return (unsigned)(a ^ b) < 1; }
-static inline PMover* WGet(PHandle* h) { bool ok = 1; if (!IsNullNV(h->object) && !EqNV(h->object->id, h->id)) ok = 0; unsigned char k = ok; return k ? h->object : 0; }
-static inline void SetRT(void* d, void* r, const V& t) { cMatrix_ctor_cMatrixR_cVectorR(d, r, (void*)&t); }
-static inline void SetPose(void* d, void* r, const V& p) { SetRT(d, r, cVector_Copy_WSet0(p)); }
-static inline int** KData(PtrVec* v) { return &v->data; }
-static inline void* KidAt(PtrVec* v, int i) { return (void*)(*KData(v))[i]; }
-static inline void SetPose1(void* d, void* r, const V& p) { SetPose(d, r, p); }
-static inline void Erase(PHVec* v, int i)
-{
-    int n = cArray_cSafePtr_cGOBJ_Size(v);
-    if (i >= 0 && i < n) {
-        for (int j = i + 1; j < n; j++)
-            cSafePtr_cGOBJ_opAssign_cSafePtrR(std_vector_cSafePtr_cGOBJ_opIndex_uint(v, j - 1), std_vector_cSafePtr_cGOBJ_opIndex_uint(v, j));
-        cArray_cSafePtr_cGOBJ_PopBack(v);
-    }
-}
-
-void cPathedGOBJ_TransformAttached(PathObj* self, M m, int msg)
-{
-    int n = self->hv.count;
-    int i;
-    for (i = 0; i < n; i++) {
-        if (WGet(&self->hv.data[i])) {
-            if (msg) {
-                PTeleMsg t;
-                PTeleMsg* tp = &t;
-                V* pos = &m.r3;
-                cMessage_ctor_cMessageNameR(tp, g_TeleportMsgClass);
-                tp->vtable = D_004D9360;
-                tp->mode = 3;
-                void* id = cMatrix_GetUnit();
-                SetPose1(&tp->matrix, id, *pos);
-                t.kind = 1;
-                QueueMessage_cMessageR_cSystemP_int(&t, WGet(&self->hv.data[i]), 1);
-                t.vtable = D_004D9360;
-                cMessage_dtor(&t, 0);
-            } else {
-                V* pos = &m.r3;
-                WGet(&self->hv.data[i])->SetPosition(pos);
-            }
-        } else {
-            Erase(&self->hv, i);
-            n--;
-            i--;
-        }
-    }
-    for (i = 0; i < self->nKids; i++) {
-        PSrc* s = ((PKid*)*std_vector_cGOBJPtr_opIndex(&self->kidv, i))->src;
-        M x;
-        CopyM(&x, s->Xform());
-        M w = MMul(m, x);
-        if (msg) {
-            PTeleMsg t;
-            PTeleMsg* tp = &t;
-            cMessage_ctor_cMessageNameR(tp, g_TeleportMsgClass);
-            tp->vtable = D_004D9360;
-            tp->mode = 2;
-            CopyM(&tp->matrix, &w);
-            t.kind = 1;
-            QueueMessage_cMessageR_cSystemP_int(&t, KidAt(&self->kidv, i), 1);
-            t.vtable = D_004D9360;
-            cMessage_dtor(&t, 0);
-        } else {
-            ((PMover**)self->kidv.data)[i]->SetPlacement(&w);
-        }
-    }
-}
-#undef cArray_cSafePtr_cGOBJ_PopBack /* merge_units */
-#undef cSafePtr_cGOBJ_opAssign_cSafePtrR /* merge_units */
-#undef std_vector_cSafePtr_cGOBJ_opIndex_uint /* merge_units */
-#undef cArray_cSafePtr_cGOBJ_Size /* merge_units */
-static inline void merge_flush_func_00218200(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00218200 */
-
-/* merge_units: begin cArray_cSafePtr_cGOBJ_PopBack */
-#pragma push /* merge_units */
-void cArray_cSafePtr_cGOBJ_PopBack(IntFloatVec* v) {
-    v->count = v->count - 1;
-}
-
-IntFloat* cSafePtr_cGOBJ_opAssign_cSafePtrR(IntFloat* dst, IntFloat* src) {
-    dst->i = src->i;
-    dst->f = src->f;
-    return dst;
-}
-
-IntFloat* std_vector_cSafePtr_cGOBJ_opIndex_uint(IntFloatVec* v, int i) {
-    return &v->data[i];
-}
-
-int cArray_cSafePtr_cGOBJ_Size(IntFloatVec* v) {
-    return v->count;
-}
-static inline void merge_flush_cArray_cSafePtr_cGOBJ_PopBack(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end cArray_cSafePtr_cGOBJ_PopBack */
-
-/* merge_units: begin func_002186F0 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-#include "alloc_guard.h"
-#include "sound_event.h"
-#pragma inline_depth(8)
-#pragma opt_propagation off
-
-struct Qt { float x, y, z, w; } __attribute__((aligned(16)));
-
-struct V_002186F0 {
-    float x, y, z, w;
-    V_002186F0() {}
-    /* empty asm barrier: keeps a dead zero register (retail daddu v0,zero,zero after the copy) */
-    V_002186F0(const V_002186F0& o) { const __int128* s = (const __int128*)&o; __int128* d = (__int128*)this; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; int z = 0; __asm__ volatile("" : "+r"(z)); }
-    V_002186F0& operator=(const V_002186F0& o) { __int128* d = (__int128*)this; const __int128* s = (const __int128*)&o; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; return *this; }
-    V_002186F0 operator*(float k) const { V_002186F0 r; V_002186F0* rp = &r; const V_002186F0* tp = this; __int128 t = 0; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%1); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%2); .set reorder" : "+r"(t) : "r"(tp), "r"(rp), "f"(k) : "memory"); return r; }
-    V_002186F0& operator-=(const V_002186F0& o) { V_002186F0* tp = this; const V_002186F0* op = &o; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(tp), "r"(op) : "memory"); return *this; }
-    V_002186F0& operator+=(const V_002186F0& o) { V_002186F0* d = this; V_002186F0* a = this; const V_002186F0* b = &o; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(a), "r"(b), "r"(d) : "memory"); return *this; }
-} __attribute__((aligned(16)));
-struct M_002186F0 {
-    V_002186F0 r0, r1, r2, r3;
-    M_002186F0() {}
-    M_002186F0(const M_002186F0& o) { CopyM(this, &o); }
-    M_002186F0(const Qt& q)
-    {
-        M_002186F0* m = this;
-        const Qt* qp = &q;
-        __asm__ volatile(
-            "lqc2 $vf1, 0x0(%1); vadd.xyzw $vf2, $vf1, $vf1; vaddw.xyz $vf3, $vf0, $vf0w; vmulx.w $vf8, $vf0, $vf0x; vmulx.w $vf9, $vf0, $vf0x;"
-            "vmuly.xyzw $vf5, $vf1, $vf2y; vmulz.xyzw $vf6, $vf1, $vf2z; vmulx.xyzw $vf4, $vf1, $vf2x; vmulx.w $vf10, $vf0, $vf0x;"
-            "vsubay.x $ACC, $vf3, $vf5y; vmsubz.x $vf8, $vf3, $vf6z; vsubw.x $vf9, $vf5, $vf6w; vaddw.x $vf10, $vf6, $vf5w;"
-            "vaddw.y $vf8, $vf4, $vf6w; vsubax.y $ACC, $vf3, $vf4x; vmsubz.y $vf9, $vf3, $vf6z; vsubw.y $vf10, $vf6, $vf4w;"
-            "vsubw.z $vf8, $vf4, $vf5w; vaddw.z $vf9, $vf5, $vf4w; vsubax.z $ACC, $vf3, $vf4x; vmsuby.z $vf10, $vf3, $vf5y;"
-            "sqc2 $vf0, 0x30(%0); sqc2 $vf8, 0x0(%0); sqc2 $vf9, 0x10(%0); sqc2 $vf10, 0x20(%0)"
-            : : "r"(m), "r"(qp) : "memory");
-    }
-    float* f() { return (float*)this; }
-    const float* f() const { return (const float*)this; }
-};
-
-struct Plc : M_002186F0 {
-    Plc(const M_002186F0& m, const V_002186F0& pos)
-    {
-        r0.x = m.r0.x; r0.y = m.r0.y; r0.z = m.r0.z;
-        r1.x = m.r1.x; r1.y = m.r1.y; r1.z = m.r1.z;
-        r2.x = m.r2.x; r2.y = m.r2.y; r2.z = m.r2.z;
-        r0.w = m.r0.w; r1.w = m.r1.w; r2.w = m.r2.w;
-        r3 = pos;
+    V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V(const V& o) { const V* s = &o; V* d = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
+    V& operator=(const V& o) { V* d = this; const V* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=r"(t) : "r"(s), "r"(d) : "memory"); return *this; }
+    float Length() const {
+        int t; float r = 0.0f;
+        __asm__ volatile("lqc2 $vf1, 0x0(%2); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vsqrt $Q, $vf3w; vwaitq; vaddq.x $vf4, $vf0, $Q; qmfc2.ni %1, $vf4; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this) : "memory");
+        return r;
     }
 };
-
-static inline M_002186F0 MMul_002186F0(M_002186F0& a, M_002186F0& b) { M_002186F0 r; M_002186F0* rp = &r; M_002186F0* bp = &b; M_002186F0* ap = &a; __asm__ volatile("lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); lqc2 $vf8, 0x0(%2); lqc2 $vf9, 0x10(%2); lqc2 $vf10, 0x20(%2); lqc2 $vf11, 0x30(%2); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; vmulax.xyzw $ACC, $vf4, $vf9x; vmadday.xyzw $ACC, $vf5, $vf9y; vmaddaz.xyzw $ACC, $vf6, $vf9z; vmaddw.xyzw $vf13, $vf7, $vf9w; vmulax.xyzw $ACC, $vf4, $vf10x; vmadday.xyzw $ACC, $vf5, $vf10y; vmaddaz.xyzw $ACC, $vf6, $vf10z; vmaddw.xyzw $vf14, $vf7, $vf10w; vmulax.xyzw $ACC, $vf4, $vf11x; vmadday.xyzw $ACC, $vf5, $vf11y; vmaddaz.xyzw $ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w; sqc2 $vf12, 0x0(%0); sqc2 $vf13, 0x10(%0); sqc2 $vf14, 0x20(%0); sqc2 $vf15, 0x30(%0)" : : "r"(rp), "r"(ap), "r"(bp) : "memory"); return r; }
-
-struct Src {
-    VPAD16(a) VPAD4(b)
-    virtual void Refresh();
-    char pad4[0xC];
-    M_002186F0 xform;
-    unsigned char dirty;
-    M_002186F0* Xform() { if (dirty) Refresh(); return &xform; }
-};
-
-struct Kid { char pad0[0x49]; unsigned char type; };
-struct Cursor { int cur; int dir; };
-struct Arr { int a; int n; int c; int d; int Size() { return n; } };
-
-struct PathObj_002186F0 {
-    VPAD32(a) VPAD2(b) VPAD1(c)
-    virtual void SetPlacementI(M_002186F0* p);
-    VPAD4(d) VPAD1(e)
-    virtual void SetPlacement(M_002186F0* p);
-    char pad4[0x4C];
-    Src* src;
-    char pad54[0x1C];
-    int nKids;
-    char pad74[8];
-    Kid** kids;
-    char pad80[0x18];
-    int nPts;
-    char pad9C[8];
-    Arr rots;
-    Arr segs;
-    float delay;
-    float wait;
-    int stopAt;
-    Cursor* cur;
-    float speed;
-    int mode;
-    unsigned char done;
-    char padDD[3];
-    float t;
-    void* snd;
-};
-
-extern "C" {
-extern char g_Game[];
-extern char D_004DAE30[];
-extern char g_TriggerMsgKey[];
-extern char D_004DAF10[];
-extern char D_004F5450[];
-extern void* const D_004DAE90[];
-void cGOBJ_NextFrame(PathObj_002186F0* o, float dt);
-#if 0 /* merge_units */
-void PathObj_GetPoint(PathObj_002186F0* o, V_002186F0* out, int i);
-#endif /* merge_units */
-struct PathObj_00218EA0; /* merge_units */
-struct V_00218EA0; /* merge_units */
-void PathObj_GetPoint(PathObj_00218EA0* self, V_00218EA0* out, int idx); /* merge_units */
-namespace mu_func_002186F0 { extern "C" void PathObj_GetPoint(PathObj_002186F0* o, V_002186F0* out, int i); } /* merge_units */
-#define PathObj_GetPoint mu_func_002186F0::PathObj_GetPoint /* merge_units */
-
-
-#if 0 /* merge_units */
-void cMatrix_Copy_InvertRotTrans(M_002186F0* out, M_002186F0* in);
-#endif /* merge_units */
-void cMatrix_Copy_InvertRotTrans(void*, void*); /* merge_units */
-namespace mu_func_002186F0 { extern "C" void cMatrix_Copy_InvertRotTrans(M_002186F0* out, M_002186F0* in); } /* merge_units */
-#define cMatrix_Copy_InvertRotTrans mu_func_002186F0::cMatrix_Copy_InvertRotTrans /* merge_units */
-
-
-#if 0 /* merge_units */
-Qt* std_vector_cQuaternion_opIndex_uint(Arr* v, int i);
-#endif /* merge_units */
-namespace mu_func_002186F0 { extern "C" Qt* std_vector_cQuaternion_opIndex_uint(Arr* v, int i); } /* merge_units */
-#define std_vector_cQuaternion_opIndex_uint mu_func_002186F0::std_vector_cQuaternion_opIndex_uint /* merge_units */
-
-
-#if 0 /* merge_units */
-int cArray_cQuaternion_Size(Arr* v);
-#endif /* merge_units */
-namespace mu_func_002186F0 { extern "C" int cArray_cQuaternion_Size(Arr* v); } /* merge_units */
-#define cArray_cQuaternion_Size mu_func_002186F0::cArray_cQuaternion_Size /* merge_units */
-
-
-#if 0 /* merge_units */
-float* SegVec_opIndex_2181E0(Arr* v, int i);
-#endif /* merge_units */
-namespace mu_func_002186F0 { extern "C" float* SegVec_opIndex_2181E0(Arr* v, int i); } /* merge_units */
-#define SegVec_opIndex_2181E0 mu_func_002186F0::SegVec_opIndex_2181E0 /* merge_units */
-
-
-#if 0 /* merge_units */
-int SegVec_Size_2181F0(Arr* v);
-#endif /* merge_units */
-namespace mu_func_002186F0 { extern "C" int SegVec_Size_2181F0(Arr* v); } /* merge_units */
-#define SegVec_Size_2181F0 mu_func_002186F0::SegVec_Size_2181F0 /* merge_units */
-
-
-#if 0 /* merge_units */
-void cPathedGOBJ_TransformAttached(PathObj_002186F0* o, M_002186F0 m, int f);
-#endif /* merge_units */
-namespace mu_func_002186F0 { extern "C" void cPathedGOBJ_TransformAttached(PathObj_002186F0* o, M_002186F0 m, int f); } /* merge_units */
-#define cPathedGOBJ_TransformAttached mu_func_002186F0::cPathedGOBJ_TransformAttached /* merge_units */
-
-
-void cPathedGOBJ_ResetAndTrigger(PathObj_002186F0* o);
-#if 0 /* merge_units */
-M_002186F0 cPathedGOBJ_GetAdjustedRot(PathObj_002186F0* o, int a, int b, float t);
-#endif /* merge_units */
-struct cMatrix; /* merge_units */
-struct cPathedGOBJ; /* merge_units */
-cMatrix cPathedGOBJ_GetAdjustedRot(cPathedGOBJ* self, int fromPoint, int toPoint, float currFraction); /* merge_units */
-namespace mu_func_002186F0 { extern "C" M_002186F0 cPathedGOBJ_GetAdjustedRot(PathObj_002186F0* o, int a, int b, float t); } /* merge_units */
-#define cPathedGOBJ_GetAdjustedRot mu_func_002186F0::cPathedGOBJ_GetAdjustedRot /* merge_units */
-
-
-}
-
-static inline int ObjId(Kid* o) { return o ? *(int*)((char*)o + 0xC) : 0; }
-
-struct LiftMsg {
-    CMSG_HEADER;
-    int mkind;
-    int floor;
-    int from;
-    int to;
-    char pad34[4];
-    LiftMsg(int k, int f)
-    {
-        LiftMsg* p = this;
-        cMessage_ctor_cMessageNameR(p, g_TriggerMsgKey);
-        p->vtable = D_004DAF10;
-        p->mkind = k;
-        p->floor = f;
-        p->to = ObjId(0);
-        p->from = ObjId(0);
-    }
-    void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~LiftMsg() { vtable = D_004DAF10; cMessage_dtor(this, 0); }
-};
-
-struct Notice {
-    CMSG_HEADER;
-    int nkind;
-    int arg;
-    char pad2C[4];
-    Notice(int k, int a) { Notice* p = this; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = k; p->arg = a; }
-    Notice(Cursor* c) { Notice* p = this; int a = c->cur; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = 0; p->arg = a; }
-    void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Notice() { vtable = ((char*)D_004DAE90); cMessage_dtor(this, 0); }
-};
-
-static inline void Notify(PathObj_002186F0* o, int kind, int arg) { Notice n(o->cur); n.Send(o); }
-
-static inline int Clamp0(int i) { if (i < 0) i = 0; return i; }
-static inline Qt* RotAt(PathObj_002186F0* o, int idx)
-{
-    int i = Clamp0(idx);
-    Qt* q;
-    if (i < cArray_cQuaternion_Size(&o->rots)) q = std_vector_cQuaternion_opIndex_uint(&o->rots, i);
-    else q = std_vector_cQuaternion_opIndex_uint(&o->rots, cArray_cQuaternion_Size(&o->rots) - 1);
-    return q;
-}
-static inline float* SegAt(PathObj_002186F0* o, int idx)
-{
-    int i = Clamp0(idx);
-    float* q;
-    if (i < SegVec_Size_2181F0(&o->segs)) q = SegVec_opIndex_2181E0(&o->segs, i);
-    else q = SegVec_opIndex_2181E0(&o->segs, SegVec_Size_2181F0(&o->segs) - 1);
-    return q;
-}
-
-/* cPathedGOBJ_ResetAndTrigger: put the path object back on its first point
- * (placement from point 0 and the first rotation key), pass the movement on,
- * rewind the cursor and send the trigger message to itself. */
-/* the trigger message is a temporary of a helper: it gets the lowest frame slot, below the MMul temp */
-/* the trigger message is a helper temporary: it gets the lowest frame slot, below the MMul temp */
-static inline void Trigger(PathObj_002186F0* o) { LiftMsg(0, 0).Send(o); }
-extern "C" void cPathedGOBJ_ResetAndTrigger(PathObj_002186F0* self)
-{
-    M_002186F0 inv;
-    cMatrix_Copy_InvertRotTrans(&inv, self->src->Xform());
-    int i = 0;
-    V_002186F0 pt;
-    PathObj_GetPoint(self, &pt, i);
-    Qt* q;
-    if (i < cArray_cQuaternion_Size(&self->rots)) q = std_vector_cQuaternion_opIndex_uint(&self->rots, i);
-    else q = std_vector_cQuaternion_opIndex_uint(&self->rots, cArray_cQuaternion_Size(&self->rots) - 1);
-    Plc p(M_002186F0(*q), pt);
-    self->SetPlacement(&p);
-    cPathedGOBJ_TransformAttached(self, MMul_002186F0(p, inv), 1);
-    self->cur->dir = 1;
-    self->cur->cur = i;
-    self->t = 0.0f;
-    Trigger(self);
-}
-#undef PathObj_GetPoint /* merge_units */
-#undef cMatrix_Copy_InvertRotTrans /* merge_units */
-#undef std_vector_cQuaternion_opIndex_uint /* merge_units */
-#undef cArray_cQuaternion_Size /* merge_units */
-#undef SegVec_opIndex_2181E0 /* merge_units */
-#undef SegVec_Size_2181F0 /* merge_units */
-#undef cPathedGOBJ_TransformAttached /* merge_units */
-#undef cPathedGOBJ_GetAdjustedRot /* merge_units */
-static inline void merge_flush_func_002186F0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002186F0 */
-
-/* merge_units: begin func_002189E0 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-static inline void VCopyN(void* d, const void* s) {
-    __int128 t;
-    asm { lq t, 0(s) }
-    asm { sq t, 0(d) }
-}
-/* 16-byte lq/sq copy as GCC-style volatile asm (house idiom, c57da): MW keeps the
-   later vcall receiver in a0 (`lw t9,0(a0)`) as retail does. */
-static inline void VCopyFF(void* d, const void* s) {
-    __int128 t;
-    __asm__ volatile("lq %0,0(%2)\n sq %0,0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory");
-}
-struct Mtx { V4 r[4]; };
-struct Plc_002189E0 { float m[3][4]; V4 pos; };
-inline void* operator new(unsigned int, void* p) { return p; }
-struct Src_002189E0 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void Refresh();
-    char pad4[0xC]; Mtx xform; unsigned char dirty;
-};typedef struct Elem16_002189E0 { char pad[0x10]; } Elem16_002189E0;
-struct Obj;
-extern "C" {
-#if 0 /* merge_units */
-void PathObj_GetPoint(Obj* o, V4* out, int i);
-#endif /* merge_units */
-struct PathObj_00218EA0; /* merge_units */
-struct V_00218EA0; /* merge_units */
-namespace mu_func_002189E0 { extern "C" void PathObj_GetPoint(Obj* o, V4* out, int i); } /* merge_units */
-#define PathObj_GetPoint mu_func_002189E0::PathObj_GetPoint /* merge_units */
-
-
-
-#if 0 /* merge_units */
-void cMatrix_Copy_InvertRotTrans(Mtx* out, Mtx* in);
-#endif /* merge_units */
-namespace mu_func_002189E0 { extern "C" void cMatrix_Copy_InvertRotTrans(Mtx* out, Mtx* in); } /* merge_units */
-#define cMatrix_Copy_InvertRotTrans mu_func_002189E0::cMatrix_Copy_InvertRotTrans /* merge_units */
-
-
-#if 0 /* merge_units */
-Elem16_002189E0* std_vector_cQuaternion_opIndex_uint(void* v, int i);
-#endif /* merge_units */
-namespace mu_func_002189E0 { extern "C" Elem16_002189E0* std_vector_cQuaternion_opIndex_uint(void* v, int i); } /* merge_units */
-#define std_vector_cQuaternion_opIndex_uint mu_func_002189E0::std_vector_cQuaternion_opIndex_uint /* merge_units */
-
-
-#if 0 /* merge_units */
-int cArray_cQuaternion_Size(void* v);
-#endif /* merge_units */
-namespace mu_func_002189E0 { extern "C" int cArray_cQuaternion_Size(void* v); } /* merge_units */
-#define cArray_cQuaternion_Size mu_func_002189E0::cArray_cQuaternion_Size /* merge_units */
-
-
-#if 0 /* merge_units */
-void cPathedGOBJ_TransformAttached(Obj* o, Mtx m, int f);
-#endif /* merge_units */
-namespace mu_func_002189E0 { extern "C" void cPathedGOBJ_TransformAttached(Obj* o, Mtx m, int f); } /* merge_units */
-#define cPathedGOBJ_TransformAttached mu_func_002189E0::cPathedGOBJ_TransformAttached /* merge_units */
-
-
-void cPathedGOBJ_TeleportToPathPoint(Obj* self, int idx);
-}
-struct Obj {
+static inline void Sub(const V* a, const V* b, V* c) { __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(a), "r"(c), "r"(b) : "memory"); }
+struct Ctl { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual int IsPlayer(); };
+struct GObjV {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
@@ -561,328 +36,381 @@ struct Obj {
     virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void SetPlacement(Plc_002189E0* p);
-    char pad4[0x4C]; Src_002189E0* src; char pad54[0xA4 - 0x54]; char vecA4[0xD0 - 0xA4]; int* pD0; char padD4[0xC]; float fE0;
-};static inline Mtx* GetXform(Src_002189E0* s) {
-    if (s->dirty) s->Refresh();
-    return &s->xform;
-}
-static inline void QToM(Mtx* m, Elem16_002189E0* q) {
-    asm {
-        lqc2 vf1, 0x0(q)
-        vadd.xyzw vf2, vf1, vf1
-        vaddw.xyz vf3, vf0, vf0w
-        vmulx.w vf8, vf0, vf0x
-        vmulx.w vf9, vf0, vf0x
-        vmuly.xyzw vf5, vf1, vf2y
-        vmulz.xyzw vf6, vf1, vf2z
-        vmulx.xyzw vf4, vf1, vf2x
-        vmulx.w vf10, vf0, vf0x
-        vsubay.x ACC, vf3, vf5y
-        vmsubz.x vf8, vf3, vf6z
-        vsubw.x vf9, vf5, vf6w
-        vaddw.x vf10, vf6, vf5w
-        vaddw.y vf8, vf4, vf6w
-        vsubax.y ACC, vf3, vf4x
-        vmsubz.y vf9, vf3, vf6z
-        vsubw.y vf10, vf6, vf4w
-        vsubw.z vf8, vf4, vf5w
-        vaddw.z vf9, vf5, vf4w
-        vsubax.z ACC, vf3, vf4x
-        vmsuby.z vf10, vf3, vf5y
-        sqc2 vf0, 0x30(m)
-        sqc2 vf8, 0x0(m)
-        sqc2 vf9, 0x10(m)
-        sqc2 vf10, 0x20(m)
-    }
-}
-static inline void Mul(Mtx* po, Mtx* b, Mtx* a) {
-    Mtx* pa = a; Mtx* pb = b;
-    asm {
-        lqc2 vf4, 0x0(pb)
-        lqc2 vf5, 0x10(pb)
-        lqc2 vf6, 0x20(pb)
-        lqc2 vf7, 0x30(pb)
-        lqc2 vf8, 0x0(pa)
-        lqc2 vf9, 0x10(pa)
-        lqc2 vf10, 0x20(pa)
-        lqc2 vf11, 0x30(pa)
-        vmulax.xyzw ACC, vf4, vf8x
-        vmadday.xyzw ACC, vf5, vf8y
-        vmaddaz.xyzw ACC, vf6, vf8z
-        vmaddw.xyzw vf12, vf7, vf8w
-        vmulax.xyzw ACC, vf4, vf9x
-        vmadday.xyzw ACC, vf5, vf9y
-        vmaddaz.xyzw ACC, vf6, vf9z
-        vmaddw.xyzw vf13, vf7, vf9w
-        vmulax.xyzw ACC, vf4, vf10x
-        vmadday.xyzw ACC, vf5, vf10y
-        vmaddaz.xyzw ACC, vf6, vf10z
-        vmaddw.xyzw vf14, vf7, vf10w
-        vmulax.xyzw ACC, vf4, vf11x
-        vmadday.xyzw ACC, vf5, vf11y
-        vmaddaz.xyzw ACC, vf6, vf11z
-        vmaddw.xyzw vf15, vf7, vf11w
-        sqc2 vf12, 0x0(po)
-        sqc2 vf13, 0x10(po)
-        sqc2 vf14, 0x20(po)
-        sqc2 vf15, 0x30(po)
-    }
-}
-static inline void MCopy(Mtx* d, Mtx* ss) { __int128 qa; __int128 qb; Mtx* s = ss; asm {
- lq qa, 0x0(s)
- lq qb, 0x10(s)
- sq qa, 0x0(d)
- lq qa, 0x20(s)
- sq qb, 0x10(d)
- lq qb, 0x30(s)
- sq qa, 0x20(d)
- sq qb, 0x30(d)
- } }
-#pragma opt_common_subs off
-void cPathedGOBJ_TeleportToPathPoint(Obj* self, int idx) {
-    V4 oldPos;
-    V4 pt;
-    Mtx inv;
-    Plc_002189E0 p;
-    Mtx mat;
-    Elem16_002189E0* q;
-    int i;
-    { Src_002189E0* s = self->src; if (s->dirty) s->Refresh(); VCopyFF(&oldPos, &s->xform.r[3]); }
-    PathObj_GetPoint(self, &pt, idx);
-    pt.w = 1.0f;
-    cMatrix_Copy_InvertRotTrans(&inv, GetXform(self->src));
-    i = idx;
-    if (idx < 0) i = 0;
-    if (i < cArray_cQuaternion_Size(self->vecA4)) q = std_vector_cQuaternion_opIndex_uint(self->vecA4, i);
-    else q = std_vector_cQuaternion_opIndex_uint(self->vecA4, cArray_cQuaternion_Size(self->vecA4) - 1);
-    QToM(&mat, q);
-    p.m[0][0] = mat.r[0].x; p.m[0][1] = mat.r[0].y; p.m[0][2] = mat.r[0].z;
-    p.m[1][0] = mat.r[1].x; p.m[1][1] = mat.r[1].y; p.m[1][2] = mat.r[1].z;
-    p.m[2][0] = mat.r[2].x; p.m[2][1] = mat.r[2].y; p.m[2][2] = mat.r[2].z;
-    p.m[0][3] = mat.r[0].w; p.m[1][3] = mat.r[1].w; p.m[2][3] = mat.r[2].w;
-    VCopyN(&p.pos, &pt);
-    self->SetPlacement(&p);
-    { Mtx m; Mtx t; Mul(&t, (Mtx*)&p, &inv); MCopy(&m, &t); cPathedGOBJ_TransformAttached(self, m, 1); }
-    *self->pD0 = idx;
-    self->fE0 = 1.0f;
-}
-#undef PathObj_GetPoint /* merge_units */
-#undef cMatrix_Copy_InvertRotTrans /* merge_units */
-#undef std_vector_cQuaternion_opIndex_uint /* merge_units */
-#undef cArray_cQuaternion_Size /* merge_units */
-#undef cPathedGOBJ_TransformAttached /* merge_units */
-static inline void merge_flush_func_002189E0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002189E0 */
-
-/* merge_units: begin func_00218C80 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-
-struct cQuaternion {
-    float x, y, z, w;
-    cQuaternion() {}
-} __attribute__((aligned(16)));
-
-struct cMatrix {
-    float m[16];
-    cMatrix() {}
-    cMatrix(const cQuaternion& q)
-    {
-        cMatrix* m = this;
-        const cQuaternion* qp = &q;
-        __asm__(
-            "lqc2 $vf1, 0x0(%1); vadd.xyzw $vf2, $vf1, $vf1; vaddw.xyz $vf3, $vf0, $vf0w; vmulx.w $vf8, $vf0, $vf0x; vmulx.w $vf9, $vf0, $vf0x;"
-            "vmuly.xyzw $vf5, $vf1, $vf2y; vmulz.xyzw $vf6, $vf1, $vf2z; vmulx.xyzw $vf4, $vf1, $vf2x; vmulx.w $vf10, $vf0, $vf0x;"
-            "vsubay.x $ACC, $vf3, $vf5y; vmsubz.x $vf8, $vf3, $vf6z; vsubw.x $vf9, $vf5, $vf6w; vaddw.x $vf10, $vf6, $vf5w;"
-            "vaddw.y $vf8, $vf4, $vf6w; vsubax.y $ACC, $vf3, $vf4x; vmsubz.y $vf9, $vf3, $vf6z; vsubw.y $vf10, $vf6, $vf4w;"
-            "vsubw.z $vf8, $vf4, $vf5w; vaddw.z $vf9, $vf5, $vf4w; vsubax.z $ACC, $vf3, $vf4x; vmsuby.z $vf10, $vf3, $vf5y;"
-            "sqc2 $vf0, 0x30(%0); sqc2 $vf8, 0x0(%0); sqc2 $vf9, 0x10(%0); sqc2 $vf10, 0x20(%0)"
-            : : "r"(m), "r"(qp) : "memory");
-    }
-} __attribute__((aligned(16)));
-
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual V GetPos();
+};
+struct Ref { int id; const int& Get() const { return id; } };
+struct Obj : GObjV {
+    char pad4[8];
+    Ref ref;
+    char pad10[4];
+    unsigned char b14;
+    char pad15[0x2C - 0x15];
+    unsigned char b2C, b2D; bool b2E;
+    char pad2F[0x40 - 0x2F];
+    float health;
+    char pad44[0x4C - 0x44];
+    int classKey;
+    char pad50[0x58 - 0x50];
+    Ctl* ctl;
+};
+struct BlastMsg { void* vt; char base[0x18]; int size; unsigned char kind; char pad21[3]; int src; int dmg; float fdmg; float r0; float r1; int b38; int b3C; };
+struct Handle { int a, b; };
+struct It { Obj** p; };
+struct Vec;
 extern "C" {
-float cVector_DotXYZW(const cQuaternion* a, const cQuaternion* b);
-cQuaternion cQuaternion_opSub(const cQuaternion* q);
-cQuaternion LerpAndNormalize(const cQuaternion* a, const cQuaternion* b, float t);
-}
+extern unsigned char g_IsMultiplayer;
+extern unsigned char D_005721C0;
+extern char D_0051EE68[];
+extern char D_004DE130[];
+extern char D_004DAEB0[];
+extern char D_004A4550[];
+extern void* g_TremorList;
+extern float D_0048A9A0;
+extern float D_0048A9A8;
+extern float D_0048A9B0;
+extern int g_HumanActorClassKey;
+void cMessage_ctor_cMessageNameR(void* m, void* type);
+void* cMessage_dtor(void* m, short flags);
 
-static inline cQuaternion Interp(const cQuaternion& q0, const cQuaternion& q1, float t)
+void cNetObj_SendMessage_int_cMessageR_int_int(int target, BlastMsg* msg, int a, int b);
+void cTremorManager_AddTremor(void* fx, V* v, float a, float b, float c, float d);
+void* nGobjManager_GetGOBJList(void);
+Vec* cObjList_cGOBJPtr_GetList(void* arr);
+void cArray_cGOBJPtr_Begin(It* out, Vec* v);
+void cArray_cGOBJPtr_End(It* out, Vec* v);
+void cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(It* out, It* in);
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+namespace mu_func_0021A200 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_0021A200::cMemMan_Allocate /* merge_units */
+
+#if 0 /* merge_units */
+void cCBData_ctor(void* e, int t, int a, int b);
+#endif /* merge_units */
+struct Rec0C; /* merge_units */
+Rec0C* cCBData_ctor(Rec0C* r, int a1, int a2, int a3); /* merge_units */
+namespace mu_func_0021A200 { extern "C" void cCBData_ctor(void* e, int t, int a, int b); } /* merge_units */
+#define cCBData_ctor mu_func_0021A200::cCBData_ctor /* merge_units */
+
+
+#if 0 /* merge_units */
+void cSafePtr_cGOBJ_ctor_void(Handle* h);
+#endif /* merge_units */
+struct Rec0C; /* merge_units */
+Rec0C* cSafePtr_cGOBJ_ctor_void(Rec0C* r); /* merge_units */
+namespace mu_func_0021A200 { extern "C" void cSafePtr_cGOBJ_ctor_void(Handle* h); } /* merge_units */
+#define cSafePtr_cGOBJ_ctor_void mu_func_0021A200::cSafePtr_cGOBJ_ctor_void /* merge_units */
+
+
+void cVector_ctor_void(V* v);
+void cSafePtr_cGOBJ_opAssign_cGOBJP(Handle* h, Obj* o);
+void cVector_opAssign(V* d, V* s);
+void nCallback_SetCallback(void* e);
+}
+struct BlastEvent {
+    char base[8];
+    void* vt;
+    Handle tgt;
+    int dmg;
+    Handle src;
+    unsigned char kind;
+    char pad21[0xF];
+    V pos;
+};
+static inline BlastEvent* NewBlast(int t, Obj* a, int dmg, Obj* src, unsigned char kind, V* pos)
 {
-    if (cVector_DotXYZW(&q0, &q1) >= 0.0f) return LerpAndNormalize(&q0, &q1, t);
-    return LerpAndNormalize(&q0, &cQuaternion_opSub(&q1), t);
-}
-
-struct cArray {
-    int mUnk;
-    volatile int mCount;
-    cQuaternion* volatile mData;
-    int mCap;
-    int Size() const { return mCount; }
-    const cQuaternion& Get(int i) const
+    void* p;
     {
-        if (i < 0) i = 0;
-        int n = mCount;
-        if (i < n) { int o = i * (int)sizeof(cQuaternion); return *(const cQuaternion*)((const char*)mData + o); }
-        i = n - 1;
-        int o = i * (int)sizeof(cQuaternion);
-        return *(const cQuaternion*)((const char*)mData + o);
+        AllocGuard g;
+        p = cMemMan_Allocate(0, 0x40, D_004A4550, 0x1D4);
     }
-};
-
-struct cGOBJ_00218C80 {
-    VPAD8(a) VPAD1(b)
-    virtual cMatrix GetRot();
-};
-
-struct cPathedGOBJ {
-    char pad0[0x50];
-    cGOBJ_00218C80* mGob;
-    char pad54[0x50];
-    cArray mPathQuats;
-};
-
-#pragma opt_propagation off
-extern "C" cMatrix cPathedGOBJ_GetAdjustedRot(cPathedGOBJ* self, int fromPoint, int toPoint, float currFraction)
+    BlastEvent* e = (BlastEvent*)p;
+    if (e) {
+        cCBData_ctor(e, t, 1, 0);
+        e->vt = D_004DAEB0;
+        cSafePtr_cGOBJ_ctor_void(&e->tgt);
+        cSafePtr_cGOBJ_ctor_void(&e->src);
+        cVector_ctor_void(&e->pos);
+        cSafePtr_cGOBJ_opAssign_cGOBJP(&e->tgt, a);
+        e->dmg = dmg;
+        cSafePtr_cGOBJ_opAssign_cGOBJP(&e->src, src);
+        e->kind = kind;
+        cVector_opAssign(&e->pos, pos);
+    }
+    return e;
+}
+static inline bool IsPlayer(Obj* o) { bool r = false; Ctl* c = o->ctl; if (c) { if (c->IsPlayer()) r = true; } return r; }
+static inline bool Eq(It* a, It* b) { Obj** e = b->p; return a->p == e; }
+static inline bool Ne(It* a, It* b) { return !Eq(a, b); }
+static inline bool Standing(Obj* o) { bool r = false; if (o->b2D && o->b2C) r = true; return r; }
+static inline bool Alive(Obj* o) { bool r = false; if (Standing(o) && ((o->b2E != 0) ^ 1)) r = true; return r; }
+static inline bool DeadOk(void) { unsigned char r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
+static inline int HumanKey(void) { int* p = &g_HumanActorClassKey; return *p; }
+static inline void GetBegin(It* o, Vec* v) { It tb; cArray_cGOBJPtr_Begin(&tb, v); cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(o, &tb); }
+static inline void GetEnd(It* o, Vec* v) { It te; cArray_cGOBJPtr_End(&te, v); cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(o, &te); }
+/* the extra inline level orders the iterator temps like retail */
+static inline void GetBegin2(It* o, Vec* v) { GetBegin(o, v); }
+static inline void GetEnd2(It* o, Vec* v) { GetEnd(o, v); }
+#pragma opt_rotateloops off
+extern "C" void Blast_Prepare(Obj* obj, int dmg, float fdmg, float r0, float r1, unsigned char flag, V* at, unsigned char skipHumans, int quiet)
 {
-    if (self->mPathQuats.Size()) {
-        const cQuaternion& a = self->mPathQuats.Get(toPoint);
-        const cQuaternion& b = self->mPathQuats.Get(fromPoint);
-        cQuaternion currQuat = Interp(a, b, currFraction);
-        return cMatrix(currQuat);
+    if (g_IsMultiplayer && !quiet) {
+        BlastMsg msg;
+        BlastMsg* p = &msg;
+        Ref* r = &obj->ref;
+        cMessage_ctor_cMessageNameR(p, D_0051EE68);
+        p->vt = D_004DE130;
+        p->src = r->Get();
+        p->dmg = dmg;
+        p->fdmg = fdmg;
+        p->r0 = r0;
+        p->r1 = r1;
+        p->b38 = skipHumans;
+        p->b3C = flag;
+        msg.kind = 4;
+        msg.size = 0x40;
+        cNetObj_SendMessage_int_cMessageR_int_int(0, &msg, -1, -1);
+        msg.vt = D_004DE130;
+        cMessage_dtor(&msg, 0);
     }
-    return self->mGob->GetRot();
+    V c(0.0f, 0.0f, 0.0f, 1.0f);
+    if (at) {
+        c = *at;
+    } else if (obj) {
+        V t = obj->GetPos();
+        c = t;
+    }
+    void* fx = g_TremorList;
+    cTremorManager_AddTremor(fx, &c, 1.0f, 1.0f, r0 * D_0048A9A0, r1 * D_0048A9A8);
+    void* arr = nGobjManager_GetGOBJList();
+    It it;
+    It end;
+    Obj* a;
+    GetBegin2(&it, cObjList_cGOBJPtr_GetList(arr));
+    bool local = !obj || obj->b14;
+    while (GetEnd2(&end, cObjList_cGOBJPtr_GetList(arr)), Ne(&it, &end)) {
+        a = *it.p;
+        if (skipHumans && a->classKey == HumanKey()) goto next;
+        if (!a) goto next;
+        if (!Alive(a)) goto next;
+        if (!(IsPlayer(a) ? a->b14 : local)) goto next;
+        if ((int)a->health <= 0 && DeadOk()) goto next;
+        {
+            V e;
+            V q = a->GetPos();
+            V d;
+            Sub(&q, &c, &d);
+            e = d;
+            float dist = e.Length();
+            if (dist < r1) {
+                float fd;
+                float id;
+                int kind;
+                if (dist < r0) {
+                    fd = fdmg;
+                    id = (float)dmg;
+                } else {
+                    float t = 1.0f - (dist - r0) / (r1 - r0);
+                    fd = fdmg * t;
+                    id = (float)dmg * t;
+                }
+                if (fd <= 0.0f) {
+                    kind = 0;
+                } else if (!flag) {
+                    kind = 0xD;
+                } else {
+                    kind = 2;
+                }
+                float delay = 1000.0f * (dist / D_0048A9B0);
+                nCallback_SetCallback(NewBlast((int)delay, a, (int)id, obj, kind, &c));
+            }
+        }
+    next:
+        it.p++;
+    }
 }
-static inline void merge_flush_func_00218C80(void) {} /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
+#undef cCBData_ctor /* merge_units */
+#undef cSafePtr_cGOBJ_ctor_void /* merge_units */
+static inline void merge_flush_func_0021A200(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00218C80 */
+/* merge_units: end func_0021A200 */
 
-/* merge_units: begin func_00218E30 */
-#pragma push /* merge_units */
-typedef struct Src40 {
-    char pad[0x10];
-    float m[12];
-} Src40;
-
-extern void cMatrix_ctor_float_float_float_float_etc(void*, float, float, float, float, float, float, float, float,
-                          float, float, float, float, float, float, float, float);
-
-/* Forwards a 3x4 transform from src (+0x10) to cMatrix_ctor_float_float_float_float_etc with (0, 0, 0, 1) appended. */
-void cXform_GetRotationMatrix_ParentRelative(void* self, Src40* src) {
-    cMatrix_ctor_float_float_float_float_etc(self, src->m[0], src->m[1], src->m[2], src->m[3], src->m[4], src->m[5], src->m[6], src->m[7],
-                  src->m[8], src->m[9], src->m[10], src->m[11], 0.0f, 0.0f, 0.0f, 1.0f);
-}
-static inline void merge_flush_func_00218E30(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00218E30 */
-
-/* merge_units: begin func_00218EA0 */
+/* merge_units: begin func_0021A7A0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-static inline void QC(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
-struct V_00218EA0 {
-    float x, y, z, w;
-    V_00218EA0() {}
-    V_00218EA0(const V_00218EA0& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(this), "r"(&o) : "memory"); }
-} __attribute__((aligned(16)));
-struct M_00218EA0 { V_00218EA0 r[4]; M_00218EA0() {} M_00218EA0(const M_00218EA0& o); };
-static inline V_00218EA0 Add(const V_00218EA0& a0, const V_00218EA0& b0) {
-    V_00218EA0 r; V_00218EA0* p = &r; const V_00218EA0* a = &a0; const V_00218EA0* b = &b0;
-    asm {
-        lqc2 vf1, 0x0(a)
-        lqc2 vf2, 0x0(b)
-        vadd.xyzw vf1, vf1, vf2
-        sqc2 vf1, 0x0(p)
-    }
+#include "vtable_base_dtor.h"
+
+DEFINE_VTABLE_BASE_DTOR(cNetCreateBlastMsg_dtor, D_004DE130, cMessage_dtor)
+static inline void merge_flush_func_0021A7A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021A7A0 */
+
+/* merge_units: begin func_0021A800 */
+#pragma push /* merge_units */
+/*
+ * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
+ */
+
+#include "gobj_types.h"
+
+extern char D_004D9DE0[];
+
+Rec0C* cSafePtr_cGOBJ_ctor_void(Rec0C* r) {
+    *(int*)&r->unk4 = -2;
+    r->unk0 = 0;
     return r;
 }
-struct Vec { int pad; };
-class ObjB {
-public:
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14(); virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
-    virtual void f28(); virtual M_00218EA0 GetMatrix(); virtual void f30(); virtual void f34(); virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44();
-    virtual void f48(); virtual void f4C(); virtual void f50(); virtual void f54(); virtual void Update();
-};
-class Obj_00218EA0 : public ObjB {
-public:
-    char pad4[0x3C];
-    V_00218EA0 m40;
-    unsigned char b50;
-};
-struct Holder { char pad[0x50]; Obj_00218EA0* p50; };
-struct PathObj_00218EA0 { char pad[0x6C]; Holder* p6C; char pad70[0x24]; Vec v94; };
-extern "C" {
-#if 0 /* merge_units */
-V_00218EA0* std_vector_cVector_opIndex(Vec* v, int i);
-#endif /* merge_units */
-Elem16* std_vector_cVector_opIndex(Elem16Vec* v, int i); /* merge_units */
-namespace mu_func_00218EA0 { extern "C" V_00218EA0* std_vector_cVector_opIndex(Vec* v, int i); } /* merge_units */
-#define std_vector_cVector_opIndex mu_func_00218EA0::std_vector_cVector_opIndex /* merge_units */
 
-#if 0 /* merge_units */
-int cArray_cVector_Size(Vec* v);
-#endif /* merge_units */
-int cArray_cVector_Size(Elem16Vec* v); /* merge_units */
-namespace mu_func_00218EA0 { extern "C" int cArray_cVector_Size(Vec* v); } /* merge_units */
-#define cArray_cVector_Size mu_func_00218EA0::cArray_cVector_Size /* merge_units */
-
-V_00218EA0* cVector_ctor_cVectorR(V_00218EA0* d, V_00218EA0* s);
-V_00218EA0* cVector_Transform_cMatrixR(V_00218EA0* v, M_00218EA0* m);
+Rec0C* cCBData_ctor(Rec0C* r, int a1, int a2, int a3) {
+    r->unk8 = D_004D9DE0;
+    r->unk4 = a2;
+    r->unk0 = a1;
+    r->unk5 = a3;
+    return r;
 }
-static inline V_00218EA0* At(Vec* v, int i) {
-    if (i < 0) i = 0;
-    if (i < cArray_cVector_Size(v)) return std_vector_cVector_opIndex(v, i);
-    return std_vector_cVector_opIndex(v, cArray_cVector_Size(v) - 1);
-}
-/* Tf is wrapped once more (Tf2) so its temp lands below Add's result on the stack */
-static inline void Tf(V_00218EA0* t2, V_00218EA0* p, M_00218EA0* m) { V_00218EA0 t; cVector_ctor_cVectorR(t2, cVector_Transform_cMatrixR(cVector_ctor_cVectorR(&t, p), m)); }
-static inline void Tf2(V_00218EA0* t2, V_00218EA0* p, M_00218EA0* m) { Tf(t2, p, m); }
-static inline V_00218EA0 Calc2(V_00218EA0* p, M_00218EA0* m, const V_00218EA0& pos) {
-    V_00218EA0 t2;
-    Tf2(&t2, p, m);
-    { void* xx = &t2; /* dead on purpose: retail keeps this addiu */ }
-    V_00218EA0* pt = &t2;
-    return Add(*pt, pos);
-}
-extern "C" void PathObj_GetPoint(PathObj_00218EA0* self, V_00218EA0* out, int idx)
-{
-    if (self->p6C) {
-        Obj_00218EA0* o = self->p6C->p50;
-        if (o->b50) o->Update();
-        V_00218EA0 pos;
-        { const V_00218EA0* ps = &o->m40; V_00218EA0* pp = &pos; QC(pp, ps); }
-        M_00218EA0 m = o->GetMatrix();
-        V_00218EA0 r2 = Calc2(At(&self->v94, idx), &m, pos);
-        QC(out, &r2);
-        out->w = 1.0f;
-    } else {
-        QC(out, At(&self->v94, idx));
-    }
-}
-#undef std_vector_cVector_opIndex /* merge_units */
-#undef cArray_cVector_Size /* merge_units */
-static inline void merge_flush_func_00218EA0(void) {} /* merge_units */
+static inline void merge_flush_func_0021A800(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00218EA0 */
+/* merge_units: end func_0021A800 */
 
-/* merge_units: begin func_00219050 */
+/* merge_units: begin func_0021A840 */
 #pragma push /* merge_units */
-#include "region.h"
+#pragma push
+#pragma cplusplus on
+#include "linked_target_refresh.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "gobj_flag_slot16.h"
+#pragma pop
 
-Elem16* std_vector_cVector_opIndex(Elem16Vec* v, int i) {
-    return &v->data[i];
-}
+#pragma cplusplus on
 
-int cArray_cVector_Size(Elem16Vec* v) {
-    return v->count;
-}
-static inline void merge_flush_func_00219050(void) {} /* merge_units */
+/* Push the value to the linked target and refresh it. */
+DEFINE_LINKED_TARGET_REFRESH(cGameGOBJ_Render)
+static inline void merge_flush_func_0021A840(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00219050 */
+/* merge_units: end func_0021A840 */
 
-/* merge_units: begin func_00219070 */
+/* merge_units: begin func_0021A8C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Call slot 16 unless the object is active. */
+DEFINE_GOBJ_FLAG_SLOT16(cGameGOBJ_CriticalNextFrame)
+static inline void merge_flush_func_0021A8C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021A8C0 */
+
+/* merge_units: begin func_0021A920 */
+#pragma push /* merge_units */
+extern void cGOBJ_NextFrame(void* self);
+extern int cGOBJ_HandleMessage(void* self, int a1);
+
+void cGameGOBJ_NextFrame(void* self) {
+    cGOBJ_NextFrame(self);
+}
+
+int cGameGOBJ_HandleMessage(void* self, int a1) {
+    return cGOBJ_HandleMessage(self, a1);
+}
+static inline void merge_flush_func_0021A920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021A920 */
+
+/* merge_units: begin func_0021A940 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct C1Msg_21A9 { void* vtbl; char pad04[0x18]; int size; char pad20[4]; int id; char pad28[8]; } C1Msg_21A9;
+class C1Ch_21A9 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void Reset(int arg);
+};
+typedef struct C1Obj_21A9 { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9** ch; } C1Obj_21A9;
+#if 0 /* merge_units */
+extern "C" unsigned char g_IsMultiplayer;
+#endif /* merge_units */
+#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+
+
+extern "C" char g_cDisableMsgClass[];
+extern "C" char D_004E0860[];
+#if 0 /* merge_units */
+extern "C" void cMessage_ctor_cMessageNameR(C1Msg_21A9* m, void* type);
+#endif /* merge_units */
+namespace mu_func_0021A940 { extern "C" void cMessage_ctor_cMessageNameR(C1Msg_21A9* m, void* type); } /* merge_units */
+#define cMessage_ctor_cMessageNameR mu_func_0021A940::cMessage_ctor_cMessageNameR /* merge_units */
+
+
+extern "C" void cDisableMsg_SendDisabled(C1Msg_21A9* m, int target, int x);
+extern "C" void* cMessage_dtor(void* m, short flags);
+
+
+#pragma opt_strength_reduction off
+extern "C" void cGameGOBJ_Disable(C1Obj_21A9* o)
+{
+    int i;
+    if (g_IsMultiplayer) {
+        C1Msg_21A9 msg;
+        cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
+        msg.vtbl = D_004E0860;
+        msg.id = -1;
+        msg.size = 0x40;
+        cDisableMsg_SendDisabled(&msg, o->target, -1);
+        msg.vtbl = D_004E0860;
+        cMessage_dtor(&msg, 0);
+    }
+    o->flag = 0;
+#if REGION_KOR
+    i = 0;
+    if (0 < o->n) {
+        C1Ch_21A9*** pp = &o->ch;
+        do {
+            (*pp)[i]->Reset(-1);
+            i++;
+        } while (i < o->n);
+    }
+#else
+    for (i = 0; i < o->n; i++)
+        o->ch[i]->Reset(-1);
+#endif
+}
+#undef g_IsMultiplayer /* merge_units */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+static inline void merge_flush_func_0021A940(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021A940 */
+
+/* merge_units: begin func_0021AA20 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -894,147 +422,95 @@ static inline void merge_flush_func_00219050(void) {} /* merge_units */
 #pragma pop
 
 #pragma cplusplus on
-typedef struct Obj_00219070 { char pad[0xC]; int id; } Obj_00219070;
-typedef struct Str_00219070 { char d[0x9C]; } Str_00219070;
-typedef struct {
-    void* vt;
-    char pad4[0x1C];
-    unsigned char flag;
-    char pad21[0x57];
-    Str_00219070 s78;
-    Str_00219070 s114;
-    char pad1B0[0x10];
-} __attribute__((aligned(16))) Snd_00219070;
-typedef struct LiftMsg_00219070 { void* vtable; char base[0x20]; int kind; int floor; int from; int to; char pad34[0xC]; } LiftMsg_00219070;
-typedef struct Notice_00219070 { void* vtable; char base[0x20]; int kind; int arg; char pad2C[4]; } Notice_00219070;
-typedef struct Node_00219070 { char pad[0x49]; unsigned char type; } Node_00219070;
-struct Handler_00219070 { virtual void v0(); virtual void Receive(void* ev); };
-typedef struct Path_00219070 {
-    char pad0[0x64]; Handler_00219070* handler; char pad68[8]; int count; char pad74[8]; Node_00219070** nodes;
-    char pad80[0xDC - 0x80]; unsigned char bDC; char padDD[3]; int fE0; void* preset;
-} Path_00219070;
-#if 0 /* merge_units */
-extern int g_TriggerMsgKey;
-#endif /* merge_units */
-extern char g_TriggerMsgKey []; /* merge_units */
-#define g_TriggerMsgKey (*(int*)&g_TriggerMsgKey) /* merge_units */
 
-extern "C" {
-extern int D_0055D4D8;
-#if 0 /* merge_units */
-extern int g_TeleportMsgClass;
-#endif /* merge_units */
-extern char g_TeleportMsgClass []; /* merge_units */
-#define g_TeleportMsgClass (*(int*)&g_TeleportMsgClass) /* merge_units */
-
-extern int* cMessage_Name(void* ev);
-extern void cMessage_ctor_cMessageNameR(void* m, void* type);
-extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-extern void* cMessage_dtor(void* m, short flags);
-#if 0 /* merge_units */
-extern void cPlaySoundMsg_ctor_cSndFxR(Snd_00219070* e, void* preset, void* owner);
-#endif /* merge_units */
-namespace mu_func_00219070 { extern "C" void cPlaySoundMsg_ctor_cSndFxR(Snd_00219070* e, void* preset, void* owner); } /* merge_units */
-#define cPlaySoundMsg_ctor_cSndFxR mu_func_00219070::cPlaySoundMsg_ctor_cSndFxR /* merge_units */
-
-extern void* cFileMan_dtor(void* s, short flag);
+class C1Ch_21A9_0021AA20 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void Reset(int arg);
+};
+typedef struct C1Obj_21A9_0021AA20 { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9_0021AA20** ch; } C1Obj_21A9_0021AA20;
+extern "C" char g_cEnableMsgClass[];
+extern "C" char D_004E0880[];
+extern "C" void cEnableMsg_SendEnabled(C1Msg_21A9* m, int target);
 
 
-extern int cGOBJ_HandleMessage(Path_00219070* self, void* ev);
-}
-#if REGION_KOR
-/* Korean: the element accessor reads the array's data pointer through a reference; the address of the pointer is hoisted out of the loop. */
-struct NodeArr_00219070 { int x0; int count; Node_00219070** data; };
-static inline Node_00219070**& NodeData_00219070(NodeArr_00219070* v) { return v->data; }
-#define NODES_00219070(s) NodeData_00219070((NodeArr_00219070*)((char*)(s) + 0x74))
-#else
-#undef NODES_00219070 /* merge_units */
-#define NODES_00219070(s) ((s)->nodes)
-#endif
-static inline int ObjId_00219070(Obj_00219070* o) { return o ? o->id : 0; }
 #pragma opt_strength_reduction off
-extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
+extern "C" void cGameGOBJ_Enable(C1Obj_21A9_0021AA20* o)
 {
-    int t = *cMessage_Name(ev);
-    if (t == g_TriggerMsgKey) {
-        int i;
-        Snd_00219070 s;
-        LiftMsg_00219070 msg;
-        Notice_00219070 n;
-        {
-            self->bDC = 0;
-            cMessage_ctor_cMessageNameR(&n, D_004F5450);
-            n.vtable = ((char*)D_004DAE90);
-            n.kind = 1;
-            n.arg = -1;
-            QueueMessage_cMessageR_cSystemP_int(&n, self, 0);
-            n.vtable = ((char*)D_004DAE90);
-            cMessage_dtor(&n, 0);
-        }
-        self->fE0 = 0;
-        if (self->preset) {
-            cPlaySoundMsg_ctor_cSndFxR(&s, self->preset, self);
-            s.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&s, g_Game, 1);
-            s.vt = D_004DAE30;
-            cFileMan_dtor(&s.s114, -1);
-            cFileMan_dtor(&s.s78, -1);
-            cMessage_dtor(&s, 0);
-        }
-        for (i = 0; i < self->count; i++) {
-            if (NODES_00219070(self)[i]->type == 0xB) {
-                LiftMsg_00219070* m = &msg;
-                cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);
-                msg.vtable = D_004DAF10;
-                msg.kind = 0;
-                msg.floor = 0;
-                m->to = ObjId_00219070(0);
-                m->from = ObjId_00219070(0);
-                QueueMessage_cMessageR_cSystemP_int(&msg, NODES_00219070(self)[i], 0);
-                msg.vtable = D_004DAF10;
-                cMessage_dtor(&msg, 0);
-            }
-        }
-        return 1;
+    int i;
+    if (g_IsMultiplayer) {
+        C1Msg_21A9 msg;
+        cMessage_ctor_cMessageNameR(&msg, g_cEnableMsgClass);
+        msg.vtbl = D_004E0880;
+        msg.id = -1;
+        msg.size = 0x40;
+        cEnableMsg_SendEnabled(&msg, o->target);
+        msg.vtbl = D_004E0880;
+        cMessage_dtor(&msg, 0);
     }
-    t = *cMessage_Name(ev);
-    if (t == D_0055D4D8 || (t = *cMessage_Name(ev), t == g_TeleportMsgClass)) {
-        Handler_00219070* h = self->handler;
-        if (h)
-            h->Receive(ev);
-        return cGOBJ_HandleMessage(self, ev);
+    o->flag = 1;
+#if REGION_KOR
+    i = 0;
+    if (0 < o->n) {
+        C1Ch_21A9_0021AA20*** pp = &o->ch;
+        do {
+            (*pp)[i]->Reset(-1);
+            i++;
+        } while (i < o->n);
     }
-    return cGOBJ_HandleMessage(self, ev);
+#else
+    for (i = 0; i < o->n; i++)
+        o->ch[i]->Reset(-1);
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_TriggerMsgKey /* merge_units */
-#undef g_TeleportMsgClass /* merge_units */
-#undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
-static inline void merge_flush_func_00219070(void) {} /* merge_units */
+static inline void merge_flush_func_0021AA20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00219070 */
+/* merge_units: end func_0021AA20 */
 
-/* merge_units: begin func_002192F0 */
+/* merge_units: begin func_0021AB00 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* GOBJ virtual 7: notify attached object, update, register. */
-DEFINE_GOBJ_V07_REGISTER(cPathedGOBJ_NetDeactivate)
-static inline void merge_flush_func_002192F0(void) {} /* merge_units */
+DEFINE_GOBJ_V07_REGISTER(cGameGOBJ_NetDeactivate)
+static inline void merge_flush_func_0021AB00(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002192F0 */
+/* merge_units: end func_0021AB00 */
 
-/* merge_units: begin func_00219350 */
+/* merge_units: begin func_0021AB60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* GOBJ virtual 6: notify attached object, update, call slot 47. */
-DEFINE_GOBJ_V06_UPDATE(cPathedGOBJ_NetActivate)
-static inline void merge_flush_func_00219350(void) {} /* merge_units */
+DEFINE_GOBJ_V06_UPDATE(cGameGOBJ_NetActivate)
+static inline void merge_flush_func_0021AB60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00219350 */
+/* merge_units: end func_0021AB60 */
 
-/* merge_units: begin func_002193B0 */
+/* merge_units: begin func_0021ABC0 */
 #pragma push /* merge_units */
 /* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
 #pragma cplusplus on
@@ -1048,23 +524,22 @@ struct Path {
     virtual void Method60(); /* +0x60 */
 };
 
-typedef struct cPathedGOBJ_002193B0 { char pad[0x64]; Path* path; /* +0x64 */ } cPathedGOBJ_002193B0;
-
+typedef struct cPathedGOBJ { char pad[0x64]; Path* path; /* +0x64 */ } cPathedGOBJ;
 
 extern char g_TargetVisMgr[];
-extern "C" void cGOBJ_Deactivate(cPathedGOBJ_002193B0* self, void* arg);
+extern "C" void cGOBJ_Deactivate(cPathedGOBJ* self, void* arg);
 #if 0 /* merge_units */
-extern "C" void cTargetManager_RemoveGobj(void* list, cPathedGOBJ_002193B0* obj);
+extern "C" void cTargetManager_RemoveGobj(void* list, cPathedGOBJ* obj);
 #endif /* merge_units */
-namespace mu_func_002193B0 { extern "C" void cTargetManager_RemoveGobj(void* list, cPathedGOBJ_002193B0* obj); } /* merge_units */
-#define cTargetManager_RemoveGobj mu_func_002193B0::cTargetManager_RemoveGobj /* merge_units */
+namespace mu_func_0021ABC0 { extern "C" void cTargetManager_RemoveGobj(void* list, cPathedGOBJ* obj); } /* merge_units */
+#define cTargetManager_RemoveGobj mu_func_0021ABC0::cTargetManager_RemoveGobj /* merge_units */
 
 
 
 
 
 /* Notifies the path (virtual +0x60), runs the base handler, then cTargetManager_RemoveGobj(g_TargetVisMgr, self). */
-extern "C" void cPathedGOBJ_Deactivate(cPathedGOBJ_002193B0* self, void* arg)
+extern "C" void cGameGOBJ_Deactivate(cPathedGOBJ* self, void* arg)
 {
     if (self->path)
         self->path->Method60();
@@ -1073,11 +548,11 @@ extern "C" void cPathedGOBJ_Deactivate(cPathedGOBJ_002193B0* self, void* arg)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cTargetManager_RemoveGobj /* merge_units */
-static inline void merge_flush_func_002193B0(void) {} /* merge_units */
+static inline void merge_flush_func_0021ABC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002193B0 */
+/* merge_units: end func_0021ABC0 */
 
-/* merge_units: begin func_00219410 */
+/* merge_units: begin func_0021AC20 */
 #pragma push /* merge_units */
 /* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
 #pragma cplusplus on
@@ -1090,7 +565,7 @@ struct Door {
     virtual void Method5C(); /* +0x5C */
 };
 
-struct cPathedGOBJ_00219410 {
+struct cGameGOBJ {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
     virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
@@ -1104,10 +579,10 @@ struct cPathedGOBJ_00219410 {
     Door* door; /* +0x64 */
 };
 
-extern "C" void cGOBJ_Activate(cPathedGOBJ_00219410* self, void* arg);
+extern "C" void cGOBJ_Activate(cGameGOBJ* self, void* arg);
 
 /* Notifies the door object (+0x64, virtual +0x5C), runs cGOBJ_Activate and virtual +0xC4. */
-extern "C" void cPathedGOBJ_Activate(cPathedGOBJ_00219410* self, void* arg)
+extern "C" void cGameGOBJ_Activate(cGameGOBJ* self, void* arg)
 {
     if (self->door)
     self->door->Method5C();
@@ -1115,15 +590,17 @@ extern "C" void cPathedGOBJ_Activate(cPathedGOBJ_00219410* self, void* arg)
     self->MethodC4();
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00219410(void) {} /* merge_units */
+static inline void merge_flush_func_0021AC20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00219410 */
+/* merge_units: end func_0021AC20 */
 
-/* merge_units: begin func_00219470 */
+/* merge_units: begin func_0021AC80 */
 #pragma push /* merge_units */
 #pragma cplusplus on
+#pragma inline_depth(10)
+struct VObj_21AC80 { virtual void Destroy(int f); };
+struct Obj_21AC80 { void* vt; char pad04[0x60]; VObj_21AC80* obj; char pad68[0xC]; char m74[0x10]; char m84[0x10]; };
 extern "C" {
-extern char D_004A4550[];
 extern "C" void cGOBJ_ReceiveDamage();
 extern "C" void cGOBJ_UpdateMotion();
 extern "C" void cGOBJ_CriticalUpdateMotion();
@@ -1131,50 +608,8 @@ extern "C" void cGOBJ_Die();
 extern "C" void cGOBJ_IsEnabled();
 extern "C" void cGOBJ_CreateXform();
 extern "C" void cGOBJ_ScriptGetRealObj();
-#if 0 /* merge_units */
-extern "C" void cPathedGOBJ_HandleMessage();
-#endif /* merge_units */
-namespace mu_func_00219470 { extern "C" void cPathedGOBJ_HandleMessage(); } /* merge_units */
-#define cPathedGOBJ_HandleMessage mu_func_00219470::cPathedGOBJ_HandleMessage /* merge_units */
-
-
-
-extern "C" void cPathedGOBJ_ScriptHandleMessage();
-extern "C" void cPathedGOBJ_NextFrame();
-#if 0 /* merge_units */
-extern "C" void cPathedGOBJ_NetActivate();
-#endif /* merge_units */
-namespace mu_func_00219470 { extern "C" void cPathedGOBJ_NetActivate(); } /* merge_units */
-#define cPathedGOBJ_NetActivate mu_func_00219470::cPathedGOBJ_NetActivate /* merge_units */
-
-
-
-#if 0 /* merge_units */
-extern "C" void cPathedGOBJ_NetDeactivate();
-#endif /* merge_units */
-namespace mu_func_00219470 { extern "C" void cPathedGOBJ_NetDeactivate(); } /* merge_units */
-#define cPathedGOBJ_NetDeactivate mu_func_00219470::cPathedGOBJ_NetDeactivate /* merge_units */
-
-
-
-extern "C" void cPathedGOBJ_getSOBJClassId();
-#if 0 /* merge_units */
-extern "C" void cPathedGOBJ_Activate();
-#endif /* merge_units */
-namespace mu_func_00219470 { extern "C" void cPathedGOBJ_Activate(); } /* merge_units */
-#define cPathedGOBJ_Activate mu_func_00219470::cPathedGOBJ_Activate /* merge_units */
-
-
-
-#if 0 /* merge_units */
-extern "C" void cPathedGOBJ_Deactivate();
-#endif /* merge_units */
-namespace mu_func_00219470 { extern "C" void cPathedGOBJ_Deactivate(); } /* merge_units */
-#define cPathedGOBJ_Deactivate mu_func_00219470::cPathedGOBJ_Deactivate /* merge_units */
-
-
-
-extern "C" void cPathedGOBJ_InitNetwork();
+extern "C" void cGameGOBJ_getSOBJClassId();
+extern "C" void cGameGOBJ_ScriptHandleMessage();
 extern "C" void cSystem_ScriptGetObjectId();
 extern "C" void cSystem_SendCreated();
 extern "C" void cSystem_IsDeliverable();
@@ -1193,17 +628,113 @@ extern "C" void cGOBJ_ScaleBBox();
 extern "C" void cGOBJ_GetSubTargetAimAdjust();
 extern "C" void cGOBJ_GetNumSubTargets();
 extern "C" void cGOBJ_IsAimed();
+extern "C" void cGOBJ_InitNetwork();
 extern "C" void cGOBJ_CheckBullet();
 extern "C" void cGameGOBJ_GetBBox();
 extern "C" void cGameGOBJ_GetTargetPriority();
 extern "C" void cGameGOBJ_SetParent();
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_Render();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Render(); } /* merge_units */
+#define cGameGOBJ_Render mu_func_0021AC80::cGameGOBJ_Render /* merge_units */
+
+
+
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_CriticalNextFrame();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_CriticalNextFrame(); } /* merge_units */
+#define cGameGOBJ_CriticalNextFrame mu_func_0021AC80::cGameGOBJ_CriticalNextFrame /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern "C" void cGameGOBJ_NextFrame();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NextFrame(); } /* merge_units */
+#define cGameGOBJ_NextFrame mu_func_0021AC80::cGameGOBJ_NextFrame /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern "C" void cGameGOBJ_HandleMessage();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_HandleMessage(); } /* merge_units */
+#define cGameGOBJ_HandleMessage mu_func_0021AC80::cGameGOBJ_HandleMessage /* merge_units */
+
+
+
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_Disable();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Disable(); } /* merge_units */
+#define cGameGOBJ_Disable mu_func_0021AC80::cGameGOBJ_Disable /* merge_units */
+
+
+
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_Enable();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Enable(); } /* merge_units */
+#define cGameGOBJ_Enable mu_func_0021AC80::cGameGOBJ_Enable /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern "C" void cGameGOBJ_NetDeactivate();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetDeactivate(); } /* merge_units */
+#define cGameGOBJ_NetDeactivate mu_func_0021AC80::cGameGOBJ_NetDeactivate /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern "C" void cGameGOBJ_NetActivate();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetActivate(); } /* merge_units */
+#define cGameGOBJ_NetActivate mu_func_0021AC80::cGameGOBJ_NetActivate /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern "C" void cGameGOBJ_Deactivate();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Deactivate(); } /* merge_units */
+#define cGameGOBJ_Deactivate mu_func_0021AC80::cGameGOBJ_Deactivate /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern "C" void cGameGOBJ_Activate();
+#endif /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Activate(); } /* merge_units */
+#define cGameGOBJ_Activate mu_func_0021AC80::cGameGOBJ_Activate /* merge_units */
+
+
+
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_NetEnable();
+#endif /* merge_units */
+void cGameGOBJ_NetEnable(cGOBJ* self); /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetEnable(); } /* merge_units */
+#define cGameGOBJ_NetEnable mu_func_0021AC80::cGameGOBJ_NetEnable /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_NetDisable();
+#endif /* merge_units */
+void cGameGOBJ_NetDisable(cGOBJ* self); /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetDisable(); } /* merge_units */
+#define cGameGOBJ_NetDisable mu_func_0021AC80::cGameGOBJ_NetDisable /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_GetCollisionModel();
+#endif /* merge_units */
+struct Holder; /* merge_units */
+int cGameGOBJ_GetCollisionModel(Holder* self); /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_GetCollisionModel(); } /* merge_units */
+#define cGameGOBJ_GetCollisionModel mu_func_0021AC80::cGameGOBJ_GetCollisionModel /* merge_units */
+
 extern "C" void cGameGOBJ_IsNetworked();
 extern "C" void cGOBJ_GetTransform_ForFloorTravel();
 extern "C" void cGOBJ_GetCameraCollisionReferencePoint();
@@ -1225,257 +756,668 @@ extern "C" void cGOBJ_SetTransform();
 extern "C" void cGOBJ_Load();
 extern "C" void cGOBJ_Init();
 extern "C" void cGOBJ_ProcessMessage();
-extern void * const D_004DB280[];
-extern unsigned char g_IsMultiplayer;
-void cMemMan_Deallocate(int heap, void* p, char* file, int line);
-void cGameGOBJ_dtor(void* p, int flag);
-void std_vector_deleter_cVector_dtor(void* p, short flag);
-int func_00211DA0(void);
-#if 0 /* merge_units */
-void std_vector_float_dtor(void* p, int flag);
-#endif /* merge_units */
-void* std_vector_float_dtor(void* self, short deleteFlag); /* merge_units */
-namespace mu_func_00219470 { extern "C" void std_vector_float_dtor(void* p, int flag); } /* merge_units */
-#define std_vector_float_dtor mu_func_00219470::std_vector_float_dtor /* merge_units */
-
-
-void std_vector_deleter_cQuaternion_dtor(void* p, int flag);
-void NetFreeObject(int a);
-void* cFileMan_dtor(void* p, short flag);
+extern void * const D_004DB4C0[];
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+void std_vector_deleter_cSafePtr_cGOBJ_dtor(void* p, int f);
+void std_vector_cGOBJPtr_dtor(void* p, int f);
+void* cGOBJ_dtor(void* p, short f);
 void operator_delete(void* p);
+
+
 }
-struct E_00219470 { char pad[0x48]; char m48[0xE4 - 0x48]; char mE4[4]; };
-struct D_00219470s { char pad[0xC]; unsigned char c; };
-struct S_00219470 { void* vt; char pad4[0x90]; char m94[0x10]; char mA4[0x10]; char mB4[0x1C]; D_00219470s* pD0; char padd4[0x10]; E_00219470* pE4; };
-static inline void Free_00219470(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_004A4550, line); }
-static inline void M3_0021C090(void* m) { if (m) { if (m) { if (m) std_vector_deleter_cQuaternion_dtor(m, 0); } } }
-static inline void M3_001810D0(void* m) { if (m) { if (m) { if (m) std_vector_deleter_cVector_dtor(m, 0); } } }
-extern "C" S_00219470* cPathedGOBJ_dtor(S_00219470* self, short flag)
+static inline void L3_21AC80(void* p) { if (p) std_vector_deleter_cSafePtr_cGOBJ_dtor(p, 0); }
+static inline void L2_21AC80(void* p) { if (p) L3_21AC80(p); }
+static inline void L1_21AC80(void* p) { if (p) L2_21AC80(p); }
+extern "C" Obj_21AC80* cGameGOBJ_dtor(Obj_21AC80* l, short flag)
+{
+    if (l) {
+        VObj_21AC80* o;
+        l->vt = ((char*)D_004DB4C0);
+        o = l->obj;
+        if (o) {
+            AllocGuard g;
+            o->Destroy(-1);
+            cMemMan_Deallocate(0, o, D_004A4550, 0xFE);
+        }
+        L1_21AC80(l->m84);
+        if (l->m74)
+            std_vector_cGOBJPtr_dtor(l->m74, -1);
+        cGOBJ_dtor(l, 0);
+        if (flag > 0)
+            operator_delete(l);
+    }
+    return l;
+}
+void * const D_004DB4C0[72] = { (void*)0x0, (void*)0x0, (void*)cGameGOBJ_dtor, (void*)cGameGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGameGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGameGOBJ_NetActivate, (void*)cGameGOBJ_NetDeactivate, (void*)cGameGOBJ_NetEnable, (void*)cGameGOBJ_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameGOBJ_getSOBJClassId, (void*)cGameGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cGameGOBJ_NextFrame, (void*)cGameGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGameGOBJ_Render, (void*)cGameGOBJ_Activate, (void*)cGameGOBJ_Deactivate, (void*)cGameGOBJ_Enable, (void*)cGameGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGameGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGameGOBJ_GetCollisionModel, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGameGOBJ_GetTargetPriority, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cGameGOBJ_SetParent, (void*)0x0, (void*)0x0, (void*)0x0 };
+#undef cGameGOBJ_Render /* merge_units */
+#undef cGameGOBJ_CriticalNextFrame /* merge_units */
+#undef cGameGOBJ_NextFrame /* merge_units */
+#undef cGameGOBJ_HandleMessage /* merge_units */
+#undef cGameGOBJ_Disable /* merge_units */
+#undef cGameGOBJ_Enable /* merge_units */
+#undef cGameGOBJ_NetDeactivate /* merge_units */
+#undef cGameGOBJ_NetActivate /* merge_units */
+#undef cGameGOBJ_Deactivate /* merge_units */
+#undef cGameGOBJ_Activate /* merge_units */
+#undef cGameGOBJ_NetEnable /* merge_units */
+#undef cGameGOBJ_NetDisable /* merge_units */
+#undef cGameGOBJ_GetCollisionModel /* merge_units */
+static inline void merge_flush_func_0021AC80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021AC80 */
+
+/* merge_units: begin func_0021ADD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "fileman_entry.h"
+extern "C" {
+#include "net_local_id.h"
+}
+#pragma inline_depth(10)
+#define V5(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4();
+#define V10(p) V5(p##x) V5(p##y)
+struct V4_21ADD0 { float x, y, z, w; };
+struct Mat_21ADD0 { V4_21ADD0 r[4]; };
+struct Reader_21ADD0 { int version; int a, b; char* cur; };
+struct Rel_21ADD0 { int a; int b; void** c; void*& at(int i) { return c[i]; } };
+struct RelFlag_21ADD0 { Rel_21ADD0 rel; unsigned char flag; };
+struct Name_21ADD0 { int a; int b; int c; };
+struct Ld_21ADD0 { FileManEntry* a; FileManEntry* b; int c; int d; int e; };
+struct GObj_21ADD0 {
+    V10(a) V10(b) virtual void c0(); virtual void c1();
+    virtual void SetActive(int on); /* +0x60 */
+    V10(d) V10(e) V10(f) V10(g) virtual void h0(); virtual void h1(); virtual void h2();
+    virtual void Link(GObj_21ADD0* o); /* +0x110 */
+    int pad4[2];
+    int idC;
+    int id10;
+    unsigned char b14;
+    char pad15[3];
+    Name_21ADD0* name18;
+    char pad1C[0x13];
+    unsigned char b2F;
+    char pad30[0x19];
+    unsigned char b49;
+    char pad4A[6];
+    void* xf50;
+    char pad54[0xC];
+    unsigned char b60;
+    char pad61[3];
+    struct VUM_21ADD0* vum;
+    int kind;
+    int f6C;
+    int f70;
+    RelFlag_21ADD0 r74;
+    RelFlag_21ADD0 r84;
+};
+struct VUM_21ADD0 {
+    V10(a) virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void Load(int a); /* +0x40 */
+    virtual void Load2(Ld_21ADD0* l); /* +0x44 */
+    char pad4[0x68];
+    GObj_21ADD0* owner;
+};
+extern "C" {
+extern char g_GameGobjClassWord[];
+extern char D_004A4638[];
+extern char D_004A4640[];
+extern char D_0049C088[];
+extern char g_Game[];
+void cGOBJ_ctor(GObj_21ADD0* o, int* id, int kind, void* info);
+void std_vector_cGOBJPtr_ctor_void(Rel_21ADD0* r);
+#if 0 /* merge_units */
+void std_vector_cSafePtr_cGOBJ_ctor(Rel_21ADD0* r);
+#endif /* merge_units */
+Rel* std_vector_cSafePtr_cGOBJ_ctor(Rel* r); /* merge_units */
+namespace mu_func_0021ADD0 { extern "C" void std_vector_cSafePtr_cGOBJ_ctor(Rel_21ADD0* r); } /* merge_units */
+#define std_vector_cSafePtr_cGOBJ_ctor mu_func_0021ADD0::std_vector_cSafePtr_cGOBJ_ctor /* merge_units */
+
+
+
+int String_CompareNoCase(const char* a, const char* b);
+char* strchr(const char* s, int c);
+void Libc_Strcpy(char* d, const char* s);
+int cFileMan_EncodeFilename_charP_cHogFileR_bool(void* h, const char* name, int arg, int opt);
+void* cMemMan_Allocate(int heap, unsigned int size, char* file, int line);
+void cScriptVars_initScriptlet(Name_21ADD0* n, char* s);
+void cMatrix_SetAxes(Mat_21ADD0* m, V4_21ADD0* a, V4_21ADD0* b, V4_21ADD0* c);
+void cMatrix_SetTranslation(Mat_21ADD0* m, V4_21ADD0* t);
+void std_vector_pod_int_reserve(RelFlag_21ADD0* r, int n);
+GObj_21ADD0* nGobjManager_LookupGOBJ_int_int(int region, int id);
+unsigned char cFileMan_Open(void* e);
+unsigned char cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(void* m, char* name, int* out);
+VUM_21ADD0* cVUM_GOBJ_ctor_cObjectIdR(void* p, int* a);
+void cGameSystem_AddVUMGOBJ(void* m, VUM_21ADD0* v, char* name, int z);
+void cFileMan_Close(void* e);
+void cGOBJ_DestroyXform(GObj_21ADD0* o);
+#if 0 /* merge_units */
+void cGOBJ_CreateXform(GObj_21ADD0* o, Mat_21ADD0* m, int z);
+#endif /* merge_units */
+namespace mu_func_0021ADD0 { extern "C" void cGOBJ_CreateXform(GObj_21ADD0* o, Mat_21ADD0* m, int z); } /* merge_units */
+#define cGOBJ_CreateXform mu_func_0021ADD0::cGOBJ_CreateXform /* merge_units */
+
+void cGOBJ_SetXformPointer(VUM_21ADD0* v, void* xf);
+void cTerrain_AddActivation(GObj_21ADD0* found, GObj_21ADD0* o, int a, GObj_21ADD0* b);
+void cNetObj_AddSystem(int id, int owner, GObj_21ADD0* o);
+}
+static inline int Read_21ADD0(Reader_21ADD0* r) { int v = *(int*)r->cur; r->cur += 4; return v; }
+static inline void ReadInt_21ADD0(Reader_21ADD0* r, int* out) { *out = *(int*)r->cur; r->cur += 4; }
+static inline float ReadF_21ADD0(Reader_21ADD0* r) { float v = *(float*)r->cur; r->cur += 4; return v; }
+static inline void ReadV_21ADD0(Reader_21ADD0* r, V4_21ADD0* v, float w)
+{
+    float x = ReadF_21ADD0(r);
+    float y = ReadF_21ADD0(r);
+    float z = ReadF_21ADD0(r);
+    v->x = x;
+    v->w = w;
+    v->y = y;
+    v->z = z;
+}
+static inline void Align_21ADD0(Reader_21ADD0* r)
+{
+    int rem;
+    char* ptr = r->cur;
+    rem = (int)((unsigned long long)(unsigned int)ptr & 3);
+    if (rem) r->cur = ptr + (4 - rem);
+}
+static inline void* New_21ADD0(int size, char* file, int line)
+{
+    AllocGuard g;
+    return cMemMan_Allocate(0, size, file, line);
+}
+static inline int ObjId_21ADD0(void)
+{
+    int id;
+    int ok = g_IsMultiplayer ? D_005721C0 : 1;
+    if (ok) {
+        id = NetLocalId();
+    } else {
+        int tmp;
+        NetGetPeerToPeerHostClientIndex(D_005721A8, &tmp);
+        id = tmp;
+    }
+    return id;
+}
+static inline Name_21ADD0* NewName_21ADD0(void)
+{
+    Name_21ADD0* p = (Name_21ADD0*)New_21ADD0(0xC, D_0049C088, 0x49);
+    if (p) {
+        p->a = 0;
+        p->b = 0;
+        p->c = -1;
+    }
+    return p;
+}
+static inline int IsAuth_21ADD0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+extern "C" GObj_21ADD0* cGameGOBJ_ctor(GObj_21ADD0* self, int arg, Reader_21ADD0* r, int kind)
+{
+    int got;
+    int gid;
+    FileManEntry e;
+    int ia[256];
+    int ib[256];
+    V4_21ADD0 r0;
+    V4_21ADD0 r1;
+    V4_21ADD0 r2;
+    V4_21ADD0 t;
+    Mat_21ADD0 m;
+    Ld_21ADD0 ld;
+    int hi;
+    int lo;
+    char* s;
+    char* s2;
+    int n;
+    int i;
+    int j;
+    gid = -1;
+    cGOBJ_ctor(self, &gid, 0xF, g_GameGobjClassWord);
+    *(void**)self = ((char*)D_004DB4C0);
+    {
+        RelFlag_21ADD0* rf = &self->r74;
+        std_vector_cGOBJPtr_ctor_void(&rf->rel);
+        rf->flag = 1;
+    }
+    {
+        RelFlag_21ADD0* rf = &self->r84;
+        std_vector_cSafePtr_cGOBJ_ctor(&rf->rel);
+        rf->flag = 1;
+    }
+    cFileMan_ctor_void(&e);
+    self->kind = kind;
+    ReadInt_21ADD0(r, &hi);
+    ReadInt_21ADD0(r, &lo);
+    s = r->cur;
+    while (*r->cur++) ;
+    Align_21ADD0(r);
+    self->b60 = String_CompareNoCase(D_004A4638, s) != 0;
+    if (self->b60) {
+        Libc_Strcpy(strchr(s, '.'), D_004A4640);
+        cFileMan_EncodeFilename_charP_cHogFileR_bool(&e, s, arg, 1);
+    } else {
+        self->b49 = 0xE;
+    }
+    s2 = r->cur;
+    while (*r->cur++) ;
+    if (s2) {
+        if (!self->name18) {
+self->name18 = NewName_21ADD0();
+        }
+        cScriptVars_initScriptlet(self->name18, s2);
+    }
+    Align_21ADD0(r);
+    ReadV_21ADD0(r, &t, 1.0f);
+    ReadV_21ADD0(r, &r0, 0.0f);
+    ReadV_21ADD0(r, &r1, 0.0f);
+    ReadV_21ADD0(r, &r2, 0.0f);
+    cMatrix_SetAxes(&m, &r0, &r1, &r2);
+    cMatrix_SetTranslation(&m, &t);
+    n = Read_21ADD0(r);
+    for (i = 0; i < n; i++) {
+        ReadInt_21ADD0(r, &ia[i]);
+        ReadInt_21ADD0(r, &ib[i]);
+    }
+    ReadInt_21ADD0(r, &self->f70);
+    std_vector_pod_int_reserve(&self->r74, self->f70);
+    for (i = 0; i < self->f70; i++) {
+        int a = Read_21ADD0(r);
+        int b = Read_21ADD0(r);
+        GObj_21ADD0* p = nGobjManager_LookupGOBJ_int_int(a, b);
+        ((GObj_21ADD0**)self->r74.rel.c)[(unsigned)i] = p;
+        if (p && p->b49 != 0xB && p->b49 != 0xA && p->b49 != 9)
+            p->Link(self);
+    }
+    {
+        int id = lo | (hi << 16);
+        self->idC = id;
+        self->id10 = id;
+    }
+    if (self->b60 && cFileMan_Open(&e) == 0) {
+        unsigned char have;
+        got = 0;
+        have = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(g_Game, s, &got);
+        {
+            VUM_21ADD0* v = (VUM_21ADD0*)New_21ADD0(0x1F4, D_004A4550, 0xBC);
+            if (v) {
+                int z = 0;
+                v = cVUM_GOBJ_ctor_cObjectIdR(v, &z);
+            }
+            self->vum = v;
+        }
+        self->vum->owner = self;
+        if (!have)
+            cGameSystem_AddVUMGOBJ(g_Game, self->vum, s, 0);
+        ld.a = &e;
+        ld.b = &e;
+        ld.c = got;
+        ld.d = 0;
+        ld.e = 0;
+        self->vum->Load(0);
+        self->vum->Load2(&ld);
+        self->b2F = 1;
+        cFileMan_Close(&e);
+    } else {
+        self->b60 = 0;
+        self->vum = 0;
+    }
+    cGOBJ_DestroyXform(self);
+    cGOBJ_CreateXform(self, &m, 0);
+    if (self->vum)
+        cGOBJ_SetXformPointer(self->vum, self->xf50);
+    self->SetActive(1);
+    for (j = 0; j < n; j++) {
+        if (ia[j] != -1 && ib[j] != -1) {
+            GObj_21ADD0* f = nGobjManager_LookupGOBJ_int_int(ia[j], ib[j]);
+            if (f)
+                cTerrain_AddActivation(f, self, 1, f);
+        }
+    }
+    self->f6C = 0;
+    if (g_IsMultiplayer) {
+        if (!IsAuth_21ADD0())
+            self->b14 = 0;
+        int id = self->id10;
+        cNetObj_AddSystem(id, ObjId_21ADD0(), self);
+    }
+    cFileMan_dtor(&e, -1);
+    return self;
+}
+#undef std_vector_cSafePtr_cGOBJ_ctor /* merge_units */
+#undef cGOBJ_CreateXform /* merge_units */
+static inline void merge_flush_func_0021ADD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021ADD0 */
+
+/* merge_units: begin std_vector_cSafePtr_cGOBJ_ctor */
+#pragma push /* merge_units */
+/*
+ * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
+ */
+
+
+Rel* std_vector_cSafePtr_cGOBJ_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_std_vector_cSafePtr_cGOBJ_ctor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_cSafePtr_cGOBJ_ctor */
+
+/* merge_units: begin func_0021B790 */
+#pragma push /* merge_units */
+typedef struct Gobj {
+    char pad[0xC];
+    int handle;
+} Gobj;
+
+typedef struct TriggerEventMsg {
+    void* vtable;
+    char pad[0x20];
+    int event;      /* 0x24 */
+    int param;      /* 0x28 */
+    int other;      /* 0x2C */
+    int source;     /* 0x30 */
+} TriggerEventMsg;
+
+extern int g_TriggerMsgKey;
+#if 0 /* merge_units */
+extern int D_004DAF10;
+#endif /* merge_units */
+extern char D_004DAF10 []; /* merge_units */
+#define D_004DAF10 (*(int*)&D_004DAF10) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(TriggerEventMsg*, void*);
+#endif /* merge_units */
+
+
+/* Constructor: cGOBJTriggerEventMsg(event, param, source, other). */
+TriggerEventMsg* cGOBJTriggerEventMsg_ctor(TriggerEventMsg* m, int event, int param, Gobj* source, Gobj* other) { extern void cMessage_ctor_cMessageNameR(TriggerEventMsg*, void*); /* merge_units */
+    cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);
+    m->vtable = &D_004DAF10;
+    m->event = event;
+    m->param = param;
+    m->source = source != 0 ? source->handle : 0;
+    m->other = other != 0 ? other->handle : 0;
+    return m;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DAF10 /* merge_units */
+static inline void merge_flush_func_0021B790(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021B790 */
+
+/* merge_units: begin func_0021B830 */
+#pragma push /* merge_units */
+#include "vslot_pad.h"
+#pragma push
+#pragma cplusplus on
+#include "message_clone.h"
+#pragma pop
+
+#pragma cplusplus on
+
+extern "C" {
+void operator_delete(void* allocation);
+}
+
+struct Obj0021B830 {
+    int pad[2];
+    void* vtable;
+};
+
+extern "C" Obj0021B830* cDamageCallback_dtor(Obj0021B830* self, short deleteFlag)
 {
     if (self) {
-        void* m;
-        E_00219470* e;
-        D_00219470s* d;
-        self->vt = ((char*)D_004DB280);
-        e = self->pE4;
-        if (e) {
-            AllocGuard g;
-            if (e) {
-                cFileMan_dtor(e->mE4, -1);
-                cFileMan_dtor(e->m48, -1);
-            }
-            cMemMan_Deallocate(0, e, D_004A4550, 0x266);
-        }
-        if (g_IsMultiplayer) {
-            d = self->pD0;
-            if (d) {
-                if (d->c) NetFreeObject(func_00211DA0());
-                else Free_00219470(d, REGION_KSEL(REGION_SEL(0xB83, 0xb87), 0xb87));
-                self->pD0 = 0;
-            }
-        } else {
-            d = self->pD0;
-            if (d) {
-                Free_00219470(d, 0x270);
-                self->pD0 = 0;
-            }
-        }
-        m = self->mB4; if (m) std_vector_float_dtor(m, -1);
-        M3_0021C090(self->mA4);
-        M3_001810D0(self->m94);
-        cGameGOBJ_dtor(self, 0);
-        if (flag > 0)
+        self->vtable = D_004DAEB0;
+        if (self)
+            self->vtable = D_004D9DE0;
+        if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DB280[72] = { (void*)0x0, (void*)0x0, (void*)cPathedGOBJ_dtor, (void*)cPathedGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGameGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cPathedGOBJ_NetActivate, (void*)cPathedGOBJ_NetDeactivate, (void*)cGameGOBJ_NetEnable, (void*)cGameGOBJ_NetDisable, (void*)cSystem_IsDeliverable, (void*)cPathedGOBJ_getSOBJClassId, (void*)cPathedGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cPathedGOBJ_NextFrame, (void*)cGameGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGameGOBJ_Render, (void*)cPathedGOBJ_Activate, (void*)cPathedGOBJ_Deactivate, (void*)cGameGOBJ_Enable, (void*)cGameGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGameGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGameGOBJ_GetCollisionModel, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGameGOBJ_GetTargetPriority, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cPathedGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cGameGOBJ_SetParent, (void*)0x0, (void*)0x0, (void*)0x0 };
-#undef cPathedGOBJ_HandleMessage /* merge_units */
-#undef cPathedGOBJ_NetActivate /* merge_units */
-#undef cPathedGOBJ_NetDeactivate /* merge_units */
-#undef cPathedGOBJ_Activate /* merge_units */
-#undef cPathedGOBJ_Deactivate /* merge_units */
-#undef std_vector_float_dtor /* merge_units */
-static inline void merge_flush_func_00219470(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021B830(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00219470 */
+/* merge_units: end func_0021B830 */
 
-/* merge_units: begin func_00219730 */
+/* merge_units: begin func_0021B890 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-
-#include "buf_holder_dtor.h"
-
-/* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(std_vector_float_dtor)
-static inline void merge_flush_func_00219730(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00219730 */
-
-/* merge_units: begin func_00219820 */
-#pragma push /* merge_units */
-#pragma opt_addtogetherconstantpartsoftreeexpressions off
-#pragma cplusplus on
-struct V_00219820 {
-    float x, y, z, w;
-    V_00219820() {}
-    V_00219820& operator=(const V_00219820& o) { const V_00219820* s = &o; V_00219820* d = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); return *this; }
-    V_00219820(const V_00219820& o) { const V_00219820* s = &o; V_00219820* d = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
-    float Length() const {
-        int t; float r = 0.0f;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vsqrt $Q, $vf3w; vwaitq; vaddq.x $vf4, $vf0, $Q; qmfc2.ni %1, $vf4; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this) : "memory");
-        return r;
-    }
-    static void VU0Subtract(V_00219820& vecOut, const V_00219820& vecIn0, const V_00219820& vecIn1) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&vecOut), "r"(&vecIn0), "r"(&vecIn1) : "memory"); }
-    V_00219820 operator-(const V_00219820& vector) const { V_00219820 result; VU0Subtract(result, *this, vector); return result; }
-} __attribute__((aligned(16)));
-static inline V_00219820 Sub(const V_00219820& a, const V_00219820& b)
-{
-    V_00219820 r;
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
-    return r;
-}
-static inline float Len(V_00219820 v) { return v.Length(); }
-static inline void SubTo(V_00219820* r, const V_00219820* a, const V_00219820* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory"); }
-struct Stream { char pad[0xC]; char* cur; };
-static inline void ReadF(Stream* s, float* out) { *out = *(float*)s->cur; s->cur += 4; }
-struct VVec { int pad; int count; V_00219820* data; unsigned char flag; char pad_d[3]; V_00219820*& Data() { return data; } V_00219820& At(int i) { return Data()[i]; } V_00219820& operator[](int i) { return data[i]; } };
-struct FVec { int pad; int count; float* data; unsigned char flag; char pad_d[3]; };
-struct Link { int f0; int f4; int f8; unsigned char fC; char pad[0x13]; };
-struct PathObj_00219820 {
-    void* vt;
-    char pad4[0x2C];
-    int f30;
-    char pad34[0x60];
-    VVec pts;
-    VVec v2;
-    FVec lens;
-    float fC4;
-    float fC8;
-    int fCC;
-    Link* link;
-    float fD4;
-    int type;
-    unsigned char fDC;
-    char padDD[3];
-    float fE0;
-    int fE4;
+/* cDamageCallback_Call: deliver blast damage to the target through its damage vcall */
+struct Pt1BdTarget {
+    VPAD32(a) VPAD16(b) VPAD8(c) VPAD4(d) VPAD2(e)
+    virtual void TakeDamage(float amount, Pt1BdTarget* source, int kind, int type, int a, int b, void* pos);
+    char pad[0x8];
+    int serial;
 };
-/* Built in the same compiler invocation as human_39.c (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
- * "Compiler state between source files"): the functions of GameGOBJ.cc before this one make no two-GPR helper call;
- * the nearest earlier source in retail link order that does is human.cc (cHuman::NextFrame's implicit double add,
- * human_39.c). It leaves a1 marked in mwccps2's helper-call argument masks, so the values live across the implicit
- * float-to-double conversion below avoid a1. Compiled alone, cPathedGOBJ_ctor differs in 22 words. */
-extern "C" {
-extern float D_0048A9B8[];
-extern unsigned char g_ProfileLockEnabled;
-extern int g_ProfileLockDepth;
-void cGameGOBJ_ctor(PathObj_00219820* self, void* a1, Stream* s, int kind);
-void std_vector_cVector_ctor(VVec* v);
-void std_vector_cQuaternion_ctor(VVec* v);
-void std_vector_float_ctor(FVec* v);
-void cGOBJ_CreateMovementInfo_void(PathObj_00219820* self);
-void std_vector_imp_cVector_resize(VVec* v, int n, V_00219820* fill);
-void std_vector_imp_cQuaternion_resize(VVec* v, int n, V_00219820* fill);
-void std_vector_pod_int_resize(FVec* v, int n, float* fill);
-void cPathedGOBJ_CreatePathedGobjInfo(PathObj_00219820* self);
-#if 0 /* merge_units */
-int Alloc_Lock(int);
-#endif /* merge_units */
-namespace mu_func_00219820 { extern "C" int Alloc_Lock(int); } /* merge_units */
-#define Alloc_Lock mu_func_00219820::Alloc_Lock /* merge_units */
-
-#if 0 /* merge_units */
-int EnableIntc(int);
-#endif /* merge_units */
-namespace mu_func_00219820 { extern "C" int EnableIntc(int); } /* merge_units */
-#define EnableIntc mu_func_00219820::EnableIntc /* merge_units */
-
-void* cMemMan_Allocate(int, int, char*, int);
-PathObj_00219820* cPathedGOBJ_ctor(PathObj_00219820* self, void* a1, Stream* s);
-}
-PathObj_00219820* cPathedGOBJ_ctor(PathObj_00219820* self, void* a1, Stream* s)
+struct Pt1BdHandle { Pt1BdTarget* target; int serial; };
+static inline Pt1BdTarget* Pt1Bd_Get(Pt1BdHandle* h)
 {
-    V_00219820 e;
-    int n;
-    V_00219820 now, then;
-    V_00219820 f1, f2;
-    { V_00219820* pe = &e; }
-    cGameGOBJ_ctor(self, a1, s, 2);
-    self->vt = ((char*)D_004DB280);
-    { VVec* v = &self->pts; std_vector_cVector_ctor(v); v->flag = 1; }
-    { VVec* v = &self->v2; std_vector_cQuaternion_ctor(v); v->flag = 1; }
-    { FVec* v = &self->lens; std_vector_float_ctor(v); v->flag = 1; }
-    cGOBJ_CreateMovementInfo_void(self);
-    self->f30 = 0;
-    self->type = *(int*)s->cur;
-    s->cur += 4;
-    self->fD4 = *(float*)s->cur;
-    s->cur += 4;
-    self->fD4 *= 2.0f;
-    self->fC4 = *(float*)s->cur;
-    s->cur += 4;
-    n = *(int*)s->cur;
-    s->cur += 4;
-    {
-        std_vector_imp_cVector_resize(&self->pts, n, &f1);
+    Pt1BdTarget* t = h->target;
+    bool ok = !t || t->serial == h->serial;
+    return ok ? t : 0;
+}
+static inline Pt1BdTarget* Pt1Bd_Get2(Pt1BdHandle* h)
+{
+    Pt1BdTarget* t = h->target;
+    bool isNull = !t;
+    bool ok = true;
+    if (!isNull)
+        if (t->serial != h->serial)
+            ok = false;
+    return ok ? t : 0;
+}
+struct Pt1BdEvent {
+    char pad0[0xC];
+    Pt1BdHandle target;
+    int damage;
+    Pt1BdHandle source;
+    signed char type;
+    char pad21[0xF];
+    char pos[0x10];
+};
+extern "C" void cDamageCallback_Call(Pt1BdEvent* e)
+{
+    if (Pt1Bd_Get(&e->target)) {
+        Pt1BdTarget* src = Pt1Bd_Get2(&e->source);
+        Pt1Bd_Get(&e->target)->TakeDamage((float)e->damage, src, 1, e->type, 0, 0, e->pos);
     }
-    for (int i = 0; i < n; i++) {
-        ReadF(s, &self->pts.data[i].x);
-        ReadF(s, &self->pts.data[i].y);
-        ReadF(s, &self->pts.data[i].z);
-        self->pts.data[i].w = 1.0f;
-    }
-    std_vector_pod_int_resize(&self->lens, n, D_0048A9B8);
-    for (int i = 0; i < n - 1; i++) {
-        now = self->pts.At(i);
-        then = self->pts.At(i + 1);
-        float dist = (now - then).Length();
-        dist = (dist <= 0.01) ? 1.0f : dist;
-        self->lens.data[i] = dist;
-    }
-    std_vector_imp_cQuaternion_resize(&self->v2, n, &f2);
-    for (int i = 0; i < n; i++) {
-        ReadF(s, &self->v2.data[i].x);
-        ReadF(s, &self->v2.data[i].y);
-        ReadF(s, &self->v2.data[i].z);
-        ReadF(s, &self->v2.data[i].w);
-    }
-    if (g_IsMultiplayer) {
-        self->link = 0;
-        cPathedGOBJ_CreatePathedGobjInfo(self);
-    } else {
-        Link* p;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
-        g_ProfileLockDepth++;
-        p = (Link*)cMemMan_Allocate(0, 0x20, D_004A4550, 0x247);
-        if (g_ProfileLockEnabled) EnableIntc(9);
-        g_ProfileLockDepth--;
-        if (p) {
-            p->f0 = 0;
-            p->f4 = 0;
-            p->fC = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021B890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021B890 */
+
+/* merge_units: begin func_0021B970 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+
+extern "C" char D_004DAED0[];
+
+struct Msg_0021B970 : ClonedMessageBase {
+    int a24;
+    int a28;
+};
+
+#define CLONE_BODY(p, s) p->vtable = D_004DAED0; p->a24 = s->a24; p->a28 = s->a28;
+
+extern "C" {
+char D_004A4A58[] = "gamegobj.hh";
+}
+DEFINE_MESSAGE_CLONE(cElevatorNotice_Clone, Msg_0021B970, 44, D_004A4A58, 49, CLONE_BODY)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021B970(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021B970 */
+
+/* merge_units: begin func_0021BA80 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+#pragma cplusplus on
+
+
+extern "C" void* const D_004DAEF0[];
+
+struct Msg_0021BA80 : ClonedMessageBase {
+    int a24;
+    unsigned char b28;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = ((char*)D_004DAEF0); p->a24 = s->a24; p->b28 = s->b28;
+
+extern "C" {
+char D_004A4A28[] = "gamegobj.hh";
+}
+DEFINE_MESSAGE_CLONE(cNetLockElevatorMsg_Clone, Msg_0021BA80, 44, D_004A4A28, 163, CLONE_BODY)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BA80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BA80 */
+
+/* merge_units: begin func_0021BB90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004DAF10[];
+#endif /* merge_units */
+#define D_004DAF10 (*(char (*)[])&D_004DAF10) /* merge_units */
+
+
+
+struct Msg_0021BB90 : ClonedMessageBase {
+    int a24;
+    int a28;
+    int a2C;
+    int a30;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DAF10; p->a24 = s->a24; p->a28 = s->a28; p->a2C = s->a2C; p->a30 = s->a30;
+
+extern "C" {
+char D_004A4A38[] = "gamegobj.hh";
+}
+DEFINE_MESSAGE_CLONE(cGOBJTriggerEventMsg_Clone, Msg_0021BB90, 52, D_004A4A38, 112, CLONE_BODY)
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DAF10 /* merge_units */
+static inline void merge_flush_func_0021BB90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BB90 */
+
+/* merge_units: begin func_0021BCB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+void* cFileMan_dtor(void* member, short flags);
+
+void* cGOBJ_dtor(void* self, short flags);
+extern char D_004DAF30[];
+}
+
+struct SoundGobj0021BCB0 {
+    void* vtable;
+    char base[0x5C];
+    char payload[0x48];
+    char memberA[0x9C];
+    char memberB[4];
+};
+
+extern "C" SoundGobj0021BCB0* cSoundGOBJ_dtor(SoundGobj0021BCB0* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = D_004DAF30;
+        if (self->payload) {
+            cFileMan_dtor(self->memberB, -1);
+            cFileMan_dtor(self->memberA, -1);
         }
-        self->link = p;
+        cGOBJ_dtor(self, 0);
+        if (deleteFlag > 0)
+            operator_delete(self);
     }
-    self->link->f4 = 1;
-    self->link->f0 = 0;
-    if (self->type == 1 || self->type == 3 || self->type == 4) {
-        self->fDC = 1;
-        self->fC8 = 0.0f;
-        self->fE0 = 1.0f;
-    } else {
-        self->fDC = 0;
-        self->fE0 = 0.0f;
-        self->fC8 = 1e-5f;
-    }
-    self->fE4 = 0;
-    self->link->f8 = -1;
-    self->fCC = -1;
     return self;
 }
-#undef Alloc_Lock /* merge_units */
-#undef EnableIntc /* merge_units */
-static inline void merge_flush_func_00219820(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BCB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00219820 */
+/* merge_units: end func_0021BCB0 */
+
+/* merge_units: begin func_0021BD40 */
+#pragma push /* merge_units */
+/*
+ * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
+ */
+
+
+void cSoundGOBJ_Init(void) {
+}
+
+void cSoundGOBJ_Load(void) {
+}
+
+int cElevatorGOBJ_IsNetworked(void) {
+    return 1;
+}
+
+/* Set / clear the cGOBJ byte at +0x2C (1 after construction). */
+void cGameGOBJ_NetEnable(cGOBJ* self) {
+    self->unk2C = 1;
+}
+
+void cGameGOBJ_NetDisable(cGOBJ* self) {
+    self->unk2C = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BD40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BD40 */
+
+/* merge_units: begin func_0021BD90 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+struct Target;
+
+/* Virtual-call view of Target: only the slots used here are named (vtable offset in comments). */
+struct Target {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B(); virtual void v1C(); virtual void v1D();
+    virtual void v1E(); virtual void v1F(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v2A(); virtual void v2B();
+    virtual int MethodB8(); /* +0xB8 */
+};
+
+/* Owner of a target object, called only while enabled. */
+typedef struct Holder {
+    char pad[0x60];
+    unsigned char enabled; /* +0x60 */
+    char pad61[3];
+    Target* target; /* +0x64 */
+} Holder;
+
+/* Returns the target's virtual +0xB8 result while enabled, else 0. */
+extern "C" int cGameGOBJ_GetCollisionModel(Holder* self)
+{
+    if (!self->enabled)
+        return 0;
+    return self->target->MethodB8();
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BD90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BD90 */

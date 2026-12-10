@@ -168,28 +168,6 @@
       "D_004DB810"
     ]
   },
-  "SFOGame/Source/targetManager_4": {
-    "merge_data/d_004A64A0": [
-      "@26"
-    ],
-    "merge_data/d_004A64E0": [
-      "@154",
-      "@155",
-      "@156",
-      "@157",
-      "@158",
-      "@159",
-      "@160",
-      "@161",
-      "@162",
-      "@163",
-      "@164",
-      "@165",
-      "@166",
-      "@167",
-      "@168"
-    ]
-  },
   "main/NIEvent/NIEvent_3": {
     "merge_data/d_004A7188": [
       "D_004A7188"
@@ -885,15 +863,6 @@
     ],
     "merge_data/d_004BB490": [
       "section:7:.rodata"
-    ]
-  },
-  "SFOGame/Source/GameGOBJ_12": {
-    "merge_data/d_004A4A28": [
-      "D_004A4A28",
-      "D_004A4A38"
-    ],
-    "merge_data/d_004A4A58": [
-      "D_004A4A58"
     ]
   },
   "SFOGame/Source/Checkpoint": {
@@ -1849,33 +1818,13 @@
       "D_004E08D0"
     ]
   },
-  "SFOGame/Source/gameSound_3": {
-    "merge_data/d_0049F5A8": [
-      "@222",
-      "@223",
-      "@224",
-      "@225",
-      "@226",
-      "@227",
-      "@228"
-    ],
-    "merge_data/d_0049F6F8": [
-      "D_0049F6F8"
-    ],
-    "merge_data/d_0049F708": [
-      "D_0049F708"
-    ],
-    "merge_data/d_004DACB0": [
-      "D_004DACB0"
-    ]
-  },
   "SFOGame/Source/GameGOBJ_2": {
     "merge_data/d_004A4550": [
-      "@155",
-      "@156"
+      "@295",
+      "@296"
     ],
     "merge_data/d_004A4A18": [
-      "@266"
+      "@406"
     ]
   },
   "SFOGame/Source/GuiOnlineConnect": {
@@ -2213,6 +2162,26 @@
     ],
     "merge_data/d_0049ECD8": [
       "D_0049ECD8"
+    ],
+    "merge_data/d_0049EE30": [
+      "@276",
+      "@277",
+      "@373",
+      "@374",
+      "@375",
+      "@376",
+      "@377"
+    ],
+    "merge_data/d_0049EEC0": [
+      "@545",
+      "@580",
+      "@615",
+      "@715",
+      "@756"
+    ],
+    "merge_data/d_0049EF70": [
+      "@819",
+      "@856"
     ]
   },
   "SFOGame/Source/humanAnimData_10": {
@@ -2561,28 +2530,6 @@
     "merge_data/d_004DA380": [
       "D_004DA380",
       "D_004DA3B0"
-    ]
-  },
-  "SFOGame/Source/Loader_2": {
-    "merge_data/d_0049EE30": [
-      "@93",
-      "@94",
-      "@205",
-      "@206",
-      "@207",
-      "@208",
-      "@209"
-    ],
-    "merge_data/d_0049EEC0": [
-      "@380",
-      "@415",
-      "@450",
-      "@550",
-      "@591"
-    ],
-    "merge_data/d_0049EF70": [
-      "@654",
-      "@691"
     ]
   },
   "SFOGame/Source/Loader_4": {
@@ -4206,6 +4153,127 @@
     ],
     "merge_data/d_004DFBF0": [
       "D_004DFBF0"
+    ]
+  },
+  "SFOGame/Source/gameSound_2": {
+    "merge_data/d_0049F5A8": [
+      "@1949",
+      "@1950",
+      "@1951",
+      "@1952",
+      "@1953",
+      "@1954",
+      "@1955"
+    ],
+    "merge_data/d_0049F6F8": [
+      "D_0049F6F8"
+    ],
+    "merge_data/d_0049F708": [
+      "D_0049F708"
+    ],
+    "merge_data/d_004DAC50": [
+      "D_004DAC50"
+    ],
+    "merge_data/d_004DACB0": [
+      "D_004DACB0"
+    ]
+  },
+  "SFOGame/Source/GameGOBJ_3": {
+    "merge_data/d_004A4590": [
+      "@120",
+      "@250"
+    ],
+    "merge_data/d_004DAEF0": [
+      "D_004DAEF0"
+    ]
+  },
+  "SFOGame/Source/GameGOBJ_6": {
+    "merge_data/d_004A4A28": [
+      "D_004A4A28",
+      "D_004A4A38"
+    ],
+    "merge_data/d_004A4A58": [
+      "D_004A4A58"
+    ],
+    "merge_data/d_004DB4C0": [
+      "D_004DB4C0"
+    ]
+  },
+  "SFOGame/Source/targetManager_3": {
+    "merge_data/d_004A64A0": [
+      "@26"
+    ],
+    "merge_data/d_004A64E0": [
+      "@154",
+      "@155",
+      "@156",
+      "@157",
+      "@158",
+      "@159",
+      "@160",
+      "@161",
+      "@162",
+      "@163",
+      "@164",
+      "@165",
+      "@166",
+      "@167",
+      "@168"
+    ],
+    "merge_data/d_004A65D0": [
+      "@1161"
+    ]
+  },
+  "SFOGame/Source/hud_3": {
+    "merge_data/d_004A7248": [
+      "@18",
+      "@19",
+      "@36",
+      "@37"
+    ],
+    "merge_data/d_004E0240": [
+      "D_004E0240"
+    ]
+  },
+  "SFOGame/Source/playerControls_3": {
+    "merge_data/d_0048AE70": [
+      "D_0048AE70",
+      "D_0048AE78"
+    ],
+    "merge_data/d_004A75D0": [
+      "@164",
+      "@165",
+      "@166",
+      "@167",
+      "@168",
+      "@169",
+      "@170",
+      "@171",
+      "@172",
+      "@173",
+      "@174",
+      "@175",
+      "@176",
+      "@177",
+      "@178",
+      "@179",
+      "@180",
+      "@181",
+      "@182",
+      "@183",
+      "@184",
+      "@185",
+      "@186",
+      "@187",
+      "@188",
+      "@189",
+      "@190",
+      "@191",
+      "@192",
+      "@193"
+    ],
+    "merge_data/d_004A7800": [
+      "@3511"
     ]
   }
 }

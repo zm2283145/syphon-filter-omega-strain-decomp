@@ -1,25 +1,406 @@
 /*
- * SFOGame/Source/gameSound: 17 files, 001C7340-001C7550
+ * SFOGame/Source/gameSound: 48 files, 001C6C50-001C9430
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
-/* merge_units: begin func_001C7340 */
+/* merge_units: begin func_001C6C50 */
 #pragma push /* merge_units */
 #include "types.h"
+
+/* Sound command payload built on the stack. */
+typedef struct SndCmd {
+    char pad00[0x48];
+    char partA[0x9C];           /* 0x48 */
+    char partB[0xAC];           /* 0xE4, size 0x190 */
+} SndCmd;
+
+/* Event message built on the stack (C++ object with inlined destructor). */
+typedef struct EventMsg {
+    void* vtable;
+    char pad04[0x1C];
+    unsigned char immediate;    /* 0x20 */
+    char pad21[0x57];
+    char partA[0x9C];           /* 0x78 */
+    char partB[0xBC];           /* 0x114 */
+} EventMsg;
+
+#if 0 /* merge_units */
+extern int g_Game;
+#endif /* merge_units */
+extern char g_Game []; /* merge_units */
+#define g_Game (*(int*)&g_Game) /* merge_units */
+
+
+extern int D_004DADF0;
+#if 0 /* merge_units */
+extern void cSndFx_ctor_int_charP_cGOBJP_int(SndCmd*, signed char, int, int, int);
+#endif /* merge_units */
+struct SoundActionA210; struct SoundActionA210 * cSndFx_ctor_int_charP_cGOBJP_int(); /* merge_units */
+
+
+extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int);
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int);
+#endif /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(void* m, void* to, int immediate); /* merge_units */
+
+
+extern void* cFileMan_dtor(void*, short);
+extern void* cMessage_dtor(void*, short);
+
+/* Global: StopSnd(channel, id) - broadcasts a stop-sound event. */
+int nGameSound_StopSnd_eSndBank_charP(int channel, int id) { extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int); /* merge_units */
+    EventMsg msg;
+    SndCmd cmd;
+    cSndFx_ctor_int_charP_cGOBJP_int(&cmd, (signed char)channel, id, 0, 0);
+    cStopSoundMsg_ctor_cSndFxR_bool(&msg, &cmd, 0);
+    cFileMan_dtor(cmd.partB, -1);
+    cFileMan_dtor(cmd.partA, -1);
+    msg.immediate = 1;
+    QueueMessage_cMessageR_cSystemP_int(&msg, &g_Game, 0);
+    msg.vtable = &D_004DADF0;
+    cFileMan_dtor(msg.partB, -1);
+    cFileMan_dtor(msg.partA, -1);
+    cMessage_dtor(&msg, 0);
+}
+#undef g_Game /* merge_units */
+static inline void merge_flush_func_001C6C50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C6C50 */
+
+/* merge_units: begin func_001C6D00 */
+#pragma push /* merge_units */
+typedef struct SndReq {
+    char pad000[0x48];
+    char partA[0x9C];
+    char partB[0xAC];
+} SndReq;
+
+typedef struct SndMsg {
+    void* vtbl;
+    char pad004[0x1C];
+    unsigned char immediate;
+    char pad021[0x57];
+    char partA[0x9C];
+    char partB[0xAC];
+} __attribute__((aligned(16))) SndMsg;
+
+#if 0 /* merge_units */
+extern char g_Game[];
+#endif /* merge_units */
+#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+
+
+extern char D_004DAE10[];
+extern char D_004DAE30[];
+extern unsigned char g_IsMultiplayer;
+extern unsigned char D_005721C0;
+#if 0 /* merge_units */
+extern void cSndFx_ctor_int_charP_cGOBJP_int(SndReq* req, signed char kind, int a, int b, int c);
+#endif /* merge_units */
+struct SoundActionA210; struct SoundActionA210 * cSndFx_ctor_int_charP_cGOBJP_int(); /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void SoundMsg_WrapAction(SndMsg* msg, SndReq* req);
+#endif /* merge_units */
+void SoundMsg_WrapAction(void*, void*); /* merge_units */
+
+#if 0 /* merge_units */
+extern void EffectMsg_WrapRequest(SndMsg* msg, SndReq* req);
+#endif /* merge_units */
+void EffectMsg_WrapRequest(void*, void*); /* merge_units */
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(SndMsg* msg, void* target, int flags);
+#endif /* merge_units */
+
+
+extern void* cFileMan_dtor(void* part, short flags);
+
+extern void* cMessage_dtor(void* msg, short flags);
+
+
+static inline int Snd_Allowed(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+
+int Global_PlaySnd_2(int channel, int a, int b) { extern void SoundMsg_WrapAction(SndMsg* msg, SndReq* req); extern void EffectMsg_WrapRequest(SndMsg* msg, SndReq* req); extern void QueueMessage_cMessageR_cSystemP_int(SndMsg* msg, void* target, int flags); /* merge_units */
+    SndMsg msg1;
+    SndMsg msg2;
+    SndReq req1;
+    SndReq req2;
+    if ((signed char)channel == 4) {
+        cSndFx_ctor_int_charP_cGOBJP_int(&req1, (signed char)channel, a, b, 0);
+        SoundMsg_WrapAction(&msg1, &req1);
+        cFileMan_dtor(req1.partB, -1);
+        cFileMan_dtor(req1.partA, -1);
+        if (!g_IsMultiplayer || !Snd_Allowed()) msg1.immediate = 1;
+        QueueMessage_cMessageR_cSystemP_int(&msg1, g_Game, 0);
+        msg1.vtbl = D_004DAE10;
+        cFileMan_dtor(msg1.partB, -1);
+        cFileMan_dtor(msg1.partA, -1);
+        cMessage_dtor(&msg1, 0);
+    } else {
+        cSndFx_ctor_int_charP_cGOBJP_int(&req2, (signed char)channel, a, b, 0);
+        EffectMsg_WrapRequest(&msg2, &req2);
+        cFileMan_dtor(req2.partB, -1);
+        cFileMan_dtor(req2.partA, -1);
+        if (!g_IsMultiplayer || !Snd_Allowed()) msg2.immediate = 1;
+        QueueMessage_cMessageR_cSystemP_int(&msg2, g_Game, 0);
+        msg2.vtbl = D_004DAE30;
+        cFileMan_dtor(msg2.partB, -1);
+        cFileMan_dtor(msg2.partA, -1);
+        cMessage_dtor(&msg2, 0);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef g_Game /* merge_units */
+static inline void merge_flush_func_001C6D00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C6D00 */
+
+/* merge_units: begin func_001C6EA0 */
+#pragma push /* merge_units */
+#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+int Global_PlaySnd(int chan, int a) { extern void SoundMsg_WrapAction(SndMsg* msg, SndReq* req); extern void EffectMsg_WrapRequest(SndMsg* msg, SndReq* req); /* merge_units */
+    signed char channel = chan;
+    SndMsg msg1;
+    SndMsg msg3;
+    SndReq req1;
+    SndReq req2;
+    SndMsg msg2;
+    SndReq req3;
+    SndReq req4;
+    SndMsg msg4;
+    if (channel == 4) {
+        cSndFx_ctor_int_charP_cGOBJP_int(&req1, channel, a, 0, 0);
+        SoundMsg_WrapAction(&msg1, &req1);
+        cFileMan_dtor(req1.partB, -1);
+        cFileMan_dtor(req1.partA, -1);
+        msg1.immediate = 1;
+        cSndFx_ctor_int_charP_cGOBJP_int(&req2, channel, a, 0, 0);
+        SoundMsg_WrapAction(&msg2, &req2);
+        QueueMessage_cMessageR_cSystemP_int(&msg2, g_Game, 0);
+        msg2.vtbl = D_004DAE10;
+        cFileMan_dtor(msg2.partB, -1);
+        cFileMan_dtor(msg2.partA, -1);
+        cMessage_dtor(&msg2, 0);
+        cFileMan_dtor(req2.partB, -1);
+        cFileMan_dtor(req2.partA, -1);
+        msg1.vtbl = D_004DAE10;
+        cFileMan_dtor(msg1.partB, -1);
+        cFileMan_dtor(msg1.partA, -1);
+        cMessage_dtor(&msg1, 0);
+    } else {
+        cSndFx_ctor_int_charP_cGOBJP_int(&req3, channel, a, 0, 0);
+        EffectMsg_WrapRequest(&msg3, &req3);
+        cFileMan_dtor(req3.partB, -1);
+        cFileMan_dtor(req3.partA, -1);
+        msg3.immediate = 1;
+        cSndFx_ctor_int_charP_cGOBJP_int(&req4, channel, a, 0, 0);
+        EffectMsg_WrapRequest(&msg4, &req4);
+        QueueMessage_cMessageR_cSystemP_int(&msg4, g_Game, 0);
+        msg4.vtbl = D_004DAE30;
+        cFileMan_dtor(msg4.partB, -1);
+        cFileMan_dtor(msg4.partA, -1);
+        cMessage_dtor(&msg4, 0);
+        cFileMan_dtor(req4.partB, -1);
+        cFileMan_dtor(req4.partA, -1);
+        msg3.vtbl = D_004DAE30;
+        cFileMan_dtor(msg3.partB, -1);
+        cFileMan_dtor(msg3.partA, -1);
+        cMessage_dtor(&msg3, 0);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef g_Game /* merge_units */
+static inline void merge_flush_func_001C6EA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C6EA0 */
+
+/* merge_units: begin func_001C70D0 */
+#pragma push /* merge_units */
+#include "gameSound_types.h"
+
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * SetReverb script native.
+ */
+
+
+#if 0 /* merge_units */
+extern void snd_SetReverbDepth(int unk0, int level1, int level2);
+#endif /* merge_units */
+int snd_SetReverbDepth(int, int, int); /* merge_units */
+
+
+/* SetReverb(level): passes the level in both value slots. */
+int Script_SetReverb(SoundScriptArg* args) { extern void snd_SetReverbDepth(int unk0, int level1, int level2); /* merge_units */
+    volatile int arg = args[0].i; /* original stack temporary */
+    int level = arg;
+    snd_SetReverbDepth(1, level, level);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C70D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C70D0 */
+
+/* merge_units: begin func_001C7100 */
+#pragma push /* merge_units */
+extern void nGameSound_StopAllQuips(int);
+
+/* Script native: stops all quips. */
+int Script_StopAllQuips(void) {
+    nGameSound_StopAllQuips(0);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C7100(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C7100 */
+
+/* merge_units: begin func_001C7120 */
+#pragma push /* merge_units */
+#pragma global_optimizer off
+extern int cGOBJ_SOBJ_convert(void* p);
+extern void nGameSound_PlayQuip_charP_cGOBJP_int(int a, int b, int c);
+static inline void d6_quip(int c, void* o, int a) { int id = cGOBJ_SOBJ_convert(o); nGameSound_PlayQuip_charP_cGOBJP_int(a, id, c); }
+int Script_PlayQuip_2(int* args)
+{
+    int a[1];
+    int c[1];
+    c[0] = args[2];
+    a[0] = args[0];
+    d6_quip(*(int*)c, (void*)args[1], *(int*)a);
+    return 0;
+}
+static inline void merge_flush_func_001C7120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C7120 */
+
+/* merge_units: begin func_001C7180 */
+#pragma push /* merge_units */
+#include "scriptUtils_types.h"
+
+#if 0 /* merge_units */
+extern void Voice_PlayQuip(int speaker, int quip, int flags);
+#endif /* merge_units */
+int Voice_PlayQuip(void*, int, int); /* merge_units */
+
+
+/* Script native: PlayQuip(speaker, quip).
+ * volatile mirrors the original stack temporaries. */
+int Script_PlayQuip(ScriptArg* args) { extern void Voice_PlayQuip(int speaker, int quip, int flags); /* merge_units */
+    volatile int speakerSlot;
+    volatile int quipSlot;
+    int speaker;
+    int quip;
+
+    quipSlot = args[1].i;
+    speaker = args[0].i;
+    quip = quipSlot;
+    speakerSlot = speaker;
+    Voice_PlayQuip(speakerSlot, quip, 0);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C7180(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C7180 */
+
+/* merge_units: begin func_001C71C0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Music and sound-effect script natives. The first sound argument is a
+ * signed byte (group) whose meaning is not known yet.
+ */
+
+
+#if 0 /* merge_units */
+extern int cGOBJ_SOBJ_convert(int handle);
+#endif /* merge_units */
+
+
+extern int nGameSound_PlayMusic(int music, int object);
+extern int Global_PlaySnd(int group, int sound);
+
+extern int Global_PlaySnd_2(int group, int sound, int object);
+
+extern int nGameSound_StopMusic(int music, int object);
+extern int nGameSound_StopSnd_eSndBank_charP(int group, int sound);
+
+extern int nGameSound_StopSnd_eSndBank_charP_cGOBJP(int group, int sound, int object);
+
+/* StopMusic(music, object) */
+int Script_StopMusic(SoundScriptArg* args) { extern int cGOBJ_SOBJ_convert(int handle); /* merge_units */
+    volatile int arg = args[0].i; /* original stack temporary */
+    int music = arg;
+    nGameSound_StopMusic(music, cGOBJ_SOBJ_convert(args[1].i));
+    return 0;
+}
+
+/* PlayMusic(music, object) */
+int Script_PlayMusic(SoundScriptArg* args) { extern int cGOBJ_SOBJ_convert(int handle); /* merge_units */
+    volatile int arg = args[0].i; /* original stack temporary */
+    int music = arg;
+    nGameSound_PlayMusic(music, cGOBJ_SOBJ_convert(args[1].i));
+    return 0;
+}
+
+/* StopSnd(group, sound, object) */
+int Script_StopSnd(SoundScriptArg* args) { extern int cGOBJ_SOBJ_convert(int handle); /* merge_units */
+    volatile int arg = args[1].i; /* original stack temporary */
+    int sound = arg;
+    int group = args[0].s8;
+    nGameSound_StopSnd_eSndBank_charP_cGOBJP(group, sound, cGOBJ_SOBJ_convert(args[2].i));
+    return 0;
+}
+
+/* PlaySnd(group, sound, object) */
+int Script_PlaySnd(SoundScriptArg* args) { extern int cGOBJ_SOBJ_convert(int handle); /* merge_units */
+    volatile int arg = args[1].i; /* original stack temporary */
+    int sound = arg;
+    int group = args[0].s8;
+    Global_PlaySnd_2(group, sound, cGOBJ_SOBJ_convert(args[2].i));
+    return 0;
+}
+
+/* StopSnd(group, sound) without an object */
+int Script_StopSnd_2(SoundScriptArg* args) {
+    volatile int sound = args[1].i; /* original stack temporary */
+    nGameSound_StopSnd_eSndBank_charP(args[0].s8, sound);
+    return 0;
+}
+
+/* PlaySnd(group, sound) without an object */
+int Script_PlaySnd_2(SoundScriptArg* args) {
+    volatile int sound = args[1].i; /* original stack temporary */
+    Global_PlaySnd(args[0].s8, sound);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C71C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C71C0 */
+
+/* merge_units: begin func_001C7340 */
+#pragma push /* merge_units */
+#include "region.h"
 typedef struct Msg_7340 { void* vt; char pad[0x20]; int id; int arg; char pad2c[4]; } Msg_7340;
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_7340*, void*);
 #endif /* merge_units */
 int cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 int cNetMsg_GetInt(int*);
 #endif /* merge_units */
-void cNetMsg_GetInt(); /* merge_units */
+int cNetMsg_GetInt(); /* merge_units */
+
 
 
 void* cMessage_dtor(void*, short);
@@ -32,7 +413,7 @@ extern char D_004F2D00[];
 
 /* net message handler: read quip id and argument, play the quip if it resolves */
 void cPlayQuipMsg_NetReceive(void)
-{
+{ extern int cMessage_ctor_cMessageNameR(Msg_7340*, void*); /* merge_units */
     Msg_7340 m;
     void* p;
     cMessage_ctor_cMessageNameR(&m, D_004F2D00);
@@ -44,7 +425,6 @@ void cPlayQuipMsg_NetReceive(void)
     m.vt = D_004DCF10;
     cMessage_dtor(&m, 0);
 }
-#undef cMessage_ctor_cMessageNameR /* merge_units */
 static inline void merge_flush_func_001C7340(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C7340 */
@@ -77,7 +457,7 @@ static inline short ReadS16(void)
 }
 
 /* Reads a little-endian 32-bit value (two 16-bit halves) from the stream into *out. */
-void cNetMsg_GetInt(int* out)
+int cNetMsg_GetInt(int* out)
 {
     unsigned short lo = ReadS16();
     unsigned short hi = ReadS16();
@@ -98,27 +478,41 @@ extern void cPlayQuipMsg_dtor_2();
 #endif /* merge_units */
 void* cPlayQuipMsg_dtor_2(void* self, short deleteFlag); /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void cPlayQuipMsg_Clone();
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct NetMsgHeader; /* merge_units */
+#pragma pop /* merge_units */
+struct NetMsgHeader* cPlayQuipMsg_Clone(struct NetMsgHeader* self); /* merge_units */
+
+#if 0 /* merge_units */
 extern void cStopAllQuipsMsg_v04();
+#endif /* merge_units */
+void cStopAllQuipsMsg_v04(); /* merge_units */
+
+#if 0 /* merge_units */
 extern void cStopAllQuipsMsg_v05();
+#endif /* merge_units */
+int cStopAllQuipsMsg_v05(); /* merge_units */
+
 extern void cNetMsg_Pack();
 void * const D_004DAC50[8] = { (void*)0x0, (void*)0x0, (void*)cPlayQuipMsg_dtor_2, (void*)cPlayQuipMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cStopAllQuipsMsg_v04, (void*)cStopAllQuipsMsg_v05 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Event001C7500* ev, void* desc);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 extern void nGameSound_StopAllQuips(int a);
-#if 0 /* merge_units */
 extern void* cMessage_dtor(void* ev, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 
 /* Build a temporary event, run nGameSound_StopAllQuips(1) and destroy the event. */
 void cStopAllQuipsMsg_NetReceive(void)
-{
+{ extern void cMessage_ctor_cMessageNameR(Event001C7500* ev, void* desc); /* merge_units */
     Event001C7500 ev;
     cMessage_ctor_cMessageNameR(&ev, D_004F2CE8);
     ev.vtable = ((char*)D_004DAC50);
@@ -127,8 +521,6 @@ void cStopAllQuipsMsg_NetReceive(void)
     cMessage_dtor(&ev, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_001C7500(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C7500 */
@@ -168,12 +560,12 @@ struct Req {
     int kind; char p4[0xC]; Q16 v10; Ref ref; char p28[8]; V pos; char p40[0x180 - 0x40]; int x180; char p184[2]; unsigned char b186;
 };
 struct Slot { int f0; int f4; char p8[0xC]; unsigned char b14; char p15[0xB]; Inst in; };
-struct SoundMgr { char p0[0x30]; Slot slots[50]; };
+struct SoundMgr_001C75C0 { char p0[0x30]; Slot slots[50]; };
 extern "C" {
 void* GetFileStreamMan(void);
 void cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(void* ld, void* s, int f);
 Obj* cSafePtr_cGOBJ_opCast_cGOBJPtr(Ref* r);
-Inst* cGameSound_AddToPlaylist(SoundMgr* self, Req* req, unsigned char flag);
+Inst* cGameSound_AddToPlaylist(SoundMgr_001C75C0* self, Req* req, unsigned char flag);
 }
 static inline bool Eq(int a, int b) { return a == b; }
 /* weak reference: object if its serial still matches, else 0 */
@@ -186,7 +578,7 @@ static inline Obj* Get(Ref* r)
 static inline void SetHdr(Inst* d, Req* r) { int k; __int128 t = r->v10.q; k = r->kind; d->kind = k; d->v10.q = t; }
 static inline const int& IdOf(Obj* p) { if (p) return p->serial; int m = -1; return m; }
 
-Inst* cGameSound_AddToPlaylist(SoundMgr* self, Req* req, unsigned char flag)
+Inst* cGameSound_AddToPlaylist(SoundMgr_001C75C0* self, Req* req, unsigned char flag)
 {
     int found = -1;
     Inst* s = 0;
@@ -387,8 +779,12 @@ int sprintf(void *, const void *, ...);
 typedef struct G3S_001C7D80 { int type; char pad[0x3C]; void* ptr; unsigned char flag; } G3S_001C7D80;
 typedef struct G3E_001C7D80 { char pad[0x50]; G3S_001C7D80 s; char pad2[0x1B0 - 0x50 - sizeof(G3S_001C7D80)]; } G3E_001C7D80;
 extern void snd_StopSound(void* p);
+#if 0 /* merge_units */
 extern void snd_FlushSoundCommands(void);
-void SoundMgr_StopMusic(G3E_001C7D80* arg) {
+#endif /* merge_units */
+int snd_FlushSoundCommands(void); /* merge_units */
+
+void SoundMgr_StopMusic(G3E_001C7D80* arg) { extern void snd_FlushSoundCommands(void); /* merge_units */
     int i;
     G3S_001C7D80* s;
     G3E_001C7D80* e = arg;
@@ -433,12 +829,20 @@ extern "C" {
 extern char D_0049F4A0[];
 extern char D_004D9DE0[];
 extern void * const D_004DAC30[];
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int, int, char*, int);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+namespace mu_func_001C7E00 { extern "C" void* cMemMan_Allocate(int, int, char*, int); } /* merge_units */
+#define cMemMan_Allocate mu_func_001C7E00::cMemMan_Allocate /* merge_units */
+
 #if 0 /* merge_units */
 void nCallback_SetCallback(SndEv_7E00*);
 #endif /* merge_units */
 void nCallback_SetCallback(void*); /* merge_units */
-#define nCallback_SetCallback(a0) (nCallback_SetCallback((void *)(a0))) /* merge_units */
+namespace mu_func_001C7E00 { extern "C" void nCallback_SetCallback(SndEv_7E00*); } /* merge_units */
+#define nCallback_SetCallback mu_func_001C7E00::nCallback_SetCallback /* merge_units */
+
 
 
 
@@ -506,6 +910,7 @@ extern "C" void cGameSound_PauseMusic(Self_7E00* self, int on)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef nCallback_SetCallback /* merge_units */
 static inline void merge_flush_func_001C7E00(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -556,7 +961,9 @@ void cGameSound_StopVAG(Self_80F0*, signed char, int, int);
 struct Ent_83A0; /* merge_units */
 struct Slot_83A0; /* merge_units */
 void cGameSound_StopVAG(Ent_83A0* self, signed char type, Slot_83A0* next, unsigned char mode); /* merge_units */
-#define cGameSound_StopVAG(a0, a1, a2, a3) (cGameSound_StopVAG((Ent_83A0 *)(a0), (a1), (Slot_83A0 *)(a2), (unsigned char)(a3))) /* merge_units */
+namespace mu_func_001C80F0 { extern "C" void cGameSound_StopVAG(Self_80F0*, signed char, int, int); } /* merge_units */
+#define cGameSound_StopVAG mu_func_001C80F0::cGameSound_StopVAG /* merge_units */
+
 
 
 
@@ -628,6 +1035,11 @@ static inline void merge_flush_func_001C80F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001C83A0 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C83A0 { extern "C" void* cMemMan_Allocate(int, int, char*, int); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C83A0::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 /* cGameSound_StopVAG: fades out the playing music slot(s) of a type and
  * queues a fade event that starts `next` when done (transition record 0 at
@@ -640,20 +1052,25 @@ struct Ent_83A0 { char pad0[0x50]; Slot_83A0 sub; };
 struct Trans_83A0 { Slot_83A0* from; Slot_83A0* to; unsigned char active; };
 struct SndEv_83A0 { int time; unsigned char b4; unsigned char b5; char pad6[2]; void* vt; Trans_83A0* rec; };
 extern "C" {
+#if 0 /* merge_units */
 extern unsigned char D_0048A330;
+#endif /* merge_units */
+extern char D_0048A330 []; /* merge_units */
+#define D_0048A330 (*(unsigned char*)&D_0048A330) /* merge_units */
+
 extern Trans_83A0 D_004F2CD0[2];
+#if 0 /* merge_units */
 extern void * const D_004DAC90[];
+#endif /* merge_units */
+extern char D_004DAC90 []; /* merge_units */
+#define D_004DAC90 (*(void * const (*)[])&D_004DAC90) /* merge_units */
+
 #if 0 /* merge_units */
 void nCallback_SetCallback(SndEv_83A0*);
 #endif /* merge_units */
-#define nCallback_SetCallback(a0) (nCallback_SetCallback((void *)(a0))) /* merge_units */
+namespace mu_func_001C83A0 { extern "C" void nCallback_SetCallback(SndEv_83A0*); } /* merge_units */
+#define nCallback_SetCallback mu_func_001C83A0::nCallback_SetCallback /* merge_units */
 
-
-
-#if 0 /* merge_units */
-int String_CompareNoCase(const char*, const char*);
-#endif /* merge_units */
-#define String_CompareNoCase(a0, a1) (String_CompareNoCase((char *)(a0), (char *)(a1))) /* merge_units */
 
 
 
@@ -742,8 +1159,10 @@ extern "C" void cGameSound_StopVAG(Ent_83A0* self, signed char type, Slot_83A0* 
     if (!started && pending)
         next->state = 2;
 }
+#undef cMemMan_Allocate /* merge_units */
+#undef D_0048A330 /* merge_units */
+#undef D_004DAC90 /* merge_units */
 #undef nCallback_SetCallback /* merge_units */
-#undef String_CompareNoCase /* merge_units */
 static inline void merge_flush_func_001C83A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C83A0 */
@@ -822,39 +1241,63 @@ struct cMessageX { void* vt; char p4[0x1C]; unsigned char immediate; char p21[0x
 
 extern "C" {
 extern unsigned char g_GameState;
+#if 0 /* merge_units */
 extern char g_Game[];
+#endif /* merge_units */
+#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+
 extern char D_004F53C8[];
 extern char D_004DAE10[], D_004DAE30[];
 extern char D_0049F520[], D_0049F528[];
 #if 0 /* merge_units */
 cSndFx* cGameSound_AddToPlaylist(cGameSound* self, const cSndFx* fx, unsigned char flag);
 #endif /* merge_units */
-#define cGameSound_AddToPlaylist(a0, a1, a2) ((cSndFx *)cGameSound_AddToPlaylist((SoundMgr *)(a0), (Req *)(a1), (a2))) /* merge_units */
+namespace mu_func_001C8770 { extern "C" cSndFx* cGameSound_AddToPlaylist(cGameSound* self, const cSndFx* fx, unsigned char flag); } /* merge_units */
+#define cGameSound_AddToPlaylist mu_func_001C8770::cGameSound_AddToPlaylist /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void cGameSound_StopVAG(cGameSound* self, int bank, cSndFx* fx, int f);
 #endif /* merge_units */
-#define cGameSound_StopVAG(a0, a1, a2, a3) (cGameSound_StopVAG((Ent_83A0 *)(a0), (signed char)(a1), (Slot_83A0 *)(a2), (unsigned char)(a3))) /* merge_units */
+namespace mu_func_001C8770 { extern "C" void cGameSound_StopVAG(cGameSound* self, int bank, cSndFx* fx, int f); } /* merge_units */
+#define cGameSound_StopVAG mu_func_001C8770::cGameSound_StopVAG /* merge_units */
+
 
 
 int MsgQueue_GetPendingSize(void);
 int MsgQueue_CountPending(void* q);
 void MsgQueue_EraseFirstPending(void* q);
+#if 0 /* merge_units */
 void SoundMsg_WrapAction(cMessageX* m, const cSndFx* fx);
+#endif /* merge_units */
+namespace mu_func_001C8770 { extern "C" void SoundMsg_WrapAction(cMessageX* m, const cSndFx* fx); } /* merge_units */
+#define SoundMsg_WrapAction mu_func_001C8770::SoundMsg_WrapAction /* merge_units */
+
+#if 0 /* merge_units */
 void EffectMsg_WrapRequest(cMessageX* m, const cSndFx* fx);
+#endif /* merge_units */
+namespace mu_func_001C8770 { extern "C" void EffectMsg_WrapRequest(cMessageX* m, const cSndFx* fx); } /* merge_units */
+#define EffectMsg_WrapRequest mu_func_001C8770::EffectMsg_WrapRequest /* merge_units */
+
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* to, int immediate);
 void* cFileMan_dtor(void* f, short flags);
-#if 0 /* merge_units */
 void* cMessage_dtor(void* m, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 
+#if 0 /* merge_units */
 void cFileMan_ctor_void(cFileMan* f);
+#endif /* merge_units */
+void cFileMan_ctor_void(void* m); /* merge_units */
+namespace mu_func_001C8770 { extern "C" void cFileMan_ctor_void(cFileMan* f); } /* merge_units */
+#define cFileMan_ctor_void mu_func_001C8770::cFileMan_ctor_void /* merge_units */
+
 #if 0 /* merge_units */
 int sprintf(char* d, const char* f, ...);
 #endif /* merge_units */
+namespace mu_func_001C8770 { extern "C" int sprintf(char* d, const char* f, ...); } /* merge_units */
+#define sprintf mu_func_001C8770::sprintf /* merge_units */
+
 
 
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(cFileMan* f, char* name, cHogFile* h, int b);
@@ -862,7 +1305,9 @@ void cFileMan_EncodeFilename_charP_cHogFileR_bool(cFileMan* f, char* name, cHogF
 int cHogFile_GetBlockIndex(cHogFile* h, char* name, int b);
 #endif /* merge_units */
 int cHogFile_GetBlockIndex(void*, char*, int); /* merge_units */
-#define cHogFile_GetBlockIndex(a0, a1, a2) (cHogFile_GetBlockIndex((void *)(a0), (a1), (a2))) /* merge_units */
+namespace mu_func_001C8770 { extern "C" int cHogFile_GetBlockIndex(cHogFile* h, char* name, int b); } /* merge_units */
+#define cHogFile_GetBlockIndex mu_func_001C8770::cHogFile_GetBlockIndex /* merge_units */
+
 
 
 void cFileStreamMan_StreamRequest(void* m, cFileMan* f, void* cb, cSndFx* user, int a, int b, int c);
@@ -871,17 +1316,27 @@ void SoundMgr_OnLpdLoaded(void);
 #endif /* merge_units */
 struct State44; /* merge_units */
 void SoundMgr_OnLpdLoaded(void* unused, State44* obj); /* merge_units */
-#define SoundMgr_OnLpdLoaded(a0, a1) (SoundMgr_OnLpdLoaded((void *)(a0), (State44 *)(a1))) /* merge_units */
+namespace mu_func_001C8770 { extern "C" void SoundMgr_OnLpdLoaded(void); } /* merge_units */
+#define SoundMgr_OnLpdLoaded mu_func_001C8770::SoundMgr_OnLpdLoaded /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void SoundMgr_OnStreamReply(void);
+#endif /* merge_units */
+void SoundMgr_OnStreamReply(int owner, long long pp); /* merge_units */
+namespace mu_func_001C8770 { extern "C" void SoundMgr_OnStreamReply(void); } /* merge_units */
+#define SoundMgr_OnStreamReply mu_func_001C8770::SoundMgr_OnStreamReply /* merge_units */
+
 void triggerSndCB(void);
 int snd_GetSoundUserData_CB(int bank, long long b, int c, u_long128 id, void* e, void* cb, unsigned long long user);
 int snd_PlaySoundByNameVolPanPMPB_CB(int bank, long long b, u_long128 id, int vol, int pan, short f1, short f2, void* cb, unsigned long long user);
 #if 0 /* merge_units */
 void cGameSound_CalcVolPan(cGameSound* self, cSndFx* fx, int* vol, int* pan);
 #endif /* merge_units */
-#define cGameSound_CalcVolPan(a0, a1, a2, a3) (cGameSound_CalcVolPan((SoundMgr_001C78E0 *)(a0), (Inst_001C78E0 *)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_001C8770 { extern "C" void cGameSound_CalcVolPan(cGameSound* self, cSndFx* fx, int* vol, int* pan); } /* merge_units */
+#define cGameSound_CalcVolPan mu_func_001C8770::cGameSound_CalcVolPan /* merge_units */
+
 
 
 }
@@ -1016,11 +1471,16 @@ extern "C" void cGameSound_PlaySound(cGameSound* self, const cSndFx& sndFx)
         QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
     }
 }
+#undef g_Game /* merge_units */
 #undef cGameSound_AddToPlaylist /* merge_units */
 #undef cGameSound_StopVAG /* merge_units */
-#undef cMessage_dtor /* merge_units */
+#undef SoundMsg_WrapAction /* merge_units */
+#undef EffectMsg_WrapRequest /* merge_units */
+#undef cFileMan_ctor_void /* merge_units */
+#undef sprintf /* merge_units */
 #undef cHogFile_GetBlockIndex /* merge_units */
 #undef SoundMgr_OnLpdLoaded /* merge_units */
+#undef SoundMgr_OnStreamReply /* merge_units */
 #undef cGameSound_CalcVolPan /* merge_units */
 static inline void merge_flush_func_001C8770(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1028,6 +1488,11 @@ static inline void merge_flush_func_001C8770(void) {} /* merge_units */
 
 /* merge_units: begin func_001C8E10 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C8E10 { extern "C" void SoundMgr_OnStreamReply(void); } /* merge_units */
+#pragma pop /* merge_units */
+#define SoundMgr_OnStreamReply mu_func_001C8E10::SoundMgr_OnStreamReply /* merge_units */
 #pragma cplusplus on
 
 struct Arc_8E10 { char pad0[0x84]; int f84; char pad88[0xC0]; char* f148; };
@@ -1088,27 +1553,42 @@ extern int g_Hud;
 #if 0 /* merge_units */
 int sprintf(char*, const char*, ...);
 #endif /* merge_units */
+namespace mu_func_001C8E10 { extern "C" int sprintf(char*, const char*, ...); } /* merge_units */
+#define sprintf mu_func_001C8E10::sprintf /* merge_units */
+
 
 
 int strlen(const char*);
+
+
 #if 0 /* merge_units */
-int String_CompareNoCase(const char*, const char*);
-#endif /* merge_units */
-#define String_CompareNoCase(a0, a1) (String_CompareNoCase((char *)(a0), (char *)(a1))) /* merge_units */
-
-
 void Libc_Strcpy(char*, const char*);
+#endif /* merge_units */
+char* Libc_Strcpy(void* dst, const void* src); /* merge_units */
+namespace mu_func_001C8E10 { extern "C" void Libc_Strcpy(char*, const char*); } /* merge_units */
+#define Libc_Strcpy mu_func_001C8E10::Libc_Strcpy /* merge_units */
+
 #if 0 /* merge_units */
 int cHogFile_GetBlockIndex(Arc_8E10*, char*, int);
 #endif /* merge_units */
-#define cHogFile_GetBlockIndex(a0, a1, a2) (cHogFile_GetBlockIndex((void *)(a0), (a1), (a2))) /* merge_units */
+namespace mu_func_001C8E10 { extern "C" int cHogFile_GetBlockIndex(Arc_8E10*, char*, int); } /* merge_units */
+#define cHogFile_GetBlockIndex mu_func_001C8E10::cHogFile_GetBlockIndex /* merge_units */
 
 
+
+#if 0 /* merge_units */
 int cHogFile_GetBlockOffset(Arc_8E10*, int);
+#endif /* merge_units */
+int cHogFile_GetBlockOffset(void*, int); /* merge_units */
+namespace mu_func_001C8E10 { extern "C" int cHogFile_GetBlockOffset(Arc_8E10*, int); } /* merge_units */
+#define cHogFile_GetBlockOffset mu_func_001C8E10::cHogFile_GetBlockOffset /* merge_units */
+
 #if 0 /* merge_units */
 void cGameSound_CalcVolPan(Self_8E10*, Req_8E10*, int*, int*);
 #endif /* merge_units */
-#define cGameSound_CalcVolPan(a0, a1, a2, a3) (cGameSound_CalcVolPan((SoundMgr_001C78E0 *)(a0), (Inst_001C78E0 *)(a1), (a2), (a3))) /* merge_units */
+namespace mu_func_001C8E10 { extern "C" void cGameSound_CalcVolPan(Self_8E10*, Req_8E10*, int*, int*); } /* merge_units */
+#define cGameSound_CalcVolPan mu_func_001C8E10::cGameSound_CalcVolPan /* merge_units */
+
 
 
 void snd_StopAllSoundsInGroup(int);
@@ -1116,10 +1596,17 @@ int snd_GetMasterVolume(int);
 #if 0 /* merge_units */
 void snd_StopSound(int);
 #endif /* merge_units */
-#define snd_StopSound(a0) (snd_StopSound((void *)(a0))) /* merge_units */
+namespace mu_func_001C8E10 { extern "C" void snd_StopSound(int); } /* merge_units */
+#define snd_StopSound mu_func_001C8E10::snd_StopSound /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void snd_FlushSoundCommands(void);
+#endif /* merge_units */
+namespace mu_func_001C8E10 { extern "C" void snd_FlushSoundCommands(void); } /* merge_units */
+#define snd_FlushSoundCommands mu_func_001C8E10::snd_FlushSoundCommands /* merge_units */
+
 void HudObject_Subtitle(int, char*, int, int);
 int cFileMan_Read_void(FME_8E10*);
 void cMan_LipSyncPlay(void*, int, int);
@@ -1227,10 +1714,14 @@ extern "C" void cGameSound_NextFrame(Self_8E10* self)
     }
     snd_FlushSoundCommands();
 }
-#undef String_CompareNoCase /* merge_units */
+#undef SoundMgr_OnStreamReply /* merge_units */
+#undef sprintf /* merge_units */
+#undef Libc_Strcpy /* merge_units */
 #undef cHogFile_GetBlockIndex /* merge_units */
+#undef cHogFile_GetBlockOffset /* merge_units */
 #undef cGameSound_CalcVolPan /* merge_units */
 #undef snd_StopSound /* merge_units */
+#undef snd_FlushSoundCommands /* merge_units */
 static inline void merge_flush_func_001C8E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C8E10 */
@@ -1270,3 +1761,1017 @@ void SoundMgr_OnLpdLoaded(void* unused, State44* obj) {
 static inline void merge_flush_func_001C9400(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C9400 */
+
+/* merge_units: begin func_001C9430 */
+#pragma push /* merge_units */
+typedef struct S1C9430 { int type; char pad[0x3C]; int owner; unsigned char state; } S1C9430;
+static inline unsigned char S1C9430_busy(S1C9430* p)
+{
+    unsigned char r = 1;
+    if (p->state != 1 && p->state != 3) r = 0;
+    return r;
+}
+static inline void S1C9430_release(S1C9430* p)
+{
+    if (p->type == 5 && S1C9430_busy(p)) p->state = 2;
+    else p->state = 0;
+}
+void SoundMgr_OnStreamReply(int owner, long long pp)
+{
+    S1C9430* p = (S1C9430*)(int)pp;
+    if (owner == 0) { S1C9430_release(p); return; }
+        if (S1C9430_busy(p)) p->state = 6;
+        p->owner = owner;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C9430(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9430 */
+
+/* merge_units: begin cGameSound_GetMasterVolume */
+#pragma push /* merge_units */
+extern int snd_GetMasterVolume(int);
+int cGameSound_GetMasterVolume(void* self, unsigned char kind)
+{
+    int r = 0;
+    switch (kind) {
+    case 0: r = snd_GetMasterVolume(0); break;
+    case 1: r = snd_GetMasterVolume(1); break;
+    case 2: r = snd_GetMasterVolume(2); break;
+    }
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C94D0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end cGameSound_GetMasterVolume */
+
+/* merge_units: begin func_001C9540 */
+#pragma push /* merge_units */
+extern void snd_SetMasterVolume(int, int);
+void cGameSound_SetMasterVolume(void* self, unsigned char kind, int v)
+{
+    switch (kind) {
+    case 0: snd_SetMasterVolume(0, v); snd_SetMasterVolume(3, v); break;
+    case 1: snd_SetMasterVolume(1, v); break;
+    case 2: snd_SetMasterVolume(2, v); snd_SetMasterVolume(14, v); break;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C9540(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9540 */
+
+/* merge_units: begin func_001C95D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct E1C95D0 { int type; char pad4[0xC]; char name[0x34]; unsigned char active; char pad45[0x1B0 - 0x45]; };
+struct S1C95D0 { char pad[0x50]; E1C95D0 slots[50]; };
+extern "C" int String_CompareNoCase(const char* a, const char* b);
+static inline bool B1C95D0_eq(unsigned char a, int b) { return a == b; }
+extern "C" bool cGameSound_IsVAGPlaying(S1C95D0* s, const char* name)
+{
+    int i;
+    for (i = 0; i < 50; i++) {
+        E1C95D0* e = &s->slots[i];
+        if (e->type == 4 && String_CompareNoCase(e->name, name) == 0)
+            return !B1C95D0_eq(e->active, 0);
+    }
+    return false;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C95D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C95D0 */
+
+/* merge_units: begin func_001C9670 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Thin wrappers around the low-level sound library.
+ */
+
+
+extern void snd_StopAllStreams(void);
+extern void snd_StopAllSounds(void);
+#if 0 /* merge_units */
+extern void snd_SetPlaybackMode(int a0);
+#endif /* merge_units */
+int snd_SetPlaybackMode(...); /* merge_units */
+
+
+extern int snd_FlushSoundCommands(void);
+
+void cGameSound_SetPlaybackMode(int unused, int a1) { extern void snd_SetPlaybackMode(int a0); /* merge_units */
+    snd_SetPlaybackMode(a1);
+}
+
+/* Calls two library routines, then polls snd_FlushSoundCommands until it returns 0. */
+void cGameSound_StopAllSounds(void) {
+    snd_StopAllSounds();
+    snd_StopAllStreams();
+    while (snd_FlushSoundCommands() != 0) {
+    }
+}
+static inline void merge_flush_func_001C9670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9670 */
+
+/* merge_units: begin func_001C96D0 */
+#pragma push /* merge_units */
+void SoundMgr_SetGroupsPaused(int a0, int a1) {
+    int cond;
+
+    cond = a1 == 0;
+    if (cond) goto L001C96F0;
+    a0 = 0 + -1;
+    snd_PauseAllSoundsInGroup(a0);
+    goto L001C96F8;
+L001C96F0:;
+    a0 = 0 + -1;
+    snd_ContinueAllSoundsInGroup(a0);
+L001C96F8:;
+    goto ret;
+ret:;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C96D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C96D0 */
+
+/* merge_units: begin func_001C9710 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+typedef struct E1C9710 { char pad[0x90]; void* ptr; unsigned char flag; char pad2[0x1B0 - 0x95]; } E1C9710;
+extern void snd_CloseVAGStreaming(void);
+extern void snd_UnloadBank(int);
+extern void cHogList_Close(void* a, const char* name);
+extern char D_0048B2F8[];
+extern char D_004FFB8C[];
+#if REGION_PAL
+#define D_0049F550 D_pal_004A6730 /* PAL format has a language suffix */
+#endif
+extern char D_0049F550[];
+extern char D_0049F570[];
+extern char D_0049F590[];
+#if REGION_PAL || REGION_KOR
+extern char* Loc_GetLanguageSuffix(void);
+#endif
+#pragma opt_propagation off
+void cGameSound_Unload(char* arg0) {
+    int i;
+    snd_StopAllSounds();
+    snd_StopAllStreams();
+    snd_CloseVAGStreaming();
+    {
+        E1C9710* e;
+        i = 0;
+        e = (E1C9710*)arg0;
+        do {
+            e[0].flag = 0; e[0].ptr = 0;
+            i += 8;
+            e[1].flag = 0; e[1].ptr = 0;
+            e[2].flag = 0; e[2].ptr = 0;
+            e[3].flag = 0; e[3].ptr = 0;
+            e[4].flag = 0; e[4].ptr = 0;
+            e[5].flag = 0; e[5].ptr = 0;
+            e[6].flag = 0; e[6].ptr = 0;
+            e[7].flag = 0; e[7].ptr = 0;
+            e += 8;
+        } while (i < 42);
+        e = &((E1C9710*)arg0)[i];
+        e[0].flag = 0; e[0].ptr = 0;
+        e[1].flag = 0; e[1].ptr = 0;
+    }
+    if (F_(arg0, 0x5494, int)) snd_UnloadBank(F_(arg0, 0x5494, int));
+    if (F_(arg0, 0x5490, int)) snd_UnloadBank(F_(arg0, 0x5490, int));
+    if (F_(arg0, 0x5498, int)) snd_UnloadBank(F_(arg0, 0x5498, int));
+    if (F_(arg0, 0x549C, int)) snd_UnloadBank(F_(arg0, 0x549C, int));
+    while (snd_FlushSoundCommands()) {
+    }
+    {
+    char a[0x80];
+    char b[0x80];
+    char c[0x80];
+    char* fs = D_004FFB8C;
+    /* Korean: both the voice and the second bank name carry the language suffix */
+    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()) REGION_KARG(Loc_GetLanguageSuffix()));
+    sprintf(b, D_0049F570 REGION_KARG(Loc_GetLanguageSuffix()));
+    sprintf(c, D_0049F590, g_LevelDirName);
+    cHogList_Close(fs, a);
+    cHogList_Close(fs, b);
+    cHogList_Close(fs, c);
+    }
+    F_(arg0, 0x54A8, int) = 0;
+    F_(arg0, 0x54AC, int) = 0;
+    F_(arg0, 0x54B0, int) = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C9710(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9710 */
+
+/* merge_units: begin func_001C98D0 */
+#pragma push /* merge_units */
+typedef struct Arc1C98D0 {
+    char pad0[0x84];
+    int f84;
+    char pad88[0x148 - 0x88];
+    char* f148;
+    unsigned char f14C;
+} Arc1C98D0;
+
+extern Arc1C98D0* cHogList_Open(void* a, char* name, int b, int c);
+#if 0 /* merge_units */
+extern int cHogFile_GetBlockIndex(Arc1C98D0* a, char* name, int c);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern int cHogFile_GetBlockOffset(Arc1C98D0* a, int idx);
+#endif /* merge_units */
+
+extern void snd_SetVAGStreamChannelRange(int, int, int);
+extern void snd_InitVAGStreamingEx(int, int, int, int);
+extern void snd_ResolveBankXREFS(void);
+extern int cHogList_Get(void* a, char* name);
+extern int snd_BankLoadByLoc(int loc, int size);
+#if 0 /* merge_units */
+extern signed char D_0048A330;
+#endif /* merge_units */
+#define D_0048A330 (*(signed char*)&D_0048A330) /* merge_units */
+
+#if REGION_PAL || REGION_KOR
+extern unsigned char Loc_GetLanguage(void);
+extern char* Loc_GetLanguageSuffix_eLanguage(unsigned char lang);
+#endif
+
+int cGameSound_Load(char* arg0) { extern int cHogFile_GetBlockIndex(Arc1C98D0* a, char* name, int c); extern int cHogFile_GetBlockOffset(Arc1C98D0* a, int idx); /* merge_units */
+    char snd[0x80];
+    char vag[0x80];
+    char vagloc[0x80];
+    char music[0x80];
+    char* fs = D_004FFB8C;
+    Arc1C98D0* arc;
+
+    snd_InitVAGStreamingEx(4, 0xE000, 1, 1);
+    D_0048A330 = 1;
+    snd_SetVAGStreamChannelRange(1, 0, 1);
+    snd_SetVAGStreamChannelRange(2, 2, 2);
+    snd_SetVAGStreamChannelRange(0xE, 2, 2);
+#if REGION_PAL || REGION_KOR
+    {
+        char* suf;
+        if (Loc_GetLanguage() == 1)
+            suf = Loc_GetLanguageSuffix_eLanguage(0);
+        else
+            suf = Loc_GetLanguageSuffix();
+        sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);
+        sprintf(vag, "%s\\%s\\SNDVAG%s.HOG", D_0048B2F8, g_LevelDirName, suf);
+        sprintf(vagloc, "ZMEDIA\\SNDVAG%s.HOG", suf);
+    }
+#else
+    sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);
+    sprintf(vag, "%s\\%s\\SNDVAG.HOG%s", D_0048B2F8, g_LevelDirName, Loc_GetLanguageSuffix());
+    sprintf(vagloc, "ZMEDIA\\SNDVAG%s.HOG", Loc_GetLanguageSuffix());
+#endif
+    sprintf(music, D_0049F590);
+    arc = cHogList_Open(fs, snd, 1, 0);
+    if (arc->f14C) {
+        if (cHogFile_GetBlockIndex(arc, "WEPS.BNK", 0) != -1) {
+            F_(arg0, 0x5494, int) = snd_BankLoadByLoc(arc->f84, F_(arc->f148, 0x10, int) + cHogFile_GetBlockOffset(arc, cHogFile_GetBlockIndex(arc, "WEPS.BNK", 0)));
+        }
+        if (cHogFile_GetBlockIndex(arc, "ENVIRON.BNK", 0) != -1) {
+            F_(arg0, 0x5490, int) = snd_BankLoadByLoc(arc->f84, F_(arc->f148, 0x10, int) + cHogFile_GetBlockOffset(arc, cHogFile_GetBlockIndex(arc, "ENVIRON.BNK", 0)));
+        }
+        if (cHogFile_GetBlockIndex(arc, "VOX.BNK", 0) != -1) {
+            F_(arg0, 0x5498, int) = snd_BankLoadByLoc(arc->f84, F_(arc->f148, 0x10, int) + cHogFile_GetBlockOffset(arc, cHogFile_GetBlockIndex(arc, "VOX.BNK", 0)));
+        }
+        if (cHogFile_GetBlockIndex(arc, "SHELL.BNK", 0) != -1) {
+            F_(arg0, 0x549C, int) = snd_BankLoadByLoc(arc->f84, F_(arc->f148, 0x10, int) + cHogFile_GetBlockOffset(arc, cHogFile_GetBlockIndex(arc, "SHELL.BNK", 0)));
+        }
+        cHogList_Close(fs, snd);
+        cHogList_Open(fs, vag, 1, 0);
+        F_(arg0, 0x54A8, int) = cHogList_Get(fs, vag);
+        cHogList_Open(fs, vagloc, 1, 0);
+        F_(arg0, 0x54AC, int) = cHogList_Get(fs, vagloc);
+        cHogList_Open(fs, music, 1, 0);
+        F_(arg0, 0x54B0, int) = cHogList_Get(fs, music);
+    }
+    snd_ResolveBankXREFS();
+    while (snd_FlushSoundCommands()) {
+    }
+    return 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_0048A330 /* merge_units */
+static inline void merge_flush_func_001C98D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C98D0 */
+
+/* merge_units: begin func_001C9BF0 */
+#pragma push /* merge_units */
+#define NULL 0
+#pragma mpwc_relax on
+int snd_SetReverbDepth(int, int, int);                        
+int snd_SetReverbType(int, int);                              
+#if 0 /* merge_units */
+int snd_SetPlaybackMode(int, int);
+#endif /* merge_units */
+
+                          
+int snd_SetMasterVolumeDucker(int, int *);                          
+extern char * g_OptionsRecord;
+
+void cGameSound_Init(char * arg0) { extern int snd_SetPlaybackMode(int, int); /* merge_units */
+    struct { int f10; int f14; int f18; int f1C; int f20; int f24[3]; } sl;
+    int var_a1;
+    char * temp_v0;
+    char * var_v1;
+
+    var_a1 = 0;
+    var_v1 = arg0;
+    F_(arg0, 0x5490, int) = 0;
+    F_(arg0, 0x5494, int) = 0;
+    F_(arg0, 0x5498, int) = 0;
+    F_(arg0, 0x549C, int) = 0;
+    F_(arg0, 0x54A0, int) = 0;
+    F_(arg0, 0x54A4, int) = 0;
+    do {
+        F_(var_v1, 0x94, signed char) = 0;
+        F_(var_v1, 0x90, int) = 0;
+        var_a1 += 8;
+        F_(var_v1, 0x244, signed char) = 0;
+        F_(var_v1, 0x240, int) = 0;
+        F_(var_v1, 0x3F4, signed char) = 0;
+        F_(var_v1, 0x3F0, int) = 0;
+        F_(var_v1, 0x5A4, signed char) = 0;
+        F_(var_v1, 0x5A0, int) = 0;
+        F_(var_v1, 0x754, signed char) = 0;
+        F_(var_v1, 0x750, int) = 0;
+        F_(var_v1, 0x904, signed char) = 0;
+        F_(var_v1, 0x900, int) = 0;
+        F_(var_v1, 0xAB4, signed char) = 0;
+        F_(var_v1, 0xAB0, int) = 0;
+        F_(var_v1, 0xC64, signed char) = 0;
+        F_(var_v1, 0xC60, int) = 0;
+        var_v1 += 0xD80;
+    } while (var_a1 < 0x2A);
+    temp_v0 = (char *)(var_a1 * 0x1B0) + (int)(arg0);
+    F_(temp_v0, 0x94, signed char) = 0;
+    F_(temp_v0, 0x90, int) = 0;
+    F_(temp_v0, 0x244, signed char) = 0;
+    F_(temp_v0, 0x240, int) = 0;
+    snd_SetPlaybackMode(F_(g_OptionsRecord, 0x14, int), var_a1);
+    snd_SetReverbType(1, 4);
+    snd_SetReverbDepth(1, 0xB21, 0xB21);
+    sl.f10 = 2;
+    sl.f24[0] = 0;
+    sl.f14 = -0xD;
+    sl.f1C = 0x8000;
+    sl.f18 = 0x8CCC;
+    sl.f20 = 0x10000;
+    snd_SetMasterVolumeDucker(0, &sl.f10);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C9BF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9BF0 */
+
+/* merge_units: begin func_001C9D00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+int* cMessage_Name(void* msg);
+extern int D_004F5370;
+extern int D_004F5378;
+extern int D_005436B0;
+extern int g_PlaySndMsgClass;
+#if 0 /* merge_units */
+extern int D_004F53C8;
+#endif /* merge_units */
+extern char D_004F53C8 []; /* merge_units */
+#define D_004F53C8 (*(int*)&D_004F53C8) /* merge_units */
+
+extern int D_004F53D8;
+extern int D_004F53E8;
+#if 0 /* merge_units */
+void cGameSound_Init(void*);
+#endif /* merge_units */
+namespace mu_func_001C9D00 { extern "C" void cGameSound_Init(void*); } /* merge_units */
+#define cGameSound_Init mu_func_001C9D00::cGameSound_Init /* merge_units */
+
+
+
+
+
+#if 0 /* merge_units */
+int cGameSound_Load(void*);
+#endif /* merge_units */
+namespace mu_func_001C9D00 { extern "C" int cGameSound_Load(void*); } /* merge_units */
+#define cGameSound_Load mu_func_001C9D00::cGameSound_Load /* merge_units */
+
+
+
+
+
+#if 0 /* merge_units */
+void cGameSound_NextFrame(void*);
+#endif /* merge_units */
+namespace mu_func_001C9D00 { extern "C" void cGameSound_NextFrame(void*); } /* merge_units */
+#define cGameSound_NextFrame mu_func_001C9D00::cGameSound_NextFrame /* merge_units */
+
+#if 0 /* merge_units */
+void cGameSound_PlaySound(void*, void*);
+#endif /* merge_units */
+namespace mu_func_001C9D00 { extern "C" void cGameSound_PlaySound(void*, void*); } /* merge_units */
+#define cGameSound_PlaySound mu_func_001C9D00::cGameSound_PlaySound /* merge_units */
+
+#if 0 /* merge_units */
+void cGameSound_StopSound(void*, void*);
+#endif /* merge_units */
+namespace mu_func_001C9D00 { extern "C" void cGameSound_StopSound(void*, void*); } /* merge_units */
+#define cGameSound_StopSound mu_func_001C9D00::cGameSound_StopSound /* merge_units */
+
+#if 0 /* merge_units */
+void cGameSound_PauseMusic(void*, unsigned char);
+#endif /* merge_units */
+namespace mu_func_001C9D00 { extern "C" void cGameSound_PauseMusic(void*, unsigned char); } /* merge_units */
+#define cGameSound_PauseMusic mu_func_001C9D00::cGameSound_PauseMusic /* merge_units */
+
+int cSystem_HandleMessage(void*, void*);
+}
+struct Msg { char pad[0x24]; unsigned char b24; char pad2[0xB]; char data[1]; };
+extern "C" unsigned char cGameSound_HandleMessage(void* self, Msg* msg)
+{
+    unsigned char r = 1;
+    int t = *cMessage_Name(msg);
+    if (t == D_004F5370) {
+        cGameSound_Init(self);
+    } else if (t = *cMessage_Name(msg), t == D_004F5378) {
+        cGameSound_Load(self);
+    } else if (t = *cMessage_Name(msg), t == D_005436B0) {
+        cGameSound_NextFrame(self);
+    } else if (t = *cMessage_Name(msg), t == g_PlaySndMsgClass) {
+        cGameSound_PlaySound(self, msg->data);
+    } else if (t = *cMessage_Name(msg), t == D_004F53C8) {
+        cGameSound_PlaySound(self, msg->data);
+    } else if (t = *cMessage_Name(msg), t == D_004F53D8) {
+        cGameSound_StopSound(self, msg->data);
+    } else if (t = *cMessage_Name(msg), t == D_004F53E8) {
+        cGameSound_PauseMusic(self, msg->b24);
+    } else {
+        r = cSystem_HandleMessage(self, msg);
+    }
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004F53C8 /* merge_units */
+#undef cGameSound_Init /* merge_units */
+#undef cGameSound_Load /* merge_units */
+#undef cGameSound_NextFrame /* merge_units */
+#undef cGameSound_PlaySound /* merge_units */
+#undef cGameSound_StopSound /* merge_units */
+#undef cGameSound_PauseMusic /* merge_units */
+static inline void merge_flush_func_001C9D00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9D00 */
+
+/* merge_units: begin func_001C9EA0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Sound manager receiver constructor.
+ */
+
+
+/* SoundMgr vtable */
+#if 0 /* merge_units */
+extern void cGameSound_HandleMessage();
+#endif /* merge_units */
+
+
+
+
+extern void cSystem_ScriptGetObjectId();
+extern void cSystem_ScriptGetRealObj();
+extern void cSystem_SendCreated();
+extern void cSystem_NetActivate();
+extern void cSystem_NetDeactivate();
+extern void cSystem_NetEnable();
+extern void cSystem_NetDisable();
+extern void cSystem_IsDeliverable();
+extern void cSystem_IsNetworked();
+#if 0 /* merge_units */
+extern void cGameSound_dtor();
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct O1CA750; /* merge_units */
+#pragma pop /* merge_units */
+struct O1CA750* cGameSound_dtor(struct O1CA750* self, short deleteFlag); /* merge_units */
+
+
+
+extern void cSystem_getSOBJClassId();
+extern void cSystem_ScriptHandleMessage();
+void * const D_004DACB0[16] = { (void*)0x0, (void*)0x0, (void*)cGameSound_dtor, (void*)cGameSound_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+/* receiver registration data */
+extern char D_004F2CC0[];
+extern void* cSystem_ctor(void* self, void* info);
+extern void* __construct_array(void* array, void* ctor, void* dtor, int size, int count);
+#if 0 /* merge_units */
+extern void* cGameSound_tSndFxPlayList_dtor(void* channel, int flags);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct P1C9F10; /* merge_units */
+#pragma pop /* merge_units */
+struct P1C9F10* cGameSound_tSndFxPlayList_dtor(struct P1C9F10* self, short deleteFlag); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void* cGameSound_tSndFxPlayList_ctor(void* channel);
+#endif /* merge_units */
+char* cGameSound_tSndFxPlayList_ctor(char* self); /* merge_units */
+
+
+
+
+SoundMgr* cGameSound_ctor(SoundMgr* self) { extern void* cGameSound_tSndFxPlayList_dtor(void* channel, int flags); extern void* cGameSound_tSndFxPlayList_ctor(void* channel); /* merge_units */
+    cSystem_ctor(self, D_004F2CC0);
+    self->vtable = ((char*)D_004DACB0);
+    __construct_array(self->channels, cGameSound_tSndFxPlayList_ctor, cGameSound_tSndFxPlayList_dtor, sizeof(SoundChannel), 50);
+    self->unk54A8 = 0;
+    self->unk54AC = 0;
+    self->unk54B0 = 0;
+    self->unk20 = 0;
+    return self;
+}
+static inline void merge_flush_func_001C9EA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9EA0 */
+
+/* merge_units: begin func_001C9F10 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+#include "SFOLobby_helpers.h"
+
+#pragma cplusplus on
+extern "C" {
+void* cFileMan_dtor(void* member, short flags);
+void operator_delete(void* p);
+}
+struct P1C9F10 { char pad[0x20]; char payload[0x48]; char memberA[0x9C]; char memberB[4]; };
+extern "C" P1C9F10* cGameSound_tSndFxPlayList_dtor(P1C9F10* self, short deleteFlag)
+{
+    if (self) {
+        if (self->payload) {
+            cFileMan_dtor(self->memberB, -1);
+            cFileMan_dtor(self->memberA, -1);
+        }
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C9F10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9F10 */
+
+/* merge_units: begin func_001C9F80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct H1C9F80 { int v; };
+struct P1C9F80 {
+    int id;
+    char pad04[0xC];
+    __int128 mask;
+    int w20;
+    H1C9F80 h24;
+    char pad28[8];
+    int w30, w34, w38;
+    char pad3C[0x0C];
+    char memberA[0x9C];
+    char memberB[0x9C];
+    int w180;
+    short h184;
+    unsigned char b186;
+};
+extern "C" void cFileMan_ctor_void(void* m);
+/* constructor: reset two members, ids, mask, handle (copied through a stack temp) */
+#pragma push
+#pragma opt_propagation off
+extern "C" char* cGameSound_tSndFxPlayList_ctor(char* self)
+{
+    P1C9F80* p;
+    *(int*)(self + 0x44) = -2;
+    *(int*)(self + 0x40) = 0;
+    p = (P1C9F80*)(self + 0x20);
+    cFileMan_ctor_void(p->memberA);
+    cFileMan_ctor_void(p->memberB);
+    p->id = -1;
+    p->mask = -1;
+    p->w20 = 0;
+    { H1C9F80 h; H1C9F80* hp = &h; h.v = -1; p->h24 = *hp; }
+    p->w30 = 0;
+    p->w34 = 0;
+    p->w38 = 0;
+    p->h184 = -1;
+    p->w180 = 0;
+    p->b186 = 0;
+    return self;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C9F80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C9F80 */
+
+/* merge_units: begin func_001CA010 */
+#pragma push /* merge_units */
+typedef struct VoiceA010 { char pad[0xC]; int id; } VoiceA010;
+typedef struct SoundActionA010 {
+    int type;
+    char pad04[0xC];
+    char name[0x10];
+    VoiceA010* voice;
+    int voiceId;
+    char pad28[8];
+    int x30;
+    int x34;
+    int x38;
+    char pad3C[0x180 - 0x3C];
+    int x180;
+    short x184;
+} SoundActionA010;
+static inline void MemClearA010(void* d0, int n0) { int n = n0; void* dst = d0;
+    asm {
+        .set noreorder
+        blez n, done
+        nop
+        andi $v1, dst, 0xF
+        andi $v0, n, 0xF
+        or $v1, $v1, $v0
+        nop
+        bgtz $v1, bytes
+        srl $v0, n, 4
+        nop
+        blez $v0, bytes
+        nop
+        nop
+    quads:
+        addi $v0, $v0, -1
+        sq $zero, 0(dst)
+        bgtz $v0, quads
+        addiu dst, dst, 0x10
+        b done
+        nop
+    bytes:
+        addi n, n, -1
+        sb $zero, 0(dst)
+        bgtz n, bytes
+        addiu dst, dst, 1
+        .set reorder
+    done:
+    }
+}
+void cSndFx_SetSndFx(SoundActionA010* p, int type, const char* name, VoiceA010* voice, int x180) { extern void Libc_Strcpy(char*, const char*); /* merge_units */
+    int tmp;
+    int* r;
+    p->type = type;
+    p->voice = voice;
+    if (voice) {
+        r = &voice->id;
+    } else {
+        tmp = -1;
+        r = &tmp;
+    }
+    p->voiceId = *r;
+    p->x30 = 0;
+    p->x34 = 0;
+    p->x38 = 0;
+    p->x180 = x180;
+    p->x184 = -1;
+    MemClearA010(p->name, 0x10);
+    Libc_Strcpy(p->name, name);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001CA010(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA010 */
+
+/* merge_units: begin func_001CA0E0 */
+#pragma push /* merge_units */
+#pragma opt_foldconstants off
+#pragma cplusplus on
+struct VecA0E0 {
+    int v[4];
+    VecA0E0& operator=(const VecA0E0& o) { VecA0E0* d = this; const VecA0E0* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+typedef struct VoiceA0E0 { char pad[0xC]; int id; } VoiceA0E0;
+typedef struct SoundActionA0E0 {
+    int type;
+    char pad04[0xC];
+    char name[0x10];
+    VoiceA0E0* voice;
+    int voiceId;
+    char pad28[8];
+    VecA0E0 pos;
+    char pad40[0x180 - 0x40];
+    int x180;
+    short x184;
+    char x186;
+} SoundActionA0E0;
+#if 0 /* merge_units */
+extern "C" void Libc_Strcpy(char* dst, const char* src);
+#endif /* merge_units */
+namespace mu_func_001CA0E0 { extern "C" void Libc_Strcpy(char* dst, const char* src); } /* merge_units */
+#define Libc_Strcpy mu_func_001CA0E0::Libc_Strcpy /* merge_units */
+
+
+
+
+static inline void MemClearA0E0(void* d0, int n0) { int n = n0; void* dst = d0;
+    asm {
+        .set noreorder
+        blez n, done
+        nop
+        andi $a0, dst, 0xF
+        andi $v0, n, 0xF
+        or $a0, $a0, $v0
+        nop
+        bgtz $a0, bytes
+        srl $v0, n, 4
+        nop
+        blez $v0, bytes
+        nop
+        nop
+    quads:
+        addi $v0, $v0, -1
+        sq $zero, 0(dst)
+        bgtz $v0, quads
+        addiu dst, dst, 0x10
+        b done
+        nop
+    bytes:
+        addi n, n, -1
+        sb $zero, 0(dst)
+        bgtz n, bytes
+        addiu dst, dst, 1
+        .set reorder
+    done:
+    }
+}
+extern "C" void cFileMan_ctor_void(void* p);
+
+
+
+static inline void SetVoice(SoundActionA0E0* p, VoiceA0E0* voice) {
+    int tmp;
+    int* r;
+    p->voice = voice;
+    if (voice) {
+        r = &voice->id;
+    } else {
+        tmp = -1;
+        r = &tmp;
+    }
+    p->voiceId = *r;
+}
+extern "C" SoundActionA0E0* cSndFx_ctor_int_charP_cVectorR_int(SoundActionA0E0* p, int type, const char* name, VecA0E0* pos, int x180) {
+    p->voiceId = -2;
+    p->voice = 0;
+    cFileMan_ctor_void((char*)p + 0x48);
+    cFileMan_ctor_void((char*)p + 0xE4);
+    p->type = type;
+    SetVoice(p, 0);
+    p->pos = *pos;
+    p->x180 = x180;
+    p->x184 = -1;
+    MemClearA0E0(p->name, 0x10);
+    Libc_Strcpy(p->name, name);
+    p->x186 = 0;
+    return p;
+}
+#undef Libc_Strcpy /* merge_units */
+static inline void merge_flush_func_001CA0E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA0E0 */
+
+/* merge_units: begin func_001CA210 */
+#pragma push /* merge_units */
+typedef struct VoiceA210 { char pad[0xC]; int id; } VoiceA210;
+typedef struct SoundActionA210 {
+    int type;
+    char pad04[0xC];
+    char name[0x10];
+    VoiceA210* voice;
+    int voiceId;
+    char pad28[8];
+    int x30;
+    int x34;
+    int x38;
+    char pad3C[0x180 - 0x3C];
+    int x180;
+    short x184;
+    char x186;
+} SoundActionA210;
+#if 0 /* merge_units */
+extern void Libc_Strcpy(char* dst, const char* src);
+#endif /* merge_units */
+
+
+
+
+static inline void MemClearA210(void* d0, int n0) { int n = n0; void* dst = d0;
+    asm {
+        .set noreorder
+        blez n, done
+        nop
+        andi $v1, dst, 0xF
+        andi $v0, n, 0xF
+        or $v1, $v1, $v0
+        nop
+        bgtz $v1, bytes
+        srl $v0, n, 4
+        nop
+        blez $v0, bytes
+        nop
+        nop
+    quads:
+        addi $v0, $v0, -1
+        sq $zero, 0(dst)
+        bgtz $v0, quads
+        addiu dst, dst, 0x10
+        b done
+        nop
+    bytes:
+        addi n, n, -1
+        sb $zero, 0(dst)
+        bgtz n, bytes
+        addiu dst, dst, 1
+        .set reorder
+    done:
+    }
+}
+extern void cFileMan_ctor_void(void* p);
+
+
+
+SoundActionA210* cSndFx_ctor_int_charP_cGOBJP_int(SoundActionA210* p, int type, const char* name, VoiceA210* voice, int x180) { extern void Libc_Strcpy(char* dst, const char* src); /* merge_units */
+    int tmp;
+    int* r;
+    p->voiceId = -2;
+    p->voice = 0;
+    cFileMan_ctor_void((char*)p + 0x48);
+    cFileMan_ctor_void((char*)p + 0xE4);
+    p->type = type;
+    p->voice = voice;
+    if (voice) {
+        r = &voice->id;
+    } else {
+        tmp = -1;
+        r = &tmp;
+    }
+    p->voiceId = *r;
+    p->x184 = -1;
+    p->x180 = x180;
+    p->x30 = 0;
+    p->x34 = 0;
+    p->x38 = 0;
+    MemClearA210(p->name, 0x10);
+    Libc_Strcpy(p->name, name);
+    p->x186 = 0;
+    return p;
+}
+static inline void merge_flush_func_001CA210(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA210 */
+
+/* merge_units: begin func_001CA340 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cStopAllQuipsMsg virtual slots.
+ */
+
+
+extern int D_004F2CF0; /* cStopAllQuipsMsg script type key */
+
+void cStopAllQuipsMsg_v04(void) {
+}
+
+int cStopAllQuipsMsg_v05(void) {
+    return D_004F2CF0;
+}
+static inline void merge_flush_func_001CA340(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA340 */
+
+/* merge_units: begin func_001CA360 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "net_msg_clone.h"
+#pragma pop
+#include "net_write_two_words.h"
+
+#pragma cplusplus on
+extern "C" {
+char D_0049F708[] = "gameSound.cc";
+}
+DEFINE_NET_MSG_CLONE_PV(cPlayQuipMsg_Clone, 0x24, D_0049F708, REGION_KSEL(REGION_SEL(0x6D0, 0x6d6), 0x6d6), D_004DAC50, (void)0)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001CA360(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA360 */
+
+/* merge_units: begin func_001CA470 */
+#pragma push /* merge_units */
+/* Serialize the two 32-bit message fields. */
+DEFINE_NET_WRITE_TWO_WORDS(cPlayQuipMsg_Pack)
+static inline void merge_flush_func_001CA470(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA470 */
+
+/* merge_units: begin func_001CA5C0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cPlayQuipMsg virtual slot.
+ */
+
+
+extern int D_004F2D08; /* cPlayQuipMsg script type key */
+
+int cPlayQuipMsg_v05(void) {
+    return D_004F2D08;
+}
+static inline void merge_flush_func_001CA5C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA5C0 */
+
+/* merge_units: begin func_001CA5D0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "vt8_chain_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+/* Clone a network message. */
+extern "C" {
+char D_0049F6F8[] = "gameSound.cc";
+}
+DEFINE_NET_MSG_CLONE(cStopAllQuipsMsg_Clone, 0x2C, D_0049F6F8, REGION_KSEL(REGION_SEL(0x6F0, 0x6f6), 0x6f6), D_004DAC70, NMC_W(0x24); NMC_W(0x28))
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001CA5D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA5D0 */
+
+/* merge_units: begin cStopVagCB_dtor */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_VT8_CHAIN_DTOR(cStopVagCB_dtor, D_004DAC90, D_004D9DE0)
+static inline void merge_flush_cStopVagCB_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cStopVagCB_dtor */
+
+/* merge_units: begin func_001CA750 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern void* const D_004DACB0[];
+void __destroy_array(void* p, void* dtor, int size, int n);
+#if 0 /* merge_units */
+void* cGameSound_tSndFxPlayList_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+namespace mu_func_001CA750 { extern "C" void* cGameSound_tSndFxPlayList_dtor(void* self, short deleteFlag); } /* merge_units */
+#define cGameSound_tSndFxPlayList_dtor mu_func_001CA750::cGameSound_tSndFxPlayList_dtor /* merge_units */
+
+
+
+void* cSystem_dtor(void* self, short flags);
+
+}
+struct O1CA750 { void* vtable; char pad[0x2C]; char items[0x32][0x1B0]; };
+extern "C" O1CA750* cGameSound_dtor(O1CA750* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004DACB0);
+        __destroy_array(self->items, (void*)cGameSound_tSndFxPlayList_dtor, 0x1B0, 0x32);
+        cSystem_dtor(self, 0);
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cGameSound_tSndFxPlayList_dtor /* merge_units */
+static inline void merge_flush_func_001CA750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001CA750 */

@@ -1,10 +1,311 @@
 /*
- * SFOGame/Source/hud: 13 files, 00243430-00243460
+ * SFOGame/Source/hud: 21 files, 00242900-00243430
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00243430 */
+/* merge_units: begin func_00242900 */
+#pragma push /* merge_units */
+#include "region.h"
+
+#pragma cplusplus on
+#include "types.h"
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC00242900 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(...); };
+extern "C" {
+int cGameSystem_PauseGame(...);                            
+int cJoystick_Debounce(...);                               
+int Gui_Manager(...);                                
+void **Gui_Canvas(...);                             
+int GuiManager_FindOpenGui(...);                        
+#if 0 /* merge_units */
+extern char g_Game;
+#endif /* merge_units */
+extern char g_Game []; /* merge_units */
+#define g_Game (*(char*)&g_Game) /* merge_units */
+
+extern unsigned char D_004FFBB7;
+#if 0 /* merge_units */
+extern char D_0055A300;
+#endif /* merge_units */
+extern char D_0055A300 []; /* merge_units */
+#define D_0055A300 (*(char*)&D_0055A300) /* merge_units */
+
+}
+#pragma push
+#pragma opt_common_subs off
+extern "C" void cHud_DeactivateObjectiveMenu(char * arg0) {
+    int temp_v0;
+    int temp_v0_3;
+    void **temp_v0_2;
+    void **temp_v0_4;
+
+    if (F_(arg0, 0x6A8, unsigned char) != 0) {
+        temp_v0 = GuiManager_FindOpenGui(Gui_Manager(), "GuiStartMenu");
+        if (temp_v0 != 0) {
+            temp_v0_2 = Gui_Canvas();
+            ((VC00242900 *)(temp_v0_2))->v24(temp_v0);
+        }
+        temp_v0_3 = GuiManager_FindOpenGui(Gui_Manager(), "GuiStartMenuBackdrop");
+        if (temp_v0_3 != 0) {
+            temp_v0_4 = Gui_Canvas();
+            ((VC00242900 *)(temp_v0_4))->v24(temp_v0_3);
+        }
+        cJoystick_Debounce(&D_0055A300);
+        if (D_004FFBB7 != 0) {
+            cGameSystem_PauseGame(&g_Game, 0);
+        }
+        F_(arg0, 0x6A8, unsigned char) = 0U;
+    }
+}
+#pragma pop
+#undef g_Game /* merge_units */
+#undef D_0055A300 /* merge_units */
+static inline void merge_flush_func_00242900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242900 */
+
+/* merge_units: begin func_002429F0 */
+#pragma push /* merge_units */
+#include "vslot_pad.h"
+
+/* library prototypes shared by the blocks below (C linkage) */
+int cMemMan_Deallocate();
+
+#pragma cplusplus on
+struct Obj2426 { char pad[0x6A4]; void* snd; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; };
+class Mgr2427 {
+public:
+    VPAD16(a) VPAD4(b) VPAD2(c) VPAD1(d) virtual void s23(void* x, int y);
+};
+extern "C" {
+#if 0 /* merge_units */
+void* Gui_Manager(void);
+#endif /* merge_units */
+namespace mu_func_002429F0 { extern "C" void* Gui_Manager(void); } /* merge_units */
+#define Gui_Manager mu_func_002429F0::Gui_Manager /* merge_units */
+
+
+#if 0 /* merge_units */
+Mgr2427* Gui_Canvas(void);
+#endif /* merge_units */
+namespace mu_func_002429F0 { extern "C" Mgr2427* Gui_Canvas(void); } /* merge_units */
+#define Gui_Canvas mu_func_002429F0::Gui_Canvas /* merge_units */
+
+
+void* GuiManager_OpenGui(void* a, void* b, void* c);
+#if 0 /* merge_units */
+void cGameSystem_PauseGame(void* p, int v);
+#endif /* merge_units */
+namespace mu_func_002429F0 { extern "C" void cGameSystem_PauseGame(void* p, int v); } /* merge_units */
+#define cGameSystem_PauseGame mu_func_002429F0::cGameSystem_PauseGame /* merge_units */
+
+
+void cHud_DeactivateMap(Obj2426* s);
+int Hud_IsGuiFocused(Obj2426* s);
+#if 0 /* merge_units */
+void cJoystick_Debounce(void* p);
+#endif /* merge_units */
+namespace mu_func_002429F0 { extern "C" void cJoystick_Debounce(void* p); } /* merge_units */
+#define cJoystick_Debounce mu_func_002429F0::cJoystick_Debounce /* merge_units */
+
+
+void GuiGameScreen_ActivateWeaponSelect(void* p, int v);
+void cHeadSet_Record(int v);
+#if 0 /* merge_units */
+extern char g_Game[];
+#endif /* merge_units */
+#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern char D_0055A300[];
+#endif /* merge_units */
+#define D_0055A300 (*(char (*)[])&D_0055A300) /* merge_units */
+
+
+extern char D_004A7260[];
+extern char D_004A7248[];
+}
+extern "C" void cHud_ActivateObjectiveMenu(Obj2426* s) {
+    if (s->b6A8) return;
+    cGameSystem_PauseGame(g_Game, 1);
+    if (s->b6A9) cHud_DeactivateMap(s);
+    if (!Hud_IsGuiFocused(s)) cJoystick_Debounce(D_0055A300);
+    {
+        void* x = GuiManager_OpenGui(Gui_Manager(), D_004A7260, "GAMEBACK");
+        Gui_Canvas()->s23(x, -1);
+    }
+    {
+        void* x = GuiManager_OpenGui(Gui_Manager(), D_004A7248, "INGAMENU");
+        Gui_Canvas()->s23(x, 0);
+    }
+    GuiGameScreen_ActivateWeaponSelect(s->snd, 0);
+    cHeadSet_Record(0);
+    s->b6A8 = 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef Gui_Manager /* merge_units */
+#undef Gui_Canvas /* merge_units */
+#undef cGameSystem_PauseGame /* merge_units */
+#undef cJoystick_Debounce /* merge_units */
+#undef g_Game /* merge_units */
+#undef D_0055A300 /* merge_units */
+static inline void merge_flush_func_002429F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002429F0 */
+
+/* merge_units: begin func_00242B00 */
+#pragma push /* merge_units */
+typedef struct C1Hud_242B { char p0[0x100]; char list[0x6E4 - 0x100]; int owner; } C1Hud_242B;
+extern void cInfoBar_AddMessage(void* list, void* item, int owner, int a, int b);
+void cHud_Message(C1Hud_242B* h, void* item)
+{
+    if (item)
+        cInfoBar_AddMessage(h->list, item, h->owner, 1, 0);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00242B00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242B00 */
+
+/* merge_units: begin func_00242B40 */
+#pragma push /* merge_units */
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+void Alloc_Lock(int id);
+void EnableIntc(int id);
+typedef struct Msg_242B40 { void* vtable; char pad[0x18]; int x1C; unsigned char x20; char pad21[3]; unsigned char x24; char pad25[3]; int key; char pad2C[0x18]; int id; unsigned char flag; unsigned char x49; } Msg_242B40;
+typedef struct Ent_242B40 { int key; int x4; int id; int c; int d; } Ent_242B40;
+typedef struct Node_242B40 { struct Node_242B40* prev; struct Node_242B40* next; Ent_242B40* ent; } Node_242B40;
+typedef struct It_242B40 { Node_242B40* n; } It_242B40;
+
+extern unsigned char g_IsMultiplayer;
+extern char D_0051EE48[];
+extern char D_004DE0F0[];
+extern char D_004A7210[];
+#if 0 /* merge_units */
+void cMessage_ctor_cMessageNameR(Msg_242B40* m, void* type);
+#endif /* merge_units */
+void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242B40* m, int b, int c);
+#endif /* merge_units */
+void cNetObj_SendMessage_int_cMessageR_int_int(int, void*, int, int); /* merge_units */
+
+
+
+void* cMessage_dtor(void* m, short flags);
+
+#if 0 /* merge_units */
+void std_list_tCalloutPtr_begin(It_242B40* out, char* l);
+#endif /* merge_units */
+void std_list_tCalloutPtr_begin(); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+void std_list_tCalloutPtr_end_void(It_242B40* out, char* l);
+#endif /* merge_units */
+void std_list_tCalloutPtr_end_void(void*, char*); /* merge_units */
+
+#if 0 /* merge_units */
+void cLListIterator_tCalloutPtr_ctor(It_242B40* out, It_242B40* in);
+#endif /* merge_units */
+void cLListIterator_tCalloutPtr_ctor(void*, void*); /* merge_units */
+
+void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(It_242B40* out, It_242B40* in);
+void std_list_deleter_voidPtr_erase_listdeleter(It_242B40* out, char* l, It_242B40* pos);
+void cAnimator_SetFrame(int a, float f);
+void cInterfaceElement_Activate(int a, int b);
+void cInterfaceElement_SetText(int a, int b);
+#if 0 /* merge_units */
+void cIE_GOBJ_AnimateOff(int a);
+#endif /* merge_units */
+int cIE_GOBJ_AnimateOff(int); /* merge_units */
+
+
+static inline void BeginI_(It_242B40* out, char* l) { extern void cLListIterator_tCalloutPtr_ctor(It_242B40* out, It_242B40* in); /* merge_units */ It_242B40 t; std_list_tCalloutPtr_begin(&t, l); cLListIterator_tCalloutPtr_ctor(out, &t); }
+static inline void Begin_(It_242B40* out, char* l) { BeginI_(out, l); }
+static inline void EndI_(It_242B40* out, char* l) { extern void std_list_tCalloutPtr_end_void(It_242B40* out, char* l); extern void cLListIterator_tCalloutPtr_ctor(It_242B40* out, It_242B40* in); /* merge_units */ It_242B40 t; std_list_tCalloutPtr_end_void(&t, l); cLListIterator_tCalloutPtr_ctor(out, &t); }
+static inline void End_(It_242B40* out, char* l) { EndI_(out, l); }
+static inline void EraseI_(char* l, Node_242B40* n) { It_242B40 ac; It_242B40 a8; It_242B40 a4; ac.n = n; std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&a4, &ac); std_list_deleter_voidPtr_erase_listdeleter(&a8, l, &a4); }
+
+#pragma opt_dead_assignments off
+int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
+{ extern void cMessage_ctor_cMessageNameR(Msg_242B40* m, void* type); extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242B40* m, int b, int c); extern void cIE_GOBJ_AnimateOff(int a); /* merge_units */
+    Msg_242B40 m;
+    It_242B40 it;
+    It_242B40 b8;
+    It_242B40 b4;
+    int gap;
+    if (g_IsMultiplayer && send) {
+        cMessage_ctor_cMessageNameR(&m, D_0051EE48);
+        m.vtable = D_004DE0F0;
+        m.x24 = 1;
+        m.key = *key;
+        m.x1C = 0x40;
+        m.x20 = 4;
+        m.id = id;
+        m.flag = flag;
+        m.x49 = 0;
+        cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
+        m.vtable = D_004DE0F0;
+        cMessage_dtor(&m, 0);
+    }
+    { int* p = &gap; }
+    Begin_(&b8, o + 0x6E8);
+    for (it = b8; End_(&b4, o + 0x6E8), it.n != b4.n; it.n = it.n->next) {
+        if (it.n->ent->key == *key && id == it.n->ent->id) {
+            Ent_242B40* e;
+            if (flag) {
+                cAnimator_SetFrame(it.n->ent->c, 0.0f);
+                cInterfaceElement_Activate(it.n->ent->c, 0);
+            }
+            e = it.n->ent;
+            {
+                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                g_ProfileLockDepth++;
+                if (e) {
+                    if (e->c)
+                        cInterfaceElement_SetText(e->c, 0);
+                    if (e->d)
+                        cIE_GOBJ_AnimateOff(e->d);
+                }
+                cMemMan_Deallocate(0, e, D_004A7210, REGION_KSEL(REGION_SEL(0x55F, 0x562), 0x562));
+                if (g_ProfileLockEnabled) EnableIntc(9);
+                g_ProfileLockDepth--;
+            }
+            EraseI_(o + 0x6E8, it.n);
+            return 1;
+        }
+    }
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00242B40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242B40 */
+
+/* merge_units: begin func_00242DD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+
+DEFINE_VTABLE_BASE_DTOR(cNetCalloutMsg_dtor, D_004DE0F0, cMessage_dtor)
+static inline void merge_flush_func_00242DD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242DD0 */
+
+/* merge_units: begin func_00242E30 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -12,7 +313,270 @@
  * until real names are known.
  */
 
-#include "types.h"
+
+void std_list_tCalloutPtr_begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+static inline void merge_flush_func_00242E30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242E30 */
+
+/* merge_units: begin func_00242E40 */
+#pragma push /* merge_units */
+typedef struct Msg_242E40 {
+    void* vt; char pad04[0x18]; int w1C; signed char kind; char pad21[3]; signed char b24; char pad25[3];
+    int id; float f0; float f1; char key[16]; int a3; signed char c0; signed char c1;
+} Msg_242E40;
+extern int nGlobalization_GetString_charP(char* key);
+#if 0 /* merge_units */
+extern void cHud_SetCallout(int a0, int* a1, float f0, float f1, int text, int a3, signed char c0, signed char c1);
+#endif /* merge_units */
+int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, int big, signed char kind); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg_242E40* m, void* type);
+#endif /* merge_units */
+
+
+
+extern char* strncpy(char*, const char*, unsigned int);
+#if 0 /* merge_units */
+extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242E40* m, int b, int c);
+#endif /* merge_units */
+
+
+
+extern void* cMessage_dtor(void* m, short f);
+
+
+
+void cHud_SetCalloutLabel(int a0, int* a1, float f0, float f1, char* key, int a3, signed char c0, signed char c1, int send)
+{ extern void cHud_SetCallout(int a0, int* a1, float f0, float f1, int text, int a3, signed char c0, signed char c1); extern void cMessage_ctor_cMessageNameR(Msg_242E40* m, void* type); extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242E40* m, int b, int c); /* merge_units */
+    int text = nGlobalization_GetString_charP(key);
+    if (text) {
+        cHud_SetCallout(a0, a1, f0, f1, text, a3, c0, c1);
+        if (g_IsMultiplayer && send) {
+            Msg_242E40 m;
+            Msg_242E40* p = &m;
+            cMessage_ctor_cMessageNameR(p, D_0051EE48);
+            m.b24 = 0;
+            m.vt = D_004DE0F0;
+            m.id = *a1;
+            m.f0 = f0;
+            m.f1 = f1;
+            m.a3 = a3;
+            m.c0 = c0;
+            m.c1 = c1;
+            if (key) {
+                strncpy(p->key, key, 16);
+            }
+            m.w1C = 0x40;
+            m.kind = 4;
+            cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
+            m.vt = D_004DE0F0;
+            cMessage_dtor(&m, 0);
+        }
+    }
+}
+static inline void merge_flush_func_00242E40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242E40 */
+
+/* merge_units: begin func_00242FA0 */
+#pragma push /* merge_units */
+typedef struct Ent_242FA0 { int key; float f4; int id; int c; int d; int x14; signed char x18; } Ent_242FA0;
+typedef struct Node_242FA0 { struct Node_242FA0* prev; struct Node_242FA0* next; Ent_242FA0* ent; } Node_242FA0;
+typedef struct It_242FA0 { Node_242FA0* n; } It_242FA0;
+typedef struct Buf_242FA0 { float v[4]; } Buf_242FA0;
+extern char D_004A7508[];
+extern char D_004A7510[];
+extern char D_004A7518[];
+extern int D_004F7D90;
+extern int D_004F7DAC;
+extern int D_004F7DB0;
+extern char D_00587D90[];
+extern char D_00587DA0[];
+extern char D_00587DB0[];
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void* opNew_uint_int_charP_int(int size, int pool, char* file, int line);
+void cObjectId_ctor_cObjectIdR(void* dst, void* src);
+#if 0 /* merge_units */
+void std_list_tCalloutPtr_begin(It_242FA0* out, char* l);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+void std_list_tCalloutPtr_end_void(It_242FA0* out, char* l);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+void cLListIterator_tCalloutPtr_ctor(It_242FA0* out, It_242FA0* in);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+void std_list_tCalloutPtr_push_back(char* l, Ent_242FA0** v);
+#endif /* merge_units */
+struct ListPos; struct ListPos * std_list_tCalloutPtr_push_back(); /* merge_units */
+
+#if 0 /* merge_units */
+void TextObj_SetWrap(float f, int h);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct X3460; /* merge_units */
+#pragma pop /* merge_units */
+void TextObj_SetWrap(struct X3460* t, float x); /* merge_units */
+
+#if 0 /* merge_units */
+void TextObj_SetAlign(int h, int v);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct HudElement; /* merge_units */
+#pragma pop /* merge_units */
+void TextObj_SetAlign(struct HudElement* self, char value); /* merge_units */
+
+#if 0 /* merge_units */
+void TextObj_SetEllipsis(int h, int v);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct HudElement; /* merge_units */
+#pragma pop /* merge_units */
+void TextObj_SetEllipsis(struct HudElement* self, char value); /* merge_units */
+
+#if 0 /* merge_units */
+int cInterfaceElement_GetTextArea(int c);
+#endif /* merge_units */
+int cInterfaceElement_GetTextArea(); /* merge_units */
+
+#if 0 /* merge_units */
+int cPROJECTED_GOBJ_ctor(void* self, int c, int* key);
+#endif /* merge_units */
+void * cPROJECTED_GOBJ_ctor(); /* merge_units */
+#define cPROJECTED_GOBJ_ctor(...) ((int)cPROJECTED_GOBJ_ctor(__VA_ARGS__)) /* merge_units */
+
+int cIE_GOBJ_ctor(void* self, int c, int* key);
+#if 0 /* merge_units */
+void nHud_ComputeColor(Buf_242FA0* out, float t);
+#endif /* merge_units */
+void nHud_ComputeColor(void*, float); /* merge_units */
+
+int TextObj_GetLineCount(int h);
+void cTextArea_SetColor(int a, char* b);
+void cInterfaceElement_SetText(int c, int a);
+void cInterfaceElement_SetFilterColor(int c, void* b);
+void cInterfaceElement_Activate(int c, int a);
+void cIE_GOBJ_SetHost(int d, Ent_242FA0* e, int id);
+int cInterfaceModel_CreateInstance(int a);
+void cAnimator_AnimateTo(float f, int c);
+
+static inline void BeginI__00242FA0(It_242FA0* out, char* l) { extern void std_list_tCalloutPtr_begin(It_242FA0* out, char* l); extern void cLListIterator_tCalloutPtr_ctor(It_242FA0* out, It_242FA0* in); /* merge_units */ It_242FA0 t; std_list_tCalloutPtr_begin(&t, l); cLListIterator_tCalloutPtr_ctor(out, &t); }
+static inline void Begin__00242FA0(It_242FA0* out, char* l) { BeginI__00242FA0(out, l); }
+static inline void EndI__00242FA0(It_242FA0* out, char* l) { extern void std_list_tCalloutPtr_end_void(It_242FA0* out, char* l); extern void cLListIterator_tCalloutPtr_ctor(It_242FA0* out, It_242FA0* in); /* merge_units */ It_242FA0 t; std_list_tCalloutPtr_end_void(&t, l); cLListIterator_tCalloutPtr_ctor(out, &t); }
+static inline void End__00242FA0(It_242FA0* out, char* l) { EndI__00242FA0(out, l); }
+
+#pragma opt_dead_assignments off
+int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, int big, signed char kind)
+{ extern void TextObj_SetWrap(float f, int h); extern void TextObj_SetAlign(int h, int v); extern void TextObj_SetEllipsis(int h, int v); extern void nHud_ComputeColor(Buf_242FA0* out, float t); /* merge_units */
+    It_242FA0 it;
+    Ent_242FA0* p;
+    It_242FA0 b8;
+    It_242FA0 b4;
+    It_242FA0 e2;
+    int gap;
+    Buf_242FA0 buf;
+    { int* q = &gap; }
+#if REGION_PAL || REGION_KOR
+    if (!(char*)a2 || !*(char*)a2)
+        return 0;
+#endif
+    Begin__00242FA0(&b8, o + 0x6E8);
+    for (it = b8; End__00242FA0(&b4, o + 0x6E8), it.n != b4.n; it.n = it.n->next) {
+        if (it.n->ent->key == *key && id == it.n->ent->id)
+            break;
+    }
+    End__00242FA0(&e2, o + 0x6E8);
+    if (it.n == e2.n) {
+        Ent_242FA0* e;
+        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        g_ProfileLockDepth++;
+        e = cMemMan_Allocate(0, 0x1C, D_004A7210, REGION_KSEL(REGION_SEL(0x505, 0x508), 0x508));
+        if (g_ProfileLockEnabled) EnableIntc(9);
+        g_ProfileLockDepth--;
+        if (e) {
+            cObjectId_ctor_cObjectIdR(e, key);
+            e->f4 = scale;
+            e->x18 = kind;
+            if (big) {
+                void* m;
+                int h;
+                e->c = cInterfaceModel_CreateInstance(D_004F7DB0);
+                m = opNew_uint_int_charP_int(0x90, 0, D_004A7518, 0x8E);
+                if (m) m = (void*)cPROJECTED_GOBJ_ctor(m, e->c, key);
+                e->d = (int)m;
+                h = cInterfaceElement_GetTextArea(e->c);
+                if (h) {
+                    TextObj_SetEllipsis(h, 1);
+                    TextObj_SetAlign(h, 2);
+                }
+            } else {
+                int h;
+                if (kind) {
+                    void* m;
+                    e->c = cInterfaceModel_CreateInstance(D_004F7DAC);
+                    m = opNew_uint_int_charP_int(0x90, 0, D_004A7510, 0x9E);
+                    if (m) m = (void*)cIE_GOBJ_ctor(m, e->c, key);
+                    e->d = (int)m;
+                } else {
+                    void* m;
+                    e->c = cInterfaceModel_CreateInstance(D_004F7D90);
+                    m = opNew_uint_int_charP_int(0x90, 0, D_004A7508, 0xA3);
+                    if (m) m = (void*)cIE_GOBJ_ctor(m, e->c, key);
+                    e->d = (int)m;
+                }
+                h = cInterfaceElement_GetTextArea(e->c);
+                if (h) TextObj_SetWrap(1.0f, h);
+            }
+            e->id = id;
+            if (e->c) {
+                float t;
+                int n;
+                cInterfaceElement_SetText(e->c, a2);
+                t = 10.0f;
+                n = TextObj_GetLineCount(cInterfaceElement_GetTextArea(e->c));
+                if (n > 1) t += (float)(n - 1);
+                cAnimator_AnimateTo(t, e->c);
+                cIE_GOBJ_SetHost(e->d, e, e->id);
+            }
+            e->x14 = 0;
+        }
+        p = e;
+        if (p->c) cInterfaceElement_Activate(p->c, 0);
+        std_list_tCalloutPtr_push_back(o + 0x6E8, &p);
+    } else {
+        p = it.n->ent;
+        cInterfaceElement_SetText(p->c, a2);
+        p->f4 = scale;
+    }
+    if (fade == 0.0f) {
+        cInterfaceElement_SetFilterColor(p->c, D_00587D90);
+    } else if (fade < 0.0f) {
+        ((char*)p->c)[0x19] = 0;
+        cTextArea_SetColor(*(int*)((char*)p->c + 0x74), D_00587DB0);
+    } else {
+        nHud_ComputeColor(&buf, fade);
+        cInterfaceElement_SetFilterColor(p->c, &buf);
+        cTextArea_SetColor(*(int*)((char*)p->c + 0x74), D_00587DA0);
+    }
+    return 1;
+}
+#undef cPROJECTED_GOBJ_ctor /* merge_units */
+static inline void merge_flush_func_00242FA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242FA0 */
+
+/* merge_units: begin func_00243430 */
+#pragma push /* merge_units */
 #include "hud_types.h"
 
 extern ListPos* std_list_deleter_voidPtr_insert(ListPos* result, void* list, ListPos* pos, int value);
@@ -111,7 +675,10 @@ extern void cPROJECTED_GOBJ_dtor();
 extern void cPROJECTED_GOBJ_UpdatePosition();
 extern void cIE_GOBJ_NextFrame();
 void * const D_004E0240[72] = { (void*)0x0, (void*)0x0, (void*)cPROJECTED_GOBJ_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cIE_GOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cIE_GOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cPROJECTED_GOBJ_UpdatePosition, (void*)0x0, (void*)0x0, (void*)0x0 };
+#if 0 /* merge_units */
 extern void* cIE_GOBJ_ctor(void* self, int a1, int a2);
+#endif /* merge_units */
+
 
 void TextObj_SetAlign(HudElement* self, char value) {
     self->unk10 = value;
@@ -126,7 +693,7 @@ int cInterfaceElement_GetTextArea(HudElement* self) {
 }
 
 /* Constructor: base constructor cIE_GOBJ_ctor, then vtable 0x004E0240. */
-void* cPROJECTED_GOBJ_ctor(void* self, int a1, int a2) {
+void* cPROJECTED_GOBJ_ctor(void* self, int a1, int a2) { extern void* cIE_GOBJ_ctor(void* self, int a1, int a2); /* merge_units */
     cIE_GOBJ_ctor(self, a1, a2);
     *(void**)self = ((char*)D_004E0240);
     return self;
@@ -286,7 +853,6 @@ extern int D_00538200;
 extern int D_00538204;
 extern int D_004F7DA0[];
 extern char g_CameraObject[];
-extern char D_00587D90[];
 void std_list_deleter_voidPtr_begin_void_2(Word_H* w, void* l);
 int* std_list_tCalloutPtr_generic_iterator_1_ctor(int* dst, int value);
 #if 0 /* merge_units */
@@ -295,14 +861,18 @@ void std_list_tCalloutPtr_end_void_2(Word_H* w, void* l);
 struct IterRet; /* merge_units */
 struct IterContainer; /* merge_units */
 void std_list_tCalloutPtr_end_void_2(IterRet* out, IterContainer* c); /* merge_units */
-#define std_list_tCalloutPtr_end_void_2(a0, a1) (std_list_tCalloutPtr_end_void_2((IterRet *)(a0), (IterContainer *)(a1))) /* merge_units */
+namespace mu_func_002434F0 { extern "C" void std_list_tCalloutPtr_end_void_2(Word_H* w, void* l); } /* merge_units */
+#define std_list_tCalloutPtr_end_void_2 mu_func_002434F0::std_list_tCalloutPtr_end_void_2 /* merge_units */
+
 
 
 #if 0 /* merge_units */
 Word_H* cConstLListIterator_tCalloutPtr_ctor(Word_H* dst, Word_H* src);
 #endif /* merge_units */
 Word* cConstLListIterator_tCalloutPtr_ctor(Word* dst, Word* src); /* merge_units */
-#define cConstLListIterator_tCalloutPtr_ctor(a0, a1) ((Word_H *)cConstLListIterator_tCalloutPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
+namespace mu_func_002434F0 { extern "C" Word_H* cConstLListIterator_tCalloutPtr_ctor(Word_H* dst, Word_H* src); } /* merge_units */
+#define cConstLListIterator_tCalloutPtr_ctor mu_func_002434F0::cConstLListIterator_tCalloutPtr_ctor /* merge_units */
+
 
 
 unsigned char PointInRect(Pt_H* p, Rect_H* r);
@@ -312,22 +882,35 @@ Cam_H** cLList_cCAMERA_GOBJPtr_Front(void* l);
 float Libc_Tanf(float);
 float Libc_Atanf(float);
 float Math_Acos(float);
+#if 0 /* merge_units */
 int TextObj_GetLineCount(Text_H* t);
+#endif /* merge_units */
+namespace mu_func_002434F0 { extern "C" int TextObj_GetLineCount(Text_H* t); } /* merge_units */
+#define TextObj_GetLineCount mu_func_002434F0::TextObj_GetLineCount /* merge_units */
+
 int cFont_GetCharH(int a);
+#if 0 /* merge_units */
 Sprite_H* cInterfaceModel_CreateInstance(int a);
+#endif /* merge_units */
+namespace mu_func_002434F0 { extern "C" Sprite_H* cInterfaceModel_CreateInstance(int a); } /* merge_units */
+#define cInterfaceModel_CreateInstance mu_func_002434F0::cInterfaceModel_CreateInstance /* merge_units */
+
 void cTextArea_SetText(Text_H* t, const char* s);
 #if 0 /* merge_units */
 void cInterfaceElement_Destroy(Sprite_H* s);
 #endif /* merge_units */
 int cInterfaceElement_Destroy(int); /* merge_units */
-#define cInterfaceElement_Destroy(a0) ((void)cInterfaceElement_Destroy((int)(a0))) /* merge_units */
+namespace mu_func_002434F0 { extern "C" void cInterfaceElement_Destroy(Sprite_H* s); } /* merge_units */
+#define cInterfaceElement_Destroy mu_func_002434F0::cInterfaceElement_Destroy /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void cInterfaceElement_SetFilterColor(Sprite_H* s, void* p);
 #endif /* merge_units */
-void cInterfaceElement_SetFilterColor(void*, void*); /* merge_units */
-#define cInterfaceElement_SetFilterColor(a0, a1) (cInterfaceElement_SetFilterColor((void *)(a0), (a1))) /* merge_units */
+namespace mu_func_002434F0 { extern "C" void cInterfaceElement_SetFilterColor(Sprite_H* s, void* p); } /* merge_units */
+#define cInterfaceElement_SetFilterColor mu_func_002434F0::cInterfaceElement_SetFilterColor /* merge_units */
+
 
 
 void cInterfaceElement_SetLocation(Sprite_H* s, V4_H* p);
@@ -521,6 +1104,8 @@ clamp:
 }
 #undef std_list_tCalloutPtr_end_void_2 /* merge_units */
 #undef cConstLListIterator_tCalloutPtr_ctor /* merge_units */
+#undef TextObj_GetLineCount /* merge_units */
+#undef cInterfaceModel_CreateInstance /* merge_units */
 #undef cInterfaceElement_Destroy /* merge_units */
 #undef cInterfaceElement_SetFilterColor /* merge_units */
 static inline void merge_flush_func_002434F0(void) {} /* merge_units */
@@ -585,10 +1170,13 @@ static inline void merge_flush_func_002440D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00244180 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void cAnimator_AnimateTo(void* p, float x);
+#endif /* merge_units */
+
 typedef struct D6Hud { char pad[0x70]; void* meter; } D6Hud;
 void cHud_SetArmor(D6Hud* hud, int cur, int max)
-{
+{ extern void cAnimator_AnimateTo(void* p, float x); /* merge_units */
     if (hud->meter) {
         cAnimator_AnimateTo(hud->meter, 45.0f * (((float)max - (float)cur) / (float)max));
     }
@@ -604,17 +1192,16 @@ typedef struct H_2441E0 { char pad[0x6C]; void* widget; } H_2441E0;
 #if 0 /* merge_units */
 extern void cAnimator_AnimateTo(void* w, float v);
 #endif /* merge_units */
-#define cAnimator_AnimateTo(a0, a1) (cAnimator_AnimateTo((a0), (a1))) /* merge_units */
 
 
 
-void cHud_SetHealth(H_2441E0* h, int cur, int max) {
+
+void cHud_SetHealth(H_2441E0* h, int cur, int max) { extern void cAnimator_AnimateTo(void* w, float v); /* merge_units */
     if (h->widget != 0) {
         cAnimator_AnimateTo(h->widget, 45.0f * (((float)max - (float)cur) / (float)max));
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef cAnimator_AnimateTo /* merge_units */
 static inline void merge_flush_func_002441E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002441E0 */
@@ -627,10 +1214,12 @@ void cHud_ClearTarget(int arg0); /* gsynth: defined below */
 void cHud_ClearTarget(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cHud_ClearTarget(int);
 #endif /* merge_units */
 void cHud_ClearTarget(); /* merge_units */
+
 
 
 
@@ -658,7 +1247,6 @@ static inline void merge_flush_func_00244240(void) {} /* merge_units */
 
 /* merge_units: begin func_00244280 */
 #pragma push /* merge_units */
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 int cInterfaceElement_Destroy(int);                               
 int cIE_GOBJ_AnimateOff(int);                               
 
@@ -689,16 +1277,22 @@ static inline void merge_flush_func_00244280(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Obj_42E0 { char pad[0x68]; void* p68; } Obj_42E0;
 typedef struct Buf_42E0 { float v[4]; } Buf_42E0;
+#if 0 /* merge_units */
 extern void nHud_ComputeColor(Buf_42E0* out, float t);
+#endif /* merge_units */
+
 #if 0 /* merge_units */
 extern void cInterfaceElement_SetFilterColor(void* p, Buf_42E0* b);
 #endif /* merge_units */
-#define cInterfaceElement_SetFilterColor(a0, a1) (cInterfaceElement_SetFilterColor((a0), (void *)(a1))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern void cAnimator_SetFrame(void* p, float f);
+#endif /* merge_units */
 
-void cHud_SetToHit(Obj_42E0* o, float t) {
+
+void cHud_SetToHit(Obj_42E0* o, float t) { extern void nHud_ComputeColor(Buf_42E0* out, float t); extern void cInterfaceElement_SetFilterColor(void* p, Buf_42E0* b); extern void cAnimator_SetFrame(void* p, float f); /* merge_units */
     Buf_42E0 b;
     if (o->p68) {
         nHud_ComputeColor(&b, 1.0f - t);
@@ -708,7 +1302,6 @@ void cHud_SetToHit(Obj_42E0* o, float t) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef cInterfaceElement_SetFilterColor /* merge_units */
 static inline void merge_flush_func_002442E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002442E0 */

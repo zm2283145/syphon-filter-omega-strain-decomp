@@ -36707,8 +36707,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 995,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1071,
   "before": [
    "static inline unsigned char IWA(char* a) { char* sec = AP(0x3314); return sec ? cHumanIkRoutine_IsWeaponAimed((int)sec) : 0; }",
    "static inline unsigned char GateOk()",
@@ -36755,8 +36755,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1013,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1089,
   "before": [
    "#define STICK_MODE_ARG",
    "#endif",
@@ -36789,8 +36789,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1016,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1092,
   "before": [
    "{",
    "    Vec2f_0024B5D0 l(0, 0);",
@@ -36823,8 +36823,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1020,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1096,
   "before": [
    "    return l;",
    "}",
@@ -36857,8 +36857,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1321,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1397,
   "before": [
    "    CopyR(ang3, nSFOMath_ExpressAngleAsValueBetweenNegAndPos180_cEulerAngleTR(&ang3));",
    "}",
@@ -36890,8 +36890,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1335,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1411,
   "before": [
    "    if (!o) goto skip;",
    "    if (!IsA(o)) goto skip;",
@@ -36946,8 +36946,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1356,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1432,
   "before": [
    "    float k, dz, sc, rate;",
    "    unsigned char moving, still2, aim8, menu, pause, hudAct, hasSel;",
@@ -37002,8 +37002,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1371,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1447,
   "before": [
    "            float a10 = AxR(pd, 0x194 + PJ);",
    "            float a11 = AxR(pd, 0x190 + PJ);",
@@ -37037,8 +37037,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1376,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1452,
   "before": [
    "            unsigned int q22 = (fl & 0x400) != 0;",
    "#if REGION_PAL",
@@ -37069,8 +37069,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1381,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1457,
   "before": [
    "            b.f[0] = U2F(q0);",
    "#endif",
@@ -37101,8 +37101,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1383,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1459,
   "before": [
    "            b.f[4] = a3;",
    "            b.f[7] = a7;",
@@ -37133,8 +37133,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1404,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1480,
   "before": [
    "            b.f[17] = a2;",
    "            b.f[21] = U2F(q21);",
@@ -37172,8 +37172,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1412,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1488,
   "before": [
    "#endif",
    "    Vec2f_0024B5D0 l = StickL(pd + 0x40 STICK_MODE_ARG);",
@@ -37208,8 +37208,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1419,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1495,
   "before": [
    "        dz = 0.43633232f;",
    "        float dz2 = 0.17453292f;",
@@ -37240,8 +37240,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1433,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1509,
   "before": [
    "        ls.y = -l.y * k;",
    "        ls.x = l.x * k;",
@@ -37278,8 +37278,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1673,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 1749,
   "before": [
    "                int h = *(int*)PP(g_Hud, 0x54);",
    "                int bp = cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(a, 0, 0);",
@@ -37312,8 +37312,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 2065,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 2141,
   "before": [
    "            SendMot(o, &mv, m, lookY * rate, quiet);",
    "            cPlayerControls_UpdateCharacterZRotation(s, a, bigWalk, hgt);",
@@ -37346,8 +37346,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 2069,
+  "file": "src/SFOGame/Source/playerControls_11.c",
+  "line": 2145,
   "before": [
    "        {",
    "            char* hud = g_Hud;",

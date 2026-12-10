@@ -732,7 +732,6 @@ segments:
       - [0x1472E0, c, SFOGame/Source/playerControls_2]
       - [0x14A5A0, c, SFOGame/Source/playerControls_7]
       - [0x14A7A0, c, SFOGame/Source/playerControls_11]
-      - [0x14A850, c, SFOGame/Source/playerControls_3]
       - [0x1504C0, c, SFOGame/Source/playerControls_14]
       - [0x1504E0, c, SFOGame/Source/playerControls_4]
       - [0x150EE0, c, SFOGame/Source/pickup_menu]

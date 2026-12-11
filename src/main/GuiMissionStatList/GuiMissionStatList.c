@@ -1,5 +1,5 @@
 /*
- * main/GuiMissionStatList: 18 files, 00351580-00351EE0
+ * main/GuiMissionStatList: 24 files, 00351580-00352750
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -55,10 +55,12 @@ extern void cString_opAssign(Elem5C* dst, Elem5C* src);
 int cString_opAssign(void*, void*); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cArray_StatsRequirement_opAssign(void* dst, void* src);
 #endif /* merge_units */
 struct Vec; struct Vec * cArray_StatsRequirement_opAssign(); /* merge_units */
+
 
 
 
@@ -100,6 +102,7 @@ struct V2460; /* merge_units */
 struct E2460; /* merge_units */
 #pragma pop /* merge_units */
 void std_vector_imp_StatsRequirement_do_assign(struct V2460* v, const struct E2460* first, const struct E2460* last); /* merge_units */
+
 
 
 /* Copy-assigns a vector of 20-byte elements and its flag byte. */
@@ -179,9 +182,11 @@ extern void cString_opAssign(Elem5CD00* dst, Elem5CD00* src);
 
 
 
+
 #if 0 /* merge_units */
 extern void cArray_StatsRequirement_opAssign(void* dst, void* src);
 #endif /* merge_units */
+
 
 
 
@@ -214,9 +219,10 @@ int cArray_StatsRequirement_opAssign(void *, void *);
 #endif /* merge_units */
 
 
+
 typedef struct W15 { int w[15]; } W15;
 typedef struct E351 { char p0[0xC]; unsigned char fC; char pD[3]; W15 f10; char f4C[0x10]; } E351;
-static inline void asg351(E351 *d, E351 *s) { extern int cArray_StatsRequirement_opAssign(void *, void *); /* merge_units */ extern int cArray_StatsRequirement_opAssign(void *, void *); /* merge_units */ cString_opAssign(d, s); d->fC = s->fC; d->f10 = s->f10; cArray_StatsRequirement_opAssign(d->f4C, s->f4C); }
+static inline void asg351(E351 *d, E351 *s) { extern int cArray_StatsRequirement_opAssign(void *, void *); /* merge_units */ extern int cArray_StatsRequirement_opAssign(void *, void *); /* merge_units */ extern int cArray_StatsRequirement_opAssign(void *, void *); /* merge_units */ cString_opAssign(d, s); d->fC = s->fC; d->f10 = s->f10; cArray_StatsRequirement_opAssign(d->f4C, s->f4C); }
 #pragma push /* merge_units */
 #pragma cplusplus on /* merge_units */
 namespace mu_func_00351DA0 { extern "C" /* merge_units */
@@ -246,6 +252,7 @@ int std_vector_StatsRequirement_ctor(char * , char * );
 #endif /* merge_units */
 struct Vec00351EE0; struct Vec00351EE0 * std_vector_StatsRequirement_ctor(); /* merge_units */
 #define std_vector_StatsRequirement_ctor(...) ((int)std_vector_StatsRequirement_ctor(__VA_ARGS__)) /* merge_units */
+
                     
 
 #pragma push /* merge_units */
@@ -301,6 +308,7 @@ struct VRElem20; /* merge_units */
 void std_vector_imp_StatsRequirement_init(struct V3521A0* v, const struct VRElem20* first, const struct VRElem20* last); /* merge_units */
 
 
+
 /* Construct an empty vector and fill it from src's items. */
 Vec00351EE0* std_vector_StatsRequirement_ctor(Vec00351EE0* v, Src00351EE0* src)
 { extern void std_vector_imp_StatsRequirement_init(Vec00351EE0* v, Elem00351EE0* first, Elem00351EE0* last, Alloc00351EE0 alloc); /* merge_units */
@@ -325,6 +333,7 @@ extern void MissionStats_StatsRequirement_dtor(void*, int);
 struct Obj_00351FC0; /* merge_units */
 #pragma pop /* merge_units */
 struct Obj_00351FC0* MissionStats_StatsRequirement_dtor(struct Obj_00351FC0* self, short deleteFlag); /* merge_units */
+
 
 
 typedef struct G6E35 { char d[0x14]; } G6E35;
@@ -408,6 +417,7 @@ void* opNew_uint_voidP(int size, void* p);
 namespace mu_func_003521A0 { extern "C" void* opNew_uint_voidP(int size, void* p); } /* merge_units */
 #define opNew_uint_voidP mu_func_003521A0::opNew_uint_voidP /* merge_units */
 
+
 #if 0 /* merge_units */
 void MissionStats_StatsRequirement_ctor(void* dst, const VRElem20* src);
 #endif /* merge_units */
@@ -415,6 +425,7 @@ struct Rec352320; /* merge_units */
 Rec352320* MissionStats_StatsRequirement_ctor(Rec352320* self, Rec352320* src); /* merge_units */
 namespace mu_func_003521A0 { extern "C" void MissionStats_StatsRequirement_ctor(void* dst, const VRElem20* src); } /* merge_units */
 #define MissionStats_StatsRequirement_ctor mu_func_003521A0::MissionStats_StatsRequirement_ctor /* merge_units */
+
 
 
 
@@ -454,7 +465,14 @@ static inline void merge_flush_func_003521A0(void) {} /* merge_units */
 
 #include "loose03_types.h"
 
-extern int std_vector_pod_StatType_ctor(Member3527A0* dst, Member3527A0* src);
+struct StatTypeVector;
+struct StatTypeVectorSource;
+
+#if 0 /* merge_units */
+extern struct StatTypeVector* std_vector_pod_StatType_ctor(struct StatTypeVector* dst, struct StatTypeVectorSource* src);
+#endif /* merge_units */
+struct StatTypeVector; struct StatTypeVector * std_vector_pod_StatType_ctor(); /* merge_units */
+
 
 /* Rec352320 copy constructor. */
 Rec352320* MissionStats_StatsRequirement_ctor(Rec352320* self, Rec352320* src) {
@@ -462,7 +480,7 @@ Rec352320* MissionStats_StatsRequirement_ctor(Rec352320* self, Rec352320* src) {
 
     self->unk00 = src->unk00;
     body = &self->unk04;
-    std_vector_pod_StatType_ctor(&body->unk00, &src->unk04.unk00);
+    std_vector_pod_StatType_ctor((struct StatTypeVector*)&body->unk00, (struct StatTypeVectorSource*)&src->unk04.unk00);
     body->unk0C = src->unk04.unk0C;
     return self;
 }
@@ -482,11 +500,6 @@ static inline void merge_flush_func_00352380(void) {} /* merge_units */
 
 /* merge_units: begin func_00352460 */
 #pragma push /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-namespace mu_func_00352460 { extern "C" void* opNew_uint_voidP(int size, void* p); } /* merge_units */
-#pragma pop /* merge_units */
-#define opNew_uint_voidP mu_func_00352460::opNew_uint_voidP /* merge_units */
 #pragma cplusplus on
 
 struct E2460 { int a; TStr s; unsigned char c; };
@@ -495,12 +508,20 @@ extern "C" {
 extern char D_004BAC10[];
 extern char D_004BAC88[];
 extern char D_004BACC8[];
+#if 0 /* merge_units */
 void std_vector_pod_StatType_opAssign(TStr* d, const TStr* s);
+#endif /* merge_units */
+struct V352750; /* merge_units */
+V352750* std_vector_pod_StatType_opAssign(V352750* self, V352750* src); /* merge_units */
+namespace mu_func_00352460 { extern "C" void std_vector_pod_StatType_opAssign(TStr* d, const TStr* s); } /* merge_units */
+#define std_vector_pod_StatType_opAssign mu_func_00352460::std_vector_pod_StatType_opAssign /* merge_units */
+
 #if 0 /* merge_units */
 void MissionStats_StatsRequirement_dtor(E2460* p, int f);
 #endif /* merge_units */
 namespace mu_func_00352460 { extern "C" void MissionStats_StatsRequirement_dtor(E2460* p, int f); } /* merge_units */
 #define MissionStats_StatsRequirement_dtor mu_func_00352460::MissionStats_StatsRequirement_dtor /* merge_units */
+
 
 
 
@@ -513,11 +534,13 @@ namespace mu_func_00352460 { extern "C" void MissionStats_StatsRequirement_ctor(
 
 
 
+
 #if 0 /* merge_units */
 void std_vector_deleter_StatsRequirement_clear(V2460* v);
 #endif /* merge_units */
 namespace mu_func_00352460 { extern "C" void std_vector_deleter_StatsRequirement_clear(V2460* v); } /* merge_units */
 #define std_vector_deleter_StatsRequirement_clear mu_func_00352460::std_vector_deleter_StatsRequirement_clear /* merge_units */
+
 
 
 void opDelete_StatsRequirementP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line);
@@ -578,10 +601,152 @@ extern "C" void std_vector_imp_StatsRequirement_do_assign(V2460* v, const E2460*
         }
     }
 }
-#undef opNew_uint_voidP /* merge_units */
+#undef std_vector_pod_StatType_opAssign /* merge_units */
 #undef MissionStats_StatsRequirement_dtor /* merge_units */
 #undef MissionStats_StatsRequirement_ctor /* merge_units */
 #undef std_vector_deleter_StatsRequirement_clear /* merge_units */
 static inline void merge_flush_func_00352460(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00352460 */
+
+/* merge_units: begin func_00352750 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Container assignment: assign [src.data, src.data + src.count) unless self-assignment. */
+struct Tag352750 { char c; };
+struct V352750 { int capacity; int count; char* data; };
+extern "C" {
+#if 0 /* merge_units */
+void std_vector_pod_StatType_do_assign(V352750* self, char* first, char* last, Tag352750 tag);
+#endif /* merge_units */
+struct V352910; /* merge_units */
+void std_vector_pod_StatType_do_assign(V352910* v, char* first, char* last); /* merge_units */
+namespace mu_func_00352750 { extern "C" void std_vector_pod_StatType_do_assign(V352750* self, char* first, char* last, Tag352750 tag); } /* merge_units */
+#define std_vector_pod_StatType_do_assign mu_func_00352750::std_vector_pod_StatType_do_assign /* merge_units */
+
+
+V352750* std_vector_pod_StatType_opAssign(V352750* self, V352750* src);
+}
+V352750* std_vector_pod_StatType_opAssign(V352750* self, V352750* src)
+{
+    if (self != src) {
+        Tag352750 tag;
+        std_vector_pod_StatType_do_assign(self, src->data, src->data + src->count, tag);
+    }
+    return self;
+}
+#undef std_vector_pod_StatType_do_assign /* merge_units */
+static inline void merge_flush_func_00352750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00352750 */
+
+/* merge_units: begin func_003527A0 */
+#pragma push /* merge_units */
+typedef struct Alloc_003527A0 { char unused; } Alloc_003527A0;
+typedef struct StatTypeVector { int begin; int end; int cap; } StatTypeVector;
+typedef struct StatTypeVectorSource { int unk0; int count; int data; } StatTypeVectorSource;
+#if 0 /* merge_units */
+extern void std_vector_pod_StatType_init(StatTypeVector* self, int first, int last, Alloc_003527A0 alloc);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct V3527F0; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_pod_StatType_init(struct V3527F0* v, char* first, char* last); /* merge_units */
+
+
+
+/* Copy-constructs a range container from src's [data, data+count). */
+StatTypeVector* std_vector_pod_StatType_ctor(StatTypeVector* self, StatTypeVectorSource* src)
+{ extern void std_vector_pod_StatType_init(StatTypeVector* self, int first, int last, Alloc_003527A0 alloc); /* merge_units */
+    Alloc_003527A0 alloc;
+    self->begin = 0;
+    self->end = 0;
+    self->cap = 0;
+    std_vector_pod_StatType_init(self, src->data, src->data + src->count, alloc);
+    return self;
+}
+static inline void merge_flush_func_003527A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003527A0 */
+
+/* merge_units: begin func_003527F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct V3527F0 { unsigned int cap; unsigned int count; char* data; };
+extern "C" {
+extern char D_004BAC78[];
+}
+static inline void Cp3527F0(char* d, const char* f, const char* l) { memcpy(d, f, l - f); }
+/* Byte vector constructed from the range [first, last). */
+extern "C" void std_vector_pod_StatType_init(V3527F0* v, char* first, char* last)
+{
+    v->count = v->cap = last - first;
+    if (v->count > 0x6000000) {
+        Libc_Fprintf(D_00489738->stream, D_004BABF0);
+        Libc_Abort();
+    }
+    if (v->count) {
+        { char** pdata = &v->data; *pdata = TStr_Alloc(v->count, D_004BAC78, 0x5C); }
+        Cp3527F0(v->data, first, last);
+    }
+}
+static inline void merge_flush_func_003527F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003527F0 */
+
+/* merge_units: begin func_00352910 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct V352910 { unsigned int cap; unsigned int count; char* data; };
+extern "C" {
+extern char D_004BACB8[];
+}
+static inline void Cp352910(char* d, const char* f, const char* l) { memcpy(d, f, l - f); }
+/* Byte vector assign(first, last): grows the buffer when needed, then copies. */
+extern "C" void std_vector_pod_StatType_do_assign(V352910* v, char* first, char* last)
+{
+    unsigned int n = last - first;
+    if (v->cap < n) {
+        if (n > 0x6000000) {
+            Libc_Fprintf(D_00489738->stream, D_004BAC10);
+            Libc_Abort();
+        }
+        v->count = 0;
+        if (v->data) {
+            if (v->data) TStr_Free(v->data, D_004BACB8, 0x64);
+            v->data = 0;
+            v->cap = 0;
+        }
+        { char** pdata = &v->data; *pdata = TStr_Alloc(n, D_004BAC78, 0x5C); }
+        v->cap = n;
+    }
+    Cp352910(v->data, first, last);
+    v->count = n;
+}
+static inline void merge_flush_func_00352910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00352910 */
+
+/* merge_units: begin func_00352AD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+extern "C" { char D_004BAC68[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiMissionStatistics_Create, 0x84, D_004BAC68, GuiMissionStatistics_ctor)
+static inline void merge_flush_func_00352AD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00352AD0 */
+
+/* merge_units: begin func_00352B80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiMissionStatList_Create, 0xF0, D_004BAC68, GuiMissionStatList_ctor)
+static inline void merge_flush_func_00352B80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00352B80 */

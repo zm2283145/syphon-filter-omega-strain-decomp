@@ -3,6 +3,7 @@ import unittest
 from types import SimpleNamespace
 
 from tools import region_progress as rp
+from tools.region_match import UnitCheck
 
 BASE = 0x1000
 JR_RA, NOP = 0x03E00008, 0
@@ -61,6 +62,39 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(occ.overlapping(0x10C, 8), [y, x])
         occ.remove(0x100, x)
         self.assertTrue(occ.free(0x100, 0x10))
+
+
+class RegionSourceDataTests(unittest.TestCase):
+    def test_compiled_data_checks_bytes_and_relocation_target(self):
+        image = FakeImage()
+        image.put(0x2000, 0x1234, 0x3008)
+        checker = UnitCheck.__new__(UnitCheck)
+        checker.c = SimpleNamespace(img=image)
+        checker.obj = SimpleNamespace(
+            symbols=[("blob", 0, 8, 1, 1, 1), ("target", 0, 0, 1, 0, 0)],
+            sections=["", ".rodata"], code=[False, False], types=[0, 1], sizes=[0, 8],
+            data=[b"", struct.pack("<II", 0x1234, 8)],
+            relocs={1: [(4, rp.R_MIPS_32, 1)]}, pairs={},
+        )
+        checker.obj.word = lambda sec, off: struct.unpack_from("<I", checker.obj.data[sec], off)[0]
+        checker.target = lambda sym: (("sym", "target"), 0x3000, "region")
+        self.assertIsNone(checker.check_data("blob", 8, 0x2000))
+        image.put(0x2000, 0x1234, 0x3004)
+        self.assertIn("relocation differs", checker.check_data("blob", 8, 0x2000))
+        image.put(0x2000, 0x1235, 0x3008)
+        self.assertIn("compiled data bytes differ", checker.check_data("blob", 8, 0x2000))
+
+    def test_source_data_cannot_move_or_overlap_a_carry_match(self):
+        old = rp.Block("data", "existing", ".rodata", 0x1000, 16, 4)
+        old.region, old.status = 0x2000, "matched"
+        new = rp.Block("data", "merged", ".rodata", 0x1010, 16, 4)
+        blocks = [old, new]
+        with self.assertRaisesRegex(ValueError, "cannot move"):
+            rp.credit_region_data_matches(blocks, [(old.us, 0x3000, 16)])
+        with self.assertRaisesRegex(ValueError, "overlapping"):
+            rp.credit_region_data_matches(blocks, [(new.us, 0x200C, 16)])
+        rp.credit_region_data_matches(blocks, [(new.us, 0x2010, 16)])
+        self.assertEqual((new.region, new.status, new.unit), (0x2010, "matched", "merged"))
 
 
 class MatcherTests(unittest.TestCase):

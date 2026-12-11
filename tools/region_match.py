@@ -403,6 +403,9 @@ class Carry:
     def code_block(self, addr):
         return self._find(self.code_starts, self.code, addr)
 
+    def data_block(self, addr):
+        return self._find(self.data_starts, self.data, addr)
+
     def to_region(self, ident, us_addr):
         """Region address of US address us_addr (which the identity ident names), or None."""
         if ident is not None and ident[0] == "sym" and ident[1] in self.sym_region:
@@ -894,6 +897,32 @@ class UnitCheck:
                 return False
         return True
 
+    def check_data(self, symbol, size, address):
+        """Verify an anchored region data symbol, including every relocated field."""
+        hits = [
+            (start, sec) for name, start, n, _, stype, sec in self.obj.symbols
+            if name == symbol and n == size and stype == 1
+            and 0 < sec < len(self.obj.sections) and not self.obj.code[sec]
+            and self.obj.types[sec] != 8 and start + size <= self.obj.sizes[sec]
+        ]
+        if len(hits) != 1:
+            return "expected one initialized data symbol of the US block's size"
+        start, sec = hits[0]
+        relocs = self.obj.relocs.get(sec, [])
+        if any(off < start + size and off + 4 > start and
+               (rtype != R32 or off < start or off + 4 > start + size)
+               for off, rtype, _ in relocs):
+            return "unsupported or partial data relocation"
+        data, mask = masked(self.obj.data[sec], relocs, start, size)
+        if not MaskedPattern(data, mask).equal(self.c.img, address):
+            return "compiled data bytes differ from retail"
+        ok, unknown, inferred = self.verify(sec, start, size, address, False)
+        if not ok:
+            return f"data relocation differs from retail: {self.last_fail}"
+        if unknown or inferred:
+            return f"unverified data relocations: {sorted(map(str, unknown | inferred.keys()))}"
+        return None
+
     def check_inferred(self, results):
         """Unit-wide consistency of inferred own-section bases, and their contents."""
         bases = defaultdict(set)
@@ -1132,11 +1161,44 @@ def load_existing(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def check_anchored_data(carry, checks, anchors, units):
+    rows = []
+    for anchor in anchors:
+        us = int(anchor["us_address"], 16)
+        region = int(anchor["region_address"], 16)
+        symbol = anchor["symbol"]
+        block = carry.data_block(us)
+        if block is None or block.us != us:
+            sys.exit(f"{symbol}: US anchor {us:#010x} is not the start of a data block")
+        if block.unit not in units:
+            continue
+        checker = checks.get(block.unit)
+        if checker is None or checker.us_obj is None:
+            sys.exit(f"{carry.serial}: {block.unit} {symbol}: missing US or region object")
+        if not any(
+            name == symbol and size == block.size and stype == 1
+            and (base := carry.us.sec_addr.get((checker.us_objname, sec))) is not None
+            and base + offset == block.us
+            for name, offset, size, _, stype, sec in checker.us_obj.symbols
+        ):
+            sys.exit(f"{carry.serial}: {block.unit} {symbol}: US symbol does not cover the anchored block")
+        why = checker.check_data(symbol, block.size, region)
+        if why:
+            sys.exit(f"{carry.serial}: {block.unit} {symbol}: {why}")
+        rows.append({"us_address": f"0x{us:08X}", "region_address": f"0x{region:08X}",
+                     "symbol": symbol, "size": block.size})
+    return rows
+
+
 def cmd_check(carry, units, jobs, out_json):
     serial = carry.serial
     outdir = ROOT / "build" / "region" / serial
+    anchors = rp.data_anchors(carry.cfg)
     if not units:
         units = sorted({b.unit for b in carry.code if b.status != "matched"} | guarded_units(carry))
+        units = sorted(set(units) | {
+            b.unit for b in carry.data if any(b.us == int(a["us_address"], 16) for a in anchors)
+        })
     with ThreadPoolExecutor(jobs) as ex:
         compiled = dict(zip(units, ex.map(lambda u: compile_unit(carry.us, u, serial, outdir), units)))
     hints = candidates(carry)
@@ -1196,6 +1258,9 @@ def cmd_check(carry, units, jobs, out_json):
     print(f"{serial}: {len(new)} functions newly matched by region source, {len(regress)} carried-over functions not matching")
     for u, name, r in regress[:50]:
         print(f"  REGRESSION {u} {name}: {r['status']}")
+    data_matches = check_anchored_data(carry, checks, anchors, units)
+    if data_matches:
+        print(f"  {len(data_matches)} anchored data blocks matched compiled region source")
     if out_json:
         doc = {
             "serial": serial,
@@ -1222,6 +1287,15 @@ def cmd_check(carry, units, jobs, out_json):
             for key in ("matched", "unchanged_code"):
                 keep = [m for m in old.get(key, []) if m["unit"] not in all_results]
                 doc[key] = sorted(keep + doc[key], key=lambda m: m["region_address"])
+            if anchors:
+                configured = {int(a["us_address"], 16) for a in anchors}
+                for row in old.get("data_matches", []):
+                    address = int(row["us_address"], 16)
+                    block = carry.data_block(address)
+                    if address in configured and block is not None and block.unit not in units:
+                        data_matches.append(row)
+        if anchors:
+            doc["data_matches"] = sorted(data_matches, key=lambda x: int(x["us_address"], 16))
         doc["count"] = len(doc["matched"])
         doc["bytes"] = sum(m["size"] for m in doc["matched"])
         path.parent.mkdir(parents=True, exist_ok=True)

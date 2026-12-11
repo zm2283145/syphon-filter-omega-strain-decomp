@@ -1147,6 +1147,57 @@ def load_region_matches(root, serial):
     return out
 
 
+def data_anchors(config):
+    """Return explicit source-data anchors; each requires placement evidence."""
+    rows = config.get("data_anchors", [])
+    for row in rows:
+        if not row["evidence"].strip() or not row["symbol"]:
+            raise ValueError("each region data anchor needs a symbol and placement evidence")
+    for field in ("us_address", "region_address"):
+        if len({int(row[field], 16) for row in rows}) != len(rows):
+            raise ValueError(f"duplicate region data anchor {field}")
+    return rows
+
+
+def load_region_data_matches(root, serial, config):
+    anchors = {int(row["us_address"], 16): row for row in data_anchors(config)}
+    if not anchors:
+        return []
+    path = root / "progress" / serial / "region_matches.json"
+    if not path.exists():
+        return []
+    rows = []
+    for row in json.loads(path.read_text()).get("data_matches", []):
+        us, region = int(row["us_address"], 16), int(row["region_address"], 16)
+        anchor = anchors.get(us)
+        if not anchor or anchor["symbol"] != row["symbol"] or int(anchor["region_address"], 16) != region:
+            raise ValueError(f"{path}: stale source data match at {us:#010x}; rerun region_match.py check")
+        rows.append((us, region, row["size"]))
+    return rows
+
+
+def credit_region_data_matches(blocks, rows):
+    """Credit exact region-source data once, preserving existing matches and ownership."""
+    if not rows:
+        return
+    data = {b.us: b for b in blocks if b.kind == "data"}
+    taken = [(b.region, b.region + b.size) for b in blocks if b.status in CREDITED]
+    seen = set()
+    for us, region, size in rows:
+        block = data.get(us)
+        if block is None or block.size != size or us in seen:
+            raise ValueError(f"invalid or repeated region data match at {us:#010x}")
+        seen.add(us)
+        if block.status == "matched":
+            if block.region != region:
+                raise ValueError(f"cannot move existing data match at {us:#010x}")
+            continue
+        if any(start < region + size and region < end for start, end in taken):
+            raise ValueError(f"overlapping region data match at {region:#010x}")
+        block.region, block.status = region, "matched"
+        taken.append((region, region + size))
+
+
 def credit_region_matches(blocks, matches):
     """Credit verified region-source matches; return the region-specific set.
 
@@ -1263,11 +1314,12 @@ def load_region(root, serial):
     return cfg, Image(path)
 
 
-def measure(us, region, serial, matches=None, absent=()):
+def measure(us, region, serial, matches=None, absent=(), data_matches=()):
     blocks, unit_data = build_blocks(us)
     Matcher(us, region, blocks).run()
     specific = credit_region_matches(blocks, matches or {})
     specific -= exclude_absent_functions(blocks, absent)
+    credit_region_data_matches(blocks, data_matches)
     return blocks, make_report(us, serial, blocks, unit_data, specific)
 
 
@@ -1327,9 +1379,10 @@ def main():
         return
     serials = args.serials or sorted(p.parent.name for p in (ROOT / "config").glob("*/region.json"))
     for serial in serials:
-        _, region = load_region(ROOT, serial)
+        cfg, region = load_region(ROOT, serial)
         blocks, report = measure(us, region, serial, load_region_matches(ROOT, serial),
-                                 load_absent_functions(ROOT, serial))
+                                 load_absent_functions(ROOT, serial),
+                                 load_region_data_matches(ROOT, serial, cfg))
         write_outputs(ROOT, serial, blocks, report)
         summary(serial, blocks, report)
 

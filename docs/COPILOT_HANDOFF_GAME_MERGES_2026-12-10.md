@@ -1,8 +1,792 @@
 # Game source consolidation handoff · December 10, 2026
 
-## Pickup point
+## Round 95: GuiCommandCenter consolidated
 
-The requested stopping point is round 48, which joins the last two active GuiMissionSetup source files. Check the verified commit and the inventory for the exact checkout before resuming. The overall project remains unfinished. Resume with SFOGame. Defer deliberate Sony SDK and library consolidation until the game sources are complete.
+`GuiCommandCenter.c` now includes the `GuiCommandCenter_14` and
+`GuiCommandCenter_2` ranges. Both joins use mw38. Computing the fourth
+color channel before the other inputs, with propagation and common
+subexpression elimination disabled locally, reproduces the complete
+100-byte interpolation helper. An explicit short-string length path
+and scoped C-linkage views preserve the string operations.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain every existing code match, physical data block
+and weighted data credit. GuiCommandCenter retains 796 weighted data
+bytes in PAL and 785 in Korean. The two compiled Korean data anchors
+remain verified.
+
+All six requested modules are now one active C source each: AgentData,
+GuiCommandCenter, gameobj, GuiAgentCreate, GuiAgentInfo, and GuiAgentLoad.
+The project has 3,299 compilation units and 655 named game C files.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round95`.
+
+## Round 94: gameobj consolidated
+
+`gameobj.c` now includes the `gameobj_4` range and is the module's
+only active C source. The merged source shares compatible layouts
+and keeps scoped C-linkage views for callers with distinct types.
+The two `ska.icc` copies retain their separate retail addresses;
+the anchor-child lookup keeps its original pointer comparison.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches and physical data
+ownership. Korean still verifies both anchored blocks and assigns
+the merged gameobj unit 428 weighted data bytes, the sum of its
+previous 328 and 100. Total credit remains 298,708 for PAL and
+296,982 for Korean.
+
+The project has 3,301 compilation units and 657 named game C files.
+Of the six requested modules, only `GuiCommandCenter` is still split
+(three files). The color helper matches under `mw` but differs by
+12 instruction words under mw38 even before the next source block
+is present. The rest of the tail does not currently match under `mw`.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round94`.
+
+## Round 93: GuiAgentInfo consolidated
+
+`GuiAgentInfo.c` now includes the `GuiAgentInfo_3` range and is the
+module's only active C source. The Korean build selects the regional
+`GuiObjectives` destructor and render method in the vtable. The
+compiled-data verifier confirms the full 96-byte vtable, including
+its relocations, and the 16-byte Korean `gameobj` literal against
+retail at independently anchored addresses.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches and physical data
+ownership. Korean gains 112 verified physical data bytes and one
+120-byte region-only render method; weighted data credit increases
+from 296,865 to 296,982 without a formula change. The Info join
+preserves that recovered total and the PAL total of 298,708.
+
+The project has 3,302 compilation units and 658 named game C files.
+Of the six requested modules, only `GuiCommandCenter` (three files)
+and `gameobj` (two) still need joins. CommandCenter's closest trial
+differs in floating-point register allocation; gameobj's remaining
+trial is blocked by duplicate layouts and incompatible declarations.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round93`.
+
+## Round 92: AgentData consolidated
+
+`AgentData.c` now includes the `AgentData_5` range and is the module's
+only active C source. The merged file shares table declarations and
+keeps scoped C-linkage views for legacy callers with distinct types.
+The vector push-back wrappers retain the original tail jumps under mw38.
+
+The project has 3,303 compilation units and 659 named game C files.
+The US executable is byte-identical to retail. PAL and Korean retain
+all existing code and data matches, physical ownership, and weighted
+data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round92`.
+
+## Round 91: AgentData body
+
+`AgentData_5.c` now includes the `AgentData_27` range, leaving two
+active AgentData files. Sharing the rank-row layout preserves the
+original count loads across prize callbacks. Scoped C-linkage views
+preserve the existing legacy call sites and vector definitions.
+
+The project has 3,304 compilation units and 660 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing code and data matches, physical
+ownership, and weighted data credit.
+
+The final AgentData join is still blocked by incompatible legacy
+`std_vector_imp_tRankInfo_insert` and `cAgentData_RegisterDossier`
+declarations after separating the iterator and record constructor views.
+For CommandCenter `_14` + `_2`, an explicit short-string length path
+isolates the remaining US code differences to floating-point register
+allocation in `InterpolateColor_tRGBAR_tRGBAR_float`. Neither candidate
+was applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round91`.
+
+## Round 90: AgentData head and rank registration
+
+`AgentData.c` now includes the `AgentData_8` range, leaving three
+active AgentData files. The bonus registration wrapper shares the
+existing constructor declaration, and the rank registration wrapper
+uses a distinct local script argument type.
+
+The project has 3,305 compilation units and 661 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing code and data matches, physical
+ownership, and weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round90`.
+
+## Round 89: AgentData rank and level registration
+
+`AgentData_8.c` now includes the `AgentData_7` range, leaving four
+active AgentData files. Both ranges use mw38; the rank and level
+script wrappers retain their original stack and register layouts.
+The Korean par-time adjustments are unchanged, and the old Korean
+compiler override is redundant with the merged unit's compiler.
+
+The project has 3,306 compilation units and 662 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing code and data matches, physical
+ownership, and weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round89`.
+
+## Round 88: AgentData
+
+`AgentData.c` now includes the `AgentData_3` range, leaving five
+active AgentData files. Under mw38, the order of the script wrappers'
+local declarations reproduces the original stack slots and rank
+registers without changing evaluation order. The legacy iterator
+declarations retain C linkage.
+
+The project has 3,307 compilation units and 663 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, physical emitters, matched
+data address pairs, and per-unit weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round88`.
+
+## Round 87: GuiCommandCenter
+
+`GuiCommandCenter.c` now includes the `GuiCommandCenter_6` range,
+leaving three active files. The input handler keeps the original
+narrow `MoveButtonFocus` argument, and the restore calls retain their
+original C-linkage views.
+
+The project has 3,308 compilation units and 664 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, emitters, and matched data
+address pairs. Korean weighted credit rises by one solely because the
+existing report weights the joined source once rather than twice.
+No new physical data bytes are matched.
+
+The `_14` + `_2` tail still differs in the interpolation helper under
+mw38; the older compiler rejects the string template's bitfield.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round87`.
+
+## Round 86: AgentData
+
+`AgentData_5.c` now includes the `AgentData_14` range, leaving six
+active AgentData files. The script calls retain their legacy argument
+layouts, and `CompleteRequirement` keeps its original C branch.
+
+The project has 3,309 compilation units and 665 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+The `GuiCommandCenter.c` + `_6` trial matches in isolation after retaining
+the native narrow argument to `MoveButtonFocus`. It has not been applied
+or regionally verified. The newly adjacent `AgentData_5` + `_27` trial
+still has shared record declaration conflicts and is not applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round86`.
+
+## Round 85: GuiAgentCreate
+
+`GuiAgentCreate.c` now includes the `GuiAgentCreate_5` range and is the
+module's only active file. mw50 reproduces both original ranges when
+the render wrapper retains its original tail-call convention.
+
+The project has 3,310 compilation units and 666 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, physical functions, data
+address pairs, and weighted data credit. Two Korean source owners of
+the same `AllocGuard` destructor become one.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round85`.
+
+## Round 84: GuiAgentCreate
+
+`GuiAgentCreate.c` now includes the `GuiAgentCreate_6` range, leaving
+two active GuiAgentCreate files. The callers share the compatible
+widget declarations and retain their original frontend, memory-card,
+and list-iterator views.
+
+The project has 3,311 compilation units and 667 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round84`.
+
+## Round 83: AgentData
+
+`AgentData_27.c` now includes the `AgentData_4` range, leaving seven
+active AgentData files. The save-data declarations are shared, while
+the achievement and requirement templates retain their native types.
+
+The project has 3,312 compilation units and 668 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round83`.
+
+## Round 82: AgentData
+
+`AgentData_14.c` now includes the `AgentData_12` range, leaving eight
+active AgentData files. Separate C-linkage views preserve the retail
+range-table and rating accesses, script calls, and objective helpers.
+
+The project has 3,313 compilation units and 669 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round82`.
+
+## Round 81: AgentData
+
+`AgentData_4.c` now includes the `AgentData_6` range, leaving nine
+active AgentData files. The allocator and vector-template helpers keep
+their original typed C-linkage views.
+
+The project has 3,314 compilation units and 670 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit. The region-only
+`AllocGuard` destructor still matches at `0x0012F7A0` in both builds;
+its original two source owners now map to the joined file.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round81`.
+
+## Round 80: GuiCommandCenter and GuiAgentCreate
+
+`GuiCommandCenter_6.c` now includes the `GuiCommandCenter_11` range,
+leaving four active files. The activation call retains its original
+C-linkage view and regional message-box arguments. `GuiAgentCreate_6.c`
+now includes the `GuiAgentCreate_3` range, leaving three active files.
+The visibility helpers retain the original stack and register layout under
+mw38 after aligning local declaration order.
+
+The project has 3,315 compilation units and 671 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round80`.
+
+## Round 79: AgentData and gameobj
+
+`AgentData_14.c` now includes the `AgentData_13` range, leaving ten
+active AgentData files. The script calls retain their original ABI views.
+`UnlockPart` uses the native part-table type, which preserves the retail
+loads and loop code. `gameobj.c` now includes the `gameobj_3` range,
+leaving two active gameobj files. Both moved constructors retain their
+original definitions. The Korean `cSkaParams_ctor` read-only block keeps
+the region's nonzero word at offset `0x8` without changing the US or PAL
+literal.
+
+The project has 3,317 compilation units and 673 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+Two later standalone probes match but still need full validation:
+`GuiCommandCenter_6` + `_11` and `GuiAgentCreate_6` + `_3`. The Create
+probe preserves the stack and register layout of both visibility helpers
+under mw38 by reordering their local declarations.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round79`.
+
+## Round 78: gameobj
+
+`Libs/SFOLib/Source/gameobj.c` now includes the `gameobj_5` range,
+leaving three active gameobj files. The tree destructor still has its
+original typed definition and C linkage; the earlier caller retains its
+original declaration. The Korean insertion hunk reflects the same
+declaration changes already present in the joined source.
+
+The project has 3,319 compilation units and 675 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+The `AgentData_14` + `_13` probe matches in isolation. It keeps the
+legacy script and typed predicate declarations separate and shares the
+part table's native type. It still needs full US and regional verification.
+The `gameobj` + `gameobj_3` probe also matches in isolation after aligning
+the tree-node and animation-parameter constructor declarations.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round78`.
+
+## Round 77: GuiAgentCreate
+
+`GuiAgentCreate_3.c` now includes the `GuiAgentCreate_11` range, leaving
+four active GuiAgentCreate files. The selection table retains both original
+typed declarations under C linkage. Replacing the second declaration with
+a pointer cast changed the address calculations in `CountSelections` and
+shortened the generated code; retaining the typed view restores the match.
+
+The project has 3,320 compilation units and 676 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing matches, regional-only emitters,
+data address pairs, and weighted data credit.
+
+The next standalone `gameobj` + `gameobj_5` probe matches. It retains the
+typed tree destructor definition and the separate caller declaration.
+It still needs a full US and regional verification pass before application.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round77`.
+
+## Round 76: gameobj
+
+`Libs/SFOLib/Source/gameobj_4.c` now includes the adjacent legacy
+`main/gameobj/gameobj.c` range. The 51 combined source blocks share the
+vector, tree, bone, and animation-anchor helpers without changing the
+retail output. Four active gameobj files remain.
+
+The project has 3,321 compilation units and 677 named game C files.
+The US executable is byte-identical to retail and all 304 tests pass.
+PAL and Korean retain all existing function matches, regional-only
+emitters, data address pairs, and weighted data credit.
+
+The `GuiAgentCreate_3` + `_11` probe now compiles and links, but its code
+is 36 bytes short. The first differing functions are
+`GuiAgentCreate_CountSelections` and `GuiAgentCreate_ctor`; the first
+shifted function starts 32 bytes early. The probe was not applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round76`.
+
+## Round 75: GuiAgentCreate
+
+`GuiAgentCreate_11.c` now includes the `GuiAgentCreate_4` range, reducing
+GuiAgentCreate to five source files. The joined code shares declarations
+for the part cache, frontend state, selection table, and skeleton helpers.
+The selection-table view preserves the retail unsigned byte load at
+`0x0029039C`.
+
+The project has 3,322 compilation units and 678 named game C files. The US
+executable is byte-identical to retail and all 304 tests pass. PAL and
+Korean preserve all matched functions, region-only emitters, matched
+data address pairs, and weighted data credit.
+
+The nearby Create, CmdCenter, and AgentData probes still have declaration
+conflicts and were not applied. The adjacent legacy gameobj fragment now
+gets through its vector and detach helpers but still conflicts at
+`cBone_dtor`. The final Info split remains: its Korean credit change
+comes from regrouping the existing 96-byte vtable block at
+`0x004DF5C0`, whose destructor target is absent in the Korean executable.
+No scoring rule or absent-function entry was altered.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round75`.
+
+## Round 74: GuiCommandCenter
+
+`GuiCommandCenter_6.c` now includes the `GuiCommandCenter_9` range, reducing
+GuiCommandCenter to five source files. The merged code shares the game
+system and widget declarations and passes the existing frame delta
+explicitly to `GuiCommandCenter_UpdateBackground`. The PAL manifest update
+changes only an anchor, not a regional operation.
+
+The project has 3,323 compilation units and 679 named game C files. The US
+executable is byte-identical to retail and all 304 tests pass. PAL and
+Korean preserve all matched functions, region-only emitters, matched data
+address pairs, and weighted data credit.
+
+Probes for the other first-pass adjacent boundaries are not applied.
+`AgentData_14` + `_13` reached a vector append declaration conflict;
+`GuiAgentCreate_11` + `_4` reached a skeleton accessor conflict.
+The previously deferred final Info and gameobj candidates remain split.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round74`.
+
+## Round 73: GuiAgentCreate
+
+`GuiAgentCreate_3.c` now includes the `GuiAgentCreate_8` range. The join
+preserves the original typed randomizer definition and uses its tagged
+pointer types at the call sites. GuiAgentCreate now has six source files;
+the project has 3,324 compilation units and 680 named game C files.
+
+The US executable is byte-identical to retail and all 304 tests pass. PAL
+and Korean preserve their matched functions, region-only emitters, matched
+data address pairs, and weighted data credit.
+
+The final `GuiAgentInfo` join was not applied. The combined batch matched
+US retail and preserved all PAL and Korean matched functions and physical
+data blocks, but Korean weighted data credit fell from 296,864 to 296,858.
+Both former Info owners had a record for the same regional AllocGuard
+destructor; the join correctly collapsed those records without losing the
+physical function. Only the weighted data grouping blocked the join.
+
+The tested AgentData boundaries still differ in US code: `AgentData` +
+`_3` compiles but is 40 bytes short; `_3` + `_8` and `_8` + `_7` differ
+at `0x0032E414` and `0x0032EB1C`, respectively. `GuiAgentCreate_6`
++ `_3` still differs at `0x0028C1EC`. `GuiCommandCenter_14` + `_2`
+compiles after resolving the string helper declaration, but first differs
+at `0x002986B2`. `gameobj` + `gameobj_5` still has iterator declaration
+conflicts.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round73`.
+The deferred Info proof is under `requested-six-game-round73-info-deferred`.
+
+
+## Round 72: GuiCommandCenter
+
+`GuiCommandCenter.c` now includes the `GuiCommandCenter_5` range. The joined
+parts use consistent declarations for the widget lookup, canvas accessor,
+group activation, and SaveDone vtable callback. GuiCommandCenter now has
+six source files; the project has 3,325 compilation units and 681 named
+game C files.
+
+The US executable is byte-identical to retail and all 304 tests pass. PAL
+and Korean retain all matched functions, physical region-only emitters,
+and matched data byte pairs. The Korean weighted metric rises from 296,863
+to 296,864 because the merged unit's data is weighted together; no data
+block changes address, length, or match status.
+
+No new GuiAgentInfo or GuiAgentCreate joins were retained. The final Info
+boundary still has mismatched spline callback declarations, and the tested
+Create boundaries still disagree on skeleton and virtual callback types.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round72`.
+
+## Round 71: GuiAgentLoad in one translation unit
+
+`GuiAgentLoad.c` now includes the `GuiAgentLoad_4` range, removing the last
+attributed split in this module. The combined unit shares the directory
+widget, display text, vtable wake, and advance-time declarations. The
+separate `GuiSaveAgentWidget` module is unchanged.
+
+The project now has 3,326 compilation units and 682 named game C files;
+191 named game modules are in one translation unit. The US executable
+is byte-identical to retail and all 304 tests pass. PAL and Korean retain
+all matched functions, physical region-only emitters, matched data byte
+pairs, and weighted data credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round71`.
+
+## Round 70: AgentData
+
+`AgentData_14` now includes the `AgentData_2` range. The joined code shares
+its objective table, lookup pointer, and rank table declarations; the rank
+and dossier readers use the same 0x24-byte record layout.
+AgentData now has 11 source files, with 3,327 compilation units and
+683 named game C files overall.
+
+The US executable is byte-identical to retail and all 304 tests pass. PAL
+and Korean retain their matched functions, physical region-only emitters,
+and matched data byte pairs and weighted credit.
+
+Round 69's `gameobj_3` + `gameobj_4` candidate was not applied. The regional
+functions and matched data byte pairs are identical, but Korean weighted
+data credit fell from 296,863 to 296,860 because the joined unit combines
+fully matched and partially matched data in one weighting group.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round70`;
+the unapplied gameobj candidate is under `requested-six-game-round69-deferred`.
+
+## Round 68: GuiAgentInfo
+
+GuiAgentInfo shrank from three translation units to two. The joined parts
+use one declared frontend-global type and call `cGameFrontEnd_CloseCharacter`
+with its recovered void return and typed pointer. The former second file's
+Korean banner edit now points to the combined translation unit header.
+The project now has 3,328 compilation units and 684 named game C files.
+
+The US executable is byte-identical to retail and all 304 tests pass. PAL
+and Korean retain their matched functions, physical region-only emitters,
+and matched data byte pairs.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round68`.
+
+## Rounds 65-67: GuiCommandCenter, GuiAgentCreate, and GuiAgentLoad
+
+GuiCommandCenter shrank from eight source files to seven. Its joined
+parts use consistent state-restore and reset declarations and share the
+actual pointer signatures for the widget lookup and string accessor.
+GuiAgentCreate also shrank from eight files to seven: its bone-scale
+callers use the types from `GuiAgentCreate_types.h`, and the two blocks
+share the entry-table and `strcmp` declarations.
+
+GuiAgentLoad shrank from three files to two. Its load and save message
+handlers explicitly forward the five event arguments that retail passes
+in registers, sharing the frontend global and string accessor types.
+The PAL hunk anchor follows the declaration order in the merged source.
+The last GuiAgentLoad boundary remains separate: the dry-run got past the
+child lookup declaration but exposed another incompatible widget signature.
+
+The project now has 3,329 compilation units and 685 named game C files.
+The US executable is byte-identical to retail, all 304 tests pass, and
+PAL and Korean retain their matched functions, physical region-only
+emitters, and matched data byte pairs.
+
+No new AgentData, GuiAgentInfo, or gameobj joins were retained. The
+GuiAgentInfo candidate gets past the shared tree helpers, but distinct
+frontend-global and close-character declarations still need reconciliation.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round67`.
+
+## Round 64: GuiAgentCreate
+
+GuiAgentCreate shrank from nine source files to eight. The class-name
+getter and class check use the same text but reference separate retail
+locations (`0x004A9BD0` and `0x004A9BE0`). Separate named arrays prevent
+CodeWarrior from pooling the strings. The US executable remains
+byte-identical and the existing PAL and Korean matches are unchanged.
+
+GuiCommandCenter and GuiAgentInfo still have incompatible helper
+or local layout declarations at the tested boundaries and were left
+unchanged. The requested six-module batch removed four source files,
+leaving 3,332 compilation units and 688 named game C files.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round64`.
+
+## Round 63: AgentData, GuiAgentLoad, and gameobj
+
+Three joins reduce AgentData from 13 to 12 files, GuiAgentLoad from 4
+to 3, and gameobj from 6 to 5. AgentData's joined par-time units share
+the same Korean compiler override. GuiAgentLoad's vtable uses the
+handler definitions' exact signatures, including the regional save
+callback arguments. The gameobj join reconciles a local script argument
+type and a floor-query declaration; the boundary that previously lost
+the Korean cSkaParams_ctor match stays separate.
+
+GuiAgentCreate has a standalone US-byte-matched first boundary using
+two independently anchored class-name strings. GuiCommandCenter and
+GuiAgentInfo still have incompatible helper declarations. No joins in
+those three modules are included in this round.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-six-game-round63`.
+
+## Round 62: backpack
+
+`backpack` reached one active source file. Both pack and unpack use the
+same byte-stream pointer type, with signed reads taken through a `char`
+pointer. Separate address-anchored `backpack.hh` strings preserve the two
+retail data references. This leaves 3,336 compilation units, 692 named
+game C files, and four two-file modules.
+
+`GuiEndGameAwards` remains split. The build-38 probe first changes code
+size in `Vector_Insert_4612A0`: two unrolled pointer-copy loops advance
+the destination differently. Disabling propagation overcorrects those
+loops and changes other scheduling. Build 50 shifts earlier functions.
+
+A single-source scratch `message` object matched both nonadjacent retail
+text ranges (`0x003C8AD0` and `0x00464790`) and all three owned data pieces
+when linked with explicit section placement. The production linker still
+needs this placement support, and the original ownership of the legacy
+fragment is unconfirmed: its quip destructor calls a helper in the Awards
+range. `GuiSaveAgentWidget` and `NetMsgThrottle` still lack a comparable
+standalone placement proof.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round62`.
+
+## Round 61: xdrawprim
+
+`xdrawprim` reached one active source file. The DMA tag helper keeps its
+five retail instructions and now shares its integer argument declaration
+with its callers. The separate inline DrawDma helper retains its own name
+and body. This leaves 3,337 compilation units, 693 named game C files,
+and five two-file modules.
+
+The `GuiEndGameAwards` source-preserving probe compiled after the quip
+vector declarations were reconciled, but its text was still 76 bytes
+short. The probe was not applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round61`.
+
+## Round 60: fstream
+
+`fstream` reached one active source file. The flush wrapper keeps its
+existing signature and a symbolic tail jump to the full implementation;
+CodeWarrior otherwise inserts a stack frame once the callee is in the same
+translation unit. This leaves 3,338 compilation units, 694 named game C
+files, and six two-file modules.
+
+The `backpack` probe separated two pooled `backpack.hh` literals at their
+retail addresses, but its merged text is still 240 bytes short. The
+`GuiEndGameAwards` probe moved past the sound declarations and stopped on
+conflicting quip-vector declarations. `xdrawprim` still changes DMA tag
+code under both tested signature variants. None of these probes were applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round60`.
+
+## Round 59: shadows
+
+`shadows` reached one active source file. The join keeps the two model
+and manager layouts distinct, uses the existing video-state declaration,
+and routes both look-at callers through the typed `BuildLookatMatrix`
+definition. This leaves 3,339 compilation units, 695 named game C files,
+and seven two-file modules.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round59`.
+
+## Round 58: scriptBase
+
+`scriptBase` reached one active source file. Matching the declaration of
+`std_vector_imp_FieldDefPtr_1_ctor` to its one-argument definition removed
+an extra instruction in the merged caller. The merge retains the displaced
+`0x004BD3F8` data section at its retail address. Two Korean structural
+hunks now anchor to the corresponding synthesized blocks.
+
+This leaves 3,340 compilation units, 696 named game C files, and eight
+two-file modules. The `shadows` probe moved past the colliding model,
+manager, and video declarations, but still conflicts on `BuildLookatMatrix`.
+Its trial edits were discarded.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round58`.
+
+## Round 57: joystick
+
+`joystick` reached one active source file. Declaring the left-stick local
+before the right-stick local in `cJoyPad_GetStickPosition` preserves the
+retail stack layout under the shared CodeWarrior build. The overlapping
+PAL hunk now anchors to the same offsets wrapped by Korean selectors.
+The project has 3,341 compilation units, 697 named game C files, and nine
+two-file modules.
+
+The `shadows` source-preserving probe still has conflicting `Mdl` layout
+types. The `scriptBase` synthesis probe moved past the copy, file-string
+and lock declarations but still conflicts on `cMemMan_Deallocate`. Both
+trial edits were discarded.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round57`.
+
+## Round 56: SFOLobby_Lobby
+
+`SFOLobby_Lobby` reached one active source file. The source-preserving
+join kept each helper block intact while reconciling its declarations
+with the lobby callers. The three helper blocks formerly in `_2.c`
+still have unconfirmed original source ownership. This leaves 3,342
+project compilation units, 698 named game C files, and 10 two-file modules.
+
+The `shadows` and `GuiEndGameAwards` probes moved past their previous
+conflicts but stopped at `cUserFrameEnv_HasZBuffer` and
+`cSfxPlaySoundMsg_ctor_cSndFxR_bool`, respectively. Those trial edits
+were discarded.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round56`.
+
+## Round 55: guiInterfaceDecorator
+
+`guiInterfaceDecorator` reached one active source file. The block-form
+`extern "C"` keeps `cInterfaceManager_RemoveInterface` unmangled through
+merge synthesis. The tree now has 3,343 project compilation units,
+699 named game C files, and 11 two-file modules.
+
+Source-preserving probes also tested `shadows`, `SFOLobby_Lobby`, and
+`GuiEndGameAwards`. They stopped on conflicting declarations of
+`XLib_SetAspectRatio`, `SFOLobby_SetError`, and `cArray_tQuip_ctor`,
+respectively. None of those trial edits were retained.
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round55`.
+
+## Round 54: two-file sweep
+
+`specfx` and `vu0man` reached one active source file. `specfx` now uses
+compatible iterator argument types. The Korean `vu0man` sweep hunks are
+retargeted to the actual statement spans in `ColQuery_InitSweep`; the
+previous automatic contexts did not survive the merge. The tree now has
+3,344 project compilation units, 700 named game C files, and 12 two-file
+modules.
+
+The remaining pairs have distinct blockers:
+
+| Modules | Blocker |
+| --- | --- |
+| `message`, `GuiSaveAgentWidget`, `NetMsgThrottle` | Nonadjacent retail text ranges; section-aware merging supports nonadjacent data, not nonadjacent code. `humanLadder` lies between the two `NetMsgThrottle` units. |
+| `backpack`, `GuiEndGameAwards` | At least one data section lacks a unique retail anchor; `backpack` also has an incompatible data declaration in the source-preserving probe. |
+| `joystick`, `xdrawprim`, `SFOLobby_Lobby`, `fstream` | The attempted joins change code bytes or emitted code size. |
+| `scriptBase`, `shadows`, `guiInterfaceDecorator` | Respectively: a file-string declaration mismatch, a list-removal signature conflict, and a mangled `cInterfaceManager_RemoveInterface` link reference. |
+
+Evidence: `build/agents/codex_game_round2_20261210/last-pairs-game-round54`.
+
+## Round 53: GuiNetJoinMission
+
+`GuiNetJoinMission` is down to one source file. Its lobby display calls
+now agree on a pointer parameter, and the factory uses the typed vtable
+instead of redeclaring it as a character array. This leaves 3,346 project
+compilation units, 702 named game C files, and 14 two-file game modules.
+
+`xdrawprim` remains split: once the VU1 and DMA call declarations agree,
+the C and C++ `DMATAG3` helpers make later calls ambiguous.
+`materialProperties` remains split: the source-preserving probe still
+has conflicting string-constructor declarations after the table reset
+and allocator signatures are reconciled. The probe edits were discarded.
+
+Evidence: `build/agents/codex_game_round2_20261210/small-pairs-game-round53`.
+
+## Round 52: game modules with fewer than ten files
+
+The sweep covered 84 split modules, including the 15 two-file modules.
+Nineteen verified joins across 12 modules reduced the project from 3,366
+to 3,347 compilation units and the named game files from 722 to 703.
+`GuiMissionStatList` and `guiTextListWidget` reached one file. `backpack`
+and `scriptBase` shrank to two, so the two-file count is still 15. There
+are 82 split modules with fewer than ten active files.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+485 and 734 region-source function matches, respectively. Their hunk
+preflights are unchanged, as are the physical region-only emitters and
+matched data address pairs.
+
+Leave `xlib`, `DME`, `gameobj`, and `MovieSubtitles` split for now. `xlib`
+has conflicting regional declarations, `DME` does not compile in Korean,
+`gameobj` loses the Korean `cSkaParams_ctor` match, and `MovieSubtitles`
+changes two regional hunk outcomes. `guiManager`, `guiWidget`, `man`,
+and `vu0man` still have regional retarget blockers. `message`,
+`GuiSaveAgentWidget`, `NetMsgThrottle`, and `GuiScoresEquip` have legacy
+or nonadjacent fragments outside the standard merger's module grouping.
+
+Evidence and the original sweep backlog:
+`build/agents/codex_game_round2_20261210/under-ten-game-round52`.
+
+## Round 51: SFOLobby_Main
+
+`SFOLobby_Main` is down to one source file. The world-search callback
+now uses its actual signature rather than being declared as a data symbol.
+This leaves 15 two-file game modules.
+
+`fstream` now gets past the initial declaration conflict in a trial,
+but the resulting code was 24 bytes longer, so the trial was discarded.
+`guiInterfaceDecorator` remains split: the source-preserving probe still
+hits a conflicting `GuiInterfaceDecorator_FindEvent` declaration after
+the iterator types agree. `vu0man`'s remaining blocker is the overlapping
+Korean `ColQuery_InitSweep` hunks, not the US code.
+
+Evidence: `build/agents/codex_game_round2_20261210/two-file-game-round51`.
+
+## Round 50: two-file game modules
+
+`lights` and `guiCanvas` each went from two active files to one. The
+lighting merge distinguishes its file-local scratchpad helpers from
+external DMA functions. The canvas factory now calls the typed canvas
+constructor directly. The full US build is byte-identical; PAL and
+Korean retained the same code matches, physical emitters, and matched
+data address pairs. The resulting source map has 16 two-file game
+modules left; see [the per-module inventory](game_source_inventory.md).
+
+`vu0man` passed the US byte probe, but Korean hunks 1521 and 1524 did
+not retarget safely. Leave it split until those hunks can be carried
+over. `GuiNetJoinMission` and `xdrawprim` still have declaration
+conflicts, and `SFOLobby_Lobby` still changes compiled code. Three
+counted pairs (`message`, `GuiSaveAgentWidget`, and `NetMsgThrottle`)
+have a separate nonadjacent or legacy fragment; do not join them just
+because the inventory groups their names.
+
+Logs are in
+`build/agents/codex_game_round2_20261210/two-file-game-round50`.
+
+## Round 49 and the published checkpoint
+
+Round 49 joins `GuiEndGameAwards_2.c` and `GuiEndGameAwards_17.c`, leaving
+two active files for the module. The preceding round 48 checkpoint joined
+the last two active `GuiMissionSetup` files. Continue with SFOGame and defer
+Sony SDK and library consolidation until the game sources are complete.
+
+The joined Awards unit builds with CodeWarrior 3.0b50. Its vector insert
+uses the `PtrVec` swap declaration and the `DestroyVector` clear
+declaration, matching the adjoining definitions without changing the US
+executable. The full US build is byte-identical; PAL and Korean kept all
+previous code matches, physical emitters, and matched data address pairs.
+The candidate is down to 3,369 total units and 725 named game C files.
+The final Awards boundary still needs destructor declarations
+reconciled before another byte check.
 
 ## What changed
 
@@ -39,11 +823,17 @@ The module inventory counts active C compilation units per attributed module. Th
 ## Resume after the pause
 
 1. Start from the published checkpoint. Use a clean checkout and preserve unrelated edits in the shared checkout. Read [the merge workflow](merge_units.md) and the current inventory.
-2. One candidate is the boundary between GuiEndGameAwards_2.c and GuiEndGameAwards_17.c. The vector insert helper declares its swap using the concrete vector type. The adjoining definition uses PtrVec. Check the record layout and actual callers, then test a typed swap against retail. This candidate has no verified merge yet.
+2. Defer the remaining `GuiEndGameAwards.c` / `GuiEndGameAwards_2.c`
+   boundary for now. Reconciling the array constructor exposed an additional
+   destructor overload conflict; the unsuccessful trial was not retained.
 3. For fragments outside the main source range, establish ownership before combining them. For example, the two vector helpers under main/GuiSaveAgentWidget near 0x002939D0 have no direct retail jumps in the current call scan. Their directory name alone does not establish their original source file.
 4. Run the normal whole-US rebuild and binary comparison, the unit suite, and both regional checks. Compare the sets of regional function matches, the physical emitters of regional-only functions, and the matched data address pairs against the verified baseline. A successful per-file compile is only the first check.
 
 ## Local reproduction evidence
+
+Round 49's merge, build, and comparison logs are under
+`build/agents/codex_game_round2_20261210/gui-end-game-awards-round49`.
+Its isolated build checkout is `/root/codex-game-merge-resume-49` in WSL.
 
 The shared checkout is D:/Claude/syphon-filter-omega-strain-decomp. The native verification checkout is /root/codex-game-round48-handoff in the sfos3 WSL distribution. Retail inputs and host-specific tools stay local.
 

@@ -181,6 +181,13 @@ sizes and categories. The `main` category is named after the serial.
   matched by its function name when that name is unique.
 * Unit data is the US matched data scaled by the share of the unit's
   data-section bytes found intact. This is all-or-nothing per section.
+  Region-specific data can also count when `region_match.py check` verifies
+  the entire compiled symbol, including each relocation, at an independently
+  anchored retail address. Add the symbol, US data-block start, region
+  address, and evidence for the placement to `data_anchors` in the
+  region's `region.json`. The generated `data_matches` receipt follows the
+  US data block across source merges and cannot replace or overlap an
+  existing match. The per-unit weighting is unchanged.
 * Two extra categories split the code:
   * `region_specific` ("<serial> region-specific code") holds every function
     whose US bytes are `absent` from the region or that matched only as

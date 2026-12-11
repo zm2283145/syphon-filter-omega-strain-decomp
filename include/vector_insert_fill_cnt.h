@@ -12,6 +12,9 @@
  */
 #include "tstr_types.h"
 #define DEFINE_VECTOR_INSERT_FILL_CNT(name, T, maxN, halfN, errSym, allocFile, allocLine, swapFn, DECLS, TAIL, ASSIGN, COPY) \
+    DEFINE_VECTOR_INSERT_FILL_CNT_WITH_SWAP_TYPE(name, T, maxN, halfN, errSym, allocFile, allocLine, swapFn, name##_V, DECLS, TAIL, ASSIGN, COPY)
+
+#define DEFINE_VECTOR_INSERT_FILL_CNT_WITH_SWAP_TYPE(name, T, maxN, halfN, errSym, allocFile, allocLine, swapFn, SwapVector, DECLS, TAIL, ASSIGN, COPY) \
     struct name##_V { unsigned int cap; unsigned int count; T* data; };       \
     static inline void name##_Construct(T* p, const T* src)                   \
     {                                                                         \
@@ -21,7 +24,7 @@
     extern "C" {                                                              \
     extern char errSym[];                                                     \
     extern char allocFile[];                                                  \
-    void swapFn(name##_V* a, name##_V* b);                                    \
+    void swapFn(SwapVector* a, SwapVector* b);                                 \
     DECLS                                                                     \
     }                                                                         \
 extern "C" void name(name##_V* v, T* pos, unsigned int n, const T* value)     \
@@ -108,7 +111,7 @@ extern "C" void name(name##_V* v, T* pos, unsigned int n, const T* value)     \
             name##_Construct(dst, src);                                       \
             (*tcount)++;                                                      \
         }                                                                     \
-        swapFn(&tmp, v);                                                      \
+        swapFn((SwapVector*)&tmp, (SwapVector*)v);                              \
         TAIL;                                                                 \
     }                                                                         \
 }                                                                             

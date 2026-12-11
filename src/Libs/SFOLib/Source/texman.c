@@ -1,12 +1,13 @@
 /*
- * Libs/SFOLib/Source/texman: 3 files, 0037FCA0-0037FE70
+ * Libs/SFOLib/Source/texman: 5 files, 0037FCA0-00380170
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_0037FCA0 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #pragma cplusplus on
 
 #include "types.h"
@@ -51,6 +52,7 @@ extern "C" void details_compressed_pair_imp_cAllocator_node_compressed_pair_numb
 #endif /* merge_units */
 extern "C" void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_8(char* self); /* merge_units */
 #define details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_8(a0) ((void)details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_8((char *)(a0))) /* merge_units */
+
 
 
 struct ListI8_0037FCA0Holder {
@@ -153,10 +155,21 @@ int cFileMan_Open(int* f);
 unsigned int cFileMan_GetSize(int* f);
 int cFileMan_IsClientMemAllocated(int* f);
 void* cTexMan_PatchupTDX_cFileManR_intR(Obj_37FEA0* o, int* f, int* flags);
+#if 0 /* merge_units */
 void std_list_deleter_int_erase_listdeleter(It_37FEA0* result, void* list, It_37FEA0* pos);
+#endif /* merge_units */
+void std_list_deleter_int_erase_listdeleter(void*, void*, void*); /* merge_units */
+#define std_list_deleter_int_erase_listdeleter(a0, a1, a2) (std_list_deleter_int_erase_listdeleter((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 int cTexture_GetRefCount(void* t);
 void opDelete_cTextureP_int_bool_charP_etc(void* t, int a, int b, char* file, int line);
+#if 0 /* merge_units */
 void cTexMan_EraseDeletedTID(Obj_37FEA0* o, int v);
+#endif /* merge_units */
+struct Obj_3801A0; /* merge_units */
+void cTexMan_EraseDeletedTID(Obj_3801A0* o, int v); /* merge_units */
+#define cTexMan_EraseDeletedTID(a0, a1) (cTexMan_EraseDeletedTID((Obj_3801A0 *)(a0), (a1))) /* merge_units */
+
 void* cTexture_ctor(void* t);
 int GetFileStreamMan(void);
 void cFileStreamMan_StreamRequest(int q, int* f, void* cb, void* t, int a, int b, int c);
@@ -225,6 +238,70 @@ extern "C" int cTexMan_AddTextureTDX(Obj_37FEA0* o, int* file, int arg2)
     cTexture_Init_charP_tTDXHeaderP_uint(o->tex[idx], arg2, data, flags);
     return idx;
 }
+#undef std_list_deleter_int_erase_listdeleter /* merge_units */
+#undef cTexMan_EraseDeletedTID /* merge_units */
 static inline void merge_flush_func_0037FEA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0037FEA0 */
+
+/* merge_units: begin func_00380170 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * List push_back helper.
+ */
+
+#include "texman_types.h"
+
+extern TexListIter* std_list_deleter_int_insert(TexListIter* result, void* list, TexListIter* pos, int* value);
+
+/* push_back on a list whose sentinel node is at +4. */
+TexListIter* cLList_int_PushBackActual(void* list, int* value) {
+    TexListIter result;
+    TexListIter end;
+
+    end.node = (TexListNode*)((char*)list + 4);
+    return std_list_deleter_int_insert(&result, list, &end, value);
+}
+static inline void merge_flush_func_00380170(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00380170 */
+
+/* merge_units: begin func_003801A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Erase the first list entry whose value equals v. */
+typedef struct Node_3801A0 { int pad0; struct Node_3801A0* next; int value; } Node_3801A0;
+typedef struct It_3801A0 { Node_3801A0* p; } It_3801A0;
+typedef struct Obj_3801A0 { unsigned char pad[0x428]; int list; int header; } Obj_3801A0;
+
+extern "C" {
+Node_3801A0* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_10(void* header);
+void* std_list_deleter_int_tail(void* list);
+void std_list_deleter_int_generic_iterator_ctor_nodebaseP(It_3801A0* out, void* node);
+#if 0 /* merge_units */
+void std_list_deleter_int_erase_listdeleter(It_3801A0* result, void* list, It_3801A0* pos);
+#endif /* merge_units */
+#define std_list_deleter_int_erase_listdeleter(a0, a1, a2) (std_list_deleter_int_erase_listdeleter((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
+}
+
+extern "C" void cTexMan_EraseDeletedTID(Obj_3801A0* o, int v)
+{
+    It_3801A0 result;
+    It_3801A0 pos;
+    It_3801A0 end;
+    Node_3801A0* n;
+    for (n = details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_10(&o->header)->next; (std_list_deleter_int_generic_iterator_ctor_nodebaseP(&end, std_list_deleter_int_tail(&o->list)), n != end.p); n = n->next) {
+        if (v == n->value) {
+            pos.p = n;
+            std_list_deleter_int_erase_listdeleter(&result, &o->list, &pos);
+            return;
+        }
+    }
+}
+#undef std_list_deleter_int_erase_listdeleter /* merge_units */
+static inline void merge_flush_func_003801A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003801A0 */

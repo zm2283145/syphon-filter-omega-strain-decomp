@@ -1,144 +1,850 @@
 /*
- * Libs/SFOLib/Source/particle: 12 files, 003982E0-00398AE0
+ * Libs/SFOLib/Source/particle: 10 files, 0039EEF0-003A0540
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003982E0 */
+/* merge_units: begin func_0039EEF0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Pointer vector push_back helpers.
- */
+#include "region.h"
 
 #include "types.h"
-#include "particle_types.h"
 
-extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
-
-/* push_back on a pointer vector. */
-int std_vector_cEffectRequestPtr_push_back(PtrVec* v, int value) {
-    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+void cVector_VU0Cross(V4* a, V4* b, V4* c) {
+    asm {
+        lqc2 vf1, 0x0(b)
+        lqc2 vf2, 0x0(c)
+        vopmula.xyz ACC, vf1, vf2
+        vopmsub.xyz vf3, vf2, vf1
+        vsubw.w vf3, vf0, vf0w
+        sqc2 vf3, 0x0(a)
+    }
 }
-
-/* push_back on a pointer vector. */
-int cArray_intPtr_PushBackActual(PtrVec* v, int value) {
-    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
-}
-static inline void merge_flush_func_003982E0(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0039EEF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003982E0 */
+/* merge_units: end func_0039EEF0 */
 
-/* merge_units: begin func_00398320 */
+/* merge_units: begin func_0039EF10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "guarded_allocate.h"
 
-/* Allocate under the allocator guard. */
-DEFINE_GUARDED_ALLOCATE(opNewArray)
-static inline void merge_flush_func_00398320(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00398320 */
+struct Info9EF10 {
+    char pad[0x8F4];
+    int busy;                   /* 0x8F4 */
+};
 
-/* merge_units: begin func_003983E0 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * ParticleRelFlag constructor.
- */
+class Obj9EF10 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual Info9EF10* GetInfo();   /* vtable +0x14 */
+    char pad04[0x60 - 0x04];
+    float delay;                /* 0x60 */
+    float last;                 /* 0x64 */
+    char pad68[0x74 - 0x68];
+    int owner;                  /* 0x74 */
+    char pad78[0x16C - 0x78];
+    unsigned char ready;        /* 0x16C */
+};
 
-
-extern Rel* std_vector_imp_intPtr_1_ctor(Rel* r);
-
-ParticleRelFlag* cArray_intPtr_ctor(ParticleRelFlag* self) {
-    std_vector_imp_intPtr_1_ctor(&self->rel);
-    self->flag = 1;
-    return self;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003983E0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_003983E0 */
-
-/* merge_units: begin func_00398410 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Rel initializers and pointer vector push_back.
- */
-
-
-
-
-/* Zeroes the three words. */
-Rel* std_vector_imp_intPtr_1_ctor(Rel* r) {
-    r->a = 0;
-    r->b = 0;
-    r->c = 0;
-    return r;
-}
-
-/* push_back on a pointer vector. */
-int std_vector_intPtr_push_back(PtrVec* v, int value) {
-    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
-}
-
-/* Zeroes the three words. */
-Rel* std_vector_cEffectRequestPtr_ctor(Rel* r) {
-    r->a = 0;
-    r->b = 0;
-    r->c = 0;
+extern "C" unsigned char cParticleShatter_Done(Obj9EF10* self, float now)
+{
+    unsigned char r;
+    if (self->owner == 0) r = self->ready;
+    else r = !(self->GetInfo()->busy != 0) && now - self->last > self->delay;
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00398410(void) {} /* merge_units */
+static inline void merge_flush_func_0039EF10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00398410 */
+/* merge_units: end func_0039EF10 */
 
-/* merge_units: begin func_00398470 */
+/* merge_units: begin func_0039EF90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+static inline void* CopyQ1(void* d, const void* s) { __int128 q; asm { .set reorder; lq q, 0x0(s); sq q, 0x0(d) } return d; }
+struct V4_0039EF90 {
+    float x, y, z, w;
+    V4_0039EF90() {}
+    V4_0039EF90(const V4_0039EF90& x, const V4_0039EF90& y, float) { const V4_0039EF90* pb = &y; const V4_0039EF90* a = &x; asm {
+            lqc2 vf1, 0x0(a)
+            lqc2 vf2, 0x0(pb)
+            vsub.xyzw vf1, vf1, vf2
+            sqc2 vf1, 0x0(this)
+        } }
+    V4_0039EF90(float ax, float ay, float az, float aw) { x = ax; y = ay; z = az; w = aw; }
+    V4_0039EF90(const V4_0039EF90& source) { void* xx = this; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(this), "r"(&source) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, unsigned char) { const V4_0039EF90* src = &source; void* xx = this; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(this), "r"(src) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, unsigned short) { void* xx = this; const V4_0039EF90* src = &source; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(this), "r"(src) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, unsigned long) { const V4_0039EF90* src = &source; V4_0039EF90* t = this; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(t), "r"(src) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, signed char) { V4_0039EF90* t = this; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(t), "r"(&source) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, int) { __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(this), "r"(&source) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, short) { V4_0039EF90* t = this; const V4_0039EF90* src = &source; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(t), "r"(src) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, char) { const V4_0039EF90* src = &source; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(this), "r"(src) : "memory"); }
+    V4_0039EF90(const V4_0039EF90& source, long) { void* xx = this; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(this), "r"(&source) : "memory"); }
+    V4_0039EF90& operator=(const V4_0039EF90& source) { void* xx = this; __int128 reg; V4_0039EF90& refThis = *this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); return refThis; }
+    V4_0039EF90 operator-(const V4_0039EF90& b) const {
+        V4_0039EF90 r; V4_0039EF90* o = &r; const V4_0039EF90* a = this; const V4_0039EF90* pb = &b;
+        asm {
+            lqc2 vf1, 0x0(a)
+            lqc2 vf2, 0x0(pb)
+            vsub.xyzw vf1, vf1, vf2
+            sqc2 vf1, 0x0(o)
+        }
+        return r;
+    }
+    V4_0039EF90 operator-() const {
+        V4_0039EF90 r; V4_0039EF90* o = &r; const V4_0039EF90* a = this;
+        asm {
+            lqc2 vf1, 0x0(a)
+            vmulax.xyzw ACC, vf0, vf0x
+            vmsubw.xyzw vf1, vf1, vf0w
+            sqc2 vf1, 0x0(o)
+        }
+        return r;
+    }
+    V4_0039EF90& operator+=(const V4_0039EF90& b) {
+        V4_0039EF90* d = this; const V4_0039EF90* a = this; const V4_0039EF90* pb = &b;
+        asm {
+            lqc2 vf1, 0x0(a)
+            lqc2 vf2, 0x0(pb)
+            vadd.xyzw vf1, vf1, vf2
+            sqc2 vf1, 0x0(d)
+        }
+        return *this;
+    }
+    V4_0039EF90& operator*=(float s) {
+        V4_0039EF90* a = this; int t;
+        asm {
+            .set noreorder
+            lqc2 vf1, 0x0(a)
+            mfc1 t, s
+            qmtc2.ni t, vf2
+            vmulx.xyzw vf1, vf1, vf2x
+            sqc2 vf1, 0x0(a)
+            .set reorder
+        }
+        return *this;
+    }
+    V4_0039EF90& Normalize() {
+        V4_0039EF90* d = this; V4_0039EF90* a = this;
+        asm {
+            lqc2 vf1, 0x0(a)
+            vmul.xyz vf2, vf1, vf1
+            vmulax.w ACC, vf0, vf2x
+            vmadday.w ACC, vf0, vf2y
+            vmaddz.w vf3, vf0, vf2z
+            vrsqrt Q, vf0w, vf3w
+            vwaitq
+            vmulq.xyz vf1, vf1, Q
+            sqc2 vf1, 0x0(a)
+        }
+        return *this;
+    }
+    float LengthSq() const {
+        int t; float r = 0.0f;
+        asm {
+            lqc2 vf1, 0x0(this)
+            vaddw.x vf3, vf0, vf0w
+            vmul.xyz vf2, vf1, vf1
+            vmulax.x ACC, vf3, vf2x
+            vmadday.x ACC, vf3, vf2y
+            vmaddz.x vf4, vf3, vf2z
+            qmfc2.ni t, vf4
+            mtc1 t, r
+        }
+        return r;
+    }
+    float Dot(const V4_0039EF90& b) const {
+        const V4_0039EF90* a = this; const V4_0039EF90* pb = &b; int t; float r = 0.0f;
+        asm {
+            lqc2 vf1, 0x0(a)
+            lqc2 vf2, 0x0(pb)
+            vmul.xyzw vf3, vf1, vf2
+            mtsah zero, 6
+            vmulax.w ACC, vf0, vf3x
+            vmadday.w ACC, vf0, vf3y
+            vmaddz.w vf4, vf0, vf3z
+            qmfc2.ni t, vf4
+            qfsrv t, t, t
+            mtc1 t, r
+        }
+        return r;
+    }
+    V4_0039EF90 Cross(const V4_0039EF90& b) const {
+        V4_0039EF90 r; V4_0039EF90* o = &r; const V4_0039EF90* a = this; const V4_0039EF90* pb = &b;
+        asm {
+            lqc2 vf1, 0x0(a)
+            lqc2 vf2, 0x0(pb)
+            vopmula.xyz ACC, vf1, vf2
+            vopmsub.xyz vf3, vf2, vf1
+            vsubw.w vf3, vf0, vf0w
+            sqc2 vf3, 0x0(o)
+        }
+        return r;
+    }
+    V4_0039EF90 GetNormalized() const { return V4_0039EF90(*this).Normalize(); }
+    V4_0039EF90 SubM(const V4_0039EF90& b, int) const {
+        V4_0039EF90 r(*this, b, 0.0f); return V4_0039EF90(r, (long)0);
+    }
+    V4_0039EF90 SubK(const V4_0039EF90& b) const {
+        V4_0039EF90 r; V4_0039EF90* o = &r; const V4_0039EF90* a = this; const V4_0039EF90* pb = &b;
+        asm {
+            lqc2 vf1, 0x0(a)
+            lqc2 vf2, 0x0(pb)
+            vsub.xyzw vf1, vf1, vf2
+            sqc2 vf1, 0x0(o)
+        }
+        return V4_0039EF90(r);
+    }
+    V4_0039EF90 SubN(const V4_0039EF90& b) const {
+        V4_0039EF90 r; V4_0039EF90* o = &r; const V4_0039EF90* a = this; const V4_0039EF90* pb = &b;
+        asm {
+            lqc2 vf1, 0x0(a)
+            lqc2 vf2, 0x0(pb)
+            vsub.xyzw vf1, vf1, vf2
+            sqc2 vf1, 0x0(o)
+        }
+        return V4_0039EF90(r, 0);
+    }
+    void SetXYZ(const V4_0039EF90& v) { float s = w; *this = v; w = s; }
+} __attribute__((aligned(16)));
+
+struct M4 {
+    V4_0039EF90 r[4];
+    void Apply(V4_0039EF90* o, const V4_0039EF90* v) const {
+        const M4* m = this; V4_0039EF90* po = o; const V4_0039EF90* pv = v;
+        asm {
+            lqc2 vf8, 0x0(pv)
+            lqc2 vf4, 0x0(m)
+            lqc2 vf5, 0x10(m)
+            lqc2 vf6, 0x20(m)
+            lqc2 vf7, 0x30(m)
+            vmulax.xyzw ACC, vf4, vf8x
+            vmadday.xyzw ACC, vf5, vf8y
+            vmaddaz.xyzw ACC, vf6, vf8z
+            vmaddw.xyzw vf12, vf7, vf8w
+            sqc2 vf12, 0x0(po)
+        }
+    }
+};
+
+class Xform {
+public:
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void Update();
+    M4 mat;
+    unsigned char needUpdate;
+};
+struct Mesh { char pad0[0x50]; Xform* xf; };
+struct ShapeInfo { char pad[0x1C]; int type; };
+struct Shape { Mesh* mesh; ShapeInfo** info; };
+struct Box { V4_0039EF90 a; V4_0039EF90 b; };
+struct Bnd { V4_0039EF90 a; V4_0039EF90 b; V4_0039EF90 c; V4_0039EF90 d; V4_0039EF90& B() { return b; } };
+class Obj {
+public:
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void v6C();
+    virtual void v70();
+    virtual void v74();
+    virtual void v78();
+    virtual void v7C();
+    virtual void v80();
+    virtual void v84();
+    virtual Box* GetBox();
+    virtual void v8C();
+    virtual void v90();
+    virtual void v94();
+    virtual void v98();
+    virtual void v9C();
+    virtual void vA0();
+    virtual void vA4();
+    virtual void vA8();
+    virtual void vAC();
+    virtual void vB0();
+    virtual void vB4();
+    virtual Shape* GetShape();
+    virtual void vBC();
+    virtual void vC0();
+    virtual void vC4();
+    virtual void vC8();
+    virtual void vCC();
+    virtual void vD0();
+    virtual void vD4();
+    virtual void vD8();
+    virtual void vDC();
+    virtual void vE0();
+    virtual V4_0039EF90 GetPos();
+    virtual Bnd GetBounds();
+};
+struct Info2 { char pad[0x14]; unsigned int count; };
+struct Ref { char pad[4]; Info2* info; short* ids; int At(unsigned int i) { if (i < info->count) return ids[i]; return -1; } bool Has() { return info->count != 0; } };
+struct Src { char pad[0x68]; Ref* ref; };
+struct Owner { char pad[0x74]; int id; };
+
+struct Panel {
+    char pad0[0xB0];
+    V4_0039EF90 normal;
+    char padC0[0xE0 - 0xC0];
+    V4_0039EF90 edge;
+    V4_0039EF90 dir;
+    V4_0039EF90 p0;
+    V4_0039EF90 p1;
+    Owner* owner;
+    char pad124[0x130 - 0x124];
+    V4_0039EF90 c0;
+    V4_0039EF90 c1;
+    char pad150[0x154 - 0x150];
+    float f154;
+    char pad158[0x170 - 0x158];
+    int id;
+};
+
+extern "C" int cCollisionModelMaster_GetData(int);
+extern "C" V4_0039EF90* cCollisionModel_Data_GetVertex(int, int);
+extern "C" void cTexMan_AddTextureReference(int, int);
+extern int g_TextureMgr;
+static inline V4_0039EF90 GetPt(int info, int i) { return *cCollisionModel_Data_GetVertex(cCollisionModelMaster_GetData(info), i); }
+#pragma inline_depth(16)
+
+
+
+
+static inline V4_0039EF90 CrossF(V4_0039EF90 a, V4_0039EF90 b) { return a.Cross(b); }
+static inline V4_0039EF90 Sub(const V4_0039EF90& x, const V4_0039EF90& y) { return x.SubK(y); }
+static inline V4_0039EF90 Sub2(const V4_0039EF90& x, const V4_0039EF90& y) { return Sub(x, y); }
+static inline V4_0039EF90 Sub3(const V4_0039EF90& x, const V4_0039EF90& y) { return Sub2(x, y); }
+static inline V4_0039EF90 Sub4(const V4_0039EF90& x, const V4_0039EF90& y) { return Sub3(x, y); }
+static inline V4_0039EF90 Neg(const V4_0039EF90& x) { return -x; }
+static inline V4_0039EF90 Neg2(const V4_0039EF90& x) { return Neg(x); }
+static inline V4_0039EF90 CrossF2(V4_0039EF90 a, V4_0039EF90 b) { return CrossF(a, b); }
+static inline V4_0039EF90 CrossR(const V4_0039EF90& a, const V4_0039EF90& b) { return a.Cross(b); }
+
+static inline V4_0039EF90 Neg3(const V4_0039EF90& x) { return Neg2(x); }
+static inline V4_0039EF90 CrossF3(V4_0039EF90 a, V4_0039EF90 b) { return CrossF2(a, b); }
+static inline V4_0039EF90 CrossR2(const V4_0039EF90& a, const V4_0039EF90& b) { return CrossR(a, b); }
+static inline V4_0039EF90 CrossR3(const V4_0039EF90& a, const V4_0039EF90& b) { return CrossR2(a, b); }
+static inline V4_0039EF90 CrossR4(const V4_0039EF90& a, const V4_0039EF90& b) { return CrossR3(a, b); }
+static inline V4_0039EF90 SubD(const V4_0039EF90& x, const V4_0039EF90& y, V4_0039EF90 r = V4_0039EF90()) { V4_0039EF90* o = &r; const V4_0039EF90* a = &x; const V4_0039EF90* pb = &y; asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(o) } return r; }
+static inline V4_0039EF90 SubD2(const V4_0039EF90& x, const V4_0039EF90& y) { return SubD(x, y); }
+static inline V4_0039EF90 NegD(const V4_0039EF90& x, V4_0039EF90 r = V4_0039EF90()) { V4_0039EF90* o = &r; const V4_0039EF90* a = &x; asm { lqc2 vf1, 0x0(a); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(o) } V4_0039EF90& rr = r; return rr; }
+static inline V4_0039EF90 CrossD(const V4_0039EF90& x, const V4_0039EF90& y, V4_0039EF90 r = V4_0039EF90()) { const V4_0039EF90* a = &x; const V4_0039EF90* pb = &y; V4_0039EF90* o = &r; asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vopmula.xyz ACC, vf1, vf2; vopmsub.xyz vf3, vf2, vf1; vsubw.w vf3, vf0, vf0w; sqc2 vf3, 0x0(o) } V4_0039EF90& rr = r; return rr; }
+static inline V4_0039EF90 CrossD2(const V4_0039EF90& x, const V4_0039EF90& y) { return CrossD(x, y); }extern "C" void cParticleShatter_SetShatterData(Panel* p, Obj* a, Src* src, Obj* b, V4_0039EF90 v0, V4_0039EF90 v1, float f)
+{
+    V4_0039EF90 normal;
+    p->p0 = v0;
+    p->p1 = v1;
+    p->f154 = f;
+    p->dir = a->GetPos().SubN(b->GetPos()).GetNormalized();
+    Shape* sh = a->GetShape();
+    if (sh != 0 && sh->mesh->xf != 0 && (*sh->info)->type == 4) {
+        Shape* s = a->GetShape();
+        Xform* xf = s->mesh->xf;
+        V4_0039EF90 pts[4];
+        V4_0039EF90 sum(0.0f, 0.0f, 0.0f, 0.0f);
+        int i;
+        for (i = 0; i < 4; i++) {
+            pts[i] = GetPt((int)s->info, i);
+            if (xf->needUpdate) {
+                xf->Update();
+            }
+            xf->mat.Apply(&pts[i], &pts[i]);
+            sum += pts[i];
+        }
+        sum *= 0.25f;
+        int best = 0;
+        int j;
+        for (j = 1; j < 4; j++) {
+            if (pts[j].z < sum.z && pts[j].x + pts[j].y < sum.x + sum.y) {
+                best = j;
+            }
+        }
+        p->c0 = pts[best];
+        int second;
+        int far = 3 - best;
+        float maxd = 0.0f;
+        int k;
+        for (k = 0; k < 4; k++) {
+            float l = p->c0.SubM(pts[k], 0).LengthSq();
+            if (l > maxd) {
+                second = far;
+                maxd = l;
+                far = k;
+            }
+        }
+        V4_0039EF90 c2 = pts[second];
+        p->c1 = pts[far];
+        p->edge.SetXYZ(p->c1 - p->c0);
+        normal = CrossR3(Sub(p->c0, c2), p->c1 - c2);
+        normal.Normalize();
+        p->c0 = p->c0 - sum;
+        p->c1 = SubD2(p->c1, sum);
+    } else {
+        normal = a->GetBounds().B();
+        p->c1 = a->GetBox()->b;
+        p->c0 = a->GetBox()->a;
+        p->edge.SetXYZ(p->c1 - p->c0);
+    }
+    if (normal.Dot(p->dir) > 0.0f) {
+        normal = -normal;
+    }
+    p->normal = normal;
+    if (src != 0) {
+        Ref* r = src->ref;
+        p->id = r->At(0);
+        if (p->id >= 0) {
+            cTexMan_AddTextureReference(g_TextureMgr, p->id);
+        }
+    } else {
+        p->id = p->owner->id;
+        if (p->id >= 0) {
+            cTexMan_AddTextureReference(g_TextureMgr, p->id);
+        }
+    }
+}
+static inline void merge_flush_func_0039EF90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0039EF90 */
+
+/* merge_units: begin func_0039F740 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+
+
+extern "C" {
+/*fc*/
+int cMemMan_Deallocate(...);                         
+int cTexMan_RemoveTexture(...);                       
+int operator_delete(...);                          
+extern char D_004BC5D0;
+extern char D_004DFAD8;
+extern "C" void cParticleShatter_Render();
+extern "C" void cParticleShatter_NextFrame();
+#if 0 /* merge_units */
+extern "C" void cParticleShatter_Done();
+#endif /* merge_units */
+namespace mu_func_0039F740 { extern "C" void cParticleShatter_Done(); } /* merge_units */
+#define cParticleShatter_Done mu_func_0039F740::cParticleShatter_Done /* merge_units */
+
+
+extern "C" void cParticleBase_GetRenderMatrix();
+extern "C" void cParticleShatter_Definition();
+extern void * const D_004DFB10[];
+extern char D_004DFB50;
+extern unsigned char g_ProfileLockEnabled;
+}
+#pragma opt_common_subs off
+extern "C" char * cParticleShatter_dtor(char * arg0, long long arg1) {
+    int temp_a1;
+    int temp_s2;
+
+    if (arg0 != NULL) {
+        F_(arg0, 0x0, int) = (int)(&(*(char*)D_004DFB10));
+        temp_a1 = F_(arg0, 0x170, int);
+        if (temp_a1 >= 0) {
+            cTexMan_RemoveTexture(g_TextureMgr, temp_a1, 1);
+        }
+        temp_s2 = F_(arg0, 0x124, int);
+        if (temp_s2 != 0) {
+            {
+                AllocGuard g;
+            cMemMan_Deallocate(0, temp_s2, &D_004BC5D0, REGION_KSEL(0x99B, 0x9a3));
+            }
+            F_(arg0, 0x124, int) = 0;
+        }
+        if (arg0 != NULL) {
+            F_(arg0, 0x0, int) = (int)(&D_004DFB50);
+            if (arg0 != NULL) {
+                F_(arg0, 0x0, int) = (int)(&D_004DFAD8);
+            }
+        }
+        if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
+            operator_delete(arg0);
+        }
+    }
+    return arg0;
+}
+void * const D_004DFB10[8] = { (void*)0x0, (void*)0x0, (void*)cParticleShatter_dtor, (void*)cParticleShatter_Render, (void*)cParticleShatter_NextFrame, (void*)cParticleShatter_Definition, (void*)cParticleShatter_Done, (void*)cParticleBase_GetRenderMatrix };
+#undef cParticleShatter_Done /* merge_units */
+static inline void merge_flush_func_0039F740(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0039F740 */
+
+/* merge_units: begin func_0039F860 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma always_inline on
 #pragma inline_depth(8)
-/* Quad copies as GCC-style volatile lq/sq asm (house idiom); the unused `xx` locals keep retail's dead address addius.
-   M(const M&, int) is the same matrix copy without the dead addiu (retail has it on the parameter copy only). */
-/* cParticleSpray_UpdateGravityVector: reset the emitter's gravity to the zero vector rotated into local space and refresh its rate */
+
+struct W { int x, y, z, w; W() {} W(const W& o) { x = o.x; y = o.y; z = o.z; w = o.w; } W& operator=(const W& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+
 struct V {
     float x, y, z, w;
     V() {}
-    V(const V& o) { V* d = this; const V* s = &o; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory"); }
-    V& operator=(const V& o) { void* xx = this; const V* s = &o; __int128 q; V* d = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory"); return *this; }
+    V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V(const V& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); void* xx = this; }
+    void Set2(const V& o) { __int128 t; __asm__("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o)); }
+    void Set(const V& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); }
+    V& operator=(const V& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&o), "r"(this) : "memory"); return *this; }
 } __attribute__((aligned(16)));
+
 struct M {
-    float m[4][4];
+    V r0, r1, r2, r3;
     M() {}
-    M(const M& o) { void* xx = this; __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(this), "r"(&o) : "memory"); }
-    M(const M& o, int) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(this), "r"(&o) : "memory"); }
-    M& Transpose3() {
-        M& s = *this;
-        float t;
-        t = s.m[0][1]; s.m[0][1] = s.m[1][0]; s.m[1][0] = t;
-        t = s.m[0][2]; s.m[0][2] = s.m[2][0]; s.m[2][0] = t;
-        t = s.m[1][2]; s.m[1][2] = s.m[2][1]; s.m[2][1] = t;
-        return s;
+    void SetB(const M& o) { __int128 qa; __int128 qb; const M* s = &o; M* d = this; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+    void SetX(const M& o) { void* xx = this; __int128 qa; __int128 qb; const M* s = &o; M* d = this; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+    M& TrP() { M* p = this; float f; f = p->r0.y; p->r0.y = p->r1.x; p->r1.x = f; f = p->r0.z; p->r0.z = p->r2.x; p->r2.x = f; f = p->r1.z; p->r1.z = p->r2.y; p->r2.y = f; return *p; }
+    M& TrT() { float f; f = r0.y; r0.y = r1.x; r1.x = f; f = r0.z; r0.z = r2.x; r2.x = f; f = r1.z; r1.z = r2.y; r2.y = f; return *this; }
+    M& operator=(const M& o) { void* xx = this; __int128 qa; __int128 qb; M* d = this; const M* s = &o; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); return *this; }
+    M(const M& o) { __int128 qa; __int128 qb; const M* s = &o; M* d = this; void* xx = this; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+} __attribute__((aligned(16)));
+
+/* VU0 4x4 matrix multiply, in place into d */
+static inline void MulM(M* d, const M* a)
+{
+    __asm__ volatile(
+        "lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1)\n"
+        "lqc2 $vf8, 0x0(%0); lqc2 $vf9, 0x10(%0); lqc2 $vf10, 0x20(%0); lqc2 $vf11, 0x30(%0)\n"
+        "vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+        "vmulax.xyzw $ACC, $vf4, $vf9x; vmadday.xyzw $ACC, $vf5, $vf9y; vmaddaz.xyzw $ACC, $vf6, $vf9z; vmaddw.xyzw $vf13, $vf7, $vf9w\n"
+        "vmulax.xyzw $ACC, $vf4, $vf10x; vmadday.xyzw $ACC, $vf5, $vf10y; vmaddaz.xyzw $ACC, $vf6, $vf10z; vmaddw.xyzw $vf14, $vf7, $vf10w\n"
+        "vmulax.xyzw $ACC, $vf4, $vf11x; vmadday.xyzw $ACC, $vf5, $vf11y; vmaddaz.xyzw $ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w\n"
+        "sqc2 $vf12, 0x0(%0); sqc2 $vf13, 0x10(%0); sqc2 $vf14, 0x20(%0); sqc2 $vf15, 0x30(%0)"
+        : : "r"(d), "r"(a) : "memory");
+}
+static inline M& MulInto(M* t, const M* a) { M* p = t; MulM(p, a); return *p; }
+
+/* VU0 3x3 rotate of a vector by a matrix */
+static inline void Rot(V* o, const V* v, const M* m)
+{
+    __asm__ volatile("lqc2 $vf8, 0x0(%2); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); vmulax.xyz $ACC, $vf4, $vf8x; vmadday.xyz $ACC, $vf5, $vf8y; vmaddz.xyz $vf8, $vf6, $vf8z; sqc2 $vf8, 0x0(%0)" : : "r"(o), "r"(m), "r"(v) : "memory");
+}
+
+struct Def {
+    char pad0[0x14];
+    float x14;
+    char pad18[0x64 - 0x18];
+    unsigned char x64;
+    char pad65[0x8B0 - 0x65];
+    M m;               /* 0x8B0 */
+    char pad8F0[0x9B0 - 0x8F0];
+    float f9B0, f9B4, f9B8, f9BC;
+};
+struct Obj_0039F860 {
+    void* vt;
+    char pad4[0x8];
+    unsigned char xC;
+    char padD[3];
+    M m;               /* 0x10 */
+    V v50;             /* 0x50 */
+    float x60;
+    char pad64[0x90 - 0x64];
+    V a[6];            /* 0x90 */
+    V bullet;          /* 0xF0 */
+    char pad100[0x20];
+    Def* def;          /* 0x120 */
+    int x124;
+    char pad128[0x16C - 0x128];
+    unsigned char x16C;
+    char pad16D[3];
+    int x170;
+};
+#define V40(s) (*(V*)((char*)(s) + 0x40))
+#define V10(s) (*(V*)((char*)(s) + 0x10))
+
+#if 0 /* merge_units */
+extern "C" Obj_0039F860* cParticleBase_ctor(Obj_0039F860* self, Obj_0039F860* parent, Def* def, float f);
+#endif /* merge_units */
+extern "C" void* cParticleBase_ctor(void*, void*, void*, float); /* merge_units */
+namespace mu_func_0039F860 { extern "C" Obj_0039F860* cParticleBase_ctor(Obj_0039F860* self, Obj_0039F860* parent, Def* def, float f); } /* merge_units */
+#define cParticleBase_ctor mu_func_0039F860::cParticleBase_ctor /* merge_units */
+
+#if 0 /* merge_units */
+extern W D_00538350;
+#endif /* merge_units */
+extern char D_00538350 []; /* merge_units */
+#define D_00538350 (*(W*)&D_00538350) /* merge_units */
+
+#if 0 /* merge_units */
+extern V D_004BC550;
+#endif /* merge_units */
+extern char D_004BC550 []; /* merge_units */
+#define D_004BC550 (*(V*)&D_004BC550) /* merge_units */
+
+
+static inline void Compose3(Obj_0039F860* self, Obj_0039F860* parent, M* m, M& r)
+{
+    M* pm;
+    M t = *m;
+    const M* pa = &parent->m;
+    M& rr = (r = MulInto(&t, pa));
+    void* xx = &self->m;
+    pm = &self->m;
+    *pm = rr;
+}
+static inline void Compose2(Obj_0039F860* self, Obj_0039F860* parent, M* m, M& r) { Compose3(self, parent, m, r); }
+static inline void Compose(Obj_0039F860* self, Obj_0039F860* parent, M* m, M& r) { Compose2(self, parent, m, r); }
+
+static inline M& Transpose(M& a)
+{
+    M* p = &a;
+    float f;
+    f = p->r0.y; p->r0.y = p->r1.x; p->r1.x = f;
+    f = p->r0.z; p->r0.z = p->r2.x; p->r2.x = f;
+    f = p->r1.z; p->r1.z = p->r2.y; p->r2.y = f;
+    return *p;
+}
+static inline V& RotBy(M b, V& v) { Rot(&v, &v, &b); return v; }
+static inline M Transposed(const M* m) { M a; a.SetX(*m); return Transpose(a); }
+static inline V& RotT3(V& v, const M* m) { return RotBy(Transposed(m), v); }
+
+extern "C" Obj_0039F860* cParticleShatter_ctor(Obj_0039F860* self, Obj_0039F860* parent, Def* def, M* m, float st)
+{
+    M r;
+    W c;
+
+    cParticleBase_ctor(self, parent, def, st);
+    self->vt = (void*)D_004DFB10;
+    {
+        V* q = self->a;
+        V* e = self->a + 6;
+        do { q++; } while (q != e);
+    }
+    self->def = def;
+    self->xC = 1;
+    if (!parent) {
+        self->m = def->m;
+        self->a[2] = V10(m);
+    } else {
+        Compose3(self, parent, m, r);
+        self->a[2].Set(parent->a[2]);
+        float w = self->a[5].w; self->a[5].Set(parent->a[5]); self->a[5].w = w;
+    }
+    self->a[0] = V40(self);
+    self->a[0].w = def->x14;
+    c = D_00538350;
+    *(W*)&self->a[1] = c;
+    self->a[4].Set(D_004BC550);
+    self->a[4] = RotT3(self->a[4], m);
+    self->a[4].w = (float)def->x64;
+    self->x60 = def->f9BC + (def->f9B8 + (def->f9B0 + def->f9B4));
+    self->x170 = -1;
+    self->x124 = 0;
+    self->x16C = 0;
+    return self;
+}
+#undef cParticleBase_ctor /* merge_units */
+#undef D_00538350 /* merge_units */
+#undef D_004BC550 /* merge_units */
+static inline void merge_flush_func_0039F860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0039F860 */
+
+/* merge_units: begin func_0039FC10 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+struct cVector {
+    float x, y, z, w;
+    cVector() {}
+    cVector(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    cVector(const cVector& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&o), "r"(this) : "memory"); void* xz = this; }
+    cVector& operator=(const cVector& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory");  return *this; }
+} __attribute__((aligned(16)));
+struct cMatrix {
+    float m[4][4];
+    void Init(const cVector& a, const cVector& b, const cVector& c, const cVector& d);
+    cVector operator*(const cVector& v) const {
+        cVector r; cVector& rr = r; void* xx = &r; void* yy = &r; __int128 t;
+        __asm__ volatile("lq %0, 0x0(%1)" : "=&r"(t) : "r"(&v) : "memory");
+        const cMatrix* pm; __asm__ volatile("" : "=r"(pm) : "0"(this));
+        __asm__ volatile("sq %0, 0x0(%1)" : : "r"(t), "r"(xx) : "memory");
+        __asm__ volatile("lqc2 $vf8, 0x0(%0); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)" : : "r"(&rr), "r"(pm) : "memory");
+        return rr;
+    }} __attribute__((aligned(16)));
+static inline cVector Mm1(const cMatrix& a, const cVector& v) { return a * v; }
+static inline cVector Mm2(const cMatrix& a, const cVector& v) { return Mm1(a, v); }
+extern "C" {
+extern signed char D_0053BB00;
+extern cMatrix D_004BC560;
+void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(cMatrix* m, const cVector& a, const cVector& b, const cVector& c, const cVector& d);
+}
+inline void cMatrix::Init(const cVector& a, const cVector& b, const cVector& c, const cVector& d) { const cVector& aa = a; cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(this, aa, b, c, d); }
+struct cParticleSpline;
+extern "C" void cParticleSpline_ComputeBezierFactors(const cParticleSpline* self, const cVector* controlPoints, cVector* mcp)
+{
+    cVector cp;
+    cVector res;
+    if (!D_0053BB00) {
+        D_004BC560.Init(cVector(3.0f, -6.0f, 3.0f, 0.0f), cVector(-3.0f, 3.0f, 0.0f, 0.0f), cVector(1.0f, 0.0f, 0.0f, 0.0f), cVector(0.0f, 0.0f, 0.0f, 0.0f));
+        D_0053BB00 = 1;
+    }
+    cp = cVector(controlPoints[0].x, controlPoints[1].x, controlPoints[2].x, 0.0f);
+    res = D_004BC560 * cp;
+    mcp[0] = cVector(res.x, res.y, res.z, 0.0f);
+    cp = cVector(controlPoints[0].y, controlPoints[1].y, controlPoints[2].y, 0.0f);
+    res = Mm1(D_004BC560, cp);
+    mcp[1] = cVector(res.x, res.y, res.z, 0.0f);
+    cp = cVector(controlPoints[0].z, controlPoints[1].z, controlPoints[2].z, 0.0f);
+    res = Mm2(D_004BC560, cp);
+    mcp[2] = cVector(res.x, res.y, res.z, 0.0f);
+}
+static inline void merge_flush_func_0039FC10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0039FC10 */
+
+/* merge_units: begin func_0039FF30 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+typedef __int128 u_long128;
+struct cVector_0039FF30 {
+    float x, y, z, w;
+    cVector_0039FF30() {}
+    cVector_0039FF30(const cVector_0039FF30& source) { void* xx = this; cVector_0039FF30& refThis = *this; u_long128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); }
+    cVector_0039FF30& operator=(const cVector_0039FF30& source) { void* xx = this; cVector_0039FF30& refThis = *this; u_long128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); return refThis; }
+    cVector_0039FF30& operator-=(const cVector_0039FF30& vector) {
+        const cVector_0039FF30* pv = &vector;
+        asm {
+            lqc2 vf1, 0(this)
+            lqc2 vf2, 0(pv)
+            vsub.xyzw vf1, vf1, vf2
+            sqc2 vf1, 0(this)
+        }
+        return *this;
+    }
+    unsigned char IsZeroXYZ() const {
+        int k, fl;
+        int r = 0;
+        asm {
+            .set noreorder
+            lqc2 vf1, 0(this)
+            vaddx.xyz vf1, vf1, vf0x
+            and r, zero, zero
+            ori k, zero, 0xE
+            vnop
+            vnop
+            vnop
+            vnop
+            cfc2.ni fl, vi17
+            bne k, fl, done
+            nop
+            ori r, zero, 1
+        done:
+            .set reorder
+        }
+        return r;
+    }
+    cVector_0039FF30& Normalize(float& returnLength) {
+        cVector_0039FF30& refThis = *this; u_long128 reg = 0; float* pl = &returnLength;
+        asm {
+            lqc2 vf1, 0(this)
+            vmul.xyz vf2, vf1, vf1
+            vmulax.w ACC, vf0, vf2x
+            vmadday.w ACC, vf0, vf2y
+            vmaddz.w vf3, vf0, vf2z
+            vsqrt Q, vf3w
+            vwaitq
+            vaddq.x vf4, vf0, Q
+            vdiv Q, vf0w, vf4x
+            vwaitq
+            vmulq.xyz vf1, vf1, Q
+            sqc2 vf1, 0(this)
+            qmfc2.ni reg, vf4
+            sw reg, 0(pl)
+        }
+        
+        return refThis;
+    }
+    cVector_0039FF30 GetNormalized(float& returnLength) const { return cVector_0039FF30(*this).Normalize(returnLength); }
+    cVector_0039FF30 operator*(float scale) const {
+        int t;
+        cVector_0039FF30 result;
+        cVector_0039FF30* pr = &result;
+        asm {
+            .set noreorder
+            lqc2 vf1, 0(this)
+            mfc1 t, scale
+            qmtc2.ni t, vf2
+            vmulx.xyzw vf1, vf1, vf2x
+            sqc2 vf1, 0(pr)
+            .set reorder
+        }
+        return result;
     }
 } __attribute__((aligned(16)));
-static inline M Transposed(const M& a) { M r(a, 0); M& p = r.Transpose3(); return p; }
-static inline V& Rot(V& v, M m) { __asm__ volatile("lqc2 vf8, 0x0(%2); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)" : : "r"(&v), "r"(&m), "r"(&v) : "memory"); return v; }
-struct Def { char pad[0x64]; unsigned char rate; };
-struct Emitter { char pad0[0xD0]; V grav; char padE0[0x120 - 0xE0]; Def* def; };
-extern "C" V D_004BC550;
-extern "C" void cParticleSpray_UpdateGravityVector(Emitter* e, const M* m)
+static inline float fabs_(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
+struct cParticleSpline;
+extern "C" void cParticleSpline_SplineComputeForceNormal(cParticleSpline* o, cVector_0039FF30& force, const cVector_0039FF30& pt1, const cVector_0039FF30& pt2, float desiredDistance, float k);
+void cParticleSpline_SplineComputeForceNormal(cParticleSpline* o, cVector_0039FF30& force, const cVector_0039FF30& pt1, const cVector_0039FF30& pt2, float desiredDistance, float k)
 {
-    e->grav = D_004BC550;
-    e->grav = Rot(e->grav, Transposed(*m));
-    e->grav.w = e->def->rate;
+    force = pt1;
+    force -= pt2;
+    if (!force.IsZeroXYZ()) {
+        cVector_0039FF30 forceNormal; float distance; forceNormal = force.GetNormalized(distance);
+        if (fabs_(distance - desiredDistance) > k) {
+            force = forceNormal * k;
+        }
+    }
 }
-static inline void merge_flush_func_00398470(void) {} /* merge_units */
+static inline void merge_flush_func_0039FF30(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00398470 */
+/* merge_units: end func_0039FF30 */
 
-/* merge_units: begin func_00398590 */
+/* merge_units: begin func_003A0050 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma opt_rotateloops off
@@ -172,28 +878,15 @@ extern unsigned int* D_005381C8;
 unsigned int* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(void* q, int a, int b, int c, int d);
 void cDmaMan_EndChain_int_ulongP(void* q, int a, void* end);
 int XLib_GetTexMan(void* r);
-#if 0 /* merge_units */
 void* cTexMan_GetHalTexture(int reg, int tex);
-#endif /* merge_units */
-int cTexMan_GetHalTexture(PtrVec* v, int index); /* merge_units */
-#define cTexMan_GetHalTexture(a0, a1) ((void *)cTexMan_GetHalTexture((PtrVec *)(a0), (a1))) /* merge_units */
-
 u64_t* cTexture_GetTEX1_1(void* t);
 u64_t* cTexture_GetTEX0_1(void* t);
 void MEMCPY16(void* d, void* s, int n);
-#if 0 /* merge_units */
 Q_0050* cRandomVector_Vector(void* tbl, int i);
-#endif /* merge_units */
-int* cRandomVector_Vector(ParticleSlotTable* t, int index); /* merge_units */
-#define cRandomVector_Vector(a0, a1) ((Q_0050 *)cRandomVector_Vector((ParticleSlotTable *)(a0), (a1))) /* merge_units */
-
 unsigned int cVU1Man_GetMSCAL(void* q, int n);
-float Libc_Powf(float x, float y);
 }
 
 static inline unsigned int Unpack_0050(unsigned int a, unsigned int n) { return (0x6C000000 | ((n) << 16) | (a)); }
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-
 /* the original copies quadwords into the packet with this inline-asm loop */
 static inline void QCopy_0050(const void* s, void* d, int n)
 {
@@ -258,66 +951,56 @@ static inline void Vif_PadTo(unsigned int m)
     }
 }
 
-extern "C" void cParticleSpray_Render(char* e, float t, float a, float b, float c)
+extern "C" void cParticleSpline_Render(char* e, float t, float a, float b, float c)
 {
-    float u;
-    float v;
+    float x;
+    float y;
     float z;
     float w;
-    float el;
     int i;
     if (F_(e, 0x6C, int) <= 0) return;
-    z = 0.0f;
-    w = z;
-    el = t + F_(F_(e, 0x120, char*), 0x9B0, float) - F_(e, 0x64, float);
-    if (F_(F_(e, 0x120, char*), 0x3C, int) > 0) {
-        u = 60.0f * el;
-        v = 60.0f * F_(F_(e, 0x120, char*), 0x40, float);
-    } else {
-        v = z;
-        u = 60.0f * el;
-    }
-    if (F_(F_(e, 0x120, char*), 0x8F0, int)) {
-        V3Copy_0050((V4_0050*)(F_(e, 0x120, char*) + 0x980), (V4_0050*)(e + 0x50));
-    }
-    if (!D_0053B540 || !F_(F_(e, 0x120, char*), 0x58, int)) {
-        F_(F_(e, 0x120, char*), 0x98C, float) = F_(F_(e, 0x120, char*), 0x50, float) * c;
-    } else {
-        F_(F_(e, 0x120, char*), 0x98C, float) = F_(F_(e, 0x120, char*), 0x54, float) * c;
-    }
+    x = 0.0f;
     F_(e, 0xAC, float) = a;
-    F_(e, 0xBC, float) = b;
-    for (i = 0; i < F_(F_(e, 0x120, char*), 0x3C, int) + 1; i++) {
+    y = 1.0f / (1.0f + x);
+    F_(F_(e, 0x100, char*), 0x94C, float) = t - F_(e, 0x64, float);
+    z = x;
+    F_(F_(e, 0x100, char*), 0x970, float) = b;
+    w = x;
+    if (F_(F_(e, 0x100, char*), 0x8F0, int)) {
+        V3Copy_0050((V4_0050*)(F_(e, 0x100, char*) + 0x900), (V4_0050*)(e + 0x50));
+    }
+    if (!D_0053B540 || !F_(F_(e, 0x100, char*), 0x58, int)) {
+        F_(F_(e, 0x100, char*), 0x90C, float) = F_(F_(e, 0x100, char*), 0x50, float) * c;
+    } else {
+        F_(F_(e, 0x100, char*), 0x90C, float) = F_(F_(e, 0x100, char*), 0x54, float) * c;
+    }
+    for (i = 0; i < F_(F_(e, 0x100, char*), 0x3C, int) + 1; i++) {
         char* s3;
         char* s7;
         int left;
         int lim;
         u64_t* p;
-        float pw = Libc_Powf(u, F_(F_(e, 0x120, char*), 0x9A8, float));
-        float pk = pw * F_(F_(e, 0x120, char*), 0x9AC, float);
-        *(V4_0050*)(e + 0xC0) = V4_0050(el, u, z, w);
-        F_(F_(e, 0x120, char*), 0x920, float) = pw;
-        F_(F_(e, 0x120, char*), 0x930, float) = pk;
+        *(V4_0050*)(e + 0xC0) = V4_0050(x, y, z, w);
         D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 0);
         Vif_PutV(0x11000000);
         Vif_Put(0);
         Vif_PadTo(0xC);
-        Vif_Put(Unpack_0050(0xF, 5));
-        QCopy1_0050(D_005381C8, 5, e + 0x90);
-        D_005381C8 += 0x14;
+        Vif_Put(Unpack_0050(0xF, 7));
+        QCopy1_0050(D_005381C8, 7, e + 0x90);
+        D_005381C8 += 0x1C;
         {
-            char* src = F_(e, 0x120, char*) + 0x900;
+            char* src = F_(e, 0x100, char*) + 0x900;
             Vif_PadTo(0xC);
-            Vif_Put(Unpack_0050(0x14, 9));
-            QCopy_0050(src, D_005381C8, 9);
+            Vif_Put(Unpack_0050(0x16, 0xB));
+            QCopy_0050(src, D_005381C8, 0xB);
         }
-        D_005381C8 += 0x24;
+        D_005381C8 += 0x2C;
         Vif_PadTo(0);
         cDmaMan_EndChain_int_ulongP(D_00537F80, 1, D_005381C8);
-        s3 = F_(e, 0x120, char*);
+        s3 = F_(e, 0x100, char*);
         s7 = F_(e, 0x70, char*);
         left = F_(e, 0x6C, int);
-        u -= v;
+        x -= F_(s3, 0x40, float);
         z += F_(s3, 0x44, float);
         w += F_(s3, 0x48, float);
         F_(s3, 0xB0, u64_t) = *cTexture_GetTEX1_1(cTexMan_GetHalTexture(XLib_GetTexMan(g_Video), F_(s3, 0x74, int)));
@@ -344,235 +1027,302 @@ extern "C" void cParticleSpray_Render(char* e, float t, float a, float b, float 
             p += 0x18;
             *(Q_0050*)p = *cRandomVector_Vector(D_0053B6A0, (int)(s7 + left));
             p += 2;
-            *p = cVU1Man_GetMSCAL(D_00538080, 0x16);
+            *p = cVU1Man_GetMSCAL(D_00538080, 0x18);
             p++;
             *p = 0;
             p++;
             left -= n;
         }
         cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p);
-        if (u < 0.0f) u = u; /* no-op on purpose: retail keeps this compare (its body was compiled out) */
     }
 }
-#undef cTexMan_GetHalTexture /* merge_units */
-#undef cRandomVector_Vector /* merge_units */
-static inline void merge_flush_func_00398590(void) {} /* merge_units */
+static inline void merge_flush_func_003A0050(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00398590 */
+/* merge_units: end func_003A0050 */
 
-/* merge_units: begin func_00398AE0 */
+/* merge_units: begin func_003A0540 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Indexed slot accessors.
- */
-
-
-/* Address of the slot for a byte index. */
-int* cRandomVector_Vector(ParticleSlotTable* t, int index) {
-    return &t->slots[index & 255];
-}
-
-/* Element index of a pointer vector. */
-int cTexMan_GetHalTexture(PtrVec* v, int index) {
-    return v->data[index];
-}
-static inline void merge_flush_func_00398AE0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00398AE0 */
-
-/* merge_units: begin func_00398B20 */
-#pragma push /* merge_units */
-#include "pp_quad_copy.h"
-
-void cMatrix_GetInverseRot(PPMtx* d, PPMtx* s); /* gsynth: defined below */
-/* 0x00398B20 (mw38). Copy into tmp via "void* xx=&tmp; V* pt=&tmp; *pt=d;" fixes the s/d register swap. */
+/* cParticleSpline::NextFrame (particle.cc). Rebuilt on k5's nf_q.c; matched by lane P1L.
+ * The VU0 macro-mode blocks (lqc2/sqc2/vopmula/vrsqrt/cfc2 ...) and the 128-bit lq/sq vector
+ * copies are inline asm because C cannot express them. Calls that the original inline chain left
+ * out of line (inline_depth overflow) are written as direct calls to the out-of-line functions. */
 #pragma cplusplus on
-#pragma always_inline on
-#pragma inline_depth(8)
-struct W { int x, y, z, w; W() {} W(const W& o) { x = o.x; y = o.y; z = o.z; w = o.w; } W& operator=(const W& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
-struct V_00398B20 {
-    float x, y, z, w;
-    V_00398B20() {}
-    V_00398B20(const V_00398B20& o) { V_00398B20* d = this; const V_00398B20* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
-    void SetXYZ(const V_00398B20& o) { float w = this->w; *this = o; this->w = w; }
-    V_00398B20 operator*(float s) const {
-        V_00398B20 c; __int128 t = 0; V_00398B20* q = &c; const V_00398B20* v = this;
-        __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory");
-        return c;
-    }
-    V_00398B20& operator+=(const V_00398B20& b) { V_00398B20* d = this; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(this), "r"(&b) : "memory"); return *this; }
-    V_00398B20& operator=(const V_00398B20& o) { const V_00398B20* s = &o; void* xx = this; __int128 t; V_00398B20* d = this; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(s), "r"(d) : "memory"); return *this; }
-};
-struct M_00398B20 {
-    V_00398B20 r0, r1, r2, r3;
-    M_00398B20() {}
-    M_00398B20& operator=(const M_00398B20& o) { void* xx = this; __int128 qa; __int128 qb; M_00398B20* d = this; const M_00398B20* s = &o; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); return *this; }
-    M_00398B20(const M_00398B20& o) { __int128 qa; __int128 qb; const M_00398B20* s = &o; M_00398B20* d = this; void* xx = this; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
-};
-static inline void MulM(M_00398B20* d, const M_00398B20* a)
-{
-    __asm__ volatile(
-        "lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1)\n"
-        "lqc2 $vf8, 0x0(%0); lqc2 $vf9, 0x10(%0); lqc2 $vf10, 0x20(%0); lqc2 $vf11, 0x30(%0)\n"
-        "vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w\n"
-        "vmulax.xyzw $ACC, $vf4, $vf9x; vmadday.xyzw $ACC, $vf5, $vf9y; vmaddaz.xyzw $ACC, $vf6, $vf9z; vmaddw.xyzw $vf13, $vf7, $vf9w\n"
-        "vmulax.xyzw $ACC, $vf4, $vf10x; vmadday.xyzw $ACC, $vf5, $vf10y; vmaddaz.xyzw $ACC, $vf6, $vf10z; vmaddw.xyzw $vf14, $vf7, $vf10w\n"
-        "vmulax.xyzw $ACC, $vf4, $vf11x; vmadday.xyzw $ACC, $vf5, $vf11y; vmaddaz.xyzw $ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w\n"
-        "sqc2 $vf12, 0x0(%0); sqc2 $vf13, 0x10(%0); sqc2 $vf14, 0x20(%0); sqc2 $vf15, 0x30(%0)"
-        : : "r"(d), "r"(a) : "memory");
-}
-static inline void UnitMtx(void* m) { int t; void* p = m; asm { sqc2 vf0, 0x30(p); qmfc2.ni t, vf0; pcpyud t, t, zero; sq t, 0x10(p); pexcw t, t; sq t, 0x20(p); pcpyud t, t, zero; sq t, 0(p) } }
-struct Info {
-    char pad0[0x68];
-    float x68;
-    char pad6C[0x170 - 0x6C];
-    char x170[0x8F4 - 0x170];
-    int x8F4;
-    char pad8F8[0x9CC - 0x8F8];
-    unsigned char x9CC;
-};
-struct Mgr { char pad[0x6A]; unsigned char x6A; };
-struct Obj {
-    void* vt;
-    char pad4[0xC];
-    M_00398B20 m;
-    char pad50[0x10];
-    float x60;
-    float x64;
-    char pad68[0x84 - 0x68];
-    unsigned char x84;
-    char pad85[0x90 - 0x85];
-    V_00398B20 a[5];
-    M_00398B20 mE0;
-    Info* info;
-    int x124;
-    unsigned char x128;
-};
+
+#pragma inline_depth(6)
+
+struct cMatrix_003A0540;
+enum E6 { E6v };
+enum E8 { E8v };
+struct cVector_003A0540;
+struct VS { float f[4]; } __attribute__((aligned(16)));
+struct MS { float f[16]; } __attribute__((aligned(16)));
+struct cParticle;
+struct cParticleBase;
+struct cParticleSpline;
 extern "C" {
+cVector_003A0540* cVector_ctor_cVectorR(cVector_003A0540* self, const cVector_003A0540* o);
+cVector_003A0540* cVector_ctor_float_float_float_float(cVector_003A0540* self, float x, float y, float z, float w);
+cVector_003A0540* cVector_Rotate_cMatrixR(cVector_003A0540* self, const cMatrix_003A0540* m);
+cVector_003A0540 cVector_Cross(const cVector_003A0540* self, const cVector_003A0540* b);
+int cVector_IsZeroXYZ(const cVector_003A0540* self);
+cVector_003A0540 cVector_GetNormalized_void(const cVector_003A0540* self);
+cVector_003A0540* cVector_Normalize_void(cVector_003A0540* self);
+void cMatrix_GetInverseRot(cMatrix_003A0540* ret, const cMatrix_003A0540* self);
 #if 0 /* merge_units */
-void cParticleBase_NextFrame(Obj* self, Mgr* mgr, M_00398B20* m, float f, V_00398B20* v);
+void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(cMatrix_003A0540* self, const cVector_003A0540* a, const cVector_003A0540* b, const cVector_003A0540* c, const cVector_003A0540* d);
 #endif /* merge_units */
-void cParticleBase_NextFrame(void*, void*, void*, float, void*); /* merge_units */
-#define cParticleBase_NextFrame(a0, a1, a2, a3, a4) (cParticleBase_NextFrame((void *)(a0), (void *)(a1), (void *)(a2), (a3), (void *)(a4))) /* merge_units */
+namespace mu_func_003A0540 { extern "C" void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(cMatrix_003A0540* self, const cVector_003A0540* a, const cVector_003A0540* b, const cVector_003A0540* c, const cVector_003A0540* d); } /* merge_units */
+#define cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR mu_func_003A0540::cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR /* merge_units */
 
-
+void cMatrix_MakeLookAtMatrix_cVectorR(cMatrix_003A0540* self, const cVector_003A0540* d);
+void cMatrix_SetUnit(cMatrix_003A0540* self);
+void cParticleBase_NextFrame(cParticleBase* self, cParticle* system, const cMatrix_003A0540* matrix, float elapsedTime, const cVector_003A0540* localWind);
 #if 0 /* merge_units */
-void cParticleSpray_UpdateGravityVector(Obj* self, M_00398B20* m);
+void cParticleSpline_SplineComputeForceNormal(cParticleSpline* self, cVector_003A0540* force, const cVector_003A0540* pos, const cVector_003A0540* springPos, float a, float b);
 #endif /* merge_units */
-#define cParticleSpray_UpdateGravityVector(a0, a1) (cParticleSpray_UpdateGravityVector((Emitter *)(a0), (const M *)(a1))) /* merge_units */
-
-#if 0 /* merge_units */
-void cMatrix_GetInverseRot(M_00398B20* d, M_00398B20* s);
-#endif /* merge_units */
-void cMatrix_GetInverseRot(PPMtx* d, PPMtx* s); /* merge_units */
-#define cMatrix_GetInverseRot(a0, a1) (cMatrix_GetInverseRot((PPMtx *)(a0), (PPMtx *)(a1))) /* merge_units */
-
-
-
-
-V_00398B20* cVector_Rotate_cMatrixR(V_00398B20* v, M_00398B20* m);
-void* GetEffectID__15cParticleSystemCFRC1(void* mgr, void* key);
-#if 0 /* merge_units */
-Obj* cParticle_AddChild(Mgr* mgr, Obj* ins, void* name, M_00398B20* m, float f);
-#endif /* merge_units */
-void* cParticle_AddChild(void*, void*, void*, void*, float); /* merge_units */
-#define cParticle_AddChild(a0, a1, a2, a3, a4) ((Obj *)cParticle_AddChild((void *)(a0), (void *)(a1), (a2), (void *)(a3), (a4))) /* merge_units */
-
+namespace mu_func_003A0540 { extern "C" void cParticleSpline_SplineComputeForceNormal(cParticleSpline* self, cVector_003A0540* force, const cVector_003A0540* pos, const cVector_003A0540* springPos, float a, float b); } /* merge_units */
+#define cParticleSpline_SplineComputeForceNormal mu_func_003A0540::cParticleSpline_SplineComputeForceNormal /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_0053B540[];
+void cParticleSpline_ComputeBezierFactors(const cParticleSpline* self, const cVector_003A0540* controlPoints, cVector_003A0540* mcp);
 #endif /* merge_units */
-#define D_0053B540 ((char*)&D_0053B540) /* merge_units */
+namespace mu_func_003A0540 { extern "C" void cParticleSpline_ComputeBezierFactors(const cParticleSpline* self, const cVector_003A0540* controlPoints, cVector_003A0540* mcp); } /* merge_units */
+#define cParticleSpline_ComputeBezierFactors mu_func_003A0540::cParticleSpline_ComputeBezierFactors /* merge_units */
 
+void cParticleSpline_NextFrame(cParticleSpline* self, cParticle* system, const cMatrix_003A0540& matrix, float elapsedTime, const cVector_003A0540* localWind);
 }
-static inline V_00398B20* XformT(V_00398B20* v, M_00398B20* m) { M_00398B20 t; cMatrix_GetInverseRot(&t, m); return cVector_Rotate_cMatrixR(v, &t); }
-extern "C" void cParticleSpray_NextFrame(Obj* self, Mgr* mgr, M_00398B20* m, V_00398B20* v, float f)
+struct cVector_003A0540 {
+    float x, y, z, w;
+    cVector_003A0540() {}
+    inline cVector_003A0540(const cVector_003A0540& source) { cVector_003A0540& refThis = *this; u_long128 reg; void* xx = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); }
+    inline cVector_003A0540(const cVector_003A0540& source, int) { cVector_003A0540& refThis = *this; u_long128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); }
+    inline cVector_003A0540(const cVector_003A0540& source, E6) { u_long128 reg; cVector_003A0540& refThis = *this; const cVector_003A0540* ps = &source; void* xx = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(ps) : "memory"); }
+    inline cVector_003A0540(const cVector_003A0540& source, E8) { u_long128 reg; const cVector_003A0540* ps = &source; cVector_003A0540& refThis = *this; void* xx = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(ps) : "memory"); }
+    inline cVector_003A0540(const cVector_003A0540& source, unsigned char) { u_long128 reg; cVector_003A0540& refThis = *this; void* xx = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); }
+    inline cVector_003A0540 Cr3(const cVector_003A0540& b) const;
+    inline cVector_003A0540& AsX(const cVector_003A0540& source) { cVector_003A0540& refThis = *this; u_long128 reg; void* xx = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); return refThis; }
+    inline void SetX(const cVector_003A0540& source) { void* xx = this; cVector_003A0540& refThis = *this; u_long128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); }
+    inline cVector_003A0540& operator=(const cVector_003A0540& source) { void* xx = this; cVector_003A0540& refThis = *this; u_long128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); return refThis; }
+    inline cVector_003A0540& Assign(const cVector_003A0540& source) { cVector_003A0540& refThis = *this; u_long128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(reg) : "r"(&refThis), "r"(&source) : "memory"); return refThis; }
+    inline cVector_003A0540 operator+(const cVector_003A0540& b) const {
+        cVector_003A0540 r; cVector_003A0540* o = &r; const cVector_003A0540* a = this; const cVector_003A0540* pb = &b;
+        asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(o) }
+        cVector_003A0540& rr = r; return rr;
+    }
+    friend inline cVector_003A0540 operator*(const cVector_003A0540& v, float s) {
+        cVector_003A0540 r;
+        u_long128 t = 0; __asm__ volatile(".set noreorder; lqc2 vf1, 0x0(%1); mfc1 %0, %3; qmtc2 %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%2); .set reorder" : "+r"(t) : "r"(&v), "r"(&r), "f"(s) : "memory");
+        cVector_003A0540& rr = r; return rr;
+    }
+    inline cVector_003A0540& operator+=(const cVector_003A0540& b) {
+        cVector_003A0540* d = this; const cVector_003A0540* a = this; const cVector_003A0540* pb = &b;
+        asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(d) }
+        return *this;
+    }
+    inline cVector_003A0540& operator*=(float s) {
+        cVector_003A0540* d = this; const cVector_003A0540* a = this; u_long128 t = 0; __asm__ volatile(".set noreorder; lqc2 vf1, 0x0(%2); mfc1 %0, %3; qmtc2 %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(d), "r"(a), "f"(s) : "memory");
+        return *this;
+    }
+    inline cVector_003A0540& NormalizeI() {
+        cVector_003A0540* a = this;
+        asm { lqc2 vf1, 0x0(a); vmul.xyz vf2, vf1, vf1; vmulax.w ACC, vf0, vf2x; vmadday.w ACC, vf0, vf2y; vmaddz.w vf3, vf0, vf2z; vrsqrt Q, vf0w, vf3w; vwaitq; vmulq.xyz vf1, vf1, Q; sqc2 vf1, 0x0(a) }
+        return *this;
+    }
+    inline cVector_003A0540 GetNormalizedI() const { VS t; return cVector_003A0540(*cVector_Normalize_void(cVector_ctor_cVectorR((cVector_003A0540*)&t, this)), (unsigned char)0); }
+    friend inline cVector_003A0540 NF3(const cVector_003A0540& v) { return v.GetNormalizedI(); }
+    inline cVector_003A0540 operator^(const cVector_003A0540& b) const {
+        cVector_003A0540 r; cVector_003A0540* o = &r; const cVector_003A0540* a = this; const cVector_003A0540* pb = &b;
+        asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vopmula.xyz ACC, vf1, vf2; vopmsub.xyz vf3, vf2, vf1; vsubw.w vf3, vf0, vf0w; sqc2 vf3, 0x0(o) }
+        return cVector_003A0540(r, 0);
+    }
+    inline unsigned char IsZero() const {
+        int z = 0; int t; int f; int res; const cVector_003A0540* a = this;
+        asm {
+            lqc2 vf1, 0x0(a)
+            vaddx.xyz vf1, vf1, vf0x
+            and res, zero, zero
+            ori t, zero, 0xe
+            vnop
+            vnop
+            vnop
+            vnop
+            cfc2 f, vi17
+            bne t, f, skip
+            ori res, zero, 1
+        skip:
+        }
+        return res;
+    }
+    inline cVector_003A0540& ApplyRot(const cMatrix_003A0540& m);
+    inline cVector_003A0540& ApplyRotS(const cMatrix_003A0540& m) { cVector_003A0540* a = this; const cMatrix_003A0540* pm = &m; asm { lqc2 vf8, 0x0(a); lqc2 vf4, 0x0(pm); lqc2 vf5, 0x10(pm); lqc2 vf6, 0x20(pm); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(a) } return *a; }
+    inline cVector_003A0540& InvRot(const cMatrix_003A0540& m);
+} __attribute__((aligned(16)));
+
+struct cMatrix_003A0540 {
+    float m[4][4];
+} __attribute__((aligned(16)));
+
+inline cVector_003A0540& cVector_003A0540::ApplyRot(const cMatrix_003A0540& m) {
+    cVector_003A0540* b = this; const cMatrix_003A0540* pm = &m; cVector_003A0540* a = this;
+    asm { lqc2 vf8, 0x0(a); lqc2 vf4, 0x0(pm); lqc2 vf5, 0x10(pm); lqc2 vf6, 0x20(pm); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(b) }
+    return *this;
+}
+static inline cVector_003A0540& IR1(cVector_003A0540& v, const cMatrix_003A0540& m) { MS t; cMatrix_GetInverseRot((cMatrix_003A0540*)&t, &m); return *cVector_Rotate_cMatrixR(&v, (cMatrix_003A0540*)&t); }
+static inline cVector_003A0540& IR2(cVector_003A0540& v, const cMatrix_003A0540& m) { return IR1(v, m); }
+inline cVector_003A0540& cVector_003A0540::InvRot(const cMatrix_003A0540& m) { return IR2(*this, m); }
+inline cVector_003A0540 operator*(const cMatrix_003A0540& m, const cVector_003A0540& v) { return cVector_003A0540(cVector_003A0540(v, E8v).ApplyRotS(m), (unsigned char)0); }
+
+struct cSplineDefinition {
+    char pad0[0x68];
+    float windScale;
+    float k;
+    float friction;
+    char pad74[0xA40 - 0x74];
+    cVector_003A0540 points[3];
+};
+struct cParticleBase {
+public:
+    char pad0[0x10];
+    cMatrix_003A0540 matrix;
+    char pad50[0x74 - 0x50];
+    void* parent;
+    char pad78[0x90 - 0x78];
+    inline void NextFrame(cParticle* system, const cMatrix_003A0540& matrix, float elapsedTime, const cVector_003A0540* localWind) { cParticleBase_NextFrame(this, system, &matrix, elapsedTime, localWind); }
+};
+struct cParticleSpline : public cParticleBase {
+public:
+    cVector_003A0540 vuParamBlock[7];
+    cSplineDefinition* definition;
+    cVector_003A0540 springPos[3];
+    cVector_003A0540 springVel[3];
+    float springDistance[3];
+    void NextFrame(cParticle* system, const cMatrix_003A0540& matrix, float elapsedTime, const cVector_003A0540* localWind);
+    inline void SplineComputeForceNormal(cVector_003A0540& force, const cVector_003A0540& pos, const cVector_003A0540& springPos, float a, float b) { cParticleSpline_SplineComputeForceNormal(this, &force, &pos, &springPos, a, b); }
+    inline void ComputeBezierFactors(const cVector_003A0540* controlPoints, cVector_003A0540* mcp) const { cParticleSpline_ComputeBezierFactors(this, controlPoints, mcp); }
+};
+#if 0 /* merge_units */
+extern "C" cVector_003A0540 D_004BC550;
+#endif /* merge_units */
+#define D_004BC550 (*(cVector_003A0540*)&D_004BC550) /* merge_units */
+
+
+static inline void BF2(cMatrix_003A0540& tm, const cVector_003A0540& d)
 {
-    V_00398B20 tmp;
-    M_00398B20 id;
-    if (!self->x84) {
-        self->a[0].SetXYZ(self->m.r3);
-        if (self->x124 > 0) {
-            self->mE0 = *m;
-            self->x128 = 1;
-        }
-    }
-    cParticleBase_NextFrame(self, mgr, m, f, v);
-    cParticleSpray_UpdateGravityVector(self, m);
-    if (v && self->info->x68 > 0.01f) {
-        tmp = *v;
-        float s = self->info->x68;
-        V_00398B20 d = *XformT(&tmp, m) * s;
-        void* xx = &tmp;
-        V_00398B20* pt = &tmp;
-        *pt = d;
-        self->a[0] += tmp;
-    }
-    if (!mgr->x6A) {
-        if (self->x124 > 0) {
-            void* xx = &id;
-            UnitMtx(&id);
-            Obj* n = cParticle_AddChild(mgr, 0, GetEffectID__15cParticleSystemCFRC1(D_0053B540, self->info->x170), &id, f);
-            if (!self->info->x9CC) {
-                self->x124--;
-            }
-            n->x124 = self->x124;
-            self->x124 = 0;
-        }
-        if (self->info->x8F4 && !(f - self->x64 <= self->x60)) {
-            self->x64 = f;
-            self->a[0].SetXYZ(self->m.r3);
-        }
+    cVector_003A0540 side = cVector_Cross(&d, &D_004BC550);
+    if (!cVector_IsZeroXYZ(&side)) {
+        cVector_003A0540 up = cVector_GetNormalized_void(&d); VS rs; cVector_ctor_cVectorR((cVector_003A0540*)&rs, cVector_Normalize_void(&side));
+        cVector_003A0540 c = cVector_Cross((cVector_003A0540*)&rs, &up); VS one;
+        cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(&tm, (cVector_003A0540*)&rs, &up, &c, cVector_ctor_float_float_float_float((cVector_003A0540*)&one, 0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (!cVector_IsZeroXYZ(&d)) {
+        cMatrix_MakeLookAtMatrix_cVectorR(&tm, &d);
+    } else {
+        cMatrix_SetUnit(&tm);
     }
 }
-/* merge_units: generate this block's code under its own pragmas */
-#undef cParticleBase_NextFrame /* merge_units */
-#undef cParticleSpray_UpdateGravityVector /* merge_units */
-#undef cMatrix_GetInverseRot /* merge_units */
-#undef cParticle_AddChild /* merge_units */
-#undef D_0053B540 /* merge_units */
-static inline void merge_flush_func_00398B20(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00398B20 */
+static inline void BF3(cMatrix_003A0540& tm, const cVector_003A0540& d) { BF2(tm, d); }
+static inline void BF4(cMatrix_003A0540& tm, const cVector_003A0540& d) { BF3(tm, d); }
+static inline void BF5(cMatrix_003A0540& tm, const cVector_003A0540& d) { BF4(tm, d); }
+static inline void BF6(cMatrix_003A0540& tm, const cVector_003A0540& d) { BF5(tm, d); }
+static inline void BuildFrame(cMatrix_003A0540& tm, const cVector_003A0540& d) { BF6(tm, d); }
+static inline cVector_003A0540 NA(const cVector_003A0540& a, const cVector_003A0540& b, const cVector_003A0540& t) { cVector_003A0540 r; cVector_003A0540* o = &r; const cVector_003A0540* pa = &a; const cVector_003A0540* pb = &b; asm { lqc2 vf1, 0x0(pa); lqc2 vf2, 0x0(pb); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(o) } const_cast<cVector_003A0540&>(t).SetX(r); const cVector_003A0540& tt = t; return cVector_003A0540(cVector_003A0540(tt, E8v).NormalizeI(), (unsigned char)0); }
+static inline cVector_003A0540 SubT(const cVector_003A0540& v, const cVector_003A0540& b, const cVector_003A0540& t) { const void* xx = &t; const cVector_003A0540& tt = t; cVector_003A0540& w = const_cast<cVector_003A0540&>(t); w = v; cVector_003A0540 r; cVector_003A0540* o = &r; const cVector_003A0540* pb = &b; const cVector_003A0540* a = &tt; asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(o) } cVector_003A0540& rr = r; return rr; }
+static inline cVector_003A0540 SubT2(const cVector_003A0540& v, const cVector_003A0540& b, const cVector_003A0540& t) { const void* xx = &t; const cVector_003A0540& tt = t; cVector_003A0540& w = const_cast<cVector_003A0540&>(t); w = v; cVector_003A0540 r; cVector_003A0540* o = &r; const cVector_003A0540* pb = &b; const cVector_003A0540* a = &tt; asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(o) } return cVector_003A0540(r, (unsigned char)0); }
 
-/* merge_units: begin func_00398D90 */
-#pragma push /* merge_units */
-#pragma peephole off
-#pragma opt_propagation off
-#pragma opt_common_subs off
-void cMatrix_GetInverseRot(PPMtx* d, PPMtx* s)
+static inline void CrIn(cVector_003A0540& r, const cVector_003A0540& s, const cVector_003A0540& b) { cVector_003A0540* o = &r; const cVector_003A0540* a = &s; const cVector_003A0540* pb = &b; asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vopmula.xyz ACC, vf1, vf2; vopmsub.xyz vf3, vf2, vf1; vsubw.w vf3, vf0, vf0w; sqc2 vf3, 0x0(o) } }
+inline cVector_003A0540 cVector_003A0540::Cr3(const cVector_003A0540& b) const { cVector_003A0540 r; CrIn(r, *this, b); cVector_003A0540& rr = r; return rr; }
+static inline cVector_003A0540 MulT(const cMatrix_003A0540& m, const cVector_003A0540& v) { const cVector_003A0540& vv = v; return cVector_003A0540(cVector_003A0540(vv, E6v).ApplyRotS(m), (unsigned char)0); }
+static inline cVector_003A0540 SubS(const cVector_003A0540& v, const cVector_003A0540& b) { cVector_003A0540 r; cVector_003A0540* o = &r; const cVector_003A0540* a = &v; const cVector_003A0540* pb = &b; asm { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(o) } return cVector_003A0540(r, (unsigned char)0); }
+extern "C" void cParticleSpline_NextFrame(cParticleSpline* self, cParticle* system, const cMatrix_003A0540& matrix, float elapsedTime, const cVector_003A0540* localWind)
 {
-    PP_TRANSPOSE33_COPY(d, s)
-}
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
-#pragma peephole reset
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00398D90(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00398D90 */
+    float splineDistance;
+    float k;
+    float friction;
+    cMatrix_003A0540 tm;
+    cVector_003A0540 force;
+    cVector_003A0540 wind;
+    cVector_003A0540 windPos;
+    cVector_003A0540 splineForce;
+    int i;
 
-/* merge_units: begin func_00398E20 */
+    self->cParticleBase::NextFrame(system, matrix, elapsedTime, localWind);
+    if (localWind == 0) return;
+    if (self->definition->windScale <= 0.01f) return;
+    splineDistance = (self->springDistance[0] + self->springDistance[1] + self->springDistance[2]) / 3.0f;
+    k = self->definition->k * splineDistance;
+    friction = self->definition->friction;
+    wind = *localWind;
+    wind = wind.InvRot(matrix) * self->definition->windScale * splineDistance;
+
+    splineForce = self->definition->points[0];
+    if (self->parent != 0) {
+        splineForce.ApplyRot(self->matrix);
+    }
+    windPos = NA(splineForce, wind, cVector_003A0540()) * self->springDistance[0];
+    self->SplineComputeForceNormal(force, windPos, self->springPos[0], 0.0f, k);
+    self->springVel[0] += force;
+    cVector_003A0540 splineDelta = SubT(self->definition->points[1], self->definition->points[0], cVector_003A0540());
+    if ((splineDelta ^ D_004BC550).IsZero()) {
+        splineForce.Assign(D_004BC550);
+    } else {
+        BuildFrame(tm, splineDelta);
+        splineForce = tm * self->springPos[0];
+    }
+
+    windPos = self->springPos[0] + NF3(splineForce + wind) * self->springDistance[1];
+    self->SplineComputeForceNormal(force, windPos, self->springPos[1], 0.0f, k);
+    self->springVel[1] += force;
+    splineDelta.AsX(SubT2(self->definition->points[2], self->definition->points[1], cVector_003A0540()));
+    if (splineDelta.Cr3(D_004BC550).IsZero()) {
+        splineForce.Assign(D_004BC550);
+    } else {
+        BuildFrame(tm, splineDelta);
+        splineForce = MulT(tm, SubS(self->springPos[1], self->springPos[0]));
+    }
+
+    windPos = self->springPos[1] + NF3(splineForce + wind) * self->springDistance[2];
+    self->SplineComputeForceNormal(force, windPos, self->springPos[2], 0.0f, k);
+    self->springVel[2] += force;
+
+    for (i = 0; i < 3; i++) {
+        self->springPos[i] += self->springVel[i];
+        self->springVel[i] *= friction;
+    }
+    self->ComputeBezierFactors(self->springPos, self->vuParamBlock + 4);
+}
+#undef cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR /* merge_units */
+#undef cParticleSpline_SplineComputeForceNormal /* merge_units */
+#undef cParticleSpline_ComputeBezierFactors /* merge_units */
+#undef D_004BC550 /* merge_units */
+static inline void merge_flush_func_003A0540(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003A0540 */
+
+/* merge_units: begin func_003A0EA0 */
 #pragma push /* merge_units */
-/* 0x00398E20 (mw38). Dead "void* xx = &self->m;" before the matrix multiply supplies the early dead addiu and the trailing nop. */
 #pragma cplusplus on
 #pragma always_inline on
 #pragma inline_depth(8)
 
-struct V_00398E20 {
+struct W_0EA0 { int x, y, z, w; W_0EA0() {} W_0EA0(const W_0EA0& o) { x = o.x; y = o.y; z = o.z; w = o.w; } W_0EA0& operator=(const W_0EA0& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+
+struct V_0EA0 {
     float x, y, z, w;
-    V_00398E20() {}
-    V_00398E20(const V_00398E20& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); void* xx = this; }
-    V_00398E20& operator=(const V_00398E20& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&o), "r"(this) : "memory"); return *this; }
-};
-struct M_00398E20 {
-    V_00398E20 r0, r1, r2, r3;
-    M_00398E20() {}
-    M_00398E20& operator=(const M_00398E20& o) { void* xx = this; __int128 qa; __int128 qb; M_00398E20* d = this; const M_00398E20* s = &o; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); return *this; }
-    M_00398E20(const M_00398E20& o) { __int128 qa; __int128 qb; const M_00398E20* s = &o; M_00398E20* d = this; void* xx = this; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
-};
-static inline void MulM_00398E20(M_00398E20* d, const M_00398E20* a)
+    V_0EA0() {}
+    V_0EA0(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V_0EA0(const V_0EA0& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); void* xx = this; }
+    void Set(const V_0EA0& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); }
+    V_0EA0& operator=(const V_0EA0& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&o), "r"(this) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+
+struct M_0EA0 {
+    V_0EA0 r0, r1, r2, r3;
+    M_0EA0() {}
+    M_0EA0& operator=(const M_0EA0& o) { void* xx = this; __int128 qa; __int128 qb; M_0EA0* d = this; const M_0EA0* s = &o; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); return *this; }
+    M_0EA0(const M_0EA0& o) { __int128 qa; __int128 qb; const M_0EA0* s = &o; M_0EA0* d = this; void* xx = this; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+} __attribute__((aligned(16)));
+
+/* VU0 4x4 matrix multiply, in place into d */
+static inline void MulM_0EA0(M_0EA0* d, const M_0EA0* a)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1)\n"
@@ -584,931 +1334,198 @@ static inline void MulM_00398E20(M_00398E20* d, const M_00398E20* a)
         "sqc2 $vf12, 0x0(%0); sqc2 $vf13, 0x10(%0); sqc2 $vf14, 0x20(%0); sqc2 $vf15, 0x30(%0)"
         : : "r"(d), "r"(a) : "memory");
 }
-static inline M_00398E20 Mul(const M_00398E20& a, M_00398E20& b) { MulM_00398E20(&b, &a); return b; }
-static inline M_00398E20& MulInto(M_00398E20* t, const M_00398E20* a) { M_00398E20* p = t; MulM_00398E20(p, a); return *p; }
-struct Info_00398E20 {
+static inline M_0EA0& MulInto_0EA0(M_0EA0* t, const M_0EA0* a) { M_0EA0* p = t; MulM_0EA0(p, a); return *p; }
+
+/* VU0 3x3 rotate of a vector by a matrix */
+static inline void Rot_0EA0(V_0EA0* o, const V_0EA0* v, const M_0EA0* m)
+{
+    __asm__ volatile("lqc2 $vf8, 0x0(%2); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); vmulax.xyz $ACC, $vf4, $vf8x; vmadday.xyz $ACC, $vf5, $vf8y; vmaddz.xyz $vf8, $vf6, $vf8z; sqc2 $vf8, 0x0(%0)" : : "r"(o), "r"(m), "r"(v) : "memory");
+}
+/* VU0 vector length */
+static inline float Len_0EA0(const V_0EA0* pv)
+{
+    float ret = 0.0f;
+    int t;
+    /* zero init as C */
+    asm {
+        lqc2 vf1, 0(pv)
+        vmul.xyz vf2, vf1, vf1
+        vmulax.w ACC, vf0, vf2x
+        vmadday.w ACC, vf0, vf2y
+        vmaddz.w vf3, vf0, vf2z
+        vsqrt Q, vf3w
+        vwaitq
+        vaddq.x vf4, vf0, Q
+        qmfc2.ni t, vf4
+        mtc1 t, ret
+    }
+    return ret;
+}
+/* VU0 distance between two vectors */
+static inline float DistIn_0EA0(V_0EA0& d, const V_0EA0& a, const V_0EA0& b)
+{
+    V_0EA0 r;
+    float ret;
+    {
+        V_0EA0* pr = &r;
+        const V_0EA0* pa = &a;
+        const V_0EA0* pb = &b;
+        asm { lqc2 vf1, 0(pa); lqc2 vf2, 0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0(pr) }
+    }
+        {
+            V_0EA0* dd;
+            const V_0EA0* ss;
+            int t;
+            __int128 x;
+            V_0EA0* pv;
+            ss = &r;
+            pv = &d; /* assigned twice on purpose: retail keeps the first one */
+            ret = 0.0f;
+            pv = &d;
+            dd = &d;
+            x = *(__int128*)ss;
+            *(__int128*)dd = x;
+            asm {
+                lqc2 vf1, 0(pv)
+                vmul.xyz vf2, vf1, vf1
+                vmulax.w ACC, vf0, vf2x
+                vmadday.w ACC, vf0, vf2y
+                vmaddz.w vf3, vf0, vf2z
+                vsqrt Q, vf3w
+                vwaitq
+                vaddq.x vf4, vf0, Q
+                qmfc2.ni t, vf4
+                mtc1 t, ret
+            }
+        }
+    return ret;
+}
+
+static inline float Dist_0EA0(const V_0EA0& a, const V_0EA0& b)
+{
+    V_0EA0 d;
+    return DistIn_0EA0(d, a, b);
+}
+
+struct Def_0EA0 {
     char pad0[0x14];
     float x14;
-    char pad18[0x8B0 - 0x18];
-    M_00398E20 m;
-    char pad8F0[0x9B8 - 0x8F0];
-    float x9B8;
-    float x9BC;
-    char pad9C0[8];
-    int x9C8;
-    unsigned char x9CC;
+    char pad18[0x60 - 0x18];
+    unsigned int x60;
+    char pad64[0x8B0 - 0x64];
+    M_0EA0 m;               /* 0x8B0 */
+    char pad8F0[0xA34 - 0x8F0];
+    float xA34;
+    float xA38;
+    unsigned int xA3C;
+    V_0EA0 pts[3];          /* 0xA40 */
 };
-struct Obj_00398E20 {
+struct Obj_0EA0 {
     void* vt;
     char pad4[0xC];
-    M_00398E20 m;
-    char pad50[0x10];
+    M_0EA0 m;               /* 0x10 */
+    V_0EA0 v50;             /* 0x50 */
     float x60;
     char pad64[0x90 - 0x64];
-    V_00398E20 a[5];
-    char padE0[0x120 - 0xE0];
-    Info_00398E20* info;
-    int x124;
-    unsigned char x128;
+    V_0EA0 a[7];            /* 0x90 */
+    Def_0EA0* def;          /* 0x100 */
+    char pad104[0xC];
+    V_0EA0 b[3];            /* 0x110 */
+    V_0EA0 c[3];            /* 0x140 */
+    float len[3];           /* 0x170 */
 };
-extern "C" Obj_00398E20* cParticleBase_ctor(Obj_00398E20* self, Obj_00398E20* parent, Info_00398E20* info, float f);
-extern void* const D_004DFA80[];
-extern W D_00538350;
-extern "C" Obj_00398E20* cParticleSpray_ctor(Obj_00398E20* self, Obj_00398E20* parent, Info_00398E20* info, float f, M_00398E20* m)
+#define V30(s) (*(V_0EA0*)((char*)(s) + 0x30))
+#undef V40 /* merge_units */
+#define V40(s) (*(V_0EA0*)((char*)(s) + 0x40))
+
+#if 0 /* merge_units */
+extern "C" Obj_0EA0* cParticleBase_ctor(Obj_0EA0* self, Obj_0EA0* parent, Def_0EA0* def, float f);
+#endif /* merge_units */
+namespace mu_func_003A0EA0 { extern "C" Obj_0EA0* cParticleBase_ctor(Obj_0EA0* self, Obj_0EA0* parent, Def_0EA0* def, float f); } /* merge_units */
+#define cParticleBase_ctor mu_func_003A0EA0::cParticleBase_ctor /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void cParticleSpline_ComputeBezierFactors(Obj_0EA0* self, V_0EA0* pts, V_0EA0* out);
+#endif /* merge_units */
+namespace mu_func_003A0EA0 { extern "C" void cParticleSpline_ComputeBezierFactors(Obj_0EA0* self, V_0EA0* pts, V_0EA0* out); } /* merge_units */
+#define cParticleSpline_ComputeBezierFactors mu_func_003A0EA0::cParticleSpline_ComputeBezierFactors /* merge_units */
+
+
+extern void* const D_004DFB30[];
+#if 0 /* merge_units */
+extern W_0EA0 D_00538350;
+#endif /* merge_units */
+#define D_00538350 (*(W_0EA0*)&D_00538350) /* merge_units */
+
+
+static inline void Compose3_0EA0(Obj_0EA0* self, Obj_0EA0* parent, M_0EA0* m, M_0EA0& r)
 {
-    M_00398E20 r;
-    W c;
-    cParticleBase_ctor(self, parent, info, f);
-    self->vt = (void*)D_004DFA80;
+    M_0EA0* pm;
+    M_0EA0 t = *m;
+    const M_0EA0* pa = &parent->m;
+    M_0EA0& rr = (r = MulInto_0EA0(&t, pa));
+    void* xx = &self->m;
+    pm = &self->m;
+    *pm = rr;
+}
+
+static inline void Compose2_0EA0(Obj_0EA0* self, Obj_0EA0* parent, M_0EA0* m, M_0EA0& r) { Compose3_0EA0(self, parent, m, r); }
+static inline void Compose_0EA0(Obj_0EA0* self, Obj_0EA0* parent, M_0EA0* m, M_0EA0& r) { Compose2_0EA0(self, parent, m, r); }
+
+extern "C" Obj_0EA0* cParticleSpline_ctor(Obj_0EA0* self, Obj_0EA0* parent, Def_0EA0* def, float f, M_0EA0* m)
+{
+    V_0EA0 p[3];
+    M_0EA0 r;
+    W_0EA0 c;
+    cParticleBase_ctor(self, parent, def, f);
+    self->vt = (void*)D_004DFB30;
     {
-        V_00398E20* p = self->a;
-        V_00398E20* e = self->a + 5;
-        do { p++; } while (p != e);
+        V_0EA0* q = self->a;
+        V_0EA0* e = self->a + 7;
+        do { q++; } while (q != e);
     }
-    self->info = info;
-    self->x124 = info->x9C8 - 1;
-    if (info->x9CC) {
-        self->x124 = 0x7FFFFFFF;
+    {
+        V_0EA0* q = self->b;
+        do { q++; } while (q != self->b + 3);
     }
+    {
+        V_0EA0* q = self->c;
+        do { q++; } while (q != self->c + 3);
+    }
+    self->def = def;
     if (!parent) {
-        self->m = info->m;
+        self->m = def->m;
     } else {
-        M_00398E20* pm;
-        M_00398E20 t = *m;
-        const M_00398E20* pa = &parent->m;
-        M_00398E20& rr = (r = MulInto(&t, pa));
-        void* xx = &self->m;
-        pm = &self->m;
-        *pm = rr;
+        Compose_0EA0(self, parent, m, r);
     }
-    self->a[0].w = info->x14;
+    self->a[0] = V40(self);
+    self->a[0].w = def->x14;
+    self->a[2] = V30(self);
+    self->a[2].w = (float)def->x60;
     c = D_00538350;
-    *(W*)&self->a[1] = c;
-    self->a[2] = self->m.r2;
-    self->x60 = info->x9B8 + info->x9BC;
-    self->x128 = 0;
+    *(W_0EA0*)&self->a[1] = c;
+    self->x60 = 1.0f + (float)def->xA3C * (def->xA34 + def->xA38);
+    p[0] = def->pts[0];
+    Rot_0EA0(&p[0], &p[0], &self->m);
+    p[1] = def->pts[1];
+    Rot_0EA0(&p[1], &p[1], &self->m);
+    p[2] = def->pts[2];
+    Rot_0EA0(&p[2], &p[2], &self->m);
+    self->b[0].Set(p[0]);
+    self->b[1].Set(p[1]);
+    self->b[2].Set(p[2]);
+    self->c[0].Set(V_0EA0(0.0f, 0.0f, 0.0f, 0.0f));
+    self->c[1].Set(V_0EA0(0.0f, 0.0f, 0.0f, 0.0f));
+    self->c[2].Set(V_0EA0(0.0f, 0.0f, 0.0f, 0.0f));
+    self->len[0] = Len_0EA0(&p[0]);
+    self->len[1] = Dist_0EA0(p[1], p[0]);
+    self->len[2] = Dist_0EA0(p[2], p[1]);
+    cParticleSpline_ComputeBezierFactors(self, p, self->a + 4);
     return self;
 }
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00398E20(void) {} /* merge_units */
+#undef cParticleBase_ctor /* merge_units */
+#undef cParticleSpline_ComputeBezierFactors /* merge_units */
+#undef D_00538350 /* merge_units */
+static inline void merge_flush_func_003A0EA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00398E20 */
-
-/* merge_units: begin func_00399080 */
-#pragma push /* merge_units */
-#define D_0053B540 ((char*)&D_0053B540) /* merge_units */
-#pragma cplusplus on
-#pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
-#pragma opt_rotateloops off
-#pragma inline_depth(10)
-#include "vslot_pad.h"
-
-struct V4 {
-    float x, y, z, w;
-    V4() {}
-    V4(const V4& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); }
-    void Norm();
-    void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    V4& operator=(const V4& o) { const V4* s = &o; void* xx = this; __int128 t; V4* d = this; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(s), "r"(d) : "memory"); return *this; }
-} __attribute__((aligned(16)));
-
-static inline void OpM(V4* pr, const V4* pa, float s)
-{
-    const V4* a_ = pa;
-    int t;
-    asm {
-        .set noreorder
-        lqc2 vf1, 0x0(a_)
-        mfc1 t, s
-        qmtc2.ni t, vf2
-        vmulx.xyzw vf1, vf1, vf2x
-        sqc2 vf1, 0x0(pr)
-        .set reorder
-    }
-}
-static inline V4 operator*(const V4& a, float s)
-{
-    V4 r;
-    OpM(&r, &a, s);
-    return r;
-}
-static inline void OpMZ(V4* pr, const V4* pa, float s)
-{
-    __int128 t = 0;
-    __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(pr), "r"(pa), "f"(s) : "memory");
-}
-static inline void OpS(V4* pr, const V4* pa, const V4* pb)
-{
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(pr), "r"(pa), "r"(pb) : "memory");
-}
-static inline void OpSx(V4* pr, const V4* pa, const V4* pb)
-{
-    const V4* a_ = pa;
-    const V4* b_ = pb;
-    asm {
-        lqc2 vf1, 0x0(a_)
-        lqc2 vf2, 0x0(b_)
-        vsub.xyzw vf1, vf1, vf2
-        sqc2 vf1, 0x0(pr)
-    }
-}
-static inline V4 Sub(const V4& a, const V4& b)
-{
-    V4 r;
-    OpS(&r, &a, &b);
-    return r;
-}
-static inline V4 operator-(const V4& a, const V4& b)
-{
-    return Sub(a, b);
-}
-static inline void OpA(V4* pr, const V4* pa, const V4* pb)
-{
-    const V4* a_ = pa;
-    const V4* b_ = pb;
-    asm {
-        lqc2 vf1, 0x0(a_)
-        lqc2 vf2, 0x0(b_)
-        vadd.xyzw vf1, vf1, vf2
-        sqc2 vf1, 0x0(pr)
-    }
-}
-static inline V4 Add(const V4& a, const V4& b)
-{
-    V4 r;
-    OpA(&r, &a, &b);
-    return r;
-}
-static inline V4 operator+(const V4& a, const V4& b)
-{
-    return Add(a, b);
-}
-static inline void Cross(V4* r, const V4* a, const V4* b)
-{
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vopmula.xyz $ACC, $vf1, $vf2; vopmsub.xyz $vf3, $vf2, $vf1; vsubw.w $vf3, $vf0, $vf0w; sqc2 $vf3, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory");
-}
-static inline V4 CrossRn(const V4& a, const V4& b)
-{
-    V4 r;
-    Cross(&r, &a, &b);
-    return r;
-}
-static inline V4 CrossW0(const V4& a, const V4& b)
-{
-    return CrossRn(a, b);
-}
-static inline V4 CrossW1(const V4& a, const V4& b)
-{
-    return CrossW0(a, b);
-}
-static inline V4 CrossR(const V4& a, const V4& b)
-{
-    return CrossW1(a, b);
-}
-static inline void Normalize(V4* a)
-{
-    V4* r = a;
-    asm {
-        lqc2 vf1, 0x0(a)
-        vmul.xyz vf2, vf1, vf1
-        vmulax.w ACC, vf0, vf2x
-        vmadday.w ACC, vf0, vf2y
-        vmaddz.w vf3, vf0, vf2z
-        vrsqrt Q, vf0w, vf3w
-        vwaitq
-        vmulq.xyz vf1, vf1, Q
-        sqc2 vf1, 0x0(r)
-    }
-}
-
-inline void V4::Norm() { void* xx = this; Normalize(this); }
-struct M4 { V4 r0, r1, r2, r3; const V4& Up() const { return r1; } };
-class CamObj {
-public:
-    VPAD32(a) VPAD16(b) VPAD8(c)
-    virtual M4 GetMtx();
-};
-
-typedef struct Elem { float x, y, z; float vx, vy, vz; float life; int pad; } Elem;
-typedef struct EHandle { Elem* data; void* owner; } EHandle;
-typedef struct InfoSub { char d[0xE0]; } InfoSub;
-typedef struct Info_00399080 {
-    char p0[0x14];
-    float f14;
-    char p18[0x38 - 0x18];
-    int f38;
-    char p3C[0x74 - 0x3C];
-    int f74;
-    char p78[0x140 - 0x78];
-    float f140, f144, f148;
-    char p14C[0x180 - 0x14C];
-    int f180;
-    char p184[0x190 - 0x184];
-    InfoSub sub[1];
-} Info_00399080;
-typedef struct Found { char p0[0xC]; int fC; char p10[4]; float f14; char p18[0x74 - 0x18]; int f74; } Found;
-typedef struct Self {
-    char p0[0x6C];
-    int f6C;
-    char p70[0x100 - 0x70];
-    Info_00399080* info;
-    CamObj* cam;
-    EHandle* h;
-    char p10C[0x130 - 0x10C];
-    unsigned char f130;
-} Self;
-
-typedef struct Rec_00399080 { char pad[0x80]; int v[12]; char pad2[0xC0 - 0xB0]; } Rec_00399080;
-typedef struct Ent_00399080 {
-    char pad[0x24];
-    Rec_00399080* recs;
-    V4* pos;
-    V4* c2C;
-    V4* c30;
-    V4* c34;
-} Ent_00399080;
-typedef struct Rs_00399080 {
-    char pad[0xFB0];
-    Ent_00399080 ents[1];
-} Rs_00399080;
-
-extern "C" {
-typedef struct G_00399080 {
-    int f10; int pad14[3]; int f20; int f24; int f28; int* f2C; int f30; int f34; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
-} G_00399080;
-extern G_00399080 D_00539210;
-extern long long D_005381F8;
-extern long long D_004BC1B0[];
-extern char D_0053B544[];
-#if 0 /* merge_units */
-extern V4 D_004BC550;
-#endif /* merge_units */
-#define D_004BC550 (*(V4*)&D_004BC550) /* merge_units */
-
-extern signed char D_0053BB40;
-extern signed char D_0053BB48;
-extern signed char D_0053BB50;
-extern V4 D_004BC5A0;
-extern V4 D_004BC5B0;
-extern V4 D_004BC5C0;
-void cTexMan_SetActive(void* m, int idx);
-void XLib_NewStrip(void* s);
-void XLib_NextBatchVert(void* s);
-void XLib_DrawSprites(void* s);
-void XLib_DrawStrip(void* s);
-void cVector_opAssign(V4* d, const V4* s);
-void tIRGBA_opAssign_tRGBAR(V4* d, const V4* s);
-float tVifFloatToInt_short_4_Bias(void);
-V4* cVector_ctor_float_float_float_float(V4* o, float x, float y, float z, float w);
-#if 0 /* merge_units */
-int GetEffectID__15cParticleSystemCFRC1(void* mgr, void* key);
-#endif /* merge_units */
-#define GetEffectID__15cParticleSystemCFRC1(a0, a1) ((int)GetEffectID__15cParticleSystemCFRC1((a0), (a1))) /* merge_units */
-
-
-
-void* cLList_cParticleDefinitionPtr_opIndex(void* self, int n);
-}
-#define D_00539220 (D_00539210.f20)
-#define D_00539224 (D_00539210.f24)
-#define D_00539228 (D_00539210.f28)
-#define D_0053922C (D_00539210.f2C)
-#define D_00539230 (D_00539210.f30)
-#define D_00539234 (D_00539210.f34)
-#define D_00539238 (D_00539210.f38)
-#define D_0053923C (D_00539210.f3C)
-#define g_TextureMgr (D_00539210.f48)
-#define g_DrawMode (D_00539210.fD0)
-#define D_005392D8 (D_00539210.fD8)
-
-#define RS ((Rs_00399080*)g_Video)
-
-static inline unsigned char Prim(void) { if (g_DrawMode & 1) return 3; return 2; }
-static inline int Mode(void) { if (g_DrawMode & 1) return 0x41; return 0x62; }
-
-static inline void Begin(void)
-{
-    Ent_00399080* e;
-    D_00539238 = Prim();
-    D_0053923C = Mode();
-    D_00539228 = 0;
-    D_0053923C &= ~1;
-    e = &RS->ents[D_00539210.f10];
-    e->pos += D_00539224;
-    e->c2C += D_00539224;
-    e->c30 += D_00539224;
-    e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
-    D_00539224 = 0;
-}
-static inline void Flush(int& n)
-{
-    XLib_DrawSprites(g_Video);
-    Begin();
-    n = 0;
-}
-static inline void EmitC(const V4& pos, const V4& col)
-{
-    Ent_00399080* e;
-    XLib_NextBatchVert(g_Video);
-    e = &RS->ents[D_00539210.f10];
-    cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
-    tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
-    D_005381F8 = 2LL << 32;
-}
-static inline V4* UV(const V4& uv)
-{
-    V4 tmp;
-    float u = uv.x + tVifFloatToInt_short_4_Bias();
-    return cVector_ctor_float_float_float_float(&tmp, u, uv.y + tVifFloatToInt_short_4_Bias(), uv.z, uv.w);
-}
-static inline V4* UVW0(const V4& uv) { return UV(uv); }
-static inline V4* UVW1(const V4& uv) { return UVW0(uv); }
-static inline void Emit(V4 pos, const V4& col, const V4& uv)
-{
-    Ent_00399080* e;
-    XLib_NextBatchVert(g_Video);
-    e = &RS->ents[D_00539210.f10];
-    cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
-    tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
-    cVector_opAssign(&e->c34[D_00539224 - 1], UVW1(uv));
-    D_005381F8 = 6LL << 32;
-}
-static inline void Restart(void)
-{
-    if (D_00539220 > 0) {
-        if (D_00539230 > 0) {
-            int k = D_00539220 - 1;
-            if (D_00539234 < 12) {
-                Ent_00399080* e = &RS->ents[D_00539210.f10]; int v = D_00539238 - 1 + D_00539230 * D_00539238; e->recs[k].v[D_00539234] = v;
-                D_00539234++;
-            } else {
-                if (D_00539220 > 0) D_0053922C[D_00539220 - 1] = D_00539230;
-                { int v; int j; Rec_00399080* s; v = D_00539238 - 1; s = ((Rec_00399080**)(g_Video + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->v[j] = v; }
-                D_00539230 = 0;
-                D_00539234 = 0;
-                D_00539228++;
-                D_00539220++;
-            }
-        }
-    }
-}
-static inline Elem* At(Self* s, int i)
-{
-    EHandle* h = s->h;
-    Elem* e = 0;
-    if (h && h->owner == s) e = &h->data[i];
-    return e;
-}
-
-extern "C" void cParticleBox_Render(Self* self)
-{
-    V4 col;
-    V4 c2;
-    V4 c3;
-    V4 pos;
-    V4 vel;
-    int n;
-    int i;
-    int start;
-    Found* found;
-    if (At(self, 0) == 0) return;
-    col.Set(self->info->f140, self->info->f144, self->info->f148, 1.0f);
-    D_005392D8 = D_004BC1B0[self->info->f38];
-    g_DrawMode = 5;
-    n = 0;
-    Begin();
-    start = 0;
-    if (self->info->f180 > 0) {
-        int k;
-        found = 0;
-        for (k = 0; k < self->info->f180; k++) {
-            found = *(Found**)cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(D_0053B540, &self->info->sub[k]));
-            if (found->fC == 0) break;
-            found = 0;
-        }
-    if (found) {
-        int j;
-        c2.Set(0.0f, 0.0f, 0.0f, self->info->f14);
-        cTexMan_SetActive(g_TextureMgr, found->f74);
-        start = self->f6C / 12;
-        for (j = 0; j < start; j++) {
-            Elem* e = At(self, j);
-            if (e) {
-                col.w = e->life;
-                c2.w = found->f14;
-                if (!(col.w <= 0.001f)) {
-                    c2.x = e->x;
-                    c2.y = e->y;
-                    c2.z = e->z;
-                    EmitC(c2, col);
-                    if (++n >= 33) Flush(n);
-                }
-            }
-        }
-        if (n > 0) Flush(n);
-    }
-    }
-    cTexMan_SetActive(g_TextureMgr, self->info->f74);
-    if (self->f130 == 1) {
-        c3.Set(0.0f, 0.0f, 0.0f, self->info->f14);
-        for (i = start; i < self->f6C; i++) {
-            Elem* e = At(self, i);
-            if (e) {
-                col.w = e->life;
-                if (!(col.w <= 0.001f)) {
-                    c3.x = e->x;
-                    c3.y = e->y;
-                    c3.z = e->z;
-                    EmitC(c3, col);
-                    if (++n >= 33) Flush(n);
-                }
-            }
-        }
-        if (n > 0) XLib_DrawSprites(g_Video);
-    } else {
-        if (!D_0053BB40) {
-            D_0053BB40 = 1;
-            D_004BC5A0.Set(0.0f, 0.0f, 1.0f, 0.0f);
-        }
-        if (!D_0053BB48) {
-            D_004BC5B0.Set(0.5f, 1.0f, 1.0f, 0.0f);
-            D_0053BB48 = 1;
-        }
-        if (!D_0053BB50) {
-            D_004BC5C0.Set(1.0f, 0.0f, 1.0f, 0.0f);
-            D_0053BB50 = 1;
-        }
-        pos.Set(0.0f, 0.0f, 0.0f, 1.0f);
-        vel.Set(0.0f, 0.0f, 0.0f, 1.0f);
-        V4 side = CrossR(self->cam->GetMtx().Up(), D_004BC550);
-        side.Norm();
-        OpMZ(&side, &side, 0.07f);
-        for (i = start; i < self->f6C; i++) {
-            Elem* e = At(self, i);
-            if (e) {
-                col.w = e->life;
-                if (!(col.w <= 0.001f)) {
-                    pos.x = e->x;
-                    pos.y = e->y;
-                    pos.z = e->z;
-                    pos.w = self->info->f14;
-                    vel.x = e->vx;
-                    vel.y = e->vy;
-                    vel.z = e->vz;
-                    Emit(pos - side, col, D_004BC5A0);
-                    Emit(pos - vel * self->info->f14, col, D_004BC5B0);
-                    Emit(pos + side, col, D_004BC5C0);
-                    n++;
-                    Restart();
-                }
-            }
-        }
-        if (n > 0) XLib_DrawStrip(g_Video);
-    }
-}
-#undef D_0053B540 /* merge_units */
-#undef D_004BC550 /* merge_units */
-#undef GetEffectID__15cParticleSystemCFRC1 /* merge_units */
-static inline void merge_flush_func_00399080(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00399080 */
-
-/* merge_units: begin func_0039A000 */
-#pragma push /* merge_units */
-#define D_0053B540 ((char*)&D_0053B540) /* merge_units */
-/* WeatherEmitter_Update = cParticleBox::NextFrame (0x0039A000, 4356 B). Lanes W1 (reconstruction) and X2 (register order). */
-#pragma cplusplus on
-#pragma inline_depth(10)
-#pragma enumsalwaysint off
-enum eBlockType { BLOCK_NONE, BLOCK_NEW, BLOCK_OLD };
-typedef __int128 u_long128;
-/* tags selecting the copy-constructor form a call site uses (retail's address-register order differs by site) */
-enum CopySrcFirst { copySrcFirst };
-enum CopyNested { copyNested };
-struct cVector;
-/* one-quadword copy (lq/sq) one inline level deeper */
-static inline void CpP(struct cVector* d, const struct cVector* s) { u_long128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); }
-
-struct cVector {
-    float x, y, z, w;
-    cVector() {}
-    cVector(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    /* quadword copies are lq/sq asm: a C-level 128-bit copy stops MW's delay-slot filling */
-    cVector(const cVector& o) { void* xx = this; u_long128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); }
-    cVector& operator=(const cVector& o) { void* xx = this; cVector* d = this; const cVector* s = &o; u_long128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=r"(t) : "r"(s), "r"(d) : "memory"); return *this; }
-    cVector& operator+=(const cVector& b) { cVector* d = this; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(this), "r"(&b) : "memory"); return *this; }
-    float Length() const { int t; float r = 0.0f; __asm__ volatile("lqc2 $vf1, 0x0(%2); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vsqrt $Q, $vf3w; vwaitq; vaddq.x $vf4, $vf0, $Q; qmfc2 %1, $vf4; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this) : "memory"); return r; }
-    float Dot(const cVector& b) const { int t; float r = 0.0f; __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%3); vmul.xyzw $vf3, $vf1, $vf2; mtsah $0, 6; vmulax.w $ACC, $vf0, $vf3x; vmadday.w $ACC, $vf0, $vf3y; vmaddz.w $vf4, $vf0, $vf3z; qmfc2 %1, $vf4; qfsrv %1, %1, %1; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this), "r"(&b) : "memory"); return r; }
-    cVector& NormalizeR();
-    cVector(const cVector& o, CopySrcFirst) { const cVector* s = &o; void* xx = this; u_long128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(s) : "memory"); }
-    cVector(const cVector& o, CopyNested) { void* xx = this; CpP(this, &o); }
-} __attribute__((aligned(16)));
-
-struct cMatrix {
-    /* identity: VU0 register moves and quadword stores (volatile: retail re-materialises the call arguments after it) */
-    cVector r0, r1, r2, r3;
-    cMatrix() { void* p = this; int t; asm volatile { sqc2 vf0, 0x30(p); qmfc2.ni t, vf0; pcpyud t, t, zero; sq t, 0x10(p); pexcw t, t; sq t, 0x20(p); pcpyud t, t, zero; sq t, 0(p) } }
-    cMatrix(const cMatrix& o, int) {}
-    const cVector& Up() const { return r1; }
-};
-
-/* Normalize returning *this: the by-value return copy then reuses the pointer register (retail) */
-inline cVector& cVector::NormalizeR()
-{
-    cVector* a = this;
-    asm {
-        lqc2 vf1, 0x0(a)
-        vmul.xyz vf2, vf1, vf1
-        vmulax.w ACC, vf0, vf2x
-        vmadday.w ACC, vf0, vf2y
-        vmaddz.w vf3, vf0, vf2z
-        vrsqrt Q, vf0w, vf3w
-        vwaitq
-        vmulq.xyz vf1, vf1, Q
-        sqc2 vf1, 0x0(a)
-    }
-    return *a;
-}
-
-/* V * float, MW asm (no zero-init) */
-static inline void OpM_0039A000(cVector* pr, const cVector* pa, float s)
-{
-    const cVector* a_ = pa;
-    int t;
-    asm {
-        .set noreorder
-        lqc2 vf1, 0x0(a_)
-        mfc1 t, s
-        qmtc2.ni t, vf2
-        vmulx.xyzw vf1, vf1, vf2x
-        sqc2 vf1, 0x0(pr)
-        .set reorder
-    }
-}
-static inline cVector operator*(const cVector& a, float s) { cVector r; OpM_0039A000(&r, &a, s); return r; }
-/* V * float as GCC asm (localWind site: retail's scratch register order) */
-static inline void OpMG(cVector* pr, const cVector* pa, float s)
-{
-    int t;
-    __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "=&r"(t) : "r"(pr), "r"(pa), "f"(s) : "memory");
-}
-static inline cVector MulG(const cVector& a, float s) { cVector r; OpMG(&r, &a, s); return r; }
-/* V * float, GCC asm with paddub zero */
-static inline void OpMZ_0039A000(cVector* pr, const cVector* pa, float s)
-{
-    u_long128 t = 0;
-    __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(pr), "r"(pa), "f"(s) : "memory");
-}
-static inline cVector MulZ(const cVector& a, float s) { cVector r; OpMZ_0039A000(&r, &a, s); return r; }
-/* Unit sites: asm inputs listed source first, plus a dead source address (retail's register order) */
-static inline void OpMZ3(cVector* pr, const cVector* pa, float s)
-{
-    u_long128 t = 0;
-    __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%1); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%2); .set reorder" : "+r"(t) : "r"(pa), "r"(pr), "f"(s) : "memory");
-}
-static inline cVector MulW(const cVector& a, float s) { const void* xx = &a; cVector r; OpMZ3(&r, &a, s); return r; }
-static inline void OpS_0039A000(cVector* pr, const cVector* pa, const cVector* pb)
-{
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(pr), "r"(pa), "r"(pb) : "memory");
-}
-static inline cVector operator-(const cVector& a, const cVector& b) { cVector r; OpS_0039A000(&r, &a, &b); return r; }
-/* ownerMotion: the minuend goes through a pointer local (retail's register order) */
-static inline cVector SubP(const cVector& a, const cVector& b) { cVector r; const cVector* p = &a; OpS_0039A000(&r, p, &b); return r; }
-
-/* FPU max.s/min.s/abs.s (no C form gives these instructions) */
-static inline float FMax(float a, float b) { float r = 0.0f; __asm__ volatile("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
-static inline float FMin(float a, float b) { float r = 0.0f; __asm__ volatile("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
-static inline float FAbs(float a) { float r = 0.0f; __asm__ volatile("abs.s %0, %1" : "=f"(r) : "f"(a)); return r; }
-
-/* min.s as a plain (non-volatile) MW asm: retail keeps the clamped variable in its own register (top) */
-static inline float HMin(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
-
-static inline cVector Unit(const cVector& a) { cVector v(a, copyNested); return v.NormalizeR(); }
-static inline float LenXY(const cVector& a) { cVector v = a; v.z = 0.0f; return v.Length(); }
-static inline float LenYZ(const cVector& a) { cVector v = a; v.x = 0.0f; return v.Length(); }
-
-extern "C" int Libc_Rand(void);
-extern "C" float Libc_Atan2f(float y, float x);
-extern "C" float Libc_Tanf(float x);
-static inline float RndS(float s) { float m = 2147483648.0f; return s * ((float)Libc_Rand() / (1.0f + m)); }
-static inline float Rnd() { float m = 2147483648.0f; return (float)Libc_Rand() / (1.0f + m); }
-
-static inline bool Wrap(float& p, float c, float h)
-{
-    bool w = false;
-    float d = p - c;
-    if (d < -h) {
-        p = c + h;
-        w = true;
-    } else if (!(d <= h)) {
-        p = c - h;
-        w = true;
-    }
-    return w;
-}
-/* x test: centre by reference (retail loads p first) */
-static inline bool WrapX(float& p, const float& c, float h)
-{
-    bool w = false;
-    float d = p - c;
-    if (d < -h) {
-        p = c + h;
-        w = true;
-    } else if (!(d <= h)) {
-        p = c - h;
-        w = true;
-    }
-    return w;
-}
-
-class cGOBJ {
-public:
-    VPAD32(a) VPAD16(b) VPAD4(c) VPAD2(d) VPAD1(e)
-    virtual cVector GetPosition();
-    virtual cMatrix GetMatrix();
-};
-
-struct tChild { char d[0xE0]; };
-struct cBoxDefinition {
-    char p0[0xC];
-    int numParticles;
-    char p10[4];
-    float size;
-    char p18[0x50 - 0x18];
-    float alpha;
-    char p54[0x68 - 0x54];
-    float windForce;
-    char p6C[0x180 - 0x6C];
-    int numChildren;
-    char p184[0x190 - 0x184];
-    tChild child[8];
-    char p890[0x998 - 0x890];
-    float velocity;
-};
-struct tPiece {
-    float x, y, z;
-    float velX, velY, velZ;
-    float alpha;
-    unsigned char offScreenZ;
-};
-struct cParticleBox;
-struct tPieceBlock { tPiece* buffer; cParticleBox* owner; float distance; int particleCount; };
-struct cWind {
-    cVector wind[4];
-};
-struct cParticle;
-struct cParticleBox {
-    char p0[0x6C];
-    int particleCount;
-    char p70[0xE0 - 0x70];
-    cVector size;
-    cVector lastOwnerPos;
-    cBoxDefinition* definition;
-    cGOBJ* owner;
-    tPieceBlock* pieceBlockPtr;
-    float near;
-    float far;
-    float nearAlpha;
-    float farHalf;
-    float floorZ;
-    float particleCountRatio;
-    float halfFov;
-    int renderCount;
-    int floorCollisionChildId;
-    unsigned char type;
-    unsigned char gobjRelative;
-};
-
-extern "C" {
-#if 0 /* merge_units */
-void cParticleBase_NextFrame(cParticleBox* self, cParticle* system, const cMatrix* m, float t, const cVector* wind);
-#endif /* merge_units */
-#define cParticleBase_NextFrame(a0, a1, a2, a3, a4) (cParticleBase_NextFrame((void *)(a0), (void *)(a1), (void *)(a2), (a3), (void *)(a4))) /* merge_units */
-
-
-#if 0 /* merge_units */
-int GetEffectID__15cParticleSystemCFRC1(void* sys, void* key);
-#endif /* merge_units */
-#define GetEffectID__15cParticleSystemCFRC1(a0, a1) ((int)GetEffectID__15cParticleSystemCFRC1((a0), (a1))) /* merge_units */
-
-
-#if 0 /* merge_units */
-cBoxDefinition** cLList_cParticleDefinitionPtr_opIndex(void* self, int n);
-#endif /* merge_units */
-#define cLList_cParticleDefinitionPtr_opIndex(a0, a1) ((cBoxDefinition * *)cLList_cParticleDefinitionPtr_opIndex((a0), (a1))) /* merge_units */
-
-
-eBlockType cParticleBox_RequestBlock(cParticleBox* self, int* count, float distance);
-cVector cWind_GetTurbulence_cVectorR(cWind* w, const cVector& v);
-cVector cWind_GetTurbulence_float_float_float(cWind* w, float x, float y, float z);
-#if 0 /* merge_units */
-void* cParticle_AddChild(cParticle* system, cParticleBox* parent, int id, const cMatrix* m, float t);
-#endif /* merge_units */
-#define cParticle_AddChild(a0, a1, a2, a3, a4) (cParticle_AddChild((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3), (a4))) /* merge_units */
-
-
-extern cWind D_0053B5C0;
-}
-
-static inline tPiece* At_0039A000(cParticleBox* s, int i)
-{
-    tPieceBlock* h = s->pieceBlockPtr;
-    tPiece* e = 0;
-    if (h && h->owner == s) e = &h->buffer[i];
-    return e;
-}
-
-#define HALF_PI 1.5707964f
-
-extern "C" void WeatherEmitter_Update(cParticleBox* self, cParticle* system, const cMatrix& matrix, float elapsedTime, const cVector* localWind)
-{
-    if (!self->owner) return;
-    cMatrix mat;
-    cParticleBase_NextFrame(self, system, &matrix, elapsedTime, localWind);
-    cVector center(matrix.r3, copySrcFirst);
-    float distanceFromOwner = (center - self->owner->GetPosition()).Length();
-    cVector ownerMotion(SubP(self->owner->GetPosition(), self->lastOwnerPos));
-    self->lastOwnerPos = self->owner->GetPosition();
-
-    int childCount = 0;
-    cBoxDefinition* childDef = 0;
-    if (self->definition->numChildren > 0) {
-        int i;
-        for (i = 0; i < self->definition->numChildren; i++) {
-            cBoxDefinition* d = *cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(D_0053B540, &self->definition->child[i]));
-            if (d && d->numParticles == 0) {
-                childDef = d;
-                childCount = self->particleCount / 12;
-                break;
-            }
-        }
-    }
-
-    eBlockType blockType = cParticleBox_RequestBlock(self, &self->particleCount, distanceFromOwner);
-    if (blockType == BLOCK_NONE) return;
-
-    cVector size(self->size);
-    cVector sizeHalf(MulZ(size, 0.5f));
-    cVector ownerYAxis(self->owner->GetMatrix().Up());
-    int cappedParticleCount = self->particleCount;
-    cappedParticleCount = (int)((float)self->particleCount * self->particleCountRatio);
-    float pitch = Libc_Atan2f(ownerYAxis.z, LenXY(ownerYAxis));
-    float t = Libc_Tanf(self->halfFov);
-    float top = pitch + t;
-    top = FMax(top, t);
-    top = HMin(top, HALF_PI);
-    float bottom = pitch - t;
-    bottom = FMin(bottom, -t);
-    bottom = FMax(bottom, -HALF_PI);
-    float mid = 0.5f * (self->far + self->near);
-    /* owner z read into a block temporary: retail adds it as the first operand */
-    float topZ;
-    { float pz = self->owner->GetPosition().z; topZ = pz + mid * (top / HALF_PI); }
-    float bottomZ;
-    { float pz = self->owner->GetPosition().z; bottomZ = pz + mid * (bottom / HALF_PI); }
-    bottomZ = FMax(bottomZ, center.z - sizeHalf.z);
-
-    int i;
-    for (i = 0; i < self->particleCount; i++) {
-        tPiece* piece = At_0039A000(self, i);
-        if (!piece) continue;
-        float alpha = 0.0f;
-        if (blockType == 1) {
-            cVector pos;
-            pos.x = RndS(size.x) - sizeHalf.x;
-            pos.y = RndS(size.y) - sizeHalf.y;
-            pos.z = (topZ - bottomZ) * Rnd() - 0.5f * (topZ - bottomZ);
-            if (self->type) {
-                cVector windTurbulence(MulW(Unit(pos), 0.4f));
-                piece->velX = windTurbulence.x;
-                piece->velY = windTurbulence.y;
-                piece->velZ = windTurbulence.z;
-            }
-            pos.x += center.x;
-            pos.y += center.y;
-            pos.z += bottomZ;
-            piece->x = pos.x;
-            piece->y = pos.y;
-            piece->z = pos.z;
-            piece->alpha = 0.0f;
-            piece->offScreenZ = 0;
-            if (i > cappedParticleCount) piece->offScreenZ = 1;
-            /* zero the quadword: sq $0 (128-bit store of zero) */
-            __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&ownerMotion) : "memory");
-        }
-        if (!(i > cappedParticleCount && piece->offScreenZ)) {
-            if (piece->offScreenZ) {
-                piece->offScreenZ = 0;
-                if (!self->type) piece->z = topZ + (topZ - bottomZ) * Rnd();
-            }
-            cVector pos(piece->x, piece->y, piece->z, 1.0f);
-            pos.z -= self->definition->velocity;
-            if (!(self->definition->windForce <= 0.01f)) {
-                if (localWind) {
-                    pos += MulG(*localWind, self->definition->windForce);
-                } else {
-                    cVector wind(D_0053B5C0.wind[0]);
-                    if (self->type == 0) {
-                        cVector windTurbulence(MulW(Unit(pos), 0.4f));
-                        wind += cWind_GetTurbulence_cVectorR(&D_0053B5C0, windTurbulence);
-                    } else {
-                        wind += cWind_GetTurbulence_float_float_float(&D_0053B5C0, piece->velX, piece->velY, piece->velZ);
-                    }
-                    pos += wind * self->definition->windForce;
-                }
-            }
-            float radius = 1.0f;
-            bool wrapped = false;
-            bool randX = false;
-            bool randY = false;
-            bool randZ = false;
-            if (i < childCount) radius = 0.5f * childDef->size;
-            if (WrapX(pos.x, center.x, sizeHalf.x + radius)) {
-                wrapped = randZ = randY = true;
-            } else if (Wrap(pos.y, center.y, sizeHalf.y + radius)) {
-                wrapped = randZ = randX = true;
-            }
-            if (pos.z < bottomZ - radius) {
-                if (self->floorCollisionChildId >= 0 && !(piece->alpha <= 0.01f) && ownerYAxis.z <= 0.5f) {
-                    cVector floorCollisionPos(pos);
-                    floorCollisionPos.z = center.z - sizeHalf.z;
-                    mat.r3 = floorCollisionPos;
-                    cParticle_AddChild(system, self, self->floorCollisionChildId, &mat, elapsedTime);
-                }
-                randY = randX = true;
-                pos.z += radius + (topZ - bottomZ);
-                if (i > cappedParticleCount) piece->offScreenZ = 1;
-                wrapped = true;
-            } else if (!(pos.z <= topZ + radius)) {
-                wrapped = randY = randX = true;
-                pos.z += bottomZ - topZ - radius;
-            }
-            if (randX) pos.x = center.x + RndS(size.x) - sizeHalf.x;
-            if (randY) pos.y = center.y + RndS(size.y) - sizeHalf.y;
-            if (randZ) {
-                pos.z = bottomZ + RndS(topZ - bottomZ) - 0.5f * (topZ - bottomZ);
-                if (!self->type) pos.z += topZ - bottomZ;
-            }
-            if (!self->type) {
-                piece->velX = pos.x - piece->x;
-                piece->velY = pos.y - piece->y;
-                piece->velZ = pos.z - piece->z;
-            }
-            if (i < childCount) {
-                pos += MulG(ownerMotion, 0.5f);
-                cVector deltaFromOwner(pos - self->owner->GetPosition());
-                if (!(ownerYAxis.z <= 0.5f) || !(deltaFromOwner.Dot(ownerYAxis) <= 0.0f)) {
-                    Libc_Atan2f(-ownerYAxis.x, LenYZ(ownerYAxis));
-                    float n = self->near;
-                    float f = self->far;
-                    float m = 0.5f * (f + n);
-                    float range = f - n;
-                    distanceFromOwner = deltaFromOwner.Length();
-                    if (!(distanceFromOwner < n) && distanceFromOwner <= f) {
-                        /* named temporaries reproduce retail's scratch FPR order */
-                        float dm = distanceFromOwner - m;
-                        float half = 0.5f;
-                        float hr = half * range;
-                        float one = 1.0f;
-                        float zr = deltaFromOwner.z / (size.z + size.z);
-                        alpha = one - FAbs(dm) / hr;
-                        alpha *= FMax(zr * zr, 1.0f);
-                    }
-                    alpha = FMin(alpha, 1.0f);
-                    alpha = FMax(alpha, 0.0f);
-                    alpha *= childDef->alpha;
-                    if (wrapped) piece->alpha = 0.0f;
-                    if (piece->alpha < alpha) alpha = piece->alpha + 0.15f * (alpha - piece->alpha);
-                }
-            } else if (!wrapped || self->type == 1) {
-                cVector deltaFromOwner(pos - self->owner->GetPosition());
-                if (!(ownerYAxis.z <= 0.5f) || !(deltaFromOwner.Dot(ownerYAxis) <= 0.0f)) {
-                    float dist = deltaFromOwner.Length();
-                    if (!(dist < self->far)) {
-                        alpha = 0.2f;
-                    } else if (dist <= self->near) {
-                        alpha = self->definition->alpha;
-                    } else {
-                        alpha = self->definition->alpha * (1.2f - (dist - self->near) / (self->far - self->near));
-                        alpha = FMin(alpha, self->definition->alpha);
-                    }
-                    if (piece->alpha < alpha) alpha = piece->alpha + 0.15f * (alpha - piece->alpha);
-                }
-            }
-            piece->x = pos.x;
-            piece->y = pos.y;
-            piece->z = pos.z;
-        }
-        piece->alpha = alpha;
-    }
-}
-#undef D_0053B540 /* merge_units */
-#undef cParticleBase_NextFrame /* merge_units */
-#undef GetEffectID__15cParticleSystemCFRC1 /* merge_units */
-#undef cLList_cParticleDefinitionPtr_opIndex /* merge_units */
-#undef cParticle_AddChild /* merge_units */
-static inline void merge_flush_func_0039A000(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0039A000 */
+/* merge_units: end func_003A0EA0 */

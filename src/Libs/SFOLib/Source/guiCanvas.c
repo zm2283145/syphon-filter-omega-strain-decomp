@@ -1,12 +1,13 @@
 /*
- * Libs/SFOLib/Source/guiCanvas: 28 files, 00414A80-00415870
+ * Libs/SFOLib/Source/guiCanvas: 30 files, 00414A80-00416770
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_00414A80 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #include "types.h"
 
 typedef struct Widget414 { char pad[0x48]; int id; char pad2[4]; unsigned char pressed; } Widget414;
@@ -115,6 +116,7 @@ void cJoystick_Debounce(void* p);
 void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
 #endif /* merge_units */
 int GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f); /* merge_units */
+
 
 void GuiCanvas_PopGui(O_414BE0* o, W_414BE0* w);
 }
@@ -247,10 +249,12 @@ void std_list_GuiWidgetPtr_end(LIt_414F00* out, List_414F00* list);
 #endif /* merge_units */
 #define std_list_GuiWidgetPtr_end(a0, a1) ((void)std_list_GuiWidgetPtr_end((LIt_414F00 *)(a0), (List_414F00 *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cLListIterator_GuiWidgetPtr_ctor_listR(LIt_414F00* out, LIt_414F00* in);
 #endif /* merge_units */
 #define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) ((void)cLListIterator_GuiWidgetPtr_ctor_listR((LIt_414F00 *)(a0), (LIt_414F00 *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_list_GuiWidgetPtr_generic_iterator_opCast(LIt_414F00* out, LIt_414F00* in);
@@ -259,20 +263,24 @@ void std_list_GuiWidgetPtr_generic_iterator_opCast(Word* dst, Word* src); /* mer
 #define std_list_GuiWidgetPtr_generic_iterator_opCast(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_opCast((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 LIt_414F00* std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(LIt_414F00* out, LIt_414F00* in);
 #endif /* merge_units */
 #define std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(a0, a1) ((LIt_414F00 *)std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR((LIt_414F00 *)(a0), (LIt_414F00 *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_insert(LIt_414F00* out, List_414F00* list, LIt_414F00* pos, W_414F00** v);
 #endif /* merge_units */
 void* std_list_deleter_voidPtr_insert(LIt_414F00* out, List_414F00* list, LIt_414F00* pos, W_414F00** v); /* merge_units */
 
+
 #if 0 /* merge_units */
 int GuiWidget_SendMessage(W_414F00* a, W_414F00* b, int msg, int c, int d);
 #endif /* merge_units */
 #define GuiWidget_SendMessage(a0, a1, a2, a3, a4) (GuiWidget_SendMessage((void *)(a0), (void *)(a1), (a2), (a3), (a4))) /* merge_units */
+
 
 void GuiWidget_ClearSleepStatus(W_414F00* w);
 }
@@ -520,6 +528,7 @@ struct Node_415510 { char pad[8]; int value; };
 struct L_415510 { int n; Node_415510* head; Node_415510*& Head() { return head; } int front() { return Head()->value; } };
 #define FRONT_415510(w) (((L_415510*)&(w)->count)->front())
 #else
+#undef FRONT_415510 /* merge_units */
 #define FRONT_415510(w) ((w)->first->value)
 #endif
 struct Pad_415510 { char pad[0x14C]; unsigned int cur; char pad150[8]; unsigned int prev; char pad15C[0x1C0 - 0x15C]; };
@@ -617,10 +626,12 @@ extern int GuiCanvas_ProcessInput_cUSBKeybdR(Unk415870*, void*);
 #endif /* merge_units */
 #define GuiCanvas_ProcessInput_cUSBKeybdR(a0, a1) (GuiCanvas_ProcessInput_cUSBKeybdR((void *)(a0), (void *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int GuiCanvas_ProcessInput_cJoystickR(Unk415870*, void*);
 #endif /* merge_units */
 #define GuiCanvas_ProcessInput_cJoystickR(a0, a1) (GuiCanvas_ProcessInput_cJoystickR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 /* If flag bit 2 is set, calls GuiCanvas_ProcessInput_cJoystickR and, when byte +0x51 is set, GuiCanvas_ProcessInput_cUSBKeybdR. */
@@ -693,11 +704,13 @@ void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */
 #define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_GuiWidgetPtr_generic_iterator_ctor(LIt_415950* out, LIt_415950* in);
 #endif /* merge_units */
 void std_list_GuiWidgetPtr_generic_iterator_ctor(void*, void*); /* merge_units */
 #define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -706,10 +719,12 @@ void std_list_GuiWidgetPtr_end(LIt_415950* out, void* list);
 #define std_list_GuiWidgetPtr_end(a0, a1) ((void)std_list_GuiWidgetPtr_end((LIt_415950 *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLListIterator_GuiWidgetPtr_ctor_listR(LIt_415950* out, LIt_415950* in);
 #endif /* merge_units */
 #define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) ((void)cLListIterator_GuiWidgetPtr_ctor_listR((LIt_415950 *)(a0), (LIt_415950 *)(a1))) /* merge_units */
+
 
 
 void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(List_415950* list, W_415950** v);
@@ -718,11 +733,13 @@ void std_list_deleter_voidPtr_erase_listdeleter(LIt_415950* out, List_415950* li
 #endif /* merge_units */
 #define std_list_deleter_voidPtr_erase_listdeleter(a0, a1, a2) ((void)std_list_deleter_voidPtr_erase_listdeleter((LIt_415950 *)(a0), (List_415950 *)(a1), (LIt_415950 *)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 W_415950** std_list_GuiWidgetPtr_front(List_415950* list);
 #endif /* merge_units */
 int* std_list_GuiWidgetPtr_front(L4Node** self); /* merge_units */
 #define std_list_GuiWidgetPtr_front(a0) ((W_415950 * *)std_list_GuiWidgetPtr_front((L4Node * *)(a0))) /* merge_units */
+
 
 
 }
@@ -732,6 +749,7 @@ int* std_list_GuiWidgetPtr_front(L4Node** self); /* merge_units */
 static inline LNode_415950*& QHead_415950(List_415950* l) { return l->head; }
 #define QHEAD_415950(o) QHead_415950(&(o)->queue)
 #else
+#undef QHEAD_415950 /* merge_units */
 #define QHEAD_415950(o) ((o)->queue.head)
 #endif
 extern "C" void GuiCanvas_NextFrame(W_415950* o, float dt)
@@ -805,6 +823,7 @@ extern L4Iter* std_list_deleter_voidPtr_insert(L4Iter* out, void* list, L4Iter* 
 #define std_list_deleter_voidPtr_insert(a0, a1, a2, a3) ((L4Iter *)std_list_deleter_voidPtr_insert((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3))) /* merge_units */
 
 
+
 /* Address of the value in the node referenced by the word at +8. */
 int* std_list_GuiWidgetPtr_front(L4Node** self) {
     return &self[2]->value;
@@ -875,10 +894,12 @@ void std_list_deleter_voidPtr_begin_void(LIt* out, void* list);
 #define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_GuiWidgetPtr_generic_iterator_ctor(LIt* out, LIt* in);
 #endif /* merge_units */
 #define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -887,10 +908,12 @@ void std_list_GuiWidgetPtr_end(LIt* out, void* list);
 #define std_list_GuiWidgetPtr_end(a0, a1) ((void)std_list_GuiWidgetPtr_end((LIt *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLListIterator_GuiWidgetPtr_ctor_listR(LIt* out, LIt* in);
 #endif /* merge_units */
 #define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) ((void)cLListIterator_GuiWidgetPtr_ctor_listR((LIt *)(a0), (LIt *)(a1))) /* merge_units */
+
 
 
 void XLib_ClearZBuffer(char* r);
@@ -996,35 +1019,42 @@ extern "C" void GuiCanvas_IsType();
 extern "C" void GuiCanvas_onMessage();
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_PopGui();
 #endif /* merge_units */
 #define GuiCanvas_PopGui(a0, a1) (GuiCanvas_PopGui((O_414BE0 *)(a0), (W_414BE0 *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_PushGui();
 #endif /* merge_units */
 #define GuiCanvas_PushGui(a0, a1, a2) (GuiCanvas_PushGui((W_414F00 *)(a0), (W_414F00 *)(a1), (int)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_onInput();
 #endif /* merge_units */
 #define GuiCanvas_onInput(a0, a1) ((void)GuiCanvas_onInput((W_415170 *)(a0), (Ev_415170 *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_ProcessInputEvent();
 #endif /* merge_units */
 #define GuiCanvas_ProcessInputEvent(a0, a1) (GuiCanvas_ProcessInputEvent((O_415310 *)(a0), (void *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_NextFrame();
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_Render();
 #endif /* merge_units */
 #define GuiCanvas_Render(a0) (GuiCanvas_Render((Self *)(a0))) /* merge_units */
+
 
 
 extern "C" void GuiWidget_FindPrevFocus();
@@ -1093,7 +1123,7 @@ static inline void merge_flush_func_00415FC0(void) {} /* merge_units */
 
 /* Destroy an object list, optionally delete. */
 DEFINE_OBJ_LIST_DTOR_MID(cLList_voidPtr_dtor_416020)
-static inline void merge_flush_func_00416020(void) {} /* merge_units */
+static inline void merge_flush_cLList_voidPtr_dtor_416020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cLList_voidPtr_dtor_416020 */
 
@@ -1216,3 +1246,44 @@ List* func_00416750(List* l) {
 static inline void merge_flush_details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_13(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_13 */
+
+/* merge_units: begin GuiCanvas_416770 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+/* Factory: allocate and construct. */
+extern "C" { char D_004BEFD8[] = "guiWidget.hh"; }
+struct GuiWidget4160A0;
+extern "C" GuiWidget4160A0* GuiCanvas_ctor(GuiWidget4160A0* self);
+
+extern "C" void* ConcreteWidgetClassRep_GuiCanvas_Create(void)
+{
+    GuiWidget4160A0* canvas;
+    {
+        AllocGuard guard;
+        canvas = (GuiWidget4160A0*)cMemMan_Allocate(0, 0x6C, D_004BEFD8, 0x2A);
+    }
+    if (canvas)
+        canvas = GuiCanvas_ctor(canvas);
+    return canvas;
+}
+static inline void merge_flush_GuiCanvas_416770(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiCanvas_416770 */
+
+/* merge_units: begin func_00416820 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+int GuiDecorator_Load(void) {
+    return 1;
+}
+static inline void merge_flush_func_00416820(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00416820 */

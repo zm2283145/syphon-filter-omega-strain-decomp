@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiNetJoinMission: 11 files, 002A89B0-002A8D60
+ * SFOGame/Source/GuiNetJoinMission: 16 files, 002A89B0-002A9240
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -28,6 +28,7 @@ extern void GuiNetJoinMission_IsClass();
 int GuiNetJoinMission_IsClass(); /* merge_units */
 
 
+
 extern void GuiSaveAgentWidget_SaveDone();
 #if 0 /* merge_units */
 extern void GuiNetJoinMission_GetClassName();
@@ -35,10 +36,12 @@ extern void GuiNetJoinMission_GetClassName();
 char * GuiNetJoinMission_GetClassName(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiMissionLobbyScreen_SelectAgentRemove();
 #endif /* merge_units */
 void GuiMissionLobbyScreen_SelectAgentRemove(); /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -50,6 +53,7 @@ struct S_002A8D60; /* merge_units */
 #pragma pop /* merge_units */
 int GuiNetJoinMission_onMessage(struct S_002A8D60* self, void* w, int msg, int sub, char* text); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiNetJoinMission_Deactivate();
 #endif /* merge_units */
@@ -58,6 +62,7 @@ extern void GuiNetJoinMission_Deactivate();
 struct ActiveFlagObj; /* merge_units */
 #pragma pop /* merge_units */
 void GuiNetJoinMission_Deactivate(struct ActiveFlagObj* self); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void GuiNetJoinMission_Activate();
@@ -68,7 +73,16 @@ struct W2A9030; /* merge_units */
 #pragma pop /* merge_units */
 void GuiNetJoinMission_Activate(struct W2A9030* self); /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void GuiNetJoinMission_Init();
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Screen; /* merge_units */
+#pragma pop /* merge_units */
+void GuiNetJoinMission_Init(struct Screen* self); /* merge_units */
+
 extern void GuiScreen_PollLobby();
 extern void GuiMissionLobbyScreen_onInput();
 extern void GuiMissionLobbyScreen_onAdvanceTime();
@@ -179,16 +193,13 @@ static inline void merge_flush_func_002A8B50(void) {} /* merge_units */
 int nGlobalization_GetString_charP(int);
 int GuiMissionLobbyScreen_SetDisplayMode(int, int);
 int GuiTextWidget_SetText(int, int, int);
-#if 0 /* merge_units */
-int cDME_GetLobby();
-#endif /* merge_units */
-void* cDME_GetLobby(void); /* merge_units */
+void* cDME_GetLobby(void);
 
-int SFOLobby_LobbySetDisplay(int, int);
+void SFOLobby_LobbySetDisplay(void*, int);
 extern char D_004AB6A8[];
 void * const D_0048BBE0[2] = { (void*)D_004AB6A8, (void*)0x0 };
 
-void GuiNetJoinMission_DisplayAgentList(int arg0) { extern int cDME_GetLobby(); /* merge_units */
+void GuiNetJoinMission_DisplayAgentList(int arg0) {
     int temp_a0;
     int temp_v0;
 
@@ -215,7 +226,7 @@ static inline void merge_flush_GuiNetJoinMission_2A8B60(void) {} /* merge_units 
 extern char D_004AB698[];
 void * const D_0048BBD8[2] = { (void*)D_004AB698, (void*)0x0 };
 
-void GuiNetJoinMission_DisplayGameList(int arg0) { extern int cDME_GetLobby(); /* merge_units */
+void GuiNetJoinMission_DisplayGameList(int arg0) {
     int temp_a0;
     int temp_v0;
 
@@ -246,10 +257,12 @@ int GuiMissionLobbyScreen_SetDisplayMode(char * , int);
 
 
 
+
 #if 0 /* merge_units */
 extern int D_0048BBD8;
 #endif /* merge_units */
 #define D_0048BBD8 (*(int*)&D_0048BBD8) /* merge_units */
+
 
 
 
@@ -260,7 +273,8 @@ extern int D_0048BBE0;
 
 
 
-void GuiNetJoinMission_ToggleListDisplay(char * arg0) { extern int cDME_GetLobby(); extern int GuiMissionLobbyScreen_SetDisplayMode(char * , int); /* merge_units */
+
+void GuiNetJoinMission_ToggleListDisplay(char * arg0) { extern int GuiMissionLobbyScreen_SetDisplayMode(char * , int); /* merge_units */
     int temp_a0;
     int temp_a0_2;
     int temp_v0;
@@ -310,15 +324,18 @@ extern Mgr_002A8D60* D_004FFC04;
 extern char D_004FFC04 []; /* merge_units */
 #define D_004FFC04 (*(Mgr_002A8D60 **)&D_004FFC04) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char* D_0048BBD8;
 #endif /* merge_units */
 #define D_0048BBD8 (*(char **)&D_0048BBD8) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char* D_0048BBE0;
 #endif /* merge_units */
 #define D_0048BBE0 (*(char **)&D_0048BBE0) /* merge_units */
+
 
 void GuiLobbyScreen_PushLobbyScreen(S_002A8D60* self, int a);
 #if 0 /* merge_units */
@@ -327,18 +344,14 @@ int GuiMissionLobbyScreen_GetDisplayMode(S_002A8D60* self);
 namespace mu_func_002A8D60 { extern "C" int GuiMissionLobbyScreen_GetDisplayMode(S_002A8D60* self); } /* merge_units */
 #define GuiMissionLobbyScreen_GetDisplayMode mu_func_002A8D60::GuiMissionLobbyScreen_GetDisplayMode /* merge_units */
 
+
 #if 0 /* merge_units */
 void GuiMissionLobbyScreen_SetDisplayMode(S_002A8D60* self, int a);
 #endif /* merge_units */
 namespace mu_func_002A8D60 { extern "C" void GuiMissionLobbyScreen_SetDisplayMode(S_002A8D60* self, int a); } /* merge_units */
 #define GuiMissionLobbyScreen_SetDisplayMode mu_func_002A8D60::GuiMissionLobbyScreen_SetDisplayMode /* merge_units */
 
-void* cDME_GetLobby(void);
-#if 0 /* merge_units */
 void SFOLobby_LobbySetDisplay(void* g, int a);
-#endif /* merge_units */
-namespace mu_func_002A8D60 { extern "C" void SFOLobby_LobbySetDisplay(void* g, int a); } /* merge_units */
-#define SFOLobby_LobbySetDisplay mu_func_002A8D60::SFOLobby_LobbySetDisplay /* merge_units */
 
 #if 0 /* merge_units */
 char* nGlobalization_GetString_charP(char* key);
@@ -346,11 +359,13 @@ char* nGlobalization_GetString_charP(char* key);
 namespace mu_func_002A8D60 { extern "C" char* nGlobalization_GetString_charP(char* key); } /* merge_units */
 #define nGlobalization_GetString_charP mu_func_002A8D60::nGlobalization_GetString_charP /* merge_units */
 
+
 #if 0 /* merge_units */
 void GuiTextWidget_SetText(void* w, char* s, int a);
 #endif /* merge_units */
 namespace mu_func_002A8D60 { extern "C" void GuiTextWidget_SetText(void* w, char* s, int a); } /* merge_units */
 #define GuiTextWidget_SetText mu_func_002A8D60::GuiTextWidget_SetText /* merge_units */
+
 
 void GuiNetJoinMission_OpenMissionSetup(S_002A8D60* self);
 int GuiMissionLobbyScreen_onMessage(S_002A8D60* self, void* w, int msg, int sub, char* text);
@@ -412,7 +427,6 @@ extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, i
 #undef D_0048BBE0 /* merge_units */
 #undef GuiMissionLobbyScreen_GetDisplayMode /* merge_units */
 #undef GuiMissionLobbyScreen_SetDisplayMode /* merge_units */
-#undef SFOLobby_LobbySetDisplay /* merge_units */
 #undef nGlobalization_GetString_charP /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 static inline void merge_flush_func_002A8D60(void) {} /* merge_units */
@@ -449,6 +463,7 @@ extern char* D_004FFC04;
 #define D_004FFC04 (*(char **)&D_004FFC04) /* merge_units */
 
 
+
 void cGameFrontEnd_LobbyCallback();
 #if 0 /* merge_units */
 Lobby2A* cDME_GetLobby(void);
@@ -457,16 +472,24 @@ namespace mu_func_002A9030 { extern "C" Lobby2A* cDME_GetLobby(void); } /* merge
 #define cDME_GetLobby mu_func_002A9030::cDME_GetLobby /* merge_units */
 
 
+
 void SFOLobby_MissionScreenExit(Lobby2A*);
 int SFOLobby_LobbyScreenStart(Lobby2A*, void (*)(), void*, void*, void*);
 int GuiLobbyScreen_GetLobbyString(W2A9030*, int, int, int, int, int);
 void cGameFrontEnd_PushMessageBox(char*, int, char*, int, W2A9030*, int REGION_PAL_ARG(int) REGION_KARG(int));
+#if 0 /* merge_units */
 VObj2A* GuiWidget_FindChild_charP(W2A9030*, char*);
+#endif /* merge_units */
+void* GuiWidget_FindChild_charP(void*, void*); /* merge_units */
+namespace mu_func_002A9030 { extern "C" VObj2A* GuiWidget_FindChild_charP(W2A9030*, char*); } /* merge_units */
+#define GuiWidget_FindChild_charP mu_func_002A9030::GuiWidget_FindChild_charP /* merge_units */
+
 #if 0 /* merge_units */
 void GuiTextWidget_SetText(VObj2A*, char*, int);
 #endif /* merge_units */
 namespace mu_func_002A9030 { extern "C" void GuiTextWidget_SetText(VObj2A*, char*, int); } /* merge_units */
 #define GuiTextWidget_SetText mu_func_002A9030::GuiTextWidget_SetText /* merge_units */
+
 
 
 char* cGameSystem_GetAgentData(void*, int);
@@ -477,6 +500,7 @@ namespace mu_func_002A9030 { extern "C" void GuiMissionLobbyScreen_SetDisplayMod
 #define GuiMissionLobbyScreen_SetDisplayMode mu_func_002A9030::GuiMissionLobbyScreen_SetDisplayMode /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void SFOLobby_LobbySetDisplay(Lobby2A*, int);
 #endif /* merge_units */
@@ -484,11 +508,13 @@ namespace mu_func_002A9030 { extern "C" void SFOLobby_LobbySetDisplay(Lobby2A*, 
 #define SFOLobby_LobbySetDisplay mu_func_002A9030::SFOLobby_LobbySetDisplay /* merge_units */
 
 
+
 #if 0 /* merge_units */
 char* nGlobalization_GetString_charP(char*);
 #endif /* merge_units */
 namespace mu_func_002A9030 { extern "C" char* nGlobalization_GetString_charP(char*); } /* merge_units */
 #define nGlobalization_GetString_charP mu_func_002A9030::nGlobalization_GetString_charP /* merge_units */
+
 
 
 }
@@ -524,6 +550,7 @@ extern "C" void GuiNetJoinMission_Activate(W2A9030* self)
 #undef D_0048BBD8 /* merge_units */
 #undef D_004FFC04 /* merge_units */
 #undef cDME_GetLobby /* merge_units */
+#undef GuiWidget_FindChild_charP /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 #undef GuiMissionLobbyScreen_SetDisplayMode /* merge_units */
 #undef SFOLobby_LobbySetDisplay /* merge_units */
@@ -531,3 +558,158 @@ extern "C" void GuiNetJoinMission_Activate(W2A9030* self)
 static inline void merge_flush_func_002A9030(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A9030 */
+
+/* merge_units: begin func_002A9240 */
+#pragma push /* merge_units */
+#pragma push
+#pragma optimize_for_size on
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+/* Virtual-call view of Obj: only the slots used here are named (vtable offset in comments). */
+struct Obj {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual int IsA(const char* type); /* +0x58 */
+};
+
+typedef struct Screen {
+    char pad[0x160];
+    Obj* item0; /* +0x160 */
+    Obj* item1; /* +0x164 */
+    Obj* item2; /* +0x168 */
+} Screen;
+
+
+extern char D_004A9870[];
+extern "C" char D_004AB648[];
+extern "C" char D_004AB658[];
+extern "C" char D_004AB668[];
+static void * const dat_0048BBB0[2] = { (void*)D_004AB648, (void*)0x0 };
+static void * const dat_0048BBB8[2] = { (void*)D_004AB658, (void*)0x0 };
+static void * const dat_0048BBC0[2] = { (void*)D_004AB668, (void*)0x0 };
+extern "C" void GuiMissionLobbyScreen_onAdd(Screen* self);
+#if 0 /* merge_units */
+extern "C" Obj* GuiWidget_FindChild_charP(Screen* self, const char* name);
+#endif /* merge_units */
+namespace mu_func_002A9240 { extern "C" Obj* GuiWidget_FindChild_charP(Screen* self, const char* name); } /* merge_units */
+#define GuiWidget_FindChild_charP mu_func_002A9240::GuiWidget_FindChild_charP /* merge_units */
+
+
+/* Returns obj when it is a D_004A9870-type widget, else 0. */
+static inline Obj* AsLabel(Obj* obj)
+{
+    if (obj == 0 || !obj->IsA(D_004A9870))
+        obj = 0;
+    return obj;
+}
+
+/* Screen init: base init, then looks up the three named child widgets (kept only if D_004A9870-type). */
+extern "C" void GuiNetJoinMission_Init(Screen* self)
+{
+    GuiMissionLobbyScreen_onAdd(self);
+    self->item0 = AsLabel(GuiWidget_FindChild_charP(self, (*(const char**)dat_0048BBB0)));
+    self->item1 = AsLabel(GuiWidget_FindChild_charP(self, (*(const char**)dat_0048BBB8)));
+    self->item2 = AsLabel(GuiWidget_FindChild_charP(self, (*(const char**)dat_0048BBC0)));
+}
+#pragma pop
+#undef GuiWidget_FindChild_charP /* merge_units */
+static inline void merge_flush_func_002A9240(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9240 */
+
+/* merge_units: begin func_002A9340 */
+#pragma push /* merge_units */
+#pragma push
+#pragma optimize_for_size on
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose02_types.h"
+
+
+
+#if 0 /* merge_units */
+extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self);
+#endif /* merge_units */
+void* GuiMissionLobbyScreen_ctor(void* self); /* merge_units */
+
+
+
+/* GuiNetJoinMission constructor. */
+GuiNetListScreen* GuiNetJoinMission_ctor(GuiNetListScreen* self) { extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self); /* merge_units */
+    GuiMissionLobbyScreen_ctor(&self->base);
+    self->base.base.base.base.vtable = ((char*)D_004DDA50);
+    self->base.base.screenId = 2;
+    self->unk160 = 0;
+    self->unk164 = 0;
+    return self;
+}
+#pragma pop
+static inline void merge_flush_func_002A9340(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9340 */
+
+/* merge_units: begin func_002A9390 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "triple_member_dtor_de8a0.h"
+
+/* Destructor: members, base, optionally delete. */
+DEFINE_TRIPLE_MEMBER_DTOR_DE8A0(GuiMissionLobbyScreen_dtor)
+static inline void merge_flush_func_002A9390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9390 */
+
+/* merge_units: begin func_002A9430 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "stream_string_dtor.h"
+
+/* Destroy a string holder: free heap storage, optionally delete. */
+DEFINE_STREAM_STRING_DTOR(std_vector_deleter_SelectElem_dtor_void)
+static inline void merge_flush_func_002A9430(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9430 */
+
+/* merge_units: begin func_002A9520 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+char D_004AB6D8[] = "guiWidget.hh";
+#if 0 /* merge_units */
+void GuiMissionLobbyScreen_ctor(void* self);
+#endif /* merge_units */
+namespace mu_func_002A9520 { extern "C" void GuiMissionLobbyScreen_ctor(void* self); } /* merge_units */
+#define GuiMissionLobbyScreen_ctor mu_func_002A9520::GuiMissionLobbyScreen_ctor /* merge_units */
+
+}
+
+/* Factory: allocate, run the base constructor, set the vtable and members. */
+extern "C" GuardedNewObject* ConcreteWidgetClassRep_GuiNetAgencyCell_Create(void)
+{
+    GuardedNewObject* p;
+    {
+        AllocGuard guard;
+        p = (GuardedNewObject*)cMemMan_Allocate(0, 0x16C, D_004AB6D8, 0x2A);
+    }
+    if (p) {
+        GuiMissionLobbyScreen_ctor(p);
+        p->vtable = (char*)D_004DDA50;
+        *(int*)((char*)p + 0x84) = 2;
+        *(int*)((char*)p + 0x160) = 0;
+        *(int*)((char*)p + 0x164) = 0;
+    }
+    return p;
+}
+#undef GuiMissionLobbyScreen_ctor /* merge_units */
+static inline void merge_flush_func_002A9520(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9520 */

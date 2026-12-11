@@ -3,5 +3,19 @@
   "region": "NTSC Korea (Asia)",
   "file": "SCKA_200.32",
   "size": 4127400,
-  "sha256": "d3ff4a4e02f636d06863526d73f433cba061dcc81398c8673693bfc95467400c"
+  "sha256": "d3ff4a4e02f636d06863526d73f433cba061dcc81398c8673693bfc95467400c",
+  "data_anchors": [
+    {
+      "symbol": "dat_00493470",
+      "us_address": "0x00493470",
+      "region_address": "0x004A0560",
+      "evidence": "Matched Korean cSkaParams_ctor loads this constant at 0x003B8C18."
+    },
+    {
+      "symbol": "D_004DF5C0",
+      "us_address": "0x004DF5C0",
+      "region_address": "0x004EEE60",
+      "evidence": "Matched Korean GuiObjectives_dtor_2 installs this vtable at 0x003778DC."
+    }
+  ]
 }

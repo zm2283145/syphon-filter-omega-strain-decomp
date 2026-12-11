@@ -1195,3 +1195,68 @@ int SFOLobby_LobbyScreenStart(Cell* self, int a1, int a2, int a3, int t0)
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_004518F0 */
+
+#include "types.h"
+int SFOLobby_GetMillisecs(void);
+
+/* merge_units: begin SFOLobby_ClearError */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#pragma opt_common_subs off
+void SFOLobby_ClearError(int arg0) {
+    if (F_(arg0, 0x2564, unsigned char) != 5) {
+        F_(arg0, 0x2564, unsigned char) = 0U;
+    }
+}
+#pragma pop /* merge_units */
+/* merge_units: end SFOLobby_ClearError */
+
+/* merge_units: begin func_00451B00 */
+#pragma push /* merge_units */
+#pragma opt_common_subs off
+void SFOLobby_SetError(void* arg0, int arg1, const char* arg2, int arg3) {
+    if (F_(arg0, 0x2564, unsigned char) != 5) {
+        F_(arg0, 0x2564, unsigned char) = arg1;
+        F_(arg0, 0x2568, const char*) = arg2;
+        F_(arg0, 0x256C, int) = arg3;
+    }
+}
+#pragma pop /* merge_units */
+/* merge_units: end func_00451B00 */
+
+/* merge_units: begin SFOLobby_RefreshOwnAgentStats */
+#pragma push /* merge_units */
+typedef struct R451B30 { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; int fF4; char pF8[0x100 - 0xF8]; } R451B30;
+typedef struct S451B30 {
+    char p0[0xAA4]; char fAA4[0x2C]; R451B30 room;
+    char pBD0[0x2480 - 0xBD0]; int f2480; int f2484;
+    char p2488[0x2590 - 0x2488]; int f2590;
+} S451B30;
+extern int D_00497830;
+struct SFOLobby;
+struct LobbyPlayerInfo;
+extern struct LobbyPlayerInfo D_00585E90;
+extern int SFOLobby_GetAgentDetails(struct SFOLobby*, int);
+extern void SFOLobby_CellRefreshInfo(struct SFOLobby*);
+extern int SFOLobby_UpdateStats(struct SFOLobby*, struct LobbyPlayerInfo*);
+extern void SFOLobby_RefreshAgentData(struct SFOLobby*, int, char*, int, unsigned char*);
+
+void SFOLobby_RefreshOwnAgentStats(struct SFOLobby* self)
+{
+    S451B30* s = (S451B30*)self;
+    int dt;
+    unsigned char ok;
+    R451B30* room;
+
+    dt = SFOLobby_GetMillisecs() - s->f2590;
+    if (D_00497830 < dt) {
+        ok = SFOLobby_GetAgentDetails(self, s->f2480);
+        SFOLobby_CellRefreshInfo(self);
+        room = ok ? &s->room : (R451B30*)&D_00585E90;
+        room->fE8 = s->f2484;
+        SFOLobby_UpdateStats(self, (struct LobbyPlayerInfo*)room);
+        SFOLobby_RefreshAgentData(self, s->f2480, s->fAA4, room->fF4, (unsigned char*)room);
+    }
+}
+#pragma pop /* merge_units */
+/* merge_units: end SFOLobby_RefreshOwnAgentStats */

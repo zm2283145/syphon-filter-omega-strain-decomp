@@ -1,12 +1,13 @@
 /*
- * Libs/SFOLib/Source/interface_model: 8 files, 003EF120-003F0490
+ * Libs/SFOLib/Source/interface_model: 17 files, 003EF120-003F1860
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_003EF120 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
@@ -18,7 +19,12 @@ struct It_3EF120 { LNode_3EF120* n; };
 struct Self_3EF120;
 extern "C" {
 extern char D_004BE030[];
+#if 0 /* merge_units */
 extern int g_TextureMgr;
+#endif /* merge_units */
+extern char g_TextureMgr []; /* merge_units */
+#define g_TextureMgr (*(int*)&g_TextureMgr) /* merge_units */
+
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 It_3EF120 std_list_cInterfaceElementPtr_end(void* l);
 void cLListIterator_cInterfaceElementPtr_ctor(It_3EF120* out, It_3EF120* in);
@@ -28,7 +34,9 @@ void cTexMan_RemoveTexture(int a, int b, int c);
 void ReceiverList_Dtor_3EF5E0(void* p, int f);
 #endif /* merge_units */
 void* ReceiverList_Dtor_3EF5E0(void* self, short deleteFlag); /* merge_units */
-#define ReceiverList_Dtor_3EF5E0(a0, a1) ((void)ReceiverList_Dtor_3EF5E0((a0), (short)(a1))) /* merge_units */
+namespace mu_func_003EF120 { extern "C" void ReceiverList_Dtor_3EF5E0(void* p, int f); } /* merge_units */
+#define ReceiverList_Dtor_3EF5E0 mu_func_003EF120::ReceiverList_Dtor_3EF5E0 /* merge_units */
+
 
 
 void* String_Dtor(void* p, short f);
@@ -72,6 +80,7 @@ extern "C" Self_3EF120* cInterfaceModel_dtor(Self_3EF120* self, short f)
     }
     return self;
 }
+#undef g_TextureMgr /* merge_units */
 #undef ReceiverList_Dtor_3EF5E0 /* merge_units */
 static inline void merge_flush_func_003EF120(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -139,6 +148,7 @@ extern TexMgr_EF660* g_TextureMgr;
 #define g_TextureMgr (*(TexMgr_EF660 **)&g_TextureMgr) /* merge_units */
 
 
+
 extern void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 extern void* memcpy(void* d, const void* s, unsigned int n);
@@ -149,13 +159,17 @@ extern void cMatrix_SetTranslation(void* m, V4_EF660* t);
 extern void cFileMan_ctor_void(FileMan_EF660* f);
 #endif /* merge_units */
 void cFileMan_ctor_void(void*); /* merge_units */
-#define cFileMan_ctor_void(a0) (cFileMan_ctor_void((void *)(a0))) /* merge_units */
+namespace mu_func_003EF660 { extern "C" void cFileMan_ctor_void(FileMan_EF660* f); } /* merge_units */
+#define cFileMan_ctor_void mu_func_003EF660::cFileMan_ctor_void /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan_EF660* f, char* name, int a);
 #endif /* merge_units */
 void cFileMan_EncodeFilename_charP_cFileManR(void*, char*, int); /* merge_units */
-#define cFileMan_EncodeFilename_charP_cFileManR(a0, a1, a2) (cFileMan_EncodeFilename_charP_cFileManR((void *)(a0), (a1), (a2))) /* merge_units */
+namespace mu_func_003EF660 { extern "C" void cFileMan_EncodeFilename_charP_cFileManR(FileMan_EF660* f, char* name, int a); } /* merge_units */
+#define cFileMan_EncodeFilename_charP_cFileManR mu_func_003EF660::cFileMan_EncodeFilename_charP_cFileManR /* merge_units */
+
 
 extern void* cFileMan_dtor(void* f, short flag);
 extern int cTexMan_AddTextureFromFile_cFileManR(TexMgr_EF660* mgr, FileMan_EF660* f);
@@ -163,7 +177,9 @@ extern int cTexMan_AddTextureFromFile_cFileManR(TexMgr_EF660* mgr, FileMan_EF660
 extern void std_vector_AnimType_ctor(Vec_EF660* v);
 #endif /* merge_units */
 Rel* std_vector_AnimType_ctor(Rel* r); /* merge_units */
-#define std_vector_AnimType_ctor(a0) ((void)std_vector_AnimType_ctor((Rel *)(a0))) /* merge_units */
+namespace mu_func_003EF660 { extern "C" void std_vector_AnimType_ctor(Vec_EF660* v); } /* merge_units */
+#define std_vector_AnimType_ctor mu_func_003EF660::std_vector_AnimType_ctor /* merge_units */
+
 
 extern void std_vector_pod_AnimType_reserve(Vec_EF660* v, int n);
 #if 0 /* merge_units */
@@ -171,21 +187,35 @@ extern void* CreateAnimation(Self_EF660* self, char** cursor, Vec_EF660* types);
 #endif /* merge_units */
 struct Self_0BD0; /* merge_units */
 void* CreateAnimation(Self_0BD0* self, char** cursor, void* names); /* merge_units */
-#define CreateAnimation(a0, a1, a2) (CreateAnimation((Self_0BD0 *)(a0), (a1), (void *)(a2))) /* merge_units */
+namespace mu_func_003EF660 { extern "C" void* CreateAnimation(Self_EF660* self, char** cursor, Vec_EF660* types); } /* merge_units */
+#define CreateAnimation mu_func_003EF660::CreateAnimation /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void CreateFeature(Self_EF660* self, char** cursor);
 #endif /* merge_units */
 struct Self0770; /* merge_units */
 int CreateFeature(Self0770* self, char** cursor); /* merge_units */
-#define CreateFeature(a0, a1) ((void)CreateFeature((Self0770 *)(a0), (a1))) /* merge_units */
+namespace mu_func_003EF660 { extern "C" void CreateFeature(Self_EF660* self, char** cursor); } /* merge_units */
+#define CreateFeature mu_func_003EF660::CreateFeature /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void PatchAnimation(Self_EF660* self, Vec_EF660* types);
+#endif /* merge_units */
+struct Model3C60; /* merge_units */
+struct RawVec; /* merge_units */
+void PatchAnimation(Model3C60* self, RawVec* types); /* merge_units */
+namespace mu_func_003EF660 { extern "C" void PatchAnimation(Self_EF660* self, Vec_EF660* types); } /* merge_units */
+#define PatchAnimation mu_func_003EF660::PatchAnimation /* merge_units */
+
 #if 0 /* merge_units */
 extern void std_vector_AnimType_dtor(Vec_EF660* v, int f);
 #endif /* merge_units */
 void* std_vector_AnimType_dtor(void* self, short deleteFlag); /* merge_units */
-#define std_vector_AnimType_dtor(a0, a1) ((void)std_vector_AnimType_dtor((void *)(a0), (short)(a1))) /* merge_units */
+namespace mu_func_003EF660 { extern "C" void std_vector_AnimType_dtor(Vec_EF660* v, int f); } /* merge_units */
+#define std_vector_AnimType_dtor mu_func_003EF660::std_vector_AnimType_dtor /* merge_units */
+
 
 Self_EF660* cInterfaceModel_ctor(Self_EF660* self, char** cursor, int arg, Self_EF660* parent);
 }
@@ -456,6 +486,7 @@ extern "C" Self_EF660* cInterfaceModel_ctor(Self_EF660* self, char** cursor, int
 #undef std_vector_AnimType_ctor /* merge_units */
 #undef CreateAnimation /* merge_units */
 #undef CreateFeature /* merge_units */
+#undef PatchAnimation /* merge_units */
 #undef std_vector_AnimType_dtor /* merge_units */
 static inline void merge_flush_func_003EF660(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -493,6 +524,7 @@ static inline void merge_flush_std_vector_AnimType_ctor(void) {} /* merge_units 
 
 /* merge_units: begin func_003F05A0 */
 #pragma push /* merge_units */
+#define g_TextureMgr (*(int*)&g_TextureMgr) /* merge_units */
 typedef struct FileMan05A0 { char pad[0x9C]; } FileMan05A0;
 typedef struct PStr05A0 { signed char len; char text[0x80]; } PStr05A0;
 typedef struct Obj05A0 {
@@ -507,17 +539,17 @@ typedef struct Obj05A0 {
 #if 0 /* merge_units */
 extern void cFileMan_ctor_void(FileMan05A0* f);
 #endif /* merge_units */
-#define cFileMan_ctor_void(a0) (cFileMan_ctor_void((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan05A0* f, char* name, int a);
 #endif /* merge_units */
-#define cFileMan_EncodeFilename_charP_cFileManR(a0, a1, a2) (cFileMan_EncodeFilename_charP_cFileManR((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int cTexMan_AddTextureFromFile_cFileManR(int mgr, FileMan05A0* f);
 #endif /* merge_units */
-#define cTexMan_AddTextureFromFile_cFileManR(a0, a1) (cTexMan_AddTextureFromFile_cFileManR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 static inline void Copy_003F05A0(PStr05A0* buf, char* t, const char* s)
@@ -542,7 +574,7 @@ static inline void Copy_003F05A0(PStr05A0* buf, char* t, const char* s)
 static inline int Len05A0(SsoString* s) { return SSO_IS_LONG(s) ? s->longLen : (unsigned char)s->h.s.len; }
 
 void cInterfaceModel_Refresh(Obj05A0* o, int arg1)
-{
+{ extern void cFileMan_ctor_void(FileMan05A0* f); extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan05A0* f, char* name, int a); extern int cTexMan_AddTextureFromFile_cFileManR(int mgr, FileMan05A0* f); /* merge_units */
     PStr05A0 s;
     FileMan05A0 fm;
     int i;
@@ -559,9 +591,7 @@ void cInterfaceModel_Refresh(Obj05A0* o, int arg1)
         cInterfaceModel_Refresh(o->kids[i], arg1);
     }
 }
-#undef cFileMan_ctor_void /* merge_units */
-#undef cFileMan_EncodeFilename_charP_cFileManR /* merge_units */
-#undef cTexMan_AddTextureFromFile_cFileManR /* merge_units */
+#undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_003F05A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F05A0 */
@@ -741,21 +771,107 @@ extern char D_004939D0[];
 extern char D_004939D8[];
 extern char D_004939E0[];
 extern void* opNew_uint_int_charP_int(int size, int pool, char* file, int line);
+#if 0 /* merge_units */
 extern void std_vector_AnimType_push_back(void* v, char* value);
+#endif /* merge_units */
+struct RawVec; /* merge_units */
+int std_vector_AnimType_push_back(RawVec* v, int value); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void std_vector_AnimType_push_back(void* v, char* value); } /* merge_units */
+#define std_vector_AnimType_push_back mu_func_003F0BD0::std_vector_AnimType_push_back /* merge_units */
+
+#if 0 /* merge_units */
 extern void* cAnimator_ctor(void* self);
+#endif /* merge_units */
+struct IfModelItem; /* merge_units */
+IfModelItem* cAnimator_ctor(IfModelItem* self); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void* cAnimator_ctor(void* self); } /* merge_units */
+#define cAnimator_ctor mu_func_003F0BD0::cAnimator_ctor /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_cAnimatorPtr_ctor(Vec_0BD0* v);
+#endif /* merge_units */
+struct OwnedVec; /* merge_units */
+OwnedVec* cArray_cAnimatorPtr_ctor(OwnedVec* v); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cAnimatorPtr_ctor(Vec_0BD0* v); } /* merge_units */
+#define cArray_cAnimatorPtr_ctor mu_func_003F0BD0::cArray_cAnimatorPtr_ctor /* merge_units */
+
+#if 0 /* merge_units */
 extern void cStreamingBuffer_opShr(char** cursor, int* out);
+#endif /* merge_units */
+int** cStreamingBuffer_opShr(int** cursor, int* out); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cStreamingBuffer_opShr(char** cursor, int* out); } /* merge_units */
+#define cStreamingBuffer_opShr mu_func_003F0BD0::cStreamingBuffer_opShr /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_cAnimatorPtr_ReserveActual(Vec_0BD0* v, int n);
+#endif /* merge_units */
+int cArray_cAnimatorPtr_ReserveActual(int a0, int a1); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cAnimatorPtr_ReserveActual(Vec_0BD0* v, int n); } /* merge_units */
+#define cArray_cAnimatorPtr_ReserveActual mu_func_003F0BD0::cArray_cAnimatorPtr_ReserveActual /* merge_units */
+
+#if 0 /* merge_units */
 extern void* cKeyframeAnimation_cXyz_ctor(void* self, Ent_0BD0* e, char** cursor);
+#endif /* merge_units */
+struct IfModelList; /* merge_units */
+IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** cursor); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void* cKeyframeAnimation_cXyz_ctor(void* self, Ent_0BD0* e, char** cursor); } /* merge_units */
+#define cKeyframeAnimation_cXyz_ctor mu_func_003F0BD0::cKeyframeAnimation_cXyz_ctor /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_cAnimatorPtr_PushBackActual(Vec_0BD0* v, void** p);
+#endif /* merge_units */
+int cArray_cAnimatorPtr_PushBackActual(PtrVec* v, int value); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cAnimatorPtr_PushBackActual(Vec_0BD0* v, void** p); } /* merge_units */
+#define cArray_cAnimatorPtr_PushBackActual mu_func_003F0BD0::cArray_cAnimatorPtr_PushBackActual /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_cKeyframe_tRGB_ctor(Vec_0BD0* v);
+#endif /* merge_units */
+struct OwnedVec; /* merge_units */
+OwnedVec* cArray_cKeyframe_tRGB_ctor(OwnedVec* v); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_tRGB_ctor(Vec_0BD0* v); } /* merge_units */
+#define cArray_cKeyframe_tRGB_ctor mu_func_003F0BD0::cArray_cKeyframe_tRGB_ctor /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_cKeyframe_tRGB_ReserveActual(Vec_0BD0* v, int n);
+#endif /* merge_units */
+int cArray_cKeyframe_tRGB_ReserveActual(int a0, int a1); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_tRGB_ReserveActual(Vec_0BD0* v, int n); } /* merge_units */
+#define cArray_cKeyframe_tRGB_ReserveActual mu_func_003F0BD0::cArray_cKeyframe_tRGB_ReserveActual /* merge_units */
+
 extern V4_0BD0* cKeyframe_tRGB_ctor(V4_0BD0* out, char** cursor);
+#if 0 /* merge_units */
 extern void cArray_cKeyframe_tRGB_PushBackActual(Vec_0BD0* v, V4_0BD0* p);
+#endif /* merge_units */
+struct RawVec; /* merge_units */
+int cArray_cKeyframe_tRGB_PushBackActual(RawVec* v, int value); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_tRGB_PushBackActual(Vec_0BD0* v, V4_0BD0* p); } /* merge_units */
+#define cArray_cKeyframe_tRGB_PushBackActual mu_func_003F0BD0::cArray_cKeyframe_tRGB_PushBackActual /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_cKeyframe_float_ctor(Vec_0BD0* v);
+#endif /* merge_units */
+struct OwnedVec; /* merge_units */
+OwnedVec* cArray_cKeyframe_float_ctor(OwnedVec* v); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_float_ctor(Vec_0BD0* v); } /* merge_units */
+#define cArray_cKeyframe_float_ctor mu_func_003F0BD0::cArray_cKeyframe_float_ctor /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_cKeyframe_float_ReserveActual(Vec_0BD0* v, int n);
+#endif /* merge_units */
+int cArray_cKeyframe_float_ReserveActual(int a0, int a1); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_float_ReserveActual(Vec_0BD0* v, int n); } /* merge_units */
+#define cArray_cKeyframe_float_ReserveActual mu_func_003F0BD0::cArray_cKeyframe_float_ReserveActual /* merge_units */
+
 extern V2_0BD0* cKeyframe_float_ctor(V2_0BD0* out, char** cursor);
+#if 0 /* merge_units */
 extern void cArray_cKeyframe_float_PushBackActual(Vec_0BD0* v, V2_0BD0* p);
+#endif /* merge_units */
+struct RawVec; /* merge_units */
+int cArray_cKeyframe_float_PushBackActual(RawVec* v, int value); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_float_PushBackActual(Vec_0BD0* v, V2_0BD0* p); } /* merge_units */
+#define cArray_cKeyframe_float_PushBackActual mu_func_003F0BD0::cArray_cKeyframe_float_PushBackActual /* merge_units */
+
 }
 
 static inline void Copy_003F0BD0(PStr_0BD0* buf, char* t, const char* s)
@@ -871,6 +987,317 @@ extern "C" void* CreateAnimation(Self_0BD0* self, char** cursor, void* names)
     CASEC(D_004BE0A8, D_004939E0, 0xB1, 0xCC)
     return 0;
 }
+#undef std_vector_AnimType_push_back /* merge_units */
+#undef cAnimator_ctor /* merge_units */
+#undef cArray_cAnimatorPtr_ctor /* merge_units */
+#undef cStreamingBuffer_opShr /* merge_units */
+#undef cArray_cAnimatorPtr_ReserveActual /* merge_units */
+#undef cKeyframeAnimation_cXyz_ctor /* merge_units */
+#undef cArray_cAnimatorPtr_PushBackActual /* merge_units */
+#undef cArray_cKeyframe_tRGB_ctor /* merge_units */
+#undef cArray_cKeyframe_tRGB_ReserveActual /* merge_units */
+#undef cArray_cKeyframe_tRGB_PushBackActual /* merge_units */
+#undef cArray_cKeyframe_float_ctor /* merge_units */
+#undef cArray_cKeyframe_float_ReserveActual /* merge_units */
+#undef cArray_cKeyframe_float_PushBackActual /* merge_units */
 static inline void merge_flush_func_003F0BD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F0BD0 */
+
+/* merge_units: begin func_003F1860 */
+#pragma push /* merge_units */
+#include "interface_model_types.h"
+
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+extern OwnedVec* std_vector_imp_cKeyframe_float_ctor(OwnedVec* v);
+extern int std_vector_imp_cKeyframe_float_insert(RawVec* v, char* pos, int n, int value);
+extern int std_vector_cKeyframe_float_reserve(int a0, int a1);
+
+/* push_back on a vector of 8-byte elements. */
+int cArray_cKeyframe_float_PushBackActual(RawVec* v, int value) {
+    return std_vector_imp_cKeyframe_float_insert(v, v->data + (v->count << 3), 1, value);
+}
+
+int cArray_cKeyframe_float_ReserveActual(int a0, int a1) {
+    return std_vector_cKeyframe_float_reserve(a0, a1);
+}
+
+OwnedVec* cArray_cKeyframe_float_ctor(OwnedVec* v) {
+    std_vector_imp_cKeyframe_float_ctor(v);
+    v->unk0C = 1;
+    return v;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003F1860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F1860 */
+
+/* merge_units: begin func_003F18C0 */
+#pragma push /* merge_units */
+extern OwnedVec* std_vector_imp_cKeyframe_tRGB_ctor(OwnedVec* v);
+extern int std_vector_imp_cKeyframe_tRGB_insert(RawVec* v, char* pos, int n, int value);
+extern int std_vector_cKeyframe_tRGB_reserve(int a0, int a1);
+
+/* Clears the three vector words. */
+OwnedVec* std_vector_imp_cKeyframe_float_ctor(OwnedVec* v) {
+    v->unk0 = 0;
+    v->count = 0;
+    v->data = 0;
+    return v;
+}
+
+/* push_back on a vector of 16-byte elements. */
+int cArray_cKeyframe_tRGB_PushBackActual(RawVec* v, int value) {
+    return std_vector_imp_cKeyframe_tRGB_insert(v, v->data + (v->count << 4), 1, value);
+}
+
+int cArray_cKeyframe_tRGB_ReserveActual(int a0, int a1) {
+    return std_vector_cKeyframe_tRGB_reserve(a0, a1);
+}
+
+OwnedVec* cArray_cKeyframe_tRGB_ctor(OwnedVec* v) {
+    std_vector_imp_cKeyframe_tRGB_ctor(v);
+    v->unk0C = 1;
+    return v;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003F18C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F18C0 */
+
+/* merge_units: begin func_003F1940 */
+#pragma push /* merge_units */
+extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
+
+/* Clears the three vector words. */
+OwnedVec* std_vector_imp_cKeyframe_tRGB_ctor(OwnedVec* v) {
+    v->unk0 = 0;
+    v->count = 0;
+    v->data = 0;
+    return v;
+}
+
+/* push_back: inserts one value at the end. */
+int cArray_cAnimatorPtr_PushBackActual(PtrVec* v, int value) {
+    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003F1940(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F1940 */
+
+/* merge_units: begin func_003F1980 */
+#pragma push /* merge_units */
+typedef struct EVec { int unk0; int count; FloatVec3* data; char unk0C; } EVec;
+typedef struct IfModelList {
+    IfModelItem base;
+    int unk18;
+    int unk1C;
+    EVec vec;
+} IfModelList;
+extern char D_004E0800[];
+extern char D_004E07A0[];
+#if 0 /* merge_units */
+extern EVec* std_vector_cKeyframe_cXyz_ctor(EVec* v);
+#endif /* merge_units */
+OwnedVec * std_vector_cKeyframe_cXyz_ctor(); /* merge_units */
+#define std_vector_cKeyframe_cXyz_ctor(...) ((EVec *)std_vector_cKeyframe_cXyz_ctor(__VA_ARGS__)) /* merge_units */
+
+
+extern void std_vector_cKeyframe_cXyz_reserve(EVec* v, int n);
+extern FloatVec3* cKeyframe_cXyz_ctor(FloatVec3* dst, float** cursor);
+extern int std_vector_imp_cKeyframe_cXyz_insert(EVec* v, FloatVec3* pos, int n, FloatVec3* val);
+IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** cursor)
+{
+    EVec* v;
+    int n;
+    int i;
+    self->base.vtable = D_004E0800;
+    self->base.unk04 = 0;
+    self->base.unk08 = -1.0f;
+    self->base.unk0C = -1.0f;
+    self->base.unk10 = 0;
+    self->base.unk14 = 0;
+    self->base.vtable = D_004E07A0;
+    self->unk18 = 0;
+    self->unk1C = a;
+    v = &self->vec;
+    std_vector_cKeyframe_cXyz_ctor(v);
+    v->unk0C = 1;
+    n = *(int*)*cursor;
+    *cursor = *cursor + 1;
+    std_vector_cKeyframe_cXyz_reserve(v, n);
+    for (i = 0; i < n; i++) {
+        FloatVec3 tmp;
+        cKeyframe_cXyz_ctor(&tmp, cursor);
+        std_vector_imp_cKeyframe_cXyz_insert(&self->vec, self->vec.data + self->vec.count, 1, &tmp);
+    }
+    return self;
+}
+#undef std_vector_cKeyframe_cXyz_ctor /* merge_units */
+static inline void merge_flush_func_003F1980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F1980 */
+
+/* merge_units: begin func_003F1A80 */
+#pragma push /* merge_units */
+extern int std_vector_pod_int_reserve(int a0, int a1);
+extern OwnedVec* std_vector_imp_cAnimatorPtr_1_ctor(OwnedVec* v);
+
+/* Clears the three vector words. */
+OwnedVec* std_vector_cKeyframe_cXyz_ctor(OwnedVec* v) {
+    v->unk0 = 0;
+    v->count = 0;
+    v->data = 0;
+    return v;
+}
+
+int cArray_cAnimatorPtr_ReserveActual(int a0, int a1) {
+    return std_vector_pod_int_reserve(a0, a1);
+}
+
+/* Reads one word from a stream cursor. */
+int** cStreamingBuffer_opShr(int** cursor, int* out) {
+    *out = **cursor;
+    *cursor = *cursor + 1;
+    return cursor;
+}
+
+OwnedVec* cArray_cAnimatorPtr_ctor(OwnedVec* v) {
+    std_vector_imp_cAnimatorPtr_1_ctor(v);
+    v->unk0C = 1;
+    return v;
+}
+static inline void merge_flush_func_003F1A80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F1A80 */
+
+/* merge_units: begin func_003F1B00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "buf_holder_dtor.h"
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR(std_vector_cAnimatorPtr_dtor)
+static inline void merge_flush_func_003F1B00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F1B00 */
+
+/* merge_units: begin func_003F1BF0 */
+#pragma push /* merge_units */
+extern int std_vector_pod_AnimType_insert(RawVec* v, char* pos, int n, int value);
+
+/* Clears the three vector words. */
+OwnedVec* std_vector_imp_cAnimatorPtr_1_ctor(OwnedVec* v) {
+    v->unk0 = 0;
+    v->count = 0;
+    v->data = 0;
+    return v;
+}
+
+/* IfModelItem constructor. */
+IfModelItem* cAnimator_ctor(IfModelItem* self) {
+    self->vtable = D_004E0800;
+    self->unk04 = 0;
+    self->unk08 = -1.0f;
+    self->unk0C = -1.0f;
+    self->unk10 = 0;
+    self->unk14 = 0;
+    return self;
+}
+
+/* push_back on a vector of bytes. */
+int std_vector_AnimType_push_back(RawVec* v, int value) {
+    return std_vector_pod_AnimType_insert(v, v->data + v->count, 1, value);
+}
+static inline void merge_flush_func_003F1BF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F1BF0 */
+
+/* merge_units: begin func_003F1C60 */
+#pragma push /* merge_units */
+extern void cKeyframeAnimation_cXyz_UpdateOutputLocation(char* self, int value);
+extern int* cArray_cAnimatorPtr_opIndex(PtrVec* v, int i);
+extern int cArray_cAnimatorPtr_Size(PtrVec* v);
+
+typedef struct Elem3C60 {
+    char pad[0x18];
+    PtrVec items;
+} Elem3C60;
+typedef struct V12_3C60 { float x, y, z; } V12_3C60;
+typedef struct Item3C60 { char pad[0x1C]; char* link; } Item3C60;
+
+typedef struct Model3C60 {
+    char pad0[0x70];
+    V12_3C60* dst;
+    char pad74[0x0C];
+    void** elems;
+    char pad84[0x1C];
+    char fA0[0x0C];
+    char fAC[4];
+    char fB0[4];
+    char fB4[4];
+    char fB8[8];
+    char fC0[4];
+    char fC4[4];
+    char fC8[4];
+    char fCC[4];
+} Model3C60;
+
+void PatchAnimation(Model3C60* self, RawVec* types)
+{
+    void** p = self->elems;
+    int i;
+    for (i = 0; i < types->count; i++, p++) {
+        switch ((unsigned char)types->data[i]) {
+        case 0: {
+            Elem3C60* e = (Elem3C60*)*p;
+            V12_3C60* d = self->dst;
+            int n = cArray_cAnimatorPtr_Size(&e->items);
+            int j;
+            for (j = 0; j < n; j++) {
+                cKeyframeAnimation_cXyz_UpdateOutputLocation((char*)*cArray_cAnimatorPtr_opIndex(&e->items, j), (int)d++);
+            }
+            break;
+        }
+        case 1: ((Item3C60*)*p)->link = self->fA0; break;
+        case 2: ((Item3C60*)*p)->link = self->fAC; break;
+        case 3: ((Item3C60*)*p)->link = self->fB0; break;
+        case 4: ((Item3C60*)*p)->link = self->fB4; break;
+        case 5: ((Item3C60*)*p)->link = self->fB8; break;
+        case 6: ((Item3C60*)*p)->link = self->fC0; break;
+        case 7: ((Item3C60*)*p)->link = self->fC4; break;
+        case 8: ((Item3C60*)*p)->link = self->fC8; break;
+        case 9: ((Item3C60*)*p)->link = self->fCC; break;
+        }
+    }
+}
+static inline void merge_flush_func_003F1C60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F1C60 */
+
+/* merge_units: begin cKeyframeAnimation_cXyz_UpdateOutputLocation */
+#pragma push /* merge_units */
+/* Setter for field +0x1C. */
+void cKeyframeAnimation_cXyz_UpdateOutputLocation(char* self, int value) {
+    *(int*)(self + 0x1C) = value;
+}
+
+int* cArray_cAnimatorPtr_opIndex(PtrVec* v, int i) {
+    return v->data + i;
+}
+
+/* Getter for field +0x04 (vector count). */
+int cArray_cAnimatorPtr_Size(PtrVec* v) {
+    return v->count;
+}
+static inline void merge_flush_cKeyframeAnimation_cXyz_UpdateOutputLocation(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cKeyframeAnimation_cXyz_UpdateOutputLocation */

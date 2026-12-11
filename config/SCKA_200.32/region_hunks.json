@@ -288273,13 +288273,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 94,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1322,
   "before": [
-   "void cMap_UpdateModelPerspective(float t, Self26DBC0* self);",
-   "void cMap_AddCallouts(Self26DBC0* self);",
-   "void cInfoBar_SetMinPriority(char* p, int n);",
-   "void cMap_ObjectiveSelected(Self26DBC0* self);",
+   "namespace MapActivateCalls {",
+   "extern \"C\" void cMap_UpdateModelPerspective(float t, Self26DBC0* self);",
+   "extern \"C\" void cMap_AddCallouts(Self26DBC0* self);",
+   "extern \"C\" void cMap_ObjectiveSelected(Self26DBC0* self);",
    "}",
    ""
   ],
@@ -288293,27 +288293,27 @@
    "extern \"C\" void cMap_Activate(Self26DBC0* self)",
    "{",
    "    int h;",
+   "    Obj26DBC0* o;",
    "    Holder26DBC0* hd;",
-   "    Cam26DBC0* c;",
-   ""
+   "    Cam26DBC0* c;"
   ],
   "after_new": [
    "extern \"C\" void cMap_Activate(Self26DBC0* self)",
    "{",
    "    int h;",
+   "    Obj26DBC0* o;",
    "    Holder26DBC0* hd;",
-   "    Cam26DBC0* c;",
-   ""
+   "    Cam26DBC0* c;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 113,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1341,
   "before": [
+   "    h = cInterfaceModel_CreateInstance(D_004FFD70);",
    "    cInterfaceElement_SetFilterColor(h, D_004FF0B0);",
-   "    hd = g_LocalPlayer;",
+   "    hd = *(Holder26DBC0**)&g_LocalPlayer;",
    "    if (hd && hd->x30) {",
-   "        Obj26DBC0* o;",
    "        {",
    "            AllocGuard g;"
   ],
@@ -288341,11 +288341,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 144,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1372,
   "before": [
    "    cInfoBar_SetMinPriority(c->x100, 2);",
-   "    cMap_ObjectiveSelected(self);",
+   "    MapActivateCalls::cMap_ObjectiveSelected(self);",
    "    self->x64 = 0;",
    "    self->x60 = self->x64;",
    "    self->x94 = 0;",
@@ -288375,8 +288375,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 193,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1421,
   "before": [
    "    if (self) {",
    "        self->vtbl = D_004DCBB0;",
@@ -288409,8 +288409,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 201,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1429,
   "before": [
    "        {",
    "            int i;",
@@ -288443,8 +288443,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 421,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1654,
   "before": [
    "float Libc_Atanf(float x);",
    "void cMap_ResetCamera(cMap* m);",
@@ -288477,8 +288477,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 483,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1716,
   "before": [
    "        if (strcmp(ext, D_004A88A8) == 0) {",
    "            cFileMan_EncodeFilename_charP_cHogFileR_bool(&vumFile, blockName, &vumHog, 0);",
@@ -288511,8 +288511,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 537,
+  "file": "src/SFOGame/Source/map_2.c",
+  "line": 1770,
   "before": [
    "        D_0048B2A8 = m;",
    "    }",

@@ -745,7 +745,6 @@ segments:
       - [0x16BC20, c, SFOGame/Source/Rumble]
       - [0x16BE80, c, SFOGame/Source/map]
       - [0x16C320, c, SFOGame/Source/map_2]
-      - [0x16DBC0, c, SFOGame/Source/map_4]
       - [0x16EBE0, c, SFOGame/Source/AIMsgs]
       - [0x171280, c, lib/func_00271280]
       - [0x171368, c, lib/func_00271368]

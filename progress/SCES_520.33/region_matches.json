@@ -1077,7 +1077,7 @@
   {
    "name": "cBullet_Move",
    "symbol": "cBullet_Move",
-   "unit": "SFOGame/Source/bullet_2",
+   "unit": "SFOGame/Source/bullet",
    "region_address": "0x00276040",
    "us_address": "0x00276460",
    "size": 5312,
@@ -2364,7 +2364,7 @@
   {
    "name": "GuiNetAgencyCell_onMessage",
    "symbol": "GuiNetAgencyCell_onMessage",
-   "unit": "SFOGame/Source/GuiNetAgencyCell_5",
+   "unit": "SFOGame/Source/GuiNetAgencyCell",
    "region_address": "0x002B83A0",
    "us_address": "0x002AF310",
    "size": 1984,
@@ -2733,7 +2733,7 @@
   {
    "name": "GuiMissionLobbyScreen_onMessage",
    "symbol": "GuiMissionLobbyScreen_onMessage",
-   "unit": "SFOGame/Source/GuiMissionLobbyScreen_2",
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
    "region_address": "0x00344000",
    "us_address": "0x0033DF00",
    "size": 972,
@@ -2742,7 +2742,7 @@
   {
    "name": "GuiMissionLobbyScreen_SelectAgentInfo",
    "symbol": "GuiMissionLobbyScreen_SelectAgentInfo",
-   "unit": "SFOGame/Source/GuiMissionLobbyScreen_2",
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
    "region_address": "0x00344540",
    "us_address": "0x0033E410",
    "size": 460,
@@ -2751,7 +2751,7 @@
   {
    "name": "GuiMenuScreen_JoinGame",
    "symbol": "GuiMenuScreen_JoinGame",
-   "unit": "SFOGame/Source/GuiMissionLobbyScreen_5",
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
    "region_address": "0x00344710",
    "us_address": "0x0033E5B0",
    "size": 2336,
@@ -5140,13 +5140,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/bullet_2",
+   "unit": "SFOGame/Source/bullet",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__5AiMsgFv",
-   "unit": "SFOGame/Source/bullet_2",
+   "unit": "SFOGame/Source/bullet",
    "region_address": "0x0014AF80",
    "size": 96
   },

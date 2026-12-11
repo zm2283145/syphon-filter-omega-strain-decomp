@@ -1,5 +1,30 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 97: bullet, mission lobby, and agency cell
+
+Five joins passed all release checks. `bullet` went from three active
+files to one by sharing the sound-message layouts and retaining the
+original C callers' linkage. `GuiMissionLobbyScreen` went from four
+files to two; `GuiNetAgencyCell` went from three to two. The GUI joins
+keep incompatible legacy declarations in scoped C-linkage views.
+
+The US build is byte-identical to retail and all 306 tests pass. Both
+regions retain their prior code matches, 8,466 physical data blocks
+apiece, and weighted data credit (298,708 PAL and 296,982 Korean).
+The Korean bullet callback and array destructor hunk now follows
+both source blocks in `bullet.c`; Korean preflight is unchanged.
+There are now 3,292 compilation units, 648 named game C files and
+198 single-file named game modules.
+
+The sweep covered all 35 split candidates, including
+`GuiSubTitleDisplay` for the ambiguous `GuiTitleDisplay` spelling.
+`GuiTitleScreen` and `gameobj` were already single-file. The remaining
+GUI lobby and agency-cell seams have conflicting declarations and
+were not applied. Per-module outcomes and rejected boundaries are in
+`module-outcomes.tsv` and `sweep.log` under the evidence directory.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round97`.
+
 ## Round 96: mem consolidated
 
 `mem.c` absorbs `mem_2` and `mem_3` under mw38. Scoped C-linkage views

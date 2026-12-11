@@ -7566,6 +7566,12 @@
    "size": 96
   },
   {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/hud",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
    "symbol": "__dt__2FTFv",
    "unit": "SFOGame/Source/human_11",
    "region_address": "0x0018A500",

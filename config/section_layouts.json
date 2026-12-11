@@ -4390,23 +4390,6 @@
       "D_004DA3B0"
     ]
   },
-  "SFOGame/Source/hud_5": {
-    "merge_data/d_004A7298": [
-      "@744"
-    ],
-    "merge_data/d_004A7450": [
-      "D_004A7450"
-    ],
-    "merge_data/d_004A74E8": [
-      "D_004A74E8"
-    ],
-    "merge_data/d_004A7530": [
-      "D_004A7530"
-    ],
-    "merge_data/d_004E0480": [
-      "D_004E0480"
-    ]
-  },
   "SFOGame/Source/GuiKeyboard": {
     "merge_data/d_004B8CB8": [
       "D_004B8CB8",
@@ -4490,8 +4473,23 @@
       "@631",
       "@632"
     ],
+    "merge_data/d_004A7298": [
+      "@2612"
+    ],
+    "merge_data/d_004A7450": [
+      "D_004A7450"
+    ],
+    "merge_data/d_004A74E8": [
+      "D_004A74E8"
+    ],
+    "merge_data/d_004A7530": [
+      "D_004A7530"
+    ],
     "merge_data/d_004E0240": [
       "D_004E0240"
+    ],
+    "merge_data/d_004E0480": [
+      "D_004E0480"
     ]
   }
 }

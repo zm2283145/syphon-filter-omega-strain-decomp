@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 124: single-file HUD
+
+`hud.c` absorbs `hud_5.c`, leaving one active source with all 17 owned
+matched data blocks (753 bytes per region). The joined source reuses
+the HUD vtable declarations and retains the Korean hunk boundaries.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+all prior code matches, both Korean data anchors, and all 8,466 physical
+data block statuses, with unchanged weighted data credit. Each regional
+report adds one HUD receipt for the discarded weak `AllocGuard`
+destructor at an already matched address. All three ByteMatch reports
+were regenerated with the join.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round124`.
+
 ## Round 123: single-file target manager and HUD reduction
 
 `targetManager.c` absorbs `targetManager_2.c`, leaving one active source

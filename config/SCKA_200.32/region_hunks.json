@@ -154192,7 +154192,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 2,
+  "line": 8,
   "before": [
    "/*"
   ],
@@ -154221,7 +154221,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 133,
+  "line": 139,
   "before": [
    "{",
    "    cNIEventLight* obj = (cNIEventLight*)args[0].p;",
@@ -154255,7 +154255,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 169,
+  "line": 175,
   "before": [
    "{",
    "    cNIEventLight_00237580* obj = (cNIEventLight_00237580*)args[0].p;",
@@ -154289,7 +154289,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 205,
+  "line": 211,
   "before": [
    "{",
    "    cNIEventLight_002375B0* obj = (cNIEventLight_002375B0*)args[0].p;",
@@ -154323,7 +154323,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 240,
+  "line": 246,
   "before": [
    "}",
    "",
@@ -154357,7 +154357,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 252,
+  "line": 258,
   "before": [
    "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
    "#define NULL 0",
@@ -154373,29 +154373,29 @@
    ""
   ],
   "after": [
+   "",
    "                       ",
    "int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                  ",
    "#if 0 /* merge_units */",
    "void* cMessage_dtor(void*, short);",
-   "#endif /* merge_units */",
-   "#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
+   "",
    "                       ",
    "int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                  ",
    "void* cMessage_dtor(void*, short);",
    "                           ",
-   "int cGameCamera_RemoveCamera(int);                ",
-   "extern void cMessage_getSOBJClassId();"
+   "int cGameCamera_RemoveCamera(int);                "
   ]
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 255,
+  "line": 262,
   "before": [
-   "#if 0 /* merge_units */",
    "int cMessage_ctor_cMessageNameR(char **, char *);",
    "#endif /* merge_units */",
+   "",
    "",
    "                       ",
    "int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                  "
@@ -154423,10 +154423,10 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 256,
+  "line": 263,
   "before": [
-   "int cMessage_ctor_cMessageNameR(char **, char *);",
    "#endif /* merge_units */",
+   "",
    "",
    "                       ",
    "int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                  ",
@@ -154456,7 +154456,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 259,
+  "line": 266,
   "before": [
    "                       ",
    "int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                  ",
@@ -154473,22 +154473,22 @@
    "extern void cNICameraMsg_dtor();",
    "extern void cNICameraMsg_Pack();",
    "extern void cNICameraMsg_Clone();",
+   "",
    "void * const D_004DC2D0[8] = { (void*)0x0, (void*)0x0, (void*)cNICameraMsg_dtor, (void*)cNICameraMsg_Clone, (void*)cNICameraMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };",
-   "extern char D_004F7C38;",
-   "extern unsigned char D_005721C0;"
+   "extern char D_004F7C38;"
   ],
   "after_new": [
    "extern void cNICameraMsg_dtor();",
    "#endif /* merge_units */",
    "void* cNICameraMsg_dtor(void* self, short deleteFlag); /* merge_units */",
    "",
-   "extern void cNICameraMsg_Pack();",
-   "extern void cNICameraMsg_Clone();"
+   "",
+   "extern void cNICameraMsg_Pack();"
   ]
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 261,
+  "line": 268,
   "before": [
    "void* cMessage_dtor(void*, short);",
    "                           ",
@@ -154504,25 +154504,25 @@
    ""
   ],
   "after": [
+   "",
    "extern void cNICameraMsg_Pack();",
    "extern void cNICameraMsg_Clone();",
    "void * const D_004DC2D0[8] = { (void*)0x0, (void*)0x0, (void*)cNICameraMsg_dtor, (void*)cNICameraMsg_Clone, (void*)cNICameraMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };",
    "extern char D_004F7C38;",
-   "extern unsigned char D_005721C0;",
-   "extern unsigned char g_IsMultiplayer;"
+   "extern unsigned char D_005721C0;"
   ],
   "after_new": [
+   "",
    "extern void cNICameraMsg_Pack();",
    "extern void cNICameraMsg_Clone();",
    "void * const D_004DC2D0[8] = { (void*)0x0, (void*)0x0, (void*)cNICameraMsg_dtor, (void*)cNICameraMsg_Clone, (void*)cNICameraMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };",
    "extern char D_004F7C38;",
-   "extern unsigned char D_005721C0;",
-   "extern unsigned char g_IsMultiplayer;"
+   "extern unsigned char D_005721C0;"
   ]
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 271,
+  "line": 279,
   "before": [
    "extern void cNICameraMsg_Clone();",
    "void * const D_004DC2D0[8] = { (void*)0x0, (void*)0x0, (void*)cNICameraMsg_dtor, (void*)cNICameraMsg_Clone, (void*)cNICameraMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };",
@@ -154556,7 +154556,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 301,
+  "line": 309,
   "before": [
    "                }",
    "            }",
@@ -154586,7 +154586,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent.c",
-  "line": 304,
+  "line": 312,
   "before": [
    "    }",
    "    return 0;",
@@ -154616,9 +154616,11 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int cNetObj_SendMessage_int_cMessageR_int_int(int, Msg_7780 *, int, int);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -154627,6 +154629,7 @@
    "extern char D_004DC2D0;",
    "#endif /* merge_units */",
    "#define D_004DC2D0 (*(char*)&D_004DC2D0) /* merge_units */",
+   "",
    "",
    "int Script_cNIEventOBJ_ActivateCamera(void **arg0) { extern int cMessage_ctor_cMessageNameR(Msg_7780 *, char *); extern int cNetObj_SendMessage_int_cMessageR_int_int(int, Msg_7780 *, int, int); /* merge_units */",
    "    Msg_7780 m;",
@@ -154913,10 +154916,18 @@
    "#include \"vslot_pad.h\"",
    "#define VC_(p) ((int (*)())(p))",
    "#pragma mpwc_relax on",
-   "int cNIEventFloatTrack_Update(float, char * );                       ",
+   "#if 0 /* merge_units */",
+   "int cNIEventFloatTrack_Update(float, char * );",
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct cNIEventFloatTrack; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "unsigned char cNIEventFloatTrack_Update(struct cNIEventFloatTrack* self, float timeStep); /* merge_units */",
+   "",
    "int cNIEventBase_SetEndState(char * );                            ",
    "",
-   "void cNIEventLight_SetEndState(char * arg0) {",
+   "void cNIEventLight_SetEndState(char * arg0) { extern int cNIEventFloatTrack_Update(float, char * ); /* merge_units */",
    "    F_(arg0, 0x18C, signed char) = 1;",
    "    if (F_(arg0, 0x184, int) == -1) {",
    "        cNIEventFloatTrack_Update(*(float *)((char *)F_(arg0, 0x17C, int) + ((F_(arg0, 0x178, int) - 1) * 0x10)) - F_(arg0, 0x188, float), arg0 + 0x170);",
@@ -154943,7 +154954,13 @@
    "    virtual void stop();",
    "};",
    "struct Ev00237AD0 { char pad[0x140]; Light00237AD0* light; };",
+   "#if 0 /* merge_units */",
    "extern \"C\" void cGOBJ_Deactivate(Ev00237AD0* self);",
+   "#endif /* merge_units */",
+   "extern \"C\" void cGOBJ_Deactivate(...); /* merge_units */",
+   "namespace mu_func_00237AD0 { extern \"C\" void cGOBJ_Deactivate(Ev00237AD0* self); } /* merge_units */",
+   "#define cGOBJ_Deactivate mu_func_00237AD0::cGOBJ_Deactivate /* merge_units */",
+   "",
    "extern \"C\" void cNIEventLight_Deactivate(Ev00237AD0* self)",
    "{",
    "    cGOBJ_Deactivate(self);",
@@ -154955,15 +154972,20 @@
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cGOBJ_Deactivate /* merge_units */",
    "static inline void merge_flush_func_00237AD0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00237AD0 */",
    "",
    "/* merge_units: begin func_00237B40 */",
    "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "extern void cGOBJ_Activate(int);",
+   "#endif /* merge_units */",
+   "void cGOBJ_Activate(...); /* merge_units */",
    "",
-   "void cNIEventLight_Activate(int a0) {",
+   "",
+   "void cNIEventLight_Activate(int a0) { extern void cGOBJ_Activate(int); /* merge_units */",
    "    cGOBJ_Activate(a0);",
    "}",
    "static inline void merge_flush_func_00237B40(void) {} /* merge_units */",
@@ -155057,22 +155079,33 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(Msg_7B90* e, void* target, int a);",
    "#endif /* merge_units */",
+   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); /* merge_units */",
    "namespace mu_func_00237B90 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(Msg_7B90* e, void* target, int a); } /* merge_units */",
    "#define QueueMessage_cMessageR_cSystemP_int mu_func_00237B90::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "",
    "",
    "void* cMessage_dtor(void* e, short f);",
    "",
    "",
    "",
+   "#if 0 /* merge_units */",
    "void cGOBJ_NextFrame(Ev_7B90* self, float dt);",
+   "#endif /* merge_units */",
+   "void cGOBJ_NextFrame(void* g, float t); /* merge_units */",
+   "namespace mu_func_00237B90 { extern \"C\" void cGOBJ_NextFrame(Ev_7B90* self, float dt); } /* merge_units */",
+   "#define cGOBJ_NextFrame mu_func_00237B90::cGOBJ_NextFrame /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "void cNIEventFloatTrack_Update(float t, Track_7B90* tr);",
    "#endif /* merge_units */",
+   "struct cNIEventFloatTrack; /* merge_units */",
    "namespace mu_func_00237B90 { extern \"C\" void cNIEventFloatTrack_Update(float t, Track_7B90* tr); } /* merge_units */",
    "#define cNIEventFloatTrack_Update mu_func_00237B90::cNIEventFloatTrack_Update /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -155147,6 +155180,7 @@
    "}",
    "#undef cMessage_ctor_cMessageNameR /* merge_units */",
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "#undef cGOBJ_NextFrame /* merge_units */",
    "#undef cNIEventFloatTrack_Update /* merge_units */",
    "static inline void merge_flush_func_00237B90(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -155180,9 +155214,17 @@
    "    LightTrack237EB0 b;",
    "} LightObj237EB0;",
    "",
+   "#if 0 /* merge_units */",
    "extern int* cMessage_Name(LightEv237EB0* ev);",
+   "#endif /* merge_units */",
+   "int* cMessage_Name(void* ev); /* merge_units */",
+   "",
    "extern int D_004F7C28;",
+   "#if 0 /* merge_units */",
    "extern void cNIEventBase_HandleMessage(LightObj237EB0* self, LightEv237EB0* ev);",
+   "#endif /* merge_units */",
+   "int cNIEventBase_HandleMessage(void*, void*); /* merge_units */",
+   "",
    "",
    "static inline void LightTrack_Rewind(LightTrack237EB0* t) {",
    "    t->time = 0;",
@@ -155191,7 +155233,7 @@
    "    }",
    "}",
    "",
-   "void cNIEventLight_HandleMessage(LightObj237EB0* self, LightEv237EB0* ev) {",
+   "void cNIEventLight_HandleMessage(LightObj237EB0* self, LightEv237EB0* ev) { extern int* cMessage_Name(LightEv237EB0* ev); extern void cNIEventBase_HandleMessage(LightObj237EB0* self, LightEv237EB0* ev); /* merge_units */",
    "    int t = *cMessage_Name(ev);",
    "    if (t == D_004F7C28) {",
    "        switch (ev->kind) {",
@@ -155280,19 +155322,64 @@
    "extern \"C\" {",
    "extern char D_004F7C98[];",
    "extern char D_004DBED0[];",
+   "#if 0 /* merge_units */",
    "void cNIEventBase_ctor(Light_7F80* self, int kind, void* info);",
+   "#endif /* merge_units */",
+   "void cNIEventBase_ctor(void*, int, void*); /* merge_units */",
+   "namespace mu_func_00237F80 { extern \"C\" void cNIEventBase_ctor(Light_7F80* self, int kind, void* info); } /* merge_units */",
+   "#define cNIEventBase_ctor mu_func_00237F80::cNIEventBase_ctor /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cArray_FloatKey_ctor(OwnedVec_7F80* v);",
+   "#endif /* merge_units */",
+   "NIEventOwnedVec* cArray_FloatKey_ctor(NIEventOwnedVec* self); /* merge_units */",
+   "namespace mu_func_00237F80 { extern \"C\" void cArray_FloatKey_ctor(OwnedVec_7F80* v); } /* merge_units */",
+   "#define cArray_FloatKey_ctor mu_func_00237F80::cArray_FloatKey_ctor /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cNetObj_AddSystem(int id, int owner, Light_7F80* o);",
+   "#endif /* merge_units */",
+   "void cNetObj_AddSystem(int, int, void*); /* merge_units */",
+   "namespace mu_func_00237F80 { extern \"C\" void cNetObj_AddSystem(int id, int owner, Light_7F80* o); } /* merge_units */",
+   "#define cNetObj_AddSystem mu_func_00237F80::cNetObj_AddSystem /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cNIEventFloatTrack_Init_cPopulationR(Track_7F80* t, Reader_7F80* r);",
+   "#endif /* merge_units */",
+   "struct Track_239DF0; /* merge_units */",
+   "struct Reader_239DF0; /* merge_units */",
+   "void cNIEventFloatTrack_Init_cPopulationR(Track_239DF0* self, Reader_239DF0* r); /* merge_units */",
+   "namespace mu_func_00237F80 { extern \"C\" void cNIEventFloatTrack_Init_cPopulationR(Track_7F80* t, Reader_7F80* r); } /* merge_units */",
+   "#define cNIEventFloatTrack_Init_cPopulationR mu_func_00237F80::cNIEventFloatTrack_Init_cPopulationR /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cNIEventFloatTrack_Init_float(Track_7F80* t, float v);",
+   "#endif /* merge_units */",
+   "struct Track_239CF0; /* merge_units */",
+   "void cNIEventFloatTrack_Init_float(Track_239CF0* self, float f); /* merge_units */",
+   "namespace mu_func_00237F80 { extern \"C\" void cNIEventFloatTrack_Init_float(Track_7F80* t, float v); } /* merge_units */",
+   "#define cNIEventFloatTrack_Init_float mu_func_00237F80::cNIEventFloatTrack_Init_float /* merge_units */",
+   "",
    "void std_vector_imp_VectorKey_resize(V64_7F80* v, int n, const E64_7F80& fill);",
    "static inline void Assign64_7F80(V64_7F80* v, int n, const E64_7F80& fill) { E64_7F80 t; std_vector_imp_VectorKey_resize(v, 0, t); std_vector_imp_VectorKey_resize(v, n, fill); }",
    "void std_vector_imp_VisKey_resize(V8_7F80* v, int n, const E8_7F80& fill);",
    "static inline void Resize8_7F80(V8_7F80* v, int n, const E8_7F80& f = E8_7F80()) { std_vector_imp_VisKey_resize(v, n, f); }",
    "static inline void Assign8_7F80(V8_7F80* v, int n, const E8_7F80& fill) { Resize8_7F80(v, 0); Resize8_7F80(v, n, fill); }",
    "int nGobjManager_LookupGOBJ_int_int(int region, int id);",
+   "#if 0 /* merge_units */",
    "void cTerrain_AddActivation(int found, Light_7F80* o, int a, int b);",
+   "#endif /* merge_units */",
+   "void cTerrain_AddActivation(int, void*, int, int); /* merge_units */",
+   "namespace mu_func_00237F80 { extern \"C\" void cTerrain_AddActivation(int found, Light_7F80* o, int a, int b); } /* merge_units */",
+   "#define cTerrain_AddActivation mu_func_00237F80::cTerrain_AddActivation /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cGOBJ_DestroyXform(Light_7F80* o);",
+   "#endif /* merge_units */",
+   "void cGOBJ_DestroyXform(void*); /* merge_units */",
+   "namespace mu_func_00237F80 { extern \"C\" void cGOBJ_DestroyXform(Light_7F80* o); } /* merge_units */",
+   "#define cGOBJ_DestroyXform mu_func_00237F80::cGOBJ_DestroyXform /* merge_units */",
+   "",
    "}",
    "static inline int RdI_7F80(Reader_7F80* r) { int t = *(int*)r->cur; r->cur += 4; return t; }",
    "static inline float RdF_7F80(Reader_7F80* r) { float t = *(float*)r->cur; r->cur += 4; return t; }",
@@ -155442,6 +155529,13 @@
    "    return self;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cNIEventBase_ctor /* merge_units */",
+   "#undef cArray_FloatKey_ctor /* merge_units */",
+   "#undef cNetObj_AddSystem /* merge_units */",
+   "#undef cNIEventFloatTrack_Init_cPopulationR /* merge_units */",
+   "#undef cNIEventFloatTrack_Init_float /* merge_units */",
+   "#undef cTerrain_AddActivation /* merge_units */",
+   "#undef cGOBJ_DestroyXform /* merge_units */",
    "static inline void merge_flush_func_00237F80(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00237F80 */",
@@ -155450,12 +155544,17 @@
    "#pragma push /* merge_units */",
    "#pragma mpwc_relax on",
    "void* cGOBJ_dtor(void*, short);                              ",
-   "int std_vector_cNIEventBasePtr_dtor(char * , int);                         ",
+   "#if 0 /* merge_units */",
+   "int std_vector_cNIEventBasePtr_dtor(char * , int);",
+   "#endif /* merge_units */",
+   "void* std_vector_cNIEventBasePtr_dtor(void* self, short deleteFlag); /* merge_units */",
+   "",
    "int std_vector_deleter_VectorKey_dtor(char * , int);                         ",
    "int std_vector_deleter_VisKey_dtor(int, int);                            ",
    "#if 0 /* merge_units */",
    "int operator_delete(char **);",
    "#endif /* merge_units */",
+   "",
    "",
    "                            ",
    "extern void cGOBJ_ReceiveDamage();",
@@ -155468,6 +155567,7 @@
    "#if 0 /* merge_units */",
    "extern void cGOBJ_Activate();",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "extern void cGOBJ_CreateXform();",
@@ -155497,13 +155597,38 @@
    "extern void cGOBJ_IsAimed();",
    "extern void cGOBJ_InitNetwork();",
    "extern void cGOBJ_CheckBullet();",
+   "#if 0 /* merge_units */",
    "extern void cNIEventBase_UpdateAll();",
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct Obj_0023D1D0; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "void cNIEventBase_UpdateAll(struct Obj_0023D1D0* self, float dt); /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "extern void cNIEventBase_UpdatePos();",
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct cNIEventBase; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "unsigned char cNIEventBase_UpdatePos(struct cNIEventBase* self, float timeStep); /* merge_units */",
+   "",
    "extern void cNIEventBase_UpdateVis();",
+   "#if 0 /* merge_units */",
    "extern void cNIEventBase_ForceMatUpdate();",
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct Obj0023DDA0; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "void cNIEventBase_ForceMatUpdate(struct Obj0023DDA0* self); /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "extern void cNIEventBase_SetEndState();",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "extern void cNIEventBase_Reset();",
@@ -155512,6 +155637,7 @@
    "#if 0 /* merge_units */",
    "extern void cNIEventBase_HandleMessage();",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "extern void cNIEventBase_CriticalNextFrame();",
@@ -155543,6 +155669,7 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "extern void cGOBJ_NetDeactivate();",
    "extern void cGOBJ_NetActivate();",
    "extern void cGOBJ_Render();",
@@ -155551,7 +155678,7 @@
    "extern void cGOBJ_ProcessMessage();",
    "extern void * const D_004DC190[];",
    "",
-   "char **cNIEventBase_dtor(char **arg0, long long arg1) { extern int operator_delete(char **); /* merge_units */",
+   "char **cNIEventBase_dtor(char **arg0, long long arg1) { extern int std_vector_cNIEventBasePtr_dtor(char * , int); extern int operator_delete(char **); /* merge_units */",
    "    int temp_a0;",
    "    char * temp_a0_2;",
    "    char * temp_a0_3;",
@@ -155583,8 +155710,14 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00238780 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_00238850 */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_00238850 */"
+  ]
  },
  {
   "file": "src/SFOGame/Source/NIEvent_4.c",
@@ -155662,8 +155795,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2566,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 4063,
   "before": [
    "#pragma opt_strength_reduction off",
    "extern \"C\" void cNIEventOBJ_ActivateChildren(Node_23C010* self, int arg)",
@@ -155707,8 +155840,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2587,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 4084,
   "before": [
    "        Child_23C010* c = (Child_23C010*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);",
    "        if (c->kind == D_004F7C60)",
@@ -155727,7 +155860,7 @@
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004F7C60 /* merge_units */",
-   "static inline void merge_flush_func_0023C010(void) {} /* merge_units */"
+   "#undef cGOBJ_Activate /* merge_units */"
   ],
   "after_new": [
    "    cGOBJ_Activate(self, arg);",
@@ -155735,12 +155868,12 @@
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004F7C60 /* merge_units */",
-   "static inline void merge_flush_func_0023C010(void) {} /* merge_units */"
+   "#undef cGOBJ_Activate /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 91,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 1510,
   "before": [
    "struct A1_Obj { int a0; unsigned char active; float time; int pad; int count; A1_Item** items; };",
    "extern \"C\" bool cNIEventFXTrack_Update(A1_Obj* o, float dt) {",
@@ -155784,8 +155917,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 112,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 1531,
   "before": [
    "            A1_Item* it = o->items[i];",
    "            if (it->t <= t && !(it->t <= o->time)) {",
@@ -155816,8 +155949,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 172,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 1593,
   "before": [
    "{",
    "    AllocGuard g;",
@@ -155855,8 +155988,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 249,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 1670,
   "before": [
    "                p = (Cue_00238A50*)cStopSndFXKey_ctor(p, r, owner);",
    "            c = p;",
@@ -155889,8 +156022,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3662,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5219,
   "before": [
    "/*"
   ],
@@ -155918,8 +156051,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3667,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5224,
   "before": [
    "/*",
    " * SFOGame/Source/NIEvent: 6 files, 0023DA80-0023DE10",
@@ -155952,8 +156085,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3669,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5226,
   "before": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
@@ -156056,8 +156189,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3675,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5232,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -156088,8 +156221,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3675,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5232,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -156131,8 +156264,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3678,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5235,
   "before": [
    " * until real names are known.",
    " */",
@@ -156189,8 +156322,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3679,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5236,
   "before": [
    " */",
    "",
@@ -156229,8 +156362,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3682,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5239,
   "before": [
    "    return *(int*)(self + 4);",
    "}",
@@ -156264,8 +156397,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3683,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5240,
   "before": [
    "}",
    "",
@@ -156305,8 +156438,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3687,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5244,
   "before": [
    "}",
    "",
@@ -156348,8 +156481,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3691,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5248,
   "before": [
    "}",
    "",
@@ -156391,8 +156524,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3699,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5256,
   "before": [
    "namespace StreamingExport {",
    "extern \"C\" unsigned char cGOBJ_IsStreaming(unsigned char* self) {",
@@ -156426,8 +156559,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3701,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5258,
   "before": [
    "    return self[46];",
    "}",
@@ -156460,8 +156593,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3703,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5260,
   "before": [
    "}",
    "#pragma pop",
@@ -156494,8 +156627,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3705,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5262,
   "before": [
    "static inline void merge_flush_func_0023DA80(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -156541,8 +156674,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3718,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5275,
   "before": [
    "    char pad64[0x94 - 0x64];",
    "    struct NodeObj_0023DAD0* parent; /* 0x94 */",
@@ -156581,26 +156714,26 @@
    "",
    "",
    "",
+   "",
    "/* merge_units: begin func_00237900 */",
-   "#pragma push /* merge_units */",
-   "/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */"
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern int cArray_cNIEventBasePtr_Size(PtrVec* v);",
-   "#endif /* merge_units */"
+   "extern int cArray_cNIEventBasePtr_Size(PtrVec* v);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3724,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5282,
   "before": [
-   "#if 0 /* merge_units */",
    "extern int std_vector_cNIEventBasePtr_size(PtrVec* v);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -156619,28 +156752,28 @@
   "after": [
    "",
    "",
+   "",
    "/* Virtual-call view of cNIEventOBJ: only the slots used here are named (vtable offset in comments). */",
    "extern int cGOBJ_IsStreaming(NodeObj_0023DAD0* o);",
-   "    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();",
-   ""
+   "    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();"
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cGOBJ_IsStreaming(NodeObj_0023DAD0* o);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3729,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5288,
   "before": [
-   "",
    "#if 0 /* merge_units */",
    "extern int cArray_cNIEventBasePtr_Size(PtrVec* v);",
    "#endif /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -156673,26 +156806,26 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern int cGOBJ_IsActive(NodeObj_0023DAD0* o);",
-   "#endif /* merge_units */"
+   "extern int cGOBJ_IsActive(NodeObj_0023DAD0* o);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern int cGOBJ_IsActive(NodeObj_0023DAD0* o);",
-   "#endif /* merge_units */"
+   "extern int cGOBJ_IsActive(NodeObj_0023DAD0* o);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3735,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5295,
   "before": [
-   "#if 0 /* merge_units */",
    "extern int cGOBJ_IsStreaming(NodeObj_0023DAD0* o);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -156719,23 +156852,23 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cNIEventBase_NumChildrenActive(NodeObj_0023DAD0* o, int flag);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cNIEventBase_NumChildrenActive(NodeObj_0023DAD0* o, int flag);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3739,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5299,
   "before": [
    "",
    "",
@@ -156755,28 +156888,28 @@
   ],
   "after": [
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cNIEventBase_NumChildrenActive(NodeObj_0023DAD0* o, int flag);",
    "#endif /* merge_units */",
-   "",
    ""
   ],
   "after_new": [
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cNIEventBase_NumChildrenActive(NodeObj_0023DAD0* o, int flag);",
    "#endif /* merge_units */",
-   "",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3741,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5302,
   "before": [
-   "#if 0 /* merge_units */",
    "extern int cGOBJ_IsActive(NodeObj_0023DAD0* o);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -156790,26 +156923,26 @@
    "#endif /* merge_units */",
    "",
    "",
-   "int cNIEventBase_NumActiveInTree(NodeObj_0023DAD0* self, int flag);",
-   ""
+   "",
+   "int cNIEventBase_NumActiveInTree(NodeObj_0023DAD0* self, int flag);"
   ],
   "after_new": [
    "extern int cNIEventBase_NumChildrenActive(NodeObj_0023DAD0* o, int flag);",
    "#endif /* merge_units */",
    "",
    "",
-   "int cNIEventBase_NumActiveInTree(NodeObj_0023DAD0* self, int flag);",
-   ""
+   "",
+   "int cNIEventBase_NumActiveInTree(NodeObj_0023DAD0* self, int flag);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3746,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5308,
   "before": [
-   "",
    "#if 0 /* merge_units */",
    "extern int cNIEventBase_NumChildrenActive(NodeObj_0023DAD0* o, int flag);",
    "#endif /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -156851,11 +156984,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3748,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5310,
   "before": [
-   "extern int cNIEventBase_NumChildrenActive(NodeObj_0023DAD0* o, int flag);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "int cNIEventBase_NumActiveInTree(NodeObj_0023DAD0* self, int flag);",
@@ -156886,8 +157019,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3750,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5312,
   "before": [
    "",
    "",
@@ -156926,8 +157059,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3756,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5318,
   "before": [
    "    if (pp->parent) {",
    "        return cNIEventBase_NumActiveInTree(pp->parent, flag);",
@@ -156966,8 +157099,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3757,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5319,
   "before": [
    "        return cNIEventBase_NumActiveInTree(pp->parent, flag);",
    "    } else {",
@@ -157032,8 +157165,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3774,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5336,
   "before": [
    "            m += cNIEventBase_NumChildrenActive(*(NodeObj_0023DAD0**)cArray_cNIEventBasePtr_opIndex(&p->kids, k), flag);",
    "        }",
@@ -157096,8 +157229,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3801,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5363,
   "before": [
    "            }",
    "            n += m;",
@@ -157131,8 +157264,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3803,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5365,
   "before": [
    "        }",
    "        return n;",
@@ -157165,8 +157298,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3805,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5367,
   "before": [
    "    }",
    "}",
@@ -157199,8 +157332,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3807,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5369,
   "before": [
    "static inline void merge_flush_func_0023DAD0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -157255,8 +157388,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3813,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5375,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -157289,8 +157422,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3814,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5376,
   "before": [
    " * Matched functions (byte-identical with the retail executable).",
    " * Original translation unit not identified yet; functions are named by address",
@@ -157315,7 +157448,7 @@
    "",
    "int cNIEventOBJ_ScriptHandleMessage(int a0, int a1) {",
    "    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);",
-   "}"
+   ""
   ],
   "after_new": [
    "",
@@ -157323,12 +157456,12 @@
    "",
    "",
    "",
-   "/* True when index is below the count returned by cNIEventBase_NumActiveInTree(self, 1). */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3820,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5382,
   "before": [
    "#if 0 /* merge_units */",
    "extern int cNIEventBase_NumActiveInTree(void* self, int flag);",
@@ -157350,23 +157483,23 @@
   "after": [
    "",
    "/* merge_units: begin func_00237A20 */",
+   "",
    "#pragma push /* merge_units */",
    "#include \"vslot_pad.h\"",
-   "",
-   "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))"
+   ""
   ],
   "after_new": [
    "",
    "",
+   "",
    "/* True when index is below the count returned by cNIEventBase_NumActiveInTree(self, 1). */",
    "int cNIEventBase_AreVUMsActive(void* self, int index) { extern int cNIEventBase_NumActiveInTree(void* self, int flag); /* merge_units */",
-   "    int count = cNIEventBase_NumActiveInTree(self, 1);",
-   "    return index < count;"
+   "    int count = cNIEventBase_NumActiveInTree(self, 1);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3821,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5383,
   "before": [
    "extern int cNIEventBase_NumActiveInTree(void* self, int flag);",
    "#endif /* merge_units */",
@@ -157383,26 +157516,26 @@
   "new": [],
   "after": [
    "",
+   "",
    "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
    "#define NULL 0",
    "#define VC_(p) ((int (*)())(p))",
-   "#pragma mpwc_relax on",
-   "int cNIEventFloatTrack_Update(float, char * );                       "
+   "#pragma mpwc_relax on"
   ],
   "after_new": [
+   "",
    "",
    "/* True when index is below the count returned by cNIEventBase_NumActiveInTree(self, 1). */",
    "int cNIEventBase_AreVUMsActive(void* self, int index) { extern int cNIEventBase_NumActiveInTree(void* self, int flag); /* merge_units */",
    "    int count = cNIEventBase_NumActiveInTree(self, 1);",
-   "    return index < count;",
-   "}"
+   "    return index < count;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3822,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5385,
   "before": [
-   "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -157452,8 +157585,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3827,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5390,
   "before": [
    "",
    "/* True when index is below the count returned by cNIEventBase_NumActiveInTree(self, 1). */",
@@ -157487,8 +157620,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3829,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5392,
   "before": [
    "int cNIEventBase_AreVUMsActive(void* self, int index) { extern int cNIEventBase_NumActiveInTree(void* self, int flag); /* merge_units */",
    "    int count = cNIEventBase_NumActiveInTree(self, 1);",
@@ -157521,8 +157654,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3831,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5394,
   "before": [
    "    return index < count;",
    "}",
@@ -157555,8 +157688,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3834,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5397,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0023DD70 */",
@@ -157590,8 +157723,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3837,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5400,
   "before": [
    "/* merge_units: begin func_0023DDA0 */",
    "#pragma push /* merge_units */",
@@ -157632,8 +157765,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3844,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5407,
   "before": [
    "    virtual void onA(Info0023DDA0* info);",
    "    VPAD4(d) VPAD1(e)",
@@ -157659,6 +157792,7 @@
    "",
    "",
    "",
+   "",
    "extern \"C\" void cNIEventBase_ForceMatUpdate(Obj0023DDA0* self)"
   ],
   "after": [
@@ -157679,10 +157813,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3857,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5421,
   "before": [
-   "#define cNIEventBase_ParentXform mu_func_0023DDA0::cNIEventBase_ParentXform /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -157725,8 +157859,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3867,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5431,
   "before": [
    "    } else {",
    "        Info0023DDA0 b;",
@@ -157783,8 +157917,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3870,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5434,
   "before": [
    "        self->onB(&b);",
    "    }",
@@ -157817,8 +157951,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3872,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5436,
   "before": [
    "}",
    "#undef cNIEventBase_ParentXform /* merge_units */",
@@ -157851,8 +157985,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3875,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5439,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0023DDA0 */",
@@ -157890,8 +158024,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3876,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5440,
   "before": [
    "/* merge_units: end func_0023DDA0 */",
    "",
@@ -157957,8 +158091,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3890,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5454,
   "before": [
    "struct Mtx_0023DE10 {",
    "    V_0023DE10 r0, r1, r2, t;",
@@ -158025,8 +158159,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3902,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5466,
   "before": [
    "    int type;",
    "    char pad64[0x94 - 0x64];",
@@ -158057,8 +158191,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3903,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5467,
   "before": [
    "    char pad64[0x94 - 0x64];",
    "    NiEv* parent;",
@@ -158103,8 +158237,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3906,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5470,
   "before": [
    "    Mtx_0023DE10 local;",
    "};",
@@ -158137,8 +158271,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3908,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5472,
   "before": [
    "extern \"C\" {",
    "Mtx_0023DE10 cNIEventBase_MakeFacingMat(NiEv* ev);",
@@ -158161,23 +158295,23 @@
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "void cMatrix_ctor_void(Mtx_0023DE10* m);"
+   "",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "void cMatrix_ctor_void(Mtx_0023DE10* m);"
+   "",
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3917,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5482,
   "before": [
-   "#define cMatrix_opMul_cMatrixR mu_func_0023DE10::cMatrix_opMul_cMatrixR /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -158193,6 +158327,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_0023DE10 { extern \"C\" void cMatrix_ctor_void(Mtx_0023DE10* m); } /* merge_units */",
    "#define cMatrix_ctor_void mu_func_0023DE10::cMatrix_ctor_void /* merge_units */",
+   "",
    "",
    "",
    "void cMatrix_opAssign(Mtx_0023DE10* d, Mtx_0023DE10* s);"
@@ -158215,10 +158350,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3926,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5492,
   "before": [
-   "#define cMatrix_ctor_void mu_func_0023DE10::cMatrix_ctor_void /* merge_units */",
+   "",
    "",
    "",
    "void cMatrix_opAssign(Mtx_0023DE10* d, Mtx_0023DE10* s);",
@@ -158249,8 +158384,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3928,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5494,
   "before": [
    "",
    "void cMatrix_opAssign(Mtx_0023DE10* d, Mtx_0023DE10* s);",
@@ -158272,26 +158407,26 @@
    "",
    "",
    "",
+   "",
    "Light_7B90* cLightMan_AddLight(void* pool, int n);",
-   "V4_7B90* tRGBA_ctor_tRGBR_float(V4_7B90* out, float* in, float w);",
-   "void cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(Light_7B90* l, int n, V4_7B90* pos, void* m, int k);"
+   "static inline bool Ready_0023DE10(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "}",
-   "static inline bool Not(unsigned char x) { return !x; }",
-   "static inline bool Ready(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }"
+   "static inline bool Ready_0023DE10(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3933,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5500,
   "before": [
-   "#endif /* merge_units */",
    "namespace mu_func_0023DE10 { extern \"C\" int cGOBJ_IsActive(NiEv* ev); } /* merge_units */",
    "#define cGOBJ_IsActive mu_func_0023DE10::cGOBJ_IsActive /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -158307,31 +158442,31 @@
   "new": [],
   "after": [
    "}",
-   "static inline bool Not(unsigned char x) { return !x; }",
-   "static inline bool Ready(Ev_7B90* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
+   "static inline bool Ready_0023DE10(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
    "static inline Owner_7B90* SyncedOwner(Ev_7B90* self) { Owner_7B90* o = self->owner; if (o->dirty) o->Sync(); return o; }",
    "",
-   "struct MP : Mtx_0023DE10 { MP() {} MP(const MP& o) { cMatrix_ctor_cMatrixR(this, (Mtx_0023DE10*)&o); } };"
+   "struct MP : Mtx_0023DE10 { MP() {} MP(const MP& o) { cMatrix_ctor_cMatrixR(this, (Mtx_0023DE10*)&o); } };",
+   "static inline Mtx_0023DE10 MulM_0023DE10(MP a, const Mtx_0023DE10& b)"
   ],
   "after_new": [
    "}",
-   "static inline bool Not(unsigned char x) { return !x; }",
-   "static inline bool Ready(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
+   "static inline bool Ready_0023DE10(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
    "/* matrix class whose copy constructor is the out-of-line cMatrix_ctor_cMatrixR (retail copies",
    " * the parent world into MulM's by-value parameter with it) */",
-   "struct MP : Mtx_0023DE10 { MP() {} MP(const MP& o) { cMatrix_ctor_cMatrixR(this, (Mtx_0023DE10*)&o); } };"
+   "struct MP : Mtx_0023DE10 { MP() {} MP(const MP& o) { cMatrix_ctor_cMatrixR(this, (Mtx_0023DE10*)&o); } };",
+   "static inline Mtx_0023DE10 MulM_0023DE10(MP a, const Mtx_0023DE10& b)"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3935,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5502,
   "before": [
-   "#define cGOBJ_IsActive mu_func_0023DE10::cGOBJ_IsActive /* merge_units */",
+   "",
    "",
    "",
    "",
    "}",
-   "static inline bool Not(unsigned char x) { return !x; }"
+   "static inline bool Ready_0023DE10(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }"
   ],
   "old": [
    "static inline bool Ready(Ev_7B90* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
@@ -158340,7 +158475,6 @@
    "extern \"C\" void cNIEventLight_ProcessNextFrame(Ev_7B90* self, float dt)"
   ],
   "new": [
-   "static inline bool Ready(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
    "/* matrix class whose copy constructor is the out-of-line cMatrix_ctor_cMatrixR (retail copies",
    " * the parent world into MulM's by-value parameter with it) */",
    "struct MP : Mtx_0023DE10 { MP() {} MP(const MP& o) { cMatrix_ctor_cMatrixR(this, (Mtx_0023DE10*)&o); } };",
@@ -158364,10 +158498,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3941,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5507,
   "before": [
-   "static inline bool Ready(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
+   "static inline bool Ready_0023DE10(NiEv* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }",
    "/* matrix class whose copy constructor is the out-of-line cMatrix_ctor_cMatrixR (retail copies",
    " * the parent world into MulM's by-value parameter with it) */",
    "struct MP : Mtx_0023DE10 { MP() {} MP(const MP& o) { cMatrix_ctor_cMatrixR(this, (Mtx_0023DE10*)&o); } };",
@@ -158463,8 +158597,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3955,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5521,
   "before": [
    "        \"vmulax.xyzw $ACC, $vf4, $vf10x; vmadday.xyzw $ACC, $vf5, $vf10y; vmaddaz.xyzw $ACC, $vf6, $vf10z; vmaddw.xyzw $vf14, $vf7, $vf10w;\"",
    "        \"vmulax.xyzw $ACC, $vf4, $vf11x; vmadday.xyzw $ACC, $vf5, $vf11y; vmaddaz.xyzw $ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w;\"",
@@ -158500,8 +158634,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3956,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5522,
   "before": [
    "        \"vmulax.xyzw $ACC, $vf4, $vf11x; vmadday.xyzw $ACC, $vf5, $vf11y; vmaddaz.xyzw $ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w;\"",
    "        \"sqc2 $vf12, 0x0(%0); sqc2 $vf13, 0x10(%0); sqc2 $vf14, 0x20(%0); sqc2 $vf15, 0x30(%0)\"",
@@ -158591,8 +158725,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3965,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5531,
   "before": [
    "    cMatrix_ctor_void(&m);",
    "    if (p->type == 3) {",
@@ -158629,8 +158763,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3973,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5539,
   "before": [
    "        Mtx_0023DE10 w = cNIEventBase_ParentXform(p->parent);",
    "        cMatrix_opMul_cMatrixR(&t2, &w, &p->local);",
@@ -158663,8 +158797,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3975,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5541,
   "before": [
    "        cMatrix_opAssign(&m, &t2);",
    "    } else {",
@@ -158686,7 +158820,7 @@
    "#pragma push /* merge_units */",
    "    Mtx_0023DE10 r;",
    "#pragma opt_dead_assignments off",
-   "#pragma opt_unroll_loops off"
+   "        if (Ready_0023DE10(ev)) {"
   ],
   "after_new": [
    "",
@@ -158694,12 +158828,12 @@
    "{",
    "    Mtx_0023DE10 r;",
    "    if (ev->type == 3) {",
-   "        if (Ready(ev)) {"
+   "        if (Ready_0023DE10(ev)) {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3976,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5542,
   "before": [
    "    } else {",
    "        cMatrix_opAssign(&m, &p->local);",
@@ -158823,7 +158957,7 @@
    "{",
    "    Mtx_0023DE10 r;",
    "    if (ev->type == 3) {",
-   "        if (Ready(ev)) {",
+   "        if (Ready_0023DE10(ev)) {",
    "            Mtx_0023DE10 b = cNIEventBase_MakeFacingMat(ev);",
    "            r = b;"
   ],
@@ -158831,14 +158965,14 @@
    "{",
    "    Mtx_0023DE10 r;",
    "    if (ev->type == 3) {",
-   "        if (Ready(ev)) {",
+   "        if (Ready_0023DE10(ev)) {",
    "            Mtx_0023DE10 b = cNIEventBase_MakeFacingMat(ev);",
    "            r = b;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3978,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5544,
   "before": [
    "    }",
    "    return m;",
@@ -158869,7 +159003,7 @@
   "new": [
    "    Mtx_0023DE10 r;",
    "    if (ev->type == 3) {",
-   "        if (Ready(ev)) {",
+   "        if (Ready_0023DE10(ev)) {",
    "            Mtx_0023DE10 b = cNIEventBase_MakeFacingMat(ev);",
    "            r = b;"
   ],
@@ -158891,12 +159025,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3984,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5550,
   "before": [
    "    Mtx_0023DE10 r;",
    "    if (ev->type == 3) {",
-   "        if (Ready(ev)) {",
+   "        if (Ready_0023DE10(ev)) {",
    "            Mtx_0023DE10 b = cNIEventBase_MakeFacingMat(ev);",
    "            r = b;",
    "        }"
@@ -158952,11 +159086,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3985,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5551,
   "before": [
    "    if (ev->type == 3) {",
-   "        if (Ready(ev)) {",
+   "        if (Ready_0023DE10(ev)) {",
    "            Mtx_0023DE10 b = cNIEventBase_MakeFacingMat(ev);",
    "            r = b;",
    "        }",
@@ -159012,8 +159146,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3991,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5557,
   "before": [
    "        NiEv* p = ev->parent;",
    "        if (p)",
@@ -159093,8 +159227,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3993,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5559,
   "before": [
    "            r = MulM_0023DE10(ParentWorld(p), ev->local);",
    "        else",
@@ -159131,8 +159265,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3998,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5564,
   "before": [
    "}",
    "#undef cMatrix_opMul_cMatrixR /* merge_units */",
@@ -159165,8 +159299,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 4000,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5566,
   "before": [
    "#undef cMatrix_ctor_void /* merge_units */",
    "#undef cGOBJ_IsActive /* merge_units */",
@@ -159199,8 +159333,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 4002,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5568,
   "before": [
    "static inline void merge_flush_func_0023DE10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -159390,8 +159524,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 4040,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5606,
   "before": [
    "        vmaddw.xyzw vf15, vf7, vf11w",
    "        sqc2 vf12, 0x0(p)",
@@ -159435,8 +159569,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 4054,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5620,
   "before": [
    " lq qb, 0x30(s)",
    " sq qa, 0x20(out)",
@@ -159465,8 +159599,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 4057,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5623,
   "before": [
    " .set reorder",
    " }",
@@ -159485,8 +159619,8 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 1641,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3095,
   "before": [
    "#pragma push",
    "#pragma opt_strength_reduction off",
@@ -159528,8 +159662,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 1658,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3112,
   "before": [
    "#else",
    "    for (i = 0; i < self->children.count; i++) {",
@@ -159560,8 +159694,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2308,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3789,
   "before": [
    "};",
    "#pragma opt_strength_reduction off",
@@ -159601,8 +159735,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2320,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3801,
   "before": [
    "            i++;",
    "        } while (i < self->count);",
@@ -159633,8 +159767,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2339,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3820,
   "before": [
    "class G7V { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void fn(int x); };",
    "struct G7Ev { char pad[0x2C]; unsigned char b2C; char pad2[0xA0 - 0x2D]; int count; G7V** arr; };",
@@ -159675,8 +159809,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2353,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3834,
   "before": [
    "        } while (i < e->count);",
    "    }",
@@ -159707,8 +159841,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2484,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3973,
   "before": [
    "#pragma opt_strength_reduction off",
    "extern \"C\" void cNIEventOBJ_DeactivateChildren(Node_23BEE0* self, int arg)",
@@ -159752,8 +159886,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 2505,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 3994,
   "before": [
    "        Child_23BEE0* c = (Child_23BEE0*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);",
    "        if (c->kind == D_004F7C60)",
@@ -159772,7 +159906,7 @@
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004F7C60 /* merge_units */",
-   "static inline void merge_flush_func_0023BEE0(void) {} /* merge_units */"
+   "#undef cGOBJ_Deactivate /* merge_units */"
   ],
   "after_new": [
    "    cGOBJ_Deactivate(self, arg);",
@@ -159780,12 +159914,12 @@
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004F7C60 /* merge_units */",
-   "static inline void merge_flush_func_0023BEE0(void) {} /* merge_units */"
+   "#undef cGOBJ_Deactivate /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3618,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5175,
   "before": [
    "",
    "",
@@ -159823,8 +159957,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NIEvent_2.c",
-  "line": 3634,
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 5191,
   "before": [
    "    int total = 0; int ok;",
    "    int i;",
@@ -202111,7 +202245,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud.c",
-  "line": 65,
+  "line": 77,
   "before": [
    "    sprintf(spD0, \"%s.IE\", arg0);",
    "    cFileMan_EncodeFilename_charP_cHogFileR_bool(sp30, spD0, arg1, 0);",
@@ -206114,8 +206248,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hud_2.c",
-  "line": 44,
+  "file": "src/SFOGame/Source/hud.c",
+  "line": 144,
   "before": [
    "    sprintf(spD0, &D_004A7208, arg0);",
    "    cFileMan_EncodeFilename_charP_cHogFileR_bool(sp30, spD0, cHogList_Open(arg1, spF0, 0, 0), 0);",
@@ -206148,8 +206282,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hud_2.c",
-  "line": 126,
+  "file": "src/SFOGame/Source/hud.c",
+  "line": 226,
   "before": [
    "/* merge_units: end func_00241E30 */",
    "",
@@ -206168,31 +206302,31 @@
   ],
   "after": [
    "struct SprVec { int cap; int n; Spr** data; int pad; };",
+   "#undef SPR_AT /* merge_units */",
    "struct Tgt { char pad[0x130]; int f130; };",
    "struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };",
    "struct Hud { char pad[0x7C]; SprVec v; int cur; };",
-   "extern \"C\" {",
-   "extern char g_CameraObject[];"
+   "extern \"C\" {"
   ],
   "after_new": [
    "struct SprVec { int cap; int n; Spr** data; int pad; };",
+   "#undef SPR_AT /* merge_units */",
    "#define SPR_AT(h, i) ((h)->v.data[i])",
    "#endif",
    "struct Tgt { char pad[0x130]; int f130; };",
-   "struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };",
-   "struct Hud { char pad[0x7C]; SprVec v; int cur; };"
+   "struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hud_2.c",
-  "line": 132,
+  "file": "src/SFOGame/Source/hud.c",
+  "line": 233,
   "before": [
-   "#if REGION_KOR",
    "/* Korean: the element accessor reads the data pointer through a reference (its address is hoisted out of the loop). */",
    "struct SprVec { int cap; int n; Spr** data; int pad; Spr**& Data() { return data; } };",
    "#define SPR_AT(h, i) ((h)->v.Data()[i])",
    "#else",
-   "struct SprVec { int cap; int n; Spr** data; int pad; };"
+   "struct SprVec { int cap; int n; Spr** data; int pad; };",
+   "#undef SPR_AT /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -206217,8 +206351,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hud_2.c",
-  "line": 218,
+  "file": "src/SFOGame/Source/hud.c",
+  "line": 323,
   "before": [
    "        Select(h, idx);",
    "        Unselect(h, h->cur);",
@@ -206251,15 +206385,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hud_2.c",
-  "line": 537,
+  "file": "src/SFOGame/Source/hud.c",
+  "line": 654,
   "before": [
    "#pragma pop /* merge_units */",
    "void cHud_DeactivateMap(struct Obj2426_002427F0* s); /* merge_units */",
-   "#define cHud_DeactivateMap(a0) (cHud_DeactivateMap((void *)(a0))) /* merge_units */",
+   "",
    "",
    "extern void cHud_ActivateMap(Obj2426* s);",
-   "void cHud_ToggleMap(Obj2426* s) {"
+   "void cHud_ToggleMap(Obj2426* s) { extern void cHud_DeactivateMap(Obj2426* s); /* merge_units */"
   ],
   "old": [
    "    D_0055A6C0 = -0x41;"
@@ -206272,16 +206406,16 @@
    "    else cHud_ActivateMap(s);",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef cHud_DeactivateMap /* merge_units */",
-   "static inline void merge_flush_func_002427A0(void) {} /* merge_units */"
+   "static inline void merge_flush_func_002427A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "    if (s->b6A9) cHud_DeactivateMap(s);",
    "    else cHud_ActivateMap(s);",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef cHud_DeactivateMap /* merge_units */",
-   "static inline void merge_flush_func_002427A0(void) {} /* merge_units */"
+   "static inline void merge_flush_func_002427A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ]
  },
  {

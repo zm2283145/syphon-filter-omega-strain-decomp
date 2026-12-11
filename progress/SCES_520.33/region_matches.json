@@ -1005,7 +1005,7 @@
   {
    "name": "LoadInterface_charP_cHogListR",
    "symbol": "LoadInterface_charP_cHogListR",
-   "unit": "SFOGame/Source/hud_2",
+   "unit": "SFOGame/Source/hud",
    "region_address": "0x00237B10",
    "us_address": "0x00241C70",
    "size": 292,
@@ -5056,7 +5056,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/NIEvent_2",
+   "unit": "SFOGame/Source/NIEvent",
    "region_address": "0x0012F7A0",
    "size": 120
   },

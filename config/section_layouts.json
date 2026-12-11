@@ -853,19 +853,6 @@
       "D_004E18C0"
     ]
   },
-  "SFOGame/Source/hud_2": {
-    "merge_data/d_004A71F0": [
-      "@17"
-    ],
-    "merge_data/d_004A7220": [
-      "@219",
-      "@220"
-    ],
-    "merge_data/d_004A7230": [
-      "@531",
-      "@544"
-    ]
-  },
   "Libs/SFOLib/Source/GobjMan_4": {
     "merge_data/d_00493C28": [
       "dat_00493C28",
@@ -1591,17 +1578,6 @@
     ],
     "merge_data/d_004D9140": [
       "D_004D9140"
-    ]
-  },
-  "SFOGame/Source/NIEvent": {
-    "merge_data/d_004A71D8": [
-      "@30"
-    ],
-    "merge_data/d_004DC190": [
-      "D_004DC190"
-    ],
-    "merge_data/d_004DC2D0": [
-      "D_004DC2D0"
     ]
   },
   "Libs/SFOLib/Source/guiTextEditWidget_3": {
@@ -4425,21 +4401,6 @@
       "D_004DA3B0"
     ]
   },
-  "SFOGame/Source/NIEvent_2": {
-    "merge_data/d_004A6FA8": [
-      "@236"
-    ],
-    "merge_data/d_004A6FB8": [
-      "@3035",
-      "@3660"
-    ],
-    "merge_data/d_004DC008": [
-      "D_004DC008"
-    ],
-    "merge_data/d_004DC018": [
-      "D_004DC018"
-    ]
-  },
   "SFOGame/Source/hud_5": {
     "merge_data/d_004A7298": [
       "@744"
@@ -4492,6 +4453,47 @@
     ],
     "merge_data/d_004A65D0": [
       "@3035"
+    ]
+  },
+  "SFOGame/Source/NIEvent": {
+    "merge_data/d_004A6FA8": [
+      "@1188"
+    ],
+    "merge_data/d_004A6FB8": [
+      "@3937",
+      "@4562"
+    ],
+    "merge_data/d_004A71D8": [
+      "@30"
+    ],
+    "merge_data/d_004DC008": [
+      "D_004DC008"
+    ],
+    "merge_data/d_004DC018": [
+      "D_004DC018"
+    ],
+    "merge_data/d_004DC190": [
+      "D_004DC190"
+    ],
+    "merge_data/d_004DC2D0": [
+      "D_004DC2D0"
+    ]
+  },
+  "SFOGame/Source/hud": {
+    "merge_data/d_004A71F0": [
+      "@65"
+    ],
+    "merge_data/d_004A7208": [
+      "@44",
+      "@45"
+    ],
+    "merge_data/d_004A7220": [
+      "@267",
+      "@268"
+    ],
+    "merge_data/d_004A7230": [
+      "@579",
+      "@592"
     ]
   }
 }

@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 122: NIEvent and HUD main-source joins
+
+`NIEvent.c` absorbs `NIEvent_2.c`, leaving four attributed sources.
+`hud.c` absorbs `hud_2.c`, leaving three. The NIEvent kind comparison
+keeps its integer-width access. The HUD uses the existing typed view of
+`Gui_Canvas` for the map call. Historical NIEvent boundaries preserve
+the Korean header and insertion hunks.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+all prior code matches, both Korean data anchors, and all 8,466 physical
+data block statuses per region. The joined NIEvent and HUD units retain
+eight blocks (433 bytes) and seven blocks (60 bytes), respectively, with
+unchanged regional weighted credit. All three ByteMatch reports were
+regenerated with the joins.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round122`.
+
 ## Round 121: target manager data-owning join
 
 `targetManager_2.c` absorbs `targetManager_3.c`, leaving two active

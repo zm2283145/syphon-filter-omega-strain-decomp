@@ -1187,7 +1187,6 @@
   "Libs/SFOLib/Source/character_6": "cwps2-3.0b38",
   "SFOGame/Source/gameCameraCollision": "cwps2-3.0b38",
   "SFOGame/Source/machine_4": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_6": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup_4": "cwps2-3.0b50",
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
@@ -1424,7 +1423,6 @@
   "SFOGame/Source/ai_8": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "main/envSettings/envSettings": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_2": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_9": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_5": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ": "cwps2-3.0b38",
@@ -1655,5 +1653,6 @@
   "SFOGame/Source/path_4": "cwps2-3.0b38",
   "SFOGame/Source/human_130": "cwps2-3.0b38",
   "SFOGame/Source/Loader_6": "cwps2-3.0b38",
-  "SFOGame/Source/map": "cwps2-3.0b38"
+  "SFOGame/Source/map": "cwps2-3.0b38",
+  "SFOGame/Source/gameCamera": "cwps2-3.0b38"
 }

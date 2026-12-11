@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 113 verified | 271 | 203 | 68 | 620 | 349 |
+| Round 114 verified | 271 | 203 | 68 | 619 | 348 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 36 | 347 |
+| SFOGame | 115 | 36 | 346 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -67,7 +67,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/manUtils` | 6 | 5 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 5 |
 | `SFOGame/Source/ai` | 5 | 5 |
-| `SFOGame/Source/gameCamera` | 7 | 5 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 5 |
 | `SFOGame/Source/GuiMissionList` | 6 | 5 |
 | `SFOGame/Source/humanAnimData` | 7 | 5 |
@@ -84,6 +83,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
+| `SFOGame/Source/gameCamera` | 7 | 4 |
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
@@ -635,7 +635,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 ### SFOGame/Source/gameCamera
 
 - `src/SFOGame/Source/gameCamera.c`
-- `src/SFOGame/Source/gameCamera_2.c`
 - `src/SFOGame/Source/gameCamera_3.c`
 - `src/SFOGame/Source/gameCamera_21.c`
 - `src/SFOGame/Source/gameCamera_5.c`

@@ -177175,14 +177175,14 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera.c",
-  "line": 1043,
+  "line": 1164,
   "before": [
-   "    float f4; float f8; float fC; float f10; float f14;",
    "    char f18[8];",
    "    float f20; float f24; float f28; float f2C;",
    "    B4CurveTgt* tgt;",
    "    float f34;",
-   "};"
+   "};",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "extern \"C\" void func_0017CA90(void*, int);"
@@ -177191,25 +177191,25 @@
    "extern \"C\" void cHermiteSplineWithScaledDuration_float_dtor(void*, int);"
   ],
   "after": [
-   "extern \"C\" void* opNew_uint_voidP(int, void*);",
-   "extern \"C\" void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(float, void*, float*, float*, float*, float*);",
-   "static inline bool b4NonZero(float x) { return !(0.0f == x); }",
-   "extern \"C\" void cSplinedMotion_float_UpdateSplinePoints(B4Curve* p) {",
-   "    unsigned char go = 0;",
-   "    if (p->f34 == p->tgt->f10 && !(p->f28 <= 0.0f)) go = 1;"
+   "#endif /* merge_units */",
+   "extern \"C\" void* cHermiteSplineWithScaledDuration_float_dtor(void* self, short deleteFlag); /* merge_units */",
+   "namespace mu_func_0017C900 { extern \"C\" void cHermiteSplineWithScaledDuration_float_dtor(void*, int); } /* merge_units */",
+   "#define cHermiteSplineWithScaledDuration_float_dtor mu_func_0017C900::cHermiteSplineWithScaledDuration_float_dtor /* merge_units */",
+   "",
+   "extern \"C\" void* opNew_uint_voidP(int, void*);"
   ],
   "after_new": [
-   "extern \"C\" void* opNew_uint_voidP(int, void*);",
-   "extern \"C\" void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(float, void*, float*, float*, float*, float*);",
-   "static inline bool b4NonZero(float x) { return !(0.0f == x); }",
-   "extern \"C\" void cSplinedMotion_float_UpdateSplinePoints(B4Curve* p) {",
-   "    unsigned char go = 0;",
-   "    if (p->f34 == p->tgt->f10 && !(p->f28 <= 0.0f)) go = 1;"
+   "#endif /* merge_units */",
+   "extern \"C\" void* cHermiteSplineWithScaledDuration_float_dtor(void* self, short deleteFlag); /* merge_units */",
+   "namespace mu_func_0017C900 { extern \"C\" void cHermiteSplineWithScaledDuration_float_dtor(void*, int); } /* merge_units */",
+   "#define cHermiteSplineWithScaledDuration_float_dtor mu_func_0017C900::cHermiteSplineWithScaledDuration_float_dtor /* merge_units */",
+   "",
+   "extern \"C\" void* opNew_uint_voidP(int, void*);"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera.c",
-  "line": 1054,
+  "line": 1187,
   "before": [
    "    unsigned char go = 0;",
    "    if (p->f34 == p->tgt->f10 && !(p->f28 <= 0.0f)) go = 1;",
@@ -177242,8 +177242,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1205,
   "before": [
    "/*"
   ],
@@ -177271,8 +177271,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 37,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1239,
   "before": [
    "    c->dur = dur;",
    "    c->inv = (dur != 0.0f) ? 1.0f / dur : 0.0f;",
@@ -177305,8 +177305,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 41,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1243,
   "before": [
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -177327,7 +177327,7 @@
    "",
    "/* Deleting destructor with nothing to destroy. */",
    "DEFINE_TRIVIAL_DTOR(func_0017CA90)",
-   "static inline void merge_flush_func_0017CA90(void) {} /* merge_units */"
+   "static inline void merge_flush_cHermiteSplineWithScaledDuration_float_dtor(void) {} /* merge_units */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
@@ -177335,12 +177335,12 @@
    "",
    "/* Deleting destructor with nothing to destroy. */",
    "DEFINE_TRIVIAL_DTOR(cHermiteSplineWithScaledDuration_float_dtor)",
-   "static inline void merge_flush_func_0017CA90(void) {} /* merge_units */"
+   "static inline void merge_flush_cHermiteSplineWithScaledDuration_float_dtor(void) {} /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 46,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1248,
   "before": [
    "",
    "/* merge_units: begin cHermiteSplineWithScaledDuration_float_dtor */",
@@ -177356,7 +177356,7 @@
    "DEFINE_TRIVIAL_DTOR(cHermiteSplineWithScaledDuration_float_dtor)"
   ],
   "after": [
-   "static inline void merge_flush_func_0017CA90(void) {} /* merge_units */",
+   "static inline void merge_flush_cHermiteSplineWithScaledDuration_float_dtor(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017CA90 */",
    "",
@@ -177364,7 +177364,7 @@
    "#pragma push /* merge_units */"
   ],
   "after_new": [
-   "static inline void merge_flush_func_0017CA90(void) {} /* merge_units */",
+   "static inline void merge_flush_cHermiteSplineWithScaledDuration_float_dtor(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end cHermiteSplineWithScaledDuration_float_dtor */",
    "",
@@ -177373,14 +177373,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 49,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1251,
   "before": [
    "#pragma cplusplus on",
    "",
    "/* Deleting destructor with nothing to destroy. */",
    "DEFINE_TRIVIAL_DTOR(cHermiteSplineWithScaledDuration_float_dtor)",
-   "static inline void merge_flush_func_0017CA90(void) {} /* merge_units */",
+   "static inline void merge_flush_cHermiteSplineWithScaledDuration_float_dtor(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ],
   "old": [
@@ -177407,8 +177407,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 69,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1271,
   "before": [
    "    V4c p30;",
    "    V4c p40;",
@@ -177423,24 +177423,24 @@
   "new": [],
   "after": [
    "extern \"C\" void* cHermiteSplineWithScaledDuration_cVector_dtor(void*, short);",
-   "#endif /* merge_units */",
-   "extern \"C\" void* cHermiteSplineWithScaledDuration_cVector_dtor(void* self, short deleteFlag); /* merge_units */",
-   "#define cHermiteSplineWithScaledDuration_cVector_dtor(a0, a1) ((void)cHermiteSplineWithScaledDuration_cVector_dtor((a0), (short)(a1))) /* merge_units */",
    "",
-   ""
+   "",
+   "#endif /* merge_units */",
+   "struct HSD; /* merge_units */",
+   "struct V_0017CB70; /* merge_units */"
   ],
   "after_new": [
    "extern \"C\" void* cHermiteSplineWithScaledDuration_cVector_dtor(void*, short);",
-   "",
-   "",
-   "extern \"C\" void* opNew_uint_voidP(int, void*);",
    "#if 0 /* merge_units */",
-   "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(void*, V4c*, V4c*, V4c*, V4c*, float);"
+   "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(void*, V4c*, V4c*, V4c*, V4c*, float);",
+   "#endif /* merge_units */",
+   "struct HSD; /* merge_units */",
+   "struct V_0017CB70; /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 70,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1272,
   "before": [
    "    V4c p40;",
    "    char pad50[0x10];",
@@ -177456,32 +177456,32 @@
   ],
   "new": [],
   "after": [
-   "",
-   "",
-   "extern \"C\" void* opNew_uint_voidP(int, void*);",
    "#if 0 /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(void*, V4c*, V4c*, V4c*, V4c*, float);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "struct HSD; /* merge_units */",
+   "struct V_0017CB70; /* merge_units */",
+   "extern \"C\" HSD* cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(HSD* p, const V_0017CB70* p0, const V_0017CB70* v0, const V_0017CB70* p1, const V_0017CB70* v1, float duration); /* merge_units */"
   ],
   "after_new": [
-   "",
-   "",
-   "extern \"C\" void* opNew_uint_voidP(int, void*);",
    "#if 0 /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(void*, V4c*, V4c*, V4c*, V4c*, float);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "struct HSD; /* merge_units */",
+   "struct V_0017CB70; /* merge_units */",
+   "extern \"C\" HSD* cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(HSD* p, const V_0017CB70* p0, const V_0017CB70* v0, const V_0017CB70* p1, const V_0017CB70* v1, float duration); /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 79,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1278,
   "before": [
    "#if 0 /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(void*, V4c*, V4c*, V4c*, V4c*, float);",
    "#endif /* merge_units */",
    "struct HSD; /* merge_units */",
-   "struct V; /* merge_units */",
-   "extern \"C\" HSD* cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(HSD* p, const V* p0, const V* v0, const V* p1, const V* v1, float duration); /* merge_units */"
+   "struct V_0017CB70; /* merge_units */",
+   "extern \"C\" HSD* cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(HSD* p, const V_0017CB70* p0, const V_0017CB70* v0, const V_0017CB70* p1, const V_0017CB70* v1, float duration); /* merge_units */"
   ],
   "old": [
    "#define cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(a0, a1, a2, a3, a4, a5) ((void)cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc((HSD *)(a0), (const V *)(a1), (const V *)(a2), (const V *)(a3), (const V *)(a4), (a5))) /* merge_units */"
@@ -177494,30 +177494,30 @@
   "after": [
    "",
    "",
-   "extern \"C\" void cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity(CamCAE0* c, V4c* a, V4c* b)",
-   "{",
-   "    V4c t;",
-   "    void* n;"
+   "",
+   "namespace mu_func_0017CAE0 { extern \"C\" /* merge_units */",
+   "void cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity(CamCAE0* c, V4c* a, V4c* b)",
+   "{"
   ],
   "after_new": [
    "",
    "",
-   "extern \"C\" void cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity(CamCAE0* c, V4c* a, V4c* b)",
-   "{",
-   "    V4c t;",
-   "    void* n;"
+   "",
+   "namespace mu_func_0017CAE0 { extern \"C\" /* merge_units */",
+   "void cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity(CamCAE0* c, V4c* a, V4c* b)",
+   "{"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 96,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1299,
   "before": [
-   "    c->p30 = *b;",
-   "    t = c->GetTangent();",
    "    cHermiteSplineWithScaledDuration_cVector_dtor(c->sp60, -1);",
    "    n = opNew_uint_voidP(0x50, c->sp60);",
    "    if (n) cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(n, &c->p20, &c->p30, &c->p40, &t, c->fA0);",
-   "}"
+   "}",
+   "} /* merge_units */",
+   "#define cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity mu_func_0017CAE0::cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity /* merge_units */"
   ],
   "old": [
    "#undef cHermiteSplineWithScaledDuration_cVector_dtor /* merge_units */"
@@ -177525,24 +177525,24 @@
   "new": [],
   "after": [
    "#undef cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc /* merge_units */",
+   "#undef cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity /* merge_units */",
    "static inline void merge_flush_func_0017CAE0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017CAE0 */",
-   "",
-   "/* merge_units: begin func_0017CB70 */"
+   ""
   ],
   "after_new": [
    "#undef cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc /* merge_units */",
+   "#undef cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity /* merge_units */",
    "static inline void merge_flush_func_0017CAE0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017CAE0 */",
-   "",
-   "/* merge_units: begin func_0017CB70 */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 241,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1445,
   "before": [
    "{",
    "    CopyVec(&dst->a, &src->a);",
@@ -177575,8 +177575,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 268,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1472,
   "before": [
    "",
    "/* Appends one record at the end of the list. */",
@@ -177609,10 +177609,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 416,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1622,
   "before": [
-   "",
+   "#pragma push /* merge_units */",
    "typedef struct S17D070 { char pad[0xB4]; float fB4; } S17D070;",
    "int cSplinedMotion_cVector_IsTransitionInProgress(S17D070* s) {",
    "    return !(s->fB4 == 0.0f);",
@@ -177643,8 +177643,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 480,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1686,
   "before": [
    "    Spline sp;",
    "    Ref* ref;",
@@ -177675,8 +177675,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 481,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1687,
   "before": [
    "    Ref* ref;",
    "    float fB4;",
@@ -177708,8 +177708,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 482,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1688,
   "before": [
    "    float fB4;",
    "};",
@@ -177740,8 +177740,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 483,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1689,
   "before": [
    "};",
    "",
@@ -177773,8 +177773,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 487,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1693,
   "before": [
    "",
    "void* opNew_uint_voidP(int size, void* p);",
@@ -177793,24 +177793,24 @@
   ],
   "after": [
    "",
+   "",
    "}",
    "",
-   "extern \"C\" void cSplinedMotion_cVector_UpdateSplinePoints(Cam* c)",
-   "{",
-   "    Ref* r = c->ref; bool go = 0; float f = r->f40; bool eq = c->fB4 == f; if (eq && !(c->sp.t <= 0.0f)) go = 1;"
+   "extern \"C\" void cSplinedMotion_cVector_UpdateSplinePoints(Cam_0017D100* c)",
+   "{"
   ],
   "after_new": [
    "",
+   "",
    "}",
    "",
-   "extern \"C\" void cSplinedMotion_cVector_UpdateSplinePoints(Cam* c)",
-   "{",
-   "    Ref* r = c->ref; bool go = 0; float f = r->f40; bool eq = c->fB4 == f; if (eq && !(c->sp.t <= 0.0f)) go = 1;"
+   "extern \"C\" void cSplinedMotion_cVector_UpdateSplinePoints(Cam_0017D100* c)",
+   "{"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 510,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1717,
   "before": [
    "        if ((zf != 0) ^ 1) {",
    "            V_0017D100 z = c->GetSpeed();",
@@ -177842,8 +177842,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 642,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1853,
   "before": [
    "    float old = p->v;",
    "    p->v -= dt;",
@@ -177876,8 +177876,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 697,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1908,
   "before": [
    "    Spline_0017D5A0 sp;",
    "    Ref* ref;",
@@ -177906,7 +177906,7 @@
    "#if 0 /* merge_units */",
    "void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V_0017D5A0* a, V_0017D5A0* b, V_0017D5A0* c, V_0017D5A0* d, float t);",
    "#endif /* merge_units */",
-   "HSD* cHermiteSplineWithScaledDuration_cQuaternion_ctor(HSD* p, const V* p0, const V* v0, const V* p1, const V* v1, float duration); /* merge_units */",
+   "HSD* cHermiteSplineWithScaledDuration_cQuaternion_ctor(HSD* p, const V_0017CB70* p0, const V_0017CB70* v0, const V_0017CB70* p1, const V_0017CB70* v1, float duration); /* merge_units */",
    "#define cHermiteSplineWithScaledDuration_cQuaternion_ctor(a0, a1, a2, a3, a4, a5) ((void)cHermiteSplineWithScaledDuration_cQuaternion_ctor((HSD *)(a0), (const V *)(a1), (const V *)(a2), (const V *)(a3), (const V *)(a4), (a5))) /* merge_units */"
   ],
   "after_new": [
@@ -177914,20 +177914,20 @@
    "#if 0 /* merge_units */",
    "void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V_0017D5A0* a, V_0017D5A0* b, V_0017D5A0* c, V_0017D5A0* d, float t);",
    "#endif /* merge_units */",
-   "HSD* cHermiteSplineWithScaledDuration_cQuaternion_ctor(HSD* p, const V* p0, const V* v0, const V* p1, const V* v1, float duration); /* merge_units */",
+   "HSD* cHermiteSplineWithScaledDuration_cQuaternion_ctor(HSD* p, const V_0017CB70* p0, const V_0017CB70* v0, const V_0017CB70* p1, const V_0017CB70* v1, float duration); /* merge_units */",
    "namespace mu_func_0017D5A0 { extern \"C\" void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V_0017D5A0* a, V_0017D5A0* b, V_0017D5A0* c, V_0017D5A0* d, float t); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 703,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1914,
   "before": [
    "void* cHermiteSplineWithScaledDuration_cQuaternion_dtor(void* p, short f);",
    "",
    "#if 0 /* merge_units */",
    "void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V_0017D5A0* a, V_0017D5A0* b, V_0017D5A0* c, V_0017D5A0* d, float t);",
    "#endif /* merge_units */",
-   "HSD* cHermiteSplineWithScaledDuration_cQuaternion_ctor(HSD* p, const V* p0, const V* v0, const V* p1, const V* v1, float duration); /* merge_units */"
+   "HSD* cHermiteSplineWithScaledDuration_cQuaternion_ctor(HSD* p, const V_0017CB70* p0, const V_0017CB70* v0, const V_0017CB70* p1, const V_0017CB70* v1, float duration); /* merge_units */"
   ],
   "old": [
    "#define cHermiteSplineWithScaledDuration_cQuaternion_ctor(a0, a1, a2, a3, a4, a5) ((void)cHermiteSplineWithScaledDuration_cQuaternion_ctor((HSD *)(a0), (const V *)(a1), (const V *)(a2), (const V *)(a3), (const V *)(a4), (a5))) /* merge_units */"
@@ -177939,24 +177939,24 @@
   ],
   "after": [
    "",
+   "",
    "}",
    "",
    "extern \"C\" void cSplinedMotion_cQuaternion_UpdateSplinePoints(Cam_0017D5A0* c)",
-   "{",
-   "    Ref* r = c->ref; bool go = 0; float f = r->f40; bool eq = c->fB4 == f; if (eq && !(c->sp.t <= 0.0f)) go = 1;"
+   "{"
   ],
   "after_new": [
    "",
+   "",
    "}",
    "",
    "extern \"C\" void cSplinedMotion_cQuaternion_UpdateSplinePoints(Cam_0017D5A0* c)",
-   "{",
-   "    Ref* r = c->ref; bool go = 0; float f = r->f40; bool eq = c->fB4 == f; if (eq && !(c->sp.t <= 0.0f)) go = 1;"
+   "{"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 714,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1926,
   "before": [
    "",
    "extern \"C\" void cSplinedMotion_cQuaternion_UpdateSplinePoints(Cam_0017D5A0* c)",
@@ -177989,8 +177989,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 726,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1938,
   "before": [
    "        if ((zf != 0) ^ 1) {",
    "            V_0017D5A0 z = c->GetSpeed();",
@@ -178022,8 +178022,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 754,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1966,
   "before": [
    "",
    "/* merge_units: begin func_0017D7F0 */",
@@ -178056,8 +178056,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 786,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 1998,
   "before": [
    "} __attribute__((aligned(16)));",
    "struct W {",
@@ -178088,8 +178088,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 788,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2000,
   "before": [
    "    float x, y, z, w;",
    "    W() {}",
@@ -178107,27 +178107,27 @@
    ""
   ],
   "after": [
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_Evaluate(V_0017D8E0* out, void* c, float t);",
    "#endif /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_Evaluate(char* arg0, char* arg1, float farg0); /* merge_units */",
-   "#define cHermiteSplineWithScaledDuration_cVector_Evaluate(a0, a1, a2) (cHermiteSplineWithScaledDuration_cVector_Evaluate((char *)(a0), (char *)(a1), (a2))) /* merge_units */",
-   ""
+   "#define cHermiteSplineWithScaledDuration_cVector_Evaluate(a0, a1, a2) (cHermiteSplineWithScaledDuration_cVector_Evaluate((char *)(a0), (char *)(a1), (a2))) /* merge_units */"
   ],
   "after_new": [
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_Evaluate(V_0017D8E0* out, void* c, float t);",
    "#endif /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_Evaluate(char* arg0, char* arg1, float farg0); /* merge_units */",
-   "namespace mu_func_0017D8E0 { extern \"C\" void cHermiteSplineWithScaledDuration_cVector_Evaluate(V_0017D8E0* out, void* c, float t); } /* merge_units */",
-   "#define cHermiteSplineWithScaledDuration_cVector_Evaluate mu_func_0017D8E0::cHermiteSplineWithScaledDuration_cVector_Evaluate /* merge_units */"
+   "namespace mu_func_0017D8E0 { extern \"C\" void cHermiteSplineWithScaledDuration_cVector_Evaluate(V_0017D8E0* out, void* c, float t); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 797,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2010,
   "before": [
-   "#define cHermiteSplineWithScaledDuration_cVector_Duration mu_func_0017D8E0::cHermiteSplineWithScaledDuration_cVector_Duration /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cHermiteSplineWithScaledDuration_cVector_Evaluate(V_0017D8E0* out, void* c, float t);",
@@ -178146,28 +178146,28 @@
    "",
    "",
    "",
+   "",
    "static inline float CR_Max_0017D8E0(float a, float b) { float r; asm { max.s r, a, b } return r; }",
-   "static inline bool Pos(float f) { return f > 0.0f; }",
-   "struct VC {"
+   "static inline bool Pos(float f) { return f > 0.0f; }"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "static inline float CR_Max_0017D8E0(float a, float b) { float r; asm { max.s r, a, b } return r; }",
-   "static inline bool Pos(float f) { return f > 0.0f; }",
-   "struct VC {"
+   "static inline bool Pos(float f) { return f > 0.0f; }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 852,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2070,
   "before": [
-   "        self->v20 = self->v40;",
-   "    }",
-   "    self->Update(dt, x);",
    "    return done;",
    "}",
+   "} /* merge_units */",
+   "#define cSplinedMotion_cVector_NextFrame mu_func_0017D8E0::cSplinedMotion_cVector_NextFrame /* merge_units */",
+   "",
    "/* merge_units: generate this block's code under its own pragmas */"
   ],
   "old": [
@@ -178178,31 +178178,31 @@
   ],
   "after": [
    "#undef cHermiteSplineWithScaledDuration_cVector_Evaluate /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0017D8E0 */",
-   "",
-   "/* merge_units: begin func_0017DA60 */",
-   "#pragma push /* merge_units */"
-  ],
-  "after_new": [
-   "#undef cHermiteSplineWithScaledDuration_cVector_Evaluate /* merge_units */",
-   "static inline void merge_flush_func_0017D8E0(void) {} /* merge_units */",
+   "#undef cSplinedMotion_cVector_NextFrame /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017D8E0 */",
    "",
    "/* merge_units: begin func_0017DA60 */"
+  ],
+  "after_new": [
+   "#undef cHermiteSplineWithScaledDuration_cVector_Evaluate /* merge_units */",
+   "#undef cSplinedMotion_cVector_NextFrame /* merge_units */",
+   "static inline void merge_flush_func_0017D8E0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0017D8E0 */",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 854,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2073,
   "before": [
-   "    self->Update(dt, x);",
-   "    return done;",
-   "}",
+   "#define cSplinedMotion_cVector_NextFrame mu_func_0017D8E0::cSplinedMotion_cVector_NextFrame /* merge_units */",
+   "",
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef cHermiteSplineWithScaledDuration_cVector_Duration /* merge_units */",
-   "#undef cHermiteSplineWithScaledDuration_cVector_Evaluate /* merge_units */"
+   "#undef cHermiteSplineWithScaledDuration_cVector_Evaluate /* merge_units */",
+   "#undef cSplinedMotion_cVector_NextFrame /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -178226,8 +178226,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 865,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2084,
   "before": [
    "#pragma push /* merge_units */",
    "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
@@ -178246,7 +178246,7 @@
    "int cHermiteSplineControlPoint_cVector_Position(int);",
    "int cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(char * , int);",
    "",
-   "void cHermiteSplineWithScaledDuration_cVector_Evaluate(char *arg0, char * arg1, float farg0) {"
+   ""
   ],
   "after_new": [
    "int cHermiteSplineControlPoint_cVector_Tangent(int);",
@@ -178254,12 +178254,12 @@
    "void * cHermiteSplineControlPoint_cVector_Tangent(); /* merge_units */",
    "#define cHermiteSplineControlPoint_cVector_Tangent(...) ((int)cHermiteSplineControlPoint_cVector_Tangent(__VA_ARGS__)) /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 867,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2086,
   "before": [
    "#define NULL 0",
    "#define VC_(p) ((int (*)())(p))",
@@ -178274,32 +178274,33 @@
    "void * cHermiteSplineControlPoint_cVector_Tangent(); /* merge_units */",
    "#define cHermiteSplineControlPoint_cVector_Tangent(...) ((int)cHermiteSplineControlPoint_cVector_Tangent(__VA_ARGS__)) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "int opMul(float, char *, int);",
-   "int cHermiteSplineControlPoint_cVector_Position(int);",
-   "int cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(char * , int);",
+   "#endif /* merge_units */",
+   "V4 opMul(V4* b, float s); /* merge_units */",
    "",
-   "void cHermiteSplineWithScaledDuration_cVector_Evaluate(char *arg0, char * arg1, float farg0) {",
-   "    int sp90[4];"
+   "",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "int opMul(float, char *, int);",
    "#endif /* merge_units */",
    "V4 opMul(V4* b, float s); /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int cHermiteSplineControlPoint_cVector_Position(int);"
+   "",
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 873,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2093,
   "before": [
-   "#endif /* merge_units */",
    "void * cHermiteSplineControlPoint_cVector_Tangent(); /* merge_units */",
    "#define cHermiteSplineControlPoint_cVector_Tangent(...) ((int)cHermiteSplineControlPoint_cVector_Tangent(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "int opMul(float, char *, int);"
@@ -178309,15 +178310,16 @@
    "#endif /* merge_units */",
    "V4 opMul(V4* b, float s); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "int cHermiteSplineControlPoint_cVector_Position(int);",
-   "int cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(char * , int);",
+   "#endif /* merge_units */",
+   "void * cHermiteSplineControlPoint_cVector_Position(); /* merge_units */",
+   "#define cHermiteSplineControlPoint_cVector_Position(...) ((int)cHermiteSplineControlPoint_cVector_Position(__VA_ARGS__)) /* merge_units */",
    "",
-   "void cHermiteSplineWithScaledDuration_cVector_Evaluate(char *arg0, char * arg1, float farg0) {",
-   "    int sp90[4];",
-   "    int sp80[4];"
+   ""
   ],
   "after_new": [
    "int cHermiteSplineControlPoint_cVector_Position(int);",
@@ -178325,16 +178327,16 @@
    "void * cHermiteSplineControlPoint_cVector_Position(); /* merge_units */",
    "#define cHermiteSplineControlPoint_cVector_Position(...) ((int)cHermiteSplineControlPoint_cVector_Position(__VA_ARGS__)) /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 878,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2099,
   "before": [
-   "int opMul(float, char *, int);",
    "#endif /* merge_units */",
    "V4 opMul(V4* b, float s); /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "int cHermiteSplineControlPoint_cVector_Position(int);"
@@ -178345,15 +178347,16 @@
    "void * cHermiteSplineControlPoint_cVector_Position(); /* merge_units */",
    "#define cHermiteSplineControlPoint_cVector_Position(...) ((int)cHermiteSplineControlPoint_cVector_Position(__VA_ARGS__)) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "int cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(char * , int);",
+   "#endif /* merge_units */",
+   "char * cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(); /* merge_units */",
+   "#define cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(...) ((int)cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(__VA_ARGS__)) /* merge_units */",
    "",
-   "void cHermiteSplineWithScaledDuration_cVector_Evaluate(char *arg0, char * arg1, float farg0) {",
-   "    int sp90[4];",
-   "    int sp80[4];",
-   "    int sp70[4];"
+   ""
   ],
   "after_new": [
    "int cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(char * , int);",
@@ -178365,12 +178368,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 884,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2106,
   "before": [
-   "#endif /* merge_units */",
    "void * cHermiteSplineControlPoint_cVector_Position(); /* merge_units */",
    "#define cHermiteSplineControlPoint_cVector_Position(...) ((int)cHermiteSplineControlPoint_cVector_Position(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "int cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(char * , int);"
@@ -178384,29 +178387,29 @@
   ],
   "after": [
    "",
+   "",
    "void cHermiteSplineWithScaledDuration_cVector_Evaluate(char *arg0, char * arg1, float farg0) {",
    "    int sp90[4];",
    "    int sp80[4];",
-   "    int sp70[4];",
-   "    float temp_f22;"
+   "    int sp70[4];"
   ],
   "after_new": [
+   "",
    "",
    "void cHermiteSplineWithScaledDuration_cVector_Evaluate(char *arg0, char * arg1, float farg0) { extern int opMul(float, char *, int); /* merge_units */",
    "    int sp90[4];",
    "    int sp80[4];",
-   "    int sp70[4];",
-   "    float temp_f22;"
+   "    int sp70[4];"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 889,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2112,
   "before": [
-   "int cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(char * , int);",
    "#endif /* merge_units */",
    "char * cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(); /* merge_units */",
    "#define cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(...) ((int)cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -178434,8 +178437,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 918,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2141,
   "before": [
    "    opMul(var_f20 + (temp_f21 - (2.0f * temp_f22)), sp50, cHermiteSplineControlPoint_cVector_Tangent(cArray_FixedSize_cHermiteSplineControlPoint_cVector_2_opIndex(arg1, 0)));",
    "    cVector_opAdd(sp90, sp80, sp50);",
@@ -178467,8 +178470,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_2.c",
-  "line": 924,
+  "file": "src/SFOGame/Source/gameCamera.c",
+  "line": 2147,
   "before": [
    "#undef cHermiteSplineControlPoint_cVector_Tangent /* merge_units */",
    "#undef cHermiteSplineControlPoint_cVector_Position /* merge_units */",
@@ -178655,7 +178658,12 @@
    "    DSeg* f30; float f34; float f38; float f3C;",
    "};",
    "static const float dat_0048A168[2] = { 0.0f, 0.0f };",
+   "#if 0 /* merge_units */",
    "extern \"C\" int cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_NextFrame(void*, float);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0017DEA0 { extern \"C\" int cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_NextFrame(void*, float); } /* merge_units */",
+   "#define cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_NextFrame mu_func_0017DEA0::cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_NextFrame /* merge_units */",
+   "",
    "extern \"C\" int cSplinedMotion_float_IsTransitionInProgress(void*);",
    "extern \"C\" float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Evaluate(void*);",
    "extern \"C\" void cCameraShake_cPulsedShakeMagnitude_NextFrame(DCurve* p, float dt, float b) {",
@@ -178690,6 +178698,7 @@
    "    p->v6(dt, b);",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_NextFrame /* merge_units */",
    "static inline void merge_flush_func_0017DEA0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017DEA0 */",
@@ -178739,7 +178748,8 @@
    "    h3 = t3 - t2;",
    "    return h0 * s->p0 + h1 * s->p1 + h2 * s->m0 + h3 * s->m1;",
    "}",
-   "extern \"C\" bool cSplinedMotion_float_NextFrame(SCurve* p, float dt, float b) {",
+   "namespace mu_func_0017DFF0 { extern \"C\" /* merge_units */",
+   "bool cSplinedMotion_float_NextFrame(SCurve* p, float dt, float b) {",
    "    bool done;",
    "    p->f4 = p->f8;",
    "    p->v4();",
@@ -178753,7 +178763,11 @@
    "    p->v6(dt, b);",
    "    return done;",
    "}",
+   "} /* merge_units */",
+   "#define cSplinedMotion_float_NextFrame mu_func_0017DFF0::cSplinedMotion_float_NextFrame /* merge_units */",
+   "",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cSplinedMotion_float_NextFrame /* merge_units */",
    "static inline void merge_flush_func_0017DFF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017DFF0 */",
@@ -178761,7 +178775,6 @@
    "/* merge_units: begin func_0017E1B0 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
-   "#include \"vslot_pad.h\"",
    "#include \"v4_asm_copy.h\"",
    "#pragma always_inline on",
    "#pragma inline_depth(8)",
@@ -178771,14 +178784,14 @@
    " * (event D_004EE930 to the listener at +0xCE8, then a 15-frame cooldown). */",
    "",
    "struct V4_0017E1B0 { float x, y, z, w; } __attribute__((aligned(16)));",
-   "struct M4 { V4_0017E1B0 r0, r1, r2, r3; };",
+   "struct M4_0017E1B0 { V4_0017E1B0 r0, r1, r2, r3; };",
    "",
-   "class XNode {",
+   "class XNode_0017E1B0 {",
    "public:",
    "    VPAD16(a) VPAD4(b)",
    "    virtual void Update();",
    "    char pad4[0x10 - 4];",
-   "    M4 m;",
+   "    M4_0017E1B0 m;",
    "    unsigned char dirty;",
    "};",
    "",
@@ -178800,7 +178813,7 @@
    "    unsigned char b2D;",
    "    bool b2E;",
    "    char pad2F[0x50 - 0x2F];",
-   "    XNode* node;",
+   "    XNode_0017E1B0* node;",
    "    char pad54[0x64 - 0x54];",
    "    float heading;",
    "    char pad68[0xCE0 - 0x68];",
@@ -178813,36 +178826,42 @@
    "struct Msg { char* vt; char pad4[0x20]; void* target; unsigned char kind; char pad25[0x24 - 0x21 + 3]; };",
    "",
    "extern \"C\" {",
-   "extern char D_004EE930[];",
-   "extern char D_004DCF10[];",
-   "extern char D_004DA310[];",
    "extern unsigned char g_IsMultiplayer;",
    "extern unsigned char D_005721C0;",
    "float Libc_Atan2f(float y, float x);",
    "void cGOBJ_NextFrame(Cam_0017E1B0* c, float dt);",
    "Player* cNetObj_GetPlayer(int i);",
+   "#if 0 /* merge_units */",
    "int cGameCamera_CanSee(Cam_0017E1B0* c, void* target);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0017E1B0 { extern \"C\" int cGameCamera_CanSee(Cam_0017E1B0* c, void* target); } /* merge_units */",
+   "#define cGameCamera_CanSee mu_func_0017E1B0::cGameCamera_CanSee /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cMessage_ctor_cMessageNameR(void* e, char* type);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0017E1B0 { extern \"C\" void cMessage_ctor_cMessageNameR(void* e, char* type); } /* merge_units */",
+   "#define cMessage_ctor_cMessageNameR mu_func_0017E1B0::cMessage_ctor_cMessageNameR /* merge_units */",
+   "",
    "void QueueMessage_cMessageR_cSystemP_int(void* e, void* to, int f);",
-   "void* cMessage_dtor(void* e, short f);",
    "void cGameCamera_NextFrame(Cam_0017E1B0* c, float dt);",
    "}",
    "",
    "static inline void Face(Cam_0017E1B0* c)",
    "{",
    "",
-   "    XNode* n = c->node;",
+   "    XNode_0017E1B0* n = c->node;",
    "    V4_0017E1B0 f;",
    "    if (n->dirty) n->Update();",
    "    {",
-   "        M4* m = (M4*)((char*)n + 0x10);",
+   "        M4_0017E1B0* m = (M4_0017E1B0*)((char*)n + 0x10);",
    "        /* 128-bit lq/sq quadword copy; the volatile asm also keeps MW's materialised bools below */",
    "        { V4_0017E1B0* d = &f; const V4_0017E1B0* s = &m->r1; __int128 t; asm volatile { lq t, 0(s); sq t, 0(d) } }",
    "    }",
    "    /* volatile read: retail loads f.y in the call delay slot */",
    "    c->heading = Libc_Atan2f(f.x, *(volatile float*)&f.y);",
    "}",
-   "static inline M4* Xf(XNode* n) { if (n->dirty) n->Update(); return &n->m; }",
+   "static inline M4_0017E1B0* Xf(XNode_0017E1B0* n) { if (n->dirty) n->Update(); return &n->m; }",
    "",
    "static inline bool Standing(Cam_0017E1B0* o) { bool r = false; if (o->b2D && o->b2C) r = true; return r; }",
    "static inline bool Alive(Cam_0017E1B0* o) { bool r = false; if (Standing(o) && ((o->b2E != 0) ^ 1)) r = true; return r; }",
@@ -178883,6 +178902,8 @@
    "        }",
    "    }",
    "}",
+   "#undef cGameCamera_CanSee /* merge_units */",
+   "#undef cMessage_ctor_cMessageNameR /* merge_units */",
    "static inline void merge_flush_func_0017E1B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017E1B0 */",
@@ -178976,7 +178997,12 @@
    "void cGOBJ_CreateXform(Cam_17E3F0*, void*, int);",
    "void cCollisionRoutine_cBox_ctor(void*);",
    "V4c_0017E3F0* cVector_GetZero(void);",
+   "#if 0 /* merge_units */",
    "void cVector_ctor_cVectorR(V4c_0017E3F0* d, const V4c_0017E3F0* s);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0017E3F0 { extern \"C\" void cVector_ctor_cVectorR(V4c_0017E3F0* d, const V4c_0017E3F0* s); } /* merge_units */",
+   "#define cVector_ctor_cVectorR mu_func_0017E3F0::cVector_ctor_cVectorR /* merge_units */",
+   "",
    "void cQuaternion_ctor_void(V4c_0017E3F0*);",
    "void cArray_cVector_ctor(V4c_0017E3F0*);",
    "V4c_0017E3F0 cVector_Get0001(void);",
@@ -178996,7 +179022,12 @@
    "void cMatrix_SetAxes(Mtx_17E3F0* m, V4c_0017E3F0* a, V4c_0017E3F0* b, V4c_0017E3F0* c);",
    "void cMatrix_SetTranslation(Mtx_17E3F0* m, V4c_0017E3F0* t);",
    "void cGOBJ_DestroyXform(Cam_17E3F0*);",
+   "#if 0 /* merge_units */",
    "void cGOBJ_UpdateMotion(Cam_17E3F0*, float);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0017E3F0 { extern \"C\" void cGOBJ_UpdateMotion(Cam_17E3F0*, float); } /* merge_units */",
+   "#define cGOBJ_UpdateMotion mu_func_0017E3F0::cGOBJ_UpdateMotion /* merge_units */",
+   "",
    "}",
    "",
    "extern \"C\" {",
@@ -179007,6 +179038,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_0017E3F0 { extern \"C\" Pair_17E3F0* cQuatVec_ctor_cQuatVecR(Pair_17E3F0* d, const Pair_17E3F0* s); } /* merge_units */",
    "#define cQuatVec_ctor_cQuatVecR mu_func_0017E3F0::cQuatVec_ctor_cQuatVecR /* merge_units */",
+   "",
    "",
    "}",
    "static inline const Pair_17E3F0& IdentPl_17E3F0(void)",
@@ -179168,6 +179200,8 @@
    "    self->bCE4 = 0;",
    "    return self;",
    "}",
+   "#undef cVector_ctor_cVectorR /* merge_units */",
+   "#undef cGOBJ_UpdateMotion /* merge_units */",
    "#undef cQuatVec_ctor_cQuatVecR /* merge_units */",
    "static inline void merge_flush_func_0017E3F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -179181,12 +179215,20 @@
    "extern void cSplinedMotion_cVector_UpdateVelocity();",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSplinedMotion_cVector_UpdateSplinePoints();",
    "#endif /* merge_units */",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "extern void cSplinedMotion_float_UpdateSplinePoints();",
+   "#endif /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "extern void cSplinedMotion_float_UpdateVelocity();",
+   "#endif /* merge_units */",
+   "",
    "extern void cSplinedMotion_float_FixUpResultOfSplineEvaluation();",
    "extern void cSplinedMotion_cVector_FixUpResultOfSplineEvaluation();",
    "extern void cSplinedMotion_float_dtor();",
@@ -179225,8 +179267,12 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017EB50 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",

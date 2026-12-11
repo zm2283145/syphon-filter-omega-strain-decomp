@@ -10,6 +10,22 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 114: gameCamera data-owning join
+
+`gameCamera.c` absorbs `gameCamera_2.c`, taking the module from five
+active sources to four. Scoped declarations preserve both restart
+calls, and the original source header anchors the Korean hunk.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all prior code matches, both Korean data
+anchors, and all 8,466 physical data block statuses per region. The
+joined unit retains three matched blocks (110 bytes) and one
+previously ambiguous eight-byte block in both regions. Weighted data
+credit drops one point per region because the same bytes are now
+scored together (111 points vs. 112 across the former two units).
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round114`.
+
 ## Round 113: map in one source
 
 `map.c` absorbs `map_2.c`, leaving one active source with all 28

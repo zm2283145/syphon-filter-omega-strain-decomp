@@ -1703,15 +1703,6 @@
       "D_004DCD70"
     ]
   },
-  "SFOGame/Source/gameCamera_2": {
-    "merge_data/d_0048A168": [
-      "dat_0048A168"
-    ],
-    "merge_data/d_004DA380": [
-      "D_004DA380",
-      "D_004DA3B0"
-    ]
-  },
   "SFOGame/Source/humanAnimData_5": {
     "merge_data/d_004A2FD8": [
       "@245",
@@ -4484,6 +4475,18 @@
     ],
     "merge_data/d_0049F388": [
       "D_0049F388"
+    ]
+  },
+  "SFOGame/Source/gameCamera": {
+    "merge_data/d_0048A168": [
+      "dat_0048A168"
+    ],
+    "merge_data/d_0049CEC8": [
+      "D_0049CEC8"
+    ],
+    "merge_data/d_004DA380": [
+      "D_004DA380",
+      "D_004DA3B0"
     ]
   }
 }

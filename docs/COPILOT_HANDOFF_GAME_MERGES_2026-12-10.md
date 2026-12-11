@@ -1,5 +1,24 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 106: GuiSubTitleDisplay consolidated
+
+`GuiSubTitleDisplay.c` absorbs `GuiSubTitleDisplay_2.c`, leaving one
+active source. Keeping the vector insertion body in C preserves its
+original code generation; its C++ caller keeps the existing argument
+view through a scoped C-linkage declaration. The destructor and list
+helpers keep their retail linkage.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain every distinct prior code match, all 8,466 data
+blocks per region, and both Korean data anchors. The two former
+subtitle units now contribute one receipt for the same regional
+`AllocGuard` destructor.
+
+The inventory now records 202 single-file modules, 69 split modules,
+629 active named game C files, and 358 remaining joins.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round106`.
+
 ## Round 105: scriptUtils, tank, and GuiSubTitleDisplay joins
 
 `scriptUtils_6.c` absorbs `scriptUtils_18.c` and `scriptUtils_19.c`.

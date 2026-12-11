@@ -147597,8 +147597,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSubTitleDisplay_2.c",
-  "line": 79,
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1162,
   "before": [
    "    int i;",
    "    for (i = 0; i < s->v.count; i++) {",
@@ -147631,8 +147631,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSubTitleDisplay_2.c",
-  "line": 113,
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1196,
   "before": [
    "extern \"C\" void GuiSubTitleDisplay_Clear(S_459450* s)",
    "{",
@@ -147665,8 +147665,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSubTitleDisplay_2.c",
-  "line": 148,
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1230,
   "before": [
    "static inline void Clear_459500(S_459500* s)",
    "{",
@@ -147699,8 +147699,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiSubTitleDisplay_2.c",
-  "line": 165,
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1247,
   "before": [
    "    if (!text || !*text)",
    "        return 0;",
@@ -147720,7 +147720,7 @@
    "    s->buf = p;",
    "    Libc_Strcpy((char*)s->buf, text);",
    "    s->n = 0;",
-   "    if (!GuiSubTitleDisplay_Atomize(s))",
+   "    if (!GuiSubTitleDisplay_Atomize((SubDisp*)s))",
    "        return 0;"
   ],
   "after_new": [
@@ -147728,7 +147728,7 @@
    "    s->buf = p;",
    "    Libc_Strcpy((char*)s->buf, text);",
    "    s->n = 0;",
-   "    if (!GuiSubTitleDisplay_Atomize(s))",
+   "    if (!GuiSubTitleDisplay_Atomize((SubDisp*)s))",
    "        return 0;"
   ]
  },

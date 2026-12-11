@@ -161472,7 +161472,7 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_2.c",
+  "file": "src/SFOGame/Source/NetNPC.c",
   "line": 2,
   "before": [
    "/*"
@@ -161481,14 +161481,14 @@
    " * SFOGame/Source/NetNPC: 4 files, 002D2D50-002D2EE0"
   ],
   "new": [
-   " * SFOGame/Source/NetNPC: 29 files, 002D2D50-002D2F60"
+   " * SFOGame/Source/NetNPC: 68 files, 002D2C20-002D6250"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_002D2D50 */",
+   "/* merge_units: begin cNetNPC_GetNextNode */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -161496,13 +161496,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_002D2D50 */",
+   "/* merge_units: begin cNetNPC_GetNextNode */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_2.c",
-  "line": 67,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 181,
   "before": [
    "        cNPC_RestrictMovementToNodeGroup(o, n);",
    "    cNetNPCMsgs_SendMessage(o->net, 0x2F, 8, *(volatile int*)&n->netId, 0, 0, 0);",
@@ -161875,12 +161875,12 @@
    "    unsigned char rest : 5;",
    "} Linked208;",
    "",
-   "extern void* cAIPathData_GetNode(int handle);",
+   "extern int cAIPathData_GetNode(int handle);",
    "",
    "/* Stores the handle, resolves it and marks the object linked. */",
    "void cNetNPC_NetTeleport(Linked208* obj, int handle) {",
    "    obj->handle = handle;",
-   "    obj->resolved = cAIPathData_GetNode(handle);",
+   "    obj->resolved = (void*)cAIPathData_GetNode(handle);",
    "    obj->linked = 1;",
    "}",
    "static inline void merge_flush_func_002D3640(void) {} /* merge_units */",
@@ -161983,12 +161983,26 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002D3880 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_002D3900 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\"",
+   "",
+   "typedef struct Obj2D3 { char pad[0x30]; void* owner; } Obj2D3;"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_002D3900 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\"",
+   "",
+   "typedef struct Obj2D3 { char pad[0x30]; void* owner; } Obj2D3;"
+  ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_3.c",
-  "line": 44,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 688,
   "before": [
    " * until real names are known.",
    " */",
@@ -162021,8 +162035,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_3.c",
-  "line": 46,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 690,
   "before": [
    "",
    "#include \"loose02_types.h\"",
@@ -162055,8 +162069,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_3.c",
-  "line": 47,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 691,
   "before": [
    "#include \"loose02_types.h\"",
    "",
@@ -162091,8 +162105,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_3.c",
-  "line": 129,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 773,
   "before": [
    "/* merge_units: end func_002D3B10 */",
    "",
@@ -162125,8 +162139,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_3.c",
-  "line": 127,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 771,
   "before": [
    "static inline void merge_flush_func_002D3B10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -162161,8 +162175,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_3.c",
-  "line": 169,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 813,
   "before": [
    "/* merge_units: end func_002D3C20 */",
    "",
@@ -162195,8 +162209,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/NetNPC_3.c",
-  "line": 167,
+  "file": "src/SFOGame/Source/NetNPC.c",
+  "line": 811,
   "before": [
    "static inline void merge_flush_func_002D3C20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",

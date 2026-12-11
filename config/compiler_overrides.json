@@ -908,7 +908,6 @@
   "SFOGame/Source/tank_10": "cwps2-3.0b38",
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionList_5": "cwps2-3.0b38",
-  "SFOGame/Source/NetNPC": "cwps2-3.0b38",
   "SFOGame/Source/NetTargetInfo": "cwps2-3.0b38",
   "SFOGame/Source/NetRemoveHudObjectiveMsg": "cwps2-3.0b38",
   "SFOGame/Source/enableSuperJumpMsg": "cwps2-3.0b38",
@@ -1350,7 +1349,6 @@
   "SFOGame/Source/GameGOBJ_2": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineConnect": "cwps2-3.0b38",
-  "SFOGame/Source/NetNPC_5": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/scriptManager_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/scriptManager_3": "cwps2-3.0b38",
@@ -1388,7 +1386,6 @@
   "SFOGame/Source/Loader": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_10": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_12": "cwps2-3.0b38",
-  "SFOGame/Source/NetNPC_2": "cwps2-3.0b38",
   "SFOGame/Source/targetManager_3": "cwps2-3.0b50",
   "SFOGame/Source/tank": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_5": "cwps2-3.0b38",
@@ -1529,7 +1526,6 @@
   "Libs/SFOLib/Source/DME": "cwps2-3.0b38",
   "SFOGame/Source/player_2": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
-  "SFOGame/Source/NetNPC_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard_2": "cwps2-3.0b38",
   "main/game/game_3": "cwps2-3.0b38",
   "SFOGame/Source/ai_2": "cwps2-3.0b38",
@@ -1672,5 +1668,6 @@
   "SFOGame/Source/bullet": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetAgencyCell": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionLobbyScreen": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineConnect_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiOnlineConnect_2": "cwps2-3.0b38",
+  "SFOGame/Source/NetNPC": "cwps2-3.0b38"
 }

@@ -1,5 +1,25 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 100: NetNPC consolidated
+
+`NetNPC.c` absorbs `NetNPC_2.c`, `NetNPC_3.c`, and `NetNPC_5.c`,
+leaving one active mw38 source. Scoped C-linkage views preserve the
+legacy call signatures, and the activation and frame code share their
+vector and matrix layouts. Explicit integer member copies in
+`cNetNPC_NextFrame` retain the original iterator-copy instructions.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches and all 8,466 physical
+data blocks each, including both Korean compiled anchors. Weighted
+data credit remains 298,708 for PAL and 296,983 for Korean.
+
+There are now 3,286 compilation units, 642 named game C files and
+201 single-file named game modules; 70 modules remain split.
+`GuiEquipmentSetup` was not changed; its next join still has an
+incompatible `GuiEquipmentSetup_ManRender` declaration.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round100`.
+
 ## Round 99: GuiOnlineConnect tail consolidated
 
 `GuiOnlineConnect_2.c` absorbs `GuiOnlineConnect_3.c`, leaving two

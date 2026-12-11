@@ -356,7 +356,6 @@ segments:
       - [0x05CC70, c, SFOGame/Source/path]
       - [0x060220, c, SFOGame/Source/path_3]
       - [0x063330, c, SFOGame/Source/path_4]
-      - [0x064780, c, SFOGame/Source/path_6]
       - [0x064B00, c, SFOGame/Source/path_42]
       - [0x065200, c, main/func_00165200]
       - [0x065250, c, main/func_00165250]

@@ -326473,7 +326473,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 1175,
+  "line": 1221,
   "before": [
    "        push16(arg0, &sp6C, temp_v1);",
    "        var_s2 += 1;",
@@ -326510,7 +326510,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 1185,
+  "line": 1231,
   "before": [
    "    g_NpcRegionTable = -1;",
    "#else",
@@ -333038,6 +333038,7 @@
    "",
    "",
    "",
+   "",
    "void cPathRequest_UpdateLOSResult(CxRouteSearch* self, unsigned char* blocked) { extern void cPathRequest_AddStartNodeToList(CxRouteSearch*, int); /* merge_units */",
    "    unsigned char state = self->state;",
    "    if (state == 2) {",
@@ -333078,6 +333079,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cInsertList_cNodeIndex_dtor();",
    "#endif /* merge_units */",
@@ -333088,6 +333090,7 @@
    "struct Obj_3A3210* cInsertList_cNodeIndex_dtor(struct Obj_3A3210* self, short deleteFlag); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cInsertList_cNodeIndex_cStartNode_dtor();",
    "#endif /* merge_units */",
@@ -333096,6 +333099,7 @@
    "struct VtableChainObject; /* merge_units */",
    "#pragma pop /* merge_units */",
    "struct VtableChainObject* cInsertList_cNodeIndex_cStartNode_dtor(struct VtableChainObject* self, short deleteFlag); /* merge_units */",
+   "",
    "",
    "",
    "extern void * const D_004D9720[];",
@@ -333155,6 +333159,7 @@
    "",
    "",
    "",
+   "",
    "void __destroy_array(void* arr, void* dtor, int size, int n);",
    "void operator_delete(void* p);",
    "S_3730* cNodeRequest_dtor(S_3730* self, short del)",
@@ -333208,7 +333213,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 325,
+  "line": 330,
   "before": [
    "/* merge_units: end func_00163730 */",
    "",
@@ -333249,12 +333254,14 @@
    "",
    "",
    "",
+   "",
    "extern void * const D_004D9700[];",
    "extern void * const D_004D9710[];",
    "#if 0 /* merge_units */",
    "extern \"C\" void* const D_004D9720[];",
    "#endif /* merge_units */",
    "#define D_004D9720 (*(void * const (*)[])&D_004D9720) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -333307,7 +333314,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 393,
+  "line": 400,
   "before": [
    "#define D_004D9720 (*(void * const (*)[])&D_004D9720) /* merge_units */",
    "/*",
@@ -333339,7 +333346,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 395,
+  "line": 402,
   "before": [
    " * Matched functions (byte-identical with the retail executable).",
    " * Constructor that only installs vtables (base to derived).",
@@ -333452,7 +333459,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 474,
+  "line": 481,
   "before": [
    "    self->second.unk04 = second;",
    "    self->second.unk08 = first;",
@@ -333538,7 +333545,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 530,
+  "line": 537,
   "before": [
    "/* Deleting destructor: restore the vtable chain, optionally delete. */",
    "DEFINE_VTABLE_CHAIN_DTOR2_PV(cInsertList_cNodeIndex_cStartNode_dtor, D_004D9730, D_004D9720)",
@@ -333575,12 +333582,14 @@
    "extern char D_004ED9D0 []; /* merge_units */",
    "#define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */",
    "",
+   "",
    "extern int g_VideoFrameCounter;",
    "#if 0 /* merge_units */",
    "extern int g_NpcRegionTable[];",
    "#endif /* merge_units */",
    "extern char g_NpcRegionTable []; /* merge_units */",
    "#define g_NpcRegionTable (*(int (*)[])&g_NpcRegionTable) /* merge_units */",
+   "",
    "",
    "unsigned char cPathRequest_Update(CxRuReq*);",
    "unsigned char cNodeRequest_Update(CxRuReq*);",
@@ -333591,12 +333600,14 @@
    "namespace mu_func_00163AD0 { extern \"C\" void std_list_deleter_voidPtr_erase_listdeleter(CxRuIt*,CxRuList*,CxRuIt*); } /* merge_units */",
    "#define std_list_deleter_voidPtr_erase_listdeleter mu_func_00163AD0::std_list_deleter_voidPtr_erase_listdeleter /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cPathSystem_FreeRequest(CxRuManager*,CxRuReq*);",
    "#endif /* merge_units */",
    "void cPathSystem_FreeRequest(PathReceiver* self, int value); /* merge_units */",
    "namespace mu_func_00163AD0 { extern \"C\" void cPathSystem_FreeRequest(CxRuManager*,CxRuReq*); } /* merge_units */",
    "#define cPathSystem_FreeRequest mu_func_00163AD0::cPathSystem_FreeRequest /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -333667,6 +333678,7 @@
    "",
    "",
    "",
+   "",
    "void std_list_imp_voidPtr_remove_if(CxRelList*,CxRelPredicate);"
   ],
   "after": [
@@ -333688,7 +333700,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 647,
+  "line": 659,
   "before": [
    "",
    "",
@@ -333745,7 +333757,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 674,
+  "line": 686,
   "before": [
    "                cPathSystem_FreeRequest(self,cur.link->req);",
    "                ErWrap(&self->queue,&cur.link->req);",
@@ -333788,12 +333800,14 @@
    "namespace mu_func_00163E20 { extern \"C\" void std_list_cPathSystemRequestPtr_begin_void_2(CxIqIt*,CxIqList*); } /* merge_units */",
    "#define std_list_cPathSystemRequestPtr_begin_void_2 mu_func_00163E20::std_list_cPathSystemRequestPtr_begin_void_2 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxIqIt*,CxIqIt*);",
    "#endif /* merge_units */",
    "extern \"C\" Word* cConstLListIterator_cPathSystemRequestPtr_ctor(Word* dst, Word* src); /* merge_units */",
    "namespace mu_func_00163E20 { extern \"C\" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxIqIt*,CxIqIt*); } /* merge_units */",
    "#define cConstLListIterator_cPathSystemRequestPtr_ctor mu_func_00163E20::cConstLListIterator_cPathSystemRequestPtr_ctor /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern \"C\" void std_list_cPathSystemRequestPtr_end_void_2(CxIqIt*,CxIqList*);",
@@ -333803,6 +333817,7 @@
    "extern \"C\" void std_list_cPathSystemRequestPtr_end_void_2(IterRet* out, IterContainer* c); /* merge_units */",
    "namespace mu_func_00163E20 { extern \"C\" void std_list_cPathSystemRequestPtr_end_void_2(CxIqIt*,CxIqList*); } /* merge_units */",
    "#define std_list_cPathSystemRequestPtr_end_void_2 mu_func_00163E20::std_list_cPathSystemRequestPtr_end_void_2 /* merge_units */",
+   "",
    "",
    "static inline CxIqActor* CxIq_Get(CxIqReq* req){bool isNull;bool ok;CxIqActor* actor;actor=req->actor;isNull=!actor;ok=true;if(!isNull)if(actor->serial!=req->serial)ok=false;return ok ? actor:0;}",
    "static inline void CxIq_Begin0(CxIqIt*out,CxIqList*l){CxIqIt temp;std_list_cPathSystemRequestPtr_begin_void_2(&temp,l);cConstLListIterator_cPathSystemRequestPtr_ctor(out,&temp);}",
@@ -333845,7 +333860,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 740,
+  "line": 755,
   "before": [
    "            }",
    "            cur.link=cur.link->prev;",
@@ -333883,7 +333898,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 746,
+  "line": 761,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef std_list_cPathSystemRequestPtr_begin_void_2 /* merge_units */",
@@ -333917,7 +333932,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 776,
+  "line": 791,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "static inline void merge_flush_func_00163F90(void) {} /* merge_units */",
@@ -333951,7 +333966,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 781,
+  "line": 796,
   "before": [
    "/*",
    " * SFOGame/Source/path: 11 files, 00163FA0-00164180",
@@ -333986,7 +334001,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 784,
+  "line": 799,
   "before": [
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -334024,7 +334039,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 792,
+  "line": 807,
   "before": [
    "/* Return the begin iterator. */",
    "DEFINE_ITER_BEGIN(std_list_cPathSystemRequestPtr_begin_void_2)",
@@ -334058,7 +334073,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 795,
+  "line": 810,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00163FA0 */",
@@ -334119,11 +334134,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxHpIt*,CxHpIt*);",
    "#endif /* merge_units */",
    "namespace mu_func_00163FD0 { extern \"C\" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxHpIt*,CxHpIt*); } /* merge_units */",
    "#define cConstLListIterator_cPathSystemRequestPtr_ctor mu_func_00163FD0::cConstLListIterator_cPathSystemRequestPtr_ctor /* merge_units */",
+   "",
    "",
    "",
    "static inline CxHpActor* CxHp_Get(CxHpReq* req){bool isNull;bool ok;CxHpActor* actor;actor=req->actor;isNull=!actor;ok=true;if(!isNull)if(actor->serial!=req->serial)ok=false;return ok ? actor:0;}",
@@ -334162,7 +334179,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 835,
+  "line": 852,
   "before": [
    "        CxHpIt converted;",
    "        Conv1(&converted,&self->queue);",
@@ -334194,7 +334211,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 836,
+  "line": 853,
   "before": [
    "        Conv1(&converted,&self->queue);",
    "        int id=CxHp_Get(converted.link->req)->serial;",
@@ -334228,7 +334245,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 839,
+  "line": 856,
   "before": [
    "            result=Pending0(&self->queue);",
    "        }",
@@ -334264,7 +334281,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 843,
+  "line": 860,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -334298,7 +334315,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 845,
+  "line": 862,
   "before": [
    "#undef std_list_cPathSystemRequestPtr_begin_void_2 /* merge_units */",
    "#undef cConstLListIterator_cPathSystemRequestPtr_ctor /* merge_units */",
@@ -334332,7 +334349,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 847,
+  "line": 864,
   "before": [
    "static inline void merge_flush_func_00163FD0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -334393,7 +334410,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 851,
+  "line": 868,
   "before": [
    "/* merge_units: begin func_001640B0 */",
    "#pragma push /* merge_units */",
@@ -334459,7 +334476,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 865,
+  "line": 882,
   "before": [
    "    if (t)",
    "        p = &t->serial;",
@@ -334496,7 +334513,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 870,
+  "line": 887,
   "before": [
    "    }",
    "    self->serial = *p;",
@@ -334526,7 +334543,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 871,
+  "line": 888,
   "before": [
    "    self->serial = *p;",
    "    if (t)",
@@ -334589,7 +334606,7 @@
  },
  {
   "file": "src/SFOGame/Source/path_4.c",
-  "line": 902,
+  "line": 919,
   "before": [
    "    PathListLink* result;",
    "    PathListLink* end = &list->head;",
@@ -334608,9 +334625,14 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1296,
   "before": [
+   "MSG_CLONE_END",
+   "static inline void merge_flush_func_00164670(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00164670 */",
+   "",
    "/*"
   ],
   "old": [
@@ -334624,7 +334646,7 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0015D680 */",
+   "/* merge_units: begin func_00164780 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -334637,8 +334659,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 7,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1301,
   "before": [
    "/*",
    " * SFOGame/Source/path: 5 files, 00164780-001647E0",
@@ -334656,10 +334678,10 @@
   "after": [
    "#pragma push /* merge_units */",
    "#include \"types.h\"",
-   "#pragma cplusplus on",
-   "typedef struct F8Elem_15D { int obj; int pad; } F8Elem_15D;",
-   "struct F8It_15D {",
-   "    F8Elem_15D* p;"
+   "",
+   "typedef struct LNode { struct LNode* unk0; struct LNode* prev; struct LNode* next; } LNode;",
+   "typedef struct LOwner { char pad[8]; LNode* node; char pad2[0x10]; int count; } LOwner;",
+   ""
   ],
   "after_new": [
    "#pragma push /* merge_units */",
@@ -334671,8 +334693,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 10,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1304,
   "before": [
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -334730,8 +334752,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 17,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1311,
   "before": [
    "typedef struct LNode { struct LNode* unk0; struct LNode* prev; struct LNode* next; } LNode;",
    "typedef struct LOwner { char pad[8]; LNode* node; char pad2[0x10]; int count; } LOwner;",
@@ -334782,8 +334804,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 27,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1321,
   "before": [
    "    next = node->next;",
    "    next->prev = prev;",
@@ -334817,8 +334839,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 30,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1324,
   "before": [
    "    self->count--;",
    "    return node;",
@@ -334851,8 +334873,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 32,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1326,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -334885,8 +334907,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 34,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1328,
   "before": [
    "static inline void merge_flush_func_00164780(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -334932,8 +334954,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 37,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1331,
   "before": [
    "",
    "/* merge_units: begin func_001647B0 */",
@@ -334967,8 +334989,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 40,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1334,
   "before": [
    "typedef struct LNode_001647B0 { int unk0; struct LNode_001647B0* next; struct LNode_001647B0* prev; } LNode_001647B0;",
    "typedef struct LOwner_001647B0 { char pad[8]; LNode_001647B0* node; char pad2[0x10]; int count; } LOwner_001647B0;",
@@ -335009,8 +335031,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 50,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1344,
   "before": [
    "    prev = node->prev;",
    "    prev->next = next;",
@@ -335072,8 +335094,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 55,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1349,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -335115,8 +335137,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 62,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1356,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma push",
@@ -335198,8 +335220,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 74,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1368,
   "before": [
    "    E_47E0* end() { return data + count; }",
    "};",
@@ -335248,8 +335270,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 79,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1373,
   "before": [
    "{",
    "    if (v->size() < n)",
@@ -335283,8 +335305,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 84,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1378,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -335355,8 +335377,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 91,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1385,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -335400,8 +335422,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/path_6.c",
-  "line": 111,
+  "file": "src/SFOGame/Source/path_4.c",
+  "line": 1405,
   "before": [
    "extern \"C\" { char D_0049C230[] = \"allocator.hh\"; }",
    "",

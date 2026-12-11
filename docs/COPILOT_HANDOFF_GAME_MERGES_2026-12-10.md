@@ -1,5 +1,27 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 109: path join and vector helper name
+
+`path_4.c` absorbs `path_6.c`, taking `path` from five active sources
+to four. A scoped C-linkage declaration keeps the allocator caller's
+existing argument view, and the original source contexts preserve
+the Korean hunks.
+
+`func_001E53F0` is now `Vec4_CopyWithZ` in the definition, caller, and
+three symbol maps. This is a descriptive name, not a recovered
+original symbol. The AnimScalar candidate remains unnamed.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all prior matches, including both Korean data
+anchors and all 8,466 data blocks per region. The inventory lists 625
+active named game C files and 354 remaining joins.
+
+The `map_2`/`map_4` seam still has overlapping vector types after
+the global declaration conflicts were scoped. The additional
+`ai`, `hotbox`, `humanAnimData`, and `scriptUtils` probes did not match.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round109`.
+
 ## Round 108: path join
 
 `path_4.c` absorbs `path_32.c`, taking `path` from six active sources

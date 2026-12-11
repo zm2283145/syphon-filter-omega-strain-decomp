@@ -890,6 +890,7 @@ AnimScalar_RestartTimer = 0x001E5270; // type:func
 AnimScalar_RescaleSlopes = 0x001E5280; // type:func
 Quat_InverseTransformPoint = 0x001E52E0; // type:func
 Plane_HeightAt = 0x001E53A0; // type:func
+Vec4_CopyWithZ = 0x001E53F0; // type:func
 cCollisionProbe_Ray_ctor = 0x001E5550; // type:func
 cVector_opAddAssign = 0x001E5610; // type:func
 cSkaAnimAnchor_GetSkeletonTargetTransform = 0x001E56A0; // type:func

@@ -299,7 +299,7 @@ V4* cVector_ctor_float_float_float_float(V4*, float, float, float, float);
 float cPlane_C(V4*);
 float Plane_HeightAt(V4*, V4*);
 VV cVector_Copy_WSet0(V4*);
-VV func_001E53F0(float, void*, V4*, V4*);
+VV Vec4_CopyWithZ(float, void*, V4*, V4*);
 }
 struct St_L { VV a; VV b; float c; };
 static inline void ZQ_L(void* v) { asm { sq zero, 0(v) } }
@@ -872,7 +872,7 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                 V4* p70 = &lE70; V4* pv30 = &res.v30;
                 Cp2d_L(&lE60, &lE90, &lE60, &res.v50); Q1_L(p70, pv30);
                 c015 = 0.15f; n025 = -0.25f; n10 = -10.0f; n20 = -20.0f;
-                SubTo_L(&lE50, (V4*)&func_001E53F0(*(float*)((char*)p + 0xD8), &s40, p70, pv30), a3);
+                SubTo_L(&lE50, (V4*)&Vec4_CopyWithZ(*(float*)((char*)p + 0xD8), &s40, p70, pv30), a3);
                 V4* n = (V4*)&s40.b;
                 if (!IsZero4_L(n)) {
                     V4 pl1, pl2;

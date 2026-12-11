@@ -10,6 +10,20 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 115: NIEvent data-owning join
+
+`NIEvent_2.c` absorbs `NIEvent_8.c`, taking the attributed module
+from six active sources to five, including two legacy units. The
+joined unit owns five matched data blocks in each region.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all distinct code matches, both Korean data
+anchors, unchanged weighted data credit, and all 8,466 physical data
+block statuses per region. The two former `AllocGuard` destructor
+receipts for the same retail address become one in each region.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round115`.
+
 ## Round 114: gameCamera data-owning join
 
 `gameCamera.c` absorbs `gameCamera_2.c`, taking the module from five

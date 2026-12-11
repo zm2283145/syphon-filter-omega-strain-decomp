@@ -1511,7 +1511,6 @@
   "SFOGame/Source/humanIk_2": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_6": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_9": "cwps2-3.0b38",
-  "SFOGame/Source/NIEvent_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj_3": "cwps2-3.0b38",
   "SFOGame/Source/terrain": "cwps2-3.0b38",
@@ -1644,7 +1643,6 @@
   "SFOGame/Source/GuiOnlineConnect_2": "cwps2-3.0b38",
   "SFOGame/Source/NetNPC": "cwps2-3.0b38",
   "SFOGame/Source/Node": "cwps2-3.0b38",
-  "SFOGame/Source/NIEvent_8": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_7": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
@@ -1654,5 +1652,6 @@
   "SFOGame/Source/human_130": "cwps2-3.0b38",
   "SFOGame/Source/Loader_6": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera": "cwps2-3.0b38"
+  "SFOGame/Source/gameCamera": "cwps2-3.0b38",
+  "SFOGame/Source/NIEvent_2": "cwps2-3.0b38"
 }

@@ -1644,7 +1644,7 @@
   {
    "name": "cNIEventBase_NumChildrenActive",
    "symbol": "cNIEventBase_NumChildrenActive",
-   "unit": "SFOGame/Source/NIEvent_8",
+   "unit": "SFOGame/Source/NIEvent_2",
    "region_address": "0x0025A320",
    "us_address": "0x0023D810",
    "size": 628,
@@ -7382,12 +7382,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/NIEvent_4",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/NIEvent_8",
    "region_address": "0x0012F7A0",
    "size": 120
   },

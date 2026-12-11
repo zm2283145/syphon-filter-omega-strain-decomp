@@ -1177,7 +1177,6 @@
   "lib/medius/medius_117": "ee-gcc2.96-G0",
   "lib/medius/medius_118": "ee-gcc2.96-G0",
   "lib/mc2fat/mc2fat": "ee-gcc2.96-G0",
-  "SFOGame/Source/targetManager": "cwps2-3.0b38",
   "SFOGame/Source/fire": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_6": "cwps2-3.0b38",
   "SFOGame/Source/gameCameraCollision": "cwps2-3.0b38",
@@ -1417,7 +1416,6 @@
   "SFOGame/Source/GameGOBJ": "cwps2-3.0b38",
   "SFOGame/Source/activation": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_5": "cwps2-3.0b38",
-  "SFOGame/Source/hud_3": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_7": "cwps2-3.0b38",
@@ -1643,7 +1641,7 @@
   "SFOGame/Source/hud_5": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
-  "SFOGame/Source/targetManager_2": "cwps2-3.0b50",
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
+  "SFOGame/Source/targetManager": "cwps2-3.0b50",
   "SFOGame/Source/hud": "cwps2-3.0b38"
 }

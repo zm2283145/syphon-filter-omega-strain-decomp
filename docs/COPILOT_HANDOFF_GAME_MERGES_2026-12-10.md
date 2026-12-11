@@ -14,6 +14,20 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 123: single-file target manager and HUD reduction
+
+`targetManager.c` absorbs `targetManager_2.c`, leaving one active source
+with its owned data. `hud.c` absorbs `hud_3.c`, leaving two active sources.
+Scoped target manager types and HUD canvas declarations preserve the
+original code generation; historical boundaries anchor the Korean hunks.
+
+The US executable is byte-identical to retail. PAL and Korean retain all
+prior code matches, both Korean data anchors, and all 8,466 physical data
+block statuses per region, with unchanged weighted data credit. All three
+ByteMatch reports were regenerated with the joins.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round123`.
+
 ## Round 122: NIEvent and HUD main-source joins
 
 `NIEvent.c` absorbs `NIEvent_2.c`, leaving four attributed sources.

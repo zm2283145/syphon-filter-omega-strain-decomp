@@ -1014,7 +1014,7 @@
   {
    "name": "cHud_ClearCallout",
    "symbol": "cHud_ClearCallout",
-   "unit": "SFOGame/Source/hud_3",
+   "unit": "SFOGame/Source/hud",
    "region_address": "0x002389E0",
    "us_address": "0x00242B40",
    "size": 644,
@@ -1023,7 +1023,7 @@
   {
    "name": "cHud_SetCallout",
    "symbol": "cHud_SetCallout",
-   "unit": "SFOGame/Source/hud_3",
+   "unit": "SFOGame/Source/hud",
    "region_address": "0x00238E40",
    "us_address": "0x00242FA0",
    "size": 1184,

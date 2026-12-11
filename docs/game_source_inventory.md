@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 122 verified | 271 | 203 | 68 | 610 | 339 |
+| Round 123 verified | 271 | 204 | 67 | 608 | 337 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -11,13 +11,13 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ## Newly in one source file
 
-`fstream`, `gameobj`, `guiCanvas`, `guiInterfaceDecorator`, `guiTextListWidget`, `joystick`, `lights`, `mem`, `scriptBase`, `shadows`, `specfx`, `vu0man`, `xdrawprim`, `SFOLobby_Lobby`, `SFOLobby_Main`, `GuiMissionStatList`, `AgentData`, `backpack`, `bullet`, `frontCharacter`, `gameCanvas`, `gameSound`, `Generator`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentCreate`, `GuiAgentInfo`, `GuiAgentLoad`, `GuiAgentModify`, `GuiCommandCenter`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiEquipmentModify`, `GuiGameOptions`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionLobbyScreen`, `GuiMissionSetup`, `GuiMissionStatistics`, `GuiNetAgencyCell`, `GuiNetContacts`, `GuiNetJoinMission`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineOfflineSelect`, `GuiOnlineOptions`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `GuiSubTitleDisplay`, `GuiTitleScreen`, `GuiWeaponDisplay`, `hud_netlobby`, `hud_weapon`, `inventory`, `map`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `NetNPC`, `pickup_menu`, `playerCamera`, `taser`.
+`fstream`, `gameobj`, `guiCanvas`, `guiInterfaceDecorator`, `guiTextListWidget`, `joystick`, `lights`, `mem`, `scriptBase`, `shadows`, `specfx`, `vu0man`, `xdrawprim`, `SFOLobby_Lobby`, `SFOLobby_Main`, `GuiMissionStatList`, `AgentData`, `backpack`, `bullet`, `frontCharacter`, `gameCanvas`, `gameSound`, `Generator`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentCreate`, `GuiAgentInfo`, `GuiAgentLoad`, `GuiAgentModify`, `GuiCommandCenter`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiEquipmentModify`, `GuiGameOptions`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionLobbyScreen`, `GuiMissionSetup`, `GuiMissionStatistics`, `GuiNetAgencyCell`, `GuiNetContacts`, `GuiNetJoinMission`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineOfflineSelect`, `GuiOnlineOptions`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `GuiSubTitleDisplay`, `GuiTitleScreen`, `GuiWeaponDisplay`, `hud_netlobby`, `hud_weapon`, `inventory`, `map`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `NetNPC`, `pickup_menu`, `playerCamera`, `targetManager`, `taser`.
 
 ## By source area
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 36 | 337 |
+| SFOGame | 116 | 35 | 335 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -26,9 +26,9 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 203 |
+| 1 | 204 |
 | 2 | 7 |
-| 3 | 13 |
+| 3 | 12 |
 | 4–5 | 27 |
 | 6–9 | 12 |
 | 10 or more | 9 |
@@ -91,7 +91,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/texman` | 7 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
-| `SFOGame/Source/hud` | 8 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/Loader` | 6 | 3 |
 | `SFOGame/Source/machine` | 5 | 3 |
@@ -102,9 +101,9 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
 | `SFOGame/Source/GuiOnlineConnect` | 4 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
+| `SFOGame/Source/hud` | 8 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
-| `SFOGame/Source/targetManager` | 5 | 2 |
 
 ## In one file
 
@@ -309,6 +308,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/Rumble` | 1 | `src/SFOGame/Source/Rumble.c` |
 | `SFOGame/Source/scene` | 1 | `src/SFOGame/Source/scene.c` |
 | `SFOGame/Source/SwitchBodies` | 1 | `src/SFOGame/Source/SwitchBodies.c` |
+| `SFOGame/Source/targetManager` | 5 | `src/SFOGame/Source/targetManager.c` |
 | `SFOGame/Source/taser` | 3 | `src/SFOGame/Source/taser.c` |
 | `SFOGame/Source/terrain` | 1 | `src/SFOGame/Source/terrain.c` |
 | `SFOGame/Source/tremor` | 1 | `src/SFOGame/Source/tremor.c` |
@@ -733,7 +733,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 ### SFOGame/Source/hud
 
 - `src/SFOGame/Source/hud.c`
-- `src/SFOGame/Source/hud_3.c`
 - `src/SFOGame/Source/hud_5.c`
 
 ### SFOGame/Source/hudTargets
@@ -905,11 +904,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/tank_10.c`
 - `src/SFOGame/Source/tank_3.c`
 - `src/main/tank/tank_2886D0.c`
-
-### SFOGame/Source/targetManager
-
-- `src/SFOGame/Source/targetManager.c`
-- `src/SFOGame/Source/targetManager_2.c`
 
 ### SFOGame/Source/WaterFx
 

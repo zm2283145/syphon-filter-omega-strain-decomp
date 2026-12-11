@@ -35081,8 +35081,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hud_3.c",
-  "line": 489,
+  "file": "src/SFOGame/Source/hud.c",
+  "line": 1312,
   "before": [
    "    It_242FA0 b8;",
    "    It_242FA0 b4;",
@@ -35116,8 +35116,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hud_3.c",
-  "line": 503,
+  "file": "src/SFOGame/Source/hud.c",
+  "line": 1326,
   "before": [
    "    }",
    "    End__00242FA0(&e2, o + 0x6E8);",

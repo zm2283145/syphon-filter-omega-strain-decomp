@@ -519,7 +519,7 @@
   {
    "name": "cPathSystem_Init",
    "symbol": "cPathSystem_Init",
-   "unit": "SFOGame/Source/path_32",
+   "unit": "SFOGame/Source/path_4",
    "region_address": "0x00167740",
    "us_address": "0x001644B0",
    "size": 356,
@@ -7711,7 +7711,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/path_32",
+   "unit": "SFOGame/Source/path_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },

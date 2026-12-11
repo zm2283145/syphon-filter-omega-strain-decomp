@@ -1463,7 +1463,6 @@
   "lib/libkernl/libkernl_16": "ee-gcc2.9-991111",
   "lib/libcdvd/libcdvd_3": "ee-gcc2.9-991111",
   "lib/libgcc/libgcc_5": "ee-gcc2.96-G0",
-  "SFOGame/Source/path_4": "cwps2-3.0b38",
   "lib/usbkb/usbkb_2": "ee-gcc2.9-991111",
   "lib/libdbc/libdbc": "ee-gcc2.9-991111",
   "lib/libdbc/libdbc_2": "ee-gcc2.9-991111",
@@ -1661,6 +1660,6 @@
   "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
   "SFOGame/Source/tank": "cwps2-3.0b38",
   "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
-  "SFOGame/Source/path_32": "cwps2-3.0b38",
-  "SFOGame/Source/map_2": "cwps2-3.0b38"
+  "SFOGame/Source/map_2": "cwps2-3.0b38",
+  "SFOGame/Source/path_4": "cwps2-3.0b38"
 }

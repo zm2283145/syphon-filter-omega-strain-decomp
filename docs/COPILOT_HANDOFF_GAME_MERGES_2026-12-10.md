@@ -1,5 +1,27 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 108: path join
+
+`path_4.c` absorbs `path_32.c`, taking `path` from six active sources
+to five. Keeping the original path headers, iterator include context,
+and two string-pooling pragmas preserved the Korean hunks.
+
+The US executable is byte-identical to retail. All 306 tests pass.
+PAL and Korean retain all prior code and data matches, including
+both Korean anchors and all 8,466 data blocks per region. The inventory
+now lists 626 active named game C files and 355 remaining joins.
+
+The `map_2`/`map_4` seam still has conflicting global declarations.
+The `npc_18`/`npc_2` seam still changes `cNPC_IsTargetVisible` under
+mw38. Neither attempted join was applied.
+
+Naming candidates in `humanCollision_5.c`: `func_001E53F0` copies a
+vector and replaces Z (`Vec4_CopyWithZ`); `func_001E5260` reads the
+`AnimScalar` field at `0x0C`. These are descriptive leads, not
+recovered original symbols, and were not applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round108`.
+
 ## Round 107: path and map joins
 
 `path_32.c` absorbs `path_2.c` (seven active units become six), and

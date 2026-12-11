@@ -1983,21 +1983,6 @@
       "D_004E1AE0"
     ]
   },
-  "SFOGame/Source/path_4": {
-    "merge_data/d_0048A000": [
-      "dat_0048A000"
-    ],
-    "merge_data/d_004D9700": [
-      "D_004D9700",
-      "D_004D9710"
-    ],
-    "merge_data/d_004D9720": [
-      "D_004D9720",
-      "D_004D9730",
-      "D_004D9740",
-      "D_004D9750"
-    ]
-  },
   "lib/libdbc/libdbc": {
     "merge_data/d_0048B250": [
       "D_0048B250"
@@ -4482,6 +4467,24 @@
     ],
     "merge_data/d_004E1560": [
       "D_004E1560"
+    ]
+  },
+  "SFOGame/Source/path_4": {
+    "merge_data/d_0048A000": [
+      "dat_0048A000"
+    ],
+    "merge_data/d_0049C250": [
+      "@1132"
+    ],
+    "merge_data/d_004D9700": [
+      "D_004D9700",
+      "D_004D9710"
+    ],
+    "merge_data/d_004D9720": [
+      "D_004D9720",
+      "D_004D9730",
+      "D_004D9740",
+      "D_004D9750"
     ]
   }
 }

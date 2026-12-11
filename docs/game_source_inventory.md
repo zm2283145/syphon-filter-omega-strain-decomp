@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 120 verified | 271 | 203 | 68 | 613 | 342 |
+| Round 121 verified | 271 | 203 | 68 | 612 | 341 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 36 | 340 |
+| SFOGame | 115 | 36 | 339 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -27,8 +27,8 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 203 |
-| 2 | 6 |
-| 3 | 13 |
+| 2 | 7 |
+| 3 | 12 |
 | 4–5 | 28 |
 | 6–9 | 12 |
 | 10 or more | 9 |
@@ -97,7 +97,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/machine` | 5 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
-| `SFOGame/Source/targetManager` | 5 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
 | `Libs/SFOLib/Source/message` | 2 | 2 |
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
@@ -105,6 +104,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
+| `SFOGame/Source/targetManager` | 5 | 2 |
 
 ## In one file
 
@@ -912,7 +912,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 - `src/SFOGame/Source/targetManager.c`
 - `src/SFOGame/Source/targetManager_2.c`
-- `src/SFOGame/Source/targetManager_3.c`
 
 ### SFOGame/Source/WaterFx
 

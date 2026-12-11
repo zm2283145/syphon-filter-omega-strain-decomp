@@ -1362,13 +1362,11 @@
   "Libs/SFOLib/Source/guiSliderWidget": "cwps2-3.0b38",
   "Libs/SFOLib/Source/system": "cwps2-3.0b38",
   "Libs/SFOLib/Source/texture": "cwps2-3.0b38",
-  "SFOGame/Source/targetManager_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GenInfoObject_12": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject_9": "cwps2-3.0b38",
   "SFOGame/Source/Loader": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_10": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_12": "cwps2-3.0b38",
-  "SFOGame/Source/targetManager_3": "cwps2-3.0b50",
   "SFOGame/Source/scriptUtils_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiBitmapWidget": "cwps2-3.0b38",
   "SFOGame/Source/tank_3": "cwps2-3.0b38",
@@ -1648,5 +1646,6 @@
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b38",
   "SFOGame/Source/hud_5": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38",
-  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38"
+  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
+  "SFOGame/Source/targetManager_2": "cwps2-3.0b50"
 }

@@ -352039,8 +352039,13 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 2,
+  "line": 8,
   "before": [
+   " * SFOGame/Source/targetManager: 22 files, 0022ABC0-0022D4F0",
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   "",
    "/*"
   ],
   "old": [
@@ -352054,7 +352059,7 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0022BA30 */",
+   "/* merge_units: begin func_0022ABC0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -352068,7 +352073,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 7,
+  "line": 13,
   "before": [
    "/*",
    " * SFOGame/Source/targetManager: 6 files, 0022ABC0-0022BA30",
@@ -352282,6 +352287,7 @@
    "extern char g_Hud []; /* merge_units */",
    "#define g_Hud (*(World **)&g_Hud) /* merge_units */",
    "",
+   "",
    "extern char g_CameraObject;",
    "extern int g_HumanActorClassKey;",
    "extern float D_0048AC24;",
@@ -352297,65 +352303,87 @@
    "WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);",
    "#endif /* merge_units */",
    "void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void*); /* merge_units */",
-   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(a0) ((WNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2((a0))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l); } /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2 mu_func_0022AD30::details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2 /* merge_units */",
+   "",
    "",
    "int cLList_cCAMERA_GOBJPtr_Size_2(void* p);",
    "#if 0 /* merge_units */",
    "Cam** cLList_cCAMERA_GOBJPtr_Front(void* p);",
    "#endif /* merge_units */",
    "void* cLList_cCAMERA_GOBJPtr_Front(void*); /* merge_units */",
-   "#define cLList_cCAMERA_GOBJPtr_Front(a0) ((Cam * *)cLList_cCAMERA_GOBJPtr_Front((a0))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" Cam** cLList_cCAMERA_GOBJPtr_Front(void* p); } /* merge_units */",
+   "#define cLList_cCAMERA_GOBJPtr_Front mu_func_0022AD30::cLList_cCAMERA_GOBJPtr_Front /* merge_units */",
+   "",
    "",
    "Item* cWeapon_GetWeaponEntry(Inv* inv);",
    "#if 0 /* merge_units */",
    "int cGOBJ_Enemy(Tgt* a, Tgt* b);",
    "#endif /* merge_units */",
    "int cGOBJ_Enemy(void*, void*); /* merge_units */",
-   "#define cGOBJ_Enemy(a0, a1) (cGOBJ_Enemy((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" int cGOBJ_Enemy(Tgt* a, Tgt* b); } /* merge_units */",
+   "#define cGOBJ_Enemy mu_func_0022AD30::cGOBJ_Enemy /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(Mtx3* m, V4* v, V4* out);",
    "#endif /* merge_units */",
-   "#define GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(a0, a1, a2) ((void)GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP((M *)(a0), (V *)(a1), (V *)(a2))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" void GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(Mtx3* m, V4* v, V4* out); } /* merge_units */",
+   "#define GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP mu_func_0022AD30::GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "Tgt* cGobjController_GetTarget(Ctl* c);",
    "#endif /* merge_units */",
    "void* cGobjController_GetTarget(void*); /* merge_units */",
-   "#define cGobjController_GetTarget(a0) ((Tgt *)cGobjController_GetTarget((void *)(a0))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" Tgt* cGobjController_GetTarget(Ctl* c); } /* merge_units */",
+   "#define cGobjController_GetTarget mu_func_0022AD30::cGobjController_GetTarget /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void* n);",
    "#endif /* merge_units */",
    "void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void*); /* merge_units */",
-   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(a0) ((WNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4((a0))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void* n); } /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4 mu_func_0022AD30::details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4 /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "WNode* std_list_deleter_cSafePtr_cGOBJ_tail(void* l);",
    "#endif /* merge_units */",
    "void* std_list_deleter_cSafePtr_cGOBJ_tail(void*); /* merge_units */",
-   "#define std_list_deleter_cSafePtr_cGOBJ_tail(a0) ((WNode *)std_list_deleter_cSafePtr_cGOBJ_tail((a0))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" WNode* std_list_deleter_cSafePtr_cGOBJ_tail(void* l); } /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_tail mu_func_0022AD30::std_list_deleter_cSafePtr_cGOBJ_tail /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "WNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(WIt* it, WNode* n);",
    "#endif /* merge_units */",
    "void* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(void*, void*); /* merge_units */",
-   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(a0, a1) ((WNode * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" WNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(WIt* it, WNode* n); } /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP mu_func_0022AD30::std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "WNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(WIt* it, WNode* n);",
    "#endif /* merge_units */",
    "void* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(void*, void*); /* merge_units */",
-   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(a0, a1) ((WNode * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" WNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(WIt* it, WNode* n); } /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP mu_func_0022AD30::std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP /* merge_units */",
+   "",
+   "",
+   "int cTargetManager_IsLosBlocked(void* mgr, Tgt* a, Tgt* b, int c, int d);",
    "",
    "#if 0 /* merge_units */",
-   "int cTargetManager_IsLosBlocked(void* mgr, Tgt* a, Tgt* b, int c, int d);",
-   "#endif /* merge_units */",
-   "int cTargetManager_IsLosBlocked(void*, void*, void*, int, int); /* merge_units */",
-   "#define cTargetManager_IsLosBlocked(a0, a1, a2, a3, a4) (cTargetManager_IsLosBlocked((a0), (void *)(a1), (void *)(a2), (a3), (a4))) /* merge_units */",
-   "",
    "void std_list_imp_cSafePtr_cGOBJ_remove_if(RList* l, Pred p);",
+   "#endif /* merge_units */",
+   "struct List22D740; /* merge_units */",
+   "struct Pred22D740; /* merge_units */",
+   "void std_list_imp_cSafePtr_cGOBJ_remove_if(List22D740* self, Pred22D740 pred); /* merge_units */",
+   "namespace mu_func_0022AD30 { extern \"C\" void std_list_imp_cSafePtr_cGOBJ_remove_if(RList* l, Pred p); } /* merge_units */",
+   "#define std_list_imp_cSafePtr_cGOBJ_remove_if mu_func_0022AD30::std_list_imp_cSafePtr_cGOBJ_remove_if /* merge_units */",
+   "",
    "WIt std_list_deleter_cSafePtr_cGOBJ_insert(RList* list, const WIt& pos, HndT* h);",
    "Tgt* ChooseTarget(Tgt* self, Tgt* cur, RList* recent);",
    "}",
@@ -352528,7 +352556,7 @@
    "#undef std_list_deleter_cSafePtr_cGOBJ_tail /* merge_units */",
    "#undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP /* merge_units */",
    "#undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP /* merge_units */",
-   "#undef cTargetManager_IsLosBlocked /* merge_units */",
+   "#undef std_list_imp_cSafePtr_cGOBJ_remove_if /* merge_units */",
    "static inline void merge_flush_func_0022AD30(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0022AD30 */",
@@ -352648,72 +352676,99 @@
    "#if 0 /* merge_units */",
    "WNode_0022B660* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);",
    "#endif /* merge_units */",
-   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(a0) ((WNode_0022B660 *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2((a0))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" WNode_0022B660* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l); } /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2 mu_func_0022B660::details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2 /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "Cam_0022B660** cLList_cCAMERA_GOBJPtr_Front(void* p);",
    "#endif /* merge_units */",
-   "#define cLList_cCAMERA_GOBJPtr_Front(a0) ((Cam_0022B660 * *)cLList_cCAMERA_GOBJPtr_Front((a0))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" Cam_0022B660** cLList_cCAMERA_GOBJPtr_Front(void* p); } /* merge_units */",
+   "#define cLList_cCAMERA_GOBJPtr_Front mu_func_0022B660::cLList_cCAMERA_GOBJPtr_Front /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cGOBJ_Enemy(Tgt_0022B660* a, Tgt_0022B660* b);",
    "#endif /* merge_units */",
-   "#define cGOBJ_Enemy(a0, a1) (cGOBJ_Enemy((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" int cGOBJ_Enemy(Tgt_0022B660* a, Tgt_0022B660* b); } /* merge_units */",
+   "#define cGOBJ_Enemy mu_func_0022B660::cGOBJ_Enemy /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "void GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(Mtx3_0022B660* m, V4_0022B660* v, V4_0022B660* out);",
    "#endif /* merge_units */",
-   "#define GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(a0, a1, a2) ((void)GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP((M *)(a0), (V *)(a1), (V *)(a2))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" void GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(Mtx3_0022B660* m, V4_0022B660* v, V4_0022B660* out); } /* merge_units */",
+   "#define GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP mu_func_0022B660::GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "Tgt_0022B660* cGobjController_GetTarget(Ctl* c);",
    "#endif /* merge_units */",
-   "#define cGobjController_GetTarget(a0) ((Tgt_0022B660 *)cGobjController_GetTarget((void *)(a0))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" Tgt_0022B660* cGobjController_GetTarget(Ctl* c); } /* merge_units */",
+   "#define cGobjController_GetTarget mu_func_0022B660::cGobjController_GetTarget /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "WNode_0022B660* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void* n);",
    "#endif /* merge_units */",
-   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(a0) ((WNode_0022B660 *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4((a0))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" WNode_0022B660* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void* n); } /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4 mu_func_0022B660::details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4 /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "WNode_0022B660* std_list_deleter_cSafePtr_cGOBJ_tail(void* l);",
    "#endif /* merge_units */",
-   "#define std_list_deleter_cSafePtr_cGOBJ_tail(a0) ((WNode_0022B660 *)std_list_deleter_cSafePtr_cGOBJ_tail((a0))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" WNode_0022B660* std_list_deleter_cSafePtr_cGOBJ_tail(void* l); } /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_tail mu_func_0022B660::std_list_deleter_cSafePtr_cGOBJ_tail /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "WNode_0022B660** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(WIt_0022B660* it, WNode_0022B660* n);",
    "#endif /* merge_units */",
-   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(a0, a1) ((WNode_0022B660 * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" WNode_0022B660** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(WIt_0022B660* it, WNode_0022B660* n); } /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP mu_func_0022B660::std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "WNode_0022B660** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(WIt_0022B660* it, WNode_0022B660* n);",
    "#endif /* merge_units */",
-   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(a0, a1) ((WNode_0022B660 * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" WNode_0022B660** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(WIt_0022B660* it, WNode_0022B660* n); } /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP mu_func_0022B660::std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cTargetManager_IsLosBlocked(void* mgr, Tgt_0022B660* a, Tgt_0022B660* b, int c, int d);",
    "#endif /* merge_units */",
-   "#define cTargetManager_IsLosBlocked(a0, a1, a2, a3, a4) (cTargetManager_IsLosBlocked((a0), (void *)(a1), (void *)(a2), (a3), (a4))) /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" int cTargetManager_IsLosBlocked(void* mgr, Tgt_0022B660* a, Tgt_0022B660* b, int c, int d); } /* merge_units */",
+   "#define cTargetManager_IsLosBlocked mu_func_0022B660::cTargetManager_IsLosBlocked /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "void std_list_imp_cSafePtr_cGOBJ_remove_if(RList_0022B660* l, Pred_0022B660 p);",
    "#endif /* merge_units */",
-   "#define std_list_imp_cSafePtr_cGOBJ_remove_if(a0, a1) (std_list_imp_cSafePtr_cGOBJ_remove_if((RList *)(a0), (Pred)(a1))) /* merge_units */",
+   "struct List22D740; /* merge_units */",
+   "struct Pred22D740; /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" void std_list_imp_cSafePtr_cGOBJ_remove_if(RList_0022B660* l, Pred_0022B660 p); } /* merge_units */",
+   "#define std_list_imp_cSafePtr_cGOBJ_remove_if mu_func_0022B660::std_list_imp_cSafePtr_cGOBJ_remove_if /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "WIt_0022B660 std_list_deleter_cSafePtr_cGOBJ_insert(RList_0022B660* list, const WIt_0022B660& pos, HndT_0022B660* h);",
    "#endif /* merge_units */",
+   "namespace mu_func_0022B660 { extern \"C\" WIt_0022B660 std_list_deleter_cSafePtr_cGOBJ_insert(RList_0022B660* list, const WIt_0022B660& pos, HndT_0022B660* h); } /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_insert mu_func_0022B660::std_list_deleter_cSafePtr_cGOBJ_insert /* merge_units */",
+   "",
    "",
    "",
    "Tgt_0022B660* ChooseAutoTarget(Tgt_0022B660* self, Tgt_0022B660* cur);",
@@ -352750,7 +352805,7 @@
    "static inline void QCp(V4_0022B660* d, const V4_0022B660* s) { __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(t) : \"r\"(d), \"r\"(s) : \"memory\"); }",
    "/* sqrt.s: no C equivalent */",
    "static inline float SqrtZ(float x) { float r = 0.0f; asm { sqrt.s r, x } return r; }",
-   "static inline bool Vis(Tgt_0022B660* a, Tgt_0022B660* b) { return cTargetManager_IsLosBlocked(&g_TargetVisMgr, a, b, 0, 0); }",
+   "static inline bool IsTargetObscured(Tgt_0022B660* a, Tgt_0022B660* b) { return cTargetManager_IsLosBlocked(&g_TargetVisMgr, a, b, 0, 0); }",
    "",
    "/* ChooseAutoTarget: nearest visible enemy within the held weapon's range,",
    " * weighted by its cover level and by how far off the aim direction it is. */",
@@ -352774,7 +352829,7 @@
    "        if (!t->Targetable()) continue;",
    "        if (t == self || !cGOBJ_Enemy(self, t)) continue;",
    "        if (t->Kind() != 2) continue;",
-   "        if (Vis(self, t)) continue;",
+   "        if (IsTargetObscured(self, t)) continue;",
    "        V4_0022B660 pos = t->GetPos(-1);",
    "        V4_0022B660 diff = Sub_0022B660(pos, dir);",
    "        V4_0022B660 hd;",
@@ -352812,6 +352867,7 @@
    "#undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP /* merge_units */",
    "#undef cTargetManager_IsLosBlocked /* merge_units */",
    "#undef std_list_imp_cSafePtr_cGOBJ_remove_if /* merge_units */",
+   "#undef std_list_deleter_cSafePtr_cGOBJ_insert /* merge_units */",
    "static inline void merge_flush_func_0022B660(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0022B660 */",
@@ -352836,7 +352892,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 769,
+  "line": 826,
   "before": [
    " * - lq/sq quadword copies and VU0 macro-mode operations are volatile asm statements, as in the accepted",
    " *   gameCamera and collision units. */#pragma cplusplus on",
@@ -352870,7 +352926,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 771,
+  "line": 828,
   "before": [
    "#pragma inline_depth(8)",
    "#include \"types.h\"",
@@ -352908,7 +352964,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 775,
+  "line": 832,
   "before": [
    "union V4_2BA30 {",
    "    __int128 q; float f[4];",
@@ -352942,7 +352998,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 777,
+  "line": 834,
   "before": [
    "    V4_2BA30() {}",
    "    V4_2BA30(const V4_2BA30& o) { V4_2BA30& refThis = *this; __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(&refThis), \"r\"(&o) : \"memory\"); }",
@@ -352980,7 +353036,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 783,
+  "line": 840,
   "before": [
    "    Mtx_0022BA30() {}",
    "    Mtx_0022BA30(const Mtx_0022BA30& o) {",
@@ -353018,7 +353074,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 913,
+  "line": 970,
   "before": [
    "    bool operator!=(const It& o) const { return n != o.n; }",
    "    It() {}",
@@ -353052,7 +353108,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 917,
+  "line": 974,
   "before": [
    "struct Tbl { char pad0[0x34]; int a; int b; int c; char pad40[0x24]; int va; int vb; int vc; };",
    "struct tBulletCollisionInfo {",
@@ -353086,7 +353142,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 928,
+  "line": 985,
   "before": [
    "extern \"C\" {",
    "extern char D_004F78DC[];",
@@ -353113,31 +353169,31 @@
    ""
   ],
   "after": [
+   "",
+   "#if 0 /* merge_units */",
    "void printf(char* fmt, int n);",
-   "void* cPlaySoundMsg_ctor_cSndFxR(void* m, void* preset, cGOBJ* o);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
-   "void* cFileMan_dtor(void* p, short f);",
-   "}",
+   "#endif /* merge_units */",
+   "int printf(char*, int, int, int, int, int, int, int, float, float, float, float, float, float, float, float); /* merge_units */",
    ""
   ],
   "after_new": [
+   "",
+   "#if 0 /* merge_units */",
    "void printf(char* fmt, int n);",
-   "void* cPlaySoundMsg_ctor_cSndFxR(void* m, void* preset, cGOBJ* o);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
-   "void* cFileMan_dtor(void* p, short f);",
-   "}",
+   "#endif /* merge_units */",
+   "int printf(char*, int, int, int, int, int, int, int, float, float, float, float, float, float, float, float); /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 939,
+  "line": 1002,
   "before": [
-   "void printf(char* fmt, int n);",
    "void* cPlaySoundMsg_ctor_cSndFxR(void* m, void* preset, cGOBJ* o);",
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
    "void* cFileMan_dtor(void* p, short f);",
    "}",
+   "namespace TargetCountDiagnostic { extern \"C\" void printf(char* fmt, int n); }",
    ""
   ],
   "old": [
@@ -353165,11 +353221,11 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 941,
+  "line": 1004,
   "before": [
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
    "void* cFileMan_dtor(void* p, short f);",
    "}",
+   "namespace TargetCountDiagnostic { extern \"C\" void printf(char* fmt, int n); }",
    "",
    "static inline void InvRT(Mtx_0022BA30* m)",
    "{"
@@ -353209,7 +353265,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 957,
+  "line": 1020,
   "before": [
    "static inline cGOBJ* Get(Handle* h)",
    "{",
@@ -353243,7 +353299,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 959,
+  "line": 1022,
   "before": [
    "    bool ok = !h->P() || h->Same();",
    "    if (ok) return h->p;",
@@ -353277,7 +353333,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 973,
+  "line": 1036,
   "before": [
    "        vmadday.xyzw ACC, vf5, vf8y",
    "        vmaddaz.xyzw ACC, vf6, vf8z",
@@ -353311,7 +353367,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 977,
+  "line": 1040,
   "before": [
    "    }",
    "}",
@@ -353345,7 +353401,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 995,
+  "line": 1058,
   "before": [
    "        vaddq.x vf4, vf0, Q",
    "        qmfc2.ni t, vf4",
@@ -353379,7 +353435,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1012,
+  "line": 1075,
   "before": [
    "        qmfc2.ni t, vf4",
    "        mtc1 t, r",
@@ -353425,7 +353481,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1023,
+  "line": 1086,
   "before": [
    "static inline void InvRT3(Mtx_0022BA30* m) { InvRT2(m); }static inline void InvRT4(Mtx_0022BA30* m) { InvRT3(m); }",
    "static inline void InvRT5(Mtx_0022BA30* m) { InvRT4(m); }",
@@ -353461,7 +353517,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1029,
+  "line": 1092,
   "before": [
    "    It it = Begin((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
    "    It end = End((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
@@ -353499,7 +353555,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1033,
+  "line": 1096,
   "before": [
    "    cGOBJ* objs[20];",
    "    float dists[20];",
@@ -353533,7 +353589,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1048,
+  "line": 1111,
   "before": [
    "            float y;",
    "            float len;",
@@ -353567,7 +353623,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1053,
+  "line": 1116,
   "before": [
    "                pos = o->GetCenterOfMass();",
    "            MulV_0022BA30(&m, &pos, &pos);",
@@ -353601,7 +353657,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1056,
+  "line": 1119,
   "before": [
    "            y = pos.f[1];",
    "            ext = Center(b);",
@@ -353635,7 +353691,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1127,
+  "line": 1190,
   "before": [
    "                cMessage_dtor(&msg, 0);",
    "            }",
@@ -353667,7 +353723,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1140,
+  "line": 1203,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -353699,7 +353755,7 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1142,
+  "line": 1205,
   "before": [
    " * Original translation unit not identified yet; functions are named by address",
    " * until real names are known.",
@@ -353720,27 +353776,27 @@
    ""
   ],
   "after": [
+   "",
    "#if 0 /* merge_units */",
    "extern MarkerTarget* cGOBJ_SOBJ_convert(void*);",
    "#endif /* merge_units */",
    "void* cGOBJ_SOBJ_convert(void* p); /* merge_units */",
-   "#define cGOBJ_SOBJ_convert(a0) ((MarkerTarget *)cGOBJ_SOBJ_convert((a0))) /* merge_units */",
    ""
   ],
   "after_new": [
+   "",
    "#if 0 /* merge_units */",
    "extern MarkerTarget* cGOBJ_SOBJ_convert(void*);",
    "#endif /* merge_units */",
    "void* cGOBJ_SOBJ_convert(void* p); /* merge_units */",
-   "#define cGOBJ_SOBJ_convert(a0) ((MarkerTarget *)cGOBJ_SOBJ_convert((a0))) /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1166,
+  "line": 1230,
   "before": [
-   "int Script_SetWaypoint(ScriptArg* args) {",
+   "int Script_SetWaypoint(ScriptArg* args) { extern MarkerTarget* cGOBJ_SOBJ_convert(void*); /* merge_units */",
    "    Global_SetWaypoint(cGOBJ_SOBJ_convert(args[0].p));",
    "    return 0;",
    "}",
@@ -353756,7 +353812,7 @@
   "after": [
    "}",
    "",
-   "int Script_ClearRadarBlip(ScriptArg* args) {",
+   "int Script_ClearRadarBlip(ScriptArg* args) { extern MarkerTarget* cGOBJ_SOBJ_convert(void*); /* merge_units */",
    "    Global_ClearRadarBlip(cGOBJ_SOBJ_convert(args[0].p));",
    "    return 0;",
    "}"
@@ -353764,7 +353820,7 @@
   "after_new": [
    "}",
    "",
-   "int Script_ClearRadarBlip(ScriptArg* args) {",
+   "int Script_ClearRadarBlip(ScriptArg* args) { extern MarkerTarget* cGOBJ_SOBJ_convert(void*); /* merge_units */",
    "    Global_ClearRadarBlip(cGOBJ_SOBJ_convert(args[0].p));",
    "    return 0;",
    "}"
@@ -353772,9 +353828,9 @@
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1175,
+  "line": 1239,
   "before": [
-   "int Script_ClearRadarBlip(ScriptArg* args) {",
+   "int Script_ClearRadarBlip(ScriptArg* args) { extern MarkerTarget* cGOBJ_SOBJ_convert(void*); /* merge_units */",
    "    Global_ClearRadarBlip(cGOBJ_SOBJ_convert(args[0].p));",
    "    return 0;",
    "}",
@@ -353790,23 +353846,23 @@
   "after": [
    "}",
    "#undef cGOBJ_SOBJ_convert /* merge_units */",
-   "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0022C0A0 */",
+   "",
    ""
   ],
   "after_new": [
    "}",
    "#undef g_Hud /* merge_units */",
-   "#undef cGOBJ_SOBJ_convert /* merge_units */",
    "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0022C0A0 */"
+   "/* merge_units: end func_0022C0A0 */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/targetManager_2.c",
-  "line": 1177,
+  "line": 1241,
   "before": [
    "    return 0;",
    "}",
@@ -353820,26 +353876,31 @@
    "#undef g_Hud /* merge_units */"
   ],
   "after": [
-   "#undef cGOBJ_SOBJ_convert /* merge_units */",
    "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0022C0A0 */",
    "",
-   "/* merge_units: begin func_0022C140 */"
+   "/* merge_units: begin func_0022C140 */",
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
-   "#undef cGOBJ_SOBJ_convert /* merge_units */",
    "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0022C0A0 */",
    "",
-   "/* merge_units: begin func_0022C140 */"
+   "/* merge_units: begin func_0022C140 */",
+   "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1271,
   "before": [
+   "}",
+   "static inline void merge_flush_func_0022C140(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022C140 */",
+   "",
    "/*"
   ],
   "old": [
@@ -353866,11 +353927,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 562,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1842,
   "before": [
-   "}",
    "#undef cTargetManager_FindGobj /* merge_units */",
+   "#undef cTargetManager_IsLosBlocked /* merge_units */",
    "static inline void merge_flush_func_0022CB10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0022CB10 */",
@@ -353900,8 +353961,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 565,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1845,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0022CB10 */",
@@ -354054,8 +354115,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 576,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1856,
   "before": [
    "    unsigned char hit;",
    "    char p31[0xB4 - 0x31];",
@@ -354145,8 +354206,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 587,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1867,
   "before": [
    "",
    "struct Binder_D1F0 {",
@@ -354208,8 +354269,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 592,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1872,
   "before": [
    "};",
    "static inline Binder_D1F0 Bind2nd_D1F0(const EqualTo_D1F0& op, const ReqElem_D1F0& x) { return Binder_D1F0(op, x); }",
@@ -354259,11 +354320,13 @@
    "extern char g_LosResultMsgClass []; /* merge_units */",
    "#define g_LosResultMsgClass (*(Name_D1F0*)&g_LosResultMsgClass) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "Node_D1F0* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_5(void* self);",
    "#endif /* merge_units */",
    "namespace mu_func_0022D1F0 { extern \"C\" Node_D1F0* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_5(void* self); } /* merge_units */",
    "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_5 mu_func_0022D1F0::details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_5 /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "Node_D1F0* std_list_deleter_LosReqElem_tail(List_D1F0* self);",
@@ -354271,11 +354334,13 @@
    "namespace mu_func_0022D1F0 { extern \"C\" Node_D1F0* std_list_deleter_LosReqElem_tail(List_D1F0* self); } /* merge_units */",
    "#define std_list_deleter_LosReqElem_tail mu_func_0022D1F0::std_list_deleter_LosReqElem_tail /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "It_D1F0* std_list_deleter_LosReqElem_generic_iterator_ctor(It_D1F0* self, Node_D1F0* value);",
    "#endif /* merge_units */",
    "namespace mu_func_0022D1F0 { extern \"C\" It_D1F0* std_list_deleter_LosReqElem_generic_iterator_ctor(It_D1F0* self, Node_D1F0* value); } /* merge_units */",
    "#define std_list_deleter_LosReqElem_generic_iterator_ctor mu_func_0022D1F0::std_list_deleter_LosReqElem_generic_iterator_ctor /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void std_list_imp_LosReqElem_remove_if(List_D1F0* self, Binder_D1F0 pred);"
@@ -354298,12 +354363,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 627,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1912,
   "before": [
-   "struct NamePred22D650; /* merge_units */",
    "namespace mu_func_0022D1F0 { extern \"C\" void std_list_imp_LosReqElem_remove_if(List_D1F0* self, Binder_D1F0 pred); } /* merge_units */",
    "#define std_list_imp_LosReqElem_remove_if mu_func_0022D1F0::std_list_imp_LosReqElem_remove_if /* merge_units */",
+   "",
    "",
    "}",
    ""
@@ -354469,8 +354534,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 643,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1928,
   "before": [
    "                n->v.elem->unkC = msg->hit == 0;",
    "                n->v.elem->unkD = 0;",
@@ -354511,8 +354576,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 655,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1940,
   "before": [
    "                    }",
    "                }",
@@ -354549,8 +354614,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 656,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1941,
   "before": [
    "                }",
    "                EqualTo_D1F0 eq;",
@@ -354586,8 +354651,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 659,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1944,
   "before": [
    "                break;",
    "            }",
@@ -354638,8 +354703,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 666,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1951,
   "before": [
    "}",
    "#undef g_LosResultMsgClass /* merge_units */",
@@ -354673,8 +354738,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 668,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1953,
   "before": [
    "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_5 /* merge_units */",
    "#undef std_list_deleter_LosReqElem_tail /* merge_units */",
@@ -354707,8 +354772,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 670,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1955,
   "before": [
    "#undef std_list_deleter_LosReqElem_generic_iterator_ctor /* merge_units */",
    "#undef std_list_imp_LosReqElem_remove_if /* merge_units */",
@@ -354741,8 +354806,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 672,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1957,
   "before": [
    "static inline void merge_flush_func_0022D1F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -354856,8 +354921,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 680,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1965,
   "before": [
    "    int i;",
    "    for (i = 0; i < 30; i++) {",
@@ -354962,8 +355027,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 684,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1969,
   "before": [
    "    return -1;",
    "}",
@@ -355002,8 +355067,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 689,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1974,
   "before": [
    "",
    "/* merge_units: begin func_0022D3C0 */",
@@ -355040,8 +355105,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 692,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1977,
   "before": [
    "#pragma cplusplus on",
    "#include \"targetManager_types.h\"",
@@ -355080,8 +355145,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 697,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1982,
   "before": [
    "",
    "extern \"C\" {",
@@ -355123,8 +355188,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 705,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1990,
   "before": [
    "    struct LosElem* rows[30];",
    "    void* sparseGobjs[30];",
@@ -355187,8 +355252,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 737,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 2022,
   "before": [
    "        \"bgtz %1, mc_bytes\\n\"",
    "        \"addiu %0, %0, 1\\n\"",
@@ -355220,8 +355285,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 740,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 2025,
   "before": [
    "        \".set reorder\\n\"",
    "        : \"+r\"(dst), \"+r\"(n) : : \"a0\", \"v1\", \"memory\");",
@@ -355287,8 +355352,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 744,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 2029,
   "before": [
    "static inline LIt_D3C0 End_D3C0(LList_D3C0* l) { return LIt_D3C0(&l->prev); }",
    "",
@@ -355372,8 +355437,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 755,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 2040,
   "before": [
    "    std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(&self->gobjs, Begin_D3C0(&self->gobjs), End_D3C0(&self->gobjs));",
    "    for (i = 0; i < 29; i++) {",
@@ -355402,8 +355467,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 756,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 2041,
   "before": [
    "    for (i = 0; i < 29; i++) {",
    "        for (j = 0; j < 29 - i; j++) {",
@@ -355440,8 +355505,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/targetManager_3.c",
-  "line": 758,
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 2043,
   "before": [
    "            self->rows[i][j].Init();",
    "        }",

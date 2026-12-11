@@ -10,6 +10,24 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+Regenerate all three ByteMatch reports in the same commit as each merge.
+Use the full US objdiff report, not the build verification receipt.
+Check the unit inventories and category sets before upload.
+
+## Round 121: target manager data-owning join
+
+`targetManager_2.c` absorbs `targetManager_3.c`, leaving two active
+sources. Scoped declarations preserve the diagnostic and target lookup
+calls. Both original source headers are retained as Korean hunk anchors.
+
+The full US executable remains byte-identical to retail. PAL and Korean
+retain all prior code matches, both Korean data anchors, and all 8,466
+physical data block statuses per region. The joined unit retains 17
+matched data blocks (254 bytes) in each region with no change in weighted
+credit. All three ByteMatch reports were regenerated with the join.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round121`.
+
 ## Round 120: keyboard main-source join
 
 `GuiKeyboard.c` absorbs `GuiKeyboard_2.c`, leaving one SFOGame source

@@ -1266,7 +1266,7 @@
   {
    "name": "cTargetManager_RemoveGobj",
    "symbol": "cTargetManager_RemoveGobj",
-   "unit": "SFOGame/Source/targetManager_3",
+   "unit": "SFOGame/Source/targetManager_2",
    "region_address": "0x0022D020",
    "us_address": "0x0022C720",
    "size": 936,
@@ -7747,7 +7747,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/targetManager_3",
+   "unit": "SFOGame/Source/targetManager_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },

@@ -683,7 +683,6 @@ segments:
       - [0x129EB0, c, SFOGame/Source/frontCharacter]
       - [0x12A840, c, SFOGame/Source/targetManager]
       - [0x12ABC0, c, SFOGame/Source/targetManager_2]
-      - [0x12C180, c, SFOGame/Source/targetManager_3]
       - [0x12D890, c, SFOGame/Source/Checkpoint]
       - [0x12EF40, c, SFOGame/Source/gameGobjController]
       - [0x130470, c, SFOGame/Source/SpecFxDefs]

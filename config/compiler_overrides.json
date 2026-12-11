@@ -1217,7 +1217,6 @@
   "SFOGame/Source/BeamMsg": "cwps2-3.0b38",
   "main/GuiEquipmentSetup/GuiEquipmentSetup": "cwps2-3.0b38",
   "SFOGame/Source/GuiChatWindow": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetAgencyCell_2": "cwps2-3.0b38",
   "SFOGame/Source/NetAimWeapon": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "lib/medius/medius_5": "ee-gcc2.96-G0",
@@ -1229,7 +1228,6 @@
   "lib/medius/medius_46": "ee-gcc2.96-G0",
   "main/GuiKeyboard/GuiKeyboard_2": "cwps2-3.0b50",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionLobbyScreen_4": "cwps2-3.0b38",
   "main/GuiPersonnelScreen/GuiPersonnelScreen": "cwps2-3.0b38",
   "main/GuiScoresEquip/GuiScoresEquip": "cwps2-3.0b50",
   "Libs/SFOLib/Source/man_5": "cwps2-3.0b38",
@@ -1674,6 +1672,6 @@
   "SFOGame/Source/GuiCommandCenter": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mem": "cwps2-3.0b38",
   "SFOGame/Source/bullet": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionLobbyScreen": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetAgencyCell": "cwps2-3.0b38"
+  "SFOGame/Source/GuiNetAgencyCell": "cwps2-3.0b38",
+  "SFOGame/Source/GuiMissionLobbyScreen": "cwps2-3.0b38"
 }

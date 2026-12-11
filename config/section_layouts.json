@@ -185,17 +185,6 @@
       "D_004ABC60"
     ]
   },
-  "SFOGame/Source/GuiNetAgencyCell_2": {
-    "merge_data/d_0048BCD8": [
-      "dat_0048BCD8",
-      "dat_0048BCE0",
-      "dat_0048BCE8"
-    ],
-    "merge_data/d_004ABCF8": [
-      "@116",
-      "@117"
-    ]
-  },
   "SFOGame/Source/NetAimWeapon": {
     "merge_data/d_0048C0C0": [
       "dat_0048C0C0"
@@ -294,21 +283,6 @@
     "merge_data/d_004B8D80": [
       "D_004B8D80",
       "@60"
-    ]
-  },
-  "SFOGame/Source/GuiMissionLobbyScreen_4": {
-    "merge_data/d_004928E0": [
-      "D_004928E0"
-    ],
-    "merge_data/d_004B9CA8": [
-      "@17",
-      "@18"
-    ],
-    "merge_data/d_004B9CC8": [
-      "D_004B9CC8",
-      "D_004B9CD8",
-      "D_004B9CE0",
-      "D_004B9CF0"
     ]
   },
   "main/GuiPersonnelScreen/GuiPersonnelScreen": {
@@ -4464,18 +4438,18 @@
       "D_004DD4F0"
     ]
   },
-  "SFOGame/Source/GuiMissionLobbyScreen": {
-    "merge_data/d_004B9C68": [
-      "@364"
-    ],
-    "merge_data/d_004B9C78": [
-      "@387",
-      "@388"
-    ]
-  },
   "SFOGame/Source/GuiNetAgencyCell": {
+    "merge_data/d_0048BCD8": [
+      "dat_0048BCD8__20AgencyCellActivation",
+      "dat_0048BCE0__20AgencyCellActivation",
+      "dat_0048BCE8__20AgencyCellActivation"
+    ],
     "merge_data/d_004ABC70": [
       "D_004ABC70"
+    ],
+    "merge_data/d_004ABCF8": [
+      "@407",
+      "@408"
     ],
     "merge_data/d_004ABDE0": [
       "D_004ABDE0"
@@ -4485,6 +4459,28 @@
     ],
     "merge_data/d_004DDD40": [
       "D_004DDD40"
+    ]
+  },
+  "SFOGame/Source/GuiMissionLobbyScreen": {
+    "merge_data/d_004928E0": [
+      "D_004928E0"
+    ],
+    "merge_data/d_004B9C68": [
+      "@364"
+    ],
+    "merge_data/d_004B9C78": [
+      "@387",
+      "@388"
+    ],
+    "merge_data/d_004B9CA8": [
+      "@622",
+      "@623"
+    ],
+    "merge_data/d_004B9CC8": [
+      "D_004B9CC8",
+      "D_004B9CD8",
+      "D_004B9CE0",
+      "D_004B9CF0"
     ]
   }
 }

@@ -1,5 +1,23 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 98: mission lobby and agency cell consolidated
+
+`GuiMissionLobbyScreen.c` absorbs `GuiMissionLobbyScreen_4.c`, and
+`GuiNetAgencyCell.c` absorbs `GuiNetAgencyCell_2.c`. Both modules now
+have one active source under mw38. The mission lobby shares the
+lobby-list signature and scopes its wake/add declarations together.
+The agency cell shares the `String` layout and scopes its activation
+and add code together to retain the common child-lookup declaration.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches and 8,466 physical
+data blocks each, with weighted data credit unchanged at 298,708 and
+296,982 respectively. Both Korean compiled data anchors still match.
+There are now 3,290 compilation units, 646 named game C files and
+200 single-file named game modules; 71 modules remain split.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round98`.
+
 ## Round 97: bullet, mission lobby, and agency cell
 
 Five joins passed all release checks. `bullet` went from three active

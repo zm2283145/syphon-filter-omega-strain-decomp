@@ -2373,7 +2373,7 @@
   {
    "name": "GuiNetAgencyCell_Activate",
    "symbol": "GuiNetAgencyCell_Activate",
-   "unit": "SFOGame/Source/GuiNetAgencyCell_2",
+   "unit": "SFOGame/Source/GuiNetAgencyCell",
    "region_address": "0x002B8BC0",
    "us_address": "0x002AFA80",
    "size": 812,
@@ -2760,7 +2760,7 @@
   {
    "name": "GuiMissionLobbyScreen_SelectAgentChat",
    "symbol": "GuiMissionLobbyScreen_SelectAgentChat",
-   "unit": "SFOGame/Source/GuiMissionLobbyScreen_4",
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
    "region_address": "0x00345030",
    "us_address": "0x0033EE40",
    "size": 196,
@@ -2769,7 +2769,7 @@
   {
    "name": "GuiMissionLobbyScreen_SelectAgent",
    "symbol": "GuiMissionLobbyScreen_SelectAgent",
-   "unit": "SFOGame/Source/GuiMissionLobbyScreen_4",
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
    "region_address": "0x00345100",
    "us_address": "0x0033EF10",
    "size": 316,

@@ -17534,8 +17534,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiMissionLobbyScreen_4.c",
-  "line": 21,
+  "file": "src/SFOGame/Source/GuiMissionLobbyScreen.c",
+  "line": 884,
   "before": [
    "#if 0 /* merge_units */",
    "extern char* GuiLobbyScreen_GetLobbyString(O33E*, int, int, int, int, int);",
@@ -17568,8 +17568,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiMissionLobbyScreen_4.c",
-  "line": 28,
+  "file": "src/SFOGame/Source/GuiMissionLobbyScreen.c",
+  "line": 891,
   "before": [
    "extern char D_004B9C60[];",
    "void GuiMissionLobbyScreen_SelectAgentChat(O33E* o, int* p) {",
@@ -17602,8 +17602,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiMissionLobbyScreen_4.c",
-  "line": 49,
+  "file": "src/SFOGame/Source/GuiMissionLobbyScreen.c",
+  "line": 910,
   "before": [
    "#if 0 /* merge_units */",
    "extern char *GuiLobbyScreen_GetLobbyString(O *o, int a, char *b, char *c, int d, int e);",
@@ -17636,8 +17636,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiMissionLobbyScreen_4.c",
-  "line": 70,
+  "file": "src/SFOGame/Source/GuiMissionLobbyScreen.c",
+  "line": 931,
   "before": [
    "        case 0: id = 0x11; break;",
    "        case 1: id = 0x12; break;",
@@ -19736,8 +19736,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 65,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 694,
   "before": [
    "void std_basic_string_char_char_traits_char_assign_basicstringR(Str_002AFA80* d, Str_002AFA80* s);",
    "void* String_Dtor(void* s, short flags);",
@@ -19770,8 +19770,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 74,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 703,
   "before": [
    "#endif /* merge_units */",
    "void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */",
@@ -19806,8 +19806,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 105,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 737,
   "before": [
    "        return;",
    "    g = cDME_GetLobby();",
@@ -19840,8 +19840,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 109,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 741,
   "before": [
    "            SFOLobby_MissionScreenExit(g);",
    "        if (SFOLobby_CellScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->fC8, self->fAC)) {",
@@ -19872,8 +19872,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 111,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 744,
   "before": [
    "#if REGION_PAL",
    "            Ag_002AFA80* ag;",
@@ -19904,8 +19904,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 113,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 745,
   "before": [
    "#endif",
    "            char* n = g->name;",
@@ -19947,8 +19947,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 133,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 762,
   "before": [
    "#else",
    "                Str_002AFA80 s;",
@@ -19979,8 +19979,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 137,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 769,
   "before": [
    "            } else {",
    "                Str_002AFA80 s2;",
@@ -20013,8 +20013,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 146,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 778,
   "before": [
    "            g2 = cDME_GetLobby();",
    "            if (g2) {",
@@ -20045,8 +20045,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetAgencyCell_2.c",
-  "line": 150,
+  "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
+  "line": 782,
   "before": [
    "                    GuiTextWidget_SetText(self->p160, t ? t : D_004ABCD0, 0);",
    "            }",
@@ -20431,7 +20431,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell.c",
-  "line": 534,
+  "line": 293,
   "before": [
    "#if REGION_PAL",
    "                String_Dtor(&t, 0);",

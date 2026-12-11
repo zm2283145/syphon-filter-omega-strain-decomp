@@ -1,5 +1,21 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 105: scriptUtils, tank, and GuiSubTitleDisplay joins
+
+`scriptUtils_6.c` absorbs `scriptUtils_18.c` and `scriptUtils_19.c`.
+`tank.c` absorbs `tank_5.c`, and `GuiSubTitleDisplay.c` absorbs
+`GuiSubTitleDisplay_5.c`. The affected modules now have ten, five,
+and two active C files, respectively, including attributed legacy
+units. The inventory records 630 named game C files and 359 remaining
+joins.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+every distinct prior code match and all 8,466 data blocks per region.
+The joined subtitle source emits one receipt instead of two for the
+same regional `AllocGuard` destructor. Both Korean data anchors match.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round105`.
+
 ## Round 104: GuiSubTitleDisplay, hudTargets, and tank joins
 
 `GuiSubTitleDisplay_5.c`, `hudTargets.c`, and `tank_5.c` absorb

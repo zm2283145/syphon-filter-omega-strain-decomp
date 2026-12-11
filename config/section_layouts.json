@@ -707,19 +707,6 @@
       "@466"
     ]
   },
-  "SFOGame/Source/GuiSubTitleDisplay": {
-    "merge_data/d_004C1EB0": [
-      "@417",
-      "@438"
-    ],
-    "merge_data/d_004C1F90": [
-      "@5",
-      "D_004C1FB0"
-    ],
-    "merge_data/d_004E1560": [
-      "D_004E1560"
-    ]
-  },
   "SFOGame/Source/gameFrontEnd_2": {
     "merge_data/d_004ACB60": [
       "dat_004ACB60",
@@ -1531,14 +1518,6 @@
     ],
     "merge_data/d_004A00E0": [
       "@2974"
-    ]
-  },
-  "SFOGame/Source/tank": {
-    "merge_data/d_004A9540": [
-      "D_004A9540"
-    ],
-    "merge_data/d_004DCF70": [
-      "cNetCreateTankMsg_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiBitmapWidget": {
@@ -4479,6 +4458,27 @@
     ],
     "merge_data/d_004A7800": [
       "@3626"
+    ]
+  },
+  "SFOGame/Source/tank": {
+    "merge_data/d_004A9540": [
+      "D_004A9540"
+    ],
+    "merge_data/d_004DCF70": [
+      "cNetCreateTankMsg_vtable"
+    ]
+  },
+  "SFOGame/Source/GuiSubTitleDisplay": {
+    "merge_data/d_004C1EB0": [
+      "@417",
+      "@438"
+    ],
+    "merge_data/d_004C1F90": [
+      "@5",
+      "D_004C1FB0"
+    ],
+    "merge_data/d_004E1560": [
+      "D_004E1560"
     ]
   }
 }

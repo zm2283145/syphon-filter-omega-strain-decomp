@@ -4065,7 +4065,7 @@
   {
    "name": "GuiSubTitleDisplay_CalcLineTimes",
    "symbol": "GuiSubTitleDisplay_CalcLineTimes",
-   "unit": "SFOGame/Source/GuiSubTitleDisplay_5",
+   "unit": "SFOGame/Source/GuiSubTitleDisplay",
    "region_address": "0x00379700",
    "us_address": "0x00458900",
    "size": 280,
@@ -7376,12 +7376,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiSubTitleDisplay_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiSubTitleDisplay_5",
    "region_address": "0x0012F7A0",
    "size": 120
   },

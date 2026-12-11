@@ -898,7 +898,6 @@
   "SFOGame/Source/SwitchBodies": "cwps2-3.0b38",
   "SFOGame/Source/hud_util": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_12": "cwps2-3.0b38",
-  "SFOGame/Source/scriptUtils_19": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_24": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/AIMsgs": "cwps2-3.0b38",
@@ -1263,7 +1262,6 @@
   "SFOGame/Source/humanCollision_4": "cwps2-3.0b38",
   "SFOGame/Source/machine_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/globalization_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
   "SFOGame/Source/GuiSubTitleDisplay_2": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_2": "cwps2-3.0b38",
@@ -1382,9 +1380,7 @@
   "SFOGame/Source/humanAnimData_10": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_12": "cwps2-3.0b38",
   "SFOGame/Source/targetManager_3": "cwps2-3.0b50",
-  "SFOGame/Source/tank": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_5": "cwps2-3.0b38",
-  "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiBitmapWidget": "cwps2-3.0b38",
   "SFOGame/Source/tank_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character": "cwps2-3.0b50",
@@ -1664,7 +1660,8 @@
   "SFOGame/Source/Node": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_8": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_7": "cwps2-3.0b38",
-  "SFOGame/Source/GuiSubTitleDisplay_5": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets": "cwps2-3.0b38",
-  "SFOGame/Source/tank_5": "cwps2-3.0b38"
+  "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
+  "SFOGame/Source/tank": "cwps2-3.0b38",
+  "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38"
 }

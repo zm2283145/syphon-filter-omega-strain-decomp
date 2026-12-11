@@ -1,5 +1,25 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 99: GuiOnlineConnect tail consolidated
+
+`GuiOnlineConnect_2.c` absorbs `GuiOnlineConnect_3.c`, leaving two
+active mw38 sources. Scoped C-linkage views keep the string replacement
+and widget factory declarations compatible with the earlier code. The
+head join still has incompatible widget declarations, including
+`GuiOnlineConnect_ShowGroup`, and was not applied.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches and all 8,466 physical
+data blocks each, including both Korean compiled data anchors. PAL
+weighted data credit stays at 298,708. Korean credit rises from 296,982
+to 296,983 because the unchanged formula now scales and truncates the
+two former units as one; no additional physical byte matched.
+
+There are now 3,289 compilation units, 645 named game C files and
+200 single-file named game modules; 71 modules remain split.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round99`.
+
 ## Round 98: mission lobby and agency cell consolidated
 
 `GuiMissionLobbyScreen.c` absorbs `GuiMissionLobbyScreen_4.c`, and

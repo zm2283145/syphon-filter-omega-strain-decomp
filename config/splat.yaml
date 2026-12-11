@@ -839,7 +839,6 @@ segments:
       - [0x1994B0, c, SFOGame/Source/GuiGameOptions]
       - [0x19CAC0, c, SFOGame/Source/GuiOnlineConnect]
       - [0x19D390, c, SFOGame/Source/GuiOnlineConnect_2]
-      - [0x19FAD0, c, SFOGame/Source/GuiOnlineConnect_3]
       - [0x1A0120, c, SFOGame/Source/GuiOnlineOfflineSelect]
       - [0x1A0C30, c, SFOGame/Source/GuiMissionSetup]
       - [0x1A1A90, c, main/func_002A1A90]

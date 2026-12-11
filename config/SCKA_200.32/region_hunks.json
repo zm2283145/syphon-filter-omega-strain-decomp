@@ -137244,8 +137244,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_3.c",
-  "line": 91,
+  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
+  "line": 2571,
   "before": [
    "",
    "/* Factory: allocate and construct. */",
@@ -137263,6 +137263,7 @@
   "after": [
    "#endif",
    "static inline void merge_flush_func_002A0070(void) {} /* merge_units */",
+   "}",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002A0070 */",
    ""
@@ -137270,6 +137271,7 @@
   "after_new": [
    "#endif",
    "static inline void merge_flush_func_002A0070(void) {} /* merge_units */",
+   "}",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002A0070 */",
    ""

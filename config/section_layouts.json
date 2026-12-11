@@ -1200,24 +1200,6 @@
       "@276"
     ]
   },
-  "SFOGame/Source/GuiOnlineConnect_2": {
-    "merge_data/d_0048B988": [
-      "dat_0048B988"
-    ],
-    "merge_data/d_004AAC40": [
-      "@304",
-      "@305"
-    ],
-    "merge_data/d_004AAC90": [
-      "@817",
-      "@818",
-      "@819"
-    ],
-    "merge_data/d_004AAD00": [
-      "D_004AAD00",
-      "D_004AAD20"
-    ]
-  },
   "SFOGame/Source/GameGOBJ_2": {
     "merge_data/d_004A4550": [
       "@295",
@@ -3278,14 +3260,6 @@
       "D_004E0240"
     ]
   },
-  "SFOGame/Source/GuiOnlineConnect_3": {
-    "merge_data/d_004AAD40": [
-      "D_004AAD40"
-    ],
-    "merge_data/d_004AAD88": [
-      "D_004AAD88"
-    ]
-  },
   "SFOGame/Source/GuiEquipmentSetup": {
     "merge_data/d_0048BAD0": [
       "@1450",
@@ -4481,6 +4455,30 @@
       "D_004B9CD8",
       "D_004B9CE0",
       "D_004B9CF0"
+    ]
+  },
+  "SFOGame/Source/GuiOnlineConnect_2": {
+    "merge_data/d_0048B988": [
+      "dat_0048B988"
+    ],
+    "merge_data/d_004AAC40": [
+      "@304",
+      "@305"
+    ],
+    "merge_data/d_004AAC90": [
+      "@817",
+      "@818",
+      "@819"
+    ],
+    "merge_data/d_004AAD00": [
+      "D_004AAD00",
+      "D_004AAD20"
+    ],
+    "merge_data/d_004AAD40": [
+      "D_004AAD40"
+    ],
+    "merge_data/d_004AAD88": [
+      "D_004AAD88"
     ]
   }
 }

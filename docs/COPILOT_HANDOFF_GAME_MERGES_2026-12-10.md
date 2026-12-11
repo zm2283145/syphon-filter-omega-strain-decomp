@@ -1,5 +1,22 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 103: playerControls reduced to five active sources
+
+`playerControls_7.c` absorbs `playerControls_11.c`. Using the byte
+return type for `cPlayerControls_EnterCrawl` preserves the call from
+`cPlayerControls_StayInCrawl` without an extra mask. Keeping the
+original string-pooling behavior preserves the layout of the debug
+strings and their references. The PAL and Korean patch hunks were
+retargeted to the joined source.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain every code match, all 8,466 physical data
+blocks per region, and both Korean compiled anchors. The inventory
+now records 637 named game C files and 366 remaining joins. The
+other eleven modules in the round 103 sweep were unchanged.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round103`.
+
 ## Round 102: NIEvent tail consolidated
 
 `NIEvent_8.c` absorbs `NIEvent_3.c`, reducing the attributed module

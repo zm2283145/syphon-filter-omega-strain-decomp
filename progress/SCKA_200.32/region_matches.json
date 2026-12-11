@@ -1536,7 +1536,7 @@
   {
    "name": "PlayerInput_Update",
    "symbol": "PlayerInput_Update",
-   "unit": "SFOGame/Source/playerControls_11",
+   "unit": "SFOGame/Source/playerControls_7",
    "region_address": "0x002415B0",
    "us_address": "0x0024B5D0",
    "size": 17944,

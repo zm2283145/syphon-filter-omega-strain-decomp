@@ -1415,7 +1415,6 @@
   "SFOGame/Source/GameGOBJ_4": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
   "SFOGame/Source/hud_5": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls_7": "cwps2-3.0b38",
   "main/gameFrontEnd/gameFrontEnd_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
@@ -1614,7 +1613,6 @@
   "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
   "SFOGame/Source/Generator": "cwps2-3.0b38",
   "SFOGame/Source/GuiWeaponDisplay": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls_11": "cwps2-3.0b38",
   "SFOGame/Source/gameSound": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38",
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
@@ -1667,5 +1665,6 @@
   "SFOGame/Source/GuiOnlineConnect_2": "cwps2-3.0b38",
   "SFOGame/Source/NetNPC": "cwps2-3.0b38",
   "SFOGame/Source/Node": "cwps2-3.0b38",
-  "SFOGame/Source/NIEvent_8": "cwps2-3.0b38"
+  "SFOGame/Source/NIEvent_8": "cwps2-3.0b38",
+  "SFOGame/Source/playerControls_7": "cwps2-3.0b38"
 }

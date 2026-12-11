@@ -35740,12 +35740,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_46.c",
-  "line": 198,
+  "file": "src/SFOGame/Source/human_130.c",
+  "line": 359,
   "before": [
-   "void* cMemMan_Allocate(int, int, const char*, int);",
-   "#endif /* merge_units */",
-   "#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (char *)(a2), (a3))) /* merge_units */",
+   "namespace mu_func_001BA130 { extern \"C\" void* cMemMan_Allocate(int, int, const char*, int); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001BA130::cMemMan_Allocate /* merge_units */",
+   "",
    "",
    "void nCallback_SetCallback(Ev_A130*);",
    "void Actor_FireRespawnTimer(Self_A130* self);"
@@ -35775,8 +35775,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_46.c",
-  "line": 240,
+  "file": "src/SFOGame/Source/human_130.c",
+  "line": 401,
   "before": [
    "            ScreenFx_Start(g_VisionFxMan, 1, 0.0f, 0.0f, 0.0f, 0.0f);",
    "            SetRespawning(self->actor, 1);",
@@ -35809,8 +35809,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_46.c",
-  "line": 245,
+  "file": "src/SFOGame/Source/human_130.c",
+  "line": 406,
   "before": [
    "                AllocGuard g;",
    "                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED88, REGION_SEL(0x3DC3, 0x3E00));",
@@ -35843,8 +35843,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_46.c",
-  "line": 252,
+  "file": "src/SFOGame/Source/human_130.c",
+  "line": 413,
   "before": [
    "            func_pal_0012EF90(D_pal_004F1BFC, 0, 1000);",
    "#endif",
@@ -35877,8 +35877,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_46.c",
-  "line": 266,
+  "file": "src/SFOGame/Source/human_130.c",
+  "line": 427,
   "before": [
    "        if (g_Fader->level == 0.0f) {",
    "            SetRespawning(self->actor, 0);",

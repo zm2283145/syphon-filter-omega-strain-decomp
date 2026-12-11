@@ -915,7 +915,7 @@
   {
    "name": "Actor_FireRespawnTimer",
    "symbol": "Actor_FireRespawnTimer",
-   "unit": "SFOGame/Source/human_46",
+   "unit": "SFOGame/Source/human_130",
    "region_address": "0x001BA8E0",
    "us_address": "0x001BA130",
    "size": 1004,
@@ -924,7 +924,7 @@
   {
    "name": "cNetUpdateStatsMsg_Clone_void",
    "symbol": "cNetUpdateStatsMsg_Clone_void",
-   "unit": "SFOGame/Source/human_46",
+   "unit": "SFOGame/Source/human_130",
    "region_address": "0x001BAD50",
    "us_address": "0x001BA590",
    "size": 288,
@@ -933,7 +933,7 @@
   {
    "name": "cNetForceHolsterMsg_Clone",
    "symbol": "cNetForceHolsterMsg_Clone",
-   "unit": "SFOGame/Source/human_46",
+   "unit": "SFOGame/Source/human_130",
    "region_address": "0x001BAEB0",
    "us_address": "0x001BA6F0",
    "size": 272,
@@ -942,7 +942,7 @@
   {
    "name": "cNetUpdateStatsMsg_Clone_void_2",
    "symbol": "cNetUpdateStatsMsg_Clone_void_2",
-   "unit": "SFOGame/Source/human_46",
+   "unit": "SFOGame/Source/human_130",
    "region_address": "0x001BB020",
    "us_address": "0x001BA860",
    "size": 280,
@@ -7640,12 +7640,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/human_26",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/human_46",
    "region_address": "0x0012F7A0",
    "size": 120
   },

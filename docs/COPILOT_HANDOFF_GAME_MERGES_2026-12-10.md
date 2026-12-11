@@ -1,5 +1,30 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Consolidation goal
+
+Work through the requested modules round by round. Merge active C
+sources and their owned data without changing any US retail bytes.
+Require exact PAL and Korean code-match and physical data-block
+preservation, including Korean hunk and data-anchor checks. These
+per-region checks do not imply a full PAL or Korean executable link.
+Keep trials bounded, put blocked seams back in the queue, and publish
+only verified rounds.
+
+## Round 111: Loader and human data-owning joins
+
+`Loader_6.c` absorbs `Loader_4.c`, taking Loader from four active
+sources to three. `human_130.c` absorbs `human_46.c`, taking human
+from 33 to 32. The retained units own 22 Loader data blocks and eight
+human data blocks; all 30 match in both PAL and Korean.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain every distinct code match, all 8,466 data blocks
+per region, and both Korean data anchors. Each region now has one
+receipt instead of two for the same `AllocGuard` destructor at
+`0x0012F7A0`. Weighted regional data credit is unchanged.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round111`.
+
 ## Round 110: path tail join
 
 `path_4.c` absorbs `path_42.c`, leaving three active sources:

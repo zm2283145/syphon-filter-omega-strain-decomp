@@ -70,39 +70,6 @@
       "@868"
     ]
   },
-  "SFOGame/Source/human_46": {
-    "merge_data/d_0049ED68": [
-      "D_0049ED68",
-      "D_0049ED78",
-      "D_0049ED88"
-    ],
-    "merge_data/d_0049ED98": [
-      "D_0049ED98"
-    ],
-    "merge_data/d_0049EDC8": [
-      "D_0049EDC8"
-    ],
-    "merge_data/d_0049EDE0": [
-      "D_0049EDE0"
-    ],
-    "merge_data/d_0049EE00": [
-      "D_0049EE00"
-    ]
-  },
-  "SFOGame/Source/Loader_6": {
-    "merge_data/d_0049EFC0": [
-      "@210",
-      "@251",
-      "@284",
-      "@285",
-      "@318"
-    ],
-    "merge_data/d_0049F0F0": [
-      "@728",
-      "@770",
-      "@822"
-    ]
-  },
   "SFOGame/Source/humanCollision_15": {
     "merge_data/d_004A04E0": [
       "@119"
@@ -1743,36 +1710,6 @@
     "merge_data/d_004DA380": [
       "D_004DA380",
       "D_004DA3B0"
-    ]
-  },
-  "SFOGame/Source/Loader_4": {
-    "merge_data/d_0049F150": [
-      "@100",
-      "@136",
-      "@172"
-    ],
-    "merge_data/d_0049F1C0": [
-      "@291",
-      "@292"
-    ],
-    "merge_data/d_0049F200": [
-      "@311",
-      "@312",
-      "@313",
-      "@314"
-    ],
-    "merge_data/d_0049F290": [
-      "@592",
-      "@593"
-    ],
-    "merge_data/d_0049F368": [
-      "D_0049F368"
-    ],
-    "merge_data/d_0049F378": [
-      "D_0049F378"
-    ],
-    "merge_data/d_0049F388": [
-      "D_0049F388"
     ]
   },
   "SFOGame/Source/humanAnimData_5": {
@@ -4483,6 +4420,70 @@
       "D_004D9730",
       "D_004D9740",
       "D_004D9750"
+    ]
+  },
+  "SFOGame/Source/human_130": {
+    "merge_data/d_0049ED68": [
+      "D_0049ED68",
+      "D_0049ED78",
+      "D_0049ED88"
+    ],
+    "merge_data/d_0049ED98": [
+      "D_0049ED98"
+    ],
+    "merge_data/d_0049EDA8": [
+      "D_0049EDA8"
+    ],
+    "merge_data/d_0049EDC8": [
+      "D_0049EDC8"
+    ],
+    "merge_data/d_0049EDE0": [
+      "D_0049EDE0"
+    ],
+    "merge_data/d_0049EE00": [
+      "D_0049EE00"
+    ]
+  },
+  "SFOGame/Source/Loader_6": {
+    "merge_data/d_0049EFC0": [
+      "@210",
+      "@251",
+      "@284",
+      "@285",
+      "@318"
+    ],
+    "merge_data/d_0049F0F0": [
+      "@728",
+      "@770",
+      "@822"
+    ],
+    "merge_data/d_0049F150": [
+      "@907",
+      "@943",
+      "@979"
+    ],
+    "merge_data/d_0049F1C0": [
+      "@1098",
+      "@1099"
+    ],
+    "merge_data/d_0049F200": [
+      "@1118",
+      "@1119",
+      "@1120",
+      "@1121"
+    ],
+    "merge_data/d_0049F290": [
+      "@1399",
+      "@1400"
+    ],
+    "merge_data/d_0049F368": [
+      "D_0049F368"
+    ],
+    "merge_data/d_0049F378": [
+      "D_0049F378"
+    ],
+    "merge_data/d_0049F388": [
+      "D_0049F388"
     ]
   }
 }

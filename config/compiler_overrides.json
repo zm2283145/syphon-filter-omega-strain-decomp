@@ -884,7 +884,6 @@
   "SFOGame/Source/population": "cwps2-3.0b38",
   "SFOGame/Source/gameCollision": "cwps2-3.0b38",
   "SFOGame/Source/human_23": "cwps2-3.0b38",
-  "SFOGame/Source/human_130": "cwps2-3.0b38",
   "SFOGame/Source/human_137": "cwps2-3.0b38",
   "SFOGame/Source/GameParticle": "cwps2-3.0b50",
   "SFOGame/Source/GameGOBJ_24": "cwps2-3.0b38",
@@ -1199,8 +1198,6 @@
   "main/game/game_5": "cwps2-3.0b50",
   "SFOGame/Source/player_5": "cwps2-3.0b50",
   "SFOGame/Source/human_9": "cwps2-3.0b38",
-  "SFOGame/Source/human_46": "cwps2-3.0b38",
-  "SFOGame/Source/Loader_6": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_15": "cwps2-3.0b38",
   "SFOGame/Source/game_msg": "cwps2-3.0b38",
   "SFOGame/Source/frontend": "cwps2-3.0b38",
@@ -1429,7 +1426,6 @@
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "main/envSettings/envSettings": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_2": "cwps2-3.0b38",
-  "SFOGame/Source/Loader_4": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_9": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_5": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ": "cwps2-3.0b38",
@@ -1659,5 +1655,7 @@
   "SFOGame/Source/tank": "cwps2-3.0b38",
   "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
   "SFOGame/Source/map_2": "cwps2-3.0b38",
-  "SFOGame/Source/path_4": "cwps2-3.0b38"
+  "SFOGame/Source/path_4": "cwps2-3.0b38",
+  "SFOGame/Source/human_130": "cwps2-3.0b38",
+  "SFOGame/Source/Loader_6": "cwps2-3.0b38"
 }

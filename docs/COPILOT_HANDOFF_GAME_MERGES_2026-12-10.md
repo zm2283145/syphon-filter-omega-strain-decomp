@@ -10,6 +10,20 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 118: HUD and start-menu joins
+
+`hud_5.c` absorbs `hud_6.c`, leaving four active HUD sources and
+preserving all five owned data blocks (353 bytes). `GuiStartMenu_34.c`
+absorbs `GuiStartMenu_6.c`, leaving five active start-menu sources.
+The original HUD header contexts anchor the Korean hunks.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches, both Korean data
+anchors, unchanged weighted data credit, and all 8,466 physical data
+block statuses per region.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round118`.
+
 ## Round 117: tank iterator names
 
 `func_00287910` is now `PtrVec_GetEndIter` and `func_00287930`

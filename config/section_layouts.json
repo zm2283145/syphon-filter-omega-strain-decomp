@@ -1616,14 +1616,6 @@
       "D_004DC2D0"
     ]
   },
-  "SFOGame/Source/hud_5": {
-    "merge_data/d_004A7298": [
-      "@744"
-    ],
-    "merge_data/d_004E0480": [
-      "D_004E0480"
-    ]
-  },
   "Libs/SFOLib/Source/guiTextEditWidget_3": {
     "merge_data/d_004BF210": [
       "D_004BF210"
@@ -4485,7 +4477,10 @@
       "D_004DC018"
     ]
   },
-  "SFOGame/Source/hud_6": {
+  "SFOGame/Source/hud_5": {
+    "merge_data/d_004A7298": [
+      "@744"
+    ],
     "merge_data/d_004A7450": [
       "D_004A7450"
     ],
@@ -4494,6 +4489,9 @@
     ],
     "merge_data/d_004A7530": [
       "D_004A7530"
+    ],
+    "merge_data/d_004E0480": [
+      "D_004E0480"
     ]
   }
 }

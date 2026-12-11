@@ -1,5 +1,25 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 107: path and map joins
+
+`path_32.c` absorbs `path_2.c` (seven active units become six), and
+`map_2.c` absorbs `map_3.c` (four become three). The existing
+`DEFINE_ITER_END` helper restores the retail stack slot order under
+mw38. Preserving the original `path_2.c` header and opening block
+keeps the affected Korean hunks anchored in the joined file.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all prior code matches and all 8,466 data
+blocks per region, including both Korean data anchors. Weighted data
+credit is unchanged. The inventory records 202 single-file modules,
+69 split modules, 627 active named game C files, and 356 remaining joins.
+
+`weapon_13` → `weapon_4` still changes register allocation and
+instruction scheduling in `cWeapon_SetHardpointVisibility` under mw38.
+The tried `GuiGameScreen` and `GuiMissionList` seams remain unmatched.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round107`.
+
 ## Round 106: GuiSubTitleDisplay consolidated
 
 `GuiSubTitleDisplay.c` absorbs `GuiSubTitleDisplay_2.c`, leaving one

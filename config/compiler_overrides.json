@@ -1557,10 +1557,8 @@
   "SFOGame/Source/npc_2": "cwps2-3.0b38",
   "SFOGame/Source/npc_3": "cwps2-3.0b38",
   "SFOGame/Source/path": "cwps2-3.0b38",
-  "SFOGame/Source/path_2": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_4": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
-  "SFOGame/Source/map_3": "cwps2-3.0b38",
   "SFOGame/Source/map_4": "cwps2-3.0b38",
   "SFOGame/Source/human_3": "cwps2-3.0b38",
   "SFOGame/Source/human_4": "cwps2-3.0b38",
@@ -1662,5 +1660,7 @@
   "SFOGame/Source/hudTargets": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
   "SFOGame/Source/tank": "cwps2-3.0b38",
-  "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38"
+  "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
+  "SFOGame/Source/path_32": "cwps2-3.0b38",
+  "SFOGame/Source/map_2": "cwps2-3.0b38"
 }

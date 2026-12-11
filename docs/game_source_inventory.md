@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 126 verified | 271 | 206 | 65 | 605 | 334 |
+| Round 127 verified | 271 | 206 | 65 | 604 | 333 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 118 | 33 | 332 |
+| SFOGame | 118 | 33 | 331 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -62,7 +62,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 5 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 5 |
-| `SFOGame/Source/ai` | 5 | 5 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 5 |
 | `SFOGame/Source/GuiKeyboard` | 8 | 5 |
 | `SFOGame/Source/GuiMissionList` | 6 | 5 |
@@ -81,6 +80,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
+| `SFOGame/Source/ai` | 5 | 4 |
 | `SFOGame/Source/gameCamera` | 7 | 4 |
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
@@ -602,7 +602,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/ai.c`
 - `src/SFOGame/Source/ai_5.c`
 - `src/SFOGame/Source/ai_2.c`
-- `src/SFOGame/Source/ai_8.c`
 - `src/SFOGame/Source/ai_3.c`
 
 ### SFOGame/Source/game

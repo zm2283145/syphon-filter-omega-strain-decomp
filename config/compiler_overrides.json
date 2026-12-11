@@ -1406,7 +1406,6 @@
   "SFOGame/Source/NetQuickChatMsg": "cwps2-3.0b38",
   "SFOGame/Source/scene": "cwps2-3.0b38",
   "SFOGame/Source/npc_9": "cwps2-3.0b38",
-  "SFOGame/Source/ai_8": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "main/envSettings/envSettings": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_9": "cwps2-3.0b38",
@@ -1489,7 +1488,6 @@
   "SFOGame/Source/player_2": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
   "main/game/game_3": "cwps2-3.0b38",
-  "SFOGame/Source/ai_2": "cwps2-3.0b38",
   "SFOGame/Source/ai_3": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_2": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_6": "cwps2-3.0b38",
@@ -1640,5 +1638,6 @@
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
   "SFOGame/Source/targetManager": "cwps2-3.0b50",
   "SFOGame/Source/hud": "cwps2-3.0b38",
-  "SFOGame/Source/Loader": "cwps2-3.0b38"
+  "SFOGame/Source/Loader": "cwps2-3.0b38",
+  "SFOGame/Source/ai_2": "cwps2-3.0b38"
 }

@@ -368,7 +368,6 @@ segments:
       - [0x069A60, c, SFOGame/Source/ai]
       - [0x069F60, c, SFOGame/Source/ai_5]
       - [0x06A020, c, SFOGame/Source/ai_2]
-      - [0x06C260, c, SFOGame/Source/ai_8]
       - [0x06DAB0, c, SFOGame/Source/ai_3]
       - [0x06F890, c, SFOGame/Source/hotbox]
       - [0x070C10, c, SFOGame/Source/hotbox_10]

@@ -3730,7 +3730,7 @@ namespace mu_func_00158550 { extern "C" int cSystemContainer_GetSystem(char *, c
 
 
 int cAI_dtor(char *, int);
-int func_00161680(int, int);
+int PathNavigatorOwner_dtor(int, int);
 #if 0 /* merge_units */
 int cPathSystem_ClearRequests(int, V158 *);
 #endif /* merge_units */
@@ -3969,7 +3969,7 @@ extern "C" char *cNPC_dtor(PS0_00158550 *arg0, long long arg1) {
         if (temp_s2 != 0) {
             {
                 AllocGuard g;
-                func_00161680(temp_s2, -1);
+                PathNavigatorOwner_dtor(temp_s2, -1);
                 cMemMan_Deallocate(0, temp_s2, &D_0049B670, 0x7E3);
             }
             arg0->f1B0 = 0;

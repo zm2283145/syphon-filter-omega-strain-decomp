@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 127: AI reduction and path destructor name
+
+`ai_2.c` absorbs `ai_8.c`, leaving four active AI sources and retaining
+four matched owned data blocks (96 bytes per region). Scoped declarations
+retain the original calls, and the Korean insertion hunks retain their
+original ordered function blocks.
+
+`func_00161680` is now `PathNavigatorOwner_dtor` in the sources and
+all three symbol maps. This is a descriptive name: the function destroys
+and deallocates the owned path navigator, and the NPC destructor calls it.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+all prior code matches, both Korean data anchors, and all 8,466 physical
+data block statuses, with unchanged weighted data credit. All three
+ByteMatch reports were regenerated.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round127`.
+
 ## Round 126: single-file Loader
 
 `Loader.c` absorbs the remaining `main/Loader/Loader.c` fragment.

@@ -7631,6 +7631,7 @@ cPathNavigatorTransfer_Put = 0x001613E0; // type:func
 cPathNavigatorTransfer_Get = 0x00161450; // type:func
 cPathTransfer_Put = 0x001614C0; // type:func
 cPathTransfer_Get = 0x00161610; // type:func
+PathNavigatorOwner_dtor = 0x00161680; // type:func
 cPathNavigator_dtor = 0x00161720; // type:func
 cNodeRequest_SetCompanionNodeLOSResultForRestOfList = 0x00161FA0; // type:func
 cNodeRequest_SetNodeLOSResultForRestOfList = 0x00162010; // type:func

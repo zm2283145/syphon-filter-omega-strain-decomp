@@ -1121,7 +1121,7 @@ struct T_1720* cPathNavigator_dtor(struct T_1720* t, short del); /* merge_units 
 
 extern void operator_delete(void* p);
 typedef struct S_1680 { char pad[0x74]; void* p; } S_1680;
-S_1680* func_00161680(S_1680* self, short flag)
+S_1680* PathNavigatorOwner_dtor(S_1680* self, short flag)
 { extern void cPathNavigator_dtor(void* p, int flag); /* merge_units */
     if (self) {
         void* p = self->p;

@@ -10,6 +10,21 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 113: map in one source
+
+`map.c` absorbs `map_2.c`, leaving one active source with all 28
+recovered blocks. Scoped call declarations retain the iterator and
+camera call conventions. The existing eight-byte data block at
+US address `0x0048B2A8` stays in `map.c` and matches both regions.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all prior code matches, all 8,466 physical data
+blocks per region, unchanged weighted data credit, and both Korean
+data anchors. The inventory lists 203 single-source game modules,
+620 active named game C files, and 349 remaining joins.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round113`.
+
 ## Round 112: map tail join
 
 `map_2.c` absorbs `map_4.c`; `map.c` and `map_2.c` remain active.

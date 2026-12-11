@@ -1743,7 +1743,7 @@
   {
    "name": "cMap_Deactivate",
    "symbol": "cMap_Deactivate",
-   "unit": "SFOGame/Source/map_2",
+   "unit": "SFOGame/Source/map",
    "region_address": "0x0026DF30",
    "us_address": "0x0026D720",
    "size": 252,
@@ -1752,7 +1752,7 @@
   {
    "name": "cMap_Activate",
    "symbol": "cMap_Activate",
-   "unit": "SFOGame/Source/map_2",
+   "unit": "SFOGame/Source/map",
    "region_address": "0x0026E3E0",
    "us_address": "0x0026DBC0",
    "size": 516,
@@ -1761,7 +1761,7 @@
   {
    "name": "cMap_dtor",
    "symbol": "cMap_dtor",
-   "unit": "SFOGame/Source/map_2",
+   "unit": "SFOGame/Source/map",
    "region_address": "0x0026E5F0",
    "us_address": "0x0026DDC0",
    "size": 448,
@@ -1770,7 +1770,7 @@
   {
    "name": "cMap_ctor",
    "symbol": "cMap_ctor",
-   "unit": "SFOGame/Source/map_2",
+   "unit": "SFOGame/Source/map",
    "region_address": "0x0026E8A0",
    "us_address": "0x0026E070",
    "size": 2244,
@@ -7675,7 +7675,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/map_2",
+   "unit": "SFOGame/Source/map",
    "region_address": "0x0012F7A0",
    "size": 120
   },

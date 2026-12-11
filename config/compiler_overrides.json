@@ -880,7 +880,6 @@
   "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38",
   "SFOGame/Source/game_8": "cwps2-3.0b38",
   "SFOGame/Source/game_47": "cwps2-3.0b38",
-  "SFOGame/Source/Node_2": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_22": "cwps2-3.0b38",
   "SFOGame/Source/population": "cwps2-3.0b38",
   "SFOGame/Source/gameCollision": "cwps2-3.0b38",
@@ -1397,7 +1396,6 @@
   "SFOGame/Source/GuiQuickChat": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextWidget": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextArrayWidget": "cwps2-3.0b50",
-  "SFOGame/Source/Node_4": "cwps2-3.0b38",
   "SFOGame/Source/Node_5": "cwps2-3.0b50",
   "CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2": "cwps2-3.0b38",
   "SFOGame/Source/tremor": "cwps2-3.0b38",
@@ -1669,5 +1667,6 @@
   "SFOGame/Source/GuiNetAgencyCell": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionLobbyScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineConnect_2": "cwps2-3.0b38",
-  "SFOGame/Source/NetNPC": "cwps2-3.0b38"
+  "SFOGame/Source/NetNPC": "cwps2-3.0b38",
+  "SFOGame/Source/Node": "cwps2-3.0b38"
 }

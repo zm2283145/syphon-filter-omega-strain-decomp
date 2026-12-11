@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 100 verified | 271 | 201 | 70 | 642 | 371 |
+| Round 101 verified | 271 | 201 | 70 | 639 | 368 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 113 | 38 | 369 |
+| SFOGame | 113 | 38 | 366 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -27,9 +27,9 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 201 |
-| 2 | 5 |
+| 2 | 6 |
 | 3 | 10 |
-| 4–5 | 27 |
+| 4–5 | 26 |
 | 6–9 | 19 |
 | 10 or more | 9 |
 
@@ -74,7 +74,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/gameFrontEnd` | 6 | 5 |
 | `SFOGame/Source/GuiMissionList` | 6 | 5 |
 | `SFOGame/Source/humanAnimData` | 7 | 5 |
-| `SFOGame/Source/Node` | 5 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/globalization` | 4 | 4 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 4 |
@@ -107,6 +106,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/GuiOnlineConnect` | 4 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
+| `SFOGame/Source/Node` | 5 | 2 |
 
 ## In one file
 
@@ -863,9 +863,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 ### SFOGame/Source/Node
 
 - `src/SFOGame/Source/Node.c`
-- `src/SFOGame/Source/Node_2.c`
-- `src/SFOGame/Source/Node_3.c`
-- `src/SFOGame/Source/Node_4.c`
 - `src/SFOGame/Source/Node_5.c`
 
 ### SFOGame/Source/npc

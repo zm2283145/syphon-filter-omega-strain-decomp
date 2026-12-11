@@ -1,5 +1,25 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 101: Node reduced to two active sources
+
+`Node.c` absorbs `Node_2.c`, `Node_3.c`, and `Node_4.c`. Separating
+the translation locals' declaration order from their load order
+reproduces the retail floating-point registers under mw38. Scoped
+C-linkage views preserve the matrix helper calls and the vtable
+uses the declarations now present earlier in the same source.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches and all 8,466 physical
+data blocks each, including both Korean compiled anchors. Weighted
+data credit remains 298,708 for PAL and 296,983 for Korean.
+
+`Node_5.c` remains separate: it uses mw50, while the `machine` units
+require `Node.c` in their mw38 compiler invocation. Bounded trials
+left `GuiGameScreen`, `Loader`, and `GuiMissionList` unchanged.
+There are now 3,283 compilation units and 639 named game C files.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round101`.
+
 ## Round 100: NetNPC consolidated
 
 `NetNPC.c` absorbs `NetNPC_2.c`, `NetNPC_3.c`, and `NetNPC_5.c`,

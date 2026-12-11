@@ -1361,7 +1361,6 @@
   "Libs/SFOLib/Source/texture": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GenInfoObject_12": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject_9": "cwps2-3.0b38",
-  "SFOGame/Source/Loader": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_10": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_12": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_5": "cwps2-3.0b38",
@@ -1635,12 +1634,12 @@
   "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
   "SFOGame/Source/path_4": "cwps2-3.0b38",
   "SFOGame/Source/human_130": "cwps2-3.0b38",
-  "SFOGame/Source/Loader_6": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
   "SFOGame/Source/targetManager": "cwps2-3.0b50",
-  "SFOGame/Source/hud": "cwps2-3.0b38"
+  "SFOGame/Source/hud": "cwps2-3.0b38",
+  "SFOGame/Source/Loader": "cwps2-3.0b38"
 }

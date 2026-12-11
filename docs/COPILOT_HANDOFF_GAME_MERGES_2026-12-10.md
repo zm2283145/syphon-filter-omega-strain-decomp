@@ -14,6 +14,20 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 125: Loader main-source join
+
+`Loader.c` absorbs `Loader_6.c`, leaving two attributed sources:
+the main game source and one legacy Loader unit. The string append
+wrapper uses the joined definition's typed signature. Historical
+source headers remain as Korean hunk anchors.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+all prior code matches, both Korean data anchors, and all 8,466 physical
+data block statuses, with unchanged weighted data credit. All three
+ByteMatch reports were regenerated with the join.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round125`.
+
 ## Round 124: single-file HUD
 
 `hud.c` absorbs `hud_5.c`, leaving one active source with all 17 owned

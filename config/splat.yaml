@@ -500,7 +500,6 @@ segments:
       - [0x0BF240, c, main/human/human_6]
       - [0x0BF350, c, main/human/human_5]
       - [0x0BF9E0, c, SFOGame/Source/Loader]
-      - [0x0C1440, c, SFOGame/Source/Loader_6]
       - [0x0C4750, c, main/Loader/Loader]
       - [0x0C50A0, c, SFOGame/Source/GameParticle]
       - [0x0C5E50, c, SFOGame/Source/GameSky]

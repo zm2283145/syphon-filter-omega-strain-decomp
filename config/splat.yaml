@@ -709,7 +709,6 @@ segments:
       - [0x1373A0, c, SFOGame/Source/NIEvent]
       - [0x138850, c, SFOGame/Source/NIEvent_2]
       - [0x13C100, c, SFOGame/Source/NIEvent_8]
-      - [0x13DA80, c, SFOGame/Source/NIEvent_3]
       - [0x13E150, c, lib/NIEvent/func_0023E150]
       - [0x13E180, c, SFOGame/Source/NIEvent_4]
       - [0x140480, c, main/NIEvent/NIEvent]

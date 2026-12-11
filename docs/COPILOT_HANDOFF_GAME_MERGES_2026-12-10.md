@@ -1,5 +1,26 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 102: NIEvent tail consolidated
+
+`NIEvent_8.c` absorbs `NIEvent_3.c`, reducing the attributed module
+from seven active C files to six, including the two legacy-directory
+units. A scoped C-linkage definition for `cGOBJ_IsStreaming` preserves
+the caller's existing integer return view and avoids an extra mask in
+`cNIEventBase_NumChildrenActive`. The old tail header and opening
+comment are kept as context for the Korean patch hunks.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain every code match and all 8,466 physical data
+blocks per region, including both Korean compiled anchors. Weighted
+data credit remains 298,708 for PAL and 296,983 for Korean. There are
+now 638 named game C files and 367 joins remaining in the inventory.
+
+The `playerControls_7`/`playerControls_11` trial cleared the initial
+return-mask mismatch but still had a data layout mismatch. The other
+round 102 candidates were left unchanged.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round102`.
+
 ## Round 101: Node reduced to two active sources
 
 `Node.c` absorbs `Node_2.c`, `Node_3.c`, and `Node_4.c`. Separating

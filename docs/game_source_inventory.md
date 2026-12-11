@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 101 verified | 271 | 201 | 70 | 639 | 368 |
+| Round 102 verified | 271 | 201 | 70 | 638 | 367 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 113 | 38 | 366 |
+| SFOGame | 113 | 38 | 365 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -54,7 +54,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/xlib` | 7 | 7 |
 | `SFOGame/Source/GuiKeyboard` | 8 | 7 |
 | `SFOGame/Source/humanCollision` | 9 | 7 |
-| `SFOGame/Source/NIEvent` | 8 | 7 |
 | `SFOGame/Source/path` | 11 | 7 |
 | `SFOGame/Source/tank` | 7 | 7 |
 | `SFOGame/Source/weapon` | 12 | 7 |
@@ -64,6 +63,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/GuiStartMenu` | 8 | 6 |
 | `SFOGame/Source/hotbox` | 7 | 6 |
 | `SFOGame/Source/hud` | 8 | 6 |
+| `SFOGame/Source/NIEvent` | 8 | 6 |
 | `SFOGame/Source/playerControls` | 11 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
@@ -855,7 +855,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/NIEvent.c`
 - `src/SFOGame/Source/NIEvent_2.c`
 - `src/SFOGame/Source/NIEvent_8.c`
-- `src/SFOGame/Source/NIEvent_3.c`
 - `src/lib/NIEvent/func_0023E150.c`
 - `src/SFOGame/Source/NIEvent_4.c`
 - `src/main/NIEvent/NIEvent.c`

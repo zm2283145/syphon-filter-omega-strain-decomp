@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 118 verified | 271 | 203 | 68 | 615 | 344 |
+| Round 119 verified | 271 | 203 | 68 | 614 | 343 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 36 | 342 |
+| SFOGame | 115 | 36 | 341 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -52,12 +52,12 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 7 |
 | `Libs/SFOLib/Source/xlib` | 7 | 7 |
-| `SFOGame/Source/GuiKeyboard` | 8 | 7 |
 | `SFOGame/Source/humanCollision` | 9 | 7 |
 | `SFOGame/Source/weapon` | 12 | 7 |
 | `Libs/SFOLib/Source/DME` | 6 | 6 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 6 |
 | `Libs/SFOLib/Source/particle` | 9 | 6 |
+| `SFOGame/Source/GuiKeyboard` | 8 | 6 |
 | `SFOGame/Source/hotbox` | 7 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
@@ -687,7 +687,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/main/GuiKeyboard/GuiKeyboard.c`
 - `src/SFOGame/Source/GuiKeyboard.c`
 - `src/SFOGame/Source/GuiKeyboard_2.c`
-- `src/SFOGame/Source/GuiKeyboard_7.c`
 - `src/main/GuiKeyboard/GuiKeyboard_32D8E0.c`
 - `src/main/GuiKeyboard/GuiKeyboard_2.c`
 

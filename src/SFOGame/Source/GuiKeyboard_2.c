@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiKeyboard: 14 files, 0032C110-0032D040
+ * SFOGame/Source/GuiKeyboard
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -35,6 +35,7 @@ extern int GuiKeyboard_GetModifierIndex(O32C120* o, I32C120* it);
 int GuiKeyboard_GetModifierIndex(); /* merge_units */
 
 
+
 extern int CharMap_Lookup(unsigned short key);
 /* Maps the item's key through the object's remap table (0xFF when unmapped and strict). */
 int GuiKeyboard_GetKeyChar(O32C120* o, I32C120* it, int strict)
@@ -68,6 +69,7 @@ int GuiKeyboard_GetModifierIndex(); /* merge_units */
 
 
 
+
 /* Looks up the table entry for the item's key in its current mode. */
 E32C1E0* GuiKeyboard_FindSpecialKey(O32C1E0* o, I32C1E0* it)
 {
@@ -92,6 +94,7 @@ typedef struct MaskObj { char pad[0xA]; unsigned char mask; } MaskObj;
 extern int GuiKeyboard_GetModifierIndex(void* self, MaskObj* obj);
 #endif /* merge_units */
 int GuiKeyboard_GetModifierIndex(); /* merge_units */
+
 
 
 
@@ -180,9 +183,11 @@ extern void GuiKeyboard_Relabel(Self_C390* self, unsigned int flags);
 #endif /* merge_units */
 void GuiKeyboard_Relabel(void*, unsigned int); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int GuiKeyboard_GetModifierIndex(Self_C390* self, Item_C390* it);
 #endif /* merge_units */
+
 
 
 
@@ -392,6 +397,7 @@ extern void GuiKeyboard_Relabel(Self_32C860* self, unsigned int flags);
 
 
 
+
 extern void GuiKeyboard_UpdateStateKeys(Self_32C860* self);
 
 void GuiKeyboard_Update(Self_32C860* self)
@@ -442,6 +448,7 @@ extern Mgr* Gui_Canvas(void);
 #endif /* merge_units */
 void* Gui_Canvas(void); /* merge_units */
 
+
 extern void GuiWidget_SendMessage(void* self, Mgr* mgr, int a, int b, int c);
 
 /* Runs base setup, clears manager flag 0x40, then registers self with the manager. */
@@ -490,11 +497,13 @@ namespace mu_func_0032CA00 { extern "C" void GuiKeyboard_Relabel(Self_32CA00* se
 #define GuiKeyboard_Relabel mu_func_0032CA00::GuiKeyboard_Relabel /* merge_units */
 
 
+
 #if 0 /* merge_units */
 Stack_32CA00* Gui_Canvas(void);
 #endif /* merge_units */
 namespace mu_func_0032CA00 { extern "C" Stack_32CA00* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_func_0032CA00::Gui_Canvas /* merge_units */
+
 
 
 W_32CA00*** std_vector_pod_int_data(Vec_32CA00* v);
@@ -503,6 +512,7 @@ VC_32CA00* GuiWidget_GetInterface(W_32CA00* w);
 #endif /* merge_units */
 namespace mu_func_0032CA00 { extern "C" VC_32CA00* GuiWidget_GetInterface(W_32CA00* w); } /* merge_units */
 #define GuiWidget_GetInterface mu_func_0032CA00::GuiWidget_GetInterface /* merge_units */
+
 
 
 int GuiKeyboard_IsSpecialKey(Self_32CA00* self, W_32CA00* w);
@@ -602,12 +612,14 @@ int PtrVector_PushBack_32D0B0(PtrVec* v, int* value); /* merge_units */
 namespace mu_func_0032CB40 { extern "C" void PtrVector_PushBack_32D0B0(PVec* v, KW** w); } /* merge_units */
 #define PtrVector_PushBack_32D0B0 mu_func_0032CB40::PtrVector_PushBack_32D0B0 /* merge_units */
 
+
 #if 0 /* merge_units */
 KW** PtrVector_Begin_32D0A0(PVec* v);
 #endif /* merge_units */
 int* PtrVector_Begin_32D0A0(PtrVec* v); /* merge_units */
 namespace mu_func_0032CB40 { extern "C" KW** PtrVector_Begin_32D0A0(PVec* v); } /* merge_units */
 #define PtrVector_Begin_32D0A0 mu_func_0032CB40::PtrVector_Begin_32D0A0 /* merge_units */
+
 
 #if 0 /* merge_units */
 void PtrVector_Pointer2Iterator_32D090(PIt* out, PVec* v, KW*** p);
@@ -616,6 +628,7 @@ void PtrVector_Pointer2Iterator_32D090(Iter* out, void* self, Iter* src); /* mer
 namespace mu_func_0032CB40 { extern "C" void PtrVector_Pointer2Iterator_32D090(PIt* out, PVec* v, KW*** p); } /* merge_units */
 #define PtrVector_Pointer2Iterator_32D090 mu_func_0032CB40::PtrVector_Pointer2Iterator_32D090 /* merge_units */
 
+
 #if 0 /* merge_units */
 void PtrVector_End_32D050(PIt* out, PVec* v);
 #endif /* merge_units */
@@ -623,12 +636,14 @@ void PtrVector_End_32D050(Iter* out, PtrVec* v); /* merge_units */
 namespace mu_func_0032CB40 { extern "C" void PtrVector_End_32D050(PIt* out, PVec* v); } /* merge_units */
 #define PtrVector_End_32D050 mu_func_0032CB40::PtrVector_End_32D050 /* merge_units */
 
+
 #if 0 /* merge_units */
 void PtrVector_IteratorCopy_32D040(PIt* out, PIt* in);
 #endif /* merge_units */
 Word* PtrVector_IteratorCopy_32D040(Word* dst, Word* src); /* merge_units */
 namespace mu_func_0032CB40 { extern "C" void PtrVector_IteratorCopy_32D040(PIt* out, PIt* in); } /* merge_units */
 #define PtrVector_IteratorCopy_32D040 mu_func_0032CB40::PtrVector_IteratorCopy_32D040 /* merge_units */
+
 
 void std_vector_int_push_back(IVec* v, int* value);
 int Loc_GetLanguage(void);
@@ -639,6 +654,7 @@ struct KbSelf; /* merge_units */
 void GuiKeyboard_ApplyLayout(KbSelf* self, unsigned char mode); /* merge_units */
 namespace mu_func_0032CB40 { extern "C" void GuiKeyboard_ApplyLayout(KSelf* self, int lang); } /* merge_units */
 #define GuiKeyboard_ApplyLayout mu_func_0032CB40::GuiKeyboard_ApplyLayout /* merge_units */
+
 
 extern char* D_00492650;
 extern char* D_00492648;
@@ -795,7 +811,19 @@ static inline void merge_flush_func_0032CB40(void) {} /* merge_units */
 
 #include "loose03_types.h"
 
+#if 0 /* merge_units */
 extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int count, int* value);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Elem4ResizeVector; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Elem4; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_pod_int_insert(struct Elem4ResizeVector* v, struct Elem4* pos, unsigned int n, const struct Elem4* value); /* merge_units */
+
 
 Word* PtrVector_IteratorCopy_32D040(Word* dst, Word* src) {
     dst->value = src->value;
@@ -808,7 +836,7 @@ void PtrVector_End_32D050(Iter* out, PtrVec* v) {
 }
 
 /* push_back */
-int std_vector_GuiWidgetPtr_push_back(PtrVec* v, int* value) {
+int std_vector_GuiWidgetPtr_push_back(PtrVec* v, int* value) { extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int count, int* value); /* merge_units */
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 
@@ -822,7 +850,7 @@ int* PtrVector_Begin_32D0A0(PtrVec* v) {
 }
 
 /* push_back */
-int PtrVector_PushBack_32D0B0(PtrVec* v, int* value) {
+int PtrVector_PushBack_32D0B0(PtrVec* v, int* value) { extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int count, int* value); /* merge_units */
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 static inline void merge_flush_PtrVector_IteratorCopy_32D040(void) {} /* merge_units */
@@ -878,7 +906,8 @@ typedef struct KbSelf {
 extern KbTable D_0052AF60[];
 #endif /* merge_units */
 extern char D_0052AF60 []; /* merge_units */
-#define D_0052AF60 ((KbTable*)&D_0052AF60) /* merge_units */
+#define D_0052AF60 (*(KbTable (*)[])&D_0052AF60) /* merge_units */
+
 
 extern int D_004926C0;
 extern char D_004B8CF0[];
@@ -887,6 +916,7 @@ extern void GuiTextWidget_SetText(void *w, char *s, int a, int b);
 #if 0 /* merge_units */
 extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags);
 #endif /* merge_units */
+
 
 #if REGION_PAL || REGION_KOR
 typedef struct KbPalPair { unsigned short a; unsigned short b; } KbPalPair;
@@ -1054,7 +1084,11 @@ typedef struct Widget0032D2A0 {
 } Widget0032D2A0;
 extern char D_004DE790[];
 extern void GuiWidget_ctor(Widget0032D2A0* w);
+#if 0 /* merge_units */
 extern void std_vector_GuiWidgetPtr_ctor(List0032D2A0* list);
+#endif /* merge_units */
+Rel * std_vector_GuiWidgetPtr_ctor(); /* merge_units */
+
 extern void std_vector_int_ctor_void(List0032D2A0* list);
 extern unsigned char D_004926B8;
 extern char D_00491580[]; extern char D_004917D0[]; extern char D_00491A20[]; extern char D_004925A0[]; extern char D_00491C70[]; extern char D_00491C90[];
@@ -1065,6 +1099,7 @@ extern char D_00492500[]; extern char D_00492530[]; extern char D_00492570[];
 extern void* D_0052AF60;
 #endif /* merge_units */
 #define D_0052AF60 (*(void **)&D_0052AF60) /* merge_units */
+
 
 extern int D_0052AF64;
 extern void* D_0052AF70; extern int D_0052AF74;
@@ -1157,7 +1192,89 @@ static inline void merge_flush_func_0032D2A0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "nested_null_dtor.h"
 
-DEFINE_NESTED_NULL_DTOR2(cArray_GuiWidgetPtr_dtor, std_vector_imp_GuiWidgetPtr_1_dtor)
+extern "C" void* std_vector_imp_GuiWidgetPtr_1_dtor(void*, short);
+DEFINE_NESTED_NULL_DTOR2_DECLARED_BASE(cArray_GuiWidgetPtr_dtor, std_vector_imp_GuiWidgetPtr_1_dtor)
 static inline void merge_flush_func_0032D5E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032D5E0 */
+
+/* merge_units: begin func_0032D640 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "buf_holder_dtor.h"
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_GuiWidgetPtr_1_dtor)
+static inline void merge_flush_func_0032D640(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0032D640 */
+
+/* merge_units: begin func_0032D730 */
+#pragma push /* merge_units */
+Rel* std_vector_GuiWidgetPtr_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_0032D730(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0032D730 */
+
+/* merge_units: begin func_0032D750 */
+#pragma push /* merge_units */
+typedef struct Mgr32D750 { char p0[0x14]; char set[1]; } Mgr32D750;
+extern void* Gui_Canvas(void);
+extern Mgr32D750* Gui_Manager(void);
+extern void cLList_GuiWidgetPtr_Find(int* it, void* set, int* key);
+extern void cLList_GuiWidgetPtr_End(int* it, void* set);
+extern int opNe_cLListIteratorR_cLListIteratorR_6(int* a, int* b);
+/* Returns o when it is the root widget or is registered with the manager, else 0. */
+void* ValidateWidget_GuiWidgetP_2(void* o)
+{
+    Mgr32D750* m;
+int key[1];
+int it[1];
+int end[1];
+    if (!o) return 0;
+    if (o == Gui_Canvas()) return o;
+    key[0] = (int)o;
+    m = Gui_Manager();
+    cLList_GuiWidgetPtr_Find(it, m->set, key);
+    cLList_GuiWidgetPtr_End(end, m->set);
+    return opNe_cLListIteratorR_cLListIteratorR_6(it, end) ? o : 0;
+}
+static inline void merge_flush_func_0032D750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0032D750 */
+
+/* merge_units: begin GuiKeyboard_TrimString */
+#pragma push /* merge_units */
+extern int strlen(const char*);
+#pragma opt_rotateloops off
+char* GuiKeyboard_TrimString(char* s) {
+    int n;
+    while (!((*s != 0) ^ 1) && (unsigned char)*s <= ' ') s++;
+    n = strlen(s) - 1;
+    while (n >= 0 && (unsigned char)s[n] <= ' ') { s[n] = 0; n--; }
+    return s;
+}
+#pragma opt_rotateloops reset
+static inline void merge_flush_GuiKeyboard_TrimString(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiKeyboard_TrimString */
+
+/* merge_units: begin func_0032D870 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_resize.h"
+
+/* Resize a vector of 4-byte elements. */
+DEFINE_RESIZE_ELEMENT(Elem4, 4)
+#pragma opt_common_subs off
+DEFINE_VECTOR_RESIZE(PtrVector_Resize_32D870, Elem4, std_vector_pod_int_insert, std_vector_pod_int_erase)
+#pragma opt_common_subs reset
+static inline void merge_flush_func_0032D870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0032D870 */

@@ -905,7 +905,6 @@
   "SFOGame/Source/NetTargetInfo": "cwps2-3.0b38",
   "SFOGame/Source/NetRemoveHudObjectiveMsg": "cwps2-3.0b38",
   "SFOGame/Source/enableSuperJumpMsg": "cwps2-3.0b38",
-  "SFOGame/Source/GuiKeyboard_7": "cwps2-3.0b38",
   "SFOGame/Source/GuiGameScreen_19": "cwps2-3.0b38",
   "SFOGame/Source/overlay": "cwps2-3.0b38",
   "SFOGame/Source/NetGenerator": "cwps2-3.0b38",
@@ -1499,7 +1498,6 @@
   "Libs/SFOLib/Source/DME": "cwps2-3.0b38",
   "SFOGame/Source/player_2": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
-  "SFOGame/Source/GuiKeyboard_2": "cwps2-3.0b38",
   "main/game/game_3": "cwps2-3.0b38",
   "SFOGame/Source/ai_2": "cwps2-3.0b38",
   "SFOGame/Source/ai_3": "cwps2-3.0b38",
@@ -1650,5 +1648,6 @@
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b38",
   "SFOGame/Source/hud_5": "cwps2-3.0b38",
-  "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38"
+  "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38",
+  "SFOGame/Source/GuiKeyboard_2": "cwps2-3.0b38"
 }

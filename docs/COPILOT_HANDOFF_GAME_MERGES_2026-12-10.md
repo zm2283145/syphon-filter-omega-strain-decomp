@@ -10,6 +10,20 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 119: keyboard tail join
+
+`GuiKeyboard_2.c` absorbs `GuiKeyboard_7.c`, taking the attributed
+module from seven active sources to six, including legacy units.
+The destructor declaration now agrees with its definition.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all prior code matches, both Korean data
+anchors, unchanged weighted data credit, and all 8,466 physical data
+block statuses per region. The joined unit adds one receipt per
+region for the `AllocGuard` destructor at an already matched address.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round119`.
+
 ## Round 118: HUD and start-menu joins
 
 `hud_5.c` absorbs `hud_6.c`, leaving four active HUD sources and

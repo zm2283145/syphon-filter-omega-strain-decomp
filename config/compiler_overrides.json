@@ -837,8 +837,6 @@
   "Libs/SFOLobby/SFOLobby/SFOLobby_Connect": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Headset": "cwps2-3.0b38",
   "Libs/SFOLib/Source/FileHalPS2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/mem": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/mem_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/dmaman_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/dmaman_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/vu1man": "cwps2-3.0b38",
@@ -1203,7 +1201,6 @@
   "SFOGame/Source/gameCameraCollision": "cwps2-3.0b38",
   "SFOGame/Source/machine_4": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/mem_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_6": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup_4": "cwps2-3.0b50",
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
@@ -1682,5 +1679,6 @@
   "SFOGame/Source/AgentData": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentInfo": "cwps2-3.0b50",
   "Libs/SFOLib/Source/gameobj": "cwps2-3.0b38",
-  "SFOGame/Source/GuiCommandCenter": "cwps2-3.0b38"
+  "SFOGame/Source/GuiCommandCenter": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/mem": "cwps2-3.0b38"
 }

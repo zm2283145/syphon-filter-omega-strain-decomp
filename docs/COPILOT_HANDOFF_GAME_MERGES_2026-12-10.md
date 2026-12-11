@@ -1,5 +1,24 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 96: mem consolidated
+
+`mem.c` absorbs `mem_2` and `mem_3` under mw38. Scoped C-linkage views
+preserve the existing heap layouts and call signatures, and the
+consolidation test still reads the original one-byte flag. Seven Korean
+hunks follow their original statements into `mem.c`.
+
+The rebuilt US executable is byte-identical to retail. All 306 tests
+pass. PAL and Korean retain all existing code matches and all 8,466
+physical data blocks per region, with weighted totals of 298,708 and
+296,982 respectively. There are now 3,297 compilation units, 653 named
+game C files and 197 single-file named game modules.
+
+The four remaining two-file modules stay split. `message`,
+`GuiSaveAgentWidget` and `NetMsgThrottle` still have nonadjacent text;
+`GuiEndGameAwards` still needs its compiler and code differences resolved.
+
+Evidence: `build/agents/codex_game_round2_20261210/small-splits-game-round96`.
+
 ## Round 95: GuiCommandCenter consolidated
 
 `GuiCommandCenter.c` now includes the `GuiCommandCenter_14` and

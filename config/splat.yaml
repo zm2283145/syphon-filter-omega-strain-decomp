@@ -1544,8 +1544,6 @@ segments:
       - [0x269980, c, Libs/SFOLib/Source/joystick]
       - [0x26A2F0, c, Libs/SFOLib/Source/font]
       - [0x26B070, c, Libs/SFOLib/Source/mem]
-      - [0x26B250, c, Libs/SFOLib/Source/mem_2]
-      - [0x26B3B0, c, Libs/SFOLib/Source/mem_3]
       - [0x26CAC0, c, Libs/SFOLib/Source/hog]
       - [0x26D680, c, Libs/SFOLib/Source/fileman]
       - [0x26ED40, c, Libs/SFOLib/Source/xform]

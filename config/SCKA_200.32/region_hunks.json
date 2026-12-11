@@ -60740,8 +60740,8 @@
   "after_new": []
  },
  {
-  "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 129,
+  "file": "src/Libs/SFOLib/Source/mem.c",
+  "line": 274,
   "before": [
    "}",
    "",
@@ -60774,8 +60774,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 195,
+  "file": "src/Libs/SFOLib/Source/mem.c",
+  "line": 340,
   "before": [
    "    }",
    "}",
@@ -60811,8 +60811,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 205,
+  "file": "src/Libs/SFOLib/Source/mem.c",
+  "line": 350,
   "before": [
    "    D_00533CB0[0].mBinReadyFlag = -1;",
    "#else",
@@ -60843,8 +60843,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 215,
+  "file": "src/Libs/SFOLib/Source/mem.c",
+  "line": 360,
   "before": [
    "    D_00533C98 = 1;",
    "    if (stack != -1) {",
@@ -60877,8 +60877,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 219,
+  "file": "src/Libs/SFOLib/Source/mem.c",
+  "line": 364,
   "before": [
    "        {",
    "            AllocGuard g;",
@@ -60911,8 +60911,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 226,
+  "file": "src/Libs/SFOLib/Source/mem.c",
+  "line": 371,
   "before": [
    "        }",
    "    } else {",
@@ -60945,8 +60945,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 230,
+  "file": "src/Libs/SFOLib/Source/mem.c",
+  "line": 375,
   "before": [
    "        {",
    "            AllocGuard g;",
@@ -60967,7 +60967,7 @@
    "}",
    "#undef cMemBin_Deallocate /* merge_units */",
    "#undef cMemBin_Allocate /* merge_units */",
-   "static inline void merge_flush_func_0036B630(void) {} /* merge_units */"
+   "#undef D_00533CB0"
   ],
   "after_new": [
    "        }",
@@ -60975,7 +60975,7 @@
    "}",
    "#undef cMemBin_Deallocate /* merge_units */",
    "#undef cMemBin_Allocate /* merge_units */",
-   "static inline void merge_flush_func_0036B630(void) {} /* merge_units */"
+   "#undef D_00533CB0"
   ]
  },
  {

@@ -4893,7 +4893,7 @@
   {
    "name": "cMemMan_Init_int_uint_uint",
    "symbol": "cMemMan_Init_int_uint_uint",
-   "unit": "Libs/SFOLib/Source/mem_3",
+   "unit": "Libs/SFOLib/Source/mem",
    "region_address": "0x00390670",
    "us_address": "0x0036B3B0",
    "size": 628,
@@ -4902,7 +4902,7 @@
   {
    "name": "cMemMan_Init_void",
    "symbol": "cMemMan_Init_void",
-   "unit": "Libs/SFOLib/Source/mem_3",
+   "unit": "Libs/SFOLib/Source/mem",
    "region_address": "0x003908F0",
    "us_address": "0x0036B630",
    "size": 1492,
@@ -6841,7 +6841,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/mem_3",
+   "unit": "Libs/SFOLib/Source/mem",
    "region_address": "0x0012F7A0",
    "size": 120
   },

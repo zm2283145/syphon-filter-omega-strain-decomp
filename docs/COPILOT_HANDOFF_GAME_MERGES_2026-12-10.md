@@ -1,5 +1,20 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 104: GuiSubTitleDisplay, hudTargets, and tank joins
+
+`GuiSubTitleDisplay_5.c`, `hudTargets.c`, and `tank_5.c` absorb
+`GuiSubTitleDisplay_6.c`, `hudTargets_5.c`, and `tank_2.c`, respectively.
+Reordering local declarations in the formerly default-compiler blocks
+reproduces the retail register and stack layout under mw38.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain every prior code match and all 8,466 physical
+data blocks per region, including both Korean compiled anchors.
+The inventory counts three fewer active game C files, for 634 total
+and 363 remaining joins. None of the three modules is single-file yet.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round104`.
+
 ## Round 103: playerControls reduced to five active sources
 
 `playerControls_7.c` absorbs `playerControls_11.c`. Using the byte

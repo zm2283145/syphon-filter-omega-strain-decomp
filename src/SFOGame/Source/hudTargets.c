@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/hudTargets: 8 files, 00272AC0-00273100
+ * SFOGame/Source/hudTargets: 9 files, 00272AC0-00273540
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -39,11 +39,13 @@ void* cMemMan_Allocate(int pool, int size, char* file, int line);
 int cMemMan_Allocate(...); /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) ((void *)cMemMan_Allocate((int)(a0), (int)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cIE_GOBJ_AnimateOff(void* p);
 #endif /* merge_units */
 int cIE_GOBJ_AnimateOff(...); /* merge_units */
 #define cIE_GOBJ_AnimateOff(a0) ((void)cIE_GOBJ_AnimateOff((void *)(a0))) /* merge_units */
+
 
 int cInterfaceModel_CreateInstance(int id);
 void* cIE_GOBJ_ctor(void* self, int a1, void* a2);
@@ -52,6 +54,7 @@ void cInterfaceElement_SetFilterColor(int a, char* b);
 #endif /* merge_units */
 int cInterfaceElement_SetFilterColor(...); /* merge_units */
 #define cInterfaceElement_SetFilterColor(a0, a1) ((void)cInterfaceElement_SetFilterColor((int)(a0), (char *)(a1))) /* merge_units */
+
 
 }
 struct U_2AD0 { char pad[0x60]; int f60; };
@@ -189,11 +192,13 @@ int cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(...);
 Word* cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(Word* dst, Word* src); /* merge_units */
 #define cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int opNe_cLListIteratorR_cLListIteratorR_5(...);
 #endif /* merge_units */
 int opNe_cLListIteratorR_cLListIteratorR_5(ListPos* a, ListPos* b); /* merge_units */
 #define opNe_cLListIteratorR_cLListIteratorR_5(a0, a1) (opNe_cLListIteratorR_cLListIteratorR_5((ListPos *)(a0), (ListPos *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int cLList_cHudTargetInfoPtr_End(...);
@@ -201,11 +206,13 @@ int cLList_cHudTargetInfoPtr_End(...);
 int cLList_cHudTargetInfoPtr_End(Iter* out, Tree* t); /* merge_units */
 #define cLList_cHudTargetInfoPtr_End(a0, a1) (cLList_cHudTargetInfoPtr_End((Iter *)(a0), (Tree *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cLListIterator_cHudTargetInfoPtr_opInc(...);
 #endif /* merge_units */
 ListPos* cLListIterator_cHudTargetInfoPtr_opInc(ListPos* it); /* merge_units */
 #define cLListIterator_cHudTargetInfoPtr_opInc(a0) ((int)cLListIterator_cHudTargetInfoPtr_opInc((ListPos *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int* cLListIterator_cHudTargetInfoPtr_opMul(...);
@@ -213,11 +220,13 @@ int* cLListIterator_cHudTargetInfoPtr_opMul(...);
 int* cLListIterator_cHudTargetInfoPtr_opMul(ListPos* it); /* merge_units */
 #define cLListIterator_cHudTargetInfoPtr_opMul(a0) (cLListIterator_cHudTargetInfoPtr_opMul((ListPos *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cLListIterator_cHudTargetInfoPtr_opAssign(...);
 #endif /* merge_units */
 float* cLListIterator_cHudTargetInfoPtr_opAssign(float* dst, float* src); /* merge_units */
 #define cLListIterator_cHudTargetInfoPtr_opAssign(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_opAssign((float *)(a0), (float *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int cLList_cHudTargetInfoPtr_Begin(...);
@@ -225,11 +234,13 @@ int cLList_cHudTargetInfoPtr_Begin(...);
 int cLList_cHudTargetInfoPtr_Begin(Iter* out, PtrVec* v); /* merge_units */
 #define cLList_cHudTargetInfoPtr_Begin(a0, a1) (cLList_cHudTargetInfoPtr_Begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cLListIterator_cHudTargetInfoPtr_ctor_void(...);
 #endif /* merge_units */
 void* cLListIterator_cHudTargetInfoPtr_ctor_void(void* self); /* merge_units */
 #define cLListIterator_cHudTargetInfoPtr_ctor_void(a0) ((int)cLListIterator_cHudTargetInfoPtr_ctor_void((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int cLListIterator_cHudTargetsObserverPtr_ctor(...);
@@ -237,11 +248,13 @@ int cLListIterator_cHudTargetsObserverPtr_ctor(...);
 Word* cLListIterator_cHudTargetsObserverPtr_ctor(Word* dst, Word* src); /* merge_units */
 #define cLListIterator_cHudTargetsObserverPtr_ctor(a0, a1) ((int)cLListIterator_cHudTargetsObserverPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int std_list_cHudTargetsObserverPtr_end(...);
 #endif /* merge_units */
 int std_list_cHudTargetsObserverPtr_end(Iter* out, Tree* t); /* merge_units */
 #define std_list_cHudTargetsObserverPtr_end(a0, a1) (std_list_cHudTargetsObserverPtr_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);
@@ -249,11 +262,13 @@ int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);
 Word* std_list_cHudTargetsObserverPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
 #define std_list_cHudTargetsObserverPtr_generic_iterator_ctor(a0, a1) ((int)std_list_cHudTargetsObserverPtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int std_list_cHudTargetInfoPtr_end_void_2(...);
 #endif /* merge_units */
 int std_list_cHudTargetInfoPtr_end_void_2(Iter* out, Tree* t); /* merge_units */
 #define std_list_cHudTargetInfoPtr_end_void_2(a0, a1) (std_list_cHudTargetInfoPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);
@@ -261,11 +276,13 @@ int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);
 Word* cLListIterator_cHudTargetInfoPtr_ctor_listR(Word* dst, Word* src); /* merge_units */
 #define cLListIterator_cHudTargetInfoPtr_ctor_listR(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_ctor_listR((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int std_list_cHudTargetInfoPtr_begin_void_2(...);
 #endif /* merge_units */
 int std_list_cHudTargetInfoPtr_begin_void_2(Iter* out, PtrVec* v); /* merge_units */
 #define std_list_cHudTargetInfoPtr_begin_void_2(a0, a1) (std_list_cHudTargetInfoPtr_begin_void_2((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+
 
 int std_list_deleter_voidPtr_begin_void(...);
 int cIE_GOBJ_AnimateOff(...);
@@ -274,6 +291,7 @@ extern char D_004A8F60;
 #endif /* merge_units */
 extern char D_004A8F60 []; /* merge_units */
 #define D_004A8F60 (*(char*)&D_004A8F60) /* merge_units */
+
 
 extern unsigned char D_0048B308;
 }
@@ -391,6 +409,7 @@ extern int cHudTargetManager_Remove(ObjMarkerMgr* mgr, int* id, int send);
 #define cHudTargetManager_Remove(a0, a1, a2) (cHudTargetManager_Remove((char *)(a0), (a1), (unsigned char)(a2))) /* merge_units */
 
 
+
 Word* cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
@@ -489,10 +508,12 @@ int cLListIterator_cHudTargetsObserverPtr_ctor(...);
 #define cLListIterator_cHudTargetsObserverPtr_ctor(a0, a1) ((int)cLListIterator_cHudTargetsObserverPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int std_list_cHudTargetsObserverPtr_end(...);
 #endif /* merge_units */
 #define std_list_cHudTargetsObserverPtr_end(a0, a1) (std_list_cHudTargetsObserverPtr_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -501,10 +522,12 @@ int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);
 #define std_list_cHudTargetsObserverPtr_generic_iterator_ctor(a0, a1) ((int)std_list_cHudTargetsObserverPtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int std_list_cHudTargetInfoPtr_end_void_2(...);
 #endif /* merge_units */
 #define std_list_cHudTargetInfoPtr_end_void_2(a0, a1) (std_list_cHudTargetInfoPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -513,21 +536,29 @@ int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);
 #define cLListIterator_cHudTargetInfoPtr_ctor_listR(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_ctor_listR((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int std_list_cHudTargetInfoPtr_begin_void_2(...);
 #endif /* merge_units */
 #define std_list_cHudTargetInfoPtr_begin_void_2(a0, a1) (std_list_cHudTargetInfoPtr_begin_void_2((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+
 
 int std_basic_string_char_char_traits_char_assign_basicstringR(...);
 int cInterfaceElement_SetFilterColor(...);
 int std_basic_string_char_char_traits_char_ctor_charP(...);
 int cHudTargetInfo_SetModel(...);
 char* cHudTargetInfo_ctor(...);
+#if 0 /* merge_units */
 int std_list_cHudTargetInfoPtr_push_back(...);
+#endif /* merge_units */
+ListPos* std_list_cHudTargetInfoPtr_push_back(MarkerList* list, int value); /* merge_units */
+#define std_list_cHudTargetInfoPtr_push_back(a0, a1) ((int)std_list_cHudTargetInfoPtr_push_back((MarkerList *)(a0), (int)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern char D_004A8F60;
 #endif /* merge_units */
 #define D_004A8F60 (*(char*)&D_004A8F60) /* merge_units */
+
 
 extern char D_004A8F70;
 #if 0 /* merge_units */
@@ -535,6 +566,7 @@ extern char D_004FFDA0;
 #endif /* merge_units */
 extern char D_004FFDA0 []; /* merge_units */
 #define D_004FFDA0 (*(char*)&D_004FFDA0) /* merge_units */
+
 
 }
 
@@ -615,8 +647,25 @@ extern "C" int cHudTargetManager_AddObjective_cObjectIdR_cObjectiveP_charP(char*
 #undef std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */
 #undef cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */
 #undef std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */
+#undef std_list_cHudTargetInfoPtr_push_back /* merge_units */
 #undef D_004A8F60 /* merge_units */
 #undef D_004FFDA0 /* merge_units */
 static inline void merge_flush_func_00273210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00273210 */
+
+/* merge_units: begin func_00273540 */
+#pragma push /* merge_units */
+extern ListPos* std_list_deleter_voidPtr_insert(ListPos* result, void* list, ListPos* pos, int value);
+
+/* push_back on a marker list whose sentinel node is at +4. */
+ListPos* std_list_cHudTargetInfoPtr_push_back(MarkerList* list, int value) {
+    ListPos result;
+    ListPos end;
+
+    end.node = (HudListNode*)&list->unk04;
+    return std_list_deleter_voidPtr_insert(&result, list, &end, value);
+}
+static inline void merge_flush_func_00273540(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00273540 */

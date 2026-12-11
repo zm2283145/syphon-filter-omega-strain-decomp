@@ -902,7 +902,6 @@
   "SFOGame/Source/scriptUtils_24": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/AIMsgs": "cwps2-3.0b38",
-  "SFOGame/Source/hudTargets": "cwps2-3.0b38",
   "SFOGame/Source/NetGrenadeMsg": "cwps2-3.0b38",
   "SFOGame/Source/tank_10": "cwps2-3.0b38",
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
@@ -1026,7 +1025,6 @@
   "SFOGame/Source/human_17": "cwps2-3.0b38",
   "SFOGame/Source/human_19": "cwps2-3.0b38",
   "SFOGame/Source/human_26": "cwps2-3.0b38",
-  "SFOGame/Source/GuiSubTitleDisplay_6": "cwps2-3.0b38",
   "main/sinit/func_004D09A0": "cwps2-3.0b38",
   "main/func_001BB1D0": "cwps2-3.0b38",
   "main/func_001BC4B0": "cwps2-3.0b38",
@@ -1294,7 +1292,6 @@
   "SFOGame/Source/human_18": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_7": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_4": "cwps2-3.0b38",
-  "SFOGame/Source/tank_2": "cwps2-3.0b38",
   "SFOGame/Source/tank_6": "cwps2-3.0b38",
   "lib/medius/medius_76": "ee-gcc2.96",
   "lib/medius/medius_77": "ee-gcc2.96-G0",
@@ -1666,5 +1663,8 @@
   "SFOGame/Source/NetNPC": "cwps2-3.0b38",
   "SFOGame/Source/Node": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_8": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls_7": "cwps2-3.0b38"
+  "SFOGame/Source/playerControls_7": "cwps2-3.0b38",
+  "SFOGame/Source/GuiSubTitleDisplay_5": "cwps2-3.0b38",
+  "SFOGame/Source/hudTargets": "cwps2-3.0b38",
+  "SFOGame/Source/tank_5": "cwps2-3.0b38"
 }

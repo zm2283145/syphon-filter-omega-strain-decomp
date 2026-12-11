@@ -893,7 +893,6 @@
   "SFOGame/Source/SpecFxDefs_13": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_29": "cwps2-3.0b38",
   "SFOGame/Source/hud": "cwps2-3.0b38",
-  "SFOGame/Source/hud_31": "cwps2-3.0b38",
   "SFOGame/Source/SwitchBodies": "cwps2-3.0b38",
   "SFOGame/Source/hud_util": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_12": "cwps2-3.0b38",
@@ -1429,7 +1428,6 @@
   "SFOGame/Source/activation": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_5": "cwps2-3.0b38",
   "SFOGame/Source/hud_3": "cwps2-3.0b38",
-  "SFOGame/Source/hud_6": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_7": "cwps2-3.0b38",
@@ -1653,5 +1651,6 @@
   "SFOGame/Source/Loader_6": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
-  "SFOGame/Source/NIEvent_2": "cwps2-3.0b38"
+  "SFOGame/Source/NIEvent_2": "cwps2-3.0b38",
+  "SFOGame/Source/hud_6": "cwps2-3.0b38"
 }

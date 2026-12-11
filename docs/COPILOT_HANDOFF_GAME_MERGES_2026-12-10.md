@@ -10,6 +10,20 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 116: HUD data-owning join
+
+`hud_6.c` absorbs `hud_31.c`, leaving five active HUD sources. The
+PDAQuip destructor declaration now matches its definition, and the
+original HUD header still anchors the Korean hunk. The retained unit
+owns three data blocks totaling 52 bytes, all matched in both regions.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all prior code matches, both Korean data
+anchors, unchanged weighted data credit, and all 8,466 physical data
+block statuses per region.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round116`.
+
 ## Round 115: NIEvent data-owning join
 
 `NIEvent_2.c` absorbs `NIEvent_8.c`, taking the attributed module

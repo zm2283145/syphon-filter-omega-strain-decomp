@@ -208893,6 +208893,7 @@
    "int std_vector_cInterfaceElementPtr_push_back(); /* merge_units */",
    "",
    "",
+   "",
    "extern void cInterfaceElement_Activate(int h, int v);",
    "#pragma opt_strength_reduction off",
    "void cHud_LoadScopes(Obj245E* s) {",
@@ -208907,11 +208908,11 @@
   ],
   "after": [
    "    }",
-   "    cIE_GOBJ_SetHost(arg0->f64, arg1, arg2);",
    "}",
-   "static inline void merge_flush_func_00244380(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00244380 */"
+   "#pragma opt_strength_reduction reset",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00245E30(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "    }",
@@ -208924,7 +208925,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 83,
+  "line": 84,
   "before": [
    "    for (i = 0; i < list->count; i++) {",
    "        int h[1];",
@@ -208956,7 +208957,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 84,
+  "line": 85,
   "before": [
    "        int h[1];",
    "        h[0] = nHud_CreateHudElement(ctx, list->data[i]);",
@@ -209012,7 +209013,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 108,
+  "line": 109,
   "before": [
    "/* push_back on a pointer vector. */",
    "int std_vector_cInterfaceElementPtr_push_back(PtrVec* v, int value) {",
@@ -209046,7 +209047,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 110,
+  "line": 111,
   "before": [
    "    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);",
    "}",
@@ -209080,7 +209081,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 112,
+  "line": 113,
   "before": [
    "static inline void merge_flush_func_00245EE0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -209112,7 +209113,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 114,
+  "line": 115,
   "before": [
    "/* merge_units: end func_00245EE0 */",
    "",
@@ -209242,7 +209243,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 195,
+  "line": 196,
   "before": [
    "    int f6DC;",
    "    float f6E0;",
@@ -209301,6 +209302,7 @@
    "extern char D_004F7D40 []; /* merge_units */",
    "#define D_004F7D40 (*(signed char*)&D_004F7D40) /* merge_units */",
    "",
+   "",
    "extern Node_245F00* D_004F7D90;",
    "extern Node_245F00* D_004F7DA0;",
    "extern Node_245F00* D_004F7DA4;",
@@ -209318,6 +209320,7 @@
    "namespace mu_func_00245F00 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
    "#define cMemMan_Allocate mu_func_00245F00::cMemMan_Allocate /* merge_units */",
    "",
+   "",
    "void cHudTargetManager_ctor(void* p);",
    "void std_list_deleter_voidPtr_ctor_void(void* p);",
    "Snd_245F00* GetMachine(void);",
@@ -209331,12 +209334,14 @@
    "namespace mu_func_00245F00 { extern \"C\" void cLList_cHudTargetsObserverPtr_PushBackActual(void* mgr, Link_245F00** l); } /* merge_units */",
    "#define cLList_cHudTargetsObserverPtr_PushBackActual mu_func_00245F00::cLList_cHudTargetsObserverPtr_PushBackActual /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void std_vector_cInterfaceElementPtr_ctor(void* p);",
    "#endif /* merge_units */",
    "Rel* std_vector_cInterfaceElementPtr_ctor(Rel* r); /* merge_units */",
    "namespace mu_func_00245F00 { extern \"C\" void std_vector_cInterfaceElementPtr_ctor(void* p); } /* merge_units */",
    "#define std_vector_cInterfaceElementPtr_ctor mu_func_00245F00::std_vector_cInterfaceElementPtr_ctor /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void std_vector_PDAQuip_ctor(Hud_245F00* h);",
@@ -209345,12 +209350,14 @@
    "namespace mu_func_00245F00 { extern \"C\" void std_vector_PDAQuip_ctor(Hud_245F00* h); } /* merge_units */",
    "#define std_vector_PDAQuip_ctor mu_func_00245F00::std_vector_PDAQuip_ctor /* merge_units */",
    "",
+   "",
    "void cHudWeapon_ctor(void* p);",
    "#if 0 /* merge_units */",
    "int nHud_CreateHudElement(void* a, char* name);",
    "#endif /* merge_units */",
    "namespace mu_func_00245F00 { extern \"C\" int nHud_CreateHudElement(void* a, char* name); } /* merge_units */",
    "#define nHud_CreateHudElement mu_func_00245F00::nHud_CreateHudElement /* merge_units */",
+   "",
    "",
    "",
    "void cHudRadar_ctor(void* a, void* b);",
@@ -209370,11 +209377,11 @@
   ],
   "after": [
    "}",
-   "static inline void* GetCam() { if (cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject)) return *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject); return 0; }",
-   "static inline void MulM(V* v, M* m) { __asm__ volatile(\"lqc2 vf8, 0x0(%0); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); lqc2 vf7, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; sqc2 vf12, 0x0(%0)\" : : \"r\"(v), \"r\"(m) : \"memory\"); }",
-   "static inline void Apply33(V* v, const M* m) { __asm__ volatile(\"lqc2 vf8, 0x0(%0); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)\" : : \"r\"(v), \"r\"(m) : \"memory\"); }",
-   "static inline void ScaleV(V* r, const V* a, float k) { int t; __asm__ volatile(\".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder\" : \"=&r\"(t) : \"r\"(r), \"r\"(a), \"f\"(k) : \"memory\"); }",
-   "static inline void AddV(V* r, const V* a, const V* b) { __asm__ volatile(\"lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)\" : : \"r\"(r), \"r\"(a), \"r\"(b) : \"memory\"); }"
+   "",
+   "#pragma inline_depth(10)",
+   "static inline void* Alloc_245F00(int n, int line) { AllocGuard g; return cMemMan_Allocate(0, n, D_004A7210, line); }",
+   "static inline void Reg_245F00(void* mgr, Link_245F00* l) { l->owner = mgr; cLList_cHudTargetsObserverPtr_PushBackActual(mgr, &l); }",
+   "static inline Widget_245F00* Cast_245F00(Widget_245F00* w, void* t) { return w && w->IsA(t) ? w : 0; }"
   ],
   "after_new": [
    "}",
@@ -209387,7 +209394,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 296,
+  "line": 303,
   "before": [
    "void cInfoBar_SetScrolling(void* a, int b);",
    "void cInfoBar_ctor(void* a, int b, int c);",
@@ -209435,7 +209442,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 303,
+  "line": 310,
   "before": [
    "#pragma inline_depth(10)",
    "static inline void* Alloc_245F00(int n, int line) { AllocGuard g; return cMemMan_Allocate(0, n, D_004A7210, line); }",
@@ -209498,7 +209505,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 321,
+  "line": 328,
   "before": [
    "    h->f68 = 0;",
    "    {",
@@ -209568,7 +209575,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 329,
+  "line": 336,
   "before": [
    "    h->fEC = 0;",
    "    {",
@@ -209602,7 +209609,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 331,
+  "line": 338,
   "before": [
    "        signed char c = D_004F7D40;",
    "        int v = *(int*)((unsigned char)c * 4 + (char*)GetMachine()->f280);",
@@ -209648,7 +209655,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 336,
+  "line": 343,
   "before": [
    "    {",
    "        Link_245F00* p;",
@@ -209711,7 +209718,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 369,
+  "line": 376,
   "before": [
    "    cInfoBar_SetScrolling(h->m100, 0);",
    "    grp = cInterfaceModel_GetChild(root, D_004A7360);",
@@ -209752,7 +209759,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 375,
+  "line": 382,
   "before": [
    "        Elem_245F00* e = h->f69C->f74;",
    "        if (e) {",
@@ -209817,7 +209824,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 408,
+  "line": 415,
   "before": [
    "    h->f6BC = wa;",
    "    h->f6C0 = wb;",
@@ -209858,7 +209865,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 417,
+  "line": 424,
   "before": [
    "#undef cLList_cHudTargetsObserverPtr_PushBackActual /* merge_units */",
    "#undef std_vector_cInterfaceElementPtr_ctor /* merge_units */",
@@ -209892,7 +209899,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 419,
+  "line": 426,
   "before": [
    "#undef std_vector_PDAQuip_ctor /* merge_units */",
    "#undef nHud_CreateHudElement /* merge_units */",
@@ -209926,7 +209933,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 421,
+  "line": 428,
   "before": [
    "static inline void merge_flush_func_00245F00(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -209985,7 +209992,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 441,
+  "line": 448,
   "before": [
    "/* GuiWidget::IsA: returns 1 if the given class name is \"GuiWidget\". */",
    "int GuiWidget_IsClass(void* self, const char* name)",
@@ -210019,7 +210026,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 443,
+  "line": 450,
   "before": [
    "{",
    "    return strcmp(D_004A7530, name) == 0;",
@@ -210053,7 +210060,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 445,
+  "line": 452,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -210087,7 +210094,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 447,
+  "line": 454,
   "before": [
    "static inline void merge_flush_func_00246510(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -210125,7 +210132,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 453,
+  "line": 460,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -210159,7 +210166,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 454,
+  "line": 461,
   "before": [
    " * Matched functions (byte-identical with the retail executable).",
    " * Original translation unit: hud.cc. Functions are named by address",
@@ -210222,7 +210229,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 479,
+  "line": 486,
   "before": [
    "    r->a = 0;",
    "    r->b = 0;",
@@ -210256,7 +210263,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 481,
+  "line": 488,
   "before": [
    "    r->c = 0;",
    "    return r;",
@@ -210290,7 +210297,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 483,
+  "line": 490,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -210324,7 +210331,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 485,
+  "line": 492,
   "before": [
    "static inline void merge_flush_func_00246540(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -210373,7 +210380,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 500,
+  "line": 507,
   "before": [
    "    return res;",
    "}",
@@ -210477,7 +210484,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 566,
+  "line": 573,
   "before": [
    "    a1[0] = args[1].i;",
    "    a0[0] = args[0].i;",
@@ -210511,7 +210518,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 568,
+  "line": 575,
   "before": [
    "    Global_SetInterfaceTextColor(*(int*)a0, *(int*)a1, *(int*)a2, *(float*)a3);",
    "    return 0;",
@@ -210545,7 +210552,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 570,
+  "line": 577,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -210599,7 +210606,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 598,
+  "line": 605,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -210631,7 +210638,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 599,
+  "line": 606,
   "before": [
    " * Matched functions (byte-identical with the retail executable).",
    " * Original translation unit: hud.cc. Functions are named by address",
@@ -210649,15 +210656,16 @@
    "#endif /* merge_units */",
    "#define D_004F7D40 (*(unsigned char*)&D_004F7D40) /* merge_units */",
    "",
+   "",
    "extern void Global_SetInfoBarFont(int font);"
   ],
   "after": [
    "",
-   "void cHud_DeactivateAimCursor(void* self) {",
-   "    cHud_ClearTarget(self);",
-   "}",
-   "static inline void merge_flush_func_00244A00(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "/* Script native: SetInfoBarFont(font). */",
+   "int Script_SetInfoBarFont(ScriptArg* args) {",
+   "    Global_SetInfoBarFont((unsigned char)args[0].i);",
+   "    return 0;",
+   "}"
   ],
   "after_new": [
    "",
@@ -210670,11 +210678,11 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 606,
+  "line": 614,
   "before": [
-   "extern unsigned char D_004F7D40;",
    "#endif /* merge_units */",
    "#define D_004F7D40 (*(unsigned char*)&D_004F7D40) /* merge_units */",
+   "",
    "",
    "extern void Global_SetInfoBarFont(int font);",
    ""
@@ -210708,7 +210716,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 611,
+  "line": 619,
   "before": [
    "",
    "/* Script native: SetInfoBarFont(font). */",
@@ -210749,7 +210757,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 620,
+  "line": 628,
   "before": [
    "    D_004F7D40 = font;",
    "}",
@@ -210783,7 +210791,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 622,
+  "line": 630,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004F7D40 /* merge_units */",
@@ -210817,7 +210825,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 624,
+  "line": 632,
   "before": [
    "static inline void merge_flush_func_002467A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -210855,7 +210863,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 626,
+  "line": 634,
   "before": [
    "/* merge_units: end func_002467A0 */",
    "",
@@ -210893,7 +210901,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 629,
+  "line": 637,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct cNetTimerMsg { char pad[0x24]; float time; char sub[1]; } cNetTimerMsg;",
@@ -210948,7 +210956,7 @@
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 650,
+  "line": 658,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -210980,22 +210988,22 @@
    "#if 0 /* merge_units */",
    "extern void cInterfaceElement_Activate(void* i, int f);",
    "#endif /* merge_units */",
-   "#define cInterfaceElement_Activate(a0, a1) (cInterfaceElement_Activate((int)(a0), (a1))) /* merge_units */",
+   "#define D_004A7210 (*(char (*)[])&D_004A7210) /* merge_units */",
    "",
-   "extern void cAnimator_SetFrame(void* i, float t);"
+   ""
   ],
   "after_new": [
    "#if 0 /* merge_units */",
    "extern \"C\" char D_004A7210[];",
    "#endif /* merge_units */",
-   "#define D_004A7210 ((char*)&D_004A7210) /* merge_units */",
+   "#define D_004A7210 (*(char (*)[])&D_004A7210) /* merge_units */",
    "",
-   "extern \"C\" char D_004DC310[];"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 667,
+  "line": 675,
   "before": [
    "",
    "/* merge_units: begin func_002468B0 */",
@@ -211012,24 +211020,24 @@
   ],
   "after": [
    "#endif /* merge_units */",
-   "#define cInterfaceElement_Activate(a0, a1) (cInterfaceElement_Activate((int)(a0), (a1))) /* merge_units */",
+   "#define D_004A7210 (*(char (*)[])&D_004A7210) /* merge_units */",
+   "",
    "",
    "extern void cAnimator_SetFrame(void* i, float t);",
-   "extern void cAnimator_AnimateTo(void* i, float t);",
-   "void cHud_ActivateAimCursor(T244A10* p) {"
+   "extern void cAnimator_AnimateTo(void* i, float t);"
   ],
   "after_new": [
    "#endif /* merge_units */",
-   "#define D_004A7210 ((char*)&D_004A7210) /* merge_units */",
+   "#define D_004A7210 (*(char (*)[])&D_004A7210) /* merge_units */",
+   "",
    "",
    "extern \"C\" char D_004DC310[];",
-   "extern \"C\" char D_004DCF10[];",
-   "extern \"C\" char D_004DFD80[];"
+   "extern \"C\" char D_004DCF10[];"
   ]
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 669,
+  "line": 677,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -211059,7 +211067,8 @@
    "static inline void merge_flush_func_00244A10(void) {} /* merge_units */"
   ],
   "new": [
-   "#define D_004A7210 ((char*)&D_004A7210) /* merge_units */",
+   "#define D_004A7210 (*(char (*)[])&D_004A7210) /* merge_units */",
+   "",
    "",
    "extern \"C\" char D_004DC310[];",
    "extern \"C\" char D_004DCF10[];",
@@ -211095,26 +211104,34 @@
    "struct B16_002469F0 { char a[16]; };",
    "union E_002469F0 { struct { B33_002469F0 m0; } c; struct { unsigned char m0; B16_002469F0 m1; B16_002469F0 m2; } a; };",
    "static char D_004A7450[] = \"vector::insert length error\\n\";",
-   "DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_PDAQuip_insert, E_002469F0, 0x2E8BA2, 0x1745D1, D_004A7450, D_004A74F8, 0x5C, std_swap_vectordeleterR_vectordeleterR_22, void std_vector_deleter_PDAQuip_dtor(std_vector_imp_PDAQuip_insert_V* v, int flags);, std_vector_deleter_PDAQuip_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)",
+   "DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_PDAQuip_insert, E_002469F0, 0x2E8BA2, 0x1745D1, D_004A7450, D_004A74F8, 0x5C, std_swap_vectordeleterR_vectordeleterR_22, void* std_vector_deleter_PDAQuip_dtor(void* v, short flags);, std_vector_deleter_PDAQuip_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)",
    "static inline void merge_flush_func_002469F0(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00244A10 */"
+   "/* merge_units: end func_002469F0 */",
+   "",
+   "/* merge_units: begin func_00246FB0 */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_002469F0 */"
+   "/* merge_units: end func_002469F0 */",
+   "",
+   "/* merge_units: begin func_00246FB0 */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/hud_6.c",
-  "line": 708,
+  "line": 717,
   "before": [
    "struct B16_002469F0 { char a[16]; };",
    "union E_002469F0 { struct { B33_002469F0 m0; } c; struct { unsigned char m0; B16_002469F0 m1; B16_002469F0 m2; } a; };",
    "static char D_004A7450[] = \"vector::insert length error\\n\";",
-   "DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_PDAQuip_insert, E_002469F0, 0x2E8BA2, 0x1745D1, D_004A7450, D_004A74F8, 0x5C, std_swap_vectordeleterR_vectordeleterR_22, void std_vector_deleter_PDAQuip_dtor(std_vector_imp_PDAQuip_insert_V* v, int flags);, std_vector_deleter_PDAQuip_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)",
+   "DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_PDAQuip_insert, E_002469F0, 0x2E8BA2, 0x1745D1, D_004A7450, D_004A74F8, 0x5C, std_swap_vectordeleterR_vectordeleterR_22, void* std_vector_deleter_PDAQuip_dtor(void* v, short flags);, std_vector_deleter_PDAQuip_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)",
    "static inline void merge_flush_func_002469F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ],
@@ -211124,8 +211141,22 @@
   "new": [
    "/* merge_units: end func_002469F0 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_00246FB0 */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00246FB0 { extern \"C\" /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_00246FB0 */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00246FB0 { extern \"C\" /* merge_units */"
+  ]
  },
  {
   "file": "src/SFOGame/Source/hud_loading.c",

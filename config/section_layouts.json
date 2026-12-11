@@ -1821,14 +1821,6 @@
       "D_004DAE90"
     ]
   },
-  "SFOGame/Source/hud_6": {
-    "merge_data/d_004A7450": [
-      "D_004A7450"
-    ],
-    "merge_data/d_004A7530": [
-      "D_004A7530"
-    ]
-  },
   "main/ska/ska_4": {
     "merge_data/d_00493508": [
       "D_00493508"
@@ -4491,6 +4483,17 @@
     ],
     "merge_data/d_004DC018": [
       "D_004DC018"
+    ]
+  },
+  "SFOGame/Source/hud_6": {
+    "merge_data/d_004A7450": [
+      "D_004A7450"
+    ],
+    "merge_data/d_004A74E8": [
+      "D_004A74E8"
+    ],
+    "merge_data/d_004A7530": [
+      "D_004A7530"
     ]
   }
 }

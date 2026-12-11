@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 115 verified | 271 | 203 | 68 | 618 | 347 |
+| Round 116 verified | 271 | 203 | 68 | 617 | 346 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 36 | 345 |
+| SFOGame | 115 | 36 | 344 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -29,8 +29,8 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | 1 | 203 |
 | 2 | 6 |
 | 3 | 13 |
-| 4–5 | 25 |
-| 6–9 | 15 |
+| 4–5 | 26 |
+| 6–9 | 14 |
 | 10 or more | 9 |
 
 ## Still split
@@ -60,7 +60,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/particle` | 9 | 6 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 6 |
 | `SFOGame/Source/hotbox` | 7 | 6 |
-| `SFOGame/Source/hud` | 8 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 5 |
@@ -68,6 +67,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/ai` | 5 | 5 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 5 |
 | `SFOGame/Source/GuiMissionList` | 6 | 5 |
+| `SFOGame/Source/hud` | 8 | 5 |
 | `SFOGame/Source/humanAnimData` | 7 | 5 |
 | `SFOGame/Source/NIEvent` | 8 | 5 |
 | `SFOGame/Source/playerControls` | 11 | 5 |
@@ -740,7 +740,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/hud_3.c`
 - `src/SFOGame/Source/hud_5.c`
 - `src/SFOGame/Source/hud_6.c`
-- `src/SFOGame/Source/hud_31.c`
 
 ### SFOGame/Source/hudTargets
 

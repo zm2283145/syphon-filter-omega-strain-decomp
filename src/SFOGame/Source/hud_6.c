@@ -68,6 +68,7 @@ extern void std_vector_cInterfaceElementPtr_push_back(void* set, int* h);
 int std_vector_cInterfaceElementPtr_push_back(); /* merge_units */
 
 
+
 extern void cInterfaceElement_Activate(int h, int v);
 #pragma opt_strength_reduction off
 void cHud_LoadScopes(Obj245E* s) {
@@ -226,6 +227,7 @@ extern signed char D_004F7D40;
 extern char D_004F7D40 []; /* merge_units */
 #define D_004F7D40 (*(signed char*)&D_004F7D40) /* merge_units */
 
+
 extern Node_245F00* D_004F7D90;
 extern Node_245F00* D_004F7DA0;
 extern Node_245F00* D_004F7DA4;
@@ -243,6 +245,7 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* me
 namespace mu_func_00245F00 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
 #define cMemMan_Allocate mu_func_00245F00::cMemMan_Allocate /* merge_units */
 
+
 void cHudTargetManager_ctor(void* p);
 void std_list_deleter_voidPtr_ctor_void(void* p);
 Snd_245F00* GetMachine(void);
@@ -256,12 +259,14 @@ ListPos* cLList_cHudTargetsObserverPtr_PushBackActual(void* list, int value); /*
 namespace mu_func_00245F00 { extern "C" void cLList_cHudTargetsObserverPtr_PushBackActual(void* mgr, Link_245F00** l); } /* merge_units */
 #define cLList_cHudTargetsObserverPtr_PushBackActual mu_func_00245F00::cLList_cHudTargetsObserverPtr_PushBackActual /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_vector_cInterfaceElementPtr_ctor(void* p);
 #endif /* merge_units */
 Rel* std_vector_cInterfaceElementPtr_ctor(Rel* r); /* merge_units */
 namespace mu_func_00245F00 { extern "C" void std_vector_cInterfaceElementPtr_ctor(void* p); } /* merge_units */
 #define std_vector_cInterfaceElementPtr_ctor mu_func_00245F00::std_vector_cInterfaceElementPtr_ctor /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_vector_PDAQuip_ctor(Hud_245F00* h);
@@ -270,12 +275,14 @@ Rel* std_vector_PDAQuip_ctor(Rel* r); /* merge_units */
 namespace mu_func_00245F00 { extern "C" void std_vector_PDAQuip_ctor(Hud_245F00* h); } /* merge_units */
 #define std_vector_PDAQuip_ctor mu_func_00245F00::std_vector_PDAQuip_ctor /* merge_units */
 
+
 void cHudWeapon_ctor(void* p);
 #if 0 /* merge_units */
 int nHud_CreateHudElement(void* a, char* name);
 #endif /* merge_units */
 namespace mu_func_00245F00 { extern "C" int nHud_CreateHudElement(void* a, char* name); } /* merge_units */
 #define nHud_CreateHudElement mu_func_00245F00::nHud_CreateHudElement /* merge_units */
+
 
 
 void cHudRadar_ctor(void* a, void* b);
@@ -601,6 +608,7 @@ extern unsigned char D_004F7D40;
 #endif /* merge_units */
 #define D_004F7D40 (*(unsigned char*)&D_004F7D40) /* merge_units */
 
+
 extern void Global_SetInfoBarFont(int font);
 
 /* Script native: SetInfoBarFont(font). */
@@ -666,7 +674,8 @@ static inline void merge_flush_func_002468A0(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern "C" char D_004A7210[];
 #endif /* merge_units */
-#define D_004A7210 ((char*)&D_004A7210) /* merge_units */
+#define D_004A7210 (*(char (*)[])&D_004A7210) /* merge_units */
+
 
 extern "C" char D_004DC310[];
 extern "C" char D_004DCF10[];
@@ -702,7 +711,46 @@ struct B33_002469F0 { char a[33]; };
 struct B16_002469F0 { char a[16]; };
 union E_002469F0 { struct { B33_002469F0 m0; } c; struct { unsigned char m0; B16_002469F0 m1; B16_002469F0 m2; } a; };
 static char D_004A7450[] = "vector::insert length error\n";
-DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_PDAQuip_insert, E_002469F0, 0x2E8BA2, 0x1745D1, D_004A7450, D_004A74F8, 0x5C, std_swap_vectordeleterR_vectordeleterR_22, void std_vector_deleter_PDAQuip_dtor(std_vector_imp_PDAQuip_insert_V* v, int flags);, std_vector_deleter_PDAQuip_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)
+DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_PDAQuip_insert, E_002469F0, 0x2E8BA2, 0x1745D1, D_004A7450, D_004A74F8, 0x5C, std_swap_vectordeleterR_vectordeleterR_22, void* std_vector_deleter_PDAQuip_dtor(void* v, short flags);, std_vector_deleter_PDAQuip_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)
 static inline void merge_flush_func_002469F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002469F0 */
+
+/* merge_units: begin func_00246FB0 */
+#pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00246FB0 { extern "C" /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_22(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_22 mu_func_00246FB0::std_swap_vectordeleterR_vectordeleterR_22 /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_22 /* merge_units */
+static inline void merge_flush_func_00246FB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00246FB0 */
+
+/* merge_units: begin func_00246FF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_buffer_dtor.h"
+
+extern "C" { char D_004A74E8[] = "allocator.hh"; }
+DEFINE_GUARDED_BUFFER_CALL_DTOR(std_vector_deleter_PDAQuip_dtor, std_vector_deleter_PDAQuip_clear, D_004A74E8)
+static inline void merge_flush_func_00246FF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00246FF0 */

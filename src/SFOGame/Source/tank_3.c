@@ -1778,11 +1778,11 @@ static inline void merge_flush_func_00287710(void) {} /* merge_units */
  */
 
 
-void func_00287910(Iter* out, PtrVec* v) {
+void PtrVec_GetEndIter(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
-void func_00287930(Iter* out, PtrVec* v) {
+void PtrVec_GetBeginIter(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 

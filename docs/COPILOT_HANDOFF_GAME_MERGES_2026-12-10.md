@@ -10,6 +10,20 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 117: tank iterator names
+
+`func_00287910` is now `PtrVec_GetEndIter` and `func_00287930`
+is `PtrVec_GetBeginIter`. These are descriptive names, not recovered
+original symbols. All three address maps and the existing Korean
+hunk use the new names. No source was removed in this round.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+The 24-byte end helper and 12-byte begin helper both match the PAL
+and Korean retail bytes directly. All existing regional code and
+physical data matches, including both Korean data anchors, are retained.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round117`.
+
 ## Round 116: HUD data-owning join
 
 `hud_6.c` absorbs `hud_31.c`, leaving five active HUD sources. The

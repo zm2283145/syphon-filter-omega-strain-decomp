@@ -1,5 +1,24 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Round 110: path tail join
+
+`path_4.c` absorbs `path_42.c`, leaving three active sources:
+`path.c`, `path_3.c`, and `path_4.c`. Scoped C-linkage views preserve
+the allocator and list-sentinel call conventions. The existing
+header and pragma contexts keep the Korean hunks anchored.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all prior matches, all 8,466 data blocks per
+region, and both Korean data anchors. The inventory lists 624 active
+named game C files and 353 remaining joins.
+
+`GuiEndGameAwards` compiles with the scoped widget declaration and
+original string-pooling pragmas, but still does not match the retail
+code size. `GuiOnlineConnect` still encounters a declaration in a
+C-mode block, and `Node` retains its same-invocation compiler constraint.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round110`.
+
 ## Round 109: path join and vector helper name
 
 `path_4.c` absorbs `path_6.c`, taking `path` from five active sources

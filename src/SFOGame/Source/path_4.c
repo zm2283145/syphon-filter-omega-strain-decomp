@@ -86,7 +86,15 @@ extern int D_004EA798;
 extern ROpen D_004EA7B0[];
 PNode* cAIPathData_GetNode(int);
 void cNode_GetLoc(V* out, PNode* n);
+#if 0 /* merge_units */
 void cPriorityQueue_cPathCell_Push(void* list, ROpen* n);
+#endif /* merge_units */
+struct L164; /* merge_units */
+struct N164; /* merge_units */
+void cPriorityQueue_cPathCell_Push(L164* l, N164* item); /* merge_units */
+namespace mu_func_00163410 { extern "C" void cPriorityQueue_cPathCell_Push(void* list, ROpen* n); } /* merge_units */
+#define cPriorityQueue_cPathCell_Push mu_func_00163410::cPriorityQueue_cPathCell_Push /* merge_units */
+
 }
 static inline ROpen* AllocOpen()
 {
@@ -147,6 +155,7 @@ extern "C" bool cPathRequest_AddStartNodeToList(Search* self, int node)
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cPriorityQueue_cPathCell_Push /* merge_units */
 static inline void merge_flush_func_00163410(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163410 */
@@ -163,6 +172,7 @@ extern void cNodeRequest_UpdateLOSResult(void*, unsigned char*);
 #if 0 /* merge_units */
 extern void cPathRequest_AddStartNodeToList(CxRouteSearch*, int);
 #endif /* merge_units */
+
 
 
 
@@ -211,6 +221,7 @@ struct VtableChainObject* cParticleListItem_cNodeIndex_dtor(struct VtableChainOb
 
 
 
+
 #if 0 /* merge_units */
 extern void cInsertList_cNodeIndex_dtor();
 #endif /* merge_units */
@@ -222,6 +233,7 @@ struct Obj_3A3210* cInsertList_cNodeIndex_dtor(struct Obj_3A3210* self, short de
 
 
 
+
 #if 0 /* merge_units */
 extern void cInsertList_cNodeIndex_cStartNode_dtor();
 #endif /* merge_units */
@@ -230,6 +242,7 @@ extern void cInsertList_cNodeIndex_cStartNode_dtor();
 struct VtableChainObject; /* merge_units */
 #pragma pop /* merge_units */
 struct VtableChainObject* cInsertList_cNodeIndex_cStartNode_dtor(struct VtableChainObject* self, short deleteFlag); /* merge_units */
+
 
 
 
@@ -287,6 +300,7 @@ void cNodeIndex_dtor(void* p, int f);
 struct VtableChainObject; /* merge_units */
 #pragma pop /* merge_units */
 struct VtableChainObject* cNodeIndex_dtor(struct VtableChainObject* self, short deleteFlag); /* merge_units */
+
 
 
 
@@ -356,12 +370,14 @@ namespace mu_func_00163820 { extern "C" void cPriorityQueueItem_cNodeIndex_dtor(
 
 
 
+
 extern void * const D_004D9700[];
 extern void * const D_004D9710[];
 #if 0 /* merge_units */
 extern "C" void* const D_004D9720[];
 #endif /* merge_units */
 #define D_004D9720 (*(void * const (*)[])&D_004D9720) /* merge_units */
+
 
 
 
@@ -558,12 +574,14 @@ extern char D_004ED9D0 []; /* merge_units */
 #define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */
 
 
+
 extern int g_VideoFrameCounter;
 #if 0 /* merge_units */
 extern int g_NpcRegionTable[];
 #endif /* merge_units */
 extern char g_NpcRegionTable []; /* merge_units */
 #define g_NpcRegionTable (*(int (*)[])&g_NpcRegionTable) /* merge_units */
+
 
 
 unsigned char cPathRequest_Update(CxRuReq*);
@@ -576,12 +594,14 @@ namespace mu_func_00163AD0 { extern "C" void std_list_deleter_voidPtr_erase_list
 #define std_list_deleter_voidPtr_erase_listdeleter mu_func_00163AD0::std_list_deleter_voidPtr_erase_listdeleter /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cPathSystem_FreeRequest(CxRuManager*,CxRuReq*);
 #endif /* merge_units */
 void cPathSystem_FreeRequest(PathReceiver* self, int value); /* merge_units */
 namespace mu_func_00163AD0 { extern "C" void cPathSystem_FreeRequest(CxRuManager*,CxRuReq*); } /* merge_units */
 #define cPathSystem_FreeRequest mu_func_00163AD0::cPathSystem_FreeRequest /* merge_units */
+
 
 
 
@@ -654,6 +674,7 @@ namespace mu_func_00163C50 { extern "C" void cPathSystem_FreeRequest(CxRelManage
 
 
 
+
 void std_list_imp_voidPtr_remove_if(CxRelList*,CxRelPredicate);
 }
 static inline CxRelActor* CxRel_Get(CxRelReq* req){bool isNull;bool ok;CxRelActor* actor;actor=req->actor;isNull=!actor;ok=true;if(!isNull)if(actor->serial!=req->serial)ok=false;return ok ? actor:0;}
@@ -712,12 +733,14 @@ namespace mu_func_00163E20 { extern "C" void std_list_cPathSystemRequestPtr_begi
 #define std_list_cPathSystemRequestPtr_begin_void_2 mu_func_00163E20::std_list_cPathSystemRequestPtr_begin_void_2 /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxIqIt*,CxIqIt*);
 #endif /* merge_units */
 extern "C" Word* cConstLListIterator_cPathSystemRequestPtr_ctor(Word* dst, Word* src); /* merge_units */
 namespace mu_func_00163E20 { extern "C" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxIqIt*,CxIqIt*); } /* merge_units */
 #define cConstLListIterator_cPathSystemRequestPtr_ctor mu_func_00163E20::cConstLListIterator_cPathSystemRequestPtr_ctor /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -728,6 +751,7 @@ struct IterContainer; /* merge_units */
 extern "C" void std_list_cPathSystemRequestPtr_end_void_2(IterRet* out, IterContainer* c); /* merge_units */
 namespace mu_func_00163E20 { extern "C" void std_list_cPathSystemRequestPtr_end_void_2(CxIqIt*,CxIqList*); } /* merge_units */
 #define std_list_cPathSystemRequestPtr_end_void_2 mu_func_00163E20::std_list_cPathSystemRequestPtr_end_void_2 /* merge_units */
+
 
 
 static inline CxIqActor* CxIq_Get(CxIqReq* req){bool isNull;bool ok;CxIqActor* actor;actor=req->actor;isNull=!actor;ok=true;if(!isNull)if(actor->serial!=req->serial)ok=false;return ok ? actor:0;}
@@ -824,11 +848,13 @@ namespace mu_func_00163FD0 { extern "C" void std_list_cPathSystemRequestPtr_begi
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxHpIt*,CxHpIt*);
 #endif /* merge_units */
 namespace mu_func_00163FD0 { extern "C" void cConstLListIterator_cPathSystemRequestPtr_ctor(CxHpIt*,CxHpIt*); } /* merge_units */
 #define cConstLListIterator_cPathSystemRequestPtr_ctor mu_func_00163FD0::cConstLListIterator_cPathSystemRequestPtr_ctor /* merge_units */
+
 
 
 
@@ -932,9 +958,11 @@ extern void cPathSystem_NextFrame(CxRouter*);
 #endif /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cPathRequest_UpdateLOSResult(CxRequest*, void*);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -942,11 +970,13 @@ extern void cNodeRequest_UpdateLOSResult(CxRequest*, void*);
 #endif /* merge_units */
 
 
+
 extern int D_004ED9B8;
 #if 0 /* merge_units */
 extern unsigned char D_004ED9D0;
 #endif /* merge_units */
 #define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */
+
 
 
 
@@ -1014,6 +1044,7 @@ int cMemMan_Deallocate();
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
 
 
+
 extern int std_list_deleter_voidPtr_erase_listdeleter(int, int, int);
 
 int cPathSystem_GetRequest(int a0) {
@@ -1045,12 +1076,9 @@ static inline void merge_flush_func_001642E0(void) {} /* merge_units */
 
 /* merge_units: begin func_00164330 */
 #pragma push /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-namespace mu_func_00164330 { extern "C" int cMemMan_Deallocate(int, int, int*, int); } /* merge_units */
-#pragma pop /* merge_units */
-#define cMemMan_Deallocate mu_func_00164330::cMemMan_Deallocate /* merge_units */
 #pragma cplusplus on
+namespace PathClearCalls { extern "C" int cMemMan_Deallocate(int, int, int*, int); }
+#define cMemMan_Deallocate PathClearCalls::cMemMan_Deallocate
 #pragma opt_propagation off
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
@@ -1067,6 +1095,7 @@ namespace mu_func_00164330 { extern "C" int cPathSystem_ClearRequests(...); } /*
 #define cPathSystem_ClearRequests mu_func_00164330::cPathSystem_ClearRequests /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int std_vector_deleter_cBox_dtor(...);
 #endif /* merge_units */
@@ -1074,11 +1103,13 @@ void* std_vector_deleter_cBox_dtor(void* self, short deleteFlag); /* merge_units
 namespace mu_func_00164330 { extern "C" int std_vector_deleter_cBox_dtor(...); } /* merge_units */
 #define std_vector_deleter_cBox_dtor mu_func_00164330::std_vector_deleter_cBox_dtor /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int D_0049C1B8;
 #endif /* merge_units */
 extern char D_0049C1B8 []; /* merge_units */
 #define D_0049C1B8 (*(int*)&D_0049C1B8) /* merge_units */
+
 
 
 
@@ -1114,12 +1145,12 @@ extern "C" void cPathSystem_Clear(char *arg0) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef cMemMan_Deallocate /* merge_units */
 #undef cPathSystem_ClearRequests /* merge_units */
 #undef std_vector_deleter_cBox_dtor /* merge_units */
 #undef D_0049C1B8 /* merge_units */
 static inline void merge_flush_func_00164330(void) {} /* merge_units */
 #pragma pop /* merge_units */
+#undef cMemMan_Deallocate
 /* merge_units: end func_00164330 */
 
 /* merge_units: begin func_001644B0 */
@@ -1140,11 +1171,13 @@ namespace mu_func_001644B0 { extern "C" char *cMemMan_Allocate(int, unsigned int
 
 
 
+
 #if 0 /* merge_units */
 int std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int *, char *, int *, char **);
 #endif /* merge_units */
 namespace mu_func_001644B0 { extern "C" int std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int *, char *, int *, char **); } /* merge_units */
 #define std_list_deleter_voidPtr_erase_listdeleter_listdeleter mu_func_001644B0::std_list_deleter_voidPtr_erase_listdeleter_listdeleter /* merge_units */
+
 
 
 
@@ -1160,16 +1193,19 @@ namespace mu_func_001644B0 { extern "C" int std_list_cPathSystemRequestPtr_push_
 
 
 
+
 #if 0 /* merge_units */
 extern char D_0049C1B8;
 #endif /* merge_units */
 #define D_0049C1B8 (*(char*)&D_0049C1B8) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int g_NpcRegionTable;
 #endif /* merge_units */
 #define g_NpcRegionTable (*(int*)&g_NpcRegionTable) /* merge_units */
+
 
 
 extern int D_004ED9C4;
@@ -1179,6 +1215,7 @@ extern int D_004ED9CC;
 extern signed char D_004ED9D0;
 #endif /* merge_units */
 #define D_004ED9D0 (*(signed char*)&D_004ED9D0) /* merge_units */
+
 
 
 
@@ -1361,8 +1398,24 @@ struct V_47E0 {
     E_47E0* begin() { return data; }
     E_47E0* end() { return data + count; }
 };
+#if 0 /* merge_units */
 extern "C" void std_vector_imp_cBox_insert(V_47E0* v, E_47E0* pos, unsigned int n, void* val);
+#endif /* merge_units */
+struct V_00164CA0; /* merge_units */
+struct E_00164CA0; /* merge_units */
+extern "C" void std_vector_imp_cBox_insert(V_00164CA0* v, E_00164CA0* pos, unsigned int n, const E_00164CA0* value); /* merge_units */
+namespace mu_func_001647E0 { extern "C" void std_vector_imp_cBox_insert(V_47E0* v, E_47E0* pos, unsigned int n, void* val); } /* merge_units */
+#define std_vector_imp_cBox_insert mu_func_001647E0::std_vector_imp_cBox_insert /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void std_vector_imp_cBox_erase(V_47E0* v, E_47E0* first, E_47E0* last);
+#endif /* merge_units */
+struct CxEraseItem; /* merge_units */
+struct CxEraseVec; /* merge_units */
+extern "C" CxEraseItem* std_vector_imp_cBox_erase(CxEraseVec* self, CxEraseItem* first, CxEraseItem* last); /* merge_units */
+namespace mu_func_001647E0 { extern "C" void std_vector_imp_cBox_erase(V_47E0* v, E_47E0* first, E_47E0* last); } /* merge_units */
+#define std_vector_imp_cBox_erase mu_func_001647E0::std_vector_imp_cBox_erase /* merge_units */
+
 extern "C" void std_vector_imp_cBox_resize(V_47E0* v, unsigned int n, void* val)
 {
     if (v->size() < n)
@@ -1371,6 +1424,8 @@ extern "C" void std_vector_imp_cBox_resize(V_47E0* v, unsigned int n, void* val)
         std_vector_imp_cBox_erase(v, v->begin() + n, v->end());
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_imp_cBox_insert /* merge_units */
+#undef std_vector_imp_cBox_erase /* merge_units */
 static inline void merge_flush_func_001647E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001647E0 */
@@ -1402,4 +1457,265 @@ extern "C" { char D_0049C230[] = "allocator.hh"; }
 DEFINE_LIST_INSERT_BEFORE(std_list_deleter_int_insert)
 static inline void merge_flush_func_00164940(void) {} /* merge_units */
 #pragma pop /* merge_units */
+#undef details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void
+#undef D_0049AE70
+#undef D_0049AE80
 /* merge_units: end func_00164940 */
+
+/* merge_units: begin func_00164B00 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Returns the list sentinel (end()).
+ */
+
+
+#pragma cplusplus on
+namespace PathSentinelExport {
+extern "C" PathListLink* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_3(PathList* list) {
+    return &list->head;
+}
+}
+static inline void merge_flush_func_00164B00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00164B00 */
+
+/* merge_units: begin func_00164B10 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "tstr_types.h"
+#pragma pop
+#include "vc_copy.h"
+
+typedef struct N164 { int pad; struct N164* next; struct N164* prev; float key; } N164;
+typedef struct H164 { int pad; N164* next; N164* prev; } H164;
+typedef struct L164 { int pad[2]; N164* first; int pad2; H164 sent; int count; } L164;
+static inline int Less164(N164* a, N164* b) { return a->key <= b->key; }
+void cPriorityQueue_cNodeIndex_Push(L164* l, N164* item) {
+    N164* n;
+    N164* p;
+    for (n = l->first; n != (N164*)&l->sent && !Less164(item, n); n = n->next) { }
+    p = n->prev;
+    item->next = n;
+    item->prev = p;
+    p->next = item;
+    n->prev = item;
+    l->count++;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00164B10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00164B10 */
+
+/* merge_units: begin func_00164B70 */
+#pragma push /* merge_units */
+void cPriorityQueue_cPathCell_Push(L164* l, N164* item) {
+    N164* n;
+    N164* p;
+    for (n = l->first; n != (N164*)&l->sent && !Less164(item, n); n = n->next) { }
+    p = n->prev;
+    item->next = n;
+    item->prev = p;
+    p->next = item;
+    n->prev = item;
+    l->count++;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00164B70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00164B70 */
+
+/* merge_units: begin func_00164BD0 */
+#pragma push /* merge_units */
+#pragma opt_unroll_loops off
+#pragma opt_dead_code off
+#pragma cplusplus on
+#pragma opt_rotateloops off
+struct CxEraseItem {__int128 q[2];~CxEraseItem(){}};
+struct CxEraseVec {int capacity,count;CxEraseItem*data;};
+extern "C" CxEraseItem*std_vector_imp_cBox_erase(CxEraseVec*self,CxEraseItem*first,CxEraseItem*last){
+ if(first==last)return first;
+ CxEraseItem*end=self->data+self->count;
+ int count=((int)end-(int)last)/32;
+ CxEraseItem*src;CxEraseItem*dst=first;
+ if(count){for(src=last;src<end;++dst,++src)*dst=*src;}
+ for(CxEraseItem*p=first+count;p<end;++p)p->~CxEraseItem();
+ self->count-=((int)last-(int)first)/32;
+ return first;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00164BD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00164BD0 */
+
+/* merge_units: begin func_00164CA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Q_00164CA0 { __int128 q; };
+static inline void Q_00164CA0_Copy(Q_00164CA0* d, const Q_00164CA0* s)
+{
+    __int128 t;
+    __asm__ volatile("lq %0, 0(%1)" : "=r"(t) : "r"(s));
+    __asm__ volatile("sq %0, 0(%1)" : : "r"(t), "r"(d) : "memory");
+}
+struct E_00164CA0 { Q_00164CA0 a; Q_00164CA0 b; ~E_00164CA0() {} };
+static inline void E_00164CA0_Assign(E_00164CA0* d, const E_00164CA0* s) { __int128 x = s->a.q; __int128 y = s->b.q; d->a.q = x; d->b.q = y; }
+#define COPY(d, s) (VCopyF(&(d)->a, &(s)->a), VCopyF(&(d)->b, &(s)->b))
+#define ASSIGN(d, s) E_00164CA0_Assign(d, s)
+#define T E_00164CA0
+struct V_00164CA0 { unsigned int cap; unsigned int count; T* data; };
+static inline void Construct_00164CA0(T* p, const T* src) { if (p) COPY(p, src); }
+static inline void ConstructV_00164CA0(T* p, const T* src, const Q_00164CA0* vb) { if (p) (VCopyF(&p->a, &src->a), VCopyF(&p->b, vb)); }
+static inline void Fill_00164CA0(T* p, unsigned int k, const T* x) { for (; k; --k, ++p) ASSIGN(p, x); }
+extern "C" {
+extern char D_0049C1C0[];
+extern char D_0049C210[];
+extern char D_0049C240[];
+#if 0 /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_4(V_00164CA0* a, V_00164CA0* b);
+#endif /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_4(PtrVec* a, PtrVec* b); /* merge_units */
+namespace mu_func_00164CA0 { extern "C" void std_swap_vectordeleterR_vectordeleterR_4(V_00164CA0* a, V_00164CA0* b); } /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_4 mu_func_00164CA0::std_swap_vectordeleterR_vectordeleterR_4 /* merge_units */
+
+
+
+}
+/* whole-function settings; left in effect because C++ code generation is deferred to end of file */
+#pragma opt_rotateloops off
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma opt_dead_code off
+#pragma opt_loop_invariants off
+namespace mu_func_00164CA0 { extern "C" /* merge_units */
+void std_vector_imp_cBox_insert(V_00164CA0* v, T* pos, unsigned int n, const T* value)
+{
+    /* declared before vb so pb colours above vb (retail a3/a2) */
+    Q_00164CA0* pb; const Q_00164CA0* vb;
+    if (n == 0)
+        return;
+    unsigned int max = 0x300000;
+    if (n > max || v->count > max - n) {
+        Libc_Fprintf(D_00489738->stream, D_0049C1C0);
+        Libc_Abort();
+    }
+    unsigned int cap = v->cap; unsigned int cnt = v->count;
+    if (cnt + n <= cap) {
+        T* end = v->data + cnt;
+        unsigned int after = end - pos;
+        if (after < n) {
+            T* p = end; vb = &value->b;
+            for (; n > after; n--) {
+                if (p) { VCopyF(&p->a, &value->a); pb = &p->b; VCopyF(pb, vb); }
+                p++;
+                v->count++;
+            }
+            for (T* q = pos; q < end; q++, p++) {
+                Construct_00164CA0(p, q);
+                v->count++;
+            }
+        } else {
+            T* src = end - n;
+            T* dst = end;
+            for (; src < end; src++, dst++) {
+                Construct_00164CA0(dst, src);
+                v->count++;
+            }
+            if (end - (after - n) <= value && value < end)
+                value += n;
+            T* last = pos + (after - n);
+            T* d = end;
+            while (last > pos) {
+                --last;
+                --d;
+                ASSIGN(d, last);
+            }
+        }
+        Fill_00164CA0(pos, n, value);
+    } else {
+        V_00164CA0 tmp;
+        tmp.cap = 0; tmp.count = 0; tmp.data = 0;
+        unsigned int need = v->count + n;
+        /* empty then-arm (scheduling barrier) keeps retail's block layout */
+        unsigned int newCap = v->cap; if (newCap != 0) asm { .set reorder } else newCap = 1;
+        unsigned int half = max / 2;
+        while (need > newCap) { if (newCap < half) newCap *= 2; else newCap = max; }
+        T* buf = (T*)TStr_Alloc(newCap * sizeof(T), D_0049C210, 0x5C);
+        { V_00164CA0* tp = &tmp; tmp.data = buf; tp->cap = newCap; }
+        T* dst; T* src; T* srcEnd;
+        src = v->data;
+        srcEnd = src + v->count;
+        dst = tmp.data;
+        for (; src < pos; src++, dst++) {
+            Construct_00164CA0(dst, src);
+            tmp.count++;
+        }
+        vb = &value->b;
+        for (; n; dst++, n--) {
+            ConstructV_00164CA0(dst, value, vb);
+            tmp.count++;
+        }
+        for (; src < srcEnd; src++, dst++) {
+            Construct_00164CA0(dst, src);
+            tmp.count++;
+        }
+        std_swap_vectordeleterR_vectordeleterR_4(&tmp, v);
+        {
+            T* b_ = tmp.data;
+            T* e_ = b_ + tmp.count;
+            while (b_ < e_) (--e_)->~T();
+            T* fp_ = tmp.data;
+            tmp.count = 0; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_0049C240, 0x64); }
+        }
+    }
+}
+} /* merge_units */
+#define std_vector_imp_cBox_insert mu_func_00164CA0::std_vector_imp_cBox_insert /* merge_units */
+
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_swap_vectordeleterR_vectordeleterR_4 /* merge_units */
+#undef std_vector_imp_cBox_insert /* merge_units */
+static inline void merge_flush_func_00164CA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00164CA0 */
+
+/* merge_units: begin func_001651B0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void std_swap_vectordeleterR_vectordeleterR_4(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+
+/* Vector clear: resets the element count. */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001651B0 { extern "C" /* merge_units */
+void std_vector_deleter_cBox_clear(PtrVec* v) {
+    v->count = 0;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_vector_deleter_cBox_clear mu_func_001651B0::std_vector_deleter_cBox_clear /* merge_units */
+#undef std_vector_deleter_cBox_clear /* merge_units */
+static inline void merge_flush_func_001651B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001651B0 */

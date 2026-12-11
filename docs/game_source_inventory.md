@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 109 verified | 271 | 202 | 69 | 625 | 354 |
+| Round 110 verified | 271 | 202 | 69 | 624 | 353 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 114 | 37 | 352 |
+| SFOGame | 114 | 37 | 351 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -28,8 +28,8 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | --- | ---: |
 | 1 | 202 |
 | 2 | 6 |
-| 3 | 12 |
-| 4–5 | 26 |
+| 3 | 13 |
+| 4–5 | 25 |
 | 6–9 | 16 |
 | 10 or more | 9 |
 
@@ -87,7 +87,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
 | `SFOGame/Source/Loader` | 6 | 4 |
-| `SFOGame/Source/path` | 11 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
@@ -97,6 +96,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/machine` | 5 | 3 |
 | `SFOGame/Source/map` | 6 | 3 |
+| `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
 | `SFOGame/Source/targetManager` | 5 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
@@ -871,7 +871,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/path.c`
 - `src/SFOGame/Source/path_3.c`
 - `src/SFOGame/Source/path_4.c`
-- `src/SFOGame/Source/path_42.c`
 
 ### SFOGame/Source/player
 

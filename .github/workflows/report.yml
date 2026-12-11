@@ -19,8 +19,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Check report
-        run: |
-          python3 -c "import json; m = json.load(open('progress/report.json'))['measures']; print(m['matched_functions'], '/', m['total_functions'], 'functions;', m['matched_code_percent'], '% code')"
+        run: python3 tools/publish_report.py --check progress/report.json
 
       - name: Upload report artifact
         uses: actions/upload-artifact@v4

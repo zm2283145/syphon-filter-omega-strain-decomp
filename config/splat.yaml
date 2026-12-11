@@ -1395,7 +1395,6 @@ segments:
       - [0x2298A0, c, main/GuiKeyboard/GuiKeyboard_3]
       - [0x22A2F0, c, main/GuiKeyboard/GuiKeyboard]
       - [0x22ADE0, c, SFOGame/Source/GuiKeyboard]
-      - [0x22C110, c, SFOGame/Source/GuiKeyboard_2]
       - [0x22D8E0, c, main/GuiKeyboard/GuiKeyboard_32D8E0]
       - [0x22D950, c, main/GuiKeyboard/GuiKeyboard_2]
       - [0x22E128, c, lib/func_0032E128]

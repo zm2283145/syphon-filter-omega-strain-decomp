@@ -126074,7 +126074,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 114,
+  "line": 115,
   "before": [
    "static inline void merge_flush_func_0032AF70(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -126108,7 +126108,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 176,
+  "line": 180,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end GuiKeyboard_32AFE0 */",
@@ -126142,7 +126142,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 199,
+  "line": 203,
   "before": [
    "",
    "/* merge_units: begin func_0032B2D0 */",
@@ -126176,7 +126176,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 232,
+  "line": 237,
   "before": [
    "        char* buf;",
    "        char* p;",
@@ -126210,7 +126210,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 242,
+  "line": 247,
   "before": [
    "        i = strlen(p) - 1;",
    "        while (i >= 0 && (unsigned char)p[i] <= 0x20) {",
@@ -126244,7 +126244,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 258,
+  "line": 263,
   "before": [
    "/* merge_units: begin func_0032B4F0 */",
    "#pragma push /* merge_units */",
@@ -126264,21 +126264,21 @@
    "#endif",
    "    int f54; int f58; char p5c[REGION_SEL(0xE0 - 0x5C, 0xE8 - 0x60)]; unsigned char fE0; };",
    "extern \"C\" {",
-   "void GuiTextWidget_SetText(void* w, char* s, int a);",
-   "void GuiTextEditWidget_SetCursorPos(void* w, int a);"
+   "#if 0 /* merge_units */",
+   "void GuiTextWidget_SetText(void* w, char* s, int a);"
   ],
   "after_new": [
    "    int fN;",
    "#endif",
    "    int f54; int f58; char p5c[REGION_KSEL(REGION_SEL(0xE0 - 0x5C, 0xE8 - 0x60), 0xE8 - 0x60)]; unsigned char fE0; };",
    "extern \"C\" {",
-   "void GuiTextWidget_SetText(void* w, char* s, int a);",
-   "void GuiTextEditWidget_SetCursorPos(void* w, int a);"
+   "#if 0 /* merge_units */",
+   "void GuiTextWidget_SetText(void* w, char* s, int a);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 261,
+  "line": 266,
   "before": [
    "#include \"vslot_pad.h\"",
    "class Stk { public: VPAD16(a) VPAD4(b) VPAD2(c) VPAD1(d) virtual void Push(void* o, int pri); };",
@@ -126295,27 +126295,27 @@
   ],
   "after": [
    "extern \"C\" {",
-   "void GuiTextWidget_SetText(void* w, char* s, int a);",
-   "void GuiTextEditWidget_SetCursorPos(void* w, int a);",
    "#if 0 /* merge_units */",
-   "Stk* Gui_Canvas(void);",
-   "#endif /* merge_units */"
+   "void GuiTextWidget_SetText(void* w, char* s, int a);",
+   "#endif /* merge_units */",
+   "void GuiTextWidget_SetText(...); /* merge_units */",
+   "namespace mu_func_0032B4F0 { extern \"C\" void GuiTextWidget_SetText(void* w, char* s, int a); } /* merge_units */"
   ],
   "after_new": [
    "extern \"C\" {",
-   "void GuiTextWidget_SetText(void* w, char* s, int a);",
-   "void GuiTextEditWidget_SetCursorPos(void* w, int a);",
    "#if 0 /* merge_units */",
-   "Stk* Gui_Canvas(void);",
-   "#endif /* merge_units */"
+   "void GuiTextWidget_SetText(void* w, char* s, int a);",
+   "#endif /* merge_units */",
+   "void GuiTextWidget_SetText(...); /* merge_units */",
+   "namespace mu_func_0032B4F0 { extern \"C\" void GuiTextWidget_SetText(void* w, char* s, int a); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 274,
+  "line": 286,
   "before": [
-   "namespace mu_func_0032B4F0 { extern \"C\" Stk* Gui_Canvas(void); } /* merge_units */",
    "#define Gui_Canvas mu_func_0032B4F0::Gui_Canvas /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -126346,7 +126346,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 284,
+  "line": 296,
   "before": [
    "        GuiTextWidget_SetText(d->body, body ? body : D_004B8CF0, 0);",
    "        GuiTextEditWidget_SetCursorPos(d->body, -1);",
@@ -126367,7 +126367,7 @@
    "    d->fE0 = e;",
    "    Gui_Canvas()->Push(d, 100);",
    "}",
-   "#undef Gui_Canvas /* merge_units */"
+   "#undef GuiTextWidget_SetText /* merge_units */"
   ],
   "after_new": [
    "    d->fN = n;",
@@ -126375,12 +126375,12 @@
    "    d->fE0 = e;",
    "    Gui_Canvas()->Push(d, 100);",
    "}",
-   "#undef Gui_Canvas /* merge_units */"
+   "#undef GuiTextWidget_SetText /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 306,
+  "line": 319,
   "before": [
    "typedef struct Entry { unsigned short key; char p2[2]; Remap* data; int count; } Entry;",
    "typedef struct Item { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item;",
@@ -126414,7 +126414,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 345,
+  "line": 362,
   "before": [
    "/* the out pointer is declared int: passed as (int)&e retail keeps &e in a saved register */",
    "int GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);",
@@ -126461,7 +126461,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 382,
+  "line": 399,
   "before": [
    " * character, green: dead-key entry, grey/white otherwise; caps key lit when caps is on). */",
    "extern \"C\" void GuiKeyboard_Relabel(Self* self, unsigned int flags)",
@@ -126497,7 +126497,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 385,
+  "line": 402,
   "before": [
    "    int i;",
    "    self->flags = flags;",
@@ -126531,7 +126531,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 387,
+  "line": 404,
   "before": [
    "    for (i = 0; i < self->nKeys; i++) {",
    "        if (*(int*)((char*)KB_INDEX(self) + i * sizeof(int)) != -1) {",
@@ -126570,7 +126570,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 397,
+  "line": 414,
   "before": [
    "                buf[0] = ch;",
    "                buf[1] = 0;",
@@ -126605,7 +126605,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 400,
+  "line": 417,
   "before": [
    "#else",
    "            buf[0] = ch == 0xFF ? 0 : ch;",
@@ -126639,7 +126639,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 426,
+  "line": 443,
   "before": [
    "                    } else {",
    "                        cInterfaceElement_SetFilterColor(e, dead ? Col(0.5f, 0.5f, 0.5f, 1.0f) : Col(1.0f, 1.0f, 1.0f, 1.0f));",
@@ -126673,7 +126673,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 428,
+  "line": 445,
   "before": [
    "                    }",
    "                }",
@@ -126707,7 +126707,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 463,
+  "line": 480,
   "before": [
    "typedef struct Self_BA10 {",
    "    char p0[0x20];",
@@ -126741,13 +126741,13 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 561,
+  "line": 606,
   "before": [
-   "#define GuiWidget_SendMessage mu_func_0032BA10::GuiWidget_SendMessage /* merge_units */",
+   "#endif /* merge_units */",
+   "int GuiWidget_GetInterface(char* self); /* merge_units */",
+   "namespace mu_func_0032BA10 { extern \"C\" VO_BA10* GuiWidget_GetInterface(Wid_BA10* w); } /* merge_units */",
+   "#define GuiWidget_GetInterface mu_func_0032BA10::GuiWidget_GetInterface /* merge_units */",
    "",
-   "",
-   "",
-   "extern VO_BA10* GuiWidget_GetInterface(Wid_BA10* w);",
    "int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev);"
   ],
   "old": [
@@ -126759,7 +126759,7 @@
   "after": [
    "void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_BA10* d, Str_BA10* s);",
    "void* String_Dtor(void* self, short flags);",
-   "int func_pal_0041ED90(Str_BA10* s);",
+   "int func_pal_0041ED90(void* s);",
    "#endif",
    "}",
    ""
@@ -126767,7 +126767,7 @@
   "after_new": [
    "void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_BA10* d, Str_BA10* s);",
    "void* String_Dtor(void* self, short flags);",
-   "int func_pal_0041ED90(Str_BA10* s);",
+   "int func_pal_0041ED90(void* s);",
    "#endif",
    "}",
    ""
@@ -126775,7 +126775,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 653,
+  "line": 698,
   "before": [
    "        Menu_BA10* m = self->menu;",
    "        Entry_BA10* prev;",
@@ -126809,7 +126809,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 683,
+  "line": 728,
   "before": [
    "            self->curEntry = 0;",
    "            break;",
@@ -126843,7 +126843,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 694,
+  "line": 739,
   "before": [
    "                if (func_pal_0041ED90(&t) && self->lim - StrSize_BA10(&t) > self->minFree)",
    "                    fits = 1;",
@@ -126877,7 +126877,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 701,
+  "line": 746,
   "before": [
    "                        int idx = *(int*)((char*)self->index + n * sizeof(int));",
    "                        if (idx != -1) {",
@@ -126911,7 +126911,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",
-  "line": 722,
+  "line": 767,
   "before": [
    "                                ok = 1;",
    "                            }",
@@ -126944,8 +126944,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 30,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 829,
   "before": [
    "/* merge_units: end func_0032C110 */",
    "",
@@ -126965,21 +126965,21 @@
    "#if 0 /* merge_units */",
    "extern int GuiKeyboard_GetModifierIndex(O32C120* o, I32C120* it);",
    "#endif /* merge_units */",
-   "int GuiKeyboard_GetModifierIndex(); /* merge_units */",
-   ""
+   "",
+   "/* Maps the item's key through the object's remap table (0xFF when unmapped and strict). */"
   ],
   "after_new": [
    "typedef struct I32C120 { char p0[2]; unsigned short keys[4]; unsigned char flags; } I32C120;",
    "#if 0 /* merge_units */",
    "extern int GuiKeyboard_GetModifierIndex(O32C120* o, I32C120* it);",
    "#endif /* merge_units */",
-   "int GuiKeyboard_GetModifierIndex(); /* merge_units */",
-   ""
+   "",
+   "/* Maps the item's key through the object's remap table (0xFF when unmapped and strict). */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 63,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 858,
   "before": [
    "/* merge_units: end GuiKeyboard_GetKeyChar */",
    "",
@@ -126999,7 +126999,7 @@
    "#if 0 /* merge_units */",
    "extern int GuiKeyboard_GetModifierIndex(O32C1E0* o, I32C1E0* it);",
    "#endif /* merge_units */",
-   "int GuiKeyboard_GetModifierIndex(); /* merge_units */",
+   "",
    ""
   ],
   "after_new": [
@@ -127007,13 +127007,13 @@
    "#if 0 /* merge_units */",
    "extern int GuiKeyboard_GetModifierIndex(O32C1E0* o, I32C1E0* it);",
    "#endif /* merge_units */",
-   "int GuiKeyboard_GetModifierIndex(); /* merge_units */",
+   "",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 114,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 909,
   "before": [
    "static inline void merge_flush_GuiKeyboard_IsModifierActive(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -127046,8 +127046,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 147,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 942,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0032C2D0 */",
@@ -127082,8 +127082,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 157,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 952,
   "before": [
    "typedef struct Item_C390 { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_C390;",
    "typedef struct Table_C390 { Item_C390* items; int p4; Entry_C390* data; int count; } Table_C390;",
@@ -127116,8 +127116,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 231,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1042,
   "before": [
    "        }",
    "        return 0xFF;",
@@ -127133,25 +127133,25 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
+   "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_C390* d, Str_C390* s);",
-   "extern int func_pal_0041ED90(Str_C390* s);",
-   "extern void String_Dtor(Str_C390* s, int f);",
-   "#endif",
-   "int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, int a3, int param)",
-   "{ extern void GuiKeyboard_Relabel(Self_C390* self, unsigned int flags); extern int GuiKeyboard_GetModifierIndex(Self_C390* self, Item_C390* it); /* merge_units */"
+   "#endif /* merge_units */",
+   "",
+   "extern int func_pal_0041ED90(void* s);",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
+   "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_C390* d, Str_C390* s);",
-   "extern int func_pal_0041ED90(Str_C390* s);",
-   "extern void String_Dtor(Str_C390* s, int f);",
-   "#endif",
-   "int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, int a3, int param)",
-   "{ extern void GuiKeyboard_Relabel(Self_C390* self, unsigned int flags); extern int GuiKeyboard_GetModifierIndex(Self_C390* self, Item_C390* it); /* merge_units */"
+   "#endif /* merge_units */",
+   "",
+   "extern int func_pal_0041ED90(void* s);",
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 258,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1075,
   "before": [
    "            type = self->types[id];",
    "            switch (type) {",
@@ -127184,8 +127184,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 279,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1096,
   "before": [
    "                } else {",
    "                    GuiKeyboard_Relabel(self, self->flags | 1);",
@@ -127219,8 +127219,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 285,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1102,
   "before": [
    "#if REGION_KOR",
    "                self->cur = 0;",
@@ -127251,8 +127251,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 307,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1124,
   "before": [
    "                {",
    "                    int idx = self->index[id];",
@@ -127285,8 +127285,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 326,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1143,
   "before": [
    "                    }",
    "                }",
@@ -127322,8 +127322,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 337,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1154,
   "before": [
    "                unsigned char allowed = 0;",
    "                std_basic_string_char_char_traits_char_ctor_basicstringR(&s, &self->menu->name);",
@@ -127354,8 +127354,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 339,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1156,
   "before": [
    "                if (func_pal_0041ED90(&s) && self->f54 - StrSize(&s) > self->f64) {",
    "                    allowed = GuiKeyboard_IsCharAllowed(self, ch);",
@@ -127386,8 +127386,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 383,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1200,
   "before": [
    "/* merge_units: end func_0032C390 */",
    "",
@@ -127420,8 +127420,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 412,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1233,
   "before": [
    "    GuiWidget_onAdvanceTime(self);",
    "    k = &D_0055A700;",
@@ -127452,8 +127452,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 414,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1235,
   "before": [
    "    if (D_0055A701) {",
    "        int m = k->mods;",
@@ -127484,14 +127484,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 458,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1282,
   "before": [
-   "extern void GuiWidget_SendMessage(void* self, Mgr* mgr, int a, int b, int c);",
+   "",
    "",
    "/* Runs base setup, clears manager flag 0x40, then registers self with the manager. */",
    "void GuiKeyboard_Sleep(void* self)",
-   "{ extern Mgr* Gui_Canvas(void); /* merge_units */",
+   "{ extern Mgr* Gui_Canvas(void); extern void GuiWidget_SendMessage(void* self, Mgr* mgr, int a, int b, int c); /* merge_units */",
    "    GuiWidget_onSleep(self);"
   ],
   "old": [
@@ -127518,8 +127518,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 479,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1303,
   "before": [
    "struct Menu_32CA00 { char p0[0x78]; char* slider; };",
    "struct Self_32CA00 {",
@@ -127552,8 +127552,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 481,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1305,
   "before": [
    "    char p0[0x20];",
    "    W_32CA00* focus;",
@@ -127586,8 +127586,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 547,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1379,
   "before": [
    "    self->bE1 = 0;",
    "    self->mods = 0;",
@@ -127620,8 +127620,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 588,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1421,
   "before": [
    "struct PIt { KW** p; };",
    "struct IVec { unsigned int cap; unsigned int count; int* data; int pad; };",
@@ -127654,8 +127654,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 591,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1424,
   "before": [
    "    char pad0[0x48];",
    "    KW* w48;",
@@ -127688,8 +127688,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 779,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1618,
   "before": [
    "                p++;",
    "                PtrVector_End_32D050(&rawEnd3, &self->keys);",
@@ -127722,8 +127722,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 865,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1704,
   "before": [
    "",
    "/* merge_units: begin func_0032D0D0 */",
@@ -127756,8 +127756,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 868,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1707,
   "before": [
    "/* PAL: built with strength reduction on (the US text keeps its pragma and hand-written offsets). The two",
    " * special-key loops are plain indexed `for` loops that the compiler reduces itself; the widget/type/index",
@@ -127790,8 +127790,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 886,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1725,
   "before": [
    "    int p8;",
    "    int pC;",
@@ -127824,13 +127824,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 921,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1764,
   "before": [
-   "extern void GuiTextWidget_SetText(void *w, char *s, int a, int b);",
    "#if 0 /* merge_units */",
    "extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags);",
    "#endif /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -127845,8 +127845,7 @@
    "typedef struct KbPalSpecial { unsigned short id; KbPalPair *pairs; int count; } KbPalSpecial;",
    "extern int func_pal_00332A50(int h, unsigned short c);",
    "#endif",
-   "",
-   "void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)"
+   ""
   ],
   "after_new": [
    "typedef struct KbPalPair { unsigned short a; unsigned short b; } KbPalPair;",
@@ -127858,8 +127857,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 927,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1770,
   "before": [
    "#if REGION_PAL || REGION_KOR",
    "typedef struct KbPalPair { unsigned short a; unsigned short b; } KbPalPair;",
@@ -127874,6 +127873,7 @@
    "/* Korean build: the three arrays are read through an accessor of the embedded vectors (hoisted data-pointer addresses) */",
    "typedef struct KbVec { int x0; int count; void *data; } KbVec;",
    "static inline void **KbDataP(KbVec *v) { return &v->data; }",
+   "#undef KB_INDEX /* merge_units */",
    "#define KB_INDEX(s) (*(int **)KbDataP((KbVec *)((char *)(s) + 0x88)))",
    "#define KB_TYPES(s) (*(int **)KbDataP((KbVec *)((char *)(s) + 0x78)))",
    "#define KB_WIDGETS(s) (*(void ***)KbDataP((KbVec *)((char *)(s) + 0x68)))",
@@ -127890,7 +127890,7 @@
   ],
   "after": [
    "void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)",
-   "{ extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags); /* merge_units */",
+   "{ extern void GuiTextWidget_SetText(void *w, char *s, int a, int b); extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags); /* merge_units */",
    "    int i;",
    "    int j;",
    "    int off;",
@@ -127898,7 +127898,7 @@
   ],
   "after_new": [
    "void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)",
-   "{ extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags); /* merge_units */",
+   "{ extern void GuiTextWidget_SetText(void *w, char *s, int a, int b); extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags); /* merge_units */",
    "    int i;",
    "    int j;",
    "    int off;",
@@ -127906,8 +127906,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 954,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1798,
   "before": [
    "    int off;",
    "    self->f98 = 0;",
@@ -127940,8 +127940,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 958,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1802,
   "before": [
    "    std_vector_pod_int_resize(self->vec80, *(volatile int *)&self->count, &D_004926C0);",
    "    for (i = 0; i < *(volatile int *)&self->count; i++)",
@@ -127981,8 +127981,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 975,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1819,
   "before": [
    "                int n;",
    "                t = self->tab;",
@@ -128015,8 +128015,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 978,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1822,
   "before": [
    "                j = 0;",
    "                if (j < n) {",
@@ -128051,8 +128051,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 987,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1831,
   "before": [
    "                        }",
    "                        j++;",
@@ -128086,8 +128086,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 1008,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1852,
   "before": [
    "                        off += sizeof(KbEntry);",
    "                    } while (k < self->tab->count);",
@@ -128120,8 +128120,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 1063,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1907,
   "before": [
    "typedef struct List0032D2A0 { char pad[0xC]; unsigned char flag; char padD[3]; } List0032D2A0;",
    "typedef struct Widget0032D2A0 {",
@@ -128154,8 +128154,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 1122,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1968,
   "before": [
    "extern void* D_004925EC; extern int D_004925F0;",
    "extern void* D_00492604; extern int D_00492608;",
@@ -128188,8 +128188,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 1143,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1989,
   "before": [
    "    l7 = &w->listD0; std_vector_int_ctor_void(l7); l7->flag = 1;",
    "    w->unk5C = 0;",
@@ -128222,8 +128222,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 1152,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 1998,
   "before": [
    "    w->flags &= ~0x20;",
    "    w->unk48 = 0;",
@@ -128256,8 +128256,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiKeyboard_2.c",
-  "line": 1178,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 2024,
   "before": [
    "        D_0052AFB8 = D_00492600; D_0052AFBC = 5;",
    "        D_00492604 = D_004924B0; D_00492608 = 7;",

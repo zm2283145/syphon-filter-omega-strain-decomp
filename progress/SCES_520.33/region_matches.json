@@ -2562,7 +2562,7 @@
   {
    "name": "GuiKeyboard_GetKeyChar",
    "symbol": "GuiKeyboard_GetKeyChar",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00331180",
    "us_address": "0x0032C120",
    "size": 184,
@@ -2571,7 +2571,7 @@
   {
    "name": "GuiKeyboard_FindSpecialKey",
    "symbol": "GuiKeyboard_FindSpecialKey",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00331240",
    "us_address": "0x0032C1E0",
    "size": 172,
@@ -2580,7 +2580,7 @@
   {
    "name": "GuiKeyboard_GetModifierIndex",
    "symbol": "GuiKeyboard_GetModifierIndex",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00331330",
    "us_address": "0x0032C2D0",
    "size": 192,
@@ -2589,7 +2589,7 @@
   {
    "name": "GuiKeyboard_HandleEvent",
    "symbol": "GuiKeyboard_HandleEvent",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x003313F0",
    "us_address": "0x0032C390",
    "size": 1500,
@@ -2598,7 +2598,7 @@
   {
    "name": "GuiKeyboard_Update",
    "symbol": "GuiKeyboard_Update",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x003319D0",
    "us_address": "0x0032C860",
    "size": 320,
@@ -2607,7 +2607,7 @@
   {
    "name": "GuiKeyboard_Wake",
    "symbol": "GuiKeyboard_Wake",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00331B70",
    "us_address": "0x0032CA00",
    "size": 312,
@@ -2616,7 +2616,7 @@
   {
    "name": "GuiKeyboard_onAdd",
    "symbol": "GuiKeyboard_onAdd",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00331CB0",
    "us_address": "0x0032CB40",
    "size": 1280,
@@ -2625,7 +2625,7 @@
   {
    "name": "GuiKeyboard_ApplyLayout",
    "symbol": "GuiKeyboard_ApplyLayout",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00332240",
    "us_address": "0x0032D0D0",
    "size": 860,
@@ -2634,7 +2634,7 @@
   {
    "name": "GuiKeyboard_ctor",
    "symbol": "GuiKeyboard_ctor",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x003325A0",
    "us_address": "0x0032D2A0",
    "size": 832,
@@ -4913,12 +4913,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiKeyboard",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiKeyboard_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },

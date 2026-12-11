@@ -10,6 +10,23 @@ per-region checks do not imply a full PAL or Korean executable link.
 Keep trials bounded, put blocked seams back in the queue, and publish
 only verified rounds.
 
+## Round 120: keyboard main-source join
+
+`GuiKeyboard.c` absorbs `GuiKeyboard_2.c`, leaving one SFOGame source
+and four attributed legacy units. The joined unit uses a common
+pointer declaration for the PAL and Korean string helper, and
+preserves the layered regional hunk for the keyboard layout.
+
+The US executable is byte-identical to retail and all 306 tests pass.
+PAL and Korean retain all existing code matches and all 8,466 physical
+data block statuses per region, including the two Korean data anchors.
+The keyboard retains four matched data blocks (41 bytes) and two
+previously ambiguous blocks (24 bytes) per region. The two SFOGame
+`AllocGuard` destructor receipts at the same address become one;
+both legacy receipts and weighted data credit are unchanged.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round120`.
+
 ## Round 119: keyboard tail join
 
 `GuiKeyboard_2.c` absorbs `GuiKeyboard_7.c`, taking the attributed

@@ -240,18 +240,6 @@
       "D_004B8D60"
     ]
   },
-  "SFOGame/Source/GuiKeyboard": {
-    "merge_data/d_004B8CB8": [
-      "D_004B8CB8",
-      "@190",
-      "@191",
-      "@192"
-    ],
-    "merge_data/d_004B8D80": [
-      "D_004B8D80",
-      "@60"
-    ]
-  },
   "main/GuiPersonnelScreen/GuiPersonnelScreen": {
     "merge_data/d_004BB2E8": [
       "D_004BB2E8",
@@ -4492,6 +4480,18 @@
     ],
     "merge_data/d_004E0480": [
       "D_004E0480"
+    ]
+  },
+  "SFOGame/Source/GuiKeyboard": {
+    "merge_data/d_004B8CB8": [
+      "D_004B8CB8",
+      "@190",
+      "@191",
+      "@192"
+    ],
+    "merge_data/d_004B8D80": [
+      "D_004B8D80",
+      "@60"
     ]
   }
 }

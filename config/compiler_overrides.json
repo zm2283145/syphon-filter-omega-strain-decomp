@@ -1212,7 +1212,6 @@
   "lib/medius/medius_25": "ee-gcc2.96-G0",
   "lib/medius/medius_46": "ee-gcc2.96-G0",
   "main/GuiKeyboard/GuiKeyboard_2": "cwps2-3.0b50",
-  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
   "main/GuiPersonnelScreen/GuiPersonnelScreen": "cwps2-3.0b38",
   "main/GuiScoresEquip/GuiScoresEquip": "cwps2-3.0b50",
   "Libs/SFOLib/Source/man_5": "cwps2-3.0b38",
@@ -1649,5 +1648,5 @@
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b38",
   "SFOGame/Source/hud_5": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38",
-  "SFOGame/Source/GuiKeyboard_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38"
 }

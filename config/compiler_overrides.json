@@ -1344,7 +1344,6 @@
   "SFOGame/Source/hud_loading": "cwps2-3.0b38",
   "SFOGame/Source/hud_radar": "cwps2-3.0b38",
   "main/humanIk/humanIk": "cwps2-3.0b38",
-  "main/Loader/Loader": "cwps2-3.0b38",
   "main/collision/collision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_vibuf": "cwps2-3.0b38",
   "lib/LargeInt/LargeInt": "ee-gcc2.96-G0",

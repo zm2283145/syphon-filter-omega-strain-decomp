@@ -148933,6 +148933,7 @@
    "",
    "",
    "",
+   "",
    "/* Script native: LoadAnimation(id). */",
    "int Script_LoadAnimation(ScriptArg* args) {",
    "    volatile int anim = args[0].i; /* stored to the stack and reloaded */",
@@ -148954,6 +148955,7 @@
    "void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */",
    "",
    "",
+   "",
    "extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_1BFD60* d, Str_1BFD60* s);",
    "extern void* String_Dtor(void* s, short f);",
    "#if 0 /* merge_units */",
@@ -148962,16 +148964,19 @@
    "void std_basic_string_char_char_traits_char_begin(); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_end(It_1BFD60* out, Str_1BFD60* s);",
    "#endif /* merge_units */",
    "void std_basic_string_char_char_traits_char_end(); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int std_opNe_wrapiteratorR_wrapiteratorR(It_1BFD60* a, It_1BFD60* b);",
    "#endif /* merge_units */",
    "int std_opNe_wrapiteratorR_wrapiteratorR(); /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -148981,16 +148986,19 @@
    "#define std_wrap_iterator_basic_string_char_charPtr_opMul(...) ((char *)std_wrap_iterator_basic_string_char_charPtr_opMul(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1BFD60* a);",
    "#endif /* merge_units */",
    "ByteIter * std_wrap_iterator_basic_string_char_charPtr_opInc(); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFD60* s);",
    "#endif /* merge_units */",
    "char* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */",
+   "",
    "",
    "",
    "extern void cLoader_LoadSingleAnimation_FromHogWithLevelSpecificAnimations(void* mgr, char* name);",
@@ -149088,11 +149096,13 @@
    "unsigned char SkaRegistry_AllModelsHaveKey(); /* merge_units */",
    "#define SkaRegistry_AllModelsHaveKey(...) ((int)SkaRegistry_AllModelsHaveKey(__VA_ARGS__)) /* merge_units */",
    "",
+   "",
    "extern int sprintf(char* buf, const char* fmt, ...);",
    "extern void* cHogList_Get(void* fs, char* path);",
    "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(Str_1BFF40* s, char* c);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149106,15 +149116,18 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "extern void cFileMan_ctor_charP_cHogFileR_bool(File_1BFF40* f, char* name, void* h, int x);",
    "#endif /* merge_units */",
    "void* cFileMan_ctor_charP_cHogFileR_bool(void* entry, const char* name, void* handle, int extra); /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void* cLoader_AllocateAndFillAnimationBuffer(void* mgr, File_1BFF40* f);",
@@ -149129,10 +149142,12 @@
    "#pragma pop /* merge_units */",
    "char* cLoader_AllocateAndFillAnimationBuffer(struct Self_3C50* self, struct File_3C50* f); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_cString_value_compare_begin(It_1BFF40* out, void* tree);",
    "#endif /* merge_units */",
    "void std_tree_pair_cString_value_compare_begin(void*, void*); /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_cString_value_compare_end(It_1BFF40* out, void* tree);",
@@ -149143,11 +149158,13 @@
    "",
    "",
    "",
+   "",
    "extern void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(void* anim, Str_1BFF40* name, void* r);",
    "#if 0 /* merge_units */",
    "extern void std_red_black_tree_1_increment(It_1BFF40* it);",
    "#endif /* merge_units */",
    "void std_red_black_tree_1_increment(void*); /* merge_units */",
+   "",
    "",
    "extern void* cFileMan_dtor(void* f, short x);",
    "extern char D_0048B2F8[];",
@@ -149210,7 +149227,8 @@
    "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src);",
    "#endif /* merge_units */",
-   "int std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src); /* merge_units */",
+   "int std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149220,12 +149238,13 @@
    "#endif /* merge_units */",
    "void std_basic_string_char_char_traits_char_append_charP(); /* merge_units */",
    "",
+   "",
    "extern void* String_Dtor(void* s, short flags);",
    "",
    "",
    "/* Copies src, transforms the copy with arg, and assigns it to dst. */",
    "int opAdd_cStringR_charP(String* dst, String* src, int arg)",
-   "{",
+   "{ extern void std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src); /* merge_units */",
    "    String tmp;",
    "    std_basic_string_char_char_traits_char_ctor_basicstringR(&tmp, src);",
    "    std_basic_string_char_char_traits_char_append_charP(&tmp, arg);",
@@ -149259,6 +149278,7 @@
    "extern void cHogList_Open(void* target, char* text, int a, int b);",
    "#endif /* merge_units */",
    "int cHogList_Open(void* a, char* name, int b, int c); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149306,7 +149326,14 @@
    "",
    "",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
+   "#endif /* merge_units */",
+   "void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */",
+   "namespace mu_func_001C01D0 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C01D0::cMemMan_Allocate /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "void cArray_cString4_ctor(void*);",
    "#endif /* merge_units */",
@@ -149314,6 +149341,7 @@
    "LoaderOwnedVec* cArray_cString4_ctor(LoaderOwnedVec* self); /* merge_units */",
    "namespace mu_func_001C01D0 { extern \"C\" void cArray_cString4_ctor(void*); } /* merge_units */",
    "#define cArray_cString4_ctor mu_func_001C01D0::cArray_cString4_ctor /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149327,12 +149355,14 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAssocArray_cString16N_3_int_ctor(void*);",
    "#endif /* merge_units */",
    "void* cAssocArray_cString16N_3_int_ctor(void* self); /* merge_units */",
    "namespace mu_func_001C01D0 { extern \"C\" void cAssocArray_cString16N_3_int_ctor(void*); } /* merge_units */",
    "#define cAssocArray_cString16N_3_int_ctor mu_func_001C01D0::cAssocArray_cString16N_3_int_ctor /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149346,12 +149376,14 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void*);",
    "#endif /* merge_units */",
    "void* cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void* self); /* merge_units */",
    "namespace mu_func_001C01D0 { extern \"C\" void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void*); } /* merge_units */",
    "#define cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor mu_func_001C01D0::cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149368,11 +149400,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s);",
    "#endif /* merge_units */",
    "namespace mu_func_001C01D0 { extern \"C\" void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s); } /* merge_units */",
    "#define std_basic_string_char_char_traits_char_begin mu_func_001C01D0::std_basic_string_char_char_traits_char_begin /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149386,11 +149420,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int std_opNe_wrapiteratorR_wrapiteratorR(It_1C01D0* a, It_1C01D0* b);",
    "#endif /* merge_units */",
    "namespace mu_func_001C01D0 { extern \"C\" int std_opNe_wrapiteratorR_wrapiteratorR(It_1C01D0* a, It_1C01D0* b); } /* merge_units */",
    "#define std_opNe_wrapiteratorR_wrapiteratorR mu_func_001C01D0::std_opNe_wrapiteratorR_wrapiteratorR /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149404,11 +149440,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1C01D0* a);",
    "#endif /* merge_units */",
    "namespace mu_func_001C01D0 { extern \"C\" void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1C01D0* a); } /* merge_units */",
    "#define std_wrap_iterator_basic_string_char_charPtr_opInc mu_func_001C01D0::std_wrap_iterator_basic_string_char_charPtr_opInc /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149421,12 +149459,14 @@
    "namespace mu_func_001C01D0 { extern \"C\" int std_basic_string_char_char_traits_char_compare_charP(Str_1C01D0* a, char* b); } /* merge_units */",
    "#define std_basic_string_char_char_traits_char_compare_charP mu_func_001C01D0::std_basic_string_char_char_traits_char_compare_charP /* merge_units */",
    "",
+   "",
    "void nHumanAnimData_BuildAnimations(Ska_1C01D0* p);",
    "#if 0 /* merge_units */",
    "void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_1C01D0* d, Str_1C01D0* s);",
    "#endif /* merge_units */",
    "namespace mu_func_001C01D0 { extern \"C\" void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_1C01D0* d, Str_1C01D0* s); } /* merge_units */",
    "#define std_basic_string_char_char_traits_char_ctor_basicstringR mu_func_001C01D0::std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149441,7 +149481,17 @@
    "",
    "",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "void std_tree_pair_cString_value_compare_insert_one_pairR_2(Ins_1C01D0* out, void* t, Pair_1C01D0* k);",
+   "#endif /* merge_units */",
+   "struct R1C4770; /* merge_units */",
+   "struct T1C4770; /* merge_units */",
+   "struct K1C4770; /* merge_units */",
+   "void std_tree_pair_cString_value_compare_insert_one_pairR_2(R1C4770* out, T1C4770* t, const K1C4770* k); /* merge_units */",
+   "namespace mu_func_001C01D0 { extern \"C\" void std_tree_pair_cString_value_compare_insert_one_pairR_2(Ins_1C01D0* out, void* t, Pair_1C01D0* k); } /* merge_units */",
+   "#define std_tree_pair_cString_value_compare_insert_one_pairR_2 mu_func_001C01D0::std_tree_pair_cString_value_compare_insert_one_pairR_2 /* merge_units */",
+   "",
    "void* String_Dtor(void* s, short f);",
    "}",
    "extern \"C\" void cLoader_LoadCoreAnimations(void* self, void* fs)",
@@ -149508,6 +149558,7 @@
    "    }",
    "}",
    "#undef cHogList_Open /* merge_units */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cArray_cString4_ctor /* merge_units */",
    "#undef cArray_charPtr_ctor /* merge_units */",
    "#undef cAssocArray_cString16N_3_int_ctor /* merge_units */",
@@ -149522,6 +149573,7 @@
    "#undef std_basic_string_char_char_traits_char_compare_charP /* merge_units */",
    "#undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */",
    "#undef std_make_pair_cString_cSkaAnimationSetP /* merge_units */",
+   "#undef std_tree_pair_cString_value_compare_insert_one_pairR_2 /* merge_units */",
    "static inline void merge_flush_func_001C01D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C01D0 */",
@@ -149543,6 +149595,7 @@
    "",
    "",
    "",
+   "",
    "/* Initialise via std_basic_string_char_char_traits_char_ctor_basicstringR, then store a2 in unk0C. */",
    "int std_make_pair_cString_cSkaAnimationSetP(LoaderObj* obj, int a1, int a2) { extern int std_basic_string_char_char_traits_char_ctor_basicstringR(LoaderObj* obj, int a1); /* merge_units */",
    "    int result;",
@@ -149558,7 +149611,11 @@
    "",
    "/* merge_units: begin func_001C0540 */",
    "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "extern void std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2(void* self, int* a, int* b);",
+   "#endif /* merge_units */",
+   "Map * std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2(); /* merge_units */",
+   "",
    "",
    "/* Calls std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2 with two scratch outputs; returns self. */",
    "void* cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void* self)",
@@ -149595,6 +149652,7 @@
    "#endif /* merge_units */",
    "Rel * std_vector_imp_cSkaNodePtr_1_ctor(); /* merge_units */",
    "#define std_vector_imp_cSkaNodePtr_1_ctor(...) ((PtrVec *)std_vector_imp_cSkaNodePtr_1_ctor(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149650,6 +149708,7 @@
    "Map * std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR(); /* merge_units */",
    "",
    "",
+   "",
    "/* Calls std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR with two scratch outputs (discarded); returns self. */",
    "void* cAssocArray_cString16N_3_int_ctor(void* self) {",
    "    int first;",
@@ -149681,6 +149740,7 @@
    "",
    "",
    "",
+   "",
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
    " * Loader.cc",
@@ -149692,6 +149752,7 @@
    "#endif /* merge_units */",
    "Rel * std_vector_imp_charPtr_1_ctor(); /* merge_units */",
    "#define std_vector_imp_charPtr_1_ctor(...) ((PtrVec *)std_vector_imp_charPtr_1_ctor(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149723,11 +149784,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern PtrVec* std_vector_imp_cString4_ctor(PtrVec* v);",
    "#endif /* merge_units */",
    "Rel * std_vector_imp_cString4_ctor(); /* merge_units */",
    "#define std_vector_imp_cString4_ctor(...) ((PtrVec *)std_vector_imp_cString4_ctor(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149780,6 +149843,7 @@
    "",
    "",
    "",
+   "",
    "#pragma opt_common_subs off",
    "typedef struct SkNames_c7 { char* n[3]; } SkNames_c7;",
    "extern SkNames_c7 D_0048A310;",
@@ -149806,6 +149870,11 @@
    "",
    "/* merge_units: begin func_001C0920 */",
    "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C0920 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C0920::cMemMan_Allocate /* merge_units */",
    "#pragma cplusplus on",
    "struct PopReader_1C0920 { int unk0; int size; unsigned int base; char* cur; };",
    "extern \"C\" {",
@@ -149817,6 +149886,7 @@
    "int cPopulation_SeekBlock(void* reader, int tag); /* merge_units */",
    "namespace mu_func_001C0920 { extern \"C\" int cPopulation_SeekBlock(PopReader_1C0920* r, int tag); } /* merge_units */",
    "#define cPopulation_SeekBlock mu_func_001C0920::cPopulation_SeekBlock /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149853,6 +149923,7 @@
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C0920(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -149860,6 +149931,11 @@
    "",
    "/* merge_units: begin func_001C0A90 */",
    "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C0A90 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C0A90::cMemMan_Allocate /* merge_units */",
    "#pragma cplusplus on",
    "struct PopReader_1C0A90 { int unk0; int size; unsigned int base; char* cur; };",
    "extern \"C\" {",
@@ -149868,6 +149944,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_001C0A90 { extern \"C\" int cPopulation_SeekBlock(PopReader_1C0A90* r, int tag); } /* merge_units */",
    "#define cPopulation_SeekBlock mu_func_001C0A90::cPopulation_SeekBlock /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149903,6 +149980,7 @@
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C0A90(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -149916,13 +149994,17 @@
    "extern char g_HotboxList[];",
    "void Alloc_Lock(int id);",
    "void EnableIntc(int id);",
+   "#if 0 /* merge_units */",
    "void* cMemMan_Allocate(int heap, int size, char* file, int line);",
+   "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int GetMachine(void);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149938,9 +150020,11 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int cPopulation_SeekBlock(Pop_001C0C00* r, int tag);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -149967,7 +150051,7 @@
    "    return v;",
    "}",
    "static inline void* Alloc_001C0C00(int size, int line)",
-   "{",
+   "{ extern void* cMemMan_Allocate(int heap, int size, char* file, int line); /* merge_units */",
    "    void* p;",
    "    if (g_ProfileLockEnabled) Alloc_Lock(9);",
    "    g_ProfileLockDepth++;",
@@ -150043,12 +150127,14 @@
    "",
    "",
    "",
+   "",
    "extern void cMachine_ShowLoadingScreen(void* a, char* name, int x);",
    "extern void* GetMachine(void);",
    "#if 0 /* merge_units */",
    "extern void std_vector_int_ctor_void(Inner_1C0EE0* t);",
    "#endif /* merge_units */",
    "Rel * std_vector_int_ctor_void(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -150066,12 +150152,14 @@
    "#pragma pop /* merge_units */",
    "void std_vector_imp_cArray_int_resize(struct Elem1C4410ResizeVector* v, unsigned int n, const struct Elem1C4410* value); /* merge_units */",
    "",
+   "",
    "extern void* std_vector_imp_dtor_13A040(void* t, short flags);",
    "extern void std_vector_pod_int_reserve(void* v, int n);",
    "#if 0 /* merge_units */",
    "extern void std_vector_int_push_back(void* v, int* x);",
    "#endif /* merge_units */",
    "int std_vector_int_push_back(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -150152,6 +150240,11 @@
    "",
    "/* merge_units: begin func_001C10C0 */",
    "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C10C0 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C10C0::cMemMan_Allocate /* merge_units */",
    "#pragma push",
    "#pragma cplusplus on",
    "#pragma pop",
@@ -150168,6 +150261,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_001C10C0 { extern \"C\" int cPopulation_SeekBlock(PopReader_1C10C0* r, int tag); } /* merge_units */",
    "#define cPopulation_SeekBlock mu_func_001C10C0::cPopulation_SeekBlock /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -150218,6 +150312,7 @@
    "}",
    "#pragma opt_strength_reduction reset",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C10C0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -150225,6 +150320,11 @@
    "",
    "/* merge_units: begin func_001C12A0 */",
    "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C12A0 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C12A0::cMemMan_Allocate /* merge_units */",
    "#pragma cplusplus on",
    "struct PopReader_1C12A0 { int unk0; int size; unsigned int base; char* cur; };",
    "extern \"C\" {",
@@ -150242,22 +150342,22 @@
    "",
    "",
    "",
+   "",
    "void* cEnvSettings_ctor(void* p, PopReader_1C12A0* r);",
-   "#if 0 /* merge_units */",
-   "void cLList_cEnvSettingsPtr_PushBackActual(void* list, void** item);"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "void* cEnvSettings_ctor(void* p, PopReader_1C12A0* r);",
-   "#if 0 /* merge_units */",
-   "void cLList_cEnvSettingsPtr_PushBackActual(void* list, void** item);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 1448,
+  "line": 1549,
   "before": [
    "",
    "",
@@ -150279,6 +150379,7 @@
    "int cLList_cEnvSettingsPtr_PushBackActual(StdList* list, int value); /* merge_units */",
    "namespace mu_func_001C12A0 { extern \"C\" void cLList_cEnvSettingsPtr_PushBackActual(void* list, void** item); } /* merge_units */",
    "#define cLList_cEnvSettingsPtr_PushBackActual mu_func_001C12A0::cLList_cEnvSettingsPtr_PushBackActual /* merge_units */",
+   "",
    "",
    "int cLList_cEnvSettingsPtr_Empty(void* list);",
    "void** cLList_cEnvSettingsPtr_opIndex(void* list, int i);",
@@ -150314,6 +150415,7 @@
    "    cEnvMan_SetCurrent(list, cLList_cEnvSettingsPtr_Empty(list) ? 0 : *cLList_cEnvSettingsPtr_opIndex(list, 0));",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "#undef cLList_cEnvSettingsPtr_PushBackActual /* merge_units */",
    "static inline void merge_flush_func_001C12A0(void) {} /* merge_units */"
@@ -150337,10 +150439,10 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 1494,
+  "line": 1597,
   "before": [
-   "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "#undef cLList_cEnvSettingsPtr_PushBackActual /* merge_units */",
    "static inline void merge_flush_func_001C12A0(void) {} /* merge_units */",
@@ -150371,7 +150473,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2523,
+  "line": 2664,
   "before": [
    "#undef std_vector_cTerrainPtr_push_back /* merge_units */",
    "static inline void merge_flush_func_001C2CB0(void) {} /* merge_units */",
@@ -150405,7 +150507,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2528,
+  "line": 2669,
   "before": [
    "/*",
    " * SFOGame/Source/Loader: 24 files, 001C2F20-001C3C30",
@@ -150439,7 +150541,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2530,
+  "line": 2671,
   "before": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
@@ -150474,7 +150576,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2534,
+  "line": 2675,
   "before": [
    "/* merge_units: begin func_001C2F20 */",
    "#pragma push /* merge_units */",
@@ -150506,7 +150608,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2530,
+  "line": 2671,
   "before": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
@@ -150542,7 +150644,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2530,
+  "line": 2671,
   "before": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
@@ -150581,7 +150683,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2535,
+  "line": 2676,
   "before": [
    "#pragma push /* merge_units */",
    "/* v.push_back(value): insert one copy at end(). */",
@@ -150621,7 +150723,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2542,
+  "line": 2683,
   "before": [
    "Rel* std_vector_cTerrainPtr_ctor(Rel* r) {",
    "    r->a = 0;",
@@ -150655,7 +150757,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2544,
+  "line": 2685,
   "before": [
    "    r->b = 0;",
    "    r->c = 0;",
@@ -150689,7 +150791,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2546,
+  "line": 2687,
   "before": [
    "    return r;",
    "}",
@@ -150723,7 +150825,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2548,
+  "line": 2689,
   "before": [
    "static inline void merge_flush_func_001C2F20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -150772,7 +150874,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2554,
+  "line": 2695,
   "before": [
    "#pragma cplusplus on",
    "",
@@ -150806,7 +150908,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2556,
+  "line": 2697,
   "before": [
    "/* Destroy a buffer holder: free its buffer, optionally delete. */",
    "DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cTerrainPtr_1_dtor)",
@@ -150840,7 +150942,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2558,
+  "line": 2699,
   "before": [
    "static inline void merge_flush_func_001C2F60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -150868,6 +150970,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cLoader_LoadNIObjs(int a0, int a1, int a2);",
    "#endif /* merge_units */",
@@ -150876,6 +150979,7 @@
    "struct PopReader_1C3210; /* merge_units */",
    "#pragma pop /* merge_units */",
    "int cLoader_LoadNIObjs(void* a0, struct PopReader_1C3210* r, void* x); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -150905,7 +151009,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2588,
+  "line": 2731,
   "before": [
    "",
    "/* Initialise NI event lights, then NI event objects. */",
@@ -150926,7 +151030,7 @@
    "",
    "/* merge_units: begin func_001BFF40 */",
    "#pragma push /* merge_units */",
-   "typedef struct Str_1BFF40 { unsigned int word; unsigned int length; char* data; } Str_1BFF40;"
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -150934,12 +151038,12 @@
    "",
    "/* merge_units: begin func_001C30A0 */",
    "#pragma push /* merge_units */",
-   "#pragma push"
+   "#pragma push /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2590,
+  "line": 2733,
   "before": [
    "int cLoader_LoadNIEvents(int a0, int a1, int a2) { extern int cLoader_LoadNILights(int a0, int a1); extern int cLoader_LoadNIObjs(int a0, int a1, int a2); /* merge_units */",
    "    cLoader_LoadNILights(a0, a1);",
@@ -150958,22 +151062,22 @@
    "",
    "/* merge_units: begin func_001BFF40 */",
    "#pragma push /* merge_units */",
-   "typedef struct Str_1BFF40 { unsigned int word; unsigned int length; char* data; } Str_1BFF40;",
-   "typedef struct TN_1BFF40 { char pad[0x18]; void* anim; } TN_1BFF40;",
-   "#pragma pop"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C30A0 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */"
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_001C30A0 */",
    "#pragma push /* merge_units */",
-   "#pragma push",
-   "#pragma cplusplus on",
-   "#pragma pop"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C30A0 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2592,
+  "line": 2735,
   "before": [
    "    return cLoader_LoadNIObjs(a0, a1, a2);",
    "}",
@@ -150990,31 +151094,31 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "typedef struct Str_1BFF40 { unsigned int word; unsigned int length; char* data; } Str_1BFF40;",
-   "typedef struct TN_1BFF40 { char pad[0x18]; void* anim; } TN_1BFF40;",
-   "typedef struct { char d[0xA0]; } __attribute__((aligned(16))) File_1BFF40;",
-   "extern int SkaRegistry_AllModelsHaveKey(void* mgr, char* name);",
-   "#pragma cplusplus on"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C30A0 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C30A0::cMemMan_Allocate /* merge_units */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#pragma push",
-   "#pragma cplusplus on",
-   "#pragma pop",
-   "",
-   "#pragma cplusplus on"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C30A0 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C30A0::cMemMan_Allocate /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2594,
+  "line": 2742,
   "before": [
-   "static inline void merge_flush_func_001C3050(void) {} /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C30A0 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001C3050 */",
-   "",
-   "/* merge_units: begin func_001C30A0 */",
-   "#pragma push /* merge_units */"
+   "#define cMemMan_Allocate mu_func_001C30A0::cMemMan_Allocate /* merge_units */"
   ],
   "old": [
    "typedef struct Str_1BFF40 { unsigned int word; unsigned int length; char* data; } Str_1BFF40;",
@@ -151056,7 +151160,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2602,
+  "line": 2750,
   "before": [
    "#pragma pop",
    "",
@@ -151090,7 +151194,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2604,
+  "line": 2752,
   "before": [
    "#pragma cplusplus on",
    "struct PopReader_1C30A0 { int unk0; int size; unsigned int base; char* cur; };",
@@ -151113,25 +151217,25 @@
    "",
    "",
    "",
-   "void* cNIEventLight_ctor(void* p, PopReader_1C30A0* r);",
-   "}"
+   "",
+   "void* cNIEventLight_ctor(void* p, PopReader_1C30A0* r);"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "void* cNIEventLight_ctor(void* p, PopReader_1C30A0* r);",
-   "}"
+   "",
+   "void* cNIEventLight_ctor(void* p, PopReader_1C30A0* r);"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2609,
+  "line": 2758,
   "before": [
-   "#endif /* merge_units */",
    "namespace mu_func_001C30A0 { extern \"C\" int cPopulation_SeekBlock(PopReader_1C30A0* r, int tag); } /* merge_units */",
    "#define cPopulation_SeekBlock mu_func_001C30A0::cPopulation_SeekBlock /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -151169,6 +151273,7 @@
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C30A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -151176,6 +151281,11 @@
    "",
    "/* merge_units: begin func_001C3210 */",
    "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C3210 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C3210::cMemMan_Allocate /* merge_units */",
    "#pragma cplusplus on",
    "struct PopReader_1C3210 { int unk0; int size; unsigned int base; char* cur; };",
    "extern \"C\" {"
@@ -151199,10 +151309,10 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2651,
+  "line": 2806,
   "before": [
-   "/* merge_units: begin func_001C3210 */",
-   "#pragma push /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C3210::cMemMan_Allocate /* merge_units */",
    "#pragma cplusplus on",
    "struct PopReader_1C3210 { int unk0; int size; unsigned int base; char* cur; };",
    "extern \"C\" {",
@@ -151219,8 +151329,8 @@
    "int opAdd_cStringR_charP(); /* merge_units */",
    "",
    "",
-   "extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);",
-   "extern void cFileMan_ctor_charP_cHogFileR_bool(File_1BFF40* f, char* name, void* h, int x);"
+   "",
+   "extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);"
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -151233,7 +151343,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2653,
+  "line": 2808,
   "before": [
    "#pragma cplusplus on",
    "struct PopReader_1C3210 { int unk0; int size; unsigned int base; char* cur; };",
@@ -151256,21 +151366,21 @@
    "",
    "",
    "",
-   "extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);",
-   "extern void cFileMan_ctor_charP_cHogFileR_bool(File_1BFF40* f, char* name, void* h, int x);"
+   "",
+   "extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "void* cNIEventOBJ_ctor(void* p, void* x, PopReader_1C3210* r);",
-   "void cNIEventFXTrack_LoadStringTable(PopReader_1C3210* r);"
+   "",
+   "void* cNIEventOBJ_ctor(void* p, void* x, PopReader_1C3210* r);"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2661,
+  "line": 2817,
   "before": [
    "",
    "",
@@ -151318,6 +151428,7 @@
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3210(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -151325,16 +151436,21 @@
    "",
    "/* merge_units: begin func_001C3390 */",
    "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C3390 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C3390::cMemMan_Allocate /* merge_units */",
    "#pragma cplusplus on",
    "struct PopReader_1C3390 { int unk0; int size; unsigned int base; char* cur; };",
    "extern \"C\" {"
   ],
   "after": [
    "#if 0 /* merge_units */",
-   "extern void std_tree_pair_cString_value_compare_end(It_1BFF40* out, void* tree);",
+   "int cPopulation_SeekBlock(PopReader_1C3390* r, int tag);",
    "#endif /* merge_units */",
-   "void std_tree_pair_cString_value_compare_end(); /* merge_units */",
-   "",
+   "namespace mu_func_001C3390 { extern \"C\" int cPopulation_SeekBlock(PopReader_1C3390* r, int tag); } /* merge_units */",
+   "#define cPopulation_SeekBlock mu_func_001C3390::cPopulation_SeekBlock /* merge_units */",
    ""
   ],
   "after_new": [
@@ -151348,10 +151464,10 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2703,
+  "line": 2865,
   "before": [
-   "/* merge_units: begin func_001C3390 */",
-   "#pragma push /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C3390::cMemMan_Allocate /* merge_units */",
    "#pragma cplusplus on",
    "struct PopReader_1C3390 { int unk0; int size; unsigned int base; char* cur; };",
    "extern \"C\" {",
@@ -151368,8 +151484,8 @@
    "void std_tree_pair_cString_value_compare_end(); /* merge_units */",
    "",
    "",
-   "extern void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(void* anim, Str_1BFF40* name, void* r);",
-   "extern void std_red_black_tree_1_increment(It_1BFF40* it);"
+   "",
+   "extern void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(void* anim, Str_1BFF40* name, void* r);"
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -151382,7 +151498,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2705,
+  "line": 2867,
   "before": [
    "#pragma cplusplus on",
    "struct PopReader_1C3390 { int unk0; int size; unsigned int base; char* cur; };",
@@ -151417,11 +151533,11 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2710,
+  "line": 2873,
   "before": [
-   "#endif /* merge_units */",
    "namespace mu_func_001C3390 { extern \"C\" int cPopulation_SeekBlock(PopReader_1C3390* r, int tag); } /* merge_units */",
    "#define cPopulation_SeekBlock mu_func_001C3390::cPopulation_SeekBlock /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -151463,7 +151579,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2717,
+  "line": 2880,
   "before": [
    "",
    "",
@@ -151535,21 +151651,21 @@
    "    }",
    "    cFileMan_dtor(&file, -1);",
    "}",
-   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
-   "static inline void merge_flush_func_001BFF40(void) {} /* merge_units */"
+   "#undef cMemMan_Allocate /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */"
   ],
   "after_new": [
    "        }",
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef cPopulation_SeekBlock /* merge_units */",
-   "static inline void merge_flush_func_001C3390(void) {} /* merge_units */"
+   "#undef cMemMan_Allocate /* merge_units */",
+   "#undef cPopulation_SeekBlock /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2743,
+  "line": 2906,
   "before": [
    "            }",
    "            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);",
@@ -151565,23 +151681,23 @@
   "after": [
    "}",
    "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "static inline void merge_flush_func_001BFF40(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001BFF40 */",
-   ""
+   "/* merge_units: end func_001BFF40 */"
   ],
   "after_new": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3390(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001C3390 */"
+   "#pragma pop /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2744,
+  "line": 2907,
   "before": [
    "            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);",
    "            if (mis)",
@@ -151596,16 +151712,17 @@
   ],
   "new": [
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3390(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001BFF40 */",
+   "/* merge_units: end func_001C3390 */",
    "",
-   "/* merge_units: begin func_001C00C0 */",
+   "/* merge_units: begin func_001C3510 */",
    "#pragma push /* merge_units */",
-   "void std_tree_pair_cString_value_compare_end(Iter* out, Tree* t) {"
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -151613,16 +151730,16 @@
    "",
    "/* merge_units: begin func_001C3510 */",
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
+   "#pragma push /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2748,
+  "line": 2912,
   "before": [
-   "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3390(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
@@ -151637,24 +151754,24 @@
    "",
    "/* merge_units: begin func_001C00C0 */",
    "#pragma push /* merge_units */",
-   "void std_tree_pair_cString_value_compare_end(Iter* out, Tree* t) {",
-   "    out->p = &t->header;",
-   "}"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C3510 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */"
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_001C3510 */",
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "/* cLoader_LoadGOBJs: reads the \"GOB:\" block of a pop file and creates one game",
-   " * object per record (kind 1/4 generic, 2 path, 3 lift, 5 interact, 6 kind-6"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C3510 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2750,
+  "line": 2914,
   "before": [
-   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3390(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -151669,31 +151786,31 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "void std_tree_pair_cString_value_compare_end(Iter* out, Tree* t) {",
-   "    out->p = &t->header;",
-   "}",
-   "static inline void merge_flush_func_001C00C0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C3510 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C3510::cMemMan_Allocate /* merge_units */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "/* cLoader_LoadGOBJs: reads the \"GOB:\" block of a pop file and creates one game",
-   " * object per record (kind 1/4 generic, 2 path, 3 lift, 5 interact, 6 kind-6",
-   " * GOBJ), registering each; same reader/allocator shape as cLoader_LoadHotboxes. */",
-   "struct PopReader_3510 { int version; int size; unsigned int base; char* cur; };"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C3510 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C3510::cMemMan_Allocate /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2752,
+  "line": 2921,
   "before": [
-   "static inline void merge_flush_func_001C3390(void) {} /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C3510 { extern \"C\" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001C3390 */",
-   "",
-   "/* merge_units: begin func_001C3510 */",
-   "#pragma push /* merge_units */"
+   "#define cMemMan_Allocate mu_func_001C3510::cMemMan_Allocate /* merge_units */"
   ],
   "old": [
    "void std_tree_pair_cString_value_compare_end(Iter* out, Tree* t) {",
@@ -151716,6 +151833,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_001C3510 { extern \"C\" int cPopulation_SeekBlock(PopReader_3510* r, int tag); } /* merge_units */",
    "#define cPopulation_SeekBlock mu_func_001C3510::cPopulation_SeekBlock /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -151754,7 +151872,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2787,
+  "line": 2957,
   "before": [
    "    {",
    "        AllocGuard g;",
@@ -151835,16 +151953,17 @@
    "        }",
    "    }",
    "}",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3510(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001C00C0 */",
+   "/* merge_units: end func_001C3510 */",
    "",
-   "/* merge_units: begin func_001C00D0 */",
+   "/* merge_units: begin func_001C3940 */",
    "#pragma push /* merge_units */",
-   "typedef struct String { int w[3]; } String;"
+   "/* library prototypes shared by the blocks below (C linkage) */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -151857,11 +151976,11 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2858,
+  "line": 3029,
   "before": [
-   "        }",
    "    }",
    "}",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3510(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
@@ -151891,9 +152010,9 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2860,
+  "line": 3031,
   "before": [
-   "}",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef cPopulation_SeekBlock /* merge_units */",
    "static inline void merge_flush_func_001C3510(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -151925,7 +152044,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2862,
+  "line": 3033,
   "before": [
    "static inline void merge_flush_func_001C3510(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -151959,7 +152078,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2864,
+  "line": 3035,
   "before": [
    "/* merge_units: end func_001C3510 */",
    "",
@@ -151979,21 +152098,21 @@
    "void std_basic_string_char_char_traits_char_ctor_basicstringR(void*, void*); /* merge_units */",
    "",
    "",
-   "extern void std_basic_string_char_char_traits_char_append_charP(String* s, int arg);",
-   "extern char D_0049F030[];"
+   "",
+   "extern void std_basic_string_char_char_traits_char_append_charP(String* s, int arg);"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
    "",
    "",
-   "typedef struct PopReader_1C3940 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;",
-   "extern char D_0049F030[];"
+   "",
+   "typedef struct PopReader_1C3940 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2866,
+  "line": 3037,
   "before": [
    "/* merge_units: begin func_001C3940 */",
    "#pragma push /* merge_units */",
@@ -152011,22 +152130,22 @@
    "",
    "#if 0 /* merge_units */",
    "",
+   "",
    "extern void* String_Dtor(void* s, short flags);",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
-   "extern int cHogList_Open(void* a, char* name, int b, int c);"
+   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "typedef struct PopReader_1C3940 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;",
-   "extern char D_0049F030[];",
-   "extern int cHogList_Open(void* a, char* name, int b, int c);"
+   "extern char D_0049F030[];"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2867,
+  "line": 3038,
   "before": [
    "#pragma push /* merge_units */",
    "/* library prototypes shared by the blocks below (C linkage) */",
@@ -152041,6 +152160,7 @@
   "new": [
    "",
    "",
+   "",
    "typedef struct PopReader_1C3940 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;",
    "extern char D_0049F030[];",
    "extern int cHogList_Open(void* a, char* name, int b, int c);",
@@ -152049,9 +152169,11 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadActivation(void* l, PopReader_1C3940* r);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -152060,28 +152182,28 @@
   "after": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2887,
+  "line": 3062,
   "before": [
-   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadNodes(void* l, PopReader_1C3940* r);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
@@ -152094,8 +152216,8 @@
   "after": [
    "#endif /* merge_units */",
    "",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
    "",
+   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
    "",
    ""
   ],
@@ -152104,19 +152226,19 @@
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h);"
+   "",
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2890,
+  "line": 3066,
   "before": [
-   "#endif /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc);",
    "#endif /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -152142,11 +152264,11 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2892,
+  "line": 3068,
   "before": [
-   "#if 0 /* merge_units */",
    "extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -152161,25 +152283,25 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "/* Copies src, transforms the copy with arg, and assigns it to dst. */",
-   "#endif /* merge_units */"
+   "/* Copies src, transforms the copy with arg, and assigns it to dst. */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc);",
-   "#endif /* merge_units */"
+   "extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc);"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2899,
+  "line": 3076,
   "before": [
-   "extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -152201,14 +152323,17 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadPARs(void* l, PopReader_1C3940* r, void* arc);",
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadSKY(void* l, void* a1, PopReader_1C3940* r, void* arc);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -152217,8 +152342,9 @@
    "",
    "",
    "",
+   "",
    "void cLoader_LoadModels(void* l, void* a1, PopReader_1C3940* r, void* arc)",
-   "{ extern int sprintf(void *, const void *, ...); extern void cLoader_LoadVUMs(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadActivation(void* l, PopReader_1C3940* r); extern void cLoader_LoadNodes(void* l, PopReader_1C3940* r); extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h); extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadPARs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadSKY(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadNIEvents(void* l, PopReader_1C3940* r, int h); /* merge_units */",
+   "{ extern void cLoader_LoadVUMs(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadActivation(void* l, PopReader_1C3940* r); extern void cLoader_LoadNodes(void* l, PopReader_1C3940* r); extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h); extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadPARs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadSKY(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadNIEvents(void* l, PopReader_1C3940* r, int h); /* merge_units */",
    "    if (r->cur) {",
    "        char name[128];",
    "        int h;",
@@ -152262,7 +152388,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2945,
+  "line": 3126,
   "before": [
    "            r->cur += 4 - mis;",
    "        cMachine_ShowLoadingScreen(GetMachine(), \"Loading Skybox...\", 0);",
@@ -152299,7 +152425,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2948,
+  "line": 3129,
   "before": [
    "        cLoader_LoadNIEvents(l, r, h);",
    "    }",
@@ -152333,7 +152459,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2950,
+  "line": 3131,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -152367,7 +152493,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2952,
+  "line": 3133,
   "before": [
    "static inline void merge_flush_func_001C3940(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -152390,6 +152516,7 @@
    "#endif /* merge_units */",
    "int * std_vector_charPtr_back(); /* merge_units */",
    "#define std_vector_charPtr_back(...) ((void * *)std_vector_charPtr_back(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -152445,7 +152572,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 2997,
+  "line": 3179,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef std_vector_charPtr_back /* merge_units */",
@@ -152482,13 +152609,19 @@
    "int cFileMan_GetSize(File_3C50* f);",
    "int cFileMan_Read_charPP_int(File_3C50* f, char** buf, int size);",
    "void cFileMan_Close(File_3C50* f);",
+   "#if 0 /* merge_units */",
    "void* cMemMan_Allocate(int a, int size, char* file, int line);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001C3C50 { extern \"C\" void* cMemMan_Allocate(int a, int size, char* file, int line); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001C3C50::cMemMan_Allocate /* merge_units */",
+   "",
    "void std_vector_charPtr_ctor_void(List_3C50* l);",
    "void std_vector_charPtr_push_back_charPR(List_3C50* list, Buf_3C50* buf);",
    "#if 0 /* merge_units */",
    "extern char D_0049EE88;",
    "#endif /* merge_units */",
    "#define D_0049EE88 (*(char*)&D_0049EE88) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -152551,7 +152684,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3070,
+  "line": 3258,
   "before": [
    "    done:",
    "        .set reorder",
@@ -152595,31 +152728,31 @@
   ],
   "after": [
    "}",
+   "#undef cMemMan_Allocate /* merge_units */",
    "static inline void merge_flush_func_001C0130(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C0130 */",
-   "",
-   "/* merge_units: begin func_001C0180 */"
+   ""
   ],
   "after_new": [
    "}",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef D_0049EE88 /* merge_units */",
    "static inline void merge_flush_func_001C3C50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001C3C50 */",
-   ""
+   "/* merge_units: end func_001C3C50 */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3097,
+  "line": 3286,
   "before": [
-   "            }",
    "        }",
    "    }",
    "    if (r & 0xFF) buf.p = 0;",
    "    return buf.p;",
-   "}"
+   "}",
+   "#undef cMemMan_Allocate /* merge_units */"
   ],
   "old": [
    "static inline void merge_flush_func_001C0130(void) {} /* merge_units */"
@@ -152647,11 +152780,11 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3100,
+  "line": 3289,
   "before": [
-   "    if (r & 0xFF) buf.p = 0;",
    "    return buf.p;",
    "}",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef D_0049EE88 /* merge_units */",
    "static inline void merge_flush_func_001C3C50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
@@ -152681,9 +152814,9 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3102,
+  "line": 3291,
   "before": [
-   "}",
+   "#undef cMemMan_Allocate /* merge_units */",
    "#undef D_0049EE88 /* merge_units */",
    "static inline void merge_flush_func_001C3C50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -152715,7 +152848,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3104,
+  "line": 3293,
   "before": [
    "static inline void merge_flush_func_001C3C50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -152749,7 +152882,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3108,
+  "line": 3297,
   "before": [
    "/* merge_units: begin func_001C3E90 */",
    "#pragma push /* merge_units */",
@@ -152783,7 +152916,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3110,
+  "line": 3299,
   "before": [
    "#include \"canonical_key_copy.h\"",
    "",
@@ -152802,7 +152935,7 @@
    "/* Formats D_0048B2F8 with the D_0049EE30 format and passes the text to cHogList_Open. */",
    "",
    "",
-   "void cLoader_OpenHogWithLevelSpecificAnimations_ForAccessByInitScript(void* self, void* target)"
+   ""
   ],
   "after_new": [
    "",
@@ -152810,12 +152943,12 @@
    "",
    "",
    "",
-   "typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_1C3E90;"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3112,
+  "line": 3301,
   "before": [
    "/* library prototypes shared by the blocks below (C linkage) */",
    "#if 0 /* merge_units */",
@@ -152832,6 +152965,7 @@
    "",
    "",
    "",
+   "",
    "typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_1C3E90;",
    "typedef struct Map_1C3E90 { char pad[0x24]; int tree; } Map_1C3E90;",
    "typedef struct Val_1C3E90 { char pad[0xC]; Map_1C3E90* second; } Val_1C3E90;",
@@ -152841,13 +152975,16 @@
    "extern void std_tree_pair_cString_value_compare_begin(It_1C3E90* out, void* tree);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_cString_value_compare_end(It_1C3E90* out, int tree);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_red_black_tree_1_increment(It_1C3E90* it);",
    "#endif /* merge_units */",
+   "",
    "",
    "extern void cAssocArray_cString16N_3_int_Find(It_1C3E90* out, int* tree, Key_1C3E90* key);",
    "extern void cAssocArray_cString16N_3_int_End(It_1C3E90* out, int* tree);",
@@ -152880,7 +153017,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3144,
+  "line": 3337,
   "before": [
    "#pragma opt_common_subs off",
    "#pragma opt_rotateloops off",
@@ -152939,7 +153076,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3169,
+  "line": 3362,
   "before": [
    "        cAssocArray_cString16N_3_int_End(&g, &m->tree);",
    "        if (!cAssocArray_cString16N_3_int_ConstIterator_opNe(&f, &g)) { ok = 0; break; }",
@@ -152975,7 +153112,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3173,
+  "line": 3366,
   "before": [
    "    return ok;",
    "}",
@@ -153009,7 +153146,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3175,
+  "line": 3368,
   "before": [
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -153043,7 +153180,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3177,
+  "line": 3370,
   "before": [
    "static inline void merge_flush_func_001C3E90(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -153101,7 +153238,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3184,
+  "line": 3377,
   "before": [
    "typedef struct Vec_1C4000 { int cap; int count; int* data; } Vec_1C4000;",
    "typedef struct Obj_1C4000 { char pad[0xC]; Vec_1C4000* vec; } Obj_1C4000;",
@@ -153135,7 +153272,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3186,
+  "line": 3379,
   "before": [
    "",
    "",
@@ -153156,24 +153293,24 @@
    "",
    "",
    "",
+   "",
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
-   "void cArray_cString4_ctor(void*);",
-   "void cArray_charPtr_ctor(void*);"
+   "void cArray_cString4_ctor(void*);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern int* std_vector_imp_cTerrainPtr_1_end(Vec_1C4000* v);",
-   "#endif /* merge_units */"
+   "extern int* std_vector_imp_cTerrainPtr_1_end(Vec_1C4000* v);"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3192,
+  "line": 3386,
   "before": [
-   "int * std_vector_imp_cTerrainPtr_1_begin(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -153212,7 +153349,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3193,
+  "line": 3387,
   "before": [
    "",
    "",
@@ -153246,7 +153383,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3195,
+  "line": 3389,
   "before": [
    "",
    "",
@@ -153267,22 +153404,22 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s);",
-   "#endif /* merge_units */"
+   "void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void std_vector_cTerrainPtr_pointer2iterator(It_1C4000* out, Vec_1C4000* v, int** src);",
-   "#endif /* merge_units */"
+   "extern void std_vector_cTerrainPtr_pointer2iterator(It_1C4000* out, Vec_1C4000* v, int** src);"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3202,
+  "line": 3397,
   "before": [
    "",
    "",
@@ -153316,7 +153453,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3204,
+  "line": 3399,
   "before": [
    "",
    "",
@@ -153337,24 +153474,24 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_end(It_1C01D0* out, Str_1C01D0* s);",
-   "#endif /* merge_units */"
+   "void std_basic_string_char_char_traits_char_end(It_1C01D0* out, Str_1C01D0* s);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "extern void cTerrain_FinalizeActivation(int id);",
-   "#if 0 /* merge_units */",
-   "extern void cArray_cTerrainPtr_dtor(Vec_1C4000* v, int f);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3210,
+  "line": 3406,
   "before": [
-   "void std_vector_cTerrainPtr_pointer2iterator(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -153384,7 +153521,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3212,
+  "line": 3408,
   "before": [
    "",
    "",
@@ -153418,7 +153555,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3214,
+  "line": 3410,
   "before": [
    "",
    "",
@@ -153432,6 +153569,7 @@
   ],
   "new": [
    "void* cArray_cTerrainPtr_dtor(void* self, short deleteFlag); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -153499,7 +153637,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3263,
+  "line": 3460,
   "before": [
    "#include \"base_dtor_chain.h\"",
    "DEFINE_BASE_DTOR_CHAIN(cArray_cTerrainPtr_dtor, std_vector_imp_cTerrainPtr_1_dtor)",
@@ -153560,7 +153698,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3293,
+  "line": 3490,
   "before": [
    "/* merge_units: end func_001C4150 */",
    "",
@@ -153594,7 +153732,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3292,
+  "line": 3489,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C4150 */",
@@ -153626,7 +153764,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3294,
+  "line": 3491,
   "before": [
    "",
    "/* merge_units: begin func_001C4190 */",
@@ -153644,14 +153782,17 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadLights(void* l, Pop_1C4190* p);",
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadCameras(void* l, Pop_1C4190* p);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadEffects(void* l, Pop_1C4190* p, void* arc);"
@@ -153660,26 +153801,26 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc);",
-   "#endif /* merge_units */"
+   "extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc);"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc);",
-   "#endif /* merge_units */"
+   "extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc);"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3316,
+  "line": 3517,
   "before": [
-   "#if 0 /* merge_units */",
    "extern void cLoader_LoadEffects(void* l, Pop_1C4190* p, void* arc);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
@@ -153695,23 +153836,23 @@
    "#define std_wrap_iterator_basic_string_char_charPtr_opMul(a0) ((char *)std_wrap_iterator_basic_string_char_charPtr_opMul((ByteIter *)(a0))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */",
-   ""
+   "",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cLoader_ProcessLightsActivation(void* l, Pop_1C4190* p);"
+   "",
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3318,
+  "line": 3519,
   "before": [
-   "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -153726,25 +153867,25 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "#if 0 /* merge_units */",
-   "#endif /* merge_units */"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cLoader_ProcessLightsActivation(void* l, Pop_1C4190* p);",
-   "#endif /* merge_units */"
+   "extern void cLoader_ProcessLightsActivation(void* l, Pop_1C4190* p);"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3322,
+  "line": 3524,
   "before": [
-   "extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -153756,13 +153897,16 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadEnvSettings(void* l, Pop_1C4190* p);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadGenerators(void* l, Pop_1C4190* p);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -153770,15 +153914,18 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "extern void cMemMan_DisallowConsolidation(void);",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadNodeGroups(void* l, Pop_1C4190* p);",
    "#endif /* merge_units */",
    "",
+   "",
    "extern void cMemMan_AllowConsolidation(void);",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadHotboxes(void* l, Pop_1C4190* p);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadFireObjs(void* l, Pop_1C4190* p);"
@@ -153786,28 +153933,28 @@
   "after": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_FinalizeActivation(void* l);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_FinalizeActivation(void* l);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3355,
+  "line": 3564,
   "before": [
-   "",
    "#if 0 /* merge_units */",
    "extern void cLoader_LoadFireObjs(void* l, Pop_1C4190* p);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
@@ -153819,10 +153966,10 @@
   ],
   "after": [
    "#endif /* merge_units */",
+   "",
    "#define std_wrap_iterator_basic_string_char_charPtr_opInc(a0) ((void)std_wrap_iterator_basic_string_char_charPtr_opInc((ByteIter *)(a0))) /* merge_units */",
    "",
    "int std_basic_string_char_char_traits_char_compare_charP(Str_1C01D0* a, char* b);",
-   "",
    ""
   ],
   "after_new": [
@@ -153836,14 +153983,14 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3357,
+  "line": 3567,
   "before": [
-   "extern void cLoader_LoadFireObjs(void* l, Pop_1C4190* p);",
-   "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cLoader_FinalizeActivation(void* l);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   ""
   ],
   "old": [
    "#define std_wrap_iterator_basic_string_char_charPtr_opInc(a0) ((void)std_wrap_iterator_basic_string_char_charPtr_opInc((ByteIter *)(a0))) /* merge_units */"
@@ -153868,13 +154015,13 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3358,
+  "line": 3568,
   "before": [
-   "#endif /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "extern void cLoader_FinalizeActivation(void* l);",
    "#endif /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -153957,7 +154104,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3414,
+  "line": 3624,
   "before": [
    "    unsigned isLong : 1;",
    "    unsigned shortLen : 7;",
@@ -153991,7 +154138,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3416,
+  "line": 3626,
   "before": [
    "    int longLen;",
    "} StrHdr;",
@@ -154025,7 +154172,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3419,
+  "line": 3629,
   "before": [
    "",
    "",
@@ -154071,7 +154218,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3431,
+  "line": 3641,
   "before": [
    "        len = str->longLen;",
    "    } else {",
@@ -154116,7 +154263,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3444,
+  "line": 3654,
   "before": [
    "typedef struct Alloc { char unused; } Alloc; /* empty allocator object passed by value */",
    "",
@@ -154228,7 +154375,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3465,
+  "line": 3675,
   "before": [
    "/* Compare the entire string with a C string; retain the legacy symbol name. */",
    "int std_basic_string_char_char_traits_char_compare_charP(SsoString* self, const char* s)",
@@ -154335,7 +154482,7 @@
  },
  {
   "file": "src/SFOGame/Source/Loader.c",
-  "line": 3538,
+  "line": 3748,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -384956,9 +385103,14 @@
   ]
  },
  {
-  "file": "src/main/Loader/Loader.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/Loader.c",
+  "line": 3751,
   "before": [
+   "DEFINE_TREE_NODE_FREE(std_tree_pair_cString16N_value_compare_cAllocator_pair_destroy_nodeP_2, D_0049F368)",
+   "static inline void merge_flush_func_001C4670(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001C4670 */",
+   "",
    "/*"
   ],
   "old": [
@@ -384985,8 +385137,8 @@
   ]
  },
  {
-  "file": "src/main/Loader/Loader.c",
-  "line": 44,
+  "file": "src/SFOGame/Source/Loader.c",
+  "line": 3786,
   "before": [
    "struct T1C4770 { int count; N1C4770* root; };",
    "struct R1C4770 { N1C4770* node; unsigned char inserted; };",
@@ -385020,8 +385172,8 @@
   ]
  },
  {
-  "file": "src/main/Loader/Loader.c",
-  "line": 73,
+  "file": "src/SFOGame/Source/Loader.c",
+  "line": 3815,
   "before": [
    "            x = x->right;",
    "            left = false;",
@@ -385054,8 +385206,8 @@
   ]
  },
  {
-  "file": "src/main/Loader/Loader.c",
-  "line": 81,
+  "file": "src/SFOGame/Source/Loader.c",
+  "line": 3823,
   "before": [
    "    } else {",
    "        out->node = j;",
@@ -385088,8 +385240,8 @@
   ]
  },
  {
-  "file": "src/main/Loader/Loader.c",
-  "line": 89,
+  "file": "src/SFOGame/Source/Loader.c",
+  "line": 3831,
   "before": [
    "/* merge_units: end func_001C4770 */",
    "",
@@ -385107,7 +385259,8 @@
    "KcFlagged* std_msl_copy_cArray_int_copy(KcFlagged* first, KcFlagged* last, KcFlagged* dest);",
    "void cArray_int_dtor(E1C4890* elem, int flags);",
    "}",
-   "extern \"C\" E1C4890* std_vector_imp_cArray_int_erase(E1C4890Vector* self, E1C4890* first, E1C4890* last)",
+   "namespace mu_func_001C4890 { extern \"C\" /* merge_units */",
+   "E1C4890* std_vector_imp_cArray_int_erase(E1C4890Vector* self, E1C4890* first, E1C4890* last)",
    "{",
    "    if (first == last)",
    "        return first;",
@@ -385125,26 +385278,29 @@
    "}"
   ],
   "after": [
+   "} /* merge_units */",
+   "#define std_vector_imp_cArray_int_erase mu_func_001C4890::std_vector_imp_cArray_int_erase /* merge_units */",
+   "#undef std_vector_imp_cArray_int_erase /* merge_units */",
    "static inline void merge_flush_func_001C4890(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C4890 */"
   ],
   "after_new": [
+   "} /* merge_units */",
+   "#define std_vector_imp_cArray_int_erase mu_func_001C4890::std_vector_imp_cArray_int_erase /* merge_units */",
+   "#undef std_vector_imp_cArray_int_erase /* merge_units */",
    "static inline void merge_flush_func_001C4890(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001C4890 */",
-   "",
-   "/* merge_units: begin func_001C4980 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: end func_001C4890 */"
   ]
  },
  {
-  "file": "src/main/Loader/Loader.c",
-  "line": 113,
+  "file": "src/SFOGame/Source/Loader.c",
+  "line": 3859,
   "before": [
-   "    self->count -= last - first;",
-   "    return first;",
-   "}",
+   "} /* merge_units */",
+   "#define std_vector_imp_cArray_int_erase mu_func_001C4890::std_vector_imp_cArray_int_erase /* merge_units */",
+   "#undef std_vector_imp_cArray_int_erase /* merge_units */",
    "static inline void merge_flush_func_001C4890(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C4890 */"
@@ -385155,7 +385311,6 @@
    "/* merge_units: begin func_001C4980 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
-   "#include \"keyed_copy.h\"",
    "DEFINE_FLAGGED_COPY(std_msl_copy_cArray_int_copy, std_vector_pod_int_opAssign)",
    "static inline void merge_flush_func_001C4980(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -385178,7 +385333,9 @@
    "void std_copy_backward_cArray_int_copy_backward(E1C49F0* first, E1C49F0* last, E1C49F0* dlast);",
    "#endif /* merge_units */",
    "KcFlagged* std_copy_backward_cArray_int_copy_backward(KcFlagged* first, KcFlagged* last, KcFlagged* dest); /* merge_units */",
-   "#define std_copy_backward_cArray_int_copy_backward(a0, a1, a2) ((void)std_copy_backward_cArray_int_copy_backward((KcFlagged *)(a0), (KcFlagged *)(a1), (KcFlagged *)(a2))) /* merge_units */",
+   "namespace mu_func_001C49F0 { extern \"C\" void std_copy_backward_cArray_int_copy_backward(E1C49F0* first, E1C49F0* last, E1C49F0* dlast); } /* merge_units */",
+   "#define std_copy_backward_cArray_int_copy_backward mu_func_001C49F0::std_copy_backward_cArray_int_copy_backward /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -385186,14 +385343,18 @@
    "#endif /* merge_units */",
    "struct E1C4; /* merge_units */",
    "void std_fill_n_cArray_int_int_fill_n(E1C4* d, int n, E1C4* s); /* merge_units */",
-   "#define std_fill_n_cArray_int_int_fill_n(a0, a1, a2) (std_fill_n_cArray_int_int_fill_n((E1C4 *)(a0), (int)(a1), (E1C4 *)(a2))) /* merge_units */",
+   "namespace mu_func_001C49F0 { extern \"C\" void std_fill_n_cArray_int_int_fill_n(E1C49F0* first, unsigned int n, const E1C49F0* value); } /* merge_units */",
+   "#define std_fill_n_cArray_int_int_fill_n mu_func_001C49F0::std_fill_n_cArray_int_int_fill_n /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "void std_swap_vectordeleterR_vectordeleterR_11(V1C49F0* a, V1C49F0* b);",
    "#endif /* merge_units */",
    "void std_swap_vectordeleterR_vectordeleterR_11(PtrVec* a, PtrVec* b); /* merge_units */",
-   "#define std_swap_vectordeleterR_vectordeleterR_11(a0, a1) (std_swap_vectordeleterR_vectordeleterR_11((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */",
+   "namespace mu_func_001C49F0 { extern \"C\" void std_swap_vectordeleterR_vectordeleterR_11(V1C49F0* a, V1C49F0* b); } /* merge_units */",
+   "#define std_swap_vectordeleterR_vectordeleterR_11 mu_func_001C49F0::std_swap_vectordeleterR_vectordeleterR_11 /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -385205,7 +385366,8 @@
    "        { std_vector_pod_int_ctor(p, src); p->b = src->b; }",
    "}",
    "",
-   "extern \"C\" void std_vector_imp_cArray_int_insert(V1C49F0* v, E1C49F0* pos, unsigned int n, const E1C49F0* value)",
+   "namespace mu_func_001C49F0 { extern \"C\" /* merge_units */",
+   "void std_vector_imp_cArray_int_insert(V1C49F0* v, E1C49F0* pos, unsigned int n, const E1C49F0* value)",
    "{",
    "    if (n == 0)",
    "        return;",
@@ -385282,9 +385444,12 @@
    "        std_vector_deleter_cArray_int_dtor_5(&tmp, -1);",
    "    }",
    "}",
+   "} /* merge_units */",
+   "#define std_vector_imp_cArray_int_insert mu_func_001C49F0::std_vector_imp_cArray_int_insert /* merge_units */",
    "#undef std_copy_backward_cArray_int_copy_backward /* merge_units */",
    "#undef std_fill_n_cArray_int_int_fill_n /* merge_units */",
    "#undef std_swap_vectordeleterR_vectordeleterR_11 /* merge_units */",
+   "#undef std_vector_imp_cArray_int_insert /* merge_units */",
    "static inline void merge_flush_func_001C49F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C49F0 */",
@@ -385323,12 +385488,12 @@
    "#if 0 /* merge_units */",
    "extern void std_vector_pod_int_opAssign(E1C4* d, E1C4* s);",
    "#endif /* merge_units */",
-   "#define std_vector_pod_int_opAssign(a0, a1) ((void)std_vector_pod_int_opAssign((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    "",
    "",
    "void std_fill_n_cArray_int_int_fill_n(E1C4* d, int n, E1C4* s)",
-   "{",
+   "{ extern void std_vector_pod_int_opAssign(E1C4* d, E1C4* s); /* merge_units */",
    "    while (n != 0) {",
    "        std_vector_pod_int_opAssign(d, s);",
    "        d->c = s->c;",
@@ -385336,7 +385501,6 @@
    "        d++;",
    "    }",
    "}",
-   "#undef std_vector_pod_int_opAssign /* merge_units */",
    "static inline void merge_flush_func_001C4E40(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C4E40 */",
@@ -385358,9 +385522,16 @@
    "",
    "",
    "/* Clear the element count. */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_001C4F10 { extern \"C\" /* merge_units */",
    "void std_vector_deleter_cString4_clear(PtrVec* v) {",
    "    v->count = 0;",
    "}",
+   "} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define std_vector_deleter_cString4_clear mu_func_001C4F10::std_vector_deleter_cString4_clear /* merge_units */",
+   "#undef std_vector_deleter_cString4_clear /* merge_units */",
    "static inline void merge_flush_func_001C4F10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C4F10 */",
@@ -385372,7 +385543,12 @@
    "struct Val_1C4F20 { int a, b, c; int d; };",
    "extern \"C\" {",
    "extern char D_0049F2E0[];",
+   "#if 0 /* merge_units */",
    "void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001C4F20 { extern \"C\" void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_ctor_basicstringR mu_func_001C4F20::std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */",
+   "",
    "void std_red_black_tree_1_balance_insert(void* node, void* root);",
    "}",
    "extern \"C\" TONode* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_2(TOTree* tree, TONode* parent, bool left, bool first, const Val_1C4F20* src)",
@@ -385400,12 +385576,17 @@
    "        tree->leftmost = node;",
    "    return node;",
    "}",
+   "#undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */",
    "static inline void merge_flush_func_001C4F20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001C4F20 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/main/NIEvent/NIEvent.c",

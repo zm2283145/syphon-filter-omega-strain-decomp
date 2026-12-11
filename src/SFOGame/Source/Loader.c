@@ -138,6 +138,7 @@ int Global_LoadAnimation(); /* merge_units */
 
 
 
+
 /* Script native: LoadAnimation(id). */
 int Script_LoadAnimation(ScriptArg* args) {
     volatile int anim = args[0].i; /* stored to the stack and reloaded */
@@ -159,6 +160,7 @@ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_1BFD60* s, cha
 void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */
 
 
+
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_1BFD60* d, Str_1BFD60* s);
 extern void* String_Dtor(void* s, short f);
 #if 0 /* merge_units */
@@ -167,16 +169,19 @@ extern void std_basic_string_char_char_traits_char_begin(It_1BFD60* out, Str_1BF
 void std_basic_string_char_char_traits_char_begin(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_end(It_1BFD60* out, Str_1BFD60* s);
 #endif /* merge_units */
 void std_basic_string_char_char_traits_char_end(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int std_opNe_wrapiteratorR_wrapiteratorR(It_1BFD60* a, It_1BFD60* b);
 #endif /* merge_units */
 int std_opNe_wrapiteratorR_wrapiteratorR(); /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -186,16 +191,19 @@ unsigned char * std_wrap_iterator_basic_string_char_charPtr_opMul(); /* merge_un
 #define std_wrap_iterator_basic_string_char_charPtr_opMul(...) ((char *)std_wrap_iterator_basic_string_char_charPtr_opMul(__VA_ARGS__)) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1BFD60* a);
 #endif /* merge_units */
 ByteIter * std_wrap_iterator_basic_string_char_charPtr_opInc(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFD60* s);
 #endif /* merge_units */
 char* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
+
 
 
 extern void cLoader_LoadSingleAnimation_FromHogWithLevelSpecificAnimations(void* mgr, char* name);
@@ -293,11 +301,13 @@ extern int SkaRegistry_AllModelsHaveKey(void* mgr, char* name);
 unsigned char SkaRegistry_AllModelsHaveKey(); /* merge_units */
 #define SkaRegistry_AllModelsHaveKey(...) ((int)SkaRegistry_AllModelsHaveKey(__VA_ARGS__)) /* merge_units */
 
+
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void* cHogList_Get(void* fs, char* path);
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_1BFF40* s, char* c);
 #endif /* merge_units */
+
 
 
 
@@ -311,15 +321,18 @@ int opAdd_cStringR_charP(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cFileMan_ctor_charP_cHogFileR_bool(File_1BFF40* f, char* name, void* h, int x);
 #endif /* merge_units */
 void* cFileMan_ctor_charP_cHogFileR_bool(void* entry, const char* name, void* handle, int extra); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void* cLoader_AllocateAndFillAnimationBuffer(void* mgr, File_1BFF40* f);
@@ -334,10 +347,12 @@ struct File_3C50; /* merge_units */
 #pragma pop /* merge_units */
 char* cLoader_AllocateAndFillAnimationBuffer(struct Self_3C50* self, struct File_3C50* f); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_tree_pair_cString_value_compare_begin(It_1BFF40* out, void* tree);
 #endif /* merge_units */
 void std_tree_pair_cString_value_compare_begin(void*, void*); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void std_tree_pair_cString_value_compare_end(It_1BFF40* out, void* tree);
@@ -348,11 +363,13 @@ void std_tree_pair_cString_value_compare_end(); /* merge_units */
 
 
 
+
 extern void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(void* anim, Str_1BFF40* name, void* r);
 #if 0 /* merge_units */
 extern void std_red_black_tree_1_increment(It_1BFF40* it);
 #endif /* merge_units */
 void std_red_black_tree_1_increment(void*); /* merge_units */
+
 
 extern void* cFileMan_dtor(void* f, short x);
 extern char D_0048B2F8[];
@@ -415,7 +432,8 @@ typedef struct String { int w[3]; } String;
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src);
 #endif /* merge_units */
-int std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src); /* merge_units */
+int std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s); /* merge_units */
+
 
 
 
@@ -425,12 +443,13 @@ extern void std_basic_string_char_char_traits_char_append_charP(String* s, int a
 #endif /* merge_units */
 void std_basic_string_char_char_traits_char_append_charP(); /* merge_units */
 
+
 extern void* String_Dtor(void* s, short flags);
 
 
 /* Copies src, transforms the copy with arg, and assigns it to dst. */
 int opAdd_cStringR_charP(String* dst, String* src, int arg)
-{
+{ extern void std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src); /* merge_units */
     String tmp;
     std_basic_string_char_char_traits_char_ctor_basicstringR(&tmp, src);
     std_basic_string_char_char_traits_char_append_charP(&tmp, arg);
@@ -464,6 +483,7 @@ static inline void merge_flush_func_001C0130(void) {} /* merge_units */
 extern void cHogList_Open(void* target, char* text, int a, int b);
 #endif /* merge_units */
 int cHogList_Open(void* a, char* name, int b, int c); /* merge_units */
+
 
 
 
@@ -511,7 +531,14 @@ namespace mu_func_001C01D0 { extern "C" Arc_1C01D0* cHogList_Open(void* a, char*
 
 
 
+
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+namespace mu_func_001C01D0 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_001C01D0::cMemMan_Allocate /* merge_units */
+
 #if 0 /* merge_units */
 void cArray_cString4_ctor(void*);
 #endif /* merge_units */
@@ -519,6 +546,7 @@ struct LoaderOwnedVec; /* merge_units */
 LoaderOwnedVec* cArray_cString4_ctor(LoaderOwnedVec* self); /* merge_units */
 namespace mu_func_001C01D0 { extern "C" void cArray_cString4_ctor(void*); } /* merge_units */
 #define cArray_cString4_ctor mu_func_001C01D0::cArray_cString4_ctor /* merge_units */
+
 
 
 
@@ -532,12 +560,14 @@ namespace mu_func_001C01D0 { extern "C" void cArray_charPtr_ctor(void*); } /* me
 
 
 
+
 #if 0 /* merge_units */
 void cAssocArray_cString16N_3_int_ctor(void*);
 #endif /* merge_units */
 void* cAssocArray_cString16N_3_int_ctor(void* self); /* merge_units */
 namespace mu_func_001C01D0 { extern "C" void cAssocArray_cString16N_3_int_ctor(void*); } /* merge_units */
 #define cAssocArray_cString16N_3_int_ctor mu_func_001C01D0::cAssocArray_cString16N_3_int_ctor /* merge_units */
+
 
 
 
@@ -551,12 +581,14 @@ namespace mu_func_001C01D0 { extern "C" void cArray_cSkaNodePtr_ctor(void*); } /
 
 
 
+
 #if 0 /* merge_units */
 void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void*);
 #endif /* merge_units */
 void* cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void* self); /* merge_units */
 namespace mu_func_001C01D0 { extern "C" void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void*); } /* merge_units */
 #define cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor mu_func_001C01D0::cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor /* merge_units */
+
 
 
 
@@ -573,11 +605,13 @@ namespace mu_func_001C01D0 { extern "C" void std_basic_string_char_char_traits_c
 
 
 
+
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s);
 #endif /* merge_units */
 namespace mu_func_001C01D0 { extern "C" void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s); } /* merge_units */
 #define std_basic_string_char_char_traits_char_begin mu_func_001C01D0::std_basic_string_char_char_traits_char_begin /* merge_units */
+
 
 
 
@@ -591,11 +625,13 @@ namespace mu_func_001C01D0 { extern "C" void std_basic_string_char_char_traits_c
 
 
 
+
 #if 0 /* merge_units */
 int std_opNe_wrapiteratorR_wrapiteratorR(It_1C01D0* a, It_1C01D0* b);
 #endif /* merge_units */
 namespace mu_func_001C01D0 { extern "C" int std_opNe_wrapiteratorR_wrapiteratorR(It_1C01D0* a, It_1C01D0* b); } /* merge_units */
 #define std_opNe_wrapiteratorR_wrapiteratorR mu_func_001C01D0::std_opNe_wrapiteratorR_wrapiteratorR /* merge_units */
+
 
 
 
@@ -609,11 +645,13 @@ namespace mu_func_001C01D0 { extern "C" char* std_wrap_iterator_basic_string_cha
 
 
 
+
 #if 0 /* merge_units */
 void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1C01D0* a);
 #endif /* merge_units */
 namespace mu_func_001C01D0 { extern "C" void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1C01D0* a); } /* merge_units */
 #define std_wrap_iterator_basic_string_char_charPtr_opInc mu_func_001C01D0::std_wrap_iterator_basic_string_char_charPtr_opInc /* merge_units */
+
 
 
 
@@ -626,12 +664,14 @@ int std_basic_string_char_char_traits_char_compare_charP(SsoString* self, const 
 namespace mu_func_001C01D0 { extern "C" int std_basic_string_char_char_traits_char_compare_charP(Str_1C01D0* a, char* b); } /* merge_units */
 #define std_basic_string_char_char_traits_char_compare_charP mu_func_001C01D0::std_basic_string_char_char_traits_char_compare_charP /* merge_units */
 
+
 void nHumanAnimData_BuildAnimations(Ska_1C01D0* p);
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_1C01D0* d, Str_1C01D0* s);
 #endif /* merge_units */
 namespace mu_func_001C01D0 { extern "C" void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_1C01D0* d, Str_1C01D0* s); } /* merge_units */
 #define std_basic_string_char_char_traits_char_ctor_basicstringR mu_func_001C01D0::std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
+
 
 
 
@@ -646,7 +686,17 @@ namespace mu_func_001C01D0 { extern "C" void std_make_pair_cString_cSkaAnimation
 
 
 
+
+#if 0 /* merge_units */
 void std_tree_pair_cString_value_compare_insert_one_pairR_2(Ins_1C01D0* out, void* t, Pair_1C01D0* k);
+#endif /* merge_units */
+struct R1C4770; /* merge_units */
+struct T1C4770; /* merge_units */
+struct K1C4770; /* merge_units */
+void std_tree_pair_cString_value_compare_insert_one_pairR_2(R1C4770* out, T1C4770* t, const K1C4770* k); /* merge_units */
+namespace mu_func_001C01D0 { extern "C" void std_tree_pair_cString_value_compare_insert_one_pairR_2(Ins_1C01D0* out, void* t, Pair_1C01D0* k); } /* merge_units */
+#define std_tree_pair_cString_value_compare_insert_one_pairR_2 mu_func_001C01D0::std_tree_pair_cString_value_compare_insert_one_pairR_2 /* merge_units */
+
 void* String_Dtor(void* s, short f);
 }
 extern "C" void cLoader_LoadCoreAnimations(void* self, void* fs)
@@ -713,6 +763,7 @@ extern "C" void cLoader_LoadCoreAnimations(void* self, void* fs)
     }
 }
 #undef cHogList_Open /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
 #undef cArray_cString4_ctor /* merge_units */
 #undef cArray_charPtr_ctor /* merge_units */
 #undef cAssocArray_cString16N_3_int_ctor /* merge_units */
@@ -727,6 +778,7 @@ extern "C" void cLoader_LoadCoreAnimations(void* self, void* fs)
 #undef std_basic_string_char_char_traits_char_compare_charP /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
 #undef std_make_pair_cString_cSkaAnimationSetP /* merge_units */
+#undef std_tree_pair_cString_value_compare_insert_one_pairR_2 /* merge_units */
 static inline void merge_flush_func_001C01D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C01D0 */
@@ -748,6 +800,7 @@ extern int std_basic_string_char_char_traits_char_ctor_basicstringR(LoaderObj* o
 
 
 
+
 /* Initialise via std_basic_string_char_char_traits_char_ctor_basicstringR, then store a2 in unk0C. */
 int std_make_pair_cString_cSkaAnimationSetP(LoaderObj* obj, int a1, int a2) { extern int std_basic_string_char_char_traits_char_ctor_basicstringR(LoaderObj* obj, int a1); /* merge_units */
     int result;
@@ -763,7 +816,11 @@ static inline void merge_flush_func_001C0500(void) {} /* merge_units */
 
 /* merge_units: begin func_001C0540 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2(void* self, int* a, int* b);
+#endif /* merge_units */
+Map * std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2(); /* merge_units */
+
 
 /* Calls std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2 with two scratch outputs; returns self. */
 void* cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void* self)
@@ -800,6 +857,7 @@ extern PtrVec* std_vector_imp_cSkaNodePtr_1_ctor(PtrVec* v);
 #endif /* merge_units */
 Rel * std_vector_imp_cSkaNodePtr_1_ctor(); /* merge_units */
 #define std_vector_imp_cSkaNodePtr_1_ctor(...) ((PtrVec *)std_vector_imp_cSkaNodePtr_1_ctor(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -855,6 +913,7 @@ extern void std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecom
 Map * std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR(); /* merge_units */
 
 
+
 /* Calls std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR with two scratch outputs (discarded); returns self. */
 void* cAssocArray_cString16N_3_int_ctor(void* self) {
     int first;
@@ -886,6 +945,7 @@ Rel * std_vector_imp_charPtr_1_ctor(); /* merge_units */
 
 
 
+
 /*
  * Matched functions (byte-identical with the retail executable).
  * Loader.cc
@@ -897,6 +957,7 @@ extern PtrVec* std_vector_imp_charPtr_1_ctor(PtrVec* v);
 #endif /* merge_units */
 Rel * std_vector_imp_charPtr_1_ctor(); /* merge_units */
 #define std_vector_imp_charPtr_1_ctor(...) ((PtrVec *)std_vector_imp_charPtr_1_ctor(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -928,11 +989,13 @@ Rel * std_vector_imp_cString4_ctor(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern PtrVec* std_vector_imp_cString4_ctor(PtrVec* v);
 #endif /* merge_units */
 Rel * std_vector_imp_cString4_ctor(); /* merge_units */
 #define std_vector_imp_cString4_ctor(...) ((PtrVec *)std_vector_imp_cString4_ctor(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -985,6 +1048,7 @@ int sprintf(void *, const void *, ...);
 
 
 
+
 #pragma opt_common_subs off
 typedef struct SkNames_c7 { char* n[3]; } SkNames_c7;
 extern SkNames_c7 D_0048A310;
@@ -1011,6 +1075,11 @@ static inline void merge_flush_func_001C0860(void) {} /* merge_units */
 
 /* merge_units: begin func_001C0920 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C0920 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C0920::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C0920 { int unk0; int size; unsigned int base; char* cur; };
 extern "C" {
@@ -1022,6 +1091,7 @@ int cPopulation_SeekBlock(PopReader_1C0920* r, int tag);
 int cPopulation_SeekBlock(void* reader, int tag); /* merge_units */
 namespace mu_func_001C0920 { extern "C" int cPopulation_SeekBlock(PopReader_1C0920* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C0920::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -1058,6 +1128,7 @@ extern "C" void cLoader_LoadCameras(void* a0, PopReader_1C0920* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C0920(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1065,6 +1136,11 @@ static inline void merge_flush_func_001C0920(void) {} /* merge_units */
 
 /* merge_units: begin func_001C0A90 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C0A90 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C0A90::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C0A90 { int unk0; int size; unsigned int base; char* cur; };
 extern "C" {
@@ -1073,6 +1149,7 @@ int cPopulation_SeekBlock(PopReader_1C0A90* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C0A90 { extern "C" int cPopulation_SeekBlock(PopReader_1C0A90* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C0A90::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -1108,6 +1185,7 @@ extern "C" void cLoader_LoadFireObjs(void* a0, PopReader_1C0A90* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C0A90(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1121,13 +1199,17 @@ extern int g_ProfileLockDepth;
 extern char g_HotboxList[];
 void Alloc_Lock(int id);
 void EnableIntc(int id);
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int heap, int size, char* file, int line);
+#endif /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 int GetMachine(void);
 #endif /* merge_units */
+
 
 
 
@@ -1143,9 +1225,11 @@ void cMachine_ShowLoadingScreen(int a, char* b, int c);
 
 
 
+
 #if 0 /* merge_units */
 int cPopulation_SeekBlock(Pop_001C0C00* r, int tag);
 #endif /* merge_units */
+
 
 
 
@@ -1172,7 +1256,7 @@ static inline int ReadInt_001C0C00(Pop_001C0C00* r)
     return v;
 }
 static inline void* Alloc_001C0C00(int size, int line)
-{
+{ extern void* cMemMan_Allocate(int heap, int size, char* file, int line); /* merge_units */
     void* p;
     if (g_ProfileLockEnabled) Alloc_Lock(9);
     g_ProfileLockDepth++;
@@ -1248,12 +1332,14 @@ extern int cPopulation_SeekBlock(PopReader_1C0EE0* r, int tag);
 
 
 
+
 extern void cMachine_ShowLoadingScreen(void* a, char* name, int x);
 extern void* GetMachine(void);
 #if 0 /* merge_units */
 extern void std_vector_int_ctor_void(Inner_1C0EE0* t);
 #endif /* merge_units */
 Rel * std_vector_int_ctor_void(); /* merge_units */
+
 
 
 
@@ -1271,12 +1357,14 @@ struct Elem1C4410; /* merge_units */
 #pragma pop /* merge_units */
 void std_vector_imp_cArray_int_resize(struct Elem1C4410ResizeVector* v, unsigned int n, const struct Elem1C4410* value); /* merge_units */
 
+
 extern void* std_vector_imp_dtor_13A040(void* t, short flags);
 extern void std_vector_pod_int_reserve(void* v, int n);
 #if 0 /* merge_units */
 extern void std_vector_int_push_back(void* v, int* x);
 #endif /* merge_units */
 int std_vector_int_push_back(); /* merge_units */
+
 
 
 
@@ -1357,6 +1445,11 @@ static inline void merge_flush_func_001C1080(void) {} /* merge_units */
 
 /* merge_units: begin func_001C10C0 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C10C0 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C10C0::cMemMan_Allocate /* merge_units */
 #pragma push
 #pragma cplusplus on
 #pragma pop
@@ -1373,6 +1466,7 @@ int cPopulation_SeekBlock(PopReader_1C10C0* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C10C0 { extern "C" int cPopulation_SeekBlock(PopReader_1C10C0* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C10C0::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -1423,6 +1517,7 @@ extern "C" void cLoader_LoadNodes(void* a0, PopReader_1C10C0* r)
 }
 #pragma opt_strength_reduction reset
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C10C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1430,6 +1525,11 @@ static inline void merge_flush_func_001C10C0(void) {} /* merge_units */
 
 /* merge_units: begin func_001C12A0 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C12A0 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C12A0::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C12A0 { int unk0; int size; unsigned int base; char* cur; };
 extern "C" {
@@ -1445,6 +1545,7 @@ namespace mu_func_001C12A0 { extern "C" int cPopulation_SeekBlock(PopReader_1C12
 
 
 
+
 void* cEnvSettings_ctor(void* p, PopReader_1C12A0* r);
 #if 0 /* merge_units */
 void cLList_cEnvSettingsPtr_PushBackActual(void* list, void** item);
@@ -1452,6 +1553,7 @@ void cLList_cEnvSettingsPtr_PushBackActual(void* list, void** item);
 int cLList_cEnvSettingsPtr_PushBackActual(StdList* list, int value); /* merge_units */
 namespace mu_func_001C12A0 { extern "C" void cLList_cEnvSettingsPtr_PushBackActual(void* list, void** item); } /* merge_units */
 #define cLList_cEnvSettingsPtr_PushBackActual mu_func_001C12A0::cLList_cEnvSettingsPtr_PushBackActual /* merge_units */
+
 
 int cLList_cEnvSettingsPtr_Empty(void* list);
 void** cLList_cEnvSettingsPtr_opIndex(void* list, int i);
@@ -1487,6 +1589,7 @@ extern "C" void cLoader_LoadEnvSettings(void* a0, PopReader_1C12A0* r)
     cEnvMan_SetCurrent(list, cLList_cEnvSettingsPtr_Empty(list) ? 0 : *cLList_cEnvSettingsPtr_opIndex(list, 0));
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 #undef cLList_cEnvSettingsPtr_PushBackActual /* merge_units */
 static inline void merge_flush_func_001C12A0(void) {} /* merge_units */
@@ -1516,6 +1619,7 @@ int sprintf(void *, const void *, ...);
 #endif /* merge_units */
 
 
+
 #pragma cplusplus on
 struct PopReader_1C1470 { int version; int size; unsigned int base; char* cur; };
 struct Vec_1C1470 { float x, y, z; };
@@ -1539,12 +1643,14 @@ namespace mu_func_001C1470 { extern "C" int cPopulation_SeekBlock(PopReader_1C14
 
 
 
+
 #if 0 /* merge_units */
 Col_1C1470* nGobjManager_LookupGOBJ_int_int(int a, int b);
 #endif /* merge_units */
 void* nGobjManager_LookupGOBJ_int_int(int, int); /* merge_units */
 namespace mu_func_001C1470 { extern "C" Col_1C1470* nGobjManager_LookupGOBJ_int_int(int a, int b); } /* merge_units */
 #define nGobjManager_LookupGOBJ_int_int mu_func_001C1470::nGobjManager_LookupGOBJ_int_int /* merge_units */
+
 
 
 
@@ -1651,6 +1757,11 @@ static inline void merge_flush_func_001C1470(void) {} /* merge_units */
 
 /* merge_units: begin func_001C1770 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C1770 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C1770::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C1770 { int version; int size; unsigned int base; char* cur; };
 struct Light_1C1770 { void* vt; char pad[0x64]; };
@@ -1661,6 +1772,7 @@ int cPopulation_SeekBlock(PopReader_1C1770* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C1770 { extern "C" int cPopulation_SeekBlock(PopReader_1C1770* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C1770::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -1725,6 +1837,7 @@ extern "C" void cLoader_LoadLights(void* a0, PopReader_1C1770* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C1770(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1747,9 +1860,11 @@ extern void cMachine_ShowLoadingScreen(void* h, void* s, int f);
 
 
 
+
 #if 0 /* merge_units */
 extern int cPopulation_SeekBlock(G4PopReader* r, int tag);
 #endif /* merge_units */
+
 
 
 
@@ -1796,9 +1911,9 @@ static inline void merge_flush_func_001C1A20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on /* merge_units */
-namespace mu_func_001C1B60 { extern "C" int sprintf(void *, const void *, ...); } /* merge_units */
+namespace mu_func_001C1B60 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
 #pragma pop /* merge_units */
-#define sprintf mu_func_001C1B60::sprintf /* merge_units */
+#define cMemMan_Allocate mu_func_001C1B60::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C1B60 { int unk0; int size; unsigned int base; char* cur; };
 struct Sky_1C1B60 { char pad[0x90]; int count; };
@@ -1809,6 +1924,7 @@ int cPopulation_SeekBlock(PopReader_1C1B60* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C1B60 { extern "C" int cPopulation_SeekBlock(PopReader_1C1B60* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C1B60::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -1842,7 +1958,7 @@ extern "C" void cLoader_LoadSKY(void* a0, void* a1, PopReader_1C1B60* r, void* a
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef sprintf /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C1B60(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1850,6 +1966,11 @@ static inline void merge_flush_func_001C1B60(void) {} /* merge_units */
 
 /* merge_units: begin func_001C1CE0 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C1CE0 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C1CE0::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C1CE0 { int unk0; int size; unsigned int base; char* cur; };
 extern "C" {
@@ -1858,6 +1979,7 @@ int cPopulation_SeekBlock(PopReader_1C1CE0* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C1CE0 { extern "C" int cPopulation_SeekBlock(PopReader_1C1CE0* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C1CE0::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -1892,6 +2014,7 @@ extern "C" void cLoader_LoadPARs(void* a0, PopReader_1C1CE0* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C1CE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1916,9 +2039,9 @@ static inline void merge_flush_func_001C1E40(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on /* merge_units */
-namespace mu_func_001C1E70 { extern "C" int sprintf(void *, const void *, ...); } /* merge_units */
+namespace mu_func_001C1E70 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
 #pragma pop /* merge_units */
-#define sprintf mu_func_001C1E70::sprintf /* merge_units */
+#define cMemMan_Allocate mu_func_001C1E70::cMemMan_Allocate /* merge_units */
 #pragma push
 #pragma cplusplus on
 #include "pop_reader.h"
@@ -1935,6 +2058,7 @@ namespace mu_func_001C1E70 { extern "C" int sprintf(void *, const void *, ...); 
 #if 0 /* merge_units */
 int cMemMan_Deallocate();
 #endif /* merge_units */
+
 
 
 
@@ -1985,6 +2109,7 @@ void cBaseObjList_Add(void* reg, NpcObj* o);
 void cBaseObjList_Add(void*, void*); /* merge_units */
 namespace mu_func_001C1E70 { extern "C" void cBaseObjList_Add(void* reg, NpcObj* o); } /* merge_units */
 #define cBaseObjList_Add mu_func_001C1E70::cBaseObjList_Add /* merge_units */
+
 
 
 
@@ -2115,7 +2240,7 @@ extern "C" void cLoader_LoadSKMs(void* unused, PopReader* r, void* arc)
     cFileMan_dtor(&e, -1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef sprintf /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
 #undef cBaseObjList_Add /* merge_units */
 static inline void merge_flush_func_001C1E70(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2152,11 +2277,13 @@ namespace mu_func_001C24D0 { extern "C" void* cMemMan_Allocate(int, int, const c
 
 
 
+
 #if 0 /* merge_units */
 ActTerrain* nGobjManager_LookupGOBJ_int_int(int, int);
 #endif /* merge_units */
 namespace mu_func_001C24D0 { extern "C" ActTerrain* nGobjManager_LookupGOBJ_int_int(int, int); } /* merge_units */
 #define nGobjManager_LookupGOBJ_int_int mu_func_001C24D0::nGobjManager_LookupGOBJ_int_int /* merge_units */
+
 
 
 
@@ -2171,6 +2298,7 @@ void std_vector_cObjectId_ctor_void(void*);
 Rel* std_vector_cObjectId_ctor_void(Rel* r); /* merge_units */
 namespace mu_func_001C24D0 { extern "C" void std_vector_cObjectId_ctor_void(void*); } /* merge_units */
 #define std_vector_cObjectId_ctor_void mu_func_001C24D0::std_vector_cObjectId_ctor_void /* merge_units */
+
 
 
 
@@ -2306,6 +2434,7 @@ typedef struct PopReader_1C2A10 { int unk0; int size; unsigned int base; char* c
 extern int cPopulation_SeekBlock(PopReader_1C2A10* r, int tag);
 #endif /* merge_units */
 
+
 extern void cBackpack_NewBackpack_cPopulationR(PopReader_1C2A10* r);
 void cLoader_LoadWeaponCrates(void* a0, PopReader_1C2A10* r)
 { extern int cPopulation_SeekBlock(PopReader_1C2A10* r, int tag); /* merge_units */
@@ -2330,6 +2459,11 @@ static inline void merge_flush_func_001C2A10(void) {} /* merge_units */
 
 /* merge_units: begin func_001C2AE0 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C2AE0 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C2AE0::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C2AE0 { int version; int size; unsigned int base; char* cur; };
 struct Ctl_1C2AE0 {
@@ -2364,6 +2498,7 @@ namespace mu_func_001C2AE0 { extern "C" int cPopulation_SeekBlock(PopReader_1C2A
 
 
 
+
 Gen_1C2AE0* cGenerator_ctor(void* p, PopReader_1C2AE0* r);
 void* nActivation_GetClosestTerrainPiece(void* region);
 #if 0 /* merge_units */
@@ -2371,6 +2506,7 @@ void cTerrain_AddActivation(void* reg, Gen_1C2AE0* g, int a, int b);
 #endif /* merge_units */
 namespace mu_func_001C2AE0 { extern "C" void cTerrain_AddActivation(void* reg, Gen_1C2AE0* g, int a, int b); } /* merge_units */
 #define cTerrain_AddActivation mu_func_001C2AE0::cTerrain_AddActivation /* merge_units */
+
 
 
 
@@ -2411,6 +2547,7 @@ extern "C" void cLoader_LoadGenerators(void* a0, PopReader_1C2AE0* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 #undef cTerrain_AddActivation /* merge_units */
 static inline void merge_flush_func_001C2AE0(void) {} /* merge_units */
@@ -2421,9 +2558,9 @@ static inline void merge_flush_func_001C2AE0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on /* merge_units */
-namespace mu_func_001C2CB0 { extern "C" int sprintf(void *, const void *, ...); } /* merge_units */
+namespace mu_func_001C2CB0 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
 #pragma pop /* merge_units */
-#define sprintf mu_func_001C2CB0::sprintf /* merge_units */
+#define cMemMan_Allocate mu_func_001C2CB0::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C2CB0 { int version; int size; unsigned int base; char* cur; };
 struct TerList_1C2CB0 { int a, b, c; unsigned char d; };
@@ -2440,12 +2577,14 @@ namespace mu_func_001C2CB0 { extern "C" int cPopulation_SeekBlock(PopReader_1C2C
 
 
 
+
 #if 0 /* merge_units */
 void std_vector_cTerrainPtr_ctor(TerList_1C2CB0* l);
 #endif /* merge_units */
 Rel* std_vector_cTerrainPtr_ctor(Rel* r); /* merge_units */
 namespace mu_func_001C2CB0 { extern "C" void std_vector_cTerrainPtr_ctor(TerList_1C2CB0* l); } /* merge_units */
 #define std_vector_cTerrainPtr_ctor mu_func_001C2CB0::std_vector_cTerrainPtr_ctor /* merge_units */
+
 
 
 Ter_1C2CB0* cTerrain_ctor(void* p, PopReader_1C2CB0* r, void* a1, int h);
@@ -2457,12 +2596,14 @@ namespace mu_func_001C2CB0 { extern "C" void cBaseObjList_Add(void* reg, Ter_1C2
 
 
 
+
 #if 0 /* merge_units */
 void std_vector_cTerrainPtr_push_back(TerList_1C2CB0* l, Ter_1C2CB0** item);
 #endif /* merge_units */
 int std_vector_cTerrainPtr_push_back(PtrVec* v, int value); /* merge_units */
 namespace mu_func_001C2CB0 { extern "C" void std_vector_cTerrainPtr_push_back(TerList_1C2CB0* l, Ter_1C2CB0** item); } /* merge_units */
 #define std_vector_cTerrainPtr_push_back mu_func_001C2CB0::std_vector_cTerrainPtr_push_back /* merge_units */
+
 
 
 }
@@ -2510,7 +2651,7 @@ extern "C" void cLoader_LoadVUMs(Level_1C2CB0* l, void* a1, PopReader_1C2CB0* r,
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef sprintf /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 #undef std_vector_cTerrainPtr_ctor /* merge_units */
 #undef cBaseObjList_Add /* merge_units */
@@ -2567,6 +2708,7 @@ int cLoader_LoadNILights(void* a0, struct PopReader_1C30A0* r); /* merge_units *
 
 
 
+
 #if 0 /* merge_units */
 extern int cLoader_LoadNIObjs(int a0, int a1, int a2);
 #endif /* merge_units */
@@ -2575,6 +2717,7 @@ extern int cLoader_LoadNIObjs(int a0, int a1, int a2);
 struct PopReader_1C3210; /* merge_units */
 #pragma pop /* merge_units */
 int cLoader_LoadNIObjs(void* a0, struct PopReader_1C3210* r, void* x); /* merge_units */
+
 
 
 
@@ -2591,6 +2734,11 @@ static inline void merge_flush_func_001C3050(void) {} /* merge_units */
 
 /* merge_units: begin func_001C30A0 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C30A0 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C30A0::cMemMan_Allocate /* merge_units */
 #pragma push
 #pragma cplusplus on
 #pragma pop
@@ -2603,6 +2751,7 @@ int cPopulation_SeekBlock(PopReader_1C30A0* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C30A0 { extern "C" int cPopulation_SeekBlock(PopReader_1C30A0* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C30A0::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -2637,6 +2786,7 @@ extern "C" int cLoader_LoadNILights(void* a0, PopReader_1C30A0* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C30A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2644,6 +2794,11 @@ static inline void merge_flush_func_001C30A0(void) {} /* merge_units */
 
 /* merge_units: begin func_001C3210 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C3210 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C3210::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C3210 { int unk0; int size; unsigned int base; char* cur; };
 extern "C" {
@@ -2652,6 +2807,7 @@ int cPopulation_SeekBlock(PopReader_1C3210* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C3210 { extern "C" int cPopulation_SeekBlock(PopReader_1C3210* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C3210::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -2689,6 +2845,7 @@ extern "C" int cLoader_LoadNIObjs(void* a0, PopReader_1C3210* r, void* x)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C3210(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2696,6 +2853,11 @@ static inline void merge_flush_func_001C3210(void) {} /* merge_units */
 
 /* merge_units: begin func_001C3390 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C3390 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C3390::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 struct PopReader_1C3390 { int unk0; int size; unsigned int base; char* cur; };
 extern "C" {
@@ -2704,6 +2866,7 @@ int cPopulation_SeekBlock(PopReader_1C3390* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C3390 { extern "C" int cPopulation_SeekBlock(PopReader_1C3390* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C3390::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -2742,6 +2905,7 @@ extern "C" void cLoader_LoadSoundGOBJs(void* a0, PopReader_1C3390* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C3390(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2749,6 +2913,11 @@ static inline void merge_flush_func_001C3390(void) {} /* merge_units */
 
 /* merge_units: begin func_001C3510 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C3510 { extern "C" void* cMemMan_Allocate(int heap, int size, char* file, int line); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMemMan_Allocate mu_func_001C3510::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 /* cLoader_LoadGOBJs: reads the "GOB:" block of a pop file and creates one game
  * object per record (kind 1/4 generic, 2 path, 3 lift, 5 interact, 6 kind-6
@@ -2765,6 +2934,7 @@ int cPopulation_SeekBlock(PopReader_3510* r, int tag);
 #endif /* merge_units */
 namespace mu_func_001C3510 { extern "C" int cPopulation_SeekBlock(PopReader_3510* r, int tag); } /* merge_units */
 #define cPopulation_SeekBlock mu_func_001C3510::cPopulation_SeekBlock /* merge_units */
+
 
 
 
@@ -2852,6 +3022,7 @@ extern "C" void cLoader_LoadGOBJs(void* l, PopReader_3510* r, int h)
         }
     }
 }
+#undef cMemMan_Allocate /* merge_units */
 #undef cPopulation_SeekBlock /* merge_units */
 static inline void merge_flush_func_001C3510(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2866,6 +3037,7 @@ int cMemMan_Deallocate();
 
 
 
+
 typedef struct PopReader_1C3940 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;
 extern char D_0049F030[];
 extern int cHogList_Open(void* a, char* name, int b, int c);
@@ -2874,18 +3046,22 @@ extern void cLoader_LoadVUMs(void* l, void* a1, PopReader_1C3940* r, void* arc);
 #endif /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadActivation(void* l, PopReader_1C3940* r);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cLoader_LoadNodes(void* l, PopReader_1C3940* r);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc);
 #endif /* merge_units */
+
 
 
 
@@ -2895,9 +3071,11 @@ extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h);
 
 
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -2905,9 +3083,11 @@ extern void cLoader_LoadPARs(void* l, PopReader_1C3940* r, void* arc);
 #endif /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadSKY(void* l, void* a1, PopReader_1C3940* r, void* arc);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -2916,8 +3096,9 @@ extern void cLoader_LoadNIEvents(void* l, PopReader_1C3940* r, int h);
 
 
 
+
 void cLoader_LoadModels(void* l, void* a1, PopReader_1C3940* r, void* arc)
-{ extern int sprintf(void *, const void *, ...); extern void cLoader_LoadVUMs(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadActivation(void* l, PopReader_1C3940* r); extern void cLoader_LoadNodes(void* l, PopReader_1C3940* r); extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h); extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadPARs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadSKY(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadNIEvents(void* l, PopReader_1C3940* r, int h); /* merge_units */
+{ extern void cLoader_LoadVUMs(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadActivation(void* l, PopReader_1C3940* r); extern void cLoader_LoadNodes(void* l, PopReader_1C3940* r); extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h); extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadPARs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadSKY(void* l, void* a1, PopReader_1C3940* r, void* arc); extern void cLoader_LoadNIEvents(void* l, PopReader_1C3940* r, int h); /* merge_units */
     if (r->cur) {
         char name[128];
         int h;
@@ -2958,6 +3139,7 @@ extern void** std_vector_charPtr_back(Vec_1C3B00* v);
 #endif /* merge_units */
 int * std_vector_charPtr_back(); /* merge_units */
 #define std_vector_charPtr_back(...) ((void * *)std_vector_charPtr_back(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -3017,13 +3199,19 @@ int cFileMan_Open(File_3C50* f);
 int cFileMan_GetSize(File_3C50* f);
 int cFileMan_Read_charPP_int(File_3C50* f, char** buf, int size);
 void cFileMan_Close(File_3C50* f);
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int a, int size, char* file, int line);
+#endif /* merge_units */
+namespace mu_func_001C3C50 { extern "C" void* cMemMan_Allocate(int a, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_001C3C50::cMemMan_Allocate /* merge_units */
+
 void std_vector_charPtr_ctor_void(List_3C50* l);
 void std_vector_charPtr_push_back_charPR(List_3C50* list, Buf_3C50* buf);
 #if 0 /* merge_units */
 extern char D_0049EE88;
 #endif /* merge_units */
 #define D_0049EE88 (*(char*)&D_0049EE88) /* merge_units */
+
 
 
 
@@ -3094,6 +3282,7 @@ char* cLoader_AllocateAndFillAnimationBuffer(Self_3C50* self, File_3C50* f)
     if (r & 0xFF) buf.p = 0;
     return buf.p;
 }
+#undef cMemMan_Allocate /* merge_units */
 #undef D_0049EE88 /* merge_units */
 static inline void merge_flush_func_001C3C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3112,6 +3301,7 @@ int cMemMan_Deallocate();
 
 
 
+
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_1C3E90;
 typedef struct Map_1C3E90 { char pad[0x24]; int tree; } Map_1C3E90;
 typedef struct Val_1C3E90 { char pad[0xC]; Map_1C3E90* second; } Val_1C3E90;
@@ -3121,13 +3311,16 @@ typedef struct It_1C3E90 { Node_1C3E90* n; } It_1C3E90;
 extern void std_tree_pair_cString_value_compare_begin(It_1C3E90* out, void* tree);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_tree_pair_cString_value_compare_end(It_1C3E90* out, int tree);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_red_black_tree_1_increment(It_1C3E90* it);
 #endif /* merge_units */
+
 
 extern void cAssocArray_cString16N_3_int_Find(It_1C3E90* out, int* tree, Key_1C3E90* key);
 extern void cAssocArray_cString16N_3_int_End(It_1C3E90* out, int* tree);
@@ -3189,10 +3382,12 @@ int * std_vector_imp_cTerrainPtr_1_begin(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern int* std_vector_imp_cTerrainPtr_1_end(Vec_1C4000* v);
 #endif /* merge_units */
 int * std_vector_imp_cTerrainPtr_1_end(); /* merge_units */
+
 
 
 
@@ -3207,11 +3402,13 @@ void std_vector_cTerrainPtr_pointer2iterator(); /* merge_units */
 
 
 
+
 extern void cTerrain_FinalizeActivation(int id);
 #if 0 /* merge_units */
 extern void cArray_cTerrainPtr_dtor(Vec_1C4000* v, int f);
 #endif /* merge_units */
 void* cArray_cTerrainPtr_dtor(void* self, short deleteFlag); /* merge_units */
+
 
 
 
@@ -3298,18 +3495,22 @@ extern void cLoader_PreAllocLights(void* l, Pop_1C4190* p);
 #endif /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadLights(void* l, Pop_1C4190* p);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cLoader_LoadCameras(void* l, Pop_1C4190* p);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadEffects(void* l, Pop_1C4190* p, void* arc);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -3318,18 +3519,22 @@ extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc);
 
 
 
+
 #if 0 /* merge_units */
 extern void cLoader_ProcessLightsActivation(void* l, Pop_1C4190* p);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cLoader_LoadEnvSettings(void* l, Pop_1C4190* p);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadGenerators(void* l, Pop_1C4190* p);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -3337,23 +3542,28 @@ extern void cLoader_LoadWeaponCrates(void* l, Pop_1C4190* p);
 #endif /* merge_units */
 
 
+
 extern void cMemMan_DisallowConsolidation(void);
 #if 0 /* merge_units */
 extern void cLoader_LoadNodeGroups(void* l, Pop_1C4190* p);
 #endif /* merge_units */
+
 
 extern void cMemMan_AllowConsolidation(void);
 #if 0 /* merge_units */
 extern void cLoader_LoadHotboxes(void* l, Pop_1C4190* p);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cLoader_LoadFireObjs(void* l, Pop_1C4190* p);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cLoader_FinalizeActivation(void* l);
 #endif /* merge_units */
+
 
 
 
@@ -3536,3 +3746,386 @@ DEFINE_TREE_NODE_FREE(std_tree_pair_cString16N_value_compare_cAllocator_pair_des
 static inline void merge_flush_func_001C4670(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C4670 */
+
+/*
+ * main/Loader: 10 files, 001C4750-001C4980
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin func_001C4750 */
+#pragma push /* merge_units */
+/* Construct an empty map with comparator byte *cmp. */
+Map* std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2(Map* m, unsigned char* cmp) {
+    m->count = 0;
+    m->head = 0;
+    m->cmp = *cmp;
+    m->hp = &m->head;
+    return m;
+}
+static inline void merge_flush_func_001C4750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4750 */
+
+/* merge_units: begin func_001C4770 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "vector_erase_destroy.h"
+#pragma pop
+
+#pragma cplusplus on
+struct K1C4770 { int w[4]; };
+struct N1C4770 { N1C4770* left; N1C4770* right; int color; K1C4770 key; };
+struct T1C4770 { int count; N1C4770* root; };
+struct R1C4770 { N1C4770* node; unsigned char inserted; };
+extern "C" {
+static const unsigned int dat_0048A320[2] = { 0x1, 0x0 };
+static const unsigned int dat_0048A328[2] = { 0 };
+int std_basic_string_char_char_traits_char_compare_basicstringR(const K1C4770* a, const K1C4770* b);
+struct TOTree; struct TONode; struct Val_1C4F20;
+TONode* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_2(TOTree* tree, TONode* parent, bool left, bool first, const Val_1C4F20* src); }
+static inline int K1C4770_less(const K1C4770* a, const K1C4770* b) { int r = std_basic_string_char_char_traits_char_compare_basicstringR(a, b) < 0; return r; }
+extern "C" void std_tree_pair_cString_value_compare_insert_one_pairR_2(R1C4770* out, T1C4770* t, const K1C4770* k)
+{
+    N1C4770* j;
+    N1C4770* y;
+    N1C4770* x;
+    bool left;
+    bool leftmost;
+    left = true;
+    leftmost = left;
+    j = 0;
+    y = (N1C4770*)&t->root;
+    x = t->root;
+
+    while (x) {
+        y = x;
+        if (K1C4770_less(k, &x->key)) {
+            x = x->left;
+            left = true;
+        } else {
+            j = x;
+            x = x->right;
+            left = false;
+            leftmost = false;
+        }
+    }
+    if (j == 0 || K1C4770_less(&j->key, k)) {
+        out->node = (N1C4770*)std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_2((TOTree*)t, (TONode*)y, left, leftmost, (const Val_1C4F20*)k);
+        out->inserted = (*(unsigned char*)dat_0048A320);
+    } else {
+        out->node = j;
+        out->inserted = (*(unsigned char*)dat_0048A328);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C4770(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4770 */
+
+/* merge_units: begin func_001C4890 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_ERASE_ELEMENT(E1C4890, 16)
+#include "keyed_copy.h"
+extern "C" {
+KcFlagged* std_msl_copy_cArray_int_copy(KcFlagged* first, KcFlagged* last, KcFlagged* dest);
+void cArray_int_dtor(E1C4890* elem, int flags);
+}
+namespace mu_func_001C4890 { extern "C" /* merge_units */
+E1C4890* std_vector_imp_cArray_int_erase(E1C4890Vector* self, E1C4890* first, E1C4890* last)
+{
+    if (first == last)
+        return first;
+    E1C4890* end = self->data + self->count;
+    int tailCount = end - last;
+    if (tailCount)
+        std_msl_copy_cArray_int_copy((KcFlagged*)last, (KcFlagged*)end, (KcFlagged*)first);
+    E1C4890* tail = first + tailCount;
+    while (tail < end) {
+        cArray_int_dtor(tail, -1);
+        ++tail;
+    }
+    self->count -= last - first;
+    return first;
+}
+} /* merge_units */
+#define std_vector_imp_cArray_int_erase mu_func_001C4890::std_vector_imp_cArray_int_erase /* merge_units */
+#undef std_vector_imp_cArray_int_erase /* merge_units */
+static inline void merge_flush_func_001C4890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4890 */
+
+/* merge_units: begin func_001C4980 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_FLAGGED_COPY(std_msl_copy_cArray_int_copy, std_vector_pod_int_opAssign)
+static inline void merge_flush_func_001C4980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4980 */
+
+/* merge_units: begin func_001C49F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma peephole off
+#pragma opt_loop_invariants off
+#include "tstr_types.h"
+
+struct E1C49F0 { int w[3]; unsigned char b; };
+struct V1C49F0 { unsigned int cap; unsigned int count; E1C49F0* data; };
+extern "C" {
+extern char D_0049F2C0[];
+extern char D_0049F358[];
+void std_vector_pod_int_ctor(E1C49F0* d, const E1C49F0* s);
+#if 0 /* merge_units */
+void std_copy_backward_cArray_int_copy_backward(E1C49F0* first, E1C49F0* last, E1C49F0* dlast);
+#endif /* merge_units */
+KcFlagged* std_copy_backward_cArray_int_copy_backward(KcFlagged* first, KcFlagged* last, KcFlagged* dest); /* merge_units */
+namespace mu_func_001C49F0 { extern "C" void std_copy_backward_cArray_int_copy_backward(E1C49F0* first, E1C49F0* last, E1C49F0* dlast); } /* merge_units */
+#define std_copy_backward_cArray_int_copy_backward mu_func_001C49F0::std_copy_backward_cArray_int_copy_backward /* merge_units */
+
+
+
+#if 0 /* merge_units */
+void std_fill_n_cArray_int_int_fill_n(E1C49F0* first, unsigned int n, const E1C49F0* value);
+#endif /* merge_units */
+struct E1C4; /* merge_units */
+void std_fill_n_cArray_int_int_fill_n(E1C4* d, int n, E1C4* s); /* merge_units */
+namespace mu_func_001C49F0 { extern "C" void std_fill_n_cArray_int_int_fill_n(E1C49F0* first, unsigned int n, const E1C49F0* value); } /* merge_units */
+#define std_fill_n_cArray_int_int_fill_n mu_func_001C49F0::std_fill_n_cArray_int_int_fill_n /* merge_units */
+
+
+
+#if 0 /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_11(V1C49F0* a, V1C49F0* b);
+#endif /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_11(PtrVec* a, PtrVec* b); /* merge_units */
+namespace mu_func_001C49F0 { extern "C" void std_swap_vectordeleterR_vectordeleterR_11(V1C49F0* a, V1C49F0* b); } /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_11 mu_func_001C49F0::std_swap_vectordeleterR_vectordeleterR_11 /* merge_units */
+
+
+
+
+void std_vector_deleter_cArray_int_dtor_5(V1C49F0* v, int flags);
+}
+static inline void Construct1C49F0(E1C49F0* p, const E1C49F0* src)
+{
+    if (p)
+        { std_vector_pod_int_ctor(p, src); p->b = src->b; }
+}
+
+namespace mu_func_001C49F0 { extern "C" /* merge_units */
+void std_vector_imp_cArray_int_insert(V1C49F0* v, E1C49F0* pos, unsigned int n, const E1C49F0* value)
+{
+    if (n == 0)
+        return;
+    if (n > 0x600000 || v->count > 0x600000 - n) {
+        Libc_Fprintf(D_00489738->stream, D_0049F2C0);
+        Libc_Abort();
+    }
+    if (v->count + n <= v->cap) {
+        unsigned int off_ = v->count * sizeof(E1C49F0); E1C49F0* data_ = v->data;
+        unsigned int after = ((E1C49F0*)((char*)data_ + off_)) - pos;
+        if (after < n) {
+            E1C49F0* p = ((E1C49F0*)((char*)data_ + off_));
+            for (; after < n; n--) {
+                Construct1C49F0(p, value);
+                p++;
+                v->count++;
+            }
+            for (E1C49F0* q = pos; q < ((E1C49F0*)((char*)data_ + off_)); q++, p++) {
+                Construct1C49F0(p, q);
+                v->count++;
+            }
+        } else {
+            E1C49F0* src = ((E1C49F0*)((char*)data_ + off_)) - n;
+            E1C49F0* dst = ((E1C49F0*)((char*)data_ + off_));
+            for (; src < ((E1C49F0*)((char*)data_ + off_)); src++, dst++) {
+                Construct1C49F0(dst, src);
+                v->count++;
+            }
+            if (((E1C49F0*)((char*)data_ + off_)) - (after - n) <= value && value < ((E1C49F0*)((char*)data_ + off_)))
+                value += n;
+            std_copy_backward_cArray_int_copy_backward(pos, pos + (after - n), ((E1C49F0*)((char*)data_ + off_)));
+        }
+        std_fill_n_cArray_int_int_fill_n(pos, n, value);
+    } else {
+        V1C49F0 tmp;
+        E1C49F0* dst;
+        unsigned int newCap;
+        E1C49F0** tdata;
+        E1C49F0* src;
+        unsigned int* tcount;
+        E1C49F0* srcEnd;
+        unsigned int need;
+        tcount = &tmp.count;
+        tdata = &tmp.data;
+        tmp.cap = 0;
+        *tcount = 0;
+        *tdata = 0;
+        need = v->count + n;
+        newCap = v->cap ? v->cap : 1;
+        while (need > newCap) {
+            if (newCap < 0x300000)
+                newCap *= 2;
+            else
+                newCap = 0x600000;
+        }
+        *tdata = (E1C49F0*)TStr_Alloc(newCap * sizeof(E1C49F0), D_0049F358, 0x5C);
+        tmp.cap = newCap;
+        src = v->data;
+        srcEnd = src + v->count;
+        dst = *tdata;
+        for (; src < pos; src++, dst++) {
+            Construct1C49F0(dst, src);
+            (*tcount)++;
+        }
+        for (; n; n--, dst++) {
+            Construct1C49F0(dst, value);
+            (*tcount)++;
+        }
+        for (; src < srcEnd; src++, dst++) {
+            Construct1C49F0(dst, src);
+            (*tcount)++;
+        }
+        std_swap_vectordeleterR_vectordeleterR_11(&tmp, v);
+        std_vector_deleter_cArray_int_dtor_5(&tmp, -1);
+    }
+}
+} /* merge_units */
+#define std_vector_imp_cArray_int_insert mu_func_001C49F0::std_vector_imp_cArray_int_insert /* merge_units */
+#undef std_copy_backward_cArray_int_copy_backward /* merge_units */
+#undef std_fill_n_cArray_int_int_fill_n /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_11 /* merge_units */
+#undef std_vector_imp_cArray_int_insert /* merge_units */
+static inline void merge_flush_func_001C49F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C49F0 */
+
+/* merge_units: begin func_001C4E00 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Loader.cc
+ */
+
+
+/* Swap the contents of two pointer vectors. */
+void std_swap_vectordeleterR_vectordeleterR_11(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+static inline void merge_flush_func_001C4E00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4E00 */
+
+/* merge_units: begin func_001C4E40 */
+#pragma push /* merge_units */
+typedef struct E1C4 { int a[3]; unsigned char c; char pad[3]; } E1C4;
+#if 0 /* merge_units */
+extern void std_vector_pod_int_opAssign(E1C4* d, E1C4* s);
+#endif /* merge_units */
+
+
+
+
+void std_fill_n_cArray_int_int_fill_n(E1C4* d, int n, E1C4* s)
+{ extern void std_vector_pod_int_opAssign(E1C4* d, E1C4* s); /* merge_units */
+    while (n != 0) {
+        std_vector_pod_int_opAssign(d, s);
+        d->c = s->c;
+        n--;
+        d++;
+    }
+}
+static inline void merge_flush_func_001C4E40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4E40 */
+
+/* merge_units: begin func_001C4EA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_FLAGGED_COPY_BACKWARD(std_copy_backward_cArray_int_copy_backward, std_vector_pod_int_opAssign)
+static inline void merge_flush_func_001C4EA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4EA0 */
+
+/* merge_units: begin func_001C4F10 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Loader.cc
+ */
+
+
+/* Clear the element count. */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_001C4F10 { extern "C" /* merge_units */
+void std_vector_deleter_cString4_clear(PtrVec* v) {
+    v->count = 0;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_vector_deleter_cString4_clear mu_func_001C4F10::std_vector_deleter_cString4_clear /* merge_units */
+#undef std_vector_deleter_cString4_clear /* merge_units */
+static inline void merge_flush_func_001C4F10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4F10 */
+
+/* merge_units: begin func_001C4F20 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_insert_obj.h"
+struct Val_1C4F20 { int a, b, c; int d; };
+extern "C" {
+extern char D_0049F2E0[];
+#if 0 /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s);
+#endif /* merge_units */
+namespace mu_func_001C4F20 { extern "C" void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s); } /* merge_units */
+#define std_basic_string_char_char_traits_char_ctor_basicstringR mu_func_001C4F20::std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
+
+void std_red_black_tree_1_balance_insert(void* node, void* root);
+}
+extern "C" TONode* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_2(TOTree* tree, TONode* parent, bool left, bool first, const Val_1C4F20* src)
+{
+    if (tree->count > 0xFFFFFFFFU - 1) {
+        Libc_Fprintf(D_00489738->stream, D_0049F2E0);
+        Libc_Abort();
+    }
+    TONode* node = (TONode*)TStr_Alloc(0x1C, "allocator.hh", 0x5C);
+    Val_1C4F20* v = (Val_1C4F20*)node->value;
+    if (v) {
+        std_basic_string_char_char_traits_char_ctor_basicstringR(v, src);
+        v->d = src->d;
+    }
+    node->right = 0;
+    node->left = 0;
+    node->parentAndColor = (unsigned int)parent | (node->parentAndColor & 1);
+    if (left)
+        parent->left = node;
+    else
+        parent->right = node;
+    tree->count++;
+    std_red_black_tree_1_balance_insert(node, tree->root);
+    if (first)
+        tree->leftmost = node;
+    return node;
+}
+#undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
+static inline void merge_flush_func_001C4F20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4F20 */

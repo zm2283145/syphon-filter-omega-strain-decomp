@@ -1245,15 +1245,6 @@
       "D_004DC970"
     ]
   },
-  "main/Loader/Loader": {
-    "merge_data/d_0048A320": [
-      "dat_0048A320",
-      "dat_0048A328"
-    ],
-    "merge_data/d_0049F348": [
-      "@369"
-    ]
-  },
   "SFOGame/Source/gameSound_msg": {
     "merge_data/d_004A40E0": [
       "@30"
@@ -4423,6 +4414,10 @@
     ]
   },
   "SFOGame/Source/Loader": {
+    "merge_data/d_0048A320": [
+      "dat_0048A320",
+      "dat_0048A328"
+    ],
     "merge_data/d_0049ECC8": [
       "D_0049ECC8"
     ],
@@ -4479,6 +4474,9 @@
     "merge_data/d_0049F290": [
       "@2244",
       "@2245"
+    ],
+    "merge_data/d_0049F348": [
+      "@2752"
     ],
     "merge_data/d_0049F368": [
       "D_0049F368"

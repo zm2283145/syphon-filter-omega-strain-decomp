@@ -153,7 +153,7 @@ static inline void merge_flush_func_0014D3D0(void) {} /* merge_units */
 typedef struct RefHolder { char pad[0x50]; Tracked* obj; int serial; } RefHolder;
 
 /* Returns the referenced object at +0x50 if it is still the same instance (serial matches), else 0. */
-Tracked* func_0014D410(RefHolder* self)
+Tracked* TrackedRef_GetIfValid(RefHolder* self)
 {
     Tracked* obj = self->obj;
     unsigned char valid = 1;

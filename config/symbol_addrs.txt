@@ -363,6 +363,7 @@ cNPC_IsTargetVisible = 0x0014D310; // type:func
 cNPC_UseCurrentLookAt = 0x0014D390; // type:func
 cNPC_v27 = 0x0014D3B0; // type:func
 cNPC_GetRawTravelSpeed = 0x0014D3C0; // type:func
+TrackedRef_GetIfValid = 0x0014D410; // type:func
 cNPC_ResumeMovement = 0x0014D470; // type:func
 cNPC_StopMovement = 0x0014D4D0; // type:func
 cNPC_GetTravelSpeed_void = 0x0014D670; // type:func

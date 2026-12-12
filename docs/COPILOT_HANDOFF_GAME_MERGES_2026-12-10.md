@@ -14,6 +14,25 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 128: HumanCollision reduction and tracked-reference getter name
+
+`humanCollision_3.c` absorbs `humanCollision_9.c`, leaving six active
+sources and keeping its matched 18-byte owned data block in both regions.
+The older edge-group caller retains its own declaration view without
+changing the exported function or its compiled call. The Korean hunks
+now point to the surviving source.
+
+`func_0014D410` is now `TrackedRef_GetIfValid` in the active sources and
+all three symbol maps. This is a descriptive name for the getter that
+returns the tracked object only when its saved instance serial is valid.
+
+The US executable is byte-identical to retail. Both regional checks kept
+all 8,466 physical data block statuses and the prior code matches, and
+the Korean check retained both data anchors. All three ByteMatch reports
+were regenerated.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round128`.
+
 ## Round 127: AI reduction and path destructor name
 
 `ai_2.c` absorbs `ai_8.c`, leaving four active AI sources and retaining

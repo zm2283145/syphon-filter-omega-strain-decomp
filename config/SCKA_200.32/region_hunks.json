@@ -238264,9 +238264,14 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1903,
   "before": [
+   "#undef cVector_ctor_float_float_float_float /* merge_units */",
+   "static inline void merge_flush_func_001EC850(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001EC850 */",
+   "",
    "/*"
   ],
   "old": [
@@ -238280,7 +238285,7 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_001E1D00 */",
+   "/* merge_units: begin func_001ED0E0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -238293,8 +238298,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 7,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1908,
   "before": [
    "/*",
    " * SFOGame/Source/humanCollision: 9 files, 001ED0E0-001ED8A0",
@@ -238311,24 +238316,24 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
-   "#pragma peephole off",
+   "int cArray_cEdgeGroup_ConstIterator_opNe(Iter* a, Iter* b) {",
+   "    return !(a->p == b->p);",
+   "}",
    "",
-   "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
-   ""
+   "Iter16* cArray_cEdgeGroup_ConstIterator_opInc(Iter16* it) {"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */"
+   "int cArray_cEdgeGroup_ConstIterator_opNe(Iter* a, Iter* b) {",
+   "    return !(a->p == b->p);",
+   "}",
+   "",
+   "Iter16* cArray_cEdgeGroup_ConstIterator_opInc(Iter16* it) {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 9,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1910,
   "before": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
@@ -238339,72 +238344,72 @@
   ],
   "old": [],
   "new": [
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */",
-   ""
-  ],
-  "after": [
-   "#include \"types.h\"",
-   "#pragma peephole off",
-   "",
-   "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
-   "",
-   "/* Copies a quadword into the object's field at +0x30. */"
-  ],
-  "after_new": [
-   "#include \"types.h\"",
-   "",
    "int cArray_cEdgeGroup_ConstIterator_opNe(Iter* a, Iter* b) {",
    "    return !(a->p == b->p);",
    "}",
+   "",
+   "Iter16* cArray_cEdgeGroup_ConstIterator_opInc(Iter16* it) {",
+   "    it->p += 16;"
+  ],
+  "after": [
+   "    return it;",
+   "}",
+   "static inline void merge_flush_func_001ED0E0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001ED0E0 */",
+   ""
+  ],
+  "after_new": [
+   "    return it;",
+   "}",
+   "static inline void merge_flush_func_001ED0E0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001ED0E0 */",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 16,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1917,
   "before": [
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */",
+   "    return !(a->p == b->p);",
+   "}",
    "",
-   "#include \"types.h\""
+   "Iter16* cArray_cEdgeGroup_ConstIterator_opInc(Iter16* it) {",
+   "    it->p += 16;",
+   "    return it;"
   ],
   "old": [
    "#pragma peephole off"
   ],
   "new": [],
   "after": [
+   "}",
+   "static inline void merge_flush_func_001ED0E0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001ED0E0 */",
    "",
-   "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
-   "",
-   "/* Copies a quadword into the object's field at +0x30. */",
-   "void cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
-   "{"
+   "/* merge_units: begin func_001ED120 */"
   ],
   "after_new": [
-   "",
-   "int cArray_cEdgeGroup_ConstIterator_opNe(Iter* a, Iter* b) {",
-   "    return !(a->p == b->p);",
    "}",
+   "static inline void merge_flush_func_001ED0E0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001ED0E0 */",
    "",
-   "Iter16* cArray_cEdgeGroup_ConstIterator_opInc(Iter16* it) {"
+   "/* merge_units: begin func_001ED120 */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 17,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1910,
   "before": [
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "#include \"types.h\"",
-   ""
+   "/* merge_units: begin func_001ED0E0 */",
+   "#pragma push /* merge_units */"
   ],
   "old": [
    "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;"
@@ -238432,11 +238437,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 21,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1914,
   "before": [
-   "#include \"types.h\"",
-   "",
+   "/* merge_units: begin func_001ED0E0 */",
+   "#pragma push /* merge_units */",
    "int cArray_cEdgeGroup_ConstIterator_opNe(Iter* a, Iter* b) {",
    "    return !(a->p == b->p);",
    "}",
@@ -238471,8 +238476,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 25,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1918,
   "before": [
    "}",
    "",
@@ -238505,8 +238510,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 27,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1920,
   "before": [
    "Iter16* cArray_cEdgeGroup_ConstIterator_opInc(Iter16* it) {",
    "    it->p += 16;",
@@ -238539,8 +238544,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 29,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1922,
   "before": [
    "    return it;",
    "}",
@@ -238573,8 +238578,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 31,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 1924,
   "before": [
    "static inline void merge_flush_func_001ED0E0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -238622,9 +238627,24 @@
    "struct cCollisionEdge { char pad[0x50]; EL edgeLocator; };",
    "struct cEdgeGroup;",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "cCollisionEdge* const* std_vector_imp_cCollisionEdgePtr_1_begin(const cEdgeGroup* v);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001ED120 { extern \"C\" cCollisionEdge* const* std_vector_imp_cCollisionEdgePtr_1_begin(const cEdgeGroup* v); } /* merge_units */",
+   "#define std_vector_imp_cCollisionEdgePtr_1_begin mu_func_001ED120::std_vector_imp_cCollisionEdgePtr_1_begin /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "cCollisionEdge* const* std_vector_imp_cCollisionEdgePtr_1_end(const cEdgeGroup* v);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001ED120 { extern \"C\" cCollisionEdge* const* std_vector_imp_cCollisionEdgePtr_1_end(const cEdgeGroup* v); } /* merge_units */",
+   "#define std_vector_imp_cCollisionEdgePtr_1_end mu_func_001ED120::std_vector_imp_cCollisionEdgePtr_1_end /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "WI std_vector_cCollisionEdgePtr_pointer2iterator(const cEdgeGroup* v, cCollisionEdge* const* const& p);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001ED120 { extern \"C\" WI std_vector_cCollisionEdgePtr_pointer2iterator(const cEdgeGroup* v, cCollisionEdge* const* const& p); } /* merge_units */",
+   "#define std_vector_cCollisionEdgePtr_pointer2iterator mu_func_001ED120::std_vector_cCollisionEdgePtr_pointer2iterator /* merge_units */",
+   "",
    "unsigned char cEdgeGroup_IsEdgeInsideGroup(const cEdgeGroup* self, const cCollisionEdge& inputEdge);",
    "}",
    "static inline WI vbegin(const cEdgeGroup* self) { return std_vector_cCollisionEdgePtr_pointer2iterator(self, std_vector_imp_cCollisionEdgePtr_1_begin(self)); }",
@@ -238646,33 +238666,36 @@
    "    }",
    "    return false;",
    "}",
+   "#undef std_vector_imp_cCollisionEdgePtr_1_begin /* merge_units */",
+   "#undef std_vector_imp_cCollisionEdgePtr_1_end /* merge_units */",
+   "#undef std_vector_cCollisionEdgePtr_pointer2iterator /* merge_units */",
    "static inline void merge_flush_func_001ED120(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001ED120 */"
   ],
   "after": [
    "",
-   "#include \"loose00_types.h\"",
-   "",
-   "/* Iterator dereference (returns *it). */",
-   "extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_4(TableOwner* owner, char** it);",
-   ""
+   "/* merge_units: begin func_001ED210 */",
+   "#pragma push /* merge_units */",
+   "FlagElem16* cArray_cEdgeGroup_ConstIterator_opMul(FlagElem16Iter* it) {",
+   "    return it->p;",
+   "}"
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_001ED210 */",
    "#pragma push /* merge_units */",
-   "#include \"loose00_types.h\"",
-   "",
-   "FlagElem16* cArray_cEdgeGroup_ConstIterator_opMul(FlagElem16Iter* it) {"
+   "FlagElem16* cArray_cEdgeGroup_ConstIterator_opMul(FlagElem16Iter* it) {",
+   "    return it->p;",
+   "}"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 90,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2001,
   "before": [
-   "    return false;",
-   "}",
+   "#undef std_vector_imp_cCollisionEdgePtr_1_end /* merge_units */",
+   "#undef std_vector_cCollisionEdgePtr_pointer2iterator /* merge_units */",
    "static inline void merge_flush_func_001ED120(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001ED120 */",
@@ -238684,32 +238707,32 @@
    "#pragma push /* merge_units */"
   ],
   "after": [
-   "#include \"loose00_types.h\"",
-   "",
    "/* Iterator dereference (returns *it). */",
    "extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_4(TableOwner* owner, char** it);",
    "",
-   "float cCollisionFace_NormalScale(Unk001E1D10* self) {"
+   "float cCollisionFace_NormalScale(Unk001E1D10* self) {",
+   "/* End iterator of an array of 16-byte elements. */",
+   "void cArray_cEdgeGroup_End_void_2(FlagElem16Iter* out, Vec16Array* v) {"
   ],
   "after_new": [
-   "#include \"loose00_types.h\"",
-   "",
    "FlagElem16* cArray_cEdgeGroup_ConstIterator_opMul(FlagElem16Iter* it) {",
    "    return it->p;",
    "}",
-   ""
+   "",
+   "/* End iterator of an array of 16-byte elements. */",
+   "void cArray_cEdgeGroup_End_void_2(FlagElem16Iter* out, Vec16Array* v) {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 94,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2003,
   "before": [
+   "static inline void merge_flush_func_001ED120(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
    "/* merge_units: end func_001ED120 */",
    "",
    "/* merge_units: begin func_001ED210 */",
-   "#pragma push /* merge_units */",
-   "#include \"loose00_types.h\"",
-   ""
+   "#pragma push /* merge_units */"
   ],
   "old": [
    "/* Iterator dereference (returns *it). */",
@@ -238738,11 +238761,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 98,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2007,
   "before": [
-   "#include \"loose00_types.h\"",
-   "",
+   "/* merge_units: begin func_001ED210 */",
+   "#pragma push /* merge_units */",
    "FlagElem16* cArray_cEdgeGroup_ConstIterator_opMul(FlagElem16Iter* it) {",
    "    return it->p;",
    "}",
@@ -238775,8 +238798,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 103,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2012,
   "before": [
    "",
    "/* End iterator of an array of 16-byte elements. */",
@@ -238812,8 +238835,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 106,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2015,
   "before": [
    "    out->p = v->data + v->count;",
    "}",
@@ -238832,11 +238855,11 @@
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
    "",
-   "struct V {",
+   "struct V_001ED250 {",
    "    float x, y, z, w;",
-   "    V() {}",
-   "    V(const V& o) { V* pd = this; const V* ps = &o; asm volatile { lq ps, 0(ps); sq ps, 0(pd) } }",
-   "    V& operator=(const V& o) { V* pd = this; const V* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } return *this; }",
+   "    V_001ED250() {}",
+   "    V_001ED250(const V_001ED250& o) { V_001ED250* pd = this; const V_001ED250* ps = &o; asm volatile { lq ps, 0(ps); sq ps, 0(pd) } }",
+   "    V_001ED250& operator=(const V_001ED250& o) { V_001ED250* pd = this; const V_001ED250* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } return *this; }",
    "} __attribute__((aligned(16)));",
    "",
    "struct Mask { int w[1]; };",
@@ -238844,13 +238867,13 @@
    "struct Range { float lo, hi; bool Contains(float v) const { bool r = false; if (!(v < lo) && v <= hi) r = true; return r; } };",
    "struct Loc { int a, b, c, d; } __attribute__((aligned(16)));",
    "struct Edge {",
-   "    V v0;            /* 00 */",
-   "    V v1;            /* 10 */",
-   "    V v2;            /* 20 */",
+   "    V_001ED250 v0;            /* 00 */",
+   "    V_001ED250 v1;            /* 10 */",
+   "    V_001ED250 v2;            /* 20 */",
    "    Flags flags;     /* 30 */",
    "    float len;       /* 34 */",
-   "    V dir;           /* 40 */",
-   "    V loc;           /* 50 */",
+   "    V_001ED250 dir;           /* 40 */",
+   "    V_001ED250 loc;           /* 50 */",
    "};",
    "struct SingleResult { int a, b; };",
    "struct LedgeValidator { SingleResult up; SingleResult down; void* faces; };",
@@ -238871,9 +238894,9 @@
    "    unsigned char mClimbingEdgeFound;     /* 32 */",
    "    Edge mClimbingEdge;           /* 40 */",
    "    Mask mSubtypes;               /* A0 */",
-   "    V mPerp;                      /* B0 */",
-   "    V mStart;                     /* C0 */",
-   "    V mClimb;                     /* D0 */",
+   "    V_001ED250 mPerp;                      /* B0 */",
+   "    V_001ED250 mStart;                     /* C0 */",
+   "    V_001ED250 mClimb;                     /* D0 */",
    "    float mMaxZ;                  /* E0 */",
    "    float mCos;                   /* E4 */",
    "};",
@@ -238887,12 +238910,14 @@
    "namespace mu_func_001ED250 { extern \"C\" int cBitArray_19_opCompl(Mask* out, Mask* a); } /* merge_units */",
    "#define cBitArray_19_opCompl mu_func_001ED250::cBitArray_19_opCompl /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "bool cBitArray_19_opEq(Mask* a, Mask* b);",
    "#endif /* merge_units */",
    "int cBitArray_19_opEq(const int* a, const int* b); /* merge_units */",
    "namespace mu_func_001ED250 { extern \"C\" bool cBitArray_19_opEq(Mask* a, Mask* b); } /* merge_units */",
    "#define cBitArray_19_opEq mu_func_001ED250::cBitArray_19_opEq /* merge_units */",
+   "",
    "",
    "void* cBitArray_19_dtor(Mask* self, short flag);",
    "#if 0 /* merge_units */",
@@ -238903,6 +238928,7 @@
    "namespace mu_func_001ED250 { extern \"C\" int cBitArray_5_opAnd(Mask* out, Mask* a, Mask* b); } /* merge_units */",
    "#define cBitArray_5_opAnd mu_func_001ED250::cBitArray_5_opAnd /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int cBitArray_5_opCompl(Mask* out, Mask* a);",
    "#endif /* merge_units */",
@@ -238912,30 +238938,30 @@
   ],
   "after": [
    "",
-   "/* Bit 7 of byte +0x0C. */",
-   "int cCollisionModel_Face_IsReceiveReflection(unsigned char* flags) {",
-   "    return (flags[12] & 128) != 0;",
-   "}",
-   ""
-  ],
-  "after_new": [
    "",
    "#if 0 /* merge_units */",
    "bool cBitArray_5_opEq(Mask* a, Mask* b);",
    "#endif /* merge_units */",
-   "int cBitArray_5_opEq(int* a, int* b); /* merge_units */",
-   "namespace mu_func_001ED250 { extern \"C\" bool cBitArray_5_opEq(Mask* a, Mask* b); } /* merge_units */"
+   "int cBitArray_5_opEq(int* a, int* b); /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "bool cBitArray_5_opEq(Mask* a, Mask* b);",
+   "#endif /* merge_units */",
+   "int cBitArray_5_opEq(int* a, int* b); /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 192,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2105,
   "before": [
-   "int cBitArray_5_opCompl(Mask* out, Mask* a);",
    "#endif /* merge_units */",
    "int cBitArray_5_opCompl(int* dst, int* src); /* merge_units */",
    "namespace mu_func_001ED250 { extern \"C\" int cBitArray_5_opCompl(Mask* out, Mask* a); } /* merge_units */",
    "#define cBitArray_5_opCompl mu_func_001ED250::cBitArray_5_opCompl /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -238952,38 +238978,39 @@
    "#define cBitArray_5_opEq mu_func_001ED250::cBitArray_5_opEq /* merge_units */",
    "",
    "",
+   "",
    "void* cBitArray_5_dtor(Mask* self, short flag);",
-   "V CalculateUnitEdgeOutwardXYNormal(const Edge* e);",
-   "Mask* cLedgeValidator_cSingleResult_Validate(SingleResult* r, const V& p, const V& n, const V& d, void* faces);",
+   "V_001ED250 CalculateUnitEdgeOutwardXYNormal(const Edge* e);",
+   "Mask* cLedgeValidator_cSingleResult_Validate(SingleResult* r, const V_001ED250& p, const V_001ED250& n, const V_001ED250& d, void* faces);",
    "int cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSubtypes(Mask* out, void* self, Mask* q);",
    "void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(Info* self, LedgeValidator& lv, Mask* subtypes,",
-   "    const Edge& edge, const V& xyPerp, const V& startPt, const V& climbPoint, float zHeight, const V& refDir,",
+   "    const Edge& edge, const V_001ED250& xyPerp, const V_001ED250& startPt, const V_001ED250& climbPoint, float zHeight, const V_001ED250& refDir,",
    "    bool isInAir, bool doValidation);"
   ],
   "after": [
    "}",
    "",
-   "/* Bit 7 of byte +0x0B. */",
-   "int cCollisionModel_Face_IsReceiveShadow(unsigned char* flags) {",
-   "    return (flags[11] & 128) != 0;",
-   "}"
+   "static inline float Dot3_001ED250(const V_001ED250* a, const V_001ED250* b) {",
+   "    int rv0;",
+   "    float ret = 0.0f;",
+   "    asm {"
   ],
   "after_new": [
    "}",
    "",
-   "static inline float Dot3(const V* a, const V* b) {",
+   "static inline float Dot3_001ED250(const V_001ED250* a, const V_001ED250* b) {",
    "    int rv0;",
    "    float ret = 0.0f;",
    "    asm {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 209,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2123,
   "before": [
    "int cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSubtypes(Mask* out, void* self, Mask* q);",
    "void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(Info* self, LedgeValidator& lv, Mask* subtypes,",
-   "    const Edge& edge, const V& xyPerp, const V& startPt, const V& climbPoint, float zHeight, const V& refDir,",
+   "    const Edge& edge, const V_001ED250& xyPerp, const V_001ED250& startPt, const V_001ED250& climbPoint, float zHeight, const V_001ED250& refDir,",
    "    bool isInAir, bool doValidation);",
    "}",
    ""
@@ -238994,7 +239021,7 @@
    "    return (flags[11] & 128) != 0;"
   ],
   "new": [
-   "static inline float Dot3(const V* a, const V* b) {",
+   "static inline float Dot3_001ED250(const V_001ED250* a, const V_001ED250* b) {",
    "    int rv0;",
    "    float ret = 0.0f;",
    "    asm {",
@@ -239011,7 +239038,7 @@
    "    }",
    "    return ret;",
    "}",
-   "static inline float Dot3b(const V* a, const V* b) {",
+   "static inline float Dot3b(const V_001ED250* a, const V_001ED250* b) {",
    "    int rv0;",
    "    int rv1;",
    "    float ret = 0.0f;",
@@ -239029,7 +239056,7 @@
    "    }",
    "    return ret;",
    "}",
-   "static inline float LenSq(const V* a) {",
+   "static inline float LenSq(const V_001ED250* a) {",
    "    int rv0;",
    "    float ret;",
    "    asm {",
@@ -239047,10 +239074,10 @@
   "after": [
    "}",
    "",
-   "int cCollisionModel_Face_IsCamPassThru(void) {",
-   "    return 0;",
-   "}",
-   ""
+   "static inline bool MaskEq(Mask* a, Mask* b)",
+   "{",
+   "    int i;",
+   "    for (i = 0; i < 1; i++) {"
   ],
   "after_new": [
    "}",
@@ -239062,8 +239089,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 260,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2174,
   "before": [
    "        qmfc2.ni rv0, vf4",
    "        mtc1 rv0, ret",
@@ -239103,8 +239130,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 268,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2182,
   "before": [
    "    int i;",
    "    for (i = 0; i < 1; i++) {",
@@ -239127,7 +239154,7 @@
   "after": [
    "",
    "int cCollisionModel_GetXform(Unk001E1D60** self) {",
-   "    return (*self)->unk50;",
+   "    const Edge& edge, const V_001ED250& xyPerp, const V_001ED250& startPt, const V_001ED250& climbPoint, float zHeight, const V_001ED250& refDir,",
    "}",
    "",
    "void* cVector_W(char* self) {"
@@ -239135,15 +239162,15 @@
   "after_new": [
    "",
    "void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(Info* self, LedgeValidator& lv, Mask* subtypes,",
-   "    const Edge& edge, const V& xyPerp, const V& startPt, const V& climbPoint, float zHeight, const V& refDir,",
+   "    const Edge& edge, const V_001ED250& xyPerp, const V_001ED250& startPt, const V_001ED250& climbPoint, float zHeight, const V_001ED250& refDir,",
    "    bool isInAir, bool doValidation)",
    "{",
    "    Mask r;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 277,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2191,
   "before": [
    "static inline float MaxF(float x, float y) { asm { max.s x, x, y } return x; }",
    "static inline float MinF(float x, float y) { asm { min.s x, x, y } return x; }",
@@ -239158,7 +239185,7 @@
   ],
   "new": [
    "void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(Info* self, LedgeValidator& lv, Mask* subtypes,",
-   "    const Edge& edge, const V& xyPerp, const V& startPt, const V& climbPoint, float zHeight, const V& refDir,",
+   "    const Edge& edge, const V_001ED250& xyPerp, const V_001ED250& startPt, const V_001ED250& climbPoint, float zHeight, const V_001ED250& refDir,",
    "    bool isInAir, bool doValidation)",
    "{",
    "    Mask r;",
@@ -239178,13 +239205,13 @@
    "            cBitArray_19_dtor(&a1, -1);",
    "            cBitArray_19_dtor(&c1, -1);",
    "            if (ok1 && !(zHeight <= self->mMaxZ) && self->zR.Contains(zHeight)) {",
-   "                V n = CalculateUnitEdgeOutwardXYNormal(&edge);",
+   "                V_001ED250 n = CalculateUnitEdgeOutwardXYNormal(&edge);",
    "                float cosAngle = Dot3b(&refDir, &n);",
    "                if (!self->flip) cosAngle = -cosAngle;",
    "                { float lo = -1.0f; float hi = 1.0f; cosAngle = Clamp2(cosAngle, lo, hi); }",
    "                if (self->cR.Contains(cosAngle)) {",
    "                    float xyDistSquared = LenSq(&xyPerp);",
-   "                    float d = xyDistSquared * (Dot3(&xyPerp, &n) > 0.0f ? 1.0f : -1.0f);",
+   "                    float d = xyDistSquared * (Dot3_001ED250(&xyPerp, &n) > 0.0f ? 1.0f : -1.0f);",
    "                    if (self->flip) d = -d;",
    "                    if (self->dR.Contains(d) && (self->mDetectForWhileInAir || !isInAir)) {",
    "                        unsigned char hasBeenValidated;",
@@ -239192,7 +239219,7 @@
    "                            Mask* testResults;",
    "                            bool e;",
    "                            int i;",
-   "                            const V& dir = edge.dir;",
+   "                            const V_001ED250& dir = edge.dir;",
    "                            testResults = self->flip ? cLedgeValidator_cSingleResult_Validate(&lv.down, climbPoint, n, dir, lv.faces)",
    "                                                     : cLedgeValidator_cSingleResult_Validate(&lv.up, climbPoint, n, dir, lv.faces);",
    "                            cBitArray_5_opAnd(&t2, testResults, &self->mC);",
@@ -239236,11 +239263,11 @@
   ],
   "after": [
    "}",
-   "",
-   "void* cVector_W(char* self) {",
-   "    return self + 12;",
-   "}",
-   ""
+   "#undef cBitArray_19_opCompl /* merge_units */",
+   "#undef cBitArray_19_opEq /* merge_units */",
+   "#undef cBitArray_5_opAnd /* merge_units */",
+   "#undef cBitArray_5_opCompl /* merge_units */",
+   "#undef cBitArray_5_opEq /* merge_units */"
   ],
   "after_new": [
    "}",
@@ -239252,8 +239279,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 354,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2268,
   "before": [
    "                    }",
    "                }",
@@ -239291,8 +239318,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 363,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2277,
   "before": [
    "#undef cBitArray_5_opCompl /* merge_units */",
    "#undef cBitArray_5_opEq /* merge_units */",
@@ -239336,8 +239363,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 375,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2289,
   "before": [
    "        if (a[i] != b[i]) {",
    "            return 0;",
@@ -239370,8 +239397,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 379,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2293,
   "before": [
    "    return 1;",
    "}",
@@ -239421,8 +239448,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 395,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2309,
   "before": [
    "    return 0;",
    "}",
@@ -239471,8 +239498,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 411,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2325,
   "before": [
    "extern \"C\" int cBitArray_5_opAnd(BitsD8D0* out, const BitsD8D0& a, const BitsD8D0& b) {",
    "    BitsD8D0 t(a);",
@@ -239505,8 +239532,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 413,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2327,
   "before": [
    "    t &= b;",
    "    *out = t;",
@@ -239539,8 +239566,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 415,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2329,
   "before": [
    "    return 0;",
    "}",
@@ -239573,8 +239600,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 417,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2331,
   "before": [
    "static inline void merge_flush_func_001ED820(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -239632,8 +239659,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 419,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2333,
   "before": [
    "/* merge_units: end func_001ED820 */",
    "",
@@ -239678,8 +239705,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 424,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2338,
   "before": [
    "{",
    "    int i;",
@@ -239724,8 +239751,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 441,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2355,
   "before": [
    "    volatile int inverted;",
    "    value = *src;",
@@ -239750,8 +239777,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_9.c",
-  "line": 443,
+  "file": "src/SFOGame/Source/humanCollision_3.c",
+  "line": 2357,
   "before": [
    "    inverted = ~value;",
    "    *dst = inverted;",
@@ -272868,7 +272895,7 @@
    "void cCollisionFace_ctor_void(void* p);",
    "void cCharActionMsg_dtor(void* p, int f);",
    "void cMatrix_ctor_cMatrixR_cVectorR(void* d, void* m, void* p);",
-   "int func_0014D410(int v);",
+   "int TrackedRef_GetIfValid(int v);",
    "int func_0014D450(int v);",
    "int func_0014D460(char* a);",
    "void cObjectId_ctor_cObjectIdR(void* d, void* s);",
@@ -273951,7 +273978,7 @@
    "                                cLosRequestMessage_MakeSureWValuesAreCorrect(ep);",
    "                                }",
    "                                svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);",
-   "                                v = func_0014D410(func_0014D450(func_0014D460(a)));",
+   "                                v = TrackedRef_GetIfValid(func_0014D450(func_0014D460(a)));",
    "                                if (v) LosProvider_SeedRegion(func_001AE360(svc), v);",
    "                                VO_(svc)->f01(&ev1);",
    "                                VO_(svc)->f01(&ev2);",
@@ -275657,7 +275684,7 @@
    "void* cSystemContainer_GetSystem(void* a, void* b);",
    "void* func_0014D460(Act* a);",
    "void* func_0014D450(void* a);",
-   "void* func_0014D410(void* a);",
+   "void* TrackedRef_GetIfValid(void* a);",
    "void* func_001AE360(void* a);",
    "void LosProvider_SeedRegion(void* p, void* r);",
    "int cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(void* mgr, Hit* a, Query* b, const V& c, const V& d, void* e1, void* e2, int g, unsigned char h, unsigned char i, int j, unsigned char k);",
@@ -275759,7 +275786,7 @@
    "            if (dead) {",
    "                if (!((F3034(self) >> 1) & 1)) {",
    "                    void* los = cSystemContainer_GetSystem(g_Game, g_LosCheckService);",
-   "                    void* reg = func_0014D410(func_0014D450(func_0014D460(self)));",
+   "                    void* reg = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self)));",
    "                    if (reg) LosProvider_SeedRegion(func_001AE360(los), reg);",
    "                    Hit hit;",
    "                    Query q;",
@@ -316759,7 +316786,7 @@
    "void cPathNavigator_UpdateGobjBeingTransported(cPathNavigator*, int);",
    "void* func_0014D460(void*);",
    "void* func_0014D450(void*);",
-   "cGOBJ* func_0014D410(void*);",
+   "cGOBJ* TrackedRef_GetIfValid(void*);",
    "void cPlane_dtor(void*, int);",
    "void __register_global_object(void*, void*, void*);",
    "void NpcAi_GroundActor(cGOBJ*, unsigned char, int, float);",
@@ -316971,7 +316998,7 @@
   ],
   "after": [
    "        {",
-   "            cGOBJ* t = func_0014D410(func_0014D450(func_0014D460(self->mGobj)));",
+   "            cGOBJ* t = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self->mGobj)));",
    "            if (!t || !t->IsActiveAndNotStreaming())",
    "                self->inActiveSector = 0;",
    "        }",
@@ -316979,7 +317006,7 @@
   ],
   "after_new": [
    "        {",
-   "            cGOBJ* t = func_0014D410(func_0014D450(func_0014D460(self->mGobj)));",
+   "            cGOBJ* t = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self->mGobj)));",
    "            if (!t || !t->IsActiveAndNotStreaming())",
    "                self->inActiveSector = 0;",
    "        }",
@@ -317002,7 +317029,7 @@
    "            p = cMemMan_Allocate(0, 0x30, D_0049C080, 0x1CC);"
   ],
   "new": [
-   "            cGOBJ* t = func_0014D410(func_0014D450(func_0014D460(self->mGobj)));",
+   "            cGOBJ* t = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self->mGobj)));",
    "            if (!t || !t->IsActiveAndNotStreaming())",
    "                self->inActiveSector = 0;",
    "        }",

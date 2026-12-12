@@ -866,6 +866,16 @@ matches, but a data relocation target differs); `mismatch`.
   All 67 pointers across the three tables match. These methods have
   no US counterparts and add no weighted function credit.
 
+* **Round 51 (game round 216).** `func_002C7CB0` (0x390 bytes at
+  0x002A5790) waits for controller and memory card prompts before
+  testing the splash timer and animation. The controller check uses
+  the same state views as `GuiCommonCanvas_NextFrame`. The loading
+  screen opens the controller and memory card dialogs in
+  `FrontEnd_SetLoadingScreen` (0x568 bytes at 0x002A5B20).
+  The 20-byte callback at 0x002A6090 records whether the response
+  was 0x1A. The two US counterparts contribute 772 weighted bytes.
+  The callback is Korean-only.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -897,7 +907,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 50 verifies 758 of 765 region-specific functions and 14,335 of 14,342 overall.
+Round 51 verifies 760 of 765 region-specific functions and 14,337 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

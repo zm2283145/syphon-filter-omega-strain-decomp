@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 216: Join NPCInfoObject updates and match the Korean loading screen
+
+NPCInfoObject now contains ten original blocks through 0x00432F50.
+The pending-update functions share a namespace for their typed views
+and keep C linkage. The inventory has 214 of 271 named game modules
+in one file, 57 split, 531 active game files and 260 joins remaining.
+
+Korean round 51 matches both loading screen functions and the
+memory card response callback. Korea reaches 760 of 765 regional
+functions. PAL retains all 485. All 129 Korean and two PAL compiled
+data anchors match. All 8,466 physical records per region retain
+their status. Both replay checks and all 307 tests pass. The US
+executable matches retail. All three reports retain their categories
+and have 3,176 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round216`.
+
 ## Round 215: Join NetObj queue and receiver code and match Korean rendering
 
 The base NetObj file now contains 14 blocks through 0x003FB4B0.

@@ -1689,7 +1689,6 @@ segments:
       - [0x331E00, c, Libs/SFOLib/Source/NetTerrainActivation]
       - [0x331F30, c, Libs/SFOLib/Source/NetTransferMsg]
       - [0x3321D0, c, Libs/SFOLib/Source/NPCInfoObject]
-      - [0x332910, c, Libs/SFOLib/Source/NPCInfoObject_2]
       - [0x333160, c, Libs/SFOLib/Source/NPCInfoObject_8]
       - [0x3343E0, c, Libs/SFOLib/Source/NPCInfoObject_9]
       - [0x334BE0, c, Libs/SFOLib/Source/NPCInfoObject_6]

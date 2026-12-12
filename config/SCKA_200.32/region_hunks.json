@@ -9352,7 +9352,7 @@
    " * Libs/SFOLib/Source/NPCInfoObject: 3 files, 004321D0-00432230"
   ],
   "new": [
-   " * Libs/SFOLib/Source/NPCInfoObject: 5 files, 004321D0-00432750"
+   " * Libs/SFOLib/Source/NPCInfoObject: 10 files, 004321D0-00432F50"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -9960,10 +9960,17 @@
    "/* merge_units: end func_00432750 */"
   ],
   "after": [],
-  "after_new": []
+  "after_new": [
+   "",
+   "/* merge_units: begin func_00432910 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "namespace npc_pending {",
+   "#include \"types.h\""
+  ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
   "line": 2,
   "before": [
    "/*"
@@ -9972,7 +9979,7 @@
    " * Libs/SFOLib/Source/NPCInfoObject: 1 file, 00432720"
   ],
   "new": [
-   " * Libs/SFOLib/Source/NPCInfoObject: 5 files, 00432910-00432F20"
+   " * Libs/SFOLib/Source/NPCInfoObject: 10 files, 004321D0-00432F50"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -9987,19 +9994,19 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00432910 */",
+   "/* merge_units: begin func_004321D0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
-  "line": 7,
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
+  "line": 357,
   "before": [
-   "/*",
-   " * Libs/SFOLib/Source/NPCInfoObject: 5 files, 00432910-00432F20",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "#undef std_list_tNPCInfoPtr_generic_iterator_ctor /* merge_units */",
+   "#undef cLListIterator_tNPCInfoPtr_ctor /* merge_units */",
+   "static inline void merge_flush_func_00432750(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00432750 */",
    ""
   ],
   "old": [
@@ -10009,6 +10016,7 @@
    "/* merge_units: begin func_00432910 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
+   "namespace npc_pending {",
    "#include \"types.h\"",
    "#include \"alloc_guard.h\"",
    "extern \"C\" {",
@@ -10017,6 +10025,7 @@
    "}",
    "#include \"npc_info_purge.h\"",
    "DEFINE_NPC_INFO_PURGE(cNPCInfoObject_DoPendingDeactivates, D_00582AD0, 0, 0x71E)",
+   "} /* namespace npc_pending */",
    "static inline void merge_flush_func_00432910(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00432910 */",
@@ -10024,6 +10033,7 @@
    "/* merge_units: begin func_00432B10 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
+   "namespace npc_pending {",
    "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
    "struct Raw_2B10 { int p; };",
    "struct Ent_2B10 { int key; unsigned char b4, b5, b6, b7, b8, b9; char pad[6]; };",
@@ -10132,6 +10142,7 @@
    "#undef std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR /* merge_units */",
    "#undef cNPCInfoObject_Find /* merge_units */",
    "#undef D_004BFCA0 /* merge_units */",
+   "} /* namespace npc_pending */",
    "static inline void merge_flush_func_00432B10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00432B10 */",
@@ -10139,6 +10150,7 @@
    "/* merge_units: begin func_00432D00 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
+   "namespace npc_pending {",
    "extern \"C\" {}",
    "typedef struct Ent_2D00 { int key; char pad[0xC]; int f10; } Ent_2D00;",
    "typedef struct Node_2D00 { char pad[0xC]; Ent_2D00* e; unsigned char flag; } Node_2D00;",
@@ -10213,6 +10225,7 @@
    "#undef std_tree_pair_tNPCInfoPtr_value_compare_begin /* merge_units */",
    "#undef std_map_tNPCInfoPtr_bool_end /* merge_units */",
    "#undef cAssocArray_tNPCInfoPtr_bool_Iterator_ctor /* merge_units */",
+   "} /* namespace npc_pending */",
    "static inline void merge_flush_func_00432D00(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00432D00 */",
@@ -10237,8 +10250,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
-  "line": 225,
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
+  "line": 581,
   "before": [
    "#pragma push /* merge_units */",
    "/*",
@@ -10269,8 +10282,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
-  "line": 226,
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
+  "line": 582,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -10303,8 +10316,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
-  "line": 231,
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
+  "line": 587,
   "before": [
    "",
    "Word* cAssocArray_tNPCInfoPtr_bool_Iterator_ctor(Word* dst, Word* src) {",
@@ -10337,8 +10350,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
-  "line": 235,
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
+  "line": 591,
   "before": [
    "}",
    "",
@@ -10372,8 +10385,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
-  "line": 238,
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
+  "line": 594,
   "before": [
    "    out->p = &t->header;",
    "}",
@@ -10393,7 +10406,9 @@
    "/* merge_units: begin func_00432F50 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
+   "namespace npc_pending {",
    "extern \"C\" {}DEFINE_NPC_INFO_PURGE(cNPCInfoObject_DoPendingActivates, D_00582AB0, 1, 0x683)",
+   "} /* namespace npc_pending */",
    "static inline void merge_flush_func_00432F50(void) {} /* merge_units */"
   ],
   "after": [
@@ -10406,13 +10421,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NPCInfoObject_2.c",
-  "line": 248,
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject.c",
+  "line": 606,
   "before": [
-   "/* merge_units: begin func_00432F50 */",
-   "#pragma push /* merge_units */",
    "#pragma cplusplus on",
+   "namespace npc_pending {",
    "extern \"C\" {}DEFINE_NPC_INFO_PURGE(cNPCInfoObject_DoPendingActivates, D_00582AB0, 1, 0x683)",
+   "} /* namespace npc_pending */",
    "static inline void merge_flush_func_00432F50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ],
@@ -390289,7 +390304,7 @@
  },
  {
   "file": "src/main/gameFrontEnd/gameFrontEnd.c",
-  "line": 406,
+  "line": 565,
   "before": [
    "            D_0048C350 = -1;",
    "        }",
@@ -390323,7 +390338,7 @@
  },
  {
   "file": "src/main/gameFrontEnd/gameFrontEnd.c",
-  "line": 460,
+  "line": 619,
   "before": [
    "    if (!o->active) {",
    "        Thp82F0 tp;",
@@ -398649,6 +398664,415 @@
    "#undef GuiEndGameObjectives_onWake /* merge_units */",
    "static inline void merge_flush_GuiGameScreen_4621A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 78,
+  "before": [
+   "#if 0 /* merge_units */",
+   "extern void GuiWidget_SendMessage(int, int, int, int, int);",
+   "#endif /* merge_units */",
+   "int GuiWidget_SendMessage(int, int, int, int, int); /* merge_units */",
+   "",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern int D_0051EF80;",
+   "extern int KOR_004983A8;",
+   "extern unsigned char KOR_00513E58, KOR_005A2C08, KOR_00513F98;",
+   "extern char KOR_00513F60[], KOR_00513F70[];",
+   "typedef struct LoadingPad { char pad[0x1F0]; int state; } LoadingPad;",
+   "extern LoadingPad D_0055A300;",
+   "extern int KOR_00572170;",
+   "extern unsigned char* KOR_005724B0;",
+   "extern void cJoystick_Poll(void*);",
+   "extern void GuiCanvas_ProcessInput_void(int);",
+   "extern void KOR_004331F0(void*);",
+   "#pragma push",
+   "#pragma cplusplus on",
+   "struct Self7D90;",
+   "extern \"C\" void FrontEnd_SetLoadingScreen(struct Self7D90*, int, char*, char*);",
+   "#pragma pop",
+   "#endif",
+   ""
+  ],
+  "after": [
+   "int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
+   "    float f;",
+   "    long long t;",
+   "    int h;",
+   "",
+   "    if (*(unsigned char*)(self + 0x2D) == 0) {"
+  ],
+  "after_new": [
+   "int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
+   "    float f;",
+   "    long long t;",
+   "    int h;",
+   "#if REGION_KOR",
+   "    int waiting;"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 102,
+  "before": [
+   "#endif",
+   "",
+   "int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
+   "    float f;",
+   "    long long t;",
+   "    int h;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    int waiting;",
+   "    LoadingPad* pad;",
+   "#endif"
+  ],
+  "after": [
+   "",
+   "    if (*(unsigned char*)(self + 0x2D) == 0) {",
+   "        return 1;",
+   "    }",
+   "    t = D_0051EF78 + D_0048C360;",
+   "    if (t < cTimer_GetMillisecondTime()) {"
+  ],
+  "after_new": [
+   "",
+   "    if (*(unsigned char*)(self + 0x2D) == 0) {",
+   "        return 1;",
+   "    }",
+   "#if REGION_KOR",
+   "    /* Wait for the controller and memory card prompts before timing the splash. */"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 110,
+  "before": [
+   "    LoadingPad* pad;",
+   "#endif",
+   "",
+   "    if (*(unsigned char*)(self + 0x2D) == 0) {",
+   "        return 1;",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    /* Wait for the controller and memory card prompts before timing the splash. */",
+   "    if (KOR_004983A8 == 0) {",
+   "        KOR_00513E58 = 1;",
+   "        KOR_005A2C08 = 1;",
+   "        cJoystick_Poll(&D_0055A300);",
+   "        pad = &D_0055A300;",
+   "        waiting = KOR_00572170 == 0 || pad->state == 3;",
+   "        if (waiting)",
+   "            return 0;",
+   "        KOR_004983A8 = 1;",
+   "        if (D_0051EF80)",
+   "            FrontEnd_SetLoadingScreen((struct Self7D90*)self, 0, 0, 0);",
+   "        FrontEnd_SetLoadingScreen((struct Self7D90*)self, 1, KOR_00513F60[0] ? KOR_00513F60 : 0,",
+   "                                  KOR_00513F70[0] ? KOR_00513F70 : 0);",
+   "        KOR_00513E58 = 0;",
+   "        return 0;",
+   "    } else if (KOR_004983A8 == 1) {",
+   "        int ready;",
+   "        pad = &D_0055A300;",
+   "        waiting = KOR_00572170 == 0 || pad->state == 3;",
+   "        if (waiting) {",
+   "            KOR_004983A8 = 0;",
+   "            KOR_00513E58 = 1;",
+   "            KOR_005A2C08 = 1;",
+   "            if (D_0051EF80)",
+   "                FrontEnd_SetLoadingScreen((struct Self7D90*)self, 0, 0, 0);",
+   "            FrontEnd_SetLoadingScreen((struct Self7D90*)self, 1, KOR_00513F60[0] ? KOR_00513F60 : 0,",
+   "                                      KOR_00513F70[0] ? KOR_00513F70 : 0);",
+   "            KOR_00513E58 = 0;",
+   "            return 0;",
+   "        }",
+   "        KOR_00513E58 = 1;",
+   "        KOR_005A2C08 = 1;",
+   "        cJoystick_Poll(&D_0055A300);",
+   "        GuiCanvas_ProcessInput_void(Gui_Canvas());",
+   "        KOR_004331F0(&KOR_005724B0);",
+   "        ready = (unsigned char)KOR_005724B0[0x5A1] != 0;",
+   "        if (D_0051EF80 && (*(unsigned short*)(D_0051EF80 + 0x14) & 8) && !ready)",
+   "            return 0;",
+   "        if (!ready && !KOR_00513F98)",
+   "            KOR_004983A8 = 0;",
+   "        else",
+   "            KOR_004983A8 = 2;",
+   "        if (D_0051EF80)",
+   "            FrontEnd_SetLoadingScreen((struct Self7D90*)self, 0, 0, 0);",
+   "        FrontEnd_SetLoadingScreen((struct Self7D90*)self, 1, KOR_00513F60[0] ? KOR_00513F60 : 0,",
+   "                                  KOR_00513F70[0] ? KOR_00513F70 : 0);",
+   "        KOR_00513E58 = 0;",
+   "        return 0;",
+   "    }",
+   "#endif"
+  ],
+  "after": [
+   "    t = D_0051EF78 + D_0048C360;",
+   "    if (t < cTimer_GetMillisecondTime()) {",
+   "        return 1;",
+   "    }",
+   "    h = D_0051EF88;",
+   "    if (h != 0 && D_0051EF90 != 0) {"
+  ],
+  "after_new": [
+   "    t = D_0051EF78 + D_0048C360;",
+   "    if (t < cTimer_GetMillisecondTime()) {",
+   "        return 1;",
+   "    }",
+   "    h = D_0051EF88;",
+   "    if (h != 0 && D_0051EF90 != 0) {"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 296,
+  "before": [
+   "extern char D_004ACED8[];",
+   "extern unsigned char D_004FFBB2;",
+   "extern int D_0051EF80;",
+   "extern unsigned char g_GuiSoundGate;",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "struct LoadingText { int words[3]; };",
+   "extern \"C\" {",
+   "extern unsigned char KOR_00513F90;",
+   "int GuiManager_ConstructGui(int, char*, char*);",
+   "void GuiManager_DestroyWidget(int, int, int);",
+   "char* nGlobalization_GetString_charP(char*);",
+   "void std_basic_string_char_char_traits_char_ctor_charP(LoadingText*, char*);",
+   "char* std_basic_string_char_char_traits_char_c_str(LoadingText*);",
+   "void String_Dtor(LoadingText*, int);",
+   "void GuiMessageBox_SetInfo(int, int, char*, char*, int, int);",
+   "void KOR_002B4790(int, int, char*, char*, void (*)(int));",
+   "void cMemCard_Init(void*);",
+   "void KOR_002A55E0(LoadingText*, int);",
+   "void LoadingScreen_CardResponse(int response) { KOR_00513F98 = response == 0x1A; }",
+   "}",
+   "#endif",
+   ""
+  ],
+  "after": [
+   "extern \"C\" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char* b)",
+   "{",
+   "    if (self->f37) {",
+   "        return;",
+   "    }",
+   "    if ((unsigned char)on == self->f2D) {"
+  ],
+  "after_new": [
+   "extern \"C\" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char* b)",
+   "{",
+   "    if (self->f37) {",
+   "        return;",
+   "    }",
+   "    if ((unsigned char)on == self->f2D) {"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 336,
+  "before": [
+   "            cGameFrontEnd_DisplayLocalizedImage(D_004ACEA8, 3000);",
+   "        }",
+   "        return;",
+   "    }",
+   "    if (on) {",
+   "        g_GuiSoundGate = 1;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "        if (KOR_004983A8 == -1) {",
+   "            if (a) Libc_Strcpy(KOR_00513F60, a);",
+   "            else KOR_00513F60[0] = 0;",
+   "            if (b) Libc_Strcpy(KOR_00513F70, b);",
+   "            else KOR_00513F70[0] = 0;",
+   "            KOR_004983A8 = 0;",
+   "        }",
+   "        if (KOR_004983A8 == 0) {",
+   "            LoadingPad* pad = &D_0055A300;",
+   "            bool waiting = KOR_00572170 == 0 || pad->state == 3;",
+   "            if (waiting) {",
+   "                D_0051EF80 = GuiManager_ConstructGui(Gui_Manager(), \"GuiMessageBox\", \"POPUP\");",
+   "                KOR_00513F90 = 1;",
+   "                int box = D_0051EF80;",
+   "                if (box) {",
+   "                    LoadingText title, text;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&title, nGlobalization_GetString_charP(\"NoCtrlTitle\"));",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&text, nGlobalization_GetString_charP(\"NoCtrlMessage\"));",
+   "                    char* message = std_basic_string_char_char_traits_char_c_str(&text);",
+   "                    GuiMessageBox_SetInfo(box, 0, std_basic_string_char_char_traits_char_c_str(&title),",
+   "                                          message, 0, 0);",
+   "                    String_Dtor(&text, 0);",
+   "                    String_Dtor(&title, 0);",
+   "                }",
+   "            } else {",
+   "                KOR_004983A8 = 1;",
+   "            }",
+   "        }",
+   "        if (KOR_004983A8 == 1) {",
+   "            cMemCard_Init(&KOR_005724B0);",
+   "            if (!KOR_005724B0[0x5A1]) {",
+   "                D_0051EF80 = GuiManager_ConstructGui(Gui_Manager(), \"GuiMessageBox\", \"POPUP\");",
+   "                KOR_00513F90 = 1;",
+   "                int box = D_0051EF80;",
+   "                if (box) {",
+   "                    LoadingText title, text;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&title, nGlobalization_GetString_charP(\"MC_ALERT\"));",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&text, nGlobalization_GetString_charP(\"MC_INITNOCARD\"));",
+   "                    KOR_002A55E0(&text, -1);",
+   "                    char* message = std_basic_string_char_char_traits_char_c_str(&text);",
+   "                    KOR_002B4790(box, 5, std_basic_string_char_char_traits_char_c_str(&title),",
+   "                                          message, LoadingScreen_CardResponse);",
+   "                    String_Dtor(&text, 0);",
+   "                    String_Dtor(&title, 0);",
+   "                }",
+   "            } else {",
+   "                KOR_004983A8 = 2;",
+   "            }",
+   "        }",
+   "        if (KOR_004983A8 == 2) {",
+   "#endif",
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "        {",
+   "            char* aa = a ? a : D_004ACEB0;",
+   "            char* bb = b ? b : D_004ACEB8;",
+   "            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), bb, aa);",
+   "        }",
+   "        if (!D_0051EF80 && a) {"
+  ],
+  "after_new": [
+   "        {",
+   "            char* aa = a ? a : D_004ACEB0;",
+   "            char* bb = b ? b : D_004ACEB8;",
+   "            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), bb, aa);",
+   "        }",
+   "        if (!D_0051EF80 && a) {"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 402,
+  "before": [
+   "            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, D_004ACEB0);",
+   "        }",
+   "#else",
+   "        a = a ? a : D_004ACEB0;",
+   "        b = b ? b : D_004ACEB8;",
+   "        D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, a);"
+  ],
+  "old": [],
+  "new": [
+   "#endif",
+   "#if REGION_KOR",
+   "        }"
+  ],
+  "after": [
+   "#endif",
+   "        {",
+   "            VObj* o = Gui_Canvas();",
+   "            o->f64(D_0051EF80, 1000);",
+   "        }",
+   "        self->f2D = 1;"
+  ],
+  "after_new": [
+   "#endif",
+   "        {",
+   "            VObj* o = Gui_Canvas();",
+   "            o->f64(D_0051EF80, 1000);",
+   "        }",
+   "        self->f2D = 1;"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 427,
+  "before": [
+   "                }",
+   "            }",
+   "        }",
+   "        FrontEnd_StartSplashThread(self);",
+   "    } else {",
+   "        FrontEnd_StopSplashThread(self);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        g_GuiSoundGate = 1;",
+   "        if (KOR_00513F90) {",
+   "            GuiManager_DestroyWidget(Gui_Manager(), D_0051EF80, 1);",
+   "            KOR_00513F90 = 0;",
+   "        } else {",
+   "#endif"
+  ],
+  "after": [
+   "        {",
+   "            VObj* o = Gui_Canvas();",
+   "            o->f68(D_0051EF80);",
+   "        }",
+   "        GuiManager_NextFrame(Gui_Manager(), 0.0f);",
+   "        g_GuiSoundGate = 0;"
+  ],
+  "after_new": [
+   "        {",
+   "            VObj* o = Gui_Canvas();",
+   "            o->f68(D_0051EF80);",
+   "        }",
+   "        GuiManager_NextFrame(Gui_Manager(), 0.0f);",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "line": 439,
+  "before": [
+   "#endif",
+   "        {",
+   "            VObj* o = Gui_Canvas();",
+   "            o->f68(D_0051EF80);",
+   "        }",
+   "        GuiManager_NextFrame(Gui_Manager(), 0.0f);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        }",
+   "#endif"
+  ],
+  "after": [
+   "        g_GuiSoundGate = 0;",
+   "        D_0051EF80 = 0;",
+   "        D_0051EF88 = 0;",
+   "        self->f2D = 0;",
+   "    }",
+   "}"
+  ],
+  "after_new": [
+   "        g_GuiSoundGate = 0;",
+   "        D_0051EF80 = 0;",
+   "        D_0051EF88 = 0;",
+   "        self->f2D = 0;",
+   "    }",
+   "}"
   ]
  }
 ]

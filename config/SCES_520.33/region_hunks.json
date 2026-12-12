@@ -39309,7 +39309,7 @@
  },
  {
   "file": "src/main/gameFrontEnd/gameFrontEnd.c",
-  "line": 242,
+  "line": 388,
   "before": [
    "            cGameFrontEnd_DisplayLocalizedImage(D_004ACEA8, 3000);",
    "        }",
@@ -39351,7 +39351,7 @@
  },
  {
   "file": "src/main/gameFrontEnd/gameFrontEnd.c",
-  "line": 256,
+  "line": 405,
   "before": [
    "            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, D_004ACEB0);",
    "        }",

@@ -2605,6 +2605,24 @@
    "carry_status": "absent"
   },
   {
+   "name": "func_002C7CB0",
+   "symbol": "func_002C7CB0",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "region_address": "0x002A5790",
+   "us_address": "0x002C7CB0",
+   "size": 912,
+   "carry_status": "absent"
+  },
+  {
+   "name": "FrontEnd_SetLoadingScreen",
+   "symbol": "FrontEnd_SetLoadingScreen",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "region_address": "0x002A5B20",
+   "us_address": "0x002C7D90",
+   "size": 1384,
+   "carry_status": "absent"
+  },
+  {
    "name": "FrontEnd_StopSplashThread",
    "symbol": "FrontEnd_StopSplashThread",
    "unit": "main/gameFrontEnd/gameFrontEnd",
@@ -8004,6 +8022,12 @@
    "size": 120
   },
   {
+   "symbol": "LoadingScreen_CardResponse",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "region_address": "0x002A6090",
+   "size": 20
+  },
+  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/gameFrontEnd/gameFrontEnd",
    "region_address": "0x0012F7A0",
@@ -8930,6 +8954,6 @@
    "size": 96
   }
  ],
- "count": 758,
- "bytes": 531216
+ "count": 760,
+ "bytes": 533512
 }

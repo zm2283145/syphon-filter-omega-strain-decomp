@@ -75,14 +75,90 @@ extern void GuiWidget_SendMessage(int, int, int, int, int);
 int GuiWidget_SendMessage(int, int, int, int, int); /* merge_units */
 
 
+#include "region.h"
+#if REGION_KOR
+extern int D_0051EF80;
+extern int KOR_004983A8;
+extern unsigned char KOR_00513E58, KOR_005A2C08, KOR_00513F98;
+extern char KOR_00513F60[], KOR_00513F70[];
+typedef struct LoadingPad { char pad[0x1F0]; int state; } LoadingPad;
+extern LoadingPad D_0055A300;
+extern int KOR_00572170;
+extern unsigned char* KOR_005724B0;
+extern void cJoystick_Poll(void*);
+extern void GuiCanvas_ProcessInput_void(int);
+extern void KOR_004331F0(void*);
+#pragma push
+#pragma cplusplus on
+struct Self7D90;
+extern "C" void FrontEnd_SetLoadingScreen(struct Self7D90*, int, char*, char*);
+#pragma pop
+#endif
+
 int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */
     float f;
     long long t;
     int h;
+#if REGION_KOR
+    int waiting;
+    LoadingPad* pad;
+#endif
 
     if (*(unsigned char*)(self + 0x2D) == 0) {
         return 1;
     }
+#if REGION_KOR
+    /* Wait for the controller and memory card prompts before timing the splash. */
+    if (KOR_004983A8 == 0) {
+        KOR_00513E58 = 1;
+        KOR_005A2C08 = 1;
+        cJoystick_Poll(&D_0055A300);
+        pad = &D_0055A300;
+        waiting = KOR_00572170 == 0 || pad->state == 3;
+        if (waiting)
+            return 0;
+        KOR_004983A8 = 1;
+        if (D_0051EF80)
+            FrontEnd_SetLoadingScreen((struct Self7D90*)self, 0, 0, 0);
+        FrontEnd_SetLoadingScreen((struct Self7D90*)self, 1, KOR_00513F60[0] ? KOR_00513F60 : 0,
+                                  KOR_00513F70[0] ? KOR_00513F70 : 0);
+        KOR_00513E58 = 0;
+        return 0;
+    } else if (KOR_004983A8 == 1) {
+        int ready;
+        pad = &D_0055A300;
+        waiting = KOR_00572170 == 0 || pad->state == 3;
+        if (waiting) {
+            KOR_004983A8 = 0;
+            KOR_00513E58 = 1;
+            KOR_005A2C08 = 1;
+            if (D_0051EF80)
+                FrontEnd_SetLoadingScreen((struct Self7D90*)self, 0, 0, 0);
+            FrontEnd_SetLoadingScreen((struct Self7D90*)self, 1, KOR_00513F60[0] ? KOR_00513F60 : 0,
+                                      KOR_00513F70[0] ? KOR_00513F70 : 0);
+            KOR_00513E58 = 0;
+            return 0;
+        }
+        KOR_00513E58 = 1;
+        KOR_005A2C08 = 1;
+        cJoystick_Poll(&D_0055A300);
+        GuiCanvas_ProcessInput_void(Gui_Canvas());
+        KOR_004331F0(&KOR_005724B0);
+        ready = (unsigned char)KOR_005724B0[0x5A1] != 0;
+        if (D_0051EF80 && (*(unsigned short*)(D_0051EF80 + 0x14) & 8) && !ready)
+            return 0;
+        if (!ready && !KOR_00513F98)
+            KOR_004983A8 = 0;
+        else
+            KOR_004983A8 = 2;
+        if (D_0051EF80)
+            FrontEnd_SetLoadingScreen((struct Self7D90*)self, 0, 0, 0);
+        FrontEnd_SetLoadingScreen((struct Self7D90*)self, 1, KOR_00513F60[0] ? KOR_00513F60 : 0,
+                                  KOR_00513F70[0] ? KOR_00513F70 : 0);
+        KOR_00513E58 = 0;
+        return 0;
+    }
+#endif
     t = D_0051EF78 + D_0048C360;
     if (t < cTimer_GetMillisecondTime()) {
         return 1;
@@ -217,6 +293,24 @@ extern int D_0051EF80;
 extern unsigned char g_GuiSoundGate;
 }
 
+#if REGION_KOR
+struct LoadingText { int words[3]; };
+extern "C" {
+extern unsigned char KOR_00513F90;
+int GuiManager_ConstructGui(int, char*, char*);
+void GuiManager_DestroyWidget(int, int, int);
+char* nGlobalization_GetString_charP(char*);
+void std_basic_string_char_char_traits_char_ctor_charP(LoadingText*, char*);
+char* std_basic_string_char_char_traits_char_c_str(LoadingText*);
+void String_Dtor(LoadingText*, int);
+void GuiMessageBox_SetInfo(int, int, char*, char*, int, int);
+void KOR_002B4790(int, int, char*, char*, void (*)(int));
+void cMemCard_Init(void*);
+void KOR_002A55E0(LoadingText*, int);
+void LoadingScreen_CardResponse(int response) { KOR_00513F98 = response == 0x1A; }
+}
+#endif
+
 extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char* b)
 {
     if (self->f37) {
@@ -239,7 +333,59 @@ extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char*
     }
     if (on) {
         g_GuiSoundGate = 1;
-#if REGION_PAL
+#if REGION_KOR
+        if (KOR_004983A8 == -1) {
+            if (a) Libc_Strcpy(KOR_00513F60, a);
+            else KOR_00513F60[0] = 0;
+            if (b) Libc_Strcpy(KOR_00513F70, b);
+            else KOR_00513F70[0] = 0;
+            KOR_004983A8 = 0;
+        }
+        if (KOR_004983A8 == 0) {
+            LoadingPad* pad = &D_0055A300;
+            bool waiting = KOR_00572170 == 0 || pad->state == 3;
+            if (waiting) {
+                D_0051EF80 = GuiManager_ConstructGui(Gui_Manager(), "GuiMessageBox", "POPUP");
+                KOR_00513F90 = 1;
+                int box = D_0051EF80;
+                if (box) {
+                    LoadingText title, text;
+                    std_basic_string_char_char_traits_char_ctor_charP(&title, nGlobalization_GetString_charP("NoCtrlTitle"));
+                    std_basic_string_char_char_traits_char_ctor_charP(&text, nGlobalization_GetString_charP("NoCtrlMessage"));
+                    char* message = std_basic_string_char_char_traits_char_c_str(&text);
+                    GuiMessageBox_SetInfo(box, 0, std_basic_string_char_char_traits_char_c_str(&title),
+                                          message, 0, 0);
+                    String_Dtor(&text, 0);
+                    String_Dtor(&title, 0);
+                }
+            } else {
+                KOR_004983A8 = 1;
+            }
+        }
+        if (KOR_004983A8 == 1) {
+            cMemCard_Init(&KOR_005724B0);
+            if (!KOR_005724B0[0x5A1]) {
+                D_0051EF80 = GuiManager_ConstructGui(Gui_Manager(), "GuiMessageBox", "POPUP");
+                KOR_00513F90 = 1;
+                int box = D_0051EF80;
+                if (box) {
+                    LoadingText title, text;
+                    std_basic_string_char_char_traits_char_ctor_charP(&title, nGlobalization_GetString_charP("MC_ALERT"));
+                    std_basic_string_char_char_traits_char_ctor_charP(&text, nGlobalization_GetString_charP("MC_INITNOCARD"));
+                    KOR_002A55E0(&text, -1);
+                    char* message = std_basic_string_char_char_traits_char_c_str(&text);
+                    KOR_002B4790(box, 5, std_basic_string_char_char_traits_char_c_str(&title),
+                                          message, LoadingScreen_CardResponse);
+                    String_Dtor(&text, 0);
+                    String_Dtor(&title, 0);
+                }
+            } else {
+                KOR_004983A8 = 2;
+            }
+        }
+        if (KOR_004983A8 == 2) {
+#endif
+#if REGION_PAL || REGION_KOR
         {
             char* aa = a ? a : D_004ACEB0;
             char* bb = b ? b : D_004ACEB8;
@@ -253,6 +399,9 @@ extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char*
         a = a ? a : D_004ACEB0;
         b = b ? b : D_004ACEB8;
         D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, a);
+#endif
+#if REGION_KOR
+        }
 #endif
         {
             VObj* o = Gui_Canvas();
@@ -275,11 +424,21 @@ extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char*
         FrontEnd_StartSplashThread(self);
     } else {
         FrontEnd_StopSplashThread(self);
+#if REGION_KOR
+        g_GuiSoundGate = 1;
+        if (KOR_00513F90) {
+            GuiManager_DestroyWidget(Gui_Manager(), D_0051EF80, 1);
+            KOR_00513F90 = 0;
+        } else {
+#endif
         {
             VObj* o = Gui_Canvas();
             o->f68(D_0051EF80);
         }
         GuiManager_NextFrame(Gui_Manager(), 0.0f);
+#if REGION_KOR
+        }
+#endif
         g_GuiSoundGate = 0;
         D_0051EF80 = 0;
         D_0051EF88 = 0;

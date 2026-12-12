@@ -14,6 +14,27 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 195: Match Korean float-track initialization and join script lookup
+
+Korean round 30 matches cNIEventFloatTrack_Init_cPopulationR at 0x002568D0.
+The Korean loop accesses the key array through a saved pointer. One
+explicit nop aligns the loop entry to eight bytes, as in retail.
+Korea now has 743 region-specific matches with 22 functions remaining.
+PAL retains all 485 matches.
+
+Part 10 of scriptManager includes part 9. The function iterator helpers
+use explicit outputs and the lookup calls share their declarations with
+the definitions. The original data pieces stay at their retail addresses.
+The inventory has 558 active game files and 287 joins remaining, with
+212 of 271 named modules in one file.
+
+The US executable matches retail byte for byte and all 307 tests pass.
+Both hunk preflights, five Korean data anchors and 8,466 physical block
+checks per region pass. The three reports have 3,203 distinct units each
+and unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round195`.
+
 ## Round 194: Match Korean slide navigation and consolidate script execution
 
 Korean round 29 matches GuiSlideShow_NextSlide at 0x0032DFC0. An inline

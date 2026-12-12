@@ -658,6 +658,14 @@ matches, but a data relocation target differs); `mismatch`.
   swap in the five-word near miss. The Korean update call takes only
   the slideshow object.
 
+* **Round 30 (game round 195).** `cNIEventFloatTrack_Init_cPopulationR`
+  matches at `0x002568D0` (0x1AC bytes). After both resize calls and the
+  positive-count check, take the address of the vector data pointer.
+  Use it for all four fields of each key. With size optimization on,
+  the compiler omits the alignment instruction at `0x002569B4`.
+  A single explicit `nop` keeps the first loop instruction at
+  `0x002569B8`. The original US loop is unchanged.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -696,7 +704,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 29 verifies 742 of 765 region-specific functions and 14,319 of 14,342 overall.
+Round 30 verifies 743 of 765 region-specific functions and 14,320 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

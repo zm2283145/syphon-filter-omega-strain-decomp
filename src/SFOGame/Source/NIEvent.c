@@ -2422,6 +2422,20 @@ extern "C" void cNIEventFloatTrack_Init_cPopulationR(Track_239DF0* self, Reader_
         std_vector_imp_FloatKey_resize(&self->keys, n, p1);
     }
     i = 0;
+#if REGION_KOR
+    if (0 < n) {
+        Key_239DF0** keys = &self->keys.data;
+        asm { nop } /* Korean retail aligns the loop entry to eight bytes. */
+        do {
+            (*keys)[i].a = RdF_239DF0(r);
+            (*keys)[i].t = RdF_239DF0(r);
+            (*keys)[i].c = *(float*)r->cur;
+            r->cur += 4;
+            (*keys)[i].d = *(float*)r->cur;
+            r->cur += 4;
+        } while (++i < n);
+    }
+#else
     if (0 < n) do {
         self->keys.data[i].a = RdF_239DF0(r);
         self->keys.data[i].t = RdF_239DF0(r);
@@ -2430,6 +2444,7 @@ extern "C" void cNIEventFloatTrack_Init_cPopulationR(Track_239DF0* self, Reader_
         self->keys.data[i].d = *(float*)r->cur;
         r->cur += 4;
     } while (++i < n);
+#endif
     self->b1C = 0;
     self->w18 = 0;
     if (self->keys.count > 0)

@@ -1606,6 +1606,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cNIEventFloatTrack_Init_cPopulationR",
+   "symbol": "cNIEventFloatTrack_Init_cPopulationR",
+   "unit": "SFOGame/Source/NIEvent",
+   "region_address": "0x002568D0",
+   "us_address": "0x00239DF0",
+   "size": 428,
+   "carry_status": "absent"
+  },
+  {
    "name": "cNIEventOBJ_UpdateChildren",
    "symbol": "cNIEventOBJ_UpdateChildren",
    "unit": "SFOGame/Source/NIEvent",
@@ -8042,6 +8051,6 @@
    "size": 96
   }
  ],
- "count": 742,
- "bytes": 516224
+ "count": 743,
+ "bytes": 516652
 }

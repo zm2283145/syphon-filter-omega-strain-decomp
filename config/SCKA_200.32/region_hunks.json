@@ -64842,7 +64842,7 @@
    " * Libs/SFOLib/Source/scriptManager: 4 files, 003E09C0-003E0A70"
   ],
   "new": [
-   " * Libs/SFOLib/Source/scriptManager: 34 files, 003DF350-003E0D90"
+   " * Libs/SFOLib/Source/scriptManager: 54 files, 003DF350-003E1A00"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -65268,9 +65268,12 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_9.c",
-  "line": 144,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 1356,
   "before": [
+   "#undef Libc_Strcpy /* merge_units */",
+   "#undef String_CompareNoCase /* merge_units */",
+   "static inline void merge_flush_func_003E12D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_003E12D0 */",
    ""
@@ -65481,19 +65484,18 @@
    "int cScriptInterpreter_LoadScript(); /* merge_units */",
    "",
    "",
-   "char * cScriptInterpreter_findScriptObj();",
    "unsigned int D_004938D0[2] = { 0x1, 0x0 };",
    "",
    "int cScriptInterpreter_FindScriptObj(int arg0, int arg1, int *arg2, int *arg3) {",
    "    char * var_s0;",
    "",
    "    if ((*(unsigned char*)D_004938D0) != 0) {",
-   "        var_s0 = cScriptInterpreter_findScriptObj();",
+   "        var_s0 = (char*)cScriptInterpreter_findScriptObj(arg0, arg1);",
    "        if (var_s0 != NULL) {",
    "            *arg2 = F_(var_s0, 0x38, int);",
    "            *arg3 = F_(var_s0, 0x48, int);",
    "        } else if (cScriptInterpreter_LoadScript(arg0, arg1, 0) != 0) {",
-   "            var_s0 = cScriptInterpreter_findScriptObj(arg0, arg1);",
+   "            var_s0 = (char*)cScriptInterpreter_findScriptObj(arg0, arg1);",
    "            if (var_s0 != NULL) {",
    "                *arg2 = F_(var_s0, 0x38, int);",
    "                *arg3 = F_(var_s0, 0x48, int);",
@@ -65512,7 +65514,6 @@
    "#pragma push /* merge_units */",
    "#pragma mpwc_relax on",
    "int cScriptInterpreter_SymbolTable_loadScript(int, int, int);",
-   "int cScriptBase_sm_printf(char *, int);",
    "",
    "int cScriptInterpreter_ReloadScript(char * arg0, int arg1) {",
    "    int temp_v0;",
@@ -65539,9 +65540,6 @@
    "/* merge_units: begin func_003E1720 */",
    "#pragma push /* merge_units */",
    "#pragma mpwc_relax on",
-   "int Alloc_Lock(int);",
-   "int EnableIntc(int);",
-   "char * cMemMan_Allocate(int, int, char *, int);",
    "#if 0 /* merge_units */",
    "int cScriptInterpreter_SymbolTable_loadScript(char * , int, int);",
    "#endif /* merge_units */",
@@ -65577,7 +65575,6 @@
    "OwnedVec * cArray_VarDefPtr_ctor(); /* merge_units */",
    "#define cArray_VarDefPtr_ctor(...) ((int)cArray_VarDefPtr_ctor(__VA_ARGS__)) /* merge_units */",
    "",
-   "extern char D_004BD4C0;",
    "extern char D_004BD890;",
    "extern unsigned char g_ProfileLockEnabled;",
    "extern int g_ProfileLockDepth;",
@@ -65595,7 +65592,7 @@
    "            Alloc_Lock(9);",
    "        }",
    "        g_ProfileLockDepth += 1;",
-   "        temp_s2 = cMemMan_Allocate(0, 0x90, &D_004BD4C0, 0x144);",
+   "        temp_s2 = (char*)cMemMan_Allocate(0, 0x90, D_004BD4C0, 0x144);",
    "        if (g_ProfileLockEnabled != 0) {",
    "            EnableIntc(9);",
    "        }",
@@ -395188,6 +395185,83 @@
    "        return r;",
    "    }",
    "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 2425,
+  "before": [
+   "        Key_239DF0* p1 = Zero_239DF0(&k1, 16);",
+   "        Key_239DF0* p0 = Zero_239DF0(&k0, 16);",
+   "        std_vector_imp_FloatKey_resize(&self->keys, 0, p0);",
+   "        std_vector_imp_FloatKey_resize(&self->keys, n, p1);",
+   "    }",
+   "    i = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    if (0 < n) {",
+   "        Key_239DF0** keys = &self->keys.data;",
+   "        asm { nop } /* Korean retail aligns the loop entry to eight bytes. */",
+   "        do {",
+   "            (*keys)[i].a = RdF_239DF0(r);",
+   "            (*keys)[i].t = RdF_239DF0(r);",
+   "            (*keys)[i].c = *(float*)r->cur;",
+   "            r->cur += 4;",
+   "            (*keys)[i].d = *(float*)r->cur;",
+   "            r->cur += 4;",
+   "        } while (++i < n);",
+   "    }",
+   "#else"
+  ],
+  "after": [
+   "    if (0 < n) do {",
+   "        self->keys.data[i].a = RdF_239DF0(r);",
+   "        self->keys.data[i].t = RdF_239DF0(r);",
+   "        self->keys.data[i].c = *(float*)r->cur;",
+   "        r->cur += 4;",
+   "        self->keys.data[i].d = *(float*)r->cur;"
+  ],
+  "after_new": [
+   "    if (0 < n) do {",
+   "        self->keys.data[i].a = RdF_239DF0(r);",
+   "        self->keys.data[i].t = RdF_239DF0(r);",
+   "        self->keys.data[i].c = *(float*)r->cur;",
+   "        r->cur += 4;",
+   "        self->keys.data[i].d = *(float*)r->cur;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent.c",
+  "line": 2447,
+  "before": [
+   "        self->keys.data[i].t = RdF_239DF0(r);",
+   "        self->keys.data[i].c = *(float*)r->cur;",
+   "        r->cur += 4;",
+   "        self->keys.data[i].d = *(float*)r->cur;",
+   "        r->cur += 4;",
+   "    } while (++i < n);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    self->b1C = 0;",
+   "    self->w18 = 0;",
+   "    if (self->keys.count > 0)",
+   "        self->cur = self->keys.data[0].t;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "after_new": [
+   "    self->b1C = 0;",
+   "    self->w18 = 0;",
+   "    if (self->keys.count > 0)",
+   "        self->cur = self->keys.data[0].t;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
   ]
  }
 ]

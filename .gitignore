@@ -2,6 +2,9 @@
 /orig/
 /asm/
 /build/
+/src/gamedata/**/*
+!/src/gamedata/**/
+!/src/gamedata/**/README.md
 /.tools/
 /.venv/
 /build.ninja

@@ -31,8 +31,9 @@ separately compiled regional variants. Each excludes six US functions absent
 from that release. Data is weighted by the US inventory, so a remaining score
 gap is not a count of differing bytes in a regional executable.
 
-The [component reports](docs/component_progress.md) separately cover 139 US
-mission and common script objects and eight vector-unit programs. IOP modules,
+The [script inventory and recovery instructions](src/gamedata/README.md)
+cover all 139 US, 143 PAL and 142 Korean scripts. The [component reports](docs/component_progress.md)
+track the US scripts and eight vector-unit programs separately. IOP modules,
 the [DNAS overlay](docs/overlay_progress.md) and standalone network setup
 executables are outside the main reports.
 

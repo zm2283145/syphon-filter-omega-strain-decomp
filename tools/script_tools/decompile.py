@@ -5,8 +5,8 @@
   python tools/script_tools/decompile.py file.SO -o file.ss
 
 The output language is described in docs/formats/script_language.md; compile.py
-turns it back into a byte-identical .SO.  Output is game-derived: write it only
-under build/ (git-ignored).
+turns it back into a byte-identical .SO. Keep game-derived output local under
+build/ or the ignored src/gamedata/ script paths.
 """
 import argparse, collections, json, re, struct, sys
 from pathlib import Path

@@ -1,12 +1,48 @@
 import struct
+import hashlib
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tools import disc_progress as dp
+from tools.recover_component_sources import SCRIPT_DISCS, recover, script_path
 
 
 class ComponentReportTests(unittest.TestCase):
+    def test_regional_recovery_preserves_edits_and_check_requires_sources(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            iso = root / "test.iso"
+            iso.write_bytes(b"disc")
+            name = "GAMEDATA/FRONTEND/PAL.HOG/IASHELLP.HOG/IASHELL.SO"
+            path = script_path(root / "SCES_520.33", name)
+            with (patch.dict(SCRIPT_DISCS, {hashlib.sha256(b"disc").hexdigest(): ("SCES_520.33", 1)}),
+                  patch("tools.recover_component_sources.Disc") as disc,
+                  patch("tools.recover_component_sources.decompile.scan_module_enums"),
+                  patch("tools.script_tools.compile.compile_text", return_value=b"edited")):
+                disc.return_value.files = [("archive", 0, 4)]
+                disc.return_value.members.return_value = [(name, 0, 4)]
+                disc.return_value.read.return_value = b"orig"
+                with self.assertRaises(FileNotFoundError):
+                    recover(iso, root, gamedata=True, check=True)
+                self.assertFalse(path.parent.exists())
+                path.parent.mkdir(parents=True)
+                path.write_text("local edit", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "differs from disc"):
+                    recover(iso, root, gamedata=True)
+                self.assertEqual(path.read_text(encoding="utf-8"), "local edit")
+
+    def test_script_paths_keep_archive_and_mission(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for mission in ("COMMON", "TOKYO"):
+                name = f"GAMEDATA/{mission}/SCRIPTS.HOG/INIT.SO"
+                self.assertEqual(script_path(root, name), root / mission / "SCRIPTS.HOG" / "INIT.ss")
+            for name in ("OTHER/INIT.SO", "GAMEDATA/../INIT.SO", "GAMEDATA/C:\\INIT.SO"):
+                with self.assertRaises(ValueError):
+                    script_path(root, name)
+
     def test_match_requires_complete_independent_rebuild(self):
         blob = struct.pack("<I", 0x4a010000) + bytes(8)
         entry = dict(name="VU0/set_0", group="vu0", group_name="VU0", sections=dp.vif_sections(blob))

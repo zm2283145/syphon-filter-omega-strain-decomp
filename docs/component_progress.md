@@ -30,6 +30,32 @@ time to the main executable's byte totals. The main report tracks only the
 main executable; no loadable overlay is tracked (see
 [Overlay progress](overlay_progress.md)).
 
+## Editable scripts in disc order
+
+Browse the [three-region inventory](../src/gamedata/README.md) by mission and
+archive. To create the local `.ss` files with Python 3.11 or later, run:
+
+```text
+python -m tools.recover_component_sources "PATH/TO/YOUR/GAME.iso" --gamedata
+```
+
+The tool identifies each disc by its SHA-256, preserves existing edits, and recompiles
+each script for a full byte comparison. Add `--check` to verify without
+creating missing scripts. Only archive indexes are tracked in `src/gamedata`;
+the recovered game content stays local. This script-only mode does not
+write VU sources or change published reports. Run it once per owned disc.
+
+| Disc | Verified scripts | Code bytes | Data bytes | Local root |
+| --- | ---: | ---: | ---: | --- |
+| US | 139/139 | 1,784,180 | 8,326,796 | `src/gamedata/` |
+| PAL | 143/143 | 1,793,488 | 8,497,928 | `src/gamedata/SCES_520.33/` |
+| Korea | 142/142 | 1,794,828 | 8,449,664 | `src/gamedata/SCKA_200.32/` |
+
+All 139 US paths exist on both other discs. Of these, 27 PAL and 33 Korean
+objects differ from the US version. PAL adds four front-end objects; Korea
+adds three. These are full script-object comparisons, not whole-disc or
+main-executable matches. The published ByteMatch Scripts report remains US-only.
+
 ## Regeneration
 
 Use your own exact NTSC-U ISO:

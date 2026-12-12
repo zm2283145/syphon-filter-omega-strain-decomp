@@ -96,6 +96,128 @@ typedef struct TexEnt411600 { char pad[0x44]; Tex411600* tex; } TexEnt411600;
 typedef struct TexMgr411600 { char pad[8]; TexEnt411600** ents; } TexMgr411600;
 extern TexMgr411600* g_TextureMgr;
 
+#if REGION_KOR
+#pragma opt_strength_reduction off
+/* The Korean font uses a two-level lookup for Hangul glyphs. */
+extern int KOR_004A11A0, KOR_004A11A8;
+struct KoreanGlyphTable { char pad[0x6010]; unsigned short* pages[256]; };
+extern struct KoreanGlyphTable KOR_00545090;
+extern unsigned char CharMap_Lookup(unsigned short c);
+
+static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* base, int at, int c)
+{
+    int n;
+    const unsigned char* q;
+    unsigned int v;
+    int i;
+    *ch = 0;
+    q = base + at;
+    if (q == 0) {
+        *len = 0;
+        return;
+    }
+    if (c & 0x80) {
+        if (c >= 0xC0 && c < 0xFE) {
+            if (c >> 5 == 6)
+                n = 1;
+            else if (c >> 4 == 0xE)
+                n = 2;
+            else if (c >> 3 == 0x1E)
+                n = 3;
+            else if (c >> 2 == 0x3E)
+                n = 4;
+            else if (c >> 1 == 0x7E)
+                n = 5;
+            else {
+                *len = -1;
+                return;
+            }
+            v = ((1 << (6 - n)) - 1) & c;
+            for (i = 1; i <= n; i++) {
+                int b;
+                if (!(base + at)[i]) {
+                    *len = -i;
+                    return;
+                }
+                b = (base + at)[i] & 0xFF;
+                if (!(b & 0x80)) {
+                    *len = -i;
+                    return;
+                }
+                if (b & 0x40) {
+                    *len = -i;
+                    return;
+                }
+                v <<= 6;
+                v += b & 0x3F;
+            }
+            *ch = v;
+            *len = n + 1;
+            return;
+        }
+        *len = -1;
+        return;
+    }
+    *ch = c & 255;
+    *len = 1;
+}
+
+void cSubtitleFont_GetBounds(Font411600* f, const char* start, const char* end, float* w, float* h)
+{
+    float th, scale, tw, adv, hangul;
+    int c;
+    const char* s;
+    if (*start == 0) {
+        *w = 0;
+        *h = 0;
+        return;
+    }
+    s = start;
+    tw = 0.0f;
+    th = f->h99 * f->h90;
+    scale = (int)g_TextureMgr->ents[f->tex]->tex->h;
+    hangul = 2.0f + (KOR_004A11A0 - 1) * ((float)(f->h99 - 2) / (KOR_004A11A8 - 1));
+    while ((c = *(const unsigned char*)s) != 0 && (s < end || !end)) {
+        unsigned int ch;
+        int len;
+        adv = 2.0f;
+        Utf8Decode(&ch, &len, (const unsigned char*)s, 0, *(const unsigned char*)s);
+        if (len < 0) {
+            s -= len;
+            continue;
+        }
+        if ((ch >= 0xAC00 && ch <= 0xD7AF) ||
+            (ch >= 0x1100 && ch <= 0x11FF) ||
+            (ch >= 0x3130 && ch <= 0x318F)) {
+            unsigned short code = ch;
+            unsigned short* page;
+            unsigned short index;
+            s += len;
+            page = KOR_00545090.pages[(code >> 8) & 255];
+            index = page ? page[code & 255] : 0xFFFF;
+            if (index != 0xFFFF) tw += hangul;
+            continue;
+        }
+        if (!(ch & 0xFFFF0000)) {
+            if (CharMap_Lookup((unsigned short)ch) == 0xFF) {
+                s += len;
+                continue;
+            }
+        } else {
+            if (c != ' ') {
+                int idx = c - 0x21;
+                tw += f->glyphs[idx].u1 * scale - f->glyphs[idx].u0 * scale;
+            } else {
+                adv = f->space;
+            }
+        }
+        s++;
+        tw += adv;
+    }
+    *w = tw;
+    *h = th;
+}
+#else
 void cSubtitleFont_GetBounds(Font411600* f, const char* s, const char* end, float* w, float* h)
 {
     float th, scale, tw, adv;
@@ -129,6 +251,7 @@ void cSubtitleFont_GetBounds(Font411600* f, const char* s, const char* end, floa
     *w = tw;
     *h = th;
 }
+#endif
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00411600(void) {}
 #pragma pop /* merge_units */

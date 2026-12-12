@@ -14,6 +14,30 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 204: Join globalization loading and indexing and match Korean subtitle bounds
+
+The two trailing globalization files now share one unit with seven
+original blocks. The loader uses the vector insertion routine's
+16-byte key type and the getter's separate LocEntry type. Its switch
+table and length error string retain their original section positions.
+The inventory has 544 game files and 273 joins remaining. Of the
+271 named game modules, 213 are in one file.
+
+Korean round 39 verifies all 968 bytes of cSubtitleFont_GetBounds,
+including the font page lookup and CharMap_Lookup call. Korea has
+750 of 765 regional matches and PAL retains all 485. Both hunk
+preflights, all 117 Korean data anchors and 8,466 physical blocks
+per region pass. All 307 tests pass and the complete US executable
+matches retail. All three reports retain their categories and have
+3,189 distinct units each.
+
+The 24-byte switch table is still dangling in each regional report.
+Regrouping it with 59 matched string bytes changes the unit credit
+from 64 to 62 weighted bytes in both regions. No physical block
+lost a match.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round204`.
+
 ## Round 203: Merge script string lookup and match both Korean UTF-8 wrappers
 
 The base globalization file absorbs part 2, bringing 17 original

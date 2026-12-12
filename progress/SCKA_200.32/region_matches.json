@@ -6043,6 +6043,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cSubtitleFont_GetBounds",
+   "symbol": "cSubtitleFont_GetBounds",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles_4",
+   "region_address": "0x00438050",
+   "us_address": "0x00411600",
+   "size": 968,
+   "carry_status": "absent"
+  },
+  {
    "name": "cSubtitleFont_dtor",
    "symbol": "cSubtitleFont_dtor",
    "unit": "Libs/SFOLib/Source/MovieSubtitles_4",
@@ -8765,6 +8774,6 @@
    "size": 96
   }
  ],
- "count": 749,
- "bytes": 518892
+ "count": 750,
+ "bytes": 519860
 }

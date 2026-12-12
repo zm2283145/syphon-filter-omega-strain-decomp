@@ -754,6 +754,16 @@ matches, but a data relocation target differs); `mismatch`.
   The two Korean bodies total 16 bytes. The regional report uses
   the US sizes, 0xB0 and 0x300, for 944 weighted code bytes.
 
+* **Round 39 (game round 204).** The Korean subtitle measurement
+  routine `cSubtitleFont_GetBounds` at 0x00438050 decodes UTF-8 and
+  checks Hangul syllables, Jamo and compatibility Jamo. Its page
+  pointers begin at 0x0054B0A0. A missing page or glyph index 0xFFFF
+  contributes no width. Other BMP characters go through
+  `CharMap_Lookup` at 0x004233A0. Inclusive range ends reproduce
+  the register choices, and disabling strength reduction keeps the
+  decoder's indexed byte loads. All 0x3C8 bytes match after relocation.
+  The report weights this function by its US size of 0x128.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -785,7 +795,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 38 verifies 749 of 765 region-specific functions and 14,326 of 14,342 overall.
+Round 39 verifies 750 of 765 region-specific functions and 14,327 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

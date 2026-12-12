@@ -3223,7 +3223,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/globalization_7.c",
-  "line": 27,
+  "line": 28,
   "before": [
    "/* merge_units: begin func_003FE110 */",
    "#pragma push /* merge_units */",
@@ -3268,7 +3268,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/globalization_7.c",
-  "line": 56,
+  "line": 57,
   "before": [
    "        case 3: D_0055D470 = 5; break;",
    "        case 0: D_0055D470 = 6; break;",

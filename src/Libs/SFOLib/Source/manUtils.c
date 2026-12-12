@@ -8,6 +8,7 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
+#include "region.h"
 #include "net_recv_guard.h"
 #include "vslot_pad.h"
 struct Obj003FF8B0 { VPAD8(a) virtual void Set(int v); };
@@ -114,45 +115,56 @@ extern char D_004BE618[]; extern char D_004BE620[]; extern char D_004BE628[]; ex
     extern char D_004BE6E0[]; extern char D_004BE6F0[]; extern char D_004BE700[]; extern char D_004BE710[]; extern char D_004BE720[]; extern char D_004BE730[];
     extern char D_004BE740[]; extern char D_004BE750[];
 
+#if REGION_KOR
+/* Korea computes the part name before loading the comparison label. */
+#pragma opt_propagation off
+#define ComparePartName(label, count) (partName = p + 1, Libc_Strncmp(label, partName, count))
+#else
+#define ComparePartName(label, count) Libc_Strncmp(label, p + 1, count)
+#endif
 void Parts_SetTypeFlag(SkmPkt* b, int a, int c)
 {
     int kind = 8;
     __int128 n = D_005609B0[a].q;
     char* p = (char*)&n;
     int flag = 0;
-    if (Libc_Strncmp(D_004BE618, p + 1, 3) == 0) kind = 8;
-    if (Libc_Strncmp(D_004BE620, p + 1, 3) == 0) kind = 8;
-    if (Libc_Strncmp(D_004BE628, p + 1, 3) == 0) kind = 8;
-    if (Libc_Strncmp(D_004BE630, p + 1, 3) == 0) kind = 8;
-    if (Libc_Strncmp(D_004BE638, p + 1, 3) == 0) kind = 8;
-    if (Libc_Strncmp(D_004BE640, p + 1, 3) == 0) kind = 8;
-    if (Libc_Strncmp(D_004BE648, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE650, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE658, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE660, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE668, p + 1, 3) == 0) kind = 0x1C;
-    if (Libc_Strncmp(D_004BE670, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE678, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE680, p + 1, 3) == 0) kind = 0x1C;
-    if (Libc_Strncmp(D_004BE688, p + 1, 3) == 0) kind = 0x1C;
-    if (Libc_Strncmp(D_004BE690, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE698, p + 1, 3) == 0) kind = 4;
-    if (Libc_Strncmp(D_004BE6A0, p + 1, 3) == 0) kind = kind;
-    if (Libc_Strncmp(D_004BE6A8, p + 1, 3) == 0) kind = 0x1C;
-    if (Libc_Strncmp(D_004BE6B0, p + 1, 3) == 0) kind = 0x1C;
-    if (Libc_Strncmp(D_004BE6B8, p + 1, 3) == 0) kind = 0x1C;
-    if (Libc_Strncmp(D_004BE6C0, p + 1, 3) == 0) kind = 0xC;
-    if (Libc_Strncmp(D_004BE6C8, p + 1, 3) == 0) kind = 8;
-    if (Libc_Strncmp(D_004BE6D0, p + 1, 8) == 0) kind = 0x10;
-    if (Libc_Strncmp(D_004BE6E0, p + 1, 8) == 0) { kind = 0xC; flag = 0x80; }
-    if (Libc_Strncmp(D_004BE6F0, p + 1, 8) == 0) { kind = 0x14; flag = 0x80; }
-    if (Libc_Strncmp(D_004BE700, p + 1, 9) == 0) { kind = 0x14; flag = 0x80; }
-    if (Libc_Strncmp(D_004BE710, p + 1, 9) == 0) { kind = 0x14; flag = 0x80; }
-    if (Libc_Strncmp(D_004BE720, p + 1, 9) == 0 || Libc_Strncmp(D_004BE730, p + 1, 9) == 0 ||
-        Libc_Strncmp(D_004BE740, p + 1, 9) == 0 || Libc_Strncmp(D_004BE750, p + 1, 9) == 0)
+#if REGION_KOR
+    char* partName;
+#endif
+    if (ComparePartName(D_004BE618, 3) == 0) kind = 8;
+    if (ComparePartName(D_004BE620, 3) == 0) kind = 8;
+    if (ComparePartName(D_004BE628, 3) == 0) kind = 8;
+    if (ComparePartName(D_004BE630, 3) == 0) kind = 8;
+    if (ComparePartName(D_004BE638, 3) == 0) kind = 8;
+    if (ComparePartName(D_004BE640, 3) == 0) kind = 8;
+    if (ComparePartName(D_004BE648, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE650, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE658, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE660, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE668, 3) == 0) kind = 0x1C;
+    if (ComparePartName(D_004BE670, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE678, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE680, 3) == 0) kind = 0x1C;
+    if (ComparePartName(D_004BE688, 3) == 0) kind = 0x1C;
+    if (ComparePartName(D_004BE690, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE698, 3) == 0) kind = 4;
+    if (ComparePartName(D_004BE6A0, 3) == 0) kind = kind;
+    if (ComparePartName(D_004BE6A8, 3) == 0) kind = 0x1C;
+    if (ComparePartName(D_004BE6B0, 3) == 0) kind = 0x1C;
+    if (ComparePartName(D_004BE6B8, 3) == 0) kind = 0x1C;
+    if (ComparePartName(D_004BE6C0, 3) == 0) kind = 0xC;
+    if (ComparePartName(D_004BE6C8, 3) == 0) kind = 8;
+    if (ComparePartName(D_004BE6D0, 8) == 0) kind = 0x10;
+    if (ComparePartName(D_004BE6E0, 8) == 0) { kind = 0xC; flag = 0x80; }
+    if (ComparePartName(D_004BE6F0, 8) == 0) { kind = 0x14; flag = 0x80; }
+    if (ComparePartName(D_004BE700, 9) == 0) { kind = 0x14; flag = 0x80; }
+    if (ComparePartName(D_004BE710, 9) == 0) { kind = 0x14; flag = 0x80; }
+    if (ComparePartName(D_004BE720, 9) == 0 || ComparePartName(D_004BE730, 9) == 0 ||
+        ComparePartName(D_004BE740, 9) == 0 || ComparePartName(D_004BE750, 9) == 0)
         kind = 0xC;
     D_005639B6[a * 32 + c * 16] |= (unsigned char)(kind | flag);
 }
+#undef ComparePartName
 static inline void merge_flush_func_003FFB20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FFB20 */

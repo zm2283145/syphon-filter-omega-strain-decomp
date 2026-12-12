@@ -49552,7 +49552,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 31,
+  "line": 32,
   "before": [
    "        Obj003FF8B0** obj = cNetObj_GetNetSystem(p->id);",
    "        if (obj) (*obj)->Set(p->val);",
@@ -49584,7 +49584,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 44,
+  "line": 45,
   "before": [
    "extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, int b, int c, int d);",
    "void cEnableMsg_SendEnabled(int a, int b)",
@@ -49616,7 +49616,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 61,
+  "line": 62,
   "before": [
    "    step = (target - cur) / 8.0f;",
    "    d = cur + step;",
@@ -49648,7 +49648,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 78,
+  "line": 79,
   "before": [
    "    }",
    "    if (d > *p) {",
@@ -49680,7 +49680,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 99,
+  "line": 100,
   "before": [
    "    for (i = 0; i < n; i++, s++) {",
    "        if (strcmp(s->name, name) == 0)",
@@ -49712,14 +49712,14 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 156,
+  "line": 168,
   "before": [
-   "    if (Libc_Strncmp(D_004BE710, p + 1, 9) == 0) { kind = 0x14; flag = 0x80; }",
-   "    if (Libc_Strncmp(D_004BE720, p + 1, 9) == 0 || Libc_Strncmp(D_004BE730, p + 1, 9) == 0 ||",
-   "        Libc_Strncmp(D_004BE740, p + 1, 9) == 0 || Libc_Strncmp(D_004BE750, p + 1, 9) == 0)",
+   "    if (ComparePartName(D_004BE720, 9) == 0 || ComparePartName(D_004BE730, 9) == 0 ||",
+   "        ComparePartName(D_004BE740, 9) == 0 || ComparePartName(D_004BE750, 9) == 0)",
    "        kind = 0xC;",
    "    D_005639B6[a * 32 + c * 16] |= (unsigned char)(kind | flag);",
-   "}"
+   "}",
+   "#undef ComparePartName"
   ],
   "old": [],
   "new": [
@@ -49744,7 +49744,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 203,
+  "line": 215,
   "before": [
    "        b->free = 0;",
    "        b->type = 0;",
@@ -49776,7 +49776,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 245,
+  "line": 257,
   "before": [
    "        pad++;",
    "    }",
@@ -49808,7 +49808,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 267,
+  "line": 279,
   "before": [
    "    self->unk04 = a;",
    "    self->unk06 = c;",
@@ -49836,7 +49836,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 270,
+  "line": 282,
   "before": [
    "    self->unk08 = b;",
    "    self->unk0C = d;",
@@ -55671,7 +55671,7 @@
   "after_new": []
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
   "line": 2,
   "before": [
    "/*"
@@ -55680,7 +55680,7 @@
    " * Libs/SFOLib/Source/manUtils: 6 files, 00406DC0-00407830"
   ],
   "new": [
-   " * Libs/SFOLib/Source/manUtils: 7 files, 00406DC0-00407D10"
+   " * Libs/SFOLib/Source/manUtils: 17 files, 00405E10-00407D10"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -55695,13 +55695,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00406DC0 */",
+   "/* merge_units: begin func_00405E10 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 84,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 734,
   "before": [
    "extern __int128 D_005699B0[];",
    "extern __int128 D_005716E0;",
@@ -55728,12 +55728,12 @@
    "void strCpyPad(char* dst, int n, char* src); /* merge_units */",
    "#define strCpyPad(a0, a1, a2) (strCpyPad((char *)(a0), (a1), (a2))) /* merge_units */",
    "",
-   "extern void Libc_Strcpy(void* d, char* s);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 86,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 736,
   "before": [
    "extern __int128* D_005712F8[];",
    "extern int D_005712F0[];",
@@ -55758,24 +55758,24 @@
    "    int n = n0;"
   ],
   "after_new": [
-   "extern void Libc_Strcpy(void* d, char* s);",
    "#if 0 /* merge_units */",
    "extern int SKL_FindSex(H2E_Pack* p);",
    "#endif /* merge_units */",
    "int SKL_FindSex(void*); /* merge_units */",
-   "#define SKL_FindSex(a0) (SKL_FindSex((void *)(a0))) /* merge_units */"
+   "#define SKL_FindSex(a0) (SKL_FindSex((void *)(a0))) /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 91,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 740,
   "before": [
+   "#if 0 /* merge_units */",
    "extern void strCpyPad(H2E_Pack* p, int n, char* name);",
    "#endif /* merge_units */",
    "void strCpyPad(char* dst, int n, char* src); /* merge_units */",
    "#define strCpyPad(a0, a1, a2) (strCpyPad((char *)(a0), (a1), (a2))) /* merge_units */",
-   "",
-   "extern void Libc_Strcpy(void* d, char* s);"
+   ""
   ],
   "old": [],
   "new": [
@@ -55799,13 +55799,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 93,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 742,
   "before": [
+   "#endif /* merge_units */",
    "void strCpyPad(char* dst, int n, char* src); /* merge_units */",
    "#define strCpyPad(a0, a1, a2) (strCpyPad((char *)(a0), (a1), (a2))) /* merge_units */",
    "",
-   "extern void Libc_Strcpy(void* d, char* s);",
    "#if 0 /* merge_units */",
    "extern int SKL_FindSex(H2E_Pack* p);"
   ],
@@ -55834,8 +55834,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 215,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 864,
   "before": [
    "        int k = SKL_FindSex(dst);",
    "        __int128* tbl = D_005712F8[k];",
@@ -55867,8 +55867,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 223,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 872,
   "before": [
    "static inline void merge_flush_func_00406EC0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -55899,8 +55899,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 328,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 976,
   "before": [
    "    return SPAD;",
    "",
@@ -55931,8 +55931,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 355,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1003,
   "before": [
    "",
    "extern \"C\" {",
@@ -55943,7 +55943,7 @@
   ],
   "old": [],
   "new": [
-   "extern char g_AgentPartCache []; /* merge_units */"
+   "extern PartCache g_AgentPartCache; /* merge_units */"
   ],
   "after": [
    "#define g_AgentPartCache (*(BodyTab*)&g_AgentPartCache) /* merge_units */",
@@ -55956,15 +55956,15 @@
   "after_new": [
    "#define g_AgentPartCache (*(BodyTab*)&g_AgentPartCache) /* merge_units */",
    "",
+   "",
    "extern char D_004BE7F0[];",
    "extern char D_004BE970[];",
-   "extern char D_004BE978[];",
-   "void cFileMan_ctor_void(FObj* o);"
+   "extern char D_004BE978[];"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 366,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1014,
   "before": [
    "extern char D_004BE970[];",
    "extern char D_004BE978[];",
@@ -55990,13 +55990,13 @@
    "",
    "void* cHogFile_GetBlock_int(Arc* a, int i);",
    "int cHogFile_GetBlockSize(Arc* a, int i);",
-   "void SKL_ConvertSKL(H2Pack_00407830* dst, void* text, int len);",
-   "#if 0 /* merge_units */"
+   "#if 0 /* merge_units */",
+   "int Libc_Strncmp(const char* a, const char* b, int n);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 367,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1015,
   "before": [
    "extern char D_004BE978[];",
    "void cFileMan_ctor_void(FObj* o);",
@@ -56022,18 +56022,18 @@
    "",
    "void* cHogFile_GetBlock_int(Arc* a, int i);",
    "int cHogFile_GetBlockSize(Arc* a, int i);",
-   "void SKL_ConvertSKL(H2Pack_00407830* dst, void* text, int len);",
    "#if 0 /* merge_units */",
-   "int Libc_Strncmp(const char* a, const char* b, int n);"
+   "int Libc_Strncmp(const char* a, const char* b, int n);",
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 374,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1021,
   "before": [
+   "",
    "void* cHogFile_GetBlock_int(Arc* a, int i);",
    "int cHogFile_GetBlockSize(Arc* a, int i);",
-   "void SKL_ConvertSKL(H2Pack_00407830* dst, void* text, int len);",
    "#if 0 /* merge_units */",
    "int Libc_Strncmp(const char* a, const char* b, int n);",
    "#endif /* merge_units */"
@@ -56042,7 +56042,7 @@
    "#define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((void *)(a0), (a1), (a2))) /* merge_units */"
   ],
   "new": [
-   "#define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((void *)(a0), (char *)(a1), (a2))) /* merge_units */",
+   "#define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((const char *)(a0), (char *)(a1), (a2))) /* merge_units */",
    ""
   ],
   "after": [
@@ -56063,10 +56063,10 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 380,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1027,
   "before": [
-   "#define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((void *)(a0), (char *)(a1), (a2))) /* merge_units */",
+   "#define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((const char *)(a0), (char *)(a1), (a2))) /* merge_units */",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -56098,8 +56098,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 452,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1099,
   "before": [
    "        } while (++i < 4);",
    "    }",
@@ -56130,12 +56130,12 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 471,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1118,
   "before": [
    "",
    "extern \"C\" {",
-   "int cMemMan_Deallocate(int, int, char *, int);                         ",
+   "int cMemMan_Deallocate(int, int, char *, int);",
    "#if 0 /* merge_units */",
    "extern char D_004BE7F0;",
    "#endif /* merge_units */"
@@ -56156,14 +56156,14 @@
    "#define D_004BE7F0 (*(char*)&D_004BE7F0) /* merge_units */",
    "",
    "",
+   "",
    "extern unsigned char g_ProfileLockEnabled;",
-   "extern int D_0055D4F8;",
    "extern int D_0055D4FC;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_4.c",
-  "line": 503,
+  "file": "src/Libs/SFOLib/Source/manUtils_6.c",
+  "line": 1149,
   "before": [
    "    }",
    "}",
@@ -396769,6 +396769,171 @@
    "#endif",
    "        lines++;",
    "        x = (float)t->x0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 118,
+  "before": [
+   "    extern char D_004BE648[]; extern char D_004BE650[]; extern char D_004BE658[]; extern char D_004BE660[]; extern char D_004BE668[]; extern char D_004BE670[];",
+   "    extern char D_004BE678[]; extern char D_004BE680[]; extern char D_004BE688[]; extern char D_004BE690[]; extern char D_004BE698[]; extern char D_004BE6A0[];",
+   "    extern char D_004BE6A8[]; extern char D_004BE6B0[]; extern char D_004BE6B8[]; extern char D_004BE6C0[]; extern char D_004BE6C8[]; extern char D_004BE6D0[];",
+   "    extern char D_004BE6E0[]; extern char D_004BE6F0[]; extern char D_004BE700[]; extern char D_004BE710[]; extern char D_004BE720[]; extern char D_004BE730[];",
+   "    extern char D_004BE740[]; extern char D_004BE750[];",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korea computes the part name before loading the comparison label. */",
+   "#pragma opt_propagation off",
+   "#define ComparePartName(label, count) (partName = p + 1, Libc_Strncmp(label, partName, count))",
+   "#else",
+   "#define ComparePartName(label, count) Libc_Strncmp(label, p + 1, count)",
+   "#endif"
+  ],
+  "after": [
+   "void Parts_SetTypeFlag(SkmPkt* b, int a, int c)",
+   "{",
+   "    int kind = 8;",
+   "    __int128 n = D_005609B0[a].q;",
+   "    char* p = (char*)&n;",
+   "    int flag = 0;"
+  ],
+  "after_new": [
+   "void Parts_SetTypeFlag(SkmPkt* b, int a, int c)",
+   "{",
+   "    int kind = 8;",
+   "    __int128 n = D_005609B0[a].q;",
+   "    char* p = (char*)&n;",
+   "    int flag = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 131,
+  "before": [
+   "void Parts_SetTypeFlag(SkmPkt* b, int a, int c)",
+   "{",
+   "    int kind = 8;",
+   "    __int128 n = D_005609B0[a].q;",
+   "    char* p = (char*)&n;",
+   "    int flag = 0;"
+  ],
+  "old": [
+   "    if (Libc_Strncmp(D_004BE618, p + 1, 3) == 0) kind = 8;",
+   "    if (Libc_Strncmp(D_004BE620, p + 1, 3) == 0) kind = 8;",
+   "    if (Libc_Strncmp(D_004BE628, p + 1, 3) == 0) kind = 8;",
+   "    if (Libc_Strncmp(D_004BE630, p + 1, 3) == 0) kind = 8;",
+   "    if (Libc_Strncmp(D_004BE638, p + 1, 3) == 0) kind = 8;",
+   "    if (Libc_Strncmp(D_004BE640, p + 1, 3) == 0) kind = 8;",
+   "    if (Libc_Strncmp(D_004BE648, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE650, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE658, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE660, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE668, p + 1, 3) == 0) kind = 0x1C;",
+   "    if (Libc_Strncmp(D_004BE670, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE678, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE680, p + 1, 3) == 0) kind = 0x1C;",
+   "    if (Libc_Strncmp(D_004BE688, p + 1, 3) == 0) kind = 0x1C;",
+   "    if (Libc_Strncmp(D_004BE690, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE698, p + 1, 3) == 0) kind = 4;",
+   "    if (Libc_Strncmp(D_004BE6A0, p + 1, 3) == 0) kind = kind;",
+   "    if (Libc_Strncmp(D_004BE6A8, p + 1, 3) == 0) kind = 0x1C;",
+   "    if (Libc_Strncmp(D_004BE6B0, p + 1, 3) == 0) kind = 0x1C;",
+   "    if (Libc_Strncmp(D_004BE6B8, p + 1, 3) == 0) kind = 0x1C;",
+   "    if (Libc_Strncmp(D_004BE6C0, p + 1, 3) == 0) kind = 0xC;",
+   "    if (Libc_Strncmp(D_004BE6C8, p + 1, 3) == 0) kind = 8;",
+   "    if (Libc_Strncmp(D_004BE6D0, p + 1, 8) == 0) kind = 0x10;",
+   "    if (Libc_Strncmp(D_004BE6E0, p + 1, 8) == 0) { kind = 0xC; flag = 0x80; }",
+   "    if (Libc_Strncmp(D_004BE6F0, p + 1, 8) == 0) { kind = 0x14; flag = 0x80; }",
+   "    if (Libc_Strncmp(D_004BE700, p + 1, 9) == 0) { kind = 0x14; flag = 0x80; }",
+   "    if (Libc_Strncmp(D_004BE710, p + 1, 9) == 0) { kind = 0x14; flag = 0x80; }",
+   "    if (Libc_Strncmp(D_004BE720, p + 1, 9) == 0 || Libc_Strncmp(D_004BE730, p + 1, 9) == 0 ||",
+   "        Libc_Strncmp(D_004BE740, p + 1, 9) == 0 || Libc_Strncmp(D_004BE750, p + 1, 9) == 0)"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "    char* partName;",
+   "#endif",
+   "    if (ComparePartName(D_004BE618, 3) == 0) kind = 8;",
+   "    if (ComparePartName(D_004BE620, 3) == 0) kind = 8;",
+   "    if (ComparePartName(D_004BE628, 3) == 0) kind = 8;",
+   "    if (ComparePartName(D_004BE630, 3) == 0) kind = 8;",
+   "    if (ComparePartName(D_004BE638, 3) == 0) kind = 8;",
+   "    if (ComparePartName(D_004BE640, 3) == 0) kind = 8;",
+   "    if (ComparePartName(D_004BE648, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE650, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE658, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE660, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE668, 3) == 0) kind = 0x1C;",
+   "    if (ComparePartName(D_004BE670, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE678, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE680, 3) == 0) kind = 0x1C;",
+   "    if (ComparePartName(D_004BE688, 3) == 0) kind = 0x1C;",
+   "    if (ComparePartName(D_004BE690, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE698, 3) == 0) kind = 4;",
+   "    if (ComparePartName(D_004BE6A0, 3) == 0) kind = kind;",
+   "    if (ComparePartName(D_004BE6A8, 3) == 0) kind = 0x1C;",
+   "    if (ComparePartName(D_004BE6B0, 3) == 0) kind = 0x1C;",
+   "    if (ComparePartName(D_004BE6B8, 3) == 0) kind = 0x1C;",
+   "    if (ComparePartName(D_004BE6C0, 3) == 0) kind = 0xC;",
+   "    if (ComparePartName(D_004BE6C8, 3) == 0) kind = 8;",
+   "    if (ComparePartName(D_004BE6D0, 8) == 0) kind = 0x10;",
+   "    if (ComparePartName(D_004BE6E0, 8) == 0) { kind = 0xC; flag = 0x80; }",
+   "    if (ComparePartName(D_004BE6F0, 8) == 0) { kind = 0x14; flag = 0x80; }",
+   "    if (ComparePartName(D_004BE700, 9) == 0) { kind = 0x14; flag = 0x80; }",
+   "    if (ComparePartName(D_004BE710, 9) == 0) { kind = 0x14; flag = 0x80; }",
+   "    if (ComparePartName(D_004BE720, 9) == 0 || ComparePartName(D_004BE730, 9) == 0 ||",
+   "        ComparePartName(D_004BE740, 9) == 0 || ComparePartName(D_004BE750, 9) == 0)"
+  ],
+  "after": [
+   "        kind = 0xC;",
+   "    D_005639B6[a * 32 + c * 16] |= (unsigned char)(kind | flag);",
+   "}",
+   "static inline void merge_flush_func_003FFB20(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003FFB20 */"
+  ],
+  "after_new": [
+   "        kind = 0xC;",
+   "    D_005639B6[a * 32 + c * 16] |= (unsigned char)(kind | flag);",
+   "}",
+   "#undef ComparePartName",
+   "static inline void merge_flush_func_003FFB20(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 167,
+  "before": [
+   "    if (ComparePartName(D_004BE710, 9) == 0) { kind = 0x14; flag = 0x80; }",
+   "    if (ComparePartName(D_004BE720, 9) == 0 || ComparePartName(D_004BE730, 9) == 0 ||",
+   "        ComparePartName(D_004BE740, 9) == 0 || ComparePartName(D_004BE750, 9) == 0)",
+   "        kind = 0xC;",
+   "    D_005639B6[a * 32 + c * 16] |= (unsigned char)(kind | flag);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#undef ComparePartName"
+  ],
+  "after": [
+   "static inline void merge_flush_func_003FFB20(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003FFB20 */",
+   "",
+   "/* merge_units: begin func_003FFFC0 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "static inline void merge_flush_func_003FFB20(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003FFB20 */",
+   "",
+   "/* merge_units: begin func_003FFFC0 */",
+   "#pragma push /* merge_units */"
   ]
  }
 ]

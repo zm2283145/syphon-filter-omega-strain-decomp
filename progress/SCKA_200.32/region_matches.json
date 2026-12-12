@@ -5872,6 +5872,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "Parts_SetTypeFlag",
+   "symbol": "Parts_SetTypeFlag",
+   "unit": "Libs/SFOLib/Source/manUtils",
+   "region_address": "0x00425530",
+   "us_address": "0x003FFB20",
+   "size": 1172,
+   "carry_status": "absent"
+  },
+  {
    "name": "cBaseObjList_Purge",
    "symbol": "cBaseObjList_Purge",
    "unit": "Libs/SFOLib/Source/GobjMan_2",
@@ -8858,6 +8867,6 @@
    "size": 96
   }
  ],
- "count": 754,
- "bytes": 523876
+ "count": 755,
+ "bytes": 525048
 }

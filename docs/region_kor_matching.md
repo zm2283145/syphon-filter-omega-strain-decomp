@@ -820,6 +820,15 @@ matches, but a data relocation target differs); `mismatch`.
   total to 125 verified Korean anchors. Both edits replay through
   the PAL manifest, the first layer of the Korean replay.
 
+* **Round 46 (game round 211).** `Parts_SetTypeFlag` matches all
+  0x494 bytes at 0x00425530. The Korean build computes the name
+  pointer before completing each label address. An explicit
+  temporary with propagation disabled inside the function's
+  pragma scope reproduces that order. References from
+  SKL_RemoveBlanks, SKL_UncompressSKL and SKL_CompressSKL establish
+  the part cache base at 0x0057B480 and its key table at 0x0057E090.
+  The flags byte is at offset 0x5C16 from the cache base.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -851,7 +860,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 45 verifies 754 of 765 region-specific functions and 14,331 of 14,342 overall.
+Round 46 verifies 755 of 765 region-specific functions and 14,332 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

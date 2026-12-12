@@ -14,6 +14,25 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 211: Merge manUtils pack helpers and match Korean part flags
+
+Parts 6 and 4 now form a 17-block unit with separate retail data
+placements at 0x004BE948 and 0x004BE988. The inventory has 214 of
+271 named game modules in one file, 57 split, 536 active game
+files and 265 joins remaining.
+
+Korean round 46 matches Parts_SetTypeFlag, reaching 755 of 765
+regional functions. PAL retains all 485. Both replay checks pass.
+The 125 Korean and two PAL data anchors match compiled sources.
+All 8,466 physical records per region retain their status.
+PAL also sees the existing weak AllocGuard destructor in the newly
+checked base unit. It matches the discarded copy in man_12 and
+adds no function or byte credit.
+All 307 tests pass and the US executable matches retail. All three
+reports retain the same categories with 3,181 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round211`.
+
 ## Round 210: Merge manUtils helpers and verify two regional data tables
 
 Parts 6 and 9 share a single part cache layout in a unit with ten

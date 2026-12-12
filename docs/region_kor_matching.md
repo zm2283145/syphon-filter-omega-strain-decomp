@@ -650,6 +650,14 @@ matches, but a data relocation target differs); `mismatch`.
   Retail loads `0x004B90C0` and all six destinations agree there.
   The three tables add 112 physical bytes and 115 weighted bytes.
 
+* **Round 29 (game round 194).** `GuiSlideShow_NextSlide` matches
+  at `0x0032DFC0` (0x294 bytes). Take the groups pointer before the
+  initial scan. Pass the pointer and a false flag to the inline forward
+  helper. Reuse the initial scan flag for the backward search and reload
+  the group pointer through the accessor. This resolves the register
+  swap in the five-word near miss. The Korean update call takes only
+  the slideshow object.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -688,7 +696,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 28 verifies 741 of 765 region-specific functions and 14,318 of 14,342 overall.
+Round 29 verifies 742 of 765 region-specific functions and 14,319 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

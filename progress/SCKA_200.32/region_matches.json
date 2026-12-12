@@ -3145,6 +3145,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiSlideShow_NextSlide",
+   "symbol": "GuiSlideShow_NextSlide",
+   "unit": "SFOGame/Source/GuiSlideShow",
+   "region_address": "0x0032DFC0",
+   "us_address": "0x003272B0",
+   "size": 660,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiSlideShow_onInput",
    "symbol": "GuiSlideShow_onInput",
    "unit": "SFOGame/Source/GuiSlideShow",
@@ -5478,7 +5487,7 @@
   {
    "name": "cScriptInterpreter_exportData",
    "symbol": "cScriptInterpreter_exportData",
-   "unit": "Libs/SFOLib/Source/scriptManager_5",
+   "unit": "Libs/SFOLib/Source/scriptManager_6",
    "region_address": "0x004032A0",
    "us_address": "0x003DDC30",
    "size": 908,
@@ -6964,12 +6973,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_5",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/scriptManager_6",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8039,6 +8042,6 @@
    "size": 96
   }
  ],
- "count": 741,
- "bytes": 515564
+ "count": 742,
+ "bytes": 516224
 }

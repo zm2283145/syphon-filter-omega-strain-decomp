@@ -14,6 +14,28 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 194: Match Korean slide navigation and consolidate script execution
+
+Korean round 29 matches GuiSlideShow_NextSlide at 0x0032DFC0. An inline
+helper handles the forward scan. The backward scan reuses the flag that
+checked for available slides. All three previously missing slideshow
+handlers now match. Korea reaches 742 region-specific matches with 23
+functions remaining. PAL retains 485.
+
+Part 6 of scriptManager absorbs part 5, including its interpreter loop.
+The strings and switch table stay together at 0x004BD510. Script file
+names remain at 0x004BDC38. Both previous copies of the AllocGuard
+destructor resolve to the same address and now compile once.
+The inventory has 559 active game files, 288 joins remaining and
+212 of 271 named modules in one file.
+
+The US link matches retail byte for byte. All 307 tests, both hunk
+preflights, five Korean data anchors and 8,466 physical block checks
+per region pass. The three full reports have 3,204 distinct units
+each and unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round194`.
+
 ## Round 193: Consolidate script enum and symbol-table helpers
 
 Part 6 of scriptManager includes part 7. Enum creation and lookup now

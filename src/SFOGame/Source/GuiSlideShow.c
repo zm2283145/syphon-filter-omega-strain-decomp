@@ -294,25 +294,49 @@ extern "C" void GuiSlideShow_UpdateCurrentSlide(S_3272B0* o, int dir);
 #endif /* merge_units */
 struct T27890; /* merge_units */
 extern "C" void GuiSlideShow_UpdateCurrentSlide(T27890* self); /* merge_units */
+#if REGION_KOR
+static inline G_3272B0** GroupsPtr(S_3272B0* o) { return &o->groups; }
+#else
 namespace mu_func_003272B0 { extern "C" void GuiSlideShow_UpdateCurrentSlide(S_3272B0* o, int dir); } /* merge_units */
 #define GuiSlideShow_UpdateCurrentSlide mu_func_003272B0::GuiSlideShow_UpdateCurrentSlide /* merge_units */
-
+#endif
 
 static inline G_3272B0* At_3272B0(G_3272B0** gp, int i) { return &(*gp)[i]; }
 #pragma push
 #pragma opt_rotateloops off
 #pragma opt_strength_reduction off
+#if REGION_KOR
+static inline void AdvanceGroup(S_3272B0* o, G_3272B0** scan, bool found)
+{
+    do {
+        o->cur++;
+        if (o->cur == o->count) o->cur = 0;
+        if ((*scan)[o->cur].n) found = true;
+    } while (!found);
+}
+#endif
 extern "C" bool GuiSlideShow_NextSlide(S_3272B0* o, int dir)
 {
     unsigned char any = 0;
     int i;
+#if REGION_KOR
+    G_3272B0** scan;
+#else
     bool f;
+#endif
     int oldSel;
     int oldCur;
     G_3272B0** gp;
     G_3272B0* g;
+#if REGION_KOR
+    scan = &o->groups;
+#endif
     for (i = 0; (unsigned char)any == 0 && i < o->count; i++) {
+#if REGION_KOR
+        if ((*scan)[i].n) any = 1;
+#else
         if (o->groups[i].n) any = 1;
+#endif
     }
     if (!any) return 0;
     if (o->cur < 0 || o->cur >= o->count) o->cur = 0;
@@ -325,27 +349,45 @@ extern "C" bool GuiSlideShow_NextSlide(S_3272B0* o, int dir)
     if (dir) {
         At_3272B0(gp, o->cur)->sel++;
         if (At_3272B0(gp, o->cur)->sel >= At_3272B0(gp, o->cur)->n) {
+#if REGION_KOR
+            AdvanceGroup(o, GroupsPtr(o), false);
+#else
             f = 0;
             do {
                 o->cur++;
                 if (o->cur == o->count) o->cur = 0;
                 if (o->groups[o->cur].n) f = 1;
             } while (!f);
+#endif
             At_3272B0(gp, o->cur)->sel = 0;
         }
     } else {
         At_3272B0(gp, o->cur)->sel--;
         if (At_3272B0(gp, o->cur)->sel < 0) {
+#if REGION_KOR
+            any = 0;
+            do {
+                o->cur--;
+                if (o->cur < 0) o->cur = o->count - 1;
+                scan = GroupsPtr(o);
+                if ((*scan)[o->cur].n) any = 1;
+            } while (!any);
+#else
             f = 0;
             do {
                 o->cur--;
                 if (o->cur < 0) o->cur = o->count - 1;
                 if (o->groups[o->cur].n) f = 1;
             } while (!f);
+#endif
             At_3272B0(gp, o->cur)->sel = At_3272B0(gp, o->cur)->n - 1;
         }
     }
+#if REGION_KOR
+    GuiSlideShow_UpdateCurrentSlide((T27890*)o);
+#else
     GuiSlideShow_UpdateCurrentSlide(o, dir);
+#endif
     {
         bool r = 1;
         if (oldCur == o->cur && oldSel == At_3272B0(gp, o->cur)->sel) r = 0;

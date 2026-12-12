@@ -4504,5 +4504,13 @@
     "merge_data/d_004D97B0": [
       "D_004D97B0"
     ]
+  },
+  "SFOGame/Source/tank_3": {
+    "merge_data/d_004A9548": [
+      "D_004A9548"
+    ],
+    "merge_data/d_004DCF90": [
+      "cTank_vtable"
+    ]
   }
 }

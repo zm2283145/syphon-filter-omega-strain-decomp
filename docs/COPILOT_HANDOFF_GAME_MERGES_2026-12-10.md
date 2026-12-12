@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 173: Tank down to three attributed sources
+
+`tank_3.c` absorbs `tank_6.c` and its 272-byte `.rodata` block.
+The message pack caller stays in C mode to retain its original
+tail call. `tank.c`, `tank_3.c`, and the mixed legacy fragment
+remain; the requested single-source count is still 12 of 36.
+
+The US executable is byte-identical to retail. PAL and Korean
+retain their code matches, hunk preflights, both Korean data
+anchors, weighted data credit, and all 8,466 physical data block
+statuses per region. The regional objects preserve all function
+bytes and relocations except for removal of an identical weak
+destructor duplicate. All three full ByteMatch reports retain
+their categories and lose only `tank_6`, leaving 3,220 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round173`.
+
 ## Round 171: Tank down to four attributed sources
 
 `tank_3.c` absorbs `tank_10.c`. Three SFOGame sources and one

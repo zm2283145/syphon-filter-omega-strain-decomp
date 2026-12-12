@@ -966,11 +966,11 @@ namespace mu_func_0024B5D0 { extern "C" int cSafePtr_cHuman_opCast_cHumanPtr(cha
 
 
 #if 0 /* merge_units */
-V4* func_00250310();
+V4* PlayerControls_GetZeroVec3();
 #endif /* merge_units */
-int func_00250310(void); /* merge_units */
-namespace mu_func_0024B5D0 { extern "C" V4* func_00250310(); } /* merge_units */
-#define func_00250310 mu_func_0024B5D0::func_00250310 /* merge_units */
+int PlayerControls_GetZeroVec3(void); /* merge_units */
+namespace mu_func_0024B5D0 { extern "C" V4* PlayerControls_GetZeroVec3(); } /* merge_units */
+#define PlayerControls_GetZeroVec3 mu_func_0024B5D0::PlayerControls_GetZeroVec3 /* merge_units */
 
 
 
@@ -1820,7 +1820,7 @@ skip:
         off.x = 0.0f; off.y = 0.0f; off.z = 0.0f; off.w = 0.0f;
         spd = 0.0f;
         mv3 = *(V4*)&ZeroV();
-        cp = func_00250310();
+        cp = PlayerControls_GetZeroVec3();
         cam.x = cp->x;
         cam.y = cp->y;
         cam.z = cp->z;
@@ -2574,7 +2574,7 @@ skip:
 #undef cMatrix_Set_float_float_float_float_etc /* merge_units */
 #undef cVector_Set /* merge_units */
 #undef cSafePtr_cHuman_opCast_cHumanPtr /* merge_units */
-#undef func_00250310 /* merge_units */
+#undef PlayerControls_GetZeroVec3 /* merge_units */
 #undef cGameCamera_GetFollowDistance /* merge_units */
 static inline void merge_flush_func_0024B5D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3003,14 +3003,14 @@ static inline void merge_flush_func_00250280(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00250280 */
 
-/* merge_units: begin func_00250310 */
+/* merge_units: begin PlayerControls_GetZeroVec3 */
 #pragma push /* merge_units */
 extern char D_004F7E10[];
 extern char D_004F7E20[];
 extern char D_004F7E24[];
 extern char D_004F7E28[];
 
-int func_00250310(void) {
+int PlayerControls_GetZeroVec3(void) {
     int v0;
     int cond;
 
@@ -3031,7 +3031,7 @@ ret:
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00250310(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00250310 */
+/* merge_units: end PlayerControls_GetZeroVec3 */
 
 /* merge_units: begin func_00250350 */
 #pragma push /* merge_units */

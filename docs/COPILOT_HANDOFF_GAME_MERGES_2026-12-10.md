@@ -14,6 +14,20 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 154: Player Controls zero-vector accessor
+
+Recovered `PlayerControls_GetZeroVec3` for `func_00250310`. The
+accessor lazily zeros three components in shared storage, and its
+camera caller copies only those three components. The US, PAL, and
+Korean addresses are `0x00250310`, `0x00246240`, and `0x00246390`.
+
+The US executable is byte-identical to retail. Regional code matches,
+all 8,466 physical data block statuses per region, and both Korean
+data anchors are unchanged. Each full ByteMatch report has 3,223
+units. This rename does not change the source inventory.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round154`.
+
 ## Round 150: Keyboard in one source
 
 `GuiKeyboard.c` absorbs the last legacy fragment, `GuiKeyboard_2.c`,

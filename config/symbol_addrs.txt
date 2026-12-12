@@ -1409,6 +1409,7 @@ cModeSwitch_12_DeactivateMode = 0x0024FFE0; // type:func
 cModeSwitch_12_ActivateMode = 0x002500C0; // type:func
 cModeSwitch_2_opAssign = 0x002501F0; // type:func
 cModeSwitch_12_opAssign = 0x00250280; // type:func
+PlayerControls_GetZeroVec3 = 0x00250310; // type:func
 cModeSwitch_12_IsModeActivated = 0x00250350; // type:func
 PlayerInput_GetLookOffset = 0x002503E0; // type:func
 cPlayerControls_ctor = 0x002504E0; // type:func

@@ -3145,6 +3145,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiSlideShow_onInput",
+   "symbol": "GuiSlideShow_onInput",
+   "unit": "SFOGame/Source/GuiSlideShow",
+   "region_address": "0x0032E690",
+   "us_address": "0x00327960",
+   "size": 800,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiKeyboard_dtor_2",
    "symbol": "GuiKeyboard_dtor_2",
    "unit": "SFOGame/Source/GuiKeyboard",
@@ -8009,6 +8018,6 @@
    "size": 96
   }
  ],
- "count": 739,
- "bytes": 514368
+ "count": 740,
+ "bytes": 515168
 }

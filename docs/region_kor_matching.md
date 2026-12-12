@@ -622,6 +622,12 @@ matches, but a data relocation target differs); `mismatch`.
   the loop before incrementing the index. This yields the missing
   `addiu v1,a0,0x28` and `lw a1,0(v1)` in all three functions.
 
+* **Round 26 (game round 190).** `GuiSlideShow_onInput` matches at
+  `0x0032E690` (0x320 bytes). Expand the count loop in each key handler
+  with propagation disabled. Read the initial bound through a volatile
+  access and assign the pointer returned by SlideCount in the inner loop.
+  The inline Total helper folded the reload in both branches.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -660,7 +666,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 25 verifies 739 of 765 region-specific functions and 14,316 of 14,342 overall.
+Round 26 verifies 740 of 765 region-specific functions and 14,317 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

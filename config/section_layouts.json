@@ -1663,15 +1663,20 @@
       "@603"
     ]
   },
-  "Libs/SFOLib/Source/scriptManager_8": {
+  "Libs/SFOLib/Source/scriptManager_9": {
     "merge_data/d_004938D0": [
       "D_004938D0"
     ],
+    "merge_data/d_004BD868": [
+      "D_004BD868",
+      "D_004BD878",
+      "D_004BD888"
+    ],
     "merge_data/d_004BD890": [
-      "@142",
-      "@143",
-      "@169",
-      "@170"
+      "@237",
+      "@238",
+      "@264",
+      "@265"
     ]
   },
   "Libs/SFOLib/Source/character_5": {

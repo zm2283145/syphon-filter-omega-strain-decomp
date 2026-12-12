@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 190: Match Korean slideshow input and join script context lookup
+
+Part 9 of scriptManager now includes part 8. Context lookup uses the
+iterator helpers defined in the same file. The script path state has
+its own tag, distinct from the loaded script type. The three data
+pieces retain their retail addresses. The inventory now has 563 active
+game files and 292 joins remaining, with 212 of 271 modules in one file.
+
+Korean round 26 adds GuiSlideShow_onInput at 0x0032E690. The inner
+loop reloads the section count in both key handlers. This brings Korea
+to 740 region-specific matches. PAL retains 485. The US executable
+matches retail byte for byte and all 307 tests pass. Both preflights,
+the two Korean data anchors and all 8,466 physical block statuses per
+region are preserved. Each full report has 3,208 distinct units and
+the same categories as round 189.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round190`.
+
 ## Round 189: Combine five scriptManager files
 
 Part 11 now includes parts 13, 18, 4 and 25 in retail address order.

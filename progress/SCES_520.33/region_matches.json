@@ -501,7 +501,7 @@
   {
    "name": "cMachine_NextFrame",
    "symbol": "NextFrame__8cMachineFv",
-   "unit": "SFOGame/Source/machine_4",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x001783C0",
    "us_address": "0x00167C40",
    "size": 5784,
@@ -510,7 +510,7 @@
   {
    "name": "StringPool_Load",
    "symbol": "StringPool_Load",
-   "unit": "SFOGame/Source/machine_4",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x00179DF0",
    "us_address": "0x001695C0",
    "size": 304,
@@ -519,7 +519,7 @@
   {
    "name": "cMachine_ctor",
    "symbol": "cMachine_ctor",
-   "unit": "SFOGame/Source/machine_4",
+   "unit": "SFOGame/Source/machine",
    "region_address": "0x00179FD0",
    "us_address": "0x00169780",
    "size": 312,
@@ -5327,12 +5327,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/machine",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/machine_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },

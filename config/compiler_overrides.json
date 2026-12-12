@@ -1512,7 +1512,6 @@
   "SFOGame/Source/GuiGameScreen_2": "cwps2-3.0b38",
   "main/human/human_2": "cwps2-3.0b50",
   "main/gameFrontEnd/gameFrontEnd": "cwps2-3.0b38",
-  "SFOGame/Source/machine": "cwps2-3.0b38",
   "SFOGame/Source/taser": "cwps2-3.0b38",
   "SFOGame/Source/npc_4": "cwps2-3.0b50",
   "SFOGame/Source/player": "cwps2-3.0b38",
@@ -1615,6 +1614,6 @@
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b50",
-  "SFOGame/Source/machine_4": "cwps2-3.0b38",
-  "SFOGame/Source/tank_3": "cwps2-3.0b38"
+  "SFOGame/Source/tank_3": "cwps2-3.0b38",
+  "SFOGame/Source/machine": "cwps2-3.0b38"
 }

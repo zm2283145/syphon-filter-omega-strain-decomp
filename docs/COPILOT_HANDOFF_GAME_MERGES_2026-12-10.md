@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 174: Machine in one source
+
+`machine.c` absorbs `machine_4.c`; the shared physical data ranges
+stay at their original addresses. The merge preserves the 24-byte
+jump table and uses the original direct initializer calls with their
+register arguments. The requested single-source count is 13 of 36.
+
+The US executable is byte-identical to retail. PAL and Korean
+retain their code matches, hunk preflights, both Korean data anchors,
+and all 8,466 physical data block statuses per region. The same
+blocks regroup under one owner, reducing weighted data credit by
+four points per region. Both old regional objects contain an
+identical weak `AllocGuard` destructor; one copy and its duplicate
+receipt are removed. Each full ByteMatch report has 3,219 units and
+its original categories; only `machine_4` was removed.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round174`.
+
 ## Round 173: Tank down to three attributed sources
 
 `tank_3.c` absorbs `tank_6.c` and its 272-byte `.rodata` block.

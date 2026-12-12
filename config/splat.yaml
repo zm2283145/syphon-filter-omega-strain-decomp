@@ -362,7 +362,6 @@ segments:
       - [0x065310, c, main/func_00165310]
       - [0x065370, c, main/func_00165370]
       - [0x0653C0, c, SFOGame/Source/machine]
-      - [0x067C40, c, SFOGame/Source/machine_4]
       - [0x069A60, c, SFOGame/Source/ai]
       - [0x069F60, c, SFOGame/Source/ai_5]
       - [0x06A020, c, SFOGame/Source/ai_2]

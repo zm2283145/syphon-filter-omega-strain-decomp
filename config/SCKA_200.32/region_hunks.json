@@ -288940,13 +288940,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 1029,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2846,
   "before": [
-   "extern void cMachine_InitINI(F1Game1695* g);",
+   "extern int D_005383C0;",
+   "extern void SFOLibInit(int n);",
    "extern void nGlobalization_LoadCommonStrings(char* name);",
    "extern void Iop_LoadPadSoundModules(void);",
-   "extern void cMachine_InitJoystick(F1Game1695* g);",
    "#if REGION_PAL",
    "extern int Loc_GetLanguage(void);"
   ],
@@ -288978,10 +288978,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 1053,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2870,
   "before": [
-   "        D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * g_OptionsRecord->scale);",
+   "        D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * (*(struct Opts**)&g_OptionsRecord)->scale);",
    "        cMachine_InitFonts((struct cMachine*)g);",
    "        FrontEnd_CreateCanvas((struct FrontEnd*)D_004FFC04, 0);",
    "#if REGION_PAL",
@@ -289018,8 +289018,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 1172,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2987,
   "before": [
    "    F_(arg0, 0x274, int) = 0;",
    "    F_(arg0, 0x27C, int) = 0;",
@@ -289032,7 +289032,7 @@
    "        var_s1 = cMemMan_Allocate(0, REGION_SEL(0x8A80, 0xa300), &D_0049C390, REGION_SEL(0x97, 0x9b));"
   ],
   "new": [
-   "        var_s1 = cMemMan_Allocate(0, REGION_KSEL(REGION_SEL(0x8A80, 0xa300), 0xCF0), &D_0049C390, REGION_KSEL(REGION_SEL(0x97, 0x9b), 0x9b));"
+   "        var_s1 = cMemMan_Allocate(0, REGION_KSEL(REGION_SEL(0x8A80, 0xa300), 0xCF0), D_0049C390, REGION_KSEL(REGION_SEL(0x97, 0x9b), 0x9b));"
   ],
   "after": [
    "        }",
@@ -289134,7 +289134,7 @@
    "            var_s2 = cMemMan_Allocate(0, 0x3C, &D_0049C390, REGION_SEL(0x7A9, 0x7e3));"
   ],
   "new": [
-   "            var_s2 = cMemMan_Allocate(0, 0x3C, D_0049C390, REGION_KSEL(REGION_SEL(0x7A9, 0x7e3), 0x7FE));"
+   "            var_s2 = (int)cMemMan_Allocate(0, 0x3C, D_0049C390, REGION_KSEL(REGION_SEL(0x7A9, 0x7e3), 0x7FE));"
   ],
   "after": [
    "            if (g_ProfileLockEnabled != 0) {",
@@ -289168,7 +289168,7 @@
    "    mem = cMemMan_Allocate(0, size, &D_0049C390, REGION_SEL(0x770, 0x7aa));"
   ],
   "new": [
-   "    mem = cMemMan_Allocate(0, size, D_0049C390, REGION_KSEL(REGION_SEL(0x770, 0x7aa), 0x7c5));"
+   "    mem = (int)cMemMan_Allocate(0, size, D_0049C390, REGION_KSEL(REGION_SEL(0x770, 0x7aa), 0x7c5));"
   ],
   "after": [
    "    if (g_ProfileLockEnabled != 0) {",
@@ -289188,8 +289188,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 94,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 1927,
   "before": [
    "struct tServer { char pad[0x10]; int port; char pad14[0xC]; };",
    "struct cString { char pad[0x10]; };",
@@ -289222,15 +289222,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 221,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2046,
   "before": [
+   "void* cSystemContainer_GetSystem(void*, void*);",
    "void cHeadSet_NextFrame(int);",
    "unsigned char cGameFrontEnd_PopMessageBox(FrontEnd*, int);",
    "",
    "char* cDME_GetQuitTitle(void);",
-   "char* cDME_GetQuitMessage(void);",
-   "char* nGlobalization_GetString_charP(const char*);"
+   "char* cDME_GetQuitMessage(void);"
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(FrontEnd*, int, const char*, const char*, VObj*, int REGION_PAL_ARG(int));"
@@ -289256,8 +289256,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 339,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2156,
   "before": [
    "static inline bool B2() { return g_IsMultiplayer ? D_005721C0 : true; }",
    "static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x667; }",
@@ -289290,8 +289290,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 374,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2191,
   "before": [
    " * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee",
    " * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before",
@@ -289324,8 +289324,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 408,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2225,
   "before": [
    "        D_005383D4 = this->mFrameRateCap;",
    "        SetFontScale();",
@@ -289358,8 +289358,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 469,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2286,
   "before": [
    "            InitVideo(this, movieXInitFlags, 0, -1, -1);",
    "            D_005383D4 = this->mFrameRateCap;",
@@ -289392,8 +289392,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 479,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2296,
   "before": [
    "        }",
    "    }",
@@ -289428,8 +289428,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 487,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2304,
   "before": [
    "                cGameSystem_EndMovie((&g_Game));",
    "                cJoystick_Debounce(&js);",
@@ -289476,8 +289476,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 519,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2336,
   "before": [
    "            case 5:",
    "                SetGameState(1);",
@@ -289508,8 +289508,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 531,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2348,
   "before": [
    "        }",
    "    }",
@@ -289542,8 +289542,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 533,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2350,
   "before": [
    "    if (STATE == 14) {",
    "        App_BindIopRpc(this);",
@@ -289563,7 +289563,7 @@
    "        cMachine_InitFonts(this);",
    "        cMachine_NetInit(GetMachine());",
    "        SetGameState(18);",
-   "        D_004EE470 = 1;",
+   "        cMachine_NetInit((cMachine*)GetMachine());",
    "    }"
   ],
   "after_new": [
@@ -289571,13 +289571,13 @@
    "#if !REGION_KOR",
    "        cMachine_InitFonts(this);",
    "#endif",
-   "        cMachine_NetInit(GetMachine());",
+   "        cMachine_NetInit((cMachine*)GetMachine());",
    "        SetGameState(18);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 537,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2354,
   "before": [
    "        InitVideo(this, this->mVideoMode, 0x10, REGION_KSEL(0x157C, 0xDAC), -1);",
    "        D_005383D4 = this->mFrameRateCap;",
@@ -289593,7 +289593,7 @@
   "after": [
    "        cMachine_InitFonts(this);",
    "        cMachine_NetInit(GetMachine());",
-   "        SetGameState(18);",
+   "        cMachine_NetInit((cMachine*)GetMachine());",
    "        D_004EE470 = 1;",
    "    }",
    "    cMachine_NetUpdate(this);"
@@ -289601,15 +289601,15 @@
   "after_new": [
    "        cMachine_InitFonts(this);",
    "#endif",
-   "        cMachine_NetInit(GetMachine());",
+   "        cMachine_NetInit((cMachine*)GetMachine());",
    "        SetGameState(18);",
    "        D_004EE470 = 1;",
    "    }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 539,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2356,
   "before": [
    "#if REGION_KOR /* Korean: the fonts are loaded before the level bin is created */",
    "        cMachine_InitFonts(this);",
@@ -289623,7 +289623,7 @@
    "#endif"
   ],
   "after": [
-   "        cMachine_NetInit(GetMachine());",
+   "        cMachine_NetInit((cMachine*)GetMachine());",
    "        SetGameState(18);",
    "        D_004EE470 = 1;",
    "    }",
@@ -289631,7 +289631,7 @@
    "    if (STATE == 18) {"
   ],
   "after_new": [
-   "        cMachine_NetInit(GetMachine());",
+   "        cMachine_NetInit((cMachine*)GetMachine());",
    "        SetGameState(18);",
    "        D_004EE470 = 1;",
    "    }",
@@ -289640,8 +289640,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 581,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2398,
   "before": [
    "                GuiCanvas_ProcessInput_void(Gui_Canvas());",
    "                Gui_Canvas()->NextFrame(fstep);",
@@ -289674,8 +289674,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 604,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2421,
   "before": [
    "                        }",
    "                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C490);",
@@ -289708,8 +289708,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 625,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2442,
   "before": [
    "                            cString title;",
    "                            cString message;",
@@ -289742,8 +289742,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 694,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2511,
   "before": [
    "        }",
    "    }",
@@ -289776,8 +289776,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_4.c",
-  "line": 742,
+  "file": "src/SFOGame/Source/machine.c",
+  "line": 2559,
   "before": [
    "        cHogList_CloseAll(D_004FFB8C);",
    "        Renderer_Teardown(&g_Video);",
@@ -289880,7 +289880,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 1739,
+  "line": 1740,
   "before": [
    "        cFileMan_ctor_charP_cFileIOP_bool(ar, path, 0, 0);",
    "        if (!(cFileMan_Open(ar) & 0xFF)) {",
@@ -289914,7 +289914,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 1813,
+  "line": 1814,
   "before": [
    "            g_PrevGameState = g_GameState;",
    "            o = D_004EE498;",

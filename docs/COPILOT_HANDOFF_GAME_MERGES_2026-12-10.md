@@ -14,6 +14,20 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 140: Hotbox bounds and owned data
+
+`hotbox_3.c` absorbs `hotbox_2.c`, leaving five active Hotbox sources
+and retaining the incoming 288-byte matched block in both regions.
+The bounds helper keeps its C-linkage export while a namespace
+separates it from the two existing caller declarations.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block
+statuses per region, including the two Korean data anchors. Each
+ByteMatch report now has 3,230 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round140`.
+
 ## Round 139: Human reduction and Human IK slot constructor name
 
 `human_18.c` absorbs `human_17.c`, leaving 28 active Human sources.

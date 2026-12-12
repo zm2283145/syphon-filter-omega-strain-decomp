@@ -238606,7 +238606,7 @@
    "struct CI {",
    "    WI it;",
    "    CI() {}",
-   "    ",
+   "",
    "    cCollisionEdge& operator*() const { cCollisionEdge* const& r = *it.p; return *r; }",
    "    CI& operator++() { ++it.p; return *this; }",
    "    CI operator++(int) { CI t = *this; ++it.p; return t; }",
@@ -242555,7 +242555,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2458,
+  "line": 2558,
   "before": [
    "typedef struct F8It_1CE { int* p; } F8It_1CE;",
    "typedef struct F8Mtx_1CE { float m[4][4]; } F8Mtx_1CE;",
@@ -242575,23 +242575,23 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cArray_cXformNodePtr_End(F8It_1CE* out, void* v);",
-   "#endif /* merge_units */",
-   "void cArray_cXformNodePtr_End(void*, void*); /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cArray_cXformNodePtr_End(F8It_1CE* out, void* v);",
-   "#endif /* merge_units */",
-   "void cArray_cXformNodePtr_End(); /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2465,
+  "line": 2566,
   "before": [
    "",
    "",
@@ -242611,25 +242611,26 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cArray_cXformNodePtr_ConstIterator_opNe(F8It_1CE* a, F8It_1CE* b);",
-   "#endif /* merge_units */",
-   "int cArray_cXformNodePtr_ConstIterator_opNe(); /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cArray_cXformNodePtr_ConstIterator_opNe(F8It_1CE* a, F8It_1CE* b);",
-   "#endif /* merge_units */",
-   "int cArray_cXformNodePtr_ConstIterator_opNe(); /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2479,
+  "line": 2582,
   "before": [
    "int cArray_cXformNodePtr_ConstIterator_opNe(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -242649,27 +242650,31 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cXformNode_SetNeedsUpdate(int child);",
    "#endif /* merge_units */",
    "void cXformNode_SetNeedsUpdate(); /* merge_units */",
+   "",
    "",
    ""
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cXformNode_SetNeedsUpdate(int child);",
    "#endif /* merge_units */",
    "void cXformNode_SetNeedsUpdate(); /* merge_units */",
+   "",
    "",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2497,
+  "line": 2602,
   "before": [
    "",
    "",
@@ -242687,22 +242692,22 @@
    "",
    "",
    "",
+   "",
    "void cXformNode_SetRotationMatrix_ParentRelative(F8Bone_1CE* b, F8Mtx_1CE* m)",
-   "{",
-   "    b->basis.m[0][0] = m->m[0][0];"
+   "{"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "void cXformNode_SetRotationMatrix_ParentRelative(F8Bone_1CE* b, F8Mtx_1CE* m)",
-   "{",
-   "    b->basis.m[0][0] = m->m[0][0];"
+   "{"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2530,
+  "line": 2636,
   "before": [
    "        while (cArray_cXformNodePtr_ConstIterator_opNe(&it, pe)) {",
    "            cXformNode_SetNeedsUpdate(*cArray_cXformNodePtr_ConstIterator_opMul(&it));",
@@ -242735,7 +242740,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2531,
+  "line": 2637,
   "before": [
    "            cXformNode_SetNeedsUpdate(*cArray_cXformNodePtr_ConstIterator_opMul(&it));",
    "            cArray_cXformNodePtr_ConstIterator_opInc(&it);",
@@ -242767,12 +242772,12 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2554,
+  "line": 2662,
   "before": [
-   "/* merge_units: end func_001CEF10 */",
    "",
    "/* merge_units: begin func_001CEF50 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct It_EF50 { void** p; } It_EF50;",
    "typedef struct S_EF50 { char pad[0x50]; unsigned char a50; char pad51[0x53]; int lA4[3]; } S_EF50;"
   ],
@@ -242799,10 +242804,10 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2556,
+  "line": 2664,
   "before": [
-   "/* merge_units: begin func_001CEF50 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct It_EF50 { void** p; } It_EF50;",
    "typedef struct S_EF50 { char pad[0x50]; unsigned char a50; char pad51[0x53]; int lA4[3]; } S_EF50;",
    "#if 0 /* merge_units */",
@@ -242815,6 +242820,7 @@
    "#define std_vector_imp_cXformNodePtr_1_begin(...) ((void * *)std_vector_imp_cXformNodePtr_1_begin(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
@@ -242836,10 +242842,10 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2563,
+  "line": 2672,
   "before": [
-   "int * std_vector_imp_cXformNodePtr_1_begin(); /* merge_units */",
    "#define std_vector_imp_cXformNodePtr_1_begin(...) ((void * *)std_vector_imp_cXformNodePtr_1_begin(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -242852,6 +242858,7 @@
    "#define std_vector_imp_cXformNodePtr_1_end(...) ((void * *)std_vector_imp_cXformNodePtr_1_end(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
@@ -242860,7 +242867,7 @@
    "void std_vector_cXformNodePtr_pointer2iterator(); /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "after_new": [
    "extern void std_vector_cXformNodePtr_pointer2iterator(It_EF50* out, void* v, void*** p);",
@@ -242868,15 +242875,15 @@
    "void std_vector_cXformNodePtr_pointer2iterator(); /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2570,
+  "line": 2680,
   "before": [
-   "int * std_vector_imp_cXformNodePtr_1_end(); /* merge_units */",
    "#define std_vector_imp_cXformNodePtr_1_end(...) ((void * *)std_vector_imp_cXformNodePtr_1_end(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -242890,26 +242897,26 @@
   ],
   "after": [
    "",
-   "#if 0 /* merge_units */",
-   "extern void cArray_cXformNodePtr_Begin(It_EF50* it, void* c);",
-   "#endif /* merge_units */",
-   "#define cArray_cXformNodePtr_Begin(a0, a1) (cArray_cXformNodePtr_Begin((void *)(a0), (a1))) /* merge_units */",
-   ""
-  ],
-  "after_new": [
    "",
    "#if 0 /* merge_units */",
    "extern void cArray_cXformNodePtr_Begin(It_EF50* it, void* c);",
    "#endif /* merge_units */",
-   "void cArray_cXformNodePtr_Begin(); /* merge_units */",
-   ""
+   "#define cArray_cXformNodePtr_Begin(a0, a1) (cArray_cXformNodePtr_Begin((void *)(a0), (a1))) /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "extern void cArray_cXformNodePtr_Begin(It_EF50* it, void* c);",
+   "#endif /* merge_units */",
+   "void cArray_cXformNodePtr_Begin(); /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2577,
+  "line": 2688,
   "before": [
-   "void std_vector_cXformNodePtr_pointer2iterator(); /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -242927,22 +242934,22 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cArray_cXformNodePtr_End(It_EF50* it, void* c);",
-   "#endif /* merge_units */"
+   "extern void cArray_cXformNodePtr_End(It_EF50* it, void* c);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cArray_cXformNodePtr_End(It_EF50* it, void* c);",
-   "#endif /* merge_units */"
+   "extern void cArray_cXformNodePtr_End(It_EF50* it, void* c);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2585,
+  "line": 2697,
   "before": [
    "",
    "",
@@ -242962,22 +242969,22 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern int cArray_cXformNodePtr_ConstIterator_opNe(It_EF50* a, It_EF50* b);",
-   "#endif /* merge_units */"
+   "extern int cArray_cXformNodePtr_ConstIterator_opNe(It_EF50* a, It_EF50* b);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern int cArray_cXformNodePtr_ConstIterator_opNe(It_EF50* a, It_EF50* b);",
-   "#endif /* merge_units */"
+   "extern int cArray_cXformNodePtr_ConstIterator_opNe(It_EF50* a, It_EF50* b);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2627,
+  "line": 2743,
   "before": [
    "        cArray_cXformNodePtr_Begin(&b, o->lA4);",
    "        cArray_cXformNodePtr_End(&e, o->lA4);",
@@ -243002,7 +243009,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2601,
+  "line": 2715,
   "before": [
    "",
    "",
@@ -243023,22 +243030,22 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cArray_cXformNodePtr_ConstIterator_opInc(It_EF50* it);",
-   "#endif /* merge_units */"
+   "extern void cArray_cXformNodePtr_ConstIterator_opInc(It_EF50* it);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cArray_cXformNodePtr_ConstIterator_opInc(It_EF50* it);",
-   "#endif /* merge_units */"
+   "extern void cArray_cXformNodePtr_ConstIterator_opInc(It_EF50* it);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2629,
+  "line": 2745,
   "before": [
    "        pe = &e;",
    "        while (cArray_cXformNodePtr_ConstIterator_opNe(&b, pe)) {",
@@ -243063,7 +243070,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2656,
+  "line": 2772,
   "before": [
    "        ep = &e;",
    "        for (; NotEq_EF50(it, ep); it++) {",
@@ -243099,7 +243106,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk.c",
-  "line": 2662,
+  "line": 2778,
   "before": [
    "#undef std_vector_imp_cXformNodePtr_1_begin /* merge_units */",
    "#undef std_vector_imp_cXformNodePtr_1_end /* merge_units */",
@@ -243113,6 +243120,7 @@
    "",
    "/* merge_units: begin func_001CF090 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "int* std_vector_imp_cXformNodePtr_1_end(PtrVec* v) {",
    "    return v->data + v->count;",
    "}",
@@ -243161,6 +243169,7 @@
    "",
    "/* merge_units: begin func_001CF160 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#include \"v4_asm_copy.h\"",
    "typedef struct V_F160 { __int128 q; } V_F160;",
    "typedef struct It_F160 { int p; } It_F160;",
@@ -243168,6 +243177,7 @@
    "#if 0 /* merge_units */",
    "extern void cArray_cXformNodePtr_Begin(It_F160* it, void* c);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -243181,9 +243191,11 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cArray_cXformNodePtr_ConstIterator_opNe(It_F160* a, It_F160* b);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -243194,14 +243206,17 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cXformNode_SetNeedsUpdate(void* p);",
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cArray_cXformNodePtr_ConstIterator_opInc(It_F160* it);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#pragma opt_rotateloops off",
@@ -243230,12 +243245,14 @@
    "",
    "/* merge_units: begin func_001CF1F0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct Src1CF { char pad[0x60]; float m[12]; } Src1CF;",
    "#if 0 /* merge_units */",
    "extern void cMatrix_ctor_float_float_float_float_etc(Mtx44* m, float m00, float m01, float m02, float m03, float m10, float m11, float m12, float m13,",
    "                      float m20, float m21, float m22, float m23, float m30, float m31, float m32, float m33);",
    "#endif /* merge_units */",
    "Mtx44* cMatrix_ctor_float_float_float_float_etc(Mtx44* m, float m00, float m01, float m02, float m03, float m10, float m11, float m12, float m13, float m20, float m21, float m22, float m23, float m30, float m31, float m32, float m33); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -243253,6 +243270,7 @@
    "",
    "/* merge_units: begin func_001CF260 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "/* Sets all 16 matrix elements (row-major) and returns the matrix. */",
    "Mtx44* cMatrix_ctor_float_float_float_float_etc(Mtx44* m, float m00, float m01, float m02, float m03,",
    "                     float m10, float m11, float m12, float m13,",
@@ -243271,6 +243289,7 @@
    "",
    "/* merge_units: begin func_001CF2D0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#include \"pp_quad_copy.h\"",
    "#include \"vu0_ops.h\"",
    "#pragma push",
@@ -243292,6 +243311,7 @@
    "",
    "/* merge_units: begin func_001CF380 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on /* merge_units */",
@@ -243315,6 +243335,7 @@
    "",
    "/* merge_units: begin func_001CF3A0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#include \"vu_byval.h\"",
    "",
    "#pragma push",
@@ -243343,6 +243364,7 @@
    "#pragma pop /* merge_units */",
    "#define cVector_GetRotated mu_func_001CF3A0::cVector_GetRotated /* merge_units */",
    "",
+   "",
    "#pragma pop",
    "#undef cVector_GetRotated /* merge_units */",
    "static inline void merge_flush_func_001CF3A0(void) {} /* merge_units */",
@@ -243351,6 +243373,7 @@
    "",
    "/* merge_units: begin func_001CF3F0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct Obj90 { char pad[0x90]; Vec4 v; } Obj90;",
    "/* Copies the vector at +0x90 out. */",
    "#pragma peephole off",
@@ -243362,6 +243385,7 @@
    "",
    "/* merge_units: begin func_001CF400 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct B8V_1B28E0 { float x, y, z, w; } B8V_1B28E0;",
    "typedef struct B8S_1B28E0 { char pad[0x40]; float s; float inv; } B8S_1B28E0;",
    "extern void cQuaternion_opMul_float(B8V_1B28E0* out, B8V_1B28E0* in, float s);",
@@ -243377,6 +243401,7 @@
    "union V4_29A0; /* merge_units */",
    "#pragma pop /* merge_units */",
    "struct M_29A0* cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR_cQuaternionR_cQuaternionR(struct M_29A0* m, const union V4_29A0* a, const union V4_29A0* b, const union V4_29A0* c, const union V4_29A0* d); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -243402,6 +243427,7 @@
    "",
    "/* merge_units: begin func_001CF4C0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "",
    "union V4_29A0 { float f[4]; __int128 q; };",
@@ -243432,6 +243458,7 @@
    "",
    "/* merge_units: begin func_001CF520 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "/* Reset the timer from the definition's +0x40 value. */",
    "void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Restart(TimedRef* self) {",
    "    self->timer = self->def->unk40;",
@@ -243442,6 +243469,7 @@
    "",
    "/* merge_units: begin func_001CF530 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct C_F530 { VSESeg a; VSESeg b; float dur; float rate; } C_F530;",
    "#pragma push",
    "#pragma peephole off",
@@ -243461,6 +243489,7 @@
    "",
    "/* merge_units: begin func_001CF5B0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma push",
    "#pragma peephole off",
    "#pragma opt_propagation off",
@@ -243483,6 +243512,7 @@
    "#pragma pop /* merge_units */",
    "#define cQuaternion_GetConjugate mu_func_001CF5B0::cQuaternion_GetConjugate /* merge_units */",
    "",
+   "",
    "#pragma pop",
    "#undef cQuaternion_GetConjugate /* merge_units */",
    "static inline void merge_flush_func_001CF5B0(void) {} /* merge_units */",
@@ -243491,6 +243521,7 @@
    "",
    "/* merge_units: begin func_001CF5E0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "/* Vec4 component accessors. */",
    "float* cQuaternion_Z_void(Vec4* v) {",
    "    return &v->z;",
@@ -243529,6 +243560,7 @@
    "",
    "/* merge_units: begin func_001CF660 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "#pragma inline_depth(8)",
    "/* Mtx_LookAt: orthonormal frame along dir, using `up` as the reference axis",
@@ -243555,17 +243587,20 @@
    "namespace mu_func_001CF660 { extern \"C\" V_001CF660* cVector_Normalize_void(V_001CF660* v); } /* merge_units */",
    "#define cVector_Normalize_void mu_func_001CF660::cVector_Normalize_void /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V_001CF660* cVector_ctor_cVectorR(V_001CF660* d, V_001CF660* s);",
    "#endif /* merge_units */",
    "namespace mu_func_001CF660 { extern \"C\" V_001CF660* cVector_ctor_cVectorR(V_001CF660* d, V_001CF660* s); } /* merge_units */",
    "#define cVector_ctor_cVectorR mu_func_001CF660::cVector_ctor_cVectorR /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V_001CF660* cVector_ctor_float_float_float_float(V_001CF660* out, float x, float y, float z, float w);",
    "#endif /* merge_units */",
    "namespace mu_func_001CF660 { extern \"C\" V_001CF660* cVector_ctor_float_float_float_float(V_001CF660* out, float x, float y, float z, float w); } /* merge_units */",
    "#define cVector_ctor_float_float_float_float mu_func_001CF660::cVector_ctor_float_float_float_float /* merge_units */",
+   "",
    "",
    "void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M* m, V_001CF660* a, V_001CF660* b, V_001CF660* c, V_001CF660* t);",
    "void cMatrix_MakeLookAtMatrix_cVectorR(M* m, V_001CF660* a);",
@@ -243640,6 +243675,7 @@
    "",
    "/* merge_units: begin func_001CFA20 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma push",
    "#pragma opt_common_subs off",
    "#pragma push /* merge_units */",
@@ -243667,6 +243703,7 @@
    "#pragma pop /* merge_units */",
    "#define cQuaternion_opMul_cQuaternionR mu_func_001CFA20::cQuaternion_opMul_cQuaternionR /* merge_units */",
    "",
+   "",
    "#pragma pop",
    "#undef cQuaternion_opMul_cQuaternionR /* merge_units */",
    "static inline void merge_flush_func_001CFA20(void) {} /* merge_units */",
@@ -243675,6 +243712,7 @@
    "",
    "/* merge_units: begin func_001CFA70 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on /* merge_units */",
    "namespace mu_func_001CFA70 { extern \"C\" /* merge_units */",
@@ -243696,6 +243734,7 @@
    "",
    "/* merge_units: begin func_001CFA90 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "typedef struct CFA90_t { char pad[0xE4]; float a; char pad2[0x1B4 - 0xE8]; float b; } CFA90_t;",
    "int cIkTargetWithSplinedTransition_HasTransitionEnded(CFA90_t* p) {",
    "    return p->a == 0.0f && p->b == 0.0f;",
@@ -243706,6 +243745,7 @@
    "",
    "/* merge_units: begin func_001CFAE0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "#include \"vslot_pad.h\"",
    "#pragma always_inline on",
@@ -243730,6 +243770,7 @@
    "namespace mu_func_001CFAE0 { extern \"C\" void cQuaternion_opAssign(V4*, V4*); } /* merge_units */",
    "#define cQuaternion_opAssign mu_func_001CFAE0::cQuaternion_opAssign /* merge_units */",
    "",
+   "",
    "void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_NextFrame(void*, float);",
    "int cSplinedMotion_cVector_IsTransitionInProgress_2(void*);",
    "#if 0 /* merge_units */",
@@ -243737,6 +243778,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_001CFAE0 { extern \"C\" void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate(V4*, void*); } /* merge_units */",
    "#define cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate mu_func_001CFAE0::cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate /* merge_units */",
+   "",
    "",
    "void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_NextFrame(void*, float);",
    "int cSplinedMotion_cVector_IsTransitionInProgress(void*);",
@@ -243812,11 +243854,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cQuaternion_ctor_void(V_001CFAE0*);",
    "#endif /* merge_units */",
    "namespace mu_func_001CFAE0 { extern \"C\" void cQuaternion_ctor_void(V_001CFAE0*); } /* merge_units */",
    "#define cQuaternion_ctor_void mu_func_001CFAE0::cQuaternion_ctor_void /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void cQuaternion_VU0Multiply(V_001CFAE0*, V_001CFAE0*, V_001CFAE0*);",
@@ -243824,11 +243868,13 @@
    "namespace mu_func_001CFAE0 { extern \"C\" void cQuaternion_VU0Multiply(V_001CFAE0*, V_001CFAE0*, V_001CFAE0*); } /* merge_units */",
    "#define cQuaternion_VU0Multiply mu_func_001CFAE0::cQuaternion_VU0Multiply /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cQuaternion_ctor_cQuaternionR(V_001CFAE0*, V_001CFAE0*);",
    "#endif /* merge_units */",
    "namespace mu_func_001CFAE0 { extern \"C\" void cQuaternion_ctor_cQuaternionR(V_001CFAE0*, V_001CFAE0*); } /* merge_units */",
    "#define cQuaternion_ctor_cQuaternionR mu_func_001CFAE0::cQuaternion_ctor_cQuaternionR /* merge_units */",
+   "",
    "",
    "void cIkTargetWithSplinedTransition_NextFrame(S* s, void* arr, float t, float u);",
    "}",
@@ -244034,6 +244080,7 @@
    "",
    "/* merge_units: begin func_001CFF30 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "/* Address of element index of a 0x1D0-byte record array. */",
    "Elem1D0* std_vector_cBone_opIndex(Vec1D0Array* v, int index) {",
    "    Elem1D0* data;",
@@ -244047,6 +244094,7 @@
    "",
    "/* merge_units: begin func_001CFF50 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "/* cHumanIkRoutine_ApplyGunRecoil_cQuaternionR_float: apply a pending recoil kick to the aim",
    " * quaternion: a randomised pitch about the yaw-rotated X axis, then a small",
    " * random roll about Y; clears the kick. */",
@@ -244120,6 +244168,7 @@
    "",
    "/* merge_units: begin func_001D02B0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "/* nHumanIk::cHumanIkRoutine::CalculateResultPose() - SFOGame/Source/humanIk.cc, retail 0x001D02B0.",
    " *",
    " * Rebuilt from the prototype (SCUS_973.97) debug info: the 13 named locals below are the",
@@ -244200,11 +244249,13 @@
    "#define UpperBodyNodeTable (*(cBoneIk (*)[])&UpperBodyNodeTable) /* merge_units */",
    "",
    "",
+   "",
    "struct cModeInfo { char pad[0x44]; eAnimSource* resultPoseSources; char pad48[8]; };",
    "#if 0 /* merge_units */",
    "extern cModeInfo SecondaryStateTable[];",
    "#endif /* merge_units */",
    "#define SecondaryStateTable (*(cModeInfo (*)[])&SecondaryStateTable) /* merge_units */",
+   "",
    "",
    "static inline cModeInfo& GetModeInfo(int mode) { return SecondaryStateTable[mode]; }",
    "",
@@ -244231,7 +244282,13 @@
    "    cBone& operator*() const { return *mIterator; }",
    "};",
    "",
+   "#if 0 /* merge_units */",
    "extern \"C\" cBone** std_vector_deleter_cBone_data_void(void* self);",
+   "#endif /* merge_units */",
+   "extern \"C\" void* std_vector_deleter_cBone_data_void(char* self); /* merge_units */",
+   "namespace mu_func_001D02B0 { extern \"C\" cBone** std_vector_deleter_cBone_data_void(void* self); } /* merge_units */",
+   "#define std_vector_deleter_cBone_data_void mu_func_001D02B0::std_vector_deleter_cBone_data_void /* merge_units */",
+   "",
    "",
    "class cArray {",
    "public:",
@@ -244354,6 +244411,7 @@
    "}",
    "#undef UpperBodyNodeTable /* merge_units */",
    "#undef SecondaryStateTable /* merge_units */",
+   "#undef std_vector_deleter_cBone_data_void /* merge_units */",
    "static inline void merge_flush_func_001D02B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001D02B0 */"
@@ -244362,7 +244420,12 @@
    ""
   ],
   "after_new": [
-   ""
+   "",
+   "/*",
+   " * SFOGame/Source/humanIk: 14 files, 001D0770-001D1740",
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */"
   ]
  },
  {
@@ -250853,9 +250916,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4078,
   "before": [
+   "#undef std_vector_deleter_cBone_data_void /* merge_units */",
+   "static inline void merge_flush_func_001D02B0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001D02B0 */",
+   "",
    "/*"
   ],
   "old": [
@@ -250882,13 +250950,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 73,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4145,
   "before": [
    "",
    "typedef struct Obj1D0780 {",
    "    char pad0[0x250];",
-   "    cQuaternion q250;",
+   "    cQuaternion_001D0780 q250;",
    "} Obj1D0780;",
    ""
   ],
@@ -250897,38 +250965,38 @@
    "#if 0 /* merge_units */"
   ],
   "after": [
-   "extern Slot UpperBodyNodeTable[];",
+   "extern Slot_001D0780 UpperBodyNodeTable[];",
    "",
+   "#define UpperBodyNodeTable (*(Slot_001D0780 (*)[])&UpperBodyNodeTable) /* merge_units */",
    "",
-   "static inline float AbsF(float x) { asm { abs.s x, x } return x; }",
    "",
    "static inline void LerpTo(cQuaternion* q1, const cQuaternion* b, const cQuaternion* c, float s)"
   ],
   "after_new": [
-   "extern Slot UpperBodyNodeTable[];",
+   "extern Slot_001D0780 UpperBodyNodeTable[];",
    "#endif /* merge_units */",
-   "extern char UpperBodyNodeTable []; /* merge_units */",
-   "#define UpperBodyNodeTable ((Slot*)&UpperBodyNodeTable) /* merge_units */",
+   "#define UpperBodyNodeTable (*(Slot_001D0780 (*)[])&UpperBodyNodeTable) /* merge_units */",
+   "",
    "",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 75,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4147,
   "before": [
    "    char pad0[0x250];",
-   "    cQuaternion q250;",
+   "    cQuaternion_001D0780 q250;",
    "} Obj1D0780;",
    "",
    "#if 0 /* merge_units */",
-   "extern Slot UpperBodyNodeTable[];"
+   "extern Slot_001D0780 UpperBodyNodeTable[];"
   ],
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "extern char UpperBodyNodeTable []; /* merge_units */",
-   "#define UpperBodyNodeTable ((Slot*)&UpperBodyNodeTable) /* merge_units */",
+   "#define UpperBodyNodeTable (*(Slot_001D0780 (*)[])&UpperBodyNodeTable) /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -250937,7 +251005,7 @@
    "",
    "static inline float AbsF(float x) { asm { abs.s x, x } return x; }",
    "",
-   "static inline void LerpTo(cQuaternion* q1, const cQuaternion* b, const cQuaternion* c, float s)"
+   "static inline void LerpTo_001D0780(cQuaternion_001D0780* q1, const cQuaternion_001D0780* b, const cQuaternion_001D0780* c, float s)"
   ],
   "after_new": [
    "",
@@ -250945,17 +251013,17 @@
    "",
    "static inline float AbsF(float x) { asm { abs.s x, x } return x; }",
    "",
-   "static inline void LerpTo(cQuaternion* q1, const cQuaternion* b, const cQuaternion* c, float s)"
+   "static inline void LerpTo_001D0780(cQuaternion_001D0780* q1, const cQuaternion_001D0780* b, const cQuaternion_001D0780* c, float s)"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 180,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4252,
   "before": [
    "        s->cur[0].PostMul(rot);",
    "    } else {",
-   "        { cQuaternion* p = o->base; cQuaternion* d = o->cur; d[0] = p[0]; d[1] = p[1]; d[2] = p[2]; }",
-   "        { cQuaternion* d = s->cur; cQuaternion* p = s->base; d[0] = p[0]; d[1] = p[1]; d[2] = p[2]; }",
+   "        { cQuaternion_001D0780* p = o->base; cQuaternion_001D0780* d = o->cur; d[0] = p[0]; d[1] = p[1]; d[2] = p[2]; }",
+   "        { cQuaternion_001D0780* d = s->cur; cQuaternion_001D0780* p = s->base; d[0] = p[0]; d[1] = p[1]; d[2] = p[2]; }",
    "    }",
    "}"
   ],
@@ -250981,13 +251049,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 199,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4271,
   "before": [
-   "#pragma cplusplus on /* merge_units */",
-   "struct V4; /* merge_units */",
+   "struct V4_001D0CF0; /* merge_units */",
    "#pragma pop /* merge_units */",
-   "int cHumanIkRoutine_OrientFoot_AfterPositionLeg(void* self, const struct V4* q, int idx, int flag); /* merge_units */",
+   "int cHumanIkRoutine_OrientFoot_AfterPositionLeg(void* self, const struct V4_001D0CF0* q, int idx, int flag); /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -251015,8 +251083,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 203,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4275,
   "before": [
    "",
    "",
@@ -251047,14 +251115,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 287,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4363,
   "before": [
-   "/* merge_units: begin func_001D0DF0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "",
-   "struct Limit { V4 scale; V4 post; V4 pre; };",
+   "struct Limit { V4_001D0CF0 scale; V4_001D0CF0 post; V4_001D0CF0 pre; };",
    "extern \"C\" {"
   ],
   "old": [],
@@ -251062,61 +251130,61 @@
    "#if 0 /* merge_units */"
   ],
   "after": [
-   "int cQuaternion_IsZeroXYZ(V4* v);",
+   "int cQuaternion_IsZeroXYZ(V4_001D0CF0* v);",
    "void cQuaternion_opAssign(V4* d, V4* s);",
    "float cQuaternion_X_void_2(V4* v);",
-   "namespace mu_func_001D0DF0 { extern \"C\" int cQuaternion_IsZeroXYZ(V4* v); } /* merge_units */",
+   "namespace mu_func_001D0DF0 { extern \"C\" int cQuaternion_IsZeroXYZ(V4_001D0CF0* v); } /* merge_units */",
    "#define cQuaternion_IsZeroXYZ mu_func_001D0DF0::cQuaternion_IsZeroXYZ /* merge_units */",
    "float cQuaternion_Z_void_2(V4* v);"
   ],
   "after_new": [
-   "int cQuaternion_IsZeroXYZ(V4* v);",
+   "int cQuaternion_IsZeroXYZ(V4_001D0CF0* v);",
    "#endif /* merge_units */",
    "int cQuaternion_IsZeroXYZ(void* v); /* merge_units */",
-   "namespace mu_func_001D0DF0 { extern \"C\" int cQuaternion_IsZeroXYZ(V4* v); } /* merge_units */",
+   "namespace mu_func_001D0DF0 { extern \"C\" int cQuaternion_IsZeroXYZ(V4_001D0CF0* v); } /* merge_units */",
    "#define cQuaternion_IsZeroXYZ mu_func_001D0DF0::cQuaternion_IsZeroXYZ /* merge_units */",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 289,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4365,
   "before": [
    "#pragma cplusplus on",
    "",
-   "struct Limit { V4 scale; V4 post; V4 pre; };",
+   "struct Limit { V4_001D0CF0 scale; V4_001D0CF0 post; V4_001D0CF0 pre; };",
    "extern \"C\" {",
    "#if 0 /* merge_units */",
-   "int cQuaternion_IsZeroXYZ(V4* v);"
+   "int cQuaternion_IsZeroXYZ(V4_001D0CF0* v);"
   ],
   "old": [],
   "new": [
    "#endif /* merge_units */",
    "int cQuaternion_IsZeroXYZ(void* v); /* merge_units */",
-   "namespace mu_func_001D0DF0 { extern \"C\" int cQuaternion_IsZeroXYZ(V4* v); } /* merge_units */",
+   "namespace mu_func_001D0DF0 { extern \"C\" int cQuaternion_IsZeroXYZ(V4_001D0CF0* v); } /* merge_units */",
    "#define cQuaternion_IsZeroXYZ mu_func_001D0DF0::cQuaternion_IsZeroXYZ /* merge_units */",
    ""
   ],
   "after": [
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void cQuaternion_opAssign(V4* d, V4* s);",
+   "void cQuaternion_opAssign(V4_001D0CF0* d, V4_001D0CF0* s);",
    "#endif /* merge_units */",
-   "void* cQuaternion_opAssign(void*, void*); /* merge_units */",
-   "namespace mu_func_001D0DF0 { extern \"C\" void cQuaternion_opAssign(V4* d, V4* s); } /* merge_units */"
+   "namespace mu_func_001D0DF0 { extern \"C\" void cQuaternion_opAssign(V4_001D0CF0* d, V4_001D0CF0* s); } /* merge_units */"
   ],
   "after_new": [
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void cQuaternion_opAssign(V4* d, V4* s);",
+   "void cQuaternion_opAssign(V4_001D0CF0* d, V4_001D0CF0* s);",
    "#endif /* merge_units */",
-   "void* cQuaternion_opAssign(void*, void*); /* merge_units */",
-   "namespace mu_func_001D0DF0 { extern \"C\" void cQuaternion_opAssign(V4* d, V4* s); } /* merge_units */"
+   "namespace mu_func_001D0DF0 { extern \"C\" void cQuaternion_opAssign(V4_001D0CF0* d, V4_001D0CF0* s); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 449,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4526,
   "before": [
    "            cQuaternion_opAssign(out, &a);",
    "        }",
@@ -251147,8 +251215,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_2.c",
-  "line": 506,
+  "file": "src/SFOGame/Source/humanIk.c",
+  "line": 4586,
   "before": [
    "float SQUARE(float f12) {",
    "    return (f12 * f12);",
@@ -251162,7 +251230,8 @@
    "",
    "/* merge_units: begin func_001D10C0 */",
    "#pragma push /* merge_units */",
-   "V4* cVector_Normalize_floatR(V4* v, float* len) {",
+   "#pragma dont_reuse_strings on /* merge_units */",
+   "V4_001D0CF0* cVector_Normalize_floatR(V4_001D0CF0* v, float* len) {",
    "    int t;",
    "    asm {",
    "        lqc2 vf1, 0(v)",
@@ -251188,7 +251257,7 @@
    "",
    "/* merge_units: begin func_001D1100 */",
    "#pragma push /* merge_units */",
-   "#include \"vu0_ops.h\"",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "int cQuaternion_IsZeroXYZ(void* v) {",
    "    return VU0_IsZero3(v);",
    "}",
@@ -251198,8 +251267,9 @@
    "",
    "/* merge_units: begin func_001D1140 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
-   "typedef __int128 u_long128;",
+   "",
    "#pragma inline_depth(10)",
    "#pragma enumsalwaysint off",
    "",
@@ -251287,7 +251357,7 @@
    "        return *this;",
    "    }",
    "#undef p",
-   "    ",
+   "",
    "    bool IsZero() const {",
    "        int k, fl;",
    "        int r = 0;",
@@ -251495,36 +251565,38 @@
    "static inline cVector Rotated(cVector v, const cQuaternion_001D1140& q) { v.Rotate(q); return v; }",
    "static inline cVector SubC(const cVector& a, const cVector& b) { return a - b; }",
    "class cJointLimits { public: float x, y, z, w; } __attribute__((aligned(16)));",
-   "class cJointInfo { public: cJointLimits limits_InJointSpace; cQuaternion_001D1140 jointSpaceToBoneSpaceTransform; cQuaternion_001D1140 boneSpaceToJointSpaceTransform; };",
+   "class cJointInfo_001D1140 { public: cJointLimits limits_InJointSpace; cQuaternion_001D1140 jointSpaceToBoneSpaceTransform; cQuaternion_001D1140 boneSpaceToJointSpaceTransform; };",
    "",
    "#if 0 /* merge_units */",
-   "extern \"C\" const cJointLimits& cJointInfo_Limits_InJointSpace_001D2870(const cJointInfo* self);",
+   "extern \"C\" const cJointLimits& cJointInfo_Limits_InJointSpace_001D2870(const cJointInfo_001D1140* self);",
    "#endif /* merge_units */",
    "extern \"C\" void* cJointInfo_Limits_InJointSpace_001D2870(void* self); /* merge_units */",
-   "namespace mu_func_001D1140 { extern \"C\" const cJointLimits& cJointInfo_Limits_InJointSpace_001D2870(const cJointInfo* self); } /* merge_units */",
+   "namespace mu_func_001D1140 { extern \"C\" const cJointLimits& cJointInfo_Limits_InJointSpace_001D2870(const cJointInfo_001D1140* self); } /* merge_units */",
    "#define cJointInfo_Limits_InJointSpace_001D2870 mu_func_001D1140::cJointInfo_Limits_InJointSpace_001D2870 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern \"C\" const cQuaternion_001D1140& cJointInfo_CenterPosition_InBoneSpace(const cJointInfo* self);",
+   "extern \"C\" const cQuaternion_001D1140& cJointInfo_CenterPosition_InBoneSpace(const cJointInfo_001D1140* self);",
    "#endif /* merge_units */",
    "extern \"C\" void* cJointInfo_CenterPosition_InBoneSpace(char* self); /* merge_units */",
-   "namespace mu_func_001D1140 { extern \"C\" const cQuaternion_001D1140& cJointInfo_CenterPosition_InBoneSpace(const cJointInfo* self); } /* merge_units */",
+   "namespace mu_func_001D1140 { extern \"C\" const cQuaternion_001D1140& cJointInfo_CenterPosition_InBoneSpace(const cJointInfo_001D1140* self); } /* merge_units */",
    "#define cJointInfo_CenterPosition_InBoneSpace mu_func_001D1140::cJointInfo_CenterPosition_InBoneSpace /* merge_units */",
    "",
    "",
-   "struct cPose {",
+   "",
+   "struct cPose_001D1140 {",
    "    cQuaternion_001D1140 localRot;",
    "    cQuaternion_001D1140 rot;",
    "    cVector pos;",
-   "    cVector& Pos() { cPose* t = this; return t->pos; }",
-   "    cQuaternion_001D1140& LocalRot() { cPose* t = this; return t->localRot; }",
-   "    cQuaternion_001D1140& Rot() { cPose* t = this; return t->rot; }",
-   "    const cVector& Pos() const { const cPose* t = this; return t->pos; }",
-   "    const cQuaternion_001D1140& LocalRot() const { const cPose* t = this; return t->localRot; }",
-   "    const cQuaternion_001D1140& Rot() const { const cPose* t = this; return t->rot; }",
+   "    cVector& Pos() { cPose_001D1140* t = this; return t->pos; }",
+   "    cQuaternion_001D1140& LocalRot() { cPose_001D1140* t = this; return t->localRot; }",
+   "    cQuaternion_001D1140& Rot() { cPose_001D1140* t = this; return t->rot; }",
+   "    const cVector& Pos() const { const cPose_001D1140* t = this; return t->pos; }",
+   "    const cQuaternion_001D1140& LocalRot() const { const cPose_001D1140* t = this; return t->localRot; }",
+   "    const cQuaternion_001D1140& Rot() const { const cPose_001D1140* t = this; return t->rot; }",
    "};",
    "",
-   "enum eAnimSource {",
+   "enum eAnimSource_001D1140 {",
    "    ANIM_SOURCE_None = 0,",
    "    ANIM_SOURCE_CalculatePositionOnly = 1,",
    "    ANIM_SOURCE_NonIkPose = 2,",
@@ -251535,31 +251607,31 @@
    "};",
    "",
    "struct cAnimSource {",
-   "    eAnimSource curr;",
-   "    eAnimSource next;",
+   "    eAnimSource_001D1140 curr;",
+   "    eAnimSource_001D1140 next;",
    "};",
    "",
-   "struct cIntermediatePose : cPose {",
+   "struct cIntermediatePose : cPose_001D1140 {",
    "    cAnimSource animSource;",
    "    float lookAtWeight;",
    "    unsigned char stickCloseToPrevRotInDoingLookAt;",
    "};",
    "",
-   "struct cBaseIkPose : cPose {",
+   "struct cBaseIkPose : cPose_001D1140 {",
    "    unsigned char getsCalculated;",
    "};",
    "",
    "class cBone;",
-   "class cBoneIk {",
+   "class cBoneIk_001D1140 {",
    "public:",
    "    cBone* bone;",
    "    char pad4[0xC];",
-   "    cJointInfo jointInfo;",
+   "    cJointInfo_001D1140 jointInfo;",
    "    cBaseIkPose ikAnim;",
    "    cIntermediatePose lookAt;",
-   "    cBoneIk* parent;",
+   "    cBoneIk_001D1140* parent;",
    "    char padC4[0xC];",
-   "    cPose limbPose;",
+   "    cPose_001D1140 limbPose;",
    "};",
    "",
    "enum eLod { eLod_0, eLod_1, eLod_2 };",
@@ -251584,15 +251656,16 @@
    "namespace mu_func_001D1140 { extern \"C\" void nIk_TwoLimbIK(cQuaternion_001D1140& a, cQuaternion_001D1140& b, const cVector& c, const cVector& d, const cQuaternion_001D1140& e, const cJointLimits& f, const cQuaternion_001D1140& g, const cVector& h, const cQuaternion_001D1140& i, const cJointLimits& j, const cQuaternion_001D1140& k, const cQuaternion_001D1140& l, const cVector& m); } /* merge_units */",
    "#define nIk_TwoLimbIK mu_func_001D1140::nIk_TwoLimbIK /* merge_units */",
    "",
-   "extern \"C\" void cBoneIk_LimbPose_CalculateSkelSpaceInfo(cBoneIk* self);",
+   "",
+   "extern \"C\" void cBoneIk_LimbPose_CalculateSkelSpaceInfo(cBoneIk_001D1140* self);",
    "",
    "extern \"C\" void cHumanIkRoutine_PositionLeg(nHumanIk::cHumanIkRoutine* self, const cVector& desiredToePos_SkelSpace, unsigned int toeIndex, bool performIk)",
    "{",
-   "    cBoneIk* toeIk = &((cBoneIk*)UpperBodyNodeTable)[toeIndex];",
-   "    cBoneIk* ankleIk = toeIk->parent;",
-   "    cBoneIk* kneeIk = ankleIk->parent;",
-   "    cBoneIk* sideHipIk = kneeIk->parent;",
-   "    cBoneIk* hipIk = sideHipIk->parent;",
+   "    cBoneIk_001D1140* toeIk = &((cBoneIk_001D1140*)UpperBodyNodeTable)[toeIndex];",
+   "    cBoneIk_001D1140* ankleIk = toeIk->parent;",
+   "    cBoneIk_001D1140* kneeIk = ankleIk->parent;",
+   "    cBoneIk_001D1140* sideHipIk = kneeIk->parent;",
+   "    cBoneIk_001D1140* hipIk = sideHipIk->parent;",
    "    if (performIk || self->mLod == eLod_2) {",
    "        cQuaternion_001D1140 newKneeRot_Local = kneeIk->lookAt.LocalRot();",
    "        cVector newToePos_SkelSpace = toeIk->lookAt.Pos();",
@@ -251634,13 +251707,13 @@
    "",
    "typedef char PositionLegVectorExtent[sizeof(cVector)==16?1:-1];",
    "typedef char PositionLegQuaternionExtent[sizeof(cQuaternion_001D1140)==16?1:-1];",
-   "typedef char PositionLegJointExtent[sizeof(cJointInfo)==48?1:-1];",
-   "typedef char PositionLegPoseExtent[sizeof(cPose)==48?1:-1];",
-   "typedef char PositionLegAnimSourceExtent[sizeof(eAnimSource)==1?1:-1];",
+   "typedef char PositionLegJointExtent[sizeof(cJointInfo_001D1140)==48?1:-1];",
+   "typedef char PositionLegPoseExtent[sizeof(cPose_001D1140)==48?1:-1];",
+   "typedef char PositionLegAnimSourceExtent[sizeof(eAnimSource_001D1140)==1?1:-1];",
    "typedef char PositionLegAnimSourceOwnerExtent[sizeof(cAnimSource)==2?1:-1];",
    "typedef char PositionLegIntermediatePoseExtent[sizeof(cIntermediatePose)==64?1:-1];",
    "typedef char PositionLegBasePoseExtent[sizeof(cBaseIkPose)==64?1:-1];",
-   "typedef char PositionLegBoneExtent[sizeof(cBoneIk)==256?1:-1];",
+   "typedef char PositionLegBoneExtent[sizeof(cBoneIk_001D1140)==256?1:-1];",
    "#undef cJointInfo_Limits_InJointSpace_001D2870 /* merge_units */",
    "#undef cJointInfo_CenterPosition_InBoneSpace /* merge_units */",
    "#undef nIk_TwoLimbIK /* merge_units */",
@@ -251660,9 +251733,9 @@
    "",
    "/* merge_units: begin func_001D1740 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "/* 001D1740 nIk_TwoLimbIK -- nIk::TwoLimbIK (ik.icc, out-of-line copy in humanIk.cc).",
-   " * Rebuilt from the prototype DWARF (locals, .line table) on k4's tl/best_tl.c.",
-   " * The VU0 helpers (copies, quaternion multiply, Rotate, Normalize, ...) use inline asm because"
+   " * Rebuilt from the prototype DWARF (locals, .line table) on k4's tl/best_tl.c."
   ]
  },
  {

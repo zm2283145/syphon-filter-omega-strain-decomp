@@ -1487,7 +1487,6 @@
   "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
   "main/game/game_3": "cwps2-3.0b38",
   "SFOGame/Source/ai_3": "cwps2-3.0b38",
-  "SFOGame/Source/humanIk_2": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_6": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_9": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib": "cwps2-3.0b38",
@@ -1572,7 +1571,6 @@
   "SFOGame/Source/GuiWeaponDisplay": "cwps2-3.0b38",
   "SFOGame/Source/gameSound": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38",
-  "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets_3": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
@@ -1638,5 +1636,6 @@
   "SFOGame/Source/hud": "cwps2-3.0b38",
   "SFOGame/Source/Loader": "cwps2-3.0b38",
   "SFOGame/Source/ai_2": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision_3": "cwps2-3.0b38"
+  "SFOGame/Source/humanCollision_3": "cwps2-3.0b38",
+  "SFOGame/Source/humanIk": "cwps2-3.0b38"
 }

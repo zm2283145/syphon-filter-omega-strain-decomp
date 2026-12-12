@@ -14,6 +14,26 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 129: humanIk reduction
+
+`humanIk.c` absorbs `humanIk_2.c`, leaving ten active attributed sources.
+The head-aim caller uses a typed view of `cQuaternion_GetConjugate` at
+the same address as the native member alias. The two large Korean
+insertions retain their original ordered function blocks.
+
+This round also updates Korean HumanCollision hunk 4309 to match the
+blank line in the published source. A whitespace mismatch could cause
+the hunk to fall back onto an unrelated boilerplate comment. The corrected
+dry run reports the same three intended applications as before the merge.
+Make whitespace and hunk edits before starting the release checks.
+
+The US executable is byte-identical to retail. Both regional checks kept
+all prior code matches and 8,466 physical data block statuses, and the
+Korean check retained both data anchors. All three ByteMatch reports were
+regenerated.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round129`.
+
 ## Round 128: HumanCollision reduction and tracked-reference getter name
 
 `humanCollision_3.c` absorbs `humanCollision_9.c`, leaving six active

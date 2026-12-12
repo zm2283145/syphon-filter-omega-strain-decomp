@@ -503,7 +503,6 @@ segments:
       - [0x0C5E50, c, SFOGame/Source/GameSky]
       - [0x0C61A0, c, SFOGame/Source/gameSound]
       - [0x0CA7D0, c, SFOGame/Source/humanIk]
-      - [0x0D0770, c, SFOGame/Source/humanIk_2]
       - [0x0D28D0, c, SFOGame/Source/humanIk_20]
       - [0x0D29F0, c, SFOGame/Source/humanIk_6]
       - [0x0D3E10, c, lib/func_001D3E10]

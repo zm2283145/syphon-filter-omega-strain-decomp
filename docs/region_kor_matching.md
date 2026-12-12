@@ -812,6 +812,14 @@ matches, but a data relocation target differs); `mismatch`.
   fit loop its own counter reproduces the register allocation.
   The US size contributes 0x348 weighted code bytes.
 
+* **Round 45 (game round 210).** Two shared PAL and Korean
+  records now match compiled source. The 592-byte keyboard table
+  at 0x0049E380 maps the third character of key 0x89 to U+007C.
+  The 544-byte table at 0x004C1D28 uses five relocated pointers.
+  All five point to individually matched data. This brings the
+  total to 125 verified Korean anchors. Both edits replay through
+  the PAL manifest, the first layer of the Korean replay.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -843,7 +851,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 44 verifies 754 of 765 region-specific functions and 14,331 of 14,342 overall.
+Round 45 verifies 754 of 765 region-specific functions and 14,331 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/manUtils: 6 files, 00405E10-004061B0
+ * Libs/SFOLib/Source/manUtils: 10 files, 00405E10-00406950
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -190,7 +190,7 @@ static inline void merge_flush_func_00406040(void) {}
 /* merge_units: begin func_004061B0 */
 #pragma push /* merge_units */
 /* SKL_AddBlankParts: appends to the appearance's part-pair list (out[2..]) every
- * mesh key of the part cache that matches the blank pattern (m60/m10) for the body's lod
+ * mesh key of the part cache that matches the blank pattern (TYPE_MASK/none) for the body's lod
  * digit ('1'/'2') and is not yet listed, then every colour key likewise, pairing each with
  * the first matching mesh key; returns the new pair count. The digit scan of ToneOf is
  * evaluated for nothing, as in retail. */
@@ -235,14 +235,14 @@ static inline int kmeqE(__int128 b, __int128 a, __int128 m) {
     return x == -1;
 }
 typedef struct PartCache {
-    char pad0[0x10];
-    __int128 m10;
-    char pad20[0x10];
+    __int128 blank;
+    __int128 none;
+    __int128 RACE_MASK;
     __int128 m30;
     char pad40[0x20];
-    __int128 m60;
+    __int128 TYPE_MASK;
     char pad70[0x30];
-    __int128 mA0;
+    __int128 NAMEL_MASK;
     char padB0[0x10];
     unsigned int mcount;
     char padC4[8];
@@ -288,10 +288,10 @@ int SKL_AddBlankParts(KOut* out, int n)
     if (mode == 0)
         v = kfrom(49);
     for (i = 0; i < g_AgentPartCache.mcount; i++) {
-        if (kmeqE(g_AgentPartCache.m10, g_AgentPartCache.mkeys[i], g_AgentPartCache.m60) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.mkeys[i], v)) {
+        if (kmeqE(g_AgentPartCache.none, g_AgentPartCache.mkeys[i], g_AgentPartCache.TYPE_MASK) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.mkeys[i], v)) {
             found = 0;
             for (j = 0; j < n; j++) {
-                if (kmeq2(g_AgentPartCache.mA0, g_AgentPartCache.mkeys[i], out[j + 2].a)) {
+                if (kmeq2(g_AgentPartCache.NAMEL_MASK, g_AgentPartCache.mkeys[i], out[j + 2].a)) {
                     found = 1;
                     break;
                 }
@@ -308,11 +308,11 @@ int SKL_AddBlankParts(KOut* out, int n)
         }
     }
     for (k = 0; k < g_AgentPartCache.ccount; k++) {
-        if (kmeqE(g_AgentPartCache.m10, g_AgentPartCache.ckeys[k], g_AgentPartCache.m60) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.ckeys[k], v)) {
+        if (kmeqE(g_AgentPartCache.none, g_AgentPartCache.ckeys[k], g_AgentPartCache.TYPE_MASK) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.ckeys[k], v)) {
             found2 = 0;
             idx = 0;
             for (j2 = 0; j2 < n; j2++) {
-                if (kmeq2(g_AgentPartCache.mA0, g_AgentPartCache.ckeys[k], out[j2 + 2].a)) {
+                if (kmeq2(g_AgentPartCache.NAMEL_MASK, g_AgentPartCache.ckeys[k], out[j2 + 2].a)) {
                     found2 = 1;
                     break;
                 }
@@ -320,7 +320,7 @@ int SKL_AddBlankParts(KOut* out, int n)
             if (!found2) {
                 found2 = 1;
                 for (m = 0; m < g_AgentPartCache.mcount; m++) {
-                    if (kmeq2(g_AgentPartCache.mA0, g_AgentPartCache.ckeys[k], g_AgentPartCache.mkeys[m]) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.mkeys[m], v)) {
+                    if (kmeq2(g_AgentPartCache.NAMEL_MASK, g_AgentPartCache.ckeys[k], g_AgentPartCache.mkeys[m]) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.mkeys[m], v)) {
                         idx = m;
                         found2 = 0;
                         break;
@@ -415,3 +415,244 @@ void SKL_ReadSKL(int dst, int a1, int a2) {
 static inline void merge_flush_func_00406700(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00406700 */
+
+/* merge_units: begin func_00406750 */
+#pragma push /* merge_units */
+#include "types.h"
+
+typedef struct SKLNamePair { char first[16]; char second[16]; } SKLNamePair;
+typedef struct SKLNamePack { char hdr[0x40]; SKLNamePair pairs[32]; } SKLNamePack;
+/* Returns the first tone digit found in the manifest pairs, '_' when none. */
+int SKL_FindRace(SKLNamePack* p) {
+    char* s;
+    int i;
+    for (i = 0; i < 32; i++) {
+        char c = p->pairs[i].first[9];
+        if (c >= '0' && c <= '9')
+            return c;
+        s = p->pairs[i].second;
+        c = s[9];
+        if (c >= '0' && c <= '9')
+            return c;
+        if (s[0] == 0)
+            return '_';
+    }
+    return '_';
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00406750(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00406750 */
+
+/* merge_units: begin func_004067E0 */
+#pragma push /* merge_units */
+extern int Libc_Strncmp(const char* a, const char* b, int n);
+/* Body kind from the mesh family of the first part pair. */
+int SKL_FindSex(void* app) {
+    SKLNamePack* p = (SKLNamePack*)app;
+    char* name;
+    int i;
+    char c;
+    for (i = 0; i < 32; i++) {
+        name = p->pairs[i].first;
+        if (Libc_Strncmp(name + 1, "BODY", 4) == 0)
+            return 2;
+        c = name[0];
+        if (c == '1')
+            return 1;
+        if (c == '2')
+            return 0;
+        if (c == 0)
+            return i > 0 ? 2 : 1;
+    }
+    return 2;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_004067E0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_004067E0 */
+
+/* merge_units: begin func_004068B0 */
+#pragma push /* merge_units */
+typedef union P8B0Name { __int128 q; struct { char tag; char name[15]; } s; } P8B0Name;
+typedef struct P8B0Pair { P8B0Name a; P8B0Name b; } P8B0Pair;
+typedef struct P8B0Obj { char pad[0x40]; P8B0Pair pairs[1]; } P8B0Obj;
+#if 0 /* merge_units */
+extern int Libc_Strncmp(const char* a, const char* b, int n);
+#endif /* merge_units */
+#define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((char *)(a0), (char *)(a1), (a2))) /* merge_units */
+
+
+/* Pair index by type prefix. */
+int SKL_FindPartIndex(P8B0Obj* o, const char* key) {
+    P8B0Pair* p = o->pairs;
+    int i = 0;
+    while ((long long)p->a.q != 0) {
+        if (Libc_Strncmp(p->a.s.name, key, 5) == 0)
+            return i;
+        p++;
+        i++;
+    }
+    if (Libc_Strncmp(p->b.s.name, key, 5) == 0)
+        return i;
+    i = -1;
+    return i;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_004068B0(void) {}
+#undef Libc_Strncmp /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004068B0 */
+
+/* merge_units: begin func_00406950 */
+#pragma push /* merge_units */
+/* SKL_AddAccessorySKL (00406950) - manUtils.cc */
+typedef struct manAttribs { __int128 partName; __int128 texName; } manAttribs;
+typedef struct Name16 { char c[16]; } Name16;
+typedef struct SKL {
+    Name16 boneScaleName;
+    __int128 faceBaseName;
+    __int128 gunOffsetPart;
+    __int128 skeletonName128;
+    manAttribs manAttribsTable[32];
+} SKL;
+typedef struct SKLKey { char s[32]; } SKLKey;
+typedef struct SKLRegistry { SKLKey* keys; SKL* packs; int count; } SKLRegistry;
+extern SKLRegistry D_0055D4F8;
+#if 0 /* merge_units */
+int SKL_FindSex(SKL* s);
+#endif /* merge_units */
+#define SKL_FindSex(a0) (SKL_FindSex((SKLNamePack *)(a0))) /* merge_units */
+
+int strlen(const char* s);
+int Libc_Strncmp(const char* a, const char* b, int n);
+
+static inline int MaskedNamesEqual(__int128 a, __int128 b, __int128 m) {
+    __int128 y;
+    long long x;
+    asm {
+        pand x, m, a
+        pand y, m, b
+        pceqw x, x, y
+        ppach x, x, x
+    }
+    return x == -1;
+}
+static inline int kmeqm(__int128 m, __int128 b, __int128 a) {
+    __int128 y;
+    long long x;
+    asm {
+        pand x, m, a
+        pand y, m, b
+        pceqw x, x, y
+        ppach x, x, x
+    }
+    return x == -1;
+}
+static inline int kmeq3(__int128 a, __int128 b, __int128 m) {
+    long long x;
+    asm {
+        pand x, m, a
+        pand m, m, b
+        pceqw x, x, m
+        ppach x, x, x
+    }
+    return x == -1;
+}
+static inline __int128 kmerge(__int128 key, __int128 cmp, __int128 m) {
+    __int128 c, r, n;
+    asm { pnor n, m, m
+ pand r, key, n
+ pand c, cmp, m
+ por r, r, c }
+    return r;
+}
+
+static inline char FindRace(SKL* s) {
+    char* t;
+    int i;
+    char c;
+    for (i = 0; i < 32; i++) {
+        c = ((char*)&s->manAttribsTable[i].partName)[9];
+        if (c >= '0' && c <= '9')
+            return c;
+        t = (char*)&s->manAttribsTable[i].texName;
+        c = t[9];
+        if (c >= '0' && c <= '9')
+            return c;
+        if (t[0] == 0)
+            return '_';
+    }
+    return '_';
+}
+
+int SKL_AddAccessorySKL(SKL* self, int identity, int manAttribsCount, char* SKLName) {
+    __int128 raceTxt = 0;
+    char* raceTxtPtr = (char*)&raceTxt;
+    int i;
+    int theRace;
+    manAttribs* attrib;
+    int coreLen;
+    int start;
+    int end;
+    int choices;
+    int found;
+    SKL* pack;
+
+    if (D_0055D4F8.count == 0)
+        return 0;
+    SKL_FindSex(self);
+    coreLen = strlen(SKLName);
+    for (start = 0; start < D_0055D4F8.count; start++) {
+        if (Libc_Strncmp(SKLName, D_0055D4F8.keys[start].s, coreLen) == 0)
+            break;
+    }
+    if (start == D_0055D4F8.count)
+        return 0;
+    for (end = start + 1; end < D_0055D4F8.count; end++) {
+        if (Libc_Strncmp(SKLName, D_0055D4F8.keys[end].s, coreLen) != 0)
+            break;
+    }
+    choices = end - start;
+    if (choices == 1)
+        return 0;
+    identity = start + identity % choices;
+    pack = &D_0055D4F8.packs[identity];
+    theRace = FindRace(pack);
+    raceTxtPtr[9] = theRace;
+    if (theRace != '_' && theRace != FindRace(self)) {
+        for (attrib = self->manAttribsTable; attrib->texName; attrib++) {
+            if (!MaskedNamesEqual(attrib->texName, g_AgentPartCache.none, g_AgentPartCache.RACE_MASK))
+                attrib->texName = kmerge(attrib->texName, raceTxt, g_AgentPartCache.RACE_MASK);
+        }
+    }
+    self->boneScaleName = pack->boneScaleName;
+    self->faceBaseName = pack->faceBaseName;
+    for (attrib = pack->manAttribsTable; attrib->partName; attrib++) {
+        found = 0;
+        for (i = 0; i < manAttribsCount; i++) {
+            if (MaskedNamesEqual(attrib->partName, self->manAttribsTable[i].partName, g_AgentPartCache.NAMEL_MASK)) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found) {
+            self->manAttribsTable[manAttribsCount + 2].partName = self->manAttribsTable[manAttribsCount + 1].partName;
+            self->manAttribsTable[manAttribsCount + 2].texName = self->manAttribsTable[manAttribsCount + 1].texName;
+            self->manAttribsTable[manAttribsCount + 1].partName = self->manAttribsTable[manAttribsCount].partName;
+            self->manAttribsTable[manAttribsCount + 1].texName = self->manAttribsTable[manAttribsCount].texName;
+            manAttribsCount++;
+        }
+        if (!kmeq3(g_AgentPartCache.blank, self->manAttribsTable[i].partName, g_AgentPartCache.TYPE_MASK)) {
+            self->manAttribsTable[i].texName = attrib->texName;
+            self->manAttribsTable[i].partName = attrib->partName;
+        }
+    }
+    if (attrib->texName)
+        self->manAttribsTable[manAttribsCount].texName = attrib->texName;
+    return identity;
+}
+#undef SKL_FindSex /* merge_units */
+static inline void merge_flush_func_00406950(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00406950 */

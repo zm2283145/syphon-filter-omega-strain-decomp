@@ -6,6 +6,16 @@ over identical US matches. About 480 PAL functions differ from their US counterp
 (their bytes don't occur in the PAL executable even with relocation fields masked).
 This document covers the PAL-specific source for those functions and how it is checked.
 
+## Shared data in game round 210
+
+The compiled keyboard table at 0x00498AD0 and the five-pointer
+table at 0x004BC108 match 1,136 retail bytes. Each fits exactly
+between two matched neighbors. The first two pointers in the latter
+table look like text in the US image. Regional builds express them
+as pointers so that the checker verifies all five relocations.
+After regenerating data sources, replay the PAL manifest to restore
+these shared PAL and Korean guards.
+
 ## Design
 
 * **`include/region.h`** has only macros, so including it never changes code:

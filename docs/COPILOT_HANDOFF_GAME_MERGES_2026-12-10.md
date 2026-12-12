@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 210: Merge manUtils helpers and verify two regional data tables
+
+Parts 6 and 9 share a single part cache layout in a unit with ten
+original blocks. The inventory has 214 of 271 named game modules in
+one file, 57 split, 537 active game files and 266 joins remaining.
+
+Korean round 45 verifies the keyboard and pointer tables for both
+regions. Exactly 1,136 physical bytes per region moved from absent
+to matched across 8,466 blocks each. Both hunk preflights pass.
+PAL retains 485 regional function matches and Korea retains 754.
+All 307 tests pass, the linked US executable matches retail, and
+all three reports preserve categories with 3,182 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round210`.
+
 ## Round 209: Merge NPC list helpers and match Korean line counting
 
 NPCInfoObject parts 16 and 3 now share one unit with 11 original

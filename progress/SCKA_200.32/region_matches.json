@@ -8222,6 +8222,12 @@
    "size": 4
   },
   {
+   "us_address": "0x00491D20",
+   "region_address": "0x0049E380",
+   "symbol": "D_00491D20",
+   "size": 592
+  },
+  {
    "us_address": "0x00492648",
    "region_address": "0x0049EEF8",
    "symbol": "D_00492648",
@@ -8832,6 +8838,12 @@
    "region_address": "0x004B90C0",
    "symbol": "@310",
    "size": 24
+  },
+  {
+   "us_address": "0x004B4EE8",
+   "region_address": "0x004C1D28",
+   "symbol": "D_004B4EE8",
+   "size": 544
   },
   {
    "us_address": "0x004BEFA0",

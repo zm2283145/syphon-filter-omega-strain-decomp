@@ -742,6 +742,18 @@
       "us_address": "0x004BEFA0",
       "region_address": "0x004B7D00",
       "evidence": "Matched std_vector_imp_cString_insert references the same 16-byte block at Korean instructions 0x002A3EF0 and 0x002A3EFC."
+    },
+    {
+      "symbol": "D_00491D20",
+      "us_address": "0x00491D20",
+      "region_address": "0x0049E380",
+      "evidence": "Unique 592-byte match between matched neighbors at 0x0049E350 and 0x0049E5D0. The key 0x89 record maps its third character to U+007C. All other bytes match."
+    },
+    {
+      "symbol": "D_004B4EE8",
+      "us_address": "0x004B4EE8",
+      "region_address": "0x004C1D28",
+      "evidence": "Unique 544-byte match between matched neighbors at 0x004C1CF8 and 0x004C1F48. All five pointers target the five matched tables immediately before this block."
     }
   ]
 }

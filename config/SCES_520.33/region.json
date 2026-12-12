@@ -3,5 +3,19 @@
   "region": "PAL (Europe, Australia; En/Fr/De/Es/It)",
   "file": "SCES_520.33",
   "size": 4103336,
-  "sha256": "5eaa3017395847012550ea3868e18cca75208dc07be739336d061b6d7f0fb16a"
+  "sha256": "5eaa3017395847012550ea3868e18cca75208dc07be739336d061b6d7f0fb16a",
+  "data_anchors": [
+    {
+      "symbol": "D_00491D20",
+      "us_address": "0x00491D20",
+      "region_address": "0x00498AD0",
+      "evidence": "Unique 592-byte match between matched neighbors at 0x00498AA0 and 0x00498D20. The key 0x89 record maps its third character to U+007C. All other bytes match."
+    },
+    {
+      "symbol": "D_004B4EE8",
+      "us_address": "0x004B4EE8",
+      "region_address": "0x004BC108",
+      "evidence": "Unique 544-byte match between matched neighbors at 0x004BC0D8 and 0x004BC328. All five pointers target the five matched tables immediately before this block."
+    }
+  ]
 }

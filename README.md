@@ -1,37 +1,44 @@
 # Syphon Filter: The Omega Strain — matching decompilation
 
-This repository holds a **matching decompilation** of the PS2 executable
-`SCUS_972.64` (NTSC-U). The goal is C source that, built with the original
-compiler, reproduces the retail executable byte for byte.
+This project reconstructs the C and C++ source of *Syphon Filter: The Omega
+Strain* for PlayStation 2. It covers the US, European/Australian and Korean
+releases in one source tree. The goal is to reproduce the retail executables
+byte for byte while recovering readable names, types and source-file boundaries.
+This is a decompilation project, not a playable native port.
 
-No game data is stored in Git. You need your own copy of the game; every file
-derived from it (split assembly, objects, the rebuilt executable) is created
-locally in git-ignored folders.
+You need your own copy of the game. Retail executables, disc images, prototype
+builds and proprietary compilers are not distributed here.
 
 ## Status
 
-See [PROGRESS.md](PROGRESS.md) for the current match percentage, evidence and
-open decisions, and [DECOMP_DEV.md](DECOMP_DEV.md) for listing on decomp.dev.
-The progress report shows **14,348 / 14,348 functions and 3,660,472 /
-3,660,472 code bytes (100 %) of the tracked set**. Three functions (592 bytes:
-`CalcCostFunc`, `NellyLog2`, `NellyInvLog2`) are compiler output kept as
-assembly by the owner's decision and are excluded from that set; they are still
-assembled and linked, and the rebuilt executable matches retail. See
-[docs/remaining_assembly.md](docs/remaining_assembly.md). Data: 339,640 /
-339,664 bytes; the remaining 24 bytes (alignment-like zero padding at
-0x10CD28) are explained in [docs/data_split.md](docs/data_split.md).
-To continue the work, start with [docs/HANDOFF.md](docs/HANDOFF.md).
+**The US executable rebuilds byte for byte.** All three releases match their
+tracked code. PAL and Korea are verified function by function, not yet by
+comparing complete linked executables.
 
-ByteMatch report categories cover the main executable, plus separate
-[script/mission and VU components](docs/component_progress.md).
-The PAL (SCES_520.33) and Korean (SCKA_200.32) executables are tracked as the
-`SCES_520.33_report` and `SCKA_200.32_report` artifacts. They credit US matches
-that carry over unchanged plus region-specific functions matched through region
-guards, and split code into "shared with US" and "region-specific"
-([Region progress](docs/region_progress.md)).
-No loadable overlay and no IOP module is tracked (owner's decisions of
-2026-12-03); see [Overlay progress](docs/overlay_progress.md) and
-[Component progress](docs/component_progress.md).
+| Release and report | Tracked functions matched | Matched data (US-weighted bytes) |
+| --- | ---: | ---: |
+| [US · SCUS_972.64](progress/report.json) | 14,348 / 14,348 | 339,664 / 339,664 (100%) |
+| [PAL · SCES_520.33](progress/SCES_520.33/report.json) | 14,342 / 14,342 | 335,158 / 339,664 (98.67%) |
+| [Korea · SCKA_200.32](progress/SCKA_200.32/report.json) | 14,342 / 14,342 | 335,012 / 339,664 (98.63%) |
+
+The US count includes `_copyRefImage`: raw objdiff marks it partial because
+of how relocations are represented, but its linked bytes match retail.
+[Three voice-codec routines](docs/remaining_assembly.md) remain in assembly
+and are linked but excluded from the tracked count.
+
+The [regional reports](docs/region_progress.md) combine shared code with
+separately compiled regional variants. Each excludes six US functions absent
+from that release. Data is weighted by the US inventory, so a remaining score
+gap is not a count of differing bytes in a regional executable.
+
+The [component reports](docs/component_progress.md) separately cover 139 US
+mission and common script objects and eight vector-unit programs. IOP modules,
+the [DNAS overlay](docs/overlay_progress.md) and standalone network setup
+executables are outside the main reports.
+
+Current work focuses on regional data and [source consolidation](docs/game_source_inventory.md).
+Of 271 named game modules, 214 build from one source file and 57 are still
+split. These counts exclude separate startup routines and unassigned helpers.
 
 ## Original names and source layout
 
@@ -48,13 +55,14 @@ here.
   `func_XXXXXXXX` names.
 - **Layout.** `src/` follows the original project tree, recovered from the
   prototypes' debug information: `src/SFOGame/Source/` (the game),
-  `src/Libs/SFOLib/Source/`, `src/Libs/SFOLobby/SFOLobby/`, `src/Libs/989snd/ee/`
+  `src/Libs/SFOLib/Source/` (shared engine and game systems),
+  `src/Libs/SFOLobby/SFOLobby/` (online lobby services), `src/Libs/989snd/ee/`
   and `src/CW_PS2Support/` (CodeWarrior runtime), for example
   `src/SFOGame/Source/GuiAgentModify.c` and
   `src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c`. Each original source file
   is one C file where its code could be merged into one translation unit;
   otherwise it is split into numbered part-files (`human.c`, `human_2.c`, ...)
-  in address order, with still-unmatched code as assembly between them.
+  in address order to preserve the compiled bytes.
   `config/tu_ranges.txt` lists each original file's address range. New matches
   inside a file's range go to `<file>/func_XXXXXXXX.c` (for example
   `src/SFOGame/Source/human/func_00190000.c`) until `tools/merge_units.py`
@@ -82,7 +90,7 @@ here.
 | SDK / middleware | prebuilt Sony libraries (libgraph/libpad2 "2800" = SDK 2.8), Medius 1.50, lgaud, 989snd — built with EE-GCC |
 | Here: split | [splat](https://github.com/ethteck/splat) (`config/splat.yaml`) |
 | Here: assemble/link | GNU binutils for MIPS (`binutils-mips-ps2-decompals`) |
-| Here: compile | `mwcps2-3.0.3-020716` by default; per-unit overrides use CodeWarrior PS2 3.0 build 38 and 3.04 build 22; libraries use EE-GCC 2.95.3-136 and 2.96 |
+| Here: compile | `mwcps2-3.0.3-020716` by default; per-unit overrides use CodeWarrior PS2 3.0 builds 38 and 50 and 3.04 build 22; libraries use EE-GCC 2.95.3-136 and 2.96 |
 | Here: diff/progress | [objdiff](https://github.com/encounter/objdiff) |
 
 ## Layout
@@ -101,7 +109,7 @@ here.
                           (original tree), lib/ (SDK, EE-GCC), main/ (unattributed)
   include/                headers (splat's generated macro.inc/include_asm.h are ignored)
   tools/                  helper scripts
-  orig/                   PUT YOUR SCUS_972.64 HERE (ignored)
+  orig/                   US executable; optional PAL and Korean executables (ignored)
   asm/  build/  .tools/   generated / downloaded (ignored)
 ```
 
@@ -127,17 +135,18 @@ or wine.
    decomp.me; download it only if you are entitled to use it. It is never
    committed.
 4. **Additional compilers.** Units listed in `config/compiler_overrides.json`
-   use CodeWarrior PS2 3.0 build 38 and, for one retained static initializer,
-   3.04 build 22. Both installations are licensed tools and are not included
+   use CodeWarrior PS2 3.0 builds 38 and 50 and 3.04 build 22.
+   These installations are licensed tools and are not included
    or downloaded by the setup script. Pass their command-line tools directories
    when configuring:
    ```
-   python configure.py --compiler-dir "cwps2-3.0b38=<licensed build 38 directory>" --compiler-dir "cwps2-3.04=<licensed build 3.04 directory>"
+   python configure.py --compiler-dir "cwps2-3.0b38=<licensed build 38 directory>" --compiler-dir "cwps2-3.0b50=<licensed build 50 directory>" --compiler-dir "cwps2-3.04=<licensed build 3.04 directory>"
    ninja
    ```
    Replace each placeholder with its compiler directory containing `mwccps2.exe`
    and its normal runtime/license files. Alternatively, put installations under
-   `.tools/mwcc/cwps2-3.0b38/` and `.tools/mwcc/cwps2-3.04/`. Compiler files and
+   `.tools/mwcc/cwps2-3.0b38/`, `.tools/mwcc/cwps2-3.0b50/` and
+   `.tools/mwcc/cwps2-3.04/`. Compiler files and
    generated configuration remain ignored.
    `configure.py` checks your executable's hash, extracts the program image,
    runs splat (about a minute; reruns only when the yaml or symbols change)

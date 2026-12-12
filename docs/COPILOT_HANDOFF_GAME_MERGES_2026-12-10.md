@@ -14,6 +14,26 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 192: Join script scheduling and verify three Korean jump tables
+
+Part 10 of scriptManager absorbs part 11. Schedule and callback code
+share the parameter descriptor, class flags and event layout. The
+compiler emits one copy of the AllocGuard destructor at the same
+regional address. All six data pieces keep their retail addresses.
+The inventory has 561 active game files and 290 joins remaining.
+212 of 271 named modules are in one file.
+
+Korean round 28 verifies all 28 targets in the mission-list, human
+and player jump tables. Their 112 physical bytes add 115 weighted
+bytes under the existing per-unit calculation. All five Korean
+anchors pass. PAL retains 485 region-specific matches and Korea
+retains 741. Both preflights and all 8,466 block records per region
+were checked. The US link matches retail byte for byte, all 307 tests
+pass and the three full reports retain the same categories with
+3,206 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round192`.
+
 ## Round 191: Match Korean slideshow wake and combine script reference checks
 
 Part 3 of scriptManager now includes part 20. Explicit iterator outputs

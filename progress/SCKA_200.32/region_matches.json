@@ -5496,7 +5496,7 @@
   {
    "name": "cScriptInterpreter_callScheduledFunction",
    "symbol": "cScriptInterpreter_callScheduledFunction",
-   "unit": "Libs/SFOLib/Source/scriptManager_11",
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
    "region_address": "0x00404D90",
    "us_address": "0x003DF710",
    "size": 524,
@@ -5505,7 +5505,7 @@
   {
    "name": "cScriptInterpreter_removeString",
    "symbol": "cScriptInterpreter_removeString",
-   "unit": "Libs/SFOLib/Source/scriptManager_11",
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
    "region_address": "0x00405760",
    "us_address": "0x003E00E0",
    "size": 404,
@@ -5514,7 +5514,7 @@
   {
    "name": "cScriptInterpreter_findFunc_FuncDefInitP",
    "symbol": "cScriptInterpreter_findFunc_FuncDefInitP",
-   "unit": "Libs/SFOLib/Source/scriptManager_11",
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
    "region_address": "0x00406420",
    "us_address": "0x003E0D90",
    "size": 440,
@@ -6952,12 +6952,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_11",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/scriptManager_2",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8019,6 +8013,24 @@
    "region_address": "0x004A0560",
    "symbol": "dat_00493470",
    "size": 16
+  },
+  {
+   "us_address": "0x0049CB60",
+   "region_address": "0x004A7DE0",
+   "symbol": "@427",
+   "size": 44
+  },
+  {
+   "us_address": "0x0049E8C0",
+   "region_address": "0x004AB630",
+   "symbol": "@868",
+   "size": 44
+  },
+  {
+   "us_address": "0x004AB990",
+   "region_address": "0x004B90C0",
+   "symbol": "@310",
+   "size": 24
   },
   {
    "us_address": "0x004DF5C0",

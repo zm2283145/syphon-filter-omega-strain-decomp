@@ -64264,7 +64264,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
-  "line": 106,
+  "line": 108,
   "before": [
    "extern \"C\" int cScriptInterpreter_Schedule(Self* self0,Desc* desc0,void** args,int count,float delay) {",
    " void** ptr;",
@@ -64299,7 +64299,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
-  "line": 112,
+  "line": 114,
   "before": [
    "#if REGION_KOR",
    " if(0<count) { Param*** pp; ptr=args; pp=&desc->params; do {",
@@ -64330,8 +64330,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 37,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 172,
   "before": [
    "static inline void Pt2_FreeObj(Pt2_RObj* o) {",
    "    AllocGuard g;",
@@ -64369,8 +64369,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 56,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 191,
   "before": [
    "        cScriptInterpreter_error(in, \"ignoring scheduled %s call (scheduled before reload)\", h->name);",
    "    } else {",
@@ -64403,8 +64403,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 70,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 205,
   "before": [
    "        }",
    "        ret = cScriptInterpreter_callFunction(in, h, args, n);",
@@ -64437,8 +64437,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 447,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 579,
   "before": [
    "}",
    "#pragma opt_strength_reduction off",
@@ -64471,8 +64471,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 455,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 587,
   "before": [
    "#endif",
    "    if (buf) {",
@@ -64515,8 +64515,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 474,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 606,
   "before": [
    "    for (i = 0; n >= i; i++) {",
    "        if (m->items[i] == s) {",
@@ -64760,8 +64760,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 1007,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 1139,
   "before": [
    "    char* name; int x4; int count; int xC; char p10[8]; unsigned char x18; char p19[3];",
    "    int vals[20]; int x6C; int x70; int x74;",
@@ -64799,8 +64799,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 1034,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 1166,
   "before": [
    "            String_CompareNoCase(e->name, name) == 0 && x70 == e->x2C &&",
    "            xC == e->x28 && x6C == e->x24 && x74 == e->x30) {",
@@ -64833,7 +64833,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
   "line": 2,
   "before": [
    "/*"
@@ -64842,7 +64842,7 @@
    " * Libs/SFOLib/Source/scriptManager: 4 files, 003E09C0-003E0A70"
   ],
   "new": [
-   " * Libs/SFOLib/Source/scriptManager: 31 files, 003DF710-003E0D90"
+   " * Libs/SFOLib/Source/scriptManager: 34 files, 003DF350-003E0D90"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -64858,12 +64858,12 @@
    " */",
    "",
    "#include \"region.h\"",
-   "/* merge_units: begin func_003DF710 */"
+   "/* merge_units: begin func_003DF350 */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 893,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 1025,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_003E0AB0 */",
@@ -64894,8 +64894,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 895,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 1027,
   "before": [
    "",
    "/* merge_units: begin func_003E0BE0 */",
@@ -64929,8 +64929,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 907,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 1039,
   "before": [
    "    T0BE0* p = cScriptInterpreter_findCls(a);",
    "    if (p && p->m3C)",
@@ -64958,8 +64958,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
-  "line": 911,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 1043,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",

@@ -634,6 +634,22 @@ matches, but a data relocation target differs); `mismatch`.
   round 26 also matches here when the declaration order supports both the
   C wake handler and the C++ key handlers. US onWake remains 0x184 bytes.
 
+* **Round 28 (game round 192).** Three switch tables match in full,
+  including all 28 R_MIPS_32 entries. Each function below loads the
+  table address through a matching HI16/LO16 pair. Use the code
+  references to recover the placement if a later merge changes the
+  compiler's local symbol numbers.
+
+  | Korean function | Table | Entries | Address loads |
+  | --- | --- | ---: | --- |
+  | `GuiMissionList_onElementRender` | `0x004B90C0` | 6 | `0x002B5DBC`, `0x002B5DC4` |
+  | `cHuman_HandleMessage` | `0x004AB630` | 11 | `0x001B446C`, `0x001B4474` |
+  | `cPlayer_HandleMessage` | `0x004A7DE0` | 11 | `0x00142094`, `0x0014209C` |
+
+  The prior dangling candidate for GuiMissionList was `0x004B97C0`.
+  Retail loads `0x004B90C0` and all six destinations agree there.
+  The three tables add 112 physical bytes and 115 weighted bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -672,7 +688,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 27 verifies 741 of 765 region-specific functions and 14,318 of 14,342 overall.
+Round 28 verifies 741 of 765 region-specific functions and 14,318 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

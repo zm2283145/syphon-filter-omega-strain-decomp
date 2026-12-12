@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 191 verified | 271 | 212 | 59 | 562 | 291 |
+| Round 192 verified | 271 | 212 | 59 | 561 | 290 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -18,7 +18,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 299 |
-| SFOLib | 70 | 30 | 238 |
+| SFOLib | 70 | 30 | 237 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -30,8 +30,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | 2 | 5 |
 | 3 | 12 |
 | 4–5 | 22 |
-| 6–9 | 12 |
-| 10 or more | 8 |
+| 6–9 | 13 |
+| 10 or more | 7 |
 
 ## Still split
 
@@ -43,9 +43,9 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/SpecFxDefs` | 16 | 13 |
 | `SFOGame/Source/GameGOBJ` | 17 | 12 |
 | `Libs/SFOLib/Source/collision` | 10 | 10 |
-| `Libs/SFOLib/Source/scriptManager` | 20 | 10 |
 | `SFOGame/Source/scriptUtils` | 12 | 10 |
 | `Libs/SFOLib/Source/GenInfoObject` | 9 | 9 |
+| `Libs/SFOLib/Source/scriptManager` | 20 | 9 |
 | `SFOGame/Source/humanIk` | 14 | 9 |
 | `Libs/SFOLib/Source/man` | 8 | 8 |
 | `SFOGame/Source/npc` | 15 | 8 |
@@ -525,7 +525,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/scriptManager_7.c`
 - `src/Libs/SFOLib/Source/scriptManager_5.c`
 - `src/Libs/SFOLib/Source/scriptManager_10.c`
-- `src/Libs/SFOLib/Source/scriptManager_11.c`
 - `src/Libs/SFOLib/Source/scriptManager_9.c`
 - `src/Libs/SFOLib/Source/scriptManager_3.c`
 - `src/main/scriptManager/scriptManager.c`

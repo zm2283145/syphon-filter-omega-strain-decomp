@@ -269,22 +269,27 @@
       "D_004E0080"
     ]
   },
-  "Libs/SFOLib/Source/scriptManager_11": {
+  "Libs/SFOLib/Source/scriptManager_10": {
+    "merge_data/d_004BD760": [
+      "@143",
+      "@144",
+      "@145"
+    ],
     "merge_data/d_004BD7C0": [
-      "@77"
+      "@213"
     ],
     "merge_data/d_004E00C0": [
       "D_004E00C0"
     ],
     "merge_data/d_004BD800": [
-      "@371",
-      "@372"
+      "@504",
+      "@505"
     ],
     "merge_data/d_004BD840": [
-      "@524"
+      "@657"
     ],
     "merge_data/d_004BDC80": [
-      "@419"
+      "@552"
     ]
   },
   "main/scriptManager/scriptManager": {

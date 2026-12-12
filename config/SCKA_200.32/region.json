@@ -16,6 +16,24 @@
       "us_address": "0x004DF5C0",
       "region_address": "0x004EEE60",
       "evidence": "Matched Korean GuiObjectives_dtor_2 installs this vtable at 0x003778DC."
+    },
+    {
+      "symbol": "@310",
+      "us_address": "0x004AB990",
+      "region_address": "0x004B90C0",
+      "evidence": "Matched Korean GuiMissionList_onElementRender loads the 6-entry jump table at 0x002B5DBC and 0x002B5DC4."
+    },
+    {
+      "symbol": "@868",
+      "us_address": "0x0049E8C0",
+      "region_address": "0x004AB630",
+      "evidence": "Matched Korean cHuman_HandleMessage loads the 11-entry jump table at 0x001B446C and 0x001B4474."
+    },
+    {
+      "symbol": "@427",
+      "us_address": "0x0049CB60",
+      "region_address": "0x004A7DE0",
+      "evidence": "Matched Korean cPlayer_HandleMessage loads the 11-entry jump table at 0x00142094 and 0x0014209C."
     }
   ]
 }

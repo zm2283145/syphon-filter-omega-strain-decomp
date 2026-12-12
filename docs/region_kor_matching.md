@@ -666,6 +666,22 @@ matches, but a data relocation target differs); `mismatch`.
   A single explicit `nop` keeps the first loop instruction at
   `0x002569B8`. The original US loop is unchanged.
 
+* **Round 31 (game round 196).** `cSnowEffect_Render` matches at
+  `0x00233440` (0x174 bytes). In level 12, check the local player's
+  scene area before initializing the matrix. The unsigned-byte helper
+  returns true for the five areas that skip rendering. The compiler
+  emits the comparisons in reverse switch-case order.
+
+  Seven pointer records previously marked unconfirmed now match.
+  GuiMissionStatistics_onAdd loads the pair at `0x0049F478` and
+  `0x0049F480`. GuiPersonnelMenu_SetInfo loads `0x0049F9C8`
+  and GuiPersonnelMenu_onAdd loads the four records from `0x0049F9D0`
+  through `0x0049F9E8`. The retail HI16/LO16 pairs establish each
+  address. All seven relocated pointers refer to previously matched
+  widget-name strings. The seven verified targets in `region_symbols.txt`
+  correct inferred addresses, including `D_004BAA78` at `0x004C7838`
+  (config_list). This adds 52 physical bytes and 61 weighted bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -704,7 +720,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 30 verifies 743 of 765 region-specific functions and 14,320 of 14,342 overall.
+Round 31 verifies 744 of 765 region-specific functions and 14,321 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

@@ -206,9 +206,9 @@ These totals do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,202 / 3,203 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,025 / 339,664 | 3,038 / 3,203 |
-| `SCKA_200.32` | 14,320 / 14,342 | 3,632,044 / 3,659,108 | 329,409 / 339,664 | 3,006 / 3,203 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,201 / 3,202 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,025 / 339,664 | 3,037 / 3,202 |
+| `SCKA_200.32` | 14,321 / 14,342 | 3,632,260 / 3,659,108 | 329,470 / 339,664 | 3,008 / 3,202 |
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.
@@ -217,21 +217,21 @@ The table counts its identical linked bytes. The full report retains the raw sco
 | --- | --- | --- |
 | Matched by carry-over | 13,849 (3,339,900 B) | 13,563 (3,133,576 B) |
 | Compiled unchanged | 8 (320 B) | 14 (548 B) |
-| Region-specific matches | 485 / 485 (318,320 B) | 743 / 765 (497,920 B) |
-| Absent and unmatched | 0 | 22 (27,064 B) |
+| Region-specific matches | 485 / 485 (318,320 B) | 744 / 765 (498,136 B) |
+| Absent and unmatched | 0 | 21 (26,848 B) |
 
 The two regional inventories each exclude six functions documented below.
-The 22 remaining Korean functions have no US byte match even with relocations masked.
+The 21 remaining Korean functions have no US byte match even with relocations masked.
 
 | Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched | 8,123 (319,699) | 8,066 (318,159) |
+| matched | 8,123 (319,699) | 8,073 (318,211) |
 | absent | 53 (4,499) | 73 (4,820) |
 | relocation | 1 (812) | 5 (1,212) |
 | unplaced | 163 (1,374) | 140 (1,778) |
 | ambiguous | 93 (820) | 137 (1,007) |
 | dangling | 14 (736) | 16 (868) |
-| unconfirmed | 19 (144) | 29 (240) |
+| unconfirmed | 19 (144) | 22 (188) |
 
 The VU1 programs at `0x00477AF0` and `0x0047BA70` are uploaded by
 `cVU1Man_RequestProg`. Headset output consumes the samples at `0x00495710`.

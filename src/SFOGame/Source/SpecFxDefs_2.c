@@ -295,6 +295,29 @@ extern void cParticle_Render(void* obj, int key, Mtx232E00* m);
 
 #pragma push
 #pragma opt_rotateloops off
+#if REGION_KOR
+typedef struct SnowZone { int pad[3]; int area; } SnowZone;
+typedef struct SnowScene { int pad[2]; SnowZone* zone; } SnowScene;
+extern void* GetSceneManager(void);
+extern SnowScene* cSceneManager_GetSceneBelongingTo(void*, int);
+extern char* KOR_004F7A7C;
+static inline unsigned char SkipSnow(void)
+{
+    if (*(int*)(KOR_004F7A7C + 0x24C) == 12) {
+        int zone = *(int*)(*(char**)&g_LocalPlayer + 0x30);
+        int area = cSceneManager_GetSceneBelongingTo(GetSceneManager(), zone)->zone->area;
+        switch (area) {
+        case 0x160029:
+        case 0x16003C:
+        case 0x16003D:
+        case 0x160024:
+        case 0x1600CE:
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 void cSnowEffect_Render(Fx232E00* self) {
     ListIt232E00 it;
     ListIt232E00 first;
@@ -303,6 +326,10 @@ void cSnowEffect_Render(Fx232E00* self) {
     ListIt232E00 tmpEnd;
     Mtx232E00 m;
 
+#if REGION_KOR
+    if (SkipSnow())
+        return;
+#endif
     VU0_UnitMatrix(&m);
     std_list_cElementPtr_begin_void(&tmpBegin, self->list);
     cLListIterator_cElementPtr_ctor_listR(&first, &tmpBegin);

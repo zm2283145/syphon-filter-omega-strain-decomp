@@ -304,6 +304,37 @@
       "@1317",
       "@1343",
       "@1344"
+    ],
+    "merge_data/d_004BD8E0": [
+      "@1434",
+      "@1435"
+    ],
+    "merge_data/d_004BD920": [
+      "@1512"
+    ],
+    "merge_data/d_004BD950": [
+      "@1620",
+      "@1621"
+    ],
+    "merge_data/d_004BD988": [
+      "@1682",
+      "@1683",
+      "@1684",
+      "@1685",
+      "@1701",
+      "@1702",
+      "@1703"
+    ],
+    "merge_data/d_004BDA08": [
+      "@2152",
+      "@2153",
+      "@2154"
+    ],
+    "merge_data/d_004BDBF8": [
+      "D_004BDBF8"
+    ],
+    "merge_data/d_004BDC08": [
+      "D_004BDC08"
     ]
   },
   "main/scriptManager/scriptManager": {
@@ -1072,39 +1103,6 @@
     ],
     "merge_data/d_004BD4D8": [
       "@318"
-    ]
-  },
-  "Libs/SFOLib/Source/scriptManager_3": {
-    "merge_data/d_004BD8E0": [
-      "@22",
-      "@23"
-    ],
-    "merge_data/d_004BD920": [
-      "@100"
-    ],
-    "merge_data/d_004BD950": [
-      "@226",
-      "@227"
-    ],
-    "merge_data/d_004BD988": [
-      "@287",
-      "@288",
-      "@289",
-      "@290",
-      "@306",
-      "@307",
-      "@308"
-    ],
-    "merge_data/d_004BDA08": [
-      "@775",
-      "@776",
-      "@777"
-    ],
-    "merge_data/d_004BDBF8": [
-      "D_004BDBF8"
-    ],
-    "merge_data/d_004BDC08": [
-      "D_004BDC08"
     ]
   },
   "Libs/SFOLib/Source/interface": {

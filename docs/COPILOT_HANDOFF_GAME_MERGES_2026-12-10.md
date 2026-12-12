@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 196: Match Korean snow rendering and consolidate script callbacks
+
+Part 10 of scriptManager now includes part 3. The shared function and
+iterator layouts preserve the callback, reference check and startup
+code. Both AllocGuard destructor copies resolve to the same address
+and compile once. The game inventory has 557 active files, 286 joins
+remaining and 212 of 271 named modules in one file.
+
+Korean round 31 matches cSnowEffect_Render and seven widget-name
+pointers. These 52 physical bytes add 61 weighted bytes. Korea reaches
+744 regional functions with 21 remaining. PAL retains 485. Both hunk
+preflights, all 12 Korean data anchors and both inventories of 8,466
+physical blocks pass. The US link matches retail byte for byte, all
+307 tests pass and all three reports retain their categories with
+3,202 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round196`.
+
 ## Round 195: Match Korean float-track initialization and join script lookup
 
 Korean round 30 matches cNIEventFloatTrack_Init_cPopulationR at 0x002568D0.

@@ -1381,6 +1381,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cSnowEffect_Render",
+   "symbol": "cSnowEffect_Render",
+   "unit": "SFOGame/Source/SpecFxDefs_2",
+   "region_address": "0x00233440",
+   "us_address": "0x00232E00",
+   "size": 372,
+   "carry_status": "absent"
+  },
+  {
    "name": "SnowField_Update",
    "symbol": "SnowField_Update",
    "unit": "SFOGame/Source/SpecFxDefs_2",
@@ -5541,7 +5550,7 @@
   {
    "name": "cScriptInterpreter_Reset",
    "symbol": "cScriptInterpreter_Reset",
-   "unit": "Libs/SFOLib/Source/scriptManager_3",
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
    "region_address": "0x004077E0",
    "us_address": "0x003E2150",
    "size": 960,
@@ -6976,12 +6985,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_3",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/scriptManager_6",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8021,6 +8024,48 @@
  ],
  "data_matches": [
   {
+   "us_address": "0x00492BD0",
+   "region_address": "0x0049F478",
+   "symbol": "dat_00492BD0",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492BD8",
+   "region_address": "0x0049F480",
+   "symbol": "dat_00492BD8",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492C48",
+   "region_address": "0x0049F9C8",
+   "symbol": "D_00492C48",
+   "size": 4
+  },
+  {
+   "us_address": "0x00492C50",
+   "region_address": "0x0049F9D0",
+   "symbol": "dat_00492C50",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492C58",
+   "region_address": "0x0049F9D8",
+   "symbol": "dat_00492C58",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492C60",
+   "region_address": "0x0049F9E0",
+   "symbol": "dat_00492C60",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492C68",
+   "region_address": "0x0049F9E8",
+   "symbol": "dat_00492C68",
+   "size": 8
+  },
+  {
    "us_address": "0x00493470",
    "region_address": "0x004A0560",
    "symbol": "dat_00493470",
@@ -8051,6 +8096,6 @@
    "size": 96
   }
  ],
- "count": 743,
- "bytes": 516652
+ "count": 744,
+ "bytes": 517024
 }

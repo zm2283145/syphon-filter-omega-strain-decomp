@@ -64625,8 +64625,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
-  "line": 416,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 2196,
   "before": [
    "static inline bool ItNe_E2150(const It_E2150& a, const It_E2150& b) { return !ItEq_E2150(a, b); }",
    "static inline Pred_E2150 MakePred_E2150(void** p) { Cmp_E2150 c; return Pred_E2150(c, p); }",
@@ -64662,8 +64662,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
-  "line": 423,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 2203,
   "before": [
    "/* Korean: container accessors read the data/head pointer through a reference (the address is hoisted out of the loops). */",
    "static inline void**& Data_E2150(PV_E2150* v) { return v->data; }",
@@ -64694,8 +64694,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
-  "line": 467,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 2247,
   "before": [
    "            std_red_black_tree_1_increment(&it);",
    "        }",
@@ -64728,8 +64728,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
-  "line": 471,
+  "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
+  "line": 2251,
   "before": [
    "    m->map = 0;",
    "    while (m->alCount > m->x4E60) {",
@@ -64842,7 +64842,7 @@
    " * Libs/SFOLib/Source/scriptManager: 4 files, 003E09C0-003E0A70"
   ],
   "new": [
-   " * Libs/SFOLib/Source/scriptManager: 54 files, 003DF350-003E1A00"
+   " * Libs/SFOLib/Source/scriptManager: 83 files, 003DF350-003E3160"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -65484,7 +65484,7 @@
    "int cScriptInterpreter_LoadScript(); /* merge_units */",
    "",
    "",
-   "unsigned int D_004938D0[2] = { 0x1, 0x0 };",
+   "unsigned char D_004938D0[8] = { 1 };",
    "",
    "int cScriptInterpreter_FindScriptObj(int arg0, int arg1, int *arg2, int *arg3) {",
    "    char * var_s0;",
@@ -65734,7 +65734,14 @@
    "/* merge_units: end func_003E1A00 */"
   ],
   "after": [],
-  "after_new": []
+  "after_new": [
+   "",
+   "/* merge_units: begin func_003E1A20 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\"",
+   "",
+   "extern unsigned char g_IsMultiplayer;"
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/shadows.c",
@@ -395262,6 +395269,95 @@
    "        self->cur = self->keys.data[0].t;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 298,
+  "before": [
+   "",
+   "",
+   "extern void cParticle_Render(void* obj, int key, Mtx232E00* m);",
+   "",
+   "#pragma push",
+   "#pragma opt_rotateloops off"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "typedef struct SnowZone { int pad[3]; int area; } SnowZone;",
+   "typedef struct SnowScene { int pad[2]; SnowZone* zone; } SnowScene;",
+   "extern void* GetSceneManager(void);",
+   "extern SnowScene* cSceneManager_GetSceneBelongingTo(void*, int);",
+   "extern char* KOR_004F7A7C;",
+   "static inline unsigned char SkipSnow(void)",
+   "{",
+   "    if (*(int*)(KOR_004F7A7C + 0x24C) == 12) {",
+   "        int zone = *(int*)(*(char**)&g_LocalPlayer + 0x30);",
+   "        int area = cSceneManager_GetSceneBelongingTo(GetSceneManager(), zone)->zone->area;",
+   "        switch (area) {",
+   "        case 0x160029:",
+   "        case 0x16003C:",
+   "        case 0x16003D:",
+   "        case 0x160024:",
+   "        case 0x1600CE:",
+   "            return 1;",
+   "        }",
+   "    }",
+   "    return 0;",
+   "}",
+   "#endif"
+  ],
+  "after": [
+   "void cSnowEffect_Render(Fx232E00* self) {",
+   "    ListIt232E00 it;",
+   "    ListIt232E00 first;",
+   "    ListIt232E00 last;",
+   "    ListIt232E00 tmpBegin;",
+   "    ListIt232E00 tmpEnd;"
+  ],
+  "after_new": [
+   "void cSnowEffect_Render(Fx232E00* self) {",
+   "    ListIt232E00 it;",
+   "    ListIt232E00 first;",
+   "    ListIt232E00 last;",
+   "    ListIt232E00 tmpBegin;",
+   "    ListIt232E00 tmpEnd;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 329,
+  "before": [
+   "    ListIt232E00 first;",
+   "    ListIt232E00 last;",
+   "    ListIt232E00 tmpBegin;",
+   "    ListIt232E00 tmpEnd;",
+   "    Mtx232E00 m;",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    if (SkipSnow())",
+   "        return;",
+   "#endif"
+  ],
+  "after": [
+   "    VU0_UnitMatrix(&m);",
+   "    std_list_cElementPtr_begin_void(&tmpBegin, self->list);",
+   "    cLListIterator_cElementPtr_ctor_listR(&first, &tmpBegin);",
+   "    it = first;",
+   "    while (std_list_cElementPtr_end_void(&tmpEnd, self->list), cLListIterator_cElementPtr_ctor_listR(&last, &tmpEnd), it.node != last.node) {",
+   "        if (it.node->value->obj != 0 && it.node->value->enabled) {"
+  ],
+  "after_new": [
+   "    VU0_UnitMatrix(&m);",
+   "    std_list_cElementPtr_begin_void(&tmpBegin, self->list);",
+   "    cLListIterator_cElementPtr_ctor_listR(&first, &tmpBegin);",
+   "    it = first;",
+   "    while (std_list_cElementPtr_end_void(&tmpEnd, self->list), cLListIterator_cElementPtr_ctor_listR(&last, &tmpEnd), it.node != last.node) {",
+   "        if (it.node->value->obj != 0 && it.node->value->enabled) {"
   ]
  }
 ]

@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 195 verified | 271 | 212 | 59 | 558 | 287 |
+| Round 196 verified | 271 | 212 | 59 | 557 | 286 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -18,7 +18,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 299 |
-| SFOLib | 70 | 30 | 234 |
+| SFOLib | 70 | 30 | 233 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -29,8 +29,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | 1 | 212 |
 | 2 | 5 |
 | 3 | 12 |
-| 4–5 | 22 |
-| 6–9 | 13 |
+| 4–5 | 23 |
+| 6–9 | 12 |
 | 10 or more | 7 |
 
 ## Still split
@@ -54,13 +54,13 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/DME` | 6 | 6 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 6 |
 | `Libs/SFOLib/Source/particle` | 9 | 6 |
-| `Libs/SFOLib/Source/scriptManager` | 20 | 6 |
 | `SFOGame/Source/humanCollision` | 9 | 6 |
 | `SFOGame/Source/weapon` | 12 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 5 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 5 |
+| `Libs/SFOLib/Source/scriptManager` | 20 | 5 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/hotbox` | 7 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
@@ -523,7 +523,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/scriptManager_2.c`
 - `src/Libs/SFOLib/Source/scriptManager_6.c`
 - `src/Libs/SFOLib/Source/scriptManager_10.c`
-- `src/Libs/SFOLib/Source/scriptManager_3.c`
 - `src/main/scriptManager/scriptManager.c`
 
 ### Libs/SFOLib/Source/ska

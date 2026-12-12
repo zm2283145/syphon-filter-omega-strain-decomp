@@ -34,6 +34,48 @@
       "us_address": "0x0049CB60",
       "region_address": "0x004A7DE0",
       "evidence": "Matched Korean cPlayer_HandleMessage loads the 11-entry jump table at 0x00142094 and 0x0014209C."
+    },
+    {
+      "symbol": "dat_00492BD0",
+      "us_address": "0x00492BD0",
+      "region_address": "0x0049F478",
+      "evidence": "Matched Korean GuiMissionStatistics_onAdd loads this widget name pointer at 0x00354D58 and 0x00354D5C."
+    },
+    {
+      "symbol": "dat_00492BD8",
+      "us_address": "0x00492BD8",
+      "region_address": "0x0049F480",
+      "evidence": "Matched Korean GuiMissionStatistics_onAdd loads this widget name pointer at 0x00354DA8 and 0x00354DAC."
+    },
+    {
+      "symbol": "D_00492C48",
+      "us_address": "0x00492C48",
+      "region_address": "0x0049F9C8",
+      "evidence": "Matched Korean GuiPersonnelMenu_SetInfo loads this widget name pointer at 0x00366F20 and 0x00366F30."
+    },
+    {
+      "symbol": "dat_00492C50",
+      "us_address": "0x00492C50",
+      "region_address": "0x0049F9D0",
+      "evidence": "Matched Korean GuiPersonnelMenu_onAdd loads this widget name pointer at 0x00367958 and 0x0036795C."
+    },
+    {
+      "symbol": "dat_00492C58",
+      "us_address": "0x00492C58",
+      "region_address": "0x0049F9D8",
+      "evidence": "Matched Korean GuiPersonnelMenu_onAdd loads this widget name pointer at 0x0036796C and 0x00367970."
+    },
+    {
+      "symbol": "dat_00492C60",
+      "us_address": "0x00492C60",
+      "region_address": "0x0049F9E0",
+      "evidence": "Matched Korean GuiPersonnelMenu_onAdd loads this widget name pointer at 0x003678F4 and 0x00367900."
+    },
+    {
+      "symbol": "dat_00492C68",
+      "us_address": "0x00492C68",
+      "region_address": "0x0049F9E8",
+      "evidence": "Matched Korean GuiPersonnelMenu_onAdd loads this widget name pointer at 0x00367980 and 0x00367984."
     }
   ]
 }

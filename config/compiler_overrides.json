@@ -1247,7 +1247,6 @@
   "Libs/SFOLib/Source/particle_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",
   "SFOGame/Source/game_11": "cwps2-3.0b38",
-  "SFOGame/Source/GuiEquipmentSetup_3": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_5": "cwps2-3.0b38",
   "SFOGame/Source/gameGobjController": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs": "cwps2-3.0b38",
@@ -1258,7 +1257,6 @@
   "SFOGame/Source/GuiMapScreen": "cwps2-3.0b38",
   "SFOGame/Source/game_3": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_2": "cwps2-3.0b38",
-  "main/human/human_6": "cwps2-3.0b38",
   "SFOGame/Source/decals": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan_4": "cwps2-3.0b38",
@@ -1533,7 +1531,6 @@
   "SFOGame/Source/GuiGameScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiGameScreen_2": "cwps2-3.0b38",
   "main/human/human_2": "cwps2-3.0b50",
-  "main/human/human_3": "cwps2-3.0b38",
   "main/gameFrontEnd/gameFrontEnd": "cwps2-3.0b38",
   "main/GuiKeyboard/GuiKeyboard": "cwps2-3.0b38",
   "SFOGame/Source/machine": "cwps2-3.0b38",
@@ -1630,6 +1627,7 @@
   "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_3": "cwps2-3.0b38",
   "SFOGame/Source/human_137": "cwps2-3.0b38",
-  "SFOGame/Source/GuiEquipmentSetup_4": "cwps2-3.0b50",
-  "main/GuiKeyboard/GuiKeyboard_2": "cwps2-3.0b50"
+  "main/GuiKeyboard/GuiKeyboard_2": "cwps2-3.0b50",
+  "main/human/human_3": "cwps2-3.0b38",
+  "SFOGame/Source/GuiEquipmentSetup_3": "cwps2-3.0b50"
 }

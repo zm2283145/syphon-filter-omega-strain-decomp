@@ -673,14 +673,6 @@
       "D_004D90A0"
     ]
   },
-  "SFOGame/Source/GuiEquipmentSetup_3": {
-    "merge_data/d_004AB260": [
-      "@62"
-    ],
-    "merge_data/d_004AB2C0": [
-      "D_004AB2C0"
-    ]
-  },
   "SFOGame/Source/gameGobjController": {
     "merge_data/d_004A67F8": [
       "@877",
@@ -3028,17 +3020,6 @@
       "D_004E16A0"
     ]
   },
-  "main/human/human_3": {
-    "merge_data/d_0049ECF8": [
-      "D_0049ECF8"
-    ],
-    "merge_data/d_0049ED08": [
-      "D_0049ED08"
-    ],
-    "merge_data/d_0049ED18": [
-      "D_0049ED18"
-    ]
-  },
   "main/gameFrontEnd/gameFrontEnd": {
     "merge_data/d_0048C340": [
       "dat_0048C340"
@@ -4466,7 +4447,35 @@
       "D_004A02F8"
     ]
   },
-  "SFOGame/Source/GuiEquipmentSetup_4": {
+  "main/GuiKeyboard/GuiKeyboard_2": {
+    "merge_data/d_004B8D10": [
+      "D_004B8D10"
+    ],
+    "merge_data/d_004B8D30": [
+      "D_004B8D30"
+    ],
+    "merge_data/d_004B8D60": [
+      "D_004B8D60"
+    ]
+  },
+  "main/human/human_3": {
+    "merge_data/d_0049ECF8": [
+      "D_0049ECF8"
+    ],
+    "merge_data/d_0049ED08": [
+      "D_0049ED08"
+    ],
+    "merge_data/d_0049ED18": [
+      "D_0049ED18"
+    ]
+  },
+  "SFOGame/Source/GuiEquipmentSetup_3": {
+    "merge_data/d_004AB260": [
+      "@62"
+    ],
+    "merge_data/d_004AB2C0": [
+      "D_004AB2C0"
+    ],
     "merge_data/d_004AB2E0": [
       "D_004AB2E0",
       "D_004AB300"
@@ -4480,17 +4489,6 @@
     ],
     "merge_data/d_004AB3B0": [
       "D_004AB3B0"
-    ]
-  },
-  "main/GuiKeyboard/GuiKeyboard_2": {
-    "merge_data/d_004B8D10": [
-      "D_004B8D10"
-    ],
-    "merge_data/d_004B8D30": [
-      "D_004B8D30"
-    ],
-    "merge_data/d_004B8D60": [
-      "D_004B8D60"
     ]
   }
 }

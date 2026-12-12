@@ -14,6 +14,29 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 134: Human and GUI Equipment Setup reductions; animation accessor names
+
+The legacy `human_3.c` absorbs `human_6.c`, leaving 29 active Human
+sources and keeping three matched data blocks (39 bytes per region).
+`GuiEquipmentSetup_3.c` absorbs `GuiEquipmentSetup_4.c`, leaving two
+Equipment Setup sources and keeping eight matched data blocks (199
+bytes per region).
+
+`func_001AE260` is now `HumanAnimSlot_GetPlaybackGroupId` and
+`func_001AE270` is `HumanAnimSlot_GetNodeId` in the active code, regional
+hunks, and symbol maps. These descriptive names reflect how the values
+are passed to `cSkaRequestStream_AddRequest`.
+
+The US executable is byte-identical to retail. Both regional checks kept
+their prior code matches, both Korean data anchors, and all 8,466
+physical data block statuses per region. The only Korean receipt delta
+is one duplicate `__dt__10AllocGuardFv` at `0x0012F7A0`; both original
+objects and the merged object contain the same discarded 120-byte
+weak body and eight relocations. All three ByteMatch reports were
+regenerated with 3,237 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round134`.
+
 ## Round 133: Human, GUI Equipment Setup, and GUI Keyboard reductions
 
 `human_137.c` absorbs the legacy Human fragment, leaving 30 active

@@ -2814,7 +2814,7 @@
   {
    "name": "std_vector_imp_cSkaSwitchValue_erase_3",
    "symbol": "std_vector_imp_cSkaSwitchValue_erase_3",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_4",
+   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
    "region_address": "0x002B28A0",
    "us_address": "0x002A65C0",
    "size": 336,
@@ -7202,12 +7202,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiEquipmentSetup_3",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },

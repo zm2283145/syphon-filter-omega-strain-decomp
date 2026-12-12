@@ -304,3 +304,67 @@ DEFINE_VECTOR_INSERT_FILL_OBJ(std_vector_imp_cSkaSliderValue_insert, 0x3C, 0x199
 static inline void merge_flush_func_001BEDC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BEDC0 */
+
+/* merge_units: begin func_001BF240 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+
+namespace HumanSliderSwap {
+extern "C" void std_swap_vectordeleterR_vectordeleterR_9(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+}
+static inline void merge_flush_func_001BF240(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001BF240 */
+
+/* merge_units: begin func_001BF280 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct G4_E3C { char pad[0x3C]; } G4_E3C;
+namespace HumanSliderFill { extern "C" void cSplinedMotion_Scalar0To1_opAssign(G4_E3C* d, void* v); }
+
+namespace HumanSliderFill {
+extern "C" void std_fill_n_cSkaSliderValue_int_fill_n(G4_E3C* p, unsigned int n, void* v)
+{
+    for (; n != 0; n--, p++) {
+        cSplinedMotion_Scalar0To1_opAssign(p, v);
+    }
+}
+}
+static inline void merge_flush_func_001BF280(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001BF280 */
+
+/* merge_units: begin human_1BF2E0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "range_copy_backward_assign.h"
+
+/* Copy a range of 60-byte elements backward by assignment. */
+namespace HumanSliderCopy {
+DEFINE_COPY_BACKWARD_ELEMENT(Elem60, 60)
+DEFINE_RANGE_COPY_BACKWARD_ASSIGN(std_copy_backward_cSkaSliderValue_copy_backward, Elem60, cSplinedMotion_Scalar0To1_opAssign)
+}
+static inline void merge_flush_human_1BF2E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end human_1BF2E0 */

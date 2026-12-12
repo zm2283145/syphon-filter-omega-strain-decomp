@@ -1264,7 +1264,6 @@
   "SFOGame/Source/human_6": "cwps2-3.0b38",
   "SFOGame/Source/human_18": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_7": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls_4": "cwps2-3.0b38",
   "SFOGame/Source/tank_6": "cwps2-3.0b38",
   "lib/medius/medius_76": "ee-gcc2.96",
   "lib/medius/medius_77": "ee-gcc2.96-G0",
@@ -1627,5 +1626,6 @@
   "SFOGame/Source/GuiEquipmentSetup": "cwps2-3.0b50",
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
-  "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38"
+  "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38",
+  "SFOGame/Source/playerControls_14": "cwps2-3.0b38"
 }

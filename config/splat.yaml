@@ -693,7 +693,6 @@ segments:
       - [0x1472E0, c, SFOGame/Source/playerControls_2]
       - [0x14A5A0, c, SFOGame/Source/playerControls_7]
       - [0x1504C0, c, SFOGame/Source/playerControls_14]
-      - [0x1504E0, c, SFOGame/Source/playerControls_4]
       - [0x150EE0, c, SFOGame/Source/pickup_menu]
       - [0x1536D0, c, SFOGame/Source/backpack]
       - [0x158E10, c, SFOGame/Source/hud_weapon]

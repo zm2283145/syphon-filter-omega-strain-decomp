@@ -14,6 +14,20 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 138: Player Controls constructor and initialized Camera data
+
+`playerControls_14.c` absorbs `playerControls_4.c`, leaving four active
+Player Controls sources. CodeWarrior's `explicit_zero_data` pragma
+keeps the existing eight-byte Camera initialization block at retail's
+file-backed address rather than moving it to `.bss`.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block
+statuses per region, including the two Korean data anchors. Each
+ByteMatch report now has 3,232 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round138`.
+
 ## Round 137: Human Animation Data reduction and Camera helper name
 
 `humanAnimData_2.c` absorbs `humanAnimData_63.c`, leaving four active

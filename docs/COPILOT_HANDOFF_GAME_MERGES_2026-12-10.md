@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 217: Join DME connection helpers and match Korean subtitle rendering
+
+DME_5 now contains 12 blocks through 0x0042A870. The connection
+routine shares declarations with the retry code and keeps its volatile
+flag stores in order. There are 214 of 271 named modules in one file,
+57 split, 530 active game files and 259 remaining joins.
+
+Korean round 52 matches GuiSubTitleDisplay_onRender. Both previous
+Korean font objects remain byte-identical after sharing the decoder.
+Korea reaches 761 of 765 regional functions and PAL retains all 485.
+All 129 Korean and two PAL data anchors match. All 8,466 physical
+records per region retain their status. Both replay checks pass,
+all 307 tests pass and the US executable matches retail. All three
+reports retain their categories and have 3,175 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round217`.
+
 ## Round 216: Join NPCInfoObject updates and match the Korean loading screen
 
 NPCInfoObject now contains ten original blocks through 0x00432F50.

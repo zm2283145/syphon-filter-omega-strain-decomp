@@ -4144,6 +4144,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiSubTitleDisplay_onRender",
+   "symbol": "GuiSubTitleDisplay_onRender",
+   "unit": "SFOGame/Source/GuiSubTitleDisplay",
+   "region_address": "0x00378590",
+   "us_address": "0x00457AE0",
+   "size": 2072,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiSubTitleDisplay_onSleep",
    "symbol": "GuiSubTitleDisplay_onSleep",
    "unit": "SFOGame/Source/GuiSubTitleDisplay",
@@ -8954,6 +8963,6 @@
    "size": 96
   }
  ],
- "count": 760,
- "bytes": 533512
+ "count": 761,
+ "bytes": 535584
 }

@@ -1673,7 +1673,6 @@ segments:
       - [0x3292B0, c, Libs/SFOLib/Source/DME]
       - [0x329510, c, Libs/SFOLib/Source/DME_3]
       - [0x329BA0, c, Libs/SFOLib/Source/DME_5]
-      - [0x32A870, c, Libs/SFOLib/Source/DME_10]
       - [0x32A960, c, Libs/SFOLib/Source/DME_7]
       - [0x32B4E0, c, Libs/SFOLib/Source/DME_4]
       - [0x32BA00, c, Libs/SFOLib/Source/nellymoser_wrapper]

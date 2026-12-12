@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/DME: 11 files, 00429BA0-0042A150
+ * Libs/SFOLib/Source/DME: 12 files, 00429BA0-0042A870
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -675,3 +675,49 @@ void Net_RetryConnect(void) {
 static inline void merge_flush_func_0042A780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042A780 */
+
+/* merge_units: begin func_0042A870 */
+#pragma push /* merge_units */
+#include "types.h"
+#include "DME.h"
+#pragma cplusplus on
+namespace dme_connect {
+extern "C" {
+extern volatile unsigned char D_005723B0, D_005721E0, D_005721F0, D_005724B0;
+}
+}
+extern "C" {
+extern char D_004BFA30[]; /* "F_TO_CREATEGAME" */
+int Net_ConnectGame(void);
+int Net_CreateGame(void);
+
+/* Joins (join != 0) or hosts a game; shows an error screen on failure. */
+void cDME_ConnectToGame(int join)
+{
+    int ok;
+    /* Keep the four flag stores in source order. */
+    dme_connect::D_005723B0 = 0;
+    dme_connect::D_005721E0 = 0;
+    dme_connect::D_005721F0 = 0;
+    dme_connect::D_005724B0 = DME_STATE_CONNECTING;
+    if (join) {
+        ok = Net_ConnectGame();
+        asm { .set reorder } /* barrier: keeps the pad nop before the else label */
+    } else {
+        ok = Net_CreateGame();
+    }
+    if (ok == 0) {
+        int netTime;
+        NetGetTime(&netTime);
+        return;
+    }
+    if (Gui_Canvas()) {
+        GuiWidget_SendMessage(Gui_Canvas(), Gui_Canvas(), 0x1E, 0, (int)(join ? &D_004BF9B8 : D_004BFA30));
+    }
+    g_DmeConnectRetries = 0;
+    g_DmeConnectMaxRetries = 0;
+}
+}
+static inline void merge_flush_func_0042A870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0042A870 */

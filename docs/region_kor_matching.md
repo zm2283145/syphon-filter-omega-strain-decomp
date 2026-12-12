@@ -876,6 +876,15 @@ matches, but a data relocation target differs); `mismatch`.
   was 0x1A. The two US counterparts contribute 772 weighted bytes.
   The callback is Korean-only.
 
+* **Round 52 (game round 217).** `GuiSubTitleDisplay_onRender`
+  matches 0x818 bytes at 0x00378590. It clips the viewport to the
+  subtitle widget, copies complete UTF-8 characters into the display
+  buffer and restores the viewport. The decoder can now fetch the
+  lead byte after checking the pointer. The two existing font callers
+  still pass the lead byte directly. Both complete Korean font objects
+  are identical before and after this change. The renderer contributes
+  0x4D0 weighted code bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -907,7 +916,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 51 verifies 760 of 765 region-specific functions and 14,337 of 14,342 overall.
+Round 52 verifies 761 of 765 region-specific functions and 14,338 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

@@ -7,7 +7,9 @@ struct KoreanGlyphTable { char pad[0x6010]; unsigned short* pages[256]; };
 extern struct KoreanGlyphTable KOR_00545090;
 extern unsigned char CharMap_Lookup(unsigned short c);
 
-static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* base, int at, int c)
+/* The font routines already have the lead byte. Subtitle rendering
+ * checks the pointer before fetching it and reads the payload from q. */
+static inline void Utf8DecodeImpl(unsigned int* ch, int* len, const unsigned char* base, int at, int c, int readLead)
 {
     int n;
     const unsigned char* q;
@@ -19,6 +21,7 @@ static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* b
         *len = 0;
         return;
     }
+    if (readLead) c = *q;
     if (c & 0x80) {
         if (c >= 0xC0 && c < 0xFE) {
             if (c >> 5 == 6)
@@ -35,7 +38,7 @@ static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* b
                 *len = -1;
                 return;
             }
-            v = ((1 << (6 - n)) - 1) & c;
+            v = ((1 << (6 - n)) - 1) & (readLead ? *q : c);
             for (i = 1; i <= n; i++) {
                 int b;
                 if (!(base + at)[i]) {
@@ -64,5 +67,8 @@ static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* b
     *ch = c & 255;
     *len = 1;
 }
+
+#define Utf8Decode(ch, len, base, at, c) Utf8DecodeImpl(ch, len, base, at, c, 0)
+#define Utf8DecodeNext(ch, len, src) Utf8DecodeImpl(ch, len, src, 0, 0, 1)
 
 #endif

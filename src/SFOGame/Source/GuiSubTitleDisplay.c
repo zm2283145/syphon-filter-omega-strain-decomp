@@ -80,7 +80,8 @@ struct SubW {
     char pad0[0x34];
     float x;
     float y;
-    char pad3C[0xC];
+    float width, height;
+    char pad44[4];
     TextPos* obj;
     int font;
     char* text;
@@ -146,6 +147,28 @@ static inline void SetPos(TextPos* o, int x, int y) { o->x = x; o->y = y; }
 static inline const int& Max(const int& a, const int& b) { return a < b ? b : a; }
 static inline bool operator!=(const SIt& a, const SIt& b) { return a.p != b.p; }
 
+#if REGION_KOR
+extern "C" {
+#include "korean_glyphs.h"
+extern unsigned char KOR_0054FB90;
+extern int KOR_0054FB98, KOR_0054FBA0, KOR_0054FBA8, KOR_0054FBB0;
+extern int KOR_0054FE50, KOR_0054FE54, KOR_005508B0;
+extern unsigned char KOR_0054FF10;
+extern int g_DrawMode;
+void cXViewport_Validate(void*);
+void XLib_ApplyContext(void*, int);
+}
+static inline void ApplySubtitleViewport()
+{
+    char* vp = g_Video + 0x1F0 + KOR_005508B0 * 0x110;
+    vp[0x106] = 1;
+    cXViewport_Validate(vp);
+    int mode = g_DrawMode;
+    KOR_0054FF10 = 1;
+    XLib_ApplyContext(g_Video, mode);
+}
+#endif
+
 void GuiSubTitleDisplay_onRender(SubW* self)
 {
     if (self->text && self->count) {
@@ -154,6 +177,18 @@ void GuiSubTitleDisplay_onRender(SubW* self)
         int i;
         float alpha;
         float t;
+#if REGION_KOR
+        int vw = KOR_0054FE50;
+        int vh = KOR_0054FE54;
+        KOR_0054FB98 = (int)((320.0f + self->x) / 640.0f * vw);
+        float right = (320.0f + (self->x + self->width)) / 640.0f;
+        KOR_0054FBA0 = (int)(right * vw);
+        KOR_0054FBA8 = (int)((240.0f - self->y) / 480.0f * vh);
+        float bottom = (240.0f + (-self->y + self->height)) / 480.0f;
+        KOR_0054FBB0 = (int)(bottom * vh);
+        KOR_0054FB90 = 1;
+        ApplySubtitleViewport();
+#endif
         { int k = D_00538C64; GQR(MtxAt(k + 1), MtxAt(k)); }
         D_00538C64++;
         UM(MtxAt(D_00538C64));
@@ -197,8 +232,26 @@ void GuiSubTitleDisplay_onRender(SubW* self)
                 if (nch <= 0)
                     goto done;
                 nch = nch < it->len ? nch : it->len;
+#if REGION_KOR
+                char* src = self->text + it->textOff;
+                int bytes = 0;
+                for (int k = 0; k < nch && *src; k++) {
+                    int len;
+                    unsigned int ch;
+                    Utf8DecodeNext(&ch, &len, (const unsigned char*)src);
+                    if (len < 0) {
+                        src -= len;
+                    } else {
+                        strncpy(buf + bytes, src, len);
+                        bytes += len;
+                        src += len;
+                    }
+                }
+                buf[bytes] = 0;
+#else
                 strncpy(buf, self->text + it->textOff, nch);
                 buf[nch] = 0;
+#endif
                 float fy = (float)it->y; y = (int)(self->y - fy);
                 if (self->maxLines && !(last - first < self->maxLines - 1)) {
                     float h = (float)cFont_GetCharH(self->font);
@@ -217,6 +270,10 @@ void GuiSubTitleDisplay_onRender(SubW* self)
     done:
         D_00538C64--;
         D_00538C68 = 1;
+#if REGION_KOR
+        KOR_0054FB90 = 0;
+        ApplySubtitleViewport();
+#endif
     }
     GuiWidget_onRender(self);
 }

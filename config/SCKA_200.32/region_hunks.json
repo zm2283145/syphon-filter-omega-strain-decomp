@@ -147676,7 +147676,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 320,
+  "line": 377,
   "before": [
    "        AllocGuard guard;",
    "        if (p) {",
@@ -147710,7 +147710,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 358,
+  "line": 415,
   "before": [
    "extern \"C\" void GuiSubTitleDisplay_onWake(W458* w) {",
    "    C458* obj;",
@@ -147744,7 +147744,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 482,
+  "line": 539,
   "before": [
    "    if (arg0 != NULL) {",
    "        F_(arg0, 0x0, int) = (int)(&(*(char*)D_004E1560));",
@@ -147778,7 +147778,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1162,
+  "line": 1219,
   "before": [
    "    int i;",
    "    for (i = 0; i < s->v.count; i++) {",
@@ -147812,7 +147812,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1196,
+  "line": 1253,
   "before": [
    "extern \"C\" void GuiSubTitleDisplay_Clear(S_459450* s)",
    "{",
@@ -147846,7 +147846,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1230,
+  "line": 1287,
   "before": [
    "static inline void Clear_459500(S_459500* s)",
    "{",
@@ -147880,7 +147880,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1247,
+  "line": 1304,
   "before": [
    "    if (!text || !*text)",
    "        return 0;",
@@ -147914,7 +147914,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 715,
+  "line": 772,
   "before": [
    "    int i;",
    "    char *list;",
@@ -147952,7 +147952,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 724,
+  "line": 781,
   "before": [
    "    char ***pp = (char ***)(self + 0x60);",
    "    do {",
@@ -147984,7 +147984,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 730,
+  "line": 787,
   "before": [
    "#endif",
    "        for (n = *(char **)(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(list + 4) + 4); std_list_deleter_TextAtom_generic_iterator_ctor(&end, std_list_deleter_TextAtom_tail(list)), n != (char *)end; n = *(char **)(n + 4)) {",
@@ -148018,7 +148018,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 734,
+  "line": 791,
   "before": [
    "        }",
    "        std_vector_float_push_back(self + 0x68, &sum);",
@@ -399073,6 +399073,378 @@
    "        self->f2D = 0;",
    "    }",
    "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 83,
+  "before": [
+   "struct FVec { int n; float* d; float& operator[](int i) { return d[i]; } };",
+   "struct TextPos { int x, y; };",
+   "struct SubW {",
+   "    char pad0[0x34];",
+   "    float x;",
+   "    float y;"
+  ],
+  "old": [
+   "    char pad3C[0xC];"
+  ],
+  "new": [
+   "    float width, height;",
+   "    char pad44[4];"
+  ],
+  "after": [
+   "    TextPos* obj;",
+   "    int font;",
+   "    char* text;",
+   "    float t;",
+   "    char pad58[4];",
+   "    int count;"
+  ],
+  "after_new": [
+   "    TextPos* obj;",
+   "    int font;",
+   "    char* text;",
+   "    float t;",
+   "    char pad58[4];",
+   "    int count;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 150,
+  "before": [
+   "static inline SIt End(SList* l) { SIt t; std_list_deleter_TextAtom_generic_iterator_ctor(&t, std_list_deleter_TextAtom_tail(l)); return t; }",
+   "static inline const int& Min(const int& a, const int& b) { return a < b ? a : b; }",
+   "static inline void SetPos(TextPos* o, int x, int y) { o->x = x; o->y = y; }",
+   "static inline const int& Max(const int& a, const int& b) { return a < b ? b : a; }",
+   "static inline bool operator!=(const SIt& a, const SIt& b) { return a.p != b.p; }",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern \"C\" {",
+   "#include \"korean_glyphs.h\"",
+   "extern unsigned char KOR_0054FB90;",
+   "extern int KOR_0054FB98, KOR_0054FBA0, KOR_0054FBA8, KOR_0054FBB0;",
+   "extern int KOR_0054FE50, KOR_0054FE54, KOR_005508B0;",
+   "extern unsigned char KOR_0054FF10;",
+   "extern int g_DrawMode;",
+   "void cXViewport_Validate(void*);",
+   "void XLib_ApplyContext(void*, int);",
+   "}",
+   "static inline void ApplySubtitleViewport()",
+   "{",
+   "    char* vp = g_Video + 0x1F0 + KOR_005508B0 * 0x110;",
+   "    vp[0x106] = 1;",
+   "    cXViewport_Validate(vp);",
+   "    int mode = g_DrawMode;",
+   "    KOR_0054FF10 = 1;",
+   "    XLib_ApplyContext(g_Video, mode);",
+   "}",
+   "#endif",
+   ""
+  ],
+  "after": [
+   "void GuiSubTitleDisplay_onRender(SubW* self)",
+   "{",
+   "    if (self->text && self->count) {",
+   "        int first;",
+   "        int last;",
+   "        int i;"
+  ],
+  "after_new": [
+   "void GuiSubTitleDisplay_onRender(SubW* self)",
+   "{",
+   "    if (self->text && self->count) {",
+   "        int first;",
+   "        int last;",
+   "        int i;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 180,
+  "before": [
+   "    if (self->text && self->count) {",
+   "        int first;",
+   "        int last;",
+   "        int i;",
+   "        float alpha;",
+   "        float t;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        int vw = KOR_0054FE50;",
+   "        int vh = KOR_0054FE54;",
+   "        KOR_0054FB98 = (int)((320.0f + self->x) / 640.0f * vw);",
+   "        float right = (320.0f + (self->x + self->width)) / 640.0f;",
+   "        KOR_0054FBA0 = (int)(right * vw);",
+   "        KOR_0054FBA8 = (int)((240.0f - self->y) / 480.0f * vh);",
+   "        float bottom = (240.0f + (-self->y + self->height)) / 480.0f;",
+   "        KOR_0054FBB0 = (int)(bottom * vh);",
+   "        KOR_0054FB90 = 1;",
+   "        ApplySubtitleViewport();",
+   "#endif"
+  ],
+  "after": [
+   "        { int k = D_00538C64; GQR(MtxAt(k + 1), MtxAt(k)); }",
+   "        D_00538C64++;",
+   "        UM(MtxAt(D_00538C64));",
+   "        D_00538C68 = 1;",
+   "        first = 0;",
+   "        alpha = 1.0f;"
+  ],
+  "after_new": [
+   "        { int k = D_00538C64; GQR(MtxAt(k + 1), MtxAt(k)); }",
+   "        D_00538C64++;",
+   "        UM(MtxAt(D_00538C64));",
+   "        D_00538C68 = 1;",
+   "        first = 0;",
+   "        alpha = 1.0f;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 235,
+  "before": [
+   "                if (!(t <= self->t))",
+   "                    goto done;",
+   "                nch = (int)(20.0f * (self->t - t));",
+   "                if (nch <= 0)",
+   "                    goto done;",
+   "                nch = nch < it->len ? nch : it->len;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                char* src = self->text + it->textOff;",
+   "                int bytes = 0;",
+   "                for (int k = 0; k < nch && *src; k++) {",
+   "                    int len;",
+   "                    unsigned int ch;",
+   "                    Utf8DecodeNext(&ch, &len, (const unsigned char*)src);",
+   "                    if (len < 0) {",
+   "                        src -= len;",
+   "                    } else {",
+   "                        strncpy(buf + bytes, src, len);",
+   "                        bytes += len;",
+   "                        src += len;",
+   "                    }",
+   "                }",
+   "                buf[bytes] = 0;",
+   "#else"
+  ],
+  "after": [
+   "                strncpy(buf, self->text + it->textOff, nch);",
+   "                buf[nch] = 0;",
+   "                float fy = (float)it->y; y = (int)(self->y - fy);",
+   "                if (self->maxLines && !(last - first < self->maxLines - 1)) {",
+   "                    float h = (float)cFont_GetCharH(self->font);",
+   "                    y += (float)first * h + (1.0f - alpha) * h;"
+  ],
+  "after_new": [
+   "                strncpy(buf, self->text + it->textOff, nch);",
+   "                buf[nch] = 0;",
+   "#endif",
+   "                float fy = (float)it->y; y = (int)(self->y - fy);",
+   "                if (self->maxLines && !(last - first < self->maxLines - 1)) {",
+   "                    float h = (float)cFont_GetCharH(self->font);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 254,
+  "before": [
+   "                    }",
+   "                }",
+   "                buf[bytes] = 0;",
+   "#else",
+   "                strncpy(buf, self->text + it->textOff, nch);",
+   "                buf[nch] = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                float fy = (float)it->y; y = (int)(self->y - fy);",
+   "                if (self->maxLines && !(last - first < self->maxLines - 1)) {",
+   "                    float h = (float)cFont_GetCharH(self->font);",
+   "                    y += (float)first * h + (1.0f - alpha) * h;",
+   "                }",
+   "                float fx = (float)it->x; SetPos(self->obj, (int)(self->x + fx), y);"
+  ],
+  "after_new": [
+   "                float fy = (float)it->y; y = (int)(self->y - fy);",
+   "                if (self->maxLines && !(last - first < self->maxLines - 1)) {",
+   "                    float h = (float)cFont_GetCharH(self->font);",
+   "                    y += (float)first * h + (1.0f - alpha) * h;",
+   "                }",
+   "                float fx = (float)it->x; SetPos(self->obj, (int)(self->x + fx), y);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 273,
+  "before": [
+   "                t += (float)nch / 20.0f;",
+   "            }",
+   "        }",
+   "    done:",
+   "        D_00538C64--;",
+   "        D_00538C68 = 1;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        KOR_0054FB90 = 0;",
+   "        ApplySubtitleViewport();",
+   "#endif"
+  ],
+  "after": [
+   "    }",
+   "    GuiWidget_onRender(self);",
+   "}",
+   "#undef std_list_deleter_TextAtom_generic_iterator_ctor /* merge_units */",
+   "#undef std_list_deleter_TextAtom_tail /* merge_units */",
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12 /* merge_units */"
+  ],
+  "after_new": [
+   "    }",
+   "    GuiWidget_onRender(self);",
+   "}",
+   "#undef std_list_deleter_TextAtom_generic_iterator_ctor /* merge_units */",
+   "#undef std_list_deleter_TextAtom_tail /* merge_units */",
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12 /* merge_units */"
+  ]
+ },
+ {
+  "file": "include/korean_glyphs.h",
+  "line": 10,
+  "before": [
+   "/* Korean subtitle and interface fonts share the page table and UTF-8 decoder.",
+   " * The decoder reports an invalid sequence as a negative byte count. */",
+   "struct KoreanGlyphTable { char pad[0x6010]; unsigned short* pages[256]; };",
+   "extern struct KoreanGlyphTable KOR_00545090;",
+   "extern unsigned char CharMap_Lookup(unsigned short c);",
+   ""
+  ],
+  "old": [
+   "static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* base, int at, int c)"
+  ],
+  "new": [
+   "/* The font routines already have the lead byte. Subtitle rendering",
+   " * checks the pointer before fetching it and reads the payload from q. */",
+   "static inline void Utf8DecodeImpl(unsigned int* ch, int* len, const unsigned char* base, int at, int c, int readLead)"
+  ],
+  "after": [
+   "{",
+   "    int n;",
+   "    const unsigned char* q;",
+   "    unsigned int v;",
+   "    int i;",
+   "    *ch = 0;"
+  ],
+  "after_new": [
+   "{",
+   "    int n;",
+   "    const unsigned char* q;",
+   "    unsigned int v;",
+   "    int i;",
+   "    *ch = 0;"
+  ]
+ },
+ {
+  "file": "include/korean_glyphs.h",
+  "line": 24,
+  "before": [
+   "    *ch = 0;",
+   "    q = base + at;",
+   "    if (q == 0) {",
+   "        *len = 0;",
+   "        return;",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "    if (readLead) c = *q;"
+  ],
+  "after": [
+   "    if (c & 0x80) {",
+   "        if (c >= 0xC0 && c < 0xFE) {",
+   "            if (c >> 5 == 6)",
+   "                n = 1;",
+   "            else if (c >> 4 == 0xE)",
+   "                n = 2;"
+  ],
+  "after_new": [
+   "    if (c & 0x80) {",
+   "        if (c >= 0xC0 && c < 0xFE) {",
+   "            if (c >> 5 == 6)",
+   "                n = 1;",
+   "            else if (c >> 4 == 0xE)",
+   "                n = 2;"
+  ]
+ },
+ {
+  "file": "include/korean_glyphs.h",
+  "line": 41,
+  "before": [
+   "            else if (c >> 1 == 0x7E)",
+   "                n = 5;",
+   "            else {",
+   "                *len = -1;",
+   "                return;",
+   "            }"
+  ],
+  "old": [
+   "            v = ((1 << (6 - n)) - 1) & c;"
+  ],
+  "new": [
+   "            v = ((1 << (6 - n)) - 1) & (readLead ? *q : c);"
+  ],
+  "after": [
+   "            for (i = 1; i <= n; i++) {",
+   "                int b;",
+   "                if (!(base + at)[i]) {",
+   "                    *len = -i;",
+   "                    return;",
+   "                }"
+  ],
+  "after_new": [
+   "            for (i = 1; i <= n; i++) {",
+   "                int b;",
+   "                if (!(base + at)[i]) {",
+   "                    *len = -i;",
+   "                    return;",
+   "                }"
+  ]
+ },
+ {
+  "file": "include/korean_glyphs.h",
+  "line": 71,
+  "before": [
+   "        return;",
+   "    }",
+   "    *ch = c & 255;",
+   "    *len = 1;",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#define Utf8Decode(ch, len, base, at, c) Utf8DecodeImpl(ch, len, base, at, c, 0)",
+   "#define Utf8DecodeNext(ch, len, src) Utf8DecodeImpl(ch, len, src, 0, 0, 1)",
+   ""
+  ],
+  "after": [
+   "#endif"
+  ],
+  "after_new": [
+   "#endif"
   ]
  }
 ]

@@ -365,3 +365,7 @@ KOR_004983A8 = 0x004983A8; /* Korean loading screen phase */
 KOR_00513F60 = 0x00513F60; /* Saved first loading screen argument */
 KOR_00513F70 = 0x00513F70; /* Saved second loading screen argument */
 KOR_00513F98 = 0x00513F98; /* Checked with the memory card flag before advancing to phase two */
+KOR_0054FE50 = 0x0054FE50; /* Subtitle viewport width, g_Video + 0x10 */
+KOR_0054FE54 = 0x0054FE54; /* Subtitle viewport height, g_Video + 0x14 */
+KOR_005508B0 = 0x005508B0; /* Current viewport index, g_Video + 0xA70 */
+KOR_0054FF10 = 0x0054FF10; /* Graphics context dirty flag, g_Video + 0xD0 */

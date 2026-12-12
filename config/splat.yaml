@@ -673,7 +673,6 @@ segments:
       - [0x130660, c, SFOGame/Source/SpecFxDefs_4]
       - [0x130DE0, c, SFOGame/Source/SpecFxDefs_30]
       - [0x131E60, c, SFOGame/Source/SpecFxDefs_5]
-      - [0x132460, c, SFOGame/Source/SpecFxDefs_13]
       - [0x132570, c, SFOGame/Source/SpecFxDefs_14]
       - [0x132730, c, SFOGame/Source/SpecFxDefs_2]
       - [0x134070, c, SFOGame/Source/SpecFxDefs_19]

@@ -395,7 +395,7 @@ typedef struct ObjAB80 {
     signed char f99;
     char pad9A[2];
     int f9C;
-    char fA0[REGION_SEL(0xB40, 0xC40)];
+    char fA0[REGION_KSEL(REGION_SEL(0xB40, 0xC40), 0xC40)];
     unsigned char fBE0;
     char fBE1[1];
 } ObjAB80;
@@ -438,6 +438,16 @@ static inline void Copy(PStr* buf, char* t, const char* s)
 }
 
 static inline unsigned char Rd(unsigned char** pp) { return *(*pp)++; }
+#if REGION_KOR
+extern int String_CompareNoCase(const char*, const char*);
+extern int sprintf(char*, const char*, ...);
+extern void cFileMan_ctor_charP_cFileIOP_bool(FileMan*, char*, void*, int);
+extern void CharMap_Load(void*, char*);
+extern int KOR_004A0050[2];
+extern const char* KOR_004A0058[2];
+extern char KOR_004CB5A8[], KOR_004CB5C0[], KOR_004CB5F0[];
+extern unsigned char KOR_00544870;
+#endif
 void cFont_Load(ObjAB80* obj, int arg1, char* name)
 {
     FileMan fm;
@@ -463,9 +473,14 @@ void cFont_Load(ObjAB80* obj, int arg1, char* name)
     p = data;
     ver = p[0];
     flags = p[1];
+#if REGION_KOR
+    nlen = p[2];
+    p += 3;
+#else
     p += 2;
     nlen = p[0];
     p += 1;
+#endif
     Copy(&s, t, (char*)p);
     for (i = s.len; i > 0; i--, t++) {
         if (*t >= 'a' && *t <= 'z') *t -= 0x20;
@@ -479,7 +494,7 @@ void cFont_Load(ObjAB80* obj, int arg1, char* name)
     } else {
         obj->f9C = 0x8E;
     }
-    if (obj->f9C > REGION_SEL(0xB4, 0xC4)) {
+    if (obj->f9C > REGION_KSEL(REGION_SEL(0xB4, 0xC4), 0xC4)) {
         cFileMan_dtor(&fm, -1);
         return;
     }
@@ -492,15 +507,45 @@ void cFont_Load(ObjAB80* obj, int arg1, char* name)
     }
     if ((ver == 2 && flags != 0) || ver > 2) {
         obj->fBE0 = *(signed char*)p != 0;
+#if REGION_KOR
+        /* Korean retail reads the flag and then disables kerning. */
+        obj->fBE0 = 0;
+#else
         if (obj->fBE0) {
             memcpy(obj->fBE1, p + 1, obj->f9C * obj->f9C);
         }
+#endif
     } else {
         obj->fBE0 = 0;
     }
     cFileMan_ctor_void(&fm2);
     cFileMan_EncodeFilename_charP_cHogFileR_bool(&fm2, (char*)&s + 1, arg1, 0);
     obj->f0 = cTexMan_AddTextureFromFile_cFileManR(g_TextureMgr, &fm2);
+#if REGION_KOR
+    if (!name || !String_CompareNoCase(name, KOR_004CB5A8)) {
+        char path[128];
+        int i;
+        int* handles;
+        const char** names;
+        i = 0;
+        handles = KOR_004A0050;
+        names = KOR_004A0058;
+        do {
+            FileMan fontFile;
+            *handles = -1;
+            sprintf(path, KOR_004CB5C0, *names);
+            cFileMan_ctor_charP_cFileIOP_bool(&fontFile, path, 0, 0);
+            *handles = cTexMan_AddTextureFromFile_cFileManR(g_TextureMgr, &fontFile);
+            cFileMan_dtor(&fontFile, -1);
+            handles++;
+            names++;
+        } while (++i < 2);
+        if (!KOR_00544870) {
+            CharMap_Load(&KOR_00545090, KOR_004CB5F0);
+            KOR_00544870 = 1;
+        }
+    }
+#endif
     cFileMan_dtor(&fm2, -1);
     cFileMan_dtor(&fm, -1);
 }

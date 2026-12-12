@@ -29466,7 +29466,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 523,
+  "line": 568,
   "before": [
    "/* Deleting destructor: restore the vtable of the subobject at +0x8A74, release the handle at +0. */",
    "extern \"C\" {",
@@ -29500,7 +29500,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 552,
+  "line": 597,
   "before": [
    "typedef struct Obj36A {",
    "    char pad[0x10];",
@@ -164313,7 +164313,7 @@
    " * SFOGame/Source/SpecFxDefs: 2 files, 00232120-00232180"
   ],
   "new": [
-   " * SFOGame/Source/SpecFxDefs: 8 files, 00231E60-00232120"
+   " * SFOGame/Source/SpecFxDefs: 10 files, 00231E60-002324A0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -164337,7 +164337,7 @@
   "line": 7,
   "before": [
    "/*",
-   " * SFOGame/Source/SpecFxDefs: 8 files, 00231E60-00232120",
+   " * SFOGame/Source/SpecFxDefs: 10 files, 00231E60-002324A0",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -164617,10 +164617,10 @@
   "after_new": [
    "typedef struct FxEnt232120 { int x0; unsigned char x4; } FxEnt232120;",
    "extern FxEnt232120 SpecFxTable[];",
-   "#if 0 /* merge_units */",
-   "extern int SfxParticleEffect_int_cMatrixR(int);",
-   "#endif /* merge_units */",
-   "int SfxParticleEffect_int_cMatrixR(...); /* merge_units */"
+   "void SfxParticleEffect_int_cMatrixR(int id, void* matrix);",
+   "",
+   "static inline FxEnt232120* GetFx232120(int id) {",
+   "    if (!SpecFxTable[id].x4) return 0;"
   ]
  },
  {
@@ -396062,6 +396062,305 @@
    "/* merge_units: end func_0036AA50 */",
    "",
    "/* merge_units: begin func_0036AB80 */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 398,
+  "before": [
+   "    char pad91[3];",
+   "    float f94;",
+   "    unsigned char f98;",
+   "    signed char f99;",
+   "    char pad9A[2];",
+   "    int f9C;"
+  ],
+  "old": [
+   "    char fA0[REGION_SEL(0xB40, 0xC40)];"
+  ],
+  "new": [
+   "    char fA0[REGION_KSEL(REGION_SEL(0xB40, 0xC40), 0xC40)];"
+  ],
+  "after": [
+   "    unsigned char fBE0;",
+   "    char fBE1[1];",
+   "} ObjAB80;",
+   "#if 0 /* merge_units */",
+   "extern int g_TextureMgr;",
+   "#endif /* merge_units */"
+  ],
+  "after_new": [
+   "    unsigned char fBE0;",
+   "    char fBE1[1];",
+   "} ObjAB80;",
+   "#if 0 /* merge_units */",
+   "extern int g_TextureMgr;",
+   "#endif /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 441,
+  "before": [
+   "        }",
+   "    }",
+   "    buf->len = n;",
+   "}",
+   "",
+   "static inline unsigned char Rd(unsigned char** pp) { return *(*pp)++; }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern int String_CompareNoCase(const char*, const char*);",
+   "extern int sprintf(char*, const char*, ...);",
+   "extern void cFileMan_ctor_charP_cFileIOP_bool(FileMan*, char*, void*, int);",
+   "extern void CharMap_Load(void*, char*);",
+   "extern int KOR_004A0050[2];",
+   "extern const char* KOR_004A0058[2];",
+   "extern char KOR_004CB5A8[], KOR_004CB5C0[], KOR_004CB5F0[];",
+   "extern unsigned char KOR_00544870;",
+   "#endif"
+  ],
+  "after": [
+   "void cFont_Load(ObjAB80* obj, int arg1, char* name)",
+   "{",
+   "    FileMan fm;",
+   "    PStr s;",
+   "    FileMan fm2;",
+   "    unsigned char* data;"
+  ],
+  "after_new": [
+   "void cFont_Load(ObjAB80* obj, int arg1, char* name)",
+   "{",
+   "    FileMan fm;",
+   "    PStr s;",
+   "    FileMan fm2;",
+   "    unsigned char* data;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 476,
+  "before": [
+   "    data = 0;",
+   "    cFileMan_Read_charPP_int(&fm, &data, cFileMan_GetSize(&fm));",
+   "    cFileMan_Close(&fm);",
+   "    p = data;",
+   "    ver = p[0];",
+   "    flags = p[1];"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    nlen = p[2];",
+   "    p += 3;",
+   "#else"
+  ],
+  "after": [
+   "    p += 2;",
+   "    nlen = p[0];",
+   "    p += 1;",
+   "#endif",
+   "    Copy(&s, t, (char*)p);",
+   "    for (i = s.len; i > 0; i--, t++) {"
+  ],
+  "after_new": [
+   "    p += 2;",
+   "    nlen = p[0];",
+   "    p += 1;",
+   "#endif",
+   "    Copy(&s, t, (char*)p);",
+   "    for (i = s.len; i > 0; i--, t++) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 483,
+  "before": [
+   "    nlen = p[2];",
+   "    p += 3;",
+   "#else",
+   "    p += 2;",
+   "    nlen = p[0];",
+   "    p += 1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    Copy(&s, t, (char*)p);",
+   "    for (i = s.len; i > 0; i--, t++) {",
+   "        if (*t >= 'a' && *t <= 'z') *t -= 0x20;",
+   "    }",
+   "    p += nlen;",
+   "    obj->f98 = ((signed char*)p)[0];"
+  ],
+  "after_new": [
+   "    Copy(&s, t, (char*)p);",
+   "    for (i = s.len; i > 0; i--, t++) {",
+   "        if (*t >= 'a' && *t <= 'z') *t -= 0x20;",
+   "    }",
+   "    p += nlen;",
+   "    obj->f98 = ((signed char*)p)[0];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 497,
+  "before": [
+   "    p += 2;",
+   "    if (ver == 3) {",
+   "        obj->f9C = *p++;",
+   "    } else {",
+   "        obj->f9C = 0x8E;",
+   "    }"
+  ],
+  "old": [
+   "    if (obj->f9C > REGION_SEL(0xB4, 0xC4)) {"
+  ],
+  "new": [
+   "    if (obj->f9C > REGION_KSEL(REGION_SEL(0xB4, 0xC4), 0xC4)) {"
+  ],
+  "after": [
+   "        cFileMan_dtor(&fm, -1);",
+   "        return;",
+   "    }",
+   "    memcpy(obj->fA0, p, obj->f9C << 4);",
+   "    p += obj->f9C << 4;",
+   "    if ((ver == 2 && flags >= 4) || ver > 2) {"
+  ],
+  "after_new": [
+   "        cFileMan_dtor(&fm, -1);",
+   "        return;",
+   "    }",
+   "    memcpy(obj->fA0, p, obj->f9C << 4);",
+   "    p += obj->f9C << 4;",
+   "    if ((ver == 2 && flags >= 4) || ver > 2) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 510,
+  "before": [
+   "        obj->f94 = *(signed char*)p++;",
+   "    } else {",
+   "        obj->f94 = SoftFloat_DoubleToFloat(SoftFloat_DoubleMultiply((long long)0x3FE00000 << 0x20, SoftFloat_FloatToDouble(obj->f98 / 2.0f * obj->f90)));",
+   "    }",
+   "    if ((ver == 2 && flags != 0) || ver > 2) {",
+   "        obj->fBE0 = *(signed char*)p != 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        /* Korean retail reads the flag and then disables kerning. */",
+   "        obj->fBE0 = 0;",
+   "#else"
+  ],
+  "after": [
+   "        if (obj->fBE0) {",
+   "            memcpy(obj->fBE1, p + 1, obj->f9C * obj->f9C);",
+   "        }",
+   "#endif",
+   "    } else {",
+   "        obj->fBE0 = 0;"
+  ],
+  "after_new": [
+   "        if (obj->fBE0) {",
+   "            memcpy(obj->fBE1, p + 1, obj->f9C * obj->f9C);",
+   "        }",
+   "#endif",
+   "    } else {",
+   "        obj->fBE0 = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 517,
+  "before": [
+   "        /* Korean retail reads the flag and then disables kerning. */",
+   "        obj->fBE0 = 0;",
+   "#else",
+   "        if (obj->fBE0) {",
+   "            memcpy(obj->fBE1, p + 1, obj->f9C * obj->f9C);",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    } else {",
+   "        obj->fBE0 = 0;",
+   "    }",
+   "    cFileMan_ctor_void(&fm2);",
+   "    cFileMan_EncodeFilename_charP_cHogFileR_bool(&fm2, (char*)&s + 1, arg1, 0);",
+   "    obj->f0 = cTexMan_AddTextureFromFile_cFileManR(g_TextureMgr, &fm2);"
+  ],
+  "after_new": [
+   "    } else {",
+   "        obj->fBE0 = 0;",
+   "    }",
+   "    cFileMan_ctor_void(&fm2);",
+   "    cFileMan_EncodeFilename_charP_cHogFileR_bool(&fm2, (char*)&s + 1, arg1, 0);",
+   "    obj->f0 = cTexMan_AddTextureFromFile_cFileManR(g_TextureMgr, &fm2);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 524,
+  "before": [
+   "    } else {",
+   "        obj->fBE0 = 0;",
+   "    }",
+   "    cFileMan_ctor_void(&fm2);",
+   "    cFileMan_EncodeFilename_charP_cHogFileR_bool(&fm2, (char*)&s + 1, arg1, 0);",
+   "    obj->f0 = cTexMan_AddTextureFromFile_cFileManR(g_TextureMgr, &fm2);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    if (!name || !String_CompareNoCase(name, KOR_004CB5A8)) {",
+   "        char path[128];",
+   "        int i;",
+   "        int* handles;",
+   "        const char** names;",
+   "        i = 0;",
+   "        handles = KOR_004A0050;",
+   "        names = KOR_004A0058;",
+   "        do {",
+   "            FileMan fontFile;",
+   "            *handles = -1;",
+   "            sprintf(path, KOR_004CB5C0, *names);",
+   "            cFileMan_ctor_charP_cFileIOP_bool(&fontFile, path, 0, 0);",
+   "            *handles = cTexMan_AddTextureFromFile_cFileManR(g_TextureMgr, &fontFile);",
+   "            cFileMan_dtor(&fontFile, -1);",
+   "            handles++;",
+   "            names++;",
+   "        } while (++i < 2);",
+   "        if (!KOR_00544870) {",
+   "            CharMap_Load(&KOR_00545090, KOR_004CB5F0);",
+   "            KOR_00544870 = 1;",
+   "        }",
+   "    }",
+   "#endif"
+  ],
+  "after": [
+   "    cFileMan_dtor(&fm2, -1);",
+   "    cFileMan_dtor(&fm, -1);",
+   "}",
+   "#undef g_TextureMgr /* merge_units */",
+   "static inline void merge_flush_func_0036AB80(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "    cFileMan_dtor(&fm2, -1);",
+   "    cFileMan_dtor(&fm, -1);",
+   "}",
+   "#undef g_TextureMgr /* merge_units */",
+   "static inline void merge_flush_func_0036AB80(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ]
  }
 ]

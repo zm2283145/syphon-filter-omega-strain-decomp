@@ -789,6 +789,13 @@ matches, but a data relocation target differs); `mismatch`.
   include the padding. These 32 physical bytes bring the total
   to 123 verified anchors.
 
+* **Round 42 (game round 207).** `cFont_Load` at 0x0038FDB0
+  matches all 0x460 bytes after relocation. The Korean version
+  accepts up to 196 glyphs and clears the kerning flag after reading
+  it. For the default font it loads two more textures using the
+  filenames at 0x004A0058, then initializes the shared character map
+  once. The US size contributes 0x3B4 weighted code bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -820,7 +827,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 41 verifies 751 of 765 region-specific functions and 14,328 of 14,342 overall.
+Round 42 verifies 752 of 765 region-specific functions and 14,329 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

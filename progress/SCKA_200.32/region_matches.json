@@ -4963,6 +4963,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cFont_Load",
+   "symbol": "cFont_Load",
+   "unit": "Libs/SFOLib/Source/font",
+   "region_address": "0x0038FDB0",
+   "us_address": "0x0036AB80",
+   "size": 1120,
+   "carry_status": "absent"
+  },
+  {
    "name": "cFont_dtor",
    "symbol": "cFont_dtor",
    "unit": "Libs/SFOLib/Source/font",
@@ -8819,6 +8828,6 @@
    "size": 96
   }
  ],
- "count": 751,
- "bytes": 520852
+ "count": 752,
+ "bytes": 521972
 }

@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 206 verified | 271 | 214 | 57 | 541 | 270 |
+| Round 207 verified | 271 | 214 | 57 | 540 | 269 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 299 |
+| SFOGame | 124 | 27 | 298 |
 | SFOLib | 72 | 28 | 217 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -40,8 +40,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/human` | 55 | 28 |
 | `SFOGame/Source/game` | 28 | 24 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
-| `SFOGame/Source/SpecFxDefs` | 16 | 13 |
 | `SFOGame/Source/GameGOBJ` | 17 | 12 |
+| `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/collision` | 10 | 10 |
 | `SFOGame/Source/scriptUtils` | 12 | 10 |
 | `SFOGame/Source/humanIk` | 14 | 9 |
@@ -790,7 +790,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/SpecFxDefs_4.c`
 - `src/SFOGame/Source/SpecFxDefs_30.c`
 - `src/SFOGame/Source/SpecFxDefs_5.c`
-- `src/SFOGame/Source/SpecFxDefs_13.c`
 - `src/SFOGame/Source/SpecFxDefs_14.c`
 - `src/SFOGame/Source/SpecFxDefs_2.c`
 - `src/SFOGame/Source/SpecFxDefs_19.c`

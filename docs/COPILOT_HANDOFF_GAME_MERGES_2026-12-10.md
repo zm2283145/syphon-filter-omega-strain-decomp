@@ -14,6 +14,22 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 207: Merge particle effect construction and match the Korean font loader
+
+SpecFxDefs parts 5 and 13 now share one unit with ten original
+blocks. The effect name wrapper forwards its matrix to the particle
+constructor. The inventory has 214 of 271 named modules in one
+file, 57 split, 540 active game files and 269 joins remaining.
+
+Korean round 42 matches all 1,120 bytes of cFont_Load. Korea now
+has 752 of 765 regional functions and PAL retains 485. Both hunk
+preflights pass. All 123 Korean anchors and 8,466 physical blocks
+per region check out. All 307 tests pass and the US executable
+matches retail. Each report has 3,185 distinct units and keeps
+its categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round207`.
+
 ## Round 206: Combine GUI font map operations and verify five Korean data blocks
 
 GuiManager parts 4, 5 and 14 now share one unit with 15 original

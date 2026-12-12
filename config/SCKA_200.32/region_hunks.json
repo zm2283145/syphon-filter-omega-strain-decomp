@@ -179975,31 +179975,31 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#include \"types.h\"",
    "#pragma push",
    "#pragma cplusplus on",
-   "#include \"vtable_chain_dtor.h\"",
-   "#pragma pop"
+   "#include \"vtable_chain_dtor.h\""
   ],
   "after_new": [
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "#include \"types.h\"",
    "#define D_004DA840 D_004DA3E0",
-   "#include \"anim_channel_dtor.h\"",
-   ""
+   "#include \"anim_channel_dtor.h\""
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 9,
+  "line": 10,
   "before": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
    "/* merge_units: begin func_0017EC00 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -180024,12 +180024,12 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 11,
+  "line": 12,
   "before": [
-   " */",
    "",
    "/* merge_units: begin func_0017EC00 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "#include \"types.h\""
   ],
@@ -180047,25 +180047,25 @@
    "#pragma push /* merge_units */"
   ],
   "after": [
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma push",
    "#pragma cplusplus on",
    "#include \"vtable_chain_dtor.h\"",
    "#pragma pop",
-   "#pragma push",
-   "#pragma cplusplus on"
+   "#pragma push"
   ],
   "after_new": [
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma push",
    "#pragma cplusplus on",
    "#include \"vtable_chain_dtor.h\"",
    "#pragma pop",
-   "#pragma push",
-   "#pragma cplusplus on"
+   "#pragma push"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 27,
+  "line": 29,
   "before": [
    "#pragma push",
    "#pragma cplusplus on",
@@ -180089,6 +180089,7 @@
    "",
    "/* merge_units: begin cSplinedMotion_float_dtor */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "",
    "/* AnimChannelBase destructor, optionally delete. */",
@@ -180099,6 +180100,7 @@
    "",
    "/* merge_units: begin cSplinedMotion_cVector_dtor */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "",
    "/* Deleting destructor: restore the vtable chain, optionally delete. */",
@@ -180109,6 +180111,7 @@
    "",
    "/* merge_units: begin func_0017ED80 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "",
    "/* Deleting destructor: restore the vtable chain, optionally delete. */",
@@ -180119,6 +180122,7 @@
    "",
    "/* merge_units: begin func_0017EDD0 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma cplusplus on",
    "",
    "/* Deleting destructor: restore the vtable chain, optionally delete. */",
@@ -180132,6 +180136,7 @@
    "extern \"C\" VtableChainObject* cSplinedMotion_cQuaternion_dtor(VtableChainObject* self, short deleteFlag); /* merge_units */",
    "namespace mu_func_0017EDD0 { extern \"C\" void cSplinedMotion_cQuaternion_dtor(); } /* merge_units */",
    "#define cSplinedMotion_cQuaternion_dtor mu_func_0017EDD0::cSplinedMotion_cQuaternion_dtor /* merge_units */",
+   "",
    "",
    "",
    "extern \"C\" void cSplinedMotion_cQuaternion_TeleportByDelta();",
@@ -180156,6 +180161,7 @@
    "",
    "/* merge_units: begin cSplinedMotion_cQuaternion_dtor */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "#pragma push",
    "#pragma cplusplus on",
    "#pragma pop",
@@ -180181,7 +180187,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 119,
+  "line": 127,
   "before": [
    "#pragma pop",
    "",
@@ -180202,7 +180208,7 @@
    "",
    "/* merge_units: begin func_0017EE80 */",
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
+   "#pragma dont_reuse_strings on /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -180210,12 +180216,12 @@
    "",
    "/* merge_units: begin func_0017EE80 */",
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
+   "#pragma dont_reuse_strings on /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 153,
+  "line": 163,
   "before": [
    "            operator_delete(self);",
    "    }",
@@ -180236,7 +180242,7 @@
    "",
    "/* merge_units: begin func_0017EEE0 */",
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
+   "#pragma dont_reuse_strings on /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -180244,18 +180250,18 @@
    "",
    "/* merge_units: begin func_0017EEE0 */",
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
+   "#pragma dont_reuse_strings on /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 170,
+  "line": 182,
   "before": [
-   "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017EEE0 */",
    "",
    "/* merge_units: begin func_0017EF30 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "extern char D_004DAD90[];"
   ],
   "old": [
@@ -180281,12 +180287,12 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 171,
+  "line": 183,
   "before": [
-   "/* merge_units: end func_0017EEE0 */",
    "",
    "/* merge_units: begin func_0017EF30 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "extern char D_004DAD90[];",
    "extern void* const D_004DA330[];"
   ],
@@ -180314,10 +180320,10 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 173,
+  "line": 185,
   "before": [
-   "/* merge_units: begin func_0017EF30 */",
    "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "extern char D_004DAD90[];",
    "extern void* const D_004DA330[];",
    "",
@@ -180346,9 +180352,9 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 174,
+  "line": 186,
   "before": [
-   "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */",
    "extern char D_004DAD90[];",
    "extern void* const D_004DA330[];",
    "",
@@ -180380,7 +180386,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 199,
+  "line": 211,
   "before": [
    "            self->vt = ((char*)D_004DA330);",
    "        if (flag > 0)",
@@ -180413,14 +180419,14 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 226,
+  "line": 240,
   "before": [
-   "static inline void merge_flush_func_0017EFC0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017EFC0 */",
    "",
    "/* merge_units: begin func_0017F030 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma dont_reuse_strings on /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -180445,7 +180451,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 245,
+  "line": 260,
   "before": [
    "        self->vtable = (void*)((char*)D_004DA330);",
    "        if (deleteFlag > 0)",
@@ -180477,7 +180483,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 285,
+  "line": 302,
   "before": [
    "    char seg[0xB0 - 0x60];",
    "    char bind[0x10];",
@@ -180496,7 +180502,7 @@
    "#define D_004DA3B0 (*(void * const (*)[])&D_004DA3B0) /* merge_units */",
    "",
    "void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float(void* p, const V* a, const V* b, float f);",
-   "void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_ctor(void* b, void* target);"
+   ""
   ],
   "after_new": [
    "extern void* const D_004DA3B0[];",
@@ -180504,12 +180510,12 @@
    "#define D_004DA3B0 (*(void * const (*)[])&D_004DA3B0) /* merge_units */",
    "",
    "",
-   "extern char D_004DA410[];"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 287,
+  "line": 304,
   "before": [
    "};",
    "extern \"C\" {",
@@ -180526,25 +180532,25 @@
    ""
   ],
   "after": [
+   "",
    "extern char D_004DA410[];",
    "void cVector_ctor_cVectorR(V* d, const V* s);",
    "#if 0 /* merge_units */",
    "void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float(void* p, const V* a, const V* b, float f);",
-   "#endif /* merge_units */",
-   "struct T; /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
+   "",
    "extern char D_004DA410[];",
    "void cVector_ctor_cVectorR(V* d, const V* s);",
    "#if 0 /* merge_units */",
    "void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float(void* p, const V* a, const V* b, float f);",
-   "#endif /* merge_units */",
-   "struct T; /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCamera_3.c",
-  "line": 330,
+  "line": 350,
   "before": [
    "    p->f50 = 0;",
    "    cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float(p->seg, &u, &z, 0.0f);",

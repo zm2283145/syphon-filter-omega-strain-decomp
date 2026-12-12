@@ -6,6 +6,7 @@
 
 /* merge_units: begin func_0017EC00 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "types.h"
 #define D_004DA840 D_004DA3E0
@@ -18,6 +19,7 @@ static inline void merge_flush_func_0017EC00(void) {} /* merge_units */
 
 /* merge_units: begin func_0017EC70 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma push
 #pragma cplusplus on
 #include "vtable_chain_dtor.h"
@@ -37,6 +39,7 @@ static inline void merge_flush_func_0017EC70(void) {} /* merge_units */
 
 /* merge_units: begin cSplinedMotion_float_dtor */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* AnimChannelBase destructor, optionally delete. */
@@ -47,6 +50,7 @@ static inline void merge_flush_cSplinedMotion_float_dtor(void) {} /* merge_units
 
 /* merge_units: begin cSplinedMotion_cVector_dtor */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
@@ -57,6 +61,7 @@ static inline void merge_flush_cSplinedMotion_cVector_dtor(void) {} /* merge_uni
 
 /* merge_units: begin func_0017ED80 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
@@ -67,6 +72,7 @@ static inline void merge_flush_func_0017ED80(void) {} /* merge_units */
 
 /* merge_units: begin func_0017EDD0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
@@ -80,6 +86,7 @@ extern "C" void cSplinedMotion_cQuaternion_dtor();
 extern "C" VtableChainObject* cSplinedMotion_cQuaternion_dtor(VtableChainObject* self, short deleteFlag); /* merge_units */
 namespace mu_func_0017EDD0 { extern "C" void cSplinedMotion_cQuaternion_dtor(); } /* merge_units */
 #define cSplinedMotion_cQuaternion_dtor mu_func_0017EDD0::cSplinedMotion_cQuaternion_dtor /* merge_units */
+
 
 
 extern "C" void cSplinedMotion_cQuaternion_TeleportByDelta();
@@ -104,6 +111,7 @@ static inline void merge_flush_func_0017EDD0(void) {} /* merge_units */
 
 /* merge_units: begin cSplinedMotion_cQuaternion_dtor */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma push
 #pragma cplusplus on
 #pragma pop
@@ -122,6 +130,7 @@ static inline void merge_flush_cSplinedMotion_cQuaternion_dtor(void) {} /* merge
 
 /* merge_units: begin func_0017EE80 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
@@ -132,6 +141,7 @@ extern "C" void cCollisionRoutine_cBox_dtor_void_2();
 extern "C" VtableChainObject* cCollisionRoutine_cBox_dtor_void_2(VtableChainObject* self, short deleteFlag); /* merge_units */
 namespace mu_func_0017EE80 { extern "C" void cCollisionRoutine_cBox_dtor_void_2(); } /* merge_units */
 #define cCollisionRoutine_cBox_dtor_void_2 mu_func_0017EE80::cCollisionRoutine_cBox_dtor_void_2 /* merge_units */
+
 
 
 
@@ -156,6 +166,7 @@ static inline void merge_flush_func_0017EE80(void) {} /* merge_units */
 
 /* merge_units: begin func_0017EEE0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
@@ -166,6 +177,7 @@ static inline void merge_flush_func_0017EEE0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017EF30 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 extern char D_004DAD90[];
 extern void* const D_004DA330[];
 
@@ -202,6 +214,7 @@ static inline void merge_flush_func_0017EF30(void) {} /* merge_units */
 
 /* merge_units: begin func_0017EFC0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma push
 #pragma cplusplus on
 #include "nested_null_dtor.h"
@@ -223,6 +236,7 @@ static inline void merge_flush_func_0017EFC0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F030 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
@@ -230,6 +244,7 @@ static inline void merge_flush_func_0017EFC0(void) {} /* merge_units */
 extern "C" void* const D_004DA330[];
 #endif /* merge_units */
 #define D_004DA330 (*(void * const (*)[])&D_004DA330) /* merge_units */
+
 
 
 
@@ -249,6 +264,7 @@ static inline void merge_flush_func_0017F030(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F080 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: restore vtable, run cGOBJ base destructor, optionally delete. */
@@ -259,6 +275,7 @@ static inline void merge_flush_func_0017F080(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F0E0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #pragma peephole off
 struct V {
@@ -288,6 +305,7 @@ extern void* const D_004DA3B0[];
 #define D_004DA3B0 (*(void * const (*)[])&D_004DA3B0) /* merge_units */
 
 
+
 extern char D_004DA410[];
 void cVector_ctor_cVectorR(V* d, const V* s);
 #if 0 /* merge_units */
@@ -299,6 +317,7 @@ T* cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float(T* p, c
 namespace mu_func_0017F0E0 { extern "C" void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float(void* p, const V* a, const V* b, float f); } /* merge_units */
 #define cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float mu_func_0017F0E0::cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float /* merge_units */
 
+
 #if 0 /* merge_units */
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_ctor(void* b, void* target);
 #endif /* merge_units */
@@ -306,6 +325,7 @@ struct Binding; /* merge_units */
 Binding* cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_ctor(Binding* b, int target); /* merge_units */
 namespace mu_func_0017F0E0 { extern "C" void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_ctor(void* b, void* target); } /* merge_units */
 #define cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_ctor mu_func_0017F0E0::cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_ctor /* merge_units */
+
 
 }
 
@@ -336,6 +356,7 @@ static inline void merge_flush_func_0017F0E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F1E0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
@@ -360,6 +381,7 @@ static inline void merge_flush_func_0017F1E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F1F0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /* cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_float: Pair[2] init from (a, b*f) + f40=f, f44=1/f. Empty do/while stands in for the Pair array ctor loop; named scale temp V s fixes stack order; 'i <= 1' gives slti $at. */
 #pragma cplusplus on
 #pragma exceptions off
@@ -412,6 +434,7 @@ static inline void merge_flush_func_0017F1F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F2E0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
@@ -435,6 +458,7 @@ struct Phys_F480* cSplinedMotion_float_ctor_floatR_floatR(struct Phys_F480* p, f
 
 
 
+
 /* Constructor: base construct, set vtable, clear words +0x38 and +0x3C. */
 char* cCameraShake_cPulsedShakeMagnitude_ctor(char* self) { extern int cSplinedMotion_float_ctor_floatR_floatR(char* self, char*, char*); /* merge_units */
     cSplinedMotion_float_ctor_floatR_floatR(self, D_0048A158, D_0048A160);
@@ -450,6 +474,7 @@ static inline void merge_flush_func_0017F2E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F330 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct Curve { char b[0x18]; } Curve;
 typedef struct CurveBinding { char b[0x10]; } CurveBinding;
 typedef struct Obj17F {
@@ -467,6 +492,7 @@ extern void* const D_004DA380[];
 #endif /* merge_units */
 #define D_004DA380 (*(void * const (*)[])&D_004DA380) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern float D_0048A158;
 #endif /* merge_units */
@@ -476,11 +502,13 @@ extern char D_0048A158 []; /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern float D_0048A160;
 #endif /* merge_units */
 extern char D_0048A160 []; /* merge_units */
 #define D_0048A160 (*(float*)&D_0048A160) /* merge_units */
+
 
 
 
@@ -519,6 +547,7 @@ static inline void merge_flush_func_0017F330(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F3D0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct CurveBinding_0017F3D0 {
     int curve;
     int unk4;
@@ -536,6 +565,7 @@ static inline void merge_flush_func_0017F3D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F3E0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Key_F3E0 { float v; float s; Key_F3E0() {} };
@@ -562,6 +592,7 @@ static inline void merge_flush_func_0017F3E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F460 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct VecPair { Vec4 a; Vec4 b; } VecPair;
 /* Builds a vector pair from two vectors. */
 #pragma peephole off
@@ -573,6 +604,7 @@ static inline void merge_flush_func_0017F460(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F480 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 struct Key_F480 { float v; float s; Key_F480() {} };
 struct Crv_F480 { Key_F480 k[2]; float dur; float inv; };
@@ -593,6 +625,7 @@ struct Phys_F480 { void* vt; float a; float b; float c; float d; int x14; Crv_F4
 extern "C" void* const D_004DA380[];
 #endif /* merge_units */
 #define D_004DA380 (*(void * const (*)[])&D_004DA380) /* merge_units */
+
 
 
 /* constructor: vtable, initial values from a/b, an inline constant curve (zero duration) */
@@ -622,6 +655,7 @@ static inline void merge_flush_func_0017F480(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F520 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 /* cSplinedMotion_cVector_ctor: set up a vector camera curve from v0 toward v1: vtable, the
  * from/current/target/start values, t = 0, the two-key spline (cHermiteSpline_cVector_ctor_cVectorR_cVectorR) built from
@@ -649,6 +683,7 @@ extern void* const D_004DA3B0[];
 #endif /* merge_units */
 #define D_004DA3B0 (*(void * const (*)[])&D_004DA3B0) /* merge_units */
 
+
 V4 cVector_opMul(const V4* b, float s);
 #if 0 /* merge_units */
 Keys_F520* cHermiteSpline_cVector_ctor_cVectorR_cVectorR(Keys_F520* m, const V4* a, const V4* b);
@@ -658,6 +693,7 @@ struct V4_F5E0; /* merge_units */
 M_F5E0* cHermiteSpline_cVector_ctor_cVectorR_cVectorR(M_F5E0* m, const V4_F5E0* a, const V4_F5E0* b); /* merge_units */
 namespace mu_func_0017F520 { extern "C" Keys_F520* cHermiteSpline_cVector_ctor_cVectorR_cVectorR(Keys_F520* m, const V4* a, const V4* b); } /* merge_units */
 #define cHermiteSpline_cVector_ctor_cVectorR_cVectorR mu_func_0017F520::cHermiteSpline_cVector_ctor_cVectorR_cVectorR /* merge_units */
+
 
 
 
@@ -692,6 +728,7 @@ static inline void merge_flush_func_0017F520(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F5E0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "v4_asm_copy.h"
 #include "vc_copy.h"
 
@@ -732,6 +769,7 @@ static inline void merge_flush_func_0017F5E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F670 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_0017F670;
 #pragma push /* merge_units */
 #pragma cplusplus on /* merge_units */
@@ -756,6 +794,7 @@ V4_0017F670 cVector_opMul(V4_0017F670* b, float s) {
 
 
 
+
 /* merge_units: generate this block's code under its own pragmas */
 #undef cVector_opMul /* merge_units */
 static inline void merge_flush_func_0017F670(void) {} /* merge_units */
@@ -764,6 +803,7 @@ static inline void merge_flush_func_0017F670(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F6A0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 /* cSplinedMotion_cQuaternion_ctor: set up a quaternion camera curve from q0 toward q1: vtable, the
  * from/current/target/start orientations, t = 0, the two-key spline (cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR) built from
@@ -790,6 +830,7 @@ extern void* const D_004DA350[];
 #endif /* merge_units */
 #define D_004DA350 (*(void * const (*)[])&D_004DA350) /* merge_units */
 
+
 #if 0 /* merge_units */
 V4_0017F6A0 cQuaternion_opMul_float(const V4_0017F6A0* b, float s);
 #endif /* merge_units */
@@ -800,12 +841,14 @@ namespace mu_func_0017F6A0 { extern "C" V4_0017F6A0 cQuaternion_opMul_float(cons
 
 
 
+
 #if 0 /* merge_units */
 Keys_F6A0* cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR(Keys_F6A0* m, const V4_0017F6A0* a, const V4_0017F6A0* b);
 #endif /* merge_units */
 M_F5E0* cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR(M_F5E0* m, const V4_F5E0* a, const V4_F5E0* b); /* merge_units */
 namespace mu_func_0017F6A0 { extern "C" Keys_F6A0* cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR(Keys_F6A0* m, const V4_0017F6A0* a, const V4_0017F6A0* b); } /* merge_units */
 #define cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR mu_func_0017F6A0::cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR /* merge_units */
+
 
 
 
@@ -843,6 +886,7 @@ static inline void merge_flush_func_0017F6A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F760 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "zero_quad_store.h"
 
 /* cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR: sub-object ctor (2 x {V4 p,q}) filled from two by-pointer V4s. Hand-matched (auto1 family seed).
@@ -879,6 +923,7 @@ static inline void merge_flush_func_0017F760(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F7F0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 V4_0017F670 cQuaternion_opMul_float(V4_0017F670* b, float s) {
     V4_0017F670 l0;
     V4_0017F670* q1 = &l0;
@@ -900,6 +945,7 @@ static inline void merge_flush_func_0017F7F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F820 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 ZERO_QUAD_STORE(cQuaternion_GetZero)
@@ -911,6 +957,7 @@ static inline void merge_flush_func_0017F820(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F840 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma push
 #pragma opt_common_subs off
 V4_0017F670 cQuaternion_GetIdentity(void) {
@@ -927,3 +974,15 @@ V4_0017F670 cQuaternion_GetIdentity(void) {
 static inline void merge_flush_func_0017F840(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017F840 */
+
+/* merge_units: begin gameCamera_ConvertFov */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma explicit_zero_data on
+unsigned int D_004A3FD8[2] = { 0x0, 0x0 };
+extern float Libc_Atanf(float);
+/* Returns 2 * f(1 / (x * scale)). */
+float gameCamera_ConvertFov(float x) { return 2.0f * Libc_Atanf(1.0f / (x * (*(float*)D_004A3FD8))); }
+static inline void merge_flush_gameCamera_ConvertFov(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end gameCamera_ConvertFov */

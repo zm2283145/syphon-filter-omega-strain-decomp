@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 136: Camera FOV helper and its data
+
+`gameCamera_3.c` absorbs `gameCamera_21.c`, leaving three active Camera
+sources. CodeWarrior's `explicit_zero_data` pragma keeps the FOV
+helper's eight initialized zero bytes in a file-backed section, as in
+retail, rather than moving them to `.bss`. The original source header
+remains as the Korean hunk anchor.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block statuses
+per region, including the two Korean data anchors. Each ByteMatch
+report now has 3,234 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round136`.
+
 ## Round 135: Single-file GUI Equipment Setup and GUI Mission List reduction
 
 `GuiEquipmentSetup.c` absorbs `GuiEquipmentSetup_3.c`, leaving one

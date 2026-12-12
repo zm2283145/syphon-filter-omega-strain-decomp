@@ -254,9 +254,16 @@ struct Agent {
     unsigned char b95C; char pad95D[0x99C - 0x95D];
     int i99C; int i9A0;
 };
-struct Cfg { char pad[0x59D]; unsigned char b59D; };
+struct Cfg { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; };
 struct Holder { Cfg* cfg; };
 extern "C" {
+#if REGION_KOR
+struct CardString { int a, b, c; };
+void std_basic_string_char_char_traits_char_ctor_charP(CardString*, const char*);
+void KOR_002A55E0(CardString*, int);
+char* std_basic_string_char_char_traits_char_c_str(void*);
+void* String_Dtor(void*, short);
+#endif
 extern char D_004A9930[], D_004A9940[], D_004A9950[], D_004A9960[];
 #if 0 /* merge_units */
 extern int D_004FFC04;
@@ -341,9 +348,27 @@ extern "C" void GuiAgentCreate_NextScreen(Screen* self)
         int n = GuiManager_OpenGui(Gui_Manager(), D_004A9930, D_004A9940);
         GuiCanvas_Transition(Gui_Canvas(), self, n);
     } else {
+#if REGION_KOR
+        CardString text;
+        char* msg = (char*)nGlobalization_GetString_charP(D_004A9960);
+        CardString* ps = &text;
+        if (msg) {
+            asm { nop } /* Keep the argument move after the null fallback. */
+        } else {
+            msg = "";
+        }
+        std_basic_string_char_char_traits_char_ctor_charP(ps, msg);
+        KOR_002A55E0(&text, -1);
+        char* body = std_basic_string_char_char_traits_char_c_str(&text);
+        int p = D_004FFC04;
+        int t1 = nGlobalization_GetString_charP(D_004A9950);
+        cGameFrontEnd_PushMessageBox(p, 4, t1, (int)body, self, 3, 0);
+        String_Dtor(&text, 0);
+#else
         int p = D_004FFC04;
         int t1 = nGlobalization_GetString_charP(D_004A9950);
         cGameFrontEnd_PushMessageBox(p, 4, t1, nGlobalization_GetString_charP(D_004A9960), self, 3 REGION_PAL_ARG(0) REGION_KARG(0));
+#endif
     }
 }
 /* merge_units: generate this block's code under its own pragmas */

@@ -682,6 +682,18 @@ matches, but a data relocation target differs); `mismatch`.
   correct inferred addresses, including `D_004BAA78` at `0x004C7838`
   (config_list). This adds 52 physical bytes and 61 weighted bytes.
 
+* **Round 32 (game round 197).** `GuiAgentCreate_NextScreen` matches
+  at `0x0028C690` (0x198 bytes). The Korean configuration flag is at
+  offset 0x5A1. The no-card path looks up the message, constructs a
+  temporary string with an empty fallback, calls `KOR_002A55E0` with
+  -1 and passes the result to the message box. The non-null branch
+  has an explicit nop to reproduce retail instruction scheduling.
+
+  Three pairs of retail loads establish the string addresses for
+  GuiAgentSave (0x004B6628), AGENTOPN (0x004B6638) and MC_NOCARDCONT
+  (0x004B6648). All three 16-byte blocks match, including padding.
+  This moves 48 bytes from unplaced to matched in `data/d_004A98D0`.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -720,7 +732,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 31 verifies 744 of 765 region-specific functions and 14,321 of 14,342 overall.
+Round 32 verifies 745 of 765 region-specific functions and 14,322 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

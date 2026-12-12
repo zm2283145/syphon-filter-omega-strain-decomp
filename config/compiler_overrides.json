@@ -1297,7 +1297,7 @@
   "SFOGame/Source/GameGOBJ_2": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_3": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/scriptManager_2": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/scriptManager": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget_5": "cwps2-3.0b38",
   "SFOGame/Source/ai": "cwps2-3.0b38",

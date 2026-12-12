@@ -64547,8 +64547,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_2.c",
-  "line": 367,
+  "file": "src/Libs/SFOLib/Source/scriptManager.c",
+  "line": 500,
   "before": [
    "",
    "#pragma opt_strength_reduction off",
@@ -64593,8 +64593,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_2.c",
-  "line": 389,
+  "file": "src/Libs/SFOLib/Source/scriptManager.c",
+  "line": 522,
   "before": [
    "        void* g = self->groups[i];",
    "        if (cGroup_Find_cSystemP(g, o) != -1)",
@@ -111853,7 +111853,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentCreate.c",
-  "line": 1964,
+  "line": 1989,
   "before": [
    "/* merge_units: begin func_0028EA40 */",
    "#pragma push /* merge_units */",
@@ -112023,7 +112023,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentCreate.c",
-  "line": 320,
+  "line": 327,
   "before": [
    "int nGlobalization_GetString_charP(char* s);",
    "#endif /* merge_units */",
@@ -112057,12 +112057,12 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentCreate.c",
-  "line": 346,
+  "line": 370,
   "before": [
-   "    if (h->cfg->b59D) {",
-   "        int n = GuiManager_OpenGui(Gui_Manager(), D_004A9930, D_004A9940);",
-   "        GuiCanvas_Transition(Gui_Canvas(), self, n);",
-   "    } else {",
+   "        int t1 = nGlobalization_GetString_charP(D_004A9950);",
+   "        cGameFrontEnd_PushMessageBox(p, 4, t1, (int)body, self, 3, 0);",
+   "        String_Dtor(&text, 0);",
+   "#else",
    "        int p = D_004FFC04;",
    "        int t1 = nGlobalization_GetString_charP(D_004A9950);"
   ],
@@ -112081,17 +112081,17 @@
    "#undef cGameSystem_GetAgentData /* merge_units */"
   ],
   "after_new": [
+   "#endif",
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004FFC04 /* merge_units */",
-   "#undef SKL_RemoveBlanks /* merge_units */",
-   "#undef cGameSystem_GetAgentData /* merge_units */"
+   "#undef SKL_RemoveBlanks /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiAgentCreate.c",
-  "line": 382,
+  "line": 407,
   "before": [
    "    char pad0[0x4C]; void* f4C; void* f50; W_0028BBE0* f54; char pad58[0xCC - 0x58]; int fCC; int fD0; char padD4[4]; int fD8;",
    "};",
@@ -112125,7 +112125,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentCreate.c",
-  "line": 491,
+  "line": 516,
   "before": [
    "                GuiCanvas_SetFocus(Gui_Canvas(), x);",
    "            return 1;",
@@ -112421,9 +112421,16 @@
    "    unsigned char b95C; char pad95D[0x99C - 0x95D];",
    "    int i99C; int i9A0;",
    "};",
-   "struct Cfg { char pad[0x59D]; unsigned char b59D; };",
+   "struct Cfg { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; };",
    "struct Holder { Cfg* cfg; };",
    "extern \"C\" {",
+   "#if REGION_KOR",
+   "struct CardString { int a, b, c; };",
+   "void std_basic_string_char_char_traits_char_ctor_charP(CardString*, const char*);",
+   "void KOR_002A55E0(CardString*, int);",
+   "char* std_basic_string_char_char_traits_char_c_str(void*);",
+   "void* String_Dtor(void*, short);",
+   "#endif",
    "extern char D_004A9930[], D_004A9940[], D_004A9950[], D_004A9960[];",
    "#if 0 /* merge_units */",
    "extern int D_004FFC04;",
@@ -112508,9 +112515,27 @@
    "        int n = GuiManager_OpenGui(Gui_Manager(), D_004A9930, D_004A9940);",
    "        GuiCanvas_Transition(Gui_Canvas(), self, n);",
    "    } else {",
+   "#if REGION_KOR",
+   "        CardString text;",
+   "        char* msg = (char*)nGlobalization_GetString_charP(D_004A9960);",
+   "        CardString* ps = &text;",
+   "        if (msg) {",
+   "            asm { nop } /* Keep the argument move after the null fallback. */",
+   "        } else {",
+   "            msg = \"\";",
+   "        }",
+   "        std_basic_string_char_char_traits_char_ctor_charP(ps, msg);",
+   "        KOR_002A55E0(&text, -1);",
+   "        char* body = std_basic_string_char_char_traits_char_c_str(&text);",
+   "        int p = D_004FFC04;",
+   "        int t1 = nGlobalization_GetString_charP(D_004A9950);",
+   "        cGameFrontEnd_PushMessageBox(p, 4, t1, (int)body, self, 3, 0);",
+   "        String_Dtor(&text, 0);",
+   "#else",
    "        int p = D_004FFC04;",
    "        int t1 = nGlobalization_GetString_charP(D_004A9950);",
    "        cGameFrontEnd_PushMessageBox(p, 4, t1, nGlobalization_GetString_charP(D_004A9960), self, 3 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "#endif",
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",

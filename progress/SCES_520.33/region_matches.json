@@ -4606,13 +4606,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "unit": "Libs/SFOLib/Source/scriptManager",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_2",
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
    "region_address": "0x0012F7A0",
    "size": 120
   },

@@ -1975,6 +1975,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiAgentCreate_NextScreen",
+   "symbol": "GuiAgentCreate_NextScreen",
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "region_address": "0x0028C690",
+   "us_address": "0x0028BA90",
+   "size": 408,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiAgentCreate_onMessage",
    "symbol": "GuiAgentCreate_onMessage",
    "unit": "SFOGame/Source/GuiAgentCreate",
@@ -5487,7 +5496,7 @@
   {
    "name": "cScriptInterpreter_RemoveFromAllGroups",
    "symbol": "cScriptInterpreter_RemoveFromAllGroups",
-   "unit": "Libs/SFOLib/Source/scriptManager_2",
+   "unit": "Libs/SFOLib/Source/scriptManager",
    "region_address": "0x003FF550",
    "us_address": "0x003D9F40",
    "size": 212,
@@ -6973,13 +6982,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "unit": "Libs/SFOLib/Source/scriptManager",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_2",
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -8084,6 +8093,24 @@
    "size": 44
   },
   {
+   "us_address": "0x004A9930",
+   "region_address": "0x004B6628",
+   "symbol": "D_004A9930",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A9940",
+   "region_address": "0x004B6638",
+   "symbol": "D_004A9940",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A9960",
+   "region_address": "0x004B6648",
+   "symbol": "D_004A9960",
+   "size": 16
+  },
+  {
    "us_address": "0x004AB990",
    "region_address": "0x004B90C0",
    "symbol": "@310",
@@ -8096,6 +8123,6 @@
    "size": 96
   }
  ],
- "count": 744,
- "bytes": 517024
+ "count": 745,
+ "bytes": 517432
 }

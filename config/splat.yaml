@@ -1586,7 +1586,6 @@ segments:
       - [0x2DF710, c, Libs/SFOLib/Source/scriptManager_11]
       - [0x2E1090, c, Libs/SFOLib/Source/scriptManager_9]
       - [0x2E1A20, c, Libs/SFOLib/Source/scriptManager_3]
-      - [0x2E1EF0, c, Libs/SFOLib/Source/scriptManager_20]
       - [0x2E3250, c, main/scriptManager/scriptManager]
       - [0x2E3B20, c, Libs/SFOLib/Source/character]
       - [0x2E5530, c, Libs/SFOLib/Source/character_6]

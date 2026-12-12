@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 191: Match Korean slideshow wake and combine script reference checks
+
+Part 3 of scriptManager now includes part 20. Explicit iterator outputs
+let the reference check call the same vector begin and end definitions
+that the merged unit emits. All seven data pieces retain their original
+addresses. The inventory has 562 active game files and 291 joins left.
+212 of 271 named modules are in one file.
+
+Korean round 27 shares the slide count loop between input and wake.
+The verified wake function spans 0x18C bytes at 0x0032EAD0. Korea now
+has 741 region-specific matches and PAL retains 485. The six additional
+Korean hunks are present and the three existing pending hunks are unchanged.
+The US link matches retail byte for byte. All 307 tests, both data anchors
+and both sets of 8,466 physical blocks pass. All three full reports have
+3,207 distinct units with unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round191`.
+
 ## Round 190: Match Korean slideshow input and join script context lookup
 
 Part 9 of scriptManager now includes part 8. Context lookup uses the

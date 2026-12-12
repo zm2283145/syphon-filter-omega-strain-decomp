@@ -64625,8 +64625,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
-  "line": 270,
+  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
+  "line": 416,
   "before": [
    "static inline bool ItNe_E2150(const It_E2150& a, const It_E2150& b) { return !ItEq_E2150(a, b); }",
    "static inline Pred_E2150 MakePred_E2150(void** p) { Cmp_E2150 c; return Pred_E2150(c, p); }",
@@ -64662,8 +64662,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
-  "line": 277,
+  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
+  "line": 423,
   "before": [
    "/* Korean: container accessors read the data/head pointer through a reference (the address is hoisted out of the loops). */",
    "static inline void**& Data_E2150(PV_E2150* v) { return v->data; }",
@@ -64694,8 +64694,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
-  "line": 321,
+  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
+  "line": 467,
   "before": [
    "            std_red_black_tree_1_increment(&it);",
    "        }",
@@ -64728,8 +64728,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
-  "line": 325,
+  "file": "src/Libs/SFOLib/Source/scriptManager_3.c",
+  "line": 471,
   "before": [
    "    m->map = 0;",
    "    while (m->alCount > m->x4E60) {",
@@ -145863,25 +145863,25 @@
    "extern \"C\" void GuiCanvas_Transition(int a, T27960* self, int b);",
    "",
    "#if REGION_KOR",
-   "/* Keep the count reload in each key handler. Inlining Total folds it away. */",
+   "/* Keep the count reload in each handler. Inlining Total folds it away. */",
    "#pragma opt_propagation off",
    "static inline int* SlideCount(E27960* item) { return &item->n; }",
-   "#define COUNT_SLIDES(self, total) do { \\",
-   "        total = 0; \\",
+   "#define COUNT_SLIDES(self, total, items) do { \\",
    "        E27960* item; \\",
    "        int* pn; \\",
    "        int i; \\",
    "        int j; \\",
    "        E27960* d; \\",
-   "        int n; \\",
+   "        int count; \\",
+   "        total = 0; \\",
    "        i = 0; \\",
    "        if (0 < *(volatile int*)&self->count) { \\",
    "            d = self->items; \\",
    "            do { \\",
    "                item = &d[i]; \\",
-   "                n = *(volatile int*)&item->n; \\",
+   "                count = *(volatile int*)&item->n; \\",
    "                j = 0; \\",
-   "                if (0 < n) do { \\",
+   "                if (0 < count) do { \\",
    "                    pn = SlideCount(item); \\",
    "                    total++; \\",
    "                    j++; \\",
@@ -145922,7 +145922,7 @@
    "    if (IsKey(e, 0x2000)) {",
    "#if REGION_KOR",
    "        int total;",
-   "        COUNT_SLIDES(self, total);",
+   "        COUNT_SLIDES(self, total, items);",
    "        if (total > 1 && GuiSlideShow_NextSlide(self, 1))",
    "#else",
    "        if (Total(self) > 1 && GuiSlideShow_NextSlide(self, 1))",
@@ -145933,7 +145933,7 @@
    "    if (IsKey(e, 0x8000)) {",
    "#if REGION_KOR",
    "        int total;",
-   "        COUNT_SLIDES(self, total);",
+   "        COUNT_SLIDES(self, total, items);",
    "        if (total > 1 && GuiSlideShow_NextSlide(self, 0))",
    "#else",
    "        if (Total(self) > 1 && GuiSlideShow_NextSlide(self, 0))",
@@ -145953,7 +145953,6 @@
    "    }",
    "    return 0;",
    "}",
-   "#undef COUNT_SLIDES",
    "#undef GuiSlideShow_NextSlide /* merge_units */",
    "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
    "static inline void merge_flush_func_00327960(void) {} /* merge_units */",
@@ -394512,6 +394511,204 @@
    "                Key_003F41C0* k0 = &ks[i];",
    "                Key_003F41C0* k1 = &ks[i + 1];",
    "                float t0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 747,
+  "before": [
+   "static inline void merge_flush_func_00327CF0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00327CF0 */",
+   "",
+   "/* merge_units: begin func_00327D90 */",
+   "#pragma push /* merge_units */"
+  ],
+  "old": [
+   "typedef struct E327D90 { char p0[0x10]; int n; char p14[0xC]; } E327D90;"
+  ],
+  "new": [
+   "typedef E27960 E327D90;"
+  ],
+  "after": [
+   "typedef struct W327D90 { char p0[0x14]; unsigned short flags; } W327D90;",
+   "typedef struct S327D90 {",
+   "    char p0[0x4C]; int count; E327D90* data; char p54[0x10]; W327D90* w64;",
+   "    char p68[0xD4 - 0x68]; unsigned char active;",
+   "} S327D90;",
+   "#if 0 /* merge_units */"
+  ],
+  "after_new": [
+   "typedef struct W327D90 { char p0[0x14]; unsigned short flags; } W327D90;",
+   "typedef struct S327D90 {",
+   "    char p0[0x4C]; int count; E327D90* data; char p54[0x10]; W327D90* w64;",
+   "    char p68[0xD4 - 0x68]; unsigned char active;",
+   "} S327D90;",
+   "#if 0 /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 778,
+  "before": [
+   "void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */",
+   "",
+   "",
+   "",
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_unroll_loops off"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "#pragma opt_propagation off",
+   "#else"
+  ],
+  "after": [
+   "/* Total number of sub-items over all entries (inlined GuiSlideShow_GetNumSlides; the",
+   "   data pointer is loaded once after the guard). */",
+   "static inline int Count327D90(S327D90* l)",
+   "{",
+   "    int total = 0;",
+   "    int i;"
+  ],
+  "after_new": [
+   "/* Total number of sub-items over all entries (inlined GuiSlideShow_GetNumSlides; the",
+   "   data pointer is loaded once after the guard). */",
+   "static inline int Count327D90(S327D90* l)",
+   "{",
+   "    int total = 0;",
+   "    int i;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 801,
+  "before": [
+   "            for (j = 0; j < n; j++) total++;",
+   "            i++;",
+   "        } while (i < *(volatile int*)&l->count);",
+   "    }",
+   "    return total;",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "void GuiSlideShow_onWake(S327D90* self)",
+   "{ extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self); extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name); /* merge_units */",
+   "    int n;",
+   "    W327D90* w;",
+   "    GuiWidget_onWake(self);",
+   "    cMemMan_ReleaseBin(1);"
+  ],
+  "after_new": [
+   "void GuiSlideShow_onWake(S327D90* self)",
+   "{ extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self); extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name); /* merge_units */",
+   "    int n;",
+   "    W327D90* w;",
+   "    GuiWidget_onWake(self);",
+   "    cMemMan_ReleaseBin(1);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 812,
+  "before": [
+   "    GuiWidget_onWake(self);",
+   "    cMemMan_ReleaseBin(1);",
+   "    cMemMan_Init_int_uint_uint(1, 0x100000, 0x800);",
+   "    cGameFrontEnd_PlayMusic(D_004FFC04, 2);",
+   "    self->active = 0;",
+   "    GuiSlideShow_UpdateCurrentSlide(self);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    COUNT_SLIDES(self, n, data);",
+   "#else"
+  ],
+  "after": [
+   "    n = Count327D90(self);",
+   "    w = self->w64;",
+   "    if (w) {",
+   "        if (n > 1) w->flags |= 2;",
+   "        else w->flags &= ~2;",
+   "    }"
+  ],
+  "after_new": [
+   "    n = Count327D90(self);",
+   "#endif",
+   "    w = self->w64;",
+   "    if (w) {",
+   "        if (n > 1) w->flags |= 2;",
+   "        else w->flags &= ~2;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 816,
+  "before": [
+   "    self->active = 0;",
+   "    GuiSlideShow_UpdateCurrentSlide(self);",
+   "#if REGION_KOR",
+   "    COUNT_SLIDES(self, n, data);",
+   "#else",
+   "    n = Count327D90(self);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    w = self->w64;",
+   "    if (w) {",
+   "        if (n > 1) w->flags |= 2;",
+   "        else w->flags &= ~2;",
+   "    }",
+   "    w = GuiWidget_FindChild_charP(self, D_00491560);"
+  ],
+  "after_new": [
+   "    w = self->w64;",
+   "    if (w) {",
+   "        if (n > 1) w->flags |= 2;",
+   "        else w->flags &= ~2;",
+   "    }",
+   "    w = GuiWidget_FindChild_charP(self, D_00491560);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSlideShow.c",
+  "line": 833,
+  "before": [
+   "    w = GuiWidget_FindChild_charP(self, D_00491568);",
+   "    if (w) {",
+   "        if (n > 1) w->flags |= 2;",
+   "        else w->flags &= ~2;",
+   "    }",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#undef COUNT_SLIDES"
+  ],
+  "after": [
+   "#undef D_004FFC04 /* merge_units */",
+   "static inline void merge_flush_func_00327D90(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00327D90 */",
+   "",
+   "/* merge_units: begin func_00327F20 */"
+  ],
+  "after_new": [
+   "#undef D_004FFC04 /* merge_units */",
+   "static inline void merge_flush_func_00327D90(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00327D90 */",
+   "",
+   "/* merge_units: begin func_00327F20 */"
   ]
  }
 ]

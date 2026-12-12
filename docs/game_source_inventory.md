@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 190 verified | 271 | 212 | 59 | 563 | 292 |
+| Round 191 verified | 271 | 212 | 59 | 562 | 291 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -18,7 +18,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 299 |
-| SFOLib | 70 | 30 | 239 |
+| SFOLib | 70 | 30 | 238 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -42,8 +42,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 13 |
 | `SFOGame/Source/GameGOBJ` | 17 | 12 |
-| `Libs/SFOLib/Source/scriptManager` | 20 | 11 |
 | `Libs/SFOLib/Source/collision` | 10 | 10 |
+| `Libs/SFOLib/Source/scriptManager` | 20 | 10 |
 | `SFOGame/Source/scriptUtils` | 12 | 10 |
 | `Libs/SFOLib/Source/GenInfoObject` | 9 | 9 |
 | `SFOGame/Source/humanIk` | 14 | 9 |
@@ -528,7 +528,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/scriptManager_11.c`
 - `src/Libs/SFOLib/Source/scriptManager_9.c`
 - `src/Libs/SFOLib/Source/scriptManager_3.c`
-- `src/Libs/SFOLib/Source/scriptManager_20.c`
 - `src/main/scriptManager/scriptManager.c`
 
 ### Libs/SFOLib/Source/ska

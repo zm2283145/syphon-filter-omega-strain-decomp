@@ -605,7 +605,7 @@ matches, but a data relocation target differs); `mismatch`.
     * `cHotbox_HandleEnter` (7 words): tried a pointer accessor, a reference local and a plain `.data` for case 1,
       an inline message initialiser, a count accessor, field store order, and the order of the `var_s4`/`var_s5`
       initialisations. Korean hoists the data address last; ours hoists it first.
-  * `GuiSlideShow_onWake` is a Korean rewrite (0x238 vs 0x184 bytes).
+  * The early 0x238 size estimate for `GuiSlideShow_onWake` was superseded by round 27.
 
 * **Round 24 (game round 186).** Two more functions match including relocations.
   * `GuiMissionList_UpdateSelectList` at `0x002B6E20` (0x2A0 bytes). Binding a reference to
@@ -627,6 +627,12 @@ matches, but a data relocation target differs); `mismatch`.
   with propagation disabled. Read the initial bound through a volatile
   access and assign the pointer returned by SlideCount in the inner loop.
   The inline Total helper folded the reload in both branches.
+
+* **Round 27 (game round 191).** `GuiSlideShow_onWake` starts at
+  `0x0032EAD0`, immediately after onSleep. Its 0x18C bytes and alignment
+  padding end at GetNumSlides (`0x0032EC60`). The Korean count loop from
+  round 26 also matches here when the declaration order supports both the
+  C wake handler and the C++ key handlers. US onWake remains 0x184 bytes.
 
 ## Blockers / skipped
 
@@ -666,7 +672,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 26 verifies 740 of 765 region-specific functions and 14,317 of 14,342 overall.
+Round 27 verifies 741 of 765 region-specific functions and 14,318 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

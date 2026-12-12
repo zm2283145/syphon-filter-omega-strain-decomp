@@ -545,25 +545,25 @@ extern "C" int GuiManager_OpenGui(int a, int b, int c);
 extern "C" void GuiCanvas_Transition(int a, T27960* self, int b);
 
 #if REGION_KOR
-/* Keep the count reload in each key handler. Inlining Total folds it away. */
+/* Keep the count reload in each handler. Inlining Total folds it away. */
 #pragma opt_propagation off
 static inline int* SlideCount(E27960* item) { return &item->n; }
-#define COUNT_SLIDES(self, total) do { \
-        total = 0; \
+#define COUNT_SLIDES(self, total, items) do { \
         E27960* item; \
         int* pn; \
         int i; \
         int j; \
         E27960* d; \
-        int n; \
+        int count; \
+        total = 0; \
         i = 0; \
         if (0 < *(volatile int*)&self->count) { \
             d = self->items; \
             do { \
                 item = &d[i]; \
-                n = *(volatile int*)&item->n; \
+                count = *(volatile int*)&item->n; \
                 j = 0; \
-                if (0 < n) do { \
+                if (0 < count) do { \
                     pn = SlideCount(item); \
                     total++; \
                     j++; \
@@ -604,7 +604,7 @@ extern "C" int GuiSlideShow_onInput(T27960* self, Ev27960* e)
     if (IsKey(e, 0x2000)) {
 #if REGION_KOR
         int total;
-        COUNT_SLIDES(self, total);
+        COUNT_SLIDES(self, total, items);
         if (total > 1 && GuiSlideShow_NextSlide(self, 1))
 #else
         if (Total(self) > 1 && GuiSlideShow_NextSlide(self, 1))
@@ -615,7 +615,7 @@ extern "C" int GuiSlideShow_onInput(T27960* self, Ev27960* e)
     if (IsKey(e, 0x8000)) {
 #if REGION_KOR
         int total;
-        COUNT_SLIDES(self, total);
+        COUNT_SLIDES(self, total, items);
         if (total > 1 && GuiSlideShow_NextSlide(self, 0))
 #else
         if (Total(self) > 1 && GuiSlideShow_NextSlide(self, 0))
@@ -635,7 +635,6 @@ extern "C" int GuiSlideShow_onInput(T27960* self, Ev27960* e)
     }
     return 0;
 }
-#undef COUNT_SLIDES
 #undef GuiSlideShow_NextSlide /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 static inline void merge_flush_func_00327960(void) {} /* merge_units */
@@ -745,7 +744,7 @@ static inline void merge_flush_func_00327CF0(void) {} /* merge_units */
 
 /* merge_units: begin func_00327D90 */
 #pragma push /* merge_units */
-typedef struct E327D90 { char p0[0x10]; int n; char p14[0xC]; } E327D90;
+typedef E27960 E327D90;
 typedef struct W327D90 { char p0[0x14]; unsigned short flags; } W327D90;
 typedef struct S327D90 {
     char p0[0x4C]; int count; E327D90* data; char p54[0x10]; W327D90* w64;
@@ -776,6 +775,9 @@ void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
 
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops off
+#if REGION_KOR
+#pragma opt_propagation off
+#else
 /* Total number of sub-items over all entries (inlined GuiSlideShow_GetNumSlides; the
    data pointer is loaded once after the guard). */
 static inline int Count327D90(S327D90* l)
@@ -796,6 +798,7 @@ static inline int Count327D90(S327D90* l)
     }
     return total;
 }
+#endif
 void GuiSlideShow_onWake(S327D90* self)
 { extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self); extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name); /* merge_units */
     int n;
@@ -806,7 +809,11 @@ void GuiSlideShow_onWake(S327D90* self)
     cGameFrontEnd_PlayMusic(D_004FFC04, 2);
     self->active = 0;
     GuiSlideShow_UpdateCurrentSlide(self);
+#if REGION_KOR
+    COUNT_SLIDES(self, n, data);
+#else
     n = Count327D90(self);
+#endif
     w = self->w64;
     if (w) {
         if (n > 1) w->flags |= 2;
@@ -823,6 +830,7 @@ void GuiSlideShow_onWake(S327D90* self)
         else w->flags &= ~2;
     }
 }
+#undef COUNT_SLIDES
 #undef D_004FFC04 /* merge_units */
 static inline void merge_flush_func_00327D90(void) {} /* merge_units */
 #pragma pop /* merge_units */

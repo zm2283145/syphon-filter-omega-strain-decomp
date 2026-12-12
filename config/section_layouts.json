@@ -850,28 +850,6 @@
       "D_004BD198"
     ]
   },
-  "Libs/SFOLib/Source/scriptManager_20": {
-    "merge_data/d_004BD988": [
-      "@56",
-      "@57",
-      "@58",
-      "@59",
-      "@75",
-      "@76",
-      "@77"
-    ],
-    "merge_data/d_004BDA08": [
-      "@544",
-      "@545",
-      "@546"
-    ],
-    "merge_data/d_004BDBF8": [
-      "D_004BDBF8"
-    ],
-    "merge_data/d_004BDC08": [
-      "D_004BDC08"
-    ]
-  },
   "Libs/SFOLib/Source/interface_gobj": {
     "merge_data/d_00493980": [
       "D_00493980"
@@ -1086,8 +1064,28 @@
       "@100"
     ],
     "merge_data/d_004BD950": [
-      "@223",
-      "@224"
+      "@226",
+      "@227"
+    ],
+    "merge_data/d_004BD988": [
+      "@287",
+      "@288",
+      "@289",
+      "@290",
+      "@306",
+      "@307",
+      "@308"
+    ],
+    "merge_data/d_004BDA08": [
+      "@775",
+      "@776",
+      "@777"
+    ],
+    "merge_data/d_004BDBF8": [
+      "D_004BDBF8"
+    ],
+    "merge_data/d_004BDC08": [
+      "D_004BDC08"
     ]
   },
   "Libs/SFOLib/Source/interface": {

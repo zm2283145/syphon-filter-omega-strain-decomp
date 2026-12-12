@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 133: Human, GUI Equipment Setup, and GUI Keyboard reductions
+
+`human_137.c` absorbs the legacy Human fragment, leaving 30 active
+Human sources and keeping its matched 21-byte data block in each region.
+`GuiEquipmentSetup_4.c` absorbs the legacy Equipment Setup fragment,
+leaving three sources and keeping six matched data blocks (157 bytes
+per region). The legacy `GuiKeyboard_2.c` absorbs `String_CompareCStr_32D8E0`,
+leaving four GUI Keyboard sources and keeping its three matched data
+blocks (68 bytes per region). Evaluating the string length before the
+comparison preserves the retail caller's evaluation order.
+
+The US executable is byte-identical to retail. Both regional compiler
+checks kept prior code matches, and the Korean check kept both data
+anchors. The release also compares all 8,466 physical data block
+statuses per region and regenerates all three ByteMatch reports.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round133`.
+
 ## Round 132: Weapon and humanIk reductions; Word accessor name
 
 `weapon.c` absorbs the legacy tree helper, leaving six active Weapon

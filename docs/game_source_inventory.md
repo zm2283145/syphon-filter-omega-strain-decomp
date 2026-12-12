@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 132 verified | 271 | 206 | 65 | 598 | 327 |
+| Round 133 verified | 271 | 206 | 65 | 595 | 324 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 118 | 33 | 325 |
+| SFOGame | 118 | 33 | 322 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -28,8 +28,8 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | --- | ---: |
 | 1 | 206 |
 | 2 | 6 |
-| 3 | 12 |
-| 4–5 | 26 |
+| 3 | 13 |
+| 4–5 | 25 |
 | 6–9 | 13 |
 | 10 or more | 8 |
 
@@ -37,7 +37,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
-| `SFOGame/Source/human` | 55 | 31 |
+| `SFOGame/Source/human` | 55 | 30 |
 | `SFOGame/Source/game` | 28 | 24 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 20 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
@@ -63,7 +63,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/manUtils` | 6 | 5 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 5 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 5 |
-| `SFOGame/Source/GuiKeyboard` | 8 | 5 |
 | `SFOGame/Source/GuiMissionList` | 6 | 5 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/humanAnimData` | 7 | 5 |
@@ -82,13 +81,14 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
 | `SFOGame/Source/ai` | 5 | 4 |
 | `SFOGame/Source/gameCamera` | 7 | 4 |
-| `SFOGame/Source/GuiEquipmentSetup` | 5 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
+| `SFOGame/Source/GuiKeyboard` | 8 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLib/Source/texman` | 7 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 3 |
+| `SFOGame/Source/GuiEquipmentSetup` | 5 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/machine` | 5 | 3 |
@@ -671,7 +671,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/GuiEquipmentSetup.c`
 - `src/SFOGame/Source/GuiEquipmentSetup_3.c`
 - `src/SFOGame/Source/GuiEquipmentSetup_4.c`
-- `src/main/GuiEquipmentSetup/GuiEquipmentSetup.c`
 
 ### SFOGame/Source/GuiGameScreen
 
@@ -685,7 +684,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/main/GuiKeyboard/GuiKeyboard_3.c`
 - `src/main/GuiKeyboard/GuiKeyboard.c`
 - `src/SFOGame/Source/GuiKeyboard.c`
-- `src/main/GuiKeyboard/GuiKeyboard_32D8E0.c`
 - `src/main/GuiKeyboard/GuiKeyboard_2.c`
 
 ### SFOGame/Source/GuiMissionList
@@ -760,7 +758,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/human_130.c`
 - `src/SFOGame/Source/human_136.c`
 - `src/SFOGame/Source/human_137.c`
-- `src/main/human/human_1BAEF0.c`
 - `src/main/human/human.c`
 - `src/main/human/func_001BC2B0.c`
 - `src/main/human/human_1BC330.c`

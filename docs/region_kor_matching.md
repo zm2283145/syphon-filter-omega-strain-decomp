@@ -779,6 +779,16 @@ matches, but a data relocation target differs); `mismatch`.
   This adds one 32-byte physical match and brings the total to
   118 Korean data anchors.
 
+* **Round 41 (game round 206).** Five more Korean data blocks
+  match through references in matched functions. MGCLInitialize
+  and MGCLGetQueuedRequest locate adjacent words at 0x0049F55C
+  and 0x0049F560. The latter equals another word at 0x0049F794,
+  independently referenced by MediusGetQueuedRequest. lgAudARead
+  identifies 0x0049DAC4. std_vector_imp_cString_insert references
+  the 16-byte allocator.hh block at 0x004B7D00. The comparisons
+  include the padding. These 32 physical bytes bring the total
+  to 123 verified anchors.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -810,7 +820,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 40 verifies 751 of 765 region-specific functions and 14,328 of 14,342 overall.
+Round 41 verifies 751 of 765 region-specific functions and 14,328 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

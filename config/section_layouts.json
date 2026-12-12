@@ -4529,5 +4529,14 @@
     "merge_data/d_004DD620": [
       "GuiOnlineConnect_vtable"
     ]
+  },
+  "Libs/SFOLib/Source/guiManager_4": {
+    "merge_data/d_004940F0": [
+      "dat_004940F0",
+      "dat_004940F8"
+    ],
+    "merge_data/d_004BF180": [
+      "D_004BF180"
+    ]
   }
 }

@@ -206,9 +206,9 @@ These totals do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,187 / 3,188 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,022 / 339,664 | 3,023 / 3,188 |
-| `SCKA_200.32` | 14,328 / 14,342 | 3,635,284 / 3,659,108 | 330,406 / 339,664 | 3,003 / 3,188 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,185 / 3,186 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,022 / 339,664 | 3,021 / 3,186 |
+| `SCKA_200.32` | 14,328 / 14,342 | 3,635,284 / 3,659,108 | 330,438 / 339,664 | 3,004 / 3,186 |
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.
@@ -225,11 +225,11 @@ The 14 remaining Korean functions have no US byte match even with relocations ma
 
 | Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched | 8,123 (319,699) | 8,179 (319,139) |
+| matched | 8,123 (319,699) | 8,184 (319,171) |
 | absent | 53 (4,499) | 73 (4,820) |
 | relocation | 1 (812) | 5 (1,212) |
-| unplaced | 163 (1,374) | 114 (1,498) |
-| ambiguous | 93 (820) | 74 (495) |
+| unplaced | 163 (1,374) | 111 (1,474) |
+| ambiguous | 93 (820) | 72 (487) |
 | dangling | 14 (736) | 16 (868) |
 | unconfirmed | 19 (144) | 5 (52) |
 

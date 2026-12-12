@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 206: Combine GUI font map operations and verify five Korean data blocks
+
+GuiManager parts 4, 5 and 14 now share one unit with 15 original
+blocks. The map constructor takes both constructor arguments. Find
+and erase keep their typed tree declarations in separate namespaces.
+The inventory has 214 of 271 modules in one file, 57 split,
+541 active game files and 270 joins remaining.
+
+Korean round 41 confirms four words and the 16-byte allocator.hh
+string block through matched references. Korea retains 751 regional
+functions and PAL retains all 485. Both hunk preflights pass, all
+123 Korean anchors match and all 8,466 physical data blocks per
+region are accounted for. The US executable matches retail and
+all 307 tests pass. The three reports each have 3,186 distinct
+units with unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round206`.
+
 ## Round 205: Finish globalization and match Korean interface font widths
 
 All 24 original globalization blocks now share their base file.

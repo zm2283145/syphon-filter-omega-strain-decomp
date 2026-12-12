@@ -712,6 +712,36 @@
       "us_address": "0x00493A20",
       "region_address": "0x004A0B10",
       "evidence": "Both matched language-name getters load this table at 0x00423AE8/0x00423AEC and 0x00423B04/0x00423B0C. Its eighth entry points to KOREAN at 0x004CDB90."
+    },
+    {
+      "symbol": "D_0048C404",
+      "us_address": "0x0048C404",
+      "region_address": "0x0049F55C",
+      "evidence": "Matched MGCLInitialize references the same 4-byte block at Korean instructions 0x00358DCC and 0x00358DD4."
+    },
+    {
+      "symbol": "D_0048C408",
+      "us_address": "0x0048C408",
+      "region_address": "0x0049F560",
+      "evidence": "Matched MGCLGetQueuedRequest references the same 4-byte block at Korean instructions 0x00358100 and 0x00358104."
+    },
+    {
+      "symbol": "D_0049147C",
+      "us_address": "0x0049147C",
+      "region_address": "0x0049DAC4",
+      "evidence": "Matched lgAudARead references the same 4-byte block at Korean instructions 0x0032B1AC and 0x0032B1B4."
+    },
+    {
+      "symbol": "D_00497E24",
+      "us_address": "0x00497E24",
+      "region_address": "0x0049F794",
+      "evidence": "Matched MediusGetQueuedRequest references the same 4-byte block at Korean instructions 0x0035BD28 and 0x0035BD30."
+    },
+    {
+      "symbol": "D_004BEFA0",
+      "us_address": "0x004BEFA0",
+      "region_address": "0x004B7D00",
+      "evidence": "Matched std_vector_imp_cString_insert references the same 16-byte block at Korean instructions 0x002A3EF0 and 0x002A3EFC."
     }
   ]
 }

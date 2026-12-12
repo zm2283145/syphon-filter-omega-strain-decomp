@@ -1712,8 +1712,6 @@ segments:
       - [0x338E20, c, Libs/SFOLib/Source/GenInfoObject_4]
       - [0x339560, c, Libs/SFOLib/Source/GenInfoObject_2]
       - [0x3398E0, c, Libs/SFOLib/Source/GenInfoObject_3]
-      - [0x339C70, c, Libs/SFOLib/Source/GenInfoObject_11]
-      - [0x339D00, c, Libs/SFOLib/Source/GenInfoObject_8]
       - [0x33A810, c, Libs/SFOLib/Source/GenInfoObject_12]
       - [0x33ABA0, c, Libs/SFOLib/Source/GenInfoObject_16]
       - [0x33B180, c, Libs/SFOLib/Source/GenInfoObject_7]

@@ -702,6 +702,16 @@ matches, but a data relocation target differs); `mismatch`.
   for the old buffer and allocation result resolve the previous
   register swap. The Korean parser returns 1 after the loop.
 
+* **Round 34 (game round 199).** Matched code identifies 17 pointer
+  records for the network menus, mission setup, keyboard, ratings,
+  statistics, equipment display and pause menu. For each record the
+  Korean instruction pair identifies the pointer address, and its
+  value resolves to the full matched string block. All 17 trailing
+  words are zero. This moves 136 bytes from unconfirmed to matched
+  and adds 137 weighted bytes after per-unit rounding. The proposed
+  location for `D_00492640` at `0x0049EEF0` overlaps a credited
+  block and remains excluded from the anchors.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -736,7 +746,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 33 verifies 746 of 765 region-specific functions and 14,323 of 14,342 overall.
+Round 34 verifies 746 of 765 region-specific functions and 14,323 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

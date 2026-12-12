@@ -94,6 +94,108 @@
       "us_address": "0x004A9960",
       "region_address": "0x004B6648",
       "evidence": "Korean GuiAgentCreate_NextScreen loads \"MC_NOCARDCONT\" at 0x0028C788 and 0x0028C790. All 16 bytes match US retail."
+    },
+    {
+      "symbol": "D_0048BA28",
+      "us_address": "0x0048BA28",
+      "region_address": "0x004980E8",
+      "evidence": "Matched Korean GuiOnlineOfflineSelect_onAdd loads the \"online\" pointer at 0x002A536C and 0x002A5374."
+    },
+    {
+      "symbol": "D_0048BA30",
+      "us_address": "0x0048BA30",
+      "region_address": "0x004980F0",
+      "evidence": "Matched Korean GuiOnlineOfflineSelect_onAdd loads the \"offline\" pointer at 0x002A53B4 and 0x002A53B8."
+    },
+    {
+      "symbol": "D_0048BA38",
+      "us_address": "0x0048BA38",
+      "region_address": "0x004980F8",
+      "evidence": "Matched Korean GuiOnlineOfflineSelect_onAdd loads the \"lan\" pointer at 0x002A53F8 and 0x002A53FC."
+    },
+    {
+      "symbol": "D_0048BA40",
+      "us_address": "0x0048BA40",
+      "region_address": "0x004983C8",
+      "evidence": "Matched Korean GuiMissionSetup_onMessage loads the \"num_agents\" pointer at 0x002AD450 and 0x002AD454."
+    },
+    {
+      "symbol": "D_0048BA48",
+      "us_address": "0x0048BA48",
+      "region_address": "0x004983D0",
+      "evidence": "Matched Korean GuiMissionSetup_onMessage loads the \"join_filter\" pointer at 0x002AD478 and 0x002AD47C."
+    },
+    {
+      "symbol": "D_0048BA50",
+      "us_address": "0x0048BA50",
+      "region_address": "0x004983D8",
+      "evidence": "Matched Korean GuiMissionSetup_Activate loads the \"num_agents_txt\" pointer at 0x002ADA44 and 0x002ADA48."
+    },
+    {
+      "symbol": "D_0048BA58",
+      "us_address": "0x0048BA58",
+      "region_address": "0x004983E0",
+      "evidence": "Matched Korean GuiMissionSetup_Activate loads the \"join_filter_txt\" pointer at 0x002ADA88 and 0x002ADA8C."
+    },
+    {
+      "symbol": "D_0048BA60",
+      "us_address": "0x0048BA60",
+      "region_address": "0x004983E8",
+      "evidence": "Matched Korean GuiMissionSetup_onMessage loads the \"begin_mission\" pointer at 0x002AD428 and 0x002AD42C."
+    },
+    {
+      "symbol": "D_0048BBE8",
+      "us_address": "0x0048BBE8",
+      "region_address": "0x00498660",
+      "evidence": "Matched Korean GuiOnlineOptions_Activate loads the \"value_current_server\" pointer at 0x002BC498 and 0x002BC49C."
+    },
+    {
+      "symbol": "D_0048BBF0",
+      "us_address": "0x0048BBF0",
+      "region_address": "0x00498668",
+      "evidence": "Matched Korean GuiOnlineOptions_onAdd loads the \"value_region\" pointer at 0x002BC8C0 and 0x002BC8C4."
+    },
+    {
+      "symbol": "D_0048BBF8",
+      "us_address": "0x0048BBF8",
+      "region_address": "0x00498670",
+      "evidence": "Matched Korean GuiOnlineOptions_Activate loads the \"value_agentsname\" pointer at 0x002BC428 and 0x002BC42C."
+    },
+    {
+      "symbol": "D_00492648",
+      "us_address": "0x00492648",
+      "region_address": "0x0049EEF8",
+      "evidence": "Matched Korean GuiKeyboard_onAdd loads the \"editbox2\" pointer at 0x00334244 and 0x00334248."
+    },
+    {
+      "symbol": "D_00492BB8",
+      "us_address": "0x00492BB8",
+      "region_address": "0x0049F460",
+      "evidence": "Matched Korean GuiRatings_onAdd loads the \"button_grp\" pointer at 0x00352EE8 and 0x00352EEC."
+    },
+    {
+      "symbol": "D_00492BC0",
+      "us_address": "0x00492BC0",
+      "region_address": "0x0049F468",
+      "evidence": "Matched Korean GuiOmegaStrain_onWake loads the \"value_percentage\" pointer at 0x00354098 and 0x0035409C."
+    },
+    {
+      "symbol": "D_00492BC8",
+      "us_address": "0x00492BC8",
+      "region_address": "0x0049F470",
+      "evidence": "Matched Korean GuiMissionStatList_StatsUpdated loads the \"---\" pointer at 0x003554F8 and 0x003554FC."
+    },
+    {
+      "symbol": "dat_004976C8",
+      "us_address": "0x004976C8",
+      "region_address": "0x0049FC40",
+      "evidence": "Matched Korean GuiWeaponDisplay_onAdd loads the \"value_weaponname\" pointer at 0x00373188 and 0x0037318C."
+    },
+    {
+      "symbol": "D_00497978",
+      "us_address": "0x00497978",
+      "region_address": "0x0049FC68",
+      "evidence": "Matched Korean GuiStartMenu_onAdd loads the \"label_paused\" pointer at 0x00377758 and 0x0037775C."
     }
   ]
 }

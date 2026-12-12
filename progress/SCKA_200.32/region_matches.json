@@ -8036,6 +8036,96 @@
  ],
  "data_matches": [
   {
+   "us_address": "0x0048BA28",
+   "region_address": "0x004980E8",
+   "symbol": "D_0048BA28",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BA30",
+   "region_address": "0x004980F0",
+   "symbol": "D_0048BA30",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BA38",
+   "region_address": "0x004980F8",
+   "symbol": "D_0048BA38",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BA40",
+   "region_address": "0x004983C8",
+   "symbol": "D_0048BA40",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BA48",
+   "region_address": "0x004983D0",
+   "symbol": "D_0048BA48",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BA50",
+   "region_address": "0x004983D8",
+   "symbol": "D_0048BA50",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BA58",
+   "region_address": "0x004983E0",
+   "symbol": "D_0048BA58",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BA60",
+   "region_address": "0x004983E8",
+   "symbol": "D_0048BA60",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BBE8",
+   "region_address": "0x00498660",
+   "symbol": "D_0048BBE8",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BBF0",
+   "region_address": "0x00498668",
+   "symbol": "D_0048BBF0",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BBF8",
+   "region_address": "0x00498670",
+   "symbol": "D_0048BBF8",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492648",
+   "region_address": "0x0049EEF8",
+   "symbol": "D_00492648",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492BB8",
+   "region_address": "0x0049F460",
+   "symbol": "D_00492BB8",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492BC0",
+   "region_address": "0x0049F468",
+   "symbol": "D_00492BC0",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492BC8",
+   "region_address": "0x0049F470",
+   "symbol": "D_00492BC8",
+   "size": 8
+  },
+  {
    "us_address": "0x00492BD0",
    "region_address": "0x0049F478",
    "symbol": "dat_00492BD0",
@@ -8082,6 +8172,18 @@
    "region_address": "0x004A0560",
    "symbol": "dat_00493470",
    "size": 16
+  },
+  {
+   "us_address": "0x004976C8",
+   "region_address": "0x0049FC40",
+   "symbol": "dat_004976C8",
+   "size": 8
+  },
+  {
+   "us_address": "0x00497978",
+   "region_address": "0x0049FC68",
+   "symbol": "D_00497978",
+   "size": 8
   },
   {
    "us_address": "0x0049CB60",

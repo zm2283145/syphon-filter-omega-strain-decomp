@@ -206,9 +206,9 @@ These totals do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,199 / 3,200 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,025 / 339,664 | 3,035 / 3,200 |
-| `SCKA_200.32` | 14,323 / 14,342 | 3,632,928 / 3,659,108 | 329,518 / 339,664 | 3,008 / 3,200 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,197 / 3,198 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,025 / 339,664 | 3,033 / 3,198 |
+| `SCKA_200.32` | 14,323 / 14,342 | 3,632,928 / 3,659,108 | 329,655 / 339,664 | 3,009 / 3,198 |
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.
@@ -225,13 +225,13 @@ The 19 remaining Korean functions have no US byte match even with relocations ma
 
 | Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched | 8,123 (319,699) | 8,076 (318,259) |
+| matched | 8,123 (319,699) | 8,093 (318,395) |
 | absent | 53 (4,499) | 73 (4,820) |
 | relocation | 1 (812) | 5 (1,212) |
 | unplaced | 163 (1,374) | 137 (1,730) |
 | ambiguous | 93 (820) | 137 (1,007) |
 | dangling | 14 (736) | 16 (868) |
-| unconfirmed | 19 (144) | 22 (188) |
+| unconfirmed | 19 (144) | 5 (52) |
 
 The VU1 programs at `0x00477AF0` and `0x0047BA70` are uploaded by
 `cVU1Man_RequestProg`. Headset output consumes the samples at `0x00495710`.

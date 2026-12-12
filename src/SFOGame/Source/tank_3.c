@@ -2037,7 +2037,7 @@ static inline void merge_flush_func_00287AB0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int D_00506250;
 
-TankLink* func_00287C10(TankLink* self, int unk00, char* source) {
+TankLink* TankLink_InitFromSource(TankLink* self, int unk00, char* source) {
     self->source = source;
     self->unk00 = unk00;
     self->unk24 = *(float*)(self->source + 0x144);

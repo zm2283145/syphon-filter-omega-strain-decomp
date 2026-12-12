@@ -1699,6 +1699,7 @@ PtrVec_GetEndIter = 0x00287910; // type:func
 PtrVec_GetBeginIter = 0x00287930; // type:func
 cTurret_ctor = 0x00287950; // type:func
 cNetCreateTankMsg_GetMsgId = 0x00287C30; // type:func
+TankLink_InitFromSource = 0x00287C10; // type:func
 cNetCreateTankMsg_Clone = 0x00287C40; // type:func
 cNetKickMsg_dtor = 0x0029A9E0; // type:func
 cNetKickMsg_Pack = 0x0029BE20; // type:func

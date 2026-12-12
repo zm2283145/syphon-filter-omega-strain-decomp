@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 167: TankLink initializer name
+
+Recovered `TankLink_InitFromSource` for `func_00287C10`. The function
+stores its source and initialization argument, caches a float from
+the source, and clears a second word. The US, PAL, and Korean
+addresses are `0x00287C10`, `0x00287690`, and `0x00287BD0`.
+
+The US executable is byte-identical to retail. PAL and Korean
+retained their code-match counts, hunk preflights, both Korean data
+anchors, and all 8,466 physical data block statuses per region.
+All three full ByteMatch reports retain 3,222 units and their
+categories. This rename does not change the source inventory.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round167`.
+
 ## Round 157: Machine down to two sources
 
 `machine_4.c` absorbs `machine_2.c`, including five physical data

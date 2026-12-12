@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 212 verified | 271 | 214 | 57 | 535 | 264 |
+| Round 213 verified | 271 | 214 | 57 | 534 | 263 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -18,7 +18,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 298 |
-| SFOLib | 72 | 28 | 212 |
+| SFOLib | 72 | 28 | 211 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -27,8 +27,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 214 |
-| 2 | 6 |
-| 3 | 15 |
+| 2 | 7 |
+| 3 | 14 |
 | 4–5 | 19 |
 | 6–9 | 10 |
 | 10 or more | 7 |
@@ -75,7 +75,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/playerControls` | 11 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 3 |
-| `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
@@ -88,6 +87,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
+| `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 2 |
 | `Libs/SFOLib/Source/message` | 2 | 2 |
 | `Libs/SFOLib/Source/texman` | 7 | 2 |
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
@@ -375,7 +375,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### Libs/SFOLib/Source/guiMLTextWidget
 
 - `src/Libs/SFOLib/Source/guiMLTextWidget.c`
-- `src/Libs/SFOLib/Source/guiMLTextWidget_5.c`
 - `src/main/guiMLTextWidget/guiMLTextWidget.c`
 
 ### Libs/SFOLib/Source/guiTextEditWidget

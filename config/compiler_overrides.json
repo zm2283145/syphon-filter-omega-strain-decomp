@@ -1198,7 +1198,6 @@
   "Libs/SFOLib/Source/DME_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetPlayGameMsg": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/guiMLTextWidget_5": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFO_MGCL": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_10": "cwps2-3.0b38",
   "SFOGame/Source/flashlight": "cwps2-3.0b38",

@@ -349,3 +349,6 @@ KOR_0054FB98 = 0x0054FB98; /* scissor left */
 KOR_0054FBA0 = 0x0054FBA0; /* scissor right */
 KOR_0054FBA8 = 0x0054FBA8; /* scissor top */
 KOR_0054FBB0 = 0x0054FBB0; /* scissor bottom */
+KOR_004D0660 = 0x004D0660; /* Agent info prompt "select" */
+KOR_004D0668 = 0x004D0668; /* Agent info prompt "buttoncircle" */
+KOR_004D0678 = 0x004D0678; /* Agent info prompt "navigate" */

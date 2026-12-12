@@ -6655,6 +6655,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiAgentInfo_SetupWidgets",
+   "symbol": "GuiAgentInfo_SetupWidgets",
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "region_address": "0x004738A0",
+   "us_address": "0x00361000",
+   "size": 1908,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiAgentDisplay_onAdvanceTime",
    "symbol": "GuiAgentDisplay_onAdvanceTime",
    "unit": "SFOGame/Source/GuiAgentInfo",
@@ -8876,6 +8885,6 @@
    "size": 96
   }
  ],
- "count": 756,
- "bytes": 526356
+ "count": 757,
+ "bytes": 528264
 }

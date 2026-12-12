@@ -837,6 +837,14 @@ matches, but a data relocation target differs); `mismatch`.
   skips an invalid prefix without counting it as a character.
   The US function contributes 0x3C8 weighted code bytes.
 
+* **Round 48 (game round 213).** `GuiAgentInfo_SetupWidgets` matches
+  0x774 bytes at 0x004738A0. After the lobby checks, Korea displays
+  the select and circle prompts when either action is visible.
+  The navigation prompt requires both actions. The three widget
+  names start at 0x004D0660, 0x004D0668 and 0x004D0678. The reset
+  and display functions also reference the same empty string at
+  0x004D0588. The US size contributes 0x6DC weighted code bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -868,7 +876,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 47 verifies 756 of 765 region-specific functions and 14,333 of 14,342 overall.
+Round 48 verifies 757 of 765 region-specific functions and 14,334 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

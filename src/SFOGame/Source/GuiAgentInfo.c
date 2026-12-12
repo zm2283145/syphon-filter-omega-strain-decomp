@@ -584,6 +584,9 @@ extern char g_Game[];
 extern Fe_1000* D_004FFC04;
 extern const unsigned int D_004BB868[2];
 extern char D_004BB8B0[], D_004BB8C0[], D_004BB8D0[], D_004BB8E0[], D_004BB8F0[], D_004BB8F8[];
+#if REGION_KOR
+extern char KOR_004D0660[], KOR_004D0668[], KOR_004D0678[];
+#endif
 extern char D_004BB908[], D_004BB910[], D_004BB920[], D_004BB928[], D_004BB930[], D_004BB940[], D_004BB948[];
 extern char D_004A7520[];
 extern char D_00587BE0[], D_00587BD0[];
@@ -697,10 +700,13 @@ extern "C" void GuiAgentInfo_SetupWidgets(void* panel)
     }
     {
         char line[0x20];
+#if !REGION_KOR
         W_1000* b1;
         W_1000* b2;
+#endif
         sprintf(line, D_004BB930, self->rank + 1);
         GuiBitmapWidget_SetBitmap(self->w11C, line, D_004FFC04->img);
+#if !REGION_KOR
         b1 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB940);
         b2 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB948);
         if (b1) {
@@ -711,6 +717,7 @@ extern "C" void GuiAgentInfo_SetupWidgets(void* panel)
             if (self->team == 1) b2->flags |= 2;
             else b2->flags &= ~2;
         }
+#endif
     }
     if (self->team == 1) {
         void* lb;
@@ -743,6 +750,26 @@ extern "C" void GuiAgentInfo_SetupWidgets(void* panel)
         self->w114->flags &= ~2;
         self->w118->flags &= ~2;
     }
+#if REGION_KOR
+    {
+        W_1000* select = (W_1000*)GuiWidget_FindChild_charP(self, KOR_004D0660);
+        W_1000* circle = (W_1000*)GuiWidget_FindChild_charP(self, KOR_004D0668);
+        W_1000* navigate = (W_1000*)GuiWidget_FindChild_charP(self, KOR_004D0678);
+        if ((self->w114->flags & 2) || (self->w118->flags & 2)) {
+            if (navigate) {
+                bool both = (self->w114->flags & 2) && (self->w118->flags & 2);
+                if (both) navigate->flags |= 2;
+                else navigate->flags &= ~2;
+            }
+            if (select) select->flags |= 2;
+            if (circle) circle->flags |= 2;
+        } else {
+            if (navigate) navigate->flags &= ~2;
+            if (select) select->flags &= ~2;
+            if (circle) circle->flags &= ~2;
+        }
+    }
+#endif
 }
 static inline void merge_flush_func_00361000(void) {} /* merge_units */
 #pragma pop /* merge_units */

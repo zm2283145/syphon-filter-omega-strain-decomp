@@ -433,14 +433,6 @@
       "@132"
     ]
   },
-  "Libs/SFOLib/Source/guiMLTextWidget_5": {
-    "merge_data/d_004C0140": [
-      "D_004C0140"
-    ],
-    "merge_data/d_004E10C0": [
-      "D_004E10C0"
-    ]
-  },
   "Libs/SFOLobby/SFOLobby/SFO_MGCL": {
     "merge_data/d_004976D8": [
       "D_004976D8"
@@ -3268,6 +3260,12 @@
     ],
     "merge_data/d_004E1040": [
       "D_004E1040"
+    ],
+    "merge_data/d_004C0140": [
+      "D_004C0140"
+    ],
+    "merge_data/d_004E10C0": [
+      "D_004E10C0"
     ]
   },
   "main/GuiMissionStatList/GuiMissionStatList": {

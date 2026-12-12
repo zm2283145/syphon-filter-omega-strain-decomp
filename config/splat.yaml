@@ -1701,7 +1701,6 @@ segments:
       - [0x33B910, c, Libs/SFOLib/Source/guiScrollBarWidget]
       - [0x33C0B0, c, Libs/SFOLib/Source/guiBitmapWidget]
       - [0x33D730, c, Libs/SFOLib/Source/guiMLTextWidget]
-      - [0x33E660, c, Libs/SFOLib/Source/guiMLTextWidget_5]
       - [0x33EEC0, c, Libs/SFOLib/Source/guiSliderWidget]
       - [0x33FA40, c, Libs/SFOLib/Source/WeaponVisChangeMsg]
       - [0x33FE20, c, main/guiMLTextWidget/guiMLTextWidget]

@@ -38539,7 +38539,7 @@
    " * main/GenInfoObject: 4 files, 0043D730-0043D8B0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/guiMLTextWidget: 17 files, 0043D730-0043E5D0"
+   " * Libs/SFOLib/Source/guiMLTextWidget: 28 files, 0043D730-0043EE60"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -116561,7 +116561,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3552,
+  "line": 3579,
   "before": [
    "};",
    "extern \"C\" float Libc_Fmodf(float, float);",
@@ -116595,7 +116595,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3597,
+  "line": 3624,
   "before": [
    "            flag = 1;",
    "        }",
@@ -116660,7 +116660,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2684,
+  "line": 2711,
   "before": [
    "    o->zero = r;",
    "    o->f = f;",
@@ -116694,7 +116694,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2694,
+  "line": 2721,
   "before": [
    "/* merge_units: begin cBone_SkeletonBBoxContribution_dtor_2 */",
    "#pragma push /* merge_units */",
@@ -116728,7 +116728,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2726,
+  "line": 2753,
   "before": [
    "    return self + 8;",
    "}",
@@ -116762,7 +116762,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2748,
+  "line": 2775,
   "before": [
    "extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);",
    "",
@@ -116796,7 +116796,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2819,
+  "line": 2846,
   "before": [
    "ObjC0* cArray_cSkeletonBBoxContributionPtr_ctor_2(ObjC0* o, int* src, int flag) {",
    "    std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor(o);",
@@ -116830,7 +116830,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2829,
+  "line": 2856,
   "before": [
    "/* merge_units: begin std_vector_cSkeletonBBoxContributionPtr_dtor_363F60 */",
    "#pragma push /* merge_units */",
@@ -116864,7 +116864,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2841,
+  "line": 2868,
   "before": [
    "Rel* std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4(Rel* r) {",
    "    r->a = 0;",
@@ -116898,7 +116898,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2925,
+  "line": 2952,
   "before": [
    "            Del3641C0(p, 0x61);",
    "            s->p90 = 0;",
@@ -116932,7 +116932,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 2935,
+  "line": 2962,
   "before": [
    "/* merge_units: begin cCAMERA_GOBJ_dtor_7 */",
    "#pragma push /* merge_units */",
@@ -116966,7 +116966,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3012,
+  "line": 3039,
   "before": [
    "    }",
    "    F_(arg0, 0x48, int) = (int)(var_s1);",
@@ -116998,7 +116998,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3013,
+  "line": 3040,
   "before": [
    "    F_(arg0, 0x48, int) = (int)(var_s1);",
    "    memset(arg0 + 0xA0, 0, 0x440);",
@@ -117030,7 +117030,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3047,
+  "line": 3074,
   "before": [
    "    z = 0.0f;",
    "    self->unk48 = 0;",
@@ -117064,7 +117064,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3065,
+  "line": 3092,
   "before": [
    "",
    "void cCAMERA_GOBJ_Init_7(void) {",
@@ -117098,7 +117098,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3093,
+  "line": 3120,
   "before": [
    "        t->v.v20();",
    "    Sub364620* s = (Sub364620*)((char*)t + 0x10);",
@@ -117132,7 +117132,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3173,
+  "line": 3200,
   "before": [
    "extern \"C\" R364 cGOBJ_GetLosPosition_2(VO364* o);",
    "extern \"C\" R364 cGOBJ_GetTargetPosition_2(VO364* o);",
@@ -117166,7 +117166,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3334,
+  "line": 3361,
   "before": [
    "    float out1;",
    "    float scale;",
@@ -117200,7 +117200,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3346,
+  "line": 3373,
   "before": [
    "    if (o->cur == o->ref->end && !(o->scale <= 0.0f)) {",
    "        flag = 1;",
@@ -117234,7 +117234,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3359,
+  "line": 3386,
   "before": [
    "        float s = o->scale;",
    "        o->out0 = o->b10;",
@@ -117268,7 +117268,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3387,
+  "line": 3414,
   "before": [
    "    c->dur = dur;",
    "    c->inv = (dur != 0.0f) ? 1.0f / dur : 0.0f;",
@@ -117302,7 +117302,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 3404,
+  "line": 3431,
   "before": [
    "    self->unk18 = self->unk18 + *delta;",
    "    self->unk20 = self->unk20 + *delta;",
@@ -117437,7 +117437,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 1855,
+  "line": 1882,
   "before": [
    "/* merge_units: begin func_00362D00 */",
    "#pragma push /* merge_units */",
@@ -117471,7 +117471,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 1861,
+  "line": 1888,
   "before": [
    "#if !REGION_PAL && !REGION_KOR",
    "    GuiWidget_onAdvanceTime(self, dt);",
@@ -397847,6 +397847,219 @@
    "    }",
    "    if (self->scrollBar) GuiScrollBarWidget_SetValues(self->scrollBar, 0, self->scrollPos, 0, self->lines.count - self->visibleLines);",
    "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentInfo.c",
+  "line": 587,
+  "before": [
+   "",
+   "extern \"C\" {",
+   "extern char g_Game[];",
+   "extern Fe_1000* D_004FFC04;",
+   "extern const unsigned int D_004BB868[2];",
+   "extern char D_004BB8B0[], D_004BB8C0[], D_004BB8D0[], D_004BB8E0[], D_004BB8F0[], D_004BB8F8[];"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern char KOR_004D0660[], KOR_004D0668[], KOR_004D0678[];",
+   "#endif"
+  ],
+  "after": [
+   "extern char D_004BB908[], D_004BB910[], D_004BB920[], D_004BB928[], D_004BB930[], D_004BB940[], D_004BB948[];",
+   "extern char D_004A7520[];",
+   "extern char D_00587BE0[], D_00587BD0[];",
+   "void* cGameSystem_GetAgentData(void* a, int b);",
+   "char* std_basic_string_char_char_traits_char_c_str(void* str);",
+   "void GuiTextWidget_SetText(void* w, char* text, int flags);"
+  ],
+  "after_new": [
+   "extern char D_004BB908[], D_004BB910[], D_004BB920[], D_004BB928[], D_004BB930[], D_004BB940[], D_004BB948[];",
+   "extern char D_004A7520[];",
+   "extern char D_00587BE0[], D_00587BD0[];",
+   "void* cGameSystem_GetAgentData(void* a, int b);",
+   "char* std_basic_string_char_char_traits_char_c_str(void* str);",
+   "void GuiTextWidget_SetText(void* w, char* text, int flags);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentInfo.c",
+  "line": 703,
+  "before": [
+   "            GuiTextArrayWidget_SetElementTextColor(self->w110, 1, i, D_00587BD0);",
+   "            GuiTextArrayWidget_SetElementTextFormat(self->w110, 1, i, 1);",
+   "        }",
+   "    }",
+   "    {",
+   "        char line[0x20];"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "        W_1000* b1;",
+   "        W_1000* b2;",
+   "        sprintf(line, D_004BB930, self->rank + 1);",
+   "        GuiBitmapWidget_SetBitmap(self->w11C, line, D_004FFC04->img);",
+   "        b1 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB940);",
+   "        b2 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB948);"
+  ],
+  "after_new": [
+   "        W_1000* b1;",
+   "        W_1000* b2;",
+   "#endif",
+   "        sprintf(line, D_004BB930, self->rank + 1);",
+   "        GuiBitmapWidget_SetBitmap(self->w11C, line, D_004FFC04->img);",
+   "#if !REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentInfo.c",
+  "line": 706,
+  "before": [
+   "    }",
+   "    {",
+   "        char line[0x20];",
+   "#if !REGION_KOR",
+   "        W_1000* b1;",
+   "        W_1000* b2;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        sprintf(line, D_004BB930, self->rank + 1);",
+   "        GuiBitmapWidget_SetBitmap(self->w11C, line, D_004FFC04->img);",
+   "        b1 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB940);",
+   "        b2 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB948);",
+   "        if (b1) {",
+   "            if (self->team == 1) b1->flags |= 2;"
+  ],
+  "after_new": [
+   "        sprintf(line, D_004BB930, self->rank + 1);",
+   "        GuiBitmapWidget_SetBitmap(self->w11C, line, D_004FFC04->img);",
+   "#if !REGION_KOR",
+   "        b1 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB940);",
+   "        b2 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB948);",
+   "        if (b1) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentInfo.c",
+  "line": 709,
+  "before": [
+   "#if !REGION_KOR",
+   "        W_1000* b1;",
+   "        W_1000* b2;",
+   "#endif",
+   "        sprintf(line, D_004BB930, self->rank + 1);",
+   "        GuiBitmapWidget_SetBitmap(self->w11C, line, D_004FFC04->img);"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "        b1 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB940);",
+   "        b2 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB948);",
+   "        if (b1) {",
+   "            if (self->team == 1) b1->flags |= 2;",
+   "            else b1->flags &= ~2;",
+   "        }"
+  ],
+  "after_new": [
+   "        b1 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB940);",
+   "        b2 = (W_1000*)GuiWidget_FindChild_charP(self, D_004BB948);",
+   "        if (b1) {",
+   "            if (self->team == 1) b1->flags |= 2;",
+   "            else b1->flags &= ~2;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentInfo.c",
+  "line": 720,
+  "before": [
+   "            else b1->flags &= ~2;",
+   "        }",
+   "        if (b2) {",
+   "            if (self->team == 1) b2->flags |= 2;",
+   "            else b2->flags &= ~2;",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    }",
+   "    if (self->team == 1) {",
+   "        void* lb;",
+   "        self->w114->flags |= 2;",
+   "        self->w118->flags |= 2;",
+   "        lb = cDME_GetLobby();"
+  ],
+  "after_new": [
+   "    }",
+   "    if (self->team == 1) {",
+   "        void* lb;",
+   "        self->w114->flags |= 2;",
+   "        self->w118->flags |= 2;",
+   "        lb = cDME_GetLobby();"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentInfo.c",
+  "line": 753,
+  "before": [
+   "            }",
+   "        }",
+   "    } else {",
+   "        self->w114->flags &= ~2;",
+   "        self->w118->flags &= ~2;",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    {",
+   "        W_1000* select = (W_1000*)GuiWidget_FindChild_charP(self, KOR_004D0660);",
+   "        W_1000* circle = (W_1000*)GuiWidget_FindChild_charP(self, KOR_004D0668);",
+   "        W_1000* navigate = (W_1000*)GuiWidget_FindChild_charP(self, KOR_004D0678);",
+   "        if ((self->w114->flags & 2) || (self->w118->flags & 2)) {",
+   "            if (navigate) {",
+   "                bool both = (self->w114->flags & 2) && (self->w118->flags & 2);",
+   "                if (both) navigate->flags |= 2;",
+   "                else navigate->flags &= ~2;",
+   "            }",
+   "            if (select) select->flags |= 2;",
+   "            if (circle) circle->flags |= 2;",
+   "        } else {",
+   "            if (navigate) navigate->flags &= ~2;",
+   "            if (select) select->flags &= ~2;",
+   "            if (circle) circle->flags &= ~2;",
+   "        }",
+   "    }",
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "static inline void merge_flush_func_00361000(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00361000 */",
+   "",
+   "/* merge_units: begin func_003616E0 */"
+  ],
+  "after_new": [
+   "}",
+   "static inline void merge_flush_func_00361000(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00361000 */",
+   "",
+   "/* merge_units: begin func_003616E0 */"
   ]
  }
 ]

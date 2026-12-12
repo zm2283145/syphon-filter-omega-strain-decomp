@@ -821,30 +821,45 @@ int TextObj_GetLineCount(T04C0* t)
             } else {
                 next = 0;
             }
+#if REGION_KOR
+            cnt = next ? KOR_003F6520(p, next) : 1;
+#else
             if (next)
                 cnt = next - p;
             else
                 cnt = strlen(p) + 1;
+#endif
             wd = cFont_GetStringWidth(t->font, p, cnt);
             if (x + wd < right || (x == (float)t->x0 && t->align == 1.0f)) {
                 p = next;
                 x += wd;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 wd = 0;
 #endif
             } else if (t->align != 1.0f && x <= lim) {
+#if REGION_KOR
+                int i;
+#endif
                 q = p;
                 for (i = 0; i < cnt; i++) {
                     if (!(x + cFont_GetStringWidth(t->font, p, i + 1) < right))
                         break;
+#if REGION_KOR
+                    q += KOR_003F63C0(q);
+#else
                     q++;
+#endif
                 }
+#if REGION_KOR
+                if (p == q)
+                    q += KOR_003F63C0(q);
+#endif
                 p = q;
                 break;
             }
             if (next && *next == '\n')
                 break;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         } while (p && *p && x + wd < right);
 #else
         } while (p && x + wd < right);

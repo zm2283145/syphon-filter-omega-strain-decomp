@@ -804,6 +804,14 @@ matches, but a data relocation target differs); `mismatch`.
   the viewport and framebuffer settings. The report uses the US
   size of 0x3A8 bytes.
 
+* **Round 44 (game round 209).** `TextObj_GetLineCount` at
+  0x003F57A0 matches 0x378 bytes after relocation. The Korean
+  version measures a word in UTF-8 characters and advances by
+  whole characters when a word has to wrap. Even if the first
+  character is too wide, the loop advances past it. Giving the
+  fit loop its own counter reproduces the register allocation.
+  The US size contributes 0x348 weighted code bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -835,7 +843,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 43 verifies 753 of 765 region-specific functions and 14,330 of 14,342 overall.
+Round 44 verifies 754 of 765 region-specific functions and 14,331 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

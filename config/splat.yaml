@@ -1698,7 +1698,6 @@ segments:
       - [0x3343E0, c, Libs/SFOLib/Source/NPCInfoObject_9]
       - [0x334BE0, c, Libs/SFOLib/Source/NPCInfoObject_6]
       - [0x3361C0, c, Libs/SFOLib/Source/NPCInfoObject_16]
-      - [0x336B90, c, Libs/SFOLib/Source/NPCInfoObject_3]
       - [0x3373A0, c, Libs/SFOLib/Source/HeadSet]
       - [0x338AE0, c, Libs/SFOLib/Source/GenInfoObject]
       - [0x33B910, c, Libs/SFOLib/Source/guiScrollBarWidget]

@@ -14,6 +14,22 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 209: Merge NPC list helpers and match Korean line counting
+
+NPCInfoObject parts 16 and 3 now share one unit with 11 original
+blocks. The list iterator constructor allows begin to return the
+iterator directly. The inventory has 214 of 271 named game modules
+in one file, 57 split, 538 active game files and 267 joins remaining.
+
+Korean round 44 matches TextObj_GetLineCount, bringing Korea to
+754 of 765 regional functions. PAL retains all 485. Both hunk
+preflights pass. All 123 Korean anchors and 8,466 physical blocks
+per region check out. All 307 tests pass and the US executable
+matches retail. All three reports retain their categories with
+3,183 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round209`.
+
 ## Round 208: Join texture manager helpers and match Korean viewport validation
 
 The texture manager base absorbs part 5. The twelve original blocks

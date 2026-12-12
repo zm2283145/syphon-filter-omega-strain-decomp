@@ -5494,6 +5494,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "TextObj_GetLineCount",
+   "symbol": "TextObj_GetLineCount",
+   "unit": "Libs/SFOLib/Source/text",
+   "region_address": "0x003F57A0",
+   "us_address": "0x003D04C0",
+   "size": 888,
+   "carry_status": "absent"
+  },
+  {
    "name": "EnumDef_exportData",
    "symbol": "EnumDef_exportData",
    "unit": "Libs/SFOLib/Source/scriptBase",
@@ -8837,6 +8846,6 @@
    "size": 96
   }
  ],
- "count": 753,
- "bytes": 522988
+ "count": 754,
+ "bytes": 523876
 }

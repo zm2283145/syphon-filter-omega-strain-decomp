@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 145: Mission List frame layout and owned data
+
+`GuiMissionList_9.c` absorbs `GuiMissionList_4.c`, leaving three active
+Mission List sources and retaining the incoming 29-byte matched data
+block in both regions. The `onAdd` local declaration order preserves
+the retail stack slots and register roles. Scoped size optimization
+removes the two alignment NOPs that the shared compiler had inserted.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block
+statuses per region, including the two Korean data anchors. Each
+ByteMatch report now has 3,227 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round145`.
+
 ## Round 144: Actor region reference name
 
 `func_0014D460` is now `Actor_GetRegionTrackedRef` in active source,

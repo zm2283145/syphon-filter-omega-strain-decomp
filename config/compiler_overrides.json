@@ -1453,7 +1453,6 @@
   "Libs/SFOLib/Source/GenInfoObject_7": "cwps2-3.0b38",
   "SFOGame/Source/hotbox": "cwps2-3.0b38",
   "SFOGame/Source/human_7": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionList_4": "cwps2-3.0b38",
   "main/GuiScoresEquip/GuiScoresEquip_2": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd_2": "cwps2-3.0b38",
@@ -1623,5 +1622,6 @@
   "SFOGame/Source/human_18": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
-  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38"
+  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
+  "SFOGame/Source/GuiMissionList_9": "cwps2-3.0b38"
 }

@@ -393709,7 +393709,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/tank/tank_2886D0.c",
+  "file": "src/main/func_002886D0.c",
   "line": 59,
   "before": [
    "",
@@ -393743,7 +393743,7 @@
   ]
  },
  {
-  "file": "src/main/tank/tank_2886D0.c",
+  "file": "src/main/func_002886D0.c",
   "line": 65,
   "before": [
    "#if REGION_KOR",

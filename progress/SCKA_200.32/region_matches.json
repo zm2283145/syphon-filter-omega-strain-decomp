@@ -1860,7 +1860,7 @@
   {
    "name": "GuiTitleScreen_onAdd",
    "symbol": "GuiTitleScreen_onAdd",
-   "unit": "main/tank/tank_2886D0",
+   "unit": "main/func_002886D0",
    "region_address": "0x002889E0",
    "us_address": "0x002888E0",
    "size": 40,
@@ -7795,6 +7795,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "main/func_002886D0",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "main/game/game_5",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -7832,12 +7838,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/scriptManager/scriptManager",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/tank/tank_2886D0",
    "region_address": "0x0012F7A0",
    "size": 120
   }

@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 178: Correct legacy Tank attribution
+
+The recovered `tank.cc` range ends at `0x00287D5C`, before the
+GuiTitleScreen and gameConsole ranges. The fragment at `0x002886D0`
+contains shared vector and string helpers and four GuiTitleScreen
+functions, with no references from the Tank source. Keep the fragment
+intact and name it by address rather than assign it to another module.
+Tank's existing `tank_3.c` is its only active source; the requested
+single-source count is 15 of 36. No source was removed in this round.
+
+The US executable is byte-identical to retail. PAL and Korean
+retain their code matches, hunk preflights, both Korean data anchors,
+weighted data credit, and all 8,466 physical data block statuses per
+region. All three full ByteMatch reports retain 3,217 units and their
+original categories; only the legacy unit's path changed.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round178`.
+
 ## Round 176: GuiOnlineConnect in one source
 
 `GuiOnlineConnect.c` absorbs `GuiOnlineConnect_2.c`. Scoped declarations

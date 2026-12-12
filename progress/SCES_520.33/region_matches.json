@@ -5410,13 +5410,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "unit": "main/func_002886D0",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/tank/tank_2886D0",
+   "unit": "main/gameFrontEnd/gameFrontEnd",
    "region_address": "0x0012F7A0",
    "size": 120
   }

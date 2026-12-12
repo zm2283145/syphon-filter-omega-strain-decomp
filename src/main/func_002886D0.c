@@ -1,5 +1,5 @@
 /*
- * main/tank: 8 files, 002886D0-00288B40
+ * main/func_002886D0: 8 files, 002886D0-00288B40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */

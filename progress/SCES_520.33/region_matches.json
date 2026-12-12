@@ -3939,7 +3939,7 @@
   {
    "name": "globalization_Utf8ToLocal_String",
    "symbol": "globalization_Utf8ToLocal_String",
-   "unit": "Libs/SFOLib/Source/globalization_2",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x0041F810",
    "us_address": "0x003FD740",
    "size": 768,
@@ -3948,7 +3948,7 @@
   {
    "name": "nGlobalization_LoadLevelStrings",
    "symbol": "nGlobalization_LoadLevelStrings",
-   "unit": "Libs/SFOLib/Source/globalization_2",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x0041FD70",
    "us_address": "0x003FDCA0",
    "size": 528,
@@ -3957,7 +3957,7 @@
   {
    "name": "nGlobalization_LoadCommonStrings",
    "symbol": "nGlobalization_LoadCommonStrings",
-   "unit": "Libs/SFOLib/Source/globalization_2",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x00420010",
    "us_address": "0x003FDF40",
    "size": 332,

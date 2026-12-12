@@ -634,20 +634,20 @@
       "D_004E0EC0"
     ]
   },
-  "Libs/SFOLib/Source/globalization_2": {
+  "Libs/SFOLib/Source/globalization": {
     "merge_data/d_00493A20": [
       "dat_00493A20"
     ],
     "merge_data/d_004BE440": [
-      "@387"
+      "@398"
     ],
     "merge_data/d_004BE458": [
-      "@421",
-      "@422"
+      "@432",
+      "@433"
     ],
     "merge_data/d_004BE470": [
-      "@465",
-      "@466"
+      "@476",
+      "@477"
     ]
   },
   "SFOGame/Source/game_11": {

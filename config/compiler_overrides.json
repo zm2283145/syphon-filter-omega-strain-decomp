@@ -1224,7 +1224,7 @@
   "Libs/SFOLib/Source/text_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/DME_3": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_4": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/globalization_2": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/globalization": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",

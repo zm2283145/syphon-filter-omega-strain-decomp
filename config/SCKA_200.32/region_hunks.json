@@ -32258,8 +32258,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 91,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 112,
   "before": [
    "",
    "/* merge_units: begin func_003FD380 */",
@@ -32294,8 +32294,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 100,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 121,
   "before": [
    "#endif",
    "#define CHARMAP_UCOUNT REGION_KSEL(D_0055CA90, KOR_00574728)",
@@ -32328,8 +32328,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 127,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 148,
   "before": [
    "            return 0;",
    "        lo = c1 - 0x40;",
@@ -32362,8 +32362,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 165,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 186,
   "before": [
    "",
    "",
@@ -32396,8 +32396,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 178,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 199,
   "before": [
    "        unsigned char c = *in;",
    "        int idx;",
@@ -32430,8 +32430,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 204,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 225,
   "before": [
    "/* merge_units: end func_003FD550 */",
    "",
@@ -32477,8 +32477,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 233,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 254,
   "before": [
    "    r = t ? t[c & 0xFF] : 0xFF;",
    "    if (r != 0xFF) {",
@@ -32509,8 +32509,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 515,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 540,
   "before": [
    "            Alloc_Lock(9);",
    "        }",
@@ -32543,8 +32543,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 599,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 624,
   "before": [
    "            Alloc_Lock(9);",
    "        }",
@@ -32577,8 +32577,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 613,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 638,
   "before": [
    "    std_vector_pod_int_resize(&D_0055CA70, D_0055CA80, &sp138);",
    "    if (D_0055CA50 == NULL) {",
@@ -32611,8 +32611,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 735,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 760,
   "before": [
    "",
    "    sprintf(sp130, \"%s\\\\COMMON\\\\STRINGS%s.DAT\", arg0, F_(&D_00493A40, (D_0055D470 * 4), int));",
@@ -32645,8 +32645,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 777,
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 802,
   "before": [
    "extern char D_004BE3C8[];",
    "extern char D_004BE3D0[];",
@@ -395662,6 +395662,138 @@
    "static inline void merge_flush_cModeSwitch_33_ctor(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end cModeSwitch_33_ctor */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 83,
+  "before": [
+   "int Libc_Strcpy(char*, int); /* merge_units */",
+   "#define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (int)(a1))) /* merge_units */",
+   "",
+   "",
+   "int globalization_Utf8ToLocal_charP(char* buf)",
+   "{"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    return 1;",
+   "#else"
+  ],
+  "after": [
+   "    SD2D0 s;",
+   "    if (!D_0055D450)",
+   "        return 0;",
+   "    if (!buf || !*buf)",
+   "        return 1;",
+   "    std_basic_string_char_char_traits_char_ctor_charP(&s, buf);"
+  ],
+  "after_new": [
+   "    SD2D0 s;",
+   "    if (!D_0055D450)",
+   "        return 0;",
+   "    if (!buf || !*buf)",
+   "        return 1;",
+   "    std_basic_string_char_char_traits_char_ctor_charP(&s, buf);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 99,
+  "before": [
+   "        String_Dtor(&s, 0);",
+   "        return 0;",
+   "    }",
+   "    Libc_Strcpy(buf, std_basic_string_char_char_traits_char_c_str(&s));",
+   "    String_Dtor(&s, 0);",
+   "    return 1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
+   "#undef Libc_Strcpy /* merge_units */",
+   "static inline void merge_flush_func_003FD2D0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end globalization_Utf8ToLocal_charP */"
+  ],
+  "after_new": [
+   "}",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
+   "#undef Libc_Strcpy /* merge_units */",
+   "static inline void merge_flush_func_003FD2D0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end globalization_Utf8ToLocal_charP */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 364,
+  "before": [
+   "    *ch = c;",
+   "    *len = 1;",
+   "}",
+   "",
+   "int globalization_Utf8ToLocal_String(String* str)",
+   "{"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    return 1;",
+   "#else"
+  ],
+  "after": [
+   "    unsigned int ch;",
+   "    String out;",
+   "    int pos;",
+   "    const unsigned char* p;",
+   "    int n;",
+   "    int len;"
+  ],
+  "after_new": [
+   "    unsigned int ch;",
+   "    String out;",
+   "    int pos;",
+   "    const unsigned char* p;",
+   "    int n;",
+   "    int len;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization.c",
+  "line": 409,
+  "before": [
+   "            pos += n;",
+   "        }",
+   "    }",
+   "    std_basic_string_char_char_traits_char_assign_basicstringR(str, &out);",
+   "    String_Dtor(&out, 0);",
+   "    return 1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "#undef D_0055CA90 /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
+   "static inline void merge_flush_func_003FD740(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end globalization_Utf8ToLocal_String */"
+  ],
+  "after_new": [
+   "}",
+   "#undef D_0055CA90 /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_c_str /* merge_units */",
+   "static inline void merge_flush_func_003FD740(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end globalization_Utf8ToLocal_String */"
   ]
  }
 ]

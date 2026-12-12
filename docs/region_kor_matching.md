@@ -737,12 +737,26 @@ matches, but a data relocation target differs); `mismatch`.
   The widget table at 0x004EE710 and another record at 0x004983F0
   overlap existing matched blocks and are excluded from these anchors.
 
+* **Round 38 (game round 203).** Both Korean Utf8ToLocal overloads
+  return 1 immediately. The eight-byte sequences alone are ambiguous.
+  Each occurs once in its interval between matched neighbors. The
+  following paired calls also identify the two entry points.
+
+  * `globalization_Utf8ToLocal_charP` at 0x00422FF0 corresponds to
+    PAL 0x0041F3A0. The calls are at offsets 0x2F8 in
+    GuiMissionList_onElementRender, 0x94 in GuiScreen_PollLobby and
+    0x2E8 in GuiMenuScreen_JoinGame in both releases.
+  * `globalization_Utf8ToLocal_String` at 0x00423440 corresponds to
+    PAL 0x0041F810. Both releases call it at offset 0x40 in
+    GuiNetContacts_SelectAgentRemove and GuiNetAgencyCell_SelectAgentRemove
+    and at 0x58 in GuiNetAgencyCell_UpdateCellMessage.
+
+  The two Korean bodies total 16 bytes. The regional report uses
+  the US sizes, 0xB0 and 0x300, for 944 weighted code bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
-* `globalization_Utf8ToLocal_charP`/`_String`: Korean converts to 16-bit glyphs (larger
-  rewrites).
-
 * `GuiRadioLog_onAdd`: an extra `nop`.
 * `cMovieSubtitles_NextFrame`: not resolved.
 * `GuiOnlineOfflineSelect_SetOnlineState`/`onAdvanceTime`/`onWake`/`onInput`/`onMessage`:
@@ -771,7 +785,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 37 verifies 747 of 765 region-specific functions and 14,324 of 14,342 overall.
+Round 38 verifies 749 of 765 region-specific functions and 14,326 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

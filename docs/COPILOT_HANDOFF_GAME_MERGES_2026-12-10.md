@@ -14,6 +14,25 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 203: Merge script string lookup and match both Korean UTF-8 wrappers
+
+The base globalization file absorbs part 2, bringing 17 original
+blocks together. Script_GetString stores the input before the
+result. The lookup wrapper forwards the ID and returns the result.
+The inventory now has 545 game files, 274 joins remaining and
+213 of 271 named modules in one file.
+
+Korean round 38 matches both Utf8ToLocal overloads. Each returns
+success immediately. Corresponding calls in three matched PAL and
+Korean functions identify each routine independently. Korea reaches
+749 regional functions with 16 remaining. PAL retains all 485.
+Both hunk preflights, all 117 Korean data anchors and both
+inventories of 8,466 physical blocks pass. The US link matches
+retail byte for byte, all 307 tests pass and all three reports retain
+their categories with 3,190 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round203`.
+
 ## Round 202: Merge guiManager animation cleanup and match Korean widget records
 
 The guiManager base file now includes part 2. The animation vector

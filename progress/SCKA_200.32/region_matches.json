@@ -5764,18 +5764,36 @@
    "carry_status": "absent"
   },
   {
+   "name": "globalization_Utf8ToLocal_charP",
+   "symbol": "globalization_Utf8ToLocal_charP",
+   "unit": "Libs/SFOLib/Source/globalization",
+   "region_address": "0x00422FF0",
+   "us_address": "0x003FD2D0",
+   "size": 8,
+   "carry_status": "absent"
+  },
+  {
    "name": "CharMap_Lookup",
    "symbol": "CharMap_Lookup",
-   "unit": "Libs/SFOLib/Source/globalization_2",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x004233A0",
    "us_address": "0x003FD6B0",
    "size": 152,
    "carry_status": "absent"
   },
   {
+   "name": "globalization_Utf8ToLocal_String",
+   "symbol": "globalization_Utf8ToLocal_String",
+   "unit": "Libs/SFOLib/Source/globalization",
+   "region_address": "0x00423440",
+   "us_address": "0x003FD740",
+   "size": 8,
+   "carry_status": "absent"
+  },
+  {
    "name": "nGlobalization_UnloadLevelStrings",
    "symbol": "nGlobalization_UnloadLevelStrings",
-   "unit": "Libs/SFOLib/Source/globalization_2",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x004235C0",
    "us_address": "0x003FDBB0",
    "size": 236,
@@ -5784,7 +5802,7 @@
   {
    "name": "nGlobalization_LoadLevelStrings",
    "symbol": "nGlobalization_LoadLevelStrings",
-   "unit": "Libs/SFOLib/Source/globalization_2",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x004236B0",
    "us_address": "0x003FDCA0",
    "size": 528,
@@ -5793,7 +5811,7 @@
   {
    "name": "nGlobalization_LoadCommonStrings",
    "symbol": "nGlobalization_LoadCommonStrings",
-   "unit": "Libs/SFOLib/Source/globalization_2",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x00423950",
    "us_address": "0x003FDF40",
    "size": 332,
@@ -8747,6 +8765,6 @@
    "size": 96
   }
  ],
- "count": 747,
- "bytes": 518876
+ "count": 749,
+ "bytes": 518892
 }

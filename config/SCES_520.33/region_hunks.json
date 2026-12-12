@@ -13468,7 +13468,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
-  "line": 82,
+  "line": 81,
   "before": [
    "extern \"C\" {",
    "extern void* D_004FFC04;",
@@ -13502,7 +13502,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
-  "line": 146,
+  "line": 145,
   "before": [
    "    {",
    "        bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x10 && ev->f6 == 0;",
@@ -16872,7 +16872,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 190,
+  "line": 211,
   "before": [
    "extern char* D_0048BC30;",
    "extern int D_0048BC64[5][4];",
@@ -16906,7 +16906,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 236,
+  "line": 257,
   "before": [
    "    if(flags&4) Libc_Strcpy(text,D_0048BC30);",
    "    else {",

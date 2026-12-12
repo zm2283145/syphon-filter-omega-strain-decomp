@@ -2247,7 +2247,7 @@
   {
    "name": "GuiEquipmentSetup_dtor",
    "symbol": "GuiEquipmentSetup_dtor",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
    "region_address": "0x002AEB10",
    "us_address": "0x002A45A0",
    "size": 468,
@@ -2256,7 +2256,7 @@
   {
    "name": "GuiEquipmentSetup_ctor",
    "symbol": "GuiEquipmentSetup_ctor",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
    "region_address": "0x002AED50",
    "us_address": "0x002A47E0",
    "size": 3004,
@@ -4889,12 +4889,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiEquipmentSetup",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },

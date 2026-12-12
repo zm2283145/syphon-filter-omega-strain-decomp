@@ -2796,7 +2796,7 @@
   {
    "name": "GuiEquipmentSetup_dtor",
    "symbol": "GuiEquipmentSetup_dtor",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
    "region_address": "0x002B0880",
    "us_address": "0x002A45A0",
    "size": 468,
@@ -2805,7 +2805,7 @@
   {
    "name": "GuiEquipmentSetup_ctor",
    "symbol": "GuiEquipmentSetup_ctor",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
    "region_address": "0x002B0AC0",
    "us_address": "0x002A47E0",
    "size": 3004,
@@ -2814,7 +2814,7 @@
   {
    "name": "std_vector_imp_cSkaSwitchValue_erase_3",
    "symbol": "std_vector_imp_cSkaSwitchValue_erase_3",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
    "region_address": "0x002B28A0",
    "us_address": "0x002A65C0",
    "size": 336,
@@ -7196,12 +7196,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiEquipmentSetup",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiEquipmentSetup_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },

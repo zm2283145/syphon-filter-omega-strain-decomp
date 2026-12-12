@@ -121024,7 +121024,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
-  "line": 82,
+  "line": 81,
   "before": [
    "extern \"C\" {",
    "extern void* D_004FFC04;",
@@ -121058,7 +121058,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
-  "line": 146,
+  "line": 145,
   "before": [
    "    {",
    "        bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x10 && ev->f6 == 0;",
@@ -121092,7 +121092,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
-  "line": 226,
+  "line": 225,
   "before": [
    "",
    "",
@@ -121126,7 +121126,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
-  "line": 297,
+  "line": 296,
   "before": [
    "            }",
    "            return 1;",
@@ -121166,8 +121166,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiEquipmentSetup_3.c",
-  "line": 58,
+  "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
+  "line": 1431,
   "before": [
    "}",
    "extern \"C\" O002A45A0* GuiEquipmentSetup_dtor(O002A45A0* self, short del)",
@@ -121200,8 +121200,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiEquipmentSetup_3.c",
-  "line": 63,
+  "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
+  "line": 1436,
   "before": [
    "        self->vt = D_004DD7C0;",
    "        Del002A45A0(self->p58, REGION_KSEL(REGION_SEL(0x108, 0x113), 0x113));",
@@ -121234,8 +121234,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiEquipmentSetup_3.c",
-  "line": 448,
+  "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
+  "line": 1801,
   "before": [
    "    self->flags &= ~0x20;",
    "    if (g_GameState == 2) FrontEnd_GetCharacterData(D_004FFC04);",
@@ -121268,8 +121268,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiEquipmentSetup_3.c",
-  "line": 487,
+  "file": "src/SFOGame/Source/GuiEquipmentSetup.c",
+  "line": 1840,
   "before": [
    "        { V4CT v(-4.2f, 5.0f, -2.0f, 1.0f); QAsgB(&self->manPos[0], &v); }",
    "        { V4CT v(-1.4f, 5.0f, -2.0f, 1.0f); QAsgB(&self->manPos[1], &v); }",
@@ -129840,7 +129840,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 190,
+  "line": 211,
   "before": [
    "extern char* D_0048BC30;",
    "extern int D_0048BC64[5][4];",
@@ -129874,7 +129874,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 237,
+  "line": 258,
   "before": [
    "    else {",
    "        int type=D_0048BC64[self->displayMode][column];",

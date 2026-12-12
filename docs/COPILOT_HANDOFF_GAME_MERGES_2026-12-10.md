@@ -14,6 +14,26 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 135: Single-file GUI Equipment Setup and GUI Mission List reduction
+
+`GuiEquipmentSetup.c` absorbs `GuiEquipmentSetup_3.c`, leaving one
+active source and retaining all 24 matched data blocks (418 bytes per
+region). `GuiMissionList.c` absorbs `GuiMissionList_5.c`, leaving four
+active sources and retaining the incoming three matched blocks (116
+bytes per region). Each join prevents pooling of two separate retail
+class-name strings with identical text.
+
+The US executable is byte-identical to retail. In each region, the two
+Equipment Setup owners emitted the same discarded weak `AllocGuard`
+destructor; direct object comparison confirms the merged owner emits
+the identical 120-byte body and eight relocations. The sole regional
+code-receipt change beyond owner moves is therefore the disappearance
+of one duplicate receipt per region. Both Korean data anchors and all
+8,466 physical data block statuses per region are unchanged. The three
+ByteMatch reports have 3,235 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round135`.
+
 ## Round 134: Human and GUI Equipment Setup reductions; animation accessor names
 
 The legacy `human_3.c` absorbs `human_6.c`, leaving 29 active Human

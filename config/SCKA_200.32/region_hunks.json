@@ -2956,7 +2956,7 @@
    " * main/GenInfoObject: range (2 files, 00439D00-0043A030)"
   ],
   "new": [
-   " * Libs/SFOLib/Source/GenInfoObject: 5 files, 0043A810-0043AB20"
+   " * Libs/SFOLib/Source/GenInfoObject: 14 files, 0043A810-0043B6F0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -3682,7 +3682,14 @@
    "/* merge_units: end func_0043AB20 */"
   ],
   "after": [],
-  "after_new": []
+  "after_new": [
+   "",
+   "/* merge_units: begin func_0043ABA0 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\"",
+   "#include \"net_local_id.h\"",
+   "typedef E43AA40 Ent_ABA0;"
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",

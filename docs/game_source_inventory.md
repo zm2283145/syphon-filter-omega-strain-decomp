@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 199 verified | 271 | 212 | 59 | 553 | 282 |
+| Round 200 verified | 271 | 212 | 59 | 551 | 280 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -18,7 +18,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 299 |
-| SFOLib | 70 | 30 | 229 |
+| SFOLib | 70 | 30 | 227 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -29,8 +29,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | 1 | 212 |
 | 2 | 5 |
 | 3 | 13 |
-| 4–5 | 22 |
-| 6–9 | 12 |
+| 4–5 | 23 |
+| 6–9 | 11 |
 | 10 or more | 7 |
 
 ## Still split
@@ -47,7 +47,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/humanIk` | 14 | 9 |
 | `Libs/SFOLib/Source/man` | 8 | 8 |
 | `SFOGame/Source/npc` | 15 | 8 |
-| `Libs/SFOLib/Source/GenInfoObject` | 9 | 7 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 7 |
 | `Libs/SFOLib/Source/xlib` | 7 | 7 |
@@ -56,6 +55,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/particle` | 9 | 6 |
 | `SFOGame/Source/humanCollision` | 9 | 6 |
 | `SFOGame/Source/weapon` | 12 | 6 |
+| `Libs/SFOLib/Source/GenInfoObject` | 9 | 5 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 5 |
@@ -358,8 +358,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/GenInfoObject_2.c`
 - `src/Libs/SFOLib/Source/GenInfoObject_3.c`
 - `src/Libs/SFOLib/Source/GenInfoObject_12.c`
-- `src/Libs/SFOLib/Source/GenInfoObject_16.c`
-- `src/Libs/SFOLib/Source/GenInfoObject_7.c`
 
 ### Libs/SFOLib/Source/globalization
 

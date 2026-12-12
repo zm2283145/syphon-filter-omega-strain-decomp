@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 200: Consolidate GenInfoObject cleanup and locate Korean lobby settings
+
+GenInfoObject part 12 now includes parts 16 and 7. The combined
+file has 14 source blocks. The game inventory has 551 active files,
+280 joins remaining and 212 of 271 named modules in one file.
+
+Korean round 35 confirms 69 lobby records, adding 552 physical and
+weighted bytes. PAL retains all 485 regional functions and Korea
+retains all 746. Both hunk preflights, all 101 Korean data anchors
+and both inventories of 8,466 physical blocks pass. The US link
+matches retail byte for byte, all 307 tests pass and all three
+reports retain their categories with 3,196 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round200`.
+
 ## Round 199: Merge ownership methods and match Korean interface pointers
 
 GenInfoObject part 3 absorbs parts 11 and 8. All six blocks share

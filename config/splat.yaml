@@ -1713,8 +1713,6 @@ segments:
       - [0x339560, c, Libs/SFOLib/Source/GenInfoObject_2]
       - [0x3398E0, c, Libs/SFOLib/Source/GenInfoObject_3]
       - [0x33A810, c, Libs/SFOLib/Source/GenInfoObject_12]
-      - [0x33ABA0, c, Libs/SFOLib/Source/GenInfoObject_16]
-      - [0x33B180, c, Libs/SFOLib/Source/GenInfoObject_7]
       - [0x33B910, c, Libs/SFOLib/Source/guiScrollBarWidget]
       - [0x33C0B0, c, Libs/SFOLib/Source/guiBitmapWidget]
       - [0x33D730, c, Libs/SFOLib/Source/guiMLTextWidget]

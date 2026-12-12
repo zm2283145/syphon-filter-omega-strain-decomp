@@ -712,6 +712,13 @@ matches, but a data relocation target differs); `mismatch`.
   location for `D_00492640` at `0x0049EEF0` overlaps a credited
   block and remains excluded from the anchors.
 
+* **Round 35 (game round 200).** The 69 eight-byte lobby settings
+  from US `0x00497728` through `0x00497948` match Korean records
+  from `0x0049FE20` through `0x004A0040`. Each address comes from
+  a pair of instructions in matched code. Repeated values alone
+  could not establish placement. The compiled data checks confirm
+  all 552 bytes, resolving 61 ambiguous and eight unplaced blocks.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -746,7 +753,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 34 verifies 746 of 765 region-specific functions and 14,323 of 14,342 overall.
+Round 35 verifies 746 of 765 region-specific functions and 14,323 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

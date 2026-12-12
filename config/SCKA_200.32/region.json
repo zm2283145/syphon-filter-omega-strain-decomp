@@ -196,6 +196,420 @@
       "us_address": "0x00497978",
       "region_address": "0x0049FC68",
       "evidence": "Matched Korean GuiStartMenu_onAdd loads the \"label_paused\" pointer at 0x00377758 and 0x0037775C."
+    },
+    {
+      "symbol": "D_00497728",
+      "us_address": "0x00497728",
+      "region_address": "0x0049FE20",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CA68 and 0x0037CA70."
+    },
+    {
+      "symbol": "D_00497730",
+      "us_address": "0x00497730",
+      "region_address": "0x0049FE28",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CA44 and 0x0037CA48."
+    },
+    {
+      "symbol": "D_00497738",
+      "us_address": "0x00497738",
+      "region_address": "0x0049FE30",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CA58 and 0x0037CA5C."
+    },
+    {
+      "symbol": "D_00497740",
+      "us_address": "0x00497740",
+      "region_address": "0x0049FE38",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CAB0 and 0x0037CAB8."
+    },
+    {
+      "symbol": "D_00497748",
+      "us_address": "0x00497748",
+      "region_address": "0x0049FE40",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CA8C and 0x0037CA90."
+    },
+    {
+      "symbol": "D_00497750",
+      "us_address": "0x00497750",
+      "region_address": "0x0049FE48",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CAA0 and 0x0037CAA4."
+    },
+    {
+      "symbol": "D_00497758",
+      "us_address": "0x00497758",
+      "region_address": "0x0049FE50",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CAF8 and 0x0037CB00."
+    },
+    {
+      "symbol": "D_00497760",
+      "us_address": "0x00497760",
+      "region_address": "0x0049FE58",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CAD4 and 0x0037CAD8."
+    },
+    {
+      "symbol": "D_00497768",
+      "us_address": "0x00497768",
+      "region_address": "0x0049FE60",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CAE8 and 0x0037CAEC."
+    },
+    {
+      "symbol": "D_00497770",
+      "us_address": "0x00497770",
+      "region_address": "0x0049FE68",
+      "evidence": "Matched SFOLobby_HandleOverflowJoinChannel references the same eight-byte record at Korean instructions 0x0038B294 and 0x0038B2B0."
+    },
+    {
+      "symbol": "D_00497778",
+      "us_address": "0x00497778",
+      "region_address": "0x0049FE70",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CB1C and 0x0037CB20."
+    },
+    {
+      "symbol": "D_00497780",
+      "us_address": "0x00497780",
+      "region_address": "0x0049FE78",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CB30 and 0x0037CB34."
+    },
+    {
+      "symbol": "D_00497788",
+      "us_address": "0x00497788",
+      "region_address": "0x0049FE80",
+      "evidence": "Matched SFOLobby_LobbyScreenIntel references the same eight-byte record at Korean instructions 0x0038ADEC and 0x0038ADF0."
+    },
+    {
+      "symbol": "D_00497790",
+      "us_address": "0x00497790",
+      "region_address": "0x0049FE88",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CB64 and 0x0037CB68."
+    },
+    {
+      "symbol": "D_00497798",
+      "us_address": "0x00497798",
+      "region_address": "0x0049FE90",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CB78 and 0x0037CB7C."
+    },
+    {
+      "symbol": "D_004977A0",
+      "us_address": "0x004977A0",
+      "region_address": "0x0049FE98",
+      "evidence": "Matched SFOLobby_LobbyUpdateGameList references the same eight-byte record at Korean instructions 0x0038A234 and 0x0038A238."
+    },
+    {
+      "symbol": "D_004977A8",
+      "us_address": "0x004977A8",
+      "region_address": "0x0049FEA0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CBAC and 0x0037CBB0."
+    },
+    {
+      "symbol": "D_004977B0",
+      "us_address": "0x004977B0",
+      "region_address": "0x0049FEA8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CBC0 and 0x0037CBC4."
+    },
+    {
+      "symbol": "D_004977B8",
+      "us_address": "0x004977B8",
+      "region_address": "0x0049FEB0",
+      "evidence": "Matched SFOLobby_ContactScreenIntel references the same eight-byte record at Korean instructions 0x003874C0 and 0x003874C4."
+    },
+    {
+      "symbol": "D_004977C0",
+      "us_address": "0x004977C0",
+      "region_address": "0x0049FEB8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CBF4 and 0x0037CBF8."
+    },
+    {
+      "symbol": "D_004977C8",
+      "us_address": "0x004977C8",
+      "region_address": "0x0049FEC0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CC08 and 0x0037CC0C."
+    },
+    {
+      "symbol": "D_004977D0",
+      "us_address": "0x004977D0",
+      "region_address": "0x0049FEC8",
+      "evidence": "Matched SFOLobby_ContactScreenIntel references the same eight-byte record at Korean instructions 0x00387528 and 0x0038752C."
+    },
+    {
+      "symbol": "D_004977D8",
+      "us_address": "0x004977D8",
+      "region_address": "0x0049FED0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CC3C and 0x0037CC40."
+    },
+    {
+      "symbol": "D_004977E0",
+      "us_address": "0x004977E0",
+      "region_address": "0x0049FED8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CC50 and 0x0037CC54."
+    },
+    {
+      "symbol": "D_004977E8",
+      "us_address": "0x004977E8",
+      "region_address": "0x0049FEE0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CCA8 and 0x0037CCB0."
+    },
+    {
+      "symbol": "D_004977F0",
+      "us_address": "0x004977F0",
+      "region_address": "0x0049FEE8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CC84 and 0x0037CC88."
+    },
+    {
+      "symbol": "D_004977F8",
+      "us_address": "0x004977F8",
+      "region_address": "0x0049FEF0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CC98 and 0x0037CC9C."
+    },
+    {
+      "symbol": "D_00497800",
+      "us_address": "0x00497800",
+      "region_address": "0x0049FEF8",
+      "evidence": "Matched SFOLobby_CellContainsAgent references the same eight-byte record at Korean instructions 0x003836A8 and 0x003836AC."
+    },
+    {
+      "symbol": "D_00497808",
+      "us_address": "0x00497808",
+      "region_address": "0x0049FF00",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CCCC and 0x0037CCD0."
+    },
+    {
+      "symbol": "D_00497810",
+      "us_address": "0x00497810",
+      "region_address": "0x0049FF08",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CCE0 and 0x0037CCE4."
+    },
+    {
+      "symbol": "D_00497818",
+      "us_address": "0x00497818",
+      "region_address": "0x0049FF10",
+      "evidence": "Matched SFOLobby_CellContainsAgent references the same eight-byte record at Korean instructions 0x003836EC and 0x003836F0."
+    },
+    {
+      "symbol": "D_00497820",
+      "us_address": "0x00497820",
+      "region_address": "0x0049FF18",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CD14 and 0x0037CD18."
+    },
+    {
+      "symbol": "D_00497828",
+      "us_address": "0x00497828",
+      "region_address": "0x0049FF20",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CD28 and 0x0037CD2C."
+    },
+    {
+      "symbol": "D_00497830",
+      "us_address": "0x00497830",
+      "region_address": "0x0049FF28",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CD80 and 0x0037CD88."
+    },
+    {
+      "symbol": "D_00497838",
+      "us_address": "0x00497838",
+      "region_address": "0x0049FF30",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CD5C and 0x0037CD60."
+    },
+    {
+      "symbol": "D_00497840",
+      "us_address": "0x00497840",
+      "region_address": "0x0049FF38",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CD70 and 0x0037CD74."
+    },
+    {
+      "symbol": "D_00497848",
+      "us_address": "0x00497848",
+      "region_address": "0x0049FF40",
+      "evidence": "Matched SFOLobby_FindAgentInfo references the same eight-byte record at Korean instructions 0x0038A430 and 0x0038A434."
+    },
+    {
+      "symbol": "D_00497850",
+      "us_address": "0x00497850",
+      "region_address": "0x0049FF48",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CDA4 and 0x0037CDA8."
+    },
+    {
+      "symbol": "D_00497858",
+      "us_address": "0x00497858",
+      "region_address": "0x0049FF50",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CDB8 and 0x0037CDBC."
+    },
+    {
+      "symbol": "D_00497860",
+      "us_address": "0x00497860",
+      "region_address": "0x0049FF58",
+      "evidence": "Matched SFOLobby_CollectGameInfo references the same eight-byte record at Korean instructions 0x003882E4 and 0x003882EC."
+    },
+    {
+      "symbol": "D_00497868",
+      "us_address": "0x00497868",
+      "region_address": "0x0049FF60",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CDEC and 0x0037CDF0."
+    },
+    {
+      "symbol": "D_00497870",
+      "us_address": "0x00497870",
+      "region_address": "0x0049FF68",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CE00 and 0x0037CE04."
+    },
+    {
+      "symbol": "D_00497878",
+      "us_address": "0x00497878",
+      "region_address": "0x0049FF70",
+      "evidence": "Matched SFOLobby_CollectGameInfo references the same eight-byte record at Korean instructions 0x003883D4 and 0x003883D8."
+    },
+    {
+      "symbol": "D_00497880",
+      "us_address": "0x00497880",
+      "region_address": "0x0049FF78",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CE34 and 0x0037CE38."
+    },
+    {
+      "symbol": "D_00497888",
+      "us_address": "0x00497888",
+      "region_address": "0x0049FF80",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CE48 and 0x0037CE4C."
+    },
+    {
+      "symbol": "D_00497890",
+      "us_address": "0x00497890",
+      "region_address": "0x0049FF88",
+      "evidence": "Matched SFOLobby_ContactGetInvites references the same eight-byte record at Korean instructions 0x00386EB0 and 0x00386EB8."
+    },
+    {
+      "symbol": "D_00497898",
+      "us_address": "0x00497898",
+      "region_address": "0x0049FF90",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CE7C and 0x0037CE80."
+    },
+    {
+      "symbol": "D_004978A0",
+      "us_address": "0x004978A0",
+      "region_address": "0x0049FF98",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CE90 and 0x0037CE94."
+    },
+    {
+      "symbol": "D_004978A8",
+      "us_address": "0x004978A8",
+      "region_address": "0x0049FFA0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CF30 and 0x0037CF38."
+    },
+    {
+      "symbol": "D_004978B0",
+      "us_address": "0x004978B0",
+      "region_address": "0x0049FFA8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CF0C and 0x0037CF10."
+    },
+    {
+      "symbol": "D_004978B8",
+      "us_address": "0x004978B8",
+      "region_address": "0x0049FFB0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CF20 and 0x0037CF24."
+    },
+    {
+      "symbol": "D_004978C0",
+      "us_address": "0x004978C0",
+      "region_address": "0x0049FFB8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CF78 and 0x0037CF80."
+    },
+    {
+      "symbol": "D_004978C8",
+      "us_address": "0x004978C8",
+      "region_address": "0x0049FFC0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CF54 and 0x0037CF58."
+    },
+    {
+      "symbol": "D_004978D0",
+      "us_address": "0x004978D0",
+      "region_address": "0x0049FFC8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CF68 and 0x0037CF6C."
+    },
+    {
+      "symbol": "D_004978D8",
+      "us_address": "0x004978D8",
+      "region_address": "0x0049FFD0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CFC0 and 0x0037CFC8."
+    },
+    {
+      "symbol": "D_004978E0",
+      "us_address": "0x004978E0",
+      "region_address": "0x0049FFD8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CF9C and 0x0037CFA0."
+    },
+    {
+      "symbol": "D_004978E8",
+      "us_address": "0x004978E8",
+      "region_address": "0x0049FFE0",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CFB0 and 0x0037CFB4."
+    },
+    {
+      "symbol": "D_004978F0",
+      "us_address": "0x004978F0",
+      "region_address": "0x0049FFE8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D040 and 0x0037D044."
+    },
+    {
+      "symbol": "D_004978F8",
+      "us_address": "0x004978F8",
+      "region_address": "0x0049FFF0",
+      "evidence": "Matched ParseSystemMessage references the same eight-byte record at Korean instructions 0x0037F8F8 and 0x0037F8FC."
+    },
+    {
+      "symbol": "D_00497900",
+      "us_address": "0x00497900",
+      "region_address": "0x0049FFF8",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D074 and 0x0037D078."
+    },
+    {
+      "symbol": "D_00497908",
+      "us_address": "0x00497908",
+      "region_address": "0x004A0000",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D088 and 0x0037D08C."
+    },
+    {
+      "symbol": "D_00497910",
+      "us_address": "0x00497910",
+      "region_address": "0x004A0008",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D0E0 and 0x0037D0E8."
+    },
+    {
+      "symbol": "D_00497918",
+      "us_address": "0x00497918",
+      "region_address": "0x004A0010",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D0BC and 0x0037D0C0."
+    },
+    {
+      "symbol": "D_00497920",
+      "us_address": "0x00497920",
+      "region_address": "0x004A0018",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D0D0 and 0x0037D0D4."
+    },
+    {
+      "symbol": "D_00497928",
+      "us_address": "0x00497928",
+      "region_address": "0x004A0020",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D128 and 0x0037D12C."
+    },
+    {
+      "symbol": "D_00497930",
+      "us_address": "0x00497930",
+      "region_address": "0x004A0028",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037D118 and 0x0037D11C."
+    },
+    {
+      "symbol": "D_00497938",
+      "us_address": "0x00497938",
+      "region_address": "0x004A0030",
+      "evidence": "Matched SFOLobby_Callback_GetGames_44FA70 references the same eight-byte record at Korean instructions 0x003891F0 and 0x003891F8."
+    },
+    {
+      "symbol": "D_00497940",
+      "us_address": "0x00497940",
+      "region_address": "0x004A0038",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CEC4 and 0x0037CEC8."
+    },
+    {
+      "symbol": "D_00497948",
+      "us_address": "0x00497948",
+      "region_address": "0x004A0040",
+      "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CED8 and 0x0037CEDC."
     }
   ]
 }

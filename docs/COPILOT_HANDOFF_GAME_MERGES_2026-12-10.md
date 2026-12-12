@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 143: Human priority-history name
+
+`func_0019F7E0` is now `Actor_ResetPriorityHistoryTail` in active
+source and all three symbol maps. `cHuman_ActionModes_NextFrame`
+shifts the history and invokes it on the incoming record; the helper
+clears only that record's two trailing words.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved all code matches and all 8,466 physical data block statuses
+per region, including the two Korean data anchors. Each refreshed
+ByteMatch report still has 3,228 units. No merge candidate from this
+round was applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round143`.
+
 ## Round 142: Keyboard and legacy data
 
 `src/SFOGame/Source/GuiKeyboard.c` absorbs the legacy

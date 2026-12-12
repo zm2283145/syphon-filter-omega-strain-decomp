@@ -189,9 +189,9 @@ struct E7PS2* Actor_ShiftPriorityHistory(struct E7PS2* dst, struct E7PS2* src); 
 
 
 #if 0 /* merge_units */
-extern void func_0019F7E0(void* a);
+extern void Actor_ResetPriorityHistoryTail(void* a);
 #endif /* merge_units */
-void func_0019F7E0(); /* merge_units */
+void Actor_ResetPriorityHistoryTail(); /* merge_units */
 
 
 
@@ -226,7 +226,7 @@ void cHuman_ActionModes_NextFrame(C3Ag19F* p, float dt)
     int i;
     Actor_ShiftPriorityHistory((char*)p + 0x3234, (char*)p + 0x3220);
     Actor_ShiftPriorityHistory((char*)p + 0x3220, (char*)p + 0x320C);
-    func_0019F7E0((char*)p + 0x320C);
+    Actor_ResetPriorityHistoryTail((char*)p + 0x320C);
     cBitArray_34_opAssign((char*)p + 0x3258, (char*)p + 0x3250);
     cBitArray_34_opAssign((char*)p + 0x3250, (char*)p + 0x3248);
     Actor_ReactToActionChanges(p);
@@ -252,7 +252,7 @@ int* cBitArray_34_opAssign(int* dst, int* src) {
     return dst;
 }
 
-void func_0019F7E0(char* self) {
+void Actor_ResetPriorityHistoryTail(char* self) {
     *(int*)(self + 12) = 0;
     *(int*)(self + 16) = 0;
 }

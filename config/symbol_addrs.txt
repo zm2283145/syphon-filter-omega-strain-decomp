@@ -3143,6 +3143,7 @@ cHuman_FlashlightIsOn = 0x00199740; // type:func
 Actor_LandDead = 0x0019E670; // type:func
 cVector_InverseRotate_cMatrixR = 0x0019F2A0; // type:func
 cBitArray_34_opAssign = 0x0019F7C0; // type:func
+Actor_ResetPriorityHistoryTail = 0x0019F7E0; // type:func
 Actor_ShiftPriorityHistory = 0x0019F7F0; // type:func
 Actor_ReactToActionChanges = 0x0019F890; // type:func
 cSkaAnimAnchor_TreeNode_GetSkeletonTarget_WorldSpace = 0x001A0110; // type:func

@@ -151,7 +151,7 @@ extern G3DE00* Gui_Canvas(void);
 #define Gui_Canvas() ((G3DE00 *)Gui_Canvas()) /* merge_units */
 
 struct Pair;
-extern void* func_0033DEF0(struct Pair* key);
+extern void* Pair_GetSecondPayload(struct Pair* key);
 #if 0 /* merge_units */
 extern int cDME_GetLobby(void);
 #endif /* merge_units */
@@ -168,7 +168,7 @@ void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self, float dt)
     G3DE00* g;
     int on;
     int i;
-    on = *(T3DE00**)func_0033DEF0((struct Pair*)Gui_Canvas()->key) == self;
+    on = *(T3DE00**)Pair_GetSecondPayload((struct Pair*)Gui_Canvas()->key) == self;
     g = Gui_Canvas();
     if (on)
         g->flags |= 3;
@@ -204,7 +204,7 @@ void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self)
     int on;
     int i;
     GuiLobbyScreen_onAdvanceTime(self);
-    on = *(T3DE00**)func_0033DEF0((struct Pair*)Gui_Canvas()->key) == self;
+    on = *(T3DE00**)Pair_GetSecondPayload((struct Pair*)Gui_Canvas()->key) == self;
     g = Gui_Canvas();
     if (on)
         g->flags |= 3;
@@ -238,7 +238,7 @@ static inline void merge_flush_func_0033DE00(void) {} /* merge_units */
 #include "loose03_types.h"
 
 /* Payload (+8) of the node held at +4. */
-void* func_0033DEF0(Pair* self) {
+void* Pair_GetSecondPayload(Pair* self) {
     return (char*)self->second + 8;
 }
 static inline void merge_flush_func_0033DEF0(void) {} /* merge_units */

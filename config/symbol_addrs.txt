@@ -6291,6 +6291,7 @@ GuiMissionLobbyScreen_onWake = 0x0033F110; // type:func
 GuiMissionLobbyScreen_onSleep = 0x0033F050; // type:func
 GuiMissionLobbyScreen_onInput = 0x0033DA00; // type:func
 GuiMissionLobbyScreen_onAdvanceTime = 0x0033DE00; // type:func
+Pair_GetSecondPayload = 0x0033DEF0; // type:func
 GuiMissionLobbyScreen_onMessage = 0x0033DF00; // type:func
 GuiMissionLobbyScreen_SelectAgentChat = 0x0033EE40; // type:func
 GuiMissionLobbyScreen_SelectAgentInfo = 0x0033E410; // type:func

@@ -17002,7 +17002,7 @@
    "    G3DE00* g;",
    "    int on;",
    "    int i;",
-   "    on = *(T3DE00**)func_0033DEF0((struct Pair*)Gui_Canvas()->key) == self;",
+   "    on = *(T3DE00**)Pair_GetSecondPayload((struct Pair*)Gui_Canvas()->key) == self;",
    "    g = Gui_Canvas();",
    "    if (on)",
    "        g->flags |= 3;",
@@ -31672,7 +31672,7 @@
    "typedef struct StrC3E0 { int a[4]; } StrC3E0;",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(StrC3E0*, char*);",
    "extern char* std_basic_string_char_char_traits_char_c_str(StrC3E0*);",
-   "extern void String_Dtor(StrC3E0*, int);",
+   "extern void* String_Dtor(void* s, short flags);",
    "extern void func_pal_0041ED90(StrC3E0*);",
    "#endif"
   ],
@@ -31695,7 +31695,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_4.c",
-  "line": 197,
+  "line": 204,
   "before": [
    "extern void func_pal_0041ED90(StrC3E0*);",
    "#endif",
@@ -31738,7 +31738,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_4.c",
-  "line": 215,
+  "line": 234,
   "before": [
    "        cGameOptions_Load(g_OptionsRecord);",
    "        o->b2C = 0;",
@@ -31770,7 +31770,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_4.c",
-  "line": 360,
+  "line": 380,
   "before": [
    "    unsigned char b264, b265;",
    "    char p266[2];",
@@ -31805,7 +31805,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_4.c",
-  "line": 365,
+  "line": 385,
   "before": [
    "    unsigned char b2EC;",
    "#if REGION_PAL",
@@ -31837,7 +31837,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_4.c",
-  "line": 419,
+  "line": 439,
   "before": [
    "    o->i30C = -1;",
    "    o->i308 = 0;",
@@ -32705,8 +32705,8 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 768,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 1254,
   "before": [
    "    int a;",
    "    int b;",
@@ -32739,8 +32739,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 817,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 1303,
   "before": [
    "{",
    "    Node_CE1A0* n;",
@@ -32773,8 +32773,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 830,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 1316,
   "before": [
    "        v->a = value->a;",
    "        v->b = value->b;",

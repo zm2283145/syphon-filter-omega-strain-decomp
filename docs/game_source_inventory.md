@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 140 verified | 271 | 207 | 64 | 586 | 315 |
+| Round 141 verified | 271 | 207 | 64 | 585 | 314 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 119 | 32 | 313 |
+| SFOGame | 119 | 32 | 312 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -61,7 +61,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 5 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 5 |
-| `SFOGame/Source/gameFrontEnd` | 6 | 5 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/hotbox` | 7 | 5 |
 | `SFOGame/Source/tank` | 7 | 5 |
@@ -77,6 +76,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
 | `SFOGame/Source/ai` | 5 | 4 |
+| `SFOGame/Source/gameFrontEnd` | 6 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
 | `SFOGame/Source/GuiKeyboard` | 8 | 4 |
 | `SFOGame/Source/GuiMissionList` | 6 | 4 |
@@ -642,7 +642,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/main/gameFrontEnd/gameFrontEnd.c`
 - `src/SFOGame/Source/gameFrontEnd.c`
 - `src/SFOGame/Source/gameFrontEnd_4.c`
-- `src/SFOGame/Source/gameFrontEnd_2.c`
 - `src/main/gameFrontEnd/gameFrontEnd_3.c`
 
 ### SFOGame/Source/GameGOBJ

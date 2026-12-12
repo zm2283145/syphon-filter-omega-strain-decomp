@@ -130036,7 +130036,7 @@
    "    G3DE00* g;",
    "    int on;",
    "    int i;",
-   "    on = *(T3DE00**)func_0033DEF0((struct Pair*)Gui_Canvas()->key) == self;"
+   "    on = *(T3DE00**)Pair_GetSecondPayload((struct Pair*)Gui_Canvas()->key) == self;"
   ],
   "after_new": [
    "void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self, float dt)",
@@ -130044,7 +130044,7 @@
    "    G3DE00* g;",
    "    int on;",
    "    int i;",
-   "    on = *(T3DE00**)func_0033DEF0((struct Pair*)Gui_Canvas()->key) == self;"
+   "    on = *(T3DE00**)Pair_GetSecondPayload((struct Pair*)Gui_Canvas()->key) == self;"
   ]
  },
  {
@@ -186004,9 +186004,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 488,
   "before": [
+   "}",
+   "static inline void merge_flush_func_002CC6D0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_002CC6D0 */",
+   "",
    "/*"
   ],
   "old": [
@@ -186033,8 +186038,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 48,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 532,
   "before": [
    "        if (deleteFlag > 0)",
    "            operator_delete(self);",
@@ -186065,8 +186070,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 49,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 533,
   "before": [
    "            operator_delete(self);",
    "    }",
@@ -186097,8 +186102,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 84,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 567,
   "before": [
    "        if (deleteFlag > 0)",
    "            operator_delete(self);",
@@ -186129,8 +186134,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 85,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 568,
   "before": [
    "            operator_delete(self);",
    "    }",
@@ -186161,8 +186166,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 118,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 601,
   "before": [
    "        o->text = -1;",
    "        o->index = -1;",
@@ -186195,8 +186200,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 128,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 611,
   "before": [
    "/* merge_units: begin func_002CC8E0 */",
    "#pragma push /* merge_units */",
@@ -186230,8 +186235,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 146,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 629,
   "before": [
    "            return;",
    "        }",
@@ -186262,8 +186267,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 147,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 630,
   "before": [
    "        }",
    "    }",
@@ -186294,10 +186299,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 212,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 694,
   "before": [
-   "extern int Gui_Canvas(void);",
+   "typedef struct LColl { int w[3]; } LColl;",
    "extern void std_list_deleter_voidPtr_ctor_void(void* LColl);",
    "extern void std_list_deleter_voidPtr_begin_void(LIt* out, void* list);",
    "extern void std_list_GuiWidgetPtr_generic_iterator_ctor(LIt* out, LIt* in);",
@@ -186326,8 +186331,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 214,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 696,
   "before": [
    "extern void std_list_deleter_voidPtr_begin_void(LIt* out, void* list);",
    "extern void std_list_GuiWidgetPtr_generic_iterator_ctor(LIt* out, LIt* in);",
@@ -186362,8 +186367,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 220,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 702,
   "before": [
    "#endif /* merge_units */",
    "FeListPos * std_list_GuiWidgetPtr_push_back_GuiWidgetPR(); /* merge_units */",
@@ -186398,8 +186403,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 226,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 708,
   "before": [
    "#endif /* merge_units */",
    "void * cLListIterator_GuiWidgetPtr_ctor_void(); /* merge_units */",
@@ -186434,8 +186439,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 232,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 714,
   "before": [
    "#endif /* merge_units */",
    "void cLList_GuiWidgetPtr_Begin(); /* merge_units */",
@@ -186468,8 +186473,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 238,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 720,
   "before": [
    "#endif /* merge_units */",
    "float * cLListIterator_GuiWidgetPtr_opAssign(); /* merge_units */",
@@ -186500,8 +186505,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 240,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 722,
   "before": [
    "",
    "",
@@ -186536,8 +186541,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 246,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 728,
   "before": [
    "#endif /* merge_units */",
    "int * cLListIterator_GuiWidgetPtr_opMul(); /* merge_units */",
@@ -186572,8 +186577,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 252,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 734,
   "before": [
    "#endif /* merge_units */",
    "FeListPos * cLListIterator_GuiWidgetPtr_opInc(); /* merge_units */",
@@ -186606,8 +186611,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 257,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 739,
   "before": [
    "extern void cLListIterator_GuiWidgetPtr_ctor_cLListIteratorR(LIt* dst, LIt* src);",
    "#endif /* merge_units */",
@@ -186638,8 +186643,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 258,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 740,
   "before": [
    "#endif /* merge_units */",
    "Word * cLListIterator_GuiWidgetPtr_ctor_cLListIteratorR(); /* merge_units */",
@@ -186672,8 +186677,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 316,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 798,
   "before": [
    "            cLListIterator_GuiWidgetPtr_ctor_listR(&last2, &etmp2);",
    "        }",
@@ -186704,8 +186709,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 358,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 840,
   "before": [
    "",
    "/* Deleting destructor that runs the base destructor. */",
@@ -186952,7 +186957,7 @@
    "typedef struct KStr_2CC3E0 { char pad[0x10]; } KStr_2CC3E0;",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(KStr_2CC3E0* s, char* text);",
    "extern char* std_basic_string_char_char_traits_char_c_str(KStr_2CC3E0* s);",
-   "extern void String_Dtor(KStr_2CC3E0* s, int flags);",
+   "extern void* String_Dtor(void* s, short flags);",
    "extern void KOR_004229E0(KStr_2CC3E0* s);",
    "#endif"
   ],
@@ -186961,7 +186966,7 @@
    "typedef struct StrC3E0 { int a[4]; } StrC3E0;",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(StrC3E0*, char*);",
    "extern char* std_basic_string_char_char_traits_char_c_str(StrC3E0*);",
-   "extern void String_Dtor(StrC3E0*, int);",
+   "extern void* String_Dtor(void* s, short flags);",
    "extern void func_pal_0041ED90(StrC3E0*);"
   ],
   "after_new": [
@@ -186969,7 +186974,7 @@
    "typedef struct StrC3E0 { int a[4]; } StrC3E0;",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(StrC3E0*, char*);",
    "extern char* std_basic_string_char_char_traits_char_c_str(StrC3E0*);",
-   "extern void String_Dtor(StrC3E0*, int);",
+   "extern void* String_Dtor(void* s, short flags);",
    "extern void func_pal_0041ED90(StrC3E0*);"
   ]
  },
@@ -187871,8 +187876,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 768,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 1254,
   "before": [
    "    int a;",
    "    int b;",
@@ -187905,8 +187910,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 817,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 1303,
   "before": [
    "{",
    "    Node_CE1A0* n;",
@@ -187939,8 +187944,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
-  "line": 830,
+  "file": "src/SFOGame/Source/gameFrontEnd_4.c",
+  "line": 1316,
   "before": [
    "        v->a = value->a;",
    "        v->b = value->b;",

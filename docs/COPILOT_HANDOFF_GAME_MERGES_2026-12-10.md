@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 141: Game Front End reduction and GUI pair accessor name
+
+`gameFrontEnd_4.c` absorbs `gameFrontEnd_2.c`, leaving four active
+Game Front End sources and retaining nine incoming matched blocks
+(263 bytes per region). The merge keeps the original destructor caller
+views, including the regional string helpers and their hunk anchors.
+
+`func_0033DEF0` is now `Pair_GetSecondPayload` in active source and all
+three symbol maps. Both callers use the returned second-node payload
+to compare the GUI canvas key against their own widget.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block
+statuses per region, including the two Korean data anchors. Each
+ByteMatch report now has 3,229 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round141`.
+
 ## Round 140: Hotbox bounds and owned data
 
 `hotbox_3.c` absorbs `hotbox_2.c`, leaving five active Hotbox sources

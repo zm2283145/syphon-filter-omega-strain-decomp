@@ -1192,7 +1192,6 @@
   "SFOGame/Source/BeamMsg": "cwps2-3.0b38",
   "SFOGame/Source/GuiChatWindow": "cwps2-3.0b38",
   "SFOGame/Source/NetAimWeapon": "cwps2-3.0b38",
-  "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "lib/medius/medius_5": "ee-gcc2.96-G0",
   "lib/medius/medius_7": "ee-gcc2.96-G0",
   "lib/medius/medius_19": "ee-gcc2.96-G0",
@@ -1241,7 +1240,6 @@
   "SFOGame/Source/machine_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/globalization_2": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
-  "SFOGame/Source/gameFrontEnd_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",
   "SFOGame/Source/game_11": "cwps2-3.0b38",
@@ -1625,5 +1623,6 @@
   "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_14": "cwps2-3.0b38",
   "SFOGame/Source/human_18": "cwps2-3.0b38",
-  "SFOGame/Source/hotbox_3": "cwps2-3.0b38"
+  "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
+  "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38"
 }

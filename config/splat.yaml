@@ -933,7 +933,6 @@ segments:
       - [0x1C7C00, c, main/gameFrontEnd/gameFrontEnd]
       - [0x1C84B0, c, SFOGame/Source/gameFrontEnd]
       - [0x1CC0B0, c, SFOGame/Source/gameFrontEnd_4]
-      - [0x1CC730, c, SFOGame/Source/gameFrontEnd_2]
       - [0x1CE420, c, main/gameFrontEnd/gameFrontEnd_3]
       - [0x1CE748, c, lib/medius/medius]
       - [0x1CEBB0, c, lib/medius/medius_2CEBB0]

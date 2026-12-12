@@ -2193,7 +2193,7 @@
   {
    "name": "std_list_deleter_MessageBoxEntry_insert",
    "symbol": "std_list_deleter_MessageBoxEntry_insert",
-   "unit": "SFOGame/Source/gameFrontEnd_2",
+   "unit": "SFOGame/Source/gameFrontEnd_4",
    "region_address": "0x002AAC00",
    "us_address": "0x002CE1A0",
    "size": 424,
@@ -5152,7 +5152,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/gameFrontEnd_2",
+   "unit": "SFOGame/Source/gameFrontEnd_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },

@@ -182,12 +182,14 @@ sizes and categories. The `main` category is named after the serial.
 * Unit data is the US matched data scaled by the share of the unit's
   data-section bytes found intact. This is all-or-nothing per section.
   Region-specific data can also count when `region_match.py check` verifies
-  the entire compiled symbol, including each relocation, at an independently
-  anchored retail address. Add the symbol, US data-block start, region
+  the entire compiled symbol or pooled literal section, including each relocation, at an independently
+  anchored retail address. Add `symbol` or `section`, US data-block start, region
   address, and evidence for the placement to `data_anchors` in the
   region's `region.json`. The generated `data_matches` receipt follows the
   US data block across source merges and cannot replace or overlap an
-  existing match. The per-unit weighting is unchanged.
+  existing match. For changes in size, specify `region_size` in bytes. The
+  checker requires the full regional extent and checks it for overlap, even
+  when carry-over already found a prefix at the same start. US weights remain unchanged.
 * Two extra categories split the code:
   * `region_specific` ("<serial> region-specific code") holds every function
     whose US bytes are `absent` from the region or that matched only as
@@ -206,9 +208,9 @@ These totals do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,174 / 3,175 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 332,158 / 339,664 | 3,010 / 3,175 |
-| `SCKA_200.32` | 14,338 / 14,342 | 3,645,692 / 3,659,108 | 332,012 / 339,664 | 3,002 / 3,175 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,664 / 339,664 | 3,174 / 3,174 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 335,158 / 339,664 | 3,014 / 3,174 |
+| `SCKA_200.32` | 14,342 / 14,342 | 3,659,108 / 3,659,108 | 335,012 / 339,664 | 3,009 / 3,174 |
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.
@@ -217,17 +219,16 @@ The table counts its identical linked bytes. The full report retains the raw sco
 | --- | --- | --- |
 | Matched by carry-over | 13,849 (3,339,900 B) | 13,563 (3,133,576 B) |
 | Compiled unchanged | 8 (320 B) | 14 (548 B) |
-| Region-specific matches | 485 / 485 (318,320 B) | 761 / 765 (511,568 B) |
-| Absent and unmatched | 0 | 4 (13,416 B) |
+| Region-specific matches | 485 / 485 (318,320 B) | 765 / 765 (524,984 B) |
+| Absent and unmatched | 0 | 0 |
 
 The two regional inventories each exclude six functions documented below.
-The four remaining Korean functions have no US byte match even with relocations masked.
 
 | Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched | 8,125 (320,835) | 8,190 (320,707) |
-| absent | 51 (3,363) | 71 (3,684) |
-| relocation | 1 (812) | 1 (812) |
+| matched | 8,130 (323,833) | 8,195 (323,705) |
+| absent | 48 (1,201) | 68 (1,522) |
+| relocation | 0 (0) | 0 (0) |
 | unplaced | 163 (1,374) | 111 (1,474) |
 | ambiguous | 93 (820) | 72 (487) |
 | dangling | 14 (736) | 16 (868) |
@@ -238,7 +239,9 @@ The VU1 programs at `0x00477AF0` and `0x0047BA70` are uploaded by
 These three word arrays are identical across all releases. Six words coincide
 with US symbol addresses but remain unchanged when those symbols move.
 The symbol configuration marks only these arrays as containing no references.
-The 812-byte static initializer table still has relocation differences.
+Physical block sizes above use US extents. The regional initializer lists
+match all 203 PAL and 204 Korean pointers, including Korea's extra glyph-map
+initializer. The Korean end pointer addresses the next section, not a zero word.
 
 ## Regenerating
 

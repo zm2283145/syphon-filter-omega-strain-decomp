@@ -5489,6 +5489,12 @@
  ],
  "data_matches": [
   {
+   "us_address": "0x0010CD28",
+   "region_address": "0x0010CD28",
+   "symbol": "D_0010CD28",
+   "size": 24
+  },
+  {
    "us_address": "0x00491D20",
    "region_address": "0x00498AD0",
    "symbol": "D_00491D20",
@@ -5499,6 +5505,33 @@
    "region_address": "0x004BC108",
    "symbol": "D_004B4EE8",
    "size": 544
+  },
+  {
+   "us_address": "0x004B7770",
+   "region_address": "0x004BE990",
+   "symbol": "D_004B7770",
+   "size": 1296,
+   "region_size": 1288
+  },
+  {
+   "us_address": "0x004B9D00",
+   "region_address": "0x004C2F08",
+   "section": ".rodata",
+   "size": 459,
+   "region_size": 454
+  },
+  {
+   "us_address": "0x004BADA8",
+   "region_address": "0x004C2938",
+   "section": ".rodata",
+   "size": 407,
+   "region_size": 503
+  },
+  {
+   "us_address": "0x004D8D10",
+   "region_address": "0x004E0940",
+   "symbol": "dat_004D8D10",
+   "size": 812
   }
  ],
  "count": 485,

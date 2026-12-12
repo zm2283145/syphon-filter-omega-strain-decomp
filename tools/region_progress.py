@@ -1151,8 +1151,11 @@ def data_anchors(config):
     """Return explicit source-data anchors; each requires placement evidence."""
     rows = config.get("data_anchors", [])
     for row in rows:
-        if not row["evidence"].strip() or not row["symbol"]:
-            raise ValueError("each region data anchor needs a symbol and placement evidence")
+        if not row["evidence"].strip() or ("symbol" in row) == ("section" in row) or not (
+                row.get("symbol") or row.get("section")):
+            raise ValueError("each region data anchor needs one symbol or section and placement evidence")
+        if "region_size" in row and (type(row["region_size"]) is not int or row["region_size"] <= 0):
+            raise ValueError("region data size must be a positive integer")
     for field in ("us_address", "region_address"):
         if len({int(row[field], 16) for row in rows}) != len(rows):
             raise ValueError(f"duplicate region data anchor {field}")
@@ -1170,9 +1173,10 @@ def load_region_data_matches(root, serial, config):
     for row in json.loads(path.read_text()).get("data_matches", []):
         us, region = int(row["us_address"], 16), int(row["region_address"], 16)
         anchor = anchors.get(us)
-        if not anchor or anchor["symbol"] != row["symbol"] or int(anchor["region_address"], 16) != region:
+        if (not anchor or int(anchor["region_address"], 16) != region
+                or any(anchor.get(k) != row.get(k) for k in ("symbol", "section", "region_size"))):
             raise ValueError(f"{path}: stale source data match at {us:#010x}; rerun region_match.py check")
-        rows.append((us, region, row["size"]))
+        rows.append((us, region, row["size"], row.get("region_size", row["size"])))
     return rows
 
 
@@ -1183,19 +1187,25 @@ def credit_region_data_matches(blocks, rows):
     data = {b.us: b for b in blocks if b.kind == "data"}
     taken = [(b.region, b.region + b.size) for b in blocks if b.status in CREDITED]
     seen = set()
-    for us, region, size in rows:
+    for us, region, size, *extent in rows:
+        # The US section supplies the weight, but only the actual regional
+        # extent determines whether two compiled objects overlap.
+        region_size = extent[0] if extent else size
         block = data.get(us)
-        if block is None or block.size != size or us in seen:
+        if block is None or block.size != size or us in seen or region_size <= 0 or len(extent) > 1:
             raise ValueError(f"invalid or repeated region data match at {us:#010x}")
         seen.add(us)
         if block.status == "matched":
-            if block.region != region:
+            if block.region != region or region_size < size:
                 raise ValueError(f"cannot move existing data match at {us:#010x}")
-            continue
-        if any(start < region + size and region < end for start, end in taken):
+            if region_size == size:
+                continue
+            # A carried prefix already owns [region, region + size).
+            taken.remove((region, region + size))
+        if any(start < region + region_size and region < end for start, end in taken):
             raise ValueError(f"overlapping region data match at {region:#010x}")
         block.region, block.status = region, "matched"
-        taken.append((region, region + size))
+        taken.append((region, region + region_size))
 
 
 def credit_region_matches(blocks, matches):

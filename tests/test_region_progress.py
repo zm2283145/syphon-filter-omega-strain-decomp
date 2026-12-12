@@ -78,11 +78,32 @@ class RegionSourceDataTests(unittest.TestCase):
         )
         checker.obj.word = lambda sec, off: struct.unpack_from("<I", checker.obj.data[sec], off)[0]
         checker.target = lambda sym: (("sym", "target"), 0x3000, "region")
+        self.assertIsNone(checker.check_data(".rodata", 8, 0x2000, section=1))
+        self.assertIsNotNone(checker.check_data(".rodata", 4, 0x2000, section=1))
         self.assertIsNone(checker.check_data("blob", 8, 0x2000))
         image.put(0x2000, 0x1234, 0x3004)
+        self.assertIn("relocation differs", checker.check_data(".rodata", 8, 0x2000, section=1))
         self.assertIn("relocation differs", checker.check_data("blob", 8, 0x2000))
         image.put(0x2000, 0x1235, 0x3008)
         self.assertIn("compiled data bytes differ", checker.check_data("blob", 8, 0x2000))
+
+    def test_region_extent_controls_overlap_but_not_weight(self):
+        left = rp.Block("data", "a", ".rodata", 0x1000, 16, 4)
+        right = rp.Block("data", "b", ".rodata", 0x1010, 8, 4)
+        right.region, right.status = 0x2010, "matched"
+        with self.assertRaisesRegex(ValueError, "overlapping"):
+            rp.credit_region_data_matches([left, right], [(left.us, 0x2000, 16, 20)])
+        rp.credit_region_data_matches([left, right], [(left.us, 0x2008, 16, 8)])
+        self.assertEqual((left.size, left.status), (16, "matched"))
+
+    def test_verified_extension_of_carried_prefix_must_fit(self):
+        left = rp.Block("data", "a", ".rodata", 0x1000, 8, 4)
+        right = rp.Block("data", "b", ".rodata", 0x1010, 8, 4)
+        left.region, left.status = 0x2000, "matched"
+        right.region, right.status = 0x2010, "matched"
+        with self.assertRaisesRegex(ValueError, "overlapping"):
+            rp.credit_region_data_matches([left, right], [(left.us, 0x2000, 8, 20)])
+        rp.credit_region_data_matches([left, right], [(left.us, 0x2000, 8, 16)])
 
     def test_source_data_cannot_move_or_overlap_a_carry_match(self):
         old = rp.Block("data", "existing", ".rodata", 0x1000, 16, 4)

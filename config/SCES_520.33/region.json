@@ -16,6 +16,39 @@
       "us_address": "0x004B4EE8",
       "region_address": "0x004BC108",
       "evidence": "Unique 544-byte match between matched neighbors at 0x004BC0D8 and 0x004BC328. All five pointers target the five matched tables immediately before this block."
+    },
+    {
+      "symbol": "D_0010CD28",
+      "us_address": "0x0010CD28",
+      "region_address": "0x0010CD28",
+      "evidence": "Zero fill from the end of matched sceIpuInit through the byte immediately before RFU000_FullReset at 0x0010CD40."
+    },
+    {
+      "symbol": "D_004B7770",
+      "us_address": "0x004B7770",
+      "region_address": "0x004BE990",
+      "region_size": 1288,
+      "evidence": "Unique 322-word sine table immediately following D_004B6F90. The Libnet log format begins eight bytes earlier relative to the table than in the US layout."
+    },
+    {
+      "section": ".rodata",
+      "us_address": "0x004B9D00",
+      "region_address": "0x004C2F08",
+      "region_size": 454,
+      "evidence": "Unique complete .rodata emitted by the later libezcnf, starting at the eznetcnf module name used by ezNetCnfInit."
+    },
+    {
+      "section": ".rodata",
+      "us_address": "0x004BADA8",
+      "region_address": "0x004C2938",
+      "region_size": 503,
+      "evidence": "Unique complete .rodata emitted by the later libezctl, starting at the eznetctl_inet module name used by ezNetCtlInit."
+    },
+    {
+      "symbol": "dat_004D8D10",
+      "us_address": "0x004D8D10",
+      "region_address": "0x004E0940",
+      "evidence": "Matched mwInit passes this start and 0x004E0C6C as the end to FunctionList_CallEach. All 203 entries are function relocations."
     }
   ]
 }

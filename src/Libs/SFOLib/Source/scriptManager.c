@@ -630,7 +630,21 @@ int cScriptInterpreter_SymbolTable_addFunc(F1Ctx3DC* s, F1Def3DC* rec, int idx);
 void cScriptInterpreter_SymbolTable_addVar(Ctx3DC7* s, char* name, int a, int* p, int* arr, u8 reload, int idx);
 }
 
-struct Vec { int cap; int count; void** data; int pad; void*& operator[](unsigned int i) { return data[i]; } };
+struct Vec {
+    int cap;
+    int count;
+    void** data;
+    int pad;
+    void*& operator[](unsigned int i) {
+#if REGION_KOR
+        /* Keep the member address invariant, not the buffer it points to. */
+        void**& entries = data;
+        return entries[i];
+#else
+        return data[i];
+#endif
+    }
+};
 
 struct TypeRec { int x0; Vec fields; char pad14[0x28]; u8 x3C; };
 

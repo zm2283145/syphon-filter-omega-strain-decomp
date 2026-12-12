@@ -29481,7 +29481,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 568,
+  "line": 756,
   "before": [
    "/* Deleting destructor: restore the vtable of the subobject at +0x8A74, release the handle at +0. */",
    "extern \"C\" {",
@@ -29515,7 +29515,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 597,
+  "line": 785,
   "before": [
    "typedef struct Obj36A {",
    "    char pad[0x10];",
@@ -65128,7 +65128,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager.c",
-  "line": 1946,
+  "line": 1960,
   "before": [
    "        e = (ScrEntry*)At((PtrList*)D_00554F20, i);",
    "        Writer_PutString(w, e->name);",
@@ -65163,7 +65163,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager.c",
-  "line": 1951,
+  "line": 1965,
   "before": [
    "        for (j = 0; j < na; j++)",
    "#if REGION_KOR",
@@ -65195,7 +65195,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager.c",
-  "line": 1365,
+  "line": 1379,
   "before": [
    "        {",
    "            int n = self->v60.count; int i;",
@@ -65236,7 +65236,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager.c",
-  "line": 1378,
+  "line": 1392,
   "before": [
    "                } while (++i < n);",
    "            }",
@@ -65268,7 +65268,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager.c",
-  "line": 1388,
+  "line": 1402,
   "before": [
    "            for (i = 0; i < n; i++) {",
    "                RefA_3DC8A0* r = (RefA_3DC8A0*)self->v0.data[i];",
@@ -65310,7 +65310,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/scriptManager.c",
-  "line": 1404,
+  "line": 1418,
   "before": [
    "#else",
    "            int n = self->v10.count; int i;",
@@ -147778,7 +147778,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1219,
+  "line": 1268,
   "before": [
    "    int i;",
    "    for (i = 0; i < s->v.count; i++) {",
@@ -147812,7 +147812,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1253,
+  "line": 1302,
   "before": [
    "extern \"C\" void GuiSubTitleDisplay_Clear(S_459450* s)",
    "{",
@@ -147846,7 +147846,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1287,
+  "line": 1336,
   "before": [
    "static inline void Clear_459500(S_459500* s)",
    "{",
@@ -147880,7 +147880,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
-  "line": 1304,
+  "line": 1353,
   "before": [
    "    if (!text || !*text)",
    "        return 0;",
@@ -395993,7 +395993,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 273,
+  "line": 461,
   "before": [
    "extern FontMgr* g_TextureMgr;",
    "#endif /* merge_units */",
@@ -396089,7 +396089,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 372,
+  "line": 560,
   "before": [
    "            w += adv;",
    "            n--;",
@@ -396121,7 +396121,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 398,
+  "line": 586,
   "before": [
    "    char pad91[3];",
    "    float f94;",
@@ -396155,7 +396155,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 441,
+  "line": 629,
   "before": [
    "        }",
    "    }",
@@ -396196,7 +396196,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 476,
+  "line": 664,
   "before": [
    "    data = 0;",
    "    cFileMan_Read_charPP_int(&fm, &data, cFileMan_GetSize(&fm));",
@@ -396231,7 +396231,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 483,
+  "line": 671,
   "before": [
    "    nlen = p[2];",
    "    p += 3;",
@@ -396263,7 +396263,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 497,
+  "line": 685,
   "before": [
    "    p += 2;",
    "    if (ver == 3) {",
@@ -396297,7 +396297,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 510,
+  "line": 698,
   "before": [
    "        obj->f94 = *(signed char*)p++;",
    "    } else {",
@@ -396332,7 +396332,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 517,
+  "line": 705,
   "before": [
    "        /* Korean retail reads the flag and then disables kerning. */",
    "        obj->fBE0 = 0;",
@@ -396364,7 +396364,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/font.c",
-  "line": 524,
+  "line": 712,
   "before": [
    "    } else {",
    "        obj->fBE0 = 0;",
@@ -399445,6 +399445,886 @@
   ],
   "after_new": [
    "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 916,
+  "before": [
+   "",
+   "static inline void FreeList(SubList *l)",
+   "{",
+   "    int guard;",
+   "    cTimerDisable_ctor(&guard);",
+   "    cLList_TextAtom_dtor(l, -1);"
+  ],
+  "old": [
+   "    cMemMan_Deallocate(0, l, D_004C1EB0, 0x124);"
+  ],
+  "new": [
+   "    cMemMan_Deallocate(0, l, D_004C1EB0, REGION_KSEL(0x124, 0x141));"
+  ],
+  "after": [
+   "    cTimerDisable_dtor(&guard, -1);",
+   "}",
+   "",
+   "int GuiSubTitleDisplay_Atomize(SubDisp *self)",
+   "{",
+   "    SubList *list;"
+  ],
+  "after_new": [
+   "    cTimerDisable_dtor(&guard, -1);",
+   "}",
+   "",
+   "int GuiSubTitleDisplay_Atomize(SubDisp *self)",
+   "{",
+   "    SubList *list;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 953,
+  "before": [
+   "    val.i = 0;",
+   "    width = 0;",
+   "    {",
+   "        SubList *nl;",
+   "        {",
+   "            AllocGuard guard;"
+  ],
+  "old": [
+   "            nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, 0x67);"
+  ],
+  "new": [
+   "            nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, REGION_KSEL(0x67, 0x69));"
+  ],
+  "after": [
+   "        }",
+   "        if (nl)",
+   "            std_list_deleter_TextAtom_ctor(nl);",
+   "        list = nl;",
+   "    }",
+   "    for (;;) {"
+  ],
+  "after_new": [
+   "        }",
+   "        if (nl)",
+   "            std_list_deleter_TextAtom_ctor(nl);",
+   "        list = nl;",
+   "    }",
+   "    for (;;) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1035,
+  "before": [
+   "                Push(list, &val);",
+   "                std_vector_cLList_TextAtomPtr_push_back(self->lines, &list);",
+   "                {",
+   "                    SubList *nl;",
+   "                    {",
+   "                        AllocGuard guard;"
+  ],
+  "old": [
+   "                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, 0xD9);"
+  ],
+  "new": [
+   "                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, REGION_KSEL(0xD9, 0xDB));"
+  ],
+  "after": [
+   "                    }",
+   "                    if (nl)",
+   "                        std_list_deleter_TextAtom_ctor(nl);",
+   "                    list = nl;",
+   "                }",
+   "                val.f = 0;"
+  ],
+  "after_new": [
+   "                    }",
+   "                    if (nl)",
+   "                        std_list_deleter_TextAtom_ctor(nl);",
+   "                    list = nl;",
+   "                }",
+   "                val.f = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1054,
+  "before": [
+   "            }",
+   "        } else {",
+   "            char *s;",
+   "            val.i++;",
+   "            s = self->text + val.h;",
+   "            if (maxw < width + cFont_GetStringWidth(self->font, s, val.i)) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                int split;",
+   "                char *space;",
+   "                int len;",
+   "                bool found;",
+   "                char *scan;",
+   "                int k;",
+   "                len = val.i;",
+   "                found = false;",
+   "                scan = s;",
+   "                split = 0;",
+   "                space = 0;",
+   "                for (k = 0; k < len && *scan; k++) {",
+   "                    if (*scan == ' ') {",
+   "                        space = scan;",
+   "                        split = k;",
+   "                        scan++;",
+   "                    } else {",
+   "                        unsigned int ch;",
+   "                        int bytes;",
+   "                        Utf8DecodeNext(&ch, &bytes, (const unsigned char*)scan);",
+   "                        if (bytes < 0)",
+   "                            scan -= bytes;",
+   "                        else",
+   "                            scan += bytes;",
+   "                    }",
+   "                }",
+   "                if (space) {",
+   "                    val.i = split;",
+   "                    Push(list, &val);",
+   "                    val.h += (space - s) + 1;",
+   "                    val.i = len - split - 1;",
+   "                    if (val.i < 0)",
+   "                        val.i = 0;",
+   "                    val.a = 0;",
+   "                    found = true;",
+   "                }",
+   "#else"
+  ],
+  "after": [
+   "                int len = val.i;",
+   "                int k;",
+   "                bool found = false;",
+   "                for (k = len - 1; k >= 0; k--) {",
+   "                    if (s[k] == ' ') {",
+   "                        val.i = k;"
+  ],
+  "after_new": [
+   "                int len = val.i;",
+   "                int k;",
+   "                bool found = false;",
+   "                for (k = len - 1; k >= 0; k--) {",
+   "                    if (s[k] == ' ') {",
+   "                        val.i = k;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1108,
+  "before": [
+   "                            val.i = 0;",
+   "                        val.a = 0;",
+   "                        found = true;",
+   "                        break;",
+   "                    }",
+   "                }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                if (found == false)",
+   "                    Push(list, &val);",
+   "                std_vector_cLList_TextAtomPtr_push_back(self->lines, &list);",
+   "                {",
+   "                    SubList *nl;",
+   "                    {"
+  ],
+  "after_new": [
+   "                if (found == false)",
+   "                    Push(list, &val);",
+   "                std_vector_cLList_TextAtomPtr_push_back(self->lines, &list);",
+   "                {",
+   "                    SubList *nl;",
+   "                    {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1116,
+  "before": [
+   "                    Push(list, &val);",
+   "                std_vector_cLList_TextAtomPtr_push_back(self->lines, &list);",
+   "                {",
+   "                    SubList *nl;",
+   "                    {",
+   "                        AllocGuard guard;"
+  ],
+  "old": [
+   "                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, 0x111);"
+  ],
+  "new": [
+   "                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, REGION_KSEL(0x111, 0x128));"
+  ],
+  "after": [
+   "                    }",
+   "                    if (nl)",
+   "                        std_list_deleter_TextAtom_ctor(nl);",
+   "                    list = nl;",
+   "                }",
+   "                val.f = 0;"
+  ],
+  "after_new": [
+   "                    }",
+   "                    if (nl)",
+   "                        std_list_deleter_TextAtom_ctor(nl);",
+   "                    list = nl;",
+   "                }",
+   "                val.f = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1127,
+  "before": [
+   "                }",
+   "                val.f = 0;",
+   "                width = 0;",
+   "                val.g += cFont_GetCharH(self->font);",
+   "                val.a = 0;",
+   "            }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            unsigned int ch;",
+   "            int bytes;",
+   "            Utf8DecodeNext(&ch, &bytes, (const unsigned char*)p);",
+   "            if (bytes < 0)",
+   "                p -= bytes;",
+   "            else",
+   "                p += bytes;",
+   "#else"
+  ],
+  "after": [
+   "            p++;",
+   "        }",
+   "    }",
+   "    if (val.i != 0 || val.a != 0.0f)",
+   "        Push(list, &val);",
+   "    if (list->count != 0) {"
+  ],
+  "after_new": [
+   "            p++;",
+   "#endif",
+   "        }",
+   "    }",
+   "    if (val.i != 0 || val.a != 0.0f)",
+   "        Push(list, &val);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSubTitleDisplay.c",
+  "line": 1137,
+  "before": [
+   "            if (bytes < 0)",
+   "                p -= bytes;",
+   "            else",
+   "                p += bytes;",
+   "#else",
+   "            p++;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        }",
+   "    }",
+   "    if (val.i != 0 || val.a != 0.0f)",
+   "        Push(list, &val);",
+   "    if (list->count != 0) {",
+   "        std_vector_cLList_TextAtomPtr_push_back(self->lines, &list);"
+  ],
+  "after_new": [
+   "        }",
+   "    }",
+   "    if (val.i != 0 || val.a != 0.0f)",
+   "        Push(list, &val);",
+   "    if (list->count != 0) {",
+   "        std_vector_cLList_TextAtomPtr_push_back(self->lines, &list);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager.c",
+  "line": 633,
+  "before": [
+   "",
+   "struct ScriptEnumEntry* cScriptInterpreter_SymbolTable_addEnum(void* s, char* name, int idx, void* recs, int n);",
+   "int cScriptInterpreter_SymbolTable_addFunc(F1Ctx3DC* s, F1Def3DC* rec, int idx);",
+   "void cScriptInterpreter_SymbolTable_addVar(Ctx3DC7* s, char* name, int a, int* p, int* arr, u8 reload, int idx);",
+   "}",
+   ""
+  ],
+  "old": [
+   "struct Vec { int cap; int count; void** data; int pad; void*& operator[](unsigned int i) { return data[i]; } };"
+  ],
+  "new": [
+   "struct Vec {",
+   "    int cap;",
+   "    int count;",
+   "    void** data;",
+   "    int pad;",
+   "    void*& operator[](unsigned int i) {",
+   "#if REGION_KOR",
+   "        /* Keep the member address invariant, not the buffer it points to. */",
+   "        void**& entries = data;",
+   "        return entries[i];",
+   "#else",
+   "        return data[i];",
+   "#endif",
+   "    }",
+   "};"
+  ],
+  "after": [
+   "",
+   "struct TypeRec { int x0; Vec fields; char pad14[0x28]; u8 x3C; };",
+   "",
+   "struct SubScript { char pad[0x60]; int id; char pad64[4]; char* name; };",
+   "",
+   "struct ScriptRec {"
+  ],
+  "after_new": [
+   "",
+   "struct TypeRec { int x0; Vec fields; char pad14[0x28]; u8 x3C; };",
+   "",
+   "struct SubScript { char pad[0x60]; int id; char pad64[4]; char* name; };",
+   "",
+   "struct ScriptRec {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 127,
+  "before": [
+   "    tIRGBA_opAssign_tRGBAR(e->c30 + (D_00539224 - 1) * 16, &col);",
+   "    uu = u + tVifFloatToInt_short_4_Bias();",
+   "    cVector_opAssign(e->c34 + (D_00539224 - 1) * 16, cVector_ctor_float_float_float_float(&tmp, uu, v + tVifFloatToInt_short_4_Bias(), 1.0f, 0.0f));",
+   "    D_005381F8 = 6LL << 32;",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern \"C\" {",
+   "#include \"korean_glyphs.h\"",
+   "extern int KOR_004CB580[2], KOR_004CB588[2], KOR_004CB590[2], KOR_004CB598[2], KOR_004CB5A0[2];",
+   "extern int KOR_004A0050[2];",
+   "}",
+   "static inline void SelectGlyphTexture(int* active, int* count, int* texture)",
+   "{",
+   "    if (*active == *texture) return;",
+   "    if (*count) {",
+   "        XLib_DrawSprites2(g_Video);",
+   "        *count = 0;",
+   "    }",
+   "    cTexMan_SetActive(g_TextureMgr, *texture);",
+   "    *active = *texture;",
+   "    D_00539228 = 0;",
+   "    D_00539238 = (unsigned char)((g_DrawMode & 1) ? 3 : 2);",
+   "    D_0053923C = (g_DrawMode & 1) ? 0x41 : 0x62;",
+   "    {",
+   "        int m = D_0053923C;",
+   "        Ent* e;",
+   "        D_0053923C = m & ~1;",
+   "        e = EntAt(D_00539210.f10);",
+   "        e->pos += D_00539224 * 16;",
+   "        e->c2C += D_00539224 * 16;",
+   "        e->c30 += D_00539224 * 16;",
+   "        e->c34 += D_00539224 * 16;",
+   "        XLib_NewStrip(g_Video);",
+   "        D_00539224 = 0;",
+   "    }",
+   "}",
+   "",
+   "void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col, float x, float y, float z, float lo, float hi, float fade)",
+   "{",
+   "    const unsigned char* p;",
+   "    int n;",
+   "    float texW;",
+   "    if (*s == 0)",
+   "        return;",
+   "    p = (const unsigned char*)s;",
+   "    texW = (int)TexQ(g_TextureMgr, f->tex)->info->w;",
+   "    g_DrawMode = 5;",
+   "    cTexMan_SetActive(g_TextureMgr, f->tex);",
+   "    int big = KOR_004CB588[0] < f->height - 1;",
+   "    float scale = (float)(f->height - 2) / (KOR_004CB588[big] - 1);",
+   "    float hangulHeight = scale * (KOR_004CB588[big] - 1);",
+   "    float hangulWidth = scale * (KOR_004CB580[big] - 1);",
+   "    n = 0;",
+   "    int active = -1;",
+   "    {",
+   "        V4 c;",
+   "        int lead;",
+   "        c.x = col->x;",
+   "        c.y = col->y;",
+   "        c.z = col->z;",
+   "        c.w = col->w;",
+   "        for (lead = *p; lead; lead = *p) {",
+   "            unsigned int unicode;",
+   "            int len;",
+   "            Utf8Decode(&unicode, &len, p, 0, lead);",
+   "            if (len < 0) {",
+   "                p -= len;",
+   "                continue;",
+   "            }",
+   "            unsigned char ch = 255;",
+   "            bool hangul = false;",
+   "            if ((unicode >= 0xAC00 && unicode <= 0xD7AF) ||",
+   "                (unicode >= 0x1100 && unicode <= 0x11FF) ||",
+   "                (unicode >= 0x3130 && unicode <= 0x318F)) {",
+   "                hangul = true;",
+   "            } else if (!(unicode & 0xFFFF0000)) {",
+   "                ch = CharMap_Lookup((unsigned short)unicode);",
+   "                if (ch == 255) {",
+   "                    p += len;",
+   "                    continue;",
+   "                }",
+   "            } else {",
+   "                p += len;",
+   "                continue;",
+   "            }",
+   "            int control = ch;",
+   "            if (!hangul && (ch < 32 || ch > f->count + 32)) {",
+   "                if (ch >= 16 && ch < 24) {",
+   "                    V4* cp = (V4*)((char*)f + control * sizeof(V4) - 15 * sizeof(V4));",
+   "                    c.x = cp->x;",
+   "                    c.y = cp->y;",
+   "                    c.z = cp->z;",
+   "                    c.w = cp->w;",
+   "                }",
+   "                p += len;",
+   "                continue;",
+   "            }",
+   "            float adv = 0.0f;",
+   "            if (hangul) {",
+   "                unsigned short code = unicode;",
+   "                unsigned short* page = KOR_00545090.pages[(code >> 8) & 255];",
+   "                int index = (unsigned short)(page ? page[code & 255] : 0xFFFF);",
+   "                if (index != 0xFFFF) {",
+   "                    SelectGlyphTexture(&active, &n, &KOR_004A0050[big]);",
+   "                    int columns = KOR_004CB590[big];",
+   "                    /* MW38: keep the atlas column count in v0, not the truncated glyph. The move coalesces. */",
+   "                    asm { move v0, columns }",
+   "                    int glyph = (unsigned short)index;",
+   "                    int cx = glyph % columns;",
+   "                    int cy = glyph / columns;",
+   "                    int u0 = (cx * KOR_004CB580[big]);",
+   "                    int tu0 = KOR_004CB598[big];",
+   "                    int u1 = ((cx + 1) * KOR_004CB580[big] - 2);",
+   "                    int tu1 = KOR_004CB598[big];",
+   "                    int v0 = (cy * KOR_004CB588[big]);",
+   "                    int tv0 = KOR_004CB5A0[big];",
+   "                    int v1 = ((cy + 1) * KOR_004CB588[big] - 2);",
+   "                    int tv1 = KOR_004CB5A0[big];",
+   "                    V4 p1 = V4(1.0f + x, y - 1.0f, z, 1.0f);",
+   "                    Emit(p1, c, (float)u0 / tu0, (float)v0 / tv0);",
+   "                    V4 p2 = V4(1.0f + (x + hangulWidth), y - hangulHeight - 1.0f, z, 1.0f);",
+   "                    Emit(p2, c, (float)u1 / tu1, (float)v1 / tv1);",
+   "                    n += 2;",
+   "                    adv = 2.0f;",
+   "                    x += hangulWidth;",
+   "                }",
+   "            } else if (ch != 32) {",
+   "                int idx = ch - 33;",
+   "                Glyph* g = &f->glyphs[idx];",
+   "                float u0 = g->u0;",
+   "                float u1 = g->u1;",
+   "                float v0 = g->v0;",
+   "                float v1 = g->v1;",
+   "                float pw;",
+   "                float w = u1 - u0;",
+   "                pw = texW * w;",
+   "                bool skip = false;",
+   "                adv = 2.0f;",
+   "                if (!(fade <= 0.0f)) {",
+   "                    if (x < lo + fade)",
+   "                        c.w = col->w * (x - lo) / fade;",
+   "                    else if (!(x <= hi - fade))",
+   "                        c.w = col->w * (hi - x) / fade;",
+   "                    else",
+   "                        c.w = col->w;",
+   "                    if (x + pw < lo)",
+   "                        skip = true;",
+   "                    else if (!(x <= hi))",
+   "                        break;",
+   "                    else if (x < lo) {",
+   "                        c.w = 0.0f;",
+   "                        { float d = (lo - x) / pw; u0 += d * w; }",
+   "                        w = u1 - u0;",
+   "                        pw = texW * w;",
+   "                        x = lo;",
+   "                    }",
+   "                }",
+   "                if (skip) {",
+   "                    x += pw;",
+   "                } else {",
+   "                    SelectGlyphTexture(&active, &n, &f->tex);",
+   "                    V4 p1 = V4(x, y, z, 1.0f);",
+   "                    Emit(p1, c, u0, v0);",
+   "                    x += pw;",
+   "                    if (!(fade <= 0.0f)) {",
+   "                        if (x < lo + fade)",
+   "                            c.w = col->w * (x - lo) / fade;",
+   "                        else if (!(x <= hi - fade))",
+   "                            c.w = col->w * (hi - x) / fade;",
+   "                        else",
+   "                            c.w = col->w;",
+   "                        if (!(x <= hi)) {",
+   "                            c.w = 0.0f;",
+   "                            { float d = (x - hi) / pw; u1 -= d * w; }",
+   "                            x = hi;",
+   "                        }",
+   "                    }",
+   "                    V4 p2 = V4(x, y - f->height, z, 1.0f);",
+   "                    Emit(p2, c, u1, v1);",
+   "                    n += 2;",
+   "                }",
+   "            } else {",
+   "                adv = f->space;",
+   "            }",
+   "            p += len;",
+   "            x += adv;",
+   "        }",
+   "    }",
+   "    if (n)",
+   "        XLib_DrawSprites2(g_Video);",
+   "}",
+   "#else"
+  ],
+  "after": [
+   "void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col, float x, float y, float z, float lo, float hi, float fade)",
+   "{",
+   "    const unsigned char* p;",
+   "    int n;",
+   "    float texW;",
+   "    if (*s == 0)"
+  ],
+  "after_new": [
+   "void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col, float x, float y, float z, float lo, float hi, float fade)",
+   "{",
+   "    const unsigned char* p;",
+   "    int n;",
+   "    float texW;",
+   "    if (*s == 0)"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/font.c",
+  "line": 433,
+  "before": [
+   "            x += adv;",
+   "        }",
+   "    }",
+   "    if (n)",
+   "        XLib_DrawSprites2(g_Video);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "#undef g_TextureMgr /* merge_units */",
+   "static inline void merge_flush_func_0036A330(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0036A330 */",
+   "",
+   "/* merge_units: begin func_0036AA50 */"
+  ],
+  "after_new": [
+   "#undef g_TextureMgr /* merge_units */",
+   "static inline void merge_flush_func_0036A330(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0036A330 */",
+   "",
+   "/* merge_units: begin func_0036AA50 */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 469,
+  "before": [
+   "    float spaceWidth;",
+   "    char pad098;",
+   "    unsigned char scale;",
+   "    char pad09A[2];",
+   "    int kernStride;",
+   "    tGlyph glyphs[REGION_SEL(180, 196)];"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    char padBE0[0xCF0 - 0xBE0];",
+   "    struct SubtitlePacket* packet;",
+   "#else"
+  ],
+  "after": [
+   "    unsigned char hasKern;",
+   "    signed char kern[1];",
+   "};",
+   "",
+   "extern \"C\" {",
+   "extern XLib g_Video;"
+  ],
+  "after_new": [
+   "    unsigned char hasKern;",
+   "    signed char kern[1];",
+   "#endif",
+   "};",
+   "",
+   "extern \"C\" {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 475,
+  "before": [
+   "#if REGION_KOR",
+   "    char padBE0[0xCF0 - 0xBE0];",
+   "    struct SubtitlePacket* packet;",
+   "#else",
+   "    unsigned char hasKern;",
+   "    signed char kern[1];"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "};",
+   "",
+   "extern \"C\" {",
+   "extern XLib g_Video;",
+   "const float* XLib_GetVPScale(const XLib*);",
+   "const float* XLib_GetVPOffset(const XLib*);"
+  ],
+  "after_new": [
+   "};",
+   "",
+   "extern \"C\" {",
+   "extern XLib g_Video;",
+   "const float* XLib_GetVPScale(const XLib*);",
+   "const float* XLib_GetVPOffset(const XLib*);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 504,
+  "before": [
+   "    p.y *= scale[1] * q;",
+   "    p.x += offset[0];",
+   "    p.y += offset[1];",
+   "    sx = nSFO_Macros_FTOI(p.x);",
+   "    sy = nSFO_Macros_FTOI(p.y);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "#define GIF_VERTEX_COLOR(X, Y, U, V, R, G, B, A, base, off, advance) \\",
+   "    { \\",
+   "        cVector pos(X, Y, 0.0f, 1.0f); \\",
+   "        int sx, sy; \\",
+   "        Project(pos, sx, sy); \\",
+   "        int r = nSFO_Macros_FTOI(128.0f * R); \\",
+   "        int g = nSFO_Macros_FTOI(128.0f * G); \\",
+   "        int b = nSFO_Macros_FTOI(128.0f * B); \\",
+   "        int a = nSFO_Macros_FTOI(128.0f * A); \\",
+   "        int tu = nSFO_Macros_FTOI(16.0f * U); \\",
+   "        int tv = nSFO_Macros_FTOI(16.0f * V); \\",
+   "        base[off + 0] = SCE_GS_SET_UV(tu, tv); base[off + 1] = 3; \\",
+   "        base[off + 2] = SCE_GS_SET_RGBAQ(r, g, b, a, 0x3F800000); base[off + 3] = 1; \\",
+   "        base[off + 4] = SCE_GS_SET_XYZ(sx, sy, 0); base[off + 5] = 5; \\",
+   "        advance; \\",
+   "    }",
+   "",
+   "#define GIF_VERTEX(X, Y, U, V) GIF_VERTEX_COLOR(X, Y, U, V, irgba.r, irgba.g, irgba.b, irgba.a, gif, 0, gif += 6)",
+   "",
+   "struct SubtitlePacket {",
+   "    char pad[28];",
+   "    unsigned long* cursor;",
+   "    unsigned long* start;",
+   "};",
+   "extern \"C\" {",
+   "#include \"korean_glyphs.h\"",
+   "extern int KOR_004A1198, KOR_004A11A0, KOR_004A11A8;",
+   "void KOR_00437FD0(SubtitlePacket*);",
+   "void KOR_00437EA0(SubtitlePacket*, int);",
+   "}",
+   "",
+   "static inline void SwitchSubtitleTexture(SubtitlePacket* packet, unsigned long*& gif, int texture)",
+   "{",
+   "    packet->cursor = gif;",
+   "    KOR_00437FD0(packet);",
+   "    packet->start = (unsigned long*)((unsigned int)packet->cursor & 0x0FFFFFFF);",
+   "    KOR_00437EA0(packet, texture);",
+   "    gif = packet->cursor;",
+   "}",
+   "",
+   "extern \"C\" unsigned long* cSubtitleFont_Display(const cSubtitleFont* self, unsigned long* gif, const char* str, const tRGBA& irgba,",
+   "                                                float ix, float iy, const tRECT& disp, const char* strEnd)",
+   "{",
+   "    if (*str == 0)",
+   "        return gif;",
+   "    const unsigned char* cp = (const unsigned char*)str;",
+   "    /* const: keeps charH a variable computed here (prototype: charH in $f2); a non-const charH is propagated into",
+   "     * the hoisted iy - charH and its loads move behind the maxx/miny/maxy stores. */",
+   "    const float charH = self->scale * self->charHeight;",
+   "    int active = self->tex;",
+   "    float imageW = (int)g_Video.TexMan()->Get(self->tex)->info->w;",
+   "    float imageH = (int)g_Video.TexMan()->Get(self->tex)->info->h;",
+   "    float scale = (float)(self->scale - 2) / (KOR_004A11A8 - 1);",
+   "    /* MW38: reuse the numerator register for the scale. The move coalesces. */",
+   "    asm { mov.s $f5, scale }",
+   "    float hangulWidth = (KOR_004A11A0 - 1) * scale;",
+   "    float hangulHeight = (KOR_004A11A8 - 1) * scale;",
+   "    float minx = 0.5f * -disp.w;",
+   "    float maxx = 0.5f * disp.w;",
+   "    float miny = 0.5f * -disp.h;",
+   "    float maxy = 0.5f * disp.h;",
+   "    int lead;",
+   "    while ((lead = *cp) != 0 && (cp < (const unsigned char*)strEnd || !strEnd)) {",
+   "        float charSpcW = 2.0f;",
+   "        unsigned int unicode;",
+   "        int len;",
+   "        Utf8Decode(&unicode, &len, cp, 0, lead);",
+   "        if (len < 0) {",
+   "            cp -= len;",
+   "            continue;",
+   "        }",
+   "        bool hangul = false;",
+   "        if ((unicode >= 0xAC00 && unicode <= 0xD7AF) ||",
+   "            (unicode >= 0x1100 && unicode <= 0x11FF) ||",
+   "            (unicode >= 0x3130 && unicode <= 0x318F)) {",
+   "            hangul = true;",
+   "        } else if (!(unicode & 0xFFFF0000)) {",
+   "            if (CharMap_Lookup((unsigned short)unicode) == 255) {",
+   "                cp += len;",
+   "                continue;",
+   "            }",
+   "        } else {",
+   "            cp += len;",
+   "            continue;",
+   "        }",
+   "        if (hangul) {",
+   "            unsigned short code = unicode;",
+   "            unsigned short* page = KOR_00545090.pages[(code >> 8) & 255];",
+   "            int index = (unsigned short)(page ? page[code & 255] : 0xFFFF);",
+   "            if (index != 0xFFFF) {",
+   "                int texture = KOR_004A1198;",
+   "                if (active != texture) {",
+   "                    active = texture;",
+   "                    SwitchSubtitleTexture(self->packet, gif, texture);",
+   "                }",
+   "                int glyph = (unsigned short)index;",
+   "                int cx = glyph % 32;",
+   "                int cy = glyph / 32;",
+   "                float u0 = cx * KOR_004A11A0;",
+   "                float u1 = (cx + 1) * KOR_004A11A0 - 2;",
+   "                float v0 = cy * KOR_004A11A8;",
+   "                float v1 = (cy + 1) * KOR_004A11A8 - 2;",
+   "                float red = irgba.r;",
+   "                float green = irgba.g;",
+   "                float blue = irgba.b;",
+   "                float shadowAlpha = irgba.a;",
+   "                float originalAlpha = shadowAlpha;",
+   "                shadowAlpha *= 0.75f;",
+   "                /* Emit a translucent pair first, then repeat it at the original alpha. */",
+   "                unsigned long *next, *front;",
+   "                GIF_VERTEX_COLOR(1.0f + ix, iy - 1.0f, u0, v0, red, green, blue, shadowAlpha, gif, 0, next = gif + 6)",
+   "                GIF_VERTEX_COLOR(1.0f + (ix + hangulWidth), iy - hangulHeight - 1.0f, u1, v1, red, green, blue, shadowAlpha, gif, 6, front = next + 6)",
+   "                float alpha = originalAlpha;",
+   "                GIF_VERTEX_COLOR(1.0f + ix, iy - 1.0f, u0, v0, red, green, blue, alpha, next, 6, (void)0)",
+   "                GIF_VERTEX_COLOR(1.0f + (ix + hangulWidth), iy - hangulHeight - 1.0f, u1, v1, red, green, blue, alpha, front, 6, gif = front + 12)",
+   "                ix += hangulWidth;",
+   "                charSpcW = 2.0f;",
+   "            }",
+   "        } else if (*cp != ' ') {",
+   "            int idx = *cp - 33;",
+   "            float u0 = self->glyphs[idx].u0 * imageW;",
+   "            float u1 = self->glyphs[idx].u1 * imageW;",
+   "            float v0 = self->glyphs[idx].v0 * imageH;",
+   "            float v1 = self->glyphs[idx].v1 * imageH;",
+   "            float width = u1 - u0;",
+   "            bool vis = ix >= minx && ix + width <= maxx && iy - charH >= miny && iy <= maxy;",
+   "            if (vis) {",
+   "                if (active != self->tex) {",
+   "                    active = self->tex;",
+   "                    SwitchSubtitleTexture(self->packet, gif, active);",
+   "                }",
+   "                GIF_VERTEX(ix, iy, u0, v0)",
+   "                ix += width;",
+   "                GIF_VERTEX(ix, iy - charH, u1, v1)",
+   "            }",
+   "        } else {",
+   "            charSpcW = self->spaceWidth;",
+   "        }",
+   "        cp += len;",
+   "        ix += charSpcW;",
+   "    }",
+   "    if (active != self->tex)",
+   "        SwitchSubtitleTexture(self->packet, gif, self->tex);",
+   "    return gif;",
+   "}",
+   "#undef GIF_VERTEX",
+   "#undef GIF_VERTEX_COLOR",
+   "#else"
+  ],
+  "after": [
+   "struct tAD { unsigned long d, r; };",
+   "/* One GIF A+D pair (data, register) and a one-quadword advance of the packet pointer. */",
+   "static inline void AddAD(unsigned long*& p, unsigned long d, unsigned long r) { p[0] = d; p[1] = r; p = (unsigned long*)((tAD*)p + 1); }",
+   "#define GIF_VERTEX(X, Y, U, V) \\",
+   "    { \\",
+   "        cVector pos(X, Y, 0.0f, 1.0f); \\"
+  ],
+  "after_new": [
+   "struct tAD { unsigned long d, r; };",
+   "/* One GIF A+D pair (data, register) and a one-quadword advance of the packet pointer. */",
+   "static inline void AddAD(unsigned long*& p, unsigned long d, unsigned long r) { p[0] = d; p[1] = r; p = (unsigned long*)((tAD*)p + 1); }",
+   "#define GIF_VERTEX(X, Y, U, V) \\",
+   "    { \\",
+   "        cVector pos(X, Y, 0.0f, 1.0f); \\"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 722,
+  "before": [
+   "        cp++;",
+   "        ix += charSpcW;",
+   "    }",
+   "    return gif;",
+   "}",
+   "#pragma pop"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "static inline void merge_flush_MovieSubtitles_8(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end MovieSubtitles_8 */"
+  ],
+  "after_new": [
+   "static inline void merge_flush_MovieSubtitles_8(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end MovieSubtitles_8 */"
   ]
  }
 ]

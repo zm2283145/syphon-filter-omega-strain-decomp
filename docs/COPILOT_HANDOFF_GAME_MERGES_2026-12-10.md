@@ -14,6 +14,55 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Data round 56: US complete, five new anchors per region
+
+The 24-byte US gap before RFU000_FullReset is now compiled alignment data.
+The US executable remains retail-identical. PAL and Korea each gained 3,000
+weighted bytes: alignment, the sine table, libezcnf and libezctl literal
+pools, and the reordered initializer list. Final compiled function placements
+resolve pointers that tentative carry-over associated with similar initializers.
+All earlier anchors and code receipts are preserved. PAL has 4,506 weighted
+bytes outstanding and Korea 4,652. Do not credit the US initializer trailing
+zero in Korea: the following section starts at the exclusive end of the list.
+
+## Korean round 55: All 14,342 tracked functions match
+
+The Korean font renderer (0x0038EB40, 3,720 bytes) and movie subtitle
+renderer (0x00436B60, 4,664 bytes) each have a unique production match
+including relocations. Source-only variants left register differences.
+The approved fallback uses one coalesced MW38 move per Korean renderer:
+`v0` for the column count and `$f5` for the scale.
+
+All 765 region-specific functions and 13,577 shared functions match.
+The Korean report has 3,005 complete units out of 3,174 and 332,012 of
+339,664 weighted data bytes. This is a code milestone, not a complete
+Korean executable link. US retail equality, PAL code matches and all
+8,466 physical data records per region are unchanged. The local
+verification logs are under `build/kor55` in `/root/sfos-r188` on `sfos3`.
+
+## Korean round 54: Match the script loader after game round 218
+
+`cScriptInterpreter_SymbolTable_loadScript` matches at 0x003FF730.
+This brought Korea to 14,340 of 14,342 functions, leaving the two
+renderers subsequently matched in round 55.
+
+## Round 218: Join model update helpers and match Korean subtitle wrapping
+
+The man_10 unit now covers nine original blocks through 0x0038D530.
+The joined calls use the local function definitions and the data
+section follows its original functions. The inventory has 214 of
+271 named modules in one file, 57 split, 529 active game files
+and 258 joins remaining.
+
+Korean round 53 matches GuiSubTitleDisplay_Atomize. Korea reaches
+762 of 765 regional functions and PAL retains all 485. All 129 Korean
+and two PAL data anchors match. All 8,466 physical records per region
+retain their status. Both replay checks and all 307 tests pass. The
+US executable matches retail. All three reports retain their categories
+and have 3,174 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round218`.
+
 ## Round 217: Join DME connection helpers and match Korean subtitle rendering
 
 DME_5 now contains 12 blocks through 0x0042A870. The connection

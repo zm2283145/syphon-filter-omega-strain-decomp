@@ -885,7 +885,33 @@ matches, but a data relocation target differs); `mismatch`.
   are identical before and after this change. The renderer contributes
   0x4D0 weighted code bytes.
 
-## Blockers / skipped
+* **Round 53 (game round 218).** `GuiSubTitleDisplay_Atomize`
+  matches 0xA50 bytes at 0x00379840. For a line that overflows its
+  width, Korea walks forward by UTF-8 characters and records both
+  the last space pointer and its character index. The next text
+  offset advances by bytes while the line length remains a character
+  count. The function contributes 0x780 weighted code bytes.
+
+* **Round 54.** `cScriptInterpreter_SymbolTable_loadScript` matches
+  all 0x1F58 bytes at 0x003FF730, including relocations. The Korean
+  vector accessor binds a reference to the `data` member so the
+  compiler can hoist its address while reloading the buffer in each
+  loop. This adds 0x1F20 weighted code bytes.
+
+* **Round 55.** `cFont_Display_charP_tRGBAR_float_float_etc` matches
+  0xE88 bytes at 0x0038EB40. `cSubtitleFont_Display` matches 0x1238
+  bytes at 0x00436B60. Both use the Korean UTF-8 decoder and glyph
+  pages. The subtitle renderer saves the original alpha before scaling
+  it by 0.75 for the first pair of vertices and restores it for the
+  second pair. Both functions have a unique match with all relocation
+  targets resolved. Together they add 3,528 US-weighted code bytes.
+
+  After source-only attempts left only register differences, each
+  Korean branch uses one approved MW38 register tie: `v0` for the atlas
+  column count and `$f5` for the subtitle scale. Neither move emits an
+  extra instruction. No US or PAL branch needs these constraints.
+
+## Historical blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
 * `GuiRadioLog_onAdd`: an extra `nop`.
@@ -916,7 +942,8 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 52 verifies 761 of 765 region-specific functions and 14,338 of 14,342 overall.
+Round 55 verifies 765 of 765 region-specific functions and 14,342 of 14,342 overall.
+All 3,659,108 weighted code bytes match. Round 56 raised weighted data to 335,012 of 339,664 bytes.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

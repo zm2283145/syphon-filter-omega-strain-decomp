@@ -466,8 +466,13 @@ struct cSubtitleFont {
     char pad09A[2];
     int kernStride;
     tGlyph glyphs[REGION_SEL(180, 196)];
+#if REGION_KOR
+    char padBE0[0xCF0 - 0xBE0];
+    struct SubtitlePacket* packet;
+#else
     unsigned char hasKern;
     signed char kern[1];
+#endif
 };
 
 extern "C" {
@@ -496,6 +501,155 @@ static inline void Project(const cVector& pos, int& sx, int& sy)
     sx = nSFO_Macros_FTOI(p.x);
     sy = nSFO_Macros_FTOI(p.y);
 }
+#if REGION_KOR
+#define GIF_VERTEX_COLOR(X, Y, U, V, R, G, B, A, base, off, advance) \
+    { \
+        cVector pos(X, Y, 0.0f, 1.0f); \
+        int sx, sy; \
+        Project(pos, sx, sy); \
+        int r = nSFO_Macros_FTOI(128.0f * R); \
+        int g = nSFO_Macros_FTOI(128.0f * G); \
+        int b = nSFO_Macros_FTOI(128.0f * B); \
+        int a = nSFO_Macros_FTOI(128.0f * A); \
+        int tu = nSFO_Macros_FTOI(16.0f * U); \
+        int tv = nSFO_Macros_FTOI(16.0f * V); \
+        base[off + 0] = SCE_GS_SET_UV(tu, tv); base[off + 1] = 3; \
+        base[off + 2] = SCE_GS_SET_RGBAQ(r, g, b, a, 0x3F800000); base[off + 3] = 1; \
+        base[off + 4] = SCE_GS_SET_XYZ(sx, sy, 0); base[off + 5] = 5; \
+        advance; \
+    }
+
+#define GIF_VERTEX(X, Y, U, V) GIF_VERTEX_COLOR(X, Y, U, V, irgba.r, irgba.g, irgba.b, irgba.a, gif, 0, gif += 6)
+
+struct SubtitlePacket {
+    char pad[28];
+    unsigned long* cursor;
+    unsigned long* start;
+};
+extern "C" {
+#include "korean_glyphs.h"
+extern int KOR_004A1198, KOR_004A11A0, KOR_004A11A8;
+void KOR_00437FD0(SubtitlePacket*);
+void KOR_00437EA0(SubtitlePacket*, int);
+}
+
+static inline void SwitchSubtitleTexture(SubtitlePacket* packet, unsigned long*& gif, int texture)
+{
+    packet->cursor = gif;
+    KOR_00437FD0(packet);
+    packet->start = (unsigned long*)((unsigned int)packet->cursor & 0x0FFFFFFF);
+    KOR_00437EA0(packet, texture);
+    gif = packet->cursor;
+}
+
+extern "C" unsigned long* cSubtitleFont_Display(const cSubtitleFont* self, unsigned long* gif, const char* str, const tRGBA& irgba,
+                                                float ix, float iy, const tRECT& disp, const char* strEnd)
+{
+    if (*str == 0)
+        return gif;
+    const unsigned char* cp = (const unsigned char*)str;
+    /* const: keeps charH a variable computed here (prototype: charH in $f2); a non-const charH is propagated into
+     * the hoisted iy - charH and its loads move behind the maxx/miny/maxy stores. */
+    const float charH = self->scale * self->charHeight;
+    int active = self->tex;
+    float imageW = (int)g_Video.TexMan()->Get(self->tex)->info->w;
+    float imageH = (int)g_Video.TexMan()->Get(self->tex)->info->h;
+    float scale = (float)(self->scale - 2) / (KOR_004A11A8 - 1);
+    /* MW38: reuse the numerator register for the scale. The move coalesces. */
+    asm { mov.s $f5, scale }
+    float hangulWidth = (KOR_004A11A0 - 1) * scale;
+    float hangulHeight = (KOR_004A11A8 - 1) * scale;
+    float minx = 0.5f * -disp.w;
+    float maxx = 0.5f * disp.w;
+    float miny = 0.5f * -disp.h;
+    float maxy = 0.5f * disp.h;
+    int lead;
+    while ((lead = *cp) != 0 && (cp < (const unsigned char*)strEnd || !strEnd)) {
+        float charSpcW = 2.0f;
+        unsigned int unicode;
+        int len;
+        Utf8Decode(&unicode, &len, cp, 0, lead);
+        if (len < 0) {
+            cp -= len;
+            continue;
+        }
+        bool hangul = false;
+        if ((unicode >= 0xAC00 && unicode <= 0xD7AF) ||
+            (unicode >= 0x1100 && unicode <= 0x11FF) ||
+            (unicode >= 0x3130 && unicode <= 0x318F)) {
+            hangul = true;
+        } else if (!(unicode & 0xFFFF0000)) {
+            if (CharMap_Lookup((unsigned short)unicode) == 255) {
+                cp += len;
+                continue;
+            }
+        } else {
+            cp += len;
+            continue;
+        }
+        if (hangul) {
+            unsigned short code = unicode;
+            unsigned short* page = KOR_00545090.pages[(code >> 8) & 255];
+            int index = (unsigned short)(page ? page[code & 255] : 0xFFFF);
+            if (index != 0xFFFF) {
+                int texture = KOR_004A1198;
+                if (active != texture) {
+                    active = texture;
+                    SwitchSubtitleTexture(self->packet, gif, texture);
+                }
+                int glyph = (unsigned short)index;
+                int cx = glyph % 32;
+                int cy = glyph / 32;
+                float u0 = cx * KOR_004A11A0;
+                float u1 = (cx + 1) * KOR_004A11A0 - 2;
+                float v0 = cy * KOR_004A11A8;
+                float v1 = (cy + 1) * KOR_004A11A8 - 2;
+                float red = irgba.r;
+                float green = irgba.g;
+                float blue = irgba.b;
+                float shadowAlpha = irgba.a;
+                float originalAlpha = shadowAlpha;
+                shadowAlpha *= 0.75f;
+                /* Emit a translucent pair first, then repeat it at the original alpha. */
+                unsigned long *next, *front;
+                GIF_VERTEX_COLOR(1.0f + ix, iy - 1.0f, u0, v0, red, green, blue, shadowAlpha, gif, 0, next = gif + 6)
+                GIF_VERTEX_COLOR(1.0f + (ix + hangulWidth), iy - hangulHeight - 1.0f, u1, v1, red, green, blue, shadowAlpha, gif, 6, front = next + 6)
+                float alpha = originalAlpha;
+                GIF_VERTEX_COLOR(1.0f + ix, iy - 1.0f, u0, v0, red, green, blue, alpha, next, 6, (void)0)
+                GIF_VERTEX_COLOR(1.0f + (ix + hangulWidth), iy - hangulHeight - 1.0f, u1, v1, red, green, blue, alpha, front, 6, gif = front + 12)
+                ix += hangulWidth;
+                charSpcW = 2.0f;
+            }
+        } else if (*cp != ' ') {
+            int idx = *cp - 33;
+            float u0 = self->glyphs[idx].u0 * imageW;
+            float u1 = self->glyphs[idx].u1 * imageW;
+            float v0 = self->glyphs[idx].v0 * imageH;
+            float v1 = self->glyphs[idx].v1 * imageH;
+            float width = u1 - u0;
+            bool vis = ix >= minx && ix + width <= maxx && iy - charH >= miny && iy <= maxy;
+            if (vis) {
+                if (active != self->tex) {
+                    active = self->tex;
+                    SwitchSubtitleTexture(self->packet, gif, active);
+                }
+                GIF_VERTEX(ix, iy, u0, v0)
+                ix += width;
+                GIF_VERTEX(ix, iy - charH, u1, v1)
+            }
+        } else {
+            charSpcW = self->spaceWidth;
+        }
+        cp += len;
+        ix += charSpcW;
+    }
+    if (active != self->tex)
+        SwitchSubtitleTexture(self->packet, gif, self->tex);
+    return gif;
+}
+#undef GIF_VERTEX
+#undef GIF_VERTEX_COLOR
+#else
 struct tAD { unsigned long d, r; };
 /* One GIF A+D pair (data, register) and a one-quadword advance of the packet pointer. */
 static inline void AddAD(unsigned long*& p, unsigned long d, unsigned long r) { p[0] = d; p[1] = r; p = (unsigned long*)((tAD*)p + 1); }
@@ -565,6 +719,7 @@ extern "C" unsigned long* cSubtitleFont_Display(const cSubtitleFont* self, unsig
     return gif;
 }
 #pragma pop
+#endif
 static inline void merge_flush_MovieSubtitles_8(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end MovieSubtitles_8 */

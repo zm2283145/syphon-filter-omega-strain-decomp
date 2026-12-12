@@ -913,7 +913,7 @@ static inline void FreeList(SubList *l)
     int guard;
     cTimerDisable_ctor(&guard);
     cLList_TextAtom_dtor(l, -1);
-    cMemMan_Deallocate(0, l, D_004C1EB0, 0x124);
+    cMemMan_Deallocate(0, l, D_004C1EB0, REGION_KSEL(0x124, 0x141));
     cTimerDisable_dtor(&guard, -1);
 }
 
@@ -950,7 +950,7 @@ int GuiSubTitleDisplay_Atomize(SubDisp *self)
         SubList *nl;
         {
             AllocGuard guard;
-            nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, 0x67);
+            nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, REGION_KSEL(0x67, 0x69));
         }
         if (nl)
             std_list_deleter_TextAtom_ctor(nl);
@@ -1032,7 +1032,7 @@ int GuiSubTitleDisplay_Atomize(SubDisp *self)
                     SubList *nl;
                     {
                         AllocGuard guard;
-                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, 0xD9);
+                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, REGION_KSEL(0xD9, 0xDB));
                     }
                     if (nl)
                         std_list_deleter_TextAtom_ctor(nl);
@@ -1051,6 +1051,44 @@ int GuiSubTitleDisplay_Atomize(SubDisp *self)
             val.i++;
             s = self->text + val.h;
             if (maxw < width + cFont_GetStringWidth(self->font, s, val.i)) {
+#if REGION_KOR
+                int split;
+                char *space;
+                int len;
+                bool found;
+                char *scan;
+                int k;
+                len = val.i;
+                found = false;
+                scan = s;
+                split = 0;
+                space = 0;
+                for (k = 0; k < len && *scan; k++) {
+                    if (*scan == ' ') {
+                        space = scan;
+                        split = k;
+                        scan++;
+                    } else {
+                        unsigned int ch;
+                        int bytes;
+                        Utf8DecodeNext(&ch, &bytes, (const unsigned char*)scan);
+                        if (bytes < 0)
+                            scan -= bytes;
+                        else
+                            scan += bytes;
+                    }
+                }
+                if (space) {
+                    val.i = split;
+                    Push(list, &val);
+                    val.h += (space - s) + 1;
+                    val.i = len - split - 1;
+                    if (val.i < 0)
+                        val.i = 0;
+                    val.a = 0;
+                    found = true;
+                }
+#else
                 int len = val.i;
                 int k;
                 bool found = false;
@@ -1067,6 +1105,7 @@ int GuiSubTitleDisplay_Atomize(SubDisp *self)
                         break;
                     }
                 }
+#endif
                 if (found == false)
                     Push(list, &val);
                 std_vector_cLList_TextAtomPtr_push_back(self->lines, &list);
@@ -1074,7 +1113,7 @@ int GuiSubTitleDisplay_Atomize(SubDisp *self)
                     SubList *nl;
                     {
                         AllocGuard guard;
-                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, 0x111);
+                        nl = (SubList *)cMemMan_Allocate(0, 0xC, D_004C1EB0, REGION_KSEL(0x111, 0x128));
                     }
                     if (nl)
                         std_list_deleter_TextAtom_ctor(nl);
@@ -1085,7 +1124,17 @@ int GuiSubTitleDisplay_Atomize(SubDisp *self)
                 val.g += cFont_GetCharH(self->font);
                 val.a = 0;
             }
+#if REGION_KOR
+            unsigned int ch;
+            int bytes;
+            Utf8DecodeNext(&ch, &bytes, (const unsigned char*)p);
+            if (bytes < 0)
+                p -= bytes;
+            else
+                p += bytes;
+#else
             p++;
+#endif
         }
     }
     if (val.i != 0 || val.a != 0.0f)

@@ -897,16 +897,21 @@ class UnitCheck:
                 return False
         return True
 
-    def check_data(self, symbol, size, address):
-        """Verify an anchored region data symbol, including every relocated field."""
-        hits = [
-            (start, sec) for name, start, n, _, stype, sec in self.obj.symbols
-            if name == symbol and n == size and stype == 1
-            and 0 < sec < len(self.obj.sections) and not self.obj.code[sec]
-            and self.obj.types[sec] != 8 and start + size <= self.obj.sizes[sec]
-        ]
+    def check_data(self, symbol, size, address, *, section=None):
+        """Verify a complete initialized symbol or section, including every relocated field."""
+        if section is None:
+            hits = [
+                (start, sec) for name, start, n, _, stype, sec in self.obj.symbols
+                if name == symbol and n == size and stype == 1
+                and 0 < sec < len(self.obj.sections) and not self.obj.code[sec]
+                and self.obj.types[sec] != 8 and start + size <= self.obj.sizes[sec]
+            ]
+        else:
+            hits = [(0, section)] if (self.obj.sections[section] == symbol
+                    and self.obj.sizes[section] == size and self.obj.types[section] == 1
+                    and not self.obj.code[section]) else []
         if len(hits) != 1:
-            return "expected one initialized data symbol of the US block's size"
+            return "expected one initialized data symbol or section of the declared size"
         start, sec = hits[0]
         relocs = self.obj.relocs.get(sec, [])
         if any(off < start + size and off + 4 > start and
@@ -1166,7 +1171,8 @@ def check_anchored_data(carry, checks, anchors, units):
     for anchor in anchors:
         us = int(anchor["us_address"], 16)
         region = int(anchor["region_address"], 16)
-        symbol = anchor["symbol"]
+        field = "section" if "section" in anchor else "symbol"
+        symbol = anchor[field]
         block = carry.data_block(us)
         if block is None or block.us != us:
             sys.exit(f"{symbol}: US anchor {us:#010x} is not the start of a data block")
@@ -1175,18 +1181,37 @@ def check_anchored_data(carry, checks, anchors, units):
         checker = checks.get(block.unit)
         if checker is None or checker.us_obj is None:
             sys.exit(f"{carry.serial}: {block.unit} {symbol}: missing US or region object")
-        if not any(
+        section = None
+        if field == "section":
+            # GCC pools literals without an STT_OBJECT. Match by name in each
+            # raw object; section indices can differ between compiler versions.
+            raw = ObjX(ROOT / (carry.us.base_of[block.unit][:-2] + ".raw.o"))
+            us_hits = [i for i, name in enumerate(raw.sections) if name == symbol]
+            hits = [i for i, name in enumerate(checker.obj.sections) if name == symbol]
+            if len(us_hits) != 1 or len(hits) != 1:
+                sys.exit(f"{carry.serial}: {block.unit} {symbol}: expected one section per object")
+            i = us_hits[0]
+            if (carry.us.sec_addr.get((checker.us_objname, i)) != us
+                    or raw.types[i] != 1 or raw.code[i] or raw.sizes[i] != block.size
+                    or checker.us_obj.data[i] != raw.data[i]):
+                sys.exit(f"{carry.serial}: {block.unit} {symbol}: no corresponding US data section")
+            section = hits[0]
+        elif not any(
             name == symbol and size == block.size and stype == 1
             and (base := carry.us.sec_addr.get((checker.us_objname, sec))) is not None
             and base + offset == block.us
             for name, offset, size, _, stype, sec in checker.us_obj.symbols
         ):
             sys.exit(f"{carry.serial}: {block.unit} {symbol}: US symbol does not cover the anchored block")
-        why = checker.check_data(symbol, block.size, region)
+        region_size = anchor.get("region_size", block.size)
+        why = checker.check_data(symbol, region_size, region, section=section)
         if why:
             sys.exit(f"{carry.serial}: {block.unit} {symbol}: {why}")
-        rows.append({"us_address": f"0x{us:08X}", "region_address": f"0x{region:08X}",
-                     "symbol": symbol, "size": block.size})
+        row = {"us_address": f"0x{us:08X}", "region_address": f"0x{region:08X}",
+               field: symbol, "size": block.size}
+        if "region_size" in anchor:
+            row["region_size"] = region_size
+        rows.append(row)
     return rows
 
 
@@ -1258,6 +1283,12 @@ def cmd_check(carry, units, jobs, out_json):
     print(f"{serial}: {len(new)} functions newly matched by region source, {len(regress)} carried-over functions not matching")
     for u, name, r in regress[:50]:
         print(f"  REGRESSION {u} {name}: {r['status']}")
+    # A tentative carry placement can point to another, similar initializer.
+    # Resolve data pointers against the final compiled matches, not those guesses.
+    for _, _, result in new + same:
+        block = carry.code_block(result["us"])
+        if block is not None and block.us == result["us"]:
+            block.region = result["region"]
     data_matches = check_anchored_data(carry, checks, anchors, units)
     if data_matches:
         print(f"  {len(data_matches)} anchored data blocks matched compiled region source")

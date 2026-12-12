@@ -778,6 +778,41 @@
       "us_address": "0x004E17C0",
       "region_address": "0x004EEFC0",
       "evidence": "GuiEndGameObjectives table with all 21 pointer relocations verified, including slot 12 targeting GuiObjectives_onRender."
+    },
+    {
+      "symbol": "D_0010CD28",
+      "us_address": "0x0010CD28",
+      "region_address": "0x0010CD18",
+      "region_size": 40,
+      "evidence": "Zero fill from the end of matched sceIpuInit through the byte immediately before RFU000_FullReset at 0x0010CD40."
+    },
+    {
+      "symbol": "D_004B7770",
+      "us_address": "0x004B7770",
+      "region_address": "0x004C45B0",
+      "region_size": 1288,
+      "evidence": "Unique 322-word sine table immediately following D_004B6F90. The Libnet log format begins eight bytes earlier relative to the table than in the US layout."
+    },
+    {
+      "section": ".rodata",
+      "us_address": "0x004B9D00",
+      "region_address": "0x004C8B28",
+      "region_size": 454,
+      "evidence": "Unique complete .rodata emitted by the later libezcnf, starting at the eznetcnf module name used by ezNetCnfInit."
+    },
+    {
+      "section": ".rodata",
+      "us_address": "0x004BADA8",
+      "region_address": "0x004C8558",
+      "region_size": 503,
+      "evidence": "Unique complete .rodata emitted by the later libezctl, starting at the eznetctl_inet module name used by ezNetCtlInit."
+    },
+    {
+      "symbol": "dat_004D8D10",
+      "us_address": "0x004D8D10",
+      "region_address": "0x004E67C0",
+      "evidence": "Matched mwInit passes this start and 0x004E6AF0 as the end to FunctionList_CallEach. All 204 entries are function relocations.",
+      "region_size": 816
     }
   ]
 }

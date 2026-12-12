@@ -4189,6 +4189,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiSubTitleDisplay_Atomize",
+   "symbol": "GuiSubTitleDisplay_Atomize",
+   "unit": "SFOGame/Source/GuiSubTitleDisplay",
+   "region_address": "0x00379840",
+   "us_address": "0x00458A30",
+   "size": 2640,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiSubTitleDisplay_DestroyTextLines",
    "symbol": "GuiSubTitleDisplay_DestroyTextLines",
    "unit": "SFOGame/Source/GuiSubTitleDisplay",
@@ -4990,6 +4999,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cFont_Display_charP_tRGBAR_float_float_etc",
+   "symbol": "cFont_Display_charP_tRGBAR_float_float_etc",
+   "unit": "Libs/SFOLib/Source/font",
+   "region_address": "0x0038EB40",
+   "us_address": "0x0036A330",
+   "size": 3720,
+   "carry_status": "absent"
+  },
+  {
    "name": "cFont_GetStringWidth",
    "symbol": "cFont_GetStringWidth",
    "unit": "Libs/SFOLib/Source/font",
@@ -5584,6 +5602,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cScriptInterpreter_SymbolTable_loadScript",
+   "symbol": "cScriptInterpreter_SymbolTable_loadScript",
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "region_address": "0x003FF730",
+   "us_address": "0x003DA110",
+   "size": 8024,
+   "carry_status": "absent"
+  },
+  {
    "name": "cScriptInterpreter_SymbolTable_dtor",
    "symbol": "cScriptInterpreter_SymbolTable_dtor",
    "unit": "Libs/SFOLib/Source/scriptManager",
@@ -6121,6 +6148,15 @@
    "region_address": "0x00436880",
    "us_address": "0x00410C20",
    "size": 728,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cSubtitleFont_Display",
+   "symbol": "cSubtitleFont_Display",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "region_address": "0x00436B60",
+   "us_address": "0x00410E50",
+   "size": 4664,
    "carry_status": "absent"
   },
   {
@@ -8189,6 +8225,13 @@
  ],
  "data_matches": [
   {
+   "us_address": "0x0010CD28",
+   "region_address": "0x0010CD18",
+   "symbol": "D_0010CD28",
+   "size": 24,
+   "region_size": 40
+  },
+  {
    "us_address": "0x0048BA28",
    "region_address": "0x004980E8",
    "symbol": "D_0048BA28",
@@ -8927,10 +8970,38 @@
    "size": 544
   },
   {
+   "us_address": "0x004B7770",
+   "region_address": "0x004C45B0",
+   "symbol": "D_004B7770",
+   "size": 1296,
+   "region_size": 1288
+  },
+  {
+   "us_address": "0x004B9D00",
+   "region_address": "0x004C8B28",
+   "section": ".rodata",
+   "size": 459,
+   "region_size": 454
+  },
+  {
+   "us_address": "0x004BADA8",
+   "region_address": "0x004C8558",
+   "section": ".rodata",
+   "size": 407,
+   "region_size": 503
+  },
+  {
    "us_address": "0x004BEFA0",
    "region_address": "0x004B7D00",
    "symbol": "D_004BEFA0",
    "size": 16
+  },
+  {
+   "us_address": "0x004D8D10",
+   "region_address": "0x004E67C0",
+   "symbol": "dat_004D8D10",
+   "size": 812,
+   "region_size": 816
   },
   {
    "us_address": "0x004DE790",
@@ -8963,6 +9034,6 @@
    "size": 96
   }
  ],
- "count": 761,
- "bytes": 535584
+ "count": 765,
+ "bytes": 554632
 }

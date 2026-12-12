@@ -14,6 +14,25 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 201: Finish GenInfoObject and match Korean mode initialization
+
+All 30 original blocks now compile in GenInfoObject.c. The remaining
+four joins share the owner entry, session handle and allocator
+declarations. Scoped C linkage keeps each iterator call bound to
+the retail symbol. The inventory reaches 213 of 271 named game
+modules in one file, with 58 split, 547 active files and 276 joins
+remaining.
+
+Korean round 36 matches cModeSwitch_33_ctor and nine flashlight
+settings. The regional check retains all 485 PAL matches and reaches
+747 Korean matches with 18 remaining. Both hunk preflights, all 110
+Korean data anchors and both inventories of 8,466 physical blocks
+pass. The US link matches retail byte for byte, all 307 tests pass
+and all three reports retain their categories with 3,192 distinct
+units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round201`.
+
 ## Round 200: Consolidate GenInfoObject cleanup and locate Korean lobby settings
 
 GenInfoObject part 12 now includes parts 16 and 7. The combined

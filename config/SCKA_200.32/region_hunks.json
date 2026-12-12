@@ -2652,7 +2652,7 @@
    " * Libs/SFOLib/Source/GenInfoObject: 3 files, 00438AE0-00438C40"
   ],
   "new": [
-   " * Libs/SFOLib/Source/GenInfoObject: 4 files, 00438AE0-00438DF0"
+   " * Libs/SFOLib/Source/GenInfoObject: 30 files, 00438AE0-0043B6F0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -2680,7 +2680,7 @@
    "extern int NetRegisterRemoteObjectCallback(int table, void* a, void* b, void* c);",
    "extern int D_00497570;",
    "extern void cGenInfoObject_GenInfoCreationCallback();",
-   "extern void cGenInfoObject_GenInfoUpdateCallback();"
+   "extern void cGenInfoObject_GenInfoUpdateCallback(int, int, int);"
   ],
   "old": [],
   "new": [
@@ -2710,7 +2710,7 @@
    "extern int NetRegisterRemoteObjectCallback(int table, void* a, void* b, void* c);",
    "extern int D_00497570;",
    "extern void cGenInfoObject_GenInfoCreationCallback();",
-   "extern void cGenInfoObject_GenInfoUpdateCallback();",
+   "extern void cGenInfoObject_GenInfoUpdateCallback(int, int, int);",
    "#if 0 /* merge_units */",
    "extern void cGenInfoObject_GenInfoDeleteCallback();"
   ],
@@ -2944,19 +2944,31 @@
    "/* merge_units: end func_00438DF0 */"
   ],
   "after": [],
-  "after_new": []
+  "after_new": [
+   "",
+   "/* merge_units: begin func_00438E20 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "#include \"types.h\"",
+   "#include \"alloc_guard.h\""
+  ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 2,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 843,
   "before": [
-   "/*"
+   "    }",
+   "}",
+   "static inline void merge_flush_func_0043A420(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043A420 */",
+   ""
   ],
   "old": [
    " * main/GenInfoObject: range (2 files, 00439D00-0043A030)"
   ],
   "new": [
-   " * Libs/SFOLib/Source/GenInfoObject: 14 files, 0043A810-0043B6F0"
+   "/* Session requests and cleanup. */"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -2967,24 +2979,24 @@
    "#include \"types.h\""
   ],
   "after_new": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
    "/* merge_units: begin func_0043A810 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#include \"NetObjectMgr_types.h\"",
+   "",
+   "extern unsigned char D_00583890;",
+   "extern int D_005721A8;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 7,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 844,
   "before": [
-   "/*",
-   " * Libs/SFOLib/Source/GenInfoObject: 5 files, 0043A810-0043AB20",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   ""
+   "}",
+   "static inline void merge_flush_func_0043A420(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043A420 */",
+   "",
+   "/* Session requests and cleanup. */"
   ],
   "old": [
    "/* headers shared by the blocks below */",
@@ -3016,19 +3028,19 @@
    "#pragma push /* merge_units */",
    "#include \"NetObjectMgr_types.h\"",
    "",
-   "extern void* D_00497578;",
    "extern unsigned char D_00583890;",
-   "extern int D_005721A8;"
+   "extern int D_005721A8;",
+   "extern unsigned char g_IsMultiplayer;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 9,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 846,
   "before": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043A420 */",
    "",
+   "/* Session requests and cleanup. */",
    "/* merge_units: begin func_0043A810 */",
    "#pragma push /* merge_units */"
   ],
@@ -3051,12 +3063,10 @@
   "new": [
    "#include \"NetObjectMgr_types.h\"",
    "",
-   "extern void* D_00497578;",
    "extern unsigned char D_00583890;",
    "extern int D_005721A8;",
    "extern unsigned char g_IsMultiplayer;",
    "extern int D_00494178;",
-   "extern int NetGetObject(NetSessionEntry** entry, void* key);",
    "extern int NetGetMyClientIndex(int* id, int session);",
    "extern int NetReleaseObjectPrivateOwnership(void* key);",
    "",
@@ -3074,15 +3084,15 @@
   "after_new": [
    "{",
    "    NetSessionEntry* entry;",
-   "    NetGetObject(&entry, D_00497578);",
+   "    NetGetObject((NetOwnHdl**)&entry, (int)D_00497578[0]);",
    "    if (D_00583890) {",
    "        int session = D_005721A8;",
    "        int peer;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 23,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 858,
   "before": [
    "extern int NetGetMyClientIndex(int* id, int session);",
    "extern int NetReleaseObjectPrivateOwnership(void* key);",
@@ -3127,7 +3137,7 @@
   ],
   "new": [
    "    NetSessionEntry* entry;",
-   "    NetGetObject(&entry, D_00497578);",
+   "    NetGetObject((NetOwnHdl**)&entry, (int)D_00497578[0]);",
    "    if (D_00583890) {",
    "        int session = D_005721A8;",
    "        int peer;",
@@ -3149,15 +3159,15 @@
   "after_new": [
    "        }",
    "        if (entry->id == peer)",
-   "            NetReleaseObjectPrivateOwnership(D_00497578);",
+   "            NetReleaseObjectPrivateOwnership((void*)D_00497578[0]);",
    "    }",
    "    D_00583890 = 0;",
    "}"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 35,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 870,
   "before": [
    "            if (D_00494178 == -1)",
    "                NetGetMyClientIndex(&D_00494178, session);",
@@ -3169,7 +3179,7 @@
   "old": [],
   "new": [
    "        if (entry->id == peer)",
-   "            NetReleaseObjectPrivateOwnership(D_00497578);"
+   "            NetReleaseObjectPrivateOwnership((void*)D_00497578[0]);"
   ],
   "after": [
    "    }",
@@ -3189,14 +3199,14 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 38,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 873,
   "before": [
    "        } else {",
    "            peer = 0;",
    "        }",
    "        if (entry->id == peer)",
-   "            NetReleaseObjectPrivateOwnership(D_00497578);",
+   "            NetReleaseObjectPrivateOwnership((void*)D_00497578[0]);",
    "    }"
   ],
   "old": [],
@@ -3221,11 +3231,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 41,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 876,
   "before": [
    "        if (entry->id == peer)",
-   "            NetReleaseObjectPrivateOwnership(D_00497578);",
+   "            NetReleaseObjectPrivateOwnership((void*)D_00497578[0]);",
    "    }",
    "    D_00583890 = 0;",
    "}",
@@ -3255,8 +3265,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 43,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 878,
   "before": [
    "    }",
    "    D_00583890 = 0;",
@@ -3284,13 +3294,13 @@
    "/* merge_units: begin cGenInfoObject_CheckForScheduledRequest */",
    "#pragma push /* merge_units */",
    "extern unsigned int D_00583910;",
-   "extern int D_005838B8;",
-   "extern int D_005838D8;"
+   "extern unsigned char D_005838A0[4];",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 45,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 880,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -3316,15 +3326,15 @@
   "after_new": [
    "#pragma push /* merge_units */",
    "extern unsigned int D_00583910;",
-   "extern int D_005838B8;",
-   "extern int D_005838D8;",
-   "extern int D_00583900;",
-   "extern unsigned char D_005838A0[4];"
+   "extern unsigned char D_005838A0[4];",
+   "",
+   "extern unsigned int cDME_GetTime(int synchronized);",
+   "extern int NetRequestObjectPrivateOwnership(void* key);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 47,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 882,
   "before": [
    "static inline void merge_flush_func_0043A810(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -3340,14 +3350,10 @@
   ],
   "new": [
    "extern unsigned int D_00583910;",
-   "extern int D_005838B8;",
-   "extern int D_005838D8;",
-   "extern int D_00583900;",
    "extern unsigned char D_005838A0[4];",
    "",
    "extern unsigned int cDME_GetTime(int synchronized);",
    "extern int NetRequestObjectPrivateOwnership(void* key);",
-   "extern void cGenInfoObject_GenInfoUpdateCallback(int peer, void* key, int event);",
    "",
    "static inline int current_peer(void)",
    "{",
@@ -3377,8 +3383,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 67,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 898,
   "before": [
    "        if (D_00494178 == -1)",
    "            NetGetMyClientIndex(&D_00494178, session);",
@@ -3406,15 +3412,15 @@
   "after_new": [
    "{",
    "    if (D_00583910 < cDME_GetTime(1)) {",
-   "        if (D_005838B8 || D_005838D8 || D_00583900 ||",
+   "        if (*(int*)&D_005838B8 || *(int*)&D_005838D8 || *(int*)D_00583900 ||",
    "            D_005838A0[0] || D_005838A0[1] ||",
    "            D_005838A0[2] || D_005838A0[3]) {",
    "            NetSessionEntry* entry;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 71,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 902,
   "before": [
    "    return 0;",
    "}",
@@ -3446,18 +3452,18 @@
   ],
   "new": [
    "    if (D_00583910 < cDME_GetTime(1)) {",
-   "        if (D_005838B8 || D_005838D8 || D_00583900 ||",
+   "        if (*(int*)&D_005838B8 || *(int*)&D_005838D8 || *(int*)D_00583900 ||",
    "            D_005838A0[0] || D_005838A0[1] ||",
    "            D_005838A0[2] || D_005838A0[3]) {",
    "            NetSessionEntry* entry;",
    "            int peer;",
-   "            NetGetObject(&entry, D_00497578);",
+   "            NetGetObject((NetOwnHdl**)&entry, (int)D_00497578[0]);",
    "            peer = current_peer();",
    "            if (entry->id != peer) {",
-   "                NetRequestObjectPrivateOwnership(D_00497578);",
+   "                NetRequestObjectPrivateOwnership((void*)D_00497578[0]);",
    "            } else {",
    "                peer = current_peer();",
-   "                cGenInfoObject_GenInfoUpdateCallback(peer, D_00497578, -2);"
+   "                cGenInfoObject_GenInfoUpdateCallback(peer, (int)D_00497578[0], -2);"
   ],
   "after": [
    "            }",
@@ -3477,14 +3483,14 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 85,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 916,
   "before": [
    "            if (entry->id != peer) {",
-   "                NetRequestObjectPrivateOwnership(D_00497578);",
+   "                NetRequestObjectPrivateOwnership((void*)D_00497578[0]);",
    "            } else {",
    "                peer = current_peer();",
-   "                cGenInfoObject_GenInfoUpdateCallback(peer, D_00497578, -2);",
+   "                cGenInfoObject_GenInfoUpdateCallback(peer, (int)D_00497578[0], -2);",
    "            }"
   ],
   "old": [
@@ -3515,13 +3521,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 86,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 917,
   "before": [
-   "                NetRequestObjectPrivateOwnership(D_00497578);",
+   "                NetRequestObjectPrivateOwnership((void*)D_00497578[0]);",
    "            } else {",
    "                peer = current_peer();",
-   "                cGenInfoObject_GenInfoUpdateCallback(peer, D_00497578, -2);",
+   "                cGenInfoObject_GenInfoUpdateCallback(peer, (int)D_00497578[0], -2);",
    "            }",
    "        }"
   ],
@@ -3547,8 +3553,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 90,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 921,
   "before": [
    "            }",
    "        }",
@@ -3588,8 +3594,7 @@
    "#pragma push /* merge_units */",
    "#ifndef E43AA40_DEFINED",
    "#define E43AA40_DEFINED",
-   "typedef struct E43AA40 { int id; unsigned char flags; char pad[3]; } E43AA40;",
-   "extern E43AA40 *D_00583888;",
+   "typedef NetOwnEnt E43AA40;",
    "#endif",
    "int NetGetMyClientIndex(int *, int);",
    "static inline int Get43AA40(int a) {",
@@ -3610,7 +3615,7 @@
    "        int i = 0;",
    "        E43AA40 *p = t;",
    "        do {",
-   "            if (key == p->id) { e = &t[i]; goto found; }",
+   "            if (key == p->key) { e = &t[i]; goto found; }",
    "            i++;",
    "            p++;",
    "        } while (i != 0x37);",
@@ -3619,7 +3624,7 @@
    "found:",
    "    if (e != 0) {",
    "        v = Get43AA40(D_005721A8);",
-   "        return (e->flags & 0xF) == v;",
+   "        return e->lo == v;",
    "    }",
    "    return 0;",
    "}",
@@ -3641,7 +3646,7 @@
    "        int i = 0;",
    "        E43AB20 *p = t;",
    "        do {",
-   "            if (key == p->id) { e = &t[i]; goto found; }",
+   "            if (key == p->key) { e = &t[i]; goto found; }",
    "            i++;",
    "            p++;",
    "        } while (i != 0x37);",
@@ -3649,7 +3654,7 @@
    "    e = 0;",
    "found:",
    "    if (e != 0) {",
-   "        return (e->flags & 0xF) != 0xF;",
+   "        return e->lo != 0xF;",
    "    }",
    "    return 0;",
    "}",
@@ -3661,14 +3666,18 @@
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0043AB20 */"
+   "/* merge_units: end func_0043AB20 */",
+   "",
+   "/* merge_units: begin func_0043ABA0 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
-  "line": 184,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 1014,
   "before": [
-   "        return (e->flags & 0xF) != 0xF;",
+   "        return e->lo != 0xF;",
    "    }",
    "    return 0;",
    "}",
@@ -3692,16 +3701,21 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 2,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 554,
   "before": [
-   "/*"
+   "#undef NetGetObject /* merge_units */",
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "static inline void merge_flush_func_00439670(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00439670 */",
+   ""
   ],
   "old": [
    " * Libs/SFOLib/Source/GenInfoObject: 1 file, 00438DF0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/GenInfoObject: 6 files, 004398E0-0043A420"
+   "/* Ownership changes and activation. */"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -3712,24 +3726,24 @@
    "#pragma push /* merge_units */"
   ],
   "after_new": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
    "/* merge_units: begin func_004398E0 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "#include \"types.h\"",
+   "#include \"alloc_guard.h\"",
+   "extern \"C\" {"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 7,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 555,
   "before": [
-   "/*",
-   " * Libs/SFOLib/Source/GenInfoObject: 2 files, 004398E0-00439C40",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   ""
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "static inline void merge_flush_func_00439670(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00439670 */",
+   "",
+   "/* Ownership changes and activation. */"
   ],
   "old": [
    "/* merge_units: begin func_00438DF0 */"
@@ -3747,12 +3761,14 @@
    "typedef struct LNode_98E0 { struct LNode_98E0* prev; struct LNode_98E0* next; NetOwnEnt* data; } LNode_98E0;",
    "struct LIt_98E0 { LNode_98E0* node; LIt_98E0() {} };",
    "extern \"C\" {",
-   "extern char D_005838B8[];",
+   "",
    "extern unsigned char D_005721D0;",
-   "LIt_98E0 std_list_deleter_voidPtr_begin_void(void* list);",
-   "void std_list_tGenInfoPtr_generic_iterator_ctor(LIt_98E0* r, const LIt_98E0& s);",
-   "LIt_98E0 std_list_tGenInfoPtr_end(void* list);",
-   "void cLListIterator_tGenInfoPtr_ctor(LIt_98E0* r, const LIt_98E0& s);",
+   "namespace mu_func_004398E0 {",
+   "extern \"C\" LIt_98E0 std_list_deleter_voidPtr_begin_void(void* list);",
+   "extern \"C\" void std_list_tGenInfoPtr_generic_iterator_ctor(LIt_98E0* r, const LIt_98E0& s);",
+   "extern \"C\" LIt_98E0 std_list_tGenInfoPtr_end(void* list);",
+   "extern \"C\" void cLListIterator_tGenInfoPtr_ctor(LIt_98E0* r, const LIt_98E0& s);",
+   "}",
    "#if 0 /* merge_units */",
    "void std_list_tGenInfoPtr_push_back(void* list, NetOwnEnt** p);",
    "#endif /* merge_units */",
@@ -3785,13 +3801,13 @@
    "            NetOwnEnt* p;",
    "            LIt_98E0 it;",
    "LNode_98E0* n;",
-   "            std_list_tGenInfoPtr_generic_iterator_ctor(&it, std_list_deleter_voidPtr_begin_void(D_005838B8));",
+   "            mu_func_004398E0::std_list_tGenInfoPtr_generic_iterator_ctor(&it, mu_func_004398E0::std_list_deleter_voidPtr_begin_void(&D_005838B8));",
    "            n = it.node;",
-   "            while (cLListIterator_tGenInfoPtr_ctor(&end, std_list_tGenInfoPtr_end(D_005838B8)), n != end.node) {",
+   "            while (mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838B8)), n != end.node) {",
    "                if (n->data->key == *key) break;",
    "                n = n->next;",
    "            }",
-   "            cLListIterator_tGenInfoPtr_ctor(&end2, std_list_tGenInfoPtr_end(D_005838B8));",
+   "            mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end2, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838B8));",
    "            if (n == end2.node) {",
    "                NetOwnEnt* nw;",
    "                {",
@@ -3801,10 +3817,10 @@
    "                if (nw) { nw->key = *key; nw->lo = o; nw->hi = 0; }",
    "                NetOwnHdl* h;",
    "                p = nw;",
-   "                std_list_tGenInfoPtr_push_back(D_005838B8, &p);",
-   "                NetGetObject(&h, D_00497578);",
+   "                std_list_tGenInfoPtr_push_back(&D_005838B8, &p);",
+   "                NetGetObject(&h, (int)D_00497578[0]);",
    "                if (h->owner == NetLocalId())",
-   "                    cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "                    cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);",
    "            }",
    "        } else {",
    "            int i;",
@@ -3843,8 +3859,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 103,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 653,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -3877,8 +3893,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 105,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 655,
   "before": [
    " * Original translation unit not identified yet; functions are named by address",
    " * until real names are known.",
@@ -3914,8 +3930,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 107,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 657,
   "before": [
    " */",
    "",
@@ -3953,8 +3969,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 112,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 662,
   "before": [
    "",
    "/* push_back on a list whose sentinel node is at +4. */",
@@ -3982,12 +3998,14 @@
    "}",
    "static inline void merge_flush_func_00439C40(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00439C40 */"
+   "/* merge_units: end func_00439C40 */",
+   "",
+   "/* merge_units: begin func_00439C70 */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 115,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 665,
   "before": [
    "    GioListPos result;",
    "    GioListPos end;",
@@ -4008,12 +4026,16 @@
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00439C40 */"
+   "/* merge_units: end func_00439C40 */",
+   "",
+   "/* merge_units: begin func_00439C70 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 117,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 667,
   "before": [
    "",
    "    end.node = (char*)list + 4;",
@@ -4029,11 +4051,18 @@
    "/* merge_units: end func_00439C40 */"
   ],
   "after": [],
-  "after_new": []
+  "after_new": [
+   "",
+   "/* merge_units: begin func_00439C70 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\"",
+   "int cGenInfoObject_GetOwner(int d0, int *arg1) {",
+   "    NetOwnEnt *e;"
+  ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_3.c",
-  "line": 149,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject.c",
+  "line": 699,
   "before": [
    "    return -1;",
    "}",
@@ -4058,7 +4087,7 @@
    "#pragma pop",
    "",
    "#pragma cplusplus on",
-   "extern \"C\" char D_005838D8[];",
+   "",
    "typedef struct Bits_9D00 { unsigned char lo : 4; unsigned char hi : 4; } Bits_9D00;",
    "typedef struct Ent2_9D00 { int key; Bits_9D00 b; } Ent2_9D00;",
    "extern \"C\" void cGenInfoObject_SetOwner(void* self, int* key, int owner)",
@@ -4071,9 +4100,9 @@
    "        LIt_98E0 it;",
    "        int o; if (owner >= 0) o = owner; else o = 0xF;",
    "        LNode_98E0* n;",
-   "        std_list_tGenInfoPtr_generic_iterator_ctor(&it, std_list_deleter_voidPtr_begin_void(D_005838D8));",
+   "        mu_func_004398E0::std_list_tGenInfoPtr_generic_iterator_ctor(&it, mu_func_004398E0::std_list_deleter_voidPtr_begin_void(&D_005838D8));",
    "        n = it.node;",
-   "        while (cLListIterator_tGenInfoPtr_ctor(&end, std_list_tGenInfoPtr_end(D_005838D8)), n != end.node) {",
+   "        while (mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838D8)), n != end.node) {",
    "            NetOwnEnt* d = n->data;",
    "            if (d->key == *key) {",
    "                Bits_9D00* b = &((Ent2_9D00*)d)->b; if (o != b->lo) b->lo = owner;",
@@ -4081,7 +4110,7 @@
    "            }",
    "            n = n->next;",
    "        }",
-   "        cLListIterator_tGenInfoPtr_ctor(&end2, std_list_tGenInfoPtr_end(D_005838D8));",
+   "        mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end2, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838D8));",
    "        if (n == end2.node) {",
    "            NetOwnEnt* ne;",
    "            {",
@@ -4091,10 +4120,10 @@
    "            if (ne) { ne->key = *key; ne->lo = o; ne->hi = 0; }",
    "            NetOwnHdl* h;",
    "            p = ne;",
-   "            mu_func_004398E0::std_list_tGenInfoPtr_push_back(D_005838D8, &p);",
-   "            NetGetObject(&h, D_00497578);",
+   "            mu_func_004398E0::std_list_tGenInfoPtr_push_back(&D_005838D8, &p);",
+   "            NetGetObject(&h, (int)D_00497578[0]);",
    "            if (h->owner == NetLocalId())",
-   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);",
    "        }",
    "    }",
    "}",
@@ -4134,10 +4163,10 @@
    "            if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }",
    "            pv.first = n;",
    "            pv.second = (*(unsigned char*)dat_00497588);",
-   "            std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);",
-   "            NetGetObject(&h, D_00497578);",
+   "            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);",
+   "            NetGetObject(&h, (int)D_00497578[0]);",
    "            if (h->owner == NetLocalId())",
-   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);",
    "        }",
    "    }",
    "}",
@@ -4177,10 +4206,10 @@
    "            if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }",
    "            pv.first = n;",
    "            pv.second = (*(unsigned char*)dat_00497580);",
-   "            std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);",
-   "            NetGetObject(&h, D_00497578);",
+   "            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);",
+   "            NetGetObject(&h, (int)D_00497578[0]);",
    "            if (h->owner == NetLocalId())",
-   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);",
    "        }",
    "    }",
    "}",
@@ -4189,7 +4218,14 @@
    "/* merge_units: end func_0043A420 */"
   ],
   "after": [],
-  "after_new": []
+  "after_new": [
+   "",
+   "/* Session requests and cleanup. */",
+   "/* merge_units: begin func_0043A810 */",
+   "#pragma push /* merge_units */",
+   "#include \"NetObjectMgr_types.h\"",
+   ""
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/GobjMan_2.c",
@@ -395493,6 +395529,139 @@
    "",
    "/* merge_units: begin func_0043FF70 */",
    "#pragma push /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 1689,
+  "before": [
+   "static inline int* Second_1B75B0(Pair_1B75B0* q) { return &q->b; }",
+   "",
+   "O_1B75B0* cModeSwitch_33_ctor(O_1B75B0* o, int v)",
+   "{",
+   "    int i;",
+   "    PS_1B75B0* p = &o->ps;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    int* qa = &o->q.a;",
+   "    int* qb = &o->q.b;",
+   "#else"
+  ],
+  "after": [
+   "    /* (int) cast stops MW folding &o->q + 4 into one addiu (retail keeps both) */",
+   "    int* qb = Second_1B75B0((Pair_1B75B0*)(int)&o->q);",
+   "    p->w[0] = 0;",
+   "    p->w[1] = 0;",
+   "    o->q.a = 0;",
+   "    o->q.b = 0;"
+  ],
+  "after_new": [
+   "    /* (int) cast stops MW folding &o->q + 4 into one addiu (retail keeps both) */",
+   "    int* qb = Second_1B75B0((Pair_1B75B0*)(int)&o->q);",
+   "#endif",
+   "    p->w[0] = 0;",
+   "    p->w[1] = 0;",
+   "    o->q.a = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 1695,
+  "before": [
+   "#if REGION_KOR",
+   "    int* qa = &o->q.a;",
+   "    int* qb = &o->q.b;",
+   "#else",
+   "    /* (int) cast stops MW folding &o->q + 4 into one addiu (retail keeps both) */",
+   "    int* qb = Second_1B75B0((Pair_1B75B0*)(int)&o->q);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    p->w[0] = 0;",
+   "    p->w[1] = 0;",
+   "    o->q.a = 0;",
+   "    o->q.b = 0;",
+   "    PS_1B75B0_Set(p, 0);",
+   "    for (i = 1; i < 32U; i++) PS_1B75B0_Clr(p, i);"
+  ],
+  "after_new": [
+   "    p->w[0] = 0;",
+   "    p->w[1] = 0;",
+   "    o->q.a = 0;",
+   "    o->q.b = 0;",
+   "    PS_1B75B0_Set(p, 0);",
+   "    for (i = 1; i < 32U; i++) PS_1B75B0_Clr(p, i);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 1704,
+  "before": [
+   "    o->q.a = 0;",
+   "    o->q.b = 0;",
+   "    PS_1B75B0_Set(p, 0);",
+   "    for (i = 1; i < 32U; i++) PS_1B75B0_Clr(p, i);",
+   "    PS_1B75B0_Set(p, v);",
+   "    PB_FIND_TOP(PS_1B75B0, p, i, 32)"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    *qa = 0;",
+   "#else"
+  ],
+  "after": [
+   "    o->q.a = 0;",
+   "    *qb = 0;",
+   "    return o;",
+   "}",
+   "static inline void merge_flush_cModeSwitch_33_ctor(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "    o->q.a = 0;",
+   "#endif",
+   "    *qb = 0;",
+   "    return o;",
+   "}",
+   "static inline void merge_flush_cModeSwitch_33_ctor(void) {} /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 1708,
+  "before": [
+   "    PS_1B75B0_Set(p, v);",
+   "    PB_FIND_TOP(PS_1B75B0, p, i, 32)",
+   "#if REGION_KOR",
+   "    *qa = 0;",
+   "#else",
+   "    o->q.a = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    *qb = 0;",
+   "    return o;",
+   "}",
+   "static inline void merge_flush_cModeSwitch_33_ctor(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end cModeSwitch_33_ctor */"
+  ],
+  "after_new": [
+   "    *qb = 0;",
+   "    return o;",
+   "}",
+   "static inline void merge_flush_cModeSwitch_33_ctor(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end cModeSwitch_33_ctor */"
   ]
  }
 ]

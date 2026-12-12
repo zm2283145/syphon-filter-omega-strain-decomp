@@ -868,6 +868,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cModeSwitch_33_ctor",
+   "symbol": "cModeSwitch_33_ctor",
+   "unit": "SFOGame/Source/human_15",
+   "region_address": "0x001B7D60",
+   "us_address": "0x001B75B0",
+   "size": 824,
+   "carry_status": "absent"
+  },
+  {
    "name": "cHuman_ctor_cMatrix_int_charP_int_etc",
    "symbol": "cHuman_ctor_cMatrix_int_charP_int_etc",
    "unit": "SFOGame/Source/human_15",
@@ -8600,6 +8609,60 @@
    "size": 8
   },
   {
+   "us_address": "0x004979B8",
+   "region_address": "0x004A4800",
+   "symbol": "FlashDist",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979C0",
+   "region_address": "0x004A4808",
+   "symbol": "FlashShortDist",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979C8",
+   "region_address": "0x004A4810",
+   "symbol": "FlashHitRad",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979D0",
+   "region_address": "0x004A4818",
+   "symbol": "FlashAdjusty",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979D8",
+   "region_address": "0x004A4820",
+   "symbol": "FlashMinOuter",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979E0",
+   "region_address": "0x004A4828",
+   "symbol": "FlashMaxOuter",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979E8",
+   "region_address": "0x004A4830",
+   "symbol": "FlashMaxInner",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979F0",
+   "region_address": "0x004A4838",
+   "symbol": "FlashMinRG",
+   "size": 8
+  },
+  {
+   "us_address": "0x004979F8",
+   "region_address": "0x004A4840",
+   "symbol": "FlashMinB",
+   "size": 8
+  },
+  {
    "us_address": "0x0049CB60",
    "region_address": "0x004A7DE0",
    "symbol": "@427",
@@ -8642,6 +8705,6 @@
    "size": 96
   }
  ],
- "count": 746,
- "bytes": 518052
+ "count": 747,
+ "bytes": 518876
 }

@@ -634,14 +634,6 @@
       "D_004E0EC0"
     ]
   },
-  "Libs/SFOLib/Source/GenInfoObject_2": {
-    "merge_data/d_00497578": [
-      "D_00497578"
-    ],
-    "merge_data/d_004BFD38": [
-      "@121"
-    ]
-  },
   "Libs/SFOLib/Source/globalization_2": {
     "merge_data/d_00493A20": [
       "dat_00493A20"
@@ -1261,14 +1253,6 @@
       "D_004BFBA8"
     ]
   },
-  "Libs/SFOLib/Source/GenInfoObject_3": {
-    "merge_data/d_00497580": [
-      "dat_00497580"
-    ],
-    "merge_data/d_00497588": [
-      "dat_00497588"
-    ]
-  },
   "SFOGame/Source/GuiZeusShell": {
     "merge_data/d_004ABE50": [
       "D_004ABE50",
@@ -1733,6 +1717,29 @@
     ],
     "merge_data/d_004BFD60": [
       "@111"
+    ],
+    "merge_data/d_00497578": [
+      "D_00497578"
+    ],
+    "merge_data/d_004BFD38": [
+      "@558"
+    ],
+    "merge_data/d_00497580": [
+      "dat_00497580"
+    ],
+    "merge_data/d_00497588": [
+      "dat_00497588"
+    ],
+    "merge_data/d_00497590": [
+      "dat_00497590",
+      "dat_00497598"
+    ],
+    "merge_data/d_004BFD80": [
+      "D_004BFD80",
+      "D_004BFDA0"
+    ],
+    "merge_data/d_004BFDB0": [
+      "D_004BFDB0"
     ]
   },
   "main/NetMsgThrottle/NetMsgThrottle": {
@@ -1809,19 +1816,6 @@
     ],
     "merge_data/d_004BFD10": [
       "D_004BFD10"
-    ]
-  },
-  "Libs/SFOLib/Source/GenInfoObject_12": {
-    "merge_data/d_00497590": [
-      "dat_00497590",
-      "dat_00497598"
-    ],
-    "merge_data/d_004BFD80": [
-      "D_004BFD80",
-      "D_004BFDA0"
-    ],
-    "merge_data/d_004BFDB0": [
-      "D_004BFDB0"
     ]
   },
   "SFOGame/Source/hotbox": {

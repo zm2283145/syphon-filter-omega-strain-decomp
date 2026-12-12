@@ -610,6 +610,60 @@
       "us_address": "0x00497948",
       "region_address": "0x004A0040",
       "evidence": "Matched SFOLobby_ParseIntSetting references the same eight-byte record at Korean instructions 0x0037CED8 and 0x0037CEDC."
+    },
+    {
+      "symbol": "FlashDist",
+      "us_address": "0x004979B8",
+      "region_address": "0x004A4800",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E55F4 and 0x004E5604."
+    },
+    {
+      "symbol": "FlashShortDist",
+      "us_address": "0x004979C0",
+      "region_address": "0x004A4808",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E5618 and 0x004E5628."
+    },
+    {
+      "symbol": "FlashHitRad",
+      "us_address": "0x004979C8",
+      "region_address": "0x004A4810",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E563C and 0x004E564C."
+    },
+    {
+      "symbol": "FlashAdjusty",
+      "us_address": "0x004979D0",
+      "region_address": "0x004A4818",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E5660 and 0x004E5670."
+    },
+    {
+      "symbol": "FlashMinOuter",
+      "us_address": "0x004979D8",
+      "region_address": "0x004A4820",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E5684 and 0x004E5694."
+    },
+    {
+      "symbol": "FlashMaxOuter",
+      "us_address": "0x004979E0",
+      "region_address": "0x004A4828",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E56CC and 0x004E56DC."
+    },
+    {
+      "symbol": "FlashMaxInner",
+      "us_address": "0x004979E8",
+      "region_address": "0x004A4830",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E56F0 and 0x004E5700."
+    },
+    {
+      "symbol": "FlashMinRG",
+      "us_address": "0x004979F0",
+      "region_address": "0x004A4838",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E5714 and 0x004E5724."
+    },
+    {
+      "symbol": "FlashMinB",
+      "us_address": "0x004979F8",
+      "region_address": "0x004A4840",
+      "evidence": "Matched StaticInit_flashlight references the same eight-byte record at Korean instructions 0x004E5738 and 0x004E5748."
     }
   ]
 }

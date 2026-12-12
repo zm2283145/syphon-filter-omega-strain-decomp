@@ -1686,8 +1686,13 @@ O_1B75B0* cModeSwitch_33_ctor(O_1B75B0* o, int v)
 {
     int i;
     PS_1B75B0* p = &o->ps;
+#if REGION_KOR
+    int* qa = &o->q.a;
+    int* qb = &o->q.b;
+#else
     /* (int) cast stops MW folding &o->q + 4 into one addiu (retail keeps both) */
     int* qb = Second_1B75B0((Pair_1B75B0*)(int)&o->q);
+#endif
     p->w[0] = 0;
     p->w[1] = 0;
     o->q.a = 0;
@@ -1696,7 +1701,11 @@ O_1B75B0* cModeSwitch_33_ctor(O_1B75B0* o, int v)
     for (i = 1; i < 32U; i++) PS_1B75B0_Clr(p, i);
     PS_1B75B0_Set(p, v);
     PB_FIND_TOP(PS_1B75B0, p, i, 32)
+#if REGION_KOR
+    *qa = 0;
+#else
     o->q.a = 0;
+#endif
     *qb = 0;
     return o;
 }

@@ -719,6 +719,17 @@ matches, but a data relocation target differs); `mismatch`.
   could not establish placement. The compiled data checks confirm
   all 552 bytes, resolving 61 ambiguous and eight unplaced blocks.
 
+* **Round 36 (game round 201).** `cModeSwitch_33_ctor` matches at
+  `0x001B7D60` (0x338 bytes). Taking the two field addresses in
+  order before the bit-array initialization keeps both addresses
+  live for the final stores. That reproduces the extra saved
+  register and the allocation throughout the unrolled loop.
+
+  Matched `StaticInit_flashlight` instructions reference nine records
+  from `0x004A4800` through `0x004A4840`. These settings account
+  for 72 bytes, previously eight unplaced blocks and one ambiguous
+  block. All nine match compiled source including padding.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -753,7 +764,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 35 verifies 746 of 765 region-specific functions and 14,323 of 14,342 overall.
+Round 36 verifies 747 of 765 region-specific functions and 14,324 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

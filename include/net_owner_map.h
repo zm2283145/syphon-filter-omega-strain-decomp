@@ -12,14 +12,14 @@ typedef struct { char pad[4]; int owner; } NetOwnHdl;
 extern "C" {
 extern NetOwnEnt* D_00583888;
 extern char D_00583900[];
-extern int D_00497578;
+extern unsigned int D_00497578[2];
 extern char D_004BFD60[];
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 void std_tree_pair_tGenInfoPtr_value_compare_begin(NetOwnIt* r, void* map);
 NetOwnIt std_map_tGenInfoPtr_bool_end(void* map);
 void cAssocArray_tGenInfoPtr_bool_Iterator_ctor(NetOwnIt* r, const NetOwnIt& s);
 void std_red_black_tree_1_increment(NetOwnIt* it);
-void std_tree_pair_tGenInfoPtr_value_compare_insert_one(void* r, void* map, NetOwnVal* v);
+namespace mu_GenInfoObject { extern "C" void std_tree_pair_tGenInfoPtr_value_compare_insert_one(void* r, void* map, NetOwnVal* v); }
 int NetGetObject(NetOwnHdl** out, int id);
 void cGenInfoObject_GenInfoUpdateCallback(int id, int sess, int kind);
 }
@@ -63,10 +63,10 @@ static inline NetOwnEnt* NetOwn_Find(int key)
                 if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }               \
                 pv.first = n;                                                   \
                 pv.second = SECOND;                                             \
-                std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);                            \
-                NetGetObject(&h, D_00497578);                                  \
+                mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);                            \
+                NetGetObject(&h, (int)D_00497578[0]);                                  \
                 if (h->owner == NetLocalId())                                   \
-                    cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);                \
+                    cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);                \
             }                                                                   \
         }                                                                       \
     }

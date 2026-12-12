@@ -1,3 +1,16 @@
+/* merge_units: begin func_0013F820 */
+#pragma push /* merge_units */
+#include "types.h"
+#pragma cplusplus on
+#include "tree_insert_v8.h"
+
+extern "C" { char D_0049B000[] = "tree::insert length error\n"; }
+extern "C" { char D_0049B020[] = "allocator.hh"; }
+DEFINE_TREE_INSERT_V8(std_tree_pair_float_value_compare_insert_node_at, TIValueFI, D_0049B000, D_0049B020, 0x5C, std_red_black_tree_1_balance_insert)
+
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F820 */
+
 /*
  * SFOGame/Source/weapon: 24 files, 0013F990-00140EA0
  * One translation unit merged from per-function files by tools/merge_units.py
@@ -18,7 +31,6 @@
 
 #pragma cplusplus on
 extern "C" {
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004DFD80[];
 extern char D_004D91E0[];
 }

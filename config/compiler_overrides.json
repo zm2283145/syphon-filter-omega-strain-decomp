@@ -246,7 +246,6 @@
   "lib/medius/medius_2FB128": "ee-gcc2.96-G0",
   "lib/medius/medius_2FD288": "ee-gcc2.96-G0",
   "lib/lgaud/func_003254B0": "ee-gcc2.96-G0",
-  "main/weapon/weapon_13F820": "cwps2-3.0b38",
   "main/func_002A1A90": "cwps2-3.0b38",
   "main/func_0033A4A0": "cwps2-3.0b38",
   "main/func_003FC820": "cwps2-3.0b38",
@@ -1341,7 +1340,6 @@
   "SFOGame/Source/VisionFxMan": "cwps2-3.0b38",
   "SFOGame/Source/hud_loading": "cwps2-3.0b38",
   "SFOGame/Source/hud_radar": "cwps2-3.0b38",
-  "main/humanIk/humanIk": "cwps2-3.0b38",
   "main/collision/collision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_vibuf": "cwps2-3.0b38",
   "lib/LargeInt/LargeInt": "ee-gcc2.96-G0",
@@ -1476,7 +1474,6 @@
   "Libs/989snd/ee/989snd_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GenInfoObject_4": "cwps2-3.0b38",
   "main/game/game_2": "cwps2-3.0b38",
-  "SFOGame/Source/humanIk_3": "cwps2-3.0b38",
   "main/ska/ska": "cwps2-3.0b38",
   "main/interface_model/interface_model": "cwps2-3.0b38",
   "Libs/SFOLib/Source/globalization_3": "cwps2-3.0b38",
@@ -1513,7 +1510,6 @@
   "SFOGame/Source/GuiAgentModify": "cwps2-3.0b50",
   "SFOGame/Source/game_2": "cwps2-3.0b38",
   "SFOGame/Source/game_5": "cwps2-3.0b38",
-  "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/weapon_3": "cwps2-3.0b38",
   "SFOGame/Source/weapon_4": "cwps2-3.0b38",
   "SFOGame/Source/weapon_5": "cwps2-3.0b38",
@@ -1635,5 +1631,7 @@
   "SFOGame/Source/humanCollision_3": "cwps2-3.0b38",
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/human_2": "cwps2-3.0b38",
-  "SFOGame/Source/NIEvent_4": "cwps2-3.0b38"
+  "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
+  "SFOGame/Source/weapon": "cwps2-3.0b38",
+  "SFOGame/Source/humanIk_3": "cwps2-3.0b38"
 }

@@ -75,7 +75,7 @@ extern char g_LosCheckService[];
 extern char g_TeleportMsgClass[], D_004D9360[];
 void* cSystemContainer_GetSystem(void* a, void* b);
 void* func_0014D460(Act* a);
-void* func_0014D450(void* a);
+void* Word_GetValue(void* a);
 void* TrackedRef_GetIfValid(void* a);
 void* func_001AE360(void* a);
 void LosProvider_SeedRegion(void* p, void* r);
@@ -144,7 +144,7 @@ void NpcAi_GroundActor(Act* self, int snap, int above, float z)
             if (dead) {
                 if (!((F3034(self) >> 1) & 1)) {
                     void* los = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
-                    void* reg = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self)));
+                    void* reg = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(self)));
                     if (reg) LosProvider_SeedRegion(func_001AE360(los), reg);
                     Hit hit;
                     Query q;

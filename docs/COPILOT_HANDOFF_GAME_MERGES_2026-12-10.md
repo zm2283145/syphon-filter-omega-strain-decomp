@@ -14,6 +14,26 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 132: Weapon and humanIk reductions; Word accessor name
+
+`weapon.c` absorbs the legacy tree helper, leaving six active Weapon
+sources and keeping seven matched data blocks (145 bytes per region).
+`humanIk_3.c` absorbs the legacy tree fragment, leaving nine active humanIk
+sources and keeping four matched data blocks (56 bytes per region).
+Scoped declaration views preserve the original calls, and the Korean
+hunks retain their legacy header and ordered function anchors.
+
+`func_0014D450` is now `Word_GetValue` in the active definitions, callers,
+and symbol maps. This is a descriptive name for the single-word accessor,
+not a recovered original symbol.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+their prior code matches, all 8,466 physical data block statuses per
+region, and both Korean data anchors. All three ByteMatch reports were
+regenerated with 3,242 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round132`.
+
 ## Round 131: NIEvent reduction
 
 `NIEvent_4.c` absorbs the legacy `cMatrix_opAssign` source, leaving

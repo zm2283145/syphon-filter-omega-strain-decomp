@@ -6658,7 +6658,7 @@ namespace mu_func_0014BFF0 { extern "C" cHuman* cNetObj_GetPlayer(int); } /* mer
 
 void cPathNavigator_UpdateGobjBeingTransported(cPathNavigator*, int);
 void* func_0014D460(void*);
-void* func_0014D450(void*);
+void* Word_GetValue(void*);
 cGOBJ* TrackedRef_GetIfValid(void*);
 void cPlane_dtor(void*, int);
 void __register_global_object(void*, void*, void*);
@@ -6869,7 +6869,7 @@ extern "C" void cNPC_UpdateMovement(cNPC_0014BFF0* self)
         }
         cPathNavigator_UpdateGobjBeingTransported(self->pathNavigator, groupIndex);
         {
-            cGOBJ* t = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self->mGobj)));
+            cGOBJ* t = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(self->mGobj)));
             if (!t || !t->IsActiveAndNotStreaming())
                 self->inActiveSector = 0;
         }

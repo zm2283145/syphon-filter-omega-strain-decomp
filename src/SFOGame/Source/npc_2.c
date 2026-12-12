@@ -174,7 +174,7 @@ static inline void merge_flush_func_0014D410(void) {} /* merge_units */
  */
 
 
-int func_0014D450(Word* self) {
+int Word_GetValue(Word* self) {
     return self->value;
 }
 

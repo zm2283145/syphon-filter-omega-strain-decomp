@@ -272969,7 +272969,7 @@
    "void cCharActionMsg_dtor(void* p, int f);",
    "void cMatrix_ctor_cMatrixR_cVectorR(void* d, void* m, void* p);",
    "int TrackedRef_GetIfValid(int v);",
-   "int func_0014D450(int v);",
+   "int Word_GetValue(int v);",
    "int func_0014D460(char* a);",
    "void cObjectId_ctor_cObjectIdR(void* d, void* s);",
    "void cSkaAnimCheckpoints_dtor(void* p, int f);",
@@ -274051,7 +274051,7 @@
    "                                cLosRequestMessage_MakeSureWValuesAreCorrect(ep);",
    "                                }",
    "                                svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);",
-   "                                v = TrackedRef_GetIfValid(func_0014D450(func_0014D460(a)));",
+   "                                v = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(a)));",
    "                                if (v) LosProvider_SeedRegion(func_001AE360(svc), v);",
    "                                VO_(svc)->f01(&ev1);",
    "                                VO_(svc)->f01(&ev2);",
@@ -275756,7 +275756,7 @@
    "extern char g_TeleportMsgClass[], D_004D9360[];",
    "void* cSystemContainer_GetSystem(void* a, void* b);",
    "void* func_0014D460(Act* a);",
-   "void* func_0014D450(void* a);",
+   "void* Word_GetValue(void* a);",
    "void* TrackedRef_GetIfValid(void* a);",
    "void* func_001AE360(void* a);",
    "void LosProvider_SeedRegion(void* p, void* r);",
@@ -275859,7 +275859,7 @@
    "            if (dead) {",
    "                if (!((F3034(self) >> 1) & 1)) {",
    "                    void* los = cSystemContainer_GetSystem(g_Game, g_LosCheckService);",
-   "                    void* reg = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self)));",
+   "                    void* reg = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(self)));",
    "                    if (reg) LosProvider_SeedRegion(func_001AE360(los), reg);",
    "                    Hit hit;",
    "                    Query q;",
@@ -316858,7 +316858,7 @@
    "",
    "void cPathNavigator_UpdateGobjBeingTransported(cPathNavigator*, int);",
    "void* func_0014D460(void*);",
-   "void* func_0014D450(void*);",
+   "void* Word_GetValue(void*);",
    "cGOBJ* TrackedRef_GetIfValid(void*);",
    "void cPlane_dtor(void*, int);",
    "void __register_global_object(void*, void*, void*);",
@@ -317071,7 +317071,7 @@
   ],
   "after": [
    "        {",
-   "            cGOBJ* t = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self->mGobj)));",
+   "            cGOBJ* t = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(self->mGobj)));",
    "            if (!t || !t->IsActiveAndNotStreaming())",
    "                self->inActiveSector = 0;",
    "        }",
@@ -317079,7 +317079,7 @@
   ],
   "after_new": [
    "        {",
-   "            cGOBJ* t = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self->mGobj)));",
+   "            cGOBJ* t = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(self->mGobj)));",
    "            if (!t || !t->IsActiveAndNotStreaming())",
    "                self->inActiveSector = 0;",
    "        }",
@@ -317102,7 +317102,7 @@
    "            p = cMemMan_Allocate(0, 0x30, D_0049C080, 0x1CC);"
   ],
   "new": [
-   "            cGOBJ* t = TrackedRef_GetIfValid(func_0014D450(func_0014D460(self->mGobj)));",
+   "            cGOBJ* t = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(self->mGobj)));",
    "            if (!t || !t->IsActiveAndNotStreaming())",
    "                self->inActiveSector = 0;",
    "        }",
@@ -357383,7 +357383,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 2,
+  "line": 15,
   "before": [
    "/*"
   ],
@@ -357412,7 +357412,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 67,
+  "line": 79,
   "before": [
    "",
    "/* merge_units: begin func_0013FAF0 */",
@@ -357444,7 +357444,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 69,
+  "line": 81,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct WeapEntD4 { char pad[0x3C]; int range; } WeapEntD4;",
@@ -357480,7 +357480,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 80,
+  "line": 92,
   "before": [
    "",
    "#if 0 /* merge_units */",
@@ -357515,7 +357515,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 84,
+  "line": 96,
   "before": [
    "int cWeaponDB_GetEntry(int db, int id); /* merge_units */",
    "",
@@ -357549,7 +357549,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 96,
+  "line": 108,
   "before": [
    "            r = cWeaponDB_GetEntry(g_WeaponDatabase, id)->range;",
    "        }",
@@ -357583,7 +357583,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 187,
+  "line": 199,
   "before": [
    "extern char g_Game[];",
    "extern char D_004DAE30[];",
@@ -357618,7 +357618,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 196,
+  "line": 208,
   "before": [
    "#if 0 /* merge_units */",
    "int cWeapon_StealAmmoFromInactiveWeapons(W_FB90* w, int n, int kind);",
@@ -357653,7 +357653,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 201,
+  "line": 213,
   "before": [
    "",
    "",
@@ -357690,7 +357690,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 208,
+  "line": 220,
   "before": [
    "void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, int, int); /* merge_units */",
    "",
@@ -357726,7 +357726,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 221,
+  "line": 233,
   "before": [
    "void* cMessage_dtor(void* msg, short flags);",
    "#endif /* merge_units */",
@@ -357760,7 +357760,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 262,
+  "line": 274,
   "before": [
    "        cFileMan_dtor(&req.sE4, -1);",
    "        cFileMan_dtor(&req.s48, -1);",
@@ -357792,7 +357792,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 277,
+  "line": 289,
   "before": [
    "int cHud_Message(int, char *);",
    "int nGlobalization_GetString_charP(char *);",
@@ -357827,7 +357827,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 284,
+  "line": 296,
   "before": [
    "",
    "",
@@ -357861,7 +357861,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 311,
+  "line": 323,
   "before": [
    "        { int a = s->ammo; if (arg1 < a) { total += arg1; s->ammo = a - arg1; break; } s->ammo = 0; arg1 -= a; total += a; }",
    "    }",
@@ -357893,7 +357893,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 349,
+  "line": 361,
   "before": [
    "    }",
    "}",
@@ -391330,8 +391330,8 @@
   ]
  },
  {
-  "file": "src/main/humanIk/humanIk.c",
-  "line": 2,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 1154,
   "before": [
    "/*"
   ],
@@ -391359,8 +391359,8 @@
   ]
  },
  {
-  "file": "src/main/humanIk/humanIk.c",
-  "line": 34,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 1178,
   "before": [
    "/* merge_units: begin func_001DF7A0 */",
    "#pragma push /* merge_units */",
@@ -391420,8 +391420,8 @@
   ]
  },
  {
-  "file": "src/main/humanIk/humanIk.c",
-  "line": 68,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 1212,
   "before": [
    "        tree->leftmost = node;",
    "    return node;",
@@ -391435,9 +391435,6 @@
    "",
    "/* merge_units: begin func_001DF910 */",
    "#pragma push /* merge_units */",
-   "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;",
-   "typedef struct Seg { V4 p; V4 q; signed char f; } Seg;",
-   "typedef struct SegPair { Seg a; Seg b; } SegPair;",
    "typedef struct IkBytePair { signed char a; signed char b; } IkBytePair;",
    "typedef struct IkPose { IkBytePair bp; SegPair sp; } IkPose;",
    "/* GCC-style volatile lq/sq quad copy (c57da idiom): keeps the unfolded addiu address regs */",
@@ -391464,11 +391461,14 @@
    "/* merge_units: begin humanIk_1DF980 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
-   "extern \"C\" { void __destroy_array(void* p, void* dtor, int size, int n); ",
+   "extern \"C\" { void __destroy_array(void* p, void* dtor, int size, int n);",
    "#if 0 /* merge_units */",
    "void cBoneIk_dtor(void);",
    "#endif /* merge_units */",
    "void* cBoneIk_dtor(void* self, short deleteFlag); /* merge_units */",
+   "namespace mu_humanIk_1DF980 { extern \"C\" void cBoneIk_dtor(void); } /* merge_units */",
+   "#define cBoneIk_dtor mu_humanIk_1DF980::cBoneIk_dtor /* merge_units */",
+   "",
    "",
    "void operator_delete(void* p); }",
    "extern \"C\" void* cArray_FixedSize_cBoneIk_21_dtor(void* self, short deleteFlag)",
@@ -391479,6 +391479,7 @@
    "    }",
    "    return self;",
    "}",
+   "#undef cBoneIk_dtor /* merge_units */",
    "static inline void merge_flush_humanIk_1DF980(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end humanIk_1DF980 */",
@@ -391495,8 +391496,12 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end humanIk_1DF9E0 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/main/interface_model/interface_model_4.c",

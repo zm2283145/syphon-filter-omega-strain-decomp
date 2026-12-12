@@ -6511,6 +6511,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiMLTextWidget_AddText",
+   "symbol": "GuiMLTextWidget_AddText",
+   "unit": "Libs/SFOLib/Source/guiMLTextWidget",
+   "region_address": "0x00464BE0",
+   "us_address": "0x0043DCE0",
+   "size": 1308,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiMLTextWidget_onRemove",
    "symbol": "GuiMLTextWidget_onRemove",
    "unit": "Libs/SFOLib/Source/guiMLTextWidget",
@@ -8867,6 +8876,6 @@
    "size": 96
   }
  ],
- "count": 755,
- "bytes": 525048
+ "count": 756,
+ "bytes": 526356
 }

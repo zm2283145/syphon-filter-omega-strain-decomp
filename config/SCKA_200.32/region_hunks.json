@@ -38539,7 +38539,7 @@
    " * main/GenInfoObject: 4 files, 0043D730-0043D8B0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/guiMLTextWidget: 16 files, 0043D730-0043DB80"
+   " * Libs/SFOLib/Source/guiMLTextWidget: 17 files, 0043D730-0043E5D0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -38874,7 +38874,14 @@
    "/* merge_units: end func_0043DB50 */"
   ],
   "after": [],
-  "after_new": []
+  "after_new": [
+   "",
+   "/* merge_units: begin func_0043DB80 */",
+   "#pragma push /* merge_units */",
+   "#include \"region.h\"",
+   "",
+   "/* library prototypes shared by the blocks below (C linkage) */"
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
@@ -38912,7 +38919,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
-  "line": 456,
+  "line": 547,
   "before": [
    "        AllocGuard guard;",
    "        if (box) {",
@@ -38946,7 +38953,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
-  "line": 600,
+  "line": 691,
   "before": [
    "/* vtable slot 3: base setup, default font, text box, line counts, scroll bar child. */",
    "void GuiMLTextWidget_onAdd(MLTextWidget* o)",
@@ -396934,6 +396941,912 @@
    "",
    "/* merge_units: begin func_003FFFC0 */",
    "#pragma push /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 320,
+  "before": [
+   "",
+   "int cFont_GetStringWidth(void* font, const char* s, int n);     /* text width in pixels */",
+   "void std_list_charPtr_push_back(MLTextLineList* list, char* const& text);",
+   "void std_list_deleter_voidPtr_erase_listdeleter(void* res, MLTextLineList* list, MLTextLine* const& it); /* erase */",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* A negative length skips the malformed prefix without counting a character. */",
+   "static inline int MLTextCharSize(const char* text)",
+   "{",
+   "    const unsigned char* p = (const unsigned char*)text;",
+   "    if (!p) return 0;",
+   "    int c = *p;",
+   "    if (c & 0x80) {",
+   "        if (c >= 192 && c < 254) {",
+   "            int n;",
+   "            if ((c >> 5) == 6) n = 1;",
+   "            else if ((c >> 4) == 14) n = 2;",
+   "            else if ((c >> 3) == 30) n = 3;",
+   "            else if ((c >> 2) == 62) n = 4;",
+   "            else if ((c >> 1) == 126) n = 5;",
+   "            else return -1;",
+   "            if (n > 0) {",
+   "                int i = 1;",
+   "                const unsigned char* q = p + 1;",
+   "                do {",
+   "                    if (!*q) return -i;",
+   "                    int next = *q;",
+   "                    if (!(next & 0x80)) return -i;",
+   "                    if (next & 0x40) return -i;",
+   "                    i++;",
+   "                    q++;",
+   "                } while (i <= n);",
+   "            }",
+   "            return n + 1;",
+   "        }",
+   "        return -1;",
+   "    }",
+   "    return 1;",
+   "}",
+   "#endif",
+   ""
+  ],
+  "after": [
+   "/*",
+   " * Append text, word-wrapping it to the widget width: lines break at '\\n' or at",
+   " * the last space before the width is exceeded. Each new line is prefixed with",
+   " * the colour code in effect; colour codes inside the text update colorIndex.",
+   " * Drops the oldest lines beyond maxLines, then refreshes the scroll bar.",
+   " */"
+  ],
+  "after_new": [
+   "/*",
+   " * Append text, word-wrapping it to the widget width: lines break at '\\n' or at",
+   " * the last space before the width is exceeded. Each new line is prefixed with",
+   " * the colour code in effect; colour codes inside the text update colorIndex.",
+   " * Drops the oldest lines beyond maxLines, then refreshes the scroll bar.",
+   " */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 364,
+  "before": [
+   " * the last space before the width is exceeded. Each new line is prefixed with",
+   " * the colour code in effect; colour codes inside the text update colorIndex.",
+   " * Drops the oldest lines beyond maxLines, then refreshes the scroll bar.",
+   " */",
+   "extern \"C\" void GuiMLTextWidget_AddText(MLTextWidget* self, char* text)",
+   "{"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    int width;",
+   "#endif"
+  ],
+  "after": [
+   "    char* cur;",
+   "    char* lineStart;",
+   "    char* wrapAt;",
+   "    int width;",
+   "    char* line;",
+   "    char* tail;"
+  ],
+  "after_new": [
+   "    char* cur;",
+   "    char* lineStart;",
+   "    char* wrapAt;",
+   "#if !REGION_KOR",
+   "    int width;",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 370,
+  "before": [
+   "#if REGION_KOR",
+   "    int width;",
+   "#endif",
+   "    char* cur;",
+   "    char* lineStart;",
+   "    char* wrapAt;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "    int width;",
+   "    char* line;",
+   "    char* tail;",
+   "    if (text == 0 || *text == 0) return;",
+   "    cur = text;",
+   "    lineStart = text;"
+  ],
+  "after_new": [
+   "    int width;",
+   "#endif",
+   "    char* line;",
+   "    char* tail;",
+   "    if (text == 0 || *text == 0) return;",
+   "    cur = text;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 372,
+  "before": [
+   "#endif",
+   "    char* cur;",
+   "    char* lineStart;",
+   "    char* wrapAt;",
+   "#if !REGION_KOR",
+   "    int width;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    char* line;",
+   "    char* tail;",
+   "    if (text == 0 || *text == 0) return;",
+   "    cur = text;",
+   "    lineStart = text;",
+   "    width = (int)self->width;"
+  ],
+  "after_new": [
+   "    char* line;",
+   "    char* tail;",
+   "    if (text == 0 || *text == 0) return;",
+   "    cur = text;",
+   "    lineStart = text;",
+   "    width = (int)self->width;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 380,
+  "before": [
+   "    char* tail;",
+   "    if (text == 0 || *text == 0) return;",
+   "    cur = text;",
+   "    lineStart = text;",
+   "    width = (int)self->width;",
+   "    wrapAt = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    int count = 1;",
+   "#endif"
+  ],
+  "after": [
+   "    while (*cur) {",
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, cur - lineStart + 1) >= width) {",
+   "            if (*cur == '\\n') {",
+   "                wrapAt = cur;",
+   "                cur++;",
+   "            } else {"
+  ],
+  "after_new": [
+   "    while (*cur) {",
+   "#if REGION_KOR",
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, count) >= width) {",
+   "            char* end;",
+   "#else",
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, cur - lineStart + 1) >= width) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 384,
+  "before": [
+   "    width = (int)self->width;",
+   "    wrapAt = 0;",
+   "#if REGION_KOR",
+   "    int count = 1;",
+   "#endif",
+   "    while (*cur) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, count) >= width) {",
+   "            char* end;",
+   "#else"
+  ],
+  "after": [
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, cur - lineStart + 1) >= width) {",
+   "            if (*cur == '\\n') {",
+   "                wrapAt = cur;",
+   "                cur++;",
+   "            } else {",
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;"
+  ],
+  "after_new": [
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, cur - lineStart + 1) >= width) {",
+   "#endif",
+   "            if (*cur == '\\n') {",
+   "#if REGION_KOR",
+   "                end = cur;",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 389,
+  "before": [
+   "    while (*cur) {",
+   "#if REGION_KOR",
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, count) >= width) {",
+   "            char* end;",
+   "#else",
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, cur - lineStart + 1) >= width) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            if (*cur == '\\n') {",
+   "                wrapAt = cur;",
+   "                cur++;",
+   "            } else {",
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < wrapAt)) return;"
+  ],
+  "after_new": [
+   "            if (*cur == '\\n') {",
+   "#if REGION_KOR",
+   "                end = cur;",
+   "#else",
+   "                wrapAt = cur;",
+   "                cur++;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 391,
+  "before": [
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, count) >= width) {",
+   "            char* end;",
+   "#else",
+   "        if (*cur == '\\n' || cFont_GetStringWidth(self->font, lineStart, cur - lineStart + 1) >= width) {",
+   "#endif",
+   "            if (*cur == '\\n') {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                end = cur;",
+   "#else"
+  ],
+  "after": [
+   "                wrapAt = cur;",
+   "                cur++;",
+   "            } else {",
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < wrapAt)) return;",
+   "            }"
+  ],
+  "after_new": [
+   "                wrapAt = cur;",
+   "                cur++;",
+   "#endif",
+   "            } else {",
+   "#if REGION_KOR",
+   "                end = wrapAt ? wrapAt : cur - 1;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 396,
+  "before": [
+   "            if (*cur == '\\n') {",
+   "#if REGION_KOR",
+   "                end = cur;",
+   "#else",
+   "                wrapAt = cur;",
+   "                cur++;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            } else {",
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < wrapAt)) return;",
+   "            }",
+   "            {",
+   "                int n = wrapAt - lineStart;"
+  ],
+  "after_new": [
+   "            } else {",
+   "#if REGION_KOR",
+   "                end = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < end)) return;",
+   "#else",
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 398,
+  "before": [
+   "                end = cur;",
+   "#else",
+   "                wrapAt = cur;",
+   "                cur++;",
+   "#endif",
+   "            } else {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                end = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < end)) return;",
+   "#else"
+  ],
+  "after": [
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < wrapAt)) return;",
+   "            }",
+   "            {",
+   "                int n = wrapAt - lineStart;",
+   "                char* p;"
+  ],
+  "after_new": [
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < wrapAt)) return;",
+   "#endif",
+   "            }",
+   "            {",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 404,
+  "before": [
+   "#if REGION_KOR",
+   "                end = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < end)) return;",
+   "#else",
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < wrapAt)) return;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            }",
+   "            {",
+   "                int n = wrapAt - lineStart;",
+   "                char* p;",
+   "                int i;",
+   "                {"
+  ],
+  "after_new": [
+   "            }",
+   "            {",
+   "#if REGION_KOR",
+   "                int n = end - lineStart;",
+   "#else",
+   "                int n = wrapAt - lineStart;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 407,
+  "before": [
+   "#else",
+   "                wrapAt = wrapAt ? wrapAt : cur - 1;",
+   "                if (!(lineStart < wrapAt)) return;",
+   "#endif",
+   "            }",
+   "            {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                int n = end - lineStart;",
+   "#else"
+  ],
+  "after": [
+   "                int n = wrapAt - lineStart;",
+   "                char* p;",
+   "                int i;",
+   "                {",
+   "                    AllocGuard g;",
+   "                    p = (char*)cMemMan_Allocate(0, n + 2, D_004C0110, 0x93);"
+  ],
+  "after_new": [
+   "                int n = wrapAt - lineStart;",
+   "#endif",
+   "                char* p;",
+   "                int i;",
+   "                {",
+   "                    AllocGuard g;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 411,
+  "before": [
+   "            }",
+   "            {",
+   "#if REGION_KOR",
+   "                int n = end - lineStart;",
+   "#else",
+   "                int n = wrapAt - lineStart;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                char* p;",
+   "                int i;",
+   "                {",
+   "                    AllocGuard g;",
+   "                    p = (char*)cMemMan_Allocate(0, n + 2, D_004C0110, 0x93);",
+   "                }"
+  ],
+  "after_new": [
+   "                char* p;",
+   "                int i;",
+   "                {",
+   "                    AllocGuard g;",
+   "                    p = (char*)cMemMan_Allocate(0, n + 2, D_004C0110, REGION_KSEL(0x93, 0x97));",
+   "                }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 416,
+  "before": [
+   "                int n = wrapAt - lineStart;",
+   "#endif",
+   "                char* p;",
+   "                int i;",
+   "                {",
+   "                    AllocGuard g;"
+  ],
+  "old": [
+   "                    p = (char*)cMemMan_Allocate(0, n + 2, D_004C0110, 0x93);"
+  ],
+  "new": [
+   "                    p = (char*)cMemMan_Allocate(0, n + 2, D_004C0110, REGION_KSEL(0x93, 0x97));"
+  ],
+  "after": [
+   "                }",
+   "                line = p;",
+   "                strncpy(p + 1, lineStart, n);",
+   "                line[0] = self->colorIndex + MLTEXT_COLOR_CODE_FIRST;",
+   "                line[n + 1] = 0;",
+   "                for (i = 0; i < n + 1; i++) {"
+  ],
+  "after_new": [
+   "                }",
+   "                line = p;",
+   "                strncpy(p + 1, lineStart, n);",
+   "                line[0] = self->colorIndex + MLTEXT_COLOR_CODE_FIRST;",
+   "                line[n + 1] = 0;",
+   "                for (i = 0; i < n + 1; i++) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 428,
+  "before": [
+   "                for (i = 0; i < n + 1; i++) {",
+   "                    char c = line[i];",
+   "                    if (c >= MLTEXT_COLOR_CODE_FIRST && c < MLTEXT_COLOR_CODE_END)",
+   "                        self->colorIndex = c - MLTEXT_COLOR_CODE_FIRST;",
+   "                }",
+   "                std_list_charPtr_push_back(&self->lines, line);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                lineStart = end + 1;",
+   "                cur = lineStart;",
+   "#else"
+  ],
+  "after": [
+   "                lineStart = wrapAt + 1;",
+   "                wrapAt = 0;",
+   "            }",
+   "        } else {",
+   "            if (*cur == ' ') wrapAt = cur;",
+   "            cur++;"
+  ],
+  "after_new": [
+   "                lineStart = wrapAt + 1;",
+   "#endif",
+   "                wrapAt = 0;",
+   "#if REGION_KOR",
+   "                count = 1;",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 433,
+  "before": [
+   "                std_list_charPtr_push_back(&self->lines, line);",
+   "#if REGION_KOR",
+   "                lineStart = end + 1;",
+   "                cur = lineStart;",
+   "#else",
+   "                lineStart = wrapAt + 1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                wrapAt = 0;",
+   "            }",
+   "        } else {",
+   "            if (*cur == ' ') wrapAt = cur;",
+   "            cur++;",
+   "        }"
+  ],
+  "after_new": [
+   "                wrapAt = 0;",
+   "#if REGION_KOR",
+   "                count = 1;",
+   "#endif",
+   "            }",
+   "        } else {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 435,
+  "before": [
+   "                lineStart = end + 1;",
+   "                cur = lineStart;",
+   "#else",
+   "                lineStart = wrapAt + 1;",
+   "#endif",
+   "                wrapAt = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                count = 1;",
+   "#endif"
+  ],
+  "after": [
+   "            }",
+   "        } else {",
+   "            if (*cur == ' ') wrapAt = cur;",
+   "            cur++;",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "            }",
+   "        } else {",
+   "            if (*cur == ' ') wrapAt = cur;",
+   "#if REGION_KOR",
+   "            int step = MLTextCharSize(cur);",
+   "            if (step < 0) cur -= step;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 441,
+  "before": [
+   "#if REGION_KOR",
+   "                count = 1;",
+   "#endif",
+   "            }",
+   "        } else {",
+   "            if (*cur == ' ') wrapAt = cur;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            int step = MLTextCharSize(cur);",
+   "            if (step < 0) cur -= step;",
+   "            else {",
+   "                cur += step;",
+   "                count++;",
+   "            }",
+   "            if (*cur == ' ') wrapAt = cur;",
+   "#else"
+  ],
+  "after": [
+   "            cur++;",
+   "        }",
+   "    }",
+   "    if (lineStart < cur) {",
+   "        int n = cur - lineStart;",
+   "        char* p;"
+  ],
+  "after_new": [
+   "            cur++;",
+   "#endif",
+   "        }",
+   "    }",
+   "    if (lineStart < cur) {",
+   "        int n = cur - lineStart;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 451,
+  "before": [
+   "                cur += step;",
+   "                count++;",
+   "            }",
+   "            if (*cur == ' ') wrapAt = cur;",
+   "#else",
+   "            cur++;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        }",
+   "    }",
+   "    if (lineStart < cur) {",
+   "        int n = cur - lineStart;",
+   "        char* p;",
+   "        {"
+  ],
+  "after_new": [
+   "        }",
+   "    }",
+   "    if (lineStart < cur) {",
+   "        int n = cur - lineStart;",
+   "        char* p;",
+   "        {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 459,
+  "before": [
+   "    }",
+   "    if (lineStart < cur) {",
+   "        int n = cur - lineStart;",
+   "        char* p;",
+   "        {",
+   "            AllocGuard g;"
+  ],
+  "old": [
+   "            p = (char*)cMemMan_Allocate(0, n + 1, D_004C0110, 0xB1);"
+  ],
+  "new": [
+   "            p = (char*)cMemMan_Allocate(0, n + 1, D_004C0110, REGION_KSEL(0xB1, 0xC5));"
+  ],
+  "after": [
+   "        }",
+   "        tail = p;",
+   "        strncpy(p, lineStart, n);",
+   "        tail[n] = 0;",
+   "        std_list_charPtr_push_back(&self->lines, tail);",
+   "    }"
+  ],
+  "after_new": [
+   "        }",
+   "        tail = p;",
+   "        strncpy(p, lineStart, n);",
+   "        tail[n] = 0;",
+   "        std_list_charPtr_push_back(&self->lines, tail);",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 467,
+  "before": [
+   "        tail = p;",
+   "        strncpy(p, lineStart, n);",
+   "        tail[n] = 0;",
+   "        std_list_charPtr_push_back(&self->lines, tail);",
+   "    }",
+   "    if (self->maxLines) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        MLTextLine** first = &self->lines.first;",
+   "#endif"
+  ],
+  "after": [
+   "        while (self->lines.count > self->maxLines) {",
+   "            char* s = self->lines.first->text;",
+   "            {",
+   "                AllocGuard g;",
+   "                cMemMan_Deallocate(0, s, D_004C0110, 0xBF);",
+   "            }"
+  ],
+  "after_new": [
+   "        while (self->lines.count > self->maxLines) {",
+   "#if REGION_KOR",
+   "            char* s = (*first)->text;",
+   "#else",
+   "            char* s = self->lines.first->text;",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 471,
+  "before": [
+   "    }",
+   "    if (self->maxLines) {",
+   "#if REGION_KOR",
+   "        MLTextLine** first = &self->lines.first;",
+   "#endif",
+   "        while (self->lines.count > self->maxLines) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            char* s = (*first)->text;",
+   "#else"
+  ],
+  "after": [
+   "            char* s = self->lines.first->text;",
+   "            {",
+   "                AllocGuard g;",
+   "                cMemMan_Deallocate(0, s, D_004C0110, 0xBF);",
+   "            }",
+   "            {"
+  ],
+  "after_new": [
+   "            char* s = self->lines.first->text;",
+   "#endif",
+   "            {",
+   "                AllocGuard g;",
+   "                cMemMan_Deallocate(0, s, D_004C0110, REGION_KSEL(0xBF, 0xD3));",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 475,
+  "before": [
+   "#endif",
+   "        while (self->lines.count > self->maxLines) {",
+   "#if REGION_KOR",
+   "            char* s = (*first)->text;",
+   "#else",
+   "            char* s = self->lines.first->text;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            {",
+   "                AllocGuard g;",
+   "                cMemMan_Deallocate(0, s, D_004C0110, 0xBF);",
+   "            }",
+   "            {",
+   "                int res;"
+  ],
+  "after_new": [
+   "            {",
+   "                AllocGuard g;",
+   "                cMemMan_Deallocate(0, s, D_004C0110, REGION_KSEL(0xBF, 0xD3));",
+   "            }",
+   "            {",
+   "                int res;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 478,
+  "before": [
+   "            char* s = (*first)->text;",
+   "#else",
+   "            char* s = self->lines.first->text;",
+   "#endif",
+   "            {",
+   "                AllocGuard g;"
+  ],
+  "old": [
+   "                cMemMan_Deallocate(0, s, D_004C0110, 0xBF);"
+  ],
+  "new": [
+   "                cMemMan_Deallocate(0, s, D_004C0110, REGION_KSEL(0xBF, 0xD3));"
+  ],
+  "after": [
+   "            }",
+   "            {",
+   "                int res;",
+   "                MLTextLine* it = self->lines.first;",
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res, &self->lines, it);",
+   "            }"
+  ],
+  "after_new": [
+   "            }",
+   "            {",
+   "                int res;",
+   "#if REGION_KOR",
+   "                MLTextLine* it = *first;",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 482,
+  "before": [
+   "            {",
+   "                AllocGuard g;",
+   "                cMemMan_Deallocate(0, s, D_004C0110, REGION_KSEL(0xBF, 0xD3));",
+   "            }",
+   "            {",
+   "                int res;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                MLTextLine* it = *first;",
+   "#else"
+  ],
+  "after": [
+   "                MLTextLine* it = self->lines.first;",
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res, &self->lines, it);",
+   "            }",
+   "        }",
+   "    }",
+   "    if (self->scrollBar) GuiScrollBarWidget_SetValues(self->scrollBar, 0, self->scrollPos, 0, self->lines.count - self->visibleLines);"
+  ],
+  "after_new": [
+   "                MLTextLine* it = self->lines.first;",
+   "#endif",
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res, &self->lines, it);",
+   "            }",
+   "        }",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiMLTextWidget.c",
+  "line": 486,
+  "before": [
+   "            {",
+   "                int res;",
+   "#if REGION_KOR",
+   "                MLTextLine* it = *first;",
+   "#else",
+   "                MLTextLine* it = self->lines.first;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res, &self->lines, it);",
+   "            }",
+   "        }",
+   "    }",
+   "    if (self->scrollBar) GuiScrollBarWidget_SetValues(self->scrollBar, 0, self->scrollPos, 0, self->lines.count - self->visibleLines);",
+   "}"
+  ],
+  "after_new": [
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res, &self->lines, it);",
+   "            }",
+   "        }",
+   "    }",
+   "    if (self->scrollBar) GuiScrollBarWidget_SetValues(self->scrollBar, 0, self->scrollPos, 0, self->lines.count - self->visibleLines);",
+   "}"
   ]
  }
 ]

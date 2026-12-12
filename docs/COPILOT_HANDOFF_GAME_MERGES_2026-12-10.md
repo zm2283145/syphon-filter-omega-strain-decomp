@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 212: Join the multiline widget constructor and match Korean text wrapping
+
+The base guiMLTextWidget unit absorbs part 6, bringing it to 17
+original blocks. The three zero-initialized color components stay
+in initialized data at 0x004C0104. The inventory has 214 of 271
+named game modules in one file, 57 split, 535 active game files
+and 264 joins remaining.
+
+Korean round 47 matches GuiMLTextWidget_AddText, reaching 756 of
+765 regional functions. PAL retains all 485. Both replay checks
+pass. The 125 Korean and two PAL data anchors match compiled sources.
+All 8,466 physical records per region retain their status.
+All 307 tests pass and the US executable matches retail. All three
+reports retain the same categories with 3,180 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round212`.
+
 ## Round 211: Merge manUtils pack helpers and match Korean part flags
 
 Parts 6 and 4 now form a 17-block unit with separate retail data

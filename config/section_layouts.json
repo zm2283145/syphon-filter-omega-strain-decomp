@@ -3255,6 +3255,11 @@
     ]
   },
   "Libs/SFOLib/Source/guiMLTextWidget": {
+    "merge_data/d_004C0104": [
+      "D_004C0104",
+      "D_004C0108",
+      "D_004C010C"
+    ],
     "merge_data/d_004C0110": [
       "@311"
     ],

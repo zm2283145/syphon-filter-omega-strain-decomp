@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiMLTextWidget: 16 files, 0043D730-0043DB80
+ * Libs/SFOLib/Source/guiMLTextWidget: 17 files, 0043D730-0043E5D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -317,6 +317,42 @@ void std_list_charPtr_push_back(MLTextLineList* list, char* const& text);
 void std_list_deleter_voidPtr_erase_listdeleter(void* res, MLTextLineList* list, MLTextLine* const& it); /* erase */
 }
 
+#if REGION_KOR
+/* A negative length skips the malformed prefix without counting a character. */
+static inline int MLTextCharSize(const char* text)
+{
+    const unsigned char* p = (const unsigned char*)text;
+    if (!p) return 0;
+    int c = *p;
+    if (c & 0x80) {
+        if (c >= 192 && c < 254) {
+            int n;
+            if ((c >> 5) == 6) n = 1;
+            else if ((c >> 4) == 14) n = 2;
+            else if ((c >> 3) == 30) n = 3;
+            else if ((c >> 2) == 62) n = 4;
+            else if ((c >> 1) == 126) n = 5;
+            else return -1;
+            if (n > 0) {
+                int i = 1;
+                const unsigned char* q = p + 1;
+                do {
+                    if (!*q) return -i;
+                    int next = *q;
+                    if (!(next & 0x80)) return -i;
+                    if (next & 0x40) return -i;
+                    i++;
+                    q++;
+                } while (i <= n);
+            }
+            return n + 1;
+        }
+        return -1;
+    }
+    return 1;
+}
+#endif
+
 /*
  * Append text, word-wrapping it to the widget width: lines break at '\n' or at
  * the last space before the width is exceeded. Each new line is prefixed with
@@ -325,10 +361,15 @@ void std_list_deleter_voidPtr_erase_listdeleter(void* res, MLTextLineList* list,
  */
 extern "C" void GuiMLTextWidget_AddText(MLTextWidget* self, char* text)
 {
+#if REGION_KOR
+    int width;
+#endif
     char* cur;
     char* lineStart;
     char* wrapAt;
+#if !REGION_KOR
     int width;
+#endif
     char* line;
     char* tail;
     if (text == 0 || *text == 0) return;
@@ -336,22 +377,43 @@ extern "C" void GuiMLTextWidget_AddText(MLTextWidget* self, char* text)
     lineStart = text;
     width = (int)self->width;
     wrapAt = 0;
+#if REGION_KOR
+    int count = 1;
+#endif
     while (*cur) {
+#if REGION_KOR
+        if (*cur == '\n' || cFont_GetStringWidth(self->font, lineStart, count) >= width) {
+            char* end;
+#else
         if (*cur == '\n' || cFont_GetStringWidth(self->font, lineStart, cur - lineStart + 1) >= width) {
+#endif
             if (*cur == '\n') {
+#if REGION_KOR
+                end = cur;
+#else
                 wrapAt = cur;
                 cur++;
+#endif
             } else {
+#if REGION_KOR
+                end = wrapAt ? wrapAt : cur - 1;
+                if (!(lineStart < end)) return;
+#else
                 wrapAt = wrapAt ? wrapAt : cur - 1;
                 if (!(lineStart < wrapAt)) return;
+#endif
             }
             {
+#if REGION_KOR
+                int n = end - lineStart;
+#else
                 int n = wrapAt - lineStart;
+#endif
                 char* p;
                 int i;
                 {
                     AllocGuard g;
-                    p = (char*)cMemMan_Allocate(0, n + 2, D_004C0110, 0x93);
+                    p = (char*)cMemMan_Allocate(0, n + 2, D_004C0110, REGION_KSEL(0x93, 0x97));
                 }
                 line = p;
                 strncpy(p + 1, lineStart, n);
@@ -363,12 +425,30 @@ extern "C" void GuiMLTextWidget_AddText(MLTextWidget* self, char* text)
                         self->colorIndex = c - MLTEXT_COLOR_CODE_FIRST;
                 }
                 std_list_charPtr_push_back(&self->lines, line);
+#if REGION_KOR
+                lineStart = end + 1;
+                cur = lineStart;
+#else
                 lineStart = wrapAt + 1;
+#endif
                 wrapAt = 0;
+#if REGION_KOR
+                count = 1;
+#endif
             }
         } else {
             if (*cur == ' ') wrapAt = cur;
+#if REGION_KOR
+            int step = MLTextCharSize(cur);
+            if (step < 0) cur -= step;
+            else {
+                cur += step;
+                count++;
+            }
+            if (*cur == ' ') wrapAt = cur;
+#else
             cur++;
+#endif
         }
     }
     if (lineStart < cur) {
@@ -376,7 +456,7 @@ extern "C" void GuiMLTextWidget_AddText(MLTextWidget* self, char* text)
         char* p;
         {
             AllocGuard g;
-            p = (char*)cMemMan_Allocate(0, n + 1, D_004C0110, 0xB1);
+            p = (char*)cMemMan_Allocate(0, n + 1, D_004C0110, REGION_KSEL(0xB1, 0xC5));
         }
         tail = p;
         strncpy(p, lineStart, n);
@@ -384,15 +464,26 @@ extern "C" void GuiMLTextWidget_AddText(MLTextWidget* self, char* text)
         std_list_charPtr_push_back(&self->lines, tail);
     }
     if (self->maxLines) {
+#if REGION_KOR
+        MLTextLine** first = &self->lines.first;
+#endif
         while (self->lines.count > self->maxLines) {
+#if REGION_KOR
+            char* s = (*first)->text;
+#else
             char* s = self->lines.first->text;
+#endif
             {
                 AllocGuard g;
-                cMemMan_Deallocate(0, s, D_004C0110, 0xBF);
+                cMemMan_Deallocate(0, s, D_004C0110, REGION_KSEL(0xBF, 0xD3));
             }
             {
                 int res;
+#if REGION_KOR
+                MLTextLine* it = *first;
+#else
                 MLTextLine* it = self->lines.first;
+#endif
                 std_list_deleter_voidPtr_erase_listdeleter(&res, &self->lines, it);
             }
         }
@@ -730,3 +821,51 @@ DEFINE_OBJ_LIST_DTOR(std_list_charPtr_dtor)
 static inline void merge_flush_guiMLTextWidget_43E550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end guiMLTextWidget_43E550 */
+
+/* merge_units: begin guiMLTextWidget_43E5D0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Address lies after guiMLTextWidget.cc (ends 0x0043E330); the vtable ((char*)D_004E1040)
+ * points into that file, so this is probably its widget constructor.
+ */
+
+#include "loose05_types.h"
+
+#pragma define_section MLTEXT_COLOR ".data" far_absolute RW
+__declspec(MLTEXT_COLOR) unsigned int D_004C0104[1] = { 0x0 };
+__declspec(MLTEXT_COLOR) unsigned int D_004C0108[1] = { 0x0 };
+__declspec(MLTEXT_COLOR) unsigned int D_004C010C[1] = { 0x0 };
+extern void* const D_004E1040[]; /* vtable */
+extern int std_list_deleter_voidPtr_ctor_void(List* list);
+extern void GuiWidget_ctor(void* self);
+
+/* Constructor: base widget, empty line list, default color. */
+GuiWidget43E5D0* GuiMLTextWidget_ctor(GuiWidget43E5D0* self) {
+    float r;
+    float g;
+    float b;
+    float a;
+
+    GuiWidget_ctor(self);
+    self->base.vtable = ((char*)D_004E1040);
+    std_list_deleter_voidPtr_ctor_void(&self->lines);
+    self->unk48 = 0;
+    self->unk4C = 0;
+    self->unk60 = 0;
+    self->unk68 = 0;
+    self->unk64 = 0;
+    self->unk6C = 0;
+    r = *(float*)D_004C0100;
+    self->color[0] = r;
+    g = (*(float*)D_004C0104);
+    self->color[1] = g;
+    b = (*(float*)D_004C0108);
+    self->color[2] = b;
+    a = (*(float*)D_004C010C);
+    self->color[3] = a;
+    return self;
+}
+static inline void merge_flush_guiMLTextWidget_43E5D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiMLTextWidget_43E5D0 */

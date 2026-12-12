@@ -1305,7 +1305,6 @@
   "Libs/SFOLib/Source/NPCInfoObject_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/HeadSet": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_4": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionList_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiManager_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiManager_4": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_2": "cwps2-3.0b38",
@@ -1623,5 +1622,5 @@
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionList_9": "cwps2-3.0b38"
+  "SFOGame/Source/GuiMissionList_3": "cwps2-3.0b38"
 }

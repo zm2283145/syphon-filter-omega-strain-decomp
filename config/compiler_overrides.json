@@ -1290,7 +1290,6 @@
   "lib/usbkb/usbkb": "ee-gcc2.9-991111",
   "lib/medius/medius_22": "ee-gcc2.96-G0",
   "lib/medius/medius_56": "ee-gcc2.96-G0",
-  "Libs/SFOLib/Source/scriptManager_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/motionManager": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/HeadSet": "cwps2-3.0b38",

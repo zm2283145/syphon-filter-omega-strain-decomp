@@ -65121,8 +65121,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_7.c",
-  "line": 221,
+  "file": "src/Libs/SFOLib/Source/scriptManager_6.c",
+  "line": 405,
   "before": [
    "        {",
    "            int n = self->v60.count; int i;",
@@ -65139,7 +65139,7 @@
    "            if (0 < n) {",
    "                pd = &self->v20.data;",
    "                do {",
-   "                    if ((*pd)[i]) Free_3DC8A0(*std_vector_intPtr_opIndex(&self->v20, i), 0xB3D);",
+   "                    if ((*pd)[i]) Free_3DC8A0((void*)*std_vector_intPtr_opIndex((PtrVec*)&self->v20, i), 0xB3D);",
    "                } while (++i < n);",
    "            }",
    "#else"
@@ -65155,22 +65155,22 @@
   "after_new": [
    "            int i; int n = self->v20.count;",
    "            for (i = 0; i < n; i++)",
-   "                if (self->v20.data[i]) Free_3DC8A0(*std_vector_intPtr_opIndex(&self->v20, i), 0xB3D);",
+   "                if (self->v20.data[i]) Free_3DC8A0((void*)*std_vector_intPtr_opIndex((PtrVec*)&self->v20, i), 0xB3D);",
    "#endif",
    "        }",
    "        {"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_7.c",
-  "line": 234,
+  "file": "src/Libs/SFOLib/Source/scriptManager_6.c",
+  "line": 418,
   "before": [
    "                } while (++i < n);",
    "            }",
    "#else",
    "            int i; int n = self->v20.count;",
    "            for (i = 0; i < n; i++)",
-   "                if (self->v20.data[i]) Free_3DC8A0(*std_vector_intPtr_opIndex(&self->v20, i), 0xB3D);"
+   "                if (self->v20.data[i]) Free_3DC8A0((void*)*std_vector_intPtr_opIndex((PtrVec*)&self->v20, i), 0xB3D);"
   ],
   "old": [],
   "new": [
@@ -65194,8 +65194,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_7.c",
-  "line": 244,
+  "file": "src/Libs/SFOLib/Source/scriptManager_6.c",
+  "line": 428,
   "before": [
    "            for (i = 0; i < n; i++) {",
    "                RefA_3DC8A0* r = (RefA_3DC8A0*)self->v0.data[i];",
@@ -65236,8 +65236,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/scriptManager_7.c",
-  "line": 260,
+  "file": "src/Libs/SFOLib/Source/scriptManager_6.c",
+  "line": 444,
   "before": [
    "#else",
    "            int n = self->v10.count; int i;",
@@ -65262,7 +65262,7 @@
    "        }",
    "        {",
    "            VObj_3DC8A0* o; int n = self->v50.count; int i;",
-   "            for (i = 0; i < n; i++) { o = *std_vector_SubScriptPtr_opIndex(&self->v50, i); FreeV_3DC8A0(o, 0xB4B); }",
+   "            for (i = 0; i < n; i++) { o = (VObj_3DC8A0*)*std_vector_SubScriptPtr_opIndex((PtrVec*)&self->v50, i); FreeV_3DC8A0(o, 0xB4B); }",
    "        }",
    "        {"
   ]

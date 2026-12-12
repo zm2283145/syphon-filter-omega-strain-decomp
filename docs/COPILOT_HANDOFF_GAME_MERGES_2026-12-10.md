@@ -14,6 +14,22 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 193: Consolidate script enum and symbol-table helpers
+
+Part 6 of scriptManager includes part 7. Enum creation and lookup now
+share the manager and vector declarations. The three script filename
+strings remain in the original data segment at 0x004BDC38. The game
+inventory has 560 active files and 289 joins remaining, with 212 of 271
+named modules in one file.
+
+The US link matches retail byte for byte and all 307 tests pass. PAL
+retains 485 region-specific matches and Korea retains 741. Both hunk
+preflights, all five Korean data anchors and all 8,466 physical block
+records per region are preserved. The three full reports have 3,205
+distinct units each and unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round193`.
+
 ## Round 192: Join script scheduling and verify three Korean jump tables
 
 Part 10 of scriptManager absorbs part 11. Schedule and callback code

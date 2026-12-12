@@ -14,6 +14,22 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 144: Actor region reference name
+
+`func_0014D460` is now `Actor_GetRegionTrackedRef` in active source,
+all three symbol maps, and the Korean source hunks. The helper
+returns the address of an actor's tracked reference slot. Callers
+resolve the reference to check sector activity or seed line-of-sight
+queries with its region.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved all code matches and all 8,466 physical data block statuses
+per region, including the two Korean data anchors. Each refreshed
+ByteMatch report still has 3,228 units. No merge candidate from this
+round was applied.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round144`.
+
 ## Round 143: Human priority-history name
 
 `func_0019F7E0` is now `Actor_ResetPriorityHistoryTail` in active

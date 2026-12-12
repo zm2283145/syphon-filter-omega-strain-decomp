@@ -157,11 +157,11 @@ namespace mu_func_0022A8C0 { extern "C" cSystem* cSystemContainer_GetSystem(void
 #define cSystemContainer_GetSystem mu_func_0022A8C0::cSystemContainer_GetSystem /* merge_units */
 
 #if 0 /* merge_units */
-void* func_0014D460(cHuman* a);
+void* Actor_GetRegionTrackedRef(cHuman* a);
 #endif /* merge_units */
-void* func_0014D460(void*); /* merge_units */
-namespace mu_func_0022A8C0 { extern "C" void* func_0014D460(cHuman* a); } /* merge_units */
-#define func_0014D460 mu_func_0022A8C0::func_0014D460 /* merge_units */
+void* Actor_GetRegionTrackedRef(void*); /* merge_units */
+namespace mu_func_0022A8C0 { extern "C" void* Actor_GetRegionTrackedRef(cHuman* a); } /* merge_units */
+#define Actor_GetRegionTrackedRef mu_func_0022A8C0::Actor_GetRegionTrackedRef /* merge_units */
 
 void* Word_GetValue(void* a);
 void* TrackedRef_GetIfValid(void* a);
@@ -214,7 +214,7 @@ float GetCollisionDist(cHuman* attacker, tBulletCollisionInfo* inf, int collisio
         cLosResult result;
         cLosRequestMessage msg(&result, inf->bulMat->GetTranslation(), inf->bulMat->GetYAxis() * inf->travelDist, attacker, 0, collisionMask);
         cSystem* losManager = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
-        void* where = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(attacker)));
+        void* where = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(attacker)));
         if (where) LosProvider_SeedRegion(func_001AE360(losManager), where);
         losManager->HandleMessage(*(cMessage*)&msg);
         if (result.mIsLosBlocked) {
@@ -230,7 +230,7 @@ float GetCollisionDist(cHuman* attacker, tBulletCollisionInfo* inf, int collisio
     return inf->travelDist;
 }
 #undef cSystemContainer_GetSystem /* merge_units */
-#undef func_0014D460 /* merge_units */
+#undef Actor_GetRegionTrackedRef /* merge_units */
 #undef cWeapon_GetWeaponEntry /* merge_units */
 #undef CheckBulletCollisions /* merge_units */
 static inline void merge_flush_func_0022A8C0(void) {} /* merge_units */
@@ -2108,10 +2108,10 @@ namespace mu_func_0022CB10 { extern "C" Svc* cSystemContainer_GetSystem(void* a,
 #define cSystemContainer_GetSystem mu_func_0022CB10::cSystemContainer_GetSystem /* merge_units */
 
 #if 0 /* merge_units */
-int func_0014D460(Obj_0022CB10* o);
+int Actor_GetRegionTrackedRef(Obj_0022CB10* o);
 #endif /* merge_units */
-namespace mu_func_0022CB10 { extern "C" int func_0014D460(Obj_0022CB10* o); } /* merge_units */
-#define func_0014D460 mu_func_0022CB10::func_0014D460 /* merge_units */
+namespace mu_func_0022CB10 { extern "C" int Actor_GetRegionTrackedRef(Obj_0022CB10* o); } /* merge_units */
+#define Actor_GetRegionTrackedRef mu_func_0022CB10::Actor_GetRegionTrackedRef /* merge_units */
 
 #if 0 /* merge_units */
 int Word_GetValue(int x);
@@ -2188,7 +2188,7 @@ int cTargetManager_IsLosBlocked(Vis* self, Obj_0022CB10* a, Obj_0022CB10* b, int
         int* gp = &g_HumanActorClassKey;
         int id = *gp;
         if (a->f4C == id) {
-            int h = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(a)));
+            int h = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(a)));
             if (h) LosProvider_SeedRegion(func_001AE360(svc), h);
         }
         force = 1;
@@ -2255,7 +2255,7 @@ int cTargetManager_IsLosBlocked(Vis* self, Obj_0022CB10* a, Obj_0022CB10* b, int
 #define cTargetManager_IsLosBlocked mu_func_0022CB10::cTargetManager_IsLosBlocked /* merge_units */
 #undef cTargetManager_FindGobj /* merge_units */
 #undef cSystemContainer_GetSystem /* merge_units */
-#undef func_0014D460 /* merge_units */
+#undef Actor_GetRegionTrackedRef /* merge_units */
 #undef Word_GetValue /* merge_units */
 #undef TrackedRef_GetIfValid /* merge_units */
 #undef func_001AE360 /* merge_units */

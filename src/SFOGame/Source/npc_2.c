@@ -178,7 +178,7 @@ int Word_GetValue(Word* self) {
     return self->value;
 }
 
-void* func_0014D460(char* self) {
+void* Actor_GetRegionTrackedRef(char* self) {
     return self + 0x2FE0;
 }
 /* merge_units: generate this block's code under its own pragmas */

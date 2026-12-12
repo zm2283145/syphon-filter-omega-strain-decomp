@@ -1810,7 +1810,7 @@ void cCharActionMsg_dtor(void* p, int f);
 void cMatrix_ctor_cMatrixR_cVectorR(void* d, void* m, void* p);
 int TrackedRef_GetIfValid(int v);
 int Word_GetValue(int v);
-int func_0014D460(char* a);
+int Actor_GetRegionTrackedRef(char* a);
 void cObjectId_ctor_cObjectIdR(void* d, void* s);
 void cSkaAnimCheckpoints_dtor(void* p, int f);
 void cArray_cTimedEvent_dtor(void* p, int f);
@@ -2891,7 +2891,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                                 cLosRequestMessage_MakeSureWValuesAreCorrect(ep);
                                 }
                                 svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
-                                v = TrackedRef_GetIfValid(Word_GetValue(func_0014D460(a)));
+                                v = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(a)));
                                 if (v) LosProvider_SeedRegion(func_001AE360(svc), v);
                                 VO_(svc)->f01(&ev1);
                                 VO_(svc)->f01(&ev2);

@@ -365,6 +365,7 @@ cNPC_v27 = 0x0014D3B0; // type:func
 cNPC_GetRawTravelSpeed = 0x0014D3C0; // type:func
 TrackedRef_GetIfValid = 0x0014D410; // type:func
 Word_GetValue = 0x0014D450; // type:func
+Actor_GetRegionTrackedRef = 0x0014D460; // type:func
 cNPC_ResumeMovement = 0x0014D470; // type:func
 cNPC_StopMovement = 0x0014D4D0; // type:func
 cNPC_GetTravelSpeed_void = 0x0014D670; // type:func

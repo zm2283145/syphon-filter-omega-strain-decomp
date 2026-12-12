@@ -2499,7 +2499,7 @@
   {
    "name": "GuiKeyboard_dtor_2",
    "symbol": "GuiKeyboard_dtor_2",
-   "unit": "main/GuiKeyboard/GuiKeyboard",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x0032FC10",
    "us_address": "0x0032ACD0",
    "size": 264,
@@ -5413,12 +5413,6 @@
    "unit": "lib/libezctl/libezctl",
    "region_address": "0x003623D0",
    "size": 184
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/GuiKeyboard/GuiKeyboard",
-   "region_address": "0x0012F7A0",
-   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",

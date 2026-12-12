@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 142: Keyboard and legacy data
+
+`src/SFOGame/Source/GuiKeyboard.c` absorbs the legacy
+`src/main/GuiKeyboard/GuiKeyboard.c`, leaving three active Keyboard
+sources and retaining all five incoming data blocks (172 bytes per
+region), including the Korean 96-byte relocation-class block.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block
+statuses per region, including the two Korean data anchors. Each
+merged regional object retains the identical discarded weak
+`AllocGuard` destructor body and all eight relocations; each regional
+report now records one copy instead of two. All three ByteMatch
+reports have 3,228 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round142`.
+
 ## Round 141: Game Front End reduction and GUI pair accessor name
 
 `gameFrontEnd_4.c` absorbs `gameFrontEnd_2.c`, leaving four active

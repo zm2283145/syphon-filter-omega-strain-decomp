@@ -1520,7 +1520,6 @@
   "SFOGame/Source/GuiGameScreen_2": "cwps2-3.0b38",
   "main/human/human_2": "cwps2-3.0b50",
   "main/gameFrontEnd/gameFrontEnd": "cwps2-3.0b38",
-  "main/GuiKeyboard/GuiKeyboard": "cwps2-3.0b38",
   "SFOGame/Source/machine": "cwps2-3.0b38",
   "SFOGame/Source/taser": "cwps2-3.0b38",
   "SFOGame/Source/npc_4": "cwps2-3.0b50",
@@ -1602,7 +1601,6 @@
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38",
-  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
   "SFOGame/Source/targetManager": "cwps2-3.0b50",
   "SFOGame/Source/hud": "cwps2-3.0b38",
@@ -1624,5 +1622,6 @@
   "SFOGame/Source/playerControls_14": "cwps2-3.0b38",
   "SFOGame/Source/human_18": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
-  "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38"
+  "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
+  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38"
 }

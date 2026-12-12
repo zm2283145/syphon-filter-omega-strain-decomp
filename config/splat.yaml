@@ -1489,7 +1489,6 @@ segments:
       - [0x27B810, c, Libs/SFOLib/Source/xlib_9]
       - [0x27C870, c, Libs/SFOLib/Source/xlib_6]
       - [0x27FCA0, c, Libs/SFOLib/Source/texman]
-      - [0x280250, c, Libs/SFOLib/Source/texman_5]
       - [0x2809B0, c, Libs/SFOLib/Source/texman_2]
       - [0x283660, c, Libs/SFOLib/Source/man]
       - [0x284A00, c, Libs/SFOLib/Source/man_2]

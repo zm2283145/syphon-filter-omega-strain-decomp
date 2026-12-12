@@ -66,6 +66,7 @@ static inline void merge_flush_func_00374BC0(void) {} /* merge_units */
 /* merge_units: end func_00374BC0 */
 
 /* merge_units: begin func_00374DF0 */
+#include "region.h"
 #pragma push /* merge_units */
 typedef struct Vp374 {
     float x, y, w, h;
@@ -125,6 +126,11 @@ extern float XLib_GetDisplaySclX(char*);
 extern float XLib_GetFrameBuffSclX(char*);
 extern int nSFO_Macros_FTOI(float);
 
+#if REGION_KOR
+/* Optional scissor override, packed as x0, x1, y0, y1. */
+extern unsigned char KOR_0054FB90;
+extern int KOR_0054FB98, KOR_0054FBA0, KOR_0054FBA8, KOR_0054FBB0;
+#endif
 /* Rebuilds the projection and screen mapping from the current display and frame buffer settings. */
 void cXViewport_Validate(Vp374* self) {
     float sx, sy, ox, oy, w, h;
@@ -156,19 +162,27 @@ void cXViewport_Validate(Vp374* self) {
     self->vo[1] = 16.0f * (2048.0f + (((0.5f * h - hh) - self->y) - oy));
     self->vo[2] = 16.0f * (half + XLib_GetZBuffMin(g_Video));
     self->vo[3] = 0.0f;
-    sx = XLib_GetFrameBuffSclX(g_Video);
-    sy = XLib_GetFrameBuffSclY(g_Video);
-    ox = XLib_GetFrameBuffOffX(g_Video);
-    oy = XLib_GetFrameBuffOffY(g_Video);
-    l = ox + self->x * sx;
-    t = oy + self->y * sy;
-    r = ox + (l + self->w * sx);
-    bt = oy + (t + self->h * sy);
-    x0 = nSFO_Macros_FTOI(l);
-    x1 = nSFO_Macros_FTOI(r) - 1;
-    y0 = nSFO_Macros_FTOI(t);
-    y1 = nSFO_Macros_FTOI(bt) - 1;
-    self->scissor = ((long)y1 << 48) | (((long)y0 << 32) | ((long)x0 | ((long)x1 << 16)));
+#if REGION_KOR
+    if (KOR_0054FB90) {
+        self->scissor = ((long)KOR_0054FBB0 << 48) | (((long)KOR_0054FBA8 << 32) |
+                        ((long)KOR_0054FB98 | ((long)KOR_0054FBA0 << 16)));
+    } else
+#endif
+    {
+        sx = XLib_GetFrameBuffSclX(g_Video);
+        sy = XLib_GetFrameBuffSclY(g_Video);
+        ox = XLib_GetFrameBuffOffX(g_Video);
+        oy = XLib_GetFrameBuffOffY(g_Video);
+        l = ox + self->x * sx;
+        t = oy + self->y * sy;
+        r = ox + (l + self->w * sx);
+        bt = oy + (t + self->h * sy);
+        x0 = nSFO_Macros_FTOI(l);
+        x1 = nSFO_Macros_FTOI(r) - 1;
+        y0 = nSFO_Macros_FTOI(t);
+        y1 = nSFO_Macros_FTOI(bt) - 1;
+        self->scissor = ((long)y1 << 48) | (((long)y0 << 32) | ((long)x0 | ((long)x1 << 16)));
+    }
     self->dirty = 0;
 }
 static inline void merge_flush_func_00374DF0(void) {} /* merge_units */

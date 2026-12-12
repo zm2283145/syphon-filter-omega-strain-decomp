@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 208: Join texture manager helpers and match Korean viewport validation
+
+The texture manager base absorbs part 5. The twelve original blocks
+share iterator, texture reference and file reader declarations. The
+inventory now has 214 of 271 named modules in one file, 57 split,
+539 active game files and 268 joins remaining.
+
+Korean round 43 matches cXViewport_Validate. Korea reaches 753 of
+765 regional matches and PAL retains all 485. Both hunk preflights,
+all 123 Korean anchors and both inventories of 8,466 physical data
+blocks pass. All 307 tests pass and the US executable matches retail.
+All three reports retain their categories with 3,184 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round208`.
+
 ## Round 207: Merge particle effect construction and match the Korean font loader
 
 SpecFxDefs parts 5 and 13 now share one unit with ten original

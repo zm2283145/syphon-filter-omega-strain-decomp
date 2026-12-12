@@ -796,6 +796,14 @@ matches, but a data relocation target differs); `mismatch`.
   filenames at 0x004A0058, then initializes the shared character map
   once. The US size contributes 0x3B4 weighted code bytes.
 
+* **Round 43 (game round 208).** `cXViewport_Validate` at
+  0x0039A090 matches all 0x3F8 bytes after relocation. A byte
+  at 0x0054FB90 selects a stored scissor rectangle. The four
+  coordinates at 0x0054FB98 through 0x0054FBB0 are eight bytes
+  apart. Otherwise the routine calculates the rectangle from
+  the viewport and framebuffer settings. The report uses the US
+  size of 0x3A8 bytes.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -827,7 +835,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 42 verifies 752 of 765 region-specific functions and 14,329 of 14,342 overall.
+Round 43 verifies 753 of 765 region-specific functions and 14,330 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

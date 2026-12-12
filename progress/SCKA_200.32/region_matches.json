@@ -5044,6 +5044,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cXViewport_Validate",
+   "symbol": "cXViewport_Validate",
+   "unit": "Libs/SFOLib/Source/viewport",
+   "region_address": "0x0039A090",
+   "us_address": "0x00374DF0",
+   "size": 1016,
+   "carry_status": "absent"
+  },
+  {
    "name": "cVU1Model_UpdateLighting",
    "symbol": "cVU1Model_UpdateLighting",
    "unit": "Libs/SFOLib/Source/vu1model",
@@ -8828,6 +8837,6 @@
    "size": 96
   }
  ],
- "count": 752,
- "bytes": 521972
+ "count": 753,
+ "bytes": 522988
 }

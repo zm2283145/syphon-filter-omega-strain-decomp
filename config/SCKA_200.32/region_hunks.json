@@ -81205,7 +81205,7 @@
    " * Libs/SFOLib/Source/texman: 1 file, 00380170"
   ],
   "new": [
-   " * Libs/SFOLib/Source/texman: 5 files, 0037FCA0-00380170"
+   " * Libs/SFOLib/Source/texman: 12 files, 0037FCA0-00380920"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -81314,7 +81314,7 @@
    "extern \"C\" {",
    "Node_3801A0* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_10(void* header);",
    "void* std_list_deleter_int_tail(void* list);",
-   "void std_list_deleter_int_generic_iterator_ctor_nodebaseP(It_3801A0* out, void* node);",
+   "It_3801A0* std_list_deleter_int_generic_iterator_ctor_nodebaseP(It_3801A0* out, void* node);",
    "#if 0 /* merge_units */",
    "void std_list_deleter_int_erase_listdeleter(It_3801A0* result, void* list, It_3801A0* pos);",
    "#endif /* merge_units */",
@@ -81345,7 +81345,12 @@
    ""
   ],
   "after_new": [
-   ""
+   "",
+   "/* merge_units: begin func_00380250 */",
+   "#pragma push /* merge_units */",
+   "/*",
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Iterator helpers."
   ]
  },
  {
@@ -396361,6 +396366,140 @@
    "#undef g_TextureMgr /* merge_units */",
    "static inline void merge_flush_func_0036AB80(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/viewport.c",
+  "line": 69,
+  "before": [
+   "}",
+   "static inline void merge_flush_func_00374BC0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00374BC0 */",
+   "",
+   "/* merge_units: begin func_00374DF0 */"
+  ],
+  "old": [],
+  "new": [
+   "#include \"region.h\""
+  ],
+  "after": [
+   "#pragma push /* merge_units */",
+   "typedef struct Vp374 {",
+   "    float x, y, w, h;",
+   "    char pad10[0x90 - 0x10];",
+   "    float vs[4];",
+   "    float vo[4];"
+  ],
+  "after_new": [
+   "#pragma push /* merge_units */",
+   "typedef struct Vp374 {",
+   "    float x, y, w, h;",
+   "    char pad10[0x90 - 0x10];",
+   "    float vs[4];",
+   "    float vo[4];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/viewport.c",
+  "line": 129,
+  "before": [
+   "extern float XLib_GetDisplaySclY(char*);",
+   "extern float XLib_GetFrameBuffSclY(char*);",
+   "extern float XLib_GetDisplaySclX(char*);",
+   "extern float XLib_GetFrameBuffSclX(char*);",
+   "extern int nSFO_Macros_FTOI(float);",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Optional scissor override, packed as x0, x1, y0, y1. */",
+   "extern unsigned char KOR_0054FB90;",
+   "extern int KOR_0054FB98, KOR_0054FBA0, KOR_0054FBA8, KOR_0054FBB0;",
+   "#endif"
+  ],
+  "after": [
+   "/* Rebuilds the projection and screen mapping from the current display and frame buffer settings. */",
+   "void cXViewport_Validate(Vp374* self) {",
+   "    float sx, sy, ox, oy, w, h;",
+   "    float a, b, c, half, hw, hh;",
+   "    float l, t, r, bt;",
+   "    int x0, x1, y0, y1;"
+  ],
+  "after_new": [
+   "/* Rebuilds the projection and screen mapping from the current display and frame buffer settings. */",
+   "void cXViewport_Validate(Vp374* self) {",
+   "    float sx, sy, ox, oy, w, h;",
+   "    float a, b, c, half, hw, hh;",
+   "    float l, t, r, bt;",
+   "    int x0, x1, y0, y1;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/viewport.c",
+  "line": 165,
+  "before": [
+   "    self->vs[2] = 16.0f * -half;",
+   "    self->vs[3] = 1.0f;",
+   "    self->vo[0] = 16.0f * (2048.0f + (((0.5f * w - hw) - self->x) - ox));",
+   "    self->vo[1] = 16.0f * (2048.0f + (((0.5f * h - hh) - self->y) - oy));",
+   "    self->vo[2] = 16.0f * (half + XLib_GetZBuffMin(g_Video));",
+   "    self->vo[3] = 0.0f;"
+  ],
+  "old": [
+   "    sx = XLib_GetFrameBuffSclX(g_Video);",
+   "    sy = XLib_GetFrameBuffSclY(g_Video);",
+   "    ox = XLib_GetFrameBuffOffX(g_Video);",
+   "    oy = XLib_GetFrameBuffOffY(g_Video);",
+   "    l = ox + self->x * sx;",
+   "    t = oy + self->y * sy;",
+   "    r = ox + (l + self->w * sx);",
+   "    bt = oy + (t + self->h * sy);",
+   "    x0 = nSFO_Macros_FTOI(l);",
+   "    x1 = nSFO_Macros_FTOI(r) - 1;",
+   "    y0 = nSFO_Macros_FTOI(t);",
+   "    y1 = nSFO_Macros_FTOI(bt) - 1;",
+   "    self->scissor = ((long)y1 << 48) | (((long)y0 << 32) | ((long)x0 | ((long)x1 << 16)));"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "    if (KOR_0054FB90) {",
+   "        self->scissor = ((long)KOR_0054FBB0 << 48) | (((long)KOR_0054FBA8 << 32) |",
+   "                        ((long)KOR_0054FB98 | ((long)KOR_0054FBA0 << 16)));",
+   "    } else",
+   "#endif",
+   "    {",
+   "        sx = XLib_GetFrameBuffSclX(g_Video);",
+   "        sy = XLib_GetFrameBuffSclY(g_Video);",
+   "        ox = XLib_GetFrameBuffOffX(g_Video);",
+   "        oy = XLib_GetFrameBuffOffY(g_Video);",
+   "        l = ox + self->x * sx;",
+   "        t = oy + self->y * sy;",
+   "        r = ox + (l + self->w * sx);",
+   "        bt = oy + (t + self->h * sy);",
+   "        x0 = nSFO_Macros_FTOI(l);",
+   "        x1 = nSFO_Macros_FTOI(r) - 1;",
+   "        y0 = nSFO_Macros_FTOI(t);",
+   "        y1 = nSFO_Macros_FTOI(bt) - 1;",
+   "        self->scissor = ((long)y1 << 48) | (((long)y0 << 32) | ((long)x0 | ((long)x1 << 16)));",
+   "    }"
+  ],
+  "after": [
+   "    self->dirty = 0;",
+   "}",
+   "static inline void merge_flush_func_00374DF0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00374DF0 */",
+   ""
+  ],
+  "after_new": [
+   "    self->dirty = 0;",
+   "}",
+   "static inline void merge_flush_func_00374DF0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00374DF0 */",
+   ""
   ]
  }
 ]

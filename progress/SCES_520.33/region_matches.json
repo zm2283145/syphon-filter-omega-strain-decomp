@@ -3930,7 +3930,7 @@
   {
    "name": "cNetObj_SendMessage_int_int_ucharP_int_etc",
    "symbol": "cNetObj_SendMessage_int_int_ucharP_int_etc",
-   "unit": "Libs/SFOLib/Source/NetObj_2",
+   "unit": "Libs/SFOLib/Source/NetObj",
    "region_address": "0x0041C770",
    "us_address": "0x003FAD50",
    "size": 872,
@@ -4438,7 +4438,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/NetObj_2",
+   "unit": "Libs/SFOLib/Source/NetObj",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -4949,6 +4949,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiNetMessages",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiObjectives",
    "region_address": "0x0012F7A0",
    "size": 120
   },

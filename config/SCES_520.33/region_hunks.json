@@ -3091,8 +3091,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObj_2.c",
-  "line": 136,
+  "file": "src/Libs/SFOLib/Source/NetObj.c",
+  "line": 229,
   "before": [
    "extern char D_005721E0[];",
    "extern char D_005721F0;",
@@ -3148,8 +3148,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObj_2.c",
-  "line": 204,
+  "file": "src/Libs/SFOLib/Source/NetObj.c",
+  "line": 297,
   "before": [
    "            }",
    "            if (r == 0x25 || r == 0x23) {",
@@ -3185,8 +3185,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObj_2.c",
-  "line": 210,
+  "file": "src/Libs/SFOLib/Source/NetObj.c",
+  "line": 303,
   "before": [
    "                        NETOBJ_QUIT_MSG()",
    "                    }",
@@ -28220,7 +28220,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 597,
+  "line": 621,
   "before": [
    "",
    "extern void cSndFx_SetSndFx(void* action, int kind, char* voice, int a, int b);",
@@ -28255,7 +28255,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 655,
+  "line": 679,
   "before": [
    "",
    "/* merge_units: begin func_00355490 */",
@@ -28289,7 +28289,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 666,
+  "line": 690,
   "before": [
    "        if (self->w9C) self->w9C->flags &= ~2;",
    "        if (self->w98) {",
@@ -28327,7 +28327,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 684,
+  "line": 708,
   "before": [
    "        if (self->w98) {",
    "            GuiBitmapWidget_ClearBitmap(self->w98);",
@@ -28355,7 +28355,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 686,
+  "line": 710,
   "before": [
    "            self->w98->flags &= ~2;",
    "        }",

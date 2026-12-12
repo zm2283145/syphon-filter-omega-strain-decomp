@@ -5793,7 +5793,7 @@
   {
    "name": "cNetObj_SendMessage_int_int_ucharP_int_etc",
    "symbol": "cNetObj_SendMessage_int_int_ucharP_int_etc",
-   "unit": "Libs/SFOLib/Source/NetObj_2",
+   "unit": "Libs/SFOLib/Source/NetObj",
    "region_address": "0x004203D0",
    "us_address": "0x003FAD50",
    "size": 872,
@@ -6895,7 +6895,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/NetObj_2",
+   "unit": "Libs/SFOLib/Source/NetObj",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7464,6 +7464,12 @@
    "size": 120
   },
   {
+   "symbol": "GuiObjectives_onRender",
+   "unit": "SFOGame/Source/GuiObjectives",
+   "region_address": "0x0046C130",
+   "size": 120
+  },
+  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiObjectives",
    "region_address": "0x0012F7A0",
@@ -7510,6 +7516,12 @@
    "unit": "SFOGame/Source/GuiOnlineOfflineSelect",
    "region_address": "0x002A5190",
    "size": 448
+  },
+  {
+   "symbol": "GuiPersonnelMenu_onRender",
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "region_address": "0x003669A0",
+   "size": 124
   },
   {
    "symbol": "__dt__10AllocGuardFv",
@@ -8894,9 +8906,27 @@
    "size": 96
   },
   {
+   "us_address": "0x004DF020",
+   "region_address": "0x004ECAD0",
+   "symbol": "D_004DF020",
+   "size": 112
+  },
+  {
    "us_address": "0x004DF5C0",
    "region_address": "0x004EEE60",
    "symbol": "D_004DF5C0",
+   "size": 96
+  },
+  {
+   "us_address": "0x004E1430",
+   "region_address": "0x004ED090",
+   "symbol": "D_004E1430",
+   "size": 96
+  },
+  {
+   "us_address": "0x004E17C0",
+   "region_address": "0x004EEFC0",
+   "symbol": "D_004E17C0",
    "size": 96
   }
  ],

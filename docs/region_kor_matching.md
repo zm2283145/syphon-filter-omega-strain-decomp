@@ -857,6 +857,15 @@ matches, but a data relocation target differs); `mismatch`.
   bytes are unique in retail at the table target (see proof.py).
   No extra function credit is assigned for the forwarding method.
 
+* **Round 50 (game round 215).** Korean-only `GuiPersonnelMenu_onRender`
+  at 0x003669A0 (124 bytes) draws the menu title last. The slot at
+  +0x30 in the table at 0x004ECAD0 resolves to this method.
+  `GuiObjectives_onRender` at 0x0046C130 (120 bytes) updates four
+  focus flags before base rendering. The start menu and end-game
+  objectives tables at 0x004ED090 and 0x004EEFC0 both use this method.
+  All 67 pointers across the three tables match. These methods have
+  no US counterparts and add no weighted function credit.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -888,7 +897,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 49 verifies 758 of 765 region-specific functions and 14,335 of 14,342 overall.
+Round 50 verifies 758 of 765 region-specific functions and 14,335 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

@@ -760,6 +760,24 @@
       "us_address": "0x004DE790",
       "region_address": "0x004EC240",
       "evidence": "Keyboard vtable between matched records at 0x004EC220 and 0x004EC2A0. All 21 method pointers resolve, including the onRemove forwarding function at 0x00333E20 and HandleInput at 0x00332770."
+    },
+    {
+      "symbol": "D_004DF020",
+      "us_address": "0x004DF020",
+      "region_address": "0x004ECAD0",
+      "evidence": "GuiAchievementScreen table with all 25 pointer relocations verified, including slot 12 targeting GuiPersonnelMenu_onRender."
+    },
+    {
+      "symbol": "D_004E1430",
+      "us_address": "0x004E1430",
+      "region_address": "0x004ED090",
+      "evidence": "GuiStartMenu_10 table with all 21 pointer relocations verified, including slot 12 targeting GuiObjectives_onRender."
+    },
+    {
+      "symbol": "D_004E17C0",
+      "us_address": "0x004E17C0",
+      "region_address": "0x004EEFC0",
+      "evidence": "GuiEndGameObjectives table with all 21 pointer relocations verified, including slot 12 targeting GuiObjectives_onRender."
     }
   ]
 }

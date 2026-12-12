@@ -179,7 +179,11 @@ extern "C" O4621A0* GuiEndGameObjectives_dtor_void_2(O4621A0* self, short delete
     }
     return self;
 }
-void * const D_004E17C0[24] = { (void*)0x0, (void*)0x0, (void*)GuiEndGameObjectives_dtor_void_2, (void*)GuiObjectives_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiEndGameObjectives_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiEndGameObjectives_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiEndGameObjectives_onAdvanceTime, (void*)GuiObjectives_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiEndGameObjectives_GetClassName, (void*)GuiEndGameObjectives_IsClass, (void*)0x0 };
+#include "region.h"
+#if REGION_KOR
+extern "C" void GuiObjectives_onRender(void* self);
+#endif
+void * const D_004E17C0[24] = { (void*)0x0, (void*)0x0, (void*)GuiEndGameObjectives_dtor_void_2, (void*)GuiObjectives_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiEndGameObjectives_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiEndGameObjectives_HandleInput, (void*)REGION_KSEL(GuiWidget_onRender, GuiObjectives_onRender), (void*)GuiWidget_onAction, (void*)GuiEndGameObjectives_onAdvanceTime, (void*)GuiObjectives_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiEndGameObjectives_GetClassName, (void*)GuiEndGameObjectives_IsClass, (void*)0x0 };
 #undef GuiEndGameObjectives_IsClass /* merge_units */
 #undef GuiEndGameObjectives_GetClassName /* merge_units */
 #undef GuiEndGameObjectives_HandleInput /* merge_units */

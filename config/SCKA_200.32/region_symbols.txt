@@ -355,3 +355,5 @@ KOR_004D0678 = 0x004D0678; /* Agent info prompt "navigate" */
 GuiKeyboard_onRemove = 0x00333E20; /* Keyboard vtable slot 4 forwards to GuiWidget_onRemove. */
 KOR_00423330 = 0x00423330; /* Reverse character map, local byte to Unicode */
 KOR_005390A0 = 0x005390A0; /* Keyboard UTF-8 encoding buffer */
+GuiPersonnelMenu_onRender = 0x003669A0; /* Between IsClass and PreviousScreen, referenced by D_004DF020 */
+GuiObjectives_onRender = 0x0046C130; /* Between IsClass and SetActiveTab, shared by the start menu and end-game objectives */

@@ -14,6 +14,29 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 215: Join NetObj queue and receiver code and match Korean rendering
+
+The base NetObj file now contains 14 blocks through 0x003FB4B0.
+The queue and receiver functions use one map entry layout, with the
+context at offset eight. NetObj has four active files left. The game
+inventory has 214 of 271 modules in one file, 57 split, 532 active
+game files and 261 remaining joins.
+
+Two Korean-only render methods resolve three method tables and
+304 physical bytes. Korea retains 758 of 765 regional matches and
+has 129 compiled data anchors. PAL retains 485 and two respectively.
+All other physical records retain their status across 8,466 blocks
+per region. Both replay checks and all 307 tests pass. The US
+executable matches retail. All three reports retain their categories
+and have 3,177 distinct units each.
+
+The three tables contribute 329 weighted data bytes in Korea.
+The PAL scan also lists the shared AllocGuard destructor in GuiObjectives.
+The complete PAL object is identical before and after (pal-proof.log).
+That additional occurrence contributes no new match credit.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round215`.
+
 ## Round 214: Join script callout helpers and match Korean keyboard input
 
 The scriptUtils_5 unit now covers 20 original blocks through

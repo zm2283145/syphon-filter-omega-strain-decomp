@@ -805,7 +805,10 @@ extern "C" O3548B0* GuiPersonnelMenu_dtor(O3548B0* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DF020[28] = { (void*)0x0, (void*)0x0, (void*)GuiPersonnelMenu_dtor, (void*)GuiPersonnelMenu_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiPersonnelMenu_onWake, (void*)GuiPersonnelMenu_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelMenu_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiPersonnelScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiPersonnelMenu_GetClassName, (void*)GuiPersonnelMenu_IsClass, (void*)GuiPersonnelMenu_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiPersonnelScreen_ItemAction, (void*)GuiPersonnelMenu_PreviousScreen, (void*)0x0 };
+#if REGION_KOR
+extern "C" void GuiPersonnelMenu_onRender(void* self);
+#endif
+void * const D_004DF020[28] = { (void*)0x0, (void*)0x0, (void*)GuiPersonnelMenu_dtor, (void*)GuiPersonnelMenu_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiPersonnelMenu_onWake, (void*)GuiPersonnelMenu_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelMenu_onInput, (void*)REGION_KSEL(GuiWidget_onRender, GuiPersonnelMenu_onRender), (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiPersonnelScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiPersonnelMenu_GetClassName, (void*)GuiPersonnelMenu_IsClass, (void*)GuiPersonnelMenu_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiPersonnelScreen_ItemAction, (void*)GuiPersonnelMenu_PreviousScreen, (void*)0x0 };
 static inline void merge_flush_func_003548B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003548B0 */

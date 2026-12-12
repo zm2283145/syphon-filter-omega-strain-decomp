@@ -11028,8 +11028,8 @@
   "after_new": []
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObj_2.c",
-  "line": 136,
+  "file": "src/Libs/SFOLib/Source/NetObj.c",
+  "line": 229,
   "before": [
    "extern char D_005721E0[];",
    "extern char D_005721F0;",
@@ -11062,8 +11062,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObj_2.c",
-  "line": 174,
+  "file": "src/Libs/SFOLib/Source/NetObj.c",
+  "line": 267,
   "before": [
    "    unsigned char st;",
    "",
@@ -11101,8 +11101,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObj_2.c",
-  "line": 187,
+  "file": "src/Libs/SFOLib/Source/NetObj.c",
+  "line": 280,
   "before": [
    "#else",
    "            D_0055C9A0 = 0;",
@@ -120985,7 +120985,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEndGameObjectives.c",
-  "line": 283,
+  "line": 287,
   "before": [
    "    if (Btn_462380(e, b) && e->f6 == 0)",
    "        r = 1;",
@@ -142584,7 +142584,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 655,
+  "line": 679,
   "before": [
    "",
    "/* merge_units: begin func_00355490 */",
@@ -142618,7 +142618,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 684,
+  "line": 708,
   "before": [
    "        if (self->w98) {",
    "            GuiBitmapWidget_ClearBitmap(self->w98);",
@@ -142705,12 +142705,12 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 415,
+  "line": 439,
   "before": [
-   "        if (self->on)",
-   "            self->fA4->flags |= 2;",
-   "        else",
-   "            self->fA4->flags &= ~2;",
+   "    GuiWidget_onRender(self);",
+   "    if (title) {",
+   "        title->flags |= 2;",
+   "        ((PersonnelTitle*)title)->onRender();",
    "    }",
    "}"
   ],
@@ -142766,7 +142766,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 875,
+  "line": 899,
   "before": [
    "    return str;",
    "}",
@@ -142800,7 +142800,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 877,
+  "line": 901,
   "before": [
    "static inline void merge_flush_func_00355920(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -142879,7 +142879,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 926,
+  "line": 950,
   "before": [
    "",
    "/* merge_units: begin std_vector_deleter_tRequirementInfo_dtor_3 */",
@@ -142943,7 +142943,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 972,
+  "line": 996,
   "before": [
    "    char* longData;",
    "} SsoString;",
@@ -142975,7 +142975,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 974,
+  "line": 998,
   "before": [
    "",
    "typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */",
@@ -143008,7 +143008,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 980,
+  "line": 1004,
   "before": [
    "#endif /* merge_units */",
    "",
@@ -143042,7 +143042,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 989,
+  "line": 1013,
   "before": [
    "    if (!(str->h.flags & 1))",
    "        len = (unsigned char)str->h.s.shortLen;",
@@ -143076,7 +143076,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 1009,
+  "line": 1033,
   "before": [
    "    *(int*)(self + 4) = 0;",
    "}",
@@ -143110,7 +143110,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 1021,
+  "line": 1045,
   "before": [
    "#pragma cplusplus on",
    "#include \"alloc_guard.h\"",
@@ -143142,7 +143142,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 1023,
+  "line": 1047,
   "before": [
    "",
    "/* Factory: allocate a 0x250-byte personnel screen and construct it inline (two strings, one payload). */",
@@ -143177,7 +143177,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 1035,
+  "line": 1059,
   "before": [
    "void cString_ctor_void(void* str);",
    "#if 0 /* merge_units */",
@@ -143213,7 +143213,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
-  "line": 1058,
+  "line": 1082,
   "before": [
    "        cString_ctor_void(p->s6C);",
    "        cString_ctor_void(p->s78);",
@@ -146831,7 +146831,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_10.c",
-  "line": 124,
+  "line": 127,
   "before": [
    "    self->unk94 = 0;",
    "    self->unk98 = 0;",
@@ -398429,6 +398429,226 @@
    "                    }",
    "                }",
    "#if REGION_PAL || REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiPersonnelMenu.c",
+  "line": 413,
+  "before": [
+   "#else",
+   "    if (self->fA4) {",
+   "        if (self->on)",
+   "            self->fA4->flags |= 2;",
+   "        else",
+   "            self->fA4->flags &= ~2;"
+  ],
+  "old": [],
+  "new": [
+   "    }",
+   "}",
+   "#endif",
+   "",
+   "#if REGION_KOR",
+   "extern \"C\" void GuiWidget_onRender(void* self);",
+   "",
+   "class PersonnelTitle {",
+   "public:",
+   "    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();",
+   "    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();",
+   "    virtual void onRender();",
+   "};",
+   "",
+   "/* Draw the title above the rest of the menu. */",
+   "extern \"C\" void GuiPersonnelMenu_onRender(void* self)",
+   "{",
+   "    P4E40* title = (P4E40*)GuiWidget_FindChild_charP(self, D_00492C48);",
+   "    if (title)",
+   "        title->flags &= ~2;",
+   "    GuiWidget_onRender(self);",
+   "    if (title) {",
+   "        title->flags |= 2;",
+   "        ((PersonnelTitle*)title)->onRender();"
+  ],
+  "after": [
+   "    }",
+   "}",
+   "#endif",
+   "#undef g_Game /* merge_units */",
+   "#undef D_0048C160 /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */"
+  ],
+  "after_new": [
+   "    }",
+   "}",
+   "#endif",
+   "#undef g_Game /* merge_units */",
+   "#undef D_0048C160 /* merge_units */",
+   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiObjectives.c",
+  "line": 85,
+  "before": [
+   "#define GuiArrayWidget_SetSelected(a0, a1, a2) (GuiArrayWidget_SetSelected((void *)(a0), (a1), (a2))) /* merge_units */",
+   "",
+   "",
+   "extern void* Gui_Canvas(void);",
+   "extern void GuiCanvas_SetFocus(void* s, W* w);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "",
+   "#include \"region.h\"",
+   "#if REGION_KOR",
+   "extern \"C\" void GuiWidget_onRender(void* self);",
+   "",
+   "typedef struct ObjectiveLabel {",
+   "    char pad[0xF0];",
+   "    bool focused;",
+   "} ObjectiveLabel;",
+   "",
+   "typedef struct ObjectiveScreen {",
+   "    char pad[0x48];",
+   "    ObjectiveLabel* labels[4];",
+   "} ObjectiveScreen;",
+   "",
+   "extern \"C\" void GuiObjectives_onRender(ObjectiveScreen* self)",
+   "{",
+   "    int i;",
+   "    i = 0;",
+   "    do {",
+   "        if (self->labels[i]) {",
+   "            void* canvas = Gui_Canvas();",
+   "            self->labels[i]->focused = *(void**)((char*)canvas + 0x20) == self->labels[i];",
+   "        }",
+   "        ++i;",
+   "    } while (i < 4);",
+   "    GuiWidget_onRender(self);",
+   "}",
+   "#endif"
+  ],
+  "after": [
+   "",
+   "/* Sets or clears widget flag 4. */",
+   "static inline void SetF4(W* w, bool on) { if (on) w->flags |= 4; else w->flags &= ~4; }",
+   "/* Sets or clears widget flag 2. */",
+   "static inline void SetF2(W* w, bool on) { if (on) w->flags |= 2; else w->flags &= ~2; }",
+   "/* Sets or clears widget flag 2. */"
+  ],
+  "after_new": [
+   "",
+   "/* Sets or clears widget flag 4. */",
+   "static inline void SetF4(W* w, bool on) { if (on) w->flags |= 4; else w->flags &= ~4; }",
+   "/* Sets or clears widget flag 2. */",
+   "static inline void SetF2(W* w, bool on) { if (on) w->flags |= 2; else w->flags &= ~2; }",
+   "/* Sets or clears widget flag 2. */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAchievementScreen.c",
+  "line": 808,
+  "before": [
+   "        }",
+   "        if (deleteFlag > 0)",
+   "            operator_delete(self);",
+   "    }",
+   "    return self;",
+   "}"
+  ],
+  "old": [
+   "void * const D_004DF020[28] = { (void*)0x0, (void*)0x0, (void*)GuiPersonnelMenu_dtor, (void*)GuiPersonnelMenu_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiPersonnelMenu_onWake, (void*)GuiPersonnelMenu_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelMenu_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiPersonnelScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiPersonnelMenu_GetClassName, (void*)GuiPersonnelMenu_IsClass, (void*)GuiPersonnelMenu_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiPersonnelScreen_ItemAction, (void*)GuiPersonnelMenu_PreviousScreen, (void*)0x0 };"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "extern \"C\" void GuiPersonnelMenu_onRender(void* self);",
+   "#endif",
+   "void * const D_004DF020[28] = { (void*)0x0, (void*)0x0, (void*)GuiPersonnelMenu_dtor, (void*)GuiPersonnelMenu_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiPersonnelMenu_onWake, (void*)GuiPersonnelMenu_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelMenu_onInput, (void*)REGION_KSEL(GuiWidget_onRender, GuiPersonnelMenu_onRender), (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiPersonnelScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiPersonnelMenu_GetClassName, (void*)GuiPersonnelMenu_IsClass, (void*)GuiPersonnelMenu_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiPersonnelScreen_ItemAction, (void*)GuiPersonnelMenu_PreviousScreen, (void*)0x0 };"
+  ],
+  "after": [
+   "static inline void merge_flush_func_003548B0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003548B0 */"
+  ],
+  "after_new": [
+   "static inline void merge_flush_func_003548B0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003548B0 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiStartMenu_10.c",
+  "line": 110,
+  "before": [
+   "extern void GuiStartMenu_onAdd();",
+   "#endif /* merge_units */",
+   "",
+   "extern void GuiStartMenu_dtor();",
+   "extern void GuiStartMenu_GetClassName();",
+   "extern void GuiStartMenu_IsClass();"
+  ],
+  "old": [
+   "void * const D_004E1430[24] = { (void*)0x0, (void*)0x0, (void*)GuiStartMenu_dtor, (void*)GuiStartMenu_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiStartMenu_onWake, (void*)GuiStartMenu_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiStartMenu_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiObjectives_onAdvanceTime, (void*)GuiStartMenu_onMessage, (void*)GuiWidget_Load, (void*)GuiStartMenu_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiStartMenu_GetClassName, (void*)GuiStartMenu_IsClass, (void*)0x0 };"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "extern void GuiObjectives_onRender(void* self);",
+   "#endif",
+   "void * const D_004E1430[24] = { (void*)0x0, (void*)0x0, (void*)GuiStartMenu_dtor, (void*)GuiStartMenu_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiStartMenu_onWake, (void*)GuiStartMenu_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiStartMenu_onInput, (void*)REGION_KSEL(GuiWidget_onRender, GuiObjectives_onRender), (void*)GuiWidget_onAction, (void*)GuiObjectives_onAdvanceTime, (void*)GuiStartMenu_onMessage, (void*)GuiWidget_Load, (void*)GuiStartMenu_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiStartMenu_GetClassName, (void*)GuiStartMenu_IsClass, (void*)0x0 };"
+  ],
+  "after": [
+   "extern int GuiObjectives_ctor(void* self, int a1, int a2);",
+   "",
+   "/* Constructor: base built by GuiObjectives_ctor, fields cleared, flag bit 5 cleared. */",
+   "GuiWidget456D90* GuiStartMenu_ctor(GuiWidget456D90* self) {",
+   "    GuiObjectives_ctor(self, 1, 1);",
+   "    self->vtable = ((char*)D_004E1430);"
+  ],
+  "after_new": [
+   "extern int GuiObjectives_ctor(void* self, int a1, int a2);",
+   "",
+   "/* Constructor: base built by GuiObjectives_ctor, fields cleared, flag bit 5 cleared. */",
+   "GuiWidget456D90* GuiStartMenu_ctor(GuiWidget456D90* self) {",
+   "    GuiObjectives_ctor(self, 1, 1);",
+   "    self->vtable = ((char*)D_004E1430);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiEndGameObjectives.c",
+  "line": 182,
+  "before": [
+   "        }",
+   "        if (deleteFlag > 0)",
+   "            operator_delete(self);",
+   "    }",
+   "    return self;",
+   "}"
+  ],
+  "old": [
+   "void * const D_004E17C0[24] = { (void*)0x0, (void*)0x0, (void*)GuiEndGameObjectives_dtor_void_2, (void*)GuiObjectives_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiEndGameObjectives_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiEndGameObjectives_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiEndGameObjectives_onAdvanceTime, (void*)GuiObjectives_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiEndGameObjectives_GetClassName, (void*)GuiEndGameObjectives_IsClass, (void*)0x0 };"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "extern \"C\" void GuiObjectives_onRender(void* self);",
+   "#endif",
+   "void * const D_004E17C0[24] = { (void*)0x0, (void*)0x0, (void*)GuiEndGameObjectives_dtor_void_2, (void*)GuiObjectives_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiEndGameObjectives_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiEndGameObjectives_HandleInput, (void*)REGION_KSEL(GuiWidget_onRender, GuiObjectives_onRender), (void*)GuiWidget_onAction, (void*)GuiEndGameObjectives_onAdvanceTime, (void*)GuiObjectives_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiEndGameObjectives_GetClassName, (void*)GuiEndGameObjectives_IsClass, (void*)0x0 };"
+  ],
+  "after": [
+   "#undef GuiEndGameObjectives_IsClass /* merge_units */",
+   "#undef GuiEndGameObjectives_GetClassName /* merge_units */",
+   "#undef GuiEndGameObjectives_HandleInput /* merge_units */",
+   "#undef GuiEndGameObjectives_onWake /* merge_units */",
+   "static inline void merge_flush_GuiGameScreen_4621A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "#undef GuiEndGameObjectives_IsClass /* merge_units */",
+   "#undef GuiEndGameObjectives_GetClassName /* merge_units */",
+   "#undef GuiEndGameObjectives_HandleInput /* merge_units */",
+   "#undef GuiEndGameObjectives_onWake /* merge_units */",
+   "static inline void merge_flush_GuiGameScreen_4621A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ]
  }
 ]

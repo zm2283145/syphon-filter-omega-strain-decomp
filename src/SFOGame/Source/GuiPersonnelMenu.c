@@ -413,6 +413,30 @@ void GuiPersonnelMenu_SetInfo(O4E40* self, const char* a, const char* b, unsigne
     }
 }
 #endif
+
+#if REGION_KOR
+extern "C" void GuiWidget_onRender(void* self);
+
+class PersonnelTitle {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void onRender();
+};
+
+/* Draw the title above the rest of the menu. */
+extern "C" void GuiPersonnelMenu_onRender(void* self)
+{
+    P4E40* title = (P4E40*)GuiWidget_FindChild_charP(self, D_00492C48);
+    if (title)
+        title->flags &= ~2;
+    GuiWidget_onRender(self);
+    if (title) {
+        title->flags |= 2;
+        ((PersonnelTitle*)title)->onRender();
+    }
+}
+#endif
 #undef g_Game /* merge_units */
 #undef D_0048C160 /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */

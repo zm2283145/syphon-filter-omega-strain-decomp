@@ -83,6 +83,35 @@ extern void* Gui_Canvas(void);
 extern void GuiCanvas_SetFocus(void* s, W* w);
 }
 
+#include "region.h"
+#if REGION_KOR
+extern "C" void GuiWidget_onRender(void* self);
+
+typedef struct ObjectiveLabel {
+    char pad[0xF0];
+    bool focused;
+} ObjectiveLabel;
+
+typedef struct ObjectiveScreen {
+    char pad[0x48];
+    ObjectiveLabel* labels[4];
+} ObjectiveScreen;
+
+extern "C" void GuiObjectives_onRender(ObjectiveScreen* self)
+{
+    int i;
+    i = 0;
+    do {
+        if (self->labels[i]) {
+            void* canvas = Gui_Canvas();
+            self->labels[i]->focused = *(void**)((char*)canvas + 0x20) == self->labels[i];
+        }
+        ++i;
+    } while (i < 4);
+    GuiWidget_onRender(self);
+}
+#endif
+
 /* Sets or clears widget flag 4. */
 static inline void SetF4(W* w, bool on) { if (on) w->flags |= 4; else w->flags &= ~4; }
 /* Sets or clears widget flag 2. */

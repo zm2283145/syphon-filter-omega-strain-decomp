@@ -615,14 +615,15 @@ matches, but a data relocation target differs); `mismatch`.
     access the target data through its address and bind references to the player, flags and
     kind fields before storing them. The compiler now hoists all three addresses in retail order.
 
+* **Round 25 (game round 188).** The three keyframe updates match at
+  `0x00419500` (float), `0x00419680` (cXyz) and `0x00419850` (tRGB).
+  The backward scan uses a guarded do-while loop with `*pk`. In the forward
+  scan, assign the inline accessor result to a separate pointer inside
+  the loop before incrementing the index. This yields the missing
+  `addiu v1,a0,0x28` and `lw a1,0(v1)` in all three functions.
+
 ## Blockers / skipped
 
-* Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
-  matches with a `do { i--; } while (...)` form, but the second loop needs
-  `addiu v1,a0,0x28; lw a1,0(v1)`. The best variant allocates `a1` instead of `v1`.
-  About 30 variants were tried; the change was reverted. Round 15: a `do`-loop that reloads `*pk` fixes the first
-  loop (2 words left in `cXyz_Update`); reference/pointer accessors, `cplusplus` and index forms all fold the
-  second loop's address into `lw a1,0x28(a0)`.
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
 * `CharMap_Parse` (Korean 0x00466F80, char_util.cc): Korean grows an owned character
   buffer with two `AllocGuard` scopes (lines 0x5C/0x5E) and returns 1. A C++ variant
@@ -659,7 +660,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 24 verifies 736 of 765 region-specific functions and 14,313 of 14,342 overall.
+Round 25 verifies 739 of 765 region-specific functions and 14,316 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

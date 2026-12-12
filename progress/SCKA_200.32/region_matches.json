@@ -5566,6 +5566,33 @@
    "carry_status": "absent"
   },
   {
+   "name": "cKeyframeAnimation_float_Update",
+   "symbol": "cKeyframeAnimation_float_Update",
+   "unit": "main/interface_model/interface_model_4",
+   "region_address": "0x00419500",
+   "us_address": "0x003F3E70",
+   "size": 328,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cKeyframeAnimation_cXyz_Update",
+   "symbol": "cKeyframeAnimation_cXyz_Update",
+   "unit": "Libs/SFOLib/Source/animator",
+   "region_address": "0x00419680",
+   "us_address": "0x003F3FF0",
+   "size": 416,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cKeyframeAnimation_tRGB_Update",
+   "symbol": "cKeyframeAnimation_tRGB_Update",
+   "unit": "Libs/SFOLib/Source/animator",
+   "region_address": "0x00419850",
+   "us_address": "0x003F41C0",
+   "size": 408,
+   "carry_status": "absent"
+  },
+  {
    "name": "Subtitles_SelectTrack",
    "symbol": "Subtitles_SelectTrack",
    "unit": "Libs/SFOLib/Source/MoviePlayer",
@@ -7988,6 +8015,6 @@
    "size": 96
   }
  ],
- "count": 736,
- "bytes": 513216
+ "count": 739,
+ "bytes": 514368
 }

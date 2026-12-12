@@ -14,6 +14,30 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 188: Match three Korean keyframe updates and extend script scheduling
+
+Korean round 25 matches the float, cXyz and tRGB keyframe updates.
+Reload the key array through the saved pointer in the backward scan.
+Assign the address returned by the inline accessor inside the forward
+loop before incrementing the index. Korea reaches 739/765 region-specific
+functions and 14,316/14,342 overall. All 26 remaining functions are absent
+under the carry-over test. PAL keeps 485/485 region-specific functions.
+Compiling the newly guarded float unit also emits the existing PAL
+AllocGuard destructor at 0x0012F7A0. The extra region-only record
+adds no credited function or bytes.
+
+The scheduled callback and map helpers now share scriptManager part 13
+with the functions from part 14. The game inventory has 568 active
+files, 212/271 single-file modules and 297 joins remaining.
+
+US cmp and 307 tests pass. PAL has 1,038 hunks present. Korea has 8,035
+present and the same three pending hunks. Both anchors and every physical
+data status are preserved. The full ByteMatch reports each contain
+3,213 units and retain their categories. Regional totals measure
+individual matches and do not establish complete executable links.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round188`.
+
 ## Round 187: Consolidate scheduled callbacks and correct three data blocks
 
 Six functions from scriptManager parts 14 through 17 now share one

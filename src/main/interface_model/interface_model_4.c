@@ -4,6 +4,8 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
+
 /* merge_units: begin func_003F38C0 */
 #pragma push /* merge_units */
 /*
@@ -211,6 +213,9 @@ typedef struct Curve {
 static inline Key* KeyAt(Key* k, int i) { return &k[i]; }
 static inline Key* Last(Curve* c) { return c->keys + c->count - 1; }
 
+#if REGION_KOR
+static inline Key** KeysPtr(Curve* curve) { return &curve->keys; }
+#endif
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void cKeyframeAnimation_float_Update(Curve* c, float t)
@@ -218,6 +223,9 @@ void cKeyframeAnimation_float_Update(Curve* c, float t)
     /* Local declaration order matters for register allocation.
      * `cc` (an un-propagated alias of c) makes the second scan loop reload
      * keys from memory each iteration, as retail does. */
+#if REGION_KOR
+    Key** next;
+#endif
     Curve* cc = c;
     int i;
     Key* keys;
@@ -233,6 +241,19 @@ void cKeyframeAnimation_float_Update(Curve* c, float t)
             c->cur = c->count - 1;
         } else {
             i = c->cur;
+#if REGION_KOR
+            if (t < KeyAt(keys, i)->t) {
+                do {
+                    i--;
+                } while (t < KeyAt(*pk, i)->t);
+            }
+            if (t > KeyAt(keys, i + 1)->t) {
+                do {
+                    next = KeysPtr(cc);
+                    i++;
+                } while (t > KeyAt(*next, i + 1)->t);
+            }
+#else
             while (t < KeyAt(keys, i)->t)
                 i--;
             if (t > KeyAt(keys, i + 1)->t) {
@@ -240,6 +261,7 @@ void cKeyframeAnimation_float_Update(Curve* c, float t)
                     i++;
                 } while (t > KeyAt(cc->keys, i + 1)->t);
             }
+#endif
             c->cur = i;
             {
                 Key* ks = *pk;

@@ -4,6 +4,8 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
+
 /* merge_units: begin func_003F3FF0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -42,11 +44,17 @@ static inline void Interp(cXyz* o, const Key* k0, const Key* k1, float t)
     Add(&s, &b, &a);
     ScaleF(o, &s, 1.0f / (k1->t - k0->t));
 }
+#if REGION_KOR
+static inline Key** KeysPtr(Curve* curve) { return &curve->keys; }
+#endif
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 /* Evaluates a cXyz keyframe curve at time t. */
 void cKeyframeAnimation_cXyz_Update(Curve* c, float t)
 {
+#if REGION_KOR
+    Key** next;
+#endif
     Curve* cc = c;
     int i;
     Key* keys;
@@ -62,6 +70,19 @@ void cKeyframeAnimation_cXyz_Update(Curve* c, float t)
             c->cur = c->count - 1;
         } else {
             i = c->cur;
+#if REGION_KOR
+            if (t < KeyAt(keys, i)->t) {
+                do {
+                    i--;
+                } while (t < KeyAt(*pk, i)->t);
+            }
+            if (t > KeyAt(keys, i + 1)->t) {
+                do {
+                    next = KeysPtr(cc);
+                    i++;
+                } while (t > KeyAt(*next, i + 1)->t);
+            }
+#else
             while (t < KeyAt(keys, i)->t)
                 i--;
             if (t > KeyAt(keys, i + 1)->t) {
@@ -69,6 +90,7 @@ void cKeyframeAnimation_cXyz_Update(Curve* c, float t)
                     i++;
                 } while (t > KeyAt(cc->keys, i + 1)->t);
             }
+#endif
             c->cur = i;
             Interp(c->out, KeyAt(*pk, i), KeyAt(*pk, i + 1), t);
         }
@@ -111,6 +133,9 @@ static inline void Copy3(float* o, Key_003F41C0* k) { o[0] = k->v[0]; o[1] = k->
 /* Returns the last key of a curve. */
 static inline Key_003F41C0* Last_003F41C0(Curve_003F41C0* c) { return c->keys + c->count - 1; }
 
+#if REGION_KOR
+static inline Key_003F41C0** KeysPtr_003F41C0(Curve_003F41C0* curve) { return &curve->keys; }
+#endif
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 /* Evaluates an RGB keyframe curve at time t. */
@@ -119,6 +144,9 @@ void cKeyframeAnimation_tRGB_Update(Curve_003F41C0* c, float t)
     /* Local declaration order matters for register allocation.
      * `cc` (an un-propagated alias of c) makes the second scan loop reload
      * keys from memory each iteration, as retail does. */
+#if REGION_KOR
+    Key_003F41C0** next;
+#endif
     Curve_003F41C0* cc = c;
     int i;
     Key_003F41C0* keys;
@@ -135,6 +163,19 @@ void cKeyframeAnimation_tRGB_Update(Curve_003F41C0* c, float t)
             c->cur = c->count - 1;
         } else {
             i = c->cur;
+#if REGION_KOR
+            if (t < KeyAt_003F41C0(keys, i)->t) {
+                do {
+                    i--;
+                } while (t < KeyAt_003F41C0(*pk, i)->t);
+            }
+            if (t > KeyAt_003F41C0(keys, i + 1)->t) {
+                do {
+                    next = KeysPtr_003F41C0(cc);
+                    i++;
+                } while (t > KeyAt_003F41C0(*next, i + 1)->t);
+            }
+#else
             while (t < KeyAt_003F41C0(keys, i)->t)
                 i--;
             if (t > KeyAt_003F41C0(keys, i + 1)->t) {
@@ -142,6 +183,7 @@ void cKeyframeAnimation_tRGB_Update(Curve_003F41C0* c, float t)
                     i++;
                 } while (t > KeyAt_003F41C0(cc->keys, i + 1)->t);
             }
+#endif
             c->cur = i;
             {
                 Key_003F41C0* ks = *pk;

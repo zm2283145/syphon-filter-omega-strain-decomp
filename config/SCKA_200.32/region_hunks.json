@@ -391877,6 +391877,9 @@
    "static inline Key* KeyAt(Key* k, int i) { return &k[i]; }",
    "static inline Key* Last(Curve* c) { return c->keys + c->count - 1; }",
    "",
+   "#if REGION_KOR",
+   "static inline Key** KeysPtr(Curve* curve) { return &curve->keys; }",
+   "#endif",
    "#pragma opt_strength_reduction off",
    "#pragma opt_propagation off",
    "void cKeyframeAnimation_float_Update(Curve* c, float t)",
@@ -391884,6 +391887,9 @@
    "    /* Local declaration order matters for register allocation.",
    "     * `cc` (an un-propagated alias of c) makes the second scan loop reload",
    "     * keys from memory each iteration, as retail does. */",
+   "#if REGION_KOR",
+   "    Key** next;",
+   "#endif",
    "    Curve* cc = c;",
    "    int i;",
    "    Key* keys;",
@@ -391899,6 +391905,19 @@
    "            c->cur = c->count - 1;",
    "        } else {",
    "            i = c->cur;",
+   "#if REGION_KOR",
+   "            if (t < KeyAt(keys, i)->t) {",
+   "                do {",
+   "                    i--;",
+   "                } while (t < KeyAt(*pk, i)->t);",
+   "            }",
+   "            if (t > KeyAt(keys, i + 1)->t) {",
+   "                do {",
+   "                    next = KeysPtr(cc);",
+   "                    i++;",
+   "                } while (t > KeyAt(*next, i + 1)->t);",
+   "            }",
+   "#else",
    "            while (t < KeyAt(keys, i)->t)",
    "                i--;",
    "            if (t > KeyAt(keys, i + 1)->t) {",
@@ -391906,6 +391925,7 @@
    "                    i++;",
    "                } while (t > KeyAt(cc->keys, i + 1)->t);",
    "            }",
+   "#endif",
    "            c->cur = i;",
    "            {",
    "                Key* ks = *pk;",
@@ -394155,6 +394175,294 @@
    "#undef cEnvMan_SetCurrent /* merge_units */",
    "#undef D_004EE698 /* merge_units */",
    "#undef D_004FFBD4 /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 47,
+  "before": [
+   "    d1 = k1->t - t;",
+   "    Scale(&a, &k0->v, d1);",
+   "    Scale(&b, &k1->v, d0);",
+   "    Add(&s, &b, &a);",
+   "    ScaleF(o, &s, 1.0f / (k1->t - k0->t));",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "static inline Key** KeysPtr(Curve* curve) { return &curve->keys; }",
+   "#endif"
+  ],
+  "after": [
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_propagation off",
+   "/* Evaluates a cXyz keyframe curve at time t. */",
+   "void cKeyframeAnimation_cXyz_Update(Curve* c, float t)",
+   "{",
+   "    Curve* cc = c;"
+  ],
+  "after_new": [
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_propagation off",
+   "/* Evaluates a cXyz keyframe curve at time t. */",
+   "void cKeyframeAnimation_cXyz_Update(Curve* c, float t)",
+   "{",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 55,
+  "before": [
+   "#endif",
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_propagation off",
+   "/* Evaluates a cXyz keyframe curve at time t. */",
+   "void cKeyframeAnimation_cXyz_Update(Curve* c, float t)",
+   "{"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    Key** next;",
+   "#endif"
+  ],
+  "after": [
+   "    Curve* cc = c;",
+   "    int i;",
+   "    Key* keys;",
+   "    Key** pk;",
+   "    if (*(volatile int*)&c->count > 0) {",
+   "        pk = &c->keys;"
+  ],
+  "after_new": [
+   "    Curve* cc = c;",
+   "    int i;",
+   "    Key* keys;",
+   "    Key** pk;",
+   "    if (*(volatile int*)&c->count > 0) {",
+   "        pk = &c->keys;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 73,
+  "before": [
+   "            c->cur = 0;",
+   "        } else if (!(t < Last(c)->t)) {",
+   "            { cXyz* o = c->out; Key* k = Last(c); o->x = k->v.x; o->y = k->v.y; o->z = k->v.z; }",
+   "            c->cur = c->count - 1;",
+   "        } else {",
+   "            i = c->cur;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            if (t < KeyAt(keys, i)->t) {",
+   "                do {",
+   "                    i--;",
+   "                } while (t < KeyAt(*pk, i)->t);",
+   "            }",
+   "            if (t > KeyAt(keys, i + 1)->t) {",
+   "                do {",
+   "                    next = KeysPtr(cc);",
+   "                    i++;",
+   "                } while (t > KeyAt(*next, i + 1)->t);",
+   "            }",
+   "#else"
+  ],
+  "after": [
+   "            while (t < KeyAt(keys, i)->t)",
+   "                i--;",
+   "            if (t > KeyAt(keys, i + 1)->t) {",
+   "                do {",
+   "                    i++;",
+   "                } while (t > KeyAt(cc->keys, i + 1)->t);"
+  ],
+  "after_new": [
+   "            while (t < KeyAt(keys, i)->t)",
+   "                i--;",
+   "            if (t > KeyAt(keys, i + 1)->t) {",
+   "                do {",
+   "                    i++;",
+   "                } while (t > KeyAt(cc->keys, i + 1)->t);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 93,
+  "before": [
+   "                i--;",
+   "            if (t > KeyAt(keys, i + 1)->t) {",
+   "                do {",
+   "                    i++;",
+   "                } while (t > KeyAt(cc->keys, i + 1)->t);",
+   "            }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            c->cur = i;",
+   "            Interp(c->out, KeyAt(*pk, i), KeyAt(*pk, i + 1), t);",
+   "        }",
+   "    }",
+   "}",
+   "#pragma opt_propagation reset"
+  ],
+  "after_new": [
+   "            c->cur = i;",
+   "            Interp(c->out, KeyAt(*pk, i), KeyAt(*pk, i + 1), t);",
+   "        }",
+   "    }",
+   "}",
+   "#pragma opt_propagation reset"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 136,
+  "before": [
+   "static inline Key_003F41C0* KeyAt_003F41C0(Key_003F41C0* k, int i) { return &k[i]; }",
+   "/* Copies a key's three colour components. */",
+   "static inline void Copy3(float* o, Key_003F41C0* k) { o[0] = k->v[0]; o[1] = k->v[1]; o[2] = k->v[2]; }",
+   "/* Returns the last key of a curve. */",
+   "static inline Key_003F41C0* Last_003F41C0(Curve_003F41C0* c) { return c->keys + c->count - 1; }",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "static inline Key_003F41C0** KeysPtr_003F41C0(Curve_003F41C0* curve) { return &curve->keys; }",
+   "#endif"
+  ],
+  "after": [
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_propagation off",
+   "/* Evaluates an RGB keyframe curve at time t. */",
+   "void cKeyframeAnimation_tRGB_Update(Curve_003F41C0* c, float t)",
+   "{",
+   "    /* Local declaration order matters for register allocation."
+  ],
+  "after_new": [
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_propagation off",
+   "/* Evaluates an RGB keyframe curve at time t. */",
+   "void cKeyframeAnimation_tRGB_Update(Curve_003F41C0* c, float t)",
+   "{",
+   "    /* Local declaration order matters for register allocation."
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 147,
+  "before": [
+   "/* Evaluates an RGB keyframe curve at time t. */",
+   "void cKeyframeAnimation_tRGB_Update(Curve_003F41C0* c, float t)",
+   "{",
+   "    /* Local declaration order matters for register allocation.",
+   "     * `cc` (an un-propagated alias of c) makes the second scan loop reload",
+   "     * keys from memory each iteration, as retail does. */"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    Key_003F41C0** next;",
+   "#endif"
+  ],
+  "after": [
+   "    Curve_003F41C0* cc = c;",
+   "    int i;",
+   "    Key_003F41C0* keys;",
+   "    Key_003F41C0** pk;",
+   "    float* o; /* declared last: keeps out in t0 (retail) */",
+   "    if (*(volatile int*)&c->count > 0) {"
+  ],
+  "after_new": [
+   "    Curve_003F41C0* cc = c;",
+   "    int i;",
+   "    Key_003F41C0* keys;",
+   "    Key_003F41C0** pk;",
+   "    float* o; /* declared last: keeps out in t0 (retail) */",
+   "    if (*(volatile int*)&c->count > 0) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 166,
+  "before": [
+   "            c->cur = 0;",
+   "        } else if (!(t < Last_003F41C0(c)->t)) {",
+   "            Copy3(c->out, Last_003F41C0(c));",
+   "            c->cur = c->count - 1;",
+   "        } else {",
+   "            i = c->cur;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            if (t < KeyAt_003F41C0(keys, i)->t) {",
+   "                do {",
+   "                    i--;",
+   "                } while (t < KeyAt_003F41C0(*pk, i)->t);",
+   "            }",
+   "            if (t > KeyAt_003F41C0(keys, i + 1)->t) {",
+   "                do {",
+   "                    next = KeysPtr_003F41C0(cc);",
+   "                    i++;",
+   "                } while (t > KeyAt_003F41C0(*next, i + 1)->t);",
+   "            }",
+   "#else"
+  ],
+  "after": [
+   "            while (t < KeyAt_003F41C0(keys, i)->t)",
+   "                i--;",
+   "            if (t > KeyAt_003F41C0(keys, i + 1)->t) {",
+   "                do {",
+   "                    i++;",
+   "                } while (t > KeyAt_003F41C0(cc->keys, i + 1)->t);"
+  ],
+  "after_new": [
+   "            while (t < KeyAt_003F41C0(keys, i)->t)",
+   "                i--;",
+   "            if (t > KeyAt_003F41C0(keys, i + 1)->t) {",
+   "                do {",
+   "                    i++;",
+   "                } while (t > KeyAt_003F41C0(cc->keys, i + 1)->t);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/animator.c",
+  "line": 186,
+  "before": [
+   "                i--;",
+   "            if (t > KeyAt_003F41C0(keys, i + 1)->t) {",
+   "                do {",
+   "                    i++;",
+   "                } while (t > KeyAt_003F41C0(cc->keys, i + 1)->t);",
+   "            }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            c->cur = i;",
+   "            {",
+   "                Key_003F41C0* ks = *pk;",
+   "                Key_003F41C0* k0 = &ks[i];",
+   "                Key_003F41C0* k1 = &ks[i + 1];",
+   "                float t0;"
+  ],
+  "after_new": [
+   "            c->cur = i;",
+   "            {",
+   "                Key_003F41C0* ks = *pk;",
+   "                Key_003F41C0* k0 = &ks[i];",
+   "                Key_003F41C0* k1 = &ks[i + 1];",
+   "                float t0;"
   ]
  }
 ]

@@ -6216,7 +6216,7 @@
   {
    "name": "GuiManager_ConstructGui",
    "symbol": "GuiManager_ConstructGui",
-   "unit": "Libs/SFOLib/Source/guiManager_2",
+   "unit": "Libs/SFOLib/Source/guiManager",
    "region_address": "0x0043EFE0",
    "us_address": "0x004187C0",
    "size": 284,
@@ -6886,7 +6886,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/guiManager_2",
+   "unit": "Libs/SFOLib/Source/guiManager",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -8111,10 +8111,46 @@
    "size": 8
   },
   {
+   "us_address": "0x0048BC00",
+   "region_address": "0x00498678",
+   "symbol": "dat_0048BC00",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BC08",
+   "region_address": "0x00498680",
+   "symbol": "dat_0048BC08",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BC10",
+   "region_address": "0x00498688",
+   "symbol": "dat_0048BC10",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BC28",
+   "region_address": "0x00498578",
+   "symbol": "D_0048BC28",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BC30",
+   "region_address": "0x00498580",
+   "symbol": "D_0048BC30",
+   "size": 16
+  },
+  {
    "us_address": "0x00492648",
    "region_address": "0x0049EEF8",
    "symbol": "D_00492648",
    "size": 8
+  },
+  {
+   "us_address": "0x00492650",
+   "region_address": "0x0049EF00",
+   "symbol": "D_00492650",
+   "size": 16
   },
   {
    "us_address": "0x00492BB8",
@@ -8601,6 +8637,12 @@
    "region_address": "0x004A0040",
    "symbol": "D_00497948",
    "size": 8
+  },
+  {
+   "us_address": "0x00497960",
+   "region_address": "0x0049FC50",
+   "symbol": "D_00497960",
+   "size": 24
   },
   {
    "us_address": "0x00497978",

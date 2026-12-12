@@ -38979,8 +38979,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
-  "line": 291,
+  "file": "src/Libs/SFOLib/Source/guiManager.c",
+  "line": 386,
   "before": [
    "static inline void merge_flush_func_00418780(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -38997,7 +38997,7 @@
    "struct KWidget_4187C0 { virtual ~KWidget_4187C0(); };",
    "extern \"C\" {",
    "extern char D_004BF138[];",
-   "int cMemMan_Deallocate(int, void*, char*, int);",
+   "void cMemMan_Deallocate(int, void*, char*, int);",
    "extern KWidget_4187C0* AbstractWidgetClassRep_Create(void* b);",
    "extern void* GuiManager_ConstructWidget_charP_GuiWidgetP(void* a, void* c, KWidget_4187C0* r);",
    "void* GuiManager_ConstructGui(void* a, void* b, void* c);",
@@ -39034,8 +39034,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
-  "line": 323,
+  "file": "src/Libs/SFOLib/Source/guiManager.c",
+  "line": 418,
   "before": [
    "void* GuiManager_ConstructGui(void* a, void* b, void* c) {",
    "    int r = AbstractWidgetClassRep_Create(b);",

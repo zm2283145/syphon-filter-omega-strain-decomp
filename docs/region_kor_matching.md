@@ -730,6 +730,13 @@ matches, but a data relocation target differs); `mismatch`.
   for 72 bytes, previously eight unplaced blocks and one ambiguous
   block. All nine match compiled source including padding.
 
+* **Round 37 (game round 202).** Seven records have unique Korean
+  placements after resolving the nine string pointers to independently
+  matched string blocks. All 88 bytes match compiled data, including
+  the zero words. Six records were unplaced and one was ambiguous.
+  The widget table at 0x004EE710 and another record at 0x004983F0
+  overlap existing matched blocks and are excluded from these anchors.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -764,7 +771,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 36 verifies 747 of 765 region-specific functions and 14,324 of 14,342 overall.
+Round 37 verifies 747 of 765 region-specific functions and 14,324 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

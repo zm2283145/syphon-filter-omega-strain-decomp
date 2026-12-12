@@ -1657,7 +1657,6 @@ segments:
       - [0x316830, c, Libs/SFOLib/Source/guiDecorator]
       - [0x316D10, c, Libs/SFOLib/Source/guiInterfaceDecorator]
       - [0x318110, c, Libs/SFOLib/Source/guiManager]
-      - [0x3183A0, c, Libs/SFOLib/Source/guiManager_2]
       - [0x318980, c, Libs/SFOLib/Source/guiManager_3]
       - [0x3191D0, c, Libs/SFOLib/Source/guiManager_4]
       - [0x3196D0, c, Libs/SFOLib/Source/guiManager_5]

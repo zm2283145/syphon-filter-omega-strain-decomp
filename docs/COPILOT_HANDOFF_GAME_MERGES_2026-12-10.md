@@ -14,6 +14,25 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 202: Merge guiManager animation cleanup and match Korean widget records
+
+The guiManager base file now includes part 2. The animation vector
+cleanup uses the same pointer signature as the destructor declaration.
+The Korean constructor uses the shared void return type for
+cMemMan_Deallocate. The region checker now also sees the existing
+PAL AllocGuard destructor in the merged unit at 0x0012F7A0 with
+no additional credit. The game inventory has 546 active files and 275 joins remaining.
+Of 271 named modules, 213 are in one file.
+
+Korean round 37 confirms seven pointer records, adding 88 physical
+and 92 weighted bytes. PAL retains all 485 regional functions and
+Korea retains all 747. Both hunk preflights, all 117 Korean data
+anchors and both inventories of 8,466 physical blocks pass. The US
+link matches retail byte for byte, all 307 tests pass and all three
+reports retain their categories with 3,191 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round202`.
+
 ## Round 201: Finish GenInfoObject and match Korean mode initialization
 
 All 30 original blocks now compile in GenInfoObject.c. The remaining

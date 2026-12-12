@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 147 verified | 271 | 208 | 63 | 581 | 310 |
+| Round 149 verified | 271 | 208 | 63 | 580 | 309 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 120 | 31 | 308 |
+| SFOGame | 120 | 31 | 307 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -27,8 +27,8 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 208 |
-| 2 | 6 |
-| 3 | 14 |
+| 2 | 7 |
+| 3 | 13 |
 | 4–5 | 23 |
 | 6–9 | 12 |
 | 10 or more | 8 |
@@ -86,7 +86,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `Libs/SFOLib/Source/texman` | 7 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 3 |
 | `SFOGame/Source/gameCamera` | 7 | 3 |
-| `SFOGame/Source/GuiKeyboard` | 8 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/machine` | 5 | 3 |
@@ -96,6 +95,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/WaterFx` | 3 | 3 |
 | `Libs/SFOLib/Source/message` | 2 | 2 |
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
+| `SFOGame/Source/GuiKeyboard` | 8 | 2 |
 | `SFOGame/Source/GuiOnlineConnect` | 4 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
@@ -673,7 +673,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ### SFOGame/Source/GuiKeyboard
 
-- `src/main/GuiKeyboard/GuiKeyboard_3.c`
 - `src/SFOGame/Source/GuiKeyboard.c`
 - `src/main/GuiKeyboard/GuiKeyboard_2.c`
 

@@ -14,6 +14,20 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 149: Keyboard down to two sources
+
+`GuiKeyboard.c` absorbs the legacy `GuiKeyboard_3.c`, keeping both
+incoming matched data blocks (26 bytes per region). A scoped header
+tag avoids a `Float6` type collision, and the Slide copy constructor
+caller no longer conflicts with the regional Keyboard callers.
+
+The US executable is byte-identical to retail. PAL and Korean
+preserved their code matches and all 8,466 physical data block
+statuses per region, including both Korean data anchors. Each full
+ByteMatch report has 3,224 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round149`.
+
 ## Round 147: Mission List in one source
 
 `GuiMissionList.c` absorbs `GuiMissionList_3.c`, leaving one active

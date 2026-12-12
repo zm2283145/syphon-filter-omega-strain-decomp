@@ -16872,7 +16872,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 211,
+  "line": 215,
   "before": [
    "extern char* D_0048BC30;",
    "extern int D_0048BC64[5][4];",
@@ -16906,7 +16906,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 257,
+  "line": 261,
   "before": [
    "    if(flags&4) Libc_Strcpy(text,D_0048BC30);",
    "    else {",

@@ -1614,7 +1614,6 @@
   "main/GuiKeyboard/GuiKeyboard_2": "cwps2-3.0b50",
   "main/human/human_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup": "cwps2-3.0b50",
-  "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_14": "cwps2-3.0b38",
@@ -1622,5 +1621,5 @@
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionList_3": "cwps2-3.0b38"
+  "SFOGame/Source/GuiMissionList": "cwps2-3.0b38"
 }

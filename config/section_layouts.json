@@ -4165,29 +4165,6 @@
       "@49"
     ]
   },
-  "SFOGame/Source/GuiMissionList": {
-    "merge_data/d_0048BC40": [
-      "D_0048BC40",
-      "D_0048BC60",
-      "D_0048BCB0"
-    ],
-    "merge_data/d_004AB990": [
-      "@310"
-    ],
-    "merge_data/d_004AB9B0": [
-      "@619",
-      "@654"
-    ],
-    "merge_data/d_004ABA90": [
-      "@50"
-    ],
-    "merge_data/d_004ABAA0": [
-      "@60"
-    ],
-    "merge_data/d_004DDB80": [
-      "D_004DDB80"
-    ]
-  },
   "SFOGame/Source/gameCamera_3": {
     "merge_data/d_004A3FD8": [
       "D_004A3FD8"
@@ -4497,6 +4474,36 @@
     ],
     "merge_data/d_004DE790": [
       "D_004DE790"
+    ]
+  },
+  "SFOGame/Source/GuiMissionList": {
+    "merge_data/d_0048BC40": [
+      "D_0048BC40",
+      "D_0048BC60",
+      "D_0048BCB0"
+    ],
+    "merge_data/d_004AB990": [
+      "@310"
+    ],
+    "merge_data/d_004AB9B0": [
+      "@619",
+      "@654"
+    ],
+    "merge_data/d_004AB9D8": [
+      "@1228",
+      "@1229",
+      "@1230",
+      "@1231",
+      "D_004ABA20"
+    ],
+    "merge_data/d_004ABA90": [
+      "@50"
+    ],
+    "merge_data/d_004ABAA0": [
+      "@60"
+    ],
+    "merge_data/d_004DDB80": [
+      "D_004DDB80"
     ]
   }
 }

@@ -129840,7 +129840,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 211,
+  "line": 215,
   "before": [
    "extern char* D_0048BC30;",
    "extern int D_0048BC64[5][4];",
@@ -129874,7 +129874,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMissionList.c",
-  "line": 258,
+  "line": 262,
   "before": [
    "    else {",
    "        int type=D_0048BC64[self->displayMode][column];",

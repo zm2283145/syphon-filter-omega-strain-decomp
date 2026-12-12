@@ -14,6 +14,21 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 147: Mission List in one source
+
+`GuiMissionList.c` absorbs `GuiMissionList_3.c`, leaving one active
+source and keeping the incoming five matched data blocks (85 bytes
+per region). Scoped CodeWarrior caller declarations keep the original
+register and stack behavior without changing the enclosing vtable type.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved code matches and all 8,466 physical data block statuses per
+region, including both Korean data anchors. Each full ByteMatch report
+has 3,225 units. Regrouping accounts for a one-byte reduction in the
+weighted data credit in each regional report.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round147`.
+
 ## Round 146: Mission List down to two sources
 
 `GuiMissionList_3.c` absorbs `GuiMissionList_9.c`, leaving two active

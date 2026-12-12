@@ -1,9 +1,9 @@
-# Omega Strain game-source inventory · December 11, 2026
+# Omega Strain game-source inventory · December 12, 2026
 
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 178 verified | 271 | 212 | 59 | 572 | 301 |
+| Round 187 verified | 271 | 212 | 59 | 569 | 298 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -18,7 +18,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 299 |
-| SFOLib | 70 | 30 | 248 |
+| SFOLib | 70 | 30 | 245 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -39,8 +39,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | --- | ---: | ---: |
 | `SFOGame/Source/human` | 55 | 28 |
 | `SFOGame/Source/game` | 28 | 24 |
-| `Libs/SFOLib/Source/scriptManager` | 20 | 20 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
+| `Libs/SFOLib/Source/scriptManager` | 20 | 17 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 13 |
 | `SFOGame/Source/GameGOBJ` | 17 | 12 |
 | `Libs/SFOLib/Source/collision` | 10 | 10 |
@@ -528,9 +528,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/scriptManager_11.c`
 - `src/Libs/SFOLib/Source/scriptManager_13.c`
 - `src/Libs/SFOLib/Source/scriptManager_14.c`
-- `src/Libs/SFOLib/Source/scriptManager_15.c`
-- `src/Libs/SFOLib/Source/scriptManager_16.c`
-- `src/Libs/SFOLib/Source/scriptManager_17.c`
 - `src/Libs/SFOLib/Source/scriptManager_18.c`
 - `src/Libs/SFOLib/Source/scriptManager_4.c`
 - `src/Libs/SFOLib/Source/scriptManager_25.c`

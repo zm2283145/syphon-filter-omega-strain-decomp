@@ -2994,8 +2994,9 @@ g_FrameCounter = 0x0055A818;
 InitThread = 0x0010DF38; // type:func
 sceMc2Sync2 = 0x002B5EA8; // type:func
 cNPC_ResetBurstCount = 0x0014FC60; // type:func
-D_00477AF0 = 0x00477AF0;
-D_0047BA70 = 0x0047BA70;
+// VU1 program words submitted by cVU1Man_RequestProg.
+D_00477AF0 = 0x00477AF0; // can_reference:False
+D_0047BA70 = 0x0047BA70; // can_reference:False
 D_0047DBA0 = 0x0047DBA0;
 D_00481030 = 0x00481030;
 D_00482110 = 0x00482110;
@@ -14505,3 +14506,6 @@ std_vector_charPtr_dtor_void_4 = 0x00344BF0; // type:func
 std_vector_charPtr_ctor_void_4 = 0x00344CE0; // type:func
 opDelete_intP_int_bool_charP_etc = 0x003D6680; // type:func
 std_vector_int_ctor_void_2 = 0x00424E60; // type:func
+
+// Headset audio samples streamed by cHeadSet_AudioOutput.
+D_00495710 = 0x00495710; // can_reference:False

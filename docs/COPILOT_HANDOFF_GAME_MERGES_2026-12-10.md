@@ -14,6 +14,26 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 187: Consolidate scheduled callbacks and correct three data blocks
+
+Six functions from scriptManager parts 14 through 17 now share one
+iterator and node layout in part 14. The compiler needs reversed local
+declarations in Unschedule and separate declarations in Reschedule.
+The game inventory has 569 active files and 298 remaining joins.
+212 of 271 named modules are in one file.
+
+Two VU1 programs and a headset audio buffer contained six words
+mistaken for symbol references. Their consumers and direct comparisons
+of all 32,320 bytes in all three releases confirm the word arrays.
+Only those three physical data blocks changed status in each region.
+PAL now credits 331,025 weighted data bytes and Korea 329,294.
+
+US cmp and 307 tests pass. PAL retains 485 and Korea 736 region-specific
+functions. Both anchors and hunk preflights are unchanged. The three
+full reports retain their categories and have 3,214 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round187`.
+
 ## Round 186: Match two Korean vector loops
 
 Korean round 24 resolves both round 23 near misses. Explicit field

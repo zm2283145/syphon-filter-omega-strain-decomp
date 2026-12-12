@@ -206,9 +206,9 @@ These totals do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,216 / 3,217 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 298,705 / 339,664 | 3,050 / 3,217 |
-| `SCKA_200.32` | 14,313 / 14,342 | 3,628,664 / 3,659,108 | 296,974 / 339,664 | 3,012 / 3,217 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,213 / 3,214 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,025 / 339,664 | 3,049 / 3,214 |
+| `SCKA_200.32` | 14,313 / 14,342 | 3,628,664 / 3,659,108 | 329,294 / 339,664 | 3,010 / 3,214 |
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.
@@ -225,25 +225,21 @@ The 29 remaining Korean functions have no US byte match even with relocations ma
 
 | Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched | 8,120 (287,379) | 8,060 (285,727) |
+| matched | 8,123 (319,699) | 8,063 (318,047) |
 | absent | 53 (4,499) | 73 (4,820) |
-| relocation | 4 (33,132) | 8 (33,532) |
+| relocation | 1 (812) | 5 (1,212) |
 | unplaced | 163 (1,374) | 140 (1,778) |
 | ambiguous | 93 (820) | 137 (1,007) |
 | dangling | 14 (736) | 19 (980) |
 | unconfirmed | 19 (144) | 29 (240) |
 
-Most of the data shortfall is a few large sections in `relocation`. In
-`.tail.00476ABC` and `.tail.00494230`, a field the US objects relocate
-(for example to `PtrVector_Begin_344E80` or
-`cXform_GetTranslation_ParentRelative`) holds **exactly the US value** in
-the region, while every real pointer around it moved. That looks like an
-integer the data split took for a pointer. Built from our source, the
-region would hold the moved address, so these sections are rightly not
-credited. Fixing the US data source would carry them over. The sinit
-table `.tail.004D8D10` fails because many `StaticInit_*` functions differ
-in the region. `dangling` blocks are mostly jump tables of absent
-functions.
+The VU1 programs at `0x00477AF0` and `0x0047BA70` are uploaded by
+`cVU1Man_RequestProg`. Headset output consumes the samples at `0x00495710`.
+These three word arrays are identical across all releases. Six words coincide
+with US symbol addresses but remain unchanged when those symbols move.
+The symbol configuration marks only these arrays as containing no references.
+The 812-byte static initializer table still has relocation differences.
+
 ## Regenerating
 
 ```sh

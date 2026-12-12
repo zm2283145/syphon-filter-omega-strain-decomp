@@ -3710,14 +3710,6 @@
       "@3626"
     ]
   },
-  "SFOGame/Source/tank": {
-    "merge_data/d_004A9540": [
-      "D_004A9540"
-    ],
-    "merge_data/d_004DCF70": [
-      "cNetCreateTankMsg_vtable"
-    ]
-  },
   "SFOGame/Source/GuiSubTitleDisplay": {
     "merge_data/d_004C1EB0": [
       "@417",
@@ -4459,14 +4451,6 @@
       "D_004DE790"
     ]
   },
-  "SFOGame/Source/tank_3": {
-    "merge_data/d_004A9548": [
-      "D_004A9548"
-    ],
-    "merge_data/d_004DCF90": [
-      "cTank_vtable"
-    ]
-  },
   "SFOGame/Source/machine": {
     "merge_data/d_0048B2F0": [
       "@1780"
@@ -4509,6 +4493,20 @@
     ],
     "merge_data/d_004D97B0": [
       "D_004D97B0"
+    ]
+  },
+  "SFOGame/Source/tank_3": {
+    "merge_data/d_004A9540": [
+      "D_004A9540"
+    ],
+    "merge_data/d_004A9548": [
+      "D_004A9548"
+    ],
+    "merge_data/d_004DCF70": [
+      "cNetCreateTankMsg_vtable"
+    ],
+    "merge_data/d_004DCF90": [
+      "cTank_vtable"
     ]
   }
 }

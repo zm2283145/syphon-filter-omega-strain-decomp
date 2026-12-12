@@ -1585,7 +1585,6 @@
   "SFOGame/Source/playerControls_7": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
-  "SFOGame/Source/tank": "cwps2-3.0b38",
   "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
   "SFOGame/Source/path_4": "cwps2-3.0b38",
   "SFOGame/Source/human_130": "cwps2-3.0b38",
@@ -1614,6 +1613,6 @@
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b50",
-  "SFOGame/Source/tank_3": "cwps2-3.0b38",
-  "SFOGame/Source/machine": "cwps2-3.0b38"
+  "SFOGame/Source/machine": "cwps2-3.0b38",
+  "SFOGame/Source/tank_3": "cwps2-3.0b38"
 }

@@ -349370,7 +349370,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
+  "file": "src/SFOGame/Source/tank_3.c",
   "line": 2,
   "before": [
    "/*"
@@ -349379,7 +349379,7 @@
    " * SFOGame/Source/tank: 6 files, 00282990-00282C00"
   ],
   "new": [
-   " * SFOGame/Source/tank: 25 files, 00282990-00282F30"
+   " * SFOGame/Source/tank: 72 files, 00282990-00287C40"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -349399,7 +349399,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
+  "file": "src/SFOGame/Source/tank_3.c",
   "line": 45,
   "before": [
    "/* Script native: cTank.GetHitpoints - returns the body's hitpoints truncated to int. */",
@@ -349433,7 +349433,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
+  "file": "src/SFOGame/Source/tank_3.c",
   "line": 63,
   "before": [
    "extern int cGOBJ_SOBJ_toInt(void*);",
@@ -349467,7 +349467,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
+  "file": "src/SFOGame/Source/tank_3.c",
   "line": 140,
   "before": [
    "    int id;             /* 0x28 */",
@@ -349487,7 +349487,7 @@
    "extern void cNetCreateTankMsg_Pack();",
    "extern void cNetCreateTankMsg_GetMsgId();",
    "",
-   "extern void cNetMsg_Pack();"
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "extern void cNetCreateTankMsg_dtor();",
@@ -349495,11 +349495,11 @@
    "void* cNetCreateTankMsg_dtor(void* self, short deleteFlag); /* merge_units */",
    "",
    "",
-   "extern void cNetCreateTankMsg_Clone();"
+   "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
+  "file": "src/SFOGame/Source/tank_3.c",
   "line": 142,
   "before": [
    "} NotifyMsg;",
@@ -349517,29 +349517,29 @@
   ],
   "after": [
    "",
-   "extern void cNetCreateTankMsg_Clone();",
-   "extern void cNetCreateTankMsg_Pack();",
-   "extern void cNetCreateTankMsg_GetMsgId();",
-   "extern void cNetMsg_Pack();",
-   "void * const cNetCreateTankMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetCreateTankMsg_dtor, (void*)cNetCreateTankMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetCreateTankMsg_Pack, (void*)cNetCreateTankMsg_GetMsgId };"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "struct NetMsgHeader;",
+   "#pragma pop /* merge_units */",
+   "extern struct NetMsgHeader* cNetCreateTankMsg_Clone(struct NetMsgHeader* self);"
   ],
   "after_new": [
    "",
-   "extern void cNetCreateTankMsg_Clone();",
-   "extern void cNetCreateTankMsg_Pack();",
-   "extern void cNetCreateTankMsg_GetMsgId();",
-   "extern void cNetMsg_Pack();",
-   "void * const cNetCreateTankMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetCreateTankMsg_dtor, (void*)cNetCreateTankMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetCreateTankMsg_Pack, (void*)cNetCreateTankMsg_GetMsgId };"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "struct NetMsgHeader;",
+   "#pragma pop /* merge_units */",
+   "extern struct NetMsgHeader* cNetCreateTankMsg_Clone(struct NetMsgHeader* self);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 151,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 155,
   "before": [
-   "",
-   "extern void cNetCreateTankMsg_Clone();",
+   "#pragma pop /* merge_units */",
+   "extern struct NetMsgHeader* cNetCreateTankMsg_Clone(struct NetMsgHeader* self);",
    "extern void cNetCreateTankMsg_Pack();",
-   "extern void cNetCreateTankMsg_GetMsgId();",
+   "extern int cNetCreateTankMsg_GetMsgId(void);",
    "extern void cNetMsg_Pack();",
    "void * const cNetCreateTankMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetCreateTankMsg_dtor, (void*)cNetCreateTankMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetCreateTankMsg_Pack, (void*)cNetCreateTankMsg_GetMsgId };"
   ],
@@ -349568,10 +349568,16 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 164,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 152,
   "before": [
    "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "struct NetMsgHeader;",
+   "#pragma pop /* merge_units */",
+   "extern struct NetMsgHeader* cNetCreateTankMsg_Clone(struct NetMsgHeader* self);",
+   "extern int cNetCreateTankMsg_GetMsgId(void);",
    "",
    "",
    "extern void* cMessage_dtor(void*, short);"
@@ -349600,8 +349606,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 175,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 179,
   "before": [
    "int Script_cTank_NetCreate(Obj60** args) { extern void cMessage_ctor_cMessageNameR(NotifyMsg*, void*); extern void QueueMessage_cMessageR_cSystemP_int(NotifyMsg*, void*, int); /* merge_units */",
    "    Obj60* o = *args;",
@@ -349634,8 +349640,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 182,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 186,
   "before": [
    "    *idField = -1;",
    "    msg.sender = o;",
@@ -349668,8 +349674,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 186,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 190,
   "before": [
    "    msg.size = 0x40;",
    "    QueueMessage_cMessageR_cSystemP_int(&msg, o->target, 0);",
@@ -349700,8 +349706,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 189,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 193,
   "before": [
    "    cMessage_dtor(&msg, 0);",
    "    return 0;",
@@ -349781,21 +349787,22 @@
    "typedef struct Ang2DC0 { char pad[0x68]; int weapon; int weaponId; } Ang2DC0;",
    "typedef struct Tank2DC0 { char pad[0x6C]; Ang2DC0* angles; } Tank2DC0;",
    "typedef union Arg2DC0 { int i; Tank2DC0* p; } Arg2DC0;",
-   "extern int g_WeaponDatabase;",
+   "extern void* g_WeaponDatabase;",
+   "extern void* cWeaponDB_GetEntry(void* db, int id);",
    "#if 0 /* merge_units */",
    "extern int cWeaponDB_GetEntry(int db, int id);",
    "#endif /* merge_units */",
    "",
    "",
    "",
-   "int Script_cTank_SetWeapon(Arg2DC0* args) { extern int cWeaponDB_GetEntry(int db, int id); /* merge_units */",
+   "int Script_cTank_SetWeapon(Arg2DC0* args) {",
    "    volatile int id = args[1].i;",
    "    Ang2DC0* a = args[0].p->angles;",
    "    int i = id;",
    "    if (a) {",
-   "        int db = g_WeaponDatabase;",
+   "        void* db = g_WeaponDatabase;",
    "        a->weaponId = i;",
-   "        a->weapon = cWeaponDB_GetEntry(db, i);",
+   "        a->weapon = (int)cWeaponDB_GetEntry(db, i);",
    "    }",
    "    return 0;",
    "}",
@@ -349815,7 +349822,6 @@
    "#if 0 /* merge_units */",
    "void cNIEventBase_SetSpeed(Gun282E10*, float);",
    "#endif /* merge_units */",
-   "void cNIEventBase_SetSpeed(float f, void* o); /* merge_units */",
    "namespace mu_func_00282E10 { extern \"C\" void cNIEventBase_SetSpeed(Gun282E10*, float); } /* merge_units */",
    "#define cNIEventBase_SetSpeed mu_func_00282E10::cNIEventBase_SetSpeed /* merge_units */",
    "",
@@ -349862,7 +349868,7 @@
    "#pragma push /* merge_units */",
    "#pragma peephole off",
    "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;",
-   "typedef struct Turret { char pad[0x18]; float min; float max; } Turret;"
+   "typedef struct TurretLimits_00282F30 { char pad[0x18]; float min; float max; } TurretLimits_00282F30;"
   ],
   "after_new": [
    "",
@@ -349870,12 +349876,12 @@
    "#pragma push /* merge_units */",
    "#pragma peephole off",
    "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;",
-   "typedef struct Turret { char pad[0x18]; float min; float max; } Turret;"
+   "typedef struct TurretLimits_00282F30 { char pad[0x18]; float min; float max; } TurretLimits_00282F30;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 722,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 730,
   "before": [
    "static inline void merge_flush_func_00283740(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -349913,8 +349919,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 746,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 754,
   "before": [
    "/* Sends a notification message (kind 4) about this object to its target. */",
    "void cTank_NetCreate(Obj60* o) { extern void cMessage_ctor_cMessageNameR(NotifyMsg*, void*); extern void QueueMessage_cMessageR_cSystemP_int(NotifyMsg*, void*, int); /* merge_units */",
@@ -349947,8 +349953,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 753,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 761,
   "before": [
    "    *idField = -1;",
    "    msg.sender = o;",
@@ -349981,8 +349987,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/tank.c",
-  "line": 757,
+  "file": "src/SFOGame/Source/tank_3.c",
+  "line": 765,
   "before": [
    "    msg.size = 0x40;",
    "    QueueMessage_cMessageR_cSystemP_int(&msg, o->target, 0);",
@@ -350022,14 +350028,14 @@
    " * SFOGame/Source/tank: 6 files, 00282C90-00282DC0"
   ],
   "new": [
-   " * SFOGame/Source/tank: 47 files, 00283CA0-00287C40"
+   " * SFOGame/Source/tank: 72 files, 00282990-00287C40"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00283CA0 */",
+   "/* merge_units: begin func_00282990 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -350037,13 +350043,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00283CA0 */",
+   "/* merge_units: begin func_00282990 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 686,
+  "line": 1579,
   "before": [
    "/* Clears the child's active flag and notifies it, if a child exists. */",
    "void cTank_Fire_2(S* s) { extern void cTurret_Fire(T*); /* merge_units */ if (s->t) { s->t->on = 0; cTurret_Fire(s->t); } }",
@@ -350077,7 +350083,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 688,
+  "line": 1581,
   "before": [
    "static inline void merge_flush_func_002856E0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -350110,7 +350116,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 691,
+  "line": 1584,
   "before": [
    "",
    "/* merge_units: begin func_00285710 */",
@@ -350143,7 +350149,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 694,
+  "line": 1587,
   "before": [
    "#include \"vslot_pad.h\"",
    "#pragma push",
@@ -350507,7 +350513,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1026,
+  "line": 1919,
   "before": [
    "#if 0 /* merge_units */",
    "extern char D_004A93D0[];",
@@ -350599,7 +350605,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1084,
+  "line": 1977,
   "before": [
    "    return self;",
    "}",
@@ -350633,7 +350639,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1086,
+  "line": 1979,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004A93D0 /* merge_units */",
@@ -350936,7 +350942,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1357,
+  "line": 2250,
   "before": [
    "static inline void merge_flush_func_00286520(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -350976,7 +350982,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1360,
+  "line": 2253,
   "before": [
    "",
    "/* merge_units: begin func_00286560 */",
@@ -351010,7 +351016,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1362,
+  "line": 2255,
   "before": [
    "#pragma push /* merge_units */",
    "void cTurret_Reset(cTankTurret* self) {",
@@ -351044,7 +351050,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1364,
+  "line": 2257,
   "before": [
    "    self->unk64 = 0;",
    "}",
@@ -351078,7 +351084,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1366,
+  "line": 2259,
   "before": [
    "static inline void merge_flush_func_00286560(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -351199,7 +351205,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1444,
+  "line": 2337,
   "before": [
    "    if (!Null_286570(tgt) && tgt->id != t->targetId) valid = 0;",
    "    tgt = valid ? tgt : 0;",
@@ -351231,7 +351237,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1445,
+  "line": 2338,
   "before": [
    "    tgt = valid ? tgt : 0;",
    "    if (tgt && !t->busy && r && t->cooldown <= 0.0f) {",
@@ -351267,7 +351273,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1449,
+  "line": 2342,
   "before": [
    "    }",
    "}",
@@ -351301,7 +351307,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1451,
+  "line": 2344,
   "before": [
    "#undef cTurret_Aim /* merge_units */",
    "#undef cTurret_Fire /* merge_units */",
@@ -351335,7 +351341,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1453,
+  "line": 2346,
   "before": [
    "static inline void merge_flush_func_00286570(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -351394,7 +351400,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1477,
+  "line": 2370,
   "before": [
    "#endif /* merge_units */",
    "namespace mu_func_00286690 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, int target, int immediate); } /* merge_units */",
@@ -351525,7 +351531,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1575,
+  "line": 2468,
   "before": [
    "    t->gun->Fire();",
    "    t->gun->Start();",
@@ -351557,7 +351563,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1576,
+  "line": 2469,
   "before": [
    "    t->gun->Start();",
    "    if (g_IsMultiplayer && IsAuth() && t->aux->rate <= 1.0f) {",
@@ -351593,7 +351599,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1580,
+  "line": 2473,
   "before": [
    "    }",
    "}",
@@ -351627,7 +351633,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1582,
+  "line": 2475,
   "before": [
    "#undef cNIEventBase_SetSpeed /* merge_units */",
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
@@ -351661,7 +351667,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1584,
+  "line": 2477,
   "before": [
    "static inline void merge_flush_func_00286690(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -351697,7 +351703,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1588,
+  "line": 2481,
   "before": [
    "/* merge_units: begin func_00286900 */",
    "#pragma push /* merge_units */",
@@ -351844,7 +351850,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1700,
+  "line": 2593,
   "before": [
    "void cVector_ctor_cVectorR(V* d, V* s);",
    "void cVector_NegateXYZ(V* v);",
@@ -351878,7 +351884,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1702,
+  "line": 2595,
   "before": [
    "void cVector_Rotate_cMatrixR(V* v, M* m);",
    "void cMatrix_SetTranslation(M* m, V* v);",
@@ -351914,7 +351920,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1708,
+  "line": 2601,
   "before": [
    "struct cTurret_00287540; /* merge_units */",
    "void cTurret_Achieve(cTurret_00287540* self, float desRot, float* curVel, float* curAng, float timeStep, float minAng, float maxAng); /* merge_units */",
@@ -352127,7 +352133,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1882,
+  "line": 2775,
   "before": [
    "            float y = dest.y;",
    "            desPitch = Libc_Atan2f(dest.z, y);",
@@ -352161,7 +352167,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1884,
+  "line": 2777,
   "before": [
    "            if (Abs(desPitch) < self->mFireThreshold)",
    "                aimed = 1;",
@@ -352198,7 +352204,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1887,
+  "line": 2780,
   "before": [
    "    }",
    "    return aimed;",
@@ -352232,7 +352238,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1889,
+  "line": 2782,
   "before": [
    "}",
    "#undef cTurret_Achieve /* merge_units */",
@@ -352266,7 +352272,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1891,
+  "line": 2784,
   "before": [
    "static inline void merge_flush_func_00286990(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -352298,7 +352304,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 1893,
+  "line": 2786,
   "before": [
    "/* merge_units: end func_00286990 */",
    "",
@@ -352482,7 +352488,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 2042,
+  "line": 2935,
   "before": [
    "    Tgt** p;",
    "    bool operator==(const It& o) const { Tgt** b = o.p; return p == b; }",
@@ -352680,7 +352686,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 2201,
+  "line": 3094,
   "before": [
    "#pragma cplusplus on",
    "struct TgtA20 { char pad[0x14]; float x; float y; };",
@@ -352714,7 +352720,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 2203,
+  "line": 3096,
   "before": [
    "struct EntA20 { TgtA20* p; float x; float y; };",
    "struct OwnA20 { char pad[0x144]; float t; };",
@@ -352749,7 +352755,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 2208,
+  "line": 3101,
   "before": [
    "#endif /* merge_units */",
    "struct SelfAB0; /* merge_units */",
@@ -352826,7 +352832,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 2227,
+  "line": 3120,
   "before": [
    "            float a = d * s->e[i].x;",
    "            float b = d * s->e[i].y;",
@@ -352858,7 +352864,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 2229,
+  "line": 3122,
   "before": [
    "            p->x = a;",
    "            p->y = b;",
@@ -353023,26 +353029,28 @@
    "",
    "/* Clone a network message. */",
    "extern \"C\" { char D_004A9548[] = \"tank.hh\"; }",
-   "DEFINE_NET_MSG_CLONE(cNetCreateTankMsg_Clone, 0x2C, D_004A9548, 0xA7, cNetCreateTankMsg_vtable,",
+   "DEFINE_NET_MSG_CLONE_PV(cNetCreateTankMsg_Clone, 0x2C, D_004A9548, 0xA7, cNetCreateTankMsg_vtable,",
    "                     NMC_W(0x24); NMC_W(0x28))",
    "static inline void merge_flush_func_00287C40(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00282E10 */"
+   "/* merge_units: end func_00287C40 */",
+   ""
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00287C40 */"
+   "/* merge_units: end func_00287C40 */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 2384,
+  "line": 3277,
   "before": [
    "/* Clone a network message. */",
    "extern \"C\" { char D_004A9548[] = \"tank.hh\"; }",
-   "DEFINE_NET_MSG_CLONE(cNetCreateTankMsg_Clone, 0x2C, D_004A9548, 0xA7, cNetCreateTankMsg_vtable,",
+   "DEFINE_NET_MSG_CLONE_PV(cNetCreateTankMsg_Clone, 0x2C, D_004A9548, 0xA7, cNetCreateTankMsg_vtable,",
    "                     NMC_W(0x24); NMC_W(0x28))",
    "static inline void merge_flush_func_00287C40(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
@@ -353053,53 +353061,57 @@
   "new": [
    "/* merge_units: end func_00287C40 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 32,
+  "line": 933,
   "before": [
    "/* merge_units: end func_00283CA0 */",
    "",
    "/* merge_units: begin func_00283DA0 */",
    "#pragma push /* merge_units */",
    "typedef struct CreateTankMsg_283DA0 { void* vtable; char pad[0x24]; int value; char pad2[4]; } CreateTankMsg_283DA0;",
-   "extern char g_NetCreateTankMsgKey[];"
+   "extern char D_004DCF10[];"
   ],
   "old": [
    "extern char cNetCreateTankMsg_vtable[];"
   ],
   "new": [
-   "extern char cNetCreateTankMsg_vtable[];"
+   "extern void cMessage_ctor_cMessageNameR(void* m, void* type);"
   ],
   "after": [
-   "extern char D_004DCF10[];",
-   "extern void cMessage_ctor_cMessageNameR(void* m, void* type);",
    "#if 0 /* merge_units */",
    "extern void cNetCreateTankMsg_UnpackAndProcess(CreateTankMsg_283DA0* m, void* target);",
    "#endif /* merge_units */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct Spawner_3E10; /* merge_units */"
   ],
   "after_new": [
-   "extern char D_004DCF10[];",
-   "extern void cMessage_ctor_cMessageNameR(void* m, void* type);",
    "#if 0 /* merge_units */",
    "extern void cNetCreateTankMsg_UnpackAndProcess(CreateTankMsg_283DA0* m, void* target);",
    "#endif /* merge_units */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct Spawner_3E10; /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 51,
+  "line": 950,
   "before": [
    "extern void* cMessage_dtor(void* m, short flags);",
    "/* Builds a temporary message (value -1), sends it to target, then destroys it. */",
    "void cNetCreateTankMsg_NetReceive(void* target)",
    "{",
    "    CreateTankMsg_283DA0 msg;",
-   "    cMessage_ctor_cMessageNameR(&msg, g_NetCreateTankMsgKey);"
+   "    cMessage_ctor_cMessageNameR(&msg, &g_NetCreateTankMsgKey);"
   ],
   "old": [
    "    msg.vtable = cNetCreateTankMsg_vtable;"
@@ -353126,7 +353138,7 @@
  },
  {
   "file": "src/SFOGame/Source/tank_3.c",
-  "line": 70,
+  "line": 969,
   "before": [
    "#pragma cplusplus on",
    "#include \"alloc_guard.h\"",

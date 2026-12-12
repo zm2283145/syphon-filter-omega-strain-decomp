@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 175: Tank in one SFOGame source
+
+`tank_3.c` absorbs `tank.c` and retains Tank's shared data ownership.
+Reading the network opcode through a signed pointee preserves the
+original byte load without changing the stream cursor type. The
+separate `src/main/tank/tank_2886D0.c` still counts by path, but contains
+shared vector, GUI title, and string code. The requested single-source
+count remains 13 of 36.
+
+The US executable is byte-identical to retail. PAL and Korean preserve
+their code matches, hunk preflights, both Korean data anchors, and all
+8,466 physical data block statuses and weighted data credit per region.
+The regional objects retain 88 exact function records and lose only
+an identical weak destructor duplicate. Each full ByteMatch report has
+3,218 units and unchanged categories; only `tank` was removed.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round175`.
+
 ## Round 174: Machine in one source
 
 `machine.c` absorbs `machine_4.c`; the shared physical data ranges

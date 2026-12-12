@@ -1363,7 +1363,6 @@ segments:
       - [0x2292C0, c, main/func_003292C0]
       - [0x229860, c, main/func_00329860]
       - [0x2298A0, c, SFOGame/Source/GuiKeyboard]
-      - [0x22D8E0, c, main/GuiKeyboard/GuiKeyboard_2]
       - [0x22E128, c, lib/func_0032E128]
       - [0x22E130, c, main/func_0032E130]
       - [0x22E138, c, lib/func_0032E138]

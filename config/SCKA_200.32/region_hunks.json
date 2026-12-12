@@ -384915,37 +384915,37 @@
   ]
  },
  {
-  "file": "src/main/GuiKeyboard/GuiKeyboard_2.c",
-  "line": 59,
+  "file": "src/SFOGame/Source/GuiKeyboard.c",
+  "line": 2954,
   "before": [
-   "/* merge_units: begin func_0032E070 */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "#include \"guarded_new.h\"",
-   "",
-   "extern \"C\" { char D_004B8D60[] = \"guiWidget.hh\"; }"
+   "extern \"C\" void* ConcreteWidgetClassRep_GuiKeyboard_Create(void)",
+   "{",
+   "    Widget0032D2A0* widget;",
+   "    {",
+   "        AllocGuard guard;",
+   "        widget = (Widget0032D2A0*)cMemMan_Allocate("
   ],
   "old": [
-   "DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiKeyboard_Create, REGION_SEL(0xEC, 0xF4), D_004B8D60, GuiKeyboard_ctor)"
+   "            0, REGION_SEL(0xEC, 0xF4), D_004B8D60, 0x2A);"
   ],
   "new": [
-   "DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiKeyboard_Create, REGION_KSEL(REGION_SEL(0xEC, 0xF4), 0xF4), D_004B8D60, GuiKeyboard_ctor)"
+   "            0, REGION_KSEL(REGION_SEL(0xEC, 0xF4), 0xF4), D_004B8D60, 0x2A);"
   ],
   "after": [
-   "static inline void merge_flush_func_0032E070(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0032E070 */",
-   "",
-   "/* merge_units: begin func_0032E120 */",
-   "#pragma push /* merge_units */"
+   "    }",
+   "    if (widget)",
+   "        widget = GuiKeyboard_ctor(widget);",
+   "    return widget;",
+   "}",
+   "static inline void merge_flush_func_0032E070(void) {} /* merge_units */"
   ],
   "after_new": [
-   "static inline void merge_flush_func_0032E070(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0032E070 */",
-   "",
-   "/* merge_units: begin func_0032E120 */",
-   "#pragma push /* merge_units */"
+   "    }",
+   "    if (widget)",
+   "        widget = GuiKeyboard_ctor(widget);",
+   "    return widget;",
+   "}",
+   "static inline void merge_flush_func_0032E070(void) {} /* merge_units */"
   ]
  },
  {

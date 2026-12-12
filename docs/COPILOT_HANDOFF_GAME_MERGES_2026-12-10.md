@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 150: Keyboard in one source
+
+`GuiKeyboard.c` absorbs the last legacy fragment, `GuiKeyboard_2.c`,
+including three matched data blocks totaling 68 bytes per region. The
+typed factory keeps the region-specific allocation size. Keyboard is
+the 12th of the 36 requested modules with one active source.
+
+The US executable is byte-identical to retail. PAL and Korean
+preserved their code matches, both Korean data anchors, and all 8,466
+physical data block statuses per region. Each regional report now
+records one copy instead of two of the discarded weak `AllocGuard`
+destructor; direct object comparison confirmed its 120 bytes and all
+eight relocations are identical. The three full ByteMatch reports
+have 3,223 units each, with unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round150`.
+
 ## Round 149: Keyboard down to two sources
 
 `GuiKeyboard.c` absorbs the legacy `GuiKeyboard_3.c`, keeping both

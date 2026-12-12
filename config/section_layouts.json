@@ -4085,17 +4085,6 @@
       "D_004A02F8"
     ]
   },
-  "main/GuiKeyboard/GuiKeyboard_2": {
-    "merge_data/d_004B8D10": [
-      "D_004B8D10"
-    ],
-    "merge_data/d_004B8D30": [
-      "D_004B8D30"
-    ],
-    "merge_data/d_004B8D60": [
-      "D_004B8D60"
-    ]
-  },
   "main/human/human_3": {
     "merge_data/d_0049ECF8": [
       "D_0049ECF8"
@@ -4495,6 +4484,15 @@
       "@950",
       "@951",
       "@952"
+    ],
+    "merge_data/d_004B8D10": [
+      "D_004B8D10"
+    ],
+    "merge_data/d_004B8D30": [
+      "D_004B8D30"
+    ],
+    "merge_data/d_004B8D60": [
+      "D_004B8D60"
     ],
     "merge_data/d_004B8D80": [
       "D_004B8D80",

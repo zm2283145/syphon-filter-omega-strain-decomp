@@ -3273,7 +3273,7 @@
   {
    "name": "PtrVector_Erase_32DA80",
    "symbol": "PtrVector_Erase_32DA80",
-   "unit": "main/GuiKeyboard/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00335380",
    "us_address": "0x0032DA80",
    "size": 272,
@@ -3282,7 +3282,7 @@
   {
    "name": "Vector_Insert_32DBA0",
    "symbol": "Vector_Insert_32DBA0",
-   "unit": "main/GuiKeyboard/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x00335490",
    "us_address": "0x0032DBA0",
    "size": 1200,
@@ -3291,7 +3291,7 @@
   {
    "name": "ConcreteWidgetClassRep_GuiKeyboard_Create",
    "symbol": "ConcreteWidgetClassRep_GuiKeyboard_Create",
-   "unit": "main/GuiKeyboard/GuiKeyboard_2",
+   "unit": "SFOGame/Source/GuiKeyboard",
    "region_address": "0x003361C0",
    "us_address": "0x0032E070",
    "size": 172,
@@ -7780,12 +7780,6 @@
    "unit": "lib/libezctl/libezctl",
    "region_address": "0x003645E0",
    "size": 184
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/GuiKeyboard/GuiKeyboard_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",

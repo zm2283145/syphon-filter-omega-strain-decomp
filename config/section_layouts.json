@@ -275,6 +275,16 @@
     ],
     "merge_data/d_004E00C0": [
       "D_004E00C0"
+    ],
+    "merge_data/d_004BD800": [
+      "@371",
+      "@372"
+    ],
+    "merge_data/d_004BD840": [
+      "@524"
+    ],
+    "merge_data/d_004BDC80": [
+      "@419"
     ]
   },
   "main/scriptManager/scriptManager": {
@@ -561,18 +571,6 @@
     ],
     "merge_data/d_0049AE90": [
       "D_0049AE90"
-    ]
-  },
-  "Libs/SFOLib/Source/scriptManager_18": {
-    "merge_data/d_004BD800": [
-      "@132",
-      "@133"
-    ],
-    "merge_data/d_004BD840": [
-      "@285"
-    ],
-    "merge_data/d_004BDC80": [
-      "@180"
     ]
   },
   "Libs/SFOLib/Source/DME_3": {

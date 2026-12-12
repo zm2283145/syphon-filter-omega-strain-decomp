@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 189: Combine five scriptManager files
+
+Part 11 now includes parts 13, 18, 4 and 25 in retail address order.
+The 37 functions share interpreter, handler and callback declarations.
+Keep the five data pieces at their existing addresses. The two copies
+of the AllocGuard destructor in parts 11 and 18 become one emission
+at the same regional address. No credited function was lost.
+
+The inventory has 564 active game files and 293 joins remaining.
+212 of 271 named modules are in one file. The US executable matches
+retail byte for byte and 307 tests pass. PAL retains 485 region-specific
+matches and Korea retains 739. Both hunk preflights, both Korean data
+anchors and all 8,466 physical data statuses per region are preserved.
+All three full reports have 3,209 units and unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round189`.
+
 ## Round 188: Match three Korean keyframe updates and extend script scheduling
 
 Korean round 25 matches the float, cXyz and tRGB keyframe updates.

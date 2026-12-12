@@ -206,9 +206,9 @@ These totals do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,212 / 3,213 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,025 / 339,664 | 3,048 / 3,213 |
-| `SCKA_200.32` | 14,316 / 14,342 | 3,629,816 / 3,659,108 | 329,294 / 339,664 | 3,011 / 3,213 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,208 / 3,209 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,025 / 339,664 | 3,044 / 3,209 |
+| `SCKA_200.32` | 14,316 / 14,342 | 3,629,816 / 3,659,108 | 329,294 / 339,664 | 3,007 / 3,209 |
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.

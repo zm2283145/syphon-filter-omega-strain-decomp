@@ -5487,7 +5487,7 @@
   {
    "name": "cScriptInterpreter_removeString",
    "symbol": "cScriptInterpreter_removeString",
-   "unit": "Libs/SFOLib/Source/scriptManager_18",
+   "unit": "Libs/SFOLib/Source/scriptManager_11",
    "region_address": "0x00405760",
    "us_address": "0x003E00E0",
    "size": 404,
@@ -5496,7 +5496,7 @@
   {
    "name": "cScriptInterpreter_findFunc_FuncDefInitP",
    "symbol": "cScriptInterpreter_findFunc_FuncDefInitP",
-   "unit": "Libs/SFOLib/Source/scriptManager_25",
+   "unit": "Libs/SFOLib/Source/scriptManager_11",
    "region_address": "0x00406420",
    "us_address": "0x003E0D90",
    "size": 440,
@@ -6935,12 +6935,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/scriptManager_11",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_18",
    "region_address": "0x0012F7A0",
    "size": 120
   },

@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/scriptManager: 2 files, 003DF710-003DF920
+ * Libs/SFOLib/Source/scriptManager: 31 files, 003DF710-003E0D90
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -9,25 +9,22 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-
-
-
-
-
 #include "types.h"
 #include "alloc_guard.h"
 /* cScriptInterpreter_callScheduledFunction */
-struct Pt2_ArgType { int type; };
-struct Pt2_Handler { char* name; char pad4[0xC]; Pt2_ArgType** argTypes; };
-struct Pt2_Interp { char pad[0x4EA0]; int ctx; };
+typedef struct Pt2_ArgType { int type; } Pt2_ArgType;
+typedef struct Pt2_Handler { char* name; char pad4[0xC]; Pt2_ArgType** argTypes; char pad14[4]; int script; int (*native)(int*, int); } Pt2_Handler;
+typedef struct Pt2_Interp { char pad[0x4E68]; int cur; char pad4E6C[0x34]; int ctx; } Pt2_Interp;
 struct Pt2_TInfo { char pad[0x45]; unsigned char owned; char pad46[6]; unsigned char isObj; };
 struct Pt2_RObj { virtual void Destroy(int); };
 extern "C" {
 extern char D_004BD4C0[];
-void cScriptInterpreter_error(Pt2_Interp*, char*, char*);
+void cScriptInterpreter_error(void*, const char*, ...);
 Pt2_TInfo* cScriptBase_getClass(int);
-int cScriptInterpreter_UseIdInsteadOfPointer(Pt2_Interp*, Pt2_Handler*, Pt2_TInfo*);
-int cScriptInterpreter_getObjPtr(int);
+struct LevelOwner;
+int cScriptInterpreter_UseIdInsteadOfPointer(void*, LevelOwner*, void*);
+struct Pt2_SObj;
+Pt2_SObj* cScriptInterpreter_getObjPtr(unsigned int);
 int cScriptInterpreter_callFunction(Pt2_Interp*, Pt2_Handler*, int*, int);
 void cMemMan_Deallocate(int, void*, char*, int);
 }
@@ -59,7 +56,7 @@ extern "C" int cScriptInterpreter_callScheduledFunction(Pt2_Interp* in, Pt2_Hand
                 int t = PT2_ARGTYPES(h)[i]->type;
                 if (t >= 100) {
                     Pt2_TInfo* ti = cScriptBase_getClass(t);
-                    if (ti && ti->isObj && !cScriptInterpreter_UseIdInsteadOfPointer(in, h, ti)) *a = cScriptInterpreter_getObjPtr(*a);
+                    if (ti && ti->isObj && !cScriptInterpreter_UseIdInsteadOfPointer(in, (LevelOwner*)h, ti)) *a = (int)cScriptInterpreter_getObjPtr(*a);
                 }
                 i++;
                 a++;
@@ -68,7 +65,7 @@ extern "C" int cScriptInterpreter_callScheduledFunction(Pt2_Interp* in, Pt2_Hand
         ret = cScriptInterpreter_callFunction(in, h, args, n);
         j = 0;
         if (j < n) {
-            
+
             do {
                 int t = PT2_ARGTYPES(h)[j]->type;
                 if (t >= 100) {
@@ -92,8 +89,10 @@ static inline void merge_flush_func_003DF710(void) {} /* merge_units */
 typedef struct F1SEv { int owner; unsigned char b4; unsigned char b5; char pad6[2]; void* vt; int* args; int count; int x14; int x18; } F1SEv;
 extern "C" {
 extern char D_004D9DE0[];
-extern "C" void SchedCallback_dtor();
-extern "C" void SchedCallback_Call();
+struct Ev;
+extern "C" Ev* SchedCallback_dtor(Ev*, short);
+struct ScriptEvent;
+extern "C" void SchedCallback_Call(ScriptEvent*);
 extern "C" void cCBData_IsReferencing();
 void * const D_004E00C0[8] = { (void*)0x0, (void*)0x0, (void*)SchedCallback_dtor, (void*)cCBData_IsReferencing, (void*)SchedCallback_Call, (void*)0x0, (void*)0x0, (void*)0x0 };
 void* cMemMan_Allocate(int, int, char*, int);
@@ -121,3 +120,964 @@ extern "C" F1SEv* SchedCallback_ctor(F1SEv* self, int owner, int x14, int* args,
 static inline void merge_flush_func_003DF920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003DF920 */
+
+#include "scriptManager_types.h"
+
+typedef struct ScheduleNode { char pad[0x10]; void* event; } ScheduleNode;
+typedef struct ScheduleIterator { ScheduleNode* p; } ScheduleIterator;
+extern char D_0055A0F0[];
+extern void std_tree_pair_int_value_compare_find_intR_2(ScheduleIterator* out, void* map, int* key);
+void std_tree_pair_int_value_compare_begin_void(ScheduleIterator* out, Tree* t);
+extern void std_map_int_SchedCallbackPtr_end(ScheduleIterator* out, void* map);
+extern ScheduleIterator* cAssocArray_int_SchedCallbackPtr_Iterator_ctor(ScheduleIterator* dst, ScheduleIterator* src);
+extern void nCallback_RemoveCallback(void* ev);
+extern void std_red_black_tree_1_increment(ScheduleIterator* it);
+extern void std_tree_pair_int_value_compare_erase_tree_2(void* map, ScheduleIterator* it);
+/* merge_units: begin func_003DFA40 */
+#pragma push /* merge_units */
+typedef struct ScriptEvent {
+    char pad00[0xC];
+    int a;        /* 0x0C */
+    int b;        /* 0x10 */
+    int script;   /* 0x14 */
+    int c;        /* 0x18 */
+    int key;      /* 0x1C */
+} ScriptEvent;
+
+extern char D_00555070[];
+
+/* Runs the event and removes it from the pending-event map. */
+void SchedCallback_Call(ScriptEvent* ev) {
+    ScheduleNode* it;
+    ScheduleIterator end;
+    ScheduleIterator found;
+    ScheduleIterator eraseIt;
+    ScheduleIterator endRaw;
+    cScriptInterpreter_callScheduledFunction((struct Pt2_Interp*)D_00555070, (struct Pt2_Handler*)ev->script, (int*)ev->a, ev->b, ev->c);
+    std_tree_pair_int_value_compare_find_intR_2(&found, D_0055A0F0, &ev->key);
+    it = found.p;
+    std_map_int_SchedCallbackPtr_end(&endRaw, D_0055A0F0);
+    cAssocArray_int_SchedCallbackPtr_Iterator_ctor(&end, &endRaw);
+    if ((it == end.p) ^ 1) {
+        eraseIt.p = it;
+        std_tree_pair_int_value_compare_erase_tree_2(D_0055A0F0, &eraseIt);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFA40(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFA40 */
+
+/* merge_units: begin func_003DFAE0 */
+#pragma push /* merge_units */
+extern void Script_ClearSchedules_3DFB20(void);
+
+ScheduleIterator* cAssocArray_int_SchedCallbackPtr_Iterator_ctor(ScheduleIterator* dst, ScheduleIterator* src) {
+    dst->p = src->p;
+    return dst;
+}
+
+void std_map_int_SchedCallbackPtr_end(ScheduleIterator* out, void* map) {
+    out->p = (ScheduleNode*)&((Tree*)map)->header;
+}
+
+int Script_ClearSchedules(void) {
+    Script_ClearSchedules_3DFB20();
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFAE0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFAE0 */
+
+/* merge_units: begin func_003DFB20 */
+#pragma push /* merge_units */
+#pragma bool off
+static inline int ScheduleIteratorsDiffer(ScheduleIterator* a, ScheduleIterator* b) { return (a->p == b->p) ^ 1; }
+void Script_ClearSchedules_3DFB20(void) {
+    ScheduleIterator it;
+    ScheduleIterator end;
+    ScheduleIterator b;
+    ScheduleIterator tmp;
+    ScheduleIterator e;
+    std_tree_pair_int_value_compare_begin_void(&b, (Tree*)D_0055A0F0);
+    it.p = b.p;
+    while (std_map_int_SchedCallbackPtr_end(&e, D_0055A0F0), cAssocArray_int_SchedCallbackPtr_Iterator_ctor(&end, &e), ScheduleIteratorsDiffer(&it, &end)) {
+        ScheduleNode* old;
+        nCallback_RemoveCallback(it.p->event);
+        old = it.p;
+        std_red_black_tree_1_increment(&it);
+        tmp.p = old;
+        std_tree_pair_int_value_compare_erase_tree_2(D_0055A0F0, &tmp);
+    }
+}
+static inline void merge_flush_func_003DFB20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFB20 */
+
+/* merge_units: begin func_003DFBF0 */
+#pragma push /* merge_units */
+void std_tree_pair_int_value_compare_begin_void(ScheduleIterator* out, Tree* t) {
+    out->p = (ScheduleNode*)t->leftmost;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFBF0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFBF0 */
+
+/* merge_units: begin func_003DFC00 */
+#pragma push /* merge_units */
+extern void Script_Reschedule_3DFC40(int target, float delay);
+
+/* Script native: reschedules target args[0] after args[1] seconds. */
+int Script_Reschedule(ScriptArg* args)
+{
+    volatile int target;
+    volatile int delay;
+    delay = args[1].i;
+    target = args[0].i;
+    Script_Reschedule_3DFC40(target, *(float*)&delay);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFC00(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFC00 */
+
+/* merge_units: begin func_003DFC40 */
+#pragma push /* merge_units */
+#pragma bool off
+
+static inline int ScheduleNodesDiffer(ScheduleNode* a, ScheduleNode* b) { return (a == b) ^ 1; }
+
+/* Reschedules a registered script timer to fire after the given seconds. */
+void Script_Reschedule_3DFC40(int id, float seconds)
+{
+    ScheduleIterator cend;
+    ScheduleIterator it;
+    ScheduleIterator end;
+    int key[1];
+    ScheduleNode* node;
+    key[0] = id;
+    std_tree_pair_int_value_compare_find_intR_2(&it, D_0055A0F0, key);
+    node = it.p;
+    std_map_int_SchedCallbackPtr_end(&end, D_0055A0F0);
+    cAssocArray_int_SchedCallbackPtr_Iterator_ctor(&cend, &end);
+    if (ScheduleNodesDiffer(node, cend.p)) {
+        *(int*)node->event = (int)(1000.0f * seconds);
+    }
+}
+static inline void merge_flush_func_003DFC40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFC40 */
+
+/* merge_units: begin func_003DFCE0 */
+#pragma push /* merge_units */
+extern void Script_Unschedule(int id);
+
+/* Script native: Unschedule(args[0]). volatile mirrors the original stack temporary. */
+int Script_UnscheduleThunk(ScriptArg* args) {
+    volatile int id = args[0].i;
+    Script_Unschedule(id);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFCE0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFCE0 */
+
+/* merge_units: begin func_003DFD10 */
+#pragma push /* merge_units */
+/* Unschedule(id): removes a pending scheduled event. */
+void Script_Unschedule(int id) {
+    ScheduleNode* it;
+    ScheduleIterator end;
+    ScheduleIterator found;
+    ScheduleIterator eraseIt;
+    ScheduleIterator endRaw;
+    int key;
+    key = id;
+    std_tree_pair_int_value_compare_find_intR_2(&found, D_0055A0F0, &key);
+    it = found.p;
+    std_map_int_SchedCallbackPtr_end(&endRaw, D_0055A0F0);
+    cAssocArray_int_SchedCallbackPtr_Iterator_ctor(&end, &endRaw);
+    if ((it == end.p) ^ 1) {
+        nCallback_RemoveCallback(it->event);
+        eraseIt.p = it;
+        std_tree_pair_int_value_compare_erase_tree_2(D_0055A0F0, &eraseIt);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFD10(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFD10 */
+
+/* merge_units: begin func_003DFDA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "types.h"
+#include "alloc_guard.h"
+#pragma inline_depth(12)
+#pragma opt_strength_reduction off
+struct Param { int kind; };
+struct Desc { char pad[0x10];Param**p; };
+struct Ev { int x0,x4;void*vtable;char*args;int count;Desc*desc; };
+extern "C" {
+extern char D_004BD4C0[]; extern char D_004D9DE0[]; extern void* const D_004E00C0[];
+void cMemMan_Deallocate(int,void*,char*,int);void operator_delete(void*);
+}
+static inline void Free(void*p,int line){AllocGuard g;cMemMan_Deallocate(0,p,D_004BD4C0,line);}
+extern "C" Ev* SchedCallback_dtor(Ev*self,short flag){
+ if(self){
+ self->vtable=((char*)D_004E00C0);
+ int i=0,off;
+ if(0<self->count){off=0;do {
+ if(self->desc->p[i]->kind==3){void*p=*(void**)(self->args+off);Free(p,0x6df);}
+ ++i;off+=4;
+ }while(i<self->count);}
+ void*p=self->args;if(p)Free(p,0x6e3);
+ if(self)self->vtable=D_004D9DE0;
+ if(flag>0)operator_delete(self);
+ }
+ return self;
+}
+static inline void merge_flush_func_003DFDA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFDA0 */
+
+/* merge_units: begin func_003DFF80 */
+#pragma push /* merge_units */
+#include "scriptManager_types.h"
+
+/* Script native placeholder for invalid argument lists; does nothing. */
+void cScriptInterpreter_error(void* a, const char* b, ...)
+{
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFF80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFF80 */
+
+/* merge_units: begin func_003DFFB0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Script evaluation stack (ScriptManager+0x4E70, grows downwards).
+ */
+
+extern void cScriptInterpreter_pushInt(ScriptManager* self, int value);
+extern int cScriptInterpreter_popInt(ScriptManager* self);
+
+/* Pops a float. volatile mirrors the original stack temporary. */
+float cScriptInterpreter_popFloat(ScriptManager* self) {
+    volatile int bits = cScriptInterpreter_popInt(self);
+    return *(float*)&bits;
+}
+
+/* Pops an int word. */
+int cScriptInterpreter_popInt(ScriptManager* self) {
+    return *self->sp++;
+}
+
+/* Pushes a float. volatile mirrors the original stack temporary. */
+void cScriptInterpreter_pushFloat(ScriptManager* self, float value) {
+    volatile float bits = value;
+    cScriptInterpreter_pushInt(self, *(int*)&bits);
+}
+
+void cScriptInterpreter_pushInt(ScriptManager* self, int value) {
+    self->sp = self->sp - 1;
+    *self->sp = value;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003DFFB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003DFFB0 */
+
+/* merge_units: begin func_003E0040 */
+#pragma push /* merge_units */
+typedef struct EnumMember3E0 { int value; char* name; int unk8; } EnumMember3E0;
+typedef struct Enum3E0 { char pad00[0x8]; int count; EnumMember3E0* members; } Enum3E0;
+typedef struct Vec3E0 { int pad0; int count; Enum3E0** data; } Vec3E0;
+extern Vec3E0* D_00554F30;
+#pragma opt_strength_reduction off
+char* cScriptInterpreter_getEnumValString(void* script, int id, int value)
+{
+    Enum3E0* e;
+    int i;
+    int n;
+    if (id < 10) return "ERROR: invalid enum Id";
+    i = id - 10;
+    e = D_00554F30->data[i];
+    n = e->count;
+    i = 0;
+    if (i < n) do {
+        if (value == e->members[i].value) return (*(EnumMember3E0* volatile*)&e->members)[i].name;
+        i++;
+    } while (i < n);
+    return "ERROR: invalid value";
+}
+static inline void merge_flush_func_003E0040(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0040 */
+
+/* merge_units: begin func_003E00E0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
+int cMemMan_Deallocate();
+#endif /* merge_units */
+
+#pragma cplusplus on
+typedef struct S3E00 { void* buf; } S3E00;
+typedef struct M3E00 { char pad[0x18]; char vec[4]; int n; S3E00** items; } M3E00;
+extern "C" {
+extern void std_vector_pod_int_resize(char*, int, int*);
+extern char D_004BD4C0[];
+}
+#pragma opt_strength_reduction off
+extern "C" void cScriptInterpreter_removeString(M3E00* m, S3E00* s) {
+    int z[1];
+    void* buf = s->buf;
+    int i, n;
+#if REGION_KOR
+    S3E00** e;
+#endif
+    if (buf) {
+        AllocGuard g;
+        cMemMan_Deallocate(0, buf, "scriptManager.hh", 0x90);
+    }
+    n = m->n - 1;
+#if REGION_KOR
+    i = 0;
+    if (i <= n) {
+        S3E00*** pi = &m->items;
+        do {
+            e = &(*pi)[i];
+            if (*e == s) {
+                *e = (*pi)[n];
+                n--;
+            }
+        } while (++i <= n);
+    }
+#else
+    for (i = 0; n >= i; i++) {
+        if (m->items[i] == s) {
+            m->items[i] = m->items[n];
+            n--;
+        }
+    }
+#endif
+    z[0] = 0;
+    std_vector_pod_int_resize(m->vec, n + 1, z);
+    {
+        AllocGuard g;
+        cMemMan_Deallocate(0, s, D_004BD4C0, 0x683);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E00E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E00E0 */
+
+/* merge_units: begin func_003E0270 */
+#pragma push /* merge_units */
+typedef struct E0270 { void* key; } E0270;
+typedef struct T0270 { char pad[0x1C]; int count; E0270** items; } T0270;
+static inline int IsZ_0270(int v) { return (v != 0) ^ 1; }
+#pragma opt_rotateloops off
+#pragma opt_strength_reduction off
+E0270* cScriptInterpreter_findString(T0270* t, void* key)
+{
+    int i;
+    int n = t->count;
+    E0270** items = t->items;
+    for (i = 0; !IsZ_0270(((int*)items)[i]) && i < n; i++) {
+        if (items[i]->key != key) continue;
+        return ((volatile T0270*)t)->items[i];
+    }
+    return 0;
+}
+#pragma opt_rotateloops reset
+#pragma opt_strength_reduction reset
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E0270(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0270 */
+
+/* merge_units: begin func_003E02F0 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+#if 0 /* merge_units */
+int Alloc_Lock(int);
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+int EnableIntc(int);
+#endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+int std_vector_StringPtr_push_back(char * , int **);
+#endif /* merge_units */
+int std_vector_StringPtr_push_back(); /* merge_units */
+
+int cScriptBase_myStrdup(int);
+#if 0 /* merge_units */
+extern char D_004BD4C0;
+#endif /* merge_units */
+#define D_004BD4C0 (*(char*)&D_004BD4C0) /* merge_units */
+
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+
+int cScriptInterpreter_allocString(char * arg0, int arg1) {
+    int temp_s0;
+    int *sp4C;
+    int *temp_s2;
+
+    if (g_ProfileLockEnabled != 0) {
+        Alloc_Lock(9);
+    }
+    g_ProfileLockDepth += 1;
+    temp_s2 = (int*)cMemMan_Allocate(0, 0xC, &D_004BD4C0, 0x66E);
+    if (g_ProfileLockEnabled != 0) {
+        EnableIntc(9);
+    }
+    g_ProfileLockDepth -= 1;
+    if (temp_s2 != NULL) {
+        temp_s0 = F_(arg0, 0x4E7C, int);
+        F_(temp_s2, 0x0, int) = cScriptBase_myStrdup(arg1);
+        F_(temp_s2, 0x4, int) = 0;
+        F_(temp_s2, 0x8, int) = temp_s0;
+    }
+    sp4C = temp_s2;
+    std_vector_StringPtr_push_back(arg0 + 0x18, &sp4C);
+    return *sp4C;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef D_004BD4C0 /* merge_units */
+static inline void merge_flush_func_003E02F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E02F0 */
+
+/* merge_units: begin func_003E03D0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
+
+/* push_back: inserts one value at the end. */
+int std_vector_StringPtr_push_back(PtrVec* v, int value) {
+    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
+}
+
+void cScriptInterpreter_setInstructionPtr(ScriptManager* self, int value) {
+    self->unk4E68 = value;
+}
+static inline void merge_flush_func_003E03D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E03D0 */
+
+/* merge_units: begin func_003E0400 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* cScriptInterpreter_getObjPtr */
+struct Pt2_ObjId { unsigned int v; int Hi() const { return (v & 0xFF0000) >> 16; } int Lo() const { return v & 0xFFFF; } };
+struct Pt2_SObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual Pt2_SObj* Resolve(); };
+extern "C" {
+Pt2_SObj* nGobjManager_LookupGOBJ_cObjectIdR(const Pt2_ObjId&);
+void cScriptBase_sm_printf(char*, int, int);
+}
+extern "C" Pt2_SObj* cScriptInterpreter_getObjPtr(unsigned int id) {
+    Pt2_ObjId key;
+    unsigned char direct;
+    Pt2_SObj* o;
+    direct = !((id & 0x80000000) != 0);
+    key.v = id & 0x7FFFFFFF;
+    o = nGobjManager_LookupGOBJ_cObjectIdR(key);
+    if (!o) {
+        if (key.Hi() || key.Lo()) cScriptBase_sm_printf("gobj (%d/%d) not found", key.Hi(), key.Lo());
+    } else if (direct) {
+        o = o->Resolve();
+    }
+    return o;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E0400(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0400 */
+
+/* merge_units: begin func_003E04C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+class D2_ScriptObj {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual int* GetId();
+    int f4;
+    int f8;
+    int fC;
+};
+struct D2_SObj : public D2_ScriptObj { };
+extern "C" int cScriptInterpreter_PackPtr(D2_ScriptObj* obj) {
+    int id = -1;
+    if (obj != 0) {
+        id = *obj->GetId();
+        if (id == obj->fC) id |= 0x80000000;
+    }
+    return id;
+}
+#pragma cplusplus reset
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E04C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E04C0 */
+
+/* merge_units: begin func_003E0510 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vslot_pad.h"
+/* cScriptInterpreter_callEvent_cSystemP_cMessageP_charP_int_etc: cScriptInterpreter::callEvent(cSystem*, const cMessage*, const char*, int, bool)
+ * dispatch a message to matching event handlers (instance / instance-var / group / class) */
+struct CeObjId { unsigned int id : 31; unsigned int hi : 1; };
+struct CeSubScript { char pad0[0x64]; unsigned char mEnabled; };
+struct CeVars { char pad0[0x8]; int type; };
+struct CeSys {
+    VPAD2(a) virtual CeObjId* GetObjectId(); virtual int v14(); VPAD4(b) VPAD2(c) VPAD1(d) virtual int GetRegType();
+    char pad4[0x18 - 0x4]; CeVars* mScriptVars;
+};
+struct CeMsg { VPAD2(a) VPAD1(b) virtual int GetType(); };
+struct CeFunc {
+    char pad0[0x8]; char mParamVec[0x24 - 0x8];
+    CeSubScript* mEnabler; int mInstanceId; CeObjId** mInstanceVar; void*** mGroup; int pad34; int mRefCnt;
+    int pad3C; unsigned char mIsAlsoEvent;
+};
+struct CeArr { int pad0; int count; CeFunc** data; };
+struct CeNode { char pad0[0x10]; CeArr* flist; };
+struct CeIt { CeNode* n; };
+struct CeClass { char pad0[0x40]; int parent; };
+struct CeInterp { char pad0[0x4E5C]; void* mMessageHandlers; };
+#pragma opt_strength_reduction off
+extern "C" {
+void std_tree_pair_int_value_compare_cAllocator_pair_find_intR(CeIt* out, void* tree, const int* key);
+void std_map_int_cArray_FuncDefPtrPtr_cAllocator_pair_end(CeIt* out, void* tree);
+void cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor(CeIt* out, CeIt* src);
+int** cArray_intPtr_opIndex_int(void* arr, int i);
+int cGroup_Contains(void* grp, CeSys* g);
+
+void cScriptInterpreter_callEvent_FuncDefP_cSystemP_cMessageP(CeInterp* self, CeFunc* f, CeSys* g, CeMsg* msg);
+
+unsigned char cScriptInterpreter_callEvent_cSystemP_cMessageP_charP_int_etc(CeInterp* self, CeSys* g, CeMsg* msg, const char* name, int arg, unsigned char doAlso)
+{
+    CeFunc* classEvent = 0;
+    CeFunc* instEvent = 0;
+    CeFunc* instVarEvent = 0;
+    CeFunc* instGroupEvent = 0;
+    int classDepth = 1000;
+    CeObjId* idptr = g->GetObjectId();
+    unsigned char instVarHasEnabler = 0;
+    unsigned char instGroupHasEnabler = 0;
+    unsigned char classHasEnabler = 0;
+    unsigned char called = 0;
+    int msgType = msg->GetType();
+    int objid; if (idptr) objid = *(int*)idptr; else objid = -1;
+    int regThisType = g->GetRegType();
+    CeIt end, it, e0;
+    std_tree_pair_int_value_compare_cAllocator_pair_find_intR(&it, self->mMessageHandlers, &msgType);
+    CeNode* node = it.n;
+    std_map_int_cArray_FuncDefPtrPtr_cAllocator_pair_end(&e0, self->mMessageHandlers);
+    cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor(&end, &e0);
+    if (node == end.n)
+        return 0;
+    {
+        CeArr& flist = *node->flist;
+        int n = flist.count;
+        int i;
+        for (i = 0; i < n; i++) {
+            CeFunc* f = flist.data[i];
+            if (!f->mRefCnt || f->mIsAlsoEvent != doAlso)
+                continue;
+            CeSubScript* enabler = f->mEnabler;
+            unsigned char hasEnabler = enabler != 0;
+            if (enabler == 0 || enabler->mEnabled) {
+            if (f->mInstanceId >= 0) {
+                if (objid >= 0 && objid == f->mInstanceId) {
+                    if (doAlso) {
+                        cScriptInterpreter_callEvent_FuncDefP_cSystemP_cMessageP(self, f, g, msg);
+                        called = 1;
+                    } else {
+                        instEvent = f;
+                        if (hasEnabler)
+                            break;
+                    }
+                }
+            } else if (f->mInstanceVar) {
+                if (objid != -1 && objid == (**f->mInstanceVar).id) {
+                    if (doAlso) {
+                        cScriptInterpreter_callEvent_FuncDefP_cSystemP_cMessageP(self, f, g, msg);
+                        called = 1;
+                    } else if (!instVarEvent || hasEnabler > instVarHasEnabler) {
+                        instVarEvent = f;
+                        instVarHasEnabler = hasEnabler;
+                    }
+                }
+            } else if (f->mGroup) {
+                if (cGroup_Contains(**f->mGroup, g)) {
+                    if (doAlso) {
+                        cScriptInterpreter_callEvent_FuncDefP_cSystemP_cMessageP(self, f, g, msg);
+                        called = 1;
+                    } else if (!instGroupEvent || hasEnabler > instGroupHasEnabler) {
+                        instGroupEvent = f;
+                        instGroupHasEnabler = hasEnabler;
+                    }
+                }
+            } else if (!instEvent && !instVarEvent && !instGroupEvent && (classDepth || !classEvent)) {
+                int type = **cArray_intPtr_opIndex_int(f->mParamVec, 0);
+                CeVars* vars = g->mScriptVars;
+                int id = vars ? vars->type : -1;
+                int depth;
+                if (id < 0)
+                    id = regThisType;
+                for (depth = 0; id >= 0 && depth <= classDepth; depth++) {
+                    if (type == id && (depth < classDepth || hasEnabler > classHasEnabler)) {
+                        if (doAlso) {
+                            cScriptInterpreter_callEvent_FuncDefP_cSystemP_cMessageP(self, f, g, msg);
+                            called = 1;
+                        } else {
+                            classEvent = f;
+                            classDepth = depth;
+                            classHasEnabler = hasEnabler;
+                        }
+                        break;
+                    }
+                    id = ((CeClass*)cScriptBase_getClass(id))->parent;
+                }
+            }
+            }
+        }
+    }
+    if (!doAlso) {
+        CeFunc* func = classEvent;
+        if (instEvent) func = instEvent;
+        if (instVarEvent) func = instVarEvent;
+        if (instGroupEvent) func = instGroupEvent;
+        if (func) {
+            cScriptInterpreter_callEvent_FuncDefP_cSystemP_cMessageP(self, func, g, msg);
+            called = 1;
+        }
+    }
+    return called;
+}
+}
+static inline void merge_flush_func_003E0510(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0510 */
+
+/* merge_units: begin func_003E09C0 */
+#pragma push /* merge_units */
+#include "types.h"
+#pragma cplusplus on
+class E7Obj {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual int* Get();
+};
+struct E7S3 { int a; };
+struct E7S2 { E7S3* p; };
+struct E7S1 { E7S3* p; };
+struct E7Node { char pad[0x10]; E7S1* info; };
+extern "C" {
+void cScriptInterpreter_callEvent_FuncDefP_cSystemP_cMessageP(CeInterp* ctx_, CeFunc* n_, CeSys* obj_, CeMsg* val_) {
+    E7Obj* obj = (E7Obj*)obj_;
+    int val = (int)val_;
+    void* ctx = ctx_;
+    E7Node* n = (E7Node*)n_;
+    int args[2];
+    if (cScriptInterpreter_UseIdInsteadOfPointer(ctx, (LevelOwner*)n, cScriptBase_getClass(n->info->p->a))) {
+        args[0] = *obj->Get();
+    } else {
+        args[0] = (int)obj;
+    }
+    args[1] = val;
+    cScriptInterpreter_callFunction((Pt2_Interp*)ctx, (Pt2_Handler*)n, args, 2);
+}
+}
+static inline void merge_flush_func_003E09C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E09C0 */
+
+/* merge_units: begin func_003E0A70 */
+#pragma push /* merge_units */
+typedef struct LevelInfo {
+    char pad[0x8C];
+    int level;
+} LevelInfo;
+
+typedef struct LevelOwner {
+    char pad[0x20];
+    LevelInfo* info;
+} LevelOwner;
+
+extern int ClassDef_isController(void* arg);
+
+/* Returns ClassDef_isController(arg) as a byte when the owner's level is at least 8, else 0. */
+int cScriptInterpreter_UseIdInsteadOfPointer(void* self, LevelOwner* owner, void* arg) {
+    int result = 0;
+    LevelInfo* info = owner->info;
+    if (info && info->level > 7) {
+        result = (unsigned char)ClassDef_isController(arg);
+    }
+    return result;
+}
+static inline void merge_flush_func_003E0A70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0A70 */
+
+/* merge_units: begin func_003E0AB0 */
+#pragma push /* merge_units */
+/* cScriptInterpreter_callFunction */
+extern char D_004BD510[];
+
+extern int cScriptInterpreter_execute(Pt2_Interp*, Pt2_Handler*);
+
+#pragma opt_strength_reduction off
+int cScriptInterpreter_callFunction(Pt2_Interp* in, Pt2_Handler* h, int* args, int n) {
+    int i;
+    int* a;
+    if (h->script) {
+        for (i = 0; i < n; i++) cScriptInterpreter_pushInt((ScriptManager*)in, args[n - i - 1]);
+        in->cur = h->script;
+        return cScriptInterpreter_execute(in, h);
+    }
+    i = 0;
+    if (i < n) {
+        a = args;
+        do {
+            if (h->argTypes[i]->type >= 100 && *a < 1000) {
+                cScriptInterpreter_error(in, D_004BD510, i, h->name);
+                return 0;
+            }
+            i++;
+            a++;
+        } while (i < n);
+    }
+    return h->native(args, n);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E0AB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0AB0 */
+
+/* merge_units: begin func_003E0BE0 */
+#pragma push /* merge_units */
+typedef struct T0BE0 { char pad[0x3C]; unsigned char m3C; } T0BE0;
+#if 0 /* merge_units */
+extern T0BE0* cScriptInterpreter_findCls(int a);
+#endif /* merge_units */
+int cScriptInterpreter_findCls(); /* merge_units */
+#define cScriptInterpreter_findCls(...) ((T0BE0 *)cScriptInterpreter_findCls(__VA_ARGS__)) /* merge_units */
+
+T0BE0* cScriptInterpreter_findScriptObj(int a)
+{
+    T0BE0* p = cScriptInterpreter_findCls(a);
+    if (p && p->m3C)
+        return p;
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cScriptInterpreter_findCls /* merge_units */
+static inline void merge_flush_func_003E0BE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0BE0 */
+
+/* merge_units: begin func_003E0C30 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+int String_CompareNoCase(const char*, const char*);
+#if 0 /* merge_units */
+int **std_vector_ClassDefPtr_opIndex(char * , int);
+#endif /* merge_units */
+int * std_vector_ClassDefPtr_opIndex(); /* merge_units */
+#define std_vector_ClassDefPtr_opIndex(...) ((int * *)std_vector_ClassDefPtr_opIndex(__VA_ARGS__)) /* merge_units */
+
+extern char * D_00554F28;
+
+int cScriptInterpreter_findCls(int d0, int arg1) {
+    int i;
+    int n = F_(D_00554F28, 0x4, int);
+    for (i = 0; i < n; i++) {
+        if (String_CompareNoCase((const char*)arg1, (const char*)**std_vector_ClassDefPtr_opIndex(D_00554F28, i)) == 0) {
+            return *(int *)((char *)F_(D_00554F28, 0x8, int) + (i * 4));
+        }
+    }
+    return 0;
+}
+#undef std_vector_ClassDefPtr_opIndex /* merge_units */
+static inline void merge_flush_func_003E0C30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0C30 */
+
+/* merge_units: begin func_003E0CD0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+int* std_vector_ClassDefPtr_opIndex(PtrVec* v, int i) {
+    return v->data + i;
+}
+static inline void merge_flush_func_003E0CD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0CD0 */
+
+/* merge_units: begin func_003E0CE0 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+
+int* std_vector_EnumDefPtr_opIndex(PtrVec*, int);
+
+int cScriptInterpreter_findEnum(int d0, int arg1) {
+    int i;
+    int n = F_(D_00554F30, 0x4, int);
+    for (i = 0; i < n; i++) {
+        if (String_CompareNoCase((const char*)arg1, *(const char**)*std_vector_EnumDefPtr_opIndex((PtrVec*)D_00554F30, i)) == 0) {
+            return *(int *)((char *)F_(D_00554F30, 0x8, int) + (i * 4));
+        }
+    }
+    return 0;
+}
+static inline void merge_flush_func_003E0CE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0CE0 */
+/* merge_units: begin func_003E0D80 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+
+int* std_vector_EnumDefPtr_opIndex(PtrVec* v, int i) {
+    return v->data + i;
+}
+static inline void merge_flush_func_003E0D80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0D80 */
+
+/* merge_units: begin func_003E0D90 */
+#pragma push /* merge_units */
+typedef struct Vec_E0D90 { int x0; int count; struct Ent_E0D90** data; } Vec_E0D90;
+typedef struct Ent_E0D90 {
+    char* name; int x4; int x8; int count; int** arr; char p14[0x10];
+    int x24; int x28; int x2C; int x30; int x34; int x38; int x3C; unsigned char x40;
+} Ent_E0D90;
+typedef struct Desc_E0D90 {
+    char* name; int x4; int count; int xC; char p10[8]; unsigned char x18; char p19[3];
+    int vals[20]; int x6C; int x70; int x74;
+} Desc_E0D90;
+extern Vec_E0D90* D_00554F20;
+int String_CompareNoCase(const char*, const char*);
+#pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object (x0, count, data) with an unsigned index; the address of its data pointer is hoisted out of the loop. */
+typedef struct A_E0D90 { int x0; int count; void** data; } A_E0D90;
+static inline void* AAt_E0D90(A_E0D90* a, unsigned int i) { return a->data[i]; }
+#define ARR_E0D90(e, j) ((__typeof__((e)->arr[0]))AAt_E0D90((A_E0D90*)((char*)(e) + 8), j))
+#else
+#define ARR_E0D90(e, j) ((e)->arr[j])
+#endif
+Ent_E0D90* cScriptInterpreter_findFunc_FuncDefInitP(void* self, Desc_E0D90* d) {
+    char* name = d->name;
+    int count = d->count;
+    int* vals = d->vals;
+    int x6C = d->x6C;
+    int x70 = d->x70;
+    int xC = d->xC;
+    int x74 = d->x74;
+    int i;
+    int n = D_00554F20->count;
+    for (i = 0; i < n; i++) {
+        Ent_E0D90* e = D_00554F20->data[i];
+        if (e->x38 != 0 && e->x40 == d->x18 && count == e->count &&
+            String_CompareNoCase(e->name, name) == 0 && x70 == e->x2C &&
+            xC == e->x28 && x6C == e->x24 && x74 == e->x30) {
+            unsigned char ok = 1;
+            int j;
+            int* p;
+            for (j = 0, p = vals; j < count && ok; p++, j++) {
+                if (*p != *ARR_E0D90(e, j)) ok = 0;
+            }
+            if (ok) return e;
+        }
+    }
+    return 0;
+}
+#pragma opt_strength_reduction reset
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E0D90(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0D90 */
+
+/* merge_units: begin func_003E0F50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma push
+#pragma bool off
+#pragma inline_depth(12)
+struct Func { char* name; char pad4[8]; int type; char pad10[0x24]; unsigned char defined; char pad35[3]; int body; };
+struct Ft { Func** p; };
+extern "C" {
+Ft std_vector_FuncDefPtr_begin(void*);
+Ft std_vector_FuncDefPtr_end(void*);
+void cArray_FuncDefPtr_Iterator_ctor(Ft*,const Ft*);
+#if 0 /* merge_units */
+extern void* D_00554F20;
+#endif /* merge_units */
+#define D_00554F20 (*(void **)&D_00554F20) /* merge_units */
+
+}
+struct FE:Ft { FE(const Ft& i) { cArray_FuncDefPtr_Iterator_ctor(this,&i); } };
+static inline FE beginF() { return FE(std_vector_FuncDefPtr_begin(D_00554F20)); }
+static inline FE endF() { return FE(std_vector_FuncDefPtr_end(D_00554F20)); }
+static inline int neqF(const Ft& a,const Ft& b) { return (a.p == b.p)^1; }
+extern "C" Func* cScriptInterpreter_findFunc_charP_int(void* self, char* name, int type) {
+    Ft f=beginF();
+    while(neqF(f,endF())) {
+        Func* p=*f.p;
+        if(p->defined && p->body && type == p->type && !String_CompareNoCase(p->name, name)) return *f.p;
+        f.p++;
+    }
+    return 0;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E0F50(void) {}
+#undef D_00554F20 /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E0F50 */

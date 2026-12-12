@@ -704,7 +704,6 @@ segments:
       - [0x1675B0, c, SFOGame/Source/scriptUtils]
       - [0x167690, c, SFOGame/Source/scriptUtils_2]
       - [0x167980, c, SFOGame/Source/scriptUtils_5]
-      - [0x1680E0, c, SFOGame/Source/scriptUtils_12]
       - [0x168270, c, SFOGame/Source/scriptUtils_13]
       - [0x1683B0, c, SFOGame/Source/scriptUtils_6]
       - [0x169070, c, SFOGame/Source/scriptUtils_20]

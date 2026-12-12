@@ -713,7 +713,15 @@ extern void GuiWidget_onGainFocus();
 extern void GuiWidget_onRender();
 extern void GuiWidget_onDeactivate();
 extern void GuiWidget_onActivate();
+#if REGION_KOR
+extern void GuiWidget_onRemove(void* self);
+void GuiKeyboard_onRemove(void* self)
+{
+    GuiWidget_onRemove(self);
+}
+#else
 extern void GuiWidget_onRemove();
+#endif
 extern void GuiWidget_Load();
 extern void * const D_004DE790[];
 extern void* std_vector_imp_dtor_13A040(void* p, short f);
@@ -752,7 +760,7 @@ O32ACD0* GuiKeyboard_dtor_2(O32ACD0* self, short del)
     }
     return self;
 }
-void * const D_004DE790[24] = { (void*)0x0, (void*)0x0, (void*)GuiKeyboard_dtor_2, (void*)GuiKeyboard_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiKeyboard_Wake, (void*)GuiKeyboard_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiKeyboard_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiKeyboard_Update, (void*)GuiKeyboard_HandleEvent, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiKeyboard_GetClassName, (void*)GuiKeyboard_IsClass, (void*)0x0 };
+void * const D_004DE790[24] = { (void*)0x0, (void*)0x0, (void*)GuiKeyboard_dtor_2, (void*)GuiKeyboard_onAdd, (void*)REGION_KSEL(GuiWidget_onRemove, GuiKeyboard_onRemove), (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiKeyboard_Wake, (void*)GuiKeyboard_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiKeyboard_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiKeyboard_Update, (void*)GuiKeyboard_HandleEvent, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiKeyboard_GetClassName, (void*)GuiKeyboard_IsClass, (void*)0x0 };
 static inline void merge_flush_GuiKeyboard_32ACD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiKeyboard_32ACD0 */
@@ -1405,6 +1413,38 @@ static inline unsigned char Btn_BA10(Ev_BA10* e, int b) { unsigned char r = 0; i
 static inline unsigned char Plain_BA10(Ev_BA10* e, int b) { unsigned char r = 0; if (Btn_BA10(e, b) && e->b6 == 0) r = 1; return r; }
 
 
+#if REGION_KOR
+extern "C" unsigned short KOR_00423330(unsigned char ch);
+extern "C" unsigned char KOR_005390A0[];
+static inline int EncodeKey_BA10(char* buf, unsigned int code)
+{
+    int n;
+    int i;
+    if (code < 0x80) {
+        KOR_005390A0[0] = code;
+        n = 1;
+    } else {
+        if (code < 0x800) n = 2;
+        else if (code < 0x10000) n = 3;
+        else if (code < 0x200000) n = 4;
+        else if (code < 0x4000000) n = 5;
+        else if (code < 0x8000000) n = 6;
+        else return 0;
+        KOR_005390A0[0] = ((1 << n) - 1) << (8 - n);
+        KOR_005390A0[0] += (unsigned char)(code >> (6 * (n - 1)));
+        for (i = 1; i < n; i++) {
+            KOR_005390A0[i] = 0x80 + ((code >> (6 * (n - 1 - i))) & 0x3F);
+        }
+    }
+    if (n <= 16) {
+        for (int j = 0; j < n; j++) buf[j] = KOR_005390A0[j];
+        return n;
+    } else {
+        return -n;
+    }
+}
+#endif
+
 extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
 {
     Wid_BA10* w;
@@ -1436,7 +1476,7 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
             GuiWidget_SendMessage(*pw, Gui_Canvas(), 0x10, 6, 0);
             Gui_Canvas()->flags &= ~0x40;
         } else if (ev->b6 == 1) {
-            Gui_Canvas()->flags |= 0x40;
+            Gui_Canvas()->flags |= REGION_KSEL(0x40, 0x20);
         }
     }
     if (w) {
@@ -1474,8 +1514,13 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
             self->curEntry = 0;
             break;
         case 0x2A:
+#if REGION_KOR
+            self->curEntry = 0;
+            if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);
+#else
             if (m) GuiTextEditWidget_RemoveCharAtCursor(m, 0);
             self->curEntry = 0;
+#endif
             break;
         case 0x4C:
             if (m) GuiTextEditWidget_RemoveCharAtCursor(m, 1);
@@ -1486,7 +1531,12 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
             if (StrSize_BA10(&self->menu->name) < self->max) {
                 int n;
 #if REGION_PAL || REGION_KOR
+#if REGION_KOR
+                /* Reserve the complete 12-byte short string, including its data pointer. */
+                struct : Str_BA10 { char* data; } t;
+#else
                 Str_BA10 t;
+#endif
                 unsigned char fits;
                 fits = 0;
                 std_basic_string_char_char_traits_char_ctor_basicstringR(&t, &self->menu->name);
@@ -1514,11 +1564,22 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
                                 self->curEntry = 0;
                             }
                             if (ch != 0xFF && (unsigned char)GuiKeyboard_IsCharAllowed(self, ch)) {
+#if REGION_KOR
+                                unsigned short code = KOR_00423330(ch);
+                                if (code != 0xFFF) {
+                                    char buf[16];
+                                    int len = EncodeKey_BA10(buf, code);
+                                    buf[len] = 0;
+                                    GuiTextEditWidget_InsertAtCursor(self->menu, buf);
+                                    ok = 1;
+                                }
+#else
                                 char buf[2];
                                 buf[0] = ch;
                                 buf[1] = 0;
                                 GuiTextEditWidget_InsertAtCursor(self->menu, buf);
                                 ok = 1;
+#endif
                             }
                         }
                         break;

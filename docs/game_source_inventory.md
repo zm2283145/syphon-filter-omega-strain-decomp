@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 213 verified | 271 | 214 | 57 | 534 | 263 |
+| Round 214 verified | 271 | 214 | 57 | 533 | 262 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 298 |
+| SFOGame | 124 | 27 | 297 |
 | SFOLib | 72 | 28 | 211 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -30,8 +30,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | 2 | 7 |
 | 3 | 14 |
 | 4–5 | 19 |
-| 6–9 | 10 |
-| 10 or more | 7 |
+| 6–9 | 11 |
+| 10 or more | 6 |
 
 ## Still split
 
@@ -43,8 +43,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/GameGOBJ` | 17 | 12 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/collision` | 10 | 10 |
-| `SFOGame/Source/scriptUtils` | 12 | 10 |
 | `SFOGame/Source/humanIk` | 14 | 9 |
+| `SFOGame/Source/scriptUtils` | 12 | 9 |
 | `Libs/SFOLib/Source/man` | 8 | 8 |
 | `SFOGame/Source/npc` | 15 | 8 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
@@ -769,7 +769,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/scriptUtils.c`
 - `src/SFOGame/Source/scriptUtils_2.c`
 - `src/SFOGame/Source/scriptUtils_5.c`
-- `src/SFOGame/Source/scriptUtils_12.c`
 - `src/SFOGame/Source/scriptUtils_13.c`
 - `src/SFOGame/Source/scriptUtils_6.c`
 - `src/SFOGame/Source/scriptUtils_20.c`

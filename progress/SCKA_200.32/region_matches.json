@@ -3262,6 +3262,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiKeyboard_HandleInput",
+   "symbol": "GuiKeyboard_HandleInput",
+   "unit": "SFOGame/Source/GuiKeyboard",
+   "region_address": "0x00332770",
+   "us_address": "0x0032BA10",
+   "size": 2952,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiKeyboard_GetKeyChar",
    "symbol": "GuiKeyboard_GetKeyChar",
    "unit": "SFOGame/Source/GuiKeyboard",
@@ -8879,12 +8888,18 @@
    "size": 16
   },
   {
+   "us_address": "0x004DE790",
+   "region_address": "0x004EC240",
+   "symbol": "D_004DE790",
+   "size": 96
+  },
+  {
    "us_address": "0x004DF5C0",
    "region_address": "0x004EEE60",
    "symbol": "D_004DF5C0",
    "size": 96
   }
  ],
- "count": 757,
- "bytes": 528264
+ "count": 758,
+ "bytes": 531216
 }

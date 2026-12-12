@@ -14,6 +14,26 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 214: Join script callout helpers and match Korean keyboard input
+
+The scriptUtils_5 unit now covers 20 original blocks through
+0x00268210, including the callout helpers formerly in scriptUtils_12.
+Both use the shared CalloutOwner layout. The inventory has 214 of 271
+named game modules in one file, 57 split, 533 active game files and
+262 joins remaining.
+
+Korean round 49 matches GuiKeyboard_HandleInput and its separate
+Korean removal method. The keyboard method table moves from relocation to matched.
+The 96 physical bytes add 109 weighted report bytes under the existing per-unit formula.
+All other physical records retain their status across
+8,466 blocks per region. Korea reaches 758 of 765 regional functions
+and 126 compiled data anchors. PAL retains 485 and two respectively.
+Both replay checks pass, all 307 tests pass and the US executable
+matches retail. All three reports retain their categories and have
+3,178 distinct units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round214`.
+
 ## Round 213: Merge multiline widget helpers and match the Korean agent panel
 
 The base guiMLTextWidget unit now contains 28 original blocks

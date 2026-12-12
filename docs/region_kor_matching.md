@@ -845,6 +845,18 @@ matches, but a data relocation target differs); `mismatch`.
   and display functions also reference the same empty string at
   0x004D0588. The US size contributes 0x6DC weighted code bytes.
 
+* **Round 49 (game round 214).** `GuiKeyboard_HandleInput` matches
+  0xB88 bytes at 0x00332770, contributing 0x6F8 weighted code bytes.
+  Korea uses a reverse character map at 0x00423330 and an encoding
+  buffer at 0x005390A0. Its eight-byte `GuiKeyboard_onRemove` at
+  0x00333E20 jumps to the base widget method. This region-only
+  method resolves slot four in the 96-byte table at 0x004EC240.
+  All 21 pointer relocations match retail. The region-only scanner
+  limits its masked search to 64 candidates. There are 244 earlier
+  jump and delay-slot candidates. The separately relocated eight
+  bytes are unique in retail at the table target (see proof.py).
+  No extra function credit is assigned for the forwarding method.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -876,7 +888,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 48 verifies 757 of 765 region-specific functions and 14,334 of 14,342 overall.
+Round 49 verifies 758 of 765 region-specific functions and 14,335 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

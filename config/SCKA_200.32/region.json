@@ -754,6 +754,12 @@
       "us_address": "0x004B4EE8",
       "region_address": "0x004C1D28",
       "evidence": "Unique 544-byte match between matched neighbors at 0x004C1CF8 and 0x004C1F48. All five pointers target the five matched tables immediately before this block."
+    },
+    {
+      "symbol": "D_004DE790",
+      "us_address": "0x004DE790",
+      "region_address": "0x004EC240",
+      "evidence": "Keyboard vtable between matched records at 0x004EC220 and 0x004EC2A0. All 21 method pointers resolve, including the onRemove forwarding function at 0x00333E20 and HandleInput at 0x00332770."
     }
   ]
 }

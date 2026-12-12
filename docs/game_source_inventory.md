@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 130 verified | 271 | 206 | 65 | 601 | 330 |
+| Round 131 verified | 271 | 206 | 65 | 600 | 329 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 118 | 33 | 328 |
+| SFOGame | 118 | 33 | 327 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -28,8 +28,8 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | --- | ---: |
 | 1 | 206 |
 | 2 | 6 |
-| 3 | 11 |
-| 4–5 | 27 |
+| 3 | 12 |
+| 4–5 | 26 |
 | 6–9 | 12 |
 | 10 or more | 9 |
 
@@ -84,7 +84,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/gameCamera` | 7 | 4 |
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
-| `SFOGame/Source/NIEvent` | 8 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
@@ -93,6 +92,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/machine` | 5 | 3 |
+| `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
@@ -813,7 +813,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 ### SFOGame/Source/NIEvent
 
 - `src/SFOGame/Source/NIEvent.c`
-- `src/lib/NIEvent/func_0023E150.c`
 - `src/SFOGame/Source/NIEvent_4.c`
 - `src/main/NIEvent/NIEvent.c`
 

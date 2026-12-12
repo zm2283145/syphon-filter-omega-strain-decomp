@@ -1,3 +1,23 @@
+/* merge_units: begin func_0023E150 */
+#pragma push /* merge_units */
+typedef __int128 NIEventQuad;
+NIEventQuad* cMatrix_opAssign(NIEventQuad* d, NIEventQuad* s)
+{
+    NIEventQuad a, b;
+    a = s[0];
+    b = s[1];
+    d[0] = a;
+    a = s[2];
+    d[1] = b;
+    b = s[3];
+    d[2] = a;
+    d[3] = b;
+    return d;
+}
+static inline void merge_flush_func_0023E150(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_0023E150 */
+
 /*
  * SFOGame/Source/NIEvent: 37 files, 0023E180-0023FF50
  * One translation unit merged from per-function files by tools/merge_units.py

@@ -14,6 +14,20 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 131: NIEvent reduction
+
+`NIEvent_4.c` absorbs the legacy `cMatrix_opAssign` source, leaving
+three active NIEvent sources. The copy keeps its quadword operations
+using CodeWarrior's `__int128` in place of the GCC mode attribute.
+Both Korean hunks follow the merged source.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+their prior code matches, all 8,466 physical data block statuses per
+region, and both Korean data anchors. All three ByteMatch reports were
+regenerated with 3,244 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round131`.
+
 ## Round 130: Human reduction
 
 `human_2.c` absorbs `human_23.c`, leaving 31 active attributed sources.

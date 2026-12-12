@@ -3445,21 +3445,6 @@
       "D_004DE650"
     ]
   },
-  "SFOGame/Source/NIEvent_4": {
-    "merge_data/d_004A7188": [
-      "D_004A7188"
-    ],
-    "merge_data/d_004A7198": [
-      "D_004A7198"
-    ],
-    "merge_data/d_004A71A8": [
-      "@1653"
-    ],
-    "merge_data/d_004A71B8": [
-      "D_004A71B8",
-      "D_004A71C8"
-    ]
-  },
   "SFOGame/Source/humanCollision": {
     "merge_data/d_004A0360": [
       "dat_004A0360"
@@ -4486,6 +4471,21 @@
     ],
     "merge_data/d_004E01C0": [
       "D_004E01C0"
+    ]
+  },
+  "SFOGame/Source/NIEvent_4": {
+    "merge_data/d_004A7188": [
+      "D_004A7188"
+    ],
+    "merge_data/d_004A7198": [
+      "D_004A7198"
+    ],
+    "merge_data/d_004A71A8": [
+      "@1668"
+    ],
+    "merge_data/d_004A71B8": [
+      "D_004A71B8",
+      "D_004A71C8"
     ]
   }
 }

@@ -156031,7 +156031,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent_4.c",
-  "line": 758,
+  "line": 778,
   "before": [
    "    }",
    "    return 0;",
@@ -156070,7 +156070,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent_4.c",
-  "line": 770,
+  "line": 790,
   "before": [
    "#define KIDS_0023EEA0(x) ((x)->kids.p)",
    "#endif",

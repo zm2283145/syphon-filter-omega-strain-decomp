@@ -21,7 +21,6 @@
   "lib/_sceMcpIsSpeckOutBlock": "ee-gcc2.96",
   "lib/medius/medius_2D9E88": "ee-gcc2.96",
   "lib/medius/medius_31CF58": "ee-gcc2.96",
-  "lib/NIEvent/func_0023E150": "ee-gcc2.96",
   "main/func_0013ACD0": "cwps2-3.0b38",
   "main/func_00100B60": "cwps2-3.0b38",
   "main/func_0013AB50": "cwps2-3.0b38",
@@ -1571,7 +1570,6 @@
   "SFOGame/Source/gameSound": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets_3": "cwps2-3.0b38",
-  "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "SFOGame/Source/game_27": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineOptions": "cwps2-3.0b38",
@@ -1636,5 +1634,6 @@
   "SFOGame/Source/ai_2": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_3": "cwps2-3.0b38",
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
-  "SFOGame/Source/human_2": "cwps2-3.0b38"
+  "SFOGame/Source/human_2": "cwps2-3.0b38",
+  "SFOGame/Source/NIEvent_4": "cwps2-3.0b38"
 }

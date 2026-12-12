@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 150 verified | 271 | 209 | 62 | 579 | 308 |
+| Round 157 verified | 271 | 209 | 62 | 578 | 307 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 121 | 30 | 306 |
+| SFOGame | 121 | 30 | 305 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -27,8 +27,8 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 209 |
-| 2 | 6 |
-| 3 | 13 |
+| 2 | 7 |
+| 3 | 12 |
 | 4–5 | 23 |
 | 6–9 | 12 |
 | 10 or more | 8 |
@@ -88,7 +88,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/gameCamera` | 7 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
-| `SFOGame/Source/machine` | 5 | 3 |
 | `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
@@ -97,6 +96,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
 | `SFOGame/Source/GuiOnlineConnect` | 4 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
+| `SFOGame/Source/machine` | 5 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
 
@@ -772,7 +772,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 - `src/SFOGame/Source/machine.c`
 - `src/SFOGame/Source/machine_4.c`
-- `src/SFOGame/Source/machine_2.c`
 
 ### SFOGame/Source/NetMsgThrottle
 

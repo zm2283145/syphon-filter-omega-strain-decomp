@@ -288940,13 +288940,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_2.c",
-  "line": 277,
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 1029,
   "before": [
-   "extern void XLib_Init(void* p, int a, int b, int c, int d, int e, int f, int g);",
-   "extern void cMachine_InitFonts(F1Game1695* g);",
-   "extern void FrontEnd_CreateCanvas(void* p, int n);",
-   "extern void FrontEnd_SetLoadingScreen(void* p, int a, void* b, int c);",
+   "extern void cMachine_InitINI(F1Game1695* g);",
+   "extern void nGlobalization_LoadCommonStrings(char* name);",
+   "extern void Iop_LoadPadSoundModules(void);",
+   "extern void cMachine_InitJoystick(F1Game1695* g);",
    "#if REGION_PAL",
    "extern int Loc_GetLanguage(void);"
   ],
@@ -288978,12 +288978,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_2.c",
-  "line": 301,
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 1053,
   "before": [
-   "        D_005383C0 = (unsigned char)(int)(D_004C1FC8 * g_OptionsRecord->scale);",
-   "        cMachine_InitFonts(g);",
-   "        FrontEnd_CreateCanvas(D_004FFC04, 0);",
+   "        D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * g_OptionsRecord->scale);",
+   "        cMachine_InitFonts((struct cMachine*)g);",
+   "        FrontEnd_CreateCanvas((struct FrontEnd*)D_004FFC04, 0);",
    "#if REGION_PAL",
    "        {",
    "            char buf[0x20];"
@@ -288993,7 +288993,7 @@
   ],
   "new": [
    "            sprintf(buf, \"ROOT%s\", Loc_GetLanguageSuffix_eLanguage(Loc_GetLanguage()));",
-   "            FrontEnd_SetLoadingScreen(D_004FFC04, 1, buf, 0);",
+   "            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);",
    "        }",
    "#elif REGION_KOR",
    "        {",
@@ -289001,25 +289001,25 @@
    "            sprintf(buf, KOR_004A9B08, Loc_GetLanguageSuffix_eLanguage(Loc_GetLanguage()));"
   ],
   "after": [
-   "            FrontEnd_SetLoadingScreen(D_004FFC04, 1, buf, 0);",
+   "            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);",
    "        }",
    "#else",
-   "        FrontEnd_SetLoadingScreen(D_004FFC04, 1, \"ROOT\", 0);",
+   "        FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, \"ROOT\", 0);",
    "#endif",
    "    }"
   ],
   "after_new": [
-   "            FrontEnd_SetLoadingScreen(D_004FFC04, 1, buf, 0);",
+   "            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);",
    "        }",
    "#else",
-   "        FrontEnd_SetLoadingScreen(D_004FFC04, 1, \"ROOT\", 0);",
+   "        FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, \"ROOT\", 0);",
    "#endif",
    "    }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/machine_2.c",
-  "line": 420,
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 1172,
   "before": [
    "    F_(arg0, 0x274, int) = 0;",
    "    F_(arg0, 0x27C, int) = 0;",

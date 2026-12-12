@@ -1173,7 +1173,6 @@
   "SFOGame/Source/fire": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_6": "cwps2-3.0b38",
   "SFOGame/Source/gameCameraCollision": "cwps2-3.0b38",
-  "SFOGame/Source/machine_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_6": "cwps2-3.0b38",
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
   "main/libmpeg/libmpeg": "cwps2-3.0b38",
@@ -1237,7 +1236,6 @@
   "Libs/SFOLib/Source/DME_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GenInfoObject_2": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_4": "cwps2-3.0b38",
-  "SFOGame/Source/machine_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/globalization_2": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_4": "cwps2-3.0b38",
@@ -1619,5 +1617,6 @@
   "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
-  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b50"
+  "SFOGame/Source/GuiKeyboard": "cwps2-3.0b50",
+  "SFOGame/Source/machine_4": "cwps2-3.0b38"
 }

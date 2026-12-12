@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 157: Machine down to two sources
+
+`machine_4.c` absorbs `machine_2.c`, including five physical data
+blocks totaling 112 bytes per region. The existing jump table remains
+in its original slot, and the loading-screen call keeps its regional
+argument layout and order. The requested single-source count is still
+12 of 36; `machine.c` and `machine_4.c` are the two remaining files.
+
+The US executable is byte-identical to retail. PAL and Korean
+preserved their code matches, hunk preflights, both Korean data
+anchors, and all 8,466 physical data block statuses per region. Each
+regional report's weighted data credit rounds down by one after
+regrouping the same blocks. All three full ByteMatch reports have
+3,222 units and unchanged categories.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round157`.
+
 ## Round 154: Player Controls zero-vector accessor
 
 Recovered `PlayerControls_GetZeroVec3` for `func_00250310`. The

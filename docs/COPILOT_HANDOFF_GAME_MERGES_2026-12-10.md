@@ -14,6 +14,22 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 176: GuiOnlineConnect in one source
+
+`GuiOnlineConnect.c` absorbs `GuiOnlineConnect_2.c`. Scoped declarations
+retain the original PAL and Korean default arguments and receiver types.
+The regional hunk contexts now follow the combined regional branches.
+The requested single-source count is 14 of 36.
+
+The US executable is byte-identical to retail. Both regional objects
+preserve all 41 function records, including relocations. PAL and Korean
+retain their code matches, hunk preflights, both Korean data anchors,
+weighted data credit, and all 8,466 physical data block statuses per
+region. The three full ByteMatch reports retain their original
+categories and lose only `GuiOnlineConnect_2`, leaving 3,217 units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round176`.
+
 ## Round 175: Tank in one SFOGame source
 
 `tank_3.c` absorbs `tank.c` and retains Tank's shared data ownership.

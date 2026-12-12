@@ -1770,7 +1770,7 @@
   {
    "name": "GuiOnlineConnect_DnasRetry",
    "symbol": "GuiOnlineConnect_DnasRetry",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x0029F390",
    "us_address": "0x0029D390",
    "size": 1600,
@@ -1779,7 +1779,7 @@
   {
    "name": "GuiOnlineConnect_DisplayDNASError",
    "symbol": "GuiOnlineConnect_DisplayDNASError",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x0029F9D0",
    "us_address": "0x0029D980",
    "size": 368,
@@ -1788,7 +1788,7 @@
   {
    "name": "GuiOnlineConnect_Connect",
    "symbol": "GuiOnlineConnect_Connect",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x0029FB40",
    "us_address": "0x0029DAF0",
    "size": 1124,
@@ -1797,7 +1797,7 @@
   {
    "name": "GuiOnlineConnect_Back",
    "symbol": "GuiOnlineConnect_Back",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x0029FFF0",
    "us_address": "0x0029DE70",
    "size": 648,
@@ -1806,7 +1806,7 @@
   {
    "name": "GuiOnlineConnect_Advance",
    "symbol": "GuiOnlineConnect_Advance",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A0280",
    "us_address": "0x0029DFC0",
    "size": 472,
@@ -1815,7 +1815,7 @@
   {
    "name": "GuiOnlineConnect_Update",
    "symbol": "GuiOnlineConnect_Update",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A0460",
    "us_address": "0x0029E1A0",
    "size": 460,
@@ -1824,7 +1824,7 @@
   {
    "name": "GuiOnlineConnect_HandleEvent",
    "symbol": "GuiOnlineConnect_HandleEvent",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A0630",
    "us_address": "0x0029E440",
    "size": 2256,
@@ -1833,7 +1833,7 @@
   {
    "name": "GuiOnlineConnect_onInput",
    "symbol": "GuiOnlineConnect_onInput",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A0F00",
    "us_address": "0x0029E8C0",
    "size": 900,
@@ -1842,7 +1842,7 @@
   {
    "name": "GuiOnlineConnect_onSleep",
    "symbol": "GuiOnlineConnect_onSleep",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1310",
    "us_address": "0x0029ECD0",
    "size": 112,
@@ -1851,7 +1851,7 @@
   {
    "name": "GuiOnlineConnect_onWake",
    "symbol": "GuiOnlineConnect_onWake",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1380",
    "us_address": "0x0029ED40",
    "size": 576,
@@ -1860,7 +1860,7 @@
   {
    "name": "GuiOnlineConnect_onRemove",
    "symbol": "GuiOnlineConnect_onRemove",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A15C0",
    "us_address": "0x0029EF30",
    "size": 84,
@@ -1869,7 +1869,7 @@
   {
    "name": "GuiOnlineConnect_onAdd",
    "symbol": "GuiOnlineConnect_onAdd",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1620",
    "us_address": "0x0029EF90",
    "size": 988,
@@ -1878,7 +1878,7 @@
   {
    "name": "GuiOnlineConnect_ctor",
    "symbol": "GuiOnlineConnect_ctor",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1A00",
    "us_address": "0x0029F2A0",
    "size": 184,
@@ -1887,7 +1887,7 @@
   {
    "name": "GetDNASErrorStrings",
    "symbol": "GetDNASErrorStrings",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1AC0",
    "us_address": "0x0029F340",
    "size": 588,
@@ -1896,7 +1896,7 @@
   {
    "name": "GuiOnlineConnect_IsRetryableError",
    "symbol": "GuiOnlineConnect_IsRetryableError",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1E00",
    "us_address": "0x0029F500",
    "size": 16,
@@ -1932,7 +1932,7 @@
   {
    "name": "ConcreteWidgetClassRep_GuiOnlineConnect_Create",
    "symbol": "ConcreteWidgetClassRep_GuiOnlineConnect_Create",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A3240",
    "us_address": "0x002A0070",
    "size": 172,
@@ -4971,6 +4971,12 @@
    "size": 120
   },
   {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
    "symbol": "__dt__11PV_0029D120Fv",
    "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x0029F330",
@@ -4983,26 +4989,20 @@
    "size": 88
   },
   {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
    "symbol": "func_pal_0029FFB0",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x0029FFB0",
    "size": 56
   },
   {
    "symbol": "func_pal_002A1D10",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1D10",
    "size": 108
   },
   {
    "symbol": "func_pal_002A1D80",
-   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A1D80",
    "size": 116
   },

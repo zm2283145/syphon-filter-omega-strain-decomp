@@ -1059,19 +1059,6 @@
       "@406"
     ]
   },
-  "SFOGame/Source/GuiOnlineConnect": {
-    "merge_data/d_004AABD0": [
-      "@249",
-      "@250"
-    ],
-    "merge_data/d_004AADC0": [
-      "D_004AADC0",
-      "@27"
-    ],
-    "merge_data/d_004DD620": [
-      "GuiOnlineConnect_vtable"
-    ]
-  },
   "Libs/989snd/ee/989snd_3": {
     "merge_data/d_00493500": [
       "D_00493500"
@@ -3645,30 +3632,6 @@
       "D_004B9CF0"
     ]
   },
-  "SFOGame/Source/GuiOnlineConnect_2": {
-    "merge_data/d_0048B988": [
-      "dat_0048B988"
-    ],
-    "merge_data/d_004AAC40": [
-      "@304",
-      "@305"
-    ],
-    "merge_data/d_004AAC90": [
-      "@817",
-      "@818",
-      "@819"
-    ],
-    "merge_data/d_004AAD00": [
-      "D_004AAD00",
-      "D_004AAD20"
-    ],
-    "merge_data/d_004AAD40": [
-      "D_004AAD40"
-    ],
-    "merge_data/d_004AAD88": [
-      "D_004AAD88"
-    ]
-  },
   "SFOGame/Source/playerControls_7": {
     "merge_data/d_0048AE70": [
       "D_0048AE70",
@@ -4507,6 +4470,41 @@
     ],
     "merge_data/d_004DCF90": [
       "cTank_vtable"
+    ]
+  },
+  "SFOGame/Source/GuiOnlineConnect": {
+    "merge_data/d_0048B988": [
+      "dat_0048B988"
+    ],
+    "merge_data/d_004AABD0": [
+      "@249",
+      "@250"
+    ],
+    "merge_data/d_004AAC40": [
+      "@623",
+      "@624"
+    ],
+    "merge_data/d_004AAC90": [
+      "@1130",
+      "@1131",
+      "@1132"
+    ],
+    "merge_data/d_004AAD00": [
+      "D_004AAD00",
+      "D_004AAD20"
+    ],
+    "merge_data/d_004AAD40": [
+      "D_004AAD40"
+    ],
+    "merge_data/d_004AAD88": [
+      "D_004AAD88"
+    ],
+    "merge_data/d_004AADC0": [
+      "D_004AADC0",
+      "@27"
+    ],
+    "merge_data/d_004DD620": [
+      "GuiOnlineConnect_vtable"
     ]
   }
 }

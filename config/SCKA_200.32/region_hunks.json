@@ -136223,7 +136223,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 57,
+  "line": 112,
   "before": [
    "void* GuiLobbyScreen_dtor(void* self, short deleteFlag);",
    "void operator_delete(void* allocation);",
@@ -136261,7 +136261,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 72,
+  "line": 127,
   "before": [
    "static inline void VecImp_0029CAC0(void* p) { if (p) VecDel_0029CAC0(p); }",
    "static inline void Vec_0029CAC0(void* p) { if (p) VecImp_0029CAC0(p); }",
@@ -136293,7 +136293,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 80,
+  "line": 135,
   "before": [
    "{",
    "    if (self) {",
@@ -136327,7 +136327,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 157,
+  "line": 219,
   "before": [
    "struct Ui_0029CBB0 { char pad[0x2F0]; NameList_0029CBB0* l2F0; NameList_0029CBB0* l2F4; NameList_0029CBB0* l2F8; };",
    "struct S_0029CBB0 {",
@@ -136347,93 +136347,93 @@
   "after": [
    "};",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "extern Ui_0029CBB0* D_004FFC04;",
-   "extern char D_004AABF0[];",
-   "char* nGlobalization_GetString_charP(char* key);",
-   "void GuiTextWidget_SetText(void* w, char* s, int a);"
+   "#endif /* merge_units */",
+   "extern char D_004FFC04 []; /* merge_units */"
   ],
   "after_new": [
    "};",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "extern Ui_0029CBB0* D_004FFC04;",
-   "extern char D_004AABF0[];",
-   "char* nGlobalization_GetString_charP(char* key);",
-   "void GuiTextWidget_SetText(void* w, char* s, int a);"
+   "#endif /* merge_units */",
+   "extern char D_004FFC04 []; /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 176,
+  "line": 244,
   "before": [
-   "int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29CBB0 { extern \"C\" int GuiLobbyScreen_GetLobbyString(S_0029CBB0* self, int a, int b, int c, int d, int e); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_GuiOnlineConnect_29CBB0::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_GuiOnlineConnect_29CBB0 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_PAL_ARG(int = 0) REGION_KARG(int = 0)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29CBB0::cGameFrontEnd_PushMessageBox",
    "",
    "",
-   ""
+   "",
+   "void GuiMLTextWidget_Clear(void* w);",
+   "void GuiMLTextWidget_AddText(void* w, char* s);"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29CBB0::cGameFrontEnd_PushMessageBox",
    "",
    "",
-   ""
+   "",
+   "void GuiMLTextWidget_Clear(void* w);",
+   "void GuiMLTextWidget_AddText(void* w, char* s);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 178,
+  "line": 246,
   "before": [
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_GuiOnlineConnect_29CBB0 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_PAL_ARG(int = 0) REGION_KARG(int = 0)); }",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29CBB0::cGameFrontEnd_PushMessageBox"
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int)); /* merge_units */",
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "",
+   ""
   ],
   "after": [
    "",
-   "",
-   "",
    "void GuiMLTextWidget_Clear(void* w);",
    "void GuiMLTextWidget_AddText(void* w, char* s);",
-   "#if 0 /* merge_units */"
+   "#if 0 /* merge_units */",
+   "Ent_0029CBB0* SFOLobbyList_GetSlot(NameList_0029CBB0* l, int i);",
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
-   "",
-   "",
    "void GuiMLTextWidget_Clear(void* w);",
    "void GuiMLTextWidget_AddText(void* w, char* s);",
-   "#if 0 /* merge_units */"
+   "#if 0 /* merge_units */",
+   "Ent_0029CBB0* SFOLobbyList_GetSlot(NameList_0029CBB0* l, int i);",
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 217,
+  "line": 305,
   "before": [
    "{",
    "    char* t = nGlobalization_GetString_charP(key);",
@@ -136467,7 +136467,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 229,
+  "line": 317,
   "before": [
    "    Str_0029CBB0 list1;",
    "    Str_0029CBB0 list2;",
@@ -136522,14 +136522,14 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 361,
+  "line": 453,
   "before": [
-   "static inline void merge_flush_GuiOnlineConnect_29CBB0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
+   "#undef cGameFrontEnd_PushMessageBox",
    "/* merge_units: end GuiOnlineConnect_29CBB0 */",
    "",
    "/* merge_units: begin GuiOnlineConnect_29D020 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on"
   ],
   "old": [
    "#if REGION_PAL"
@@ -136538,32 +136538,32 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
-   "#pragma cplusplus on",
    "extern \"C\" unsigned char D_pal_0057D638;",
    "struct Busy_0029D020 {",
    "    Busy_0029D020() { if (!D_pal_0057D638) D_pal_0057D638 = 1; }",
    "    ~Busy_0029D020() { D_pal_0057D638 = 0; }",
-   "};"
+   "};",
+   "#endif"
   ],
   "after_new": [
-   "#pragma cplusplus on",
    "extern \"C\" unsigned char D_pal_0057D638;",
    "struct Busy_0029D020 {",
    "    Busy_0029D020() { if (!D_pal_0057D638) D_pal_0057D638 = 1; }",
    "    ~Busy_0029D020() { D_pal_0057D638 = 0; }",
-   "};"
+   "};",
+   "#endif"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 370,
+  "line": 461,
   "before": [
    "struct Busy_0029D020 {",
    "    Busy_0029D020() { if (!D_pal_0057D638) D_pal_0057D638 = 1; }",
    "    ~Busy_0029D020() { D_pal_0057D638 = 0; }",
    "};",
-   "extern \"C\" {",
-   "#endif"
+   "#endif",
+   "extern \"C\" {"
   ],
   "old": [
    "typedef struct Self { char pad[REGION_SEL(0x120, 0x138)]; int handle; } Self;"
@@ -136590,45 +136590,45 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 384,
+  "line": 477,
   "before": [
-   "#if 0 /* merge_units */",
    "extern void* cDME_GetLobby(Self*);",
    "#endif /* merge_units */",
    "void* cDME_GetLobby(...); /* merge_units */",
-   "#define cDME_GetLobby(a0) (cDME_GetLobby((Self *)(a0))) /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D020 { extern \"C\" void* cDME_GetLobby(Self*); } /* merge_units */",
+   "#define cDME_GetLobby mu_GuiOnlineConnect_29D020::cDME_GetLobby /* merge_units */",
    ""
   ],
   "old": [
    "extern void GuiOnlineConnect_Back(Self*, int REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern void GuiOnlineConnect_Back(Self*, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   ""
   ],
   "after": [
+   "namespace OnlineConnectBackSelf { extern \"C\" void GuiOnlineConnect_Back(Self*, int REGION_PAL_ARG(int) REGION_KARG(int)); }",
    "#if 0 /* merge_units */",
    "extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
-   "",
-   ""
+   "namespace mu_GuiOnlineConnect_29D020 { extern \"C\" int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_GuiOnlineConnect_29D020::GuiLobbyScreen_GetLobbyString /* merge_units */"
   ],
   "after_new": [
+   "namespace OnlineConnectBackSelf { extern \"C\" void GuiOnlineConnect_Back(Self*, int REGION_PAL_ARG(int) REGION_KARG(int)); }",
    "#if 0 /* merge_units */",
    "extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
-   "",
-   ""
+   "namespace mu_GuiOnlineConnect_29D020 { extern \"C\" int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_GuiOnlineConnect_29D020::GuiLobbyScreen_GetLobbyString /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 392,
+  "line": 487,
   "before": [
-   "extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D020 { extern \"C\" int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_GuiOnlineConnect_29D020::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
    "",
    ""
@@ -136637,34 +136637,34 @@
    "extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   ""
   ],
   "after": [
+   "namespace OnlineConnectBox_GuiOnlineConnect_29D020 { extern \"C\" int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29D020::cGameFrontEnd_PushMessageBox",
+   "#if 0 /* merge_units */",
    "extern void cGameFrontEnd_PopMessageBox(void*, int);",
-   "extern void cGameFrontEnd_LobbyStartAccountScreen(void*);",
-   "#if REGION_PAL",
-   "extern int SFOLobby_GetAnnouncements(void*);",
-   "extern int SFOLobby_GetUsagePolicy(void*);",
-   "extern int SFOLobby_GetPrivacyPolicy(void*);"
+   "#endif /* merge_units */",
+   "int cGameFrontEnd_PopMessageBox(void*, int); /* merge_units */"
   ],
   "after_new": [
+   "namespace OnlineConnectBox_GuiOnlineConnect_29D020 { extern \"C\" int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29D020::cGameFrontEnd_PushMessageBox",
+   "#if 0 /* merge_units */",
    "extern void cGameFrontEnd_PopMessageBox(void*, int);",
-   "extern void cGameFrontEnd_LobbyStartAccountScreen(void*);",
-   "#if REGION_PAL || REGION_KOR",
-   "extern int SFOLobby_GetAnnouncements(void*);",
-   "extern int SFOLobby_GetUsagePolicy(void*);",
-   "extern int SFOLobby_GetPrivacyPolicy(void*);"
+   "#endif /* merge_units */",
+   "int cGameFrontEnd_PopMessageBox(void*, int); /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 395,
+  "line": 496,
   "before": [
-   "",
-   "",
-   "",
-   "extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int));",
+   "#if 0 /* merge_units */",
    "extern void cGameFrontEnd_PopMessageBox(void*, int);",
+   "#endif /* merge_units */",
+   "int cGameFrontEnd_PopMessageBox(void*, int); /* merge_units */",
+   "",
    "extern void cGameFrontEnd_LobbyStartAccountScreen(void*);"
   ],
   "old": [
@@ -136675,24 +136675,24 @@
   ],
   "after": [
    "extern int SFOLobby_GetAnnouncements(void*);",
+   "#if 0 /* merge_units */",
    "extern int SFOLobby_GetUsagePolicy(void*);",
-   "extern int SFOLobby_GetPrivacyPolicy(void*);",
-   "extern void FrontEnd_StartSplashThread(void* ui);",
-   "extern void FrontEnd_StopSplashThread(void* ui);",
-   "#else"
+   "#endif /* merge_units */",
+   "int SFOLobby_GetUsagePolicy(int n); /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D020 { extern \"C\" int SFOLobby_GetUsagePolicy(void*); } /* merge_units */"
   ],
   "after_new": [
    "extern int SFOLobby_GetAnnouncements(void*);",
+   "#if 0 /* merge_units */",
    "extern int SFOLobby_GetUsagePolicy(void*);",
-   "extern int SFOLobby_GetPrivacyPolicy(void*);",
-   "extern void FrontEnd_StartSplashThread(void* ui);",
-   "extern void FrontEnd_StopSplashThread(void* ui);",
-   "#else"
+   "#endif /* merge_units */",
+   "int SFOLobby_GetUsagePolicy(int n); /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D020 { extern \"C\" int SFOLobby_GetUsagePolicy(void*); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 412,
+  "line": 534,
   "before": [
    "int GuiOnlineConnect_RetrieveServerNotices(Self* self)",
    "{",
@@ -136705,13 +136705,13 @@
    "        GuiOnlineConnect_Back(self, REGION_SEL(1, 2) REGION_PAL_ARG(0));"
   ],
   "new": [
-   "        GuiOnlineConnect_Back(self, REGION_KSEL(REGION_SEL(1, 2), 2) REGION_PAL_ARG(0) REGION_KARG(0));"
+   "        OnlineConnectBackSelf::GuiOnlineConnect_Back(self, REGION_KSEL(REGION_SEL(1, 2), 2) REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
    "        return 0;",
    "    }",
    "    g = D_004FFC04;",
-   "    h = cGameFrontEnd_PushMessageBox(g, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xD, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0));",
+   "    h = cGameFrontEnd_PushMessageBox(g, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xD, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));",
    "    if (self->handle != -1) cGameFrontEnd_PopMessageBox(D_004FFC04, self->handle);",
    "    cGameFrontEnd_LobbyStartAccountScreen(D_004FFC04);"
   ],
@@ -136726,11 +136726,11 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 416,
+  "line": 538,
   "before": [
    "    int h;",
    "    if (r == 0) {",
-   "        GuiOnlineConnect_Back(self, REGION_KSEL(REGION_SEL(1, 2), 2) REGION_PAL_ARG(0) REGION_KARG(0));",
+   "        OnlineConnectBackSelf::GuiOnlineConnect_Back(self, REGION_KSEL(REGION_SEL(1, 2), 2) REGION_PAL_ARG(0) REGION_KARG(0));",
    "        return 0;",
    "    }",
    "    g = D_004FFC04;"
@@ -136760,7 +136760,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 419,
+  "line": 541,
   "before": [
    "        return 0;",
    "    }",
@@ -136779,7 +136779,7 @@
    "    if (!SFOLobby_GetAnnouncements(r) || !SFOLobby_GetUsagePolicy(r) || !SFOLobby_GetPrivacyPolicy(r)) {",
    "        Busy_0029D020 busy;",
    "        FrontEnd_StartSplashThread(D_004FFC04);",
-   "        GuiOnlineConnect_Back(self, 2, 0);",
+   "        OnlineConnectBackSelf::GuiOnlineConnect_Back(self, 2, 0);",
    "        FrontEnd_StopSplashThread(D_004FFC04);",
    "        cGameFrontEnd_PopMessageBox(D_004FFC04, h);"
   ],
@@ -136787,17 +136787,17 @@
    "    if (!SFOLobby_GetAnnouncements(r) || !SFOLobby_GetUsagePolicy(r) || !SFOLobby_GetPrivacyPolicy(r)) {",
    "        Busy_0029D020 busy;",
    "        FrontEnd_StartSplashThread(D_004FFC04);",
-   "        GuiOnlineConnect_Back(self, 2, 0);",
+   "        OnlineConnectBackSelf::GuiOnlineConnect_Back(self, 2, 0);",
    "        FrontEnd_StopSplashThread(D_004FFC04);",
    "        cGameFrontEnd_PopMessageBox(D_004FFC04, h);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 438,
+  "line": 561,
   "before": [
-   "    cGameFrontEnd_PopMessageBox(D_004FFC04, h);",
    "    return 1;",
+   "}",
    "}",
    "#undef D_004FFC04 /* merge_units */",
    "#undef cDME_GetLobby /* merge_units */",
@@ -136807,33 +136807,33 @@
    "#if REGION_PAL"
   ],
   "new": [
-   "#if REGION_PAL || REGION_KOR"
+   "#undef SFOLobby_GetUsagePolicy /* merge_units */"
   ],
   "after": [
-   "}",
-   "#endif",
+   "#undef SFOLobby_GetAnnouncements /* merge_units */",
+   "#undef SFOLobby_GetUsagePolicy /* merge_units */",
+   "#undef SFOLobby_GetPrivacyPolicy /* merge_units */",
    "static inline void merge_flush_GuiOnlineConnect_29D020(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end GuiOnlineConnect_29D020 */",
-   ""
+   "#undef cGameFrontEnd_PushMessageBox"
   ],
   "after_new": [
-   "}",
-   "#endif",
+   "#undef SFOLobby_GetAnnouncements /* merge_units */",
+   "#undef SFOLobby_GetUsagePolicy /* merge_units */",
+   "#undef SFOLobby_GetPrivacyPolicy /* merge_units */",
    "static inline void merge_flush_GuiOnlineConnect_29D020(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end GuiOnlineConnect_29D020 */",
-   ""
+   "#undef cGameFrontEnd_PushMessageBox"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 481,
+  "line": 620,
   "before": [
-   "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_ShowGroup(S_0029D120* self, int a);",
    "#endif /* merge_units */",
-   "#define GuiOnlineConnect_ShowGroup(a0, a1) (GuiOnlineConnect_ShowGroup((S_0029CBB0 *)(a0), (unsigned char)(a1))) /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D120 { extern \"C\" void GuiOnlineConnect_ShowGroup(S_0029D120* self, int a); } /* merge_units */",
+   "#define GuiOnlineConnect_ShowGroup mu_GuiOnlineConnect_29D120::GuiOnlineConnect_ShowGroup /* merge_units */",
+   "",
    "",
    "void SFOLobby_ConfigScreenExit(void* g);"
   ],
@@ -136844,98 +136844,98 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
+   "#if 0 /* merge_units */",
    "int SFOLobby_GetErrorDetails(void* g, int a); /* PAL keeps the full register and narrows it at the first test */",
-   "#else",
-   "unsigned char SFOLobby_GetErrorDetails(void* g, int a);",
-   "#endif",
-   "void cGameFrontEnd_LobbyDestroy(void* ui, int a);",
-   "#if 0 /* merge_units */"
+   "#endif /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D120 { extern \"C\" int SFOLobby_GetErrorDetails(void* g, int a); /* PAL keeps the full register and narrows it at the first test */; } /* merge_units */",
+   "#define SFOLobby_GetErrorDetails mu_GuiOnlineConnect_29D120::SFOLobby_GetErrorDetails /* merge_units */",
+   ""
   ],
   "after_new": [
+   "#if 0 /* merge_units */",
    "int SFOLobby_GetErrorDetails(void* g, int a); /* PAL keeps the full register and narrows it at the first test */",
-   "#else",
-   "unsigned char SFOLobby_GetErrorDetails(void* g, int a);",
-   "#endif",
-   "void cGameFrontEnd_LobbyDestroy(void* ui, int a);",
-   "#if 0 /* merge_units */"
+   "#endif /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D120 { extern \"C\" int SFOLobby_GetErrorDetails(void* g, int a); /* PAL keeps the full register and narrows it at the first test */; } /* merge_units */",
+   "#define SFOLobby_GetErrorDetails mu_GuiOnlineConnect_29D120::SFOLobby_GetErrorDetails /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 503,
+  "line": 652,
   "before": [
-   "#if 0 /* merge_units */",
    "char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D120 { extern \"C\" char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_c_str mu_GuiOnlineConnect_29D120::std_basic_string_char_char_traits_char_c_str /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_GuiOnlineConnect_29D120 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int = 0) REGION_KARG(int = 0)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
-   "",
-   "}",
-   "#if REGION_PAL",
-   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */"
-  ],
-  "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29D120::cGameFrontEnd_PushMessageBox",
    "",
    "}",
    "#if REGION_PAL || REGION_KOR",
-   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */"
+   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */",
+   "struct PStr_0029D120;"
+  ],
+  "after_new": [
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29D120::cGameFrontEnd_PushMessageBox",
+   "",
+   "}",
+   "#if REGION_PAL || REGION_KOR",
+   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */",
+   "struct PStr_0029D120;"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 505,
+  "line": 654,
   "before": [
-   "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
+   "namespace mu_GuiOnlineConnect_29D120 { extern \"C\" char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_c_str mu_GuiOnlineConnect_29D120::std_basic_string_char_char_traits_char_c_str /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_GuiOnlineConnect_29D120 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int = 0) REGION_KARG(int = 0)); }",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29D120::cGameFrontEnd_PushMessageBox"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   ""
   ],
   "after": [
-   "",
-   "}",
-   "#if REGION_PAL",
-   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */",
-   "struct PStr_0029D120;",
-   "struct PV_0029D120;"
-  ],
-  "after_new": [
-   "",
    "}",
    "#if REGION_PAL || REGION_KOR",
    "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */",
    "struct PStr_0029D120;",
-   "struct PV_0029D120;"
+   "struct PV_0029D120;",
+   "struct PMC_0029D120;"
+  ],
+  "after_new": [
+   "}",
+   "#if REGION_PAL || REGION_KOR",
+   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */",
+   "struct PStr_0029D120;",
+   "struct PV_0029D120;",
+   "struct PMC_0029D120;"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 508,
+  "line": 656,
   "before": [
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "",
+   "",
+   "namespace OnlineConnectBox_GuiOnlineConnect_29D120 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int = 0) REGION_KARG(int = 0)); }",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectBox_GuiOnlineConnect_29D120::cGameFrontEnd_PushMessageBox",
    "",
    "}"
   ],
@@ -136964,7 +136964,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 537,
+  "line": 689,
   "before": [
    "int sceInetInterfaceControl(void*, void*, int, int, void*, int);",
    "int sceLibnetTerminate(void*);",
@@ -136984,21 +136984,21 @@
    "int Libc_Strncmp(const char*, const char*, unsigned int);",
    "char* strstr(const char*, const char*);",
    "void cMemCard_FullCheck(void*);",
-   "void cGameFrontEnd_PopMessageBox(void*, int);",
-   "void FrontEnd_StartSplashThread(void*);"
+   "#if 0 /* merge_units */",
+   "void cGameFrontEnd_PopMessageBox(void*, int);"
   ],
   "after_new": [
    "unsigned int strlen(const char*);",
    "int Libc_Strncmp(const char*, const char*, unsigned int);",
    "char* strstr(const char*, const char*);",
    "void cMemCard_FullCheck(void*);",
-   "void cGameFrontEnd_PopMessageBox(void*, int);",
-   "void FrontEnd_StartSplashThread(void*);"
+   "#if 0 /* merge_units */",
+   "void cGameFrontEnd_PopMessageBox(void*, int);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 566,
+  "line": 723,
   "before": [
    "};",
    "struct PV_0029D120 {",
@@ -137034,7 +137034,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 572,
+  "line": 729,
   "before": [
    "#if REGION_KOR",
    "    /* Korean build: the element array is read through an accessor (hoisted data-pointer address) */",
@@ -137066,7 +137066,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 583,
+  "line": 740,
   "before": [
    "struct PE_0029D120 { unsigned char b0; char pad1[0xB]; int fC; char pad10[0x44]; char name54[0x40]; char name94[0xC00 - 0x94]; char fC00[0x100]; };",
    "struct PS_0029D120 {",
@@ -137100,7 +137100,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 585,
+  "line": 742,
   "before": [
    "    char pad0[0x88]; int f88; char pad8C[8]; unsigned char b94; char pad95[3]; PV_0029D120 v98; char fA8[4]; int fAC; char padB0[0x14];",
    "    char fC4[0x1C]; char fE0[0x1C]; L_0029D120* pFC; char pad100[0x3C]; int f13C;",
@@ -137134,7 +137134,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 593,
+  "line": 750,
   "before": [
    "#endif",
    "extern \"C\" void GuiOnlineConnect_ListConfigs(PS_0029D120* self)",
@@ -137152,7 +137152,7 @@
    "            self->f88 = 0xB;",
    "        } else {",
    "            self->f88 = 5;",
-   "            GuiOnlineConnect_Back((Self*)self, 0, 0);",
+   "            OnlineConnectBackSelf::GuiOnlineConnect_Back((Self*)self, 0, 0);",
    "        }",
    "        return;",
    "    }",
@@ -137177,7 +137177,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 667,
+  "line": 824,
   "before": [
    "                }",
    "                if (!found)",
@@ -137211,7 +137211,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 675,
+  "line": 832,
   "before": [
    "#endif",
    "            SU8(&text);",
@@ -137244,8 +137244,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2571,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3752,
   "before": [
    "",
    "/* Factory: allocate and construct. */",
@@ -137262,27 +137262,27 @@
   ],
   "after": [
    "#endif",
-   "static inline void merge_flush_func_002A0070(void) {} /* merge_units */",
    "}",
+   "static inline void merge_flush_func_002A0070(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002A0070 */",
    ""
   ],
   "after_new": [
    "#endif",
-   "static inline void merge_flush_func_002A0070(void) {} /* merge_units */",
    "}",
+   "static inline void merge_flush_func_002A0070(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002A0070 */",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 17,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 983,
   "before": [
+   "#pragma cplusplus on",
    "#pragma opt_common_subs off",
-   "#include \"types.h\"",
    "struct Stack_D390 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void Show(void* w, int ms); virtual void Hide(void* w); };",
    "typedef struct Str_D390 { int a; int b; int c; int d; } Str_D390;",
    "typedef struct List_D390 { void* data; int count; char pad8[0x18]; } List_D390;",
@@ -137298,94 +137298,94 @@
    "typedef struct Agent_D390 { char pad0[0x8DC]; char sub[0xC4]; int key; } Agent_D390;",
    "typedef struct Ent_D390 { int key; char name[4]; } Ent_D390;",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "extern Fe_D390* D_004FFC04;",
-   "extern char g_Game[];",
-   "extern char D_004AABF0[];"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "typedef struct Agent_D390 { char pad0[0x8DC]; char sub[0xC4]; int key; } Agent_D390;",
    "typedef struct Ent_D390 { int key; char name[4]; } Ent_D390;",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "extern Fe_D390* D_004FFC04;",
-   "extern char g_Game[];",
-   "extern char D_004AABF0[];"
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 35,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1009,
   "before": [
    "void cGameFrontEnd_PopMessageBox(Fe_D390* fe, int id);",
    "#endif /* merge_units */",
-   "int cGameFrontEnd_PopMessageBox(int, int); /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) ((void)cGameFrontEnd_PopMessageBox((int)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_0029D390 { extern \"C\" void cGameFrontEnd_PopMessageBox(Fe_D390* fe, int id); } /* merge_units */",
+   "#define cGameFrontEnd_PopMessageBox mu_func_0029D390::cGameFrontEnd_PopMessageBox /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(Fe_D390* fe, int kind, char* title, char* text, O_D390* owner, int flags REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(Fe_D390* fe, int kind, char* title, char* text, O_D390* owner, int flags REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_func_0029D390 { extern \"C\" int cGameFrontEnd_PushMessageBox(Fe_D390* fe, int kind, char* title, char* text, O_D390* owner, int flags REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029D390::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "#if 0 /* merge_units */",
-   "Stack_D390* Gui_Canvas(void);"
+   "Stack_D390* Gui_Canvas(void);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0029D390 { extern \"C\" Stack_D390* Gui_Canvas(void); } /* merge_units */"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029D390::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "#if 0 /* merge_units */",
-   "Stack_D390* Gui_Canvas(void);"
+   "Stack_D390* Gui_Canvas(void);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0029D390 { extern \"C\" Stack_D390* Gui_Canvas(void); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 37,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1011,
   "before": [
-   "int cGameFrontEnd_PopMessageBox(int, int); /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) ((void)cGameFrontEnd_PopMessageBox((int)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_0029D390 { extern \"C\" void cGameFrontEnd_PopMessageBox(Fe_D390* fe, int id); } /* merge_units */",
+   "#define cGameFrontEnd_PopMessageBox mu_func_0029D390::cGameFrontEnd_PopMessageBox /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(Fe_D390* fe, int kind, char* title, char* text, O_D390* owner, int flags REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_func_0029D390 { extern \"C\" int cGameFrontEnd_PushMessageBox(Fe_D390* fe, int kind, char* title, char* text, O_D390* owner, int flags REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029D390::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))"
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int)); /* merge_units */",
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "",
+   "#if 0 /* merge_units */"
   ],
   "after": [
-   "",
-   "#if 0 /* merge_units */",
    "Stack_D390* Gui_Canvas(void);",
    "#endif /* merge_units */",
-   "int Gui_Canvas(void); /* merge_units */",
-   "#define Gui_Canvas() ((Stack_D390 *)Gui_Canvas()) /* merge_units */"
+   "namespace mu_func_0029D390 { extern \"C\" Stack_D390* Gui_Canvas(void); } /* merge_units */",
+   "#define Gui_Canvas mu_func_0029D390::Gui_Canvas /* merge_units */",
+   "",
+   ""
   ],
   "after_new": [
-   "",
-   "#if 0 /* merge_units */",
    "Stack_D390* Gui_Canvas(void);",
    "#endif /* merge_units */",
-   "int Gui_Canvas(void); /* merge_units */",
-   "#define Gui_Canvas() ((Stack_D390 *)Gui_Canvas()) /* merge_units */"
+   "namespace mu_func_0029D390 { extern \"C\" Stack_D390* Gui_Canvas(void); } /* merge_units */",
+   "#define Gui_Canvas mu_func_0029D390::Gui_Canvas /* merge_units */",
+   "",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 56,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1030,
   "before": [
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_Back(O_D390* o, int a);",
@@ -137397,29 +137397,29 @@
    "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "void GuiOnlineConnect_Back(O29D* o, int show REGION_PAL_ARG(int wait) REGION_KARG(int wait)); /* merge_units */",
-   "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "void GuiOnlineConnect_Back(O29D* o, int show); /* merge_units */",
+   "namespace mu_func_0029D390 { extern \"C\" void GuiOnlineConnect_Back(O_D390* o, int a REGION_PAL_ARG(int) REGION_KARG(int)); } /* merge_units */"
   ],
   "after": [
+   "#define GuiOnlineConnect_Back(o, a) (mu_func_0029D390::GuiOnlineConnect_Back((o), (a) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_Advance(O_D390* o);",
-   "#endif /* merge_units */",
-   "struct S_0029DFC0; /* merge_units */",
-   "void GuiOnlineConnect_Advance(S_0029DFC0* self); /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
+   "#define GuiOnlineConnect_Back(o, a) (mu_func_0029D390::GuiOnlineConnect_Back((o), (a) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_Advance(O_D390* o);",
-   "#endif /* merge_units */",
-   "struct S_0029DFC0; /* merge_units */",
-   "void GuiOnlineConnect_Advance(S_0029DFC0* self); /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 155,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1158,
   "before": [
    "                break;",
    "            }",
@@ -137454,8 +137454,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 161,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1164,
   "before": [
    "#if REGION_PAL || REGION_KOR",
    "/* PAL: lobby entry names are localised (globalization_Utf8ToLocal_String) before comparing, the failure texts use",
@@ -137470,29 +137470,33 @@
   "new": [
    "#if REGION_KOR /* Korean links these under other names */",
    "#define globalization_Utf8ToLocal_String KOR_00423440",
+   "int globalization_Utf8ToLocal_String(void*);",
+   "#else",
+   "namespace OnlineConnectDnasUtf8 { extern \"C\" int globalization_Utf8ToLocal_String(void*); }",
+   "#define globalization_Utf8ToLocal_String OnlineConnectDnasUtf8::globalization_Utf8ToLocal_String",
    "#endif",
-   "int globalization_Utf8ToLocal_String(void*);"
+   "#if 0 /* merge_units */"
   ],
   "after": [
-   "void FrontEnd_StartSplashThread(void*);",
-   "void FrontEnd_StopSplashThread(void*);",
    "int GuiOnlineConnect_RetrieveServerNotices(void*);",
-   "}",
-   "static inline unsigned char Find_pal_D390(int n, List_D390* l, bool any, Str_D390* k)",
-   "{"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029D390 { extern \"C\" int GuiOnlineConnect_RetrieveServerNotices(void*); } /* merge_units */",
+   "#define GuiOnlineConnect_RetrieveServerNotices mu_func_0029D390::GuiOnlineConnect_RetrieveServerNotices /* merge_units */",
+   "",
+   "}"
   ],
   "after_new": [
-   "void FrontEnd_StartSplashThread(void*);",
-   "void FrontEnd_StopSplashThread(void*);",
    "int GuiOnlineConnect_RetrieveServerNotices(void*);",
-   "}",
-   "static inline unsigned char Find_pal_D390(int n, List_D390* l, bool any, Str_D390* k)",
-   "{"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029D390 { extern \"C\" int GuiOnlineConnect_RetrieveServerNotices(void*); } /* merge_units */",
+   "#define GuiOnlineConnect_RetrieveServerNotices mu_func_0029D390::GuiOnlineConnect_RetrieveServerNotices /* merge_units */",
+   "",
+   "}"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 183,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1192,
   "before": [
    "        int j;",
    "        key = *(int*)(pr + 0xC4);",
@@ -137525,8 +137529,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 237,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1246,
   "before": [
    "        any = String_CompareNoCase(cSFOini_GetKeyValue(D_004AABF8), D_004AAC08) == 0;",
    "        cur = cGameFrontEnd_LobbyGetUniverseName_void(D_004FFC04);",
@@ -137559,8 +137563,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 240,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1249,
   "before": [
    "        for (i = 0; i < o->lst.count; i++) {",
    "            e = (char*)SFOLobbyList_GetSlot(&o->lst, i);",
@@ -137593,14 +137597,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 413,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1431,
   "before": [
-   "#pragma pop /* merge_units */",
    "/* merge_units: end func_0029D390 */",
    "",
    "/* merge_units: begin func_0029D980 */",
    "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
    "typedef struct Str_D980 { int a[4]; } Str_D980;"
   ],
   "old": [
@@ -137627,12 +137631,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 446,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1461,
   "before": [
-   "extern void* String_Dtor(void*, short);",
+   "extern char* std_basic_string_char_char_traits_char_c_str(Str_D980*);",
    "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
@@ -137641,66 +137645,66 @@
    "extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   "extern void std_basic_string_char_char_traits_char_append_basicstringR(Str_D980*, Str_D980*);"
   ],
   "after": [
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "",
+   "extern void* String_Dtor(void*, short);",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(int, int);"
+   "namespace OnlineConnectBox_func_0029D980 { extern \"C\" void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ],
   "after_new": [
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "",
+   "extern void* String_Dtor(void*, short);",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(int, int);"
+   "namespace OnlineConnectBox_func_0029D980 { extern \"C\" void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 448,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1463,
   "before": [
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_PAL_ARG(int) REGION_KARG(int));",
+   "extern void std_basic_string_char_char_traits_char_append_basicstringR(Str_D980*, Str_D980*);",
    "#endif /* merge_units */"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   ""
   ],
   "after": [
+   "extern void* String_Dtor(void*, short);",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(int, int);",
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) ((void)cGameFrontEnd_PopMessageBox((a0), (a1))) /* merge_units */"
+   "namespace OnlineConnectBox_func_0029D980 { extern \"C\" void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029D980::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
+   ""
   ],
   "after_new": [
+   "extern void* String_Dtor(void*, short);",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PopMessageBox(int, int);",
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) ((void)cGameFrontEnd_PopMessageBox((a0), (a1))) /* merge_units */"
+   "namespace OnlineConnectBox_func_0029D980 { extern \"C\" void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029D980::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 473,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1493,
   "before": [
    "#pragma opt_propagation off",
    "#pragma optimize_for_size on",
-   "void GuiOnlineConnect_DisplayDNASError(O_D980* o, void* src) {",
+   "extern \"C\" void GuiOnlineConnect_DisplayDNASError(O_D980* o, void* src) { extern void std_basic_string_char_char_traits_char_ctor_charP(Str_D980*, char*); extern char* std_basic_string_char_char_traits_char_c_str(Str_D980*); extern void std_basic_string_char_char_traits_char_append_basicstringR(Str_D980*, Str_D980*); extern void cGameFrontEnd_PopMessageBox(int, int); /* merge_units */",
    "    Str_D980 s;",
    "    Str_D980 t;",
    "    Str_D980 u;"
@@ -137720,7 +137724,7 @@
    "    Zero(title, REGION_SEL(0x80, 0x200));",
    "    Zero(body, REGION_SEL(0x100, 0x200));",
    "    Zero(extra, REGION_SEL(0x80, 0x200));",
-   "    GetDNASErrorStrings(src, title, body, extra);",
+   "    OnlineConnectDnasView::GetDNASErrorStrings(src, title, body, extra);",
    "    std_basic_string_char_char_traits_char_ctor_charP(&s, body);"
   ],
   "after_new": [
@@ -137728,13 +137732,13 @@
    "    Zero(title, REGION_KSEL(REGION_SEL(0x80, 0x200), 0x200));",
    "    Zero(body, REGION_KSEL(REGION_SEL(0x100, 0x200), 0x200));",
    "    Zero(extra, REGION_KSEL(REGION_SEL(0x80, 0x200), 0x200));",
-   "    GetDNASErrorStrings(src, title, body, extra);",
+   "    OnlineConnectDnasView::GetDNASErrorStrings(src, title, body, extra);",
    "    std_basic_string_char_char_traits_char_ctor_charP(&s, body);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 477,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1497,
   "before": [
    "    Str_D980 t;",
    "    Str_D980 u;",
@@ -137754,7 +137758,7 @@
    "    Zero(extra, REGION_KSEL(REGION_SEL(0x80, 0x200), 0x200));"
   ],
   "after": [
-   "    GetDNASErrorStrings(src, title, body, extra);",
+   "    OnlineConnectDnasView::GetDNASErrorStrings(src, title, body, extra);",
    "    std_basic_string_char_char_traits_char_ctor_charP(&s, body);",
    "    if (extra[0]) {",
    "        std_basic_string_char_char_traits_char_ctor_charP(&t, D_004AAC10);",
@@ -137762,7 +137766,7 @@
    "        String_Dtor(&t, 0);"
   ],
   "after_new": [
-   "    GetDNASErrorStrings(src, title, body, extra);",
+   "    OnlineConnectDnasView::GetDNASErrorStrings(src, title, body, extra);",
    "    std_basic_string_char_char_traits_char_ctor_charP(&s, body);",
    "    if (extra[0]) {",
    "        std_basic_string_char_char_traits_char_ctor_charP(&t, D_004AAC10);",
@@ -137771,8 +137775,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 491,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1511,
   "before": [
    "        String_Dtor(&t, 0);",
    "        std_basic_string_char_char_traits_char_ctor_charP(&u, extra);",
@@ -137793,7 +137797,7 @@
    "    String_Dtor(&s, 0);",
    "}",
    "#undef D_004FFC04 /* merge_units */",
-   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */"
+   "static inline void merge_flush_func_0029D980(void) {} /* merge_units */"
   ],
   "after_new": [
    "    cGameFrontEnd_PushMessageBox(D_004FFC04, 2, title, std_basic_string_char_char_traits_char_c_str(&s), o, flags);",
@@ -137801,12 +137805,12 @@
    "    String_Dtor(&s, 0);",
    "}",
    "#undef D_004FFC04 /* merge_units */",
-   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */"
+   "static inline void merge_flush_func_0029D980(void) {} /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 511,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1527,
   "before": [
    "",
    "/* merge_units: begin func_0029DAF0 */",
@@ -137839,33 +137843,33 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 542,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1563,
   "before": [
-   "char* GuiLobbyScreen_GetLobbyString(O_DAF0*, int, int, int, int, int);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_func_0029DAF0 { extern \"C\" char* GuiLobbyScreen_GetLobbyString(O_DAF0*, int, int, int, int, int); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0029DAF0::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_func_0029DAF0 { extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "namespace OnlineConnectErrorBox { extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int); }",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectErrorBox::cGameFrontEnd_PushMessageBox",
    "",
    "",
    "#if 0 /* merge_units */",
    "void cGameFrontEnd_PopMessageBox(int, int);"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "namespace OnlineConnectErrorBox { extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int); }",
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectErrorBox::cGameFrontEnd_PushMessageBox",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -137873,21 +137877,21 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 544,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1565,
   "before": [
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0029DAF0::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_func_0029DAF0 { extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "namespace OnlineConnectErrorBox { extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int); }"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "#define cGameFrontEnd_PushMessageBox OnlineConnectErrorBox::cGameFrontEnd_PushMessageBox"
   ],
   "after": [
    "",
@@ -137895,7 +137899,7 @@
    "#if 0 /* merge_units */",
    "void cGameFrontEnd_PopMessageBox(int, int);",
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) ((void)cGameFrontEnd_PopMessageBox((a0), (a1))) /* merge_units */"
+   "namespace mu_func_0029DAF0 { extern \"C\" void cGameFrontEnd_PopMessageBox(int, int); } /* merge_units */"
   ],
   "after_new": [
    "",
@@ -137903,19 +137907,19 @@
    "#if 0 /* merge_units */",
    "void cGameFrontEnd_PopMessageBox(int, int);",
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PopMessageBox(a0, a1) ((void)cGameFrontEnd_PopMessageBox((a0), (a1))) /* merge_units */"
+   "namespace mu_func_0029DAF0 { extern \"C\" void cGameFrontEnd_PopMessageBox(int, int); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 570,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1602,
   "before": [
-   "",
-   "void FrontEnd_StopMusic(int);",
-   "void cGameFrontEnd_PlayMusic(int, int);",
-   "int SFOLobby_StartNetwork(void*, void*, int);",
-   "void* SFOLobby_GetDNASError(void*);",
-   "int SFOLobby_GetErrorDetails(void*, char*);"
+   "#if 0 /* merge_units */",
+   "int SFOLobby_GetErrorDetails(void*, char*);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0029DAF0 { extern \"C\" int SFOLobby_GetErrorDetails(void*, char*); } /* merge_units */",
+   "#define SFOLobby_GetErrorDetails mu_func_0029DAF0::SFOLobby_GetErrorDetails /* merge_units */",
+   ""
   ],
   "old": [
    "#if REGION_PAL"
@@ -137924,25 +137928,25 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
-   "char* nGlobalization_GetString_charP(char*);",
-   "int sprintf(char*, const char*, ...);",
+   "",
    "extern char D_pal_004B1F60[];",
    "#endif",
    "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_DisplayDNASError(O_DAF0*, void*);"
+   "void GuiOnlineConnect_DisplayDNASError(O_DAF0*, void*);",
+   "#endif /* merge_units */"
   ],
   "after_new": [
-   "char* nGlobalization_GetString_charP(char*);",
-   "int sprintf(char*, const char*, ...);",
+   "",
    "extern char D_pal_004B1F60[];",
    "#endif",
    "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_DisplayDNASError(O_DAF0*, void*);"
+   "void GuiOnlineConnect_DisplayDNASError(O_DAF0*, void*);",
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 611,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1657,
   "before": [
    "",
    "",
@@ -137958,31 +137962,31 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
+   "#undef cGameFrontEnd_PushMessageBox",
+   "namespace OnlineConnectRegionalBack { extern \"C\" void GuiOnlineConnect_Back(O29D*, int, int); }",
    "/* PAL: the connecting box is created with the extra flag 1, the progress widget pointer is cleared,",
    " * DNAS errors -703..-701 retry, error 0x3F (was 0x3E) shows text 0xC and a generic failure with a",
    " * lobby error string shows \"<error>\\n<text 0x93>\". */",
-   "extern \"C\" void GuiOnlineConnect_Connect(O_DAF0* o, void* arg) {",
-   "    Str_DAF0 msg;",
-   "    Str_DAF0 title;"
+   "extern \"C\" void GuiOnlineConnect_Connect(O_DAF0* o, void* arg) {"
   ],
   "after_new": [
+   "#undef cGameFrontEnd_PushMessageBox",
+   "namespace OnlineConnectRegionalBack { extern \"C\" void GuiOnlineConnect_Back(O29D*, int, int); }",
    "/* PAL: the connecting box is created with the extra flag 1, the progress widget pointer is cleared,",
    " * DNAS errors -703..-701 retry, error 0x3F (was 0x3E) shows text 0xC and a generic failure with a",
    " * lobby error string shows \"<error>\\n<text 0x93>\". */",
-   "extern \"C\" void GuiOnlineConnect_Connect(O_DAF0* o, void* arg) {",
-   "    Str_DAF0 msg;",
-   "    Str_DAF0 title;"
+   "extern \"C\" void GuiOnlineConnect_Connect(O_DAF0* o, void* arg) {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 635,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1683,
   "before": [
    "    net = cDME_GetLobby();",
    "    if (!net) return;",
    "    GuiOnlineConnect_ShowGroup(o, 4);",
    "    fe = D_004FFC04;",
-   "    o->x11C = (cGameFrontEnd_PushMessageBox)(fe, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(o, 9, 0, 0, 0, 0), 0, 0, 1);",
+   "    o->x11C = OnlineConnectBox_func_0029DAF0::cGameFrontEnd_PushMessageBox(fe, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(o, 9, 0, 0, 0, 0), 0, 0, 1);",
    "    o->b95 = 0;"
   ],
   "old": [],
@@ -138009,8 +138013,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 647,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1695,
   "before": [
    "        Gui_Canvas()->Show(w, 2000);",
    "        p = GuiWidget_FindChild_charP(o->x108, D_004AAC18);",
@@ -138043,8 +138047,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 661,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1709,
   "before": [
    "    w = o->x108;",
    "    if (w) {",
@@ -138075,8 +138079,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 671,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1719,
   "before": [
    "                GuiOnlineConnect_DisplayDNASError(o, SFOLobby_GetDNASError(net));",
    "                return;",
@@ -138107,8 +138111,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 680,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1728,
   "before": [
    "    }",
    "    o->x88 = 4;",
@@ -138121,17 +138125,17 @@
   "new": [
    "#if REGION_KOR",
    "        /* Korean: leaves the screen and removes the connecting box instead of showing the DNAS error */",
-   "        GuiOnlineConnect_Back((O29D*)o, 0, 0);",
+   "        OnlineConnectRegionalBack::GuiOnlineConnect_Back((O29D*)o, 0, 0);",
    "        cGameFrontEnd_PopMessageBox((int)D_004FFC04, o->x11C);",
    "#else"
   ],
   "after": [
    "        GuiOnlineConnect_DisplayDNASError(o, SFOLobby_GetDNASError(net));",
+   "#endif",
    "        break;",
    "    case 0x3F:",
    "        std_basic_string_char_char_traits_char_ctor_charP(&t1, GuiLobbyScreen_GetLobbyString(o, 0xC, 0, 0, 0, 0));",
-   "        std_basic_string_char_char_traits_char_assign_basicstringR(&msg, &t1);",
-   "        String_Dtor(&t1, 0);"
+   "        std_basic_string_char_char_traits_char_assign_basicstringR(&msg, &t1);"
   ],
   "after_new": [
    "        GuiOnlineConnect_DisplayDNASError(o, SFOLobby_GetDNASError(net));",
@@ -138143,12 +138147,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 686,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1734,
   "before": [
    "#if REGION_KOR",
    "        /* Korean: leaves the screen and removes the connecting box instead of showing the DNAS error */",
-   "        GuiOnlineConnect_Back((O29D*)o, 0, 0);",
+   "        OnlineConnectRegionalBack::GuiOnlineConnect_Back((O29D*)o, 0, 0);",
    "        cGameFrontEnd_PopMessageBox((int)D_004FFC04, o->x11C);",
    "#else",
    "        GuiOnlineConnect_DisplayDNASError(o, SFOLobby_GetDNASError(net));"
@@ -138175,82 +138179,82 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 855,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1914,
   "before": [
+   "",
    "#if 0 /* merge_units */",
    "extern char* std_basic_string_char_char_traits_char_c_str(S29D*);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int));"
   ],
   "new": [
-   "extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));"
+   "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */",
-   "extern void* String_Dtor(void*, short);",
-   "#endif /* merge_units */"
+   "#pragma push",
+   "#pragma cplusplus on",
+   "namespace OnlineConnectBox_func_0029DE70 {",
+   "extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int, ...);",
+   "}",
+   "#pragma pop"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */",
-   "extern void* String_Dtor(void*, short);",
-   "#endif /* merge_units */"
+   "#pragma push",
+   "#pragma cplusplus on",
+   "namespace OnlineConnectBox_func_0029DE70 {",
+   "extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int, ...);",
+   "}",
+   "#pragma pop"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 857,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1916,
   "before": [
+   "extern char* std_basic_string_char_char_traits_char_c_str(S29D*);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "#pragma push"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "#pragma cplusplus on"
   ],
   "after": [
-   "",
-   "#if 0 /* merge_units */",
-   "extern void* String_Dtor(void*, short);",
-   "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
-   ""
+   "namespace OnlineConnectBox_func_0029DE70 {",
+   "extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int, ...);",
+   "}",
+   "#pragma pop",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029DE70::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5), 0))",
+   "#else"
   ],
   "after_new": [
-   "",
-   "#if 0 /* merge_units */",
-   "extern void* String_Dtor(void*, short);",
-   "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
-   ""
+   "namespace OnlineConnectBox_func_0029DE70 {",
+   "extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int, ...);",
+   "}",
+   "#pragma pop",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029DE70::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5), 0))",
+   "#else"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 864,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 1914,
   "before": [
    "",
    "#if 0 /* merge_units */",
-   "extern void* String_Dtor(void*, short);",
+   "extern char* std_basic_string_char_char_traits_char_c_str(S29D*);",
    "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -138260,25 +138264,25 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
-   "void GuiOnlineConnect_Back(O29D* o, int show, int wait) {",
-   "    int h = -2;",
-   "    void* w;",
-   "    if (wait) { int fe = D_004FFC04; h = (cGameFrontEnd_PushMessageBox)(fe, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(o, 0x77, 0, 0, 0, 0), 0, 0, 0); }",
-   "    w = GuiManager_OpenGui(Gui_Manager(), \"GuiOnlineOfflineSelect\", \"ONOFFSEL\");",
-   "    GuiCanvas_Transition(Gui_Canvas(), o, w);"
+   "#pragma push",
+   "#pragma cplusplus on",
+   "namespace OnlineConnectBox_func_0029DE70 {",
+   "extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int, ...);",
+   "}",
+   "#pragma pop"
   ],
   "after_new": [
-   "void GuiOnlineConnect_Back(O29D* o, int show, int wait) {",
-   "    int h = -2;",
-   "    void* w;",
-   "    if (wait) { int fe = D_004FFC04; h = (cGameFrontEnd_PushMessageBox)(fe, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(o, 0x77, 0, 0, 0, 0), 0, 0, 0); }",
-   "    w = GuiManager_OpenGui(Gui_Manager(), \"GuiOnlineOfflineSelect\", \"ONOFFSEL\");",
-   "    GuiCanvas_Transition(Gui_Canvas(), o, w);"
+   "#pragma push",
+   "#pragma cplusplus on",
+   "namespace OnlineConnectBox_func_0029DE70 {",
+   "extern \"C\" int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int, ...);",
+   "}",
+   "#pragma pop"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 942,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2006,
   "before": [
    "/* merge_units: begin func_0029DFC0 */",
    "#pragma push /* merge_units */",
@@ -138313,80 +138317,80 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1077,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2159,
   "before": [
-   "#if 0 /* merge_units */",
    "char* std_basic_string_char_char_traits_char_c_str(Str_0029E1A0* s);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" char* std_basic_string_char_char_traits_char_c_str(Str_0029E1A0* s); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_c_str mu_func_0029E1A0::std_basic_string_char_char_traits_char_c_str /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_func_0029E1A0 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E1A0::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "#if 0 /* merge_units */",
    "void cGameFrontEnd_PlayMusic(void* ui, int a);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" void cGameFrontEnd_PlayMusic(void* ui, int a); } /* merge_units */"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E1A0::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "#if 0 /* merge_units */",
    "void cGameFrontEnd_PlayMusic(void* ui, int a);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" void cGameFrontEnd_PlayMusic(void* ui, int a); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1079,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2161,
   "before": [
-   "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" char* std_basic_string_char_char_traits_char_c_str(Str_0029E1A0* s); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_c_str mu_func_0029E1A0::std_basic_string_char_char_traits_char_c_str /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_func_0029E1A0 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E1A0::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   ""
   ],
   "after": [
-   "",
    "#if 0 /* merge_units */",
    "void cGameFrontEnd_PlayMusic(void* ui, int a);",
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PlayMusic(a0, a1) (cGameFrontEnd_PlayMusic((int)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" void cGameFrontEnd_PlayMusic(void* ui, int a); } /* merge_units */",
+   "#define cGameFrontEnd_PlayMusic mu_func_0029E1A0::cGameFrontEnd_PlayMusic /* merge_units */",
    ""
   ],
   "after_new": [
-   "",
    "#if 0 /* merge_units */",
    "void cGameFrontEnd_PlayMusic(void* ui, int a);",
    "#endif /* merge_units */",
-   "#define cGameFrontEnd_PlayMusic(a0, a1) (cGameFrontEnd_PlayMusic((int)(a0), (a1))) /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" void cGameFrontEnd_PlayMusic(void* ui, int a); } /* merge_units */",
+   "#define cGameFrontEnd_PlayMusic mu_func_0029E1A0::cGameFrontEnd_PlayMusic /* merge_units */",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1096,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2186,
   "before": [
+   "namespace mu_func_0029E1A0 { extern \"C\" void GuiOnlineConnect_ListConfigs(S_0029E1A0* self); } /* merge_units */",
+   "#define GuiOnlineConnect_ListConfigs mu_func_0029E1A0::GuiOnlineConnect_ListConfigs /* merge_units */",
    "",
-   "void FrontEnd_StopSplashThread(void* ui);",
-   "void GuiOnlineConnect_ListConfigs(S_0029E1A0* self);",
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_Back(S_0029E1A0* self, int a);",
    "#endif /* merge_units */"
@@ -138395,34 +138399,34 @@
    "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "namespace mu_func_0029E1A0 { extern \"C\" void GuiOnlineConnect_Back(S_0029E1A0* self, int a); } /* merge_units */"
   ],
   "after": [
+   "#define GuiOnlineConnect_Back mu_func_0029E1A0::GuiOnlineConnect_Back /* merge_units */",
+   "",
    "",
    "void cGameFrontEnd_LobbyStartAccountScreen(void* ui);",
    "#if 0 /* merge_units */",
-   "void SFOLobby_GetAnnouncements(void* g);",
-   "#endif /* merge_units */",
-   "#define SFOLobby_GetAnnouncements(a0) (SFOLobby_GetAnnouncements((int)(a0))) /* merge_units */"
+   "void SFOLobby_GetAnnouncements(void* g);"
   ],
   "after_new": [
+   "#define GuiOnlineConnect_Back mu_func_0029E1A0::GuiOnlineConnect_Back /* merge_units */",
+   "",
    "",
    "void cGameFrontEnd_LobbyStartAccountScreen(void* ui);",
    "#if 0 /* merge_units */",
-   "void SFOLobby_GetAnnouncements(void* g);",
-   "#endif /* merge_units */",
-   "#define SFOLobby_GetAnnouncements(a0) (SFOLobby_GetAnnouncements((int)(a0))) /* merge_units */"
+   "void SFOLobby_GetAnnouncements(void* g);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1119,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2219,
   "before": [
-   "",
-   "#if 0 /* merge_units */",
    "void GuiOnlineConnect_Advance(S_0029E1A0* self);",
    "#endif /* merge_units */",
-   "#define GuiOnlineConnect_Advance(a0) (GuiOnlineConnect_Advance((S_0029DFC0 *)(a0))) /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" void GuiOnlineConnect_Advance(S_0029E1A0* self); } /* merge_units */",
+   "#define GuiOnlineConnect_Advance mu_func_0029E1A0::GuiOnlineConnect_Advance /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -138433,42 +138437,42 @@
   ],
   "after": [
    "extern unsigned char D_pal_0053B2C8;",
-   "extern char D_pal_004B1EC8[];",
-   "char* nGlobalization_GetString_charP(char* key);",
+   "#if 0 /* merge_units */",
    "int GuiOnlineConnect_RetrieveServerNotices(void* self);",
-   "#endif",
-   "}"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" int GuiOnlineConnect_RetrieveServerNotices(void* self); } /* merge_units */",
+   "#define GuiOnlineConnect_RetrieveServerNotices mu_func_0029E1A0::GuiOnlineConnect_RetrieveServerNotices /* merge_units */"
   ],
   "after_new": [
    "extern unsigned char D_pal_0053B2C8;",
-   "extern char D_pal_004B1EC8[];",
-   "char* nGlobalization_GetString_charP(char* key);",
+   "#if 0 /* merge_units */",
    "int GuiOnlineConnect_RetrieveServerNotices(void* self);",
-   "#endif",
-   "}"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" int GuiOnlineConnect_RetrieveServerNotices(void* self); } /* merge_units */",
+   "#define GuiOnlineConnect_RetrieveServerNotices mu_func_0029E1A0::GuiOnlineConnect_RetrieveServerNotices /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1126,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2229,
   "before": [
-   "extern unsigned char D_pal_0053B2C8;",
-   "extern char D_pal_004B1EC8[];",
-   "char* nGlobalization_GetString_charP(char* key);",
-   "int GuiOnlineConnect_RetrieveServerNotices(void* self);",
+   "#endif /* merge_units */",
+   "namespace mu_func_0029E1A0 { extern \"C\" int GuiOnlineConnect_RetrieveServerNotices(void* self); } /* merge_units */",
+   "#define GuiOnlineConnect_RetrieveServerNotices mu_func_0029E1A0::GuiOnlineConnect_RetrieveServerNotices /* merge_units */",
+   "",
    "#endif",
    "}"
   ],
   "old": [],
   "new": [
    "#if REGION_KOR",
-   "extern \"C\" unsigned char KOR_005446D8; /* reconnect answer of the online/offline select screen */",
+   "",
    "#endif"
   ],
   "after": [
    "extern \"C\" void GuiOnlineConnect_Update(S_0029E1A0* self)",
    "{",
-   "#if REGION_PAL",
+   "#if REGION_PAL || REGION_KOR",
    "    unsigned char palBusy = D_pal_0053B2C8;",
    "#endif",
    "    GuiLobbyScreen_onAdvanceTime(self);"
@@ -138483,12 +138487,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1131,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2234,
   "before": [
    "}",
    "#if REGION_KOR",
-   "extern \"C\" unsigned char KOR_005446D8; /* reconnect answer of the online/offline select screen */",
+   "",
    "#endif",
    "extern \"C\" void GuiOnlineConnect_Update(S_0029E1A0* self)",
    "{"
@@ -138517,8 +138521,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1135,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2238,
   "before": [
    "extern \"C\" void GuiOnlineConnect_Update(S_0029E1A0* self)",
    "{",
@@ -138551,8 +138555,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1151,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2254,
   "before": [
    "    if (self->f88 == 2) {",
    "        FrontEnd_StopMusic(D_004FFC04);",
@@ -138585,8 +138589,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1174,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2277,
   "before": [
    "        GuiOnlineConnect_ListConfigs(self);",
    "        FrontEnd_StopSplashThread(D_004FFC04);",
@@ -138619,8 +138623,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1199,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2302,
   "before": [
    "            done = 1;",
    "        }",
@@ -138635,7 +138639,7 @@
    "    /* Korean: state 0xB (reconnect requested by the online/offline select screen) starts the connection again */",
    "    if (self->f88 == 0xB) {",
    "        self->f88 = 5;",
-   "        GuiOnlineConnect_ShowGroup(self, 4);",
+   "        GuiOnlineConnect_ShowGroup((S_0029CBB0*)self, 4);",
    "        GuiOnlineConnect_Connect((O_DAF0*)self, (void*)-1);",
    "        KOR_005446D8 = 0;",
    "    }",
@@ -138659,76 +138663,76 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1288,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2424,
   "before": [
-   "int GuiLobbyScreen_GetLobbyString(S_0029E440* self, int a, int b, int c, int d, int e);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) ((int)GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_func_0029E440 { extern \"C\" int GuiLobbyScreen_GetLobbyString(S_0029E440* self, int a, int b, int c, int d, int e); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (mu_func_0029E440::GuiLobbyScreen_GetLobbyString((S_0029E440*)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029E440* d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029E440* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_func_0029E440 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029E440* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (char *)(a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E440::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (S_0029E440*)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "",
    "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_DnasRetry(S_0029E440* self);"
+   "void GuiOnlineConnect_DnasRetry(S_0029E440* self);",
+   "#endif /* merge_units */"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (char *)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E440::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (S_0029E440*)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "",
    "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_DnasRetry(S_0029E440* self);"
+   "void GuiOnlineConnect_DnasRetry(S_0029E440* self);",
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1290,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2426,
   "before": [
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) ((int)GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (mu_func_0029E440::GuiLobbyScreen_GetLobbyString((S_0029E440*)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029E440* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_func_0029E440 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029E440* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E440::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (S_0029E440*)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (char *)(a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (char *)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   ""
   ],
   "after": [
    "",
-   "",
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_DnasRetry(S_0029E440* self);",
    "#endif /* merge_units */",
-   "#define GuiOnlineConnect_DnasRetry(a0) (GuiOnlineConnect_DnasRetry((O_D390 *)(a0))) /* merge_units */"
+   "namespace mu_func_0029E440 { extern \"C\" void GuiOnlineConnect_DnasRetry(S_0029E440* self); } /* merge_units */",
+   "#define GuiOnlineConnect_DnasRetry(self) (mu_func_0029E440::GuiOnlineConnect_DnasRetry((S_0029E440*)(self))) /* merge_units */"
   ],
   "after_new": [
    "",
-   "",
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_DnasRetry(S_0029E440* self);",
    "#endif /* merge_units */",
-   "#define GuiOnlineConnect_DnasRetry(a0) (GuiOnlineConnect_DnasRetry((O_D390 *)(a0))) /* merge_units */"
+   "namespace mu_func_0029E440 { extern \"C\" void GuiOnlineConnect_DnasRetry(S_0029E440* self); } /* merge_units */",
+   "#define GuiOnlineConnect_DnasRetry(self) (mu_func_0029E440::GuiOnlineConnect_DnasRetry((S_0029E440*)(self))) /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1327,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2471,
   "before": [
    "",
    "void* cString_CStr(void* p);",
@@ -138741,33 +138745,33 @@
    "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "namespace mu_func_0029E440 { extern \"C\" void GuiOnlineConnect_Back(S_0029E440* self, int a); } /* merge_units */"
   ],
   "after": [
-   "",
-   "",
-   "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_Advance(S_0029E440* self);",
-   "#endif /* merge_units */",
-   "#define GuiOnlineConnect_Advance(a0) (GuiOnlineConnect_Advance((S_0029DFC0 *)(a0))) /* merge_units */"
+   "#if REGION_PAL || REGION_KOR",
+   "#define GuiOnlineConnect_Back(self, show) (OnlineConnectRegionalBack::GuiOnlineConnect_Back((O29D*)(self), (show), 0)) /* merge_units */",
+   "#else",
+   "#define GuiOnlineConnect_Back mu_func_0029E440::GuiOnlineConnect_Back /* merge_units */",
+   "#endif",
+   ""
   ],
   "after_new": [
-   "",
-   "",
-   "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_Advance(S_0029E440* self);",
-   "#endif /* merge_units */",
-   "#define GuiOnlineConnect_Advance(a0) (GuiOnlineConnect_Advance((S_0029DFC0 *)(a0))) /* merge_units */"
+   "#if REGION_PAL || REGION_KOR",
+   "#define GuiOnlineConnect_Back(self, show) (OnlineConnectRegionalBack::GuiOnlineConnect_Back((O29D*)(self), (show), 0)) /* merge_units */",
+   "#else",
+   "#define GuiOnlineConnect_Back mu_func_0029E440::GuiOnlineConnect_Back /* merge_units */",
+   "#endif",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1336,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2488,
   "before": [
-   "#if 0 /* merge_units */",
-   "void GuiOnlineConnect_Advance(S_0029E440* self);",
    "#endif /* merge_units */",
-   "#define GuiOnlineConnect_Advance(a0) (GuiOnlineConnect_Advance((S_0029DFC0 *)(a0))) /* merge_units */",
+   "namespace mu_func_0029E440 { extern \"C\" void GuiOnlineConnect_Advance(S_0029E440* self); } /* merge_units */",
+   "#define GuiOnlineConnect_Advance(self) (mu_func_0029E440::GuiOnlineConnect_Advance((S_0029E440*)(self))) /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -138795,11 +138799,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1338,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2490,
   "before": [
-   "#endif /* merge_units */",
-   "#define GuiOnlineConnect_Advance(a0) (GuiOnlineConnect_Advance((S_0029DFC0 *)(a0))) /* merge_units */",
+   "#define GuiOnlineConnect_Advance(self) (mu_func_0029E440::GuiOnlineConnect_Advance((S_0029E440*)(self))) /* merge_units */",
+   "",
    "",
    "",
    "int GuiLobbyScreen_onMessage(S_0029E440* self, void* w, int msg, int sub REGION_PAL_ARG(int) REGION_KARG(int));",
@@ -138829,8 +138833,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1349,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2501,
   "before": [
    "struct Col_0029EF90 { float c[4]; };",
    "struct S_pal_E440 {",
@@ -138846,23 +138850,23 @@
   "after": [
    "};",
    "extern \"C\" {",
-   "extern char D_pal_004B1EC8[];",
    "extern char D_pal_004B1FC0[];",
    "extern Col_0029EF90 D_pal_00590770;",
-   "extern Col_0029EF90 D_pal_005908A0;"
+   "extern Col_0029EF90 D_pal_005908A0;",
+   "int GuiWidget_SendMessage(void*, void*, int, int, int);"
   ],
   "after_new": [
    "};",
    "extern \"C\" {",
-   "extern char D_pal_004B1EC8[];",
    "extern char D_pal_004B1FC0[];",
    "extern Col_0029EF90 D_pal_00590770;",
-   "extern Col_0029EF90 D_pal_005908A0;"
+   "extern Col_0029EF90 D_pal_005908A0;",
+   "int GuiWidget_SendMessage(void*, void*, int, int, int);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1470,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2622,
   "before": [
    "            Fl_0029E440* a = GuiWidget_FindChild_charP(self->f118, D_004AAC18);",
    "            if (a)",
@@ -138900,8 +138904,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1694,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2853,
   "before": [
    "#define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */",
    "#pragma cplusplus on",
@@ -138922,7 +138926,7 @@
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_Back(S_0029E8C0* self, int a);",
    "#endif /* merge_units */",
-   "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */"
+   "namespace mu_func_0029E8C0 { extern \"C\" void GuiOnlineConnect_Back(S_0029E8C0* self, int a REGION_PAL_ARG(int) REGION_KARG(int)); } /* merge_units */"
   ],
   "after_new": [
    "};",
@@ -138930,12 +138934,12 @@
    "#if 0 /* merge_units */",
    "void GuiOnlineConnect_Back(S_0029E8C0* self, int a);",
    "#endif /* merge_units */",
-   "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "namespace mu_func_0029E8C0 { extern \"C\" void GuiOnlineConnect_Back(S_0029E8C0* self, int a REGION_PAL_ARG(int) REGION_KARG(int)); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1700,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2859,
   "before": [
    "    char pad0[0x88]; int f88; char pad8C[0xF4 - 0x8C + REGION_KSEL(REGION_SEL(0, 0x10), 0x10)]; void* pF4; char padF8[8]; void* p100; char pad104[0xC + REGION_KSEL(REGION_SEL(0, 8), 8)]; Fl_0029E8C0* p110; Fl_0029E8C0* p114;",
    "};",
@@ -138948,96 +138952,96 @@
    "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   "namespace mu_func_0029E8C0 { extern \"C\" void GuiOnlineConnect_Back(S_0029E8C0* self, int a REGION_PAL_ARG(int) REGION_KARG(int)); } /* merge_units */"
   ],
   "after": [
+   "#define GuiOnlineConnect_Back(self, a) (mu_func_0029E8C0::GuiOnlineConnect_Back((self), (a) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
-   "char* GuiLobbyScreen_GetLobbyString(S_0029E8C0* self, int a, int b, int c, int d, int e);",
-   "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */"
+   "char* GuiLobbyScreen_GetLobbyString(S_0029E8C0* self, int a, int b, int c, int d, int e);"
   ],
   "after_new": [
+   "#define GuiOnlineConnect_Back(self, a) (mu_func_0029E8C0::GuiOnlineConnect_Back((self), (a) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
-   "char* GuiLobbyScreen_GetLobbyString(S_0029E8C0* self, int a, int b, int c, int d, int e);",
-   "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */"
+   "char* GuiLobbyScreen_GetLobbyString(S_0029E8C0* self, int a, int b, int c, int d, int e);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1710,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2872,
   "before": [
-   "char* GuiLobbyScreen_GetLobbyString(S_0029E8C0* self, int a, int b, int c, int d, int e);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_func_0029E8C0 { extern \"C\" char* GuiLobbyScreen_GetLobbyString(S_0029E8C0* self, int a, int b, int c, int d, int e); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0029E8C0::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E8C0* d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E8C0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_func_0029E8C0 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E8C0* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E8C0::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "",
    "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c);"
+   "void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c);",
+   "#endif /* merge_units */"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E8C0::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "",
    "#if 0 /* merge_units */",
-   "void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c);"
+   "void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c);",
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1712,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2874,
   "before": [
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0029E8C0::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E8C0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_func_0029E8C0 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E8C0* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029E8C0::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   ""
   ],
   "after": [
    "",
-   "",
    "#if 0 /* merge_units */",
    "void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (void *)(a1))) /* merge_units */"
+   "namespace mu_func_0029E8C0 { extern \"C\" void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_ctor_charP mu_func_0029E8C0::std_basic_string_char_char_traits_char_ctor_charP /* merge_units */"
   ],
   "after_new": [
    "",
-   "",
    "#if 0 /* merge_units */",
    "void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (void *)(a1))) /* merge_units */"
+   "namespace mu_func_0029E8C0 { extern \"C\" void std_basic_string_char_char_traits_char_ctor_charP(Str_0029E8C0* s, const char* c); } /* merge_units */",
+   "#define std_basic_string_char_char_traits_char_ctor_charP mu_func_0029E8C0::std_basic_string_char_char_traits_char_ctor_charP /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1759,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2924,
   "before": [
    "{",
    "    if (Press_0029E8C0(ev, 0x10)) {",
@@ -139070,8 +139074,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1763,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2928,
   "before": [
    "        } else {",
    "            void* ui = D_004FFC04;",
@@ -139104,8 +139108,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1770,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2935,
   "before": [
    "        if (b) {",
    "            if (self->f88 == 5) {",
@@ -139138,8 +139142,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1773,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 2938,
   "before": [
    "                Str_0029E8C0 c;",
    "                self->f88 = 3;",
@@ -139172,78 +139176,78 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1961,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3123,
   "before": [
-   "#if 0 /* merge_units */",
    "char* GuiLobbyScreen_GetLobbyString(S_0029ED40* self, int a, int b, int c, int d, int e);",
    "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_func_0029ED40 { extern \"C\" char* GuiLobbyScreen_GetLobbyString(S_0029ED40* self, int a, int b, int c, int d, int e); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0029ED40::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* d, int e REGION_PAL_ARG(int));"
   ],
   "new": [
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* d, int e REGION_PAL_ARG(int) REGION_KARG(int));"
+   "namespace OnlineConnectBox_func_0029ED40 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029ED40::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "#if 0 /* merge_units */",
    "Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029ED40 { extern \"C\" Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx); } /* merge_units */"
   ],
   "after_new": [
-   "#endif /* merge_units */",
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029ED40::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))",
    "",
    "#if 0 /* merge_units */",
    "Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "namespace mu_func_0029ED40 { extern \"C\" Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1963,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3125,
   "before": [
-   "#endif /* merge_units */",
-   "#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */",
+   "namespace mu_func_0029ED40 { extern \"C\" char* GuiLobbyScreen_GetLobbyString(S_0029ED40* self, int a, int b, int c, int d, int e); } /* merge_units */",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_0029ED40::GuiLobbyScreen_GetLobbyString /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* d, int e REGION_PAL_ARG(int) REGION_KARG(int));",
-   "#endif /* merge_units */"
+   "",
+   "namespace OnlineConnectBox_func_0029ED40 { extern \"C\" int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* d, int e REGION_PAL_ARG(int) REGION_KARG(int)); }",
+   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (OnlineConnectBox_func_0029ED40::cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0)))"
   ],
   "old": [
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */"
   ],
   "new": [
-   "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */"
+   ""
   ],
   "after": [
-   "",
    "#if 0 /* merge_units */",
    "Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx);",
    "#endif /* merge_units */",
-   "#define cGameSystem_GetAgentData(a0, a1) ((Ag_0029ED40 *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */",
+   "namespace mu_func_0029ED40 { extern \"C\" Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx); } /* merge_units */",
+   "#define cGameSystem_GetAgentData mu_func_0029ED40::cGameSystem_GetAgentData /* merge_units */",
    ""
   ],
   "after_new": [
-   "",
    "#if 0 /* merge_units */",
    "Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx);",
    "#endif /* merge_units */",
-   "#define cGameSystem_GetAgentData(a0, a1) ((Ag_0029ED40 *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */",
+   "namespace mu_func_0029ED40 { extern \"C\" Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx); } /* merge_units */",
+   "#define cGameSystem_GetAgentData mu_func_0029ED40::cGameSystem_GetAgentData /* merge_units */",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 1989,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3158,
   "before": [
-   "#define Gui_Canvas() ((G_0029ED40 *)Gui_Canvas()) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -139257,7 +139261,7 @@
    "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
-   "extern unsigned char D_pal_0057D638;",
+   "",
    "#endif",
    "}",
    "extern \"C\" void GuiOnlineConnect_onWake(S_0029ED40* self)",
@@ -139265,7 +139269,7 @@
    "    GuiScreen_Wake();"
   ],
   "after_new": [
-   "extern unsigned char D_pal_0057D638;",
+   "",
    "#endif",
    "}",
    "extern \"C\" void GuiOnlineConnect_onWake(S_0029ED40* self)",
@@ -139274,8 +139278,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2005,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3174,
   "before": [
    "    GuiOnlineConnect_ShowGroup(self, 4);",
    "    if (self->f10 == 1)",
@@ -139290,7 +139294,7 @@
    "        /* Korean: after an accepted reconnect prompt the box shows text 9 with the extra flag */",
    "        if (KOR_005446D8) {",
    "            void* ui = D_004FFC04;",
-   "            self->f48 = (cGameFrontEnd_PushMessageBox)((int)ui, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 9, 0, 0, 0, 0), 0, 0, 1);",
+   "            self->f48 = (OnlineConnectBox_func_0029ED40::cGameFrontEnd_PushMessageBox)(ui, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 9, 0, 0, 0, 0), 0, 0, 1);",
    "        } else {",
    "            void* ui = D_004FFC04;",
    "            self->f48 = cGameFrontEnd_PushMessageBox(ui, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0, 0, 0, 0, 0), 0, 0);",
@@ -139300,10 +139304,10 @@
   "after": [
    "        void* ui = D_004FFC04;",
    "        self->f48 = cGameFrontEnd_PushMessageBox(ui, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0, 0, 0, 0, 0), 0, 0);",
+   "#endif",
    "        self->f8C = 15.0f;",
    "        GuiOnlineConnect_ShowGroup(self, 4);",
-   "        D_004FFC04->b265 = cGameSystem_GetAgentData(g_Game, -1)->f9A0 == -1;",
-   "    } else if (cGameSystem_GetAgentData(g_Game, -1)->f9A0 == -1) {"
+   "        D_004FFC04->b265 = cGameSystem_GetAgentData(g_Game, -1)->f9A0 == -1;"
   ],
   "after_new": [
    "        void* ui = D_004FFC04;",
@@ -139315,8 +139319,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2017,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3186,
   "before": [
    "            void* ui = D_004FFC04;",
    "            self->f48 = cGameFrontEnd_PushMessageBox(ui, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0, 0, 0, 0, 0), 0, 0);",
@@ -139347,8 +139351,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2025,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3194,
   "before": [
    "        GuiOnlineConnect_ShowGroup(self, 4);",
    "        D_004FFC04->b265 = cGameSystem_GetAgentData(g_Game, -1)->f9A0 == -1;",
@@ -139381,8 +139385,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2030,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3199,
   "before": [
    "        std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 3, 0, 0, 0, 0));",
    "        std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, REGION_KSEL(REGION_SEL(0x84, 0x99), 0x99), 0, 0, 0, 0));",
@@ -139400,7 +139404,7 @@
   "after": [
    "        if (!D_pal_0057D638) D_pal_0057D638 = 1;",
    "        FrontEnd_StartSplashThread(D_004FFC04);",
-   "        GuiOnlineConnect_Back((O29D*)self, 0, 0);",
+   "        OnlineConnectRegionalBack::GuiOnlineConnect_Back((O29D*)self, 0, 0);",
    "        FrontEnd_StopSplashThread(D_004FFC04);",
    "#endif",
    "        self->f88 = 4;"
@@ -139408,19 +139412,19 @@
   "after_new": [
    "        if (!D_pal_0057D638) D_pal_0057D638 = 1;",
    "        FrontEnd_StartSplashThread(D_004FFC04);",
-   "        GuiOnlineConnect_Back((O29D*)self, 0, 0);",
+   "        OnlineConnectRegionalBack::GuiOnlineConnect_Back((O29D*)self, 0, 0);",
    "        FrontEnd_StopSplashThread(D_004FFC04);",
    "#endif",
    "        self->f88 = 4;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2037,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3206,
   "before": [
    "        if (!D_pal_0057D638) D_pal_0057D638 = 1;",
    "        FrontEnd_StartSplashThread(D_004FFC04);",
-   "        GuiOnlineConnect_Back((O29D*)self, 0, 0);",
+   "        OnlineConnectRegionalBack::GuiOnlineConnect_Back((O29D*)self, 0, 0);",
    "        FrontEnd_StopSplashThread(D_004FFC04);",
    "#endif",
    "        self->f88 = 4;"
@@ -139449,8 +139453,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2096,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3263,
   "before": [
    "    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();",
    "    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();",
@@ -139483,8 +139487,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2102,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3269,
   "before": [
    "#if REGION_PAL || REGION_KOR",
    "    char pad8C[0xC0 - 0x8C]; float fC0[4]; float fD0[4];",
@@ -139517,8 +139521,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2104,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3271,
   "before": [
    "#endif",
    "};",
@@ -139551,8 +139555,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2109,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3276,
   "before": [
    "    Page_0029EF90* f108;",
    "#if REGION_PAL || REGION_KOR",
@@ -139585,8 +139589,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2167,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3340,
   "before": [
    "    self->f114 = GuiWidget_FindChild_charP(self, D_0048B968);",
    "    self->fEC = FindAs_0029EF90(self, D_0048B928, D_004AA640);",
@@ -139619,8 +139623,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2190,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3363,
   "before": [
    "        self->f100->f7C = FindAs_0029EF90(self, D_0048B980, D_004AAE00);",
    "        MLTextWidget_SetFont(self->f100, \"callout\");",
@@ -139636,7 +139640,7 @@
    "#if REGION_KOR",
    "    {",
    "        /* Korean: the logo page shows its \"label_press\" child */",
-   "        Page_0029EF90* lp = (Page_0029EF90*)GuiWidget_FindChild_charP(self->f108, \"label_press\");",
+   "        Page_0029EF90* lp = (Page_0029EF90*)GuiWidget_FindChild_charP((Self_0029EF90*)self->f108, \"label_press\");",
    "        if (lp) lp->flags &= ~2;",
    "    }",
    "#endif",
@@ -139660,14 +139664,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2215,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3392,
   "before": [
-   "/* merge_units: end func_0029EF90 */",
-   "",
-   "/* merge_units: begin GuiOnlineConnect_29F2A0 */",
-   "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "extern char GuiOnlineConnect_vtable[];   /* GuiOnlineConnect vtable */",
+   "#endif /* merge_units */",
+   "#define GuiOnlineConnect_vtable (*(char (*)[])&GuiOnlineConnect_vtable) /* merge_units */",
+   "",
    "extern GuiScreen* GuiLobbyScreen_ctor(GuiScreen* self);"
   ],
   "old": [
@@ -139682,7 +139686,7 @@
    "#if 0 /* merge_units */",
    "extern GuiSlot* SFOLobbyList_ctor(GuiSlot* slot);",
    "#endif /* merge_units */",
-   "#define SFOLobbyList_ctor(a0) ((GuiSlot *)SFOLobbyList_ctor((void *)(a0))) /* merge_units */"
+   ""
   ],
   "after_new": [
    "extern void* std_vector_cString_ctor(void* v);",
@@ -139690,17 +139694,17 @@
    "#if 0 /* merge_units */",
    "extern GuiSlot* SFOLobbyList_ctor(GuiSlot* slot);",
    "#endif /* merge_units */",
-   "#define SFOLobbyList_ctor(a0) ((GuiSlot *)SFOLobbyList_ctor((void *)(a0))) /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2228,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3405,
   "before": [
    "",
    "",
    "/* GuiOnlineConnect constructor. */",
-   "GuiOnlineConnect* GuiOnlineConnect_ctor(GuiOnlineConnect* self) {",
+   "GuiOnlineConnect* GuiOnlineConnect_ctor(GuiOnlineConnect* self) { extern GuiSlot* SFOLobbyList_ctor(GuiSlot* slot); /* merge_units */",
    "    GuiLobbyScreen_ctor(&self->base);",
    "    self->base.base.base.vtable = GuiOnlineConnect_vtable;"
   ],
@@ -139728,8 +139732,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2255,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3432,
   "before": [
    "    self->unk10C = 0;",
    "    self->unk110 = 0;",
@@ -139749,7 +139753,7 @@
    "#endif",
    "    return self;",
    "}",
-   "#undef SFOLobbyList_ctor /* merge_units */",
+   "#undef GuiOnlineConnect_vtable /* merge_units */",
    "static inline void merge_flush_GuiOnlineConnect_29F2A0(void) {} /* merge_units */"
   ],
   "after_new": [
@@ -139757,19 +139761,19 @@
    "#endif",
    "    return self;",
    "}",
-   "#undef SFOLobbyList_ctor /* merge_units */",
+   "#undef GuiOnlineConnect_vtable /* merge_units */",
    "static inline void merge_flush_GuiOnlineConnect_29F2A0(void) {} /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2277,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3457,
   "before": [
-   "extern char D_004AACC8[];",
-   "extern char D_004AACD8[];",
-   "extern char D_004AACE8[];",
    "extern char* nGlobalization_GetString_charP(char* key);",
+   "#if 0 /* merge_units */",
    "extern void Libc_Strcpy(char* d, const char* s);",
+   "#endif /* merge_units */",
+   "",
    "extern int sprintf(char* d, const char* f, ...);"
   ],
   "old": [
@@ -139796,8 +139800,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2372,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3552,
   "before": [
    "static inline void merge_flush_func_0029F340(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -139815,7 +139819,7 @@
   "after": [
    "/* PAL-only: is lobby list slot i present with a non-negative id? */",
    "int func_pal_0029FFB0(void* o, int i)",
-   "{",
+   "{ extern void* SFOLobbyList_GetSlot(List_D390* l, int i); /* merge_units */",
    "    char* e = (char*)SFOLobbyList_GetSlot((List_D390*)((char*)o + 0xA8), i);",
    "    return e && *(int*)(e + 0xC) >= 0;",
    "}"
@@ -139823,18 +139827,18 @@
   "after_new": [
    "/* PAL-only: is lobby list slot i present with a non-negative id? */",
    "int func_pal_0029FFB0(void* o, int i)",
-   "{",
+   "{ extern void* SFOLobbyList_GetSlot(List_D390* l, int i); /* merge_units */",
    "    char* e = (char*)SFOLobbyList_GetSlot((List_D390*)((char*)o + 0xA8), i);",
    "    return e && *(int*)(e + 0xC) >= 0;",
    "}"
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2380,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3560,
   "before": [
    "int func_pal_0029FFB0(void* o, int i)",
-   "{",
+   "{ extern void* SFOLobbyList_GetSlot(List_D390* l, int i); /* merge_units */",
    "    char* e = (char*)SFOLobbyList_GetSlot((List_D390*)((char*)o + 0xA8), i);",
    "    return e && *(int*)(e + 0xC) >= 0;",
    "}",
@@ -139864,8 +139868,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiOnlineConnect_2.c",
-  "line": 2401,
+  "file": "src/SFOGame/Source/GuiOnlineConnect.c",
+  "line": 3581,
   "before": [
    "    }",
    "    return D_pal_00492720;",

@@ -1305,7 +1305,6 @@
   "Libs/SFOLib/Source/guiManager_4": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_2": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_3": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineConnect": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/scriptManager_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/scriptManager_3": "cwps2-3.0b38",
@@ -1579,7 +1578,6 @@
   "SFOGame/Source/bullet": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetAgencyCell": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionLobbyScreen": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineConnect_2": "cwps2-3.0b38",
   "SFOGame/Source/NetNPC": "cwps2-3.0b38",
   "SFOGame/Source/Node": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_7": "cwps2-3.0b38",
@@ -1614,5 +1612,6 @@
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b50",
   "SFOGame/Source/machine": "cwps2-3.0b38",
-  "SFOGame/Source/tank_3": "cwps2-3.0b38"
+  "SFOGame/Source/tank_3": "cwps2-3.0b38",
+  "SFOGame/Source/GuiOnlineConnect": "cwps2-3.0b38"
 }

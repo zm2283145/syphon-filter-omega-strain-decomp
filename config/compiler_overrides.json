@@ -893,7 +893,6 @@
   "SFOGame/Source/scriptUtils_24": "cwps2-3.0b38",
   "SFOGame/Source/AIMsgs": "cwps2-3.0b38",
   "SFOGame/Source/NetGrenadeMsg": "cwps2-3.0b38",
-  "SFOGame/Source/tank_10": "cwps2-3.0b38",
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
   "SFOGame/Source/NetTargetInfo": "cwps2-3.0b38",
   "SFOGame/Source/NetRemoveHudObjectiveMsg": "cwps2-3.0b38",
@@ -1343,7 +1342,6 @@
   "SFOGame/Source/humanIk_12": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiBitmapWidget": "cwps2-3.0b38",
-  "SFOGame/Source/tank_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character": "cwps2-3.0b50",
   "SFOGame/Source/main": "cwps2-3.0b38",
   "SFOGame/Source/GuiQuickChat": "cwps2-3.0b38",
@@ -1618,5 +1616,6 @@
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b50",
-  "SFOGame/Source/machine_4": "cwps2-3.0b38"
+  "SFOGame/Source/machine_4": "cwps2-3.0b38",
+  "SFOGame/Source/tank_3": "cwps2-3.0b38"
 }

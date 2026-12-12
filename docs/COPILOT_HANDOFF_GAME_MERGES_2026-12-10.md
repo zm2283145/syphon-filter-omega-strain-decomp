@@ -14,6 +14,24 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 171: Tank down to four attributed sources
+
+`tank_3.c` absorbs `tank_10.c`. Three SFOGame sources and one
+legacy fragment attributed to Tank remain. That fragment also
+contains GUI title and string routines; do not assume all of it
+belongs to Tank. The requested single-source count is still 12 of 36.
+
+The US executable is byte-identical to retail. PAL and Korean
+retain their code matches, hunk preflights, and all 8,466 physical
+data block statuses per region. The existing eight-byte Tank
+data block, regional weighted credit, and both Korean data
+anchors are unchanged. Both regional compiler object comparisons
+confirm one identical weak `AllocGuard` destructor duplicate
+was removed. Each full ByteMatch report has 3,221 units and
+its original categories; only `tank_10` was removed.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round171`.
+
 ## Round 167: TankLink initializer name
 
 Recovered `TankLink_InitFromSource` for `func_00287C10`. The function

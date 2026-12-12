@@ -1,8 +1,113 @@
 /*
- * SFOGame/Source/tank: 40 files, 00284750-00285710
+ * SFOGame/Source/tank: 42 files, 00284100-00285710
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* headers shared by the blocks below */
+#include "types.h"
+#pragma push
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma pop
+#include "net_local_id.h"
+#pragma push
+#pragma cplusplus on
+#include "tank_obj_init.h"
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+int cMemMan_Deallocate();
+
+/* merge_units: begin func_00284100 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(10)
+extern "C" {}typedef struct Id_4100 { int a; } Id_4100;
+extern "C" {
+extern char D_004A93D0[];
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
+void nGobjManager_GetNextId(Id_4100* out, int kind);
+void cGOBJ_ctor(void* p, Id_4100* id, int a, int* b);
+}
+extern "C" TankObj* Global_CreateTank(int arg)
+{
+    TankObj* p;
+{ AllocGuard g; p = (TankObj*)cMemMan_Allocate(0, 0x78, D_004A93D0, 0x2F2); }
+    if (p) {
+Id_4100 id; int z[1];
+        z[0] = 0;
+        nGobjManager_GetNextId(&id, 0xF9);
+        cGOBJ_ctor(p, &id, 0, z);
+        TankObj_Init(p, arg);
+    }
+    return p;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00284100(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00284100 */
+
+/* merge_units: begin func_002842F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(10)
+extern "C" {
+extern unsigned char* D_005061D0;
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int heap, int size, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+void cNetMsg_GetGOBJ(void* out);
+struct S_00284870;
+void cTurret_NetUnpack(struct S_00284870* t);
+}
+typedef struct O_002842F0 { char pad[0x144]; float f; } O_002842F0;
+inline void* operator new(unsigned int, void* p) { return p; }
+struct Seg_002842F0 { void* a; O_002842F0* b; char pad8[0x1C]; float f; unsigned char flag;
+    Seg_002842F0(void* a_, O_002842F0* b_) { b = b_; a = a_; f = b->f; flag = 0; } };
+typedef struct T_002842F0 { char pad[0x64]; struct Seg_002842F0* s0; Seg_002842F0* s1; void* turret; unsigned char b70; } T_002842F0;
+static inline void* RO_002842F0(void** x) { cNetMsg_GetGOBJ(x); return *x; }
+static inline char R8_002842F0(void) { return (char)*D_005061D0++; }
+namespace TankUnpackTurretView {
+extern "C" void* cTurret_ctor(void* mem, void* a, void* b, void* c, int d, void* t);
+}
+static inline void* New_002842F0(int size, int line) { AllocGuard g; return cMemMan_Allocate(0, size, D_004A93D0, line); }
+static inline void Del_002842F0(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_004A93D0, line); }
+#pragma opt_propagation off
+extern "C" void cTank_NetUnpack(T_002842F0* t) {
+    void* x0; void* x1; void* x2; void* x3; void* x4; void* x5; void* x6;
+    char n = R8_002842F0();
+    unsigned char hasTurret = R8_002842F0() != 0;
+    t->b70 = R8_002842F0() != 0;
+    if (n) {
+        void* a = RO_002842F0(&x0);
+        O_002842F0* b = (O_002842F0*)RO_002842F0(&x1);
+        void* c = RO_002842F0(&x2);
+        O_002842F0* d = (O_002842F0*)RO_002842F0(&x3);
+        if (t->s0) Del_002842F0(t->s0, 0x1F1);
+        t->s0 = new (New_002842F0(0x2C, 0x1F3)) Seg_002842F0(a, b);
+        if (t->s1) Del_002842F0(t->s1, 0x1F9);
+        t->s1 = new (New_002842F0(0x2C, 0x1FB)) Seg_002842F0(c, d);
+    }
+    if (hasTurret) {
+        void* a = RO_002842F0(&x4);
+        void* b = RO_002842F0(&x5);
+        void* c = RO_002842F0(&x6);
+        void* m;
+        if (t->turret) Del_002842F0(t->turret, 0x1E8);
+        m = New_002842F0(0x70, 0x1EA);
+        if (m) m = TankUnpackTurretView::cTurret_ctor(m, a, b, c, 0, t);
+        t->turret = m;
+        cTurret_NetUnpack((struct S_00284870*)t->turret);
+    }
+}
+#undef cMemMan_Allocate /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002842F0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_002842F0 */
 
 /* merge_units: begin func_00284750 */
 #pragma push /* merge_units */
@@ -11,7 +116,6 @@
 typedef struct S_00284D80 { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x18]; int c; } S_00284D80;
 void cTurret_NetPack(S_00284D80* p); /* gsynth: defined below */
 #pragma cplusplus on
-extern unsigned char* D_005061D0;
 static inline void W16_00284750(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
 static inline void W32_00284750(int v) { W16_00284750((unsigned short)v); W16_00284750(v >> 16); }
 static inline void WF_00284750(float f) { W32_00284750(*(int*)&f); }
@@ -575,7 +679,6 @@ extern "C" {
 #if 0 /* merge_units */
 char * cMemMan_Allocate(...);
 #endif /* merge_units */
-void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
 namespace mu_func_00285AA0 { extern "C" char * cMemMan_Allocate(...); } /* merge_units */
 #define cMemMan_Allocate mu_func_00285AA0::cMemMan_Allocate /* merge_units */
 
@@ -776,7 +879,6 @@ extern "C" {
 #if 0 /* merge_units */
 void cTargetManager_AddGobj(void* list, int arg);
 #endif /* merge_units */
-void cTargetManager_AddGobj(...); /* merge_units */
 namespace mu_func_002860F0 { extern "C" void cTargetManager_AddGobj(void* list, int arg); } /* merge_units */
 #define cTargetManager_AddGobj mu_func_002860F0::cTargetManager_AddGobj /* merge_units */
 
@@ -786,7 +888,6 @@ namespace mu_func_002860F0 { extern "C" void cTargetManager_AddGobj(void* list, 
 #if 0 /* merge_units */
 void nGobjManager_AddGOBJ(Tank_60F0* o);
 #endif /* merge_units */
-void nGobjManager_AddGOBJ(void*); /* merge_units */
 namespace mu_func_002860F0 { extern "C" void nGobjManager_AddGOBJ(Tank_60F0* o); } /* merge_units */
 #define nGobjManager_AddGOBJ mu_func_002860F0::nGobjManager_AddGOBJ /* merge_units */
 
@@ -797,7 +898,6 @@ namespace mu_func_002860F0 { extern "C" void nGobjManager_AddGOBJ(Tank_60F0* o);
 #if 0 /* merge_units */
 int cNetObj_AddSystem(int id, int owner, Tank_60F0* o);
 #endif /* merge_units */
-int cNetObj_AddSystem(int, int, void*); /* merge_units */
 namespace mu_func_002860F0 { extern "C" int cNetObj_AddSystem(int id, int owner, Tank_60F0* o); } /* merge_units */
 #define cNetObj_AddSystem mu_func_002860F0::cNetObj_AddSystem /* merge_units */
 
@@ -808,7 +908,6 @@ namespace mu_func_002860F0 { extern "C" int cNetObj_AddSystem(int id, int owner,
 #if 0 /* merge_units */
 void cGOBJ_ctor(Tank_60F0* o, void* id, int a, int* b);
 #endif /* merge_units */
-void cGOBJ_ctor(void*, void*, int, int*); /* merge_units */
 namespace mu_func_002860F0 { extern "C" void cGOBJ_ctor(Tank_60F0* o, void* id, int a, int* b); } /* merge_units */
 #define cGOBJ_ctor mu_func_002860F0::cGOBJ_ctor /* merge_units */
 
@@ -816,15 +915,15 @@ namespace mu_func_002860F0 { extern "C" void cGOBJ_ctor(Tank_60F0* o, void* id, 
 
 
 
-void nGobjManager_GetNextId(void* out, int kind);
 }
+namespace TankSpawnId { extern "C" void nGobjManager_GetNextId(void* out, int kind); }
 static inline int NetHostOk_60F0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 extern "C" Tank_60F0* cTank_ctor_cNIEventOBJP(Tank_60F0* o, int arg1)
 {
     char id[4];
     int z[1];
     z[0] = 0;
-    nGobjManager_GetNextId(id, 0xF9);
+    TankSpawnId::nGobjManager_GetNextId(id, 0xF9);
     cGOBJ_ctor(o, id, 0, z);
     *(void* const**)o = cTank_vtable;
     o->f60 = arg1;

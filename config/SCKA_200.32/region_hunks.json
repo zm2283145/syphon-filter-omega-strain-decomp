@@ -270290,14 +270290,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 105,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 3174,
   "before": [
-   "void Actor_EnterDeadState(Act_898F0* a);",
-   "void ActionPriority_Reset(void* p, int v);",
-   "void ActionFlags_Clear(void* p);",
-   "void cMan_UnDead(void* p);",
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001898F0 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001898F0::cMemMan_Allocate /* merge_units */",
+   "",
    "void nCallback_SetCallback(void* p);"
   ],
   "old": [
@@ -270324,8 +270324,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 217,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 3296,
   "before": [
    "            Obj_898F0* o;",
    "            self->b33A4 = 1;",
@@ -270358,8 +270358,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 229,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 3308,
   "before": [
    "                o->b5 = 0;",
    "                o->vt = D_004DA970;",
@@ -275151,7 +275151,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 393,
+  "line": 416,
   "before": [
    "    while (cNetObj_GetDelayedMsgs(&a, &flag, &p)) {",
    "        if (flag) netCreatePlayer_HandleNetPlayerCreate(p, a);",
@@ -275185,7 +275185,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 656,
+  "line": 688,
   "before": [
    "    return cMemMan_Allocate(0, size, D_0049D8D0, line);",
    "}",
@@ -275219,7 +275219,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 660,
+  "line": 692,
   "before": [
    "    if (on) {",
    "        if (!self->h[(unsigned char)idx].G()) {",
@@ -279028,7 +279028,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 1661,
+  "line": 1739,
   "before": [
    "extern int BodyPenetrationResistance;",
    "extern int HeadPenetrationResistance;",
@@ -279062,7 +279062,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 1773,
+  "line": 1856,
   "before": [
    "    if (type == 4 && self->h3480.Get()) {",
    "        if (!src || !IsHuman(src))",
@@ -279100,7 +279100,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 1825,
+  "line": 1908,
   "before": [
    "        } else {",
    "            arm -= ArmorPenetrationResistance;",

@@ -35243,14 +35243,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 105,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 3174,
   "before": [
-   "void Actor_EnterDeadState(Act_898F0* a);",
-   "void ActionPriority_Reset(void* p, int v);",
-   "void ActionFlags_Clear(void* p);",
-   "void cMan_UnDead(void* p);",
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001898F0 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_001898F0::cMemMan_Allocate /* merge_units */",
+   "",
    "void nCallback_SetCallback(void* p);"
   ],
   "old": [],
@@ -35264,22 +35264,22 @@
    "void* cGOBJ_GetXform_void_2(void* p);",
    "void* cXform_GetMatrix(void* p);",
    "void cHuman_TeleportAndResetPhysics(Act_898F0* a, void* t);",
+   "#if 0 /* merge_units */",
    "void Actor_Ignite(float f, Act_898F0* a, int b, int c, int d, int e);",
-   "void cGOBJ_SetHitpoints(Act_898F0* a, int h, int f);",
-   "void cWeapon_SetAmmoPlayerDeath(int p);"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "void* cGOBJ_GetXform_void_2(void* p);",
    "void* cXform_GetMatrix(void* p);",
    "void cHuman_TeleportAndResetPhysics(Act_898F0* a, void* t);",
+   "#if 0 /* merge_units */",
    "void Actor_Ignite(float f, Act_898F0* a, int b, int c, int d, int e);",
-   "void cGOBJ_SetHitpoints(Act_898F0* a, int h, int f);",
-   "void cWeapon_SetAmmoPlayerDeath(int p);"
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 217,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 3296,
   "before": [
    "            Obj_898F0* o;",
    "            self->b33A4 = 1;",
@@ -35312,8 +35312,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 229,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 3308,
   "before": [
    "                o->b5 = 0;",
    "                o->vt = D_004DA970;",
@@ -35674,7 +35674,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 1661,
+  "line": 1739,
   "before": [
    "extern int BodyPenetrationResistance;",
    "extern int HeadPenetrationResistance;",
@@ -35709,7 +35709,7 @@
  },
  {
   "file": "src/SFOGame/Source/human_2.c",
-  "line": 1824,
+  "line": 1907,
   "before": [
    "            if (type != 9) self->armorHP = 0;",
    "        } else {",

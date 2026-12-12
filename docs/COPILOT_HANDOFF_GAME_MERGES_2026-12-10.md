@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 130: Human reduction
+
+`human_2.c` absorbs `human_23.c`, leaving 31 active attributed sources.
+The animation-priority helper calls retain their typed argument views;
+the merged unit retains eight matched owned data blocks (144 bytes per
+region). Both regional hunk sets follow the surviving source.
+
+The US executable is byte-identical to retail. PAL and Korean retain
+their prior code matches, both Korean data anchors, and all 8,466
+physical data block statuses. Each report loses one duplicate
+`__dt__10AllocGuardFv` receipt at `0x0012F7A0`: both original units
+reported the same 120-byte weak body in the discarded `.dtors_drop`
+section, and the merged unit reports it once. Code and data totals
+are unchanged. All three ByteMatch reports were regenerated.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round130`.
+
 ## Round 129: humanIk reduction
 
 `humanIk.c` absorbs `humanIk_2.c`, leaving ten active attributed sources.

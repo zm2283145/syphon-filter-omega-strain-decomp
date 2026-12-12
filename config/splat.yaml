@@ -465,7 +465,6 @@ segments:
       - [0x084A80, c, main/func_00184A80]
       - [0x084AF0, c, SFOGame/Source/human]
       - [0x085210, c, SFOGame/Source/human_2]
-      - [0x0898C0, c, SFOGame/Source/human_23]
       - [0x089E80, c, SFOGame/Source/human_6]
       - [0x08A6E0, c, SFOGame/Source/human_28]
       - [0x08A870, c, SFOGame/Source/human_3]

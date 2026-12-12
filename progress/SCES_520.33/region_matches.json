@@ -555,7 +555,7 @@
   {
    "name": "Actor_Revive",
    "symbol": "Actor_Revive",
-   "unit": "SFOGame/Source/human_23",
+   "unit": "SFOGame/Source/human_2",
    "region_address": "0x00189D90",
    "us_address": "0x001898F0",
    "size": 1436,
@@ -5303,12 +5303,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/human_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/human_23",
    "region_address": "0x0012F7A0",
    "size": 120
   },

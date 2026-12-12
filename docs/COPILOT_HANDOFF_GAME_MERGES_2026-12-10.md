@@ -14,6 +14,25 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 137: Human Animation Data reduction and Camera helper name
+
+`humanAnimData_2.c` absorbs `humanAnimData_63.c`, leaving four active
+sources and keeping all four incoming matched data blocks (65 bytes
+per region). A local struct fixes the scratch objects at their retail
+stack offsets without changing the instructions or data.
+
+`func_0017F8B0` is now `CameraRig_InitVectorPair` in the active code,
+symbol maps, and Korean hunks. The helper sets the enable flag and
+zeroes both vectors in the camera rig subobject passed by its callers.
+The historical merge markers retain the address label.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block
+statuses per region, including the two Korean data anchors. Each
+ByteMatch report now has 3,233 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round137`.
+
 ## Round 136: Camera FOV helper and its data
 
 `gameCamera_3.c` absorbs `gameCamera_21.c`, leaving three active Camera

@@ -23,6 +23,7 @@ Word * compressed_pair_cAllocator_cSkaBlendSequenceItem_int_ctor_uint(); /* merg
 
 
 
+
 /* Constructor: base init with 0, then clears the two following words. */
 Obj3* std_vector_deleter_cSkaBlendSequenceItem_ctor_void(Obj3* self) {
     compressed_pair_cAllocator_cSkaBlendSequenceItem_int_ctor_uint(self, 0);
@@ -50,6 +51,7 @@ extern Word* cAllocator_cSkaBlendSequenceItem_ctor_void(Word*);
 #endif /* merge_units */
 void * cAllocator_cSkaBlendSequenceItem_ctor_void(); /* merge_units */
 #define cAllocator_cSkaBlendSequenceItem_ctor_void(...) ((Word *)cAllocator_cSkaBlendSequenceItem_ctor_void(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -138,6 +140,7 @@ namespace mu_func_001F3E10 { extern "C" void cSkaBlendSequenceExtents_dtor(void*
 
 
 
+
 extern "C" void cPointer_cSkaNode_dtor(void* m, int flags);
 extern "C" void* cSkaBlendSequenceItem_dtor(void* self, short deleteFlag)
 {
@@ -190,20 +193,24 @@ extern void* D_004DFBF0;
 
 
 
+
 #if 0 /* merge_units */
 extern MotionNode* cSkaNode_ctor_eType_cQuaternionR(MotionNode*, int, int);
 #endif /* merge_units */
 int cSkaNode_ctor_eType_cQuaternionR(char**, int, char*); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern ObjVec* cArray_cSkaBlendSequenceItem_ctor_void(ObjVec*);
 #endif /* merge_units */
 int cArray_cSkaBlendSequenceItem_ctor_void(char**); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_CopyPointerContentsToArray(int, ObjVec*);
 #endif /* merge_units */
 void cSkaInitListOfPointers_cSkaBlendSequenceItem_CopyPointerContentsToArray(void* src, void* dst); /* merge_units */
+
 
 
 
@@ -243,6 +250,7 @@ int std_opNe_listR_listR_3(); /* merge_units */
 
 
 
+
 struct PtrCopyIter;
 int opNe_cConstLListIteratorR_cConstLListIteratorR_4(struct PtrCopyIter* a, struct PtrCopyIter* b) {
     return std_opNe_listR_listR_3();
@@ -260,6 +268,7 @@ extern ListIter* std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_opInc(List
 extern void std_vector_cSkaBlendSequenceItem_push_back(void);
 #endif /* merge_units */
 void std_vector_cSkaBlendSequenceItem_push_back(); /* merge_units */
+
 
 
 
@@ -300,6 +309,7 @@ char * * std_vector_deleter_cSkaBlendSequenceItem_data_void(); /* merge_units */
 
 
 
+
 extern int std_vector_imp_cSkaBlendSequenceItem_insert(ObjVec*, char*, int, int);
 
 void std_vector_cSkaBlendSequenceItem_push_back(ObjVec* v, int value) {
@@ -330,6 +340,7 @@ static inline void merge_flush_func_001F40B0(void) {} /* merge_units */
 extern void std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_opMul(void);
 #endif /* merge_units */
 char * std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_opMul(); /* merge_units */
+
 
 
 
@@ -365,10 +376,12 @@ extern void std_list_cSkaBlendSequenceItemPtr_end(int*);
 void std_list_cSkaBlendSequenceItemPtr_end(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cConstLListIterator_cSkaBlendSequenceItemPtr_ctor(void*, int*);
 #endif /* merge_units */
 int cConstLListIterator_cSkaBlendSequenceItemPtr_ctor(); /* merge_units */
+
 
 
 
@@ -390,6 +403,7 @@ extern int std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_ctor_listR(int);
 #endif /* merge_units */
 Word * std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_ctor_listR(); /* merge_units */
 #define std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_ctor_listR(...) ((int)std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_ctor_listR(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -441,6 +455,7 @@ void std_list_cSkaBlendSequenceItemPtr_begin(); /* merge_units */
 
 
 
+
 extern int cConstLListIterator_cSkaBlendSequenceItemPtr_ctor(int a0, void* in);
 /* Fetch a value with std_list_cSkaBlendSequenceItemPtr_begin and pass it to cConstLListIterator_cSkaBlendSequenceItemPtr_ctor. */
 struct PtrCopyIter;
@@ -462,6 +477,7 @@ extern void std_vector_cSkaBlendSequenceItem_clear(void);
 extern void std_vector_imp_cSkaBlendSequenceItem_clear(void);
 #endif /* merge_units */
 void std_vector_imp_cSkaBlendSequenceItem_clear(); /* merge_units */
+
 
 
 
@@ -491,6 +507,7 @@ static inline void merge_flush_func_001F42D0(void) {} /* merge_units */
 extern void std_vector_cSkaBlendSequenceItem_reserve(void);
 #endif /* merge_units */
 int std_vector_cSkaBlendSequenceItem_reserve(); /* merge_units */
+
 
 
 
@@ -538,6 +555,7 @@ void cLList_cSkaBlendSequenceItemPtr_PushBackActual(); /* merge_units */
 
 
 
+
 /* Passes value by reference to cLList_cSkaBlendSequenceItemPtr_PushBackActual; returns obj. */
 void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void* obj, int value) {
     cLList_cSkaBlendSequenceItemPtr_PushBackActual(obj, &value);
@@ -555,6 +573,7 @@ static inline void merge_flush_func_001F4370(void) {} /* merge_units */
 extern void std_list_cSkaBlendSequenceItemPtr_push_back(void* s);
 #endif /* merge_units */
 void std_list_cSkaBlendSequenceItemPtr_push_back(); /* merge_units */
+
 
 
 
@@ -587,15 +606,18 @@ extern void* cSkaAnimationSet_GetNode_cString16NR(int id);
 #endif /* merge_units */
 void* cSkaAnimationSet_GetNode_cString16NR(...); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cPointer_cSkaNode_ctor_cSkaNodeP(void* self, void* motion);
 #endif /* merge_units */
 int cPointer_cSkaNode_ctor_cSkaNodeP(void* self, void* motion); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceExtents_ctor_cSkaBlendSequenceExtentsR(void* dst, void* src);
 #endif /* merge_units */
 FloatPair * cSkaBlendSequenceExtents_ctor_cSkaBlendSequenceExtentsR(); /* merge_units */
+
 
 
 
@@ -642,6 +664,7 @@ void * cLList_cSkaBlendSequenceItemPtr_ctor(); /* merge_units */
 
 
 
+
 /* Runs cLList_cSkaBlendSequenceItemPtr_ctor on obj and returns obj. */
 void* cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void* obj) {
     cLList_cSkaBlendSequenceItemPtr_ctor(obj);
@@ -659,6 +682,7 @@ static inline void merge_flush_func_001F4470(void) {} /* merge_units */
 extern void std_list_cSkaBlendSequenceItemPtr_ctor(void* self);
 #endif /* merge_units */
 void * std_list_cSkaBlendSequenceItemPtr_ctor(); /* merge_units */
+
 
 
 #pragma optimization_level 1
@@ -787,47 +811,58 @@ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier_cEulerAngleTR_
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cQuaternion_GetIdentity(void*);
 #endif /* merge_units */
 int cQuaternion_GetIdentity(char*); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void* cSkaSlider_dtor(void*, short);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceItem_dtor(void*, int);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceExtents_dtor(void*, int);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void BuildAnimationBlend_HeavyWeaponMovement(void*);
 #endif /* merge_units */
 void BuildAnimationBlend_HeavyWeaponMovement(); /* merge_units */
+
 
 extern void* cSkaPlaybackGroupId_ctor_int(void*, int);
 #if 0 /* merge_units */
@@ -835,17 +870,20 @@ extern void cSkaAnimationBlend_ctor(void*, void*, void*, void*);
 #endif /* merge_units */
 MotionSelNode * cSkaAnimationBlend_ctor(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* cString16N_2_ctor_charP(void*, void*);
 #endif /* merge_units */
 char * cString16N_2_ctor_charP(); /* merge_units */
 #define cString16N_2_ctor_charP(...) ((void *)cString16N_2_ctor_charP(__VA_ARGS__)) /* merge_units */
 
+
 extern void cSkaAnimationSet_CreateAnimationBlend(void*, void*, void*);
 #if 0 /* merge_units */
 extern void cSkaAnimationBlend_dtor(void*, int);
 #endif /* merge_units */
 void* cSkaAnimationBlend_dtor(void* p, short flag); /* merge_units */
+
 
 /* Builds and registers one block of motion-graph nodes. */
 #pragma optimization_level 1
@@ -4358,9 +4396,11 @@ extern int cSkaPlaybackGroupId_ctor_cSkaPlaybackGroupIdR(int*, int);
 extern int cSkaAnimationSet_GetNode_cString16NR(int, int);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int cPointer_cSkaNode_ctor_cSkaNodeP(MotionSelNode*, int);
 #endif /* merge_units */
+
 
 
 MotionSelNode* cSkaAnimationBlend_ctor(MotionSelNode* self, int a1, int a2, int a3) { extern int cSkaAnimationSet_GetNode_cString16NR(int, int); extern int cPointer_cSkaNode_ctor_cSkaNodeP(MotionSelNode*, int); /* merge_units */
@@ -4393,21 +4433,26 @@ extern char D_004A2C50[];
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cQuaternion_GetIdentity(void*);
@@ -4416,32 +4461,39 @@ extern void cQuaternion_GetIdentity(void*);
 
 
 
+
 #if 0 /* merge_units */
 extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void* cSkaSlider_dtor(void*, short);
 #endif /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceItem_dtor(void*, int);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cSkaBlendSequenceExtents_dtor(void*, int);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);
 #endif /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void* cQuaternion_ctor_cEulerAngleTR(void*, void*);
 #endif /* merge_units */
 struct Quat; struct Quat * cQuaternion_ctor_cEulerAngleTR(); /* merge_units */
 #define cQuaternion_ctor_cEulerAngleTR(...) ((void *)cQuaternion_ctor_cEulerAngleTR(__VA_ARGS__)) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -4452,20 +4504,11 @@ char * * cSkaSlider_ctor_cString16NR_cSkaAnimationSetR_cQuaternionR(); /* merge_
 
 
 
+
 /* Builds and registers one block of motion-graph nodes. */
 #pragma optimization_level 1
 void BuildAnimationBlend_HeavyWeaponMovement(void* p0)
-{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); /* merge_units */
-    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); /* merge_units */
-    extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); /* merge_units */
-    extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); /* merge_units */
-    extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); /* merge_units */
-    extern void cQuaternion_GetIdentity(void*); /* merge_units */
-    extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); /* merge_units */
-    extern void* cSkaSlider_dtor(void*, short); /* merge_units */
-    extern void cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */
-    extern void cSkaBlendSequenceExtents_dtor(void*, int); /* merge_units */
-    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */
+{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); extern void cQuaternion_GetIdentity(void*); extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); extern void* cSkaSlider_dtor(void*, short); extern void cSkaBlendSequenceItem_dtor(void*, int); extern void cSkaBlendSequenceExtents_dtor(void*, int); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */
     B4 v10CC;
     B4 v10C8;
     B4 v10C4;
@@ -4790,14 +4833,17 @@ MotionSlider * cSkaSlider_ctor_cSkaSliderR_cQuaternionR(); /* merge_units */
 #define cSkaSlider_ctor_cSkaSliderR_cQuaternionR(...) ((int)cSkaSlider_ctor_cSkaSliderR_cQuaternionR(__VA_ARGS__)) /* merge_units */
 
 
+
                    
 #if 0 /* merge_units */
 void* cSkaSlider_dtor(void*, short);
 #endif /* merge_units */
+
                         
 #if 0 /* merge_units */
 int cSkaAnimationSet_GetNode_cString16NR(int, int);
 #endif /* merge_units */
+
                             
 int cQuaternion_GetIdentity(char *);                            
 int cSkaNode_CheckType(int, int);                          
@@ -4810,11 +4856,13 @@ MotionSlider * cSkaSlider_opAssign(); /* merge_units */
 
 
 
+
                          
 #if 0 /* merge_units */
 extern char D_004DFBF0;
 #endif /* merge_units */
 #define D_004DFBF0 (*(char*)&D_004DFBF0) /* merge_units */
+
 
 
 
@@ -4856,10 +4904,12 @@ int std_vector_cSkaBlendSequenceItem_opAssign(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern MotionNode* cSkaNode_opAssign(MotionNode*, MotionNode*);
 #endif /* merge_units */
 MotionNode * cSkaNode_opAssign(); /* merge_units */
+
 
 
 
@@ -4896,6 +4946,7 @@ void * std_vector_imp_cSkaBlendSequenceItem_opAssign(); /* merge_units */
 
 
 
+
 int std_vector_cSkaBlendSequenceItem_opAssign(int a0, int a1) {
     std_vector_imp_cSkaBlendSequenceItem_opAssign(a0, a1);
     return a0;
@@ -4913,6 +4964,7 @@ extern int std_vector_imp_cSkaBlendSequenceItem_begin_void(void* o);
 extern int std_vector_imp_cSkaBlendSequenceItem_end_void_2(void* o);
 #endif /* merge_units */
 int std_vector_imp_cSkaBlendSequenceItem_end_void_2(); /* merge_units */
+
 
 
 
@@ -4976,11 +5028,13 @@ extern void* D_004DFBF0;
 
 
 
+
 #if 0 /* merge_units */
 extern MotionNode* cSkaNode_ctor_cSkaNodeR_cQuaternionR(MotionNode*, MotionNode*);
 #endif /* merge_units */
 struct MotionNode_00201EA0; struct MotionNode_00201EA0 * cSkaNode_ctor_cSkaNodeR_cQuaternionR(); /* merge_units */
 #define cSkaNode_ctor_cSkaNodeR_cQuaternionR(...) ((MotionNode *)cSkaNode_ctor_cSkaNodeR_cQuaternionR(__VA_ARGS__)) /* merge_units */
+
 
 
 extern ObjVec* cArray_cSkaBlendSequenceItem_ctor_cArrayR(ObjVec*, ObjVec*);
@@ -4989,6 +5043,7 @@ extern int cQuaternion_opAssign(int*, int*);
 extern int std_vector_cSkaBlendSequenceItem_ctor_vectorR(ObjVec*);
 #endif /* merge_units */
 int std_vector_cSkaBlendSequenceItem_ctor_vectorR(); /* merge_units */
+
 
 
 
@@ -5033,6 +5088,7 @@ void * std_vector_imp_cSkaBlendSequenceItem_ctor_vectorimpR(); /* merge_units */
 
 
 
+
 int std_vector_cSkaBlendSequenceItem_ctor_vectorR(int a0, int a1) {
     std_vector_imp_cSkaBlendSequenceItem_ctor_vectorimpR((void*)a0, (void*)a1);
     return a0;
@@ -5049,10 +5105,12 @@ extern int std_vector_deleter_cSkaBlendSequenceItem_alloc_void(void* src);
 int std_vector_deleter_cSkaBlendSequenceItem_alloc_void(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(void* self, int value);
 #endif /* merge_units */
 struct Obj; struct Obj * std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(); /* merge_units */
+
 
 
 extern int std_vector_imp_cSkaBlendSequenceItem_begin_void(void* src);
@@ -5089,6 +5147,7 @@ Word * compressed_pair_cAllocator_cSkaBlendSequenceItem_int_ctor_cAllocatorR_uin
 
 
 
+
 /* Constructor: base init then clears +4/+8. */
 Obj* std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(Obj* self, int a)
 {
@@ -5109,6 +5168,7 @@ extern Word* cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(Word*);
 #endif /* merge_units */
 void * cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(); /* merge_units */
 #define cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(...) ((Word *)cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -5135,6 +5195,7 @@ static inline void merge_flush_func_00201E00(void) {} /* merge_units */
 extern void* details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(void*);
 #endif /* merge_units */
 void * details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(); /* merge_units */
+
 
 
 
@@ -5210,3 +5271,45 @@ Quat* cQuaternion_ctor_cEulerAngleTR(Quat* q, Vec3* e) {
 static inline void merge_flush_func_00201EF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00201EF0 */
+
+/* merge_units: begin func_00201FE0 */
+#pragma push /* merge_units */
+typedef struct Name { char data[0x30]; } Name;
+typedef struct Binding { char data[0x50]; } Binding;
+typedef struct Handle { int unused; } Handle;
+#if 0 /* merge_units */
+extern Name* cString16N_3_ctor_charP(Name* n, const char* s);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(Binding* b, Name* n, void* obj, int a);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* obj, Name* n, Binding* b);
+#endif /* merge_units */
+
+extern void* cSkaAnim_dtor(void* b, short flags);
+/* Registers two named bindings on the object. */
+#pragma optimization_level 1
+void BuildAnimationBlend_Climbs(void* obj)
+{ extern Name* cString16N_3_ctor_charP(Name* n, const char* s); extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(Binding* b, Name* n, void* obj, int a); extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* obj, Name* n, Binding* b); /* merge_units */
+    struct {
+        Binding bindY;
+        Name nameC, nameD;
+        Binding bindX;
+        Name nameA, nameB;
+        char alignmentPad[8];
+        Handle h2, h1;
+    } scratch;
+    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(&scratch.bindX, cString16N_3_ctor_charP(&scratch.nameA, "DATA_ID_Climb4"), obj, 1);
+    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&scratch.h1, obj, cString16N_3_ctor_charP(&scratch.nameB, "animClimbDown4"), &scratch.bindX);
+    cSkaAnim_dtor(&scratch.bindX, -1);
+    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(&scratch.bindY, cString16N_3_ctor_charP(&scratch.nameC, "DATA_ID_HangClimbUp"), obj, 1);
+    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&scratch.h2, obj, cString16N_3_ctor_charP(&scratch.nameD, "animClimbDown8"), &scratch.bindY);
+    cSkaAnim_dtor(&scratch.bindY, -1);
+}
+#pragma optimization_level reset
+static inline void merge_flush_func_00201FE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00201FE0 */

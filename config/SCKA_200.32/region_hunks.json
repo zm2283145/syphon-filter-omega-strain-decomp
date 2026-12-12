@@ -179661,7 +179661,7 @@
    "V4c_0017E3F0 cVector_Get0001(void);",
    "V4c_0017E3F0 cQuaternion_GetIdentity(void);",
    "V4c_0017E3F0 cQuaternion_GetZero(void);",
-   "void func_0017F8B0(void*);",
+   "void CameraRig_InitVectorPair(void*);",
    "float gameCamera_ConvertFov(float);",
    "void cQuaternion_ctor_cQuaternionR(V4c_0017E3F0* d, const V4c_0017E3F0* s);",
    "void cSplinedMotion_cQuaternion_ctor(CurveA* c, const V4c_0017E3F0* q, const V4c_0017E3F0* z);",
@@ -179762,7 +179762,7 @@
    "        p->b60 = 0;",
    "        cVector_ctor_cVectorR(&p->v70, &cVector_Get0001());",
    "        p->b80 = 0;",
-   "        func_0017F8B0(p->o90);",
+   "        CameraRig_InitVectorPair(p->o90);",
    "    }",
    "    self->f130 = 0;",
    "    Bounds_Init(&self->lo140, &self->hi150);",
@@ -180727,7 +180727,7 @@
   "after": [
    "}",
    "/* Sets the flag and clears both vectors. */",
-   "Obj* func_0017F8B0(Obj* o) {",
+   "Obj* CameraRig_InitVectorPair(Obj* o) {",
    "    o->on = 1;",
    "    o->a = *Vec4_Zero();",
    "    o->b = *Vec4_Zero();"
@@ -180735,7 +180735,7 @@
   "after_new": [
    "}",
    "/* Sets the flag and clears both vectors. */",
-   "Obj* func_0017F8B0(Obj* o) {",
+   "Obj* CameraRig_InitVectorPair(Obj* o) {",
    "    o->on = 1;",
    "    o->a = *Vec4_Zero();",
    "    o->b = *Vec4_Zero();"
@@ -180757,7 +180757,7 @@
   ],
   "new": [
    "/* Sets the flag and clears both vectors. */",
-   "Obj* func_0017F8B0(Obj* o) {",
+   "Obj* CameraRig_InitVectorPair(Obj* o) {",
    "    o->on = 1;",
    "    o->a = *Vec4_Zero();",
    "    o->b = *Vec4_Zero();",
@@ -181488,7 +181488,7 @@
    "",
    "",
    "#if 0 /* merge_units */",
-   "void func_0017F8B0(void*);",
+   "void CameraRig_InitVectorPair(void*);",
    "#endif /* merge_units */",
    "",
    "",
@@ -181682,7 +181682,7 @@
   "after_new": [
    "",
    "static inline void Rig_Init(char* m0)",
-   "{ extern void cCollisionRoutine_cBox_ctor(void*); extern void cArray_cVector_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); extern void func_0017F8B0(void*); /* merge_units */",
+   "{ extern void cCollisionRoutine_cBox_ctor(void*); extern void cArray_cVector_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); extern void CameraRig_InitVectorPair(void*); /* merge_units */",
    "    char* m = m0;",
    "    V4_0017F9F0 t0, t1, t2;",
    "    cCollisionRoutine_cBox_ctor(m);"
@@ -181708,7 +181708,7 @@
   ],
   "new": [
    "static inline void Rig_Init(char* m0)",
-   "{ extern void cCollisionRoutine_cBox_ctor(void*); extern void cArray_cVector_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); extern void func_0017F8B0(void*); /* merge_units */",
+   "{ extern void cCollisionRoutine_cBox_ctor(void*); extern void cArray_cVector_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); extern void CameraRig_InitVectorPair(void*); /* merge_units */",
    "    char* m = m0;",
    "    V4_0017F9F0 t0, t1, t2;",
    "    cCollisionRoutine_cBox_ctor(m);",
@@ -181724,7 +181724,7 @@
    "    t2 = cVector_Get0001();",
    "    cVector_ctor_cVectorR(m + 0x70, &t2);",
    "    F(unsigned char, m, 0x80) = 0;",
-   "    func_0017F8B0(m + 0x90);"
+   "    CameraRig_InitVectorPair(m + 0x90);"
   ],
   "after": [
    "}",
@@ -181750,7 +181750,7 @@
    "    t2 = cVector_Get0001();",
    "    cVector_ctor_cVectorR(m + 0x70, &t2);",
    "    F(unsigned char, m, 0x80) = 0;",
-   "    func_0017F8B0(m + 0x90);",
+   "    CameraRig_InitVectorPair(m + 0x90);",
    "}",
    ""
   ],
@@ -183473,7 +183473,7 @@
    "V4c cVector_Get0001(void);",
    "V4c cQuaternion_GetIdentity(void);",
    "V4c cQuaternion_GetZero(void);",
-   "void func_0017F8B0(void*);",
+   "void CameraRig_InitVectorPair(void*);",
    "float gameCamera_ConvertFov(float);",
    "void cQuaternion_ctor_cQuaternionR(V4c* d, const V4c* s);",
    "void cSplinedMotion_cQuaternion_ctor(CurveA* c, const V4c* q, const V4c* z);",
@@ -183954,7 +183954,7 @@
    "        p->b60 = 0;",
    "        cVector_ctor_cVectorR(&p->v70, &cVector_Get0001());",
    "        p->b80 = 0;",
-   "        func_0017F8B0(p->o90);"
+   "        CameraRig_InitVectorPair(p->o90);"
   ],
   "new": [
    "/* merge_units: begin func_00180550 */",
@@ -222866,6 +222866,7 @@
    "",
    "",
    "",
+   "",
    "/* Constructor: base init with 0, then clears the two following words. */",
    "Obj3* std_vector_deleter_cSkaBlendSequenceItem_ctor_void(Obj3* self) {",
    "    compressed_pair_cAllocator_cSkaBlendSequenceItem_int_ctor_uint(self, 0);",
@@ -222893,6 +222894,7 @@
    "#endif /* merge_units */",
    "void * cAllocator_cSkaBlendSequenceItem_ctor_void(); /* merge_units */",
    "#define cAllocator_cSkaBlendSequenceItem_ctor_void(...) ((Word *)cAllocator_cSkaBlendSequenceItem_ctor_void(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -222981,6 +222983,7 @@
    "",
    "",
    "",
+   "",
    "extern \"C\" void cPointer_cSkaNode_dtor(void* m, int flags);",
    "extern \"C\" void* cSkaBlendSequenceItem_dtor(void* self, short deleteFlag)",
    "{",
@@ -223033,20 +223036,24 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern MotionNode* cSkaNode_ctor_eType_cQuaternionR(MotionNode*, int, int);",
    "#endif /* merge_units */",
    "int cSkaNode_ctor_eType_cQuaternionR(char**, int, char*); /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern ObjVec* cArray_cSkaBlendSequenceItem_ctor_void(ObjVec*);",
    "#endif /* merge_units */",
    "int cArray_cSkaBlendSequenceItem_ctor_void(char**); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_CopyPointerContentsToArray(int, ObjVec*);",
    "#endif /* merge_units */",
    "void cSkaInitListOfPointers_cSkaBlendSequenceItem_CopyPointerContentsToArray(void* src, void* dst); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223086,6 +223093,7 @@
    "",
    "",
    "",
+   "",
    "struct PtrCopyIter;",
    "int opNe_cConstLListIteratorR_cConstLListIteratorR_4(struct PtrCopyIter* a, struct PtrCopyIter* b) {",
    "    return std_opNe_listR_listR_3();",
@@ -223103,6 +223111,7 @@
    "extern void std_vector_cSkaBlendSequenceItem_push_back(void);",
    "#endif /* merge_units */",
    "void std_vector_cSkaBlendSequenceItem_push_back(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223143,6 +223152,7 @@
    "",
    "",
    "",
+   "",
    "extern int std_vector_imp_cSkaBlendSequenceItem_insert(ObjVec*, char*, int, int);",
    "",
    "void std_vector_cSkaBlendSequenceItem_push_back(ObjVec* v, int value) {",
@@ -223173,6 +223183,7 @@
    "extern void std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_opMul(void);",
    "#endif /* merge_units */",
    "char * std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_opMul(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223208,10 +223219,12 @@
    "void std_list_cSkaBlendSequenceItemPtr_end(); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cConstLListIterator_cSkaBlendSequenceItemPtr_ctor(void*, int*);",
    "#endif /* merge_units */",
    "int cConstLListIterator_cSkaBlendSequenceItemPtr_ctor(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223233,6 +223246,7 @@
    "#endif /* merge_units */",
    "Word * std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_ctor_listR(); /* merge_units */",
    "#define std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_ctor_listR(...) ((int)std_list_cSkaBlendSequenceItemPtr_generic_iterator_1_ctor_listR(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223284,6 +223298,7 @@
    "",
    "",
    "",
+   "",
    "extern int cConstLListIterator_cSkaBlendSequenceItemPtr_ctor(int a0, void* in);",
    "/* Fetch a value with std_list_cSkaBlendSequenceItemPtr_begin and pass it to cConstLListIterator_cSkaBlendSequenceItemPtr_ctor. */",
    "struct PtrCopyIter;",
@@ -223305,6 +223320,7 @@
    "extern void std_vector_imp_cSkaBlendSequenceItem_clear(void);",
    "#endif /* merge_units */",
    "void std_vector_imp_cSkaBlendSequenceItem_clear(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223334,6 +223350,7 @@
    "extern void std_vector_cSkaBlendSequenceItem_reserve(void);",
    "#endif /* merge_units */",
    "int std_vector_cSkaBlendSequenceItem_reserve(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223381,6 +223398,7 @@
    "",
    "",
    "",
+   "",
    "/* Passes value by reference to cLList_cSkaBlendSequenceItemPtr_PushBackActual; returns obj. */",
    "void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void* obj, int value) {",
    "    cLList_cSkaBlendSequenceItemPtr_PushBackActual(obj, &value);",
@@ -223398,6 +223416,7 @@
    "extern void std_list_cSkaBlendSequenceItemPtr_push_back(void* s);",
    "#endif /* merge_units */",
    "void std_list_cSkaBlendSequenceItemPtr_push_back(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223430,15 +223449,18 @@
    "#endif /* merge_units */",
    "void* cSkaAnimationSet_GetNode_cString16NR(...); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cPointer_cSkaNode_ctor_cSkaNodeP(void* self, void* motion);",
    "#endif /* merge_units */",
    "int cPointer_cSkaNode_ctor_cSkaNodeP(void* self, void* motion); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceExtents_ctor_cSkaBlendSequenceExtentsR(void* dst, void* src);",
    "#endif /* merge_units */",
    "FloatPair * cSkaBlendSequenceExtents_ctor_cSkaBlendSequenceExtentsR(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -223485,6 +223507,7 @@
    "",
    "",
    "",
+   "",
    "/* Runs cLList_cSkaBlendSequenceItemPtr_ctor on obj and returns obj. */",
    "void* cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void* obj) {",
    "    cLList_cSkaBlendSequenceItemPtr_ctor(obj);",
@@ -223502,6 +223525,7 @@
    "extern void std_list_cSkaBlendSequenceItemPtr_ctor(void* self);",
    "#endif /* merge_units */",
    "void * std_list_cSkaBlendSequenceItemPtr_ctor(); /* merge_units */",
+   "",
    "",
    "",
    "#pragma optimization_level 1",
@@ -223630,47 +223654,58 @@
    "extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cQuaternion_GetIdentity(void*);",
    "#endif /* merge_units */",
    "int cQuaternion_GetIdentity(char*); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void* cSkaSlider_dtor(void*, short);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceItem_dtor(void*, int);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceExtents_dtor(void*, int);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void BuildAnimationBlend_HeavyWeaponMovement(void*);",
    "#endif /* merge_units */",
    "void BuildAnimationBlend_HeavyWeaponMovement(); /* merge_units */",
+   "",
    "",
    "extern void* cSkaPlaybackGroupId_ctor_int(void*, int);",
    "#if 0 /* merge_units */",
@@ -223678,17 +223713,20 @@
    "#endif /* merge_units */",
    "MotionSelNode * cSkaAnimationBlend_ctor(); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void* cString16N_2_ctor_charP(void*, void*);",
    "#endif /* merge_units */",
    "char * cString16N_2_ctor_charP(); /* merge_units */",
    "#define cString16N_2_ctor_charP(...) ((void *)cString16N_2_ctor_charP(__VA_ARGS__)) /* merge_units */",
    "",
+   "",
    "extern void cSkaAnimationSet_CreateAnimationBlend(void*, void*, void*);",
    "#if 0 /* merge_units */",
    "extern void cSkaAnimationBlend_dtor(void*, int);",
    "#endif /* merge_units */",
    "void* cSkaAnimationBlend_dtor(void* p, short flag); /* merge_units */",
+   "",
    "",
    "/* Builds and registers one block of motion-graph nodes. */",
    "#pragma optimization_level 1",
@@ -227201,9 +227239,11 @@
    "extern int cSkaAnimationSet_GetNode_cString16NR(int, int);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int cPointer_cSkaNode_ctor_cSkaNodeP(MotionSelNode*, int);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "MotionSelNode* cSkaAnimationBlend_ctor(MotionSelNode* self, int a1, int a2, int a3) { extern int cSkaAnimationSet_GetNode_cString16NR(int, int); extern int cPointer_cSkaNode_ctor_cSkaNodeP(MotionSelNode*, int); /* merge_units */",
@@ -227236,21 +227276,26 @@
    "extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cQuaternion_GetIdentity(void*);",
@@ -227259,32 +227304,39 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void* cSkaSlider_dtor(void*, short);",
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceItem_dtor(void*, int);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceExtents_dtor(void*, int);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void* cQuaternion_ctor_cEulerAngleTR(void*, void*);",
    "#endif /* merge_units */",
    "struct Quat; struct Quat * cQuaternion_ctor_cEulerAngleTR(); /* merge_units */",
    "#define cQuaternion_ctor_cEulerAngleTR(...) ((void *)cQuaternion_ctor_cEulerAngleTR(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -227295,20 +227347,11 @@
    "",
    "",
    "",
+   "",
    "/* Builds and registers one block of motion-graph nodes. */",
    "#pragma optimization_level 1",
    "void BuildAnimationBlend_HeavyWeaponMovement(void* p0)",
-   "{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); /* merge_units */",
-   "    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); /* merge_units */",
-   "    extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); /* merge_units */",
-   "    extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); /* merge_units */",
-   "    extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); /* merge_units */",
-   "    extern void cQuaternion_GetIdentity(void*); /* merge_units */",
-   "    extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); /* merge_units */",
-   "    extern void* cSkaSlider_dtor(void*, short); /* merge_units */",
-   "    extern void cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaBlendSequenceExtents_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
+   "{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); extern void cQuaternion_GetIdentity(void*); extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); extern void* cSkaSlider_dtor(void*, short); extern void cSkaBlendSequenceItem_dtor(void*, int); extern void cSkaBlendSequenceExtents_dtor(void*, int); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
    "    B4 v10CC;",
    "    B4 v10C8;",
    "    B4 v10C4;",
@@ -227633,14 +227676,17 @@
    "#define cSkaSlider_ctor_cSkaSliderR_cQuaternionR(...) ((int)cSkaSlider_ctor_cSkaSliderR_cQuaternionR(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "                   ",
    "#if 0 /* merge_units */",
    "void* cSkaSlider_dtor(void*, short);",
    "#endif /* merge_units */",
+   "",
    "                        ",
    "#if 0 /* merge_units */",
    "int cSkaAnimationSet_GetNode_cString16NR(int, int);",
    "#endif /* merge_units */",
+   "",
    "                            ",
    "int cQuaternion_GetIdentity(char *);                            ",
    "int cSkaNode_CheckType(int, int);                          ",
@@ -227653,11 +227699,13 @@
    "",
    "",
    "",
+   "",
    "                         ",
    "#if 0 /* merge_units */",
    "extern char D_004DFBF0;",
    "#endif /* merge_units */",
    "#define D_004DFBF0 (*(char*)&D_004DFBF0) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -227699,10 +227747,12 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern MotionNode* cSkaNode_opAssign(MotionNode*, MotionNode*);",
    "#endif /* merge_units */",
    "MotionNode * cSkaNode_opAssign(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -227739,6 +227789,7 @@
    "",
    "",
    "",
+   "",
    "int std_vector_cSkaBlendSequenceItem_opAssign(int a0, int a1) {",
    "    std_vector_imp_cSkaBlendSequenceItem_opAssign(a0, a1);",
    "    return a0;",
@@ -227756,6 +227807,7 @@
    "extern int std_vector_imp_cSkaBlendSequenceItem_end_void_2(void* o);",
    "#endif /* merge_units */",
    "int std_vector_imp_cSkaBlendSequenceItem_end_void_2(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -227819,11 +227871,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern MotionNode* cSkaNode_ctor_cSkaNodeR_cQuaternionR(MotionNode*, MotionNode*);",
    "#endif /* merge_units */",
    "struct MotionNode_00201EA0; struct MotionNode_00201EA0 * cSkaNode_ctor_cSkaNodeR_cQuaternionR(); /* merge_units */",
    "#define cSkaNode_ctor_cSkaNodeR_cQuaternionR(...) ((MotionNode *)cSkaNode_ctor_cSkaNodeR_cQuaternionR(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "extern ObjVec* cArray_cSkaBlendSequenceItem_ctor_cArrayR(ObjVec*, ObjVec*);",
@@ -227832,6 +227886,7 @@
    "extern int std_vector_cSkaBlendSequenceItem_ctor_vectorR(ObjVec*);",
    "#endif /* merge_units */",
    "int std_vector_cSkaBlendSequenceItem_ctor_vectorR(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -227876,6 +227931,7 @@
    "",
    "",
    "",
+   "",
    "int std_vector_cSkaBlendSequenceItem_ctor_vectorR(int a0, int a1) {",
    "    std_vector_imp_cSkaBlendSequenceItem_ctor_vectorimpR((void*)a0, (void*)a1);",
    "    return a0;",
@@ -227892,10 +227948,12 @@
    "int std_vector_deleter_cSkaBlendSequenceItem_alloc_void(); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(void* self, int value);",
    "#endif /* merge_units */",
    "struct Obj; struct Obj * std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(); /* merge_units */",
+   "",
    "",
    "",
    "extern int std_vector_imp_cSkaBlendSequenceItem_begin_void(void* src);",
@@ -227932,6 +227990,7 @@
    "",
    "",
    "",
+   "",
    "/* Constructor: base init then clears +4/+8. */",
    "Obj* std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(Obj* self, int a)",
    "{",
@@ -227952,6 +228011,7 @@
    "#endif /* merge_units */",
    "void * cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(); /* merge_units */",
    "#define cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(...) ((Word *)cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -227978,6 +228038,7 @@
    "extern void* details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(void*);",
    "#endif /* merge_units */",
    "void * details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -228052,7 +228113,49 @@
    "}",
    "static inline void merge_flush_func_00201EF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00201EF0 */"
+   "/* merge_units: end func_00201EF0 */",
+   "",
+   "/* merge_units: begin func_00201FE0 */",
+   "#pragma push /* merge_units */",
+   "typedef struct Name { char data[0x30]; } Name;",
+   "typedef struct Binding { char data[0x50]; } Binding;",
+   "typedef struct Handle { int unused; } Handle;",
+   "#if 0 /* merge_units */",
+   "extern Name* cString16N_3_ctor_charP(Name* n, const char* s);",
+   "#endif /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(Binding* b, Name* n, void* obj, int a);",
+   "#endif /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* obj, Name* n, Binding* b);",
+   "#endif /* merge_units */",
+   "",
+   "extern void* cSkaAnim_dtor(void* b, short flags);",
+   "/* Registers two named bindings on the object. */",
+   "#pragma optimization_level 1",
+   "void BuildAnimationBlend_Climbs(void* obj)",
+   "{ extern Name* cString16N_3_ctor_charP(Name* n, const char* s); extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(Binding* b, Name* n, void* obj, int a); extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* obj, Name* n, Binding* b); /* merge_units */",
+   "    struct {",
+   "        Binding bindY;",
+   "        Name nameC, nameD;",
+   "        Binding bindX;",
+   "        Name nameA, nameB;",
+   "        char alignmentPad[8];",
+   "        Handle h2, h1;",
+   "    } scratch;",
+   "    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(&scratch.bindX, cString16N_3_ctor_charP(&scratch.nameA, \"DATA_ID_Climb4\"), obj, 1);",
+   "    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&scratch.h1, obj, cString16N_3_ctor_charP(&scratch.nameB, \"animClimbDown4\"), &scratch.bindX);",
+   "    cSkaAnim_dtor(&scratch.bindX, -1);",
+   "    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(&scratch.bindY, cString16N_3_ctor_charP(&scratch.nameC, \"DATA_ID_HangClimbUp\"), obj, 1);",
+   "    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&scratch.h2, obj, cString16N_3_ctor_charP(&scratch.nameD, \"animClimbDown8\"), &scratch.bindY);",
+   "    cSkaAnim_dtor(&scratch.bindY, -1);",
+   "}",
+   "#pragma optimization_level reset",
+   "static inline void merge_flush_func_00201FE0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00201FE0 */"
   ],
   "after": [],
   "after_new": []
@@ -228845,7 +228948,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4310,
+  "line": 4348,
   "before": [
    "#pragma optimization_level reset",
    "#undef cString16N_2_ctor_charP /* merge_units */",
@@ -228879,7 +228982,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4312,
+  "line": 4350,
   "before": [
    "static inline void merge_flush_func_001F4A50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -228925,7 +229028,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4328,
+  "line": 4366,
   "before": [
    "    return p;",
    "}",
@@ -228972,7 +229075,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4334,
+  "line": 4372,
   "before": [
    "/* merge_units: begin func_002005B0 */",
    "#pragma push /* merge_units */",
@@ -229022,7 +229125,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4349,
+  "line": 4387,
   "before": [
    "        dst[i] = 0;",
    "    } else {",
@@ -229057,7 +229160,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4352,
+  "line": 4390,
   "before": [
    "    }",
    "    return dst;",
@@ -229091,7 +229194,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4354,
+  "line": 4392,
   "before": [
    "}",
    "#pragma optimization_level reset",
@@ -229125,13 +229228,13 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4365,
+  "line": 4405,
   "before": [
-   "#endif /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "extern int cPointer_cSkaNode_ctor_cSkaNodeP(MotionSelNode*, int);",
    "#endif /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -229169,17 +229272,21 @@
    "extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);"
@@ -229187,28 +229294,28 @@
   "after": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cQuaternion_GetIdentity(void*);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cQuaternion_GetIdentity(void*);",
-   "#endif /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4413,
+  "line": 4458,
   "before": [
-   "",
    "#if 0 /* merge_units */",
    "extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
@@ -229224,7 +229331,7 @@
    "",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -229232,48 +229339,48 @@
    "",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4463,
+  "line": 4516,
   "before": [
    "void BuildAnimationBlend_HeavyWeaponMovement(void* p0)",
-   "{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); /* merge_units */",
-   "    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); /* merge_units */",
-   "    extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); /* merge_units */",
-   "    extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); /* merge_units */",
-   "    extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); /* merge_units */"
+   "{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); extern void cQuaternion_GetIdentity(void*); extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); extern void* cSkaSlider_dtor(void*, short); extern void cSkaBlendSequenceItem_dtor(void*, int); extern void cSkaBlendSequenceExtents_dtor(void*, int); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
+   "    B4 v10CC;",
+   "    B4 v10C8;",
+   "    B4 v10C4;",
+   "    B4 v10C0;"
   ],
   "old": [
    "void * cAllocator_cSkaSwitchItem_ctor_void(); /* merge_units */"
   ],
   "new": [
-   "    extern void cQuaternion_GetIdentity(void*); /* merge_units */"
+   "    B4 v10BC;"
   ],
   "after": [
-   "    extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); /* merge_units */",
-   "    extern void* cSkaSlider_dtor(void*, short); /* merge_units */",
-   "    extern void cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaBlendSequenceExtents_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
-   "    B4 v10CC;"
+   "    B4 v10B8;",
+   "    B4 v10B4;",
+   "    B4 v10B0;",
+   "    B4 v10AC;",
+   "    B4 v10A8;",
+   "    B4 v10A4;"
   ],
   "after_new": [
-   "    extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); /* merge_units */",
-   "    extern void* cSkaSlider_dtor(void*, short); /* merge_units */",
-   "    extern void cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaBlendSequenceExtents_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
-   "    B4 v10CC;"
+   "    B4 v10B8;",
+   "    B4 v10B4;",
+   "    B4 v10B0;",
+   "    B4 v10AC;",
+   "    B4 v10A8;",
+   "    B4 v10A4;"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4420,
+  "line": 4466,
   "before": [
-   "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -229285,6 +229392,7 @@
    "extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void* cSkaSlider_dtor(void*, short);"
   ],
@@ -229292,26 +229400,26 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cSkaBlendSequenceItem_dtor(void*, int);",
-   "#endif /* merge_units */"
+   "extern void cSkaBlendSequenceItem_dtor(void*, int);"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void cSkaBlendSequenceItem_dtor(void*, int);",
-   "#endif /* merge_units */"
+   "extern void cSkaBlendSequenceItem_dtor(void*, int);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4429,
+  "line": 4477,
   "before": [
-   "#if 0 /* merge_units */",
    "extern void* cSkaSlider_dtor(void*, short);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
@@ -229326,19 +229434,23 @@
    "extern void cSkaBlendSequenceItem_dtor(void*, int);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaBlendSequenceExtents_dtor(void*, int);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void* cQuaternion_ctor_cEulerAngleTR(void*, void*);",
    "#endif /* merge_units */",
    "struct Quat; struct Quat * cQuaternion_ctor_cEulerAngleTR(); /* merge_units */",
    "#define cQuaternion_ctor_cEulerAngleTR(...) ((void *)cQuaternion_ctor_cEulerAngleTR(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -229351,21 +229463,21 @@
    "",
    "",
    "",
-   "/* Builds and registers one block of motion-graph nodes. */",
-   "#pragma optimization_level 1"
+   "",
+   "/* Builds and registers one block of motion-graph nodes. */"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "/* Builds and registers one block of motion-graph nodes. */",
-   "#pragma optimization_level 1"
+   "",
+   "/* Builds and registers one block of motion-graph nodes. */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4453,
+  "line": 4505,
   "before": [
    "#if 0 /* merge_units */",
    "extern void cSkaSlider_ctor_cString16NR_cSkaAnimationSetR_cQuaternionR(void*, void*, void*, void*);",
@@ -229383,20 +229495,11 @@
   "new": [
    "",
    "",
+   "",
    "/* Builds and registers one block of motion-graph nodes. */",
    "#pragma optimization_level 1",
    "void BuildAnimationBlend_HeavyWeaponMovement(void* p0)",
-   "{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); /* merge_units */",
-   "    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); /* merge_units */",
-   "    extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); /* merge_units */",
-   "    extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); /* merge_units */",
-   "    extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); /* merge_units */",
-   "    extern void cQuaternion_GetIdentity(void*); /* merge_units */",
-   "    extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); /* merge_units */",
-   "    extern void* cSkaSlider_dtor(void*, short); /* merge_units */",
-   "    extern void cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaBlendSequenceExtents_dtor(void*, int); /* merge_units */",
-   "    extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
+   "{ extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*); extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float); extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*); extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*); extern void cQuaternion_GetIdentity(void*); extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*); extern void* cSkaSlider_dtor(void*, short); extern void cSkaBlendSequenceItem_dtor(void*, int); extern void cSkaBlendSequenceExtents_dtor(void*, int); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int); /* merge_units */",
    "    B4 v10CC;",
    "    B4 v10C8;",
    "    B4 v10C4;",
@@ -229721,7 +229824,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4774,
+  "line": 4817,
   "before": [
    "    cSkaBlendSequenceItem_dtor(&vE60, -1);",
    "    cSkaBlendSequenceExtents_dtor(&sE70.mE70, -1);",
@@ -229757,7 +229860,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4778,
+  "line": 4821,
   "before": [
    "    cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(&vE90, -1);",
    "}",
@@ -229791,7 +229894,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4780,
+  "line": 4823,
   "before": [
    "#pragma optimization_level reset",
    "#undef cQuaternion_ctor_cEulerAngleTR /* merge_units */",
@@ -229825,7 +229928,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4782,
+  "line": 4825,
   "before": [
    "static inline void merge_flush_func_002006B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -229854,14 +229957,17 @@
    "#define cSkaSlider_ctor_cSkaSliderR_cQuaternionR(...) ((int)cSkaSlider_ctor_cSkaSliderR_cQuaternionR(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "                   ",
    "#if 0 /* merge_units */",
    "void* cSkaSlider_dtor(void*, short);",
    "#endif /* merge_units */",
+   "",
    "                        ",
    "#if 0 /* merge_units */",
    "int cSkaAnimationSet_GetNode_cString16NR(int, int);",
    "#endif /* merge_units */",
+   "",
    "                            ",
    "int cQuaternion_GetIdentity(char *);                            ",
    "int cSkaNode_CheckType(int, int);                          ",
@@ -229876,25 +229982,25 @@
    "",
    "",
    "",
-   "                         ",
-   "#if 0 /* merge_units */"
+   "",
+   "                         "
   ],
   "after_new": [
    "#define cSkaSlider_opAssign(...) ((int)cSkaSlider_opAssign(__VA_ARGS__)) /* merge_units */",
    "",
    "",
    "",
-   "                         ",
-   "#if 0 /* merge_units */"
+   "",
+   "                         "
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4813,
+  "line": 4860,
   "before": [
-   "#endif /* merge_units */",
    "MotionSlider * cSkaSlider_opAssign(); /* merge_units */",
    "#define cSkaSlider_opAssign(...) ((int)cSkaSlider_opAssign(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -229912,6 +230018,7 @@
    "extern char D_004DFBF0;",
    "#endif /* merge_units */",
    "#define D_004DFBF0 (*(char*)&D_004DFBF0) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -229952,7 +230059,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4841,
+  "line": 4889,
   "before": [
    "        cSkaSlider_dtor(sp60, -1);",
    "    }",
@@ -229987,7 +230094,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4844,
+  "line": 4892,
   "before": [
    "}",
    "#undef cSkaSlider_ctor_cSkaSliderR_cQuaternionR /* merge_units */",
@@ -230021,7 +230128,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4846,
+  "line": 4894,
   "before": [
    "#undef cSkaSlider_opAssign /* merge_units */",
    "#undef D_004DFBF0 /* merge_units */",
@@ -230055,7 +230162,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4848,
+  "line": 4896,
   "before": [
    "static inline void merge_flush_func_002019D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -230090,7 +230197,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4850,
+  "line": 4898,
   "before": [
    "/* merge_units: end func_002019D0 */",
    "",
@@ -230124,7 +230231,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4852,
+  "line": 4900,
   "before": [
    "/* merge_units: begin func_00201A90 */",
    "#pragma push /* merge_units */",
@@ -230158,7 +230265,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4859,
+  "line": 4908,
   "before": [
    "",
    "",
@@ -230178,6 +230285,7 @@
    "extern MotionNode* cSkaNode_opAssign(MotionNode*, MotionNode*);",
    "#endif /* merge_units */",
    "MotionNode * cSkaNode_opAssign(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -230216,7 +230324,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4882,
+  "line": 4932,
   "before": [
    "",
    "ObjVec* cArray_cSkaBlendSequenceItem_opAssign(ObjVec* dst, ObjVec* src) {",
@@ -230250,7 +230358,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4884,
+  "line": 4934,
   "before": [
    "    std_vector_cSkaBlendSequenceItem_opAssign(dst);",
    "    dst->owned = src->owned;",
@@ -230284,7 +230392,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4886,
+  "line": 4936,
   "before": [
    "    return dst;",
    "}",
@@ -230318,7 +230426,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4889,
+  "line": 4939,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00201A90 */",
@@ -230352,7 +230460,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4891,
+  "line": 4941,
   "before": [
    "",
    "/* merge_units: begin func_00201B30 */",
@@ -230386,7 +230494,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4899,
+  "line": 4950,
   "before": [
    "",
    "",
@@ -230426,7 +230534,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4904,
+  "line": 4955,
   "before": [
    "",
    "int std_vector_cSkaBlendSequenceItem_opAssign(int a0, int a1) {",
@@ -230461,7 +230569,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4906,
+  "line": 4957,
   "before": [
    "    std_vector_imp_cSkaBlendSequenceItem_opAssign(a0, a1);",
    "    return a0;",
@@ -230495,7 +230603,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4908,
+  "line": 4959,
   "before": [
    "}",
    "#undef std_vector_imp_cSkaBlendSequenceItem_opAssign /* merge_units */",
@@ -230529,7 +230637,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4910,
+  "line": 4961,
   "before": [
    "static inline void merge_flush_func_00201B30(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -230562,7 +230670,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4913,
+  "line": 4964,
   "before": [
    "",
    "/* merge_units: begin func_00201B60 */",
@@ -230591,12 +230699,12 @@
    "",
    "",
    "",
-   "extern void std_vector_imp_cSkaBlendSequenceItem_do_assign(void* self, int first, int last, Tag_201B60 t);"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4915,
+  "line": 4966,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct Tag_201B60 { char c; } Tag_201B60;",
@@ -230623,18 +230731,18 @@
    "",
    "",
    "",
+   "",
    "extern void std_vector_imp_cSkaBlendSequenceItem_do_assign(void* self, int first, int last, Tag_201B60 t);",
-   "void* std_vector_imp_cSkaBlendSequenceItem_opAssign(void* self, void* o)",
-   "{"
+   "void* std_vector_imp_cSkaBlendSequenceItem_opAssign(void* self, void* o)"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4919,
+  "line": 4971,
   "before": [
-   "extern int std_vector_imp_cSkaBlendSequenceItem_end_void_2(void* o);",
    "#endif /* merge_units */",
    "int std_vector_imp_cSkaBlendSequenceItem_end_void_2(); /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -230674,7 +230782,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4933,
+  "line": 4985,
   "before": [
    "    return self;",
    "}",
@@ -230709,7 +230817,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4938,
+  "line": 4990,
   "before": [
    "",
    "/* merge_units: begin func_00201BC0 */",
@@ -230741,7 +230849,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4940,
+  "line": 4992,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct Elem12 { int a; int b; int c; } Elem12;",
@@ -230778,7 +230886,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4943,
+  "line": 4995,
   "before": [
    "",
    "extern void* std_vector_deleter_cSkaBlendSequenceItem_data_void_2(void* self);",
@@ -230813,7 +230921,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4946,
+  "line": 4998,
   "before": [
    "/* Returns a pointer to the referenced element of the array returned by std_vector_deleter_cSkaBlendSequenceItem_data_void_2. */",
    "int std_vector_imp_cSkaBlendSequenceItem_end_void_2(void* selfv)",
@@ -230848,7 +230956,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4948,
+  "line": 5000,
   "before": [
    "{",
    "    ElemRef* self = (ElemRef*)selfv;",
@@ -230882,7 +230990,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4950,
+  "line": 5002,
   "before": [
    "    return (int)&(*(Elem12**)std_vector_deleter_cSkaBlendSequenceItem_data_void_2(self))[self->index];",
    "}",
@@ -230916,7 +231024,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4952,
+  "line": 5004,
   "before": [
    "static inline void merge_flush_func_00201BC0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -230964,7 +231072,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4964,
+  "line": 5016,
   "before": [
    "",
    "/* merge_units: begin func_00201C10 */",
@@ -231001,7 +231109,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4966,
+  "line": 5018,
   "before": [
    "#pragma push /* merge_units */",
    "/* Return the value pointed to by std_vector_deleter_cSkaBlendSequenceItem_data_void_2(). */",
@@ -231036,7 +231144,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4968,
+  "line": 5020,
   "before": [
    "int std_vector_imp_cSkaBlendSequenceItem_begin_void(void* o)",
    "{",
@@ -231070,7 +231178,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4970,
+  "line": 5022,
   "before": [
    "    return *(int*)std_vector_deleter_cSkaBlendSequenceItem_data_void_2(o);",
    "}",
@@ -231104,7 +231212,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4972,
+  "line": 5024,
   "before": [
    "static inline void merge_flush_func_00201C10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -231137,7 +231245,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4973,
+  "line": 5025,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00201C10 */",
@@ -231158,7 +231266,7 @@
    "#define cSkaInitListOfPointers_cSkaTransBLEND_CopyPointerContentsToArray(a0, a1) (cSkaInitListOfPointers_cSkaTransBLEND_CopyPointerContentsToArray((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -231166,12 +231274,12 @@
    "",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4975,
+  "line": 5027,
   "before": [
    "",
    "/* merge_units: begin func_00201C30 */",
@@ -231191,25 +231299,25 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern ObjVec* cArray_cSkaTransBLEND_ctor_void(ObjVec*);",
-   "#endif /* merge_units */"
+   "extern ObjVec* cArray_cSkaTransBLEND_ctor_void(ObjVec*);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern MotionNode* cSkaNode_ctor_cSkaNodeR_cQuaternionR(MotionNode*, MotionNode*);",
-   "#endif /* merge_units */"
+   "extern MotionNode* cSkaNode_ctor_cSkaNodeR_cQuaternionR(MotionNode*, MotionNode*);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4980,
+  "line": 5033,
   "before": [
-   "#endif /* merge_units */",
    "#define D_004DFBF0 (*(void **)&D_004DFBF0) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -231225,6 +231333,7 @@
    "#define cSkaNode_ctor_cSkaNodeR_cQuaternionR(...) ((MotionNode *)cSkaNode_ctor_cSkaNodeR_cQuaternionR(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "extern ObjVec* cArray_cSkaBlendSequenceItem_ctor_cArrayR(ObjVec*, ObjVec*);",
    "extern int cQuaternion_opAssign(int*, int*);",
    "#if 0 /* merge_units */",
@@ -231238,7 +231347,7 @@
    "",
    "",
    "",
-   "/* Copy of the MotionNode base part (type byte and name). */"
+   ""
   ],
   "after_new": [
    "",
@@ -231246,16 +231355,16 @@
    "",
    "",
    "",
-   "/* Copy of the MotionNode base part (type byte and name). */"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 4995,
+  "line": 5050,
   "before": [
-   "extern int std_vector_cSkaBlendSequenceItem_ctor_vectorR(ObjVec*);",
    "#endif /* merge_units */",
    "int std_vector_cSkaBlendSequenceItem_ctor_vectorR(); /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -231309,6 +231418,7 @@
    "",
    "",
    "",
+   "",
    "int std_vector_cSkaBlendSequenceItem_ctor_vectorR(int a0, int a1) {",
    "    std_vector_imp_cSkaBlendSequenceItem_ctor_vectorimpR((void*)a0, (void*)a1);",
    "    return a0;"
@@ -231332,7 +231442,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5040,
+  "line": 5096,
   "before": [
    "",
    "",
@@ -231367,7 +231477,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5042,
+  "line": 5098,
   "before": [
    "int std_vector_cSkaBlendSequenceItem_ctor_vectorR(int a0, int a1) {",
    "    std_vector_imp_cSkaBlendSequenceItem_ctor_vectorimpR((void*)a0, (void*)a1);",
@@ -231401,7 +231511,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5044,
+  "line": 5100,
   "before": [
    "    return a0;",
    "}",
@@ -231435,7 +231545,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5047,
+  "line": 5103,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00201D20 */",
@@ -231457,10 +231567,12 @@
    "int std_vector_deleter_cSkaBlendSequenceItem_alloc_void(); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(void* self, int value);",
    "#endif /* merge_units */",
    "struct Obj; struct Obj * std_vector_deleter_cSkaBlendSequenceItem_ctor_cAllocatorR(); /* merge_units */",
+   "",
    "",
    "",
    "extern int std_vector_imp_cSkaBlendSequenceItem_begin_void(void* src);",
@@ -231502,7 +231614,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5078,
+  "line": 5136,
   "before": [
    "    last = std_vector_imp_cSkaBlendSequenceItem_end_void_2(src);",
    "    std_vector_imp_cSkaBlendSequenceItem_init(self, first, last, alloc[0]);",
@@ -231565,7 +231677,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5080,
+  "line": 5138,
   "before": [
    "    return self;",
    "}",
@@ -231599,7 +231711,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5082,
+  "line": 5140,
   "before": [
    "static inline void merge_flush_func_00201D50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -231638,7 +231750,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5084,
+  "line": 5142,
   "before": [
    "/* merge_units: end func_00201D50 */",
    "",
@@ -231672,7 +231784,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5086,
+  "line": 5144,
   "before": [
    "/* merge_units: begin func_00201DC0 */",
    "#pragma push /* merge_units */",
@@ -231693,7 +231805,7 @@
    "",
    "",
    "",
-   "/* Constructor: base init with 0, then clears the two following words. */"
+   ""
   ],
   "after_new": [
    "",
@@ -231701,14 +231813,14 @@
    "",
    "",
    "",
-   "/* Constructor: base init then clears +4/+8. */"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5092,
+  "line": 5151,
   "before": [
-   "Word * compressed_pair_cAllocator_cSkaBlendSequenceItem_int_ctor_cAllocatorR_uint(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -231745,7 +231857,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5100,
+  "line": 5159,
   "before": [
    "{",
    "    compressed_pair_cAllocator_cSkaBlendSequenceItem_int_ctor_cAllocatorR_uint(self, a, 0);",
@@ -231779,7 +231891,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5102,
+  "line": 5161,
   "before": [
    "    self->unk4 = 0;",
    "    self->unk8 = 0;",
@@ -231813,7 +231925,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5104,
+  "line": 5163,
   "before": [
    "    return self;",
    "}",
@@ -231847,7 +231959,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5106,
+  "line": 5165,
   "before": [
    "static inline void merge_flush_func_00201DC0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -231881,7 +231993,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5108,
+  "line": 5167,
   "before": [
    "/* merge_units: end func_00201DC0 */",
    "",
@@ -231915,7 +232027,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5110,
+  "line": 5169,
   "before": [
    "/* merge_units: begin func_00201E00 */",
    "#pragma push /* merge_units */",
@@ -231949,9 +232061,9 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5117,
+  "line": 5177,
   "before": [
-   "#define cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(...) ((Word *)cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -231985,7 +232097,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5122,
+  "line": 5182,
   "before": [
    "",
    "Word* compressed_pair_cAllocator_cSkaBlendSequenceItem_int_ctor_cAllocatorR_uint(Word* self, int unused, int value) {",
@@ -232021,7 +232133,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5128,
+  "line": 5188,
   "before": [
    "Word* details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_ctor_cAllocatorR_uint(Word* self, int unused, int value) {",
    "    cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(self);",
@@ -232111,7 +232223,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5130,
+  "line": 5190,
   "before": [
    "    self->value = value;",
    "    return self;",
@@ -232145,7 +232257,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5132,
+  "line": 5192,
   "before": [
    "}",
    "#undef cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR /* merge_units */",
@@ -232179,7 +232291,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5134,
+  "line": 5194,
   "before": [
    "static inline void merge_flush_func_00201E00(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -232212,7 +232324,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5135,
+  "line": 5195,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00201E00 */",
@@ -232246,7 +232358,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5137,
+  "line": 5197,
   "before": [
    "",
    "/* merge_units: begin func_00201E70 */",
@@ -232265,26 +232377,26 @@
    "",
    "",
    "",
+   "",
    "extern \"C\" void cPointer_cSkaNode_dtor(void* m, int flags);",
-   "extern \"C\" void* cSkaBlendSequenceItem_dtor(void* self, short deleteFlag)",
-   "{"
+   "extern \"C\" void* cSkaBlendSequenceItem_dtor(void* self, short deleteFlag)"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "void* cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(void* self) {",
-   "    return self;"
+   "",
+   "void* cAllocator_cSkaBlendSequenceItem_ctor_cAllocatorR(void* self) {"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5141,
+  "line": 5202,
   "before": [
-   "extern void* details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(void*);",
    "#endif /* merge_units */",
    "void * details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(); /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -232323,7 +232435,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5145,
+  "line": 5206,
   "before": [
    "",
    "",
@@ -232362,7 +232474,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5151,
+  "line": 5212,
   "before": [
    "",
    "int std_vector_deleter_cSkaBlendSequenceItem_alloc_void(void* a0) {",
@@ -232396,7 +232508,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5153,
+  "line": 5214,
   "before": [
    "    return (int)details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(a0);",
    "}",
@@ -232430,7 +232542,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5155,
+  "line": 5216,
   "before": [
    "static inline void merge_flush_func_00201E70(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -232482,7 +232594,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5158,
+  "line": 5219,
   "before": [
    "",
    "/* merge_units: begin func_00201E90 */",
@@ -232518,7 +232630,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5160,
+  "line": 5221,
   "before": [
    "#pragma push /* merge_units */",
    "void* details_compressed_pair_imp_cAllocator_cSkaBlendSequenceItem_int_1_first_void(void* self) {",
@@ -232552,7 +232664,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5162,
+  "line": 5223,
   "before": [
    "    return self;",
    "}",
@@ -232586,7 +232698,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5164,
+  "line": 5225,
   "before": [
    "static inline void merge_flush_func_00201E90(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -232627,7 +232739,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5169,
+  "line": 5230,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct MotionNode_00201EA0 { void* vtable; char kind; char pad[11]; Vec4 rot; } MotionNode_00201EA0;",
@@ -232684,7 +232796,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5179,
+  "line": 5240,
   "before": [
    "    self->vtable = ((char*)D_004DFC50);",
    "    self->kind = src->kind;",
@@ -232720,7 +232832,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5181,
+  "line": 5242,
   "before": [
    "    cQuaternion_GetRotated(&q, &src->rot, offset);",
    "    cQuaternion_ctor_cQuaternionR(&self->rot, &q);",
@@ -232754,7 +232866,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5183,
+  "line": 5244,
   "before": [
    "    return self;",
    "}",
@@ -232788,7 +232900,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5185,
+  "line": 5246,
   "before": [
    "static inline void merge_flush_func_00201EA0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -232843,7 +232955,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanAnimData_2.c",
-  "line": 5212,
+  "line": 5273,
   "before": [
    "    q->y = cx * sycz + sx * cysz;",
    "    q->z = cx * cysz + sx * sycz;",

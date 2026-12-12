@@ -612,6 +612,7 @@ cQuatVec_ctor_cQuaternionR_cVectorR = 0x0017F460; // type:func
 cSplinedMotion_float_ctor_floatR_floatR = 0x0017F480; // type:func
 cVector_opMul = 0x0017F670; // type:func
 cQuaternion_GetIdentity = 0x0017F840; // type:func
+CameraRig_InitVectorPair = 0x0017F8B0; // type:func
 cVector_Get0001 = 0x0017F960; // type:func
 Camera_ConstructFov = 0x0017F9F0; // type:func
 cSplinedMotion_Scalar_ZeroVel = 0x00180090; // type:func

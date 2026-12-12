@@ -2670,7 +2670,7 @@ void cArray_cVector_ctor(V4c_0017E3F0*);
 V4c_0017E3F0 cVector_Get0001(void);
 V4c_0017E3F0 cQuaternion_GetIdentity(void);
 V4c_0017E3F0 cQuaternion_GetZero(void);
-void func_0017F8B0(void*);
+void CameraRig_InitVectorPair(void*);
 float gameCamera_ConvertFov(float);
 void cQuaternion_ctor_cQuaternionR(V4c_0017E3F0* d, const V4c_0017E3F0* s);
 void cSplinedMotion_cQuaternion_ctor(CurveA* c, const V4c_0017E3F0* q, const V4c_0017E3F0* z);
@@ -2771,7 +2771,7 @@ extern "C" Cam_17E3F0* Camera_ConstructStream(Cam_17E3F0* self, Reader_17E3F0* r
         p->b60 = 0;
         cVector_ctor_cVectorR(&p->v70, &cVector_Get0001());
         p->b80 = 0;
-        func_0017F8B0(p->o90);
+        CameraRig_InitVectorPair(p->o90);
     }
     self->f130 = 0;
     Bounds_Init(&self->lo140, &self->hi150);

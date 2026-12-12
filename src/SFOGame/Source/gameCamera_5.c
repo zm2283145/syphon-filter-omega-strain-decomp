@@ -37,7 +37,7 @@ static inline V4* Vec4_Zero(void) {
     return &D_004E1D90;
 }
 /* Sets the flag and clears both vectors. */
-Obj* func_0017F8B0(Obj* o) {
+Obj* CameraRig_InitVectorPair(Obj* o) {
     o->on = 1;
     o->a = *Vec4_Zero();
     o->b = *Vec4_Zero();
@@ -160,7 +160,7 @@ V4_0017F9F0 cVector_Get0001(void);
 
 
 #if 0 /* merge_units */
-void func_0017F8B0(void*);
+void CameraRig_InitVectorPair(void*);
 #endif /* merge_units */
 
 
@@ -209,7 +209,7 @@ static inline void GObj_Init2(char* self, int a1)
 }
 
 static inline void Rig_Init(char* m0)
-{ extern void cCollisionRoutine_cBox_ctor(void*); extern void cArray_cVector_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); extern void func_0017F8B0(void*); /* merge_units */
+{ extern void cCollisionRoutine_cBox_ctor(void*); extern void cArray_cVector_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); extern void CameraRig_InitVectorPair(void*); /* merge_units */
     char* m = m0;
     V4_0017F9F0 t0, t1, t2;
     cCollisionRoutine_cBox_ctor(m);
@@ -225,7 +225,7 @@ static inline void Rig_Init(char* m0)
     t2 = cVector_Get0001();
     cVector_ctor_cVectorR(m + 0x70, &t2);
     F(unsigned char, m, 0x80) = 0;
-    func_0017F8B0(m + 0x90);
+    CameraRig_InitVectorPair(m + 0x90);
 }
 
 static inline void Fov_Init(char* m0)

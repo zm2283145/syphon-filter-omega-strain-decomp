@@ -1523,7 +1523,6 @@
   "SFOGame/Source/human_15": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_8": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_5": "cwps2-3.0b38",
-  "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiGameScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiGameScreen_2": "cwps2-3.0b38",
   "main/human/human_2": "cwps2-3.0b50",
@@ -1627,5 +1626,6 @@
   "main/human/human_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup": "cwps2-3.0b50",
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_3": "cwps2-3.0b38"
+  "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
+  "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38"
 }

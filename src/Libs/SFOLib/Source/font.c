@@ -270,6 +270,71 @@ extern char g_TextureMgr []; /* merge_units */
 #define g_TextureMgr (*(FontMgr **)&g_TextureMgr) /* merge_units */
 
 
+#if REGION_KOR
+#pragma opt_strength_reduction off
+extern int KOR_004CB580[2], KOR_004CB588[2];
+#include "korean_glyphs.h"
+
+int cFont_GetStringWidth(Font_0036AA50* font, const unsigned char* begin, int n) {
+    const unsigned char* s = begin;
+    float scale = (int)g_TextureMgr->tex[font->texId]->hdr[2];
+    float w = 0.0f;
+    int c;
+    int height = ((unsigned char*)font)[0x99];
+    int big = KOR_004CB588[0] < height - 1;
+    float hangul = 2.0f + ((float)(height - 2) / (KOR_004CB588[big] - 1)) * (KOR_004CB580[big] - 1);
+    while ((c = *s) != 0 && n > 0) {
+        unsigned int ch;
+        int len;
+        Utf8Decode(&ch, &len, s, 0, *s);
+        if (len < 0) {
+            s -= len;
+            continue;
+        }
+        if ((ch >= 0xAC00 && ch <= 0xD7AF) ||
+            (ch >= 0x1100 && ch <= 0x11FF) ||
+            (ch >= 0x3130 && ch <= 0x318F)) {
+            unsigned short code = ch;
+            unsigned short* page;
+            unsigned short index;
+            s += len;
+            page = KOR_00545090.pages[(code >> 8) & 255];
+            index = page ? page[code & 255] : 0xFFFF;
+            if (index != 0xFFFF) w += hangul;
+            n--;
+            continue;
+        }
+        if (!(ch & 0xFFFF0000)) {
+            c = CharMap_Lookup((unsigned short)ch);
+            if (c == 0xFF) {
+                s += len;
+                continue;
+            }
+        } else {
+            s += len;
+            continue;
+        }
+        if (c < 0x20 || c > font->glyphCount + 0x20) {
+            s += len;
+            continue;
+        }
+        {
+            float adv;
+            if (c != ' ') {
+                int idx = c - 0x21;
+                adv = 2.0f;
+                w += scale * (font->glyphs[idx].x1 - font->glyphs[idx].x0);
+            } else {
+                adv = font->spaceWidth;
+            }
+            s += len;
+            w += adv;
+            n--;
+        }
+    }
+    return w;
+}
+#else
 int cFont_GetStringWidth(Font_0036AA50* font, const unsigned char* s, int n) {
     float scale = (int)g_TextureMgr->tex[font->texId]->hdr[2];
     float w = 0.0f;
@@ -304,6 +369,7 @@ int cFont_GetStringWidth(Font_0036AA50* font, const unsigned char* s, int n) {
     }
     return w;
 }
+#endif
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_0036AA50(void) {} /* merge_units */
 #pragma pop /* merge_units */

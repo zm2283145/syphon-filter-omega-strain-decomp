@@ -4954,6 +4954,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cFont_GetStringWidth",
+   "symbol": "cFont_GetStringWidth",
+   "unit": "Libs/SFOLib/Source/font",
+   "region_address": "0x0038F9D0",
+   "us_address": "0x0036AA50",
+   "size": 992,
+   "carry_status": "absent"
+  },
+  {
    "name": "cFont_dtor",
    "symbol": "cFont_dtor",
    "unit": "Libs/SFOLib/Source/font",
@@ -5820,7 +5829,7 @@
   {
    "name": "Language_FromSystem",
    "symbol": "Language_FromSystem",
-   "unit": "Libs/SFOLib/Source/globalization_7",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x00423B40",
    "us_address": "0x003FE110",
    "size": 184,
@@ -5829,7 +5838,7 @@
   {
    "name": "LoadStrings",
    "symbol": "LoadStrings",
-   "unit": "Libs/SFOLib/Source/globalization_7",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x00423C00",
    "us_address": "0x003FE1F0",
    "size": 1100,
@@ -6859,7 +6868,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/globalization_7",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -8246,6 +8255,12 @@
    "size": 16
   },
   {
+   "us_address": "0x00493A20",
+   "region_address": "0x004A0B10",
+   "symbol": "dat_00493A20",
+   "size": 32
+  },
+  {
    "us_address": "0x004976C8",
    "region_address": "0x0049FC40",
    "symbol": "dat_004976C8",
@@ -8774,6 +8789,6 @@
    "size": 96
   }
  ],
- "count": 750,
- "bytes": 519860
+ "count": 751,
+ "bytes": 520852
 }

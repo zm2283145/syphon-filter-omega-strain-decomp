@@ -206,9 +206,9 @@ These totals do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,188 / 3,189 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,023 / 339,664 | 3,024 / 3,189 |
-| `SCKA_200.32` | 14,327 / 14,342 | 3,634,988 / 3,659,108 | 330,369 / 339,664 | 3,003 / 3,189 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,187 / 3,188 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 331,022 / 339,664 | 3,023 / 3,188 |
+| `SCKA_200.32` | 14,328 / 14,342 | 3,635,284 / 3,659,108 | 330,406 / 339,664 | 3,003 / 3,188 |
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.
@@ -217,18 +217,18 @@ The table counts its identical linked bytes. The full report retains the raw sco
 | --- | --- | --- |
 | Matched by carry-over | 13,849 (3,339,900 B) | 13,563 (3,133,576 B) |
 | Compiled unchanged | 8 (320 B) | 14 (548 B) |
-| Region-specific matches | 485 / 485 (318,320 B) | 750 / 765 (500,864 B) |
-| Absent and unmatched | 0 | 15 (24,120 B) |
+| Region-specific matches | 485 / 485 (318,320 B) | 751 / 765 (501,160 B) |
+| Absent and unmatched | 0 | 14 (23,824 B) |
 
 The two regional inventories each exclude six functions documented below.
-The 15 remaining Korean functions have no US byte match even with relocations masked.
+The 14 remaining Korean functions have no US byte match even with relocations masked.
 
 | Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched | 8,123 (319,699) | 8,178 (319,107) |
+| matched | 8,123 (319,699) | 8,179 (319,139) |
 | absent | 53 (4,499) | 73 (4,820) |
 | relocation | 1 (812) | 5 (1,212) |
-| unplaced | 163 (1,374) | 115 (1,530) |
+| unplaced | 163 (1,374) | 114 (1,498) |
 | ambiguous | 93 (820) | 74 (495) |
 | dangling | 14 (736) | 16 (868) |
 | unconfirmed | 19 (144) | 5 (52) |

@@ -14,6 +14,30 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 205: Finish globalization and match Korean interface font widths
+
+All 24 original globalization blocks now share their base file.
+The loader and reserve thunk use common declarations, and the switch
+table and error strings remain at their own retail addresses. The
+inventory now has 214 of 271 named modules in one file, 57 split,
+543 active game files and 272 joins remaining.
+
+Korean round 40 matches cFont_GetStringWidth and shares the UTF-8
+decoder with cSubtitleFont_GetBounds. Both compare exactly after
+relocation. Korea has 751 of 765 regional matches. PAL retains 485.
+Both hunk preflights pass with all 118 Korean anchors and 8,466
+physical blocks per region checked. All 307 tests pass and the US
+executable matches retail. All three reports retain their categories
+and have 3,188 distinct units each.
+
+Both matched Korean language-name getters identify the same table.
+All eight pointers match, including the Korean-specific last entry.
+The 32-byte block moves from unplaced to matched. Including the
+unit regrouping, Korean weighted data increases by 37 bytes and
+PAL decreases by one. No physical block loses a match.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round205`.
+
 ## Round 204: Join globalization loading and indexing and match Korean subtitle bounds
 
 The two trailing globalization files now share one unit with seven

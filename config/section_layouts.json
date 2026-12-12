@@ -648,6 +648,13 @@
     "merge_data/d_004BE470": [
       "@476",
       "@477"
+    ],
+    "merge_data/d_004BE4B0": [
+      "@541"
+    ],
+    "merge_data/d_004BE4D0": [
+      "D_004BE4D0",
+      "@1173"
     ]
   },
   "SFOGame/Source/game_11": {
@@ -4521,15 +4528,6 @@
     ],
     "merge_data/d_004DD620": [
       "GuiOnlineConnect_vtable"
-    ]
-  },
-  "Libs/SFOLib/Source/globalization_7": {
-    "merge_data/d_004BE4B0": [
-      "@36"
-    ],
-    "merge_data/d_004BE4D0": [
-      "D_004BE4D0",
-      "@668"
     ]
   }
 }

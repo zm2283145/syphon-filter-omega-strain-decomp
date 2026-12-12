@@ -706,6 +706,12 @@
       "us_address": "0x00497960",
       "region_address": "0x0049FC50",
       "evidence": "Unique 24-byte record in Korean retail after relocating the confirmed string targets (ingame_button_grp, xbutton_message, objective_grp). All padding words match."
+    },
+    {
+      "symbol": "dat_00493A20",
+      "us_address": "0x00493A20",
+      "region_address": "0x004A0B10",
+      "evidence": "Both matched language-name getters load this table at 0x00423AE8/0x00423AEC and 0x00423B04/0x00423B0C. Its eighth entry points to KOREAN at 0x004CDB90."
     }
   ]
 }

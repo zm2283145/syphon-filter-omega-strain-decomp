@@ -1621,7 +1621,6 @@ segments:
       - [0x2FCBB0, c, main/func_003FCBB0]
       - [0x2FCC50, c, Libs/SFOLib/Source/keyframe]
       - [0x2FD290, c, Libs/SFOLib/Source/globalization]
-      - [0x2FE110, c, Libs/SFOLib/Source/globalization_7]
       - [0x2FEED0, c, Libs/SFOLib/Source/charActionMsg]
       - [0x2FF330, c, Libs/SFOLib/Source/DisableMsg]
       - [0x2FF8B0, c, Libs/SFOLib/Source/manUtils]

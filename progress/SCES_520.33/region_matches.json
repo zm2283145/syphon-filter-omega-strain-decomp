@@ -3966,7 +3966,7 @@
   {
    "name": "Language_FromSystem",
    "symbol": "Language_FromSystem",
-   "unit": "Libs/SFOLib/Source/globalization_7",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x00420200",
    "us_address": "0x003FE110",
    "size": 184,
@@ -4468,7 +4468,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/globalization_7",
+   "unit": "Libs/SFOLib/Source/globalization",
    "region_address": "0x0012F7A0",
    "size": 120
   },

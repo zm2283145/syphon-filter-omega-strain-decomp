@@ -764,6 +764,21 @@ matches, but a data relocation target differs); `mismatch`.
   decoder's indexed byte loads. All 0x3C8 bytes match after relocation.
   The report weights this function by its US size of 0x128.
 
+* **Round 40 (game round 205).** `cFont_GetStringWidth` matches
+  0x3E0 bytes at 0x0038F9D0. It selects one of two Hangul sizes
+  using the height at offset 0x99 and the two 14, 16 tables at
+  0x004CB580 and 0x004CB588. The character limit counts a Hangul
+  character once even if its glyph is missing. Invalid sequences
+  consume bytes without decrementing that limit. Both this function
+  and the subtitle routine use `korean_glyphs.h` and compare exactly
+  after relocation. The report adds the US weight of 0x128 bytes.
+
+  The language-name table at 0x004A0B10 is also verified. Both
+  getters reference it. Seven pointers resolve to previously
+  matched strings and the eighth points to KOREAN at 0x004CDB90.
+  This adds one 32-byte physical match and brings the total to
+  118 Korean data anchors.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
@@ -795,7 +810,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 39 verifies 750 of 765 region-specific functions and 14,327 of 14,342 overall.
+Round 40 verifies 751 of 765 region-specific functions and 14,328 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

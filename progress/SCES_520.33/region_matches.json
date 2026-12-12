@@ -4618,12 +4618,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_6",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/ska_21",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -5393,6 +5387,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/gameFrontEnd/gameFrontEnd",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
    "region_address": "0x0012F7A0",
    "size": 120
   },

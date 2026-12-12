@@ -1578,7 +1578,6 @@ segments:
       - [0x2D2970, c, Libs/SFOLib/Source/shadows]
       - [0x2D5C30, c, Libs/SFOLib/Source/scriptBase]
       - [0x2D96C0, c, Libs/SFOLib/Source/scriptManager]
-      - [0x2DC030, c, Libs/SFOLib/Source/scriptManager_6]
       - [0x2DF350, c, Libs/SFOLib/Source/scriptManager_10]
       - [0x2E3250, c, main/scriptManager/scriptManager]
       - [0x2E3B20, c, Libs/SFOLib/Source/character]

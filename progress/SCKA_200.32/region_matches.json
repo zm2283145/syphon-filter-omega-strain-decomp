@@ -5505,7 +5505,7 @@
   {
    "name": "cScriptInterpreter_SymbolTable_dtor",
    "symbol": "cScriptInterpreter_SymbolTable_dtor",
-   "unit": "Libs/SFOLib/Source/scriptManager_6",
+   "unit": "Libs/SFOLib/Source/scriptManager",
    "region_address": "0x00401F00",
    "us_address": "0x003DC8A0",
    "size": 1520,
@@ -5514,7 +5514,7 @@
   {
    "name": "cScriptInterpreter_exportData",
    "symbol": "cScriptInterpreter_exportData",
-   "unit": "Libs/SFOLib/Source/scriptManager_6",
+   "unit": "Libs/SFOLib/Source/scriptManager",
    "region_address": "0x004032A0",
    "us_address": "0x003DDC30",
    "size": 908,
@@ -6466,6 +6466,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "CharMap_Parse",
+   "symbol": "CharMap_Parse",
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "region_address": "0x00466F80",
+   "us_address": "0x0043FE20",
+   "size": 620,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiGameScreen_onInput",
    "symbol": "GuiGameScreen_onInput",
    "unit": "SFOGame/Source/GuiGameScreen",
@@ -6989,12 +6998,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/scriptManager_10",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/scriptManager_6",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -8123,6 +8126,6 @@
    "size": 96
   }
  ],
- "count": 745,
- "bytes": 517432
+ "count": 746,
+ "bytes": 518052
 }

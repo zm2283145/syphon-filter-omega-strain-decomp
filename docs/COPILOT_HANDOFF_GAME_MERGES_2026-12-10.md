@@ -14,6 +14,26 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 198: Match Korean character-map parsing and merge script definitions
+
+The base scriptManager now includes part 6, compiling 42 blocks
+together. A local addClass declaration preserves the byte-sized flag
+at the call site. The definition reads the entire argument register.
+The duplicate AllocGuard destructor resolves to the same address
+and emits once. Adding the Korean guard also makes PAL check the
+existing guiMLTextWidget AllocGuard destructor at 0x0012F7A0. This
+does not change PAL credit. The game inventory has 555 active files, 284 joins
+remaining and 212 of 271 named modules in one file.
+
+Korean round 33 matches CharMap_Parse. Korea reaches 746 regional
+functions with 19 remaining. PAL retains 485. Both hunk preflights,
+all 15 Korean data anchors and both inventories of 8,466 physical
+blocks pass. The US link matches retail byte for byte, all 307 tests
+pass and all three reports retain their categories with 3,200 distinct
+units each.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round198`.
+
 ## Round 197: Match Korean agent creation and consolidate script loading
 
 The base scriptManager file now includes part 2. All 24 original

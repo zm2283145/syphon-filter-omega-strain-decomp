@@ -7,6 +7,54 @@
 /* merge_units: begin guiMLTextWidget_43FE20 */
 #pragma push /* merge_units */
 #include "types.h"
+#include "region.h"
+#if REGION_KOR
+#pragma cplusplus on
+#include "alloc_guard.h"
+struct S43F { unsigned char owned; int capacity; int n; unsigned short* v; };
+extern "C" {
+void* cMemMan_Allocate(int, int, char*, int);
+void cMemMan_Deallocate(int, void*, char*, int);
+extern char D_004C02A0[];
+extern int Libc_Sscanf(const char*, const char*, ...);
+extern char* strchr(const char*, int);
+int CharMap_Parse(S43F* s, char* text) {
+    int ver[1];
+    int n[1];
+    int v[1];
+    int i;
+    unsigned short* buf;
+    int count;
+    s->n = 0;
+    if (Libc_Sscanf(text, D_004C02A0, ver, n) != 2) return 0;
+    if (ver[0] != 1 || n[0] == 0) return 0;
+    count = n[0];
+    if (s->capacity < count && s->owned) {
+        buf = s->v;
+        if (buf) {
+            AllocGuard guard;
+            cMemMan_Deallocate(0, buf, "char_util.cc", 0x5C);
+        }
+        unsigned short* result;
+        {
+            AllocGuard guard;
+            result = (unsigned short*)cMemMan_Allocate(0, count * 2, "char_util.cc", 0x5E);
+        }
+        s->v = result;
+        s->capacity = count;
+    }
+    for (i = 0; i < n[0]; i++) {
+        text = strchr(text + 1, '\n');
+        if (!text) return 0;
+        if (Libc_Sscanf(text + 1, "%x", v) != 1) return 0;
+        if (v[0] & 0xFFFF0000) return 0;
+        s->v[i] = v[0];
+        s->n++;
+    }
+    return 1;
+}
+}
+#else
 typedef struct S43F { int n; unsigned short v[1]; } S43F;
 extern char D_004C02A0[];
 extern int Libc_Sscanf(const char*, const char*, ...);
@@ -29,6 +77,7 @@ int CharMap_Parse(S43F* s, char* text) {
     }
     return s->v[0] == 0x20;
 }
+#endif
 static inline void merge_flush_guiMLTextWidget_43FE20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end guiMLTextWidget_43FE20 */

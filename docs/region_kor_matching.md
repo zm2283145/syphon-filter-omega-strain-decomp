@@ -694,13 +694,17 @@ matches, but a data relocation target differs); `mismatch`.
   (0x004B6648). All three 16-byte blocks match, including padding.
   This moves 48 bytes from unplaced to matched in `data/d_004A98D0`.
 
+* **Round 33 (game round 198).** `CharMap_Parse` matches at
+  `0x00466F80` (0x26C bytes). The Korean character map uses a pointer
+  to a 16-bit buffer. When the requested count exceeds capacity and
+  the map owns the buffer, the parser releases the old allocation
+  and allocates twice the count in bytes. Separate local variables
+  for the old buffer and allocation result resolve the previous
+  register swap. The Korean parser returns 1 after the loop.
+
 ## Blockers / skipped
 
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
-* `CharMap_Parse` (Korean 0x00466F80, char_util.cc): Korean grows an owned character
-  buffer with two `AllocGuard` scopes (lines 0x5C/0x5E) and returns 1. A C++ variant
-  matches except that the count and the buffer pointer swap `$s0`/`$s1`; about 6 variants
-  were tried and the change was reverted.
 * `globalization_Utf8ToLocal_charP`/`_String`: Korean converts to 16-bit glyphs (larger
   rewrites).
 
@@ -732,7 +736,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-Round 32 verifies 745 of 765 region-specific functions and 14,322 of 14,342 overall.
+Round 33 verifies 746 of 765 region-specific functions and 14,323 of 14,342 overall.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

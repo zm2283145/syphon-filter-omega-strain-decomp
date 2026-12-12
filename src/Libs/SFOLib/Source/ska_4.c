@@ -15,7 +15,7 @@ typedef struct AnimModel { void* res; char pad[0xC]; char inst[1]; } AnimModel;
 extern void* cSkaAnimationSet_GetNode_int(void* res, int a);
 extern void cSkaAnimEndedMessage_ctor_void(AnimList* l);
 extern void cSkaAnimCheckpoints_ctor_void(AnimSet* s);
-extern void* func_001ADD70(void* inst);
+extern void* cSkaSystem_RequestTransition_GetAnimationInstance(void* inst);
 extern void* cSkaCrossFadeDuration_ctor_void(AnimRange* r);
 extern void nSka_GetPlaybackGroupId(AnimRef* r, void* anim);
 extern void cSkaRequestStream_AddRequest(void* inst, void* anim, int mode, void* range, float speed, float start, AnimRef* ref, AnimList* a, AnimList* b, AnimSet* s);
@@ -37,7 +37,7 @@ void cSkaSystem_SetInitialAnimation(AnimModel* m)
         cSkaAnimEndedMessage_ctor_void(&a);
         cSkaAnimEndedMessage_ctor_void(&b);
         cSkaAnimCheckpoints_ctor_void(&set);
-        inst = func_001ADD70(m->inst);
+        inst = cSkaSystem_RequestTransition_GetAnimationInstance(m->inst);
         r = cSkaCrossFadeDuration_ctor_void(&range);
         nSka_GetPlaybackGroupId(&ref, anim);
         cSkaRequestStream_AddRequest(inst, anim, 3, r, -1.0f, 0.0f, &ref, &a, &b, &set);

@@ -1997,11 +1997,11 @@ namespace mu_func_001A92A0 { extern "C" int cSkaSystem_RequestTransition_GetAnim
 #define cSkaSystem_RequestTransition_GetAnimationPointer mu_func_001A92A0::cSkaSystem_RequestTransition_GetAnimationPointer /* merge_units */
 
 #if 0 /* merge_units */
-void* func_001ADD70(void* p);
+void* cSkaSystem_RequestTransition_GetAnimationInstance(void* p);
 #endif /* merge_units */
-void* func_001ADD70(char* self); /* merge_units */
-namespace mu_func_001A92A0 { extern "C" void* func_001ADD70(void* p); } /* merge_units */
-#define func_001ADD70 mu_func_001A92A0::func_001ADD70 /* merge_units */
+void* cSkaSystem_RequestTransition_GetAnimationInstance(char* self); /* merge_units */
+namespace mu_func_001A92A0 { extern "C" void* cSkaSystem_RequestTransition_GetAnimationInstance(void* p); } /* merge_units */
+#define cSkaSystem_RequestTransition_GetAnimationInstance mu_func_001A92A0::cSkaSystem_RequestTransition_GetAnimationInstance /* merge_units */
 
 #if 0 /* merge_units */
 int cSkaSystem_RequestTransition_HasAnim(void* p);
@@ -2448,7 +2448,7 @@ static inline void PlayMR(char* a, const MRT& mr)
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimCheckpoints_ctor_void(&e2);
-        c = func_001ADD70(s5 + 0x10);
+        c = cSkaSystem_RequestTransition_GetAnimationInstance(s5 + 0x10);
         id = cPointer_cSkaNode_opMul(cSkaSystem_RequestTransition_GetAnimationPointer(&mc));
         rg = cSkaSystem_RequestTransition_CrossFadeInDuration(&mc);
         cSkaSystem_RequestTransition_GetPlaybackGroupId(&y, &mc);
@@ -2477,7 +2477,7 @@ static inline void PlayMR(char* a, const MRT& mr)
         }
         if (cSkaSystem_RequestTransition_HasAnim(&mc)) rg = cSkaSystem_RequestTransition_CrossFadeOutDuration(&mc); else rg = cSkaSystem_RequestTransition_CrossFadeDuration(&mc);
         if (cSkaSystem_RequestTransition_HasAnim(&mc)) md = 0; else md = 1;
-        s5 = (char*)func_001ADD70(s5 + 0x10);
+        s5 = (char*)cSkaSystem_RequestTransition_GetAnimationInstance(s5 + 0x10);
         id = HumanAnimSlot_GetNodeId(s4);
         cSkaRequestStream_AddRequest(s5, id, md, rg, HumanAnimSlot_GetPlaybackGroupId(s4), &e3, m2, &e4, -1.0f, 0.0f);
         cSkaAnimCheckpoints_dtor(&e4, -1);
@@ -3612,7 +3612,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
 #undef cSkaSystem_RequestTransition_CrossFadeInDuration /* merge_units */
 #undef cPointer_cSkaNode_opMul /* merge_units */
 #undef cSkaSystem_RequestTransition_GetAnimationPointer /* merge_units */
-#undef func_001ADD70 /* merge_units */
+#undef cSkaSystem_RequestTransition_GetAnimationInstance /* merge_units */
 #undef cSkaSystem_RequestTransition_HasAnim /* merge_units */
 #undef cPointer_cSkaNode_ctor_cSkaNodeP /* merge_units */
 #undef cSkaRequestStream_opShl /* merge_units */
@@ -4072,7 +4072,7 @@ void* cSkaSystem_RequestTransition_GetAnimationPointer(char* self) {
     return self + 48;
 }
 
-void* func_001ADD70(char* self) {
+void* cSkaSystem_RequestTransition_GetAnimationInstance(char* self) {
     return self + 36;
 }
 

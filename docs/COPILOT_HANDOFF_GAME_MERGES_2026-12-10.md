@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 185: Name the animation instance accessor
+
+Rename `func_001ADD70` to
+`cSkaSystem_RequestTransition_GetAnimationInstance`. It returns the
+instance subobject at offset `0x24`; both the request-stream and
+initial-animation call sites use the result as an animation instance.
+This is a descriptive name, not a confirmed original symbol.
+
+The US executable is byte-identical to retail. PAL and Korean keep
+the same code matches, hunk preflights, both Korean data anchors,
+weighted data credit, and all 8,466 physical data block statuses per
+region. The three full ByteMatch reports retain 3,217 units and
+their original categories. The requested single-source count remains
+15 of 36.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round185`.
+
 ## Round 178: Correct legacy Tank attribution
 
 The recovered `tank.cc` range ends at `0x00287D5C`, before the

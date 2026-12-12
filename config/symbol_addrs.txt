@@ -8030,6 +8030,7 @@ cSkaSystem_RequestTransition_CrossFadeOutDuration = 0x001ADC60; // type:func
 cSkaSystem_RequestTransition_EndOfTransitionCallback = 0x001ADC70; // type:func
 cSkaSystem_RequestTransition_GetPlaybackGroupId = 0x001ADC80; // type:func
 cSkaSystem_RequestTransition_CrossFadeInDuration = 0x001ADD40; // type:func
+cSkaSystem_RequestTransition_GetAnimationInstance = 0x001ADD70; // type:func
 cPointer_cSkaNode_opMul = 0x001ADD50; // type:func
 cSkaSystem_RequestTransition_HasAnim = 0x001ADD80; // type:func
 cPointer_cSkaNode_ctor_cSkaNodeP = 0x001ADFE0; // type:func

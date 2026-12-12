@@ -8251,6 +8251,7 @@ cJointInfo_ctor = 0x001D7D20; // type:func
 cJointLimits_dtor = 0x001D7D90; // type:func
 InitializeStaticDataIfNotInitialized = 0x001D7DE0; // type:func
 cIkTargetWithSplinedTransition_ctor = 0x001D8500; // type:func
+HumanIkSlot_ZeroCtor = 0x001D8700; // type:func
 cHumanIkRoutine_UnInitStatics = 0x001D8710; // type:func
 cHumanIkRoutine_InitStatics = 0x001D8720; // type:func
 cDrawAndHolsterWeapon_ActionManager_UnInitStatics = 0x001D8730; // type:func

@@ -470,7 +470,6 @@ segments:
       - [0x0926C0, c, SFOGame/Source/human_4]
       - [0x098AD0, c, SFOGame/Source/human_8]
       - [0x09DC30, c, SFOGame/Source/human_18]
-      - [0x09E660, c, SFOGame/Source/human_17]
       - [0x09F2A0, c, SFOGame/Source/human_5]
       - [0x0A1C80, c, SFOGame/Source/human_19]
       - [0x0A2B20, c, SFOGame/Source/human_10]

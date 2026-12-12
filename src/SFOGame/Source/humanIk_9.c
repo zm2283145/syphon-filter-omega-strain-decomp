@@ -710,10 +710,10 @@ extern signed char D_004E1D88;
 extern V D_004E1D90;
 void* __construct_array(void* a, void* ctor, void* dtor, int size, int n);
 #if 0 /* merge_units */
-void func_001D8700(void);
+void HumanIkSlot_ZeroCtor(void);
 #endif /* merge_units */
-IntPair* func_001D8700(IntPair* p); /* merge_units */
-#define func_001D8700(a0) ((void)func_001D8700((IntPair *)(a0))) /* merge_units */
+IntPair* HumanIkSlot_ZeroCtor(IntPair* p); /* merge_units */
+#define HumanIkSlot_ZeroCtor(a0) ((void)HumanIkSlot_ZeroCtor((IntPair *)(a0))) /* merge_units */
 
 
 
@@ -824,7 +824,7 @@ static inline void SlotCtor(SlotArr* a)
 {
     int i;
     SlotR* e = a->e;
-    __construct_array(e, (void*)func_001D8700, (void*)func_001B4C70, 8, 25);
+    __construct_array(e, (void*)HumanIkSlot_ZeroCtor, (void*)func_001B4C70, 8, 25);
     for (i = 0; i < 25; i++) {
         if ((unsigned int)i >= 25)
             break;
@@ -893,7 +893,7 @@ ActorS* cHumanIkRoutine_ctor(ActorS* self)
 {
     return self->Init();
 }
-#undef func_001D8700 /* merge_units */
+#undef HumanIkSlot_ZeroCtor /* merge_units */
 #undef cSkaAnimDataIterator_ctor_void /* merge_units */
 #undef cIkTargetWithSplinedTransition_ctor /* merge_units */
 #undef cQuaternion_GetIdentity /* merge_units */
@@ -1075,7 +1075,7 @@ Rec24* cSkaAnimDataIterator_ctor_void(Rec24* r) {
     return r;
 }
 
-IntPair* func_001D8700(IntPair* p) {
+IntPair* HumanIkSlot_ZeroCtor(IntPair* p) {
     p->a = 0;
     p->b = 0;
     return p;

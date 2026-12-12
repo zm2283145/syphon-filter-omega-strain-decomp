@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Round 138 verified | 271 | 207 | 64 | 588 | 317 |
+| Round 139 verified | 271 | 207 | 64 | 587 | 316 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -17,7 +17,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 119 | 32 | 315 |
+| SFOGame | 119 | 32 | 314 |
 | SFOLib | 70 | 30 | 248 |
 | SFOLobby | 14 | 2 | 21 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -37,7 +37,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
-| `SFOGame/Source/human` | 55 | 29 |
+| `SFOGame/Source/human` | 55 | 28 |
 | `SFOGame/Source/game` | 28 | 24 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 20 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
@@ -736,7 +736,6 @@ The current map also has **203** separate static-initializer stubs and **519** u
 - `src/SFOGame/Source/human_4.c`
 - `src/SFOGame/Source/human_8.c`
 - `src/SFOGame/Source/human_18.c`
-- `src/SFOGame/Source/human_17.c`
 - `src/SFOGame/Source/human_5.c`
 - `src/SFOGame/Source/human_19.c`
 - `src/SFOGame/Source/human_10.c`

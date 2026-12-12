@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 139: Human reduction and Human IK slot constructor name
+
+`human_18.c` absorbs `human_17.c`, leaving 28 active Human sources.
+The join shares the vector setter and scalar helpers while keeping the
+matrix code's hidden-return constructor declaration scoped.
+
+`func_001D8700` is now `HumanIkSlot_ZeroCtor` in the active code and all
+three symbol maps. Human IK passes it to `__construct_array` to
+initialize 25 eight-byte slots; it clears both words of each slot.
+
+The US executable is byte-identical to retail. Both regional checks
+preserved their code matches and all 8,466 physical data block
+statuses per region, including the two Korean data anchors. Each
+ByteMatch report now has 3,231 units.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round139`.
+
 ## Round 138: Player Controls constructor and initialized Camera data
 
 `playerControls_14.c` absorbs `playerControls_4.c`, leaving four active

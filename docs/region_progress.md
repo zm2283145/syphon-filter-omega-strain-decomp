@@ -200,69 +200,36 @@ sizes and categories. The `main` category is named after the serial.
 
 ## Results
 
-| | Functions | Code bytes | Data bytes | Complete units |
+The US build compares byte for byte with retail. PAL and Korea are measured against
+the US inventory using carry-over and verified regional builds of individual units.
+These totals do not establish full PAL or Korean executable links.
+
+| Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 (100%) | 339,640 / 339,664 | 4,132 / 4,133 |
-| `SCES_520.33` | 14,054 / 14,348 | 3,441,560 (94.02%) | 298,669 (87.93%) | 3,815 / 4,133 |
-| `SCKA_200.32` | 14,311 / 14,342 | 3,626,688 (99.11%) | 296,890 (87.41%) | 3,477 / 3,696 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,640 / 339,664 | 3,216 / 3,217 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 298,705 / 339,664 | 3,050 / 3,217 |
+| `SCKA_200.32` | 14,313 / 14,342 | 3,628,664 / 3,659,108 | 296,974 / 339,664 | 3,012 / 3,217 |
 
-Region differences (code only):
+US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
+The table counts its identical linked bytes. The full report retains the raw score.
 
-| | Shared with US | Region-specific |
+| Function status | PAL | Korea |
 | --- | --- | --- |
-| `SCES_520.33` | 13,850 / 13,869 functions, 99.95% of 3,341,596 B | 204 / 479 functions, 31.87% of 318,876 B |
-| `SCKA_200.32` | 13,577 / 13,577 functions, 100.00% of 3,134,124 B | 734 / 765 functions, 93.82% of 524,984 B |
+| Matched by carry-over | 13,849 (3,339,900 B) | 13,563 (3,133,576 B) |
+| Compiled unchanged | 8 (320 B) | 14 (548 B) |
+| Region-specific matches | 485 / 485 (318,320 B) | 736 / 765 (494,540 B) |
+| Absent and unmatched | 0 | 29 (30,444 B) |
 
-Credited functions by kind:
+The two regional inventories each exclude six functions documented below.
+The 29 remaining Korean functions have no US byte match even with relocations masked.
 
-| Status | PAL | Korea |
+| Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched (carry-over) | 13,849 (3,339,900) | 13,560 (3,133,344) |
-| source (region source) | 204 (101,616) | 344 (196,436) |
-| compiled (unchanged code, compiled) | 1 (44) | 6 (232) |
-
-Before region-source crediting the reports gave PAL 13,849 functions
-(91.24% code) and Korea 13,560 (85.60%). The earlier carry-over method
-(unique pins, neighbours, and plain majority votes) gave PAL 13,769
-functions (90.94% code, 82.45% data, 3,616 units) and Korea 13,471
-(85.30%, 81.15%, 3,480).
-
-Unmatched functions (count, bytes):
-
-| Status | PAL | Korea |
-| --- | --- | --- |
-| absent | 275 (217,260) | 416 (323,496) |
-| unplaced | 9 (1,148) | 8 (1,048) |
-| unconfirmed | 8 (288) | 7 (276) |
-| ambiguous | 1 (44) | 2 (76) |
-| relocation | 1 (172) | 4 (5,472) |
-| dangling | 0 | 1 (92) |
-| **Total** | **294** | **438** |
-
-So most unmatched functions (99.3% of their bytes in PAL, 97.9% in Korea)
-are absent: their
-bytes occur nowhere in the executable, even with every relocated bit
-masked. They are genuinely different code still to be matched through region
-guards. The rest are small:
-
-* **unplaced:** generic functions (`*_Clone`, `*_onInput`,
-  `String_Compare`, …) whose every region copy is already taken by an
-  identical, matched sibling, so the region has fewer copies;
-* **unconfirmed:** 0x8–0x2C-byte stubs such as `StaticInit_Gui*` and
-  `sceBInetGetVersionStringPtr`, whose only distinguishing content is a
-  target they alone refer to;
-* **relocation:** for example PAL `dmaIOP`, whose libezctl data section
-  the region split in two (its references disagree 2:2).
-
-Data blocks (count, bytes):
-
-| Status | PAL | Korea |
-| --- | --- | --- |
-| matched | 8,120 (287,341) | 8,056 (285,257) |
+| matched | 8,120 (287,379) | 8,060 (285,727) |
 | absent | 53 (4,499) | 73 (4,820) |
-| relocation | 4 (33,132) | 9 (33,628) |
-| unplaced | 164 (1,378) | 142 (1,798) |
-| ambiguous | 94 (852) | 140 (1,359) |
+| relocation | 4 (33,132) | 8 (33,532) |
+| unplaced | 163 (1,374) | 140 (1,778) |
+| ambiguous | 93 (820) | 137 (1,007) |
 | dangling | 14 (736) | 19 (980) |
 | unconfirmed | 19 (144) | 29 (240) |
 

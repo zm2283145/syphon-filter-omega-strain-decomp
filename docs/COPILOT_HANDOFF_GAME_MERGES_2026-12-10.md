@@ -14,6 +14,23 @@ Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
 
+## Round 186: Match two Korean vector loops
+
+Korean round 24 resolves both round 23 near misses. Explicit field
+references and vector data accessors reproduce the retail register
+order in `GuiMissionList_UpdateSelectList` and `cHotbox_HandleEnter`.
+Korea now has 736/765 region-specific functions and 14,313/14,342
+overall, with 29 left. PAL retains 485/485 region-specific matches.
+These are regional measurements. Only US has a full retail link and cmp.
+
+All 307 tests pass. PAL has 1,038 hunks present. Korea has 8,027
+present plus the same three pending hunks in animtexman and scene.
+Both anchors and all 8,466 data statuses per region are unchanged.
+The three full ByteMatch reports retain 3,217 units and the same
+categories. Game inventory remains 212/271 single-file modules.
+
+Evidence: `build/agents/codex_game_round2_20261210/requested-modules-game-round186`.
+
 ## Round 185: Name the animation instance accessor
 
 Rename `func_001ADD70` to

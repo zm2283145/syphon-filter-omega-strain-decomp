@@ -393773,5 +393773,388 @@
    "/* merge_units: begin func_00288920 */",
    "#pragma push /* merge_units */"
   ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiMissionList.c",
+  "line": 779,
+  "before": [
+   "void GuiMissionList_SortSelectList(S_002AC6F0* self); /* merge_units */",
+   "namespace mu_func_002AC070 { extern \"C\" void GuiMissionList_SortSelectList(S_002AC070* self); } /* merge_units */",
+   "#define GuiMissionList_SortSelectList mu_func_002AC070::GuiMissionList_SortSelectList /* merge_units */",
+   "",
+   "",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "static inline It_002AC070** SelectDataPtr(Vec_002AC070* v) { return &v->data; }",
+   "#endif"
+  ],
+  "after": [
+   "static inline int Size_002AC070(Vec_002AC070* v) { return v->count; }",
+   "static inline It_002AC070* At_002AC070(Vec_002AC070* v, int i) { return &v->data[i]; }",
+   "static inline void Upd_(S_002AC070* s, int n) { s->SetCount(s->f48, n); }",
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_dead_assignments off",
+   "extern \"C\" void GuiMissionList_UpdateSelectList(S_002AC070* self)"
+  ],
+  "after_new": [
+   "static inline int Size_002AC070(Vec_002AC070* v) { return v->count; }",
+   "static inline It_002AC070* At_002AC070(Vec_002AC070* v, int i) { return &v->data[i]; }",
+   "static inline void Upd_(S_002AC070* s, int n) { s->SetCount(s->f48, n); }",
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_dead_assignments off",
+   "extern \"C\" void GuiMissionList_UpdateSelectList(S_002AC070* self)"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiMissionList.c",
+  "line": 804,
+  "before": [
+   "    for (i = 0; i < n; i++) {",
+   "        E_002AC070* e = (E_002AC070*)SFOLobbyList_GetSlot(self->p11C, i);",
+   "        if (e) {",
+   "            int fl = GuiMissionList_CanSelectAgent(self, e);",
+   "            if (fl & 2) {",
+   "                It_002AC070 it;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                /* Keep the index address live across the ID allocation. */",
+   "                int& slotIndex = it.idx;",
+   "#endif"
+  ],
+  "after": [
+   "                if ((fl & 4) && e->id == 0) {",
+   "                    e->id = D_0048BCB0;",
+   "                    D_0048BCB0 = D_0048BCB0 - 1;",
+   "                }",
+   "                it.id = e->id;",
+   "                it.idx = i;"
+  ],
+  "after_new": [
+   "                if ((fl & 4) && e->id == 0) {",
+   "                    e->id = D_0048BCB0;",
+   "                    D_0048BCB0 = D_0048BCB0 - 1;",
+   "                }",
+   "                it.id = e->id;",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiMissionList.c",
+  "line": 813,
+  "before": [
+   "#endif",
+   "                if ((fl & 4) && e->id == 0) {",
+   "                    e->id = D_0048BCB0;",
+   "                    D_0048BCB0 = D_0048BCB0 - 1;",
+   "                }",
+   "                it.id = e->id;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                slotIndex = i;",
+   "                it.fl = fl;",
+   "                MissionListInsertView::std_vector_imp_SelectElem_insert(&self->list, &(*SelectDataPtr(&self->list))[self->list.count], 1, &it);",
+   "#else"
+  ],
+  "after": [
+   "                it.idx = i;",
+   "                it.fl = fl;",
+   "                MissionListInsertView::std_vector_imp_SelectElem_insert(&self->list, &self->list.data[self->list.count], 1, &it);",
+   "            }",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "                it.idx = i;",
+   "                it.fl = fl;",
+   "                MissionListInsertView::std_vector_imp_SelectElem_insert(&self->list, &self->list.data[self->list.count], 1, &it);",
+   "#endif",
+   "            }",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiMissionList.c",
+  "line": 821,
+  "before": [
+   "                it.fl = fl;",
+   "                MissionListInsertView::std_vector_imp_SelectElem_insert(&self->list, &(*SelectDataPtr(&self->list))[self->list.count], 1, &it);",
+   "#else",
+   "                it.idx = i;",
+   "                it.fl = fl;",
+   "                MissionListInsertView::std_vector_imp_SelectElem_insert(&self->list, &self->list.data[self->list.count], 1, &it);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            }",
+   "        }",
+   "    }",
+   "    GuiMissionList_SortSelectList(self);",
+   "    sel = -1;",
+   "    if (self->fC0 != -1) {"
+  ],
+  "after_new": [
+   "            }",
+   "        }",
+   "    }",
+   "    GuiMissionList_SortSelectList(self);",
+   "    sel = -1;",
+   "    if (self->fC0 != -1) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_4.c",
+  "line": 439,
+  "before": [
+   "#include \"cmessage.h\"",
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */",
+   "struct EnableMsg { CMSG_HEADER; int player; } __attribute__((aligned(16)));",
+   "struct HotMsg { CMSG_HEADER; int action; unsigned int code; int value; void* who; } __attribute__((aligned(16)));",
+   "struct TeleportMsg { CMSG_HEADER; signed char mode; char pad25[0xB]; float matrix[16]; } __attribute__((aligned(16)));"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "/* PAL: the flag after the object became a byte followed by a 0x40-byte buffer. */",
+   "struct SimpleMsg { CMSG_HEADER; int object; unsigned char unknown; char pal29[0x40]; } __attribute__((aligned(16)));",
+   "#else",
+   "struct SimpleMsg { CMSG_HEADER; int object; int unknown; } __attribute__((aligned(16)));",
+   "#endif",
+   "extern \"C\" {"
+  ],
+  "after_new": [
+   "/* PAL: the flag after the object became a byte followed by a 0x40-byte buffer. */",
+   "struct SimpleMsg { CMSG_HEADER; int object; unsigned char unknown; char pal29[0x40]; } __attribute__((aligned(16)));",
+   "#else",
+   "struct SimpleMsg { CMSG_HEADER; int object; int unknown; } __attribute__((aligned(16)));",
+   "#endif",
+   "extern \"C\" {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_4.c",
+  "line": 476,
+  "before": [
+   "#define D_004FFBD4 (*(int*)&D_004FFBD4) /* merge_units */",
+   "",
+   "",
+   "",
+   "extern void* g_LocalPlayer;",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "static inline int** HotboxDataPtr(PtrVec* v) { return &v->data; }",
+   "#define HOTBOX_TARGETS(v) (*HotboxDataPtr(&(v)))",
+   "#else",
+   "#define HOTBOX_TARGETS(v) ((v).data)",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {",
+   "    EnableMsg sp2B0;",
+   "    Vec4 sp2A0;",
+   "    HotMsg sp260;",
+   "    HotMsg sp220;",
+   "    HotMsg sp1E0;"
+  ],
+  "after_new": [
+   "extern \"C\" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {",
+   "    EnableMsg sp2B0;",
+   "    Vec4 sp2A0;",
+   "    HotMsg sp260;",
+   "    HotMsg sp220;",
+   "    HotMsg sp1E0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_4.c",
+  "line": 523,
+  "before": [
+   "        }",
+   "        var_s4 = 0;",
+   "        if (0 < arg0->unk60.count) {",
+   "            do {",
+   "                cMessage_ctor_cMessageNameR(&sp2B0, &g_cEnableMsgClass);",
+   "                sp2B0.vtable = ((char*)D_004E0880);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                /* Korean code hoists all three field addresses before the target vector. */",
+   "                int& player = sp2B0.player;",
+   "                int& flags = sp2B0.flags;",
+   "                CMSG_KIND_T& kind = sp2B0.kind;",
+   "                player = var_s5;",
+   "                flags = 0x40;",
+   "                kind = 1;",
+   "#else"
+  ],
+  "after": [
+   "                sp2B0.player = var_s5;",
+   "                sp2B0.flags = 0x40;",
+   "                sp2B0.kind = 1;",
+   "                QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)arg0->unk60.data[var_s4], 0);",
+   "                sp2B0.vtable = ((char*)D_004E0880);",
+   "                cMessage_dtor(&sp2B0, 0);"
+  ],
+  "after_new": [
+   "                sp2B0.player = var_s5;",
+   "                sp2B0.flags = 0x40;",
+   "                sp2B0.kind = 1;",
+   "#endif",
+   "                QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s4], 0);",
+   "                sp2B0.vtable = ((char*)D_004E0880);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_4.c",
+  "line": 535,
+  "before": [
+   "                flags = 0x40;",
+   "                kind = 1;",
+   "#else",
+   "                sp2B0.player = var_s5;",
+   "                sp2B0.flags = 0x40;",
+   "                sp2B0.kind = 1;"
+  ],
+  "old": [
+   "                QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)arg0->unk60.data[var_s4], 0);"
+  ],
+  "new": [
+   "#endif",
+   "                QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s4], 0);"
+  ],
+  "after": [
+   "                sp2B0.vtable = ((char*)D_004E0880);",
+   "                cMessage_dtor(&sp2B0, 0);",
+   "                var_s4 += 1;",
+   "            } while (var_s4 < arg0->unk60.count);",
+   "            goto done;",
+   "        }"
+  ],
+  "after_new": [
+   "                sp2B0.vtable = ((char*)D_004E0880);",
+   "                cMessage_dtor(&sp2B0, 0);",
+   "                var_s4 += 1;",
+   "            } while (var_s4 < arg0->unk60.count);",
+   "            goto done;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_4.c",
+  "line": 567,
+  "before": [
+   "        goto done;",
+   "    case 3:",
+   "        var_s1 = 0;",
+   "        if (0 < arg0->unk60.count) {",
+   "            do {",
+   "                cGOBJTriggerEventMsg_ctor(&spF0, 0, 0, arg0,0);"
+  ],
+  "old": [
+   "                QueueMessage_cMessageR_cSystemP_int(&spF0, (void*)arg0->unk60.data[var_s1], 0);"
+  ],
+  "new": [
+   "                QueueMessage_cMessageR_cSystemP_int(&spF0, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s1], 0);"
+  ],
+  "after": [
+   "                spF0.vtable = D_004DAF10;",
+   "                cMessage_dtor(&spF0, 0);",
+   "                var_s1 += 1;",
+   "            } while (var_s1 < arg0->unk60.count);",
+   "            goto done;",
+   "        }"
+  ],
+  "after_new": [
+   "                spF0.vtable = D_004DAF10;",
+   "                cMessage_dtor(&spF0, 0);",
+   "                var_s1 += 1;",
+   "            } while (var_s1 < arg0->unk60.count);",
+   "            goto done;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_4.c",
+  "line": 580,
+  "before": [
+   "        break;",
+   "    case 4:",
+   "        var_s1_2 = 0;",
+   "        if (0 < arg0->unk60.count) {",
+   "            do {",
+   "                cGOBJTriggerEventMsg_ctor(&sp260, 1, *(int*)arg0->pad94, arg0,0);"
+  ],
+  "old": [
+   "                QueueMessage_cMessageR_cSystemP_int(&sp260, (void*)arg0->unk60.data[var_s1_2], 0);"
+  ],
+  "new": [
+   "                QueueMessage_cMessageR_cSystemP_int(&sp260, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s1_2], 0);"
+  ],
+  "after": [
+   "                sp260.vtable = D_004DAF10;",
+   "                cMessage_dtor(&sp260, 0);",
+   "                var_s1_2 += 1;",
+   "            } while (var_s1_2 < arg0->unk60.count);",
+   "            goto done;",
+   "        }"
+  ],
+  "after_new": [
+   "                sp260.vtable = D_004DAF10;",
+   "                cMessage_dtor(&sp260, 0);",
+   "                var_s1_2 += 1;",
+   "            } while (var_s1_2 < arg0->unk60.count);",
+   "            goto done;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_4.c",
+  "line": 678,
+  "before": [
+   "        cMessage_dtor(&sp1A0, 0);",
+   "        break;",
+   "    }",
+   "done:",
+   "    return;",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#undef HOTBOX_TARGETS"
+  ],
+  "after": [
+   "",
+   "#pragma pop",
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "#undef cEnvMan_SetCurrent /* merge_units */",
+   "#undef D_004EE698 /* merge_units */",
+   "#undef D_004FFBD4 /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "#pragma pop",
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "#undef cEnvMan_SetCurrent /* merge_units */",
+   "#undef D_004EE698 /* merge_units */",
+   "#undef D_004FFBD4 /* merge_units */"
+  ]
  }
 ]

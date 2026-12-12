@@ -544,6 +544,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cHotbox_HandleEnter",
+   "symbol": "cHotbox_HandleEnter",
+   "unit": "SFOGame/Source/hotbox_4",
+   "region_address": "0x00170F70",
+   "us_address": "0x00172400",
+   "size": 1352,
+   "carry_status": "absent"
+  },
+  {
    "name": "cTerrain_AddActivation",
    "symbol": "cTerrain_AddActivation",
    "unit": "SFOGame/Source/terrain",
@@ -2935,6 +2944,15 @@
    "region_address": "0x002B5AF0",
    "us_address": "0x002AAD40",
    "size": 1372,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiMissionList_UpdateSelectList",
+   "symbol": "GuiMissionList_UpdateSelectList",
+   "unit": "SFOGame/Source/GuiMissionList",
+   "region_address": "0x002B6E20",
+   "us_address": "0x002AC070",
+   "size": 672,
    "carry_status": "absent"
   },
   {
@@ -7970,6 +7988,6 @@
    "size": 96
   }
  ],
- "count": 734,
- "bytes": 511192
+ "count": 736,
+ "bytes": 513216
 }

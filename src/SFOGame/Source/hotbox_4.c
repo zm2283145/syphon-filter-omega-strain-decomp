@@ -436,7 +436,7 @@ static inline void merge_flush_func_001723F0(void) {} /* merge_units */
 struct EnableMsg { CMSG_HEADER; int player; } __attribute__((aligned(16)));
 struct HotMsg { CMSG_HEADER; int action; unsigned int code; int value; void* who; } __attribute__((aligned(16)));
 struct TeleportMsg { CMSG_HEADER; signed char mode; char pad25[0xB]; float matrix[16]; } __attribute__((aligned(16)));
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the flag after the object became a byte followed by a 0x40-byte buffer. */
 struct SimpleMsg { CMSG_HEADER; int object; unsigned char unknown; char pal29[0x40]; } __attribute__((aligned(16)));
 #else
@@ -473,6 +473,12 @@ extern int D_004FFBD4;
 
 extern void* g_LocalPlayer;
 }
+#if REGION_KOR
+static inline int** HotboxDataPtr(PtrVec* v) { return &v->data; }
+#define HOTBOX_TARGETS(v) (*HotboxDataPtr(&(v)))
+#else
+#define HOTBOX_TARGETS(v) ((v).data)
+#endif
 extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
     EnableMsg sp2B0;
     Vec4 sp2A0;
@@ -514,10 +520,20 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
             do {
                 cMessage_ctor_cMessageNameR(&sp2B0, &g_cEnableMsgClass);
                 sp2B0.vtable = ((char*)D_004E0880);
+#if REGION_KOR
+                /* Korean code hoists all three field addresses before the target vector. */
+                int& player = sp2B0.player;
+                int& flags = sp2B0.flags;
+                CMSG_KIND_T& kind = sp2B0.kind;
+                player = var_s5;
+                flags = 0x40;
+                kind = 1;
+#else
                 sp2B0.player = var_s5;
                 sp2B0.flags = 0x40;
                 sp2B0.kind = 1;
-                QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)arg0->unk60.data[var_s4], 0);
+#endif
+                QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s4], 0);
                 sp2B0.vtable = ((char*)D_004E0880);
                 cMessage_dtor(&sp2B0, 0);
                 var_s4 += 1;
@@ -548,7 +564,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         if (0 < arg0->unk60.count) {
             do {
                 cGOBJTriggerEventMsg_ctor(&spF0, 0, 0, arg0,0);
-                QueueMessage_cMessageR_cSystemP_int(&spF0, (void*)arg0->unk60.data[var_s1], 0);
+                QueueMessage_cMessageR_cSystemP_int(&spF0, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s1], 0);
                 spF0.vtable = D_004DAF10;
                 cMessage_dtor(&spF0, 0);
                 var_s1 += 1;
@@ -561,7 +577,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         if (0 < arg0->unk60.count) {
             do {
                 cGOBJTriggerEventMsg_ctor(&sp260, 1, *(int*)arg0->pad94, arg0,0);
-                QueueMessage_cMessageR_cSystemP_int(&sp260, (void*)arg0->unk60.data[var_s1_2], 0);
+                QueueMessage_cMessageR_cSystemP_int(&sp260, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s1_2], 0);
                 sp260.vtable = D_004DAF10;
                 cMessage_dtor(&sp260, 0);
                 var_s1_2 += 1;
@@ -659,6 +675,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
 done:
     return;
 }
+#undef HOTBOX_TARGETS
 
 #pragma pop
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */

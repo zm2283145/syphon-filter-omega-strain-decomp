@@ -776,6 +776,9 @@ namespace mu_func_002AC070 { extern "C" void GuiMissionList_SortSelectList(S_002
 
 
 }
+#if REGION_KOR
+static inline It_002AC070** SelectDataPtr(Vec_002AC070* v) { return &v->data; }
+#endif
 static inline int Size_002AC070(Vec_002AC070* v) { return v->count; }
 static inline It_002AC070* At_002AC070(Vec_002AC070* v, int i) { return &v->data[i]; }
 static inline void Upd_(S_002AC070* s, int n) { s->SetCount(s->f48, n); }
@@ -798,14 +801,24 @@ extern "C" void GuiMissionList_UpdateSelectList(S_002AC070* self)
             int fl = GuiMissionList_CanSelectAgent(self, e);
             if (fl & 2) {
                 It_002AC070 it;
+#if REGION_KOR
+                /* Keep the index address live across the ID allocation. */
+                int& slotIndex = it.idx;
+#endif
                 if ((fl & 4) && e->id == 0) {
                     e->id = D_0048BCB0;
                     D_0048BCB0 = D_0048BCB0 - 1;
                 }
                 it.id = e->id;
+#if REGION_KOR
+                slotIndex = i;
+                it.fl = fl;
+                MissionListInsertView::std_vector_imp_SelectElem_insert(&self->list, &(*SelectDataPtr(&self->list))[self->list.count], 1, &it);
+#else
                 it.idx = i;
                 it.fl = fl;
                 MissionListInsertView::std_vector_imp_SelectElem_insert(&self->list, &self->list.data[self->list.count], 1, &it);
+#endif
             }
         }
     }

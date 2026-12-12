@@ -607,6 +607,14 @@ matches, but a data relocation target differs); `mismatch`.
       initialisations. Korean hoists the data address last; ours hoists it first.
   * `GuiSlideShow_onWake` is a Korean rewrite (0x238 vs 0x184 bytes).
 
+* **Round 24 (game round 186).** Two more functions match including relocations.
+  * `GuiMissionList_UpdateSelectList` at `0x002B6E20` (0x2A0 bytes). Binding a reference to
+    `it.idx` before assigning the lobby ID and using the vector data accessor resolves the four
+    remaining register differences.
+  * `cHotbox_HandleEnter` at `0x00170F70` (0x548 bytes). Use the larger PAL message layout,
+    access the target data through its address and bind references to the player, flags and
+    kind fields before storing them. The compiler now hoists all three addresses in retail order.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -651,7 +659,13 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-723 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+Round 24 verifies 736 of 765 region-specific functions and 14,313 of 14,342 overall.
+Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
+for the current totals. These measurements do not establish a complete Korean executable link.
+
+### Historical results and unit names
+
+At the earlier 723-function checkpoint, the following results were recorded. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

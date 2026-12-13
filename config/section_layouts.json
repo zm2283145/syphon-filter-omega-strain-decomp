@@ -191,7 +191,7 @@
       "D_00497DEC"
     ]
   },
-  "main/GuiPersonnelScreen/GuiPersonnelScreen": {
+  "SFOGame/Source/GuiPersonnelScreen": {
     "merge_data/d_004BB2E8": [
       "D_004BB2E8",
       "D_004BB2F8",
@@ -423,7 +423,7 @@
       "D_004E1620"
     ]
   },
-  "main/GuiFrontendCanvas/GuiFrontendCanvas": {
+  "SFOGame/Source/gameCanvas_2": {
     "merge_data/d_004C29B0": [
       "D_004C29B0",
       "D_004C29D0",
@@ -3145,7 +3145,7 @@
       "D_004E10C0"
     ]
   },
-  "main/GuiMissionStatList/GuiMissionStatList": {
+  "SFOGame/Source/GuiMissionStatistics_2": {
     "merge_data/d_004BABD0": [
       "D_004BABD0"
     ],

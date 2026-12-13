@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| claude-merge-6: single-file legacy folders moved | 268 | 206 | 62 | 493 | 225 |
 | claude-merge-6: legacy GameGOBJ, gameFrontEnd, GuiScoresEquip tails moved | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy SFOLib tails moved | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/ska moved into ska | 271 | 211 | 60 | 493 | 222 |
@@ -44,18 +45,18 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 122 | 29 | 287 |
-| SFOLib | 71 | 29 | 182 |
+| SFOGame | 120 | 31 | 289 |
+| SFOLib | 71 | 29 | 183 |
 | SFOLobby | 14 | 2 | 20 |
-| Legacy named game modules | 4 | 0 | 4 |
+| Legacy named game modules | 1 | 0 | 1 |
 
 ## Distribution
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 211 |
-| 2 | 13 |
-| 3 | 16 |
+| 1 | 206 |
+| 2 | 14 |
+| 3 | 17 |
 | 4–5 | 20 |
 | 6–9 | 6 |
 | 10 or more | 5 |
@@ -97,6 +98,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/NetMsgThrottle` | 3 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
+| `Libs/SFOLib/Source/gameobj` | 6 | 3 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/man` | 8 | 3 |
@@ -111,7 +113,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
-| `Libs/SFOLib/Source/gameobj` | 6 | 2 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 2 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
@@ -119,7 +120,9 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/MovieSubtitles` | 4 | 2 |
 | `Libs/SFOLib/Source/texman` | 7 | 2 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 2 |
+| `SFOGame/Source/gameCanvas` | 2 | 2 |
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
+| `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
 | `SFOGame/Source/GuiSlideShow` | 2 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
@@ -215,9 +218,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Support` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Support.c` |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Wrap` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Wrap.c` |
 | `main/envSettings` | 1 | `src/main/envSettings/envSettings.c` |
-| `main/group` | 1 | `src/main/group/group_3976D0.c` |
-| `main/GuiFrontendCanvas` | 1 | `src/main/GuiFrontendCanvas/GuiFrontendCanvas.c` |
-| `main/GuiMissionStatList` | 2 | `src/main/GuiMissionStatList/GuiMissionStatList.c` |
 | `SFOGame/Source/activation` | 1 | `src/SFOGame/Source/activation.c` |
 | `SFOGame/Source/AIMsgs` | 1 | `src/SFOGame/Source/AIMsgs.c` |
 | `SFOGame/Source/backpack` | 5 | `src/SFOGame/Source/backpack.c` |
@@ -233,7 +233,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/frontend` | 1 | `src/SFOGame/Source/frontend.c` |
 | `SFOGame/Source/game_msg` | 1 | `src/SFOGame/Source/game_msg.c` |
 | `SFOGame/Source/gameCameraCollision` | 1 | `src/SFOGame/Source/gameCameraCollision.c` |
-| `SFOGame/Source/gameCanvas` | 2 | `src/SFOGame/Source/gameCanvas.c` |
 | `SFOGame/Source/gameCollision` | 1 | `src/SFOGame/Source/gameCollision.c` |
 | `SFOGame/Source/gameConsole` | 1 | `src/SFOGame/Source/gameConsole.c` |
 | `SFOGame/Source/gameGobjController` | 1 | `src/SFOGame/Source/gameGobjController.c` |
@@ -267,7 +266,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/GuiMissionList` | 6 | `src/SFOGame/Source/GuiMissionList.c` |
 | `SFOGame/Source/GuiMissionLobbyScreen` | 4 | `src/SFOGame/Source/GuiMissionLobbyScreen.c` |
 | `SFOGame/Source/GuiMissionSetup` | 3 | `src/SFOGame/Source/GuiMissionSetup.c` |
-| `SFOGame/Source/GuiMissionStatistics` | 3 | `src/SFOGame/Source/GuiMissionStatistics.c` |
 | `SFOGame/Source/GuiNetAgencyCell` | 3 | `src/SFOGame/Source/GuiNetAgencyCell.c` |
 | `SFOGame/Source/GuiNetContacts` | 2 | `src/SFOGame/Source/GuiNetContacts.c` |
 | `SFOGame/Source/GuiNetJoinMission` | 3 | `src/SFOGame/Source/GuiNetJoinMission.c` |
@@ -278,7 +276,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/GuiOnlineOfflineSelect` | 2 | `src/SFOGame/Source/GuiOnlineOfflineSelect.c` |
 | `SFOGame/Source/GuiOnlineOptions` | 3 | `src/SFOGame/Source/GuiOnlineOptions.c` |
 | `SFOGame/Source/GuiPersonnelMenu` | 2 | `src/SFOGame/Source/GuiPersonnelMenu.c` |
-| `SFOGame/Source/GuiPersonnelScreen` | 1 | `src/main/GuiPersonnelScreen/GuiPersonnelScreen.c` |
+| `SFOGame/Source/GuiPersonnelScreen` | 1 | `src/SFOGame/Source/GuiPersonnelScreen.c` |
 | `SFOGame/Source/GuiQuickChat` | 1 | `src/SFOGame/Source/GuiQuickChat.c` |
 | `SFOGame/Source/GuiRanks` | 1 | `src/SFOGame/Source/GuiRanks.c` |
 | `SFOGame/Source/GuiRatings` | 2 | `src/SFOGame/Source/GuiRatings.c` |
@@ -377,6 +375,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 - `src/Libs/SFOLib/Source/gameobj.c`
 - `src/Libs/SFOLib/Source/gameobj_2.c`
+- `src/Libs/SFOLib/Source/gameobj_3.c`
 
 ### Libs/SFOLib/Source/GobjMan
 
@@ -592,6 +591,11 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/gameCamera_3.c`
 - `src/SFOGame/Source/gameCamera_5.c`
 
+### SFOGame/Source/gameCanvas
+
+- `src/SFOGame/Source/gameCanvas.c`
+- `src/SFOGame/Source/gameCanvas_2.c`
+
 ### SFOGame/Source/gameFrontEnd
 
 - `src/main/gameFrontEnd/gameFrontEnd.c`
@@ -624,6 +628,11 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/GuiGameScreen_2.c`
 - `src/SFOGame/Source/GuiGameScreen_18.c`
 - `src/SFOGame/Source/GuiGameScreen_19.c`
+
+### SFOGame/Source/GuiMissionStatistics
+
+- `src/SFOGame/Source/GuiMissionStatistics.c`
+- `src/SFOGame/Source/GuiMissionStatistics_2.c`
 
 ### SFOGame/Source/GuiSaveAgentWidget
 

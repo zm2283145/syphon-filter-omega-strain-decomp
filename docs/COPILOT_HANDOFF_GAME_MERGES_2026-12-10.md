@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Single-file legacy folders moved into their original files (claude-merge-6)
+
+GuiPersonnelScreen (now `SFOGame/Source/GuiPersonnelScreen`; tu_ranges line corrected to 0x356810-0x357124, the old 0x357150-0x35736C range was libinsck code), GuiMissionStatList -> `GuiMissionStatistics_2`, GuiFrontendCanvas -> `gameCanvas_2`, group_3976D0 -> `Libs/SFOLib/Source/gameobj_3`. Each by DWARF or by position as the template tail of its file. The legacy rows `main/GuiMissionStatList`, `main/GuiFrontendCanvas` and `main/group` leave the inventory (their files are parts of those modules now).
+
 ## Legacy GameGOBJ, gameFrontEnd and GuiScoresEquip tails moved into SFOGame/Source (claude-merge-6)
 
 GameGOBJ_7 (main/GameGOBJ/GameGOBJ), gameFrontEnd_2 (main/gameFrontEnd/gameFrontEnd_3), GuiScoresEquip_2 and _3 (main/GuiScoresEquip/*): each the template tail right after its file's DWARF range. Paths only; byte-identical build, link order unchanged. `main/gameFrontEnd/gameFrontEnd.c` stays (it precedes gameFrontEnd.cc's range; owner's call).

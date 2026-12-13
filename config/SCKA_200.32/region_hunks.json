@@ -388186,7 +388186,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -388215,7 +388215,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 291,
   "before": [
    "#undef std_vector_StatsRequirement_ctor /* merge_units */",
@@ -388310,7 +388310,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 359,
   "before": [
    "/* merge_units: end func_00351F40 */",
@@ -388343,7 +388343,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 401,
   "before": [
    "#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */",
@@ -388377,7 +388377,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 426,
   "before": [
    "",
@@ -388413,7 +388413,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 522,
   "before": [
    "namespace mu_func_00352460 { extern \"C\" void std_vector_pod_StatType_opAssign(TStr* d, const TStr* s); } /* merge_units */",
@@ -388449,7 +388449,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 531,
   "before": [
    "",
@@ -388485,7 +388485,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 538,
   "before": [
    "#define MissionStats_StatsRequirement_ctor mu_func_00352460::MissionStats_StatsRequirement_ctor /* merge_units */",
@@ -388517,7 +388517,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 540,
   "before": [
    "",
@@ -388552,7 +388552,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 607,
   "before": [
    "        }",
@@ -388584,13 +388584,13 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/GuiMissionStatList: 4 files, 003527F0-00352AD0"
+   " * main/GuiMissionStatList: 24 files, 00351580-00352750"
   ],
   "new": [
    " * main/GuiMissionStatList: 24 files, 00351580-00352750"
@@ -388613,7 +388613,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 612,
   "before": [
    "#undef MissionStats_StatsRequirement_ctor /* merge_units */",
@@ -388647,7 +388647,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 614,
   "before": [
    "static inline void merge_flush_func_00352460(void) {} /* merge_units */",
@@ -388680,7 +388680,7 @@
   ]
  },
  {
-  "file": "src/main/GuiMissionStatList/GuiMissionStatList.c",
+  "file": "src/SFOGame/Source/GuiMissionStatistics_2.c",
   "line": 615,
   "before": [
    "#pragma pop /* merge_units */",

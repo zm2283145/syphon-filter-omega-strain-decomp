@@ -151,7 +151,7 @@
 0x00352CD0 0x003532F8 libezctl.c
 0x003533B0 0x0035497C SFOGame/Source/GuiAchievementScreen.cc
 0x00354980 0x0035680C SFOGame/Source/GuiPersonnelMenu.cc
-0x00357150 0x0035736C SFOGame/Source/GuiPersonnelScreen.cc
+0x00356810 0x00357124 SFOGame/Source/GuiPersonnelScreen.cc
 0x0035AE58 0x0035E01C SFOGame/Source/GuiScoresEquip.cc
 0x003604D0 0x00367ADC SFOGame/Source/GuiAgentInfo.cc
 0x00367AF0 0x00368F5C SFOGame/Source/GuiObjectives.cc

@@ -347648,62 +347648,57 @@
    "#pragma push /* merge_units */"
   ],
   "old": [],
-  "new": [
-   "#ifndef SCRIPT_ARG_DEFINED",
-   "#define SCRIPT_ARG_DEFINED"
-  ],
+  "new": [],
   "after": [
-   "typedef union ScriptArg {",
-   "    int i;",
-   "    float f;",
-   "    void* p;",
-   "    unsigned char uc;",
-   "    signed char c;"
+   "#include \"script_arg.h\"",
+   "",
+   "extern int Global_AddMaterialProperties(int, unsigned char, int, signed char, int, int, int, float);",
+   "",
+   "/* Script: AddMaterialProperties(id, flag, a, kind, b, c, scale). */",
+   "unsigned char Script_AddMaterialProperties_2(ScriptArg* args) {"
   ],
   "after_new": [
-   "typedef union ScriptArg {",
-   "    int i;",
-   "    float f;",
-   "    void* p;",
-   "    unsigned char uc;",
-   "    signed char c;"
+   "#include \"script_arg.h\"",
+   "",
+   "extern int Global_AddMaterialProperties(int, unsigned char, int, signed char, int, int, int, float);",
+   "",
+   "/* Script: AddMaterialProperties(id, flag, a, kind, b, c, scale). */",
+   "unsigned char Script_AddMaterialProperties_2(ScriptArg* args) {"
   ]
  },
  {
   "file": "src/SFOGame/Source/scriptUtils.c",
-  "line": 21,
+  "line": 12,
   "before": [
-   "    int i;",
-   "    float f;",
-   "    void* p;",
-   "    unsigned char uc;",
-   "    signed char c;",
-   "} ScriptArg;"
+   "",
+   "/* headers shared by the blocks below */",
+   "#include \"types.h\"",
+   "",
+   "/* merge_units: begin func_002675B0 */",
+   "#pragma push /* merge_units */"
   ],
   "old": [],
-  "new": [
-   "#endif"
-  ],
+  "new": [],
   "after": [
+   "#include \"script_arg.h\"",
    "",
    "extern int Global_AddMaterialProperties(int, unsigned char, int, signed char, int, int, int, float);",
    "",
    "/* Script: AddMaterialProperties(id, flag, a, kind, b, c, scale). */",
-   "unsigned char Script_AddMaterialProperties_2(ScriptArg* args) {",
-   "    int scale[1];"
+   "unsigned char Script_AddMaterialProperties_2(ScriptArg* args) {"
   ],
   "after_new": [
+   "#include \"script_arg.h\"",
    "",
    "extern int Global_AddMaterialProperties(int, unsigned char, int, signed char, int, int, int, float);",
    "",
    "/* Script: AddMaterialProperties(id, flag, a, kind, b, c, scale). */",
-   "unsigned char Script_AddMaterialProperties_2(ScriptArg* args) {",
-   "    int scale[1];"
+   "unsigned char Script_AddMaterialProperties_2(ScriptArg* args) {"
   ]
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 577,
+  "line": 574,
   "before": [
    "}",
    "#pragma pop /* merge_units */",
@@ -347712,60 +347707,49 @@
    "/* merge_units: begin func_00268120 */",
    "#pragma push /* merge_units */"
   ],
-  "old": [
-   "void nScriptUtils_SetCallout_cNPCP_charP_int_bool(CalloutOwner* owner, int a1, int value, int a3); /* gsynth: defined below */typedef union ScriptArg { int i; void* p; } ScriptArg;"
-  ],
-  "new": [
-   "void nScriptUtils_SetCallout_cNPCP_charP_int_bool(CalloutOwner* owner, int a1, int value, int a3); /* gsynth: defined below */",
-   "#ifndef SCRIPT_ARG_DEFINED",
-   "#define SCRIPT_ARG_DEFINED",
-   "typedef union ScriptArg { int i; void* p; } ScriptArg;",
-   "#endif"
-  ],
+  "old": [],
+  "new": [],
   "after": [
+   "void nScriptUtils_SetCallout_cNPCP_charP_int_bool(CalloutOwner* owner, int a1, int value, int a3); /* gsynth: defined below */",
+   "#include \"script_arg.h\"",
    "extern void* cNPC_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
    "extern void nScriptUtils_SetCallout_cNPCP_charP_int_bool(void* obj, int label, int value, int flag);",
-   "#endif /* merge_units */",
-   "#define nScriptUtils_SetCallout_cNPCP_charP_int_bool(a0, a1, a2, a3) (nScriptUtils_SetCallout_cNPCP_charP_int_bool((CalloutOwner *)(a0), (a1), (a2), (a3))) /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ],
   "after_new": [
+   "void nScriptUtils_SetCallout_cNPCP_charP_int_bool(CalloutOwner* owner, int a1, int value, int a3); /* gsynth: defined below */",
+   "#include \"script_arg.h\"",
    "extern void* cNPC_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
    "extern void nScriptUtils_SetCallout_cNPCP_charP_int_bool(void* obj, int label, int value, int flag);",
-   "#endif /* merge_units */",
-   "#define nScriptUtils_SetCallout_cNPCP_charP_int_bool(a0, a1, a2, a3) (nScriptUtils_SetCallout_cNPCP_charP_int_bool((CalloutOwner *)(a0), (a1), (a2), (a3))) /* merge_units */",
-   ""
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_13.c",
-  "line": 14,
+  "line": 13,
   "before": [
+   "/* headers shared by the blocks below */",
    "#include \"types.h\"",
    "",
    "/* merge_units: begin func_00268270 */",
    "#pragma push /* merge_units */",
-   "typedef struct Callout002682C0 { char pad[0xC]; char label[1]; } Callout002682C0;",
-   "void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */"
+   "typedef struct Callout002682C0 { char pad[0xC]; char label[1]; } Callout002682C0;"
   ],
   "old": [],
-  "new": [
-   "#ifndef SCRIPT_ARG_DEFINED",
-   "#define SCRIPT_ARG_DEFINED"
-  ],
+  "new": [],
   "after": [
-   "typedef union ScriptArg { int i; void* p; } ScriptArg;",
+   "void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cGOBJ_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
-   "extern void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(void* obj, int label, int text, int flag);",
-   "#endif /* merge_units */"
+   "extern void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(void* obj, int label, int text, int flag);"
   ],
   "after_new": [
-   "typedef union ScriptArg { int i; void* p; } ScriptArg;",
-   "#endif",
+   "void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cGOBJ_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
@@ -347774,34 +347758,32 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_13.c",
-  "line": 17,
+  "line": 13,
   "before": [
+   "/* headers shared by the blocks below */",
+   "#include \"types.h\"",
+   "",
+   "/* merge_units: begin func_00268270 */",
    "#pragma push /* merge_units */",
-   "typedef struct Callout002682C0 { char pad[0xC]; char label[1]; } Callout002682C0;",
-   "void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */",
-   "#ifndef SCRIPT_ARG_DEFINED",
-   "#define SCRIPT_ARG_DEFINED",
-   "typedef union ScriptArg { int i; void* p; } ScriptArg;"
+   "typedef struct Callout002682C0 { char pad[0xC]; char label[1]; } Callout002682C0;"
   ],
   "old": [],
-  "new": [
-   "#endif"
-  ],
+  "new": [],
   "after": [
+   "void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cGOBJ_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
-   "extern void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(void* obj, int label, int text, int flag);",
-   "#endif /* merge_units */",
-   "#define nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(a0, a1, a2, a3) (nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool((void *)(a0), (a1), (a2), (a3))) /* merge_units */"
+   "extern void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(void* obj, int label, int text, int flag);"
   ],
   "after_new": [
+   "void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cGOBJ_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
-   "extern void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(void* obj, int label, int text, int flag);",
-   "#endif /* merge_units */",
-   "#define nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(a0, a1, a2, a3) (nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool((void *)(a0), (a1), (a2), (a3))) /* merge_units */"
+   "extern void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(void* obj, int label, int text, int flag);"
   ]
  },
  {
@@ -349429,12 +349411,9 @@
    "#pragma push /* merge_units */"
   ],
   "old": [],
-  "new": [
-   "#ifndef SCRIPT_ARG_DEFINED",
-   "#define SCRIPT_ARG_DEFINED"
-  ],
+  "new": [],
   "after": [
-   "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cNPC_SOBJ_convert(void* p);",
    "extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);",
@@ -349442,12 +349421,42 @@
    "/* Script native: returns the distance between two resolved objects, as raw float bits. */"
   ],
   "after_new": [
-   "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;",
-   "#endif",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cNPC_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
-   "extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);"
+   "extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);",
+   "#endif /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/scriptUtils_5.c",
+  "line": 63,
+  "before": [
+   "static inline void merge_flush_func_002679F0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_002679F0 */",
+   "",
+   "/* merge_units: begin func_00267A90 */",
+   "#pragma push /* merge_units */"
+  ],
+  "old": [],
+  "new": [],
+  "after": [
+   "#include \"script_arg.h\"",
+   "",
+   "extern void* cNPC_SOBJ_convert(void* p);",
+   "extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);",
+   "",
+   "/* Script native: returns the distance between two resolved objects, as raw float bits. */"
+  ],
+  "after_new": [
+   "#include \"script_arg.h\"",
+   "",
+   "extern void* cNPC_SOBJ_convert(void* p);",
+   "#if 0 /* merge_units */",
+   "extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);",
+   "#endif /* merge_units */"
   ]
  },
  {
@@ -349457,39 +349466,7 @@
    "",
    "/* merge_units: begin func_00267A90 */",
    "#pragma push /* merge_units */",
-   "#ifndef SCRIPT_ARG_DEFINED",
-   "#define SCRIPT_ARG_DEFINED",
-   "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;"
-  ],
-  "old": [],
-  "new": [
-   "#endif"
-  ],
-  "after": [
-   "",
-   "extern void* cNPC_SOBJ_convert(void* p);",
-   "extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);",
-   "",
-   "/* Script native: returns the distance between two resolved objects, as raw float bits. */",
-   "int Script_Distance_5(ScriptArg* args)"
-  ],
-  "after_new": [
-   "",
-   "extern void* cNPC_SOBJ_convert(void* p);",
-   "#if 0 /* merge_units */",
-   "extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);",
-   "#endif /* merge_units */",
-   "#pragma push /* merge_units */"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 69,
-  "before": [
-   "#ifndef SCRIPT_ARG_DEFINED",
-   "#define SCRIPT_ARG_DEFINED",
-   "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;",
-   "#endif",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cNPC_SOBJ_convert(void* p);"
   ],
@@ -349516,10 +349493,10 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 71,
+  "line": 68,
   "before": [
-   "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;",
-   "#endif",
+   "#pragma push /* merge_units */",
+   "#include \"script_arg.h\"",
    "",
    "extern void* cNPC_SOBJ_convert(void* p);",
    "#if 0 /* merge_units */",
@@ -349555,7 +349532,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 90,
+  "line": 87,
   "before": [
    "    void* a = cNPC_SOBJ_convert(args[0].p);",
    "    void* b = cNPC_SOBJ_convert(args[1].p);",
@@ -349590,7 +349567,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 107,
+  "line": 104,
   "before": [
    "#define cNPC_SOBJ_convert(a0) (cNPC_SOBJ_convert((a0))) /* merge_units */",
    "",
@@ -349622,7 +349599,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 109,
+  "line": 106,
   "before": [
    "",
    "",
@@ -349665,7 +349642,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 130,
+  "line": 127,
   "before": [
    "    volatile float result;",
    "    void* a = cNPC_SOBJ_convert(args[0].p);",
@@ -349697,7 +349674,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 131,
+  "line": 128,
   "before": [
    "    void* a = cNPC_SOBJ_convert(args[0].p);",
    "    result = nScriptUtils_Distance_cNPCP_cGOBJP(a, cGOBJ_SOBJ_convert(args[1].p));",
@@ -349730,7 +349707,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 138,
+  "line": 135,
   "before": [
    "static inline void merge_flush_func_00267AE0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -349762,7 +349739,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 141,
+  "line": 138,
   "before": [
    "",
    "/* merge_units: begin func_00267B30 */",
@@ -349794,7 +349771,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 143,
+  "line": 140,
   "before": [
    "#pragma push /* merge_units */",
    "#define cNPC_SOBJ_convert(a0) (cNPC_SOBJ_convert((a0))) /* merge_units */",
@@ -349833,7 +349810,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 161,
+  "line": 158,
   "before": [
    "    void* a = cPlayer_SOBJ_convert(args[0].p);",
    "    void* b = cNPC_SOBJ_convert(args[1].p);",
@@ -349869,7 +349846,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 177,
+  "line": 174,
   "before": [
    "extern void* cGOBJ_SOBJ_convert(void* object);",
    "#endif /* merge_units */",
@@ -349902,7 +349879,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 180,
+  "line": 177,
   "before": [
    "",
    "",
@@ -349945,7 +349922,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 202,
+  "line": 199,
   "before": [
    "    void* a = cPlayer_SOBJ_convert(args[0].p);",
    "    float d[1];",
@@ -349977,7 +349954,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 203,
+  "line": 200,
   "before": [
    "    float d[1];",
    "    d[0] = nScriptUtils_Distance_cPlayerP_cGOBJP(a, cGOBJ_SOBJ_convert(args[1].p));",
@@ -350010,7 +349987,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 222,
+  "line": 219,
   "before": [
    "extern int cGOBJ_SOBJ_convert(int handle);",
    "#endif /* merge_units */",
@@ -350043,7 +350020,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 225,
+  "line": 222,
   "before": [
    "",
    "",
@@ -350082,7 +350059,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 241,
+  "line": 238,
   "before": [
    "int Script_Distance(ScriptArgs2* args) {",
    "    int a = cGOBJ_SOBJ_convert(args->a);",
@@ -350111,7 +350088,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 242,
+  "line": 239,
   "before": [
    "    int a = cGOBJ_SOBJ_convert(args->a);",
    "    volatile float dist = nScriptUtils_Distance_cGOBJP_cGOBJP(a, cGOBJ_SOBJ_convert(args->b));",
@@ -350140,7 +350117,7 @@
  },
  {
   "file": "src/SFOGame/Source/scriptUtils_5.c",
-  "line": 246,
+  "line": 243,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef cGOBJ_SOBJ_convert /* merge_units */",

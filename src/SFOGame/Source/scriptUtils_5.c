@@ -60,10 +60,7 @@ static inline void merge_flush_func_002679F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00267A90 */
 #pragma push /* merge_units */
-#ifndef SCRIPT_ARG_DEFINED
-#define SCRIPT_ARG_DEFINED
-typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
-#endif
+#include "script_arg.h"
 
 extern void* cNPC_SOBJ_convert(void* p);
 #if 0 /* merge_units */
@@ -575,10 +572,7 @@ void nScriptUtils_SetCalloutLabel_cNPCP_charP_int_bool(void* obj, int a1, int va
 /* merge_units: begin func_00268120 */
 #pragma push /* merge_units */
 void nScriptUtils_SetCallout_cNPCP_charP_int_bool(CalloutOwner* owner, int a1, int value, int a3); /* gsynth: defined below */
-#ifndef SCRIPT_ARG_DEFINED
-#define SCRIPT_ARG_DEFINED
-typedef union ScriptArg { int i; void* p; } ScriptArg;
-#endif
+#include "script_arg.h"
 extern void* cNPC_SOBJ_convert(void* p);
 #if 0 /* merge_units */
 extern void nScriptUtils_SetCallout_cNPCP_charP_int_bool(void* obj, int label, int value, int flag);

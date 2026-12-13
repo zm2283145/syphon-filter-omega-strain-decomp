@@ -1,5 +1,11 @@
 # Game source consolidation handoff · December 10, 2026
 
+## scriptUtils: guarded ScriptArg copies replaced through `region_retarget --source-edit` (claude-tool-1, 2026-12-13)
+
+This is the first use of the reviewed source-edit mode (docs/region_retarget.md). The guarded local `ScriptArg` copies in scriptUtils.c, scriptUtils_13.c and scriptUtils_5.c are now `#include "script_arg.h"`. The Korean guard hunks KOR 6069-6073, 6119 and 6120 are retired (empty insertions), and the commit lists their lines. US, PAL and Korean results and both replays are unchanged, and the round trip passes.
+
+The scriptUtils_2 + scriptUtils_5 join that this edit unblocks (9 -> 8 units) compiles and matches US. It stays out because its from-scratch round trip fails. The header hunk KOR 6103 has after-context that now runs into a region.h include, and the deletions KOR 6126/6134/6138 get merged-file context that a replay cannot undo. A stricter own-moment context check would fix the deletions, but it also changes committed hunks of 10 earlier joins, so it needs the owner's decision first.
+
 ## gameobj, GuiSlideShow and NetMsgThrottle orphans attributed (claude-attr-1, 2026-12-13)
 
 Eight `src/main/func_*.c` units moved into their modules and merged: `Libs/SFOLib/Source/gameobj` (4 units, 0x397400-0x3976C0, one part), `SFOGame/Source/GuiSlideShow` (0x3292C0, 0x329860, one part `GuiSlideShow_2`), `SFOGame/Source/NetMsgThrottle` (0x471AA0, 0x471B00, two parts). This overrules orph1 (Dec 4) in two places. GuiSlideShow, not GuiKeyboard: the functions are `vector<GuiSlideShow::Slide>` instantiations, matched by name in both prototypes. NetMsgThrottle, not inventory: the `cArray<cInventory::tRecord>` dtor's prototype twin has NetMsgThrottle.cc's own DWARF, and inventory.cc ends at 0x471A9C. The six String helper units between GuiSlideShow's part and `GuiSlideShow_2` (0x328830-0x3291D0) are still unattributed, so the GuiSlideShow.cc range was not extended over them.

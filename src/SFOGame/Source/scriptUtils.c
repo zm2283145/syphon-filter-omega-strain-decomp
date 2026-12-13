@@ -9,16 +9,7 @@
 
 /* merge_units: begin func_002675B0 */
 #pragma push /* merge_units */
-#ifndef SCRIPT_ARG_DEFINED
-#define SCRIPT_ARG_DEFINED
-typedef union ScriptArg {
-    int i;
-    float f;
-    void* p;
-    unsigned char uc;
-    signed char c;
-} ScriptArg;
-#endif
+#include "script_arg.h"
 
 extern int Global_AddMaterialProperties(int, unsigned char, int, signed char, int, int, int, float);
 
@@ -36,7 +27,7 @@ unsigned char Script_AddMaterialProperties_2(ScriptArg* args) {
     b[0] = args[4].i;
     kind = args[3].c;
     a[0] = args[2].i;
-    flag = args[1].uc;
+    flag = args[1].b;
     id[0] = args[0].i;
     return Global_AddMaterialProperties(*(int*)id, flag, *(int*)a, kind, *(int*)b, *(int*)c, 0, *(float*)scale);
 }

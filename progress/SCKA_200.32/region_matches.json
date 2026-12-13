@@ -3561,7 +3561,7 @@
   {
    "name": "std_vector_imp_tMissionStats_erase",
    "symbol": "std_vector_imp_tMissionStats_erase",
-   "unit": "main/func_0033AA80",
+   "unit": "SFOGame/Source/AgentData_2",
    "region_address": "0x00342CA0",
    "us_address": "0x0033AA80",
    "size": 768,
@@ -7309,6 +7309,12 @@
    "unit": "SFOGame/Source/AgentData",
    "region_address": "0x00343630",
    "size": 124
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/AgentData_2",
+   "region_address": "0x0012F7A0",
+   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",

@@ -79,7 +79,7 @@
 0x002783A0 0x0027A73C SFOGame/Source/decals.cc
 0x0027A740 0x0027BAFC SFOGame/Source/hud_netlobby.cc
 0x0027BB00 0x0027BECC SFOGame/Source/netTaserMsg.cc
-0x0027BED0 0x0027C4D4 SFOGame/Source/NetGrenadeMsg.cc
+0x0027BED0 0x0027C324 SFOGame/Source/NetGrenadeMsg.cc
 0x0027D3A8 0x002814EC SFOGame/Source/playerCamera.cc
 0x002814F0 0x00281C7C SFOGame/Source/netBackpackMsg.cc
 0x00281C80 0x0028261C SFOGame/Source/NetMsg.cc
@@ -136,7 +136,7 @@
 0x003269D0 0x00326D9C SFOGame/Source/enableSuperJumpMsg.cc
 0x00326DA0 0x0032882C SFOGame/Source/GuiSlideShow.cc
 0x0032ADE0 0x0032D8DC SFOGame/Source/GuiKeyboard.cc
-0x0032E140 0x00337AAC SFOGame/Source/AgentData.cc
+0x0032E140 0x0033C118 SFOGame/Source/AgentData.cc
 0x0033C280 0x0033D7FC SFOGame/Source/GuiLobbyScreen.cc
 0x0033D8C0 0x0033F504 SFOGame/Source/GuiMissionLobbyScreen.cc
 0x0033F508 0x0033F8D0 libezcnf.c

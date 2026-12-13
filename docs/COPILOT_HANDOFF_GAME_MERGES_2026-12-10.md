@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## AgentData tail orphans attributed (claude-attr-1, 2026-12-13)
+
+35 `src/main/func_*.c` units at 0x339880-0x33C11C (vector/deleter/cArray instantiations of AgentData's types) moved into `SFOGame/Source/AgentData/` and merged by merge_units into `AgentData_2` ... `AgentData_7` (6 parts; units 3,128 -> 3,099). The AgentData part with region hunks was skipped. `config/tu_ranges.txt` extends AgentData.cc to 0x33C118 and ends NetGrenadeMsg.cc at 0x27C324 (the rest is EE-GCC netcnfif code). Mechanism note: a single moved unit next to a skipped (region-hunked) part keeps its `func_` name; merge_units renames lone units only inside a run it regroups. Left out: the 123-file humanAnimData / gameCameraCollision run (the prototype evidence is mixed: gameCameraCollision.cc has its own DWARF cSka template instantiations and most direct callers of the contested copies), the GuiLobbyScreen pair at 0x33C120 (RatingRecord code that may belong to AgentData) and the three netcnfif functions graded NetGrenadeMsg.
+
 ## collision join (claude-merge-5)
 
 Join: collision_3 into collision_2 (Libs/SFOLib collision: 6 to 5 files). The old merge_units tool refused this pair on 002e31ae ("code differs at 003BF470"). The full-tree dry run with this session's merge_units fixes accepts it. `region_retarget.py` moved Korean hunks from collision_3.c into collision_2.c. US, PAL and Korean results and both replays are unchanged.

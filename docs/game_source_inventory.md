@@ -24,6 +24,7 @@
 | claude-tool-1: guiManager_3 + guiManager_4 | 271 | 214 | 57 | 490 | 219 |
 | claude-tool-1: MovieSubtitles parts | 271 | 214 | 57 | 488 | 217 |
 | claude-tool-1: MemCard_5 into MemCard_3 | 271 | 214 | 57 | 487 | 216 |
+| claude-attr-1: AgentData tail orphans | 271 | 213 | 58 | 489 | 218 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -37,7 +38,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 278 |
+| SFOGame | 123 | 28 | 284 |
 | SFOLib | 72 | 28 | 181 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -46,11 +47,11 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 214 |
+| 1 | 213 |
 | 2 | 12 |
 | 3 | 16 |
 | 4–5 | 19 |
-| 6–9 | 5 |
+| 6–9 | 6 |
 | 10 or more | 5 |
 
 ## Still split
@@ -66,6 +67,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/collision` | 10 | 8 |
 | `SFOGame/Source/npc` | 15 | 8 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
+| `SFOGame/Source/AgentData` | 16 | 7 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
@@ -210,7 +212,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `main/GuiFrontendCanvas` | 1 | `src/main/GuiFrontendCanvas/GuiFrontendCanvas.c` |
 | `main/GuiMissionStatList` | 2 | `src/main/GuiMissionStatList/GuiMissionStatList.c` |
 | `SFOGame/Source/activation` | 1 | `src/SFOGame/Source/activation.c` |
-| `SFOGame/Source/AgentData` | 16 | `src/SFOGame/Source/AgentData.c` |
 | `SFOGame/Source/AIMsgs` | 1 | `src/SFOGame/Source/AIMsgs.c` |
 | `SFOGame/Source/backpack` | 5 | `src/SFOGame/Source/backpack.c` |
 | `SFOGame/Source/BeamMsg` | 1 | `src/SFOGame/Source/BeamMsg.c` |
@@ -540,6 +541,16 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2.c`
 - `src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_4.c`
 - `src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_5.c`
+
+### SFOGame/Source/AgentData
+
+- `src/SFOGame/Source/AgentData.c`
+- `src/SFOGame/Source/AgentData_2.c`
+- `src/SFOGame/Source/AgentData_3.c`
+- `src/SFOGame/Source/AgentData_4.c`
+- `src/SFOGame/Source/AgentData_5.c`
+- `src/SFOGame/Source/AgentData_6.c`
+- `src/SFOGame/Source/AgentData_7.c`
 
 ### SFOGame/Source/ai
 

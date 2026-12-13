@@ -40,12 +40,19 @@ static inline void Utf8DecodeImpl(unsigned int* ch, int* len, const unsigned cha
             }
             v = ((1 << (6 - n)) - 1) & (readLead ? *q : c);
             for (i = 1; i <= n; i++) {
+#ifdef UTF8_ITERATOR
+                unsigned char b = (base + at)[i];
+                if (!b) {
+#else
                 int b;
                 if (!(base + at)[i]) {
+#endif
                     *len = -i;
                     return;
                 }
+#ifndef UTF8_ITERATOR
                 b = (base + at)[i] & 0xFF;
+#endif
                 if (!(b & 0x80)) {
                     *len = -i;
                     return;

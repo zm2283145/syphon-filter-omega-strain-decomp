@@ -235,6 +235,7 @@ def supplemental_bindings(serial):
                         MemCard_MemCardMain=0x434210, MemCard_Wait=0x4331F0, CharMap_ctor=0x466F20,
                         CharMap_dtor=0x466E30, __register_global_object=0x100B30,
                         InitKoreanCharMap=0x4E29B0, Utf8_CharSize=0x3F63C0,
+                        Utf8_CountThrough=0x3F6520, Utf8_ByteOffset=0x4418C0, Utf8_Length=0x441A60,
                         SubtitlePacket_Begin=0x437EA0, SubtitlePacket_End=0x437FD0,
                         cTexture_GetTEX1_1=0x3E07E0, EntryHead=0x2A8EB0, EntryTail=0x2A8EA0,
                         EntryIterator=0x2A8E90, FrontEnd_HasActiveMessage=0x2A8DF0,
@@ -271,6 +272,7 @@ def supplemental_units(serial):
     if serial == "SCKA_200.32":
         template = "build/src/SFOGame/Source/GuiKeyboard.raw.o"
         yield "char_map", template, {"CharMap_dtor"}
+        yield "iterators", template, {"Utf8_CountThrough", "Utf8_ByteOffset", "Utf8_Length"}
         yield "interface", template, {
             "GuiOnlineConnect_ShowOpenError", "GuiKeyboard_onRemove", "GuiMessageBox_SetCallback",
             "CharMap_ReverseLookup", "AbstractWidgetClassRep_ctor", "MemCard_Wait", "InitKoreanCharMap",
@@ -293,7 +295,7 @@ def supplemental(root, image, serial="SCES_520.33", *, rebuild=True):
 
 
 def compile_unit(root, serial, unit, template, path):
-    folder = "kor" if unit in ("interface", "char_map") else "pal"
+    folder = "kor" if unit in ("interface", "char_map", "iterators") else "pal"
     path.parent.mkdir(parents=True, exist_ok=True)
     command = region_match.ninja_command(template)
     if not command:

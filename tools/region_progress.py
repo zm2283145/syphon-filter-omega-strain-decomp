@@ -9,7 +9,10 @@ changing any source, how much of each region executable our existing
 source already produces:
 
     ninja && ninja report              # verified US build (prints OK)
+    python tools/region_match.py check
+    python tools/region_match.py --serial SCKA_200.32 check
     python tools/region_progress.py    # -> progress/<serial>/report.json
+                                       #    data_inventory.json, image_inventory.json, us_weighted_report.json
                                        #    config/<serial>/symbol_map.txt
 
 A function (or linked data section) counts as matched in a region only when
@@ -163,7 +166,7 @@ class Obj:
                     self.relocs[h[7]].append((offset, info & 0xFF, info >> 8))
 
 
-def parse_map(path):
+def parse_map(path, fills=None):
     """[(section, address, size, object)] of the input sections the link placed, in map order."""
     lines = Path(path).read_text(errors="replace").splitlines()
     start = next(i for i, l in enumerate(lines) if l.startswith("Linker script and memory map"))
@@ -173,6 +176,10 @@ def parse_map(path):
     for line in lines[start:]:
         if line.startswith("/DISCARD/"):
             break
+        if fills is not None and line.startswith(" *fill*"):
+            fields = line.split()
+            if len(fields) == 4 and fields[3] == "00000000":
+                fills.add((int(fields[1], 16), int(fields[2], 16)))
         m = full.match(line)
         if m:
             name, addr, size, obj = m.groups()
@@ -226,7 +233,8 @@ class USBuild:
         self.base_of = {u["name"]: u.get("base_path") for u in objdiff["units"]}
         self.objs = {}
         self.sec_addr = {}  # (object, section index) -> US address
-        for name, addr, size, objname in parse_map(build / "SCUS_972.64.map"):
+        self.zero_fills = set()
+        for name, addr, size, objname in parse_map(build / "SCUS_972.64.map", self.zero_fills):
             obj = self.objs.get(objname)
             if obj is None:
                 obj = self.objs[objname] = Obj(root / objname)
@@ -1024,6 +1032,144 @@ class Matcher:
                         changed = True
                         break
 
+    def data_references(self, data, obs=None):
+        refs = defaultdict(set)
+        callers = defaultdict(set)
+        for b in self.blocks:
+            if b.kind != "code" or b.status != "matched":
+                continue
+            loads = self.observe(b, b.region) if obs is None else obs[b.index]
+            for _, kind, delta, _, u in loads:
+                if u in data and delta is not None and kind in (R_MIPS_HI16, R_MIPS_GPREL16, R_MIPS_32):
+                    refs[u].add((u + delta) & M32)
+                    callers[u].add(b.index)
+        targets = {u: next(iter(rs)) for u, rs in refs.items() if len(rs) == 1}
+        return refs, callers, targets
+
+    def resolve_data_collisions(self, obs):
+        """Resolve repeated data using unanimous references in matched code."""
+        data = {b.us: b for b in self.blocks if b.kind == "data"}
+        refs, callers, targets = self.data_references(data, obs)
+
+        def fits(b, addr):
+            if addr % b.align or not self.pats[b.index].equal(self.region, addr, b.size):
+                return False
+            for off, kind, _, _ in b.fields:
+                target = data.get(self.us.image.word(off))
+                if (kind != R_MIPS_32 or not target or target.status != "matched"
+                        or self.region.word(addr + off - b.us) != target.region):
+                    return False
+            return True
+
+        released = []
+        for u, addr in sorted(targets.items()):
+            b = data[u]
+            if b.region is not None or not fits(b, addr):
+                continue
+            owners = self.occupied.overlapping(addr, b.size)
+            if not owners and any(lo <= addr and addr + b.size <= hi for lo, hi in released):
+                self.place(b, addr)
+                continue
+            if len(owners) != 1:
+                continue
+            owner = owners[0]
+            dest = targets.get(owner.us)
+            if (owner.status != "matched" or dest is None or not self.occupied.free(dest, owner.size)
+                    or not fits(owner, dest) or (addr < dest + owner.size and dest < addr + b.size)):
+                continue
+            # Do not evict any other block, even if its bytes also occur elsewhere.
+            released.append((owner.region, owner.region + owner.size))
+            self.occupied.remove(owner.region, owner)
+            self.basis.pop(owner.index, None)
+            self.place(owner, dest)
+            self.place(b, addr)
+        # Adjacent objects can both be misplaced in a run of repeated
+        # values. Require two distinct callers across the pair, and a
+        # verified destination for each, before moving either one.
+        def corroborates(b, n, delta):
+            if n is None:
+                return False
+            addr = n.us + delta
+            if targets.get(n.us) == addr and len(callers[b.us] | callers[n.us]) >= 2:
+                return fits(n, addr) and (n.region == addr or self.occupied.free(addr, n.size))
+            return (b.region is None and len(callers[b.us]) >= 2 and not refs[n.us]
+                    and n.status == "matched" and n.region == addr)
+
+        changed = bool(released)
+        ends = {b.us + b.size: b for b in data.values()}
+        for u, addr in sorted(targets.items()):
+            b = data[u]
+            if (b.region == addr or not self.occupied.free(addr, b.size) or not fits(b, addr)):
+                continue
+            if not (corroborates(b, ends.get(u), addr - u)
+                    or corroborates(b, data.get(u + b.size), addr - u)
+                    or (b.region is None and any(lo <= addr and addr + b.size <= hi for lo, hi in released))):
+                continue
+            if b.region is not None:
+                released.append((b.region, b.region + b.size))
+                self.occupied.remove(b.region, b)
+                self.basis.pop(b.index, None)
+            self.place(b, addr)
+            changed = True
+        return changed
+
+    def apply_data_matches(self, rows):
+        """Resolve contradicted zero runs and recover slots freed by source receipts."""
+        extents = {row[0]: row[-1] for row in rows}
+        data = {b.us: b for b in self.blocks if b.kind == "data"}
+        released = {(data[u].region, data[u].size) for u, addr, *_ in rows
+                    if u in data and data[u].status == "unconfirmed" and data[u].region != addr}
+        _, callers, targets = self.data_references(data)
+        pointed = {self.us.image.word(off) for b in data.values()
+                   for off, kind, _, _ in b.fields if kind == R_MIPS_32}
+        # A shorter zero initializer may have been mistaken for a different
+        # zero object. Require both compiled objects and both linked loads
+        # to contradict the tentative placement before rejecting it.
+        by_start = {addr: u for u, addr, *_ in rows}
+        for addr, u in by_start.items():
+            b = data.get(u)
+            if not b or b.status != "matched" or b.region == addr or not 0 < extents[u] < b.size:
+                continue
+            other = data.get(by_start.get(b.region))
+            start = addr - self.region.vaddr
+            if (other and other.region is None and extents[other.us] == other.size <= b.size
+                    and targets.get(u) == addr and targets.get(other.us) == b.region
+                    and len(callers[u] | callers[other.us]) >= 2
+                    and not b.fields and not other.fields and u not in pointed and other.us not in pointed
+                    and not any(self.pats[b.index].bytes) and not any(self.pats[other.index].bytes)
+                    and start >= 0 and self.region.bytes[start:start + extents[u]] == bytes(extents[u])
+                    and self.pats[other.index].equal(self.region, b.region, other.size)):
+                b.status = "unconfirmed"
+        credit_region_data_matches(self.blocks, rows)
+        if not released:
+            return
+        taken = Occupied()
+        for b in self.blocks:
+            if b.status in CREDITED:
+                taken.add(b.region, extents.get(b.us, b.size), b)
+        for u, addr in targets.items():
+            b = data[u]
+            if b.region is not None or b.fields or u in pointed or addr % b.align:
+                continue
+            owners = taken.overlapping(addr, b.size)
+            if len(owners) != 1:
+                continue
+            owner = owners[0]
+            dest = targets.get(owner.us)
+            if (owner.kind != "data" or owner.us in extents or owner.us in pointed
+                    or owner.fields or owner.region != addr or (dest, b.size) not in released
+                    or owner.size != b.size or abs(owner.us - u) != b.size
+                    or dest != addr + owner.us - u or dest % owner.align or not taken.free(dest, b.size)):
+                continue
+            if (not self.pats[b.index].equal(self.region, addr, b.size)
+                    or not self.pats[owner.index].equal(self.region, dest, owner.size)):
+                continue
+            taken.remove(addr, owner)
+            owner.region = dest
+            b.region, b.status = addr, "matched"
+            taken.add(dest, owner.size, owner)
+            taken.add(addr, b.size, b)
+
     def run(self):
         self.pin()
         self.neighbour_pass()
@@ -1037,7 +1183,8 @@ class Matcher:
             changed |= self.neighbour_pass()
             if not changed:
                 break
-        self.check()
+        if self.resolve_data_collisions(self.check()):
+            self.check()
         self.classify()
         self.log("final")
 
@@ -1147,13 +1294,21 @@ def load_region_matches(root, serial):
     return out
 
 
+DATA_IDENTITIES = ("symbol", "section", "switch_function", "literal_function")
+
+
 def data_anchors(config):
     """Return explicit source-data anchors; each requires placement evidence."""
     rows = config.get("data_anchors", [])
     for row in rows:
-        if not row["evidence"].strip() or ("symbol" in row) == ("section" in row) or not (
-                row.get("symbol") or row.get("section")):
-            raise ValueError("each region data anchor needs one symbol or section and placement evidence")
+        keys = [key for key in DATA_IDENTITIES if key in row]
+        if not row["evidence"].strip() or len(keys) != 1 or not row[keys[0]]:
+            raise ValueError("each region data anchor needs one identity and placement evidence")
+        owner = row.get("literal_function")
+        if "literal_function" in row and not isinstance(owner, str):
+            if (not isinstance(owner, dict) or set(owner) != {"us", "region"}
+                    or not all(isinstance(v, str) and v.strip() for v in owner.values())):
+                raise ValueError("a moved literal needs both US and region function names")
         if "region_size" in row and (type(row["region_size"]) is not int or row["region_size"] <= 0):
             raise ValueError("region data size must be a positive integer")
     for field in ("us_address", "region_address"):
@@ -1174,7 +1329,7 @@ def load_region_data_matches(root, serial, config):
         us, region = int(row["us_address"], 16), int(row["region_address"], 16)
         anchor = anchors.get(us)
         if (not anchor or int(anchor["region_address"], 16) != region
-                or any(anchor.get(k) != row.get(k) for k in ("symbol", "section", "region_size"))):
+                or any(anchor.get(k) != row.get(k) for k in (*DATA_IDENTITIES, "region_size"))):
             raise ValueError(f"{path}: stale source data match at {us:#010x}; rerun region_match.py check")
         rows.append((us, region, row["size"], row.get("region_size", row["size"])))
     return rows
@@ -1239,14 +1394,205 @@ def credit_region_matches(blocks, matches):
     return specific
 
 
-def make_report(us, serial, blocks, unit_data, specific=frozenset()):
+def alignment_fills(us, blocks, anchored, tail, image):
+    """Replay mapped zero fill only between the same two complete carried sections."""
+    sections = {(addr, us.objs[obj].sizes[i]): us.objs[obj].aligns[i]
+                for (obj, i), addr in us.sec_addr.items()}
+    carried = {b.us: b for b in blocks if b.status == "matched" and b.region >= tail
+               and b.us not in anchored and (b.us, b.size) in sections}
+    ends = {b.us + b.size: b for b in carried.values()}
+    for start, size in sorted(us.zero_fills):
+        left, right = ends.get(start), carried.get(start + size)
+        if not left or not right or not size:
+            continue
+        align = sections[right.us, right.size]
+        addr = left.region + left.size
+        if (align and size == (-start) % align == (-addr) % align and addr + size == right.region
+                and image.bytes[addr - image.vaddr:right.region - image.vaddr] == bytes(size)):
+            yield addr, right.region, right.unit
+
+
+NATIVE_TAGS = {"SCES_520.33": "pal", "SCKA_200.32": "kor"}
+
+
+def native_objects(rows, records, credit, tag):
+    if not rows:
+        raise ValueError(f"run a full check to verify data/{tag}")
+    targets = []
+    for row in rows:
+        if not re.fullmatch(fr"D_{tag}_[0-9A-F]{{8}}", row["symbol"]):
+            raise ValueError("invalid regional object name")
+        a = int(row["symbol"][-8:], 16)
+        if (type(row["size"]) is not int or row["size"] <= 0
+                or row["align"] not in (1, 2, 4, 8, 16) or a % row["align"]):
+            raise ValueError("invalid regional object layout")
+        credit(a, a + row["size"], f"data/{tag}", "object")
+        targets.extend(row["targets"])
+    objects = {a: n for a, n, _, kind in records if kind in ("object", "carry", "anchor", "literal")}
+    for target in targets:
+        base, offset = target if isinstance(target, list) else (target, 0)
+        if type(base) is not int or type(offset) is not int or not 0 <= offset < objects.get(base, 0):
+            raise ValueError("regional relocation target lacks a verified data object")
+
+
+def native_alignment(image, state, records, blocks, receipts, code, tag):
+    """Replay only the minimum alignment required between verified regional extents."""
+    starts = {a: (unit, kind) for a, _, unit, kind in records}
+    alignments = {b.region: b.align for b in blocks if b.kind == "data" and b.status == "matched"
+                  and b.region in starts}
+    for row in receipts["native_literals"]:
+        addr = int(row["region_address"], 16)
+        if starts.get(addr) == (row["unit"], "literal"):
+            alignments[addr] = row.get("align", 1)
+    for row in receipts[f"{tag}_objects"]:
+        alignments[int(row["symbol"][-8:], 16)] = row["align"]
+    # The Korean map labels alternate short keys and widget names on eight-byte boundaries.
+    if tag == "kor" and all(starts.get(a) == ("SFOGame/Source/GuiMapScreen", "literal")
+                            for a in (0x4D0998, 0x4D09A8, 0x4D09B0, 0x4D09C0, 0x4D09C8)):
+        alignments[0x4D09A8] = 8
+    # All three releases start the constructor run on a 256-byte boundary.
+    first, last, count = (0x4CB300, 0x4E0940, 203) if tag == "pal" else (0x4D1100, 0x4E67C0, 204)
+    init = {a for a, _ in code if first <= a < last}
+    if len(init) != count or min(init) != first or any(a % 16 for a in init):
+        raise ValueError("unexpected regional initializer layout")
+    alignments.update(dict.fromkeys(init, 16))
+    alignments[first] = 256
+    alignments[last] = 16
+    # These carried sections include leading fill before an aligned payload.
+    # Check the whole padding run, not just the part outside the section.
+    pools = ({0x47D83C: (0x47D880, 128), 0x4C028C: (0x4C0290, 16), 0x4C1AAC: (0x4C1AB0, 16)}
+             if tag == "pal" else {0x4C5EAC: (0x4C5EB0, 16), 0x4C76CC: (0x4C76D0, 16)})
+    for gap in re.finditer(rb"\?+", state):
+        a, b = image.vaddr + gap.start(), image.vaddr + gap.end()
+        if b in pools and b in starts:
+            end, align = pools[b]
+            if state[gap.end():end - image.vaddr] != b"M" * (end - b):
+                continue
+        else:
+            end, align = b, alignments.get(b, 1)
+            # MWCC boundaries can be reduced from 16 to 8 by regional placement.
+            if align == 16 and b % 16 == 8:
+                align = 8
+        if (align > 1 and end - a == (-a) % align and gap.start()
+                and (state[gap.start() - 1] in b"MC" or (tag == "pal" and a == 0x47D838))
+                and image.bytes[gap.start():end - image.vaddr] == bytes(end - a)):
+            yield a, b, starts[b][0] if b in starts else f"data/{tag}"
+
+
+def native_inventory(cfg, image, blocks, receipts, anchors, us=None):
+    """Partition the regional file-backed data windows, counting each byte once."""
+    if (receipts.get("serial") != cfg["serial"] or receipts.get("image_sha256") != cfg["sha256"]
+            or "native_literals" not in receipts or len(anchors) != len(cfg["data_anchors"])):
+        raise ValueError("native inventory requires a full region_match.py check for this image")
+    layout = cfg["native_data"]
+    base = image.vaddr
+    state = bytearray(image.end - base)
+
+    def span(start, end):
+        if not base <= start < end <= image.end:
+            raise ValueError(f"invalid regional extent {start:#x}..{end:#x}")
+        return slice(start - base, end - base)
+
+    def extent(row):
+        start = int(row["region_address"], 16)
+        if type(row["size"]) is not int:
+            raise ValueError("invalid regional size")
+        return start, start + row["size"]
+
+    tail = int(layout["tail"], 16)
+    windows = [(int(a, 16), int(b, 16)) for a, b in layout["embedded"]] + [(tail, image.end)]
+    for a, b in windows:
+        part = span(a, b)
+        if any(state[part]):
+            raise ValueError("overlapping native data windows")
+        state[part] = b"?" * (b - a)
+
+    owners = {(b.unit, b.name) for b in blocks if b.kind == "code" and b.status == "matched"}
+    code = [(b.region, b.region + b.size) for b in blocks if b.kind == "code" and b.status == "matched"]
+    compiled = {(b.unit, b.name, b.region) for b in blocks
+                if b.kind == "code" and b.status in ("source", "compiled")}
+    for key in ("matched", "unchanged_code", "region_only"):
+        for row in receipts[key]:
+            a, b = extent(row)
+            if key != "region_only":
+                compiled.remove((row["unit"], row["name"], a))
+            owners.add((row["unit"], row.get("symbol") or row["name"]))
+            code.append((a, b))
+    if compiled:
+        raise ValueError("missing compiled function extents")
+    if not any(end == tail for _, end in code):
+        raise ValueError("native tail must follow a verified function")
+    code.extend((int(a, 16), int(b, 16)) for a, b in layout.get("untracked_code", []))
+    for a, b in code:
+        part = span(a, b)
+        if a < tail and (b > tail or b"?" in state[part]):
+            raise ValueError("code crosses native data boundary")
+        if a >= tail:
+            state[part] = b"C" * (b - a)
+
+    records = []
+    sizes = {us: n for us, _, _, n in anchors}
+
+    def credit(a, b, unit, evidence):
+        part = span(a, b)
+        current = state[part]
+        if b"\0" in current or b"C" in current:
+            raise ValueError(f"native data outside data windows or in code at {a:#x}")
+        if evidence != "literal" and b"M" in current:
+            raise ValueError(f"overlapping regional objects at {a:#x}")
+        # A separately verified literal can be pooled inside a larger section.
+        for run in re.finditer(rb"\?+", current):
+            records.append([a + run.start(), run.end() - run.start(), unit, evidence])
+        state[part] = b"M" * (b - a)
+
+    for block in blocks:
+        if block.kind == "data" and block.status == "matched":
+            credit(block.region, block.region + sizes.get(block.us, block.size), block.unit,
+                   "anchor" if block.us in sizes else "carry")
+    seen = set()
+    for row in receipts["native_literals"]:
+        key = extent(row)
+        if key in seen or (row["unit"], row["owner"]) not in owners:
+            raise ValueError("duplicate or incomplete native literal")
+        seen.add(key)
+        credit(*key, row["unit"], "literal")
+    tag = NATIVE_TAGS.get(cfg["serial"])
+    if tag:
+        native_objects(receipts.get(f"{tag}_objects"), records, credit, tag)
+    if us is not None:
+        for a, b, unit in alignment_fills(us, blocks, sizes, tail, image):
+            if state[span(a, b)] == b"?" * (b - a):
+                credit(a, b, unit, "alignment")
+    if tag:
+        for a, b, unit in native_alignment(image, state, records, blocks, receipts, code, tag):
+            credit(a, b, unit, "regional_alignment")
+    gaps = [[base + m.start(), m.end() - m.start()] for m in re.finditer(rb"\?+", state)]
+    matched = state.count(b"M")
+    return dict(serial=cfg["serial"], image_sha256=cfg["sha256"], windows=windows,
+                excluded_code=state.count(b"C"), matched_data=matched,
+                total_data=matched + state.count(b"?"), records=sorted(records), gaps=gaps)
+
+
+def make_report(us, serial, blocks, unit_data, specific=frozenset(), native=None):
     by_func = {(b.unit, b.name): b for b in blocks if b.kind == "code"}
     report = {"measures": {}, "units": [], "version": 2, "categories": []}
     cat_rows = defaultdict(list)
     rows = []
     # Function-level split: code shared with US vs region-specific code.
     split_rows = {"shared": [], "region_specific": []}
-    for unit in us.report["units"]:
+    units = us.report["units"]
+    if native is not None:
+        totals = Counter()
+        for _, size, owner, _ in native["records"]:
+            totals[owner] += size
+        regional_unit = f"data/{NATIVE_TAGS.get(serial, serial)}"
+        if regional_unit in totals:
+            units = units + [dict(name=regional_unit, measures={"complete_units": 1},
+                                  metadata={"progress_categories": ["main"]})]
+        if totals.keys() - {u["name"] for u in units}:
+            raise ValueError("unknown native data owner")
+        units = units + [dict(name="regional/unassigned", measures={}, metadata={"progress_categories": ["main"]})]
+    for unit in units:
         u = copy.deepcopy(unit)
         um = unit["measures"]
         fm = fn = cm = ct = 0
@@ -1280,6 +1626,13 @@ def make_report(us, serial, blocks, unit_data, specific=frozenset()):
         dmatch = sum(b.size for b in data if b.status == "matched")
         dt, us_dm = int(um.get("total_data", 0)), int(um.get("matched_data", 0))
         dm = us_dm * dmatch // dsize if dsize else 0
+        if native is not None:
+            dt = dm = totals[unit["name"]]
+            if unit["name"] == "regional/unassigned":
+                dt = native["total_data"] - native["matched_data"]
+            u["sections"] = [s for s in u.get("sections", []) if s["name"] == ".text"]
+            if dt:
+                u["sections"].append(dict(name=".data", size=str(dt), metadata={}))
         complete = fm == fn and dm == dt and bool(um.get("complete_units"))
         row = (fn, fm, ct, cm, dt, dm, 1, int(complete), ct if complete else 0, dt if complete else 0)
         u["measures"] = measures(*row)
@@ -1294,7 +1647,7 @@ def make_report(us, serial, blocks, unit_data, specific=frozenset()):
         for cat in u["metadata"].get("progress_categories", []):
             cat_rows[cat].append(row)
         for key, (pn, pm, pt, pc) in part.items():
-            pdt, pdm = (dt, dm) if key == "shared" else (0, 0)
+            pdt, pdm = (dt, dm) if native is None and key == "shared" else (0, 0)
             if not pn and not pdt:
                 continue
             done = pm == pn and pdm == pdt
@@ -1324,13 +1677,73 @@ def load_region(root, serial):
     return cfg, Image(path)
 
 
-def measure(us, region, serial, matches=None, absent=(), data_matches=()):
+def measure(us, region, serial, matches=None, absent=(), data_matches=(), native_inputs=None):
     blocks, unit_data = build_blocks(us)
-    Matcher(us, region, blocks).run()
+    matcher = Matcher(us, region, blocks)
+    matcher.run()
     specific = credit_region_matches(blocks, matches or {})
     specific -= exclude_absent_functions(blocks, absent)
-    credit_region_data_matches(blocks, data_matches)
-    return blocks, make_report(us, serial, blocks, unit_data, specific)
+    if data_matches:
+        matcher.apply_data_matches(data_matches)
+    weighted = make_report(us, serial, blocks, unit_data, specific)
+    if native_inputs is None:
+        return blocks, weighted
+    cfg, receipts = native_inputs
+    inventory = native_inventory(cfg, region, blocks, receipts, data_matches, us)
+    return blocks, weighted, inventory, make_report(us, serial, blocks, unit_data, specific, inventory)
+
+
+def add_image_progress(report, receipts, audit, source_names):
+    """Extend the US-derived function list without counting aliases or padding as functions."""
+    seen = {int(f["metadata"]["virtual_address"]) for unit in report["units"]
+            for f in unit.get("functions", []) if "virtual_address" in f.get("metadata", {})}
+    verified = []
+    for row in receipts["region_only"]:
+        addr = int(row["region_address"], 16)
+        if addr not in seen:
+            verified.append((addr, row["size"], row["symbol"]))
+            seen.add(addr)
+    verified.extend((a, n, f"{source_names[src]}_{a:08X}") for a, n, src in audit["helper_copies"])
+    verified.extend((a, n, name) for a, n, name, _ in audit["supplemental"])
+    pending = [(a, n, f"func_{a:08X}") for a, n in audit["unmatched_functions"]]
+    added = []
+    for name, functions, done in (("regional/additional", verified, True),
+                                  ("regional/unmatched", pending, False)):
+        if not functions:
+            continue
+        count = len(functions)
+        size = sum(n for _, n, _ in functions)
+        matched = size if done else 0
+        row = (count, count if done else 0, size, matched, 0, 0, 1, int(done), matched, 0)
+        added.append(row)
+        entries = []
+        offset = 0
+        for a, n, label in sorted(functions):
+            entries.append(dict(name=label, size=str(n), address=str(offset),
+                                metadata=dict(virtual_address=str(a)), fuzzy_match_percent=100.0 if done else 0.0))
+            offset += n
+        report["units"].append(dict(name=name, measures=measures(*row), functions=entries,
+                                    metadata=dict(complete=done, progress_categories=["main", "region_specific"]),
+                                    sections=[dict(name=".text", size=str(size), metadata={},
+                                                   fuzzy_match_percent=100.0 if done else 0.0)]))
+
+    fields = ("total_functions", "matched_functions", "total_code", "matched_code", "total_data",
+              "matched_data", "total_units", "complete_units", "complete_code", "complete_data")
+    for item in [report] + [c for c in report["categories"] if c["id"] in ("main", "region_specific")]:
+        old = item["measures"]
+        item["measures"] = measures(*(int(old[key]) + sum(row[i] for row in added)
+                                      for i, key in enumerate(fields)))
+
+    keys = ("container_bytes", "excluded_assembly", "helper_bytes", "code_padding", "section_bytes",
+            "supplemental_bytes", "code_union", "data_verified")
+    inventory = {key: audit[key] for key in (*keys, "serial", "image_sha256", "file_size", "gaps",
+                                             "data_unverified", "unassigned", "unmatched_functions")}
+    inventory["verified_bytes"] = sum(audit[k] for k in keys)
+    inventory["unverified_bytes"] = audit["data_unverified"] + audit["unassigned"]
+    if inventory["verified_bytes"] + inventory["unverified_bytes"] != audit["file_size"]:
+        raise ValueError("regional image coverage does not reconcile to file size")
+    inventory["unverified_alignment_bytes"] = audit["unassigned"] - sum(n for _, n, _ in pending)
+    return inventory
 
 
 def write_outputs(root, serial, blocks, report):
@@ -1390,9 +1803,23 @@ def main():
     serials = args.serials or sorted(p.parent.name for p in (ROOT / "config").glob("*/region.json"))
     for serial in serials:
         cfg, region = load_region(ROOT, serial)
-        blocks, report = measure(us, region, serial, load_region_matches(ROOT, serial),
-                                 load_absent_functions(ROOT, serial),
-                                 load_region_data_matches(ROOT, serial, cfg))
+        out = ROOT / "progress" / serial
+        receipts = json.loads((out / "region_matches.json").read_text())
+        blocks, weighted, inventory, report = measure(
+            us, region, serial, load_region_matches(ROOT, serial), load_absent_functions(ROOT, serial),
+            load_region_data_matches(ROOT, serial, cfg), (cfg, receipts))
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from tools import pal_link_audit
+        carried = {b.us: (b.region, b.size) for b in blocks if b.kind == "code" and b.status == "matched"}
+        audit = pal_link_audit.audit(ROOT, compiler=True, serial=serial, build=us, data=inventory, carried=carried)
+        image_inventory = add_image_progress(report, receipts, audit,
+                                             {b.us: b.name for b in blocks if b.kind == "code"})
+        print(f"{serial}: {image_inventory['verified_bytes']}/{audit['file_size']} ELF bytes accounted for; "
+              f"{image_inventory['unverified_bytes']} unverified (not a linked comparison)")
+        for name, doc in (("us_weighted_report", weighted), ("data_inventory", inventory),
+                          ("image_inventory", image_inventory)):
+            (out / (name + ".json")).write_text(json.dumps(doc, separators=(",", ":")) + "\n", newline="\n")
         write_outputs(ROOT, serial, blocks, report)
         summary(serial, blocks, report)
 

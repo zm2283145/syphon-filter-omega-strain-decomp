@@ -169,8 +169,69 @@ the block **ambiguous**.
 
 ### Report
 
-`progress/<serial>/report.json` uses the US report's units, functions,
-sizes and categories. The `main` category is named after the serial.
+`progress/<serial>/report.json` retains the tracked functions, units and
+categories and adds `regional/unassigned` for all uncovered data. The `main`
+category is named after the serial. Data is measured against that serial's
+SHA-256-checked retail image, not the US unit weights.
+
+`regional/additional` adds distinct regional-only entries, verified helper
+copies and supplemental compiler matches. `regional/unmatched` lists
+unverified functions by entry address from `config/<serial>/unmatched_code.txt`.
+Each line is a hexadecimal start and exclusive end. The audit rejects overlaps,
+invalid endings and nonzero gaps outside these ranges. Remove a range only
+when its bytes are accounted for elsewhere. Both units count toward `main`
+and `region_specific`; aliases at the same address do not increase the count.
+
+`image_inventory.json` independently accounts for the entire ELF, including
+metadata and padding. The unverified total includes data gaps, unmatched
+functions and all residual zeros, even within mixed gaps. Never add the
+US-weighted function sizes to the physical inventory.
+
+`data_inventory.json` lists half-open address windows, records
+`[address, byte_count, unit, evidence]` and gaps `[address, byte_count]`.
+The two embedded ranges in `region.json` cover the startup data objects.
+The tail runs from the end of the last main function (PAL `0x47D838`,
+Korea `0x4830EC`) to the end of the file-backed load. BSS and ELF metadata are
+outside these windows. Subtract the union of verified function extents,
+including the hash routines and static initializers. The Korean initializer
+`[0x4E29B0,0x4E29F8)` is verified separately as `InitKoreanCharMap`.
+
+Carried objects and anchors use actual regional lengths. `native_literals`
+requires a matched owner's paired address load with zero addend and a
+complete compiled literal comparison, including relocations. Only bytes
+not already covered count. No US object is required. US-only diagnostics
+such as the module retry message create no regional obligation or credit.
+`alignment` records reproduce linker fill, attributed to the following
+unit. The verified US link map must show an explicit zero fill between
+the same two whole carried sections, neither replaced by a regional
+anchor. The following section's object alignment must predict exactly
+that gap in both layouts. Every byte must be unclaimed and match the
+generated zeros in the regional image. This includes alignment between
+initializer functions, not their instructions.
+
+PAL adds one source unit, `src/data/pal.c`, compiled using the lobby
+data compiler and flags. Its `object` records cover 142 whole initialized
+symbols (3,912 bytes), including the SDK and lobby network status tables,
+UI strings, controls and configuration. `D_pal_` names give the placement.
+The checker verifies all 86 pointer relocations and requires a verified
+object at each destination. These are reconstructed storage boundaries;
+the original translation units and types are not known in every case.
+
+Korea's `src/data/kor.c` shares `region_network.inc` with PAL and adds
+keyboard mappings, font data, UI and configuration objects. Its 165 objects
+cover 5,040 bytes with 81 verified references. Regional alignment includes
+the extra Korean initializer as a boundary, not a match.
+
+PAL `regional_alignment` records add 797 bytes of zero fill. The regional
+layout uses the next object's alignment (reduced to eight for an eight-
+but not sixteen-aligned placement), 16-byte constructor entries and a
+256-byte boundary for the first constructor. The startup table and two
+GUI pools include leading fill in a carried section. In these cases check
+the entire run up to the aligned payload, crediting only uncovered bytes.
+The alignment rules are a reconstruction, not an independent regional link.
+
+Unassigned bytes may include alignment, unknown code or regional-only data;
+these are conservative coverage windows, not a complete linker map.
 
 * A function scores 100% if it matched and 0% otherwise. A matched
   function's region address is in `metadata.virtual_address`.
@@ -179,22 +240,50 @@ sizes and categories. The `main` category is named after the serial.
   `compiled`. A carry-over match is never overridden, no region address is
   credited twice, and an entry naming a unit that has since been merged is
   matched by its function name when that name is unique.
-* Unit data is the US matched data scaled by the share of the unit's
+* In `us_weighted_report.json` only, unit data is the US matched data scaled by the share of the unit's
   data-section bytes found intact. This is all-or-nothing per section.
   Region-specific data can also count when `region_match.py check` verifies
-  the entire compiled symbol or pooled literal section, including each relocation, at an independently
-  anchored retail address. Add `symbol` or `section`, US data-block start, region
+  the entire compiled object, including each relocation, at an independently
+  anchored retail address. Add `symbol`, `section`, `literal_function` or
+  `switch_function`, US data-block start, region
   address, and evidence for the placement to `data_anchors` in the
   region's `region.json`. The generated `data_matches` receipt follows the
   US data block across source merges and cannot replace or overlap an
   existing match. For changes in size, specify `region_size` in bytes. The
   checker requires the full regional extent and checks it for overlap, even
   when carry-over already found a prefix at the same start. US weights remain unchanged.
+  For compiler-generated switch tables, use the owning function instead of
+  a generated label. Both builds must load the table address through paired
+  relocations and every entry must point to the exact compiled instruction
+  offset within that build's function.
+  For a compiler-renumbered literal, `literal_function` names the matched
+  function loading the whole object in both builds. The checker decodes
+  each build's own paired address load and checks the complete regional
+  object rather than relying on a generated `@NNN` label. If ownership
+  changes, specify `{ "us": "...", "region": "..." }`. Both functions
+  must match and the literal must be identical across builds.
+* Before source credit, the matcher may correct a tentative collision only
+  when matched code identifies both destinations and the displaced object
+  fits independently. Adjacent repeated blocks may move to free space if
+  their loads prove the same displacement with at least two distinct
+  matched callers across the pair. An unreferenced matched neighbor can
+  corroborate a new placement with two callers, but not a move. Released
+  space can be reused only for complete, independently referenced blocks.
+  These checks preserve source receipts and verify bytes and relocated pointers.
+* When a source receipt supersedes an unconfirmed location, the matcher
+  checks whether that exact slot is still free using actual regional sizes.
+  It can then separate adjacent equal-sized, pointer-free objects when
+  matched loads identify both addresses and both full byte ranges agree.
+  A tentative zero run can also be rejected when two independently
+  compiled objects and loads from distinct matched functions prove a
+  shorter zero initializer elsewhere and a different object at its old
+  address. The normal source overlap checks still apply.
 * Two extra categories split the code:
   * `region_specific` ("<serial> region-specific code") holds every function
     whose US bytes are `absent` from the region or that matched only as
     `source`;
-  * `shared` ("<serial> code shared with US") holds the rest and all data.
+  * `shared` ("<serial> code shared with US") holds the rest. Only the
+    historical report assigns data to this code category.
 * `config/<serial>/symbol_map.txt` lists every US function's region
   address (or `?`) and its status: `matched`, `source`, `compiled`,
   `relocation`, `dangling`, `unconfirmed`, `ambiguous`, `unplaced` or
@@ -202,15 +291,29 @@ sizes and categories. The `main` category is named after the serial.
 
 ## Results
 
-The US build compares byte for byte with retail. PAL and Korea are measured against
-the US inventory using carry-over and verified regional builds of individual units.
-These totals do not establish full PAL or Korean executable links.
+| Regional image | Verified physical bytes | Unassigned bytes | Gaps |
+| --- | ---: | ---: | ---: |
+| PAL | 344,688 / 344,688 | 0 | 0 |
+| Korea | 345,952 / 345,952 | 0 | 0 |
+
+PAL and Korean data have no remaining gap. `D_pal_0049EFA8` /
+`D_pal_0049EFE8` and `D_kor_004A4B08` / `D_kor_004A4B48` are the software-key
+halves. Their words are generated locally from the retail image and are not
+committed.
+
+The US build compares byte for byte with retail. The following historical
+US-weighted comparisons do not establish full PAL or Korean executable links.
 
 | Release | Functions | Code bytes | Weighted data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,664 / 339,664 | 3,174 / 3,174 |
-| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 335,158 / 339,664 | 3,014 / 3,174 |
-| `SCKA_200.32` | 14,342 / 14,342 | 3,659,108 / 3,659,108 | 335,012 / 339,664 | 3,009 / 3,174 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 / 3,660,472 | 339,664 / 339,664 | 3,166 / 3,166 |
+| `SCES_520.33` | 14,342 / 14,342 | 3,658,540 / 3,658,540 | 338,904 / 339,664 | 3,139 / 3,166 |
+| `SCKA_200.32` | 14,342 / 14,342 | 3,659,108 / 3,659,108 | 338,561 / 339,664 | 3,119 / 3,166 |
+
+Of the 760 weighted bytes still unmatched in PAL, 70 belong to the US-only
+module retry diagnostic in `989snd_3` and 20 to the US-only CD error
+diagnostic in `FileHalPS2`. Neither string occurs in the PAL image. These
+US objects remain in the denominator; their absence is not a PAL link error.
 
 US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
 The table counts its identical linked bytes. The full report retains the raw score.
@@ -226,13 +329,13 @@ The two regional inventories each exclude six functions documented below.
 
 | Physical data status | PAL blocks (bytes) | Korean blocks (bytes) |
 | --- | --- | --- |
-| matched | 8,130 (323,833) | 8,195 (323,705) |
-| absent | 48 (1,201) | 68 (1,522) |
+| matched | 8,432 (327,389) | 8,399 (327,063) |
+| absent | 10 (500) | 10 (508) |
 | relocation | 0 (0) | 0 (0) |
-| unplaced | 163 (1,374) | 111 (1,474) |
-| ambiguous | 93 (820) | 72 (487) |
-| dangling | 14 (736) | 16 (868) |
-| unconfirmed | 19 (144) | 5 (52) |
+| unplaced | 20 (175) | 37 (385) |
+| ambiguous | 5 (44) | 20 (144) |
+| dangling | 0 (0) | 0 (0) |
+| unconfirmed | 0 (0) | 1 (8) |
 
 The VU1 programs at `0x00477AF0` and `0x0047BA70` are uploaded by
 `cVU1Man_RequestProg`. Headset output consumes the samples at `0x00495710`.
@@ -257,10 +360,45 @@ python -m unittest tests.test_region_progress
 
 The output is deterministic. Rerun the tool whenever `progress/report.json`
 or a `progress/<serial>/region_matches.json` is republished, so the region
-reports keep pace, and commit `progress/<serial>/report.json` and
+reports keep pace. A partial unit check requires a full check before
+regeneration. Keep all four JSON files in `progress/<serial>/` together with
 `config/<serial>/symbol_map.txt`.
 The workflow uploads the reports as `SCES_520.33_report` and
 `SCKA_200.32_report`.
+
+## Regional whole-image audit
+
+Run `python -m tools.pal_link_audit --compiler` from the repository root after
+regenerating the reports with a verified `build/SCUS_972.64`. It wraps a synthetic image using
+`config/SCES_520.33/elf_layout.json` and compares only the 808 bytes
+outside the load image to retail. It does not build a playable executable.
+Add `--serial SCKA_200.32` for the Korean layout and compiler objects.
+The tracker generator runs the full audit automatically for both releases.
+
+`build/region/SCES_520.33/link_audit.json` lists gaps as
+`[virtual_address, size, all_zero]`. The union of verified function
+extents covers 3,675,356 bytes, including regional-only functions. Another
+592 bytes match the three [excluded assembly routines](remaining_assembly.md)
+in the US link. They do not receive tracked function credit.
+
+The audit verifies 22 helper instances (8,280 bytes): ten by relocating
+direct calls and twelve by relinking compiler sections, including paired
+HI16/LO16 references. Both primary and additional instances must match.
+These checks do not establish original translation-unit ownership.
+
+The compiler pass verifies 12 supplemental functions (3,080 bytes) in PAL
+and 27 (5,692 bytes) in Korea, including both placements of `Utf8_CharSize`.
+Korea also has 27 helper instances (10,788 bytes). The full alignment pass
+requires the US build and regional objects from `region_match.py check`.
+Without `--compiler` the audit omits these checks and reports more gaps.
+The full PAL pass verifies 64,512 bytes of map or alignment padding and 4,424
+zero bytes within corresponding US input sections.
+
+PAL has 14,387/14,388 functions matched and 1,596 unverified file bytes.
+Korea has 14,410/14,415 functions matched and 3,940 unverified file bytes.
+The incremental update retains the previous padding and section coverage;
+only exact matches within previously unverified function ranges were added.
+These are coverage audits, not comparisons against independently linked ELFs.
 
 ## Functions absent from a region
 
@@ -280,7 +418,7 @@ of that region's totals, explicitly:
   listed once, and not credited) and leaves those functions and their bytes out of the
   region report: they are not in `units[].functions`, not in any total, and have status
   `not_in_region` in `symbol_map.txt`. The US report is not affected.
-* The region total is therefore **the US function list minus the functions absent from
+* The historical weighted total is **the US function list minus the functions absent from
   that executable**. PAL: 14,348 - 6 = 14,342 functions (3,658,540 code bytes); the six
   are SaveAgentWidget_Prepare and cMemCard_FileExists (inlined into matched callers),
   GuiEndGameObjectives_dtor_void and two string-compare template copies (PAL links one
@@ -294,9 +432,9 @@ of that region's totals, explicitly:
 
 ## Caveats
 
-* **Totals use the US inventory.** Code and data that exist only in a
-  region are not counted at all (the PAL and Korean images are 31 KB and
-  55 KB larger than US). Region totals are therefore US totals.
+* **Code totals are not ELF coverage.** US-derived entries retain their US
+  weights. Additional entries use regional sizes. Use the physical image
+  inventory for the byte union, not the sum of function sizes.
 * **Conservative counting.** A generic small function or data section with
   several identical copies stays unmatched unless its neighbours, its
   references or its resolved relocations pin it down. The same holds for a

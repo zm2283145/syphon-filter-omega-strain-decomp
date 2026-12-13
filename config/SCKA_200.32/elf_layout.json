@@ -1,0 +1,15 @@
+{
+  "comment": "Retail SCKA_200.32 container metadata. The program image must come from the Korean link.",
+  "entry": "0x00100008",
+  "e_flags": "0x20924000",
+  "image_size": "0x3EF780",
+  "loads": [
+    {"vaddr": "0x00100000", "memsz": "0x0", "flags": 6, "align": "0x10", "image": false},
+    {"vaddr": "0x00100000", "memsz": "0x4B3800", "flags": 7, "align": "0x80", "image": true},
+    {"vaddr": "0x005B3800", "memsz": "0x0", "flags": 6, "align": "0x10", "image": false},
+    {"vaddr": "0x01E68000", "memsz": "0x180000", "flags": 7, "align": "0x80", "image": false},
+    {"vaddr": "0x70000000", "memsz": "0x0", "flags": 6, "align": "0x10", "image": false}
+  ],
+  "comment_section": ["MW MIPS C Compiler (2.4.1.01)", "PlayStation2"],
+  "reginfo": {"gprmask": "0xF7FFFFFE", "cprmask": ["0x0", "0xFFFFFFFF", "0x0", "0x0"], "gp_value": "0x004F7570"}
+}

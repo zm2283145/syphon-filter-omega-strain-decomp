@@ -614,6 +614,8 @@ class UnitCheck:
         """(key, region address of the symbol or None, kind)."""
         name, value, size, bind, stype, shndx = self.obj.symbols[symidx]
         c, us = self.c, self.c.us
+        if self.unit == "data/kor" and re.fullmatch(r"D_kor_[0-9A-F]{8}", name):
+            return ("sym", name), int(name[-8:], 16), "region"
         if shndx == SHN_UNDEF or (bind in (1, 2) and name):
             if name in c.region_only:
                 return ("sym", name), c.region_only[name], "region"
@@ -1166,13 +1168,90 @@ def load_existing(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def switch_table(obj, image, function, start, address, size):
+    """Find a complete switch table by its owner, not MW's unstable @NNN label."""
+    if address < image.vaddr or address + size > image.end or address % 4:
+        return None
+    hits = []
+    for sec, relocs in obj.relocs.items():
+        if (obj.code[sec] or obj.types[sec] != 1 or obj.sizes[sec] != size
+                or size % 4 or sorted(off for off, _, _ in relocs) != list(range(0, size, 4))):
+            continue
+        targets = {sym for _, _, sym in relocs}
+        if len(targets) != 1 or any(kind != R32 for _, kind, _ in relocs):
+            continue
+        name, value, length, _, kind, code = obj.symbols[targets.pop()]
+        if name != function or kind != STT_FUNC or not obj.code[code]:
+            continue
+        # Every entry is a local instruction offset in this build's function.
+        if any(obj.word(sec, off) % 4 or obj.word(sec, off) >= length
+               or image.word(address + off) != start + obj.word(sec, off)
+               for off, _, _ in relocs):
+            continue
+        for off, kind, sym in obj.relocs.get(code, []):
+            lo = obj.pairs[code].get(off)
+            if (kind == HI16 and lo is not None and obj.symbols[sym][-1] == sec
+                    and value <= off < value + length and value <= lo < value + length
+                    and obj.symbols[sym][1] + addend(obj, code, off, kind, lo) == 0
+                    and rp.field_value(image, image.gp, start + off - value, kind,
+                                       start + lo - value) == address):
+                hits.append(sec)
+                break
+    return hits[0] if len(hits) == 1 else None
+
+
+def literal_loads(obj, image, function, start):
+    """Yield direct loads of complete initialized compiler literals."""
+    for name, value, length, _, kind, code in obj.symbols:
+        if name != function or kind != STT_FUNC or not length or not obj.code[code]:
+            continue
+        for off, rtype, sym in obj.relocs.get(code, []):
+            lo = obj.pairs[code].get(off)
+            if (rtype != HI16 or lo is None or not value <= off < value + length
+                    or not value <= lo < value + length):
+                continue
+            label, offset, n, _, stype, sec = obj.symbols[sym]
+            if (stype != 1 or not n or not re.fullmatch(r"@\d+", label)
+                    or obj.types[sec] != 1 or obj.code[sec] or offset + n > obj.sizes[sec]
+                    or addend(obj, code, off, rtype, lo) != 0):
+                continue
+            address = rp.field_value(image, image.gp, start + off - value, rtype, start + lo - value)
+            if image.vaddr <= address and address + n <= image.end:
+                yield address, n, label, sec, offset
+
+
+def referenced_literal(obj, image, function, start, address, size):
+    """Identify a whole compiler literal by its owner's linked address load."""
+    hits = {(label, sec, offset) for addr, n, label, sec, offset in literal_loads(obj, image, function, start)
+            if addr == address and n == size}
+    return hits.pop() if len(hits) == 1 else None
+
+
+def native_literals(checks, results):
+    """Verify regional literals without requiring a corresponding US object."""
+    rows = {}
+    for unit, checker in sorted(checks.items()):
+        for name, start in sorted(checker.placed.items()):
+            result = results[unit][name]
+            if result["status"] != "match" or (result["carry"] is None and checker.c.region_only.get(name) != start):
+                continue
+            for addr, size, label, sec, offset in literal_loads(checker.obj, checker.c.img, name, start):
+                if (addr, size) in rows or checker.check_data(label, size, addr) is not None:
+                    continue
+                rows[addr, size] = dict(region_address=f"0x{addr:08X}", size=size, unit=unit, owner=name)
+                if not offset:
+                    rows[addr, size]["align"] = checker.obj.aligns[sec]
+    return [rows[k] for k in sorted(rows)]
+
+
 def check_anchored_data(carry, checks, anchors, units):
     rows = []
     for anchor in anchors:
         us = int(anchor["us_address"], 16)
         region = int(anchor["region_address"], 16)
-        field = "section" if "section" in anchor else "symbol"
-        symbol = anchor[field]
+        field = next(key for key in rp.DATA_IDENTITIES if key in anchor)
+        key = anchor[field]
+        symbol = key["us"] if isinstance(key, dict) and field == "literal_function" else key
         block = carry.data_block(us)
         if block is None or block.us != us:
             sys.exit(f"{symbol}: US anchor {us:#010x} is not the start of a data block")
@@ -1182,7 +1261,34 @@ def check_anchored_data(carry, checks, anchors, units):
         if checker is None or checker.us_obj is None:
             sys.exit(f"{carry.serial}: {block.unit} {symbol}: missing US or region object")
         section = None
-        if field == "section":
+        region_size = anchor.get("region_size", block.size)
+        identity = symbol
+        if field in ("switch_function", "literal_function"):
+            owners = [b for name, _, _, _, b in checker.funcs if name == symbol and b is not None]
+            if len(owners) != 1 or symbol not in checker.placed:
+                sys.exit(f"{carry.serial}: {symbol}: no unique matched data owner")
+        if field == "literal_function":
+            owner = key["region"] if isinstance(key, dict) else symbol
+            if owner not in checker.placed:
+                sys.exit(f"{carry.serial}: {owner}: unmatched regional literal owner")
+            if owner != symbol:
+                i, j = us - carry.us.image.vaddr, region - carry.img.vaddr
+                if carry.us.image.bytes[i:i + block.size] != carry.img.bytes[j:j + region_size]:
+                    sys.exit(f"{carry.serial}: {symbol}: moved literal differs between builds")
+            source = referenced_literal(checker.us_obj, carry.us.image, symbol, owners[0].us, us, block.size)
+            target = referenced_literal(checker.obj, carry.img, owner, checker.placed[owner], region, region_size)
+            if (source is None or target is None
+                    or carry.us.sec_addr.get((checker.us_objname, source[1])) != us - source[2]):
+                sys.exit(f"{carry.serial}: {symbol}: literal or owner reference differs")
+            identity = target[0]
+        elif field == "switch_function":
+            source = switch_table(checker.us_obj, carry.us.image, symbol, owners[0].us, us, block.size)
+            section = switch_table(checker.obj, carry.img, symbol, checker.placed[symbol], region, region_size)
+            if (source is None or carry.us.sec_addr.get((checker.us_objname, source)) != us
+                    or section is None):
+                sys.exit(f"{carry.serial}: {symbol}: switch table or owner reference differs")
+            identity = checker.obj.sections[section]
+        elif field == "section":
             # GCC pools literals without an STT_OBJECT. Match by name in each
             # raw object; section indices can differ between compiler versions.
             raw = ObjX(ROOT / (carry.us.base_of[block.unit][:-2] + ".raw.o"))
@@ -1203,20 +1309,91 @@ def check_anchored_data(carry, checks, anchors, units):
             for name, offset, size, _, stype, sec in checker.us_obj.symbols
         ):
             sys.exit(f"{carry.serial}: {block.unit} {symbol}: US symbol does not cover the anchored block")
-        region_size = anchor.get("region_size", block.size)
-        why = checker.check_data(symbol, region_size, region, section=section)
+        why = checker.check_data(identity, region_size, region, section=section)
         if why:
             sys.exit(f"{carry.serial}: {block.unit} {symbol}: {why}")
         row = {"us_address": f"0x{us:08X}", "region_address": f"0x{region:08X}",
-               field: symbol, "size": block.size}
+               field: key, "size": block.size}
         if "region_size" in anchor:
             row["region_size"] = region_size
         rows.append(row)
     return rows
 
 
+# Retail initializers that are never committed (software key material). Region source
+# includes them from src/gamedata/<serial>/ (gitignored); each is a macro holding the
+# little-endian words at that address in the local retail executable.
+LOCAL_INITIALIZERS = {
+    "SCES_520.33": ("softkey.inc", [("PAL_SOFTWARE_KEY_0049EFA8", 0x0049EFA8, 64),
+                                    ("PAL_SOFTWARE_KEY_0049EFE8", 0x0049EFE8, 64)]),
+    "SCKA_200.32": ("softkey.inc", [("KOR_SOFTWARE_KEY_004A4B08", 0x004A4B08, 64),
+                                    ("KOR_SOFTWARE_KEY_004A4B48", 0x004A4B48, 64)]),
+}
+
+
+def write_local_initializers(carry):
+    """Generate the serial's local initializer include from its retail image."""
+    entry = LOCAL_INITIALIZERS.get(carry.serial)
+    if not entry:
+        return None
+    name, objects = entry
+    img = carry.img
+    lines = ["/* Generated by tools/region_match.py from the local retail executable. Do not commit. */"]
+    for macro, addr, size in objects:
+        if size % 4 or not (img.vaddr <= addr and addr + size <= img.end):
+            raise ValueError(f"{macro}: 0x{addr:08X}+{size} is outside the retail image")
+        words = ", ".join(f"0x{img.word(addr + i):08X}" for i in range(0, size, 4))
+        lines.append(f"#define {macro} {{{words}}}")
+    path = ROOT / "src" / "gamedata" / carry.serial / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = "\n".join(lines) + "\n"
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text, newline="\n")
+    return path
+
+
+def check_native_data(carry, outdir, tag):
+    """Compile regional data using the lobby data compiler and flags."""
+    write_local_initializers(carry)
+    template = "build/src/data/d_004976E0.raw.o"
+    argv = shlex.split(ninja_command(template) or "")
+    if argv[-3:] != ["-o", template, "src/data/d_004976E0.c"]:
+        raise ValueError("expected the direct MWCC lobby data compile command")
+    path = outdir / f"{tag}.o"
+    subprocess.run(argv[:-3] + [REGION_DEFINES[carry.serial], "-o", str(path), f"src/data/{tag}.c"],
+                   cwd=ROOT, check=True)
+    check = UnitCheck(carry, f"data/{tag}", path)
+    pattern = re.compile(fr"D_{tag}_[0-9A-F]{{8}}")
+    rows = []
+    for name, offset, size, _, kind, sec in check.obj.symbols:
+        if not sec or kind != 1:
+            continue
+        if (not pattern.fullmatch(name) or offset or not size
+                or check.obj.types[sec] != 1 or check.obj.sizes[sec] != size):
+            raise ValueError(f"expected a complete initialized regional object: {name}")
+        addr = int(name[-8:], 16)
+        if addr % check.obj.aligns[sec]:
+            raise ValueError(f"{name}: misaligned regional object")
+        error = check.check_data(name, size, addr)
+        if error:
+            raise ValueError(f"{name}: {error}")
+        targets = []
+        for off, _, sym in check.obj.relocs.get(sec, []):
+            label = check.obj.symbols[sym][0]
+            if not pattern.fullmatch(label):
+                raise ValueError(f"{name}: expected a regional object reference")
+            base = int(label[-8:], 16)
+            addend = check.obj.word(sec, off)
+            targets.append([base, addend] if addend else base)
+        rows.append(dict(symbol=name, size=size, targets=targets, align=check.obj.aligns[sec]))
+    if not rows:
+        raise ValueError("no regional data emitted")
+    return sorted(rows, key=lambda row: row["symbol"])
+
+
 def cmd_check(carry, units, jobs, out_json):
     serial = carry.serial
+    full_check = not units
     outdir = ROOT / "build" / "region" / serial
     anchors = rp.data_anchors(carry.cfg)
     if not units:
@@ -1327,6 +1504,11 @@ def cmd_check(carry, units, jobs, out_json):
                         data_matches.append(row)
         if anchors:
             doc["data_matches"] = sorted(data_matches, key=lambda x: int(x["us_address"], 16))
+        if full_check:
+            doc["native_literals"] = native_literals(checks, all_results)
+            doc["image_sha256"] = carry.cfg["sha256"]
+            tag = rp.NATIVE_TAGS[serial]
+            doc[f"{tag}_objects"] = check_native_data(carry, outdir, tag)
         doc["count"] = len(doc["matched"])
         doc["bytes"] = sum(m["size"] for m in doc["matched"])
         path.parent.mkdir(parents=True, exist_ok=True)

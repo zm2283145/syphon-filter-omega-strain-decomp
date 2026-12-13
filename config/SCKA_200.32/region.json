@@ -4,6 +4,11 @@
   "file": "SCKA_200.32",
   "size": 4127400,
   "sha256": "d3ff4a4e02f636d06863526d73f433cba061dcc81398c8673693bfc95467400c",
+  "native_data": {
+    "embedded": [["0x0010CD18", "0x0010CD40"], ["0x0010FBBC", "0x0010FBC0"]],
+    "tail": "0x004830EC",
+    "untracked_code": [["0x004E29B0", "0x004E29F8"]]
+  },
   "data_anchors": [
     {
       "symbol": "dat_00493470",
@@ -813,6 +818,1011 @@
       "region_address": "0x004E67C0",
       "evidence": "Matched mwInit passes this start and 0x004E6AF0 as the end to FunctionList_CallEach. All 204 entries are function relocations.",
       "region_size": 816
+    },
+    {
+      "switch_function": "GameFlow_StartMovie",
+      "us_address": "0x0049A980",
+      "region_address": "0x004A76B0",
+      "evidence": "Paired address load in GameFlow_StartMovie at 0x00130790; all 8 entries relocate to labels in the matched regional function.",
+      "region_size": 32
+    },
+    {
+      "switch_function": "NextFrame__8cMachineFv",
+      "us_address": "0x0049C500",
+      "region_address": "0x004A9AD0",
+      "evidence": "Paired address load in NextFrame__8cMachineFv at 0x001784E0; all 6 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "cHotbox_HandleExit",
+      "us_address": "0x0049C890",
+      "region_address": "0x004A9510",
+      "evidence": "Paired address load in cHotbox_HandleExit at 0x00170A30; all 19 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "cHotbox_HandleEnter",
+      "us_address": "0x0049C8E0",
+      "region_address": "0x004A9560",
+      "evidence": "Paired address load in cHotbox_HandleEnter at 0x00170F70; all 19 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "PlayerInput_Update",
+      "us_address": "0x004A7800",
+      "region_address": "0x004B42B0",
+      "evidence": "Paired address load in PlayerInput_Update at 0x002415B0; all 12 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "cGrenade_NextFrame",
+      "us_address": "0x004A7CC0",
+      "region_address": "0x004B4770",
+      "evidence": "Paired address load in cGrenade_NextFrame at 0x00250E00; all 6 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "GuiMessageBox_SetInfo",
+      "us_address": "0x004AB590",
+      "region_address": "0x004B8EC0",
+      "evidence": "Paired address load in GuiMessageBox_SetInfo at 0x002B4220; all 7 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "cGameFrontEnd_LobbyCreate",
+      "us_address": "0x004ACFC0",
+      "region_address": "0x004B8620",
+      "evidence": "Paired address load in cGameFrontEnd_LobbyCreate at 0x002A8840; all 8 entries relocate to labels in the matched regional function.",
+      "region_size": 32
+    },
+    {
+      "switch_function": "GuiLobbyScreen_PushLobbyScreen",
+      "us_address": "0x004B9B30",
+      "region_address": "0x004C6C40",
+      "evidence": "Paired address load in GuiLobbyScreen_PushLobbyScreen at 0x00344530; all 10 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "GuiNetMessages_MessageSelected",
+      "us_address": "0x004BA380",
+      "region_address": "0x004C72D0",
+      "evidence": "Paired address load in GuiNetMessages_MessageSelected at 0x0034EEE0; all 12 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "Language_FromSystem",
+      "us_address": "0x004BE4B0",
+      "region_address": "0x004CDC50",
+      "evidence": "Paired address load in Language_FromSystem at 0x00423B40; all 6 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "MemCard_MemCardMain",
+      "us_address": "0x004BED70",
+      "region_address": "0x004CE520",
+      "evidence": "Paired address load in MemCard_MemCardMain at 0x00434210; all 10 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "GuiInterfaceDecorator_onMessage",
+      "us_address": "0x004BF030",
+      "region_address": "0x004CE820",
+      "evidence": "Paired address load in GuiInterfaceDecorator_onMessage at 0x0043DBD0; all 15 entries relocate to labels in the matched regional function."
+    },
+    {
+      "switch_function": "SFOLobby_GetErrorDetails",
+      "us_address": "0x004C1810",
+      "region_address": "0x004CB3A0",
+      "evidence": "Paired address load in SFOLobby_GetErrorDetails at 0x0038C6A0; all 65 entries relocate to labels in the matched regional function.",
+      "region_size": 260
+    },
+    {
+      "switch_function": "GuiStartMenu_ActivateOption",
+      "us_address": "0x004C1C40",
+      "region_address": "0x004C9B70",
+      "evidence": "Paired address load in GuiStartMenu_ActivateOption at 0x00376C80; all 8 entries relocate to labels in the matched regional function.",
+      "region_size": 32
+    },
+    {
+      "switch_function": "GuiGameCanvas_onMessage",
+      "us_address": "0x004C2960",
+      "region_address": "0x004D0AA0",
+      "evidence": "Paired address load in GuiGameCanvas_onMessage at 0x0047B050; all 10 entries relocate to labels in the matched regional function."
+    },
+    {
+      "symbol": "D_004E1B04",
+      "us_address": "0x004E1B04",
+      "region_address": "0x004EF574",
+      "evidence": "Fixed 0x01E68000 word and zero padding exactly between matched D_004E1B00 and D_004E1B80.",
+      "region_size": 12
+    },
+    {
+      "symbol": "D_004B4980",
+      "us_address": "0x004B4980",
+      "region_address": "0x004C17C0",
+      "evidence": "Between matched D_004B4948 and D_004B49A0. Five pointers reference the preceding five arrays."
+    },
+    {
+      "symbol": "D_004D9050",
+      "us_address": "0x004D9050",
+      "region_address": "0x004E6B00",
+      "evidence": "Between matched D_004D9040 and D_004D9060. The type descriptor points 16 bytes into D_004980D8."
+    },
+    {
+      "symbol": "D_0049F550",
+      "us_address": "0x0049F550",
+      "region_address": "0x004AC2C0",
+      "evidence": "Localized SNDVAG format follows matched %s.VPK and starts the 64-byte pair before ZMEDIA music."
+    },
+    {
+      "symbol": "D_004E0B40",
+      "us_address": "0x004E0B40",
+      "region_address": "0x004EE710",
+      "evidence": "GuiWidget dispatch table between D_004E0B20 and the matched guiDecorator section at 0x004EE770; all 21 method pointers checked.",
+      "region_size": 96
+    },
+    {
+      "symbol": "D_004E1D00",
+      "us_address": "0x004E1D00",
+      "region_address": "0x004EF700",
+      "evidence": "Paired descriptors between matched D_004E1CF4 and D_004E1D18 reference offsets 0x20 and 0x120 in the verified D_004B4EE8 table."
+    },
+    {
+      "symbol": "D_004E1D08",
+      "us_address": "0x004E1D08",
+      "region_address": "0x004EF708",
+      "evidence": "Paired descriptors between matched D_004E1CF4 and D_004E1D18 reference offsets 0x20 and 0x120 in the verified D_004B4EE8 table."
+    },
+    {
+      "symbol": "D_004979B0",
+      "us_address": "0x004979B0",
+      "region_address": "0x004A47F8",
+      "evidence": "Unique 56-byte sequence at US 0x004979B0 and regional 0x004A47F8, offset 0x0."
+    },
+    {
+      "symbol": "D_004A8D60",
+      "us_address": "0x004A8D60",
+      "region_address": "0x004C5650",
+      "evidence": "Unique receive-buffer diagnostic between sceSifMCallRpc and rom0:ROMVER, including all trailing padding.",
+      "region_size": 56
+    },
+    {
+      "symbol": "D_004C2BC4",
+      "us_address": "0x004C2BC4",
+      "region_address": "0x004D0D24",
+      "evidence": "Two GuiCanvas names and GuiWidget between the end of D_004C2BB0 plus two alignment bytes and inventory.cc.",
+      "region_size": 52
+    },
+    {
+      "symbol": "D_004AAD98",
+      "us_address": "0x004AAD98",
+      "region_address": "0x004B7D10",
+      "evidence": "Two allocator.hh entries between the matched 16-byte D_004BEFA0 and GuiOnlineConnect.",
+      "region_size": 32
+    },
+    {
+      "symbol": "D_0049C4E8",
+      "us_address": "0x0049C4E8",
+      "region_address": "0x004A9AA0",
+      "evidence": "Unique BOOT_AS_SERVER literal, including padding up to HOST_ABORT_M.",
+      "region_size": 16
+    },
+    {
+      "symbol": "D_004AAC28",
+      "us_address": "0x004AAC28",
+      "region_address": "0x004B7B60",
+      "evidence": "Unique dnas_grp immediately after cancel_grp and before the two-line format string.",
+      "region_size": 16
+    },
+    {
+      "symbol": "D_004BED10",
+      "us_address": "0x004BED10",
+      "region_address": "0x004CE4B8",
+      "evidence": "Regional memory-card directory for this disc serial between SFO.CFG and icon.sys."
+    },
+    {
+      "symbol": "D_004BE228",
+      "us_address": "0x004BE228",
+      "region_address": "0x004CD9B0",
+      "evidence": "Unique NetObj.cc between matched D_004BE220 and D_004BE240.",
+      "region_size": 16
+    },
+    {
+      "symbol": "D_004BEE40",
+      "us_address": "0x004BEE40",
+      "region_address": "0x004CE600",
+      "evidence": "KOREAN follows RUSSIAN in the 16-byte gap between JAPANESE and the matched language table."
+    },
+    {
+      "symbol": "D_0048A140",
+      "us_address": "0x0048A140",
+      "region_address": "0x004966D0",
+      "evidence": "Matched function at US 0x00173980 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048A150",
+      "us_address": "0x0048A150",
+      "region_address": "0x004966E0",
+      "evidence": "Matched function at US 0x00179540 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048BA20",
+      "us_address": "0x0048BA20",
+      "region_address": "0x004980E0",
+      "evidence": "Matched function at US 0x0029F5E0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048BC18",
+      "us_address": "0x0048BC18",
+      "region_address": "0x00498690",
+      "evidence": "Matched function at US 0x002AA200 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048BC20",
+      "us_address": "0x0048BC20",
+      "region_address": "0x00498698",
+      "evidence": "Matched function at US 0x002AA200 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C370",
+      "us_address": "0x0048C370",
+      "region_address": "0x004983B8",
+      "evidence": "Matched function at US 0x002CD1B0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C378",
+      "us_address": "0x0048C378",
+      "region_address": "0x004983C0",
+      "evidence": "Matched function at US 0x002CD1B0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C398",
+      "us_address": "0x0048C398",
+      "region_address": "0x0049F4F0",
+      "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C3A0",
+      "us_address": "0x0048C3A0",
+      "region_address": "0x0049F4F8",
+      "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C3A4",
+      "us_address": "0x0048C3A4",
+      "region_address": "0x0049F4FC",
+      "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C3A8",
+      "us_address": "0x0048C3A8",
+      "region_address": "0x0049F500",
+      "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C3AC",
+      "us_address": "0x0048C3AC",
+      "region_address": "0x0049F504",
+      "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C3B8",
+      "us_address": "0x0048C3B8",
+      "region_address": "0x0049F510",
+      "evidence": "Matched function at US 0x002D09B8 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C400",
+      "us_address": "0x0048C400",
+      "region_address": "0x0049F558",
+      "evidence": "Matched function at US 0x002CF048 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C40C",
+      "us_address": "0x0048C40C",
+      "region_address": "0x0049F564",
+      "evidence": "Matched function at US 0x002CEBC0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C410",
+      "us_address": "0x0048C410",
+      "region_address": "0x0049F568",
+      "evidence": "Matched function at US 0x002CEBE0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_0048C414",
+      "us_address": "0x0048C414",
+      "region_address": "0x0049F56C",
+      "evidence": "Matched function at US 0x002CF078 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00491470",
+      "us_address": "0x00491470",
+      "region_address": "0x0049DAB8",
+      "evidence": "Matched function at US 0x003241C8 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00491474",
+      "us_address": "0x00491474",
+      "region_address": "0x0049DABC",
+      "evidence": "Matched function at US 0x003241C8 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00491478",
+      "us_address": "0x00491478",
+      "region_address": "0x0049DAC0",
+      "evidence": "Matched function at US 0x003241C8 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "dat_00492F60",
+      "us_address": "0x00492F60",
+      "region_address": "0x004A4960",
+      "evidence": "Matched function at US 0x003688C0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00492F68",
+      "us_address": "0x00492F68",
+      "region_address": "0x004A0060",
+      "evidence": "Matched function at US 0x0036B070 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497BF0",
+      "us_address": "0x00497BF0",
+      "region_address": "0x004A4AE8",
+      "evidence": "Matched function at US 0x004651F0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497BF8",
+      "us_address": "0x00497BF8",
+      "region_address": "0x004A4AF0",
+      "evidence": "Matched function at US 0x00465FA0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "dat_00497CB0",
+      "us_address": "0x00497CB0",
+      "region_address": "0x0049F620",
+      "evidence": "Matched function at US 0x0046DFD0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497CC8",
+      "us_address": "0x00497CC8",
+      "region_address": "0x0049F638",
+      "evidence": "Matched function at US 0x00468500 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497CCC",
+      "us_address": "0x00497CCC",
+      "region_address": "0x0049F63C",
+      "evidence": "Matched function at US 0x00468500 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497CF0",
+      "us_address": "0x00497CF0",
+      "region_address": "0x0049F660",
+      "evidence": "Matched function at US 0x004689F8 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497CF4",
+      "us_address": "0x00497CF4",
+      "region_address": "0x0049F664",
+      "evidence": "Matched function at US 0x00468500 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D00",
+      "us_address": "0x00497D00",
+      "region_address": "0x0049F670",
+      "evidence": "Matched function at US 0x0046B140 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D04",
+      "us_address": "0x00497D04",
+      "region_address": "0x0049F674",
+      "evidence": "Matched function at US 0x00469260 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D08",
+      "us_address": "0x00497D08",
+      "region_address": "0x0049F678",
+      "evidence": "Matched function at US 0x00469318 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D0C",
+      "us_address": "0x00497D0C",
+      "region_address": "0x0049F67C",
+      "evidence": "Matched function at US 0x00469458 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D10",
+      "us_address": "0x00497D10",
+      "region_address": "0x0049F680",
+      "evidence": "Matched function at US 0x00469670 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D14",
+      "us_address": "0x00497D14",
+      "region_address": "0x0049F684",
+      "evidence": "Matched function at US 0x00469510 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D18",
+      "us_address": "0x00497D18",
+      "region_address": "0x0049F688",
+      "evidence": "Matched function at US 0x004695C8 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D1C",
+      "us_address": "0x00497D1C",
+      "region_address": "0x0049F68C",
+      "evidence": "Matched function at US 0x004693B8 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D30",
+      "us_address": "0x00497D30",
+      "region_address": "0x0049F6A0",
+      "evidence": "Matched function at US 0x004698D0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497D34",
+      "us_address": "0x00497D34",
+      "region_address": "0x0049F6A4",
+      "evidence": "Matched function at US 0x00469A38 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497E20",
+      "us_address": "0x00497E20",
+      "region_address": "0x0049F790",
+      "evidence": "Matched function at US 0x00467DD0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_00497E34",
+      "us_address": "0x00497E34",
+      "region_address": "0x0049F7A4",
+      "evidence": "Matched function at US 0x0046AE58 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "@816",
+      "us_address": "0x0049CAE8",
+      "region_address": "0x004A7D70",
+      "evidence": "Matched function at US 0x001762C0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "@959",
+      "us_address": "0x0049CAF8",
+      "region_address": "0x004A7D80",
+      "evidence": "Matched function at US 0x001765B0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_004ABE68",
+      "us_address": "0x004ABE68",
+      "region_address": "0x004B97B8",
+      "evidence": "Matched function at US 0x002B0C50 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_004B8D80",
+      "us_address": "0x004B8D80",
+      "region_address": "0x004C5E88",
+      "evidence": "Matched function at US 0x0032AED0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_004BEF90",
+      "us_address": "0x004BEF90",
+      "region_address": "0x004B7CF0",
+      "evidence": "Matched function at US 0x004145A0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "D_004C28C8",
+      "us_address": "0x004C28C8",
+      "region_address": "0x004D09E8",
+      "evidence": "Matched function at US 0x00464BB0 references this object start at the corresponding linked instruction. All matched callers agree."
+    },
+    {
+      "symbol": "@406",
+      "us_address": "0x004A4A18",
+      "region_address": "0x004B1748",
+      "evidence": "GameGOBJ.hh copy 1 of five; the last four have distinct matched code references, with D_004A4A44 and D_004A4A64 bounding copies four and five."
+    },
+    {
+      "symbol": "D_004A4A28",
+      "us_address": "0x004A4A28",
+      "region_address": "0x004B1758",
+      "evidence": "GameGOBJ.hh copy 2 of five; the last four have distinct matched code references, with D_004A4A44 and D_004A4A64 bounding copies four and five."
+    },
+    {
+      "symbol": "D_004A4A38",
+      "us_address": "0x004A4A38",
+      "region_address": "0x004B1768",
+      "evidence": "GameGOBJ.hh copy 3 of five; the last four have distinct matched code references, with D_004A4A44 and D_004A4A64 bounding copies four and five."
+    },
+    {
+      "symbol": "D_004A4A48",
+      "us_address": "0x004A4A48",
+      "region_address": "0x004B1778",
+      "evidence": "GameGOBJ.hh copy 4 of five; the last four have distinct matched code references, with D_004A4A44 and D_004A4A64 bounding copies four and five."
+    },
+    {
+      "symbol": "D_004A4A58",
+      "us_address": "0x004A4A58",
+      "region_address": "0x004B1788",
+      "evidence": "GameGOBJ.hh copy 5 of five; the last four have distinct matched code references, with D_004A4A44 and D_004A4A64 bounding copies four and five."
+    },
+    {
+      "symbol": "D_004937C0",
+      "us_address": "0x004937C0",
+      "region_address": "0x004A08B0",
+      "evidence": "Paired descriptors immediately before D_004937E0; both share the two interior pointers into D_00481030."
+    },
+    {
+      "symbol": "D_004937D0",
+      "us_address": "0x004937D0",
+      "region_address": "0x004A08C0",
+      "evidence": "Paired descriptors immediately before D_004937E0; both share the two interior pointers into D_00481030."
+    },
+    {
+      "symbol": "D_004E1D28",
+      "us_address": "0x004E1D28",
+      "region_address": "0x004EF728",
+      "evidence": "Interior table pointer between matched neighbors in the runtime pointer array. Base and byte offset verified by relocation."
+    },
+    {
+      "symbol": "D_004E1D30",
+      "us_address": "0x004E1D30",
+      "region_address": "0x004EF730",
+      "evidence": "Interior table pointer between matched neighbors in the runtime pointer array. Base and byte offset verified by relocation."
+    },
+    {
+      "symbol": "D_004E1D5C",
+      "us_address": "0x004E1D5C",
+      "region_address": "0x004EF75C",
+      "evidence": "Interior table pointer between matched neighbors in the runtime pointer array. Base and byte offset verified by relocation."
+    },
+    {
+      "symbol": "D_004BBC58",
+      "us_address": "0x004BBC58",
+      "region_address": "0x004CFFD0",
+      "evidence": "Linked reference to onGainFocus between D_004BBC48 and D_004BBC70.",
+      "region_size": 16
+    },
+    {
+      "symbol": "D_00489CB0",
+      "us_address": "0x00489CB0",
+      "region_address": "0x004962C8",
+      "evidence": "Linked reference between D_00489CA8 and D_00489CC0, with eight bytes before the pointer table.",
+      "region_size": 8
+    },
+    {
+      "symbol": "FlashDazzleSize",
+      "us_address": "0x00497A20",
+      "region_address": "0x004A4868",
+      "evidence": "GetAttenDist references this float between US 0x00497A18 and 0x00497A30, with eight bytes before the next table.",
+      "region_size": 8
+    },
+    {
+      "symbol": "D_004A8C30",
+      "us_address": "0x004A8C30",
+      "region_address": "0x004B5960",
+      "evidence": "AIMsgs.hh copy 1 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8C40",
+      "us_address": "0x004A8C40",
+      "region_address": "0x004B5970",
+      "evidence": "AIMsgs.hh copy 2 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8C50",
+      "us_address": "0x004A8C50",
+      "region_address": "0x004B5980",
+      "evidence": "AIMsgs.hh copy 3 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8C60",
+      "us_address": "0x004A8C60",
+      "region_address": "0x004B5990",
+      "evidence": "AIMsgs.hh copy 4 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8C70",
+      "us_address": "0x004A8C70",
+      "region_address": "0x004B59A0",
+      "evidence": "AIMsgs.hh copy 5 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8C80",
+      "us_address": "0x004A8C80",
+      "region_address": "0x004B59B0",
+      "evidence": "AIMsgs.hh copy 6 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8C90",
+      "us_address": "0x004A8C90",
+      "region_address": "0x004B59C0",
+      "evidence": "AIMsgs.hh copy 7 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8CA0",
+      "us_address": "0x004A8CA0",
+      "region_address": "0x004B59D0",
+      "evidence": "AIMsgs.hh copy 8 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8CB0",
+      "us_address": "0x004A8CB0",
+      "region_address": "0x004B59E0",
+      "evidence": "AIMsgs.hh copy 9 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8CC0",
+      "us_address": "0x004A8CC0",
+      "region_address": "0x004B59F0",
+      "evidence": "AIMsgs.hh copy 10 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8CD0",
+      "us_address": "0x004A8CD0",
+      "region_address": "0x004B5A00",
+      "evidence": "AIMsgs.hh copy 11 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A8CE0",
+      "us_address": "0x004A8CE0",
+      "region_address": "0x004B5A10",
+      "evidence": "AIMsgs.hh copy 12 of twelve. Independent matched caller reference confirms its position in the Korean sequence."
+    },
+    {
+      "symbol": "D_004A97A8",
+      "us_address": "0x004A97A8",
+      "region_address": "0x004B6498",
+      "evidence": "GuiAccountLogin KEYBOARD between GuiKeyboard and buttoncircle.",
+      "region_size": 16
+    },
+    {
+      "symbol": "D_004AA378",
+      "us_address": "0x004AA378",
+      "region_address": "0x004B7190",
+      "evidence": "KEYBOARD between matched GuiKeyboard and GuiMissionSetup.",
+      "region_size": 16
+    },
+    {
+      "symbol": "D_0049AA18",
+      "us_address": "0x0049AA18",
+      "region_address": "0x004A7748",
+      "evidence": "Fallback quit title in game_9, immediately before HOST_LEFTGAME."
+    },
+    {
+      "symbol": "D_0049C4B8",
+      "us_address": "0x0049C4B8",
+      "region_address": "0x004A9A68",
+      "evidence": "QuitBox selects MC_ALERT after eqmodify in the machine string group."
+    },
+    {
+      "symbol": "D_0049C4C8",
+      "us_address": "0x0049C4C8",
+      "region_address": "0x004A9A90",
+      "evidence": "DoQuit title GAME_DISCONNECT follows the localized message and precedes BOOT_AS_SERVER."
+    },
+    {
+      "symbol": "D_0049C4D8",
+      "us_address": "0x0049C4D8",
+      "region_address": "0x004A9A78",
+      "evidence": "DoQuit message HOST_LOST_NET is stored before the title in this build.",
+      "region_size": 24
+    },
+    {
+      "symbol": "D_0049D8F0",
+      "us_address": "0x0049D8F0",
+      "region_address": "0x004AA630",
+      "evidence": "FlakJacket callout after G_TASER_BODY, before F_LADDER_M."
+    },
+    {
+      "symbol": "D_004A8210",
+      "us_address": "0x004A8210",
+      "region_address": "0x004B4F40",
+      "evidence": "Second FlakJacket callout between Tazer_Line_glo1 and vector length diagnostic."
+    },
+    {
+      "symbol": "D_004A4620",
+      "us_address": "0x004A4620",
+      "region_address": "0x004B1350",
+      "evidence": "Elevator floor label format passed to sprintf by GameGOBJ_29, immediately before %s."
+    },
+    {
+      "symbol": "D_004BF9D0",
+      "us_address": "0x004BF9D0",
+      "region_address": "0x004CF1C0",
+      "evidence": "DME host-change callback title GAME_DISCONNECT immediately before HOST_LOST."
+    },
+    {
+      "symbol": "D_004BFA18",
+      "us_address": "0x004BFA18",
+      "region_address": "0x004CF200",
+      "evidence": "AbortJoin title MC_ALERT between Foo and F_TO_CREATEGAME.",
+      "region_size": 16
+    },
+    {
+      "symbol": "D_004BE320",
+      "us_address": "0x004BE320",
+      "region_address": "0x004CDAB0",
+      "evidence": "NetObj send failure uses MC_ALERT instead of NET_ERROR immediately before D_004BE330."
+    },
+    {
+      "symbol": "@186",
+      "us_address": "0x004A9350",
+      "region_address": "0x004B5FC8",
+      "evidence": "Unique Backpack_InUse localization key in netBackpackMsg immediately before D_004A9368.",
+      "region_size": 15
+    },
+    {
+      "symbol": "D_004A9920",
+      "us_address": "0x004A9920",
+      "region_address": "0x004B6620",
+      "evidence": "TITLE_K between GuiTitleScreen and GuiAgentSave.",
+      "region_size": 8
+    },
+    {
+      "symbol": "D_004A9D28",
+      "us_address": "0x004A9D28",
+      "region_address": "0x004B6AA8",
+      "evidence": "TITLE_K after GuiAgentLoad screen name D_004A9D18, before MC_ALERT.",
+      "region_size": 8
+    },
+    {
+      "symbol": "@670",
+      "us_address": "0x004AA358",
+      "region_address": "0x004B7178",
+      "evidence": "GuiCommandCenter TITLE_K between GuiTitleScreen and GuiKeyboard.",
+      "region_size": 8
+    },
+    {
+      "symbol": "@136",
+      "us_address": "0x004AA760",
+      "region_address": "0x004B7580",
+      "evidence": "GuiGameOptions TITLE_K between GuiTitleScreen and ToKick.",
+      "region_size": 8
+    },
+    {
+      "symbol": "D_004AAEE8",
+      "us_address": "0x004AAEE8",
+      "region_address": "0x004B7E68",
+      "evidence": "TITLE_K follows matched GuiOnlineOfflineSelect screen name D_004AAED8.",
+      "region_size": 8
+    },
+    {
+      "symbol": "D_004AD010",
+      "us_address": "0x004AD010",
+      "region_address": "0x004B8680",
+      "evidence": "Front-end TITLE_K between GuiTitleScreen and GuiCommandCenter."
+    },
+    {
+      "symbol": "@35",
+      "us_address": "0x004BDFD8",
+      "region_address": "0x004CD768",
+      "evidence": "Lowercase memcard.hh between matched D_004BDFD4 and D_004BDFE4."
+    },
+    {
+      "symbol": "D_004BE430",
+      "us_address": "0x004BE430",
+      "region_address": "0x004CDBC8",
+      "evidence": "Japanese and Korean language codes followed by alignment fill up to globalization.cc.",
+      "region_size": 24
+    },
+    {
+      "symbol": "D_00493A40",
+      "us_address": "0x00493A40",
+      "region_address": "0x004A0B30",
+      "evidence": "Eight language code pointers ending with J and K immediately before D_00493A60."
+    },
+    {
+      "symbol": "D_0048C260",
+      "us_address": "0x0048C260",
+      "region_address": "0x004982A0",
+      "evidence": "Twelve configuration keys starting with MUIS_DNS and ending with ALT_MAS_PORT before D_0048C290."
+    },
+    {
+      "us_address": "0x004928EC",
+      "region_address": "0x0049F1AC",
+      "evidence": "Four bytes of alignment fill between D_004928E8 and the _HAIR_ table.",
+      "symbol": "D_004928EC",
+      "region_size": 4
+    },
+    {
+      "us_address": "0x00492F70",
+      "region_address": "0x004A0068",
+      "evidence": "XLib Draw Batch pointer and zero word immediately before the table starting at 14.",
+      "symbol": "D_00492F70",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x00494010",
+      "region_address": "0x004A1108",
+      "evidence": "Unique product directory pointer following the separate SFO.CFG descriptor and preceding the character map.",
+      "symbol": "D_00494010",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x004A9340",
+      "region_address": "0x004B5FC0",
+      "evidence": "One followed by fill between D_004A9338 and the Backpack_InUse key.",
+      "symbol": "D_004A9340",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x004A9D80",
+      "region_address": "0x004B6B18",
+      "evidence": "Eight zero bytes bounded by .agt and Updating agents to new format.",
+      "symbol": "D_004A9D80",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x004AB980",
+      "region_address": "0x004B90B8",
+      "evidence": "Percent-d fraction format fills the gap from D_004AB978 to D_004AB990.",
+      "symbol": "D_004AB980",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x004A3FE0",
+      "region_address": "0x004B0D10",
+      "evidence": "End-level callback copies HOST_ABORTGAME in place of HOST_LEFTGAME.",
+      "literal_function": "cEndLevelMsg_NetEndLevelCallback",
+      "region_size": 15
+    },
+    {
+      "us_address": "0x00492BB0",
+      "region_address": "0x0049DAA8",
+      "evidence": "sceBInetGetVersionStringPtr references this descriptor pointing at the matched SDK version string.",
+      "symbol": "dat_00492BB0"
+    },
+    {
+      "us_address": "0x0048ACC8",
+      "region_address": "0x004972E8",
+      "evidence": "Player multiplier in gameGobjController between D_0048ACC0 and D_0048ACD0.",
+      "symbol": "D_0048ACC8"
+    },
+    {
+      "us_address": "0x004926A0",
+      "region_address": "0x0049EF50",
+      "evidence": "GuiKeyboard_onAdd down-neighbour table with all five relocated rows and terminator.",
+      "symbol": "D_004926A0"
+    },
+    {
+      "us_address": "0x004AA780",
+      "region_address": "0x004B7598",
+      "evidence": "Aligned zero pair between the end of D_004AA778 and KickMessageSend.",
+      "symbol": "D_004AA780",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x004ABE78",
+      "region_address": "0x004B97C8",
+      "evidence": "GuiZeusShell in the aligned gap between the same matched neighbors as US.",
+      "symbol": "@5"
+    },
+    {
+      "us_address": "0x004AAC90",
+      "region_address": "0x004B7BE0",
+      "evidence": "GuiOnlineConnect_onAdd references the same callout, GuiWidget and DNASLOGO sequence after the added prompt.",
+      "literal_function": "GuiOnlineConnect_onAdd"
+    },
+    {
+      "us_address": "0x004AAC98",
+      "region_address": "0x004B7BE8",
+      "evidence": "GuiOnlineConnect_onAdd references the same callout, GuiWidget and DNASLOGO sequence after the added prompt.",
+      "literal_function": "GuiOnlineConnect_onAdd"
+    },
+    {
+      "us_address": "0x004AACA8",
+      "region_address": "0x004B7BF8",
+      "evidence": "GuiOnlineConnect_onAdd references the same callout, GuiWidget and DNASLOGO sequence after the added prompt.",
+      "literal_function": "GuiOnlineConnect_onAdd"
+    },
+    {
+      "us_address": "0x004B8D90",
+      "region_address": "0x004C5E98",
+      "evidence": "GuiKeyboard_IsClass loads this class literal, distinct from the GetClassName copy.",
+      "literal_function": "GuiKeyboard_IsClass"
+    },
+    {
+      "us_address": "0x004C0DC0",
+      "region_address": "0x004CA920",
+      "evidence": "LaunchNetGui selects the Korean NTGUI2CK executable path.",
+      "literal_function": "SFOLobby_ConfigLaunchNetGui"
+    },
+    {
+      "us_address": "0x00497720",
+      "region_address": "0x0049FCF0",
+      "evidence": "Unique descriptor for matched D_004C0D48, D_004C0D50; every pointer and padding word verified.",
+      "symbol": "D_00497720"
+    },
+    {
+      "us_address": "0x00476ABC",
+      "region_address": "0x004830EC",
+      "evidence": "Alignment fill from the end of the last matched SDK function (0x00482FD4 + 0x118) to D_00476B00 at 0x00483100.",
+      "symbol": "D_00476ABC",
+      "region_size": 20
+    },
+    {
+      "us_address": "0x0048C250",
+      "region_address": "0x00498290",
+      "evidence": "Two flag pairs fill the gap between gameFrontEnd_4 data and the twelve configuration key pointers.",
+      "symbol": "D_0048C250"
+    },
+    {
+      "us_address": "0x004BB940",
+      "region_address": "0x004D0668",
+      "evidence": "GuiAgentInfo looks up buttoncircle after the added select prompt and before navigate.",
+      "symbol": "D_004BB940",
+      "region_size": 16
+    },
+    {
+      "us_address": "0x004BB948",
+      "region_address": "0x004D0678",
+      "evidence": "GuiAgentInfo navigation prompt between buttoncircle and D_004BB958.",
+      "symbol": "D_004BB948"
+    },
+    {
+      "us_address": "0x004C1B18",
+      "region_address": "0x004C9A28",
+      "evidence": "Start menu buttoncircle replaces buttonx after GuiStartMenuBackdrop and before select.",
+      "symbol": "D_004C1B18",
+      "region_size": 13
+    },
+    {
+      "us_address": "0x0049C538",
+      "region_address": "0x004A9B08",
+      "evidence": "StringPool_Load formats ROOT with the language suffix as in PAL.",
+      "literal_function": "StringPool_Load",
+      "region_size": 7
+    },
+    {
+      "us_address": "0x0048B2F0",
+      "region_address": "0x004961A8",
+      "evidence": "cMachine_ctor passes the console version immediately before GAMEDATA.",
+      "literal_function": "cMachine_ctor"
+    },
+    {
+      "us_address": "0x004AD0A8",
+      "region_address": "0x004B8718",
+      "evidence": "FrontEnd_CreateCanvas opens the sole PAL interface archive after BOOT_VIDEOMODE and before the FRONTEND format.",
+      "symbol": "D_004AD0A8"
+    },
+    {
+      "us_address": "0x0048B2F8",
+      "region_address": "0x004961B0",
+      "evidence": "DestroySkeletons loads GAMEDATA immediately after the aligned console version.",
+      "literal_function": "cGameSystem_DestroySkeletons"
+    },
+    {
+      "us_address": "0x004BC680",
+      "region_address": "0x004CBEE8",
+      "evidence": "libinit moves the identical MC2_S1.IRX load from the memory-card loader to the pad and sound loader.",
+      "literal_function": {
+        "us": "Iop_LoadMcUsbModules",
+        "region": "Iop_LoadPadSoundModules"
+      }
+    },
+    {
+      "us_address": "0x0049C044",
+      "region_address": "0x004A8FF8",
+      "evidence": "Complete word-aligned fill between allocator.hh and NetObjectMgr.hh up to the next 16-byte boundary.",
+      "symbol": "D_0049C044",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x004BF024",
+      "region_address": "0x004CE81C",
+      "evidence": "Complete word-aligned fill between GuiCanvas and the guiInterfaceDecorator switch table up to the next 16-byte boundary.",
+      "symbol": "D_004BF024",
+      "region_size": 4
+    },
+    {
+      "us_address": "0x0048B020",
+      "region_address": "0x00497648",
+      "evidence": "The load in the matched counterpart of US 0x0025FBB0 selects 2 followed by a zero word between the two descriptor arrays.",
+      "symbol": "D_0048B020",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x00492EB8",
+      "region_address": "0x0049FC38",
+      "evidence": "String_Replace_35FAC0 loads the in-place terminator after the grow terminator, ending at the value_weaponname descriptor.",
+      "symbol": "D_00492EB8",
+      "region_size": 8
+    },
+    {
+      "us_address": "0x00497BD8",
+      "region_address": "0x004A4A28",
+      "evidence": "GuiEndGameStatistics_PlayQuips passes this distinct zero entry to vector push_back; it is not the String_Replace_35FAC0 terminator.",
+      "symbol": "D_00497BD8"
     }
   ]
 }

@@ -1,0 +1,2 @@
+# Start and exclusive end, hex. Excludes surrounding alignment.
+41ED90 41F394

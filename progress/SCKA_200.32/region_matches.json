@@ -330,7 +330,7 @@
   {
    "name": "cGameSystem_CreatePlayerCameraAndScene",
    "symbol": "cGameSystem_CreatePlayerCameraAndScene",
-   "unit": "SFOGame/Source/game_27",
+   "unit": "SFOGame/Source/game_3",
    "region_address": "0x00132F20",
    "us_address": "0x00132BC0",
    "size": 608,
@@ -1131,7 +1131,7 @@
   {
    "name": "cElevatorGOBJ_OutsideDoorsAreOpen",
    "symbol": "cElevatorGOBJ_OutsideDoorsAreOpen",
-   "unit": "SFOGame/Source/GameGOBJ_24",
+   "unit": "SFOGame/Source/GameGOBJ_4",
    "region_address": "0x00214840",
    "us_address": "0x00213FE0",
    "size": 160,
@@ -1140,7 +1140,7 @@
   {
    "name": "cElevatorGOBJ_InsideDoorsAreOpen",
    "symbol": "cElevatorGOBJ_InsideDoorsAreOpen",
-   "unit": "SFOGame/Source/GameGOBJ_24",
+   "unit": "SFOGame/Source/GameGOBJ_4",
    "region_address": "0x002148E0",
    "us_address": "0x00214080",
    "size": 224,
@@ -6898,6 +6898,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/DME_7",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/FileHalPS2",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -7241,6 +7247,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/xlib_6",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/AIMsgs",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7624,6 +7636,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiZeusShell",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/NIEvent",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -7702,6 +7720,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/flashlight",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/game",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -7769,12 +7793,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/game_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/game_27",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7949,6 +7967,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/pickup_menu",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/player",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -8232,6 +8256,63 @@
    "region_size": 40
   },
   {
+   "us_address": "0x00476ABC",
+   "region_address": "0x004830EC",
+   "symbol": "D_00476ABC",
+   "size": 68,
+   "region_size": 20
+  },
+  {
+   "us_address": "0x00489CB0",
+   "region_address": "0x004962C8",
+   "symbol": "D_00489CB0",
+   "size": 16,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x0048A140",
+   "region_address": "0x004966D0",
+   "symbol": "D_0048A140",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048A150",
+   "region_address": "0x004966E0",
+   "symbol": "D_0048A150",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048ACC8",
+   "region_address": "0x004972E8",
+   "symbol": "D_0048ACC8",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048B020",
+   "region_address": "0x00497648",
+   "symbol": "D_0048B020",
+   "size": 16,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x0048B2F0",
+   "region_address": "0x004961A8",
+   "literal_function": "cMachine_ctor",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048B2F8",
+   "region_address": "0x004961B0",
+   "literal_function": "cGameSystem_DestroySkeletons",
+   "size": 9
+  },
+  {
+   "us_address": "0x0048BA20",
+   "region_address": "0x004980E0",
+   "symbol": "D_0048BA20",
+   "size": 8
+  },
+  {
    "us_address": "0x0048BA28",
    "region_address": "0x004980E8",
    "symbol": "D_0048BA28",
@@ -8316,6 +8397,18 @@
    "size": 8
   },
   {
+   "us_address": "0x0048BC18",
+   "region_address": "0x00498690",
+   "symbol": "D_0048BC18",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048BC20",
+   "region_address": "0x00498698",
+   "symbol": "D_0048BC20",
+   "size": 8
+  },
+  {
    "us_address": "0x0048BC28",
    "region_address": "0x00498578",
    "symbol": "D_0048BC28",
@@ -8328,6 +8421,72 @@
    "size": 16
   },
   {
+   "us_address": "0x0048C250",
+   "region_address": "0x00498290",
+   "symbol": "D_0048C250",
+   "size": 16
+  },
+  {
+   "us_address": "0x0048C260",
+   "region_address": "0x004982A0",
+   "symbol": "D_0048C260",
+   "size": 48
+  },
+  {
+   "us_address": "0x0048C370",
+   "region_address": "0x004983B8",
+   "symbol": "D_0048C370",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048C378",
+   "region_address": "0x004983C0",
+   "symbol": "D_0048C378",
+   "size": 8
+  },
+  {
+   "us_address": "0x0048C398",
+   "region_address": "0x0049F4F0",
+   "symbol": "D_0048C398",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C3A0",
+   "region_address": "0x0049F4F8",
+   "symbol": "D_0048C3A0",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C3A4",
+   "region_address": "0x0049F4FC",
+   "symbol": "D_0048C3A4",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C3A8",
+   "region_address": "0x0049F500",
+   "symbol": "D_0048C3A8",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C3AC",
+   "region_address": "0x0049F504",
+   "symbol": "D_0048C3AC",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C3B8",
+   "region_address": "0x0049F510",
+   "symbol": "D_0048C3B8",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C400",
+   "region_address": "0x0049F558",
+   "symbol": "D_0048C400",
+   "size": 4
+  },
+  {
    "us_address": "0x0048C404",
    "region_address": "0x0049F55C",
    "symbol": "D_0048C404",
@@ -8337,6 +8496,42 @@
    "us_address": "0x0048C408",
    "region_address": "0x0049F560",
    "symbol": "D_0048C408",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C40C",
+   "region_address": "0x0049F564",
+   "symbol": "D_0048C40C",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C410",
+   "region_address": "0x0049F568",
+   "symbol": "D_0048C410",
+   "size": 4
+  },
+  {
+   "us_address": "0x0048C414",
+   "region_address": "0x0049F56C",
+   "symbol": "D_0048C414",
+   "size": 4
+  },
+  {
+   "us_address": "0x00491470",
+   "region_address": "0x0049DAB8",
+   "symbol": "D_00491470",
+   "size": 4
+  },
+  {
+   "us_address": "0x00491474",
+   "region_address": "0x0049DABC",
+   "symbol": "D_00491474",
+   "size": 4
+  },
+  {
+   "us_address": "0x00491478",
+   "region_address": "0x0049DAC0",
+   "symbol": "D_00491478",
    "size": 4
   },
   {
@@ -8362,6 +8557,25 @@
    "region_address": "0x0049EF00",
    "symbol": "D_00492650",
    "size": 16
+  },
+  {
+   "us_address": "0x004926A0",
+   "region_address": "0x0049EF50",
+   "symbol": "D_004926A0",
+   "size": 24
+  },
+  {
+   "us_address": "0x004928EC",
+   "region_address": "0x0049F1AC",
+   "symbol": "D_004928EC",
+   "size": 20,
+   "region_size": 4
+  },
+  {
+   "us_address": "0x00492BB0",
+   "region_address": "0x0049DAA8",
+   "symbol": "dat_00492BB0",
+   "size": 8
   },
   {
    "us_address": "0x00492BB8",
@@ -8424,9 +8638,47 @@
    "size": 8
   },
   {
+   "us_address": "0x00492EB8",
+   "region_address": "0x0049FC38",
+   "symbol": "D_00492EB8",
+   "size": 24,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x00492F60",
+   "region_address": "0x004A4960",
+   "symbol": "dat_00492F60",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492F68",
+   "region_address": "0x004A0060",
+   "symbol": "D_00492F68",
+   "size": 8
+  },
+  {
+   "us_address": "0x00492F70",
+   "region_address": "0x004A0068",
+   "symbol": "D_00492F70",
+   "size": 16,
+   "region_size": 8
+  },
+  {
    "us_address": "0x00493470",
    "region_address": "0x004A0560",
    "symbol": "dat_00493470",
+   "size": 16
+  },
+  {
+   "us_address": "0x004937C0",
+   "region_address": "0x004A08B0",
+   "symbol": "D_004937C0",
+   "size": 16
+  },
+  {
+   "us_address": "0x004937D0",
+   "region_address": "0x004A08C0",
+   "symbol": "D_004937D0",
    "size": 16
   },
   {
@@ -8436,9 +8688,28 @@
    "size": 32
   },
   {
+   "us_address": "0x00493A40",
+   "region_address": "0x004A0B30",
+   "symbol": "D_00493A40",
+   "size": 32
+  },
+  {
+   "us_address": "0x00494010",
+   "region_address": "0x004A1108",
+   "symbol": "D_00494010",
+   "size": 16,
+   "region_size": 8
+  },
+  {
    "us_address": "0x004976C8",
    "region_address": "0x0049FC40",
    "symbol": "dat_004976C8",
+   "size": 8
+  },
+  {
+   "us_address": "0x00497720",
+   "region_address": "0x0049FCF0",
+   "symbol": "D_00497720",
    "size": 8
   },
   {
@@ -8868,6 +9139,12 @@
    "size": 8
   },
   {
+   "us_address": "0x004979B0",
+   "region_address": "0x004A47F8",
+   "symbol": "D_004979B0",
+   "size": 8
+  },
+  {
    "us_address": "0x004979B8",
    "region_address": "0x004A4800",
    "symbol": "FlashDist",
@@ -8922,10 +9199,220 @@
    "size": 8
   },
   {
+   "us_address": "0x00497A20",
+   "region_address": "0x004A4868",
+   "symbol": "FlashDazzleSize",
+   "size": 16,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x00497BD8",
+   "region_address": "0x004A4A28",
+   "symbol": "D_00497BD8",
+   "size": 8
+  },
+  {
+   "us_address": "0x00497BF0",
+   "region_address": "0x004A4AE8",
+   "symbol": "D_00497BF0",
+   "size": 8
+  },
+  {
+   "us_address": "0x00497BF8",
+   "region_address": "0x004A4AF0",
+   "symbol": "D_00497BF8",
+   "size": 8
+  },
+  {
+   "us_address": "0x00497CB0",
+   "region_address": "0x0049F620",
+   "symbol": "dat_00497CB0",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497CC8",
+   "region_address": "0x0049F638",
+   "symbol": "D_00497CC8",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497CCC",
+   "region_address": "0x0049F63C",
+   "symbol": "D_00497CCC",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497CF0",
+   "region_address": "0x0049F660",
+   "symbol": "D_00497CF0",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497CF4",
+   "region_address": "0x0049F664",
+   "symbol": "D_00497CF4",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D00",
+   "region_address": "0x0049F670",
+   "symbol": "D_00497D00",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D04",
+   "region_address": "0x0049F674",
+   "symbol": "D_00497D04",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D08",
+   "region_address": "0x0049F678",
+   "symbol": "D_00497D08",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D0C",
+   "region_address": "0x0049F67C",
+   "symbol": "D_00497D0C",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D10",
+   "region_address": "0x0049F680",
+   "symbol": "D_00497D10",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D14",
+   "region_address": "0x0049F684",
+   "symbol": "D_00497D14",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D18",
+   "region_address": "0x0049F688",
+   "symbol": "D_00497D18",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D1C",
+   "region_address": "0x0049F68C",
+   "symbol": "D_00497D1C",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D30",
+   "region_address": "0x0049F6A0",
+   "symbol": "D_00497D30",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497D34",
+   "region_address": "0x0049F6A4",
+   "symbol": "D_00497D34",
+   "size": 4
+  },
+  {
+   "us_address": "0x00497E20",
+   "region_address": "0x0049F790",
+   "symbol": "D_00497E20",
+   "size": 4
+  },
+  {
    "us_address": "0x00497E24",
    "region_address": "0x0049F794",
    "symbol": "D_00497E24",
    "size": 4
+  },
+  {
+   "us_address": "0x00497E34",
+   "region_address": "0x0049F7A4",
+   "symbol": "D_00497E34",
+   "size": 4
+  },
+  {
+   "us_address": "0x0049A980",
+   "region_address": "0x004A76B0",
+   "switch_function": "GameFlow_StartMovie",
+   "size": 28,
+   "region_size": 32
+  },
+  {
+   "us_address": "0x0049AA18",
+   "region_address": "0x004A7748",
+   "symbol": "D_0049AA18",
+   "size": 16
+  },
+  {
+   "us_address": "0x0049C044",
+   "region_address": "0x004A8FF8",
+   "symbol": "D_0049C044",
+   "size": 12,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x0049C4B8",
+   "region_address": "0x004A9A68",
+   "symbol": "D_0049C4B8",
+   "size": 16
+  },
+  {
+   "us_address": "0x0049C4C8",
+   "region_address": "0x004A9A90",
+   "symbol": "D_0049C4C8",
+   "size": 16
+  },
+  {
+   "us_address": "0x0049C4D8",
+   "region_address": "0x004A9A78",
+   "symbol": "D_0049C4D8",
+   "size": 16,
+   "region_size": 24
+  },
+  {
+   "us_address": "0x0049C4E8",
+   "region_address": "0x004A9AA0",
+   "symbol": "D_0049C4E8",
+   "size": 24,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x0049C500",
+   "region_address": "0x004A9AD0",
+   "switch_function": "NextFrame__8cMachineFv",
+   "size": 24
+  },
+  {
+   "us_address": "0x0049C538",
+   "region_address": "0x004A9B08",
+   "literal_function": "StringPool_Load",
+   "size": 5,
+   "region_size": 7
+  },
+  {
+   "us_address": "0x0049C890",
+   "region_address": "0x004A9510",
+   "switch_function": "cHotbox_HandleExit",
+   "size": 76
+  },
+  {
+   "us_address": "0x0049C8E0",
+   "region_address": "0x004A9560",
+   "switch_function": "cHotbox_HandleEnter",
+   "size": 76
+  },
+  {
+   "us_address": "0x0049CAE8",
+   "region_address": "0x004A7D70",
+   "symbol": "@816",
+   "size": 10
+  },
+  {
+   "us_address": "0x0049CAF8",
+   "region_address": "0x004A7D80",
+   "symbol": "@959",
+   "size": 9
   },
   {
    "us_address": "0x0049CB60",
@@ -8934,10 +9421,190 @@
    "size": 44
   },
   {
+   "us_address": "0x0049D8F0",
+   "region_address": "0x004AA630",
+   "symbol": "D_0049D8F0",
+   "size": 16
+  },
+  {
    "us_address": "0x0049E8C0",
    "region_address": "0x004AB630",
    "symbol": "@868",
    "size": 44
+  },
+  {
+   "us_address": "0x0049F550",
+   "region_address": "0x004AC2C0",
+   "symbol": "D_0049F550",
+   "size": 32
+  },
+  {
+   "us_address": "0x004A3FE0",
+   "region_address": "0x004B0D10",
+   "literal_function": "cEndLevelMsg_NetEndLevelCallback",
+   "size": 14,
+   "region_size": 15
+  },
+  {
+   "us_address": "0x004A4620",
+   "region_address": "0x004B1350",
+   "symbol": "D_004A4620",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A4A18",
+   "region_address": "0x004B1748",
+   "symbol": "@406",
+   "size": 12
+  },
+  {
+   "us_address": "0x004A4A28",
+   "region_address": "0x004B1758",
+   "symbol": "D_004A4A28",
+   "size": 12
+  },
+  {
+   "us_address": "0x004A4A38",
+   "region_address": "0x004B1768",
+   "symbol": "D_004A4A38",
+   "size": 12
+  },
+  {
+   "us_address": "0x004A4A48",
+   "region_address": "0x004B1778",
+   "symbol": "D_004A4A48",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A4A58",
+   "region_address": "0x004B1788",
+   "symbol": "D_004A4A58",
+   "size": 12
+  },
+  {
+   "us_address": "0x004A7800",
+   "region_address": "0x004B42B0",
+   "switch_function": "PlayerInput_Update",
+   "size": 48
+  },
+  {
+   "us_address": "0x004A7CC0",
+   "region_address": "0x004B4770",
+   "switch_function": "cGrenade_NextFrame",
+   "size": 24
+  },
+  {
+   "us_address": "0x004A8210",
+   "region_address": "0x004B4F40",
+   "symbol": "D_004A8210",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8C30",
+   "region_address": "0x004B5960",
+   "symbol": "D_004A8C30",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8C40",
+   "region_address": "0x004B5970",
+   "symbol": "D_004A8C40",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8C50",
+   "region_address": "0x004B5980",
+   "symbol": "D_004A8C50",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8C60",
+   "region_address": "0x004B5990",
+   "symbol": "D_004A8C60",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8C70",
+   "region_address": "0x004B59A0",
+   "symbol": "D_004A8C70",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8C80",
+   "region_address": "0x004B59B0",
+   "symbol": "D_004A8C80",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8C90",
+   "region_address": "0x004B59C0",
+   "symbol": "D_004A8C90",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8CA0",
+   "region_address": "0x004B59D0",
+   "symbol": "D_004A8CA0",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8CB0",
+   "region_address": "0x004B59E0",
+   "symbol": "D_004A8CB0",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8CC0",
+   "region_address": "0x004B59F0",
+   "symbol": "D_004A8CC0",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8CD0",
+   "region_address": "0x004B5A00",
+   "symbol": "D_004A8CD0",
+   "size": 16
+  },
+  {
+   "us_address": "0x004A8CE0",
+   "region_address": "0x004B5A10",
+   "symbol": "D_004A8CE0",
+   "size": 12
+  },
+  {
+   "us_address": "0x004A8D60",
+   "region_address": "0x004C5650",
+   "symbol": "D_004A8D60",
+   "size": 64,
+   "region_size": 56
+  },
+  {
+   "us_address": "0x004A9340",
+   "region_address": "0x004B5FC0",
+   "symbol": "D_004A9340",
+   "size": 16,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x004A9350",
+   "region_address": "0x004B5FC8",
+   "symbol": "@186",
+   "size": 24,
+   "region_size": 15
+  },
+  {
+   "us_address": "0x004A97A8",
+   "region_address": "0x004B6498",
+   "symbol": "D_004A97A8",
+   "size": 24,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x004A9920",
+   "region_address": "0x004B6620",
+   "symbol": "D_004A9920",
+   "size": 16,
+   "region_size": 8
   },
   {
    "us_address": "0x004A9930",
@@ -8958,10 +9625,141 @@
    "size": 16
   },
   {
+   "us_address": "0x004A9D28",
+   "region_address": "0x004B6AA8",
+   "symbol": "D_004A9D28",
+   "size": 9,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x004A9D80",
+   "region_address": "0x004B6B18",
+   "symbol": "D_004A9D80",
+   "size": 16,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x004AA358",
+   "region_address": "0x004B7178",
+   "symbol": "@670",
+   "size": 9,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x004AA378",
+   "region_address": "0x004B7190",
+   "symbol": "D_004AA378",
+   "size": 24,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x004AA760",
+   "region_address": "0x004B7580",
+   "symbol": "@136",
+   "size": 9,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x004AA780",
+   "region_address": "0x004B7598",
+   "symbol": "D_004AA780",
+   "size": 16,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x004AAC28",
+   "region_address": "0x004B7B60",
+   "symbol": "D_004AAC28",
+   "size": 24,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x004AAC90",
+   "region_address": "0x004B7BE0",
+   "literal_function": "GuiOnlineConnect_onAdd",
+   "size": 8
+  },
+  {
+   "us_address": "0x004AAC98",
+   "region_address": "0x004B7BE8",
+   "literal_function": "GuiOnlineConnect_onAdd",
+   "size": 10
+  },
+  {
+   "us_address": "0x004AACA8",
+   "region_address": "0x004B7BF8",
+   "literal_function": "GuiOnlineConnect_onAdd",
+   "size": 9
+  },
+  {
+   "us_address": "0x004AAD98",
+   "region_address": "0x004B7D10",
+   "symbol": "D_004AAD98",
+   "size": 40,
+   "region_size": 32
+  },
+  {
+   "us_address": "0x004AAEE8",
+   "region_address": "0x004B7E68",
+   "symbol": "D_004AAEE8",
+   "size": 9,
+   "region_size": 8
+  },
+  {
+   "us_address": "0x004AB590",
+   "region_address": "0x004B8EC0",
+   "switch_function": "GuiMessageBox_SetInfo",
+   "size": 28
+  },
+  {
+   "us_address": "0x004AB980",
+   "region_address": "0x004B90B8",
+   "symbol": "D_004AB980",
+   "size": 16,
+   "region_size": 8
+  },
+  {
    "us_address": "0x004AB990",
    "region_address": "0x004B90C0",
    "symbol": "@310",
    "size": 24
+  },
+  {
+   "us_address": "0x004ABE68",
+   "region_address": "0x004B97B8",
+   "symbol": "D_004ABE68",
+   "size": 9
+  },
+  {
+   "us_address": "0x004ABE78",
+   "region_address": "0x004B97C8",
+   "symbol": "@5",
+   "size": 13
+  },
+  {
+   "us_address": "0x004ACFC0",
+   "region_address": "0x004B8620",
+   "switch_function": "cGameFrontEnd_LobbyCreate",
+   "size": 28,
+   "region_size": 32
+  },
+  {
+   "us_address": "0x004AD010",
+   "region_address": "0x004B8680",
+   "symbol": "D_004AD010",
+   "size": 16
+  },
+  {
+   "us_address": "0x004AD0A8",
+   "region_address": "0x004B8718",
+   "symbol": "D_004AD0A8",
+   "size": 8
+  },
+  {
+   "us_address": "0x004B4980",
+   "region_address": "0x004C17C0",
+   "symbol": "D_004B4980",
+   "size": 32
   },
   {
    "us_address": "0x004B4EE8",
@@ -8977,11 +9775,35 @@
    "region_size": 1288
   },
   {
+   "us_address": "0x004B8D80",
+   "region_address": "0x004C5E88",
+   "symbol": "D_004B8D80",
+   "size": 12
+  },
+  {
+   "us_address": "0x004B8D90",
+   "region_address": "0x004C5E98",
+   "literal_function": "GuiKeyboard_IsClass",
+   "size": 12
+  },
+  {
+   "us_address": "0x004B9B30",
+   "region_address": "0x004C6C40",
+   "switch_function": "GuiLobbyScreen_PushLobbyScreen",
+   "size": 40
+  },
+  {
    "us_address": "0x004B9D00",
    "region_address": "0x004C8B28",
    "section": ".rodata",
    "size": 459,
    "region_size": 454
+  },
+  {
+   "us_address": "0x004BA380",
+   "region_address": "0x004C72D0",
+   "switch_function": "GuiNetMessages_MessageSelected",
+   "size": 48
   },
   {
    "us_address": "0x004BADA8",
@@ -8991,10 +9813,167 @@
    "region_size": 503
   },
   {
+   "us_address": "0x004BB940",
+   "region_address": "0x004D0668",
+   "symbol": "D_004BB940",
+   "size": 8,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x004BB948",
+   "region_address": "0x004D0678",
+   "symbol": "D_004BB948",
+   "size": 16
+  },
+  {
+   "us_address": "0x004BBC58",
+   "region_address": "0x004CFFD0",
+   "symbol": "D_004BBC58",
+   "size": 24,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x004BC680",
+   "region_address": "0x004CBEE8",
+   "literal_function": {
+    "us": "Iop_LoadMcUsbModules",
+    "region": "Iop_LoadPadSoundModules"
+   },
+   "size": 11
+  },
+  {
+   "us_address": "0x004BDFD8",
+   "region_address": "0x004CD768",
+   "symbol": "@35",
+   "size": 11
+  },
+  {
+   "us_address": "0x004BE228",
+   "region_address": "0x004CD9B0",
+   "symbol": "D_004BE228",
+   "size": 24,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x004BE320",
+   "region_address": "0x004CDAB0",
+   "symbol": "D_004BE320",
+   "size": 16
+  },
+  {
+   "us_address": "0x004BE430",
+   "region_address": "0x004CDBC8",
+   "symbol": "D_004BE430",
+   "size": 16,
+   "region_size": 24
+  },
+  {
+   "us_address": "0x004BE4B0",
+   "region_address": "0x004CDC50",
+   "switch_function": "Language_FromSystem",
+   "size": 24
+  },
+  {
+   "us_address": "0x004BED10",
+   "region_address": "0x004CE4B8",
+   "symbol": "D_004BED10",
+   "size": 16
+  },
+  {
+   "us_address": "0x004BED70",
+   "region_address": "0x004CE520",
+   "switch_function": "MemCard_MemCardMain",
+   "size": 40
+  },
+  {
+   "us_address": "0x004BEE40",
+   "region_address": "0x004CE600",
+   "symbol": "D_004BEE40",
+   "size": 16
+  },
+  {
+   "us_address": "0x004BEF90",
+   "region_address": "0x004B7CF0",
+   "symbol": "D_004BEF90",
+   "size": 13
+  },
+  {
    "us_address": "0x004BEFA0",
    "region_address": "0x004B7D00",
    "symbol": "D_004BEFA0",
    "size": 16
+  },
+  {
+   "us_address": "0x004BF024",
+   "region_address": "0x004CE81C",
+   "symbol": "D_004BF024",
+   "size": 12,
+   "region_size": 4
+  },
+  {
+   "us_address": "0x004BF030",
+   "region_address": "0x004CE820",
+   "switch_function": "GuiInterfaceDecorator_onMessage",
+   "size": 60
+  },
+  {
+   "us_address": "0x004BF9D0",
+   "region_address": "0x004CF1C0",
+   "symbol": "D_004BF9D0",
+   "size": 16
+  },
+  {
+   "us_address": "0x004BFA18",
+   "region_address": "0x004CF200",
+   "symbol": "D_004BFA18",
+   "size": 24,
+   "region_size": 16
+  },
+  {
+   "us_address": "0x004C0DC0",
+   "region_address": "0x004CA920",
+   "literal_function": "SFOLobby_ConfigLaunchNetGui",
+   "size": 30
+  },
+  {
+   "us_address": "0x004C1810",
+   "region_address": "0x004CB3A0",
+   "switch_function": "SFOLobby_GetErrorDetails",
+   "size": 256,
+   "region_size": 260
+  },
+  {
+   "us_address": "0x004C1B18",
+   "region_address": "0x004C9A28",
+   "symbol": "D_004C1B18",
+   "size": 8,
+   "region_size": 13
+  },
+  {
+   "us_address": "0x004C1C40",
+   "region_address": "0x004C9B70",
+   "switch_function": "GuiStartMenu_ActivateOption",
+   "size": 28,
+   "region_size": 32
+  },
+  {
+   "us_address": "0x004C28C8",
+   "region_address": "0x004D09E8",
+   "symbol": "D_004C28C8",
+   "size": 13
+  },
+  {
+   "us_address": "0x004C2960",
+   "region_address": "0x004D0AA0",
+   "switch_function": "GuiGameCanvas_onMessage",
+   "size": 40
+  },
+  {
+   "us_address": "0x004C2BC4",
+   "region_address": "0x004D0D24",
+   "symbol": "D_004C2BC4",
+   "size": 60,
+   "region_size": 52
   },
   {
    "us_address": "0x004D8D10",
@@ -9002,6 +9981,12 @@
    "symbol": "dat_004D8D10",
    "size": 812,
    "region_size": 816
+  },
+  {
+   "us_address": "0x004D9050",
+   "region_address": "0x004E6B00",
+   "symbol": "D_004D9050",
+   "size": 16
   },
   {
    "us_address": "0x004DE790",
@@ -9022,6 +10007,13 @@
    "size": 96
   },
   {
+   "us_address": "0x004E0B40",
+   "region_address": "0x004EE710",
+   "symbol": "D_004E0B40",
+   "size": 160,
+   "region_size": 96
+  },
+  {
    "us_address": "0x004E1430",
    "region_address": "0x004ED090",
    "symbol": "D_004E1430",
@@ -9032,6 +10024,7433 @@
    "region_address": "0x004EEFC0",
    "symbol": "D_004E17C0",
    "size": 96
+  },
+  {
+   "us_address": "0x004E1B04",
+   "region_address": "0x004EF574",
+   "symbol": "D_004E1B04",
+   "size": 124,
+   "region_size": 12
+  },
+  {
+   "us_address": "0x004E1D00",
+   "region_address": "0x004EF700",
+   "symbol": "D_004E1D00",
+   "size": 8
+  },
+  {
+   "us_address": "0x004E1D08",
+   "region_address": "0x004EF708",
+   "symbol": "D_004E1D08",
+   "size": 16
+  },
+  {
+   "us_address": "0x004E1D28",
+   "region_address": "0x004EF728",
+   "symbol": "D_004E1D28",
+   "size": 4
+  },
+  {
+   "us_address": "0x004E1D30",
+   "region_address": "0x004EF730",
+   "symbol": "D_004E1D30",
+   "size": 4
+  },
+  {
+   "us_address": "0x004E1D5C",
+   "region_address": "0x004EF75C",
+   "symbol": "D_004E1D5C",
+   "size": 4
+  }
+ ],
+ "native_literals": [
+  {
+   "region_address": "0x004961A8",
+   "size": 4,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_ctor",
+   "align": 4
+  },
+  {
+   "region_address": "0x004961B0",
+   "size": 9,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_DestroySkeletons",
+   "align": 8
+  },
+  {
+   "region_address": "0x00497EA0",
+   "size": 44,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_UpdateBackground",
+   "align": 16
+  },
+  {
+   "region_address": "0x00498110",
+   "size": 45,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "Sfo_Malloc",
+   "align": 16
+  },
+  {
+   "region_address": "0x00498140",
+   "size": 45,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "sfo_free",
+   "align": 16
+  },
+  {
+   "region_address": "0x00498460",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_Init",
+   "align": 16
+  },
+  {
+   "region_address": "0x00498470",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_Init",
+   "align": 16
+  },
+  {
+   "region_address": "0x00498490",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onAdvanceTime",
+   "align": 16
+  },
+  {
+   "region_address": "0x004984A8",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onAdvanceTime",
+   "align": 8
+  },
+  {
+   "region_address": "0x004984B8",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onAdvanceTime",
+   "align": 8
+  },
+  {
+   "region_address": "0x004984C8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onAdvanceTime",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A11C0",
+   "size": 32,
+   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "owner": "cSubtitleFeed_LoadINI",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A1288",
+   "size": 2,
+   "unit": "Libs/SFOLib/Source/guiArrayWidget_6",
+   "owner": "GuiArrayWidget_SetSize",
+   "align": 4
+  },
+  {
+   "region_address": "0x004A75A0",
+   "size": 8,
+   "unit": "SFOGame/Source/game",
+   "owner": "cGameSystem_SetPlayerFilename",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A75B0",
+   "size": 20,
+   "unit": "SFOGame/Source/game",
+   "owner": "cGameSystem_InitMEM",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A75D0",
+   "size": 22,
+   "unit": "SFOGame/Source/game",
+   "owner": "cGameSystem_InitMEM",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A75F0",
+   "size": 28,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "Global_SetScrollDelay",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A7610",
+   "size": 1,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_PlayMovie_void",
+   "align": 4
+  },
+  {
+   "region_address": "0x004A7618",
+   "size": 6,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_PlayMovie_void",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7620",
+   "size": 5,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_PlayMovie_void",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7628",
+   "size": 8,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_PlayMovie_void",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7630",
+   "size": 5,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_PlayMovie_void",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7638",
+   "size": 9,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_PlayMovie_void",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7648",
+   "size": 7,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_PlayMovie_void",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7650",
+   "size": 10,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "Game_PickAttractMovie",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7660",
+   "size": 19,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "Game_CountAttractMovies",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A7678",
+   "size": 14,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "Game_CountAttractMovies",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A76B0",
+   "size": 32,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "GameFlow_StartMovie",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A76D0",
+   "size": 10,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "confunc_RELOADSYS",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A76E0",
+   "size": 27,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "confunc_RELOADSYS",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A7700",
+   "size": 18,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "confunc_RELOADSYS",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A7718",
+   "size": 9,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_LoadHud",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7728",
+   "size": 6,
+   "unit": "SFOGame/Source/game_2",
+   "owner": "cGameSystem_LoadHud",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7808",
+   "size": 13,
+   "unit": "SFOGame/Source/game_11",
+   "owner": "cGameSystem_InitAgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7B90",
+   "size": 13,
+   "unit": "main/game/game_5",
+   "owner": "std_list_deleter_cHogFile_erase_listdeleter_listdeleter",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7BD8",
+   "size": 7,
+   "unit": "SFOGame/Source/game_11",
+   "owner": "cLosRequest_cCollisionModelList_Game_InitStatics",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7C08",
+   "size": 7,
+   "unit": "SFOGame/Source/game_13",
+   "owner": "cLosRequestMessage_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7C10",
+   "size": 13,
+   "unit": "SFOGame/Source/game_11",
+   "owner": "cCollisionSystem_cBox_InitStatics",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7C20",
+   "size": 13,
+   "unit": "SFOGame/Source/game_9",
+   "owner": "cCollisionSystem_cBox_UnInitStatics",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7D70",
+   "size": 10,
+   "unit": "SFOGame/Source/player",
+   "owner": "cPlayer_BeginPickup",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7D80",
+   "size": 9,
+   "unit": "SFOGame/Source/player",
+   "owner": "cPlayer_NoticeThreat_cGobjControllerP_int_float_int",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7D90",
+   "size": 72,
+   "unit": "SFOGame/Source/player",
+   "owner": "cPlayer_HandleCASEvent",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A7DE0",
+   "size": 44,
+   "unit": "SFOGame/Source/player_5",
+   "owner": "cPlayer_HandleMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A7E10",
+   "size": 11,
+   "unit": "SFOGame/Source/player_5",
+   "owner": "cMoveMsg_Template_1_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A7FF0",
+   "size": 10,
+   "unit": "SFOGame/Source/player_5",
+   "owner": "cPlayerRespawnCB_Call",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A81D0",
+   "size": 21,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_CloseWeaponsHog",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A81E8",
+   "size": 10,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_OpenWeaponsHog",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A81F8",
+   "size": 5,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_UnloadWeapon",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A8200",
+   "size": 5,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_UnloadWeapon",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A8208",
+   "size": 3,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_UnloadWeapon",
+   "align": 4
+  },
+  {
+   "region_address": "0x004A8210",
+   "size": 38,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_LoadLevelSpecific",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A8240",
+   "size": 20,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_LoadLevelSpecific",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A8260",
+   "size": 25,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_LoadLevelSpecific",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A8280",
+   "size": 14,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_LoadLevelSpecific",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A8290",
+   "size": 17,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_LoadLevelSpecific",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A82B0",
+   "size": 17,
+   "unit": "SFOGame/Source/weapon_5",
+   "owner": "cWeaponDB_LoadLevelSpecific",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A9010",
+   "size": 13,
+   "unit": "SFOGame/Source/npc_4",
+   "owner": "cCharActionMsg_Bool_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9028",
+   "size": 6,
+   "unit": "SFOGame/Source/npc_4",
+   "owner": "cAIMessage_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9200",
+   "size": 8,
+   "unit": "SFOGame/Source/path_4",
+   "owner": "cPathMessage_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9510",
+   "size": 76,
+   "unit": "SFOGame/Source/hotbox_4",
+   "owner": "cHotbox_HandleExit",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A9560",
+   "size": 76,
+   "unit": "SFOGame/Source/hotbox_4",
+   "owner": "cHotbox_HandleEnter",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A9858",
+   "size": 13,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9868",
+   "size": 15,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9878",
+   "size": 15,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9888",
+   "size": 4,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 4
+  },
+  {
+   "region_address": "0x004A9890",
+   "size": 8,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A98A0",
+   "size": 16,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A98B0",
+   "size": 20,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A98C8",
+   "size": 8,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A98D0",
+   "size": 14,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A98E0",
+   "size": 12,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A98F0",
+   "size": 21,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_InitINI",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A9950",
+   "size": 15,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9960",
+   "size": 12,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9970",
+   "size": 9,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9980",
+   "size": 17,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_SetLoadingScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A99E0",
+   "size": 23,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_CreateNetworkLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A99F8",
+   "size": 9,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cMachine_CreateNetworkLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9AD0",
+   "size": 24,
+   "unit": "SFOGame/Source/machine",
+   "owner": "NextFrame__8cMachineFv",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A9AF0",
+   "size": 22,
+   "unit": "SFOGame/Source/machine",
+   "owner": "App_BindIopRpc",
+   "align": 16
+  },
+  {
+   "region_address": "0x004A9B08",
+   "size": 7,
+   "unit": "SFOGame/Source/machine",
+   "owner": "StringPool_Load",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A9B40",
+   "size": 17,
+   "unit": "SFOGame/Source/machine",
+   "owner": "cPauseMusicMsg_Clone",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AA610",
+   "size": 9,
+   "unit": "SFOGame/Source/human_2",
+   "owner": "cHuman_LoadNetworkData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AA640",
+   "size": 11,
+   "unit": "SFOGame/Source/human_2",
+   "owner": "cHuman_HandleLadderStepEvent",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AA920",
+   "size": 48,
+   "unit": "SFOGame/Source/human_3",
+   "owner": "cHuman_HandleDeath",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AA960",
+   "size": 14,
+   "unit": "SFOGame/Source/human_3",
+   "owner": "cHuman_CoverEyes",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AB3D0",
+   "size": 28,
+   "unit": "SFOGame/Source/human_11",
+   "owner": "cHuman_HandleActionRequest",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AB3F0",
+   "size": 284,
+   "unit": "SFOGame/Source/human_11",
+   "owner": "cHuman_HandleActionRequest",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AB630",
+   "size": 44,
+   "unit": "SFOGame/Source/human_9",
+   "owner": "cHuman_HandleMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004ABB60",
+   "size": 11,
+   "unit": "SFOGame/Source/human_14",
+   "owner": "func_001B4C70",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AC090",
+   "size": 21,
+   "unit": "SFOGame/Source/GameParticle",
+   "owner": "std_vector_pod_int_init_uintP_uintP_forwarditeratortag",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AC110",
+   "size": 16,
+   "unit": "SFOGame/Source/GameParticle",
+   "owner": "cGameParticle_NextFrame",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AC208",
+   "size": 1,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "nGameSound_StopAllQuips",
+   "align": 4
+  },
+  {
+   "region_address": "0x004AC2C0",
+   "size": 19,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "cGameSound_Load",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AC2E0",
+   "size": 20,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "cGameSound_Load",
+   "align": 16
+  },
+  {
+   "region_address": "0x004AC318",
+   "size": 14,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "cGameSound_Load",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AC328",
+   "size": 9,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "cGameSound_Load",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AC338",
+   "size": 12,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "cGameSound_Load",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AC348",
+   "size": 8,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "cGameSound_Load",
+   "align": 8
+  },
+  {
+   "region_address": "0x004AC350",
+   "size": 10,
+   "unit": "SFOGame/Source/gameSound",
+   "owner": "cGameSound_Load",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B0D10",
+   "size": 15,
+   "unit": "SFOGame/Source/game_msg",
+   "owner": "cEndLevelMsg_NetEndLevelCallback",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B1280",
+   "size": 12,
+   "unit": "SFOGame/Source/GameGOBJ_2",
+   "owner": "cElevatorGOBJ_CreateElevatorInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B1290",
+   "size": 19,
+   "unit": "SFOGame/Source/GameGOBJ_2",
+   "owner": "cElevatorGOBJ_CreateElevatorInfo",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B12C0",
+   "size": 21,
+   "unit": "SFOGame/Source/GameGOBJ_3",
+   "owner": "cPathedGOBJ_CreatePathedGobjInfo",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B12D8",
+   "size": 14,
+   "unit": "SFOGame/Source/GameGOBJ_3",
+   "owner": "cPathedGOBJ_InitNet",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B12F0",
+   "size": 16,
+   "unit": "SFOGame/Source/GameGOBJ_4",
+   "owner": "cElevatorGOBJ_ChooseFloor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B1748",
+   "size": 12,
+   "unit": "SFOGame/Source/GameGOBJ_2",
+   "owner": "cElevatorGOBJ_ElevatorCreationCallback",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B31D0",
+   "size": 59,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "SetRadarBlip_cGOBJP_float",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B3210",
+   "size": 8,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3218",
+   "size": 11,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3228",
+   "size": 12,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3238",
+   "size": 10,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3248",
+   "size": 12,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3258",
+   "size": 11,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3268",
+   "size": 13,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3278",
+   "size": 12,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3288",
+   "size": 12,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3298",
+   "size": 12,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B32A8",
+   "size": 15,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B32B8",
+   "size": 11,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B32C8",
+   "size": 12,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B32D8",
+   "size": 14,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B32E8",
+   "size": 13,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "TargSettings_SOBJ_init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3300",
+   "size": 17,
+   "unit": "SFOGame/Source/targetManager",
+   "owner": "cTargetManager_ctor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B33A8",
+   "size": 13,
+   "unit": "SFOGame/Source/Checkpoint",
+   "owner": "std_list_deleter_LosReqElem_insert",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B33D8",
+   "size": 11,
+   "unit": "SFOGame/Source/Checkpoint",
+   "owner": "cCheckpoint_SetString",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B34F8",
+   "size": 14,
+   "unit": "SFOGame/Source/Checkpoint",
+   "owner": "cRespawnMsg_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3C88",
+   "size": 14,
+   "unit": "SFOGame/Source/SpecFxDefs_7",
+   "owner": "cHumanParticleGroup_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3CA0",
+   "size": 17,
+   "unit": "SFOGame/Source/hud",
+   "owner": "LoadInterface_charP_cHogListR",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B3CB8",
+   "size": 6,
+   "unit": "SFOGame/Source/hud",
+   "owner": "LoadInterface_charP_cHogFileR",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3CC0",
+   "size": 7,
+   "unit": "SFOGame/Source/hud",
+   "owner": "LoadInterface_charP_cHogFileR",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3CD0",
+   "size": 3,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_UpdateWeapon",
+   "align": 4
+  },
+  {
+   "region_address": "0x004B3CD8",
+   "size": 6,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_UpdateWeapon",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3CE0",
+   "size": 13,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_DeactivateMap",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3CF0",
+   "size": 8,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_ActivateMap",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3CF8",
+   "size": 13,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_DeactivateObjectiveMenu",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3D10",
+   "size": 21,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_DeactivateObjectiveMenu",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B3D28",
+   "size": 9,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_ActivateObjectiveMenu",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3D38",
+   "size": 9,
+   "unit": "SFOGame/Source/hud",
+   "owner": "cHud_ActivateObjectiveMenu",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B3D48",
+   "size": 13,
+   "unit": "SFOGame/Source/hud",
+   "owner": "MakeClockString",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4050",
+   "size": 18,
+   "unit": "SFOGame/Source/playerControls_2",
+   "owner": "cPlayerControls_KillPickup",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B4080",
+   "size": 34,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B40B0",
+   "size": 37,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B40D8",
+   "size": 7,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B40E0",
+   "size": 19,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B40F8",
+   "size": 5,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4100",
+   "size": 21,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B4118",
+   "size": 14,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4128",
+   "size": 6,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4130",
+   "size": 20,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B4148",
+   "size": 12,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4158",
+   "size": 11,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4168",
+   "size": 11,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4180",
+   "size": 20,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B4198",
+   "size": 5,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B41A0",
+   "size": 11,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B41B0",
+   "size": 33,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B41D8",
+   "size": 5,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B41E0",
+   "size": 8,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B41E8",
+   "size": 8,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B41F0",
+   "size": 8,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B41F8",
+   "size": 7,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4200",
+   "size": 5,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4208",
+   "size": 7,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4210",
+   "size": 11,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4220",
+   "size": 9,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4230",
+   "size": 8,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4238",
+   "size": 6,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4240",
+   "size": 5,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4248",
+   "size": 14,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4258",
+   "size": 14,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "cPlayerControls_PrintDebugInfoToScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B42B0",
+   "size": 48,
+   "unit": "SFOGame/Source/playerControls_7",
+   "owner": "PlayerInput_Update",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B45F0",
+   "size": 11,
+   "unit": "SFOGame/Source/backpack",
+   "owner": "cBackpack_AutoTakeAmmo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4600",
+   "size": 12,
+   "unit": "SFOGame/Source/backpack",
+   "owner": "cBackpack_PurgeCrateSaves",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4770",
+   "size": 24,
+   "unit": "SFOGame/Source/grenade",
+   "owner": "cGrenade_NextFrame",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B4818",
+   "size": 11,
+   "unit": "SFOGame/Source/NIEvent",
+   "owner": "cNIEventFXTrack_Init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4828",
+   "size": 7,
+   "unit": "SFOGame/Source/NIEvent",
+   "owner": "cNIEventOBJ_InitVUM",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4830",
+   "size": 28,
+   "unit": "SFOGame/Source/NIEvent",
+   "owner": "cNIEventOBJ_ctor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B4A18",
+   "size": 11,
+   "unit": "SFOGame/Source/NIEvent_4",
+   "owner": "cNIEventOBJ_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B4A48",
+   "size": 11,
+   "unit": "SFOGame/Source/NIEvent",
+   "owner": "cCrateInteractMsg_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B5EA8",
+   "size": 12,
+   "unit": "SFOGame/Source/bullet",
+   "owner": "cBulletCollideContinueCallback_Trigger",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B5FC8",
+   "size": 15,
+   "unit": "SFOGame/Source/netBackpackMsg",
+   "owner": "cNetBackpackMsg_UnpackAndProcess",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B61E8",
+   "size": 1,
+   "unit": "SFOGame/Source/GuiTitleScreen",
+   "owner": "GuiTitleScreen_VerifyMemCard",
+   "align": 4
+  },
+  {
+   "region_address": "0x004B6260",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiTitleScreen",
+   "owner": "GuiTitleScreen_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6270",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiTitleScreen",
+   "owner": "GuiTitleScreen_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6328",
+   "size": 15,
+   "unit": "main/sinit/func_004D2E80",
+   "owner": "StaticInit_GuiTitleScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6368",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiTitleScreen",
+   "owner": "GuiTitleScreen_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6378",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiTitleScreen",
+   "owner": "GuiTitleScreen_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B63F0",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_SetMode",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6400",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_SetMode",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6410",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_SetMode",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6418",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_SetMode",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6430",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_SaveDone",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6448",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_SaveDone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6460",
+   "size": 23,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6478",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B64A8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "owner": "GuiAccountLogin_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6658",
+   "size": 1,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_NextScreen",
+   "align": 4
+  },
+  {
+   "region_address": "0x004B6670",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6678",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6688",
+   "size": 5,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6690",
+   "size": 5,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6698",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B66B0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B66D0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B66E8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6700",
+   "size": 23,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6718",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6740",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6750",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6760",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6770",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6780",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6790",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiAgentCreate",
+   "owner": "GuiAgentCreate_dtor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6A20",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiAgentLoad",
+   "owner": "GuiAgentSave_SaveDone",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6A38",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentLoad",
+   "owner": "GuiAgentSave_SaveDone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6A50",
+   "size": 23,
+   "unit": "SFOGame/Source/GuiAgentLoad",
+   "owner": "GuiAgentSave_SaveDone",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B6A68",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentLoad",
+   "owner": "GuiAgentSave_SaveDone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6C60",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiAgentLoad",
+   "owner": "GuiAgentSave_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6C80",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiAgentLoad",
+   "owner": "GuiAgentLoad_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B6CB0",
+   "size": 19,
+   "unit": "SFOGame/Source/GuiAgentLoad",
+   "owner": "GuiSaveAgentWidget_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B70B0",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SetTitleText",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B70B8",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SetTitleText",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B70C8",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SetTitleText",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B70D8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SetTitleText",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B70E8",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_ActivateButton",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B70F8",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_ActivateButton",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7108",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_ActivateButton",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7118",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_ActivateButton",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7128",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_ActivateButton",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7140",
+   "size": 23,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SaveDone",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7158",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SaveDone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7168",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SaveDone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7178",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_SaveDone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7440",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "owner": "GuiCommandCenter_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7570",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_ExitScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7580",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_ExitScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7588",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_UpdateHints",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7590",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_UpdateHints",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7600",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7610",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onWake",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7620",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7630",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7638",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7648",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7650",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7660",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7680",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7690",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B76A0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B76B0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B76C0",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B76D0",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B76E0",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B76F0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7700",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7710",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7720",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7730",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7748",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7758",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7770",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7780",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7790",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B77A0",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B77A8",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B78A8",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B78B8",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiGameOptions_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7918",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "owner": "GuiCanvas_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7A80",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ShowGroup",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7AA0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ShowGroup",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7AB0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ShowGroup",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7AC0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ShowGroup",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7AD0",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ShowGroup",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7AE0",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ShowGroup",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7B20",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ListConfigs",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7B28",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_ListConfigs",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7B80",
+   "size": 23,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_Back",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7B98",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_Back",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7BE0",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7BE8",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7BF8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7C08",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7D50",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiOnlineConnect",
+   "owner": "GuiOnlineConnect_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7E00",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiOnlineOfflineSelect",
+   "owner": "GuiOnlineOfflineSelect_onAdvanceTime",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B7E18",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiOnlineOfflineSelect",
+   "owner": "GuiOnlineOfflineSelect_onAdvanceTime",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7E70",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiOnlineOfflineSelect",
+   "owner": "GuiOnlineOfflineSelect_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B7E80",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiOnlineOfflineSelect",
+   "owner": "GuiOnlineOfflineSelect_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8480",
+   "size": 33,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "cGameFrontEnd_DisplayLocalizedImage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B84B0",
+   "size": 14,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B84C0",
+   "size": 6,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B84C8",
+   "size": 12,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B84D8",
+   "size": 14,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B84E8",
+   "size": 9,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B84F8",
+   "size": 14,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_SetLoadingScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8540",
+   "size": 48,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_FlushMessages",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8570",
+   "size": 16,
+   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "owner": "FrontEnd_StopSplashThread",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8598",
+   "size": 7,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "cGameFrontEnd_BuildFinalMovie",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B85A0",
+   "size": 6,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "cGameFrontEnd_BuildFinalMovie",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B85A8",
+   "size": 9,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "cGameFrontEnd_Restore",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B85C0",
+   "size": 29,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "cGameFrontEnd_OpenZeusHog",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B85E0",
+   "size": 23,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "FrontEnd_IsRegisterEnabled",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B85F8",
+   "size": 2,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "FrontEnd_IsRegisterEnabled",
+   "align": 4
+  },
+  {
+   "region_address": "0x004B8620",
+   "size": 32,
+   "unit": "SFOGame/Source/gameFrontEnd",
+   "owner": "cGameFrontEnd_LobbyCreate",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8730",
+   "size": 14,
+   "unit": "SFOGame/Source/gameFrontEnd_4",
+   "owner": "SFOLevels_SetupMissionInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8848",
+   "size": 12,
+   "unit": "SFOGame/Source/gameFrontEnd_4",
+   "owner": "cLoadMsg_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8910",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiMissionSetup",
+   "owner": "GuiMissionSetup_onInput",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8928",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiMissionSetup",
+   "owner": "GuiMissionSetup_UpdateTextLabels",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8938",
+   "size": 3,
+   "unit": "SFOGame/Source/GuiMissionSetup",
+   "owner": "GuiMissionSetup_UpdateTextLabels",
+   "align": 4
+  },
+  {
+   "region_address": "0x004B89C0",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B89F0",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8A00",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8A10",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8A20",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8A30",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8A40",
+   "size": 19,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8A58",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8B70",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_dtor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8D70",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8D90",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "owner": "GuiEquipmentSetup_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8E98",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiMessageBox",
+   "owner": "GuiMessageBox_SetInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8EA0",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiMessageBox",
+   "owner": "GuiMessageBox_SetInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8EA8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiMessageBox",
+   "owner": "GuiMessageBox_SetInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8EC0",
+   "size": 28,
+   "unit": "SFOGame/Source/GuiMessageBox",
+   "owner": "GuiMessageBox_SetInfo",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B8EE0",
+   "size": 5,
+   "unit": "SFOGame/Source/GuiMessageBox",
+   "owner": "GuiMessageBox_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B8F58",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiMessageBox",
+   "owner": "GuiMessageBox_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9050",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiNetJoinMission",
+   "owner": "GuiNetJoinMission_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B90C0",
+   "size": 24,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_onElementRender",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B90E0",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_onSleep",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B90F8",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_Wake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9108",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9118",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9128",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9140",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9170",
+   "size": 15,
+   "unit": "main/sinit/func_004D3230",
+   "owner": "StaticInit_GuiMissionList",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B91C0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B91D0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiMissionList",
+   "owner": "GuiMissionList_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9240",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiNetContacts",
+   "owner": "GuiNetContacts_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9250",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiNetContacts",
+   "owner": "GuiNetContacts_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B92C8",
+   "size": 15,
+   "unit": "main/sinit/func_004D3260",
+   "owner": "StaticInit_GuiNetContacts",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9318",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiNetContacts",
+   "owner": "GuiNetContacts_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9370",
+   "size": 14,
+   "unit": "main/sinit/func_004D3290",
+   "owner": "StaticInit_GuiChatWindow",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9428",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiNetAgencyCell",
+   "owner": "GuiNetAgencyCell_Activate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9438",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiNetAgencyCell",
+   "owner": "GuiNetAgencyCell_Activate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B94C0",
+   "size": 17,
+   "unit": "main/sinit/func_004D32C0",
+   "owner": "StaticInit_GuiNetAgencyCell",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9618",
+   "size": 1,
+   "unit": "SFOGame/Source/GuiOnlineOptions",
+   "owner": "GuiOnlineOptions_onMessage",
+   "align": 4
+  },
+  {
+   "region_address": "0x004B9620",
+   "size": 23,
+   "unit": "SFOGame/Source/GuiOnlineOptions",
+   "owner": "GuiOnlineOptions_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9638",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiOnlineOptions",
+   "owner": "GuiOnlineOptions_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9648",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiOnlineOptions",
+   "owner": "GuiOnlineOptions_Activate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9658",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiOnlineOptions",
+   "owner": "GuiOnlineOptions_Activate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B96D0",
+   "size": 17,
+   "unit": "main/sinit/func_004D32F0",
+   "owner": "StaticInit_GuiOnlineOptions",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9740",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiOnlineOptions",
+   "owner": "GuiOnlineOptions_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B97C8",
+   "size": 13,
+   "unit": "main/sinit/func_004D3320",
+   "owner": "StaticInit_GuiZeusShell",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B97F8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiZeusShell",
+   "owner": "GuiZeusShell_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9CE0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9CF0",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9D00",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9D20",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9D40",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9D60",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9D70",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9D80",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9DA0",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateEmpty",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B9DD8",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_UpdateList",
+   "align": 8
+  },
+  {
+   "region_address": "0x004B9F10",
+   "size": 22,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_dtor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004BA160",
+   "size": 19,
+   "unit": "SFOGame/Source/GuiEquipmentModify",
+   "owner": "GuiEquipmentModify_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C5808",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiSlideShow",
+   "owner": "GuiSlideShow_SetCurrentSlide",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C58B0",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiKeyboard",
+   "owner": "std_vector_imp_Slide_init",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C59A0",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiSlideShow",
+   "owner": "GuiSlideShow_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C5D48",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiKeyboard",
+   "owner": "GuiKeyboard_UpdateStateKeys",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C5D58",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiKeyboard",
+   "owner": "GuiKeyboard_UpdateStateKeys",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C5D68",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiKeyboard",
+   "owner": "GuiKeyboard_UpdateStateKeys",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C5E98",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiKeyboard",
+   "owner": "GuiKeyboard_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6410",
+   "size": 5,
+   "unit": "SFOGame/Source/AgentData",
+   "owner": "AgentData_GetRankText",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6418",
+   "size": 13,
+   "unit": "SFOGame/Source/AgentData",
+   "owner": "cAgentData_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6490",
+   "size": 20,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C64B0",
+   "size": 24,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C64D0",
+   "size": 31,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C64F0",
+   "size": 11,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6500",
+   "size": 19,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6518",
+   "size": 9,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6528",
+   "size": 8,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6530",
+   "size": 8,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6538",
+   "size": 13,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6550",
+   "size": 20,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6570",
+   "size": 22,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6588",
+   "size": 8,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6590",
+   "size": 9,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C65A0",
+   "size": 15,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C65B0",
+   "size": 9,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C65C0",
+   "size": 10,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C65D0",
+   "size": 16,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C65E0",
+   "size": 17,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6600",
+   "size": 21,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6618",
+   "size": 14,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6628",
+   "size": 14,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6638",
+   "size": 12,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6648",
+   "size": 13,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6658",
+   "size": 14,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6668",
+   "size": 11,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6678",
+   "size": 9,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6688",
+   "size": 11,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C66A0",
+   "size": 23,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C66C0",
+   "size": 31,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C66E0",
+   "size": 30,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6700",
+   "size": 23,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6720",
+   "size": 28,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6740",
+   "size": 25,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6760",
+   "size": 33,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6790",
+   "size": 32,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C67B0",
+   "size": 25,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C67D0",
+   "size": 30,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C67F0",
+   "size": 30,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6810",
+   "size": 28,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6830",
+   "size": 26,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6850",
+   "size": 31,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6870",
+   "size": 25,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6890",
+   "size": 27,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C68B0",
+   "size": 34,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C68E0",
+   "size": 33,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6910",
+   "size": 26,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6930",
+   "size": 26,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6950",
+   "size": 37,
+   "unit": "main/sinit/func_004D3840",
+   "owner": "StaticInit_AgentData",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6AB8",
+   "size": 13,
+   "unit": "SFOGame/Source/AgentData",
+   "owner": "cAgentData_tRankInfo_ctor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6AF0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6B08",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6B20",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6B38",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6B50",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6B68",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6B70",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6B80",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6B90",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6BA8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6BB8",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6BC8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6BE0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6BF8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6C08",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6C18",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6C20",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6C30",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6C40",
+   "size": 40,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_PushLobbyScreen",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6C68",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiScreen_PollLobby",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6C78",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiScreen_PollLobby",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6C80",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_GetLobbyString",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6C90",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_ReturnToOnlineOfflineSelect",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6CD0",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiLobbyScreen_dtor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6D88",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
+   "owner": "GuiMissionLobbyScreen_ButtonAction",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6D98",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
+   "owner": "GuiMissionLobbyScreen_SelectAgentInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6DA8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
+   "owner": "GuiMissionLobbyScreen_SelectAgentInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6DC8",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
+   "owner": "GuiMissionLobbyScreen_SelectAgentChat",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6DD8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen",
+   "owner": "GuiMissionLobbyScreen_SelectAgentChat",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6E20",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_SaveDone",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6E38",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_SaveDone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6ED8",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6EE0",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6EE8",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6EF0",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6EF8",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F00",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F08",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F10",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F20",
+   "size": 5,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F28",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F38",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F48",
+   "size": 5,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F50",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6F60",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6F70",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F80",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F88",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6F98",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6FB0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6FC0",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6FD0",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6FE0",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6FE8",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6FF0",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_dtor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C70F0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7100",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "owner": "GuiAgentModify_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7290",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_MessageSelected",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C72A0",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_MessageSelected",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C72B0",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_MessageSelected",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C72B8",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_MessageSelected",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C72C8",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_MessageSelected",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C72D0",
+   "size": 48,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_MessageSelected",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C7320",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessageArray_onSleep",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C7338",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessageArray_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7350",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessageArray_ctor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C73F8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiDossiers",
+   "owner": "GuiNetMessages_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7428",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7438",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessages_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7450",
+   "size": 19,
+   "unit": "SFOGame/Source/GuiNetMessages",
+   "owner": "GuiNetMessageArray_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C75B0",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiDossiers",
+   "owner": "GuiDossiers_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C75E0",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C75F0",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7600",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7608",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7618",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onMessage",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7638",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onSleep",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7648",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7650",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7658",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C76A8",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C76B8",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiRatings",
+   "owner": "GuiRatings_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7890",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatistics_ItemAction",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C78A0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatistics_onInput",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C78B8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatistics_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C78D0",
+   "size": 44,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatList_onElementRender",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C7910",
+   "size": 3,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatList_StatsUpdated",
+   "align": 4
+  },
+  {
+   "region_address": "0x004C7918",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatList_StatsUpdated",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C7AE0",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatistics_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C7B20",
+   "size": 19,
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "owner": "GuiMissionStatList_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C8CF0",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAchievementScreen",
+   "owner": "GuiAchievementScreen_Construct",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8D00",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAchievementScreen",
+   "owner": "GuiAchievementScreen_Construct",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8D10",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAchievementScreen",
+   "owner": "GuiAchievementScreen_Construct",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8D20",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiAchievementScreen",
+   "owner": "GuiAchievementScreen_Construct",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8D30",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiAchievementScreen",
+   "owner": "GuiAchievementScreen_Construct",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C8DB8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiAchievementScreen",
+   "owner": "ConcreteWidgetClassRep_GuiAchievementScreen_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8E80",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "owner": "GuiPersonnelMenu_PopulateList",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8E90",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "owner": "GuiPersonnelMenu_SetInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8EA0",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "owner": "GuiPersonnelMenu_SetInfo",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8EA8",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "owner": "GuiPersonnelMenu_SetMode",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8EB8",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "owner": "GuiPersonnelMenu_SetMode",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8F58",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "owner": "ConcreteWidgetClassRep_GuiPersonnelMenu_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C8FF0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiPersonnelMenu",
+   "owner": "GuiPersonnelMenu_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C92B8",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiScoresEquip",
+   "owner": "GuiScoresEquip_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C92D0",
+   "size": 19,
+   "unit": "SFOGame/Source/GuiScoresEquip",
+   "owner": "GuiScoresEquip_onInput",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C92F0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiScoresEquip",
+   "owner": "GuiScoresEquip_onInput",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C93D0",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiScoresEquip",
+   "owner": "GuiScoresEquip_dtor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C95B8",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiScoresEquip",
+   "owner": "GuiScoresEquip_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C95C8",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiScoresEquip",
+   "owner": "GuiScoresEquip_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C96B0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiWeaponDisplay",
+   "owner": "GuiWeaponDisplay_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9748",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiSaveAgentWidget",
+   "owner": "GuiSaveAgentWidget_StartChecks",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9758",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiSaveAgentWidget",
+   "owner": "GuiSaveAgentWidget_StartChecks",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9788",
+   "size": 1,
+   "unit": "SFOGame/Source/GuiSaveAgentWidget",
+   "owner": "GuiSaveAgentWidget_HandleEvent",
+   "align": 4
+  },
+  {
+   "region_address": "0x004C9790",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiSaveAgentWidget",
+   "owner": "GuiSaveAgentWidget_StartChecks",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C97F0",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiSaveAgentWidget",
+   "owner": "GuiSaveAgentWidget_OnEvent",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9908",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiStartMenu",
+   "owner": "GuiRadioLog_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9920",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiStartMenu",
+   "owner": "GuiRadioLog_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9938",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiStartMenu",
+   "owner": "GuiRadioLog_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C99B0",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiWeaponStats_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C99B8",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiBriefingPane_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C99D0",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiBriefingPane_onWake",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C99F8",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiStartMenu_ReturnToMenu",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9B28",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiStartMenu_ActivateOption",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9B38",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiStartMenu_ActivateOption",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9B70",
+   "size": 32,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiStartMenu_ActivateOption",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9B90",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiStartMenu_SetCurrentOption",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9BA0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiStartMenu_SetCurrentOption",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9BB0",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "owner": "GuiStartMenu_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9BC0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiStartMenu_10",
+   "owner": "GuiStartMenuBackdrop_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9BE0",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiStartMenuBackdrop_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9C30",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiStartMenu",
+   "owner": "GuiRadioLog_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9C40",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiStartMenu",
+   "owner": "GuiRadioLog_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9C70",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiEquipmentPane_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9C90",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiEquipmentPane_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9CA8",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiWeaponStats_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9D00",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiBriefingPane_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9D10",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiBriefingPane_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9D50",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiStartMenuBackdrop_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9D70",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiStartMenuBackdrop_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9DB8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiStartMenu_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9DC8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiStartMenu_2",
+   "owner": "GuiStartMenu_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9DF0",
+   "size": 22,
+   "unit": "SFOGame/Source/GuiSubTitleDisplay",
+   "owner": "GuiSubTitleDisplay_onSleep",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9E08",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiSubTitleDisplay",
+   "owner": "GuiSubTitleDisplay_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9E88",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiSubTitleDisplay",
+   "owner": "std_list_deleter_TextAtom_insert",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9ED0",
+   "size": 19,
+   "unit": "SFOGame/Source/GuiSubTitleDisplay",
+   "owner": "GuiSubTitleDisplay_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9F18",
+   "size": 15,
+   "unit": "SFOGame/Source/gameOptions",
+   "owner": "cGameOptions_Apply",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9F28",
+   "size": 4,
+   "unit": "SFOGame/Source/gameOptions",
+   "owner": "cGameOptions_Apply",
+   "align": 4
+  },
+  {
+   "region_address": "0x004C9F70",
+   "size": 20,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Mission",
+   "owner": "SFOLobby_CheckMissionLobby",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C9FD8",
+   "size": 7,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9FE0",
+   "size": 9,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9FF0",
+   "size": 8,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C9FF8",
+   "size": 9,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA008",
+   "size": 8,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA010",
+   "size": 10,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA020",
+   "size": 10,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA030",
+   "size": 9,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA040",
+   "size": 20,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA060",
+   "size": 19,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA080",
+   "size": 23,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA0A0",
+   "size": 17,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA0C0",
+   "size": 24,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Support",
+   "owner": "SFOLobby_ParseConfigValue",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA500",
+   "size": 5,
+   "unit": "Libs/SFOLobby/SFOLobby/SFO_MGCL",
+   "owner": "SFOMGCL_Initialize_API",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA538",
+   "size": 6,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Account",
+   "owner": "SFOLobby_GetPolicy",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA540",
+   "size": 8,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Account",
+   "owner": "SFOLobby_GetPolicy",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA668",
+   "size": 2,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2",
+   "owner": "SFOLobby_ContactConfirmation",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CA670",
+   "size": 21,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2",
+   "owner": "SFOLobby_ContactConfirmation",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA6A8",
+   "size": 6,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2",
+   "owner": "SFOLobby_Callback_GetPolicy",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA6D0",
+   "size": 17,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Cell",
+   "owner": "SFOLobby_Callback_CellRevokeClanInvitation",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA8F8",
+   "size": 13,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Config",
+   "owner": "SFOLobby_ConfigLaunchNetGui",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA908",
+   "size": 9,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Config",
+   "owner": "SFOLobby_ConfigLaunchNetGui",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CA920",
+   "size": 30,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Config",
+   "owner": "SFOLobby_ConfigLaunchNetGui",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA940",
+   "size": 30,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Config",
+   "owner": "SFOLobby_ConfigLaunchNetGui",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA960",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Config",
+   "owner": "SFOLobby_ConfigLaunchNetGui",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CA980",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Config",
+   "owner": "SFOLobby_ConfigLaunchNetGui",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAA10",
+   "size": 32,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Connect",
+   "owner": "SFOLobby_Authenticate",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAA30",
+   "size": 2,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Contact",
+   "owner": "SFOLobby_ContactGetInvites",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CAA88",
+   "size": 3,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Games",
+   "owner": "SFOLobby_FilterGameListByMyMission",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CAAF8",
+   "size": 7,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Lobby",
+   "owner": "SFOLobby_MessageAck",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CAB00",
+   "size": 8,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Lobby",
+   "owner": "SFOLobby_MessageAck",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CAB48",
+   "size": 11,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CAB58",
+   "size": 14,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CAB68",
+   "size": 14,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CAB80",
+   "size": 16,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAB90",
+   "size": 19,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CABB0",
+   "size": 19,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CABD0",
+   "size": 18,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CABF0",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAC10",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAC30",
+   "size": 20,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAC50",
+   "size": 19,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAC70",
+   "size": 28,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAC90",
+   "size": 24,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CACB0",
+   "size": 31,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CACD0",
+   "size": 25,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CACF0",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAD10",
+   "size": 35,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAD40",
+   "size": 27,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAD60",
+   "size": 25,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAD80",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CADA0",
+   "size": 28,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CADC0",
+   "size": 24,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CADE0",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAE00",
+   "size": 28,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAE20",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAE40",
+   "size": 20,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAE60",
+   "size": 17,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAE80",
+   "size": 20,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAEA0",
+   "size": 21,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAEC0",
+   "size": 24,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAEE0",
+   "size": 28,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAF00",
+   "size": 17,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAF20",
+   "size": 28,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAF40",
+   "size": 34,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAF70",
+   "size": 19,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAF90",
+   "size": 25,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAFB0",
+   "size": 20,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAFD0",
+   "size": 28,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CAFF0",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB010",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB030",
+   "size": 21,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB050",
+   "size": 24,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB070",
+   "size": 21,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB090",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB0B0",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB0D0",
+   "size": 23,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB0F0",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB110",
+   "size": 27,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB130",
+   "size": 26,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB150",
+   "size": 36,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB180",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB1A0",
+   "size": 25,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB1C0",
+   "size": 20,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB1E0",
+   "size": 22,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB200",
+   "size": 27,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB220",
+   "size": 27,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB240",
+   "size": 30,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB260",
+   "size": 23,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB280",
+   "size": 22,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB2A0",
+   "size": 24,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB2C0",
+   "size": 24,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB2E0",
+   "size": 23,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB300",
+   "size": 29,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB320",
+   "size": 18,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB340",
+   "size": 30,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB360",
+   "size": 14,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CB370",
+   "size": 35,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB3A0",
+   "size": 260,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_GetErrorDetails",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB4B0",
+   "size": 44,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_Intel",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CB4E0",
+   "size": 12,
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main",
+   "owner": "SFOLobby_ctor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CB500",
+   "size": 6,
+   "unit": "Libs/SFOLib/Source/FileHalPS2",
+   "owner": "cFileIO_OpenFile",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CB940",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/vu1model",
+   "owner": "cVU1Model_FreeAnimTextures",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CB9D0",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/xlib_4",
+   "owner": "XLib_DeferDeleteDmaData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBA68",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/texman",
+   "owner": "std_list_deleter_tDataDelRec_insert",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBAA0",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/texman_2",
+   "owner": "cTexMan_AddTextureFromFile_R_cFileMan",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBAB0",
+   "size": 26,
+   "unit": "Libs/SFOLib/Source/texman_2",
+   "owner": "cTexMan_UseMrYuckTexture",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CBB08",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/man_10",
+   "owner": "ActorModel_Release",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBB80",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/man_5",
+   "owner": "cMan_NextFaceShape",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBB88",
+   "size": 6,
+   "unit": "Libs/SFOLib/Source/man_5",
+   "owner": "cMan_SetGunOffsets",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBB90",
+   "size": 5,
+   "unit": "Libs/SFOLib/Source/man_5",
+   "owner": "cMan_SetGunOffsets",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBBC0",
+   "size": 9,
+   "unit": "Libs/SFOLib/Source/man_12",
+   "owner": "cMan_ManInit",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBBD0",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/man_12",
+   "owner": "cMan_ManInit",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBBE0",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/man_12",
+   "owner": "cMan_SetBoneSet",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBC00",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/gameobj",
+   "owner": "cPARTICLE_GOBJ_Deactivate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBCF0",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/gameobj",
+   "owner": "cSkaParams_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBD10",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/gameobj",
+   "owner": "cVUM_GOBJ_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBE30",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/particle",
+   "owner": "cEffectRequest_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBE40",
+   "size": 5,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "SFOPreparePowerOff",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBE48",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "SFOPowerOffThread",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBE50",
+   "size": 9,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadMcUsbModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBE60",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadMcUsbModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBE70",
+   "size": 16,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadMcUsbModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CBE80",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadPadSoundModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBE90",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadPadSoundModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBEA0",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadPadSoundModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBEB0",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadPadSoundModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBEE8",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadPadSoundModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBEF8",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "SFOLibInit_RequestEzNetConfig",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBF08",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "SFOLibInit_RequestEzNetConfig",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBF18",
+   "size": 9,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBF28",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBF38",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBF50",
+   "size": 88,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CBFA8",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBFB8",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CBFD0",
+   "size": 49,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC010",
+   "size": 18,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC028",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC030",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC040",
+   "size": 9,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC050",
+   "size": 9,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC060",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC070",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC080",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "Iop_LoadNetModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC090",
+   "size": 42,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC0C0",
+   "size": 25,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC0E0",
+   "size": 29,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC100",
+   "size": 28,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC120",
+   "size": 23,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC138",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC148",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC158",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/libinit",
+   "owner": "LibInitModules",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC170",
+   "size": 17,
+   "unit": "Libs/989snd/ee/989snd_3",
+   "owner": "LibInit_LoadIrxModule",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC190",
+   "size": 43,
+   "unit": "Libs/989snd/ee/989snd_3",
+   "owner": "LibInit_LoadIrxModule",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC4D0",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/skeleton",
+   "owner": "cSkeletonDataBank_AddSkeletonData_charP_cFileManR",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCB40",
+   "size": 14,
+   "unit": "Libs/SFOLib/Source/scriptBase",
+   "owner": "FuncDef_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCB50",
+   "size": 3,
+   "unit": "Libs/SFOLib/Source/scriptBase",
+   "owner": "ClassDef_isController",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CCBD0",
+   "size": 25,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cGroup_Get",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCBF0",
+   "size": 39,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cGroup_Remove",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCC20",
+   "size": 48,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cGroup_Add",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCC68",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_SymbolTable_executeInitCode",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCCA0",
+   "size": 36,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCCD0",
+   "size": 37,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCD00",
+   "size": 24,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCD20",
+   "size": 29,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCD40",
+   "size": 19,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCD60",
+   "size": 27,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCD80",
+   "size": 5,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCD88",
+   "size": 5,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCD90",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCDA0",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCDB0",
+   "size": 21,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCDC8",
+   "size": 15,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCDE0",
+   "size": 272,
+   "unit": "Libs/SFOLib/Source/scriptManager",
+   "owner": "cScriptInterpreter_execute",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCEF0",
+   "size": 40,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_Schedule",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCF18",
+   "size": 6,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_Schedule",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CCF20",
+   "size": 47,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_Schedule",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCF50",
+   "size": 53,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_callScheduledFunction",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCF90",
+   "size": 23,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_getEnumValString",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCFB0",
+   "size": 21,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_getEnumValString",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CCFD0",
+   "size": 23,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_getObjPtr",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD020",
+   "size": 3,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ReloadScript",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CD030",
+   "size": 16,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ReloadScript",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD040",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_LoadScript",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD050",
+   "size": 27,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_LoadScript",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD070",
+   "size": 23,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_StartLevel",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD090",
+   "size": 17,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_StartLevel",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD0B0",
+   "size": 46,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_CallFunction",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD0E0",
+   "size": 19,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_CheckAllReferences",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD100",
+   "size": 20,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_CheckAllReferences",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD118",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ExecClientScripts",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD120",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ExecClientScripts",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD130",
+   "size": 29,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ExecClientScripts",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD150",
+   "size": 38,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ExecClientScripts",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD178",
+   "size": 5,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ExecInitScript",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD180",
+   "size": 6,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ExecInitScript",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD188",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_ExecInitScript",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD198",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_Init",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD1B0",
+   "size": 23,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_Init",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD1D0",
+   "size": 31,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_Init",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD410",
+   "size": 17,
+   "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "owner": "cScriptInterpreter_removeString",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD768",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/gobjController",
+   "owner": "cMemCard_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD7B0",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/specfx",
+   "owner": "cSfxBundle_opDelete",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD840",
+   "size": 40,
+   "unit": "Libs/SFOLib/Source/interface_model_5",
+   "owner": "PatchAnimation",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CD968",
+   "size": 15,
+   "unit": "Libs/SFOLib/Source/MoviePlayer",
+   "owner": "cMoviePlayer_PurgeBuffers",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CDA00",
+   "size": 43,
+   "unit": "Libs/SFOLib/Source/NetObj",
+   "owner": "cNetObj_RemoteClientJoinCallback",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CDBE0",
+   "size": 17,
+   "unit": "Libs/SFOLib/Source/globalization",
+   "owner": "nGlobalization_UnloadLevelStrings",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CDBF8",
+   "size": 2,
+   "unit": "Libs/SFOLib/Source/globalization",
+   "owner": "nGlobalization_LoadLevelStrings",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CDC00",
+   "size": 15,
+   "unit": "Libs/SFOLib/Source/globalization",
+   "owner": "nGlobalization_LoadLevelStrings",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CDC10",
+   "size": 24,
+   "unit": "Libs/SFOLib/Source/globalization",
+   "owner": "nGlobalization_LoadCommonStrings",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CDC30",
+   "size": 23,
+   "unit": "Libs/SFOLib/Source/globalization",
+   "owner": "nGlobalization_LoadCommonStrings",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CDC50",
+   "size": 24,
+   "unit": "Libs/SFOLib/Source/globalization",
+   "owner": "Language_FromSystem",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CDC90",
+   "size": 30,
+   "unit": "Libs/SFOLib/Source/globalization",
+   "owner": "std_vector_imp_1_reserve",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CDCB0",
+   "size": 10,
+   "unit": "main/sinit/func_004D6B50",
+   "owner": "StaticInit_globalization",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CDF10",
+   "size": 30,
+   "unit": "Libs/SFOLib/Source/manUtils",
+   "owner": "Monster_LoadMenSKLs",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CDFC0",
+   "size": 6,
+   "unit": "Libs/SFOLib/Source/manUtils",
+   "owner": "Monster_FindAddTexture",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CDFC8",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/manUtils",
+   "owner": "Monster_FindAddTexture",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE458",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/GobjMan_4",
+   "owner": "nGobjManager_GetObjectName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE510",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "owner": "MemCard_MemCardMain",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE520",
+   "size": 40,
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "owner": "MemCard_MemCardMain",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CE548",
+   "size": 4,
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "owner": "MemCard_MemCardMakeSFO",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CE550",
+   "size": 2,
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "owner": "MemCard_MemCardIdle",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CE558",
+   "size": 5,
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "owner": "MemCard_ctor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE560",
+   "size": 31,
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "owner": "MemCard_ctor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CE790",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/interface_manager_3",
+   "owner": "cInterfaceManager_FindHogFile",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE7A0",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/interface_manager_3",
+   "owner": "cInterfaceManager_FindHogFile",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE7A8",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/gui",
+   "owner": "Gui_Destroy",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE810",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/gui",
+   "owner": "GuiCanvas_IsType",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE820",
+   "size": 60,
+   "unit": "Libs/SFOLib/Source/guiInterfaceDecorator",
+   "owner": "GuiInterfaceDecorator_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CE8B0",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "owner": "GuiInterfaceDecorator_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE8B8",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "owner": "GuiInterfaceDecorator_onSleep",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE8C0",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "owner": "GuiInterfaceDecorator_onGainFocus",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE8D0",
+   "size": 12,
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "owner": "GuiInterfaceDecorator_onLoseFocus",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE8E0",
+   "size": 11,
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "owner": "GuiInterfaceDecorator_onActivate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE8F0",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "owner": "GuiInterfaceDecorator_onDeactivate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CEA80",
+   "size": 18,
+   "unit": "Libs/SFOLib/Source/guiTextEditWidget",
+   "owner": "GuiTextEditWidget_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CEAA0",
+   "size": 18,
+   "unit": "Libs/SFOLib/Source/guiTextEditWidget",
+   "owner": "GuiTextEditWidget_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CEBC0",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/guiWidget_5",
+   "owner": "GuiWidget_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CECF0",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/guiButtonWidget",
+   "owner": "ConcreteWidgetClassRep_GuiButtonWidget_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CED00",
+   "size": 16,
+   "unit": "Libs/SFOLib/Source/guiButtonWidget",
+   "owner": "GuiButtonWidget_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CED10",
+   "size": 16,
+   "unit": "Libs/SFOLib/Source/guiButtonWidget",
+   "owner": "GuiButtonWidget_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CED20",
+   "size": 21,
+   "unit": "Libs/SFOLib/Source/guiTextListWidget",
+   "owner": "GuiTextListWidget_dtor",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CEE50",
+   "size": 18,
+   "unit": "Libs/SFOLib/Source/guiButtonWidget",
+   "owner": "GuiTextListWidget_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CEE70",
+   "size": 18,
+   "unit": "Libs/SFOLib/Source/guiTextListWidget",
+   "owner": "GuiTextListWidget_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CEF98",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/guiTextArrayWidget",
+   "owner": "GuiTextArrayWidget_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CF0D0",
+   "size": 19,
+   "unit": "Libs/SFOLib/Source/guiTextArrayWidget",
+   "owner": "GuiTextArrayWidget_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CF1A0",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/DME_3",
+   "owner": "cDME_CreateLobby",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CF1A8",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/DME_3",
+   "owner": "DME_OnConnectResult",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CF1E0",
+   "size": 19,
+   "unit": "Libs/SFOLib/Source/DME_5",
+   "owner": "DME_Update",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CF500",
+   "size": 17,
+   "unit": "Libs/SFOLib/Source/HeadSet",
+   "owner": "HeadsetSemaphore_InitNet",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CF8F0",
+   "size": 19,
+   "unit": "Libs/SFOLib/Source/guiMLTextWidget",
+   "owner": "GuiMLTextWidget_Clear",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CF990",
+   "size": 16,
+   "unit": "Libs/SFOLib/Source/guiMLTextWidget",
+   "owner": "GuiMLTextWidget_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CFA60",
+   "size": 22,
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg",
+   "owner": "cWeaponVisChangeMsg_Clone",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CFAB8",
+   "size": 13,
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "owner": "CharMap_Parse",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFAC8",
+   "size": 3,
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "owner": "CharMap_Parse",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CFAF0",
+   "size": 22,
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "owner": "cNetTransferRecvMsg_v01",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CFB08",
+   "size": 13,
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "owner": "cNetLevelInfoMsg_NetReceive",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFB20",
+   "size": 33,
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "owner": "NetLevelInfoMsg_Send",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CFB60",
+   "size": 19,
+   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "owner": "cNetLevelInfoMsg_v01",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CFB78",
+   "size": 14,
+   "unit": "SFOGame/Source/flashlight",
+   "owner": "cFlashlight_dtor",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFD40",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiGameScreen",
+   "owner": "GuiGameScreen_BeginChooseMenu",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFD48",
+   "size": 3,
+   "unit": "SFOGame/Source/GuiGameScreen",
+   "owner": "GuiGameScreen_DrawWeaponPanelText",
+   "align": 4
+  },
+  {
+   "region_address": "0x004CFD50",
+   "size": 6,
+   "unit": "SFOGame/Source/GuiGameScreen",
+   "owner": "GuiGameScreen_DrawWeaponPanelText",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFD58",
+   "size": 7,
+   "unit": "SFOGame/Source/GuiGameScreen",
+   "owner": "GuiGameScreen_ActivateWeaponSelect",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFD60",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiGameScreen",
+   "owner": "GuiGameScreen_ActivateWeaponSelect",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFFA0",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiGameScreen",
+   "owner": "GuiGameScreen_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CFFB0",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiGameScreen",
+   "owner": "GuiGameScreen_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0100",
+   "size": 14,
+   "unit": "main/sinit/func_004D4E50",
+   "owner": "StaticInit_GuiObjectivesFactory",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0110",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiObjectives",
+   "owner": "ConcreteWidgetClassRep_GuiObjectives_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0130",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiObjectives",
+   "owner": "GuiObjectives_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0150",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiEndGameAwards",
+   "owner": "GuiEndGameAwards_ActivateNextAward",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0160",
+   "size": 18,
+   "unit": "SFOGame/Source/GuiEndGameAwards",
+   "owner": "GuiEndGameAwards_ActivateNextAward",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0178",
+   "size": 11,
+   "unit": "SFOGame/Source/GuiEndGameAwards",
+   "owner": "GuiEndGameAwards_ActivateNextAward",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0228",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiEndGameObjectives",
+   "owner": "ConcreteWidgetClassRep_GuiAutoSaver_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0278",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiEndGameAwards",
+   "owner": "GuiAutoSaver_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0288",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiEndGameAwards",
+   "owner": "GuiAutoSaver_IsType",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D02A0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiEndGameAwards_2",
+   "owner": "GuiEndGameAwards_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D02C0",
+   "size": 17,
+   "unit": "SFOGame/Source/GuiEndGameAwards_2",
+   "owner": "GuiEndGameAwards_IsType",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D03D0",
+   "size": 21,
+   "unit": "main/sinit/func_004D80F0",
+   "owner": "StaticInit_GuiEndGameObjectivesFactory",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D03E8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiEndGameObjectives",
+   "owner": "GuiEndGameObjectives_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0420",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiEndGameObjectives",
+   "owner": "GuiEndGameObjectives_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0490",
+   "size": 8,
+   "unit": "SFOGame/Source/GuiEndGameStatistics",
+   "owner": "GuiEndGameStatistics_onWake",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D04C0",
+   "size": 21,
+   "unit": "main/sinit/func_004D8120",
+   "owner": "StaticInit_GuiEndGameStatisticsFactory",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D04D8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiEndGameStatistics",
+   "owner": "GuiEndGameStatistics_Create",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0520",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiEndGameStatistics",
+   "owner": "GuiEndGameStatistics_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0540",
+   "size": 21,
+   "unit": "SFOGame/Source/GuiEndGameStatistics",
+   "owner": "GuiEndGameStatistics_IsType",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0590",
+   "size": 27,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_DisplayRemoteAgent",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D05B0",
+   "size": 29,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_DisplayRemoteAgent",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0688",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0698",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_onInput",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0700",
+   "size": 3,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_onAdd",
+   "align": 4
+  },
+  {
+   "region_address": "0x004D0708",
+   "size": 10,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0720",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_onAdd",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0750",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentDisplay_onRemove",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D08C0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentDisplay_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D08D0",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentDisplay_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0958",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiAgentInfo",
+   "owner": "GuiAgentInfo_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0988",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0998",
+   "size": 12,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D09A8",
+   "size": 2,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_onAdd",
+   "align": 4
+  },
+  {
+   "region_address": "0x004D09B0",
+   "size": 15,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D09C0",
+   "size": 2,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_onAdd",
+   "align": 4
+  },
+  {
+   "region_address": "0x004D09C8",
+   "size": 14,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_onAdd",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D09D8",
+   "size": 13,
+   "unit": "main/sinit/func_004D8150",
+   "owner": "StaticInit_GuiMapScreenFactory",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D09F8",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0A08",
+   "size": 13,
+   "unit": "SFOGame/Source/GuiMapScreen",
+   "owner": "GuiMapScreen_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0AA0",
+   "size": 40,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiGameCanvas_onMessage",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0AD0",
+   "size": 12,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiCommonCanvas_NextFrame",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0AE0",
+   "size": 14,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiCommonCanvas_NextFrame",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0AF0",
+   "size": 9,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiCommonCanvas_NextFrame",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0B00",
+   "size": 8,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiCommonCanvas_NextFrame",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0CC8",
+   "size": 14,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiGameCanvas_GetClassName",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0CD8",
+   "size": 14,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiGameCanvas_IsClass",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0CF0",
+   "size": 18,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiFrontendCanvas_GetClassName",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0D10",
+   "size": 18,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiFrontendCanvas_IsClass",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0DD0",
+   "size": 30,
+   "unit": "SFOGame/Source/NetMsgThrottle",
+   "owner": "std_vector_imp_tRecord_reserve",
+   "align": 16
+  },
+  {
+   "region_address": "0x004D0E70",
+   "size": 13,
+   "unit": "SFOGame/Source/NetMsgThrottle",
+   "owner": "std_tree_pair_int_value_compare_destroy_nodeP_6",
+   "align": 8
+  }
+ ],
+ "image_sha256": "d3ff4a4e02f636d06863526d73f433cba061dcc81398c8673693bfc95467400c",
+ "kor_objects": [
+  {
+   "symbol": "D_kor_004966C8",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004967D8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004968E0",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_00496958",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004978D0",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004978F8",
+   "size": 4,
+   "targets": [],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_00497908",
+   "size": 4,
+   "targets": [],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_00497A20",
+   "size": 32,
+   "targets": [
+    4940768,
+    4940760,
+    4940744,
+    4940728
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_00497D10",
+   "size": 32,
+   "targets": [
+    4943544,
+    4943528,
+    4943512,
+    4943496,
+    4943480,
+    4943464,
+    4943448
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_00498050",
+   "size": 144,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_00498100",
+   "size": 16,
+   "targets": [
+    4947440
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004983A8",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004983F0",
+   "size": 8,
+   "targets": [
+    4950256
+   ],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_00498400",
+   "size": 4,
+   "targets": [
+    4950464
+   ],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_0049DAD0",
+   "size": 8,
+   "targets": [
+    5000560,
+    5000400
+   ],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049DAD8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049EC00",
+   "size": 612,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049EE68",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049EE74",
+   "size": 8,
+   "targets": [],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_0049EE80",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049EE8C",
+   "size": 32,
+   "targets": [],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_0049EEDC",
+   "size": 8,
+   "targets": [],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_0049EEEC",
+   "size": 8,
+   "targets": [
+    5003712
+   ],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_0049EF68",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049F508",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049F514",
+   "size": 12,
+   "targets": [],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_0049F580",
+   "size": 152,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049F7C0",
+   "size": 108,
+   "targets": [
+    5015376,
+    5015408,
+    5015440,
+    5015456,
+    5015480,
+    5015512,
+    5015544,
+    5015584
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049F830",
+   "size": 156,
+   "targets": [
+    5015616,
+    5015648,
+    5015680,
+    5015704,
+    5015728,
+    5015744,
+    5015760,
+    5015784,
+    5015816,
+    5015856,
+    5015872,
+    5015904
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049F8D0",
+   "size": 96,
+   "targets": [
+    5015936,
+    5015968,
+    5016000,
+    5016032,
+    5016056,
+    5016080,
+    5016104
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049F930",
+   "size": 16,
+   "targets": [
+    4847824,
+    4847664,
+    4847552
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049F940",
+   "size": 120,
+   "targets": [
+    5016144,
+    5016152,
+    5016168,
+    5016176,
+    5016184,
+    5016192,
+    5016200,
+    5016208,
+    5016216
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049FC90",
+   "size": 8,
+   "targets": [
+    5021456
+   ],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049FC98",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_0049FD00",
+   "size": 72,
+   "targets": [
+    5023632,
+    5023600,
+    5023568,
+    5023544,
+    5023520
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049FD50",
+   "size": 108,
+   "targets": [
+    5023800,
+    5023776,
+    5023752,
+    5023728,
+    5023712,
+    5023688,
+    5023672,
+    5023656
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_0049FDC0",
+   "size": 96,
+   "targets": [
+    5023912,
+    5023896,
+    5023880,
+    5023864,
+    5023848,
+    5023832,
+    5023816
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004A0048",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A0058",
+   "size": 8,
+   "targets": [
+    5027184,
+    5027168
+   ],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A1100",
+   "size": 8,
+   "targets": [
+    5039280
+   ],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A1194",
+   "size": 28,
+   "targets": [],
+   "align": 4
+  },
+  {
+   "symbol": "D_kor_004A11B0",
+   "size": 16,
+   "targets": [
+    5039528
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004A4A30",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004A4AE0",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A4AF8",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A4B00",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A4B08",
+   "size": 64,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A4B48",
+   "size": 64,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A4B88",
+   "size": 120,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A7590",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004A7688",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A7690",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004A9768",
+   "size": 12,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004A9AB0",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004AA970",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004AA980",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B62A0",
+   "size": 64,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6300",
+   "size": 40,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6348",
+   "size": 32,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B6810",
+   "size": 64,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6850",
+   "size": 48,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6930",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6AB0",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6B60",
+   "size": 64,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6BA0",
+   "size": 48,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B6C30",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B72E0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7A38",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B7A40",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7A50",
+   "size": 20,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7AF0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7B00",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7B10",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7B70",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7BD0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7CC0",
+   "size": 28,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7DF0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7E90",
+   "size": 12,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B7EA0",
+   "size": 48,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B7F40",
+   "size": 48,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B8328",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B8338",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B83E0",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B8468",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B8470",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B8648",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B8660",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004B8708",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004B8E90",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C5DD0",
+   "size": 64,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C5E10",
+   "size": 40,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C5E68",
+   "size": 32,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8750",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8770",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8790",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C87A0",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C87B8",
+   "size": 32,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C87D8",
+   "size": 32,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C87F8",
+   "size": 40,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8820",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8840",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8860",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8880",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8898",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C88B0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C88C0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C88D0",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C88E8",
+   "size": 32,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8908",
+   "size": 40,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8930",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8940",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8960",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8980",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C89A0",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C89C0",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C89E0",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C89F8",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A10",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8A28",
+   "size": 32,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A48",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A50",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A58",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A68",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A70",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A78",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A80",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A88",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A90",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8A98",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8AA8",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8AB0",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8AB8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8AC8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8AD8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8AE8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8AF8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8B08",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004C8B10",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004C8B20",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA720",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CA738",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA750",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CA770",
+   "size": 32,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CA790",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CA7A8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA7B8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA7C8",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA7E0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CA7F0",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CA808",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA820",
+   "size": 24,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CA838",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA848",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA858",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA868",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA878",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA888",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA898",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA8A8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CA9D8",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CB560",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CB570",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CB580",
+   "size": 40,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CB5A8",
+   "size": 24,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CB5C0",
+   "size": 96,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CDAA0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CDB90",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CE4B0",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CE5A8",
+   "size": 16,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CE650",
+   "size": 16,
+   "targets": [
+    [
+     5039616,
+     8
+    ]
+   ],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CE6C0",
+   "size": 96,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004CE758",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004CF1D0",
+   "size": 16,
+   "targets": [],
+   "align": 16
+  },
+  {
+   "symbol": "D_kor_004D0660",
+   "size": 8,
+   "targets": [],
+   "align": 8
+  },
+  {
+   "symbol": "D_kor_004D0A18",
+   "size": 32,
+   "targets": [],
+   "align": 8
   }
  ],
  "count": 765,

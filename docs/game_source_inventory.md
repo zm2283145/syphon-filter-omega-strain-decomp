@@ -13,13 +13,6 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
-| claude-merge-6: GuiSaveAgentWidget_2939D0, message_464790 moved by position | 268 | 206 | 62 | 493 | 225 |
-| claude-merge-6: single-file legacy folders moved | 268 | 206 | 62 | 493 | 225 |
-| claude-merge-6: legacy GameGOBJ, gameFrontEnd, GuiScoresEquip tails moved | 271 | 211 | 60 | 493 | 222 |
-| claude-merge-6: legacy SFOLib tails moved | 271 | 211 | 60 | 493 | 222 |
-| claude-merge-6: legacy main/ska moved into ska | 271 | 211 | 60 | 493 | 222 |
-| claude-merge-6: legacy main/human moved into human | 271 | 211 | 60 | 493 | 222 |
-| claude-merge-6: legacy main/game moved into game | 271 | 211 | 60 | 493 | 222 |
 | collision join (claude-merge-5) | 271 | 214 | 57 | 483 | 212 |
 | playerControls join (claude-merge-5) | 271 | 214 | 57 | 484 | 213 |
 | weapon join (claude-merge-5) | 271 | 214 | 57 | 485 | 214 |
@@ -33,6 +26,13 @@
 | claude-tool-1: MemCard_5 into MemCard_3 | 271 | 214 | 57 | 487 | 216 |
 | claude-attr-1: AgentData tail orphans | 271 | 213 | 58 | 489 | 218 |
 | claude-attr-1: gameobj, GuiSlideShow, NetMsgThrottle orphans | 271 | 211 | 60 | 493 | 222 |
+| claude-merge-6: legacy main/game moved into game | 271 | 211 | 60 | 493 | 222 |
+| claude-merge-6: legacy main/human moved into human | 271 | 211 | 60 | 493 | 222 |
+| claude-merge-6: legacy main/ska moved into ska | 271 | 211 | 60 | 493 | 222 |
+| claude-merge-6: legacy SFOLib tails moved | 271 | 211 | 60 | 493 | 222 |
+| claude-merge-6: legacy GameGOBJ, gameFrontEnd, GuiScoresEquip tails moved | 271 | 211 | 60 | 493 | 222 |
+| claude-merge-6: single-file legacy folders moved | 268 | 206 | 62 | 493 | 225 |
+| claude-merge-6: GuiSaveAgentWidget_2939D0, message_464790 moved by position | 268 | 206 | 62 | 493 | 225 |
 | claude-merge-6: game_3 into game_12 | 268 | 206 | 62 | 492 | 224 |
 | claude-merge-6: interface_model_4 into interface_model_5 | 268 | 206 | 62 | 491 | 223 |
 | claude-merge-6: gameobj_3 into gameobj_2 | 268 | 206 | 62 | 490 | 222 |
@@ -40,7 +40,7 @@
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
-The current map also has **203** separate static-initializer stubs and **520** unassigned top-level `main/func_*` files. SDK and runtime libraries, middleware, assembly and data units are outside the table. For example, the `human` row combines SFOGame and legacy `main/human` units. The detailed list below shows every path.
+The current map also has **203** separate static-initializer stubs and **520** unassigned top-level `main/func_*` files. SDK and runtime libraries, middleware, assembly and data units are outside the table. Legacy `main/<module>` files that are the template/inline tail of an original file (they start right after its DWARF range) are parts of that module under the original path (claude-merge-6, December 13); the legacy folders left are listed with their conflicting evidence in the merge handoff. The detailed list below shows every path.
 
 ## Newly in one source file
 

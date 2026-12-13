@@ -25,6 +25,16 @@ added after the prototypes, the static initialisers in `src/main/sinit/`).
 There the module is the directory, and merged files are named
 `<module>/<module>.c`, `<module>_2.c`, ...
 
+Legacy `src/main/<module>/` files that are an original file's template or inline
+tail (they start at the first word after its `tu_ranges.txt` range, or carry its
+DWARF compilation unit) were moved into that file's folder as ordinary part files
+(`SFOGame/Source/game_3.c`, `Libs/SFOLib/Source/ska_6.c`, ...): `git mv`, the unit
+renamed in `splat.yaml`, `compiler_overrides.json` and `section_layouts.json`, region
+manifests through `tools/region_retarget.py --base`. `module_of()` then groups them
+with the module's other parts, so merge_units can join address-adjacent ones; link
+order is unchanged, since `splat.yaml` stays in address order. Legacy folders whose
+evidence conflicts (DWARF against position) stay where they are.
+
 `tools/merge_units.py` merges runs of adjacent units of one module into one
 translation unit. It only keeps a merge if the merged file reproduces the
 retail bytes, so the build still matches after it runs. In an original source

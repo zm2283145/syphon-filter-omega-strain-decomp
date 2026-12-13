@@ -978,7 +978,7 @@
   {
    "name": "std_vector_pod_int_erase",
    "symbol": "std_vector_pod_int_erase",
-   "unit": "main/human/human_2",
+   "unit": "SFOGame/Source/human_21",
    "region_address": "0x001BE020",
    "us_address": "0x001BD860",
    "size": 272,
@@ -987,7 +987,7 @@
   {
    "name": "std_vector_imp_cSkaSwitchValue_erase",
    "symbol": "std_vector_imp_cSkaSwitchValue_erase",
-   "unit": "main/human/human_3",
+   "unit": "SFOGame/Source/human_22",
    "region_address": "0x001BFBF0",
    "us_address": "0x001BF440",
    "size": 336,
@@ -7900,6 +7900,18 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/human_21",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/human_22",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/human_26",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8099,18 +8111,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/guiMLTextWidget/guiMLTextWidget",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/human/human_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/human/human_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },

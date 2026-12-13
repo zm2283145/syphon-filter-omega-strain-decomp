@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| claude-merge-6: legacy main/human moved into human | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/game moved into game | 271 | 211 | 60 | 493 | 222 |
 | collision join (claude-merge-5) | 271 | 214 | 57 | 483 | 212 |
 | playerControls join (claude-merge-5) | 271 | 214 | 57 | 484 | 213 |
@@ -683,11 +684,11 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/human_130.c`
 - `src/SFOGame/Source/human_136.c`
 - `src/SFOGame/Source/human_137.c`
-- `src/main/human/human.c`
-- `src/main/human/func_001BC2B0.c`
-- `src/main/human/human_1BC330.c`
-- `src/main/human/human_2.c`
-- `src/main/human/human_3.c`
+- `src/SFOGame/Source/human_16.c`
+- `src/SFOGame/Source/human_17.c`
+- `src/SFOGame/Source/human_20.c`
+- `src/SFOGame/Source/human_21.c`
+- `src/SFOGame/Source/human_22.c`
 
 ### SFOGame/Source/humanAnimData
 

@@ -394436,7 +394436,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_3.c",
+  "file": "src/SFOGame/Source/human_22.c",
   "line": 2,
   "before": [
    "/*"
@@ -394465,7 +394465,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_3.c",
+  "file": "src/SFOGame/Source/human_22.c",
   "line": 7,
   "before": [
    "/*",
@@ -394557,7 +394557,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_3.c",
+  "file": "src/SFOGame/Source/human_22.c",
   "line": 71,
   "before": [
    "#pragma pop /* merge_units */",
@@ -394589,7 +394589,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_3.c",
+  "file": "src/SFOGame/Source/human_22.c",
   "line": 75,
   "before": [
    "#pragma push /* merge_units */",
@@ -394624,7 +394624,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_3.c",
+  "file": "src/SFOGame/Source/human_22.c",
   "line": 93,
   "before": [
    "    if (n) {",
@@ -394656,7 +394656,7 @@
   ]
  },
  {
-  "file": "src/main/human/human_3.c",
+  "file": "src/SFOGame/Source/human_22.c",
   "line": 154,
   "before": [
    "    out->ring.cur = c0; out->ring.begin = c1; out->ring.x8 = c2; out->ring.end = c3;",

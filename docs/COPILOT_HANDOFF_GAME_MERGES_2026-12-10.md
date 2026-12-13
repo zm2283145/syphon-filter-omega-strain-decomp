@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Legacy main/human files moved into SFOGame/Source (claude-merge-6)
+
+The five legacy `src/main/human` files are now `SFOGame/Source/human_16`, `_17`, `_20`, `_21`, `_22` (main/human/human, func_001BC2B0, human_1BC330, human_2, human_3): the template/inline tail of human.cc (0x1BC150-0x1BF9E0, after its DWARF range ending 0x1BAEEC). Paths only; byte-identical build, link order unchanged, region manifests via `tools/region_retarget.py`. `src/main/human/` is gone.
+
 ## Legacy main/game files moved into SFOGame/Source (claude-merge-6)
 
 The six legacy `src/main/game` files are now parts of `SFOGame/Source/game` (main/game/game_5 -> game_3, game -> game_4, game_6 -> game_5, game_7 -> game_6, game_2 -> game_7, game_3 -> game_8). They are the template/inline tail of game.cc (its DWARF range ends at 0x13905C; the files cover 0x139060-0x13C370 up to main.cc). Only paths changed: the build is byte-identical, link order is unchanged, and the Korean hunks were retargeted by `tools/region_retarget.py`. `src/main/game/` is gone. merge_units now treats them as ordinary parts of the module.

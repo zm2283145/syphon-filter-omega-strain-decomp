@@ -124024,7 +124024,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiEndGameStatistics.c",
-  "line": 296,
+  "line": 309,
   "before": [
    "    {",
    "        bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x10 && ev->f6 == 0;",

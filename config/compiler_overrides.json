@@ -80,7 +80,6 @@
   "main/func_0020C230": "cwps2-3.0b38",
   "main/func_002AE010": "cwps2-3.0b38",
   "main/func_00462F40": "cwps2-3.0b38",
-  "SFOGame/Source/GuiEndGameStatistics_2": "cwps2-3.0b38",
   "main/func_00360430": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentLoad_2": "cwps2-3.0b50",
   "lib/vfprintf/vfprintf": "ee-gcc2.96-G0",
@@ -1346,7 +1345,6 @@
   "Libs/SFOLib/Source/gui": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Support": "cwps2-3.0b38",
   "SFOGame/Source/grenade": "cwps2-3.0b38",
-  "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
   "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
   "SFOGame/Source/hud_netlobby": "cwps2-3.0b38",
   "SFOGame/Source/GuiRatings": "cwps2-3.0b38",
@@ -1511,5 +1509,6 @@
   "SFOGame/Source/NetMsgThrottle_3": "cwps2-3.0b38",
   "SFOGame/Source/game_3": "cwps2-3.0b50",
   "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
+  "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50"
 }

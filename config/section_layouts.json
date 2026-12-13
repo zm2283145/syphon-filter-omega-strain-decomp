@@ -1976,26 +1976,6 @@
       "D_004DC6C0"
     ]
   },
-  "SFOGame/Source/GuiEndGameStatistics": {
-    "merge_data/d_004C27B0": [
-      "@360"
-    ],
-    "merge_data/d_004C27C0": [
-      "D_004C27C0"
-    ],
-    "merge_data/d_004C27F8": [
-      "@902"
-    ],
-    "merge_data/d_004C2840": [
-      "@59"
-    ],
-    "merge_data/d_004C2860": [
-      "@69"
-    ],
-    "merge_data/d_004E1840": [
-      "D_004E1840"
-    ]
-  },
   "SFOGame/Source/NetMsgThrottle": {
     "merge_data/d_004C33C0": [
       "@208"
@@ -4629,6 +4609,26 @@
     ],
     "merge_data/d_004BE190": [
       "D_004BE190"
+    ]
+  },
+  "SFOGame/Source/GuiEndGameStatistics": {
+    "merge_data/d_004C27B0": [
+      "@360"
+    ],
+    "merge_data/d_004C27C0": [
+      "D_004C27C0"
+    ],
+    "merge_data/d_004C27F8": [
+      "@902"
+    ],
+    "merge_data/d_004C2840": [
+      "@59"
+    ],
+    "merge_data/d_004C2860": [
+      "@69"
+    ],
+    "merge_data/d_004E1840": [
+      "D_004E1840"
     ]
   }
 }

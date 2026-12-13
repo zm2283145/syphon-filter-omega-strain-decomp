@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GuiEndGameStatistics in one file (claude-merge-6)
+
+The former `main/message/message_464790` (cQuipList_dtor, moved by position to `GuiEndGameStatistics_2`) joins `SFOGame/Source/GuiEndGameStatistics`; the module is one file (byte-identical), which also confirms the position-based attribution.
+
 ## gameobj_3 joined into gameobj_2 (claude-merge-6)
 
 The former legacy `main/group/group_3976D0` (moved to `gameobj_3`) joins `gameobj_2` (byte-identical). gameobj_2 into gameobj still fails ("illegal use of namespace name": a carried `mu_` namespace macro meets a later use).

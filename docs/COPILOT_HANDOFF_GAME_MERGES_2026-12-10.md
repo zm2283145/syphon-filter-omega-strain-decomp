@@ -1,5 +1,18 @@
 # Game source consolidation handoff · December 10, 2026
 
+## _copyRefImage relocations in the comparison target (claude-merge-3)
+
+A fresh US report now reads 14,348 / 14,348 functions. `_copyRefImage`
+(hasm/1056C8) is typed as data in `config/symbol_addrs.txt`, so splat wrote
+its `lui`/`addiu` of `D_00106460` as plain `.word`s. The source has
+`%hi`/`%lo` relocations there, and objdiff scored the routine 99.92%.
+`tools/assemble.py` now reads reviewed `symbol_pairs` entries. It checks that
+both words encode `lui`/`addiu` of one register and the symbol's address, and
+that the symbol is labelled at that address in the same file. Then it writes
+the two words as relocated instructions in the target assembly. The executable,
+the sources and the regional results are unchanged. Four new tests include a
+linked byte comparison.
+
 ## merge_units text fixes; particle and xlib joins
 
 Two `tools/merge_units.py` fixes change only the merged text, never code generation:

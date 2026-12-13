@@ -20,7 +20,10 @@ single comparison target. Spurious %hi/%lo symbol annotations are replaced by
 the original literal operands only after validating instruction words, the
 encoded value and a dynamic-base addition. Reviewed data `.word` entries
 ("words") are replaced by their literal value only after checking the
-original word at that address. Other references are unchanged.
+original word at that address. Reviewed "symbol_pairs" give a handwritten
+routine that splat wrote as data words the `%hi`/`%lo` relocations of its
+source, after checking that the words encode `lui`/`addiu` of the symbol's
+address. Other references are unchanged.
 """
 import json
 import re
@@ -142,6 +145,69 @@ def literal_words(text, words):
     return "".join(lines)
 
 
+def symbol_pairs(text, pairs):
+    """Give reviewed `lui`/`addiu` pairs that splat wrote as data words their relocations.
+
+    Splat writes a handwritten routine that is typed as data (its `jr` follows a
+    constant table) as `.word` lines, so the comparison target has no relocations
+    where the source's `lui $r, %hi(sym)` / `addiu $r, $r, %lo(sym)` has them.
+    Each entry names the two word addresses and the symbol. The words must encode
+    exactly that pair for one register and the symbol's address, and the symbol
+    must be labelled at that address in the same file. Only the two lines change;
+    the opcode, register and linked bytes stay the same.
+    """
+    lines = text.splitlines(keepends=True)
+    at, labels = {}, {}
+    pending = None
+    for index, line in enumerate(lines):
+        stripped = line.rstrip("\n")
+        label = re.match(r"\s*(?:dlabel|glabel)\s+(\S+)", stripped)
+        if label:
+            pending = label.group(1)
+            continue
+        match = DATA_WORD.match(stripped) or INSN.match(stripped)
+        if match:
+            addr = int(match[2] if match.re is DATA_WORD else match[1], 16)
+            at[addr] = (index, match)
+            if pending:
+                labels[pending] = addr
+                pending = None
+    for entry in pairs:
+        hi, lo, symbol = int(entry["hi"], 0), int(entry["lo"], 0), entry["symbol"]
+        if hi not in at or lo not in at:
+            raise ValueError(f"symbol pair {hi:#x}/{lo:#x}: word missing")
+        if symbol not in labels:
+            raise ValueError(f"symbol pair {hi:#x}/{lo:#x}: {symbol} not labelled in this file")
+        value = labels[symbol]
+        (hi_index, hm), (lo_index, lm) = at[hi], at[lo]
+        if "%hi(" in lines[hi_index] and "%lo(" in lines[lo_index]:
+            if f"%hi({symbol})" in lines[hi_index] and f"%lo({symbol})" in lines[lo_index]:
+                continue
+            raise ValueError(f"symbol pair {hi:#x}/{lo:#x}: relocated to another symbol")
+        if hm.re is not DATA_WORD or lm.re is not DATA_WORD or not hi_index < lo_index:
+            raise ValueError(f"symbol pair {hi:#x}/{lo:#x}: expected two data words")
+        hw = int.from_bytes(bytes.fromhex(hm[3]), "little")
+        lw = int.from_bytes(bytes.fromhex(lm[3]), "little")
+        reg = (hw >> 16) & 31
+        if not (hw >> 26 == 15 and (hw >> 21) & 31 == 0 and reg not in (0, 1)
+                and lw >> 26 == 9 and (lw >> 21) & 31 == reg and (lw >> 16) & 31 == reg):
+            raise ValueError(f"symbol pair {hi:#x}/{lo:#x}: expected lui / addiu of one register")
+        for match in (hm, lm):
+            if not re.fullmatch(r"0[xX][0-9A-Fa-f]+", match[4]) or int(match[4], 0) != int.from_bytes(
+                    bytes.fromhex(match[3]), "little"):
+                raise ValueError(f"symbol pair {hi:#x}/{lo:#x}: unexpected operand {match[4]}")
+        low = ((lw & 0xFFFF) ^ 0x8000) - 0x8000
+        if (((hw & 0xFFFF) << 16) + low) & 0xFFFFFFFF != value:
+            raise ValueError(f"symbol pair {hi:#x}/{lo:#x}: encoded address differs from {symbol}")
+        ending = "\n" if lines[hi_index].endswith("\n") else ""
+        prefix = hm[1][:hm[1].rindex(".word")]
+        lines[hi_index] = f"{prefix}lui ${reg}, %hi({symbol}){hm[5]}{ending}"
+        ending = "\n" if lines[lo_index].endswith("\n") else ""
+        prefix = lm[1][:lm[1].rindex(".word")]
+        lines[lo_index] = f"{prefix}addiu ${reg}, ${reg}, %lo({symbol}){lm[5]}{ending}"
+    return "".join(lines)
+
+
 def literal_offset_config(source):
     try:
         unit = Path(source).resolve().relative_to((ROOT / "asm").resolve()).with_suffix("").as_posix()
@@ -161,6 +227,10 @@ def literal_offset_words(source):
     return literal_offset_config(source).get("words", [])
 
 
+def literal_offset_symbol_pairs(source):
+    return literal_offset_config(source).get("symbol_pairs", [])
+
+
 def main():
     args = sys.argv[1:]
     rel = args[0] == "--relative-jumptables"
@@ -169,7 +239,8 @@ def main():
     as_, objcopy, align, out, src, *flags = args
     pairs = literal_offset_pairs(src)
     words = literal_offset_words(src)
-    if rel or pairs or words:
+    sympairs = literal_offset_symbol_pairs(src)
+    if rel or pairs or words or sympairs:
         tmp = out + ".s"
         with open(src, errors="replace") as f:
             text = f.read()
@@ -177,6 +248,8 @@ def main():
             text = literal_offsets(text, pairs)
         if words:
             text = literal_words(text, words)
+        if sympairs:
+            text = symbol_pairs(text, sympairs)
         if rel:
             text = relative_jumptables(text)
         with open(tmp, "w") as f:

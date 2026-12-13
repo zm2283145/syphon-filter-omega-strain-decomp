@@ -45,5 +45,15 @@
         "value": "0x00494148"
       }
     ]
+  },
+  "56C8": {
+    "reason": "_copyRefImage is typed as data (its jr follows the D_00106460 constant table), so splat writes its lui/addiu of D_00106460 as plain words. The handwritten source src/asm/1056C8.s, like _copyAddRefImage, references D_00106460 with %hi/%lo.",
+    "symbol_pairs": [
+      {
+        "hi": "0x0010641C",
+        "lo": "0x00106420",
+        "symbol": "D_00106460"
+      }
+    ]
   }
 }

@@ -315,8 +315,9 @@ module retry diagnostic in `989snd_3` and 20 to the US-only CD error
 diagnostic in `FileHalPS2`. Neither string occurs in the PAL image. These
 US objects remain in the denominator; their absence is not a PAL link error.
 
-US objdiff scores the 96-byte `_copyRefImage` as partial due to relocation representation.
-The table counts its identical linked bytes. The full report retains the raw score.
+US objdiff scores the 96-byte `_copyRefImage` as matched. Its splat target is data
+words, so `tools/assemble.py` gives the target the source's `%hi`/`%lo` pair of
+`D_00106460` (a reviewed `symbol_pairs` entry in `config/asm_literal_offsets.json`).
 
 | Function status | PAL | Korea |
 | --- | --- | --- |

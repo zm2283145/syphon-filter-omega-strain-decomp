@@ -27,8 +27,10 @@ complete output against each release's SHA-256.
 | [PAL](progress/SCES_520.33/image_inventory.json) | 4,103,336 / 4,103,336 (100%) | 0 | 0 |
 | [Korea](progress/SCKA_200.32/image_inventory.json) | 4,127,400 / 4,127,400 (100%) | 0 | 0 |
 
-The US count includes `_copyRefImage`: raw objdiff marks it partial because
-of how relocations are represented, but its linked bytes match retail.
+`_copyRefImage` is handwritten and typed as data (its `jr` follows a constant
+table). Its objdiff target gets the source's `%hi`/`%lo` relocations from a
+reviewed `symbol_pairs` entry in `config/asm_literal_offsets.json`, so objdiff
+also scores it as matched.
 [Three voice-codec routines](docs/remaining_assembly.md) remain in assembly
 and are linked but excluded from the tracked count.
 

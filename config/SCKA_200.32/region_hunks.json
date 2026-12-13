@@ -45133,7 +45133,7 @@
    " * main/guiWidget: 8 files, 0041E560-0041F090"
   ],
   "new": [
-   " * Libs/SFOLib/Source/guiWidget: 9 files, 0041E560-0041F150"
+   " * Libs/SFOLib/Source/guiWidget: 14 files, 0041E560-0041F210"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -45260,150 +45260,133 @@
    "extern \"C\" {"
   ],
   "old": [],
-  "new": [
-   "#if 0 /* merge_units */"
-  ],
+  "new": [],
   "after": [
    "void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list);",
+   "",
    "void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);",
+   "",
    "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
-   "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
-   "void GuiWidget_CheckSleepStatus(TraversalWidget* self);",
-   "}"
+   ""
   ],
   "after_new": [
    "void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list);",
-   "#endif /* merge_units */",
-   "void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */",
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   "void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);",
+   "",
+   "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
+   ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 172,
+  "line": 171,
   "before": [
+   "#pragma cplusplus on",
    "",
    "#include \"gui_traversal_types.h\"",
    "",
    "extern \"C\" {",
-   "#if 0 /* merge_units */",
    "void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list);"
   ],
   "old": [],
   "new": [
-   "#endif /* merge_units */",
-   "void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */",
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "after": [
    "void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);",
+   "",
    "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
+   "",
    "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
-   "void GuiWidget_CheckSleepStatus(TraversalWidget* self);",
-   "}",
    ""
   ],
   "after_new": [
    "void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);",
-   "#endif /* merge_units */",
-   "void std_list_GuiWidgetPtr_generic_iterator_ctor(void*, void*); /* merge_units */",
-   "#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
+   "",
+   "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
+   ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 178,
+  "line": 173,
   "before": [
-   "#endif /* merge_units */",
-   "void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */",
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */",
+   "#include \"gui_traversal_types.h\"",
    "",
-   "#if 0 /* merge_units */",
+   "extern \"C\" {",
+   "void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list);",
+   "",
    "void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);"
   ],
   "old": [],
   "new": [
-   "#endif /* merge_units */",
-   "void std_list_GuiWidgetPtr_generic_iterator_ctor(void*, void*); /* merge_units */",
-   "#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "after": [
    "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
+   "",
    "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
+   "",
+   "void GuiWidget_CheckSleepStatus(TraversalWidget* self);",
+   "}"
+  ],
+  "after_new": [
+   "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
+   "",
+   "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
+   "",
+   "void GuiWidget_CheckSleepStatus(TraversalWidget* self);",
+   "}"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
+  "line": 175,
+  "before": [
+   "extern \"C\" {",
+   "void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list);",
+   "",
+   "void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);",
+   "",
+   "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);"
+  ],
+  "old": [],
+  "new": [
+   ""
+  ],
+  "after": [
+   "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
+   "",
    "void GuiWidget_CheckSleepStatus(TraversalWidget* self);",
    "}",
    "",
    "static inline unsigned char notify(TraversalWidget* receiver, TraversalWidget* sender,"
   ],
   "after_new": [
-   "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
-   "#endif /* merge_units */",
-   "void std_list_GuiWidgetPtr_end(void*, void*); /* merge_units */",
-   "#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 184,
-  "before": [
-   "#endif /* merge_units */",
-   "void std_list_GuiWidgetPtr_generic_iterator_ctor(void*, void*); /* merge_units */",
-   "#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */",
-   "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);"
-  ],
-  "old": [],
-  "new": [
-   "#endif /* merge_units */",
-   "void std_list_GuiWidgetPtr_end(void*, void*); /* merge_units */",
-   "#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */",
-   "",
-   "#if 0 /* merge_units */"
-  ],
-  "after": [
    "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
+   "",
    "void GuiWidget_CheckSleepStatus(TraversalWidget* self);",
    "}",
    "",
-   "static inline unsigned char notify(TraversalWidget* receiver, TraversalWidget* sender,",
-   "                                  int message)"
-  ],
-  "after_new": [
-   "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);",
-   "#endif /* merge_units */",
-   "void cLListIterator_GuiWidgetPtr_ctor_listR(void*, void*); /* merge_units */",
-   "#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */",
-   "",
-   "void GuiWidget_CheckSleepStatus(TraversalWidget* self);"
+   "static inline unsigned char notify(TraversalWidget* receiver, TraversalWidget* sender,"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 190,
+  "line": 177,
   "before": [
-   "#endif /* merge_units */",
-   "void std_list_GuiWidgetPtr_end(void*, void*); /* merge_units */",
-   "#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
+   "void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);",
+   "",
+   "void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);",
+   "",
    "void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);"
   ],
   "old": [],
   "new": [
-   "#endif /* merge_units */",
-   "void cLListIterator_GuiWidgetPtr_ctor_listR(void*, void*); /* merge_units */",
-   "#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */",
    ""
   ],
   "after": [
@@ -45425,7 +45408,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 233,
+  "line": 217,
   "before": [
    "            std_list_GuiWidgetPtr_end(&rawEnd, &self->children);",
    "            cLListIterator_GuiWidgetPtr_ctor_listR(&end, &rawEnd);",
@@ -45436,10 +45419,6 @@
   ],
   "old": [],
   "new": [
-   "#undef std_list_deleter_voidPtr_begin_void /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_end /* merge_units */",
-   "#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */",
    "static inline void merge_flush_func_0041EBF0(void) {} /* merge_units */"
   ],
   "after": [
@@ -45456,12 +45435,12 @@
    "",
    "/* merge_units: begin func_0041ED20 */",
    "#pragma push /* merge_units */",
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */"
+   "#pragma cplusplus on"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 243,
+  "line": 223,
   "before": [
    "static inline void merge_flush_func_0041EBF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -45471,12 +45450,7 @@
    "#pragma push /* merge_units */"
   ],
   "old": [],
-  "new": [
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */"
-  ],
+  "new": [],
   "after": [
    "#pragma cplusplus on",
    "#pragma opt_lifetimes off",
@@ -45496,7 +45470,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 279,
+  "line": 255,
   "before": [
    "            e = end.node;",
    "        } while (node != e);",
@@ -45507,10 +45481,6 @@
   ],
   "old": [],
   "new": [
-   "#undef std_list_deleter_voidPtr_begin_void /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_end /* merge_units */",
-   "#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */",
    "static inline void merge_flush_func_0041ED20(void) {} /* merge_units */"
   ],
   "after": [
@@ -45527,12 +45497,12 @@
    "",
    "/* merge_units: begin func_0041EE50 */",
    "#pragma push /* merge_units */",
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */"
+   "#pragma cplusplus on"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 289,
+  "line": 261,
   "before": [
    "static inline void merge_flush_func_0041ED20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -45542,12 +45512,7 @@
    "#pragma push /* merge_units */"
   ],
   "old": [],
-  "new": [
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */"
-  ],
+  "new": [],
   "after": [
    "#pragma cplusplus on",
    "",
@@ -45567,7 +45532,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 361,
+  "line": 329,
   "before": [
    "            node = node->next;",
    "            std_list_GuiWidgetPtr_end(&rawEnd, &self->children);",
@@ -45578,10 +45543,6 @@
   ],
   "old": [],
   "new": [
-   "#undef std_list_deleter_voidPtr_begin_void /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_end /* merge_units */",
-   "#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */",
    "static inline void merge_flush_func_0041EE50(void) {} /* merge_units */"
   ],
   "after": [
@@ -45603,7 +45564,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 388,
+  "line": 352,
   "before": [
    "void GuiWidget_onActivate(GuiWidget* self) {",
    "    unsigned int flags;",
@@ -45635,7 +45596,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 394,
+  "line": 358,
   "before": [
    "static inline void merge_flush_func_0041F070(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -45645,12 +45606,7 @@
    "#pragma push /* merge_units */"
   ],
   "old": [],
-  "new": [
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */",
-   "#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */"
-  ],
+  "new": [],
   "after": [
    "#pragma cplusplus on",
    "",
@@ -45670,7 +45626,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 423,
+  "line": 383,
   "before": [
    "        node->widget->handler->on_unregistered();",
    "        node = node->next;",
@@ -45681,15 +45637,15 @@
   ],
   "old": [],
   "new": [
-   "#undef std_list_deleter_voidPtr_begin_void /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_end /* merge_units */",
-   "#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */",
    "static inline void merge_flush_func_0041F090(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0041F090 */"
+   "/* merge_units: end func_0041F090 */",
+   "",
+   "/* merge_units: begin guiWidget_41F150 */",
+   "#pragma push /* merge_units */",
+   "/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -45702,11 +45658,11 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
-  "line": 430,
+  "line": 386,
   "before": [
-   "#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */",
-   "#undef std_list_GuiWidgetPtr_end /* merge_units */",
-   "#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */",
+   "        cLListIterator_GuiWidgetPtr_ctor_listR(&end, &rawEnd);",
+   "    }",
+   "}",
    "static inline void merge_flush_func_0041F090(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0041F090 */"
@@ -45742,22 +45698,30 @@
    "#if 0 /* merge_units */",
    "extern \"C\" void std_list_deleter_voidPtr_begin_void(ListIter* out, NodeList* list);  /* list.begin() */",
    "#endif /* merge_units */",
-   "#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_guiWidget_41F150 { extern \"C\" void std_list_deleter_voidPtr_begin_void(ListIter* out, NodeList* list);  /* list.begin() */; } /* merge_units */",
+   "#define std_list_deleter_voidPtr_begin_void mu_guiWidget_41F150::std_list_deleter_voidPtr_begin_void /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern \"C\" void std_list_GuiWidgetPtr_generic_iterator_ctor(ListIter* out, ListIter* in);    /* iterator -> const_iterator */",
    "#endif /* merge_units */",
-   "#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_guiWidget_41F150 { extern \"C\" void std_list_GuiWidgetPtr_generic_iterator_ctor(ListIter* out, ListIter* in);    /* iterator -> const_iterator */; } /* merge_units */",
+   "#define std_list_GuiWidgetPtr_generic_iterator_ctor mu_guiWidget_41F150::std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern \"C\" void std_list_GuiWidgetPtr_end(ListIter* out, NodeList* list);  /* list.end() */",
    "#endif /* merge_units */",
-   "#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_guiWidget_41F150 { extern \"C\" void std_list_GuiWidgetPtr_end(ListIter* out, NodeList* list);  /* list.end() */; } /* merge_units */",
+   "#define std_list_GuiWidgetPtr_end mu_guiWidget_41F150::std_list_GuiWidgetPtr_end /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cLListIterator_GuiWidgetPtr_ctor_listR(ListIter* out, ListIter* in);    /* iterator -> const_iterator */",
    "#endif /* merge_units */",
-   "#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */",
+   "namespace mu_guiWidget_41F150 { extern \"C\" void cLListIterator_GuiWidgetPtr_ctor_listR(ListIter* out, ListIter* in);    /* iterator -> const_iterator */; } /* merge_units */",
+   "#define cLListIterator_GuiWidgetPtr_ctor_listR mu_guiWidget_41F150::cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */",
+   "",
    "",
    "",
    "/* Sets flag 0x1 and notifies every child widget in the +0x28 list (child +0x44, virtual +0xC). */",
@@ -45791,12 +45755,20 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end guiWidget_41F150 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin guiWidget_41F210 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin guiWidget_41F210 */",
+   "#pragma push /* merge_units */"
+  ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiWidget_5.c",
-  "line": 137,
+  "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
+  "line": 618,
   "before": [
    "        std_list_GuiWidgetPtr_generic_iterator_ctor(&begin, std_list_deleter_voidPtr_begin_void(&self->children));",
    "        node = begin.node;",
@@ -45829,8 +45801,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiWidget_5.c",
-  "line": 144,
+  "file": "src/Libs/SFOLib/Source/guiWidget_3.c",
+  "line": 625,
   "before": [
    "            }",
    "            node = node->next;",

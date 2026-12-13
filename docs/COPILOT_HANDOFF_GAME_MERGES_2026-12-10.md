@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## guiWidget_5 joined into guiWidget_3 (claude-tool-1, 2026-12-13)
+
+Libs/SFOLib/Source/guiWidget goes from 4 to 3 units. KOR hunk 854 (the Korean-only block guiWidget_41F150) is a `block insert`. KOR 841-853 only inserted merge_units call macros that the new merge no longer needs. They are now `merge lines`, and four of them are empty insertions. US, PAL and Korean results and both replays are unchanged. The round trip passes.
+
 ## man_8 joined into man_2 (claude-tool-1, 2026-12-13)
 
 Libs/SFOLib/Source/man goes from 4 to 3 units. region_retarget used to refuse this join: KOR hunk 1063 appends Korean-only blocks after man_2's last block and has no after-context. The hunk is now placed as a `block insert` (docs/region_retarget.md). US, PAL and Korean results and both replays are unchanged. The from-scratch round trip of the affected files passes.

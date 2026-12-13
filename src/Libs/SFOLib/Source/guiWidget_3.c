@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiWidget: 9 files, 0041E560-0041F150
+ * Libs/SFOLib/Source/guiWidget: 14 files, 0041E560-0041F210
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -167,29 +167,13 @@ static inline void merge_flush_func_0041EBA0(void) {} /* merge_units */
 #include "gui_traversal_types.h"
 
 extern "C" {
-#if 0 /* merge_units */
 void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list);
-#endif /* merge_units */
-void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */
-#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
 
-#if 0 /* merge_units */
 void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);
-#endif /* merge_units */
-void std_list_GuiWidgetPtr_generic_iterator_ctor(void*, void*); /* merge_units */
-#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
 
-#if 0 /* merge_units */
 void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);
-#endif /* merge_units */
-void std_list_GuiWidgetPtr_end(void*, void*); /* merge_units */
-#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
 
-#if 0 /* merge_units */
 void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);
-#endif /* merge_units */
-void cLListIterator_GuiWidgetPtr_ctor_listR(void*, void*); /* merge_units */
-#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
 
 void GuiWidget_CheckSleepStatus(TraversalWidget* self);
 }
@@ -230,20 +214,12 @@ extern "C" void GuiWidget_onSleep(TraversalWidget* self)
         GuiWidget_CheckSleepStatus(self);
     }
 }
-#undef std_list_deleter_voidPtr_begin_void /* merge_units */
-#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
-#undef std_list_GuiWidgetPtr_end /* merge_units */
-#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
 static inline void merge_flush_func_0041EBF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041EBF0 */
 
 /* merge_units: begin func_0041ED20 */
 #pragma push /* merge_units */
-#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
-#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
-#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
-#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -276,20 +252,12 @@ extern "C" void GuiWidget_CheckSleepStatus(TraversalWidget* self)
         notify(self->parent, self, 3);
     }
 }
-#undef std_list_deleter_voidPtr_begin_void /* merge_units */
-#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
-#undef std_list_GuiWidgetPtr_end /* merge_units */
-#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
 static inline void merge_flush_func_0041ED20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041ED20 */
 
 /* merge_units: begin func_0041EE50 */
 #pragma push /* merge_units */
-#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
-#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
-#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
-#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
@@ -358,10 +326,6 @@ extern "C" void GuiWidget_onWake(TraversalWidget* self)
         }
     }
 }
-#undef std_list_deleter_voidPtr_begin_void /* merge_units */
-#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
-#undef std_list_GuiWidgetPtr_end /* merge_units */
-#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
 static inline void merge_flush_func_0041EE50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041EE50 */
@@ -391,10 +355,6 @@ static inline void merge_flush_func_0041F070(void) {} /* merge_units */
 
 /* merge_units: begin func_0041F090 */
 #pragma push /* merge_units */
-#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
-#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
-#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
-#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
@@ -420,10 +380,6 @@ extern "C" void GuiWidget_onRemove(TraversalWidget* self)
         cLListIterator_GuiWidgetPtr_ctor_listR(&end, &rawEnd);
     }
 }
-#undef std_list_deleter_voidPtr_begin_void /* merge_units */
-#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
-#undef std_list_GuiWidgetPtr_end /* merge_units */
-#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
 static inline void merge_flush_func_0041F090(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F090 */
@@ -456,22 +412,30 @@ typedef struct Widget_dget_41F150 {
 #if 0 /* merge_units */
 extern "C" void std_list_deleter_voidPtr_begin_void(ListIter* out, NodeList* list);  /* list.begin() */
 #endif /* merge_units */
-#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
+namespace mu_guiWidget_41F150 { extern "C" void std_list_deleter_voidPtr_begin_void(ListIter* out, NodeList* list);  /* list.begin() */; } /* merge_units */
+#define std_list_deleter_voidPtr_begin_void mu_guiWidget_41F150::std_list_deleter_voidPtr_begin_void /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void std_list_GuiWidgetPtr_generic_iterator_ctor(ListIter* out, ListIter* in);    /* iterator -> const_iterator */
 #endif /* merge_units */
-#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+namespace mu_guiWidget_41F150 { extern "C" void std_list_GuiWidgetPtr_generic_iterator_ctor(ListIter* out, ListIter* in);    /* iterator -> const_iterator */; } /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor mu_guiWidget_41F150::std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void std_list_GuiWidgetPtr_end(ListIter* out, NodeList* list);  /* list.end() */
 #endif /* merge_units */
-#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
+namespace mu_guiWidget_41F150 { extern "C" void std_list_GuiWidgetPtr_end(ListIter* out, NodeList* list);  /* list.end() */; } /* merge_units */
+#define std_list_GuiWidgetPtr_end mu_guiWidget_41F150::std_list_GuiWidgetPtr_end /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cLListIterator_GuiWidgetPtr_ctor_listR(ListIter* out, ListIter* in);    /* iterator -> const_iterator */
 #endif /* merge_units */
-#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
+namespace mu_guiWidget_41F150 { extern "C" void cLListIterator_GuiWidgetPtr_ctor_listR(ListIter* out, ListIter* in);    /* iterator -> const_iterator */; } /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR mu_guiWidget_41F150::cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+
 
 
 /* Sets flag 0x1 and notifies every child widget in the +0x28 list (child +0x44, virtual +0xC). */
@@ -504,3 +468,281 @@ extern "C" void GuiWidget_onAdd(Widget_dget_41F150* self)
 static inline void merge_flush_guiWidget_41F150(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end guiWidget_41F150 */
+
+/* merge_units: begin guiWidget_41F210 */
+#pragma push /* merge_units */
+#include "region.h"
+
+#pragma cplusplus on
+
+#include "guiTextWidget_types.h"
+
+extern "C" {
+GuiStreamString* std_basic_string_char_char_traits_char_ctor_charP(GuiStreamString* result, const char* text);
+void std_basic_string_char_char_traits_char_assign_basicstringR(GuiStreamString* destination, const GuiStreamString* source);
+void* String_Dtor(void* string, short flags);
+}
+
+static inline const char* read_string(char** cursor)
+{
+    const char* start = *cursor;
+    while (*(*cursor)++)
+        ;
+    return start;
+}
+
+static inline void read_flag(GuiWidgetStreamRecord* self, char** cursor, unsigned short mask)
+{
+    unsigned short enabled = *(unsigned short*)*cursor;
+    *cursor += 2;
+    if (enabled)
+        self->flags |= mask;
+    else
+        self->flags &= ~mask;
+}
+
+/* Load the widget name, four aligned coordinates and two flag words. */
+extern "C" int GuiWidget_Load(GuiWidgetStreamRecord* self, char** cursor)
+{
+    GuiStreamString name;
+    std_basic_string_char_char_traits_char_ctor_charP(&name, read_string(cursor));
+    std_basic_string_char_char_traits_char_assign_basicstringR(&self->name, &name);
+    String_Dtor(&name, 0);
+    *cursor = (char*)(((unsigned int)*cursor + 3) & ~3u);
+    self->first = *(float*)*cursor;
+    *cursor += 4;
+    self->second = *(float*)*cursor;
+    *cursor += 4;
+    self->third = *(float*)*cursor;
+    *cursor += 4;
+    self->fourth = *(float*)*cursor;
+    *cursor += 4;
+    read_flag(self, cursor, 2);
+    read_flag(self, cursor, 4);
+    return 1;
+}
+static inline void merge_flush_guiWidget_41F210(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiWidget_41F210 */
+
+/* merge_units: begin func_0041F370 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+
+struct GuiOwnedObject {
+    virtual ~GuiOwnedObject();
+};
+
+extern "C" {
+extern char D_004E0B40[];
+extern char D_004E09B0[];
+extern int D_00572130;
+#if 0 /* merge_units */
+ChildIterator std_list_deleter_voidPtr_begin_void(ChildList* list);
+#endif /* merge_units */
+namespace mu_func_0041F370 { extern "C" ChildIterator std_list_deleter_voidPtr_begin_void(ChildList* list); } /* merge_units */
+#define std_list_deleter_voidPtr_begin_void mu_func_0041F370::std_list_deleter_voidPtr_begin_void /* merge_units */
+
+#if 0 /* merge_units */
+void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator& source);
+#endif /* merge_units */
+namespace mu_func_0041F370 { extern "C" void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator& source); } /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor mu_func_0041F370::std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+
+#if 0 /* merge_units */
+ChildIterator std_list_GuiWidgetPtr_end(ChildList* list);
+#endif /* merge_units */
+namespace mu_func_0041F370 { extern "C" ChildIterator std_list_GuiWidgetPtr_end(ChildList* list); } /* merge_units */
+#define std_list_GuiWidgetPtr_end mu_func_0041F370::std_list_GuiWidgetPtr_end /* merge_units */
+
+#if 0 /* merge_units */
+void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator& source);
+#endif /* merge_units */
+namespace mu_func_0041F370 { extern "C" void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator& source); } /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR mu_func_0041F370::cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+
+void* cLList_GuiWidgetPtr_dtor(void* list, short flags);
+
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
+void operator_delete(void* allocation);
+}
+
+static inline void destroy_owned(GuiOwnedObject* object, int line)
+{
+    object->~GuiOwnedObject();
+    cMemMan_Deallocate(0, object, "guiWidget.cc", line);
+}
+
+static inline bool has_child(ChildNode* node, ChildList* list, ChildIterator* end)
+{
+    cLListIterator_GuiWidgetPtr_ctor_listR(end, std_list_GuiWidgetPtr_end(list));
+    return node != end->node;
+}
+
+static inline void destroy_children(ChildList* list)
+{
+    if (list)
+        cLList_GuiWidgetPtr_dtor(list, 0);
+}
+
+static inline void destroy_name(void* name)
+{
+    if (name)
+        String_Dtor(name, 0);
+}
+
+static inline void destroy_base(TraversalWidget* self)
+{
+    if (self) {
+        *(void**)self = D_004E09B0;
+        D_00572130--;
+    }
+}
+
+/* Destroy owned children and a separate handler under the allocator guard. */
+extern "C" TraversalWidget* GuiWidget_dtor(TraversalWidget* self, short deleteFlag)
+{
+    if (self) {
+        ChildIterator end;
+        ChildIterator begin;
+        GuiOwnedObject* child;
+        ChildNode* node;
+        *(void**)self = D_004E0B40;
+        std_list_GuiWidgetPtr_generic_iterator_ctor(&begin, std_list_deleter_voidPtr_begin_void(&self->children));
+        node = begin.node;
+        while (has_child(node, &self->children, &end)) {
+            child = (GuiOwnedObject*)node->widget;
+            {
+                AllocGuard guard;
+                destroy_owned(child, REGION_KSEL(0x58, 0x7D));
+            }
+            node = node->next;
+        }
+        GuiOwnedObject* handler = (GuiOwnedObject*)self->handler;
+        if (handler != (GuiOwnedObject*)self) {
+            AllocGuard guard;
+            destroy_owned(handler, REGION_KSEL(0x5C, 0x81));
+        }
+        destroy_children(&self->children);
+        destroy_name(self->name);
+        destroy_base(self);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+#undef std_list_deleter_voidPtr_begin_void /* merge_units */
+#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+static inline void merge_flush_func_0041F370(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0041F370 */
+
+/* merge_units: begin GuiWidget_ChildList_dtor */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+void cLList_voidPtr_dtor(ChildList* list, int flags);
+void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(ChildIterator* result, ChildList* list,
+                          ChildIterator* first, ChildIterator* last);
+}
+
+static inline void destroy_list_base(ChildList* list)
+{
+    if (list)
+        cLList_voidPtr_dtor(list, 0);
+}
+
+static inline void erase_all(ChildList* list)
+{
+    if (list) {
+        ChildIterator result;
+        ChildIterator first;
+        ChildIterator last;
+        last.node = (ChildNode*)&list->sentinel;
+        first.node = list->first;
+        std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&result, list, &first, &last);
+    }
+}
+
+/* Destroy the child-list base and optionally release its allocation. */
+extern "C" ChildList* GuiWidget_ChildList_dtor(ChildList* self, short deleteFlag)
+{
+    if (self) {
+        destroy_list_base(self);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+
+/* Erase the full list up to its embedded sentinel before optional deletion. */
+extern "C" ChildList* GuiWidget_ChildListDeleter_dtor(ChildList* self, short deleteFlag)
+{
+    if (self) {
+        erase_all(self);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_GuiWidget_ChildList_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiWidget_ChildList_dtor */
+
+/* merge_units: begin func_0041F690 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet (address lies just after
+ * guiWidget.cc's known range); functions are named by address until real
+ * names are known.
+ */
+
+
+extern int std_list_deleter_voidPtr_ctor_void(L4ScalarCollection*);
+
+/* GuiWidget constructor. */
+GuiWidget* GuiWidget_ctor(GuiWidget* self) {
+    self->vtable = D_004E09B0;
+    D_00572130 = D_00572130 + 1;
+    self->vtable = D_004E0B40;
+    self->unk04 = 0;
+    self->unk08 = 0;
+    self->unk0C = 0;
+    std_list_deleter_voidPtr_ctor_void(&self->children);
+    self->unk34 = 0;
+    self->unk38 = 0;
+    self->unk3C = 0;
+    self->unk40 = 0;
+    self->flags = 38;
+    self->unk10 = -1;
+    self->parent = 0;
+    self->unk20 = 0;
+    self->unk24 = 0;
+    self->unk34 = 0;
+    self->unk38 = 0;
+    self->unk3C = 0;
+    self->unk40 = 0;
+    self->self = self;
+    self->unk16 = 0;
+    self->unk18 = 0;
+    return self;
+}
+static inline void merge_flush_func_0041F690(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0041F690 */
+
+/* merge_units: begin GuiWidgetList_dtor_3 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(GuiWidgetList_dtor_3, std_list_GuiWidgetPtr_dtor)
+static inline void merge_flush_GuiWidgetList_dtor_3(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiWidgetList_dtor_3 */

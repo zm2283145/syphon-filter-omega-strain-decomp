@@ -240,7 +240,7 @@
   {
    "name": "cGameSystem_SetPlayer",
    "symbol": "cGameSystem_SetPlayer",
-   "unit": "SFOGame/Source/game_19",
+   "unit": "SFOGame/Source/game_2",
    "region_address": "0x00131670",
    "us_address": "0x00131400",
    "size": 16,
@@ -249,7 +249,7 @@
   {
    "name": "cGameSystem_AddTeleport",
    "symbol": "cGameSystem_AddTeleport",
-   "unit": "SFOGame/Source/game_19",
+   "unit": "SFOGame/Source/game_2",
    "region_address": "0x00131680",
    "us_address": "0x00131410",
    "size": 36,
@@ -258,7 +258,7 @@
   {
    "name": "cGameSystem_PauseGame",
    "symbol": "cGameSystem_PauseGame",
-   "unit": "SFOGame/Source/game_5",
+   "unit": "SFOGame/Source/game_2",
    "region_address": "0x001316E0",
    "us_address": "0x00131470",
    "size": 116,
@@ -267,7 +267,7 @@
   {
    "name": "cGameSystem_GetAgentData",
    "symbol": "cGameSystem_GetAgentData",
-   "unit": "SFOGame/Source/game_5",
+   "unit": "SFOGame/Source/game_2",
    "region_address": "0x00131760",
    "us_address": "0x001314F0",
    "size": 32,
@@ -276,7 +276,7 @@
   {
    "name": "cGameSystem_PopWeaponCam",
    "symbol": "cGameSystem_PopWeaponCam",
-   "unit": "SFOGame/Source/game_5",
+   "unit": "SFOGame/Source/game_2",
    "region_address": "0x00131780",
    "us_address": "0x00131510",
    "size": 44,
@@ -285,7 +285,7 @@
   {
    "name": "cGameSystem_PushWeaponCam",
    "symbol": "cGameSystem_PushWeaponCam",
-   "unit": "SFOGame/Source/game_5",
+   "unit": "SFOGame/Source/game_2",
    "region_address": "0x001317B0",
    "us_address": "0x00131540",
    "size": 1480,
@@ -312,7 +312,7 @@
   {
    "name": "cGameSystem_Render",
    "symbol": "cGameSystem_Render",
-   "unit": "SFOGame/Source/game_6",
+   "unit": "SFOGame/Source/game_3",
    "region_address": "0x001330C0",
    "us_address": "0x00132E50",
    "size": 824,
@@ -321,7 +321,7 @@
   {
    "name": "cGameSystem_UpdateTimeStep",
    "symbol": "cGameSystem_UpdateTimeStep",
-   "unit": "SFOGame/Source/game_4",
+   "unit": "SFOGame/Source/game_9",
    "region_address": "0x001335B0",
    "us_address": "0x00133340",
    "size": 212,
@@ -330,7 +330,7 @@
   {
    "name": "cGameSystem_NextFrame",
    "symbol": "cGameSystem_NextFrame",
-   "unit": "SFOGame/Source/game_4",
+   "unit": "SFOGame/Source/game_9",
    "region_address": "0x00133690",
    "us_address": "0x00133420",
    "size": 1252,

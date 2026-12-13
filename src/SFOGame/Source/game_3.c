@@ -1,15 +1,349 @@
 /*
- * SFOGame/Source/game: 19 files, 001322F0-00132BC0
+ * SFOGame/Source/game: 34 files, 00131E70-00133200
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_00131E70 */
+#pragma push /* merge_units */
+#include "types.h"
+#include "game_types.h"
+
+#pragma peephole off
+#pragma opt_common_subs off
+typedef struct TranslationMatrix { Vec4 r[3]; Vec4 t; } TranslationMatrix;
+/* Sets the translation row (+0x30) of a matrix and returns it. */
+TranslationMatrix* cMatrix_SetTranslation(TranslationMatrix* m, Vec4* t) { m->t = *t; return m; }
+#pragma opt_common_subs reset
+#pragma peephole reset
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00131E70(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00131E70 */
+
+/* merge_units: begin func_00131E90 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+/* Sets the three rows of a 3x4 matrix from three 4-float vectors. */
+Mtx34* cMatrix_SetAxes(Mtx34* m, Float4* r0, Float4* r1, Float4* r2) {
+    float x0, y0, z0, w0;
+    float x1, y1, z1, w1;
+    float x2, y2, z2, w2;
+    w0 = r0->w; z0 = r0->z; y0 = r0->y; x0 = r0->x;
+
+    m->row[0].x = x0;
+    m->row[0].y = y0;
+    m->row[0].z = z0;
+    m->row[0].w = w0;
+    w1 = r1->w; z1 = r1->z; y1 = r1->y; x1 = r1->x;
+    m->row[1].x = x1;
+    m->row[1].y = y1;
+    m->row[1].z = z1;
+    m->row[1].w = w1;
+    w2 = r2->w; z2 = r2->z; y2 = r2->y; x2 = r2->x;
+    m->row[2].x = x2;
+    m->row[2].y = y2;
+    m->row[2].z = z2;
+    m->row[2].w = w2;
+    return m;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00131E90(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00131E90 */
+
+/* merge_units: begin func_00131F00 */
+#pragma push /* merge_units */
+#pragma peephole off
+
+typedef struct Obj40 {
+    char pad[0x30];
+    Q q;
+} Obj40;
+
+#if 0 /* merge_units */
+extern void cMatrix_SetXAxis(Obj40*);
+#endif /* merge_units */
+Mtx34 * cMatrix_SetXAxis(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMatrix_SetYAxis(Obj40*, int);
+#endif /* merge_units */
+Mtx34 * cMatrix_SetYAxis(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMatrix_SetZAxis(Obj40*, int);
+#endif /* merge_units */
+Mtx34 * cMatrix_SetZAxis(); /* merge_units */
+
+
+/* Constructor: base init, two setters, then copies a vector to +0x30. */
+Obj40* cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(Obj40* o, int unused, int a, int b, Q* q) {
+    cMatrix_SetXAxis(o);
+    cMatrix_SetYAxis(o, a);
+    cMatrix_SetZAxis(o, b);
+    o->q = *q;
+    return o;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00131F00(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00131F00 */
+
+/* merge_units: begin func_00131F70 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+/* Sets matrix row 2. */
+Mtx34* cMatrix_SetZAxis(Mtx34* m, Float4* v) {
+    float x, y, z, w;
+    w = v->w; z = v->z; y = v->y; x = v->x;
+
+    m->row[2].x = x;
+    m->row[2].y = y;
+    m->row[2].z = z;
+    m->row[2].w = w;
+    return m;
+}
+
+/* Sets matrix row 1. */
+Mtx34* cMatrix_SetYAxis(Mtx34* m, Float4* v) {
+    float x, y, z, w;
+    w = v->w; z = v->z; y = v->y; x = v->x;
+
+    m->row[1].x = x;
+    m->row[1].y = y;
+    m->row[1].z = z;
+    m->row[1].w = w;
+    return m;
+}
+
+/* Sets matrix row 0. */
+Mtx34* cMatrix_SetXAxis(Mtx34* m, Float4* v) {
+    float x, y, z, w;
+    w = v->w; z = v->z; y = v->y; x = v->x;
+
+    m->row[0].x = x;
+    m->row[0].y = y;
+    m->row[0].z = z;
+    m->row[0].w = w;
+    return m;
+}
+
+Vec4* cVector_ctor_float_float_float_float(Vec4* v, float x, float y, float z, float w) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = w;
+    return v;
+}
+
+Vec4* cVector_ctor_cVectorR(Vec4* d, Vec4* s) {
+    *d = *s;
+    return d;
+}
+static inline void merge_flush_func_00131F70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00131F70 */
+
+/* merge_units: begin func_00132030 */
+#pragma push /* merge_units */
+#include "vu0_ops.h"
+
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+V4* cVector_Normalize_void(V4* a) {
+    asm {
+        lqc2 vf1, 0x0(a)
+        vmul.xyz vf2, vf1, vf1
+        vmulax.w ACC, vf0, vf2x
+        vmadday.w ACC, vf0, vf2y
+        vmaddz.w vf3, vf0, vf2z
+        vrsqrt Q, vf0w, vf3w
+        vwaitq 
+        vmulq.xyz vf1, vf1, Q
+        sqc2 vf1, 0x0(a)
+    }
+    return a;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00132030(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00132030 */
+
+/* merge_units: begin func_00132060 */
+#pragma push /* merge_units */
+#pragma push
+#pragma peephole off
+#pragma opt_propagation off
+#pragma opt_common_subs off
+V4 cVector_GetNormalized_void(V4 v) {
+    V4* p = &v;
+    asm {
+        lqc2 vf1, 0x0(p)
+        vmul.xyz vf2, vf1, vf1
+        vmulax.w ACC, vf0, vf2x
+        vmadday.w ACC, vf0, vf2y
+        vmaddz.w vf3, vf0, vf2z
+        vrsqrt Q, vf0w, vf3w
+        vwaitq
+        vmulq.xyz vf1, vf1, Q
+        sqc2 vf1, 0x0(p)
+    }
+    return *p;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00132060(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00132060 */
+
+/* merge_units: begin func_001320B0 */
+#pragma push /* merge_units */
+int cVector_IsZeroXYZ(void* v) {
+    return VU0_IsZero3(v);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001320B0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001320B0 */
+
+/* merge_units: begin func_001320F0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma opt_common_subs off
+V4 cVector_Cross(V4* b, V4* c) {
+    V4 l0;
+    V4* q1 = &l0;
+    asm {
+        lqc2 vf1, 0x0(b)
+        lqc2 vf2, 0x0(c)
+        vopmula.xyz ACC, vf1, vf2
+        vopmsub.xyz vf3, vf2, vf1
+        vsubw.w vf3, vf0, vf0w
+        sqc2 vf3, 0x0(q1)
+    }
+    return l0;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001320F0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001320F0 */
+
+/* merge_units: begin func_00132130 */
+#pragma push /* merge_units */
+typedef struct Mtx_f4 { float m[4][4]; } Mtx_f4;
+extern float Libc_Sinf(float);
+extern float Libc_Cosf(float);
+Mtx_f4* cMatrix_SetWithAxisAngle(Mtx_f4* out, float x, float y, float z, float angle)
+{
+    float c, t;
+    float txy, tyz, tzx, sx, sy, sz;
+    float s = Libc_Sinf(angle);
+    c = Libc_Cosf(angle);
+    t = 1.0f - c;
+    txy = t * x * y;
+    tyz = t * y * z;
+    tzx = t * z * x;
+    sx = s * x;
+    sy = s * y;
+    sz = s * z;
+    out->m[0][0] = c + t * (x * x);
+    out->m[0][1] = txy + sz;
+    out->m[0][2] = tzx - sy;
+    out->m[1][0] = txy - sz;
+    out->m[1][1] = c + t * (y * y);
+    out->m[1][2] = tyz + sx;
+    out->m[2][0] = tzx + sy;
+    out->m[2][1] = tyz - sx;
+    out->m[2][2] = c + t * (z * z);
+    out->m[0][3] = 0.0f;
+    out->m[1][3] = 0.0f;
+    out->m[2][3] = 0.0f;
+    out->m[3][0] = 0.0f;
+    out->m[3][1] = 0.0f;
+    out->m[3][2] = 0.0f;
+    out->m[3][3] = 1.0f;
+    return out;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00132130(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00132130 */
+
+/* merge_units: begin func_00132250 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+float cVector_Z_void(char* self) {
+    return *(float*)(self + 8);
+}
+
+float cVector_Y_void(char* self) {
+    return *(float*)(self + 4);
+}
+
+float cVector_X_void(char* self) {
+    return *(float*)(self + 0);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00132250(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00132250 */
+
+/* merge_units: begin func_00132280 */
+#pragma push /* merge_units */
+typedef struct Mtx40 {
+    float m[16];
+} __attribute__((aligned(16))) Mtx40;
+
+typedef struct RootP {
+    char pad0000[0x3290];
+    void* root; /* 0x3290 */
+} RootP;
+
+struct F8RootW;
+struct F8Root;
+struct F8RootW* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(struct F8Root* root);
+extern void* cQuatVec_Rotation(void* placement);
+V4* cMatrix_ctor_cQuaternionR(V4* a, V4* b);
+extern void* cQuatVec_Translation(char* placement);
+typedef struct { float v[4]; } __attribute__((aligned(16))) V4D4;
+typedef struct MtxD4 { float m[3][4]; V4D4 pos; } MtxD4;
+MtxD4* cMatrix_Set_cMatrixR_cVectorR(MtxD4* d, MtxD4* b, V4D4* p);
+
+/* Builds the world matrix of obj's root placement into out. */
+void cHuman_GetTransform_ForFloorTravel(void* out, RootP* obj) {
+    Mtx40 rot;
+    void* placement = cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(obj->root);
+    void* basis = cMatrix_ctor_cQuaternionR((V4*)&rot, cQuatVec_Rotation(placement));
+    cMatrix_Set_cMatrixR_cVectorR(out, basis, cQuatVec_Translation(placement));
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00132280(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00132280 */
 
 /* merge_units: begin func_001322F0 */
 #pragma push /* merge_units */
 #pragma peephole off
 #include "types.h"
-typedef struct { float v[4]; } __attribute__((aligned(16))) V4D4;
-typedef struct MtxD4 { float m[3][4]; V4D4 pos; } MtxD4;
 MtxD4* cMatrix_Set_cMatrixR_cVectorR(MtxD4* d, MtxD4* b, V4D4* p)
 {
     
@@ -51,7 +385,6 @@ static inline void merge_flush_func_00132370(void) {} /* merge_units */
 
 /* merge_units: begin func_00132380 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 V4* cMatrix_ctor_cQuaternionR(V4* a, V4* b) {
     asm {
         lqc2 vf1, 0x0(b)
@@ -658,6 +991,8 @@ static inline void merge_flush_func_00132B80(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 
+#include "game_types.h"
+
 struct Pair132BC0 { short a; short b; };
 struct Obj132BC0 { char pad[0x30]; int v30; char pad34[0x24]; int v58; };
 
@@ -671,7 +1006,7 @@ void cGameSystem_PushCamera(void*, void*);
 void cPlayer_SetCamera(Obj132BC0*, void*);
 void* cScene_ctor(void*, int);
 void* GetSceneManager(void);
-void cLList_cScenePtr_PushBackActual(void*, void* const&);
+ListIter* cLList_cScenePtr_PushBackActual(LinkList*, void**);
 extern char D_0049A890[];
 extern char g_TargetVisMgr[];
 }
@@ -723,9 +1058,259 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     w->d0 = o;
     {
         void* t = w->d0;
-        cLList_cScenePtr_PushBackActual(GetSceneManager(), t);
+        cLList_cScenePtr_PushBackActual((LinkList*)GetSceneManager(), &t);
     }
 }
 static inline void merge_flush_func_00132BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00132BC0 */
+
+/* merge_units: begin func_00132E20 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+extern ListIter* std_list_deleter_voidPtr_insert(ListIter* out, LinkList* list, ListIter* pos, void** value);
+
+/* Inserts *value at the back of the list (before the header node). */
+ListIter* cLList_cScenePtr_PushBackActual(LinkList* list, void** value) {
+    ListIter result;
+    ListIter pos;
+
+    pos.node = &list->header;
+    return std_list_deleter_voidPtr_insert(&result, list, &pos, value);
+}
+static inline void merge_flush_func_00132E20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132E20 */
+
+/* merge_units: begin func_00132E50 */
+#pragma push /* merge_units */
+#include "region.h"
+
+#pragma cplusplus on
+#include "types.h"
+#pragma inline_depth(8)
+#pragma opt_propagation off
+
+struct ViewColor { float x, y, z, w; ViewColor() {} ViewColor(const ViewColor& o, int) { x = o.x; y = o.y; z = o.z; w = o.w; } ViewColor(const ViewColor& o) { float ty, tz, tw, tx; tw = o.w; tz = o.z; ty = o.y; tx = o.x; w = tw; z = tz; y = ty; x = tx; } };
+struct Mq { __int128 q[4]; Mq() {} };
+struct Slot { char pad[0x1F0]; ViewColor col; char pad200[0x2E4 - 0x200]; float f2E4; int pad2E8; float f2EC; float f2F0; char f2F4; char f2F5; char f2F6; };
+struct Rs { char pad[0xA80]; Mq mtx[1]; };
+struct Fog { char pad0[0x64]; float x64; char pad68[0x14]; unsigned char b7C; };
+struct Env { char pad0[0xC]; Fog* fog; unsigned char b10; char pad11[0xB]; float t; char pad20[0x18]; float a; float b; };
+struct Cam { char pad0[0x60]; float x60; };
+struct CamHolder { char pad0[8]; Cam* cam; };
+struct World {
+    char pad0[REGION_KSEL(REGION_SEL(0x84, 0x8c), 0x8c)];
+    Env* env;
+    char pad88[0xCC - 0x88];
+    CamHolder* ch;
+    char padD0[0xD9 - 0xD0];
+    unsigned char bD9;
+    char padDA[2];
+    int xDC;
+    char padE0[8];
+    int xE8;
+};
+
+extern "C" {
+extern char g_Video[];
+extern int g_DrawMode;
+extern int D_00538C60;
+extern int D_00538C64;
+extern char D_00538C68;
+extern int D_00543790;
+extern int D_00543794;
+extern long D_005392D8;
+extern long D_004BC1B0;
+void* cGOBJ_GetXform_void(void* o);
+#if 0 /* merge_units */
+Mq cXform_GetInverseMatrix(void* xf);
+#endif /* merge_units */
+struct Mtx; /* merge_units */
+struct Transform; /* merge_units */
+void cXform_GetInverseMatrix(Mtx* out, Transform* xf); /* merge_units */
+namespace mu_func_00132E50 { extern "C" Mq cXform_GetInverseMatrix(void* xf); } /* merge_units */
+#define cXform_GetInverseMatrix mu_func_00132E50::cXform_GetInverseMatrix /* merge_units */
+
+void cSceneManager_UpdateActivation(void* self);
+void cSceneManager_Render(void* self);
+void cBulletManager_Render(void);
+void cGrenade_RenderArc(void);
+void cAirTaser_RenderAll(void);
+void cHud_Render(int x);
+void cScreenFader_Render(int x, int y);
+#if REGION_KOR
+extern unsigned char KOR_00552F90;
+extern void* g_TextureMgr;
+int cTexMan_UseMrYuckTexture(void* self);
+#endif
+void cGameSystem_Render(World* self);
+}
+
+#define RS ((Rs*)g_Video)
+#define SLOT(i) ((Slot*)(g_Video + (i) * 0x110))
+
+static inline void QR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+static inline void SetTop(const Mq& m) { const Mq* xx = &m; QR(&RS->mtx[D_00538C64], (void*)&m); }
+
+static inline float FogDensity(World* self)
+{
+    Env* e = self->env;
+    if (e->b10) return e->a + e->t * (e->b - e->a);
+    return e->fog->x64 + 0;
+}
+
+static inline Cam* SetView(ViewColor c, World* self)
+{
+    ViewColor* p = &c;
+    Slot* s = SLOT(D_00538C60);
+    Cam* cam = self->ch->cam;
+    s->col.x = p->x;
+    s->col.y = p->y;
+    s->col.z = p->z;
+    s->col.w = p->w;
+    s->f2F5 = 1;
+    s->f2F6 = 1;
+    Fog* fg = self->env->fog;
+    float fa = cam->x60;
+    float fx = fg->x64;
+    s->f2F0 = fa;
+    s->f2E4 = 2.0f;
+    s->f2EC = 12.0f + fx;
+    s->f2F6 = 1;
+    s->f2F4 = 0;
+    return cam;
+}
+void cGameSystem_Render(World* self)
+{
+    int mode = 0x75;
+    Cam* cam;
+    float f;
+    {
+        Env* e = self->env;
+        if (e->b10) f = e->a + e->t * (e->b - e->a);
+        else f = *(float*)((char*)e->fog + 0x6C);
+    }
+    if (!(f <= 0.0f)) {
+        if (self->env->fog->b7C) mode |= 0x100;
+        else mode |= 0x80;
+    }
+    g_DrawMode = mode;
+    D_005392D8 = D_004BC1B0;
+    D_00543790 = 2;
+    D_00543794 = 4;
+    {
+        ViewColor c(SLOT(*(volatile int*)&D_00538C60)->col, 0);
+        D_00538C60++;
+        SLOT(D_00538C60)->f2F6 = 1;
+        cam = SetView(c, self);
+    }
+    QR(&RS->mtx[D_00538C64 + 1], &RS->mtx[D_00538C64]);
+    D_00538C64++;
+    SetTop(cXform_GetInverseMatrix(cGOBJ_GetXform_void(cam)));
+    D_00538C68 = 1;
+    cSceneManager_UpdateActivation(GetSceneManager());
+    if (!self->bD9) {
+        cSceneManager_Render(GetSceneManager());
+        cBulletManager_Render();
+        cGrenade_RenderArc();
+        cAirTaser_RenderAll();
+    }
+    cHud_Render(self->xDC);
+    D_00538C68 = 1;
+    D_00538C64--;
+    D_00538C60--;
+    SLOT(D_00538C60)->f2F6 = 1;
+    cScreenFader_Render(self->xE8, 1);
+#if REGION_KOR
+    KOR_00552F90 = 1;
+    cTexMan_UseMrYuckTexture(g_TextureMgr);
+    KOR_00552F90 = 0;
+#endif
+}
+#undef cXform_GetInverseMatrix /* merge_units */
+static inline void merge_flush_func_00132E50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00132E50 */
+
+/* merge_units: begin func_00133190 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+typedef struct Mtx { float m[4][4]; } Mtx;
+
+struct Transform {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual void Update(); /* +0x58 */
+    char pad04[0x10 - 4];
+    Mtx matrix;          /* +0x10 */
+    unsigned char dirty; /* +0x50 */
+};
+
+extern "C" Mtx* cMatrix_ctor_cMatrixR(Mtx* dst, Mtx* src);
+extern "C" Mtx* cMatrix_InvertRotTrans(Mtx* m);
+
+/* Writes the inverse of the transform world matrix to out (updating it first when dirty). */
+extern "C" void cXform_GetInverseMatrix(Mtx* out, Transform* xf)
+{
+    Mtx tmp;
+    if (xf->dirty)
+    xf->Update();
+    cMatrix_ctor_cMatrixR(out, cMatrix_InvertRotTrans(cMatrix_ctor_cMatrixR(&tmp, &xf->matrix)));
+}
+static inline void merge_flush_func_00133190(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00133190 */
+
+/* merge_units: begin func_00133200 */
+#pragma push /* merge_units */
+/* cMatrix_InvertRotTrans: in-place inverse of a rigid transform (transpose the 3x3, translation = -(R^T t)). */
+#pragma opt_lifetimes off
+#pragma cplusplus on
+
+typedef struct V4_00133200 { float x, y, z, w; } __attribute__((aligned(16))) V4_00133200;
+
+static inline bool XY0(const float* v) { bool r = false; if (v[0] == 0.0f && v[1] == 0.0f) r = true; return r; }
+static inline bool XYZ0(const float* v) { bool r = false; if (XY0(v) && v[2] == 0.0f) r = true; return r; }
+
+static inline void VCopyA(void* d, const void* s) {
+    __int128 t;
+    __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s));
+    asm { sq t, 0(d) }
+}
+
+static inline void V4_Neg(V4_00133200* d, const V4_00133200* s) {
+    __asm__ volatile("lqc2 vf1, 0x0(%1); vsub.xyz vf1, vf0, vf1; sqc2 vf1, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
+
+static inline void V4_MulRot(V4_00133200* d, const V4_00133200* s, const Mtx* b) {
+    __asm__ volatile("lqc2 vf8, 0x0(%1); lqc2 vf4, 0x0(%2); lqc2 vf5, 0x10(%2); lqc2 vf6, 0x20(%2); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)" : : "r"(d), "r"(s), "r"(b) : "memory");
+}
+
+extern "C" Mtx* cMatrix_InvertRotTrans(Mtx* m) {
+    float t;
+    t = m->m[0][1]; m->m[0][1] = m->m[1][0]; m->m[1][0] = t;
+    t = m->m[0][2]; m->m[0][2] = m->m[2][0]; m->m[2][0] = t;
+    t = m->m[1][2]; m->m[1][2] = m->m[2][1]; m->m[2][1] = t;
+    if (!XYZ0(m->m[3])) {
+        V4_00133200 v;
+        const float* src = m->m[3];
+        VCopyA(&v, src);
+        V4_Neg(&v, &v);
+        V4_MulRot(&v, &v, m);
+        VCopyA(m->m[3], &v);
+    }
+    return m;
+}
+static inline void merge_flush_func_00133200(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00133200 */

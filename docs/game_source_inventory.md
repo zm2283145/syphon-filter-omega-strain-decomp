@@ -7,6 +7,7 @@
 | Named game, XLib, DME and MGCL joins | 271 | 214 | 57 | 524 | 253 |
 | Data round 59: GameGOBJ and DME joins | 271 | 214 | 57 | 522 | 251 |
 | Data round 60: humanIk join | 271 | 214 | 57 | 521 | 250 |
+| Late game joins (game_7/8, 19/5/18/29/6, 4) | 271 | 214 | 57 | 513 | 242 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -20,7 +21,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 293 |
+| SFOGame | 124 | 27 | 285 |
 | SFOLib | 72 | 28 | 204 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -41,7 +42,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
 | `SFOGame/Source/human` | 55 | 28 |
-| `SFOGame/Source/game` | 28 | 22 |
+| `SFOGame/Source/game` | 28 | 14 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
 | `SFOGame/Source/GameGOBJ` | 17 | 11 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 12 |
@@ -557,17 +558,9 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### SFOGame/Source/game
 
 - `src/SFOGame/Source/game.c`
-- `src/SFOGame/Source/game_7.c`
-- `src/SFOGame/Source/game_8.c`
 - `src/SFOGame/Source/game_2.c`
-- `src/SFOGame/Source/game_19.c`
-- `src/SFOGame/Source/game_5.c`
-- `src/SFOGame/Source/game_18.c`
 - `src/SFOGame/Source/game_3.c`
-- `src/SFOGame/Source/game_29.c`
-- `src/SFOGame/Source/game_6.c`
 - `src/lib/game/func_00133300.c`
-- `src/SFOGame/Source/game_4.c`
 - `src/SFOGame/Source/game_9.c`
 - `src/SFOGame/Source/game_11.c`
 - `src/SFOGame/Source/game_13.c`

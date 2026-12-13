@@ -1,5 +1,24 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Late game joins (Claude, after the verified Copilot batch)
+
+Copilot left eight more game joins uncommitted, and they are now
+committed as written. game.c takes game_7 and game_8. game_2 takes
+game_19 and game_5. game_3 takes game_18, game_29 and game_6. game_9
+takes game_4. That gives 3,158 report units, 513 active game files and
+242 remaining joins.
+
+Copilot also joined game_12 and game_13 into game_11. That join drops
+the regional native-literal record of cLosRequestMessage_Clone (PAL
+0x004A2068, Korea 0x004A7C08), so game_11, game_12 and game_13 stay
+separate.
+
+merge_units.py refuses every one of these pairs without Copilot's
+declaration reconciliation, so the joined text is Copilot's.
+
+The US build matches retail. PAL and Korea keep all functions, data
+and anchors. Both replays and 340 tests pass.
+
 ## Regional tracker and PAL link audit
 
 Run `python -m tools.pal_link_audit --compiler` in the full WSL build

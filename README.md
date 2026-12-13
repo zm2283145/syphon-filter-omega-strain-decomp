@@ -23,8 +23,8 @@ coverage counts verified ranges, not an independent link.
 
 | ELF inventory | Verified bytes | Unmatched functions | Unverified bytes (code + possible padding + data) |
 | --- | ---: | ---: | ---: |
-| [PAL](progress/SCES_520.33/image_inventory.json) | 4,103,280 / 4,103,336 (99.9986%) | 0 | 0 + 56 + 0 = 56 |
-| [Korea](progress/SCKA_200.32/image_inventory.json) | 4,126,940 / 4,127,400 (99.9889%) | 0 | 0 + 460 + 0 = 460 |
+| [PAL](progress/SCES_520.33/image_inventory.json) | 4,103,336 / 4,103,336 (100%) | 0 | 0 |
+| [Korea](progress/SCKA_200.32/image_inventory.json) | 4,127,400 / 4,127,400 (100%) | 0 | 0 |
 
 The US count includes `_copyRefImage`: raw objdiff marks it partial because
 of how relocations are represented, but its linked bytes match retail.
@@ -34,8 +34,9 @@ and are linked but excluded from the tracked count.
 The [regional reports](docs/region_progress.md) combine shared code with
 separately compiled regional variants. Each excludes six US functions absent
 from that release. PAL and Korea count each verified address once against
-their own retail image. Unassigned gaps, including possible padding, count
-as unverified, not proven differences. PAL and Korean data, including the software-key objects, match the retail
+their own retail image. The inventories account for every byte, including
+alignment padding. Only the US build has a byte-identical full executable link.
+PAL and Korean data, including the software-key objects, match the retail
 images. The key words are generated locally and are not committed. The previous US-weighted comparisons
 remain available for [PAL](progress/SCES_520.33/us_weighted_report.json)
 and [Korea](progress/SCKA_200.32/us_weighted_report.json).

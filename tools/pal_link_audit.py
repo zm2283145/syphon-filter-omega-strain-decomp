@@ -381,12 +381,58 @@ def compiler_alignments(root, carried, matches, copies, extra, build):
     return result
 
 
+def boundary_alignments(root, image, needed, sections, carried, matches, copies, extra):
+    """Inspect only the input sections needed at outstanding code boundaries."""
+    result = {addr: alignment for addr, _, _, alignment in extra}
+    folder = root / "build/region" / matches["serial"] / "obj/src"
+
+    def check(obj, sec, addr, size):
+        if not obj.code[sec] or obj.sizes[sec] < size:
+            raise ValueError(f"invalid boundary section at {addr:#x}")
+        pattern = region_match.MaskedPattern(*region_match.masked(obj.data[sec], obj.relocs[sec], 0, size))
+        if not pattern.equal(image, addr):
+            raise ValueError(f"stale boundary object at {addr:#x}")
+        result[addr] = obj.aligns[sec]
+
+    for key in ("matched", "unchanged_code", "region_only"):
+        for row in matches[key]:
+            addr = int(row["region_address"], 16)
+            if addr not in needed:
+                continue
+            obj = ObjX(folder / (row["unit"] + ".o"))
+            name = row.get("symbol", row.get("name"))
+            sec, = [s for x, v, n, _, k, s in obj.symbols
+                    if k == 2 and s and x == name and not v and n == row["size"]]
+            check(obj, sec, addr, row["size"])
+
+    sources = {dst: (src, n) for src, (dst, n) in carried.items()}
+    sources.update({dst: (src, n) for dst, n, src in copies})
+    inputs = {}
+    occurrences = {}
+    for name, src, size, path in sections:
+        index = occurrences.get((path, name), 0)
+        occurrences[path, name] = index + 1
+        inputs[src] = path, name, index, size
+    for addr in needed.intersection(sources) - result.keys():
+        src, n = sources[addr]
+        path, name, index, size = inputs[src]
+        # The US build raises GCC text alignment after compilation.
+        native = Path(path).relative_to("build/src")
+        obj = ObjX(folder / native if native.parts[0] == "lib" else root / path)
+        sec = [i for i, label in enumerate(obj.sections) if label == name and obj.sizes[i]][index]
+        if obj.sizes[sec] != size:
+            raise ValueError(f"boundary section size differs at {src:#x}")
+        check(obj, sec, addr, n)
+    return result
+
+
 def alignment_gaps(image, state, alignments):
     for gap in re.finditer(rb"\0+", state):
         a, b = image.vaddr + gap.start(), image.vaddr + gap.end()
         alignment = alignments.get(b)
         if (alignment in (8, 16) and a + (-a % alignment) == b and gap.start()
                 and state[gap.start() - 1] in b"CHAX"
+                and gap.end() < len(state) and state[gap.end()] in b"CHAX"
                 and image.bytes[gap.start():gap.end()] == bytes(b - a)):
             yield a, b - a
 
@@ -412,7 +458,7 @@ def unmatched_ranges(lines, image, state):
     return ranges
 
 
-def audit(root, compiler=False, serial="SCES_520.33", build=None, data=None, carried=None):
+def audit(root, compiler=False, serial="SCES_520.33", build=None, data=None, carried=None, *, baseline=None):
     korean = serial == "SCKA_200.32"
     cfg, image = region_progress.load_region(root, serial)
     config = root / "config" / serial
@@ -482,10 +528,23 @@ def audit(root, compiler=False, serial="SCES_520.33", build=None, data=None, car
     for addr, size in internal:
         mark(addr, size, b"I")
     extra, aligned = [], []
-    if compiler:
-        extra = list(supplemental(root, image, serial))
+    if compiler or baseline is not None:
+        extra = list(supplemental(root, image, serial, rebuild=baseline is None))
         for addr, size, _, _ in extra:
             mark(addr, size, b"X")
+        if baseline is not None:
+            if baseline["serial"] != serial or baseline["image_sha256"] != cfg["sha256"]:
+                raise ValueError("wrong baseline inventory")
+            needed = {a + n for a, n, _ in baseline["gaps"]}
+            alignments = boundary_alignments(root, image, needed, sections, carried, matches, copies, extra)
+            proven = set(alignment_gaps(image, state, alignments))
+            remaining = []
+            for a, n, zero in baseline["gaps"]:
+                if zero and (a, n) in proven:
+                    aligned.append((a, n))
+                else:
+                    remaining.append([a, n, zero])
+            return dict(serial=serial, aligned=aligned, aligned_bytes=sum(n for _, n in aligned), gaps=remaining)
         alignments = compiler_alignments(root, carried, matches, copies, extra, build or region_progress.USBuild(root))
         aligned = list(alignment_gaps(image, state, alignments))
         for addr, size in aligned:
@@ -510,11 +569,14 @@ def audit(root, compiler=False, serial="SCES_520.33", build=None, data=None, car
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", action="store_true", help="also compile PAL sources and check section alignment")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--compiler", action="store_true", help="compile regional sources and check section alignment")
+    mode.add_argument("--baseline", type=Path, help="check only outstanding gaps in a prior image inventory")
     parser.add_argument("--serial", choices=region_progress.NATIVE_TAGS, default="SCES_520.33")
     args = parser.parse_args()
-    result = audit(Path(__file__).resolve().parents[1], args.compiler, args.serial)
-    path = Path("build/region") / args.serial / "link_audit.json"
+    baseline = json.loads(args.baseline.read_text()) if args.baseline else None
+    result = audit(Path(__file__).resolve().parents[1], args.compiler, args.serial, baseline=baseline)
+    path = Path("build/region") / args.serial / ("boundary_audit.json" if args.baseline else "link_audit.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=1) + "\n")
     print({k: v for k, v in result.items() if not isinstance(v, list)})

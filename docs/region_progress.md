@@ -390,15 +390,31 @@ The compiler pass verifies 13 supplemental functions (4,620 bytes) in PAL
 and 32 (9,172 bytes) in Korea, including both placements of `Utf8_CharSize`.
 Korea also has 27 helper instances (10,788 bytes). The full alignment pass
 requires the US build and regional objects from `region_match.py check`.
-Without `--compiler` the audit omits these checks and reports more gaps.
-The full PAL pass verifies 64,512 bytes of map or alignment padding and 4,424
-zero bytes within corresponding US input sections.
+The default map-only audit omits these checks and reports more gaps.
 
-All 14,388 PAL and 14,415 Korean tracked functions match. The remaining
-56 PAL and 460 Korean file bytes are zero-filled gaps, not pending functions.
-The incremental update retains the previous padding and section coverage;
-only exact matches within previously unverified function ranges were added.
-These are coverage audits, not comparisons against independently linked ELFs.
+All 14,388 PAL and 14,415 Korean tracked functions match. The incremental
+alignment audit retains the prior coverage and accounts for the final nine
+PAL gaps (56 bytes) and 62 Korean gaps (460 bytes). Total map and alignment
+padding is 64,568 bytes for PAL and 64,824 bytes for Korea. Each gap is
+bounded by verified code and contains exactly the zero fill required by the
+following 8- or 16-byte-aligned compiler section. Masked instruction checks
+identify the section for alignment only; they do not grant function credit.
+
+To repeat this incremental check, pass `--baseline <previous-image-inventory>`
+to `python -m tools.pal_link_audit --serial <serial>` using the inventory
+from `1e137c57`. It writes `build/region/<serial>/boundary_audit.json`.
+Use existing supplemental objects and compile the following boundary units
+to `build/region/<serial>/obj/src/<unit>.o` with the regional define:
+the source-specific units at the gap ends, `lib/func_00357150` in both
+regions, `lib/func_002BC910` in PAL and `lib/libc/libc_129630` in Korea.
+Use native GCC alignment before US postprocessing and `-ffunction-sections`
+for PAL `lib/func_0027D438` to emit `sce_sync` separately from its helper.
+
+With PS2 binutils on PATH, `python -m tools.region_link <serial>` links the
+supplemental objects and checks each output address, length and relocated
+byte against retail. The result under `build/region/<serial>/supplemental`
+uses absolute bindings for external references. Neither this partial link
+nor complete inventory coverage proves a byte-identical full executable.
 
 ## Functions absent from a region
 

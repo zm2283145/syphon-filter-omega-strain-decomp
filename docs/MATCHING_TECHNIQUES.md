@@ -308,3 +308,11 @@ checks their original words, signed HI/LO value and dynamic-base addition before
 restoring literal operands for that unit. Check the normalized comparison target
 against retail and preserve the full build hash. The configuration does not disable
 symbol checks globally.
+
+The same file lists reviewed data words under `words` (address and value). Splat
+names a data word after a symbol whenever its value falls inside the image. When the
+source correctly writes such a word as a literal (packet data in `D_00481030`, the
+string "HAI" in `D_004BE688`), the comparison target would otherwise keep a relocation
+the compiled object does not have. The helper checks the original word at that
+address before writing the literal operand into the target assembly; the source and
+the linked bytes are unchanged.

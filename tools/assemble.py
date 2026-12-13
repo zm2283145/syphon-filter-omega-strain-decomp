@@ -18,7 +18,9 @@ in place), so objdiff compares equal data and relocations.
 config/asm_literal_offsets.json scopes reviewed array-stride constants to a
 single comparison target. Spurious %hi/%lo symbol annotations are replaced by
 the original literal operands only after validating instruction words, the
-encoded value and a dynamic-base addition. Other references are unchanged.
+encoded value and a dynamic-base addition. Reviewed data `.word` entries
+("words") are replaced by their literal value only after checking the
+original word at that address. Other references are unchanged.
 """
 import json
 import re
@@ -103,15 +105,60 @@ def literal_offsets(text, pairs):
     return "".join(lines)
 
 
-def literal_offset_pairs(source):
+DATA_WORD = re.compile(r"^(\s*/\*\s+[0-9A-Fa-f]+\s+([0-9A-Fa-f]{8})\s+([0-9A-Fa-f]{8})\s+\*/\s*\.word\s+)(\S+)(.*)$")
+
+
+def literal_words(text, words):
+    """Replace only explicitly reviewed false symbol references in data words.
+
+    Splat names a data word after a symbol when its value happens to fall inside
+    the image. Each reviewed entry names the word's address and value; the
+    original word encoded at that address must equal the value. Only the
+    operand of that one `.word` changes, so the assembled bytes are unchanged.
+    """
+    lines = text.splitlines(keepends=True)
+    at = {}
+    for index, line in enumerate(lines):
+        match = DATA_WORD.match(line.rstrip("\n"))
+        if match:
+            at[int(match[2], 16)] = (index, match)
+    for entry in words:
+        addr, value = int(entry["address"], 0), int(entry["value"], 0)
+        if addr not in at:
+            raise ValueError(f"literal word {addr:#x}: data word missing")
+        index, match = at[addr]
+        encoded = int.from_bytes(bytes.fromhex(match[3]), "little")
+        if encoded != value:
+            raise ValueError(f"literal word {addr:#x}: original word {encoded:#x} differs from {value:#x}")
+        operand = match[4]
+        if re.fullmatch(r"0[xX][0-9A-Fa-f]+|\d+", operand):
+            if int(operand, 0) != value:
+                raise ValueError(f"literal word {addr:#x}: literal operand differs")
+            continue
+        if not re.fullmatch(r"[A-Za-z_.$][\w.$]*", operand):
+            raise ValueError(f"literal word {addr:#x}: unexpected operand {operand}")
+        ending = "\n" if lines[index].endswith("\n") else ""
+        lines[index] = f"{match[1]}0x{value:08X}{match[5]}{ending}"
+    return "".join(lines)
+
+
+def literal_offset_config(source):
     try:
         unit = Path(source).resolve().relative_to((ROOT / "asm").resolve()).with_suffix("").as_posix()
     except ValueError:
-        return []
+        return {}
     config = ROOT / "config" / "asm_literal_offsets.json"
     if not config.exists():
-        return []
-    return json.loads(config.read_text()).get(unit, {}).get("pairs", [])
+        return {}
+    return json.loads(config.read_text()).get(unit, {})
+
+
+def literal_offset_pairs(source):
+    return literal_offset_config(source).get("pairs", [])
+
+
+def literal_offset_words(source):
+    return literal_offset_config(source).get("words", [])
 
 
 def main():
@@ -121,12 +168,15 @@ def main():
         args = args[1:]
     as_, objcopy, align, out, src, *flags = args
     pairs = literal_offset_pairs(src)
-    if rel or pairs:
+    words = literal_offset_words(src)
+    if rel or pairs or words:
         tmp = out + ".s"
         with open(src, errors="replace") as f:
             text = f.read()
         if pairs:
             text = literal_offsets(text, pairs)
+        if words:
+            text = literal_words(text, words)
         if rel:
             text = relative_jumptables(text)
         with open(tmp, "w") as f:

@@ -79,3 +79,43 @@ class LiteralOffsetTests(unittest.TestCase):
                 images.append(binary.read_bytes())
             self.assertEqual(images[0], images[1])
             self.assertEqual(images[0][:12], bytes.fromhex("1300013C21088100003920AC"))
+
+
+DATA = """dlabel D_00481030
+    /* 381048 00481048 00004900 */ .word D_00490000
+    /* 38104C 0048104C FF020000 */ .word 0x000002FF
+    /* 381050 00481050 00004900 */ .word D_00490000
+"""
+WORD = {"address": "0x00481048", "value": "0x00490000"}
+
+
+class LiteralWordTests(unittest.TestCase):
+    def test_reviewed_word_only_and_idempotence(self):
+        result = assemble.literal_words(DATA, [WORD])
+        self.assertIn("00481048 00004900 */ .word 0x00490000", result)
+        self.assertIn("00481050 00004900 */ .word D_00490000", result)
+        self.assertEqual(assemble.literal_words(result, [WORD]), result)
+
+    def test_reject_missing_word_and_stale_value(self):
+        for entry in ({"address": "0x00481058", "value": "0x00490000"},
+                      dict(WORD, value="0x00490004")):
+            with self.subTest(entry=entry):
+                with self.assertRaises(ValueError):
+                    assemble.literal_words(DATA, [entry])
+
+    def test_reviewed_words_match_configuration(self):
+        config = json.loads((configure.ROOT / "config/asm_literal_offsets.json").read_text())
+        words = {entry["address"]: entry["value"] for unit in config.values() for entry in unit.get("words", [])}
+        self.assertEqual(words, {"0x00481048": "0x00490000", "0x00481384": "0x0049B5AC",
+                                 "0x004BE688": "0x00494148"})
+
+    def test_word_configuration_is_scoped_to_one_assembly_unit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            (root / "config/asm_literal_offsets.json").write_text(json.dumps({
+                "data/example.data": {"words": [WORD]}}))
+            with patch.object(assemble, "ROOT", root):
+                self.assertEqual(assemble.literal_offset_words(root / "asm/data/example.data.s"), [WORD])
+                self.assertEqual(assemble.literal_offset_words(root / "asm/data/other.data.s"), [])
+                self.assertEqual(assemble.literal_offset_pairs(root / "asm/data/example.data.s"), [])

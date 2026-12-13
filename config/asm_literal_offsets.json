@@ -23,5 +23,27 @@
         "value": "0x0021A3C0"
       }
     ]
+  },
+  "data/data/d_00476ABC.data": {
+    "reason": "D_00481030 is packet data. The words 0x00490000 and 0x0049B5AC equal image addresses only by coincidence; PAL and Korea keep the same values although their data moved, and the source (9840067f) writes them as literals.",
+    "words": [
+      {
+        "address": "0x00481048",
+        "value": "0x00490000"
+      },
+      {
+        "address": "0x00481384",
+        "value": "0x0049B5AC"
+      }
+    ]
+  },
+  "data/data/d_004BE614.data": {
+    "reason": "D_004BE688 is the string \"HAI\" (48 41 49 00) beside BOO, GLA, EAR and MAS, not a pointer to D_00494148; the source (9840067f) writes it as a string.",
+    "words": [
+      {
+        "address": "0x004BE688",
+        "value": "0x00494148"
+      }
+    ]
   }
 }

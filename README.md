@@ -11,9 +11,10 @@ builds and proprietary compilers are not distributed here.
 
 ## Status
 
-**Only the US executable has been rebuilt byte for byte.** The regional
-tracker includes functions missed by the original US-derived list. ELF
-coverage counts verified ranges, not an independent link.
+**All three rebuilt executables match retail byte for byte.** The US build
+uses the normal build pipeline. The [PAL and Korean links](docs/region_progress.md#full-regional-links)
+use retail references to recover placements and bindings, then verify the
+complete output against each release's SHA-256.
 
 | Release and report | Tracked functions matched | Matched data (US weighted; PAL/Korea physical) |
 | --- | ---: | ---: |
@@ -35,7 +36,7 @@ The [regional reports](docs/region_progress.md) combine shared code with
 separately compiled regional variants. Each excludes six US functions absent
 from that release. PAL and Korea count each verified address once against
 their own retail image. The inventories account for every byte, including
-alignment padding. Only the US build has a byte-identical full executable link.
+alignment padding. Inventory coverage is separate from the full-file comparison.
 PAL and Korean data, including the software-key objects, match the retail
 images. The key words are generated locally and are not committed. The previous US-weighted comparisons
 remain available for [PAL](progress/SCES_520.33/us_weighted_report.json)

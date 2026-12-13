@@ -115,7 +115,12 @@ int D_00491480[1] = { 0 };
 int D_00491484[1] = { 0 };
 
 void *D_00491488[6] __attribute__((aligned(8))) = {
-    D_004B7D00, D_004B7DA0, (void *)0x49497350, (void *)0x7362696c,
+#if REGION_PAL || REGION_KOR
+    0, 0,
+#else
+    D_004B7D00, D_004B7DA0,
+#endif
+    (void *)0x49497350, (void *)0x7362696c,
     (void *)0x20206663, (void *)0x30303832,
 };
 

@@ -7,10 +7,8 @@ import subprocess
 from tools import pal_link_audit as audit, region_progress, section_data
 
 
-def link(root, serial, ld, objcopy):
-    _, image = region_progress.load_region(root, serial)
+def supplemental_inputs(root, serial, image, out, objcopy):
     folder = root / "build/region" / serial
-    out = folder / "supplemental"
     out.mkdir(exist_ok=True)
     bindings = audit.supplemental_bindings(serial)
     expected = list(audit.supplemental(root, image, serial, rebuild=False))
@@ -39,10 +37,18 @@ def link(root, serial, ld, objcopy):
                             path.name, "duplicate.o"], cwd=out, check=True)
             inputs.append("duplicate.o")
 
-    lines = ["SECTIONS {"]
+    lines = []
     for name in sorted(external - placements.keys()):
         target = int(name[4:], 16) if re.fullmatch(r"KOR_[0-9A-F]{8}", name) else bindings[name]
         lines.append(f"  {name} = {target:#x};")
+    return inputs, lines, expected
+
+
+def link(root, serial, ld, objcopy):
+    _, image = region_progress.load_region(root, serial)
+    out = root / "build/region" / serial / "supplemental"
+    inputs, bindings, expected = supplemental_inputs(root, serial, image, out, objcopy)
+    lines = ["SECTIONS {", *bindings]
     for addr, size, name, _ in sorted(expected):
         label = f".code_{addr:08X}"
         lines.append(f"  {label} {addr:#x} : {{ *({label}) }}")

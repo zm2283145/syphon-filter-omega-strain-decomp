@@ -685,7 +685,7 @@ class UnitCheck:
         for off, rtype, sym in relocs:
             partner = pairs.get(off)
             if rtype in (HI16, LO16) and partner is not None and not start <= partner < start + size:
-                partner = self.local_partner(sec, off, rtype, sym, partner, relocs, pairs)
+                partner = self.local_partner(self.obj, sec, off, rtype, sym, partner, relocs, pairs)
             a = addend(self.obj, sec, off, rtype, partner)
             raddr = at + off - start
             rpartner = at + partner - start if partner is not None else None
@@ -752,14 +752,15 @@ class UnitCheck:
                 return False, unknown, inferred
         return True, unknown, inferred
 
-    def local_partner(self, sec, off, rtype, sym, partner, relocs, pairs):
+    @staticmethod
+    def local_partner(obj, sec, off, rtype, sym, partner, relocs, pairs):
         """An in-function HI16/LO16 partner when the ELF partner lies in another function.
 
         GNU as moves a HI16 next to any LO16 of the same symbol and addend in the section, so
         the recorded partner of an EE-GCC field is often in another function. A LO16 (HI16) of
         the same symbol inside this function that carries the same low addend forms the same
         address with this field, and both fields are still compared with the image."""
-        lo16 = lambda o: self.obj.word(sec, o) & 0xFFFF
+        lo16 = lambda o: obj.word(sec, o) & 0xFFFF
         if rtype == HI16:
             want = lo16(partner)
             c = [o for o, t, s in relocs if t == LO16 and s == sym and o > off and lo16(o) == want]

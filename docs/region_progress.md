@@ -416,6 +416,47 @@ byte against retail. The result under `build/region/<serial>/supplemental`
 uses absolute bindings for external references. Neither this partial link
 nor complete inventory coverage proves a byte-identical full executable.
 
+## Full regional links
+
+`tools.region_shared` produced complete PAL (4,103,336 bytes) and Korean
+(4,127,400 bytes) executables matching the SHA-256 values above. This is
+a **reference-assisted reconstruction**, not a clean-room or reference-free
+build. Preparation reads the verified US build and regional retail files to
+recover section placements, select compiler outputs and resolve relocation
+targets. The assembler input uses object contents and MIPS relocations, not
+copied retail ranges. The three documented assembly routines remain assembly.
+
+The following commands replay the link **from prepared objects**, not from
+a fresh checkout. They require the US map, its original object files, the US
+report, regional reports and inventories, and the supplemental and native
+objects described above. The verified run used a retained US map from before
+unit merging. Keep its matching objects; regenerating the map from a different
+source layout is not equivalent.
+
+Populate `build/region/<serial>/obj/src/<unit>.o` for the regional receipt
+units, data owners and current replacements for historical `build/asm`
+entries. Use the regional define and per-unit compiler settings, including
+the predecessors in `config/same_invocation.json` (compile Korean `machine`
+alone), the modern assembler recipe for `SHSTransform`, and the `sce_sync`
+exception above. Assemble `src/asm/10FBBC.s` as `obj/src/hasm/10FBBC.o`.
+Compile `src/data/region_link.c` as `obj/src/data/region_link.o` with MWCC
+b38, `-c -O4,p -nostdinc -sdatathreshold 0 -char signed -lang c -Iinclude
+-Isrc` and `-DSFO_PAL` or `-DSFO_KOR`. Object preparation is not yet
+automated end to end.
+
+```sh
+python -m tools.region_shared prepare SCES_520.33 SCKA_200.32
+python -m tools.region_shared link SCES_520.33 SCKA_200.32
+```
+
+The second command expects `mips-ps2-decompals-` binutils on PATH or a
+`--prefix` ending in the tool prefix. The output directory is
+`build/region/<serial>/shared/`. `shared.elf` is an intermediate GNU link,
+not the retail-format executable. The tool rejects linker warnings, unresolved
+bindings, gaps, overlaps and byte mismatches. It wraps the linked load image
+with `config/<serial>/elf_layout.json` and writes `<serial>` only after
+the full-file SHA-256 matches. Generated inputs and executables stay local.
+
 ## Functions absent from a region
 
 Some US functions do not exist in a region executable as functions of their own: the

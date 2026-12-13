@@ -43,9 +43,8 @@ def relocated_helper(us, src, size, targets):
     return result
 
 
-def helper_copies(us, image, carried, korean):
-    targets = {src: dst for src, (dst, _) in carried.items()}
-    for src, copies in ((
+def helper_locations(korean):
+    return (
         (0x13B480, (0x288BC0, 0x291910, 0x2950E0)),
         (0x13BFE0, (0x289700, 0x292AA0, 0x296040, 0x336170)),
         (0x13BCB0, (0x28BD70, 0x2A44A0, 0x3352F0)),
@@ -57,7 +56,12 @@ def helper_copies(us, image, carried, korean):
         (0x13BCB0, (0x28B8F0, 0x2A3160, 0x333140)),
         (0x13D680, (0x29DB10,)),
         (0x13D710, (0x29DFD0,)),
-    )):
+    )
+
+
+def helper_copies(us, image, carried, korean):
+    targets = {src: dst for src, (dst, _) in carried.items()}
+    for src, copies in helper_locations(korean):
         original, size = carried[src]
         expected = relocated_helper(us, src, size, targets)
         for addr in (original, *copies):
@@ -96,8 +100,7 @@ def link_section(obj, sec, us, src, calls, data):
     return result
 
 
-def template_copies(root, us, image, carried, sections, state, korean=False):
-    calls = {src: dst for src, (dst, _) in carried.items()}
+def template_locations(calls, korean):
     globals_ = dict(g_ProfileLockEnabled=0x53E9B0, g_ProfileLockDepth=0x53E9B8,
                     D_00489738=0x4904B8, D_0049ADE0=0x4A1F70, D_0049AE90=0x4A2020,
                     dat_00493A20=0x49B000)
@@ -137,6 +140,12 @@ def template_copies(root, us, image, carried, sections, state, korean=False):
         variants[0x28A860].append((replace, bindings, {}))
         variants[0x28ADE0].append((reserve, bindings, {}))
 
+    return globals_, variants
+
+
+def template_copies(root, us, image, carried, sections, state, korean=False):
+    calls = {src: dst for src, (dst, _) in carried.items()}
+    globals_, variants = template_locations(calls, korean)
     for src, copies in variants.items():
         primary, size = carried[src]
         paths = [(section, path) for section, a, n, path in sections if a == src and n == size]

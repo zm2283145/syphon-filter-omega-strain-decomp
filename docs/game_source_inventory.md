@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| claude-merge-6: legacy main/ska moved into ska | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/human moved into human | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/game moved into game | 271 | 211 | 60 | 493 | 222 |
 | collision join (claude-merge-5) | 271 | 214 | 57 | 483 | 212 |
@@ -515,9 +516,9 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/ska_18.c`
 - `src/Libs/SFOLib/Source/ska_10.c`
 - `src/Libs/SFOLib/Source/ska_5.c`
-- `src/main/ska/ska.c`
-- `src/main/ska/ska_2.c`
-- `src/main/ska/ska_3B9B60.c`
+- `src/Libs/SFOLib/Source/ska_6.c`
+- `src/Libs/SFOLib/Source/ska_7.c`
+- `src/Libs/SFOLib/Source/ska_8.c`
 
 ### Libs/SFOLib/Source/texman
 

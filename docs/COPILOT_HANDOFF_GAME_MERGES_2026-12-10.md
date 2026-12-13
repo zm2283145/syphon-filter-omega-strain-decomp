@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Legacy main/ska files moved into Libs/SFOLib/Source (claude-merge-6)
+
+The three legacy `src/main/ska` files are now `Libs/SFOLib/Source/ska_6`, `_7`, `_8` (ska, ska_2, ska_3B9B60): the template tail of ska.cc (0x3B6740-0x3B9C20, right after its DWARF range). Paths only; byte-identical build, link order unchanged. `src/main/ska/` is gone.
+
 ## Legacy main/human files moved into SFOGame/Source (claude-merge-6)
 
 The five legacy `src/main/human` files are now `SFOGame/Source/human_16`, `_17`, `_20`, `_21`, `_22` (main/human/human, func_001BC2B0, human_1BC330, human_2, human_3): the template/inline tail of human.cc (0x1BC150-0x1BF9E0, after its DWARF range ending 0x1BAEEC). Paths only; byte-identical build, link order unchanged, region manifests via `tools/region_retarget.py`. `src/main/human/` is gone.

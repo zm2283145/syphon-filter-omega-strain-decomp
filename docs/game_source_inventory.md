@@ -17,6 +17,7 @@
 | claude-tool-1: man_8 into man_2 | 271 | 214 | 57 | 493 | 222 |
 | claude-tool-1: guiWidget_5 into guiWidget_3 | 271 | 214 | 57 | 492 | 221 |
 | claude-tool-1: xlib_5 into xlib_4 | 271 | 214 | 57 | 491 | 220 |
+| claude-tool-1: guiManager_3 + guiManager_4 | 271 | 214 | 57 | 490 | 219 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -31,7 +32,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 280 |
-| SFOLib | 72 | 28 | 187 |
+| SFOLib | 72 | 28 | 186 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -40,8 +41,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 214 |
-| 2 | 9 |
-| 3 | 16 |
+| 2 | 10 |
+| 3 | 15 |
 | 4–5 | 21 |
 | 6–9 | 6 |
 | 10 or more | 5 |
@@ -84,7 +85,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/humanAnimData` | 7 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
-| `Libs/SFOLib/Source/guiManager` | 6 | 3 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/man` | 8 | 3 |
@@ -98,6 +98,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/player` | 4 | 3 |
 | `SFOGame/Source/playerControls` | 11 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
+| `Libs/SFOLib/Source/guiManager` | 6 | 2 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
 | `Libs/SFOLib/Source/message` | 2 | 2 |
@@ -378,8 +379,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### Libs/SFOLib/Source/guiManager
 
 - `src/Libs/SFOLib/Source/guiManager.c`
-- `src/Libs/SFOLib/Source/guiManager_3.c`
-- `src/Libs/SFOLib/Source/guiManager_4.c`
+- `src/Libs/SFOLib/Source/guiManager_2.c`
 
 ### Libs/SFOLib/Source/guiMLTextWidget
 

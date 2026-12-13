@@ -39997,7 +39997,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -40006,7 +40006,7 @@
    " * Libs/SFOLib/Source/guiManager: 5 files, 00418A80-00418FD0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/guiManager: 8 files, 00418980-00419110"
+   " * Libs/SFOLib/Source/guiManager: 23 files, 00418980-004191D0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -40026,11 +40026,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
   "line": 7,
   "before": [
    "/*",
-   " * Libs/SFOLib/Source/guiManager: 8 files, 00418980-00419110",
+   " * Libs/SFOLib/Source/guiManager: 23 files, 00418980-004191D0",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -40060,7 +40060,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
   "line": 9,
   "before": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -40092,7 +40092,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
   "line": 11,
   "before": [
    " */",
@@ -40171,7 +40171,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
   "line": 60,
   "before": [
    "#pragma pop /* merge_units */",
@@ -40188,22 +40188,22 @@
   "after": [
    "extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c);",
    "extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);",
+   "",
    "E418A80* GuiManager_OpenGui(void* a, void* b, void* c) {",
    "    E418A80* e = GuiManager_FindOpenGui(a, b, c);",
-   "    if (e) {",
-   "        if (e->count) e->count++;"
+   "    if (e) {"
   ],
   "after_new": [
    "extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c);",
    "#endif /* merge_units */",
    "",
    "",
-   "extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);",
-   "E418A80* GuiManager_OpenGui(void* a, void* b, void* c) { extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c); /* merge_units */"
+   "",
+   "extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
   "line": 62,
   "before": [
    "",
@@ -40220,29 +40220,29 @@
    ""
   ],
   "after": [
+   "",
    "extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);",
    "E418A80* GuiManager_OpenGui(void* a, void* b, void* c) {",
    "    E418A80* e = GuiManager_FindOpenGui(a, b, c);",
    "    if (e) {",
-   "        if (e->count) e->count++;",
-   "    } else {"
+   "        if (e->count) e->count++;"
   ],
   "after_new": [
+   "",
    "extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);",
    "E418A80* GuiManager_OpenGui(void* a, void* b, void* c) { extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c); /* merge_units */",
    "    E418A80* e = GuiManager_FindOpenGui(a, b, c);",
    "    if (e) {",
-   "        if (e->count) e->count++;",
-   "    } else {"
+   "        if (e->count) e->count++;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 66,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 67,
   "before": [
-   "#if 0 /* merge_units */",
    "extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);"
@@ -40271,8 +40271,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 83,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 84,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end guiManager_418A80 */",
@@ -40303,15 +40303,15 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 201,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 256,
   "before": [
-   "void cLListIterator_GuiWidgetPtr_opInc(void* it);",
-   "int* cLListIterator_GuiWidgetPtr_opMul(void* it);",
-   "void cLListIterator_GuiWidgetPtr_opAssign(void* dst, void* src);",
-   "void cLList_GuiWidgetPtr_Begin(void* out, void* list);",
-   "void cLListIterator_GuiWidgetPtr_ctor_void(void* it);",
-   "void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(void* list, W_418E00** v);"
+   "void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(void* list, W_418E00** v);",
+   "#endif /* merge_units */",
+   "int std_list_GuiWidgetPtr_push_back_GuiWidgetPR(...); /* merge_units */",
+   "namespace mu_func_00418E00 { extern \"C\" void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(void* list, W_418E00** v); } /* merge_units */",
+   "#define std_list_GuiWidgetPtr_push_back_GuiWidgetPR mu_func_00418E00::std_list_GuiWidgetPtr_push_back_GuiWidgetPR /* merge_units */",
+   ""
   ],
   "old": [],
   "new": [
@@ -40322,8 +40322,8 @@
    "void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src);",
    "void GuiManager_Remove(M_418E00* m, W_418E00* w);",
    "void cMemMan_Deallocate(int pool, void* p, char* file, int line);",
-   "}",
-   ""
+   "",
+   "}"
   ],
   "after_new": [
    "NI_418 std_list_GuiWidgetPtr_end(void* list);",
@@ -40335,13 +40335,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 203,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 258,
   "before": [
-   "void cLListIterator_GuiWidgetPtr_opAssign(void* dst, void* src);",
-   "void cLList_GuiWidgetPtr_Begin(void* out, void* list);",
-   "void cLListIterator_GuiWidgetPtr_ctor_void(void* it);",
-   "void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(void* list, W_418E00** v);",
+   "int std_list_GuiWidgetPtr_push_back_GuiWidgetPR(...); /* merge_units */",
+   "namespace mu_func_00418E00 { extern \"C\" void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(void* list, W_418E00** v); } /* merge_units */",
+   "#define std_list_GuiWidgetPtr_push_back_GuiWidgetPR mu_func_00418E00::std_list_GuiWidgetPtr_push_back_GuiWidgetPR /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "NI_418 std_list_GuiWidgetPtr_end(void* list);"
   ],
@@ -40352,15 +40352,16 @@
    "#define std_list_GuiWidgetPtr_end mu_func_00418E00::std_list_GuiWidgetPtr_end /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src);",
-   "void GuiManager_Remove(M_418E00* m, W_418E00* w);",
-   "void cMemMan_Deallocate(int pool, void* p, char* file, int line);",
-   "}",
+   "#endif /* merge_units */",
+   "namespace mu_func_00418E00 { extern \"C\" void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src); } /* merge_units */",
+   "#define cLListIterator_GuiWidgetPtr_ctor_listR mu_func_00418E00::cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */",
    "",
-   "/* list.end() converted to the const iterator (by-value temporary). */"
+   ""
   ],
   "after_new": [
    "void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src);",
@@ -40372,11 +40373,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 210,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 266,
   "before": [
-   "namespace mu_func_00418E00 { extern \"C\" NI_418 std_list_GuiWidgetPtr_end(void* list); } /* merge_units */",
    "#define std_list_GuiWidgetPtr_end mu_func_00418E00::std_list_GuiWidgetPtr_end /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -40391,32 +40392,32 @@
    ""
   ],
   "after": [
-   "void GuiManager_Remove(M_418E00* m, W_418E00* w);",
-   "void cMemMan_Deallocate(int pool, void* p, char* file, int line);",
-   "}",
    "",
-   "/* list.end() converted to the const iterator (by-value temporary). */",
-   "static inline void End_418(char** out, M_418E00* m) { cLListIterator_GuiWidgetPtr_ctor_listR(out, std_list_GuiWidgetPtr_end(m->list)); }"
+   "#if 0 /* merge_units */",
+   "void GuiManager_Remove(M_418E00* m, W_418E00* w);",
+   "#endif /* merge_units */",
+   "struct GuiScreenList; /* merge_units */",
+   "struct PS0_004193D0; /* merge_units */"
   ],
   "after_new": [
-   "void GuiManager_Remove(M_418E00* m, W_418E00* w);",
-   "void cMemMan_Deallocate(int pool, void* p, char* file, int line);",
-   "}",
    "",
-   "/* list.end() converted to the const iterator (by-value temporary). */",
-   "static inline void End_418(char** out, M_418E00* m) { cLListIterator_GuiWidgetPtr_ctor_listR(out, std_list_GuiWidgetPtr_end(m->list)); }"
+   "#if 0 /* merge_units */",
+   "void GuiManager_Remove(M_418E00* m, W_418E00* w);",
+   "#endif /* merge_units */",
+   "struct GuiScreenList; /* merge_units */",
+   "struct PS0_004193D0; /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 266,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 340,
   "before": [
-   "            } else {",
-   "                std_list_GuiWidgetPtr_push_back_GuiWidgetPR(m->pending, &w);",
-   "            }",
-   "        }",
-   "    }",
-   "}"
+   "#undef cLListIterator_GuiWidgetPtr_opInc /* merge_units */",
+   "#undef cLListIterator_GuiWidgetPtr_opMul /* merge_units */",
+   "#undef cLListIterator_GuiWidgetPtr_opAssign /* merge_units */",
+   "#undef cLList_GuiWidgetPtr_Begin /* merge_units */",
+   "#undef cLListIterator_GuiWidgetPtr_ctor_void /* merge_units */",
+   "#undef std_list_GuiWidgetPtr_push_back_GuiWidgetPR /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -40424,25 +40425,25 @@
    "#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */"
   ],
   "after": [
+   "#undef GuiManager_Remove /* merge_units */",
    "static inline void merge_flush_func_00418E00(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00418E00 */",
    "",
-   "/* merge_units: begin func_00418FD0 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00418FD0 */"
   ],
   "after_new": [
+   "#undef GuiManager_Remove /* merge_units */",
    "static inline void merge_flush_func_00418E00(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00418E00 */",
    "",
-   "/* merge_units: begin func_00418FD0 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00418FD0 */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 280,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 355,
   "before": [
    "#include \"loose04_types.h\"",
    "#include \"guiManager.h\"",
@@ -40460,29 +40461,29 @@
   ],
   "after": [
    "",
-   "extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget);",
    "",
-   "/* Read a widget tree at *cursor and add the root when creation succeeds. */",
-   "GuiWidget* GuiManager_ConstructWidget_cStreamingBufferR_GuiWidgetP(GuiScreenList* self, char** cursor, GuiWidget* existing) {",
-   "    GuiWidget* widget = GuiManager_LoadWidget(self, cursor, existing);"
+   "#if 0 /* merge_units */",
+   "extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget);",
+   "#endif /* merge_units */",
+   "void GuiManager_Add(int arg0, char* arg1); /* merge_units */"
   ],
   "after_new": [
    "",
-   "extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget);",
    "",
-   "/* Read a widget tree at *cursor and add the root when creation succeeds. */",
-   "GuiWidget* GuiManager_ConstructWidget_cStreamingBufferR_GuiWidgetP(GuiScreenList* self, char** cursor, GuiWidget* existing) { extern GuiWidget* GuiManager_LoadWidget(GuiScreenList* self, char** cursor, GuiWidget* existing); /* merge_units */",
-   "    GuiWidget* widget = GuiManager_LoadWidget(self, cursor, existing);"
+   "#if 0 /* merge_units */",
+   "extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget);",
+   "#endif /* merge_units */",
+   "void GuiManager_Add(int arg0, char* arg1); /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 286,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 366,
   "before": [
-   "",
-   "",
-   "",
    "extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget);",
+   "#endif /* merge_units */",
+   "void GuiManager_Add(int arg0, char* arg1); /* merge_units */",
+   "",
    "",
    "/* Read a widget tree at *cursor and add the root when creation succeeds. */"
   ],
@@ -40490,7 +40491,7 @@
    "GuiWidget* GuiManager_ConstructWidget_cStreamingBufferR_GuiWidgetP(GuiScreenList* self, char** cursor, GuiWidget* existing) {"
   ],
   "new": [
-   "GuiWidget* GuiManager_ConstructWidget_cStreamingBufferR_GuiWidgetP(GuiScreenList* self, char** cursor, GuiWidget* existing) { extern GuiWidget* GuiManager_LoadWidget(GuiScreenList* self, char** cursor, GuiWidget* existing); /* merge_units */"
+   "GuiWidget* GuiManager_ConstructWidget_cStreamingBufferR_GuiWidgetP(GuiScreenList* self, char** cursor, GuiWidget* existing) { extern GuiWidget* GuiManager_LoadWidget(GuiScreenList* self, char** cursor, GuiWidget* existing); extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget); /* merge_units */"
   ],
   "after": [
    "    GuiWidget* widget = GuiManager_LoadWidget(self, cursor, existing);",
@@ -40510,8 +40511,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 293,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 373,
   "before": [
    "    GuiWidget* widget = GuiManager_LoadWidget(self, cursor, existing);",
    "    if (widget != 0) {",
@@ -40542,8 +40543,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_3.c",
-  "line": 328,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 408,
   "before": [
    "    cFileMan_Close(file);",
    "    return root;",
@@ -40570,6 +40571,7 @@
    "extern int GuiManager_ConstructWidgetFromFile(GuiScreenList* self, HogFile* file, int existing);",
    "#endif /* merge_units */",
    "",
+   "",
    "extern void* cFileMan_dtor(void* file, short flags); /* dtor */",
    "",
    "/* Remember name as loaded, open \"<name>.GUI\" from the given HOG and load its widget tree. */",
@@ -40593,18 +40595,26 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00419110 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_004191D0 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_004191D0 */",
+   "#pragma push /* merge_units */"
+  ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 257,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 730,
   "before": [
    "",
    "",
    "extern void operator_delete(void* p);",
    "Obj419590* GuiManager_dtor(Obj419590* self, short del)",
-   "{",
+   "{ extern void GuiManager_DestroyWidget(Obj419590* o, void* item, int f); extern void std_map_cString_cFontPtr_dtor(Obj419590* p, int f); /* merge_units */",
    "    if (self) {"
   ],
   "old": [],
@@ -40634,8 +40644,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 264,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 737,
   "before": [
    "        if (self->a.size) {",
    "            Node419590** pp = &self->a.first;",
@@ -40666,16 +40676,16 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/guiManager: 2 files, 00418980-00418A70"
+   " * Libs/SFOLib/Source/guiManager: 23 files, 00418980-004191D0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/guiManager: 15 files, 004191D0-00419E30"
+   " * Libs/SFOLib/Source/guiManager: 23 files, 00418980-004191D0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -40695,8 +40705,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 287,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 759,
   "before": [
    "#include \"tree_node_free.h\"",
    "DEFINE_TREE_ROOT_DTOR(std_map_cString_cFontPtr_dtor, std_tree_pair_cString_value_compare_destroy_nodeP_5)",
@@ -40713,24 +40723,24 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "#include \"types.h\"",
    "#include \"vslot_pad.h\"",
    "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
-   "struct Obj_8980 { VPAD16(a) VPAD2(b) VPAD1(c) virtual char* GetName(); };"
+   "struct Obj_8980 { VPAD16(a) VPAD2(b) VPAD1(c) virtual char* GetName(); };",
+   "    char listA[0xC];",
+   "    char listB[0xC];"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
-   "",
    "typedef struct Obj419 {",
    "    char base[0x10];",
-   "    int value;"
+   "    int value;",
+   "    char listA[0xC];",
+   "    char listB[0xC];"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 289,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 761,
   "before": [
    "static inline void merge_flush_guiManager_419660(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -40744,32 +40754,32 @@
   ],
   "new": [],
   "after": [
-   "#include \"types.h\"",
-   "#include \"vslot_pad.h\"",
    "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
    "struct Obj_8980 { VPAD16(a) VPAD2(b) VPAD1(c) virtual char* GetName(); };",
    "struct Raw_8980 { int p; };",
-   "extern \"C\" {"
+   "extern \"C\" {",
+   "    char listB[0xC];",
+   "    int buffer[3];"
   ],
   "after_new": [
-   "#include \"types.h\"",
-   "",
    "typedef struct Obj419 {",
    "    char base[0x10];",
    "    int value;",
-   "    char listA[0xC];"
+   "    char listA[0xC];",
+   "    char listB[0xC];",
+   "    int buffer[3];"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 290,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 762,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end guiManager_419660 */",
    "",
    "/* merge_units: begin guiManager_4196D0 */",
    "#pragma push /* merge_units */",
-   "#include \"types.h\""
+   "typedef struct Obj419 {"
   ],
   "old": [
    "#include \"vslot_pad.h\"",
@@ -40798,17 +40808,17 @@
    "    return 0;"
   ],
   "new": [
-   "",
-   "typedef struct Obj419 {",
    "    char base[0x10];",
    "    int value;",
    "    char listA[0xC];",
    "    char listB[0xC];",
    "    int buffer[3];",
    "} Obj419;",
-   "",
-   "#include \"loose04_types.h\"",
+   "#if 0 /* merge_units */",
    "extern Map* std_tree_pair_cString_value_compare_ctor_valuecompareR_cAllocatorR_5(Map*, unsigned char*, int*);",
+   "#endif /* merge_units */",
+   "Map * std_tree_pair_cString_value_compare_ctor_valuecompareR_cAllocatorR_5(); /* merge_units */",
+   "",
    "extern void std_list_deleter_voidPtr_ctor_void(void* list);",
    "extern int* GetTextSystem(void);",
    "extern void std_basic_string_char_char_traits_char_reserve(void* buffer, int size);",
@@ -40829,11 +40839,11 @@
   ],
   "after": [
    "}",
+   "static inline void merge_flush_guiManager_4196D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00418980 */",
+   "/* merge_units: end guiManager_4196D0 */",
    "",
-   "/* merge_units: begin func_00418A70 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00419740 */"
   ],
   "after_new": [
    "}",
@@ -40845,8 +40855,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 319,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 791,
   "before": [
    "    self->buffer[1] = 0;",
    "    self->buffer[2] = 0;",
@@ -40877,8 +40887,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 321,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 793,
   "before": [
    "    self->value = *GetTextSystem();",
    "    std_basic_string_char_char_traits_char_reserve(self->buffer, 0x20);",
@@ -40911,8 +40921,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 323,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 795,
   "before": [
    "    return self;",
    "}",
@@ -40945,8 +40955,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 325,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 797,
   "before": [
    "static inline void merge_flush_guiManager_4196D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -40984,8 +40994,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 328,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 800,
   "before": [
    "",
    "/* merge_units: begin func_00419740 */",
@@ -41022,8 +41032,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 336,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 808,
   "before": [
    "DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_5, std_basic_string_char_char_traits_char_compare_basicstringR)",
    "}",
@@ -41057,8 +41067,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 341,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 813,
   "before": [
    "",
    "/* merge_units: begin func_00419810 */",
@@ -41093,8 +41103,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/guiManager_4.c",
-  "line": 347,
+  "file": "src/Libs/SFOLib/Source/guiManager_2.c",
+  "line": 819,
   "before": [
    "extern \"C\" { char D_004BF180[] = \"allocator.hh\"; }",
    "namespace GuiFontErase {",

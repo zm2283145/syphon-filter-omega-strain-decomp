@@ -6369,7 +6369,7 @@
   {
    "name": "GuiManager_dtor",
    "symbol": "GuiManager_dtor",
-   "unit": "Libs/SFOLib/Source/guiManager_4",
+   "unit": "Libs/SFOLib/Source/guiManager_2",
    "region_address": "0x0043FE50",
    "us_address": "0x00419590",
    "size": 220,
@@ -7060,7 +7060,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/guiManager_4",
+   "unit": "Libs/SFOLib/Source/guiManager_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -15713,6 +15713,20 @@
    "size": 13,
    "unit": "Libs/SFOLib/Source/guiDecorator",
    "owner": "GuiInterfaceDecorator_onDeactivate",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE938",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/guiManager_2",
+   "owner": "GuiManager_ConstructWidget_cHogFileR_charP_GuiWidgetP",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CE980",
+   "size": 10,
+   "unit": "Libs/SFOLib/Source/guiManager_2",
+   "owner": "GuiWidget_GetClassName",
    "align": 8
   },
   {

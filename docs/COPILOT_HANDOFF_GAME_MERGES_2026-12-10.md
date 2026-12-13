@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## guiManager_3 and guiManager_4 joined (claude-tool-1, 2026-12-13)
+
+Libs/SFOLib/Source/guiManager goes from 3 to 2 units (guiManager_2.c). KOR hunk 750 is a `block insert`. The two parts' Korean header hunks (735, 753) now share the merged header line: 753 keeps it unchanged. US, PAL and Korean results and both replays are unchanged. The round trip passes.
+
 ## xlib_5 joined into xlib_4 (claude-tool-1, 2026-12-13)
 
 Libs/SFOLib/Source/xlib goes from 5 to 4 units. KOR 1577 is rewritten to the merged block, which no longer has the duplicate `#include "types.h"` that merge_units drops. US, PAL and Korean results and both replays are unchanged. The round trip passes.

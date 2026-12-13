@@ -1663,14 +1663,6 @@
       "@321"
     ]
   },
-  "Libs/SFOLib/Source/guiManager_3": {
-    "merge_data/d_004BF148": [
-      "@326"
-    ],
-    "merge_data/d_004BF190": [
-      "@33"
-    ]
-  },
   "Libs/SFOLib/Source/GenInfoObject": {
     "merge_data/d_004BFD48": [
       "@38"
@@ -4377,15 +4369,6 @@
       "GuiOnlineConnect_vtable"
     ]
   },
-  "Libs/SFOLib/Source/guiManager_4": {
-    "merge_data/d_004940F0": [
-      "dat_004940F0",
-      "dat_004940F8"
-    ],
-    "merge_data/d_004BF180": [
-      "D_004BF180"
-    ]
-  },
   "Libs/SFOLib/Source/manUtils_6": {
     "merge_data/d_004BE948": [
       "@738"
@@ -4560,6 +4543,21 @@
     ],
     "merge_data/d_004DAD20": [
       "D_004DAD20"
+    ]
+  },
+  "Libs/SFOLib/Source/guiManager_2": {
+    "merge_data/d_004940F0": [
+      "dat_004940F0",
+      "dat_004940F8"
+    ],
+    "merge_data/d_004BF148": [
+      "@326"
+    ],
+    "merge_data/d_004BF180": [
+      "D_004BF180"
+    ],
+    "merge_data/d_004BF190": [
+      "@33"
     ]
   }
 }

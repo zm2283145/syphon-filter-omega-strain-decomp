@@ -387,6 +387,16 @@ How each block is put together:
   (`*(U *)&(a0)`). Later blocks that call the function and drop the
   duplicate `#include` get the same macro. In C++ a cast function designator
   becomes an indirect call, so there the pointer-cast form is not used.
+- **Pinned prototypes after K&R declarations.** When an earlier C block already
+  got the unprototyped `ret f();` (see "A prototype that a later block's
+  definition contradicts"), a C++ block does not declare the pinned prototype
+  again: MW keeps the C declaration in scope and would reject the second one as
+  "illegal function overloading" (MemCard). The block still gets its call macro
+  or namespace redeclaration.
+- **Header redeclaration in a declaring block.** When a header's declaration is
+  renamed away (above) in a block that declares the function itself, only the
+  rename is emitted. A call macro defined there would expand inside the block's
+  own prototype ("')' expected", player).
 - **Deleting destructors.** The destructor macros in `include/` all use
   `extern "C" void* name(void* self, short deleteFlag)` (the typed object is
   reached as `((T*)self)`), the same prototype the chain macros declare for
@@ -503,6 +513,9 @@ How each block is put together:
     define had been dropped as a duplicate), and names a later block
     redefines itself stop counting as uses of this block's macro. Such a
     macro is no longer `#undef`'d at the end of its block (Generator `V5`).
+- **Directives after comments.** A directive that follows a block comment on the
+  same line (` */#pragma cplusplus on`) is read as a directive; the comment
+  stays in front of it, unchanged (humanCollision).
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

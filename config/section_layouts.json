@@ -2911,18 +2911,6 @@
       "D_004DE650"
     ]
   },
-  "SFOGame/Source/humanCollision": {
-    "merge_data/d_004A0360": [
-      "dat_004A0360"
-    ],
-    "merge_data/d_004A0440": [
-      "@2724",
-      "@2723"
-    ],
-    "merge_data/d_004DAD20": [
-      "D_004DAD20"
-    ]
-  },
   "SFOGame/Source/GuiOnlineOptions": {
     "merge_data/d_0048BC00": [
       "dat_0048BC00",
@@ -4560,6 +4548,18 @@
     "merge_data/d_004BE820": [
       "@5054",
       "@5055"
+    ]
+  },
+  "SFOGame/Source/humanCollision": {
+    "merge_data/d_004A0360": [
+      "dat_004A0360"
+    ],
+    "merge_data/d_004A0440": [
+      "@2724",
+      "@2723"
+    ],
+    "merge_data/d_004DAD20": [
+      "D_004DAD20"
     ]
   }
 }

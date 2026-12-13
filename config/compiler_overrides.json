@@ -1196,7 +1196,6 @@
   "lib/libinsck/libinsck_3": "ee-gcc2.9-991111",
   "Libs/SFOLib/Source/text_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/DME_3": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/globalization": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",
@@ -1462,7 +1461,6 @@
   "SFOGame/Source/gameSound": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets_3": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineOptions": "cwps2-3.0b38",
   "SFOGame/Source/inventory": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentModify": "cwps2-3.0b50",
@@ -1548,5 +1546,6 @@
   "Libs/SFOLib/Source/collision_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
+  "SFOGame/Source/humanCollision": "cwps2-3.0b38"
 }

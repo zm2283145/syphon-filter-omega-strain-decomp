@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| humanCollision | 271 | 214 | 57 | 494 | 223 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -26,7 +27,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 281 |
+| SFOGame | 124 | 27 | 280 |
 | SFOLib | 72 | 28 | 190 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -38,8 +39,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | 1 | 214 |
 | 2 | 9 |
 | 3 | 14 |
-| 4–5 | 22 |
-| 6–9 | 7 |
+| 4–5 | 23 |
+| 6–9 | 6 |
 | 10 or more | 5 |
 
 ## Still split
@@ -56,7 +57,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/npc` | 15 | 8 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
-| `SFOGame/Source/humanCollision` | 9 | 6 |
 | `SFOGame/Source/weapon` | 12 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
@@ -65,6 +65,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/xlib` | 7 | 5 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/hotbox` | 7 | 5 |
+| `SFOGame/Source/humanCollision` | 9 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 4 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 4 |
@@ -674,7 +675,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### SFOGame/Source/humanCollision
 
 - `src/SFOGame/Source/humanCollision.c`
-- `src/SFOGame/Source/humanCollision_4.c`
 - `src/SFOGame/Source/humanCollision_5.c`
 - `src/SFOGame/Source/humanCollision_3.c`
 - `src/SFOGame/Source/humanCollision_2.c`

@@ -113,6 +113,29 @@ def norm(text):
     return " ".join(v for _, v in sig(text))
 
 
+def directive_after_comment(line, in_comment):
+    """Where a preprocessor directive starts on a line whose text before it is only
+    a comment (`<end of a block comment>*/#pragma ...`, `/* c */ #define ...`), else
+    None. The preprocessor removes comments first, so these are directives."""
+    pos = 0
+    if in_comment:
+        end = line.find("*/")
+        if end < 0:
+            return None
+        pos = end + 2
+    elif not line.lstrip().startswith("/*"):
+        return None
+    while True:
+        m = re.match(r"[ \t]*(/\*.*?\*/)?", line[pos:])
+        if not m or not m.group(1):
+            break
+        pos += m.end()
+    rest = line[pos:]
+    if rest.lstrip(" \t").startswith("#"):
+        return pos
+    return None
+
+
 def pp_lines(text):
     """Split preprocessor lines (with continuations) off: yields (is_pp, fragment)."""
     out, cur = [], []
@@ -121,6 +144,14 @@ def pp_lines(text):
     in_comment = False
     while i < len(lines):
         line = lines[i]
+        k = directive_after_comment(line, in_comment)
+        if k is not None:
+            # `... */#pragma cplusplus on`: the comment text stays in front of the
+            # directive on its line (the lead of the directive's item), unchanged
+            cur.append(line[:k])
+            out.append((False, "\n".join(cur))); cur = []
+            lines[i] = line = line[k:]
+            in_comment = False
         if not in_comment and line.lstrip().startswith("#"):
             if cur:
                 out.append((False, "\n".join(cur) + "\n")); cur = []
@@ -827,7 +858,14 @@ def read_chunks(path, kind):
 def bol(block, lead):
     """'\\n' if text appended after lead would not start a line (a directive must)."""
     prev = lead or (block[-1] if block else "\n")
-    return "" if prev.endswith("\n") else "\n"
+    if prev.endswith("\n"):
+        return ""
+    # a lead that ends a comment begun on an earlier line (`... */#pragma ...`, see
+    # directive_after_comment): the directive may stay on that line, as written
+    if "\n" in prev and prev.rstrip(" \t").endswith("*/") \
+            and directive_after_comment(prev.rsplit("\n", 1)[1] + "#", "/*" not in prev.rsplit("\n", 1)[1]) is not None:
+        return ""
+    return "\n"
 
 
 def knr_declarations(chunks):
@@ -1316,6 +1354,14 @@ def pin_decl(it, p, pin, ci, cpp, in_c, types, done, tags=(), local=False):
     return text, bool(mac)
 
 
+def knr_before(kr, ci, name):
+    """True if an earlier block than ci got the unprototyped declaration of name
+    (knr_declarations). MW keeps that C declaration in scope; a C++ block that
+    declared the pinned prototype again would overload it ("illegal function
+    overloading", MemCard_5), so the C++ block only adds its call macro."""
+    return any(k[1] == name and k[0] < ci for k in kr)
+
+
 def pin_object(it, o, pin, ci, cpp, in_c, types, done):
     """Replacement text for a block's declaration of an object that a header,
     macro or definition declares as pin = (type tokens, chunk index, "object"):
@@ -1770,7 +1816,16 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                                         for n, _ in hidden:
                                             block.append(f"#define {n} {n}__mu_{c.label} {TAG}\n")
                                         block.append(it.text)
+                                        own_protos = {q[0] for q in (proto(x) for x in items
+                                                                      if not x.pp and x.kind != "func") if q}
                                         for n, mac in hidden:
+                                            if n in own_protos:
+                                                # the block declares the function itself (player_2): its
+                                                # own prototype follows, and a call macro defined here
+                                                # would expand inside that declaration
+                                                block.append(f"#undef {n} {TAG}\n")
+                                                block_plain.add(n)
+                                                continue
                                             block.append(f"#undef {n} {TAG}\n{mac} {TAG}\n")
                                             undefs.append(n)
                                             block_hdr[n] = (mac, proto_sig(n, pr[n]))
@@ -1890,7 +1945,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 elif p and p[0] in here:
                     pass
                 elif cast and p and len(pinned.get(p[0], ())) == 2 and p[0] not in macros and (ci, p[0]) not in kr \
-                        and (pin := pin_decl(it, p, pinned[p[0]], ci, cxx, in_c, types, p[0] in pin_done, tags,
+                        and (pin := pin_decl(it, p, pinned[p[0]], ci, cxx, in_c, types,
+                                             p[0] in pin_done or (cxx and knr_before(kr, ci, p[0])), tags,
                                              cast == LOCAL and local_ok(it, p, cxx, in_c, here))):
                     # a macro or header declares the function with another prototype: declare
                     # it like that (once) and call it through a call macro

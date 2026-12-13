@@ -1,5 +1,19 @@
 # Game source consolidation handoff · December 10, 2026
 
+## humanCollision join; three more merge_units fixes (claude-merge-4)
+
+Three `tools/merge_units.py` fixes. Each changes only the merged text, and every join still has to pass the byte check.
+
+- **Directive after a comment.** A preprocessor directive that follows the end of a block comment on the same line (`... */#pragma cplusplus on`) is now recognised. Before, the `#define` lines and the `typedef struct {...} V4;` after it were read as one declaration, so the conflicting anonymous typedef was never renamed (humanCollision_4). Now the block's float `V4` becomes `V4_001E2180`. The original text is kept: the comment stays in front of the directive on the same line.
+- **Pinned prototype after a K&R declaration.** A C++ block no longer declares the pinned prototype again after an earlier C block got the unprototyped `int f();`. MW rejected that as "illegal function overloading" (MemCard_5).
+- **Header redeclaration in a declaring block.** When the ovl1 header rename applies and the block declares the function itself, only the rename is emitted, without a call macro. The macro used to expand inside the block's own prototype and give "')' expected" (player_2). player_2 now fails on a later conflict.
+
+Tests: `tests/test_merge_pin_order.py` has 5 tests, and the old tool fails them. Regeneration check: all merged files were synthesized with the old and the new tool in every cast mode, and the text is identical, with one exception. `src/SFOGame/Source/machine.c` has the same `*/#pragma` pattern. If it is merged again, the new tool drops its second `#include "types.h"` as a duplicate. The committed file is unchanged, but a future re-merge of machine.c must go through the byte gate.
+
+Join: humanCollision with humanCollision_4 (humanCollision: 6 to 5 files). `region_retarget.py --base 0914d15e` moved Korean hunks 4296-4299. There are now 3,139 report units. US, PAL and Korean results and both replays are unchanged.
+
+MemCard_5 with MemCard_3 now joins and passes the US and region checks. It is not committed because PAL hunk 43 in MemCard_3.c goes stale in the replay ("not found"). It has been added to the list of joins that only region_retarget blocks.
+
 ## manUtils join; two merge_units declaration fixes (claude-merge-4)
 
 Two `tools/merge_units.py` changes for the recurring `cMemMan_Deallocate` conflicts. Each changes only the merged text; every join still has to pass the byte check.

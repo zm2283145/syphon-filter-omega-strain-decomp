@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| weapon join (claude-merge-5) | 271 | 214 | 57 | 485 | 214 |
 | materialProperties join (claude-merge-5) | 271 | 214 | 57 | 486 | 215 |
 | humanCollision | 271 | 214 | 57 | 494 | 223 |
 | claude-tool-1: man_8 into man_2 | 271 | 214 | 57 | 493 | 222 |
@@ -34,7 +35,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 280 |
+| SFOGame | 124 | 27 | 279 |
 | SFOLib | 72 | 28 | 182 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -46,8 +47,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | 1 | 214 |
 | 2 | 11 |
 | 3 | 17 |
-| 4–5 | 18 |
-| 6–9 | 6 |
+| 4–5 | 19 |
+| 6–9 | 5 |
 | 10 or more | 5 |
 
 ## Still split
@@ -64,7 +65,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/npc` | 15 | 8 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
-| `SFOGame/Source/weapon` | 12 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
@@ -72,6 +72,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/hotbox` | 7 | 5 |
 | `SFOGame/Source/humanCollision` | 9 | 5 |
+| `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 4 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 4 |
@@ -770,7 +771,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### SFOGame/Source/weapon
 
 - `src/SFOGame/Source/weapon.c`
-- `src/SFOGame/Source/weapon_3.c`
 - `src/SFOGame/Source/weapon_13.c`
 - `src/SFOGame/Source/weapon_4.c`
 - `src/SFOGame/Source/weapon_5.c`

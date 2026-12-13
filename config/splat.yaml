@@ -317,7 +317,6 @@ segments:
       - [0x03C370, c, SFOGame/Source/main]
       - [0x03D770, c, SFOGame/Source/scene]
       - [0x03F820, c, SFOGame/Source/weapon]
-      - [0x042450, c, SFOGame/Source/weapon_3]
       - [0x042E40, c, SFOGame/Source/weapon_13]
       - [0x042E80, c, SFOGame/Source/weapon_4]
       - [0x044BA0, c, SFOGame/Source/weapon_5]

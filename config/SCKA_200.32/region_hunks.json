@@ -360596,8 +360596,13 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 15,
+  "line": 23,
   "before": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0013F820 */",
+   "",
+   "/* merge_units: begin func_0013F990 */",
+   "#pragma push /* merge_units */",
    "/*"
   ],
   "old": [
@@ -360610,22 +360615,22 @@
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
-   "",
-   "/* merge_units: begin func_0013F990 */",
-   "#pragma push /* merge_units */"
+   "#pragma push",
+   "#pragma cplusplus on",
+   "#include \"alloc_guard.h\""
   ],
   "after_new": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
-   "",
-   "/* merge_units: begin func_0013F990 */",
-   "#pragma push /* merge_units */"
+   "#pragma push",
+   "#pragma cplusplus on",
+   "#include \"alloc_guard.h\""
   ]
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 79,
+  "line": 83,
   "before": [
    "",
    "/* merge_units: begin func_0013FAF0 */",
@@ -360635,42 +360640,37 @@
    "typedef struct LosD4 { SlotD4 slots[8]; char pad[4]; unsigned char cur; } LosD4;"
   ],
   "old": [],
-  "new": [
-   "#if 0 /* merge_units */"
-  ],
+  "new": [],
   "after": [
    "extern void* g_WeaponDatabase;",
+   "",
+   "",
+   "",
    "#if 0 /* merge_units */",
-   "extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);",
-   "#endif /* merge_units */",
-   "int cWeaponDB_GetEntry(int db, int id); /* merge_units */",
-   "#define cWeaponDB_GetEntry(a0, a1) ((WeapEntD4 *)cWeaponDB_GetEntry((int)(a0), (a1))) /* merge_units */"
+   "extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);"
   ],
   "after_new": [
    "extern void* g_WeaponDatabase;",
-   "#endif /* merge_units */",
-   "extern char g_WeaponDatabase []; /* merge_units */",
-   "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
    "",
-   ""
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);"
   ]
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 81,
+  "line": 84,
   "before": [
+   "/* merge_units: begin func_0013FAF0 */",
    "#pragma push /* merge_units */",
    "typedef struct WeapEntD4 { char pad[0x3C]; int range; } WeapEntD4;",
    "typedef struct SlotD4 { int a; int b; int id; int c; } SlotD4;",
    "typedef struct LosD4 { SlotD4 slots[8]; char pad[4]; unsigned char cur; } LosD4;",
-   "#if 0 /* merge_units */",
    "extern void* g_WeaponDatabase;"
   ],
   "old": [],
   "new": [
-   "#endif /* merge_units */",
-   "extern char g_WeaponDatabase []; /* merge_units */",
-   "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
    "",
    ""
   ],
@@ -360679,27 +360679,27 @@
    "#if 0 /* merge_units */",
    "extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);",
    "#endif /* merge_units */",
-   "int cWeaponDB_GetEntry(int db, int id); /* merge_units */",
-   ""
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */"
   ],
   "after_new": [
    "",
    "#if 0 /* merge_units */",
    "extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);",
    "#endif /* merge_units */",
-   "int cWeaponDB_GetEntry(int db, int id); /* merge_units */",
-   ""
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 92,
+  "line": 97,
   "before": [
+   "#pragma cplusplus on /* merge_units */",
+   "struct WeaponDef; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "struct WeaponDef* cWeaponDB_GetEntry(void* table, int id); /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);",
-   "#endif /* merge_units */",
-   "int cWeaponDB_GetEntry(int db, int id); /* merge_units */",
    ""
   ],
   "old": [
@@ -360728,9 +360728,9 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 96,
+  "line": 101,
   "before": [
-   "int cWeaponDB_GetEntry(int db, int id); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -360762,7 +360762,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 108,
+  "line": 113,
   "before": [
    "            r = cWeaponDB_GetEntry(g_WeaponDatabase, id)->range;",
    "        }",
@@ -360775,34 +360775,34 @@
    "#undef cWeaponDB_GetEntry /* merge_units */"
   ],
   "new": [
-   "#undef g_WeaponDatabase /* merge_units */"
+   "static inline void merge_flush_func_0013FAF0(void) {} /* merge_units */"
   ],
   "after": [
-   "static inline void merge_flush_func_0013FAF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0013FAF0 */",
    "",
    "/* merge_units: begin func_0013FB50 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
-   "static inline void merge_flush_func_0013FAF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0013FAF0 */",
    "",
    "/* merge_units: begin func_0013FB50 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 199,
+  "line": 211,
   "before": [
-   "extern char g_Game[];",
    "extern char D_004DAE30[];",
    "#if 0 /* merge_units */",
    "Db_FB90* cWeaponDB_GetEntry(int db, int id);",
    "#endif /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -360831,7 +360831,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 208,
+  "line": 220,
   "before": [
    "#if 0 /* merge_units */",
    "int cWeapon_StealAmmoFromInactiveWeapons(W_FB90* w, int n, int kind);",
@@ -360842,6 +360842,7 @@
   ],
   "old": [],
   "new": [
+   "",
    "",
    "",
    "",
@@ -360866,7 +360867,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 213,
+  "line": 226,
   "before": [
    "",
    "",
@@ -360882,6 +360883,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
@@ -360903,9 +360905,9 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 220,
+  "line": 234,
   "before": [
-   "void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, int, int); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -360921,28 +360923,28 @@
    ""
   ],
   "after": [
+   "",
    "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);",
    "#if 0 /* merge_units */",
    "void* cMessage_dtor(void* msg, short flags);",
    "#endif /* merge_units */",
-   "",
-   "void* cFileMan_dtor(void* s, short flag);"
+   ""
   ],
   "after_new": [
+   "",
    "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);",
    "#if 0 /* merge_units */",
    "void* cMessage_dtor(void* msg, short flags);",
    "#endif /* merge_units */",
-   "",
-   "void* cFileMan_dtor(void* s, short flag);"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 233,
+  "line": 249,
   "before": [
-   "void* cMessage_dtor(void* msg, short flags);",
    "#endif /* merge_units */",
+   "",
    "",
    "void* cFileMan_dtor(void* s, short flag);",
    "",
@@ -360973,7 +360975,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 274,
+  "line": 290,
   "before": [
    "        cFileMan_dtor(&req.sE4, -1);",
    "        cFileMan_dtor(&req.s48, -1);",
@@ -361005,13 +361007,13 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 289,
+  "line": 306,
   "before": [
-   "int cHud_Message(int, char *);",
    "int nGlobalization_GetString_charP(char *);",
    "#if 0 /* merge_units */",
    "char *cWeaponDB_GetEntry(int, int);",
    "#endif /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -361040,7 +361042,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 296,
+  "line": 313,
   "before": [
    "",
    "",
@@ -361074,7 +361076,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 323,
+  "line": 340,
   "before": [
    "        { int a = s->ammo; if (arg1 < a) { total += arg1; s->ammo = a - arg1; break; } s->ammo = 0; arg1 -= a; total += a; }",
    "    }",
@@ -361106,7 +361108,7 @@
  },
  {
   "file": "src/SFOGame/Source/weapon.c",
-  "line": 361,
+  "line": 378,
   "before": [
    "    }",
    "}",
@@ -361263,16 +361265,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int D_004EE5C0;",
    "#endif /* merge_units */",
    "extern char D_004EE5C0 []; /* merge_units */",
    "#define D_004EE5C0 (*(int*)&D_004EE5C0) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "extern void* g_WeaponDatabase;",
-   "#endif /* merge_units */",
-   "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
    "",
    "",
    "",
@@ -361283,11 +361282,13 @@
    "#define D_004D92A0 (*(int*)&D_004D92A0) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int D_004DAE30;",
    "#endif /* merge_units */",
    "extern char D_004DAE30 []; /* merge_units */",
    "#define D_004DAE30 (*(int*)&D_004DAE30) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -361298,10 +361299,12 @@
    "#define D_004E0840 (*(int*)&D_004E0840) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int D_004D91E0;",
    "#endif /* merge_units */",
    "#define D_004D91E0 (*(int*)&D_004D91E0) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -361311,17 +361314,20 @@
    "extern char g_ActorActionMsgClass []; /* merge_units */",
    "#define g_ActorActionMsgClass (*(int*)&g_ActorActionMsgClass) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int g_OutOfAmmoMsgClass;",
    "#endif /* merge_units */",
    "extern char g_OutOfAmmoMsgClass []; /* merge_units */",
    "#define g_OutOfAmmoMsgClass (*(int*)&g_OutOfAmmoMsgClass) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern int D_0049B1D0;",
    "#endif /* merge_units */",
    "extern char D_0049B1D0 []; /* merge_units */",
    "#define D_0049B1D0 (*(int*)&D_0049B1D0) /* merge_units */",
+   "",
    "",
    "extern float D_00489C28;",
    "extern float D_00489C30;",
@@ -361333,8 +361339,10 @@
    "#if 0 /* merge_units */",
    "extern WDef* cWeaponDB_GetEntry(void*, int);",
    "#endif /* merge_units */",
+   "struct WeaponDef; /* merge_units */",
    "namespace mu_func_0013FF40 { extern \"C\" WDef* cWeaponDB_GetEntry(void*, int); } /* merge_units */",
    "#define cWeaponDB_GetEntry mu_func_0013FF40::cWeaponDB_GetEntry /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -361347,12 +361355,14 @@
    "namespace mu_func_0013FF40 { extern \"C\" void cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(Ev*, void*, float, float, int); } /* merge_units */",
    "#define cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float mu_func_0013FF40::cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float /* merge_units */",
    "",
+   "",
    "extern void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);",
    "#if 0 /* merge_units */",
    "extern void* cMessage_dtor(void*, short);",
    "#endif /* merge_units */",
    "namespace mu_func_0013FF40 { extern \"C\" void* cMessage_dtor(void*, short); } /* merge_units */",
    "#define cMessage_dtor mu_func_0013FF40::cMessage_dtor /* merge_units */",
+   "",
    "",
    "extern int cWeapon_GetClipAmmo(Wpn*, int);",
    "#if 0 /* merge_units */",
@@ -361362,6 +361372,7 @@
    "namespace mu_func_0013FF40 { extern \"C\" int cWeapon_ReadyToFire(Wpn*, unsigned char); } /* merge_units */",
    "#define cWeapon_ReadyToFire mu_func_0013FF40::cWeapon_ReadyToFire /* merge_units */",
    "",
+   "",
    "extern void Libc_Strcpy(char*, const char*);",
    "extern int Libc_Tolower(int);",
    "extern void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, int, int);",
@@ -361370,6 +361381,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_0013FF40 { extern \"C\" void cPlaySoundMsg_ctor_cSndFxR(void*, void*, Act*); } /* merge_units */",
    "#define cPlaySoundMsg_ctor_cSndFxR mu_func_0013FF40::cPlaySoundMsg_ctor_cSndFxR /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -361387,12 +361399,14 @@
    "#define COS mu_func_0013FF40::COS /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern float SIN(float);",
    "#endif /* merge_units */",
    "int SIN(float f12); /* merge_units */",
    "namespace mu_func_0013FF40 { extern \"C\" float SIN(float); } /* merge_units */",
    "#define SIN mu_func_0013FF40::SIN /* merge_units */",
+   "",
    "",
    "",
    "extern void Mtx44_SetRotation(void*, float, float, float);",
@@ -361409,12 +361423,14 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void* cGrenade_ctor(void*, Act*, void*, WDef*);",
    "#endif /* merge_units */",
    "void* cGrenade_ctor(void*, void*, void*, void*); /* merge_units */",
    "namespace mu_func_0013FF40 { extern \"C\" void* cGrenade_ctor(void*, Act*, void*, WDef*); } /* merge_units */",
    "#define cGrenade_ctor mu_func_0013FF40::cGrenade_ctor /* merge_units */",
+   "",
    "",
    "extern void cGrenade_SetInitialVelocity(void*, float, void*);",
    "extern void cMan_FireShell(void*, int);",
@@ -361424,6 +361440,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_0013FF40 { extern \"C\" void cWeapon_AddShotStat(Wpn*, unsigned char); } /* merge_units */",
    "#define cWeapon_AddShotStat mu_func_0013FF40::cWeapon_AddShotStat /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -361471,6 +361488,7 @@
    "extern \"C\" Mtx44* cMatrix_Set_ColumnMajorForm(Mtx44* m, float a, float b, float c, float d, float e, float f, float g, float h, float i); /* merge_units */",
    "namespace mu_func_0013FF40 { extern \"C\" void cMatrix_Set_ColumnMajorForm(Mtx16* m, float a, float b, float c, float d, float e, float f, float g, float h, float i); } /* merge_units */",
    "#define cMatrix_Set_ColumnMajorForm mu_func_0013FF40::cMatrix_Set_ColumnMajorForm /* merge_units */",
+   "",
    "",
    "",
    "static inline void EulerToMatrix(Mtx16* m, const Euler* a)",
@@ -361760,7 +361778,6 @@
    "}",
    "#undef g_Game /* merge_units */",
    "#undef D_004EE5C0 /* merge_units */",
-   "#undef g_WeaponDatabase /* merge_units */",
    "#undef D_004D92A0 /* merge_units */",
    "#undef D_004DAE30 /* merge_units */",
    "#undef D_004E0840 /* merge_units */",
@@ -361816,11 +361833,13 @@
    "#define D_004D92A0 (*(char (*)[])&D_004D92A0) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void* cMessage_dtor(void* self, short deleteFlag);",
    "#endif /* merge_units */",
    "namespace mu_func_00140DA0 { extern \"C\" void* cMessage_dtor(void* self, short deleteFlag); } /* merge_units */",
    "#define cMessage_dtor mu_func_00140DA0::cMessage_dtor /* merge_units */",
+   "",
    "",
    "}",
    "extern \"C\" Vtable2Object* cAISoundSystemGOBJMessage_dtor(Vtable2Object* self, short deleteFlag)",
@@ -362217,7 +362236,7 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
+  "file": "src/SFOGame/Source/weapon.c",
   "line": 2,
   "before": [
    "/*"
@@ -362226,14 +362245,14 @@
    " * SFOGame/Source/weapon: 1 file, 00142AE0"
   ],
   "new": [
-   " * SFOGame/Source/weapon: 12 files, 00142450-00142AE0"
+   " * SFOGame/Source/weapon: 37 files, 0013F820-00142450"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00142450 */",
+   "/* merge_units: begin func_0013F820 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -362241,20 +362260,20 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00142450 */",
+   "/* merge_units: begin func_0013F820 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 381,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2625,
   "before": [
-   "#include \"weapon_types.h\"",
-   "",
    "extern int cHuman_AdjustMaxClips(void* a0, int key);",
+   "#endif /* merge_units */",
+   "",
    "",
    "/* def->unk70 * cHuman_AdjustMaxClips(inv->unk88, def->unk74) - slot->unkC for the given slot. */",
-   "int cWeapon_NeededAmmo(Inventory* inv, unsigned char index) {"
+   "int cWeapon_NeededAmmo(Inventory* inv, unsigned char index) { extern int cHuman_AdjustMaxClips(void* a0, int key); /* merge_units */"
   ],
   "old": [
    "    WeaponDef* def;"
@@ -362278,14 +362297,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 382,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2626,
   "before": [
+   "#endif /* merge_units */",
    "",
-   "extern int cHuman_AdjustMaxClips(void* a0, int key);",
    "",
    "/* def->unk70 * cHuman_AdjustMaxClips(inv->unk88, def->unk74) - slot->unkC for the given slot. */",
-   "int cWeapon_NeededAmmo(Inventory* inv, unsigned char index) {",
+   "int cWeapon_NeededAmmo(Inventory* inv, unsigned char index) { extern int cHuman_AdjustMaxClips(void* a0, int key); /* merge_units */",
    "    InventorySlot* slot = &inv->slots[index];"
   ],
   "old": [],
@@ -362297,25 +362316,25 @@
    "    def = cWeaponDB_GetEntry(g_WeaponDatabase, slot->id);",
    "    return def->unk70 * cHuman_AdjustMaxClips(inv->unk88, def->unk74) - slot->unkC;",
    "}",
-   "#undef g_WeaponDatabase /* merge_units */",
-   "static inline void merge_flush_func_00142AE0(void) {} /* merge_units */"
+   "static inline void merge_flush_func_00142AE0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "",
    "    def = cWeaponDB_GetEntry(g_WeaponDatabase, slot->id);",
    "    return def->unk70 * cHuman_AdjustMaxClips(inv->unk88, def->unk74) - slot->unkC;",
    "}",
-   "#undef g_WeaponDatabase /* merge_units */",
-   "static inline void merge_flush_func_00142AE0(void) {} /* merge_units */"
+   "static inline void merge_flush_func_00142AE0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 391,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2634,
   "before": [
+   "    def = cWeaponDB_GetEntry(g_WeaponDatabase, slot->id);",
    "    return def->unk70 * cHuman_AdjustMaxClips(inv->unk88, def->unk74) - slot->unkC;",
    "}",
-   "#undef g_WeaponDatabase /* merge_units */",
    "static inline void merge_flush_func_00142AE0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00142AE0 */"
@@ -362326,7 +362345,6 @@
    "/* merge_units: begin func_00142B50 */",
    "#pragma push /* merge_units */",
    "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
-   "#include \"vslot_pad.h\"",
    "",
    "typedef struct Weap_2B50 { char pad[0x64]; int rate; } Weap_2B50;",
    "typedef struct Slot_2B50 { int pad0; int pad4; int id; int padC; } Slot_2B50;",
@@ -362335,6 +362353,7 @@
    "#if 0 /* merge_units */",
    "Weap_2B50* cWeaponDB_GetEntry(void* db, int id);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "int cWeapon_GetDamage(S_2B50* self)",
@@ -362413,8 +362432,6 @@
    "} WiInv;",
    "extern \"C\" {",
    "extern char D_004F1950[];",
-   "extern char g_Game[];",
-   "extern char D_004DAE30[];",
    "void cWeapon_StoreWeapon_void(WiInv* inv);",
    "#if 0 /* merge_units */",
    "void cMan_ChangeGunPlacement(WiEquip* e, int a, int b);",
@@ -362424,10 +362441,14 @@
    "",
    "",
    "",
+   "",
    "void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(WiSnd* e, void* preset, WiId* id);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);",
+   "#if 0 /* merge_units */",
    "void* cMessage_dtor(void* msg, short flags);",
-   "void* cFileMan_dtor(void* s, short flag);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00142C50 { extern \"C\" void* cMessage_dtor(void* msg, short flags); } /* merge_units */",
+   "#define cMessage_dtor mu_func_00142C50::cMessage_dtor /* merge_units */",
+   "",
    "}",
    "static inline int WiIsNone(int x) { return x == -1; }",
    "static inline bool WiBusy(WiOwner* o)",
@@ -362474,6 +362495,7 @@
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef cMan_ChangeGunPlacement /* merge_units */",
+   "#undef cMessage_dtor /* merge_units */",
    "static inline void merge_flush_func_00142C50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00142C50 */",
@@ -362501,23 +362523,23 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
+  "file": "src/SFOGame/Source/weapon.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * SFOGame/Source/weapon: 6 files, 00142450-001425C0"
+   " * SFOGame/Source/weapon: 37 files, 0013F820-00142450"
   ],
   "new": [
-   " * SFOGame/Source/weapon: 12 files, 00142450-00142AE0"
+   " * SFOGame/Source/weapon: 37 files, 0013F820-00142450"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00142450 */",
+   "/* merge_units: begin func_0013F820 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -362525,15 +362547,15 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00142450 */",
+   "/* merge_units: begin func_0013F820 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 15,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2249,
   "before": [
-   "#include \"types.h\"",
+   "#pragma push /* merge_units */",
    "typedef struct Ev_2450 { void* vt; char pad[0x18]; int size; unsigned char kind; char pad21[0xB]; unsigned char b2C; char pad2D[7]; unsigned char slot; char pad35[3]; int drop; char pad3C[4]; } Ev_2450;",
    "typedef struct Slot_2450 { int pad0; int id; int x8; int count; } Slot_2450;",
    "typedef struct Own_2450 { char pad[0x60]; char equip[4]; } Own_2450;",
@@ -362541,70 +362563,63 @@
    "typedef struct S_2450 { int pad0; Slot_2450 slots[8]; unsigned char cur; char pad85[3]; Own_2450* own; } S_2450;"
   ],
   "old": [],
-  "new": [
-   "#if 0 /* merge_units */"
-  ],
+  "new": [],
   "after": [
-   "extern void* g_WeaponDatabase;",
-   "extern unsigned char g_IsMultiplayer;",
    "extern unsigned char WeaponHolsterAttachPoints[];",
    "extern unsigned char WeaponHandAttachPoints[];",
    "extern char D_0052ACC8[];",
-   "extern void cMessage_getSOBJClassId();"
+   "extern void cMessage_getSOBJClassId();",
+   "#if 0 /* merge_units */",
+   "extern void cNetWeaponMsg_dtor();"
   ],
   "after_new": [
-   "extern void* g_WeaponDatabase;",
-   "#endif /* merge_units */",
-   "extern char g_WeaponDatabase []; /* merge_units */",
-   "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
-   "",
-   "extern unsigned char g_IsMultiplayer;"
+   "extern unsigned char WeaponHolsterAttachPoints[];",
+   "extern unsigned char WeaponHandAttachPoints[];",
+   "extern char D_0052ACC8[];",
+   "extern void cMessage_getSOBJClassId();",
+   "#if 0 /* merge_units */",
+   "extern void cNetWeaponMsg_dtor();"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 17,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2249,
   "before": [
+   "#pragma push /* merge_units */",
+   "typedef struct Ev_2450 { void* vt; char pad[0x18]; int size; unsigned char kind; char pad21[0xB]; unsigned char b2C; char pad2D[7]; unsigned char slot; char pad35[3]; int drop; char pad3C[4]; } Ev_2450;",
    "typedef struct Slot_2450 { int pad0; int id; int x8; int count; } Slot_2450;",
    "typedef struct Own_2450 { char pad[0x60]; char equip[4]; } Own_2450;",
    "typedef struct W_2450 { char pad[0x139]; unsigned char keep; } W_2450;",
-   "typedef struct S_2450 { int pad0; Slot_2450 slots[8]; unsigned char cur; char pad85[3]; Own_2450* own; } S_2450;",
-   "#if 0 /* merge_units */",
-   "extern void* g_WeaponDatabase;"
+   "typedef struct S_2450 { int pad0; Slot_2450 slots[8]; unsigned char cur; char pad85[3]; Own_2450* own; } S_2450;"
   ],
   "old": [],
-  "new": [
-   "#endif /* merge_units */",
-   "extern char g_WeaponDatabase []; /* merge_units */",
-   "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
-   ""
-  ],
+  "new": [],
   "after": [
-   "extern unsigned char g_IsMultiplayer;",
    "extern unsigned char WeaponHolsterAttachPoints[];",
    "extern unsigned char WeaponHandAttachPoints[];",
    "extern char D_0052ACC8[];",
    "extern void cMessage_getSOBJClassId();",
-   "#if 0 /* merge_units */"
+   "#if 0 /* merge_units */",
+   "extern void cNetWeaponMsg_dtor();"
   ],
   "after_new": [
-   "extern unsigned char g_IsMultiplayer;",
    "extern unsigned char WeaponHolsterAttachPoints[];",
    "extern unsigned char WeaponHandAttachPoints[];",
    "extern char D_0052ACC8[];",
    "extern void cMessage_getSOBJClassId();",
-   "#if 0 /* merge_units */"
+   "#if 0 /* merge_units */",
+   "extern void cNetWeaponMsg_dtor();"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 45,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2268,
   "before": [
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "struct WeaponDef; /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "struct WeaponDef* cWeaponDB_GetEntry(void* table, int id); /* merge_units */",
+   "extern void cNetWeaponMsg_Pack();",
+   "void * const D_004DE610[8] = { (void*)0x0, (void*)0x0, (void*)cNetWeaponMsg_dtor, (void*)cNetWeaponMsg_Clone, (void*)cNetWeaponMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };",
+   "#if 0 /* merge_units */",
+   "W_2450* cWeaponDB_GetEntry(void* db, int id);",
+   "#endif /* merge_units */",
    ""
   ],
   "old": [
@@ -362615,31 +362630,31 @@
   ],
   "after": [
    "",
-   "void cMan_RemoveGun(void* eq, unsigned char kind, int slot);",
-   "void cWeaponDB_UnloadWeapon(void* db, int id, int a);",
+   "",
    "#if 0 /* merge_units */",
-   "void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type);",
-   "#endif /* merge_units */"
+   "void cMan_RemoveGun(void* eq, unsigned char kind, int slot);",
+   "#endif /* merge_units */",
+   ""
   ],
   "after_new": [
    "",
-   "void cMan_RemoveGun(void* eq, unsigned char kind, int slot);",
-   "void cWeaponDB_UnloadWeapon(void* db, int id, int a);",
+   "",
    "#if 0 /* merge_units */",
-   "void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type);",
-   "#endif /* merge_units */"
+   "void cMan_RemoveGun(void* eq, unsigned char kind, int slot);",
+   "#endif /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 53,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2280,
   "before": [
-   "void cMan_RemoveGun(void* eq, unsigned char kind, int slot);",
+   "",
    "void cWeaponDB_UnloadWeapon(void* db, int id, int a);",
    "#if 0 /* merge_units */",
    "void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type);",
    "#endif /* merge_units */",
-   "void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */"
+   ""
   ],
   "old": [
    "#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */"
@@ -362653,7 +362668,7 @@
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a);",
    "#endif /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */"
+   ""
   ],
   "after_new": [
    "",
@@ -362661,18 +362676,18 @@
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a);",
    "#endif /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 61,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2287,
   "before": [
+   "",
    "",
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a);",
    "#endif /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */",
    ""
   ],
   "old": [
@@ -362683,37 +362698,37 @@
   ],
   "after": [
    "",
+   "",
+   "#if 0 /* merge_units */",
    "void* cMessage_dtor(void* e, short f);",
-   "void cWeapon_RemoveWeapon(S_2450* self, int slot, int unused, int drop, int remote)",
-   "{",
-   "    int i = (unsigned char)slot;",
-   "    Slot_2450* s = &self->slots[i];"
+   "#endif /* merge_units */",
+   ""
   ],
   "after_new": [
    "",
+   "",
+   "#if 0 /* merge_units */",
    "void* cMessage_dtor(void* e, short f);",
-   "void cWeapon_RemoveWeapon(S_2450* self, int slot, int unused, int drop, int remote)",
-   "{ extern W_2450* cWeaponDB_GetEntry(void* db, int id); extern void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a); /* merge_units */",
-   "    int i = (unsigned char)slot;",
-   "    Slot_2450* s = &self->slots[i];"
+   "#endif /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 65,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2295,
   "before": [
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */",
    "",
-   "",
-   "",
+   "#if 0 /* merge_units */",
    "void* cMessage_dtor(void* e, short f);",
+   "#endif /* merge_units */",
+   "",
    "void cWeapon_RemoveWeapon(S_2450* self, int slot, int unused, int drop, int remote)"
   ],
   "old": [
    "{"
   ],
   "new": [
-   "{ extern W_2450* cWeaponDB_GetEntry(void* db, int id); extern void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a); /* merge_units */"
+   "{ extern W_2450* cWeaponDB_GetEntry(void* db, int id); extern void cMan_RemoveGun(void* eq, unsigned char kind, int slot); extern void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a); extern void* cMessage_dtor(void* e, short f); /* merge_units */"
   ],
   "after": [
    "    int i = (unsigned char)slot;",
@@ -362733,8 +362748,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 98,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2328,
   "before": [
    "        e.kind = 4;",
    "        QueueMessage_cMessageR_cSystemP_int(&e, self->own, 0);",
@@ -362749,28 +362764,28 @@
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */"
   ],
   "new": [
-   "#undef g_WeaponDatabase /* merge_units */"
+   "static inline void merge_flush_func_00142450(void) {} /* merge_units */"
   ],
   "after": [
-   "static inline void merge_flush_func_00142450(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00142450 */",
    "",
    "/* merge_units: begin func_001425C0 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on"
   ],
   "after_new": [
-   "static inline void merge_flush_func_00142450(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00142450 */",
    "",
    "/* merge_units: begin func_001425C0 */",
-   "#pragma push /* merge_units */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 123,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2351,
   "before": [
    "typedef struct S_2620 { int pad0; Slot_2620 slots[8]; unsigned char cur; char pad85[3]; void* own; } S_2620;",
    "typedef struct H_2620 { char pad[0x18]; int x18; } H_2620;",
@@ -362789,22 +362804,22 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a);",
-   "#endif /* merge_units */"
+   "void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a);",
-   "#endif /* merge_units */"
+   "void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 131,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2360,
   "before": [
    "",
    "",
@@ -362822,25 +362837,25 @@
   "after": [
    "",
    "",
+   "",
    "int cWeapon_RemoveAmmo(S_2620* self, int slot, int amount, int remote)",
-   "{",
-   "    unsigned char dbl;",
-   "    Slot_2620* s;"
+   "{ extern void* cMessage_dtor(void* e, short f); extern void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a); /* merge_units */",
+   "    unsigned char dbl;"
   ],
   "after_new": [
    "",
    "",
+   "",
    "int cWeapon_RemoveAmmo(S_2620* self, int slot, int amount, int remote)",
-   "{ extern void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a); /* merge_units */",
-   "    unsigned char dbl;",
-   "    Slot_2620* s;"
+   "{ extern void* cMessage_dtor(void* e, short f); extern void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a); /* merge_units */",
+   "    unsigned char dbl;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 135,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2365,
   "before": [
-   "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -362851,7 +362866,7 @@
    "{"
   ],
   "new": [
-   "{ extern void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a); /* merge_units */"
+   "{ extern void* cMessage_dtor(void* e, short f); extern void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a); /* merge_units */"
   ],
   "after": [
    "    unsigned char dbl;",
@@ -362871,8 +362886,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 169,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2399,
   "before": [
    "        e.vt = ((char*)D_004DE610);",
    "        cMessage_dtor(&e, 0);",
@@ -362904,15 +362919,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 192,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2423,
   "before": [
-   "} Msg_INV;",
-   "typedef struct E_INV { int a; int b; int c; int d; } E_INV;",
-   "typedef struct INV { E_INV e[8]; char pad[0x88 - 0x80]; void* owner; } INV;",
+   "typedef struct E_INV_00142760 { int a; int b; int c; int d; } E_INV_00142760;",
+   "typedef struct INV_00142760 { E_INV_00142760 e[8]; char pad[0x88 - 0x80]; void* owner; } INV_00142760;",
    "#if 0 /* merge_units */",
    "extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   ""
   ],
   "old": [
    "#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */"
@@ -362938,8 +362953,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 201,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2432,
   "before": [
    "",
    "",
@@ -362957,21 +362972,21 @@
    "",
    "",
    "#if 0 /* merge_units */",
-   "extern void* cMessage_dtor(void* msg, short flags);",
-   "#endif /* merge_units */"
+   "",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "extern void* cMessage_dtor(void* msg, short flags);",
-   ""
+   "",
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 204,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2435,
   "before": [
    "extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags);",
    "#endif /* merge_units */",
@@ -362987,32 +363002,32 @@
    ""
   ],
   "after": [
+   "",
+   "#if 0 /* merge_units */",
    "extern void* cMessage_dtor(void* msg, short flags);",
    "#endif /* merge_units */",
-   "#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */",
-   "",
-   "",
-   ""
+   "#endif /* merge_units */",
+   "#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */"
   ],
   "after_new": [
+   "",
+   "#if 0 /* merge_units */",
    "extern void* cMessage_dtor(void* msg, short flags);",
+   "#endif /* merge_units */",
    "",
-   "",
-   "",
-   "int cWeapon_PickupClip(INV* self, unsigned char slot, int v, int quiet)",
-   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 206,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2440,
   "before": [
    "",
    "",
    "",
-   "",
-   "",
-   "extern void* cMessage_dtor(void* msg, short flags);"
+   "#if 0 /* merge_units */",
+   "extern void* cMessage_dtor(void* msg, short flags);",
+   "#endif /* merge_units */"
   ],
   "old": [
    "#endif /* merge_units */",
@@ -363023,56 +363038,56 @@
    "",
    "",
    "",
-   "int cWeapon_PickupClip(INV* self, unsigned char slot, int v, int quiet)",
-   "{",
-   "    self->e[slot].d = v;"
+   "",
+   "int cWeapon_PickupClip(INV_00142760* self, unsigned char slot, int v, int quiet)",
+   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); extern void* cMessage_dtor(void* msg, short flags); /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
-   "int cWeapon_PickupClip(INV* self, unsigned char slot, int v, int quiet)",
-   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); /* merge_units */",
-   "    self->e[slot].d = v;"
+   "",
+   "int cWeapon_PickupClip(INV_00142760* self, unsigned char slot, int v, int quiet)",
+   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); extern void* cMessage_dtor(void* msg, short flags); /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 210,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2444,
   "before": [
-   "",
    "extern void* cMessage_dtor(void* msg, short flags);",
+   "#endif /* merge_units */",
    "",
    "",
    "",
-   "int cWeapon_PickupClip(INV* self, unsigned char slot, int v, int quiet)"
+   ""
   ],
   "old": [
    "{"
   ],
   "new": [
-   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); /* merge_units */"
+   "int cWeapon_PickupClip(INV_00142760* self, unsigned char slot, int v, int quiet)"
   ],
   "after": [
+   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); extern void* cMessage_dtor(void* msg, short flags); /* merge_units */",
    "    self->e[slot].d = v;",
    "    if (g_IsMultiplayer && !quiet) {",
    "        Msg_INV msg;",
    "        cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);",
-   "        msg.vtable = ((char*)D_004DE610);",
-   "        msg.slot = slot;"
+   "        msg.vtable = ((char*)D_004DE610);"
   ],
   "after_new": [
+   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); extern void* cMessage_dtor(void* msg, short flags); /* merge_units */",
    "    self->e[slot].d = v;",
    "    if (g_IsMultiplayer && !quiet) {",
    "        Msg_INV msg;",
    "        cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);",
-   "        msg.vtable = ((char*)D_004DE610);",
-   "        msg.slot = slot;"
+   "        msg.vtable = ((char*)D_004DE610);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 228,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2463,
   "before": [
    "        msg.vtable = ((char*)D_004DE610);",
    "        cMessage_dtor(&msg, 0);",
@@ -363105,11 +363120,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 265,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2503,
   "before": [
-   "#endif /* merge_units */",
    "int cWeapon_AmmoMatches(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -363138,8 +363153,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 268,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2506,
   "before": [
    "",
    "",
@@ -363160,27 +363175,27 @@
   ],
   "after": [
    "",
-   "extern void cWeapon_EqualizeDualWieldAmmo(INV_830* self);",
-   "int cWeapon_PickupAmmo_tWDBDataP_int(INV_830* self, void* who, int req)",
-   "{ extern void* cWeaponDB_GetEntry(int db, int id); extern int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_830* self, int slot, int req, int quiet); /* merge_units */",
-   "    int total = 0;",
-   "    void* held = cWeapon_GetWeaponEntry(self);"
-  ],
-  "after_new": [
    "",
    "extern void cWeapon_EqualizeDualWieldAmmo(INV_830* self);",
    "int cWeapon_PickupAmmo_tWDBDataP_int(INV_830* self, void* who, int req)",
    "{ extern void* cWeaponDB_GetEntry(int db, int id); extern int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_830* self, int slot, int req, int quiet); /* merge_units */",
-   "    int total = 0;",
-   "    void* held = cWeapon_GetWeaponEntry(self);"
+   "    int total = 0;"
+  ],
+  "after_new": [
+   "",
+   "",
+   "extern void cWeapon_EqualizeDualWieldAmmo(INV_830* self);",
+   "int cWeapon_PickupAmmo_tWDBDataP_int(INV_830* self, void* who, int req)",
+   "{ extern void* cWeaponDB_GetEntry(int db, int id); extern int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_830* self, int slot, int req, int quiet); /* merge_units */",
+   "    int total = 0;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 278,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2517,
   "before": [
-   "#pragma pop /* merge_units */",
    "int cWeapon_PickupAmmo_eWpnSlot_int_bool(struct INV_001429D0* self, unsigned char slot, int req, int quiet); /* merge_units */",
+   "",
    "",
    "",
    "extern void cWeapon_EqualizeDualWieldAmmo(INV_830* self);",
@@ -363210,8 +363225,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/weapon_3.c",
-  "line": 320,
+  "file": "src/SFOGame/Source/weapon.c",
+  "line": 2559,
   "before": [
    "    return 0;",
    "}",
@@ -363225,15 +363240,17 @@
    "",
    "/* merge_units: begin func_001429D0 */",
    "#pragma push /* merge_units */",
-   "typedef struct INV_001429D0 { int pad; E_INV e[7]; char pad2[0x88 - 0x74]; void* owner; } INV_001429D0;",
+   "typedef struct INV_001429D0 { int pad; E_INV_00142760 e[7]; char pad2[0x88 - 0x74]; void* owner; } INV_001429D0;",
    "#if 0 /* merge_units */",
    "extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);",
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -363245,8 +363262,9 @@
    "#pragma pop /* merge_units */",
    "int cWeapon_NeededAmmo(struct Inventory* inv, unsigned char index); /* merge_units */",
    "",
+   "",
    "int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_001429D0* self, unsigned char slot, int req, int quiet)",
-   "{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); extern int cWeapon_NeededAmmo(INV_001429D0* self, unsigned char slot); /* merge_units */",
+   "{ extern void* cMessage_dtor(void* msg, short flags); extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); extern int cWeapon_NeededAmmo(INV_001429D0* self, unsigned char slot); /* merge_units */",
    "    int room = cWeapon_NeededAmmo(self, slot);",
    "    int n = (req < room || quiet) ? req : room;",
    "    self->e[slot].d += n;",
@@ -363273,17 +363291,17 @@
    "",
    "/* merge_units: begin func_00142AE0 */",
    "#pragma push /* merge_units */",
-   "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
    "/*",
-   " * Matched functions (byte-identical with the retail executable)."
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Actor inventory and weapon-definition helpers, cOutOfAmmoMsg."
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_00142AE0 */",
    "#pragma push /* merge_units */",
-   "#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */",
    "/*",
-   " * Matched functions (byte-identical with the retail executable)."
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Actor inventory and weapon-definition helpers, cOutOfAmmoMsg."
   ]
  },
  {

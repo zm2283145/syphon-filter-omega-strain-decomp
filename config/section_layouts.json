@@ -2374,14 +2374,6 @@
       "@15"
     ]
   },
-  "SFOGame/Source/weapon_3": {
-    "merge_data/d_00489C10": [
-      "D_00489C10"
-    ],
-    "merge_data/d_004DE610": [
-      "D_004DE610"
-    ]
-  },
   "SFOGame/Source/weapon_5": {
     "merge_data/d_0049B210": [
       "@196",
@@ -3836,25 +3828,6 @@
       "D_004A71C8"
     ]
   },
-  "SFOGame/Source/weapon": {
-    "merge_data/d_0049B000": [
-      "D_0049B000",
-      "D_0049B020"
-    ],
-    "merge_data/d_0049B1B8": [
-      "@220",
-      "@221"
-    ],
-    "merge_data/d_0049B1E0": [
-      "@967"
-    ],
-    "merge_data/d_0049B428": [
-      "@99"
-    ],
-    "merge_data/d_004D92C0": [
-      "D_004D92C0"
-    ]
-  },
   "SFOGame/Source/GuiEquipmentSetup": {
     "merge_data/d_0048BAD0": [
       "@1450",
@@ -4586,6 +4559,31 @@
     "merge_data/d_004BEBA0": [
       "@712",
       "D_004BEBB0"
+    ]
+  },
+  "SFOGame/Source/weapon": {
+    "merge_data/d_00489C10": [
+      "D_00489C10"
+    ],
+    "merge_data/d_0049B000": [
+      "D_0049B000",
+      "D_0049B020"
+    ],
+    "merge_data/d_0049B1B8": [
+      "@223",
+      "@224"
+    ],
+    "merge_data/d_0049B1E0": [
+      "@970"
+    ],
+    "merge_data/d_0049B428": [
+      "@102"
+    ],
+    "merge_data/d_004D92C0": [
+      "D_004D92C0"
+    ],
+    "merge_data/d_004DE610": [
+      "D_004DE610"
     ]
   }
 }

@@ -1398,7 +1398,6 @@
   "SFOGame/Source/frontCharacter": "cwps2-3.0b38",
   "SFOGame/Source/GuiGameOptions": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentModify": "cwps2-3.0b50",
-  "SFOGame/Source/weapon_3": "cwps2-3.0b38",
   "SFOGame/Source/weapon_4": "cwps2-3.0b38",
   "SFOGame/Source/weapon_5": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineOfflineSelect": "cwps2-3.0b38",
@@ -1505,7 +1504,6 @@
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/human_2": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
-  "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/human_137": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup": "cwps2-3.0b50",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
@@ -1539,5 +1537,6 @@
   "Libs/SFOLib/Source/guiManager_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
+  "SFOGame/Source/weapon": "cwps2-3.0b38"
 }

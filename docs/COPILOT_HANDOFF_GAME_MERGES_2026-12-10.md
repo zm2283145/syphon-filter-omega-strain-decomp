@@ -1,5 +1,14 @@
 # Game source consolidation handoff · December 10, 2026
 
+## weapon join (claude-merge-5)
+
+Join: weapon with weapon_3 (weapon: 6 to 5 files). Two of the merge_units fixes in the previous section allow it: the block's own `g_WeaponDatabase` object macro, and the narrow-argument call macro for `cWeapon_RemoveWeapon`. `region_retarget.py` moved the Korean hunks of weapon_3.c into weapon.c. There are now 3,130 report units. US, PAL and Korean results and both replays are unchanged.
+
+Still separate:
+- weapon_13: the compiler rejects its bitfield `T cap : 31;` as an illegal bitfield declaration in the merged file.
+- weapon_4 and weapon_5: the code differs (at 0x00142E42 and 0x00144DC4).
+- weapon_2: the code is 0x10 bytes longer than the units.
+
 ## materialProperties join; K&R, object-macro and implicit-call fixes in merge_units (claude-merge-5)
 
 Six `tools/merge_units.py` fixes. Each changes only the merged text, and every join still has to pass the byte check.

@@ -92219,7 +92219,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 191,
+  "line": 245,
   "before": [
    "static inline void merge_flush_func_0037A1C0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -92251,7 +92251,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 193,
+  "line": 247,
   "before": [
    "/* merge_units: end func_0037A1C0 */",
    "",
@@ -92283,7 +92283,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 215,
+  "line": 269,
   "before": [
    "extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);",
    "",
@@ -92326,7 +92326,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 238,
+  "line": 292,
   "before": [
    "    q->hi = (u64_t)tbp | ((u64_t)(o->w >> 6) << 16) | ((u64_t)o->psm << 24); q++; q->lo = 0x4C;",
    "    q->hi = 0x32001; q++; q->lo = 0x47;",
@@ -92358,7 +92358,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 247,
+  "line": 301,
   "before": [
    "static inline void merge_flush_func_0037A1E0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -92390,7 +92390,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 249,
+  "line": 303,
   "before": [
    "/* merge_units: end func_0037A1E0 */",
    "",
@@ -92422,7 +92422,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 271,
+  "line": 325,
   "before": [
    "extern u64_t D_004BC1B0[];",
    "}",
@@ -92469,7 +92469,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 302,
+  "line": 356,
   "before": [
    "    q->hi = 1; q++; q->lo = 0x1A;",
    "    q->hi = 0x4E; q++; q->lo = 0;",
@@ -92501,7 +92501,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 311,
+  "line": 365,
   "before": [
    "static inline void merge_flush_func_0037A370(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -92533,7 +92533,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 313,
+  "line": 367,
   "before": [
    "/* merge_units: end func_0037A370 */",
    "",
@@ -92565,7 +92565,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 333,
+  "line": 387,
   "before": [
    "} R5C0;",
    "",
@@ -92608,7 +92608,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 356,
+  "line": 410,
   "before": [
    "    q->hi = (u64_t)tbp | ((u64_t)(o->w >> 6) << 16) | ((u64_t)o->psm << 24); q++; q->lo = 0x4C;",
    "    q->hi = 0x30000; q++; q->lo = 0x47;",
@@ -92640,7 +92640,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 573,
+  "line": 643,
   "before": [
    "    c->frame2 = GS_FRAME(fbp, w >> 6, psm, 0xFFFFFF);",
    "    c->zbuf = GS_ZBUF(zbp, zpsm, zmsk);",
@@ -92674,7 +92674,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 603,
+  "line": 673,
   "before": [
    "        col[3] = c->clear1;",
    "        col[0] = 0x80;",
@@ -92708,7 +92708,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 740,
+  "line": 828,
   "before": [
    "var_s2 = (char *)(F_(var_s2, 0x4, int));",
    "temp_s0 = F_(temp_s1, 0xC, int);",
@@ -92742,7 +92742,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 746,
+  "line": 834,
   "before": [
    "                        cMemMan_Deallocate(0, temp_s0_2, \"xlib.cc\", REGION_KSEL(REGION_SEL(0x812, 0x81b), 0x81f));",
    "                        }",
@@ -92775,7 +92775,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_5.c",
+  "file": "src/Libs/SFOLib/Source/xlib_4.c",
   "line": 2,
   "before": [
    "/*"
@@ -92784,14 +92784,14 @@
    " * Libs/SFOLib/Source/xlib: 2 files, 0037B330-0037B5C0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/xlib: 5 files, 0037B2C0-0037B770"
+   " * Libs/SFOLib/Source/xlib: 17 files, 00379B70-0037B2C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0037B330 */",
+   "/* merge_units: begin func_00379B70 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -92799,26 +92799,25 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0037B2C0 */",
+   "/* merge_units: begin func_00379B70 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_5.c",
-  "line": 7,
+  "file": "src/Libs/SFOLib/Source/xlib_4.c",
+  "line": 851,
   "before": [
-   "/*",
-   " * Libs/SFOLib/Source/xlib: 5 files, 0037B2C0-0037B770",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "#undef std_list_deleter_tDataDelRec_tail /* merge_units */",
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_9 /* merge_units */",
+   "static inline void merge_flush_func_0037B0C0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0037B0C0 */",
    ""
   ],
   "old": [],
   "new": [
    "/* merge_units: begin func_0037B2C0 */",
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
    "#include \"xlib_types.h\"",
    "",
    "/*",
@@ -92875,8 +92874,8 @@
    "#pragma push /* merge_units */",
    "/* 0037B330 XLib_DisplayBlendedLastFrame - xlib.cc */",
    "#pragma cplusplus on",
-   "#include \"types.h\"",
-   "typedef unsigned long u_long64;"
+   "typedef unsigned long u_long64;",
+   "struct BTexHdr { char p0[4]; unsigned short width; unsigned short height; char p8[2]; unsigned short psm; };"
   ],
   "after_new": [
    "/* merge_units: begin func_0037B330 */",
@@ -92888,8 +92887,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_5.c",
-  "line": 64,
+  "file": "src/Libs/SFOLib/Source/xlib_4.c",
+  "line": 907,
   "before": [
    "/* merge_units: end func_0037B2F0 */",
    "",
@@ -92920,8 +92919,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_5.c",
-  "line": 198,
+  "file": "src/Libs/SFOLib/Source/xlib_4.c",
+  "line": 1042,
   "before": [
    "    }",
    "}",

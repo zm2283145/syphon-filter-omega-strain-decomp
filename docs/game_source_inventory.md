@@ -16,6 +16,7 @@
 | humanCollision | 271 | 214 | 57 | 494 | 223 |
 | claude-tool-1: man_8 into man_2 | 271 | 214 | 57 | 493 | 222 |
 | claude-tool-1: guiWidget_5 into guiWidget_3 | 271 | 214 | 57 | 492 | 221 |
+| claude-tool-1: xlib_5 into xlib_4 | 271 | 214 | 57 | 491 | 220 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -30,7 +31,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 280 |
-| SFOLib | 72 | 28 | 188 |
+| SFOLib | 72 | 28 | 187 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -64,7 +65,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
 | `Libs/SFOLib/Source/particle` | 9 | 5 |
-| `Libs/SFOLib/Source/xlib` | 7 | 5 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/hotbox` | 7 | 5 |
 | `SFOGame/Source/humanCollision` | 9 | 5 |
@@ -76,6 +76,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/NetObj` | 5 | 4 |
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
+| `Libs/SFOLib/Source/xlib` | 7 | 4 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
 | `SFOGame/Source/ai` | 5 | 4 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 4 |
@@ -525,7 +526,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/xlib.c`
 - `src/Libs/SFOLib/Source/xlib_2.c`
 - `src/Libs/SFOLib/Source/xlib_4.c`
-- `src/Libs/SFOLib/Source/xlib_5.c`
 - `src/Libs/SFOLib/Source/xlib_3.c`
 
 ### Libs/SFOLobby/SFOLobby/SFO_MGCL

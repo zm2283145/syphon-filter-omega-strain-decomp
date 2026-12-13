@@ -4550,7 +4550,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 524,
+  "line": 643,
   "before": [
    "    c->frame2 = GS_FRAME(fbp, w >> 6, psm, 0xFFFFFF);",
    "    c->zbuf = GS_ZBUF(zbp, zpsm, zmsk);",
@@ -4584,7 +4584,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 554,
+  "line": 673,
   "before": [
    "        col[3] = c->clear1;",
    "        col[0] = 0x80;",

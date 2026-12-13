@@ -1223,7 +1223,6 @@
   "SFOGame/Source/GuiRanks": "cwps2-3.0b38",
   "SFOGame/Source/GuiOmegaStrain": "cwps2-3.0b38",
   "Libs/SFOLib/Source/dmaman": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/message": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_gobj": "cwps2-3.0b38",
   "Libs/SFOLib/Source/hoglist": "cwps2-3.0b38",
@@ -1326,7 +1325,6 @@
   "SFOGame/Source/activation": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_5": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/xlib_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/text_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_5": "cwps2-3.0b38",
   "main/interface_model/interface_model_4": "cwps2-3.0b38",
@@ -1545,5 +1543,6 @@
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/guiWidget_3": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/guiWidget_3": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38"
 }

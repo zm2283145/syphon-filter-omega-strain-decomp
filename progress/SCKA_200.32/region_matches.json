@@ -3984,7 +3984,7 @@
   {
    "name": "std_vector_imp_cSkaSwitchValue_erase_6",
    "symbol": "std_vector_imp_cSkaSwitchValue_erase_6",
-   "unit": "main/GuiScoresEquip/GuiScoresEquip",
+   "unit": "SFOGame/Source/GuiScoresEquip_3",
    "region_address": "0x00371040",
    "us_address": "0x0035EF90",
    "size": 336,
@@ -7636,6 +7636,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiScoresEquip_3",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiStartMenu_2",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8087,12 +8093,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/GuiScoresEquip/GuiScoresEquip",
    "region_address": "0x0012F7A0",
    "size": 120
   },

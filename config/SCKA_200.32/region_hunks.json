@@ -387932,7 +387932,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/GameGOBJ/GameGOBJ.c",
+  "file": "src/SFOGame/Source/GameGOBJ_7.c",
   "line": 2,
   "before": [
    "/*"
@@ -387961,7 +387961,7 @@
   ]
  },
  {
-  "file": "src/main/GameGOBJ/GameGOBJ.c",
+  "file": "src/SFOGame/Source/GameGOBJ_7.c",
   "line": 7,
   "before": [
    "/*",
@@ -387996,7 +387996,7 @@
   ]
  },
  {
-  "file": "src/main/GameGOBJ/GameGOBJ.c",
+  "file": "src/SFOGame/Source/GameGOBJ_7.c",
   "line": 74,
   "before": [
    "#pragma pop",
@@ -388029,7 +388029,7 @@
   ]
  },
  {
-  "file": "src/main/GameGOBJ/GameGOBJ.c",
+  "file": "src/SFOGame/Source/GameGOBJ_7.c",
   "line": 80,
   "before": [
    "#pragma cplusplus on",
@@ -388061,7 +388061,7 @@
   ]
  },
  {
-  "file": "src/main/GameGOBJ/GameGOBJ.c",
+  "file": "src/SFOGame/Source/GameGOBJ_7.c",
   "line": 93,
   "before": [
    "",
@@ -388091,7 +388091,7 @@
   ]
  },
  {
-  "file": "src/main/GameGOBJ/GameGOBJ.c",
+  "file": "src/SFOGame/Source/GameGOBJ_7.c",
   "line": 96,
   "before": [
    "}",
@@ -393414,7 +393414,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_3.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -393443,7 +393443,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_3.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
   "line": 20,
   "before": [
    "{",
@@ -393475,7 +393475,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_3.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
   "line": 51,
   "before": [
    "",
@@ -393507,7 +393507,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_3.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
   "line": 62,
   "before": [
    "#pragma push /* merge_units */",
@@ -393539,7 +393539,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_3.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
   "line": 73,
   "before": [
    "#pragma push /* merge_units */",
@@ -393571,7 +393571,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_3.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
   "line": 84,
   "before": [
    "#pragma push /* merge_units */",
@@ -393599,7 +393599,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd_3.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_2.c",
   "line": 87,
   "before": [
    "",

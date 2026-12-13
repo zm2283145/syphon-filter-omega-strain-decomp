@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Legacy GameGOBJ, gameFrontEnd and GuiScoresEquip tails moved into SFOGame/Source (claude-merge-6)
+
+GameGOBJ_7 (main/GameGOBJ/GameGOBJ), gameFrontEnd_2 (main/gameFrontEnd/gameFrontEnd_3), GuiScoresEquip_2 and _3 (main/GuiScoresEquip/*): each the template tail right after its file's DWARF range. Paths only; byte-identical build, link order unchanged. `main/gameFrontEnd/gameFrontEnd.c` stays (it precedes gameFrontEnd.cc's range; owner's call).
+
 ## Legacy SFOLib tails moved into Libs/SFOLib/Source (claude-merge-6)
 
 Eight legacy files are now parts of their SFOLib file (each starts at the first word after the file's DWARF range): collision_3 (main/collision/collision), scriptManager_2, interface_model_4 and _6, NetObj_2 (NetObj_4), materialProperties_2 and _3, NetObjectMgr_3 (NetObjectMgr_2). Paths only; byte-identical build, link order unchanged. `main/collision/` keeps collision_181260/_181270 and `main/NetObjectMgr/` keeps NetObjectMgr.c: their evidence conflicts, they wait for the owner.

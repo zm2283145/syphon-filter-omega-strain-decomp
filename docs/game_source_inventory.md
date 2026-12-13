@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| claude-merge-6: legacy GameGOBJ, gameFrontEnd, GuiScoresEquip tails moved | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy SFOLib tails moved | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/ska moved into ska | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/human moved into human | 271 | 211 | 60 | 493 | 222 |
@@ -596,7 +597,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/main/gameFrontEnd/gameFrontEnd.c`
 - `src/SFOGame/Source/gameFrontEnd.c`
 - `src/SFOGame/Source/gameFrontEnd_4.c`
-- `src/main/gameFrontEnd/gameFrontEnd_3.c`
+- `src/SFOGame/Source/gameFrontEnd_2.c`
 
 ### SFOGame/Source/GameGOBJ
 
@@ -610,7 +611,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/GameGOBJ_41.c`
 - `src/SFOGame/Source/GameGOBJ_42.c`
 - `src/SFOGame/Source/GameGOBJ_6.c`
-- `src/main/GameGOBJ/GameGOBJ.c`
+- `src/SFOGame/Source/GameGOBJ_7.c`
 
 ### SFOGame/Source/GuiEndGameAwards
 
@@ -632,8 +633,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### SFOGame/Source/GuiScoresEquip
 
 - `src/SFOGame/Source/GuiScoresEquip.c`
-- `src/main/GuiScoresEquip/GuiScoresEquip_2.c`
-- `src/main/GuiScoresEquip/GuiScoresEquip.c`
+- `src/SFOGame/Source/GuiScoresEquip_2.c`
+- `src/SFOGame/Source/GuiScoresEquip_3.c`
 
 ### SFOGame/Source/GuiSlideShow
 

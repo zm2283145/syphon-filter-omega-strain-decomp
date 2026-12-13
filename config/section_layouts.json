@@ -210,7 +210,7 @@
       "@14"
     ]
   },
-  "main/GuiScoresEquip/GuiScoresEquip": {
+  "SFOGame/Source/GuiScoresEquip_3": {
     "merge_data/d_004BB6A0": [
       "D_004BB6A0"
     ],
@@ -1769,7 +1769,7 @@
       "D_004E0880"
     ]
   },
-  "main/GuiScoresEquip/GuiScoresEquip_2": {
+  "SFOGame/Source/GuiScoresEquip_2": {
     "merge_data/d_004BB660": [
       "D_004BB660"
     ],
@@ -1958,7 +1958,7 @@
       "D_004BE3A0"
     ]
   },
-  "main/GameGOBJ/GameGOBJ": {
+  "SFOGame/Source/GameGOBJ_7": {
     "merge_data/d_004A49F8": [
       "D_004A49F8"
     ],

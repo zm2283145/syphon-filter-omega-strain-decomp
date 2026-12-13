@@ -4558,7 +4558,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/interface_model_5",
+   "unit": "Libs/SFOLib/Source/interface_model_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -12226,7 +12226,7 @@
   {
    "region_address": "0x004C7B30",
    "size": 40,
-   "unit": "Libs/SFOLib/Source/interface_model_5",
+   "unit": "Libs/SFOLib/Source/interface_model_4",
    "owner": "PatchAnimation",
    "align": 16
   },

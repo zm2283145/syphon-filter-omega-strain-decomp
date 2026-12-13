@@ -34,6 +34,7 @@
 | claude-attr-1: AgentData tail orphans | 271 | 213 | 58 | 489 | 218 |
 | claude-attr-1: gameobj, GuiSlideShow, NetMsgThrottle orphans | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: game_3 into game_12 | 268 | 206 | 62 | 492 | 224 |
+| claude-merge-6: interface_model_4 into interface_model_5 | 268 | 206 | 62 | 491 | 223 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -48,7 +49,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 119 | 32 | 289 |
-| SFOLib | 72 | 28 | 182 |
+| SFOLib | 72 | 28 | 181 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 1 | 0 | 1 |
 
@@ -75,9 +76,9 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/scriptUtils` | 12 | 9 |
 | `Libs/SFOLib/Source/collision` | 10 | 8 |
 | `SFOGame/Source/npc` | 15 | 8 |
-| `Libs/SFOLib/Source/interface_model` | 8 | 7 |
 | `SFOGame/Source/AgentData` | 16 | 7 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
+| `Libs/SFOLib/Source/interface_model` | 8 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
@@ -430,7 +431,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/interface_model_2.c`
 - `src/Libs/SFOLib/Source/interface_model_3.c`
 - `src/Libs/SFOLib/Source/interface_model_10.c`
-- `src/Libs/SFOLib/Source/interface_model_5.c`
 - `src/Libs/SFOLib/Source/interface_model_4.c`
 - `src/Libs/SFOLib/Source/interface_model_6.c`
 

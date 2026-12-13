@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## interface_model_4 joined into interface_model_5 (claude-merge-6)
+
+The former legacy `main/interface_model/interface_model` (now `interface_model_4`, 0x3F1E40) joins `interface_model_5` (0x3EF120) after the move (byte-identical). `interface_model_6` (the former legacy `interface_model_4`) still hits illegal function overloading (DEFINE_VECTOR_DESTROY_DTOR_FILE helpers).
+
 ## game_3 joined into game_12 (claude-merge-6)
 
 After the move, the former legacy `main/game/game_5` (now `game_3`, 0x139060) is address-adjacent to `game_12` (0x1387C0) in the same module; `merge_units` joins them (byte-identical, regional manifests via `region_retarget`). The other game pairs stay split: data anchors (game_11, game_4, game_5) and illegal function overloading (game_13, game_12 + game_6, game_8).

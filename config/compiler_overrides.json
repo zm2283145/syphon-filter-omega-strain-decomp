@@ -1330,7 +1330,6 @@
   "Libs/989snd/ee/989snd_2": "cwps2-3.0b38",
   "SFOGame/Source/game_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_6": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
   "SFOGame/Source/player_2": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
   "SFOGame/Source/game_8": "cwps2-3.0b38",
@@ -1421,7 +1420,6 @@
   "Libs/SFOLib/Source/particle": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/interface_model_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_manager_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextListWidget": "cwps2-3.0b38",
@@ -1513,5 +1511,6 @@
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/NetMsgThrottle_2": "cwps2-3.0b38",
   "SFOGame/Source/NetMsgThrottle_3": "cwps2-3.0b38",
-  "SFOGame/Source/game_3": "cwps2-3.0b50"
+  "SFOGame/Source/game_3": "cwps2-3.0b50",
+  "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38"
 }

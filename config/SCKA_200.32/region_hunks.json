@@ -48777,8 +48777,8 @@
   "after_new": []
  },
  {
-  "file": "src/Libs/SFOLib/Source/interface_model_5.c",
-  "line": 398,
+  "file": "src/Libs/SFOLib/Source/interface_model_4.c",
+  "line": 421,
   "before": [
    "        ((C4_EF660*)p)->b[0] = 255.0f * x;",
    "        ((C4_EF660*)p)->b[1] = 255.0f * y;",
@@ -48820,8 +48820,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/interface_model_5.c",
-  "line": 422,
+  "file": "src/Libs/SFOLib/Source/interface_model_4.c",
+  "line": 445,
   "before": [
    "        fr.xyz = src->xyz; fr.uv = src->uv; fr.rgb = src->rgb;",
    "        *cursor += sizeof(FR_EF660);",

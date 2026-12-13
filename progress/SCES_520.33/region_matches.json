@@ -4335,7 +4335,7 @@
   {
    "name": "StaticInit_playerControls",
    "symbol": "StaticInit_playerControls",
-   "unit": "main/sinit/func_004CF9B0",
+   "unit": "main/sinit/StaticInit_playerControls",
    "region_address": "0x004D71A0",
    "us_address": "0x004CF9B0",
    "size": 772,
@@ -4344,7 +4344,7 @@
   {
    "name": "StaticInit_devices",
    "symbol": "StaticInit_devices",
-   "unit": "main/sinit/func_004D68C0",
+   "unit": "main/sinit/StaticInit_devices",
    "region_address": "0x004DE5F0",
    "us_address": "0x004D68C0",
    "size": 148,
@@ -4353,7 +4353,7 @@
   {
    "name": "StaticInit_GuiObjectivesFactory",
    "symbol": "StaticInit_GuiObjectivesFactory",
-   "unit": "main/sinit/func_004D4E50",
+   "unit": "main/sinit/StaticInit_GuiObjectivesFactory",
    "region_address": "0x004DFBE0",
    "us_address": "0x004D4E50",
    "size": 44,
@@ -4362,7 +4362,7 @@
   {
    "name": "StaticInit_guiConstants",
    "symbol": "StaticInit_guiConstants",
-   "unit": "main/sinit/func_004D8570",
+   "unit": "main/sinit/StaticInit_guiConstants",
    "region_address": "0x004E0170",
    "us_address": "0x004D8570",
    "size": 1528,
@@ -5444,7 +5444,7 @@
   },
   {
    "name": "StaticInit_GuiNetContacts",
-   "unit": "main/sinit/func_004D3260",
+   "unit": "main/sinit/StaticInit_GuiNetContacts",
    "region_address": "0x004DAE50",
    "us_address": "0x004D3260",
    "size": 44,
@@ -5452,7 +5452,7 @@
   },
   {
    "name": "StaticInit_GuiChatWindow",
-   "unit": "main/sinit/func_004D3290",
+   "unit": "main/sinit/StaticInit_GuiChatWindow",
    "region_address": "0x004DAE80",
    "us_address": "0x004D3290",
    "size": 44,
@@ -5460,7 +5460,7 @@
   },
   {
    "name": "StaticInit_GuiNetAgencyCell",
-   "unit": "main/sinit/func_004D32C0",
+   "unit": "main/sinit/StaticInit_GuiNetAgencyCell",
    "region_address": "0x004DAEB0",
    "us_address": "0x004D32C0",
    "size": 44,
@@ -5468,7 +5468,7 @@
   },
   {
    "name": "StaticInit_GuiOnlineOptions",
-   "unit": "main/sinit/func_004D32F0",
+   "unit": "main/sinit/StaticInit_GuiOnlineOptions",
    "region_address": "0x004DAEE0",
    "us_address": "0x004D32F0",
    "size": 44,
@@ -5476,7 +5476,7 @@
   },
   {
    "name": "StaticInit_GuiMissionList",
-   "unit": "main/sinit/func_004D3230",
+   "unit": "main/sinit/StaticInit_GuiMissionList",
    "region_address": "0x004DAF10",
    "us_address": "0x004D3230",
    "size": 44,
@@ -5484,7 +5484,7 @@
   },
   {
    "name": "StaticInit_GuiEndGameObjectivesFactory",
-   "unit": "main/sinit/func_004D80F0",
+   "unit": "main/sinit/StaticInit_GuiEndGameObjectivesFactory",
    "region_address": "0x004DFC80",
    "us_address": "0x004D80F0",
    "size": 44,
@@ -5492,7 +5492,7 @@
   },
   {
    "name": "StaticInit_GuiEndGameStatisticsFactory",
-   "unit": "main/sinit/func_004D8120",
+   "unit": "main/sinit/StaticInit_GuiEndGameStatisticsFactory",
    "region_address": "0x004DFCB0",
    "us_address": "0x004D8120",
    "size": 44,
@@ -8866,7 +8866,7 @@
   {
    "region_address": "0x004B22F0",
    "size": 23,
-   "unit": "main/sinit/func_004D30D0",
+   "unit": "main/sinit/StaticInit_GuiOnlineOfflineSelect",
    "owner": "StaticInit_GuiOnlineOfflineSelect",
    "align": 16
   },
@@ -9146,7 +9146,7 @@
   {
    "region_address": "0x004B3550",
    "size": 15,
-   "unit": "main/sinit/func_004D3260",
+   "unit": "main/sinit/StaticInit_GuiNetContacts",
    "owner": "StaticInit_GuiNetContacts",
    "align": 8
   },
@@ -9181,7 +9181,7 @@
   {
    "region_address": "0x004B36A8",
    "size": 15,
-   "unit": "main/sinit/func_004D3290",
+   "unit": "main/sinit/StaticInit_GuiChatWindow",
    "owner": "StaticInit_GuiChatWindow",
    "align": 8
   },
@@ -9195,7 +9195,7 @@
   {
    "region_address": "0x004B3750",
    "size": 14,
-   "unit": "main/sinit/func_004D32C0",
+   "unit": "main/sinit/StaticInit_GuiNetAgencyCell",
    "owner": "StaticInit_GuiNetAgencyCell",
    "align": 8
   },
@@ -9216,7 +9216,7 @@
   {
    "region_address": "0x004B38A0",
    "size": 17,
-   "unit": "main/sinit/func_004D32F0",
+   "unit": "main/sinit/StaticInit_GuiOnlineOptions",
    "owner": "StaticInit_GuiOnlineOptions",
    "align": 16
   },
@@ -9258,7 +9258,7 @@
   {
    "region_address": "0x004B3AB0",
    "size": 17,
-   "unit": "main/sinit/func_004D3230",
+   "unit": "main/sinit/StaticInit_GuiMissionList",
    "owner": "StaticInit_GuiMissionList",
    "align": 16
   },
@@ -9272,7 +9272,7 @@
   {
    "region_address": "0x004B3BA8",
    "size": 13,
-   "unit": "main/sinit/func_004D3320",
+   "unit": "main/sinit/StaticInit_GuiZeusShell",
    "owner": "StaticInit_GuiZeusShell",
    "align": 8
   },
@@ -9433,336 +9433,336 @@
   {
    "region_address": "0x004C0870",
    "size": 20,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0890",
    "size": 24,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C08B0",
    "size": 31,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C08D0",
    "size": 11,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C08E0",
    "size": 19,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C08F8",
    "size": 9,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0908",
    "size": 8,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0910",
    "size": 8,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0918",
    "size": 13,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0930",
    "size": 20,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0950",
    "size": 22,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0968",
    "size": 8,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0970",
    "size": 9,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0980",
    "size": 15,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0990",
    "size": 9,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C09A0",
    "size": 10,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C09B0",
    "size": 16,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C09C0",
    "size": 17,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C09E0",
    "size": 21,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C09F8",
    "size": 14,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A08",
    "size": 14,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A18",
    "size": 12,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A28",
    "size": 13,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A38",
    "size": 14,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A48",
    "size": 11,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A58",
    "size": 9,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A68",
    "size": 11,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 8
   },
   {
    "region_address": "0x004C0A80",
    "size": 23,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0AA0",
    "size": 31,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0AC0",
    "size": 30,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0AE0",
    "size": 23,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0B00",
    "size": 28,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0B20",
    "size": 25,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0B40",
    "size": 33,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0B70",
    "size": 32,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0B90",
    "size": 25,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0BB0",
    "size": 30,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0BD0",
    "size": 30,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0BF0",
    "size": 28,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0C10",
    "size": 26,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0C30",
    "size": 31,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0C50",
    "size": 25,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0C70",
    "size": 27,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0C90",
    "size": 34,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0CC0",
    "size": 33,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0CF0",
    "size": 26,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0D10",
    "size": 26,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
   {
    "region_address": "0x004C0D30",
    "size": 37,
-   "unit": "main/sinit/func_004D3840",
+   "unit": "main/sinit/StaticInit_AgentData",
    "owner": "StaticInit_AgentData",
    "align": 16
   },
@@ -12289,7 +12289,7 @@
   {
    "region_address": "0x004C7FA0",
    "size": 10,
-   "unit": "main/sinit/func_004D6B50",
+   "unit": "main/sinit/StaticInit_globalization",
    "owner": "StaticInit_globalization",
    "align": 8
   },
@@ -12660,7 +12660,7 @@
   {
    "region_address": "0x004CA350",
    "size": 14,
-   "unit": "main/sinit/func_004D4E50",
+   "unit": "main/sinit/StaticInit_GuiObjectivesFactory",
    "owner": "StaticInit_GuiObjectivesFactory",
    "align": 8
   },
@@ -12723,7 +12723,7 @@
   {
    "region_address": "0x004CA620",
    "size": 21,
-   "unit": "main/sinit/func_004D80F0",
+   "unit": "main/sinit/StaticInit_GuiEndGameObjectivesFactory",
    "owner": "StaticInit_GuiEndGameObjectivesFactory",
    "align": 16
   },
@@ -12751,7 +12751,7 @@
   {
    "region_address": "0x004CA710",
    "size": 21,
-   "unit": "main/sinit/func_004D8120",
+   "unit": "main/sinit/StaticInit_GuiEndGameStatisticsFactory",
    "owner": "StaticInit_GuiEndGameStatisticsFactory",
    "align": 16
   },

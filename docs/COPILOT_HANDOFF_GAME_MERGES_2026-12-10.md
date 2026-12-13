@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Static-initialiser files renamed (claude-attr-1, 2026-12-13)
+
+The 203 files in `src/main/sinit/` are now named after the function each defines (`StaticInit_<name>.c`) instead of `func_<ADDR>.c`. Unit names change; bytes, totals and the unit count do not. `region_retarget.py --base` moved the 20 region hunks that name these files (PAL 1035-1037, KOR 6959-6975). merge_units still excludes `main/sinit`; moving a static initialiser into its module's file needs a section-aware sinit split (see the survey in `build/agents/survey_1213_s1`). The suspected GuiObjectives / GuiSubTitleDisplay swap was the prototype matcher's pairing, not the function names: each initialiser registers its own class name string.
+
 ## Five function names (claude-attr-1, 2026-12-13)
 
 `_root` (0x100220), `_kTLBException` (0x115E40), `cHudNetLobby_Activate` (0x27B680), `cGOBJ_GetChildList_void_3` / `_void_4` (0x364730 / 0x364740), from the survey in `build/agents/survey_1213_s1`. Each was applied alone and gated (clean build, US SHA, PAL and Korean checks). Korean hunks that quote `func_0027B680` were carried by `region_retarget.py --base`. Not applied: 0x2D29C0 (the cNetNPC vtable slot 39 is retail-only and its base name is an order-gap match), the mc2fat names `instr`/`isPathCurParent` (excluded since round 10). Naming-audit items for later: retail slots 36/37 of the cGobjController-family vtables are named `cGobjController_CreateXform` / `cGobjController_GetCopyMsg`, but both prototypes have GetCopyMsg / IsNodeInActiveTerrain there (0x15B840, 0x16FA20; 0x15B810 `cNPC_v24` is proposed as IsNodeInActiveTerrain); 0x115E04 is alignment padding, not a function.

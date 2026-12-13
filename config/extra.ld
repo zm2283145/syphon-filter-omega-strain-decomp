@@ -7,7 +7,7 @@ func_1E68080 = 0x01E68080; /* overlay function called from Libs/SFOLobby/SFOLobb
 fptodp = 0x0011BD70; /* MW float->double runtime helper emitted by the compiler; same address as SoftFloat_FloatToDouble */
 dpadd = 0x0011C1A8; /* MW double add runtime helper emitted by the compiler; same address as SoftFloat_DoubleAdd */
 dptofp = 0x0011C928; /* MW double->float runtime helper emitted by the compiler; same address as SoftFloat_DoubleToFloat */
-/* StaticInit_scriptUtils (main/sinit/func_004D09A0.c) calls two anonymous-namespace helpers of scriptUtils.cc. MW only
+/* StaticInit_scriptUtils (main/sinit/StaticInit_scriptUtils.c) calls two anonymous-namespace helpers of scriptUtils.cc. MW only
    keeps caller-saved registers live across a call to a static function defined earlier in the same file, so that unit
    carries static copies of both helpers in their own sections. They are placed NOLOAD at the real helpers' addresses
    (the real code lives in scriptUtils_20.c / scriptUtils_25.c): the jal relocations resolve there and nothing is emitted. */

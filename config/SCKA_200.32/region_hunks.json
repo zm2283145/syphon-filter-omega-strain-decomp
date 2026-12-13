@@ -395011,7 +395011,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/sinit/func_004CF9B0.c",
+  "file": "src/main/sinit/StaticInit_playerControls.c",
   "line": 39,
   "before": [
    "    D_004F7DE0 = cScriptBase_registerGlobalVar(D_004A7830, (int)&D_0048AE58, D_00493890);",
@@ -395045,7 +395045,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D3230.c",
+  "file": "src/main/sinit/StaticInit_GuiMissionList.c",
   "line": 9,
   "before": [
    "extern void AbstractWidgetClassRep_AddClassRep(void*);",
@@ -395071,7 +395071,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D3260.c",
+  "file": "src/main/sinit/StaticInit_GuiNetContacts.c",
   "line": 9,
   "before": [
    "extern void AbstractWidgetClassRep_AddClassRep(void*);",
@@ -395097,7 +395097,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D3290.c",
+  "file": "src/main/sinit/StaticInit_GuiChatWindow.c",
   "line": 9,
   "before": [
    "extern void AbstractWidgetClassRep_AddClassRep(void*);",
@@ -395123,7 +395123,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D32C0.c",
+  "file": "src/main/sinit/StaticInit_GuiNetAgencyCell.c",
   "line": 9,
   "before": [
    "extern void AbstractWidgetClassRep_AddClassRep(void*);",
@@ -395149,7 +395149,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D32F0.c",
+  "file": "src/main/sinit/StaticInit_GuiOnlineOptions.c",
   "line": 9,
   "before": [
    "extern void AbstractWidgetClassRep_AddClassRep(void*);",
@@ -395175,7 +395175,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D3840.c",
+  "file": "src/main/sinit/StaticInit_AgentData.c",
   "line": 216,
   "before": [
    "{",
@@ -395216,7 +395216,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D3840.c",
+  "file": "src/main/sinit/StaticInit_AgentData.c",
   "line": 234,
   "before": [
    "    D_00532A18 = 0;",
@@ -395248,7 +395248,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D3840.c",
+  "file": "src/main/sinit/StaticInit_AgentData.c",
   "line": 236,
   "before": [
    "    D_00532A20 = 0;",
@@ -395289,7 +395289,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D3840.c",
+  "file": "src/main/sinit/StaticInit_AgentData.c",
   "line": 254,
   "before": [
    "    D_00532A48 = 0;",
@@ -395321,7 +395321,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D68C0.c",
+  "file": "src/main/sinit/StaticInit_devices.c",
   "line": 23,
   "before": [
    "",
@@ -395369,8 +395369,8 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D6B50.c",
-  "line": 12,
+  "file": "src/main/sinit/StaticInit_globalization.c",
+  "line": 13,
   "before": [
    "extern int D_0055D478;",
    "extern void std_vector_1_ctor(void* p);",
@@ -395404,7 +395404,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D6B50.c",
+  "file": "src/main/sinit/StaticInit_globalization.c",
   "line": 18,
   "before": [
    "extern int cArrayCapacity_Int(int* n);",
@@ -395436,7 +395436,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D6B50.c",
+  "file": "src/main/sinit/StaticInit_globalization.c",
   "line": 41,
   "before": [
    "        n[0] = 0xA00;",
@@ -395466,7 +395466,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D6B50.c",
+  "file": "src/main/sinit/StaticInit_globalization.c",
   "line": 46,
   "before": [
    "    }",
@@ -395490,7 +395490,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D8570.c",
+  "file": "src/main/sinit/StaticInit_guiConstants.c",
   "line": 81,
   "before": [
    "extern float D_00587CA0;",
@@ -395524,7 +395524,7 @@
   ]
  },
  {
-  "file": "src/main/sinit/func_004D8570.c",
+  "file": "src/main/sinit/StaticInit_guiConstants.c",
   "line": 211,
   "before": [
    "    D_00587C78 = 0.501960813999176f;",

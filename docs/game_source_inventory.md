@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| collision join (claude-merge-5) | 271 | 214 | 57 | 483 | 212 |
 | playerControls join (claude-merge-5) | 271 | 214 | 57 | 484 | 213 |
 | weapon join (claude-merge-5) | 271 | 214 | 57 | 485 | 214 |
 | materialProperties join (claude-merge-5) | 271 | 214 | 57 | 486 | 215 |
@@ -37,7 +38,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 278 |
-| SFOLib | 72 | 28 | 182 |
+| SFOLib | 72 | 28 | 181 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -61,8 +62,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 11 |
-| `Libs/SFOLib/Source/collision` | 10 | 9 |
 | `SFOGame/Source/scriptUtils` | 12 | 9 |
+| `Libs/SFOLib/Source/collision` | 10 | 8 |
 | `SFOGame/Source/npc` | 15 | 8 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
@@ -348,7 +349,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/main/collision/collision_181270.c`
 - `src/Libs/SFOLib/Source/collision.c`
 - `src/Libs/SFOLib/Source/collision_2.c`
-- `src/Libs/SFOLib/Source/collision_3.c`
 - `src/Libs/SFOLib/Source/collision_12.c`
 - `src/Libs/SFOLib/Source/collision_5.c`
 - `src/Libs/SFOLib/Source/collision_4.c`

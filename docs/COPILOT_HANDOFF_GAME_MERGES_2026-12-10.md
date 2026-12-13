@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## collision join (claude-merge-5)
+
+Join: collision_3 into collision_2 (Libs/SFOLib collision: 6 to 5 files). The old merge_units tool refused this pair on 002e31ae ("code differs at 003BF470"). The full-tree dry run with this session's merge_units fixes accepts it. `region_retarget.py` moved Korean hunks from collision_3.c into collision_2.c. US, PAL and Korean results and both replays are unchanged.
+
 ## playerControls join (claude-merge-5)
 
 Join: playerControls_3 into playerControls_2 (playerControls: 3 to 2 files). On e1ffc141 the pair also joins with the old merge_units tool. `region_retarget.py` moved PAL and Korean hunks from playerControls_3.c into playerControls_2.c. There are now 3,129 report units. US, PAL and Korean results and both replays are unchanged.

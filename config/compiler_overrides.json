@@ -1292,8 +1292,6 @@
   "SFOGame/Source/WaterFx_2": "cwps2-3.0b38",
   "lib/medius/medius_89": "ee-gcc2.96",
   "lib/medius/medius_112": "ee-gcc2.96",
-  "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/collision_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/animtexman": "cwps2-3.0b38",
   "main/NetObjectMgr/NetObjectMgr": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObjectMgr_2": "cwps2-3.0b38",
@@ -1537,5 +1535,6 @@
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
   "SFOGame/Source/weapon": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls_2": "cwps2-3.0b38"
+  "SFOGame/Source/playerControls_2": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38"
 }

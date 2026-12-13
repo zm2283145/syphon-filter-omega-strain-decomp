@@ -124,12 +124,12 @@ glabel _start
     lui        $a1, %hi(D_1FF0000)
     lui        $a2, 0x1
     lui        $a3, %hi(D_00533400)
-    lui        $t0, %hi(func_00100220)
+    lui        $t0, %hi(_root)
     addiu      $a0, $a0, %lo(D_004E9B70)
     addiu      $a1, $a1, %lo(D_1FF0000)
     addiu      $a2, $a2, (0x10000 & 0xFFFF)
     addiu      $a3, $a3, %lo(D_00533400)
-    addiu      $t0, $t0, %lo(func_00100220)
+    addiu      $t0, $t0, %lo(_root)
     or         $gp, $a0, $zero
     addiu      $v1, $zero, 0x3C
     syscall    0 /* handwritten instruction */

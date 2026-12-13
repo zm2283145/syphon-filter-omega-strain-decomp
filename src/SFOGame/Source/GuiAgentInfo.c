@@ -3157,11 +3157,11 @@ int cGOBJ_IsGeneratorCreated_2(void) {
     return 0;
 }
 
-int func_00364730(void) {
+int cGOBJ_GetChildList_void_3(void) {
     return 0;
 }
 
-int func_00364740(void) {
+int cGOBJ_GetChildList_void_4(void) {
     return 0;
 }
 

@@ -11610,7 +11610,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 1855,
+  "line": 1882,
   "before": [
    "/* merge_units: begin func_00362D00 */",
    "#pragma push /* merge_units */",
@@ -11642,7 +11642,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 1857,
+  "line": 1884,
   "before": [
    "typedef struct S362D00 { char pad[0x7C]; float angle; char pad80[0x4E0 - 0x80]; float speed; } S362D00;",
    "extern void GuiWidget_onAdvanceTime(S362D00* self, float dt);",
@@ -11674,7 +11674,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiAgentInfo.c",
-  "line": 1862,
+  "line": 1889,
   "before": [
    "#if !REGION_PAL",
    "    GuiWidget_onAdvanceTime(self, dt);",
@@ -36224,7 +36224,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 2867,
+  "line": 2866,
   "before": [
    "    if ((unsigned char)g_GameState == 9) {",
    "        XLib_Init((struct XLibT*)g_Video, g->x254, g->x258, 0x20, 0x10, g->b250, 4000, 500);",
@@ -36270,7 +36270,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine.c",
-  "line": 2881,
+  "line": 2873,
   "before": [
    "            char buf[0x20];",
    "            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);",

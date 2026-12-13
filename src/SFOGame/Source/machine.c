@@ -1497,7 +1497,7 @@ int cHogList_Open();
 char * cMemMan_Allocate(int, int, char *, int);
 #endif /* merge_units */
                       
-int func_0027B680();                            
+int cHudNetLobby_Activate();                            
 char * cHudNetLobby_ctor(char * , int, char *);              
 #if 0 /* merge_units */
 int cFileMan_Open();
@@ -1552,7 +1552,7 @@ void cMachine_CreateNetworkLobbyScreen(char * arg0) { extern int cHogList_Open()
             }
             F_(arg0, 0x27C, int) = (int)(var_s2);
             F_(F_(arg0, 0x27C, int), 0x56, signed char) = 1;
-            func_0027B680(F_(arg0, 0x27C, int));
+            cHudNetLobby_Activate(F_(arg0, 0x27C, int));
         }
         cFileMan_dtor(sp40, -1);
     }
@@ -1663,10 +1663,10 @@ namespace mu_func_00167630 { extern "C" Obj_00167630* cHudNetLobby_ctor(void* p,
 
 
 #if 0 /* merge_units */
-void func_0027B680(Obj_00167630* o);
+void cHudNetLobby_Activate(Obj_00167630* o);
 #endif /* merge_units */
-namespace mu_func_00167630 { extern "C" void func_0027B680(Obj_00167630* o); } /* merge_units */
-#define func_0027B680 mu_func_00167630::func_0027B680 /* merge_units */
+namespace mu_func_00167630 { extern "C" void cHudNetLobby_Activate(Obj_00167630* o); } /* merge_units */
+#define cHudNetLobby_Activate mu_func_00167630::cHudNetLobby_Activate /* merge_units */
 
 
 void* cHudNetLobby_dtor(void* o, short flags);
@@ -1742,7 +1742,7 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
             g_ProfileLockDepth--;
             if (p) p = cHudNetLobby_ctor(p, h, D_0049C448);
             D_004EE498 = (Obj_00167630*)p;
-            func_0027B680(D_004EE498);
+            cHudNetLobby_Activate(D_004EE498);
         }
         cFileMan_dtor(ar, -1);
         return;
@@ -1830,7 +1830,7 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
 #undef cHogList_Open /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef cHudNetLobby_ctor /* merge_units */
-#undef func_0027B680 /* merge_units */
+#undef cHudNetLobby_Activate /* merge_units */
 #undef cHudNetLobby_NextFrame /* merge_units */
 #undef cHudNetLobby_Render /* merge_units */
 static inline void merge_flush_func_00167630(void) {} /* merge_units */

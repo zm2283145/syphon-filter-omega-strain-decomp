@@ -843,7 +843,7 @@ static inline void merge_flush_func_0027B4E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0027B4E0 */
 
-/* merge_units: begin func_0027B680 */
+/* merge_units: begin cHudNetLobby_Activate */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -852,11 +852,11 @@ static inline void merge_flush_func_0027B4E0(void) {} /* merge_units */
  */
 
 
-void func_0027B680(void) {
+void cHudNetLobby_Activate(void) {
 }
 static inline void merge_flush_func_0027B680(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0027B680 */
+/* merge_units: end cHudNetLobby_Activate */
 
 /* merge_units: begin func_0027B690 */
 #pragma push /* merge_units */

@@ -8,13 +8,13 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 int SetVTLBRefillHandler(int, int *);                            
 unsigned int D_00486598[2] = { 0x0, 0x0 };
-extern int func_00115E40;
+extern int _kTLBException;
 
 int SetTLBHandler(int arg0) {
     (*(int*)D_00486598) = arg0;
-    SetVTLBRefillHandler(1, &func_00115E40);
-    SetVTLBRefillHandler(2, &func_00115E40);
-    SetVTLBRefillHandler(3, &func_00115E40);
+    SetVTLBRefillHandler(1, &_kTLBException);
+    SetVTLBRefillHandler(2, &_kTLBException);
+    SetVTLBRefillHandler(3, &_kTLBException);
     return arg0;
 }
 /* merge_units: end func_001158F8 */

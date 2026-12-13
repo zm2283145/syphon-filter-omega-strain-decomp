@@ -8,9 +8,9 @@
 
 /* Handwritten function */
 
-glabel func_00100220
+glabel _root
     addiu      $v1, $zero, 0x23
     syscall    0 /* handwritten instruction */
-endlabel func_00100220
+endlabel _root
     nop
     nop

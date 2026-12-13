@@ -14506,6 +14506,11 @@ std_vector_charPtr_dtor_void_4 = 0x00344BF0; // type:func
 std_vector_charPtr_ctor_void_4 = 0x00344CE0; // type:func
 opDelete_intP_int_bool_charP_etc = 0x003D6680; // type:func
 std_vector_int_ctor_void_2 = 0x00424E60; // type:func
+_root = 0x00100220; // type:func
+_kTLBException = 0x00115E40; // type:func
+cHudNetLobby_Activate = 0x0027B680; // type:func
+cGOBJ_GetChildList_void_3 = 0x00364730; // type:func
+cGOBJ_GetChildList_void_4 = 0x00364740; // type:func
 
 // Headset audio samples streamed by cHeadSet_AudioOutput.
 D_00495710 = 0x00495710; // can_reference:False

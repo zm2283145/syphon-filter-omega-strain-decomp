@@ -27,7 +27,7 @@ endlabel func_00115E04
 
 /* Handwritten function */
 
-glabel func_00115E40
+glabel _kTLBException
     lui        $k0, %hi(D_004E7480) /* handwritten instruction */
     addiu      $k0, $k0, %lo(D_004E7480) /* handwritten instruction */
     sq         $at, 0x10($k0) /* handwritten instruction */
@@ -246,5 +246,5 @@ glabel func_00115E40
     jalr       $at
     addiu     $sp, $sp, %lo(D_004E7480)
     break      1023, 1023
-endlabel func_00115E40
+endlabel _kTLBException
     nop

@@ -24,7 +24,13 @@ extern int D_004B4848[32];
 extern int D_004B48C8[32];
 extern int D_004B4948[14];
 struct D_004B4980_s {
+#if REGION_PAL || REGION_KOR
+    int count;
+    int *first;
+    int *second;
+#else
     char m0[12];
+#endif
     void *m1[5];
 };
 extern int D_004B49A0[64];
@@ -392,7 +398,11 @@ int D_004B4948[14] __attribute__((aligned(8))) = {
 };
 
 struct D_004B4980_s D_004B4980 = {
+#if REGION_PAL || REGION_KOR
+    0x20, D_004B4648, D_004B4748,
+#else
     " \000\000\000HFK\000HGK",
+#endif
     {
         (void *)0x10, D_004B4848, D_004B48C8, (void *)0xe,
         D_004B4948,

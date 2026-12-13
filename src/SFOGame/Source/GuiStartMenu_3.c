@@ -579,7 +579,7 @@ namespace mu_func_004562E0 { extern "C" Ui_4562E0* Gui_Canvas(void); } /* merge_
 
 extern "C" {
 char D_004C1B00[] = "GuiStartMenuBackdrop";
-char D_004C1B18[] = "buttonx";
+char D_004C1B18[] = REGION_KSEL("buttonx", "buttoncircle");
 char D_004C1B20[] = "select";
 char D_004C1B28[] = "buttondpad";
 char D_004C1B38[] = "navigate";

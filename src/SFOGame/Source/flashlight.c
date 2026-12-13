@@ -631,9 +631,10 @@ static inline void merge_flush_func_0045BAD0(void) {} /* merge_units */
  * Address lies between flashlight.cc (ends 0x0045BAD0) and GuiGameScreen.cc (starts 0x0045BC10).
  */
 
+#include "region.h"
 #include "loose05_types.h"
 
-const float FlashDazzleSize[4] = { 8.0f, 0.0f, 0.0f, 0.0f };
+const float FlashDazzleSize[REGION_PAL || REGION_KOR ? 2 : 4] = { 8.0f };
 
 float cDazzleLight_GetDazzlePct(Float40* self) {
     return self->unk40;

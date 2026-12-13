@@ -23,6 +23,8 @@ def num(v):
 
 
 def build(image, layout):
+    if "image_size" in layout and len(image) != num(layout["image_size"]):
+        raise ValueError(f"expected {num(layout['image_size']):#x} image bytes, got {len(image):#x}")
     loads = layout["loads"]
     phoff = EHDR_SIZE
     assert phoff + PHDR_SIZE * len(loads) <= IMAGE_OFFSET
@@ -85,7 +87,9 @@ def main():
     a = ap.parse_args()
     image = open(a.image, "rb").read()
     layout = json.load(open(a.layout))
-    open(a.out, "wb").write(build(image, layout))
+    result = build(image, layout)
+    with open(a.out, "wb") as out:
+        out.write(result)
 
 
 if __name__ == "__main__":

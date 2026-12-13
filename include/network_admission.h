@@ -13,7 +13,7 @@ extern unsigned char D_00572400;
 extern unsigned char D_005723F8;
 extern unsigned char g_IsMultiplayer;
 extern int D_005721A8;
-extern int D_00494180;
+extern unsigned int D_00494180[2];
 SoftwareDoubleBits SoftFloat_IntToDouble(int value);
 SoftwareDoubleBits SoftFloat_FloatToDouble(float value);
 SoftwareDoubleBits SoftFloat_DoubleMultiply(SoftwareDoubleBits first, SoftwareDoubleBits second);
@@ -53,7 +53,7 @@ static inline unsigned char room_available(void)
 {
     unsigned char allowed = admission_available();
     if (allowed) {
-        int limit = D_00494180;
+        int limit = (int)D_00494180[0];
         allowed = player_count() < limit;
     }
     return allowed;

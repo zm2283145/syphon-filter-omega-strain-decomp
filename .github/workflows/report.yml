@@ -33,10 +33,38 @@ jobs:
           import json
           for serial in ('SCES_520.33', 'SCKA_200.32'):
               report = json.load(open(f'progress/{serial}/report.json'))
+              inventory = json.load(open(f'progress/{serial}/data_inventory.json'))
+              weighted = json.load(open(f'progress/{serial}/us_weighted_report.json'))
+              cfg = json.load(open(f'config/{serial}/region.json'))
+              assert inventory['serial'] == serial and inventory['image_sha256'] == cfg['sha256']
+              assert inventory['matched_data'] == sum(row[1] for row in inventory['records'])
+              assert inventory['total_data'] == inventory['matched_data'] + sum(n for _, n in inventory['gaps'])
+              assert inventory['total_data'] == sum(b-a for a,b in inventory['windows']) - inventory['excluded_code']
+              image = json.load(open(f'progress/{serial}/image_inventory.json'))
+              assert image['serial'] == serial and image['image_sha256'] == cfg['sha256']
+              assert image['data_verified'] == inventory['matched_data']
+              assert image['data_unverified'] == inventory['total_data'] - inventory['matched_data']
+              assert image['unassigned'] == sum(n for _, n, _ in image['gaps'])
+              assert image['unverified_bytes'] == image['unassigned'] + image['data_unverified']
+              assert image['file_size'] == image['verified_bytes'] + image['unverified_bytes']
+              assert image['verified_bytes'] == sum(image[k] for k in (
+                  'container_bytes', 'excluded_assembly', 'helper_bytes', 'code_padding',
+                  'section_bytes', 'supplemental_bytes', 'code_union', 'data_verified'))
+              extra = ['data/pal' if serial == 'SCES_520.33' else 'data/kor', 'regional/unassigned', 'regional/additional']
+              if image['unmatched_functions']:
+                  extra.append('regional/unmatched')
+                  pending = report['units'][-1]
+                  assert not pending['measures']['matched_functions'] and not int(pending['measures']['matched_code'])
+                  assert [[int(f['metadata']['virtual_address']), int(f['size'])] for f in pending['functions']] == image['unmatched_functions']
+              assert [u['name'] for u in report['units']] == [u['name'] for u in weighted['units']] + extra
+              assert image['unassigned'] == image['unverified_alignment_bytes'] + sum(n for _, n in image['unmatched_functions'])
+              print(serial, image['verified_bytes'], '/', image['file_size'], 'ELF bytes accounted for; not a linked comparison')
+              for field in ('total_data', 'matched_data'):
+                  assert int(report['measures'][field]) == inventory[field]
               assert report['version'] == 2
               assert serial in {c['name'] for c in report['categories']}
               m = report['measures']
-              for field in ('total_code', 'matched_code', 'total_data', 'matched_data'):
+              for field in ('total_code', 'matched_code', 'total_data', 'matched_data', 'total_functions', 'matched_functions'):
                   assert int(m[field]) == sum(int(u['measures'].get(field, 0)) for u in report['units'])
               print(serial, m['matched_functions'], '/', m['total_functions'], 'functions;', m['matched_code_percent'], '% code')
               cats = {c['id']: c['measures'] for c in report['categories']}

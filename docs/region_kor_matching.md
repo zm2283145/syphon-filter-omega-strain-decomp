@@ -943,7 +943,7 @@ matches, but a data relocation target differs); `mismatch`.
 ## Results
 
 Round 55 verifies 765 of 765 region-specific functions and 14,342 of 14,342 overall.
-All 3,659,108 weighted code bytes match. Round 56 raised weighted data to 335,012 of 339,664 bytes.
+All 3,659,108 weighted code bytes match. Round 70 raised weighted data to 338,561 of 339,664 bytes.
 Neither regional check reports a carry-over regression. See [region progress](region_progress.md)
 for the current totals. These measurements do not establish a complete Korean executable link.
 

@@ -286,7 +286,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 245,
+  "line": 412,
   "before": [
    "extern unsigned char D_00572418[];  /* per-client \"disconnected\" flags */",
    "extern int g_DmeClientLevelInfo[];",
@@ -325,7 +325,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 275,
+  "line": 450,
   "before": [
    "    int slot;",
    "    unsigned char ok;",
@@ -364,7 +364,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 285,
+  "line": 468,
   "before": [
    "            snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));",
    "            D_pal_0057D440 = 1;",
@@ -396,7 +396,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 316,
+  "line": 500,
   "before": [
    "",
    "",
@@ -435,7 +435,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 327,
+  "line": 517,
   "before": [
    "extern char D_pal_004C9430[];",
    "extern char* nGlobalization_GetString_charP(char* key);",
@@ -474,7 +474,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 337,
+  "line": 535,
   "before": [
    "        snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));",
    "        D_pal_0057D440 = 1;",
@@ -1026,7 +1026,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 661,
+  "line": 672,
   "before": [
    "    NetLeave(0);",
    "    NetDisconnect(0);",
@@ -1046,7 +1046,7 @@
    "    D_005721D8 = 0;",
    "    D_005723B8 = 0;",
    "    D_005721A8 = -1;",
-   "    D_00494180 = 4;",
+   "    D_00494180[0] = 4;",
    "    D_00494178 = -1;"
   ],
   "after_new": [
@@ -1060,7 +1060,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 666,
+  "line": 677,
   "before": [
    "/* Clears the session flags and ids back to their defaults. */",
    "#if REGION_PAL",
@@ -1078,7 +1078,7 @@
   "after": [
    "    D_005723B8 = 0;",
    "    D_005721A8 = -1;",
-   "    D_00494180 = 4;",
+   "    D_00494180[0] = 4;",
    "    D_00494178 = -1;",
    "    D_00494198 = -1;",
    "    D_005721C0 = 0;"
@@ -1087,14 +1087,14 @@
    "    D_005723B8 = 0;",
    "#endif",
    "    D_005721A8 = -1;",
-   "    D_00494180 = 4;",
+   "    D_00494180[0] = 4;",
    "    D_00494178 = -1;",
    "    D_00494198 = -1;"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 670,
+  "line": 681,
   "before": [
    "void cDME_ExitGame(void) {",
    "    D_005721D8 = 0;",
@@ -1109,7 +1109,7 @@
   ],
   "after": [
    "    D_005721A8 = -1;",
-   "    D_00494180 = 4;",
+   "    D_00494180[0] = 4;",
    "    D_00494178 = -1;",
    "    D_00494198 = -1;",
    "    D_005721C0 = 0;",
@@ -1117,7 +1117,7 @@
   ],
   "after_new": [
    "    D_005721A8 = -1;",
-   "    D_00494180 = 4;",
+   "    D_00494180[0] = 4;",
    "    D_00494178 = -1;",
    "    D_00494198 = -1;",
    "#if REGION_PAL",
@@ -1126,12 +1126,12 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 675,
+  "line": 688,
   "before": [
    "    D_005723B8 = 0;",
    "#endif",
    "    D_005721A8 = -1;",
-   "    D_00494180 = 4;",
+   "    D_00494180[0] = 4;",
    "    D_00494178 = -1;",
    "    D_00494198 = -1;"
   ],
@@ -8050,7 +8050,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFO_MGCL.c",
-  "line": 139,
+  "line": 144,
   "before": [
    "            D_00584508 = *(volatile int*)&D_00584514;",
    "            memcpy(D_005843F4, D_00585E70, 0x18);",
@@ -8094,7 +8094,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFO_MGCL.c",
-  "line": 159,
+  "line": 177,
   "before": [
    "        if (!update) {",
    "            SFOLobby_Intel(D_00585E60);",
@@ -8126,7 +8126,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFO_MGCL.c",
-  "line": 558,
+  "line": 577,
   "before": [
    "#define D_00584378 (*(signed char*)&D_00584378) /* merge_units */",
    "",
@@ -8160,7 +8160,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFO_MGCL.c",
-  "line": 579,
+  "line": 601,
   "before": [
    "    D_00584239 = 0;",
    "    D_0058423A = 0;",
@@ -36245,16 +36245,10 @@
    "#else"
   ],
   "new": [
-   "#if REGION_PAL",
+   "#if REGION_PAL || REGION_KOR",
    "        {",
    "            char buf[0x20];",
    "            sprintf(buf, \"ROOT%s\", Loc_GetLanguageSuffix_eLanguage(Loc_GetLanguage()));",
-   "            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);",
-   "        }",
-   "#elif REGION_KOR",
-   "        {",
-   "            char buf[0x20];",
-   "            sprintf(buf, KOR_004A9B08, Loc_GetLanguageSuffix_eLanguage(Loc_GetLanguage()));",
    "            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);",
    "        }",
    "#else"
@@ -36281,7 +36275,6 @@
   "line": 2881,
   "before": [
    "            char buf[0x20];",
-   "            sprintf(buf, KOR_004A9B08, Loc_GetLanguageSuffix_eLanguage(Loc_GetLanguage()));",
    "            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);",
    "        }",
    "#else",
@@ -39952,6 +39945,2137 @@
    "static inline void merge_flush_func_00100410(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00100410 */"
+  ]
+ },
+ {
+  "file": "src/data/d_0049F49C.c",
+  "line": 23,
+  "before": [
+   "char D_0049F530[8] = \"INTRO\";",
+   "",
+   "char D_0049F538[16] __attribute__((aligned(8))) = \"%s_INTRO.VPK\";",
+   "",
+   "char D_0049F548[8] = \"%s.VPK\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_0049F550[32] = \"%s\\\\%s\\\\SNDVAG%s.HOG\";",
+   "#else"
+  ],
+  "after": [
+   "char D_0049F550[32] = \"%s\\\\%s\\\\SNDVAG.HOG\";",
+   "",
+   "char D_0049F570[32] = \"ZMEDIA\\\\SNDVAG.HOG\";",
+   "",
+   "char D_0049F590[24] = \"ZMEDIA\\\\MUSIC.HOG\";"
+  ],
+  "after_new": [
+   "char D_0049F550[32] = \"%s\\\\%s\\\\SNDVAG.HOG\";",
+   "#endif",
+   "",
+   "char D_0049F570[32] = \"ZMEDIA\\\\SNDVAG.HOG\";",
+   "",
+   "char D_0049F590[24] = \"ZMEDIA\\\\MUSIC.HOG\";"
+  ]
+ },
+ {
+  "file": "src/data/d_0049F49C.c",
+  "line": 27,
+  "before": [
+   "char D_0049F548[8] = \"%s.VPK\";",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_0049F550[32] = \"%s\\\\%s\\\\SNDVAG%s.HOG\";",
+   "#else",
+   "char D_0049F550[32] = \"%s\\\\%s\\\\SNDVAG.HOG\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "char D_0049F570[32] = \"ZMEDIA\\\\SNDVAG.HOG\";",
+   "",
+   "char D_0049F590[24] = \"ZMEDIA\\\\MUSIC.HOG\";"
+  ],
+  "after_new": [
+   "",
+   "char D_0049F570[32] = \"ZMEDIA\\\\SNDVAG.HOG\";",
+   "",
+   "char D_0049F590[24] = \"ZMEDIA\\\\MUSIC.HOG\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004B3A90.c",
+  "line": 27,
+  "before": [
+   "    void *m1[7];",
+   "};",
+   "extern int D_004B4848[32];",
+   "extern int D_004B48C8[32];",
+   "extern int D_004B4948[14];",
+   "struct D_004B4980_s {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "    int count;",
+   "    int *first;",
+   "    int *second;",
+   "#else"
+  ],
+  "after": [
+   "    char m0[12];",
+   "    void *m1[5];",
+   "};",
+   "extern int D_004B49A0[64];",
+   "extern int D_004B4AA0[64];",
+   "extern int D_004B4BA0[16];"
+  ],
+  "after_new": [
+   "    char m0[12];",
+   "#endif",
+   "    void *m1[5];",
+   "};",
+   "extern int D_004B49A0[64];",
+   "extern int D_004B4AA0[64];"
+  ]
+ },
+ {
+  "file": "src/data/d_004B3A90.c",
+  "line": 33,
+  "before": [
+   "#if REGION_PAL || REGION_KOR",
+   "    int count;",
+   "    int *first;",
+   "    int *second;",
+   "#else",
+   "    char m0[12];"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    void *m1[5];",
+   "};",
+   "extern int D_004B49A0[64];",
+   "extern int D_004B4AA0[64];",
+   "extern int D_004B4BA0[16];",
+   "extern int D_004B4BE0[16];"
+  ],
+  "after_new": [
+   "    void *m1[5];",
+   "};",
+   "extern int D_004B49A0[64];",
+   "extern int D_004B4AA0[64];",
+   "extern int D_004B4BA0[16];",
+   "extern int D_004B4BE0[16];"
+  ]
+ },
+ {
+  "file": "src/data/d_004B3A90.c",
+  "line": 401,
+  "before": [
+   "    0x8, 0xa, 0xe, 0x11,",
+   "    0x15, 0x1a, 0x1c, 0x1d,",
+   "    0x1e, 0x1f,",
+   "};",
+   "",
+   "struct D_004B4980_s D_004B4980 = {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "    0x20, D_004B4648, D_004B4748,",
+   "#else"
+  ],
+  "after": [
+   "    \" \\000\\000\\000HFK\\000HGK\",",
+   "    {",
+   "        (void *)0x10, D_004B4848, D_004B48C8, (void *)0xe,",
+   "        D_004B4948,",
+   "    },",
+   "};"
+  ],
+  "after_new": [
+   "    \" \\000\\000\\000HFK\\000HGK\",",
+   "#endif",
+   "    {",
+   "        (void *)0x10, D_004B4848, D_004B48C8, (void *)0xe,",
+   "        D_004B4948,",
+   "    },"
+  ]
+ },
+ {
+  "file": "src/data/d_004B3A90.c",
+  "line": 405,
+  "before": [
+   "",
+   "struct D_004B4980_s D_004B4980 = {",
+   "#if REGION_PAL || REGION_KOR",
+   "    0x20, D_004B4648, D_004B4748,",
+   "#else",
+   "    \" \\000\\000\\000HFK\\000HGK\","
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    {",
+   "        (void *)0x10, D_004B4848, D_004B48C8, (void *)0xe,",
+   "        D_004B4948,",
+   "    },",
+   "};",
+   ""
+  ],
+  "after_new": [
+   "    {",
+   "        (void *)0x10, D_004B4848, D_004B48C8, (void *)0xe,",
+   "        D_004B4948,",
+   "    },",
+   "};",
+   ""
+  ]
+ },
+ {
+  "file": "src/data/d_004D9050.c",
+  "line": 21,
+  "before": [
+   "extern void cSystem_ScriptHandleMessage();",
+   "extern void cSystem_SendCreated();",
+   "extern void cSystem_getSOBJClassId();",
+   "extern void std_bad_exception_dtor();",
+   "extern void std_bad_exception_what();",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "extern void *D_004980D8[6];",
+   ""
+  ],
+  "after": [
+   "void *D_004D9050[4] = {",
+   "    (void *)0x4980e8, 0, &std_bad_exception_dtor, &std_bad_exception_what,",
+   "};",
+   "",
+   "void *D_004D9060[16] = {",
+   "    0, 0, &cGameSystem_dtor, &cGameSystem_HandleMessage,"
+  ],
+  "after_new": [
+   "void *D_004D9050[4] = {",
+   "#if REGION_PAL || REGION_KOR",
+   "    &D_004980D8[4], 0, &std_bad_exception_dtor, &std_bad_exception_what,",
+   "#else",
+   "    (void *)0x4980e8, 0, &std_bad_exception_dtor, &std_bad_exception_what,",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/data/d_004D9050.c",
+  "line": 24,
+  "before": [
+   "extern void std_bad_exception_dtor();",
+   "extern void std_bad_exception_what();",
+   "",
+   "extern void *D_004980D8[6];",
+   "",
+   "void *D_004D9050[4] = {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "    &D_004980D8[4], 0, &std_bad_exception_dtor, &std_bad_exception_what,",
+   "#else"
+  ],
+  "after": [
+   "    (void *)0x4980e8, 0, &std_bad_exception_dtor, &std_bad_exception_what,",
+   "};",
+   "",
+   "void *D_004D9060[16] = {",
+   "    0, 0, &cGameSystem_dtor, &cGameSystem_HandleMessage,",
+   "    &cSystem_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cGameSystem_IsNetworked, &cSystem_SendCreated,"
+  ],
+  "after_new": [
+   "    (void *)0x4980e8, 0, &std_bad_exception_dtor, &std_bad_exception_what,",
+   "#endif",
+   "};",
+   "",
+   "void *D_004D9060[16] = {",
+   "    0, 0, &cGameSystem_dtor, &cGameSystem_HandleMessage,"
+  ]
+ },
+ {
+  "file": "src/data/d_004D9050.c",
+  "line": 28,
+  "before": [
+   "",
+   "void *D_004D9050[4] = {",
+   "#if REGION_PAL || REGION_KOR",
+   "    &D_004980D8[4], 0, &std_bad_exception_dtor, &std_bad_exception_what,",
+   "#else",
+   "    (void *)0x4980e8, 0, &std_bad_exception_dtor, &std_bad_exception_what,"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "};",
+   "",
+   "void *D_004D9060[16] = {",
+   "    0, 0, &cGameSystem_dtor, &cGameSystem_HandleMessage,",
+   "    &cSystem_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cGameSystem_IsNetworked, &cSystem_SendCreated,",
+   "    &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,"
+  ],
+  "after_new": [
+   "};",
+   "",
+   "void *D_004D9060[16] = {",
+   "    0, 0, &cGameSystem_dtor, &cGameSystem_HandleMessage,",
+   "    &cSystem_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cGameSystem_IsNetworked, &cSystem_SendCreated,",
+   "    &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,"
+  ]
+ },
+ {
+  "file": "src/data/d_004E0B20.c",
+  "line": 35,
+  "before": [
+   "",
+   "void *D_004E0B20[8] = {",
+   "    0, 0, &ConcreteWidgetClassRep_GuiTextWidget_Create, 0,",
+   "    0, 0, 0, 0,",
+   "};",
+   ""
+  ],
+  "old": [
+   "void *D_004E0B40[40] = {"
+  ],
+  "new": [
+   "void *D_004E0B40[] = {"
+  ],
+  "after": [
+   "    0, 0, &GuiWidget_dtor, &GuiWidget_onAdd,",
+   "    &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiWidget_onWake,",
+   "    &GuiWidget_onSleep, &GuiWidget_onGainFocus, &GuiWidget_onLoseFocus, &GuiWidget_onInput,",
+   "    &GuiWidget_onRender, &GuiWidget_onAction, &GuiWidget_onAdvanceTime, &GuiWidget_onMessage,",
+   "    &GuiWidget_Load, &GuiWidget_FindFirstFocus, &GuiWidget_FindLastFocus, &GuiWidget_FindNextFocus,",
+   "    &GuiWidget_FindPrevFocus, &GuiWidget_GetClassName, &GuiWidget_IsClass, 0,"
+  ],
+  "after_new": [
+   "    0, 0, &GuiWidget_dtor, &GuiWidget_onAdd,",
+   "    &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiWidget_onWake,",
+   "    &GuiWidget_onSleep, &GuiWidget_onGainFocus, &GuiWidget_onLoseFocus, &GuiWidget_onInput,",
+   "    &GuiWidget_onRender, &GuiWidget_onAction, &GuiWidget_onAdvanceTime, &GuiWidget_onMessage,",
+   "    &GuiWidget_Load, &GuiWidget_FindFirstFocus, &GuiWidget_FindLastFocus, &GuiWidget_FindNextFocus,",
+   "    &GuiWidget_FindPrevFocus, &GuiWidget_GetClassName, &GuiWidget_IsClass, 0,"
+  ]
+ },
+ {
+  "file": "src/data/d_004E0B20.c",
+  "line": 42,
+  "before": [
+   "    0, 0, &GuiWidget_dtor, &GuiWidget_onAdd,",
+   "    &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiWidget_onWake,",
+   "    &GuiWidget_onSleep, &GuiWidget_onGainFocus, &GuiWidget_onLoseFocus, &GuiWidget_onInput,",
+   "    &GuiWidget_onRender, &GuiWidget_onAction, &GuiWidget_onAdvanceTime, &GuiWidget_onMessage,",
+   "    &GuiWidget_Load, &GuiWidget_FindFirstFocus, &GuiWidget_FindLastFocus, &GuiWidget_FindNextFocus,",
+   "    &GuiWidget_FindPrevFocus, &GuiWidget_GetClassName, &GuiWidget_IsClass, 0,"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "    0, 0, &GuiAbstractInterface_dtor, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "};",
+   ""
+  ],
+  "after_new": [
+   "    0, 0, &GuiAbstractInterface_dtor, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "#endif",
+   "};"
+  ]
+ },
+ {
+  "file": "src/data/d_004E0B20.c",
+  "line": 47,
+  "before": [
+   "    &GuiWidget_FindPrevFocus, &GuiWidget_GetClassName, &GuiWidget_IsClass, 0,",
+   "#if !REGION_KOR",
+   "    0, 0, &GuiAbstractInterface_dtor, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "};",
+   "",
+   "void *D_004E0BE0[8] = {",
+   "    0, 0, &ConcreteWidgetClassRep_GuiWidget_Create, 0,",
+   "    0, 0, 0, 0,",
+   "};"
+  ],
+  "after_new": [
+   "};",
+   "",
+   "void *D_004E0BE0[8] = {",
+   "    0, 0, &ConcreteWidgetClassRep_GuiWidget_Create, 0,",
+   "    0, 0, 0, 0,",
+   "};"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 8,
+  "before": [
+   "",
+   "extern char D_1E68000[];",
+   "extern void cActivateBodyTossMsg_v06();",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "extern char D_004B4EE8[];",
+   "#else"
+  ],
+  "after": [
+   "extern int D_004E1D00[2];",
+   "struct D_004E1D08_s {",
+   "    char m0[4];",
+   "    void *m1[3];",
+   "};",
+   "extern struct D_004E1D08_s D_004E1D08;"
+  ],
+  "after_new": [
+   "extern int D_004E1D00[2];",
+   "#endif",
+   "struct D_004E1D08_s {",
+   "    char m0[4];",
+   "    void *m1[3];",
+   "};"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 12,
+  "before": [
+   "extern void cActivateBodyTossMsg_v06();",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "extern char D_004B4EE8[];",
+   "#else",
+   "extern int D_004E1D00[2];"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "struct D_004E1D08_s {",
+   "    char m0[4];",
+   "    void *m1[3];",
+   "};",
+   "extern struct D_004E1D08_s D_004E1D08;",
+   ""
+  ],
+  "after_new": [
+   "struct D_004E1D08_s {",
+   "    char m0[4];",
+   "    void *m1[3];",
+   "};",
+   "extern struct D_004E1D08_s D_004E1D08;",
+   ""
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 21,
+  "before": [
+   "    void *m1[3];",
+   "};",
+   "extern struct D_004E1D08_s D_004E1D08;",
+   "",
+   "void *D_004E1B00[1] = { &cActivateBodyTossMsg_v06 };",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "/* Fixed memory boundary followed by padding to the next 128-byte boundary. */",
+   "void *D_004E1B04[REGION_KOR ? 3 : 19] __attribute__((aligned(4))) = { D_1E68000 };",
+   "#else"
+  ],
+  "after": [
+   "void *D_004E1B04[31] __attribute__((aligned(4))) = {",
+   "    D_1E68000, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,"
+  ],
+  "after_new": [
+   "void *D_004E1B04[31] __attribute__((aligned(4))) = {",
+   "    D_1E68000, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 35,
+  "before": [
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0,",
+   "};"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "float D_004E1B80[1] = { 1.6931471f };",
+   "",
+   "float D_004E1B84[1] = { 0.30685288f };",
+   "",
+   "float D_004E1B88[1] = { 1.6931471f };"
+  ],
+  "after_new": [
+   "",
+   "float D_004E1B80[1] = { 1.6931471f };",
+   "",
+   "float D_004E1B84[1] = { 0.30685288f };",
+   "",
+   "float D_004E1B88[1] = { 1.6931471f };"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 225,
+  "before": [
+   "float D_004E1CEC[1] = { 9.9999994e-11f };",
+   "",
+   "float D_004E1CF0[1] = { 0.07142857f };",
+   "",
+   "float D_004E1CF4[3] __attribute__((aligned(4))) = { 85.121086f, 0.0f, 0.0f };",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D00[2] = { (void *)0x20, D_004B4EE8 + 0x20 };",
+   "#else"
+  ],
+  "after": [
+   "int D_004E1D00[2] = { 0x20, 0x4b4f08 };",
+   "",
+   "struct D_004E1D08_s D_004E1D08 __attribute__((aligned(8))) = {",
+   "    \" \",",
+   "    { (void *)0x4b5008, D_004E1D00, &D_004E1D08 },",
+   "};"
+  ],
+  "after_new": [
+   "int D_004E1D00[2] = { 0x20, 0x4b4f08 };",
+   "#endif",
+   "",
+   "struct D_004E1D08_s D_004E1D08 __attribute__((aligned(8))) = {",
+   "    \" \",",
+   "#if REGION_PAL || REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 229,
+  "before": [
+   "float D_004E1CF4[3] __attribute__((aligned(4))) = { 85.121086f, 0.0f, 0.0f };",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D00[2] = { (void *)0x20, D_004B4EE8 + 0x20 };",
+   "#else",
+   "int D_004E1D00[2] = { 0x20, 0x4b4f08 };"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "struct D_004E1D08_s D_004E1D08 __attribute__((aligned(8))) = {",
+   "    \" \",",
+   "    { (void *)0x4b5008, D_004E1D00, &D_004E1D08 },",
+   "};"
+  ],
+  "after_new": [
+   "",
+   "struct D_004E1D08_s D_004E1D08 __attribute__((aligned(8))) = {",
+   "    \" \",",
+   "#if REGION_PAL || REGION_KOR",
+   "    { D_004B4EE8 + 0x120, D_004E1D00, &D_004E1D08 },",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 233,
+  "before": [
+   "#else",
+   "int D_004E1D00[2] = { 0x20, 0x4b4f08 };",
+   "#endif",
+   "",
+   "struct D_004E1D08_s D_004E1D08 __attribute__((aligned(8))) = {",
+   "    \" \","
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "    { D_004B4EE8 + 0x120, D_004E1D00, &D_004E1D08 },",
+   "#else"
+  ],
+  "after": [
+   "    { (void *)0x4b5008, D_004E1D00, &D_004E1D08 },",
+   "};"
+  ],
+  "after_new": [
+   "    { (void *)0x4b5008, D_004E1D00, &D_004E1D08 },",
+   "#endif",
+   "};"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1B00.c",
+  "line": 237,
+  "before": [
+   "struct D_004E1D08_s D_004E1D08 __attribute__((aligned(8))) = {",
+   "    \" \",",
+   "#if REGION_PAL || REGION_KOR",
+   "    { D_004B4EE8 + 0x120, D_004E1D00, &D_004E1D08 },",
+   "#else",
+   "    { (void *)0x4b5008, D_004E1D00, &D_004E1D08 },"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "};"
+  ],
+  "after_new": [
+   "};"
+  ]
+ },
+ {
+  "file": "src/data/d_004A8CEC.c",
+  "line": 11,
+  "before": [
+   "char D_004A8CF0[40] = \"mode must be 0 in this version.\\n\";",
+   "",
+   "char D_004A8D18[56] __attribute__((aligned(8))) = \"%s: send buffer addr is not 64 byte align. %08x=n\";",
+   "",
+   "char D_004A8D50[16] = \"sceSifMCallRpc\";",
+   ""
+  ],
+  "old": [
+   "char D_004A8D60[64] = \"%s: receive buffer addr is not 64 byte align. %08x=n\";"
+  ],
+  "new": [
+   "char D_004A8D60[REGION_PAL || REGION_KOR ? 56 : 64] = \"%s: receive buffer addr is not 64 byte align. %08x=n\";"
+  ],
+  "after": [
+   "",
+   "int D_004A8DA0[1] = { 0 };",
+   "",
+   "int D_004A8DA4[1] = { 0 };",
+   "",
+   "int D_004A8DA8[1] = { 0 };"
+  ],
+  "after_new": [
+   "",
+   "int D_004A8DA0[1] = { 0 };",
+   "",
+   "int D_004A8DA4[1] = { 0 };",
+   "",
+   "int D_004A8DA8[1] = { 0 };"
+  ]
+ },
+ {
+  "file": "src/data/d_004C2BC4.c",
+  "line": 3,
+  "before": [
+   "/* 004C2BC4-004C2C28: retail data, generated by tools/data_gen.py */",
+   ""
+  ],
+  "old": [
+   "int D_004C2BC4[15] __attribute__((aligned(4))) = {"
+  ],
+  "new": [
+   "int D_004C2BC4[] __attribute__((aligned(4))) = {"
+  ],
+  "after": [
+   "    0, 0x43697547, 0x61766e61, 0x73,",
+   "    0, 0x43697547, 0x61766e61, 0x73,",
+   "    0, 0x57697547, 0x65676469, 0x74,",
+   "    0, 0, 0,",
+   "};",
+   ""
+  ],
+  "after_new": [
+   "    0, 0x43697547, 0x61766e61, 0x73,",
+   "    0, 0x43697547, 0x61766e61, 0x73,",
+   "    0, 0x57697547, 0x65676469, 0x74,",
+   "    0,",
+   "#if !REGION_PAL && !REGION_KOR",
+   "    0, 0,"
+  ]
+ },
+ {
+  "file": "src/data/d_004C2BC4.c",
+  "line": 7,
+  "before": [
+   "/* 004C2BC4-004C2C28: retail data, generated by tools/data_gen.py */",
+   "",
+   "int D_004C2BC4[] __attribute__((aligned(4))) = {",
+   "    0, 0x43697547, 0x61766e61, 0x73,",
+   "    0, 0x43697547, 0x61766e61, 0x73,",
+   "    0, 0x57697547, 0x65676469, 0x74,"
+  ],
+  "old": [
+   "    0, 0, 0,"
+  ],
+  "new": [
+   "    0,",
+   "#if !REGION_PAL && !REGION_KOR",
+   "    0, 0,",
+   "#endif"
+  ],
+  "after": [
+   "};",
+   "",
+   "char D_004C2C00[40] = \"Medius Client Library Version 1.50.0014\";"
+  ],
+  "after_new": [
+   "};",
+   "",
+   "char D_004C2C00[40] = \"Medius Client Library Version 1.50.0014\";"
+  ]
+ },
+ {
+  "file": "src/data/d_0049C454.c",
+  "line": 21,
+  "before": [
+   "char D_0049C488[8] = \"eqsetup\";",
+   "",
+   "char D_0049C490[24] = \"GuiEquipmentModify\";",
+   "",
+   "char D_0049C4A8[16] __attribute__((aligned(8))) = \"eqmodify\";",
+   ""
+  ],
+  "old": [
+   "char D_0049C4B8[16] __attribute__((aligned(8))) = \"QuitTitle\";",
+   "",
+   "char D_0049C4C8[16] __attribute__((aligned(8))) = \"LOBBY_DISCON_T\";",
+   "",
+   "char D_0049C4D8[16] __attribute__((aligned(8))) = \"LOBBY_DISCON_M\";",
+   "",
+   "char D_0049C4E8[24] __attribute__((aligned(8))) = \"BOOT_AS_SERVER\";"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_0049C4B8[16] __attribute__((aligned(8))) = \"MC_ALERT\";",
+   "",
+   "char D_0049C4D8[24] __attribute__((aligned(8))) = \"HOST_LOST_NET\";",
+   "",
+   "char D_0049C4C8[16] __attribute__((aligned(8))) = \"GAME_DISCONNECT\";",
+   "#else",
+   "char D_0049C4B8[16] __attribute__((aligned(8))) = \"QuitTitle\";",
+   "",
+   "char D_0049C4C8[16] __attribute__((aligned(8))) = \"LOBBY_DISCON_T\";",
+   "",
+   "char D_0049C4D8[16] __attribute__((aligned(8))) = \"LOBBY_DISCON_M\";",
+   "#endif",
+   "",
+   "char D_0049C4E8[REGION_PAL || REGION_KOR ? 16 : 24] __attribute__((aligned(8))) = \"BOOT_AS_SERVER\";"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004AABF0.c",
+  "line": 13,
+  "before": [
+   "char D_004AAC08[8] = \"1\";",
+   "",
+   "char D_004AAC10[8] = \"\\n\";",
+   "",
+   "char D_004AAC18[16] __attribute__((aligned(8))) = \"cancel_grp\";",
+   ""
+  ],
+  "old": [
+   "char D_004AAC28[24] __attribute__((aligned(8))) = \"dnas_grp\";"
+  ],
+  "new": [
+   "char D_004AAC28[REGION_PAL || REGION_KOR ? 16 : 24] __attribute__((aligned(8))) = \"dnas_grp\";"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004BED00.c",
+  "line": 5,
+  "before": [
+   "/* 004BED00-004BED60: retail data, generated by tools/data_gen.py */",
+   "",
+   "char D_004BED00[16] = \"MEMCARD.ICN\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "char D_004BED10[16] = \"BKSCKA-20032\";",
+   "#elif REGION_PAL",
+   "char D_004BED10[16] = \"BESCES-52033\";",
+   "#else"
+  ],
+  "after": [
+   "char D_004BED10[16] = \"BASCUS-97264\";",
+   "",
+   "char D_004BED20[24] = \"GAMEDATA\\\\COMMON\\\\\";",
+   "",
+   "char D_004BED38[16] __attribute__((aligned(8))) = \"MemCard.cc\";",
+   ""
+  ],
+  "after_new": [
+   "char D_004BED10[16] = \"BASCUS-97264\";",
+   "#endif",
+   "",
+   "char D_004BED20[24] = \"GAMEDATA\\\\COMMON\\\\\";",
+   "",
+   "char D_004BED38[16] __attribute__((aligned(8))) = \"MemCard.cc\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004BED00.c",
+  "line": 11,
+  "before": [
+   "#if REGION_KOR",
+   "char D_004BED10[16] = \"BKSCKA-20032\";",
+   "#elif REGION_PAL",
+   "char D_004BED10[16] = \"BESCES-52033\";",
+   "#else",
+   "char D_004BED10[16] = \"BASCUS-97264\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "char D_004BED20[24] = \"GAMEDATA\\\\COMMON\\\\\";",
+   "",
+   "char D_004BED38[16] __attribute__((aligned(8))) = \"MemCard.cc\";",
+   "",
+   "char D_004BED48[16] __attribute__((aligned(8))) = \"icon.sys\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004BED20[24] = \"GAMEDATA\\\\COMMON\\\\\";",
+   "",
+   "char D_004BED38[16] __attribute__((aligned(8))) = \"MemCard.cc\";",
+   "",
+   "char D_004BED48[16] __attribute__((aligned(8))) = \"icon.sys\";"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_6.c",
+  "line": 1250,
+  "before": [
+   "    int a28;",
+   "};",
+   "",
+   "#define CLONE_BODY(p, s) p->vtable = D_004DAED0; p->a24 = s->a24; p->a28 = s->a28;",
+   "",
+   "extern \"C\" {"
+  ],
+  "old": [
+   "char D_004A4A58[] = \"gamegobj.hh\";"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "#define GAME_GOBJ_HEADER \"GameGOBJ.hh\"",
+   "#else",
+   "#define GAME_GOBJ_HEADER \"gamegobj.hh\"",
+   "#endif",
+   "char D_004A4A58[] = GAME_GOBJ_HEADER;"
+  ],
+  "after": [
+   "}",
+   "DEFINE_MESSAGE_CLONE(cElevatorNotice_Clone, Msg_0021B970, 44, D_004A4A58, 49, CLONE_BODY)",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0021B970(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0021B970 */"
+  ],
+  "after_new": [
+   "}",
+   "DEFINE_MESSAGE_CLONE(cElevatorNotice_Clone, Msg_0021B970, 44, D_004A4A58, 49, CLONE_BODY)",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0021B970(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0021B970 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_6.c",
+  "line": 1283,
+  "before": [
+   "};",
+   "",
+   "#undef CLONE_BODY /* merge_units */",
+   "#define CLONE_BODY(p, s) p->vtable = ((char*)D_004DAEF0); p->a24 = s->a24; p->b28 = s->b28;",
+   "",
+   "extern \"C\" {"
+  ],
+  "old": [
+   "char D_004A4A28[] = \"gamegobj.hh\";"
+  ],
+  "new": [
+   "char D_004A4A28[] = GAME_GOBJ_HEADER;"
+  ],
+  "after": [
+   "}",
+   "DEFINE_MESSAGE_CLONE(cNetLockElevatorMsg_Clone, Msg_0021BA80, 44, D_004A4A28, 163, CLONE_BODY)",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0021BA80(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0021BA80 */"
+  ],
+  "after_new": [
+   "}",
+   "DEFINE_MESSAGE_CLONE(cNetLockElevatorMsg_Clone, Msg_0021BA80, 44, D_004A4A28, 163, CLONE_BODY)",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0021BA80(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0021BA80 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_6.c",
+  "line": 1313,
+  "before": [
+   "};",
+   "",
+   "#undef CLONE_BODY /* merge_units */",
+   "#define CLONE_BODY(p, s) p->vtable = D_004DAF10; p->a24 = s->a24; p->a28 = s->a28; p->a2C = s->a2C; p->a30 = s->a30;",
+   "",
+   "extern \"C\" {"
+  ],
+  "old": [
+   "char D_004A4A38[] = \"gamegobj.hh\";"
+  ],
+  "new": [
+   "char D_004A4A38[] = GAME_GOBJ_HEADER;",
+   "#undef GAME_GOBJ_HEADER"
+  ],
+  "after": [
+   "}",
+   "DEFINE_MESSAGE_CLONE(cGOBJTriggerEventMsg_Clone, Msg_0021BB90, 52, D_004A4A38, 112, CLONE_BODY)",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004DAF10 /* merge_units */",
+   "static inline void merge_flush_func_0021BB90(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "}",
+   "DEFINE_MESSAGE_CLONE(cGOBJTriggerEventMsg_Clone, Msg_0021BB90, 52, D_004A4A38, 112, CLONE_BODY)",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004DAF10 /* merge_units */",
+   "static inline void merge_flush_func_0021BB90(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/flashlight.c",
+  "line": 636,
+  "before": [
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Address lies between flashlight.cc (ends 0x0045BAD0) and GuiGameScreen.cc (starts 0x0045BC10).",
+   " */",
+   "",
+   "#include \"loose05_types.h\"",
+   ""
+  ],
+  "old": [
+   "const float FlashDazzleSize[4] = { 8.0f, 0.0f, 0.0f, 0.0f };"
+  ],
+  "new": [
+   "const float FlashDazzleSize[REGION_PAL || REGION_KOR ? 2 : 4] = { 8.0f };"
+  ],
+  "after": [
+   "",
+   "float cDazzleLight_GetDazzlePct(Float40* self) {",
+   "    return self->unk40;",
+   "}",
+   "",
+   "int cDazzleLight_DazzleCoversScreen(void) {"
+  ],
+  "after_new": [
+   "",
+   "float cDazzleLight_GetDazzlePct(Float40* self) {",
+   "    return self->unk40;",
+   "}",
+   "",
+   "int cDazzleLight_DazzleCoversScreen(void) {"
+  ]
+ },
+ {
+  "file": "src/data/d_00489C18.c",
+  "line": 48,
+  "before": [
+   "float D_00489C98[2] = { 1.3f, 0.0f };",
+   "",
+   "float D_00489CA0[2] = { 20.0f, 0.0f };",
+   "",
+   "float D_00489CA8[2] = { 0.3f, 0.0f };",
+   ""
+  ],
+  "old": [
+   "float D_00489CB0[4] = { 7.0f, 0.0f, 0.0f, 0.0f };"
+  ],
+  "new": [
+   "float D_00489CB0[REGION_PAL || REGION_KOR ? 2 : 4] = { 7.0f };"
+  ],
+  "after": [
+   "",
+   "void *D_00489CC0[8] = {",
+   "    D_0049B040, D_0049B050, D_0049B060, D_0049B050,",
+   "    D_0049B070, D_0049B088, D_0049B0A0, 0,",
+   "};"
+  ],
+  "after_new": [
+   "",
+   "void *D_00489CC0[8] = {",
+   "    D_0049B040, D_0049B050, D_0049B060, D_0049B050,",
+   "    D_0049B070, D_0049B088, D_0049B0A0, 0,",
+   "};"
+  ]
+ },
+ {
+  "file": "src/data/d_0049351C.c",
+  "line": 56,
+  "before": [
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "    0, 0, 0, 0,",
+   "};",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004937C0[4] = { D_00481030, D_00481030 + 0x7E0, D_00481030 + 0xF00, 0 };",
+   "",
+   "void *D_004937D0[4] = { D_00481030 + 0x7E0, D_00481030 + 0xF00, D_00482110, 0 };",
+   "#else"
+  ],
+  "after": [
+   "void *D_004937C0[4] = { D_00481030, (void *)0x481810, (void *)0x481f30, 0 };",
+   "",
+   "void *D_004937D0[4] = { (void *)0x481810, (void *)0x481f30, D_00482110, 0 };",
+   "",
+   "int D_004937E0[4] = { 0x7d0, 0x6e8, 0x1a8, 0 };",
+   ""
+  ],
+  "after_new": [
+   "void *D_004937C0[4] = { D_00481030, (void *)0x481810, (void *)0x481f30, 0 };",
+   "",
+   "void *D_004937D0[4] = { (void *)0x481810, (void *)0x481f30, D_00482110, 0 };",
+   "#endif",
+   "",
+   "int D_004937E0[4] = { 0x7d0, 0x6e8, 0x1a8, 0 };"
+  ]
+ },
+ {
+  "file": "src/data/d_0049351C.c",
+  "line": 64,
+  "before": [
+   "",
+   "void *D_004937D0[4] = { D_00481030 + 0x7E0, D_00481030 + 0xF00, D_00482110, 0 };",
+   "#else",
+   "void *D_004937C0[4] = { D_00481030, (void *)0x481810, (void *)0x481f30, 0 };",
+   "",
+   "void *D_004937D0[4] = { (void *)0x481810, (void *)0x481f30, D_00482110, 0 };"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "int D_004937E0[4] = { 0x7d0, 0x6e8, 0x1a8, 0 };",
+   "",
+   "float D_004937F0[3] = { 1.68156e-44f, 0.0f, 0.0f };",
+   "",
+   "unsigned char D_004937FC[4] = { 0x00, 0x00, 0x00, 0x00 };"
+  ],
+  "after_new": [
+   "",
+   "int D_004937E0[4] = { 0x7d0, 0x6e8, 0x1a8, 0 };",
+   "",
+   "float D_004937F0[3] = { 1.68156e-44f, 0.0f, 0.0f };",
+   "",
+   "unsigned char D_004937FC[4] = { 0x00, 0x00, 0x00, 0x00 };"
+  ]
+ },
+ {
+  "file": "src/data/d_0049F49C.c",
+  "line": 7,
+  "before": [
+   "/* 0049F49C-0049F5A8: retail data, generated by tools/data_gen.py */",
+   "",
+   "#include \"region.h\"",
+   "",
+   "int D_0049F49C[1] = { 0 };",
+   ""
+  ],
+  "old": [
+   "char D_0049F4A0[16] = \"gameSound.cc\";"
+  ],
+  "new": [
+   "char D_0049F4A0[REGION_PAL ? 24 : 16] = \"gameSound.cc\";"
+  ],
+  "after": [
+   "",
+   "char D_0049F4B0[64] = \"Unable to find match in StopSound for xxxxxxxxxxxxxxxxxx\";",
+   "",
+   "char D_0049F4F0[48] = \"Unable to find match in StopSound for %s\";",
+   "",
+   "char D_0049F520[8] = \"%s.VAG\";"
+  ],
+  "after_new": [
+   "",
+   "char D_0049F4B0[64] = \"Unable to find match in StopSound for xxxxxxxxxxxxxxxxxx\";",
+   "",
+   "char D_0049F4F0[48] = \"Unable to find match in StopSound for %s\";",
+   "",
+   "char D_0049F520[8] = \"%s.VAG\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004A4A44.c",
+  "line": 5,
+  "before": [
+   "int D_004A4A44[1] = { 0 };",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004A4A48[16] __attribute__((aligned(8))) = \"GameGOBJ.hh\";",
+   "#else"
+  ],
+  "after": [
+   "char D_004A4A48[16] __attribute__((aligned(8))) = \"gamegobj.hh\";"
+  ],
+  "after_new": [
+   "char D_004A4A48[16] __attribute__((aligned(8))) = \"gamegobj.hh\";",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/data/d_004A4A44.c",
+  "line": 9,
+  "before": [
+   "int D_004A4A44[1] = { 0 };",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004A4A48[16] __attribute__((aligned(8))) = \"GameGOBJ.hh\";",
+   "#else",
+   "char D_004A4A48[16] __attribute__((aligned(8))) = \"gamegobj.hh\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004BBC38.c",
+  "line": 7,
+  "before": [
+   "char D_004BBC38[16] __attribute__((aligned(8))) = \"GuiWidget\";",
+   "",
+   "char D_004BBC48[16] __attribute__((aligned(8))) = \"%.2d:%.2d\";",
+   ""
+  ],
+  "old": [
+   "char D_004BBC58[24] __attribute__((aligned(8))) = \"onGainFocus\";"
+  ],
+  "new": [
+   "char D_004BBC58[REGION_PAL || REGION_KOR ? 16 : 24] __attribute__((aligned(8))) = \"onGainFocus\";"
+  ],
+  "after": [
+   "",
+   "char D_004BBC70[16] = \"value_completed\";",
+   "",
+   "char D_004BBC80[16] = \"%d / %d\";",
+   "",
+   "char D_004BBC90[32] = \"current_parameters_grp\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004BBC70[16] = \"value_completed\";",
+   "",
+   "char D_004BBC80[16] = \"%d / %d\";",
+   "",
+   "char D_004BBC90[32] = \"current_parameters_grp\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1D24.c",
+  "line": 4,
+  "before": [
+   "extern char D_004B51B8[];"
+  ],
+  "old": [],
+  "new": [
+   "extern char D_004B5628[];"
+  ],
+  "after": [
+   "extern char D_004B7770[];",
+   "extern void Libc_Calloc();",
+   "extern void Libc_Cosf();",
+   "extern void Libc_Free();",
+   "extern void Libc_Sinf();",
+   "extern void memcpy();"
+  ],
+  "after_new": [
+   "extern char D_004B7770[];",
+   "extern void Libc_Calloc();",
+   "extern void Libc_Cosf();",
+   "extern void Libc_Free();",
+   "extern void Libc_Sinf();",
+   "extern void memcpy();"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1D24.c",
+  "line": 15,
+  "before": [
+   "extern void Libc_Sinf();",
+   "extern void memcpy();",
+   "extern void memset();",
+   "",
+   "void *D_004E1D24[1] = { D_004B51B8 };",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D28[1] = { D_004B51B8 + 0x200 };",
+   "#else"
+  ],
+  "after": [
+   "int D_004E1D28[1] = { 0x4b53b8 };",
+   "",
+   "float D_004E1D2C[1] = { -3.4028233e+38f };",
+   "",
+   "int D_004E1D30[1] = { 0x4b57e8 };",
+   ""
+  ],
+  "after_new": [
+   "int D_004E1D28[1] = { 0x4b53b8 };",
+   "#endif",
+   "",
+   "float D_004E1D2C[1] = { -3.4028233e+38f };",
+   "",
+   "#if REGION_PAL || REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1D24.c",
+  "line": 19,
+  "before": [
+   "void *D_004E1D24[1] = { D_004B51B8 };",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D28[1] = { D_004B51B8 + 0x200 };",
+   "#else",
+   "int D_004E1D28[1] = { 0x4b53b8 };"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "float D_004E1D2C[1] = { -3.4028233e+38f };",
+   "",
+   "int D_004E1D30[1] = { 0x4b57e8 };",
+   "",
+   "void *D_004E1D34[1] = { &Libc_Calloc };"
+  ],
+  "after_new": [
+   "",
+   "float D_004E1D2C[1] = { -3.4028233e+38f };",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D30[1] = { D_004B5628 + 0x1C0 };",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1D24.c",
+  "line": 23,
+  "before": [
+   "#else",
+   "int D_004E1D28[1] = { 0x4b53b8 };",
+   "#endif",
+   "",
+   "float D_004E1D2C[1] = { -3.4028233e+38f };",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D30[1] = { D_004B5628 + 0x1C0 };",
+   "#else"
+  ],
+  "after": [
+   "int D_004E1D30[1] = { 0x4b57e8 };",
+   "",
+   "void *D_004E1D34[1] = { &Libc_Calloc };",
+   "",
+   "void *D_004E1D38[1] = { &Libc_Free };",
+   ""
+  ],
+  "after_new": [
+   "int D_004E1D30[1] = { 0x4b57e8 };",
+   "#endif",
+   "",
+   "void *D_004E1D34[1] = { &Libc_Calloc };",
+   "",
+   "void *D_004E1D38[1] = { &Libc_Free };"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1D24.c",
+  "line": 27,
+  "before": [
+   "float D_004E1D2C[1] = { -3.4028233e+38f };",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D30[1] = { D_004B5628 + 0x1C0 };",
+   "#else",
+   "int D_004E1D30[1] = { 0x4b57e8 };"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "void *D_004E1D34[1] = { &Libc_Calloc };",
+   "",
+   "void *D_004E1D38[1] = { &Libc_Free };",
+   "",
+   "void *D_004E1D3C[1] = { &memset };"
+  ],
+  "after_new": [
+   "",
+   "void *D_004E1D34[1] = { &Libc_Calloc };",
+   "",
+   "void *D_004E1D38[1] = { &Libc_Free };",
+   "",
+   "void *D_004E1D3C[1] = { &memset };"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1D24.c",
+  "line": 49,
+  "before": [
+   "int D_004E1D50[1] = { 0 };",
+   "",
+   "int D_004E1D54[1] = { 0 };",
+   "",
+   "void *D_004E1D58[1] = { D_004B7770 };",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D5C[1] = { D_004B7770 + 0x100 };",
+   "#else"
+  ],
+  "after": [
+   "int D_004E1D5C[1] = { 0x4b7870 };",
+   "",
+   "float D_004E1D60[8] = {",
+   "    40.743664f, 0.0f, 0.0f, 0.0f,",
+   "    0.0f, 0.0f, 0.0f, 0.0f,",
+   "};"
+  ],
+  "after_new": [
+   "int D_004E1D5C[1] = { 0x4b7870 };",
+   "#endif",
+   "",
+   "float D_004E1D60[8] = {",
+   "    40.743664f, 0.0f, 0.0f, 0.0f,",
+   "    0.0f, 0.0f, 0.0f, 0.0f,"
+  ]
+ },
+ {
+  "file": "src/data/d_004E1D24.c",
+  "line": 53,
+  "before": [
+   "void *D_004E1D58[1] = { D_004B7770 };",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "void *D_004E1D5C[1] = { D_004B7770 + 0x100 };",
+   "#else",
+   "int D_004E1D5C[1] = { 0x4b7870 };"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "float D_004E1D60[8] = {",
+   "    40.743664f, 0.0f, 0.0f, 0.0f,",
+   "    0.0f, 0.0f, 0.0f, 0.0f,",
+   "};"
+  ],
+  "after_new": [
+   "",
+   "float D_004E1D60[8] = {",
+   "    40.743664f, 0.0f, 0.0f, 0.0f,",
+   "    0.0f, 0.0f, 0.0f, 0.0f,",
+   "};"
+  ]
+ },
+ {
+  "file": "src/data/d_0049AA00.c",
+  "line": 5,
+  "before": [
+   "char D_0049AA00[24] = \"%s\\\\COMMON\\\\SKEL.HOG\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_0049AA18[16] __attribute__((aligned(8))) = \"MC_ALERT\";",
+   "#else"
+  ],
+  "after": [
+   "char D_0049AA18[16] __attribute__((aligned(8))) = \"QuitTitle\";",
+   "",
+   "char D_0049AA28[24] __attribute__((aligned(8))) = \"HOST_LEFTGAME\";",
+   "",
+   "char D_0049AA40[24] = \"GuiEndGameObjectives\";",
+   ""
+  ],
+  "after_new": [
+   "char D_0049AA18[16] __attribute__((aligned(8))) = \"QuitTitle\";",
+   "#endif",
+   "",
+   "char D_0049AA28[24] __attribute__((aligned(8))) = \"HOST_LEFTGAME\";",
+   "",
+   "char D_0049AA40[24] = \"GuiEndGameObjectives\";"
+  ]
+ },
+ {
+  "file": "src/data/d_0049AA00.c",
+  "line": 9,
+  "before": [
+   "char D_0049AA00[24] = \"%s\\\\COMMON\\\\SKEL.HOG\";",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_0049AA18[16] __attribute__((aligned(8))) = \"MC_ALERT\";",
+   "#else",
+   "char D_0049AA18[16] __attribute__((aligned(8))) = \"QuitTitle\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "char D_0049AA28[24] __attribute__((aligned(8))) = \"HOST_LEFTGAME\";",
+   "",
+   "char D_0049AA40[24] = \"GuiEndGameObjectives\";",
+   "",
+   "char D_0049AA58[8] = \"SUMMARY\";"
+  ],
+  "after_new": [
+   "",
+   "char D_0049AA28[24] __attribute__((aligned(8))) = \"HOST_LEFTGAME\";",
+   "",
+   "char D_0049AA40[24] = \"GuiEndGameObjectives\";",
+   "",
+   "char D_0049AA58[8] = \"SUMMARY\";"
+  ]
+ },
+ {
+  "file": "src/data/d_0049D8DC.c",
+  "line": 7,
+  "before": [
+   "int D_0049D8DC[1] = { 0 };",
+   "",
+   "char D_0049D8E0[16] = \"G_TASER_BODY\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_0049D8F0[16] = \"FlakJacket\";",
+   "#else"
+  ],
+  "after": [
+   "char D_0049D8F0[16] = \"Flak Jacket\";"
+  ],
+  "after_new": [
+   "char D_0049D8F0[16] = \"Flak Jacket\";",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/data/d_0049D8DC.c",
+  "line": 11,
+  "before": [
+   "char D_0049D8E0[16] = \"G_TASER_BODY\";",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_0049D8F0[16] = \"FlakJacket\";",
+   "#else",
+   "char D_0049D8F0[16] = \"Flak Jacket\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004A45D0.c",
+  "line": 13,
+  "before": [
+   "char D_004A45F0[16] = \"O_PASSENG_START\";",
+   "",
+   "char D_004A4600[16] = \"O_PASSENG_STOP\";",
+   "",
+   "char D_004A4610[16] = \"O_PASSENG_OPEN\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004A4620[16] = \"Elev_Floor%d\";",
+   "#else"
+  ],
+  "after": [
+   "char D_004A4620[16] = \"Floor %d\";",
+   "",
+   "char D_004A4630[8] = \"%s\";",
+   "",
+   "char D_004A4638[8] = \"no_vum\";",
+   ""
+  ],
+  "after_new": [
+   "char D_004A4620[16] = \"Floor %d\";",
+   "#endif",
+   "",
+   "char D_004A4630[8] = \"%s\";",
+   "",
+   "char D_004A4638[8] = \"no_vum\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004A45D0.c",
+  "line": 17,
+  "before": [
+   "char D_004A4610[16] = \"O_PASSENG_OPEN\";",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004A4620[16] = \"Elev_Floor%d\";",
+   "#else",
+   "char D_004A4620[16] = \"Floor %d\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "char D_004A4630[8] = \"%s\";",
+   "",
+   "char D_004A4638[8] = \"no_vum\";",
+   "",
+   "char D_004A4640[16] = \".HOG\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004A4630[8] = \"%s\";",
+   "",
+   "char D_004A4638[8] = \"no_vum\";",
+   "",
+   "char D_004A4640[16] = \".HOG\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004A81E8.c",
+  "line": 7,
+  "before": [
+   "char D_004A81E8[24] __attribute__((aligned(8))) = \"taser.cc\";",
+   "",
+   "char D_004A8200[16] = \"Tazer_Line_glo1\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004A8210[16] = \"FlakJacket\";",
+   "#else"
+  ],
+  "after": [
+   "char D_004A8210[16] = \"Flak Jacket\";",
+   "",
+   "char D_004A8220[32] = \"vector::insert length error\\n\";"
+  ],
+  "after_new": [
+   "char D_004A8210[16] = \"Flak Jacket\";",
+   "#endif",
+   "",
+   "char D_004A8220[32] = \"vector::insert length error\\n\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004A81E8.c",
+  "line": 11,
+  "before": [
+   "char D_004A8200[16] = \"Tazer_Line_glo1\";",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004A8210[16] = \"FlakJacket\";",
+   "#else",
+   "char D_004A8210[16] = \"Flak Jacket\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "char D_004A8220[32] = \"vector::insert length error\\n\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004A8220[32] = \"vector::insert length error\\n\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004BE2AC.c",
+  "line": 9,
+  "before": [
+   "int D_004BE2AC[1] = { 0 };",
+   "",
+   "char D_004BE2B0[48] = \"cNetObj::SendMessage : unable to send: %d.\\n\";",
+   "",
+   "char D_004BE2E0[64] = \"Quitting because of too many send errors for all clients\\n\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004BE320[16] = \"MC_ALERT\";",
+   "#else"
+  ],
+  "after": [
+   "char D_004BE320[16] = \"NET_ERROR\";",
+   "",
+   "char D_004BE330[64] = \"Quitting because of too many send errors for client %d\\n\";"
+  ],
+  "after_new": [
+   "char D_004BE320[16] = \"NET_ERROR\";",
+   "#endif",
+   "",
+   "char D_004BE330[64] = \"Quitting because of too many send errors for client %d\\n\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004BE2AC.c",
+  "line": 13,
+  "before": [
+   "char D_004BE2E0[64] = \"Quitting because of too many send errors for all clients\\n\";",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004BE320[16] = \"MC_ALERT\";",
+   "#else",
+   "char D_004BE320[16] = \"NET_ERROR\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "char D_004BE330[64] = \"Quitting because of too many send errors for client %d\\n\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004BE330[64] = \"Quitting because of too many send errors for client %d\\n\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004BF9C8.c",
+  "line": 5,
+  "before": [
+   "int D_004BF9C8[2] = { 0, 0 };",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004BF9D0[16] = \"GAME_DISCONNECT\";",
+   "#else"
+  ],
+  "after": [
+   "char D_004BF9D0[16] = \"HOST_DISCONNECT\";"
+  ],
+  "after_new": [
+   "char D_004BF9D0[16] = \"HOST_DISCONNECT\";",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/data/d_004BF9C8.c",
+  "line": 9,
+  "before": [
+   "int D_004BF9C8[2] = { 0, 0 };",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004BF9D0[16] = \"GAME_DISCONNECT\";",
+   "#else",
+   "char D_004BF9D0[16] = \"HOST_DISCONNECT\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004BFA10.c",
+  "line": 5,
+  "before": [
+   "char D_004BFA10[8] = \"Foo\";",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004BFA18[16] __attribute__((aligned(8))) = \"MC_ALERT\";",
+   "#else"
+  ],
+  "after": [
+   "char D_004BFA18[24] __attribute__((aligned(8))) = \"F_TO_JOINGAME\";",
+   "",
+   "char D_004BFA30[16] = \"F_TO_CREATEGAME\";",
+   "",
+   "char D_004BFA40[32] = \"nellymoser_wrapper.c\";"
+  ],
+  "after_new": [
+   "char D_004BFA18[24] __attribute__((aligned(8))) = \"F_TO_JOINGAME\";",
+   "#endif",
+   "",
+   "char D_004BFA30[16] = \"F_TO_CREATEGAME\";",
+   "",
+   "char D_004BFA40[32] = \"nellymoser_wrapper.c\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004BFA10.c",
+  "line": 9,
+  "before": [
+   "char D_004BFA10[8] = \"Foo\";",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "char D_004BFA18[16] __attribute__((aligned(8))) = \"MC_ALERT\";",
+   "#else",
+   "char D_004BFA18[24] __attribute__((aligned(8))) = \"F_TO_JOINGAME\";"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "char D_004BFA30[16] = \"F_TO_CREATEGAME\";",
+   "",
+   "char D_004BFA40[32] = \"nellymoser_wrapper.c\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004BFA30[16] = \"F_TO_CREATEGAME\";",
+   "",
+   "char D_004BFA40[32] = \"nellymoser_wrapper.c\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004928E4.c",
+  "line": 12,
+  "before": [
+   "};",
+   "",
+   "int D_004928E4[1] = { 0 };",
+   "",
+   "int D_004928E8[1] = { 0 };",
+   ""
+  ],
+  "old": [
+   "int D_004928EC[5] __attribute__((aligned(4))) = {",
+   "    0, 0, 0, 0,",
+   "    0,",
+   "};"
+  ],
+  "new": [
+   "int D_004928EC[REGION_PAL || REGION_KOR ? 1 : 5] __attribute__((aligned(4))) = { 0 };"
+  ],
+  "after": [
+   "",
+   "char D_00492900[256] = \"_HAIR_\\000\\000_HAIR_\\000\\000_HAT-_\\000\\000_GLAS_\\000\\000_MAKE_\\000\\000_M\"",
+   "\"AKE_\\000\\000_SHIR_\\000\\000_VEST_\\000\\000_LEGS_\\000\\000_BOOT_\\000\\000_TAT\"",
+   "\"T1\\000\\000_TATT2\\000\\000_TATT3\\000\\000_PATC1\\000\\000_PATC2\\000\\000_PATC3\"",
+   "\"\\000\\000_HAIR_\\000\\000_HAIR_\\000\\000_HAT-_\\000\\000_GLAS_\\000\\000_BEAR_\\000\"",
+   "\"\\000_MAKE_\\000\\000_SHIR_\\000\\000_VEST_\\000\\000_LEGS_\\000\\000_BOOT_\\000\\000\""
+  ],
+  "after_new": [
+   "",
+   "char D_00492900[256] = \"_HAIR_\\000\\000_HAIR_\\000\\000_HAT-_\\000\\000_GLAS_\\000\\000_MAKE_\\000\\000_M\"",
+   "\"AKE_\\000\\000_SHIR_\\000\\000_VEST_\\000\\000_LEGS_\\000\\000_BOOT_\\000\\000_TAT\"",
+   "\"T1\\000\\000_TATT2\\000\\000_TATT3\\000\\000_PATC1\\000\\000_PATC2\\000\\000_PATC3\"",
+   "\"\\000\\000_HAIR_\\000\\000_HAIR_\\000\\000_HAT-_\\000\\000_GLAS_\\000\\000_BEAR_\\000\"",
+   "\"\\000_MAKE_\\000\\000_SHIR_\\000\\000_VEST_\\000\\000_LEGS_\\000\\000_BOOT_\\000\\000\""
+  ]
+ },
+ {
+  "file": "src/data/d_00492F70.c",
+  "line": 5,
+  "before": [
+   "",
+   "extern char D_004BBFA0[];",
+   ""
+  ],
+  "old": [
+   "void *D_00492F70[4] = { D_004BBFA0, 0, 0, 0 };"
+  ],
+  "new": [
+   "void *D_00492F70[REGION_PAL || REGION_KOR ? 2 : 4] = { D_004BBFA0, 0 };"
+  ],
+  "after": [
+   "",
+   "int D_00492F80[208] = {",
+   "    0xe, 0, 0, 0x1,",
+   "    0x5e0, 0x2, 0xab0, 0x4,",
+   "    0x11f0, 0x5, 0x15f8, 0x6,",
+   "    0x1e50, 0xa, 0x27c0, 0xb,"
+  ],
+  "after_new": [
+   "",
+   "int D_00492F80[208] = {",
+   "    0xe, 0, 0, 0x1,",
+   "    0x5e0, 0x2, 0xab0, 0x4,",
+   "    0x11f0, 0x5, 0x15f8, 0x6,",
+   "    0x1e50, 0xa, 0x27c0, 0xb,"
+  ]
+ },
+ {
+  "file": "src/data/d_00493C40.c",
+  "line": 85,
+  "before": [
+   "    0, 0, 0, 0,",
+   "    0,",
+   "};",
+   "",
+   "void *D_00494008[2] = { D_004BED00, 0 };",
+   ""
+  ],
+  "old": [
+   "void *D_00494010[4] = { D_004BED10, 0, 0, 0 };"
+  ],
+  "new": [
+   "void *D_00494010[REGION_PAL || REGION_KOR ? 2 : 4] = { D_004BED10, 0 };"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004A9314.c",
+  "line": 15,
+  "before": [
+   "float D_004A9328[2] = { 0.0f, 0.0f };",
+   "",
+   "float D_004A9330[2] = { 0.0f, 0.0f };",
+   "",
+   "unsigned char D_004A9338[8] = { 0x65, 0x64, 0x67, 0x65, 0x00, 0x00, 0x00, 0x00 };",
+   ""
+  ],
+  "old": [
+   "unsigned char D_004A9340[16] = {",
+   "    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,",
+   "};"
+  ],
+  "new": [
+   "unsigned char D_004A9340[REGION_PAL || REGION_KOR ? 8 : 16] = { 1 };"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004A9D78.c",
+  "line": 5,
+  "before": [
+   "",
+   "char D_004A9D78[8] = \".agt\";",
+   ""
+  ],
+  "old": [
+   "int D_004A9D80[4] = { 0, 0, 0, 0 };"
+  ],
+  "new": [
+   "int D_004A9D80[REGION_PAL || REGION_KOR ? 2 : 4] = { 0 };"
+  ],
+  "after": [
+   "",
+   "char D_004A9D90[32] = \"Updating agents to new format\";",
+   "",
+   "unsigned char D_004A9DB0[8] = { 0x78, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };",
+   "",
+   "char D_004A9DB8[24] __attribute__((aligned(8))) = \"MC_EMPTY\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004A9D90[32] = \"Updating agents to new format\";",
+   "",
+   "unsigned char D_004A9DB0[8] = { 0x78, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };",
+   "",
+   "char D_004A9DB8[24] __attribute__((aligned(8))) = \"MC_EMPTY\";"
+  ]
+ },
+ {
+  "file": "src/data/d_004AB924.c",
+  "line": 15,
+  "before": [
+   "};",
+   "",
+   "char D_004AB968[16] __attribute__((aligned(8))) = \"column_header\";",
+   "",
+   "char D_004AB978[8] = \"---\";",
+   ""
+  ],
+  "old": [
+   "char D_004AB980[16] = \"%d / %d\";"
+  ],
+  "new": [
+   "char D_004AB980[REGION_PAL || REGION_KOR ? 8 : 16] = \"%d / %d\";"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004976E0.c",
+  "line": 167,
+  "before": [
+   "int D_00497938[2] = { 0x2710, 0 };",
+   "",
+   "int D_00497940[2] = { 0x4, 0 };",
+   "",
+   "int D_00497948[2] = { 0x2710, 0 };",
+   ""
+  ],
+  "old": [
+   "int D_00497950[4] = { 0xa, 0, 0, 0 };"
+  ],
+  "new": [
+   "int D_00497950[REGION_PAL ? 2 : 4] = { 0xa, 0 };"
+  ],
+  "after": [
+   "",
+   "void *D_00497960[6] = {",
+   "    D_004C1950, 0, D_004C1970, 0,",
+   "    D_004C1980, 0,",
+   "};",
+   ""
+  ],
+  "after_new": [
+   "",
+   "void *D_00497960[6] = {",
+   "    D_004C1950, 0, D_004C1970, 0,",
+   "    D_004C1980, 0,",
+   "};",
+   ""
+  ]
+ },
+ {
+  "file": "src/data/d_004ACBE8.c",
+  "line": 55,
+  "before": [
+   "char D_004ACD68[8] = \"MAS_DNS\";",
+   "",
+   "char D_004ACD70[16] = \"MAS_PORT\";",
+   "",
+   "char D_004ACD80[16] = \"MAX_CHAT\";",
+   ""
+  ],
+  "old": [
+   "char D_004ACD90[16] = \"MUIS_SKIP\";"
+  ],
+  "new": [
+   "char D_004ACD90[REGION_PAL ? 24 : 16] = \"MUIS_SKIP\";"
+  ],
+  "after": [
+   "",
+   "char D_004ACDA0[32] = \"DEFAULT_LOBBY_NAME\";",
+   "",
+   "char D_004ACDC0[32] = \"LOBBY_DISABLE_HEADSETS\";",
+   "",
+   "char D_004ACDE0[32] = \"DISABLE_SECURITY\";"
+  ],
+  "after_new": [
+   "",
+   "char D_004ACDA0[32] = \"DEFAULT_LOBBY_NAME\";",
+   "",
+   "char D_004ACDC0[32] = \"LOBBY_DISABLE_HEADSETS\";",
+   "",
+   "char D_004ACDE0[32] = \"DISABLE_SECURITY\";"
+  ]
+ },
+ {
+  "file": "src/data/d_0049C044.c",
+  "line": 3,
+  "before": [
+   "/* 0049C044-0049C050: retail data, generated by tools/data_gen.py */",
+   ""
+  ],
+  "old": [
+   "int D_0049C044[3] __attribute__((aligned(4))) = { 0, 0, 0 };"
+  ],
+  "new": [
+   "int D_0049C044[REGION_PAL || REGION_KOR ? 2 : 3] __attribute__((aligned(4))) = { 0 };"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_004BF024.c",
+  "line": 3,
+  "before": [
+   "/* 004BF024-004BF030: retail data, generated by tools/data_gen.py */",
+   ""
+  ],
+  "old": [
+   "int D_004BF024[3] __attribute__((aligned(4))) = { 0, 0, 0 };"
+  ],
+  "new": [
+   "int D_004BF024[REGION_PAL || REGION_KOR ? 1 : 3] __attribute__((aligned(4))) = { 0 };"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/data/d_0048AF7C.c",
+  "line": 56,
+  "before": [
+   "float D_0048B008[2] = { 0.9f, 0.0f };",
+   "",
+   "float D_0048B010[2] = { 100.0f, 0.0f };",
+   "",
+   "float D_0048B018[2] = { 100.0f, 0.0f };",
+   ""
+  ],
+  "old": [
+   "unsigned char D_0048B020[16] = {",
+   "    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,",
+   "};"
+  ],
+  "new": [
+   "unsigned char D_0048B020[REGION_PAL || REGION_KOR ? 8 : 16] = { 2 };"
+  ],
+  "after": [
+   "",
+   "void *D_0048B030[16] = {",
+   "    0, D_004A7ED0, 0, (void *)0x1,",
+   "    D_004A7EF0, 0, (void *)0x2, D_004A7F10,",
+   "    0, (void *)0x3, D_004A7F30, 0,",
+   "    (void *)0x4, D_004A7F50, 0, 0,"
+  ],
+  "after_new": [
+   "",
+   "void *D_0048B030[16] = {",
+   "    0, D_004A7ED0, 0, (void *)0x1,",
+   "    D_004A7EF0, 0, (void *)0x2, D_004A7F10,",
+   "    0, (void *)0x3, D_004A7F30, 0,",
+   "    (void *)0x4, D_004A7F50, 0, 0,"
+  ]
+ },
+ {
+  "file": "src/data/d_00492CF0.c",
+  "line": 45,
+  "before": [
+   "};",
+   "",
+   "int D_00492EA0[4] = { 0, 0x3f19999a, 0x3e800000, 0x3f4ccccd };",
+   "",
+   "unsigned char D_00492EB0[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };",
+   ""
+  ],
+  "old": [
+   "unsigned char D_00492EB8[24] __attribute__((aligned(8))) = {",
+   "    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,",
+   "    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,",
+   "};"
+  ],
+  "new": [
+   "unsigned char D_00492EB8[REGION_PAL || REGION_KOR ? 8 : 24] __attribute__((aligned(8))) = { 0 };"
+  ],
+  "after": [
+   "",
+   "int D_00492ED0[2] = { 0, 0 };",
+   "",
+   "float D_00492ED8[2] = { 0.0f, 0.0f };",
+   "",
+   "int D_00492EE0[2] = { 0, 0 };"
+  ],
+  "after_new": [
+   "",
+   "int D_00492ED0[2] = { 0, 0 };",
+   "",
+   "float D_00492ED8[2] = { 0.0f, 0.0f };",
+   "",
+   "int D_00492EE0[2] = { 0, 0 };"
   ]
  }
 ]

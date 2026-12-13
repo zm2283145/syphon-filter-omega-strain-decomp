@@ -1,5 +1,162 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Regional tracker and PAL link audit
+
+Run `python -m tools.pal_link_audit --compiler` in the full WSL build
+after the PAL compiler check. The Windows-only pass omits compiler checks.
+The 808 ELF metadata bytes, 592 excluded codec bytes, 22 helper instances
+and nine supplemental C functions are verified. The tracker now includes
+the additional functions and explicitly unmatched entries. Remaining PAL mixed ranges: keyboard
+`0x332A44` (732), network status `0x3625DC` (1,388), globalization
+`0x41ED88` (1,560). Also unresolved: four bytes each at `0x27CEAC`,
+`0x2C73D4`, `0x366FA4` and the 128 data bytes below. No independent PAL
+link has been established. Round 74 Korean data is integrated (345,632/345,952).
+`tools/region_progress.py` now generates both `image_inventory.json` files
+alongside the regional reports. PAL has four unmatched functions and Korea
+has 47. The unmatched keyboard experiment remains in WSL, not in the tracker as a match.
+
+## Data round 73
+
+PAL now covers 344,560/344,688 physical bytes. `src/data/pal.c` adds 140
+objects and 86 verified relocations. Regional alignment accounts for 797
+more bytes. The sole outstanding 128-byte span is software key material;
+leave it uncredited and out of the source. Full regional linking is still
+unproven. `build/native73/` contains the before-images and check logs.
+Korean coverage and historical US-weighted reports are unchanged.
+
+## Data round 72
+
+Mapped alignment fill accounts for 12,366 new PAL bytes and 12,253 Korean
+bytes. Compare against `build/native72/progress/<serial>/` for the before
+images. Of the remaining 4,709 PAL and 6,340 Korean bytes, only 842 and
+952 respectively are in all-zero gaps. The shared 985-byte gap after
+libezctl contains PPPoE diagnostics; the 416-byte gap in `d_004C0D38`
+contains network message keys. Neither has source credit yet.
+
+## Data round 71
+
+Use `progress/<serial>/data_inventory.json` gaps, not the round-70 US
+deficits. PAL has 17,075 unassigned bytes and Korea 18,593. Entirely zero
+gaps account for 13,208 and 13,205 bytes respectively; prove alignment or
+object ownership before claiming them. Investigate the 985-byte gaps at
+PAL `0x4C2B2F` and Korea `0x4C874F` and Korean `0x49EC00` (612 bytes).
+Run full regional checks before `region_progress.py`. The primary reports
+now use regional extents; `us_weighted_report.json` reproduces round 70.
+Neither regional ELF has been independently linked.
+
+## Data round 70
+
+Use `build/data70/after-<serial>-data.json`. PAL has 35 blocks left
+(338,904 weighted bytes matched, 261 anchors), Korea 68 (338,561,
+294 anchors). Both builds shorten D_0048B020 and D_00492EB8 to eight
+bytes. String_Replace_35FAC0 and GuiEndGameStatistics_PlayQuips identify
+separate zero objects. PAL also recovers the tempbackground descriptor,
+its fill, the first message-box handle and the std::exception descriptor.
+
+Do not count the 90 weighted bytes of absent US diagnostics as PAL
+matches. The PAL libmrpc identifier is at 0x00498228, not contiguous
+with the constant at 0x00492050. The netcnfif marker at 0x004920D0
+has a changed suffix. Preserve both complete markers in any split.
+
+## Data round 69
+
+Use `build/data69/after-<serial>-data.json` as the baseline. PAL has 41
+blocks left (338,855 weighted bytes matched, 254 anchors), Korea 70
+(338,537, 291 anchors). In both regions the complete word-aligned fill
+after `allocator.hh` is eight bytes and after `GuiCanvas` four bytes.
+Both end at the next matched 16-byte boundary. The two US arrays
+remain 12 bytes each. No existing placement moved.
+
+## Data round 68
+
+Use `build/data68/after-<serial>-data.json` as the baseline. PAL has 43
+blocks left (338,831 weighted bytes matched), Korea 72 (338,513).
+Both pairs identified in round 67 are resolved. Source receipts freed
+the tentative slots for 0x00492BE0 and 0x00497A08, allowing 0x00492BE8
+and 0x00497A00 to match in both regions. Do not recursively unplace
+neighbors before source credit; that discarded valid Korean matches.
+
+## Data round 67
+
+Use `build/data67/after-<serial>-data.json` as the physical baseline.
+PAL has 45 blocks left (338,815 weighted bytes matched), Korea 74
+(338,497). The paired-reference pass corrected 10 PAL and 20 Korean
+tentative placements and recovered six PAL and seven Korean blocks.
+The Korean Medius run starting at US 0x00497D38 now agrees with callers.
+All prior source receipts remain intact.
+
+For US 0x00492BE8 and 0x00497A00, the previous occupants' destinations
+are blocked during carry by unconfirmed 0x00492BD8 and 0x00497720.
+Investigate after source credit without moving any source receipt.
+
+## Data rounds 63-66
+
+Weighted data: PAL 338,779 and Korea 338,435 of 339,664. Preserve all
+252 PAL and 289 Korean source anchors. The round-66 physical baselines in
+`build/data66/after-<serial>-data.json` leave 51 PAL and 81 Korean blocks.
+
+Rounds 63-64 recovered literals by matched owner, GUI descriptors and
+regional alignment. Round 65 handled a Korean IRX filename changing
+owners and corrected 18 PAL and 17 Korean tentative placements without
+moving existing source receipts. Round 66 recovered 13 PAL and six Korean
+Medius blocks using distinct matched callers and a contiguous boundary.
+Do not extrapolate that displacement across the entire library: several
+tentative Korean placements near US 0x00497D38 disagree with caller loads.
+Require independent ownership and check the actual regional extents.
+
+## Data round 62
+
+Preserve 216 PAL and 261 Korean anchors. The 11 new PAL and 21 new Korean
+records bring weighted data to 338,048 and 337,745 of 339,664 bytes.
+There are 128 PAL and 145 Korean physical blocks left. No prior match moved.
+
+`DoQuit` takes the title before the message, but both regional builds store
+`HOST_LOST_NET` before `GAME_DISCONNECT`. Korea also has six `TITLE_K`
+objects, an eighth language-code pointer into the J/K pool, and twelve
+configuration pointers at `0x004982A0`. Keep the local configuration key
+copies distinct from the already matched strings elsewhere. The Korean
+NETGUI path remains uncredited: its compiler label changed from `@48` to
+`@55`. Use `build/data62` in `/root/sfos-named-merges` for the next baseline.
+
+## Data round 61
+
+Preserve 205 PAL and 240 Korean anchors. Matched callers identify repeated
+constants and header names, including twelve separate Korean AIMsgs.hh
+copies. The descriptors at 0x004937C0 and 0x004937D0 now relocate interior
+pointers in both regions. No previously matched block moved. The additional
+AllocGuard receipts all refer to the same weak helper at 0x0012F7A0.
+
+The linked references to D_00497C00 point to PAL 0x0049F050 and Korean
+0x004A4AF8, but other credited objects occupy those ranges. Do not count
+the US 168-byte block there without resolving ownership first.
+
+## Data round 60 and humanIk join
+
+Merged humanIk_12 into humanIk_9, leaving eight humanIk units and 3,166
+report units. Both regions matched the shorter BOOT_AS_SERVER and dnas_grp
+strings and their own memory-card directories. Korea also matched the
+NetObj.cc padding and RUSSIAN/KOREAN pool. Preserve 112 PAL and 166 Korean
+anchors. The SFOLobby_Callback plus Callback_2 trial compiled but lacked a
+unique retail anchor for section 5 (.data); revisit its layout separately.
+
+## Data round 59 and two named joins
+
+Merged GameGOBJ_24 into GameGOBJ_4 and DME_4 into DME_7. All reports
+now have 3,167 units. PAL and Korea use shorter padding after the RPC
+diagnostic and GUI class names; Korea also uses a shorter allocator pool.
+Preserve 109 PAL and 161 Korean anchors. Do not credit US 0x0048A228
+in either region, 0x0048B398 in PAL or 0x0048B318 in Korea on neighbor
+evidence alone: other credited blocks overlap those candidates.
+
+## Data round 58
+
+PAL gained 86 blocks (336,962 weighted bytes), including 69 complete objects
+in the unique 552-byte run at `0x0049A320`. Korea gained eight blocks
+(336,410 weighted bytes). All previous placements and function receipts
+remain unchanged. The Korean GuiWidget table ends at `0x004EE770`, where
+guiDecorator starts. Do not count the overlapping gameSound string at
+`0x004AC2E0` twice or credit the partial `D_00497950` match.
+
 ## Consolidation goal
 
 Work through the requested modules round by round. Merge active C
@@ -13,6 +170,21 @@ only verified rounds.
 Regenerate all three ByteMatch reports in the same commit as each merge.
 Use the full US objdiff report, not the build verification receipt.
 Check the unit inventories and category sets before upload.
+
+## Five named joins on the data round 57 baseline
+
+Joined game_47 into game_13, game_27 into game_3, xlib_3 into xlib_4,
+DME into DME_3, and SFO_MGCL_2 into SFO_MGCL. All three reports now
+contain 3,169 units. The named inventory has 524 files and 253 joins
+remaining across 57 split modules. No unassigned units were folded in.
+The US executable and all 8,467 physical data records per region are unchanged.
+
+## Data round 57: All dangling switch tables resolved
+
+Fourteen PAL and sixteen Korean switch tables now have verified owner
+references and per-entry target offsets. Preserve all 21 PAL and 150 Korean
+anchors. The regional reports have 3,638 and 3,650 weighted bytes left,
+respectively. The US executable and all earlier matched blocks are unchanged.
 
 ## Data round 56: US complete, five new anchors per region
 

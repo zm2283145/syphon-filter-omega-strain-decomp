@@ -1,8 +1,62 @@
 /*
- * Libs/SFOLib/Source/xlib: 11 files, 00379E20-0037A370
+ * Libs/SFOLib/Source/xlib: 12 files, 00379B70-0037A370
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_00379B70 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "types.h"
+#pragma always_inline on
+struct BBoxVector {
+    float x, y, z, w;
+    BBoxVector() {}
+    BBoxVector(float ax, float ay, float az, float aw) { x = ax; y = ay; z = az; w = aw; }
+    BBoxVector& operator=(const BBoxVector& o) { void* xx = this; __int128 t; BBoxVector* d = this; const BBoxVector* s = &o; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=r"(t) : "r"(s), "r"(d) : "memory"); return *this; }
+};
+struct M;
+struct Obj;
+struct O_9E20; struct M4_9E20; struct OutVector;
+extern "C" int XLib_GetOutCode(O_9E20*, M4_9E20*, OutVector*);
+/* Writes the 8 corners of an AABB to the scratchpad and classifies them against the view clip
+   planes: 0x80 all outside one plane, 4 any behind (0x20), 1 fully inside, 2 straddling; |0x10 if any 0x40. */
+extern "C" int XLib_TestBBox_cMatrixR_cVectorR_cVectorR(Obj* o, M* m, const BBoxVector* mn, const BBoxVector* mx)
+{
+    BBoxVector* sp = (BBoxVector*)0x70000000;
+    int orAll = 0;
+    int andAll = 0x3F;
+    int cnt = 0;
+    int i;
+    int r;
+    sp[0] = BBoxVector(mn->x, mn->y, mn->z, 1.0f);
+    sp[1] = BBoxVector(mn->x, mx->y, mn->z, 1.0f);
+    sp[2] = BBoxVector(mx->x, mn->y, mn->z, 1.0f);
+    sp[3] = BBoxVector(mx->x, mx->y, mn->z, 1.0f);
+    sp[4] = BBoxVector(mn->x, mx->y, mx->z, 1.0f);
+    sp[5] = BBoxVector(mx->x, mn->y, mx->z, 1.0f);
+    sp[6] = BBoxVector(mn->x, mn->y, mx->z, 1.0f);
+    sp[7] = BBoxVector(mx->x, mx->y, mx->z, 1.0f);
+    for (i = 0; i < 8; i++) {
+        int c = XLib_GetOutCode((O_9E20*)o, (M4_9E20*)m, (OutVector*)&sp[i]);
+        orAll |= c;
+        andAll &= c;
+        cnt += c & 0x20;
+    }
+    if (andAll) return 0x80;
+    if (cnt) {
+        r = 4;
+    } else if (orAll == 0 || orAll == 0x40) {
+        r = 1;
+    } else {
+        r = 2;
+    }
+    if (orAll & 0x40) r |= 0x10;
+    return r;
+}
+static inline void merge_flush_func_00379B70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00379B70 */
 
 #include "region.h"
 /* merge_units: begin func_00379E20 */
@@ -10,7 +64,7 @@
 #pragma push
 #pragma optimization_level 1
 #include "types.h"
-typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+typedef struct OutVector { float x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct M4_9E20 { V4 r[4]; } M4_9E20;
 typedef struct O_9E20 { char p[0x1B8]; float nearz; } O_9E20;
 /* VU0 clip test against the VU0-memory near plane: hand-scheduled block emitted as written */

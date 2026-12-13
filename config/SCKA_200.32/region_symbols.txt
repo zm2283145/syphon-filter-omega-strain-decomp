@@ -46,7 +46,6 @@ KOR_002A8DF0 = 0x002A8DF0; /* front end: Korean-only cGameFrontEnd query on the 
 cGameFrontEnd_NextFrame = 0x002AA030; /* Korean cGameFrontEnd_NextFrame (changed, absent from carry-over), called by GuiOnlineOfflineSelect_onWake */
 KOR_002A55E0 = 0x002A55E0; /* front end: Korean-only helper (String* msg, int clusters): replaces the space marker in a memory-card message by the clusters needed (-1: computed from the agent save size); callers GuiTitleScreen_VerifyMemCard, GuiAgentCreate_NextScreen, FrontEnd_SetLoadingScreen, SaveAgentWidget_Prepare/SpaceCheck */
 Loc_GetLanguageSuffix_eLanguage = 0x00423AA0; /* globalization: Korean language-suffix lookup by language (table 0x4A0B30), PAL 0x00420160; used by StringPool_Load, cGameSound_Load */
-KOR_004A9B08 = 0x004A9B08; /* machine_2: Korean loading-screen name format string (ROOT + language suffix) used by StringPool_Load */
 /* US data symbols whose carried-over placement is unconfirmed or wrong. The Korean address
    is the one the Korean code uses, backed by contents: pointer words map to the
    corresponding Korean objects, equal strings, or the same neighbours at the same offsets
@@ -375,3 +374,21 @@ KOR_0054FE54 = 0x0054FE54; /* Subtitle viewport height, g_Video + 0x14 */
 KOR_005508B0 = 0x005508B0; /* Current viewport index, g_Video + 0xA70 */
 KOR_0054FF10 = 0x0054FF10; /* Graphics context dirty flag, g_Video + 0xD0 */
 StaticInit_KoreanGlyphMap = 0x004E29B0; /* Calls CharMap_ctor on KOR_00545090 then registers CharMap_dtor. */
+D_1E68000 = 0x01E68000; /* Fixed memory boundary after D_004E1B00, before alignment fill. */
+D_004B4EE8 = 0x004C1D28; /* Verified 544-byte regional data anchor. */
+D_004E1D00 = 0x004EF700; /* Follows matched D_004E1CF4. */
+D_004E1D08 = 0x004EF708; /* Self-reference in the descriptor preceding D_004E1D18. */
+KOR_004B8328 = 0x004B8328; /* MAX_CHAT: configuration key in the string group starting at 0x004B8308 */
+KOR_004B8338 = 0x004B8338; /* MUIS_SKIP: configuration key in the string group starting at 0x004B8308 */
+KOR_004B83E0 = 0x004B83E0; /* ALT_MAS_DNS: configuration key in the string group starting at 0x004B8308 */
+KOR_004B83F0 = 0x004B83F0; /* ALT_MAS_PORT: configuration key in the string group starting at 0x004B8308 */
+D_004BE430 = 0x004CDBC8; /* J: language code pool at the end of the language list */
+D_004BED10 = 0x004CE4B8; /* Matched data target of the directory descriptor */
+D_004BA740 = 0x004C4B88; /* Matched data target of the SDK version descriptor */
+D_004B8AE0 = 0x004C5B60; /* Matched data target of the keyboard row table */
+D_004B8B60 = 0x004C5BE0; /* Matched data target of the keyboard row table */
+D_004B8BE0 = 0x004C5C60; /* Matched data target of the keyboard row table */
+D_004B8C60 = 0x004C5CE0; /* Matched data target of the keyboard row table */
+D_004B8CA8 = 0x004C5D28; /* Matched data target of the keyboard row table */
+D_004C0D48 = 0x004CA708; /* Matched string referenced by the relocated descriptor at 0x0049FCF0 */
+D_004C0D50 = 0x004CA710; /* Matched string referenced by the relocated descriptor at 0x0049FCF4 */

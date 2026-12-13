@@ -2847,7 +2847,6 @@ extern char* Loc_GetLanguageSuffix_eLanguage(int lang);
 #elif REGION_KOR
 extern unsigned char Loc_GetLanguage(void);
 extern char* Loc_GetLanguageSuffix_eLanguage(unsigned char lang);
-extern char KOR_004A9B08[];
 #endif
 void StringPool_Load(F1Game1695* g)
 {
@@ -2864,16 +2863,10 @@ void StringPool_Load(F1Game1695* g)
         D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * (*(struct Opts**)&g_OptionsRecord)->scale);
         cMachine_InitFonts((struct cMachine*)g);
         FrontEnd_CreateCanvas((struct FrontEnd*)D_004FFC04, 0);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         {
             char buf[0x20];
             sprintf(buf, "ROOT%s", Loc_GetLanguageSuffix_eLanguage(Loc_GetLanguage()));
-            FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);
-        }
-#elif REGION_KOR
-        {
-            char buf[0x20];
-            sprintf(buf, KOR_004A9B08, Loc_GetLanguageSuffix_eLanguage(Loc_GetLanguage()));
             FrontEnd_SetLoadingScreen((struct FrontEnd*)D_004FFC04, 1, buf, 0);
         }
 #else

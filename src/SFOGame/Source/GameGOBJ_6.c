@@ -1247,7 +1247,12 @@ struct Msg_0021B970 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = D_004DAED0; p->a24 = s->a24; p->a28 = s->a28;
 
 extern "C" {
-char D_004A4A58[] = "gamegobj.hh";
+#if REGION_PAL || REGION_KOR
+#define GAME_GOBJ_HEADER "GameGOBJ.hh"
+#else
+#define GAME_GOBJ_HEADER "gamegobj.hh"
+#endif
+char D_004A4A58[] = GAME_GOBJ_HEADER;
 }
 DEFINE_MESSAGE_CLONE(cElevatorNotice_Clone, Msg_0021B970, 44, D_004A4A58, 49, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
@@ -1275,7 +1280,7 @@ struct Msg_0021BA80 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = ((char*)D_004DAEF0); p->a24 = s->a24; p->b28 = s->b28;
 
 extern "C" {
-char D_004A4A28[] = "gamegobj.hh";
+char D_004A4A28[] = GAME_GOBJ_HEADER;
 }
 DEFINE_MESSAGE_CLONE(cNetLockElevatorMsg_Clone, Msg_0021BA80, 44, D_004A4A28, 163, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
@@ -1305,7 +1310,8 @@ struct Msg_0021BB90 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = D_004DAF10; p->a24 = s->a24; p->a28 = s->a28; p->a2C = s->a2C; p->a30 = s->a30;
 
 extern "C" {
-char D_004A4A38[] = "gamegobj.hh";
+char D_004A4A38[] = GAME_GOBJ_HEADER;
+#undef GAME_GOBJ_HEADER
 }
 DEFINE_MESSAGE_CLONE(cGOBJTriggerEventMsg_Clone, Msg_0021BB90, 52, D_004A4A38, 112, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */

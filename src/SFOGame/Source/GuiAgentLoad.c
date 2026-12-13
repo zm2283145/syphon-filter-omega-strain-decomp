@@ -239,7 +239,11 @@ static inline void merge_flush_func_00292A20(void) {} /* merge_units */
 
 /* Play a sound on a matching event. */
 extern "C" { char D_004A9D18[] = "GuiTitleScreen"; }
+#if REGION_KOR
+extern "C" { char D_004A9D28[] = "TITLE_K"; }
+#else
 extern "C" { char D_004A9D28[] = "titlescr"; }
+#endif
 DEFINE_EVENT_SOUND_CHECK(GuiAgentLoad_onInput, D_004A9D18, D_004A9D28)
 static inline void merge_flush_func_00292AD0(void) {} /* merge_units */
 #pragma pop /* merge_units */

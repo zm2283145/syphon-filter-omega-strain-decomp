@@ -5,6 +5,7 @@
  */
 
 /* headers shared by the blocks below */
+#include "region.h"
 #pragma push
 #pragma cplusplus on
 #include "msg_clone.h"
@@ -17,18 +18,24 @@
 int cMessage_ctor_cMessageNameR(void* e, void* type);
 
 /* the twelve per-message copies of the header name (retail keeps them unpooled) */
-char D_004A8C30[16] = "aiMsgs.hh";
-char D_004A8C40[16] = "aiMsgs.hh";
-char D_004A8C50[16] = "aiMsgs.hh";
-char D_004A8C60[16] = "aiMsgs.hh";
-char D_004A8C70[16] = "aiMsgs.hh";
-char D_004A8C80[16] = "aiMsgs.hh";
-char D_004A8C90[16] = "aiMsgs.hh";
-char D_004A8CA0[16] = "aiMsgs.hh";
-char D_004A8CB0[16] = "aiMsgs.hh";
-char D_004A8CC0[16] = "aiMsgs.hh";
-char D_004A8CD0[16] = "aiMsgs.hh";
-char D_004A8CE0[12] = "aiMsgs.hh";
+#if REGION_KOR
+#define AI_MSG_HEADER "AIMsgs.hh"
+#else
+#define AI_MSG_HEADER "aiMsgs.hh"
+#endif
+char D_004A8C30[16] = AI_MSG_HEADER;
+char D_004A8C40[16] = AI_MSG_HEADER;
+char D_004A8C50[16] = AI_MSG_HEADER;
+char D_004A8C60[16] = AI_MSG_HEADER;
+char D_004A8C70[16] = AI_MSG_HEADER;
+char D_004A8C80[16] = AI_MSG_HEADER;
+char D_004A8C90[16] = AI_MSG_HEADER;
+char D_004A8CA0[16] = AI_MSG_HEADER;
+char D_004A8CB0[16] = AI_MSG_HEADER;
+char D_004A8CC0[16] = AI_MSG_HEADER;
+char D_004A8CD0[16] = AI_MSG_HEADER;
+char D_004A8CE0[12] = AI_MSG_HEADER;
+#undef AI_MSG_HEADER
 
 /* merge_units: begin func_0026EBE0 */
 #pragma push /* merge_units */

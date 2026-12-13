@@ -338,7 +338,11 @@ static inline void merge_flush_func_002A01C0(void) {} /* merge_units */
 
 /* Play a sound on a matching event. */
 extern "C" { char D_004AAED8[] = "GuiTitleScreen"; }
+#if REGION_KOR
+extern "C" { char D_004AAEE8[] = "TITLE_K"; }
+#else
 extern "C" { char D_004AAEE8[] = "titlescr"; }
+#endif
 #if REGION_PAL || REGION_KOR
 /* PAL: the select screen has a second (online/offline) page; back returns to the first. */
 struct Ctl_002A05B0;

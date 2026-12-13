@@ -50462,7 +50462,7 @@
    " * main/globalization: 9 files, 003FF8B0-00400140"
   ],
   "new": [
-   " * Libs/SFOLib/Source/manUtils: 34 files, 003FF8B0-00401DE0"
+   " * Libs/SFOLib/Source/manUtils: 45 files, 003FF8B0-00404060"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -50611,14 +50611,14 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 100,
+  "line": 106,
   "before": [
-   "    for (i = 0; i < n; i++, s++) {",
    "        if (strcmp(s->name, name) == 0)",
    "            return i;",
    "    }",
    "    return 0;",
-   "}"
+   "}",
+   "#undef D_005712F8 /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -50643,7 +50643,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 168,
+  "line": 176,
   "before": [
    "    if (ComparePartName(D_004BE720, 9) == 0 || ComparePartName(D_004BE730, 9) == 0 ||",
    "        ComparePartName(D_004BE740, 9) == 0 || ComparePartName(D_004BE750, 9) == 0)",
@@ -50675,7 +50675,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 215,
+  "line": 223,
   "before": [
    "        b->free = 0;",
    "        b->type = 0;",
@@ -50707,7 +50707,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 257,
+  "line": 265,
   "before": [
    "        pad++;",
    "    }",
@@ -50739,7 +50739,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 279,
+  "line": 287,
   "before": [
    "    self->unk04 = a;",
    "    self->unk06 = c;",
@@ -50767,7 +50767,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 282,
+  "line": 290,
   "before": [
    "    self->unk08 = b;",
    "    self->unk0C = d;",
@@ -50787,6 +50787,7 @@
    "#if 0 /* merge_units */",
    "extern void Parts_SetManData(SkmEnt* b, char* buf, unsigned int size, long a, long c, char flag);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "void Parts_PartStreamReturn(SkmSrc* src, SkmEnt* e, int ok)",
@@ -50991,6 +50992,7 @@
    "",
    "",
    "",
+   "",
    "int FindNextAnyTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(KState* s, int step, __int128 key, __int128 cmp, unsigned int start, int idx, int mode, int flag, KOut* out, short* sh)",
    "{",
    "    __int128 m50;",
@@ -51054,6 +51056,7 @@
    "void SwapDependencies__7MonsterFR3SKLR8ManParts11(KState* s, KOut* out, short* sh, __int128 key, __int128 k);",
    "#endif /* merge_units */",
    "void SwapDependencies__7MonsterFR3SKLR8ManParts11(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -51164,7 +51167,11 @@
    "    __int128 texNames[0x400];",
    "} Monster;",
    "extern int D_00493AB0;",
+   "#if 0 /* merge_units */",
    "unsigned int SKL_FindSex(SKL* s);",
+   "#endif /* merge_units */",
+   "unsigned int SKL_FindSex(void*); /* merge_units */",
+   "",
    "void Monster_FindTheTexture(Monster* s, __int128 key, manAttribs* a, short* pa, short* pb, unsigned int sex, char race);",
    "static inline __int128 kor_00400F20(__int128 a, __int128 b) { asm { por b, a, b } return b; }",
    "static inline int kmeq_00400F20(__int128 a, __int128 b, __int128 m) {",
@@ -51233,7 +51240,7 @@
    "    return '_';",
    "}",
    "void SwapDependencies__7MonsterFR3SKLR8ManParts11(Monster* self, SKL* skl, ManParts* parts, __int128 oldPart, __int128 newPart)",
-   "{",
+   "{ extern unsigned int SKL_FindSex(SKL* s); /* merge_units */",
    "    int i, j, k;",
    "    __int128 partRace;",
    "    char* pr = (char*)&partRace;",
@@ -51305,6 +51312,7 @@
    "#if 0 /* merge_units */",
    "void Monster_FindTheTexture(Monster_00401290* s, __int128 key, manAttribs* a, short* pa, short* pb, unsigned int sex, char race);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -51406,6 +51414,7 @@
    "#if 0 /* merge_units */",
    "void Monster_FindTheTexture(Monster_00401570* s, __int128 key, manAttribs* a, short* pa, short* pb, unsigned int sex, char race);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -51518,6 +51527,7 @@
    "",
    "",
    "",
+   "",
    "static inline __int128 kor_00401970(__int128 a, __int128 b) { asm { por b, a, b } return b; }",
    "static inline int kmeq_00401970(__int128 a, __int128 b, __int128 m) {",
    "    __int128 y;",
@@ -51560,6 +51570,7 @@
    "#if 0 /* merge_units */",
    "void SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(Monster_00401970* self, SKL* skl, ManParts* parts, __int128 oldPart, __int128 newPart, unsigned int sex, unsigned int race);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -51643,7 +51654,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
   "line": 2,
   "before": [
    "/*"
@@ -51652,14 +51663,14 @@
    " * Libs/SFOLib/Source/manUtils: 8 files, 00400160-00401970"
   ],
   "new": [
-   " * Libs/SFOLib/Source/manUtils: 11 files, 00404060-00405940"
+   " * Libs/SFOLib/Source/manUtils: 45 files, 003FF8B0-00404060"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00400160 */",
+   "/* merge_units: begin func_003FF8B0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -51667,19 +51678,19 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00404060 */",
+   "/* merge_units: begin func_003FF8B0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 7,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2560,
   "before": [
-   "/*",
-   " * Libs/SFOLib/Source/manUtils: 11 files, 00404060-00405940",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "    return s->count - 1;",
+   "}",
+   "static inline void merge_flush_func_00403FD0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00403FD0 */",
    ""
   ],
   "old": [
@@ -51690,31 +51701,31 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
    "typedef struct SkmEnt { char* data; unsigned short free; unsigned char used; unsigned char type; char* base; int size; } SkmEnt;",
    "typedef struct SkmSrc { char* buf0; int f4; char* buf8; } SkmSrc;",
-   "extern SkmEnt D_005639B0[][2];",
-   "extern void Parts_SetManData(SkmEnt* b, char* buf, unsigned int size, long a, long c, char flag);"
+   "extern void Parts_SetManData(SkmEnt* b, char* buf, unsigned int size, long a, long c, char flag);",
+   "",
+   "/* library prototypes shared by the blocks below (C linkage) */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
    "#pragma push",
    "#pragma cplusplus on",
-   "#include \"alloc_guard.h\"",
-   "#pragma pop"
+   "#pragma pop",
+   "",
+   "/* library prototypes shared by the blocks below (C linkage) */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 10,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2562,
   "before": [
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "static inline void merge_flush_func_00403FD0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00403FD0 */",
    "",
    "/* merge_units: begin func_00404060 */",
-   "#pragma push /* merge_units */",
-   "#include \"types.h\""
+   "#pragma push /* merge_units */"
   ],
   "old": [
    "typedef struct SkmEnt { char* data; unsigned short free; unsigned char used; unsigned char type; char* base; int size; } SkmEnt;",
@@ -51726,12 +51737,17 @@
   "new": [
    "#pragma push",
    "#pragma cplusplus on",
-   "#include \"alloc_guard.h\"",
    "#pragma pop",
    "",
    "/* library prototypes shared by the blocks below (C linkage) */",
+   "#if 0 /* merge_units */",
    "int cMemMan_Deallocate();",
+   "#endif /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "int strcmp(const void *, const void *);",
+   "#endif /* merge_units */",
+   "",
    "",
    "#pragma cplusplus on",
    "extern \"C\" {",
@@ -51759,14 +51775,21 @@
    "} Cache_S;",
    "typedef struct Lst_S { int pad; int n; } Lst_S;",
    "typedef struct Npc_S { char pad[0x148]; Lst_S* list; } Npc_S;",
-   "extern char D_004BE7F0[];",
    "extern char D_004BE830[];",
    "extern char D_004BE838[];",
    "extern char D_004BE840[];",
    "extern char D_004BE848[];",
    "extern char g_MorphGripKeys[24][7];",
+   "#if 0 /* merge_units */",
    "extern int D_005712F0[2];",
+   "#endif /* merge_units */",
+   "#define D_005712F0 (*(int (*)[2])&D_005712F0) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "extern __int128* D_005712F8[2];",
+   "#endif /* merge_units */",
+   "#define D_005712F8 (*(__int128 * (*)[2])&D_005712F8) /* merge_units */",
+   "",
    "extern __int128* D_005714F0[2][2];",
    "extern unsigned char D_00571500[2][2];",
    "extern unsigned char D_00571510[2][2][24];",
@@ -51779,12 +51802,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "char* cHogFile_GetBlockName(Npc_S* npc, int i);",
    "#endif /* merge_units */",
-   "char* cHogFile_GetBlockName(void*, int); /* merge_units */",
    "namespace mu_func_00404060 { extern \"C\" char* cHogFile_GetBlockName(Npc_S* npc, int i); } /* merge_units */",
    "#define cHogFile_GetBlockName mu_func_00404060::cHogFile_GetBlockName /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -51795,17 +51819,19 @@
    "namespace mu_func_00404060 { extern \"C\" __int128* cHogFile_GetBlock_int(Npc_S* npc, int i); } /* merge_units */",
    "#define cHogFile_GetBlock_int mu_func_00404060::cHogFile_GetBlock_int /* merge_units */",
    "",
-   "",
-   "",
-   "void strCpyPad(char* dst, int n, char* src);",
    "char* strrchr(const char* s, int c);",
+   "#if 0 /* merge_units */",
    "unsigned int Monster_AddMonsterPart(Cache_S* c, __int128 key, int k);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00404060 { extern \"C\" unsigned int Monster_AddMonsterPart(Cache_S* c, __int128 key, int k); } /* merge_units */",
+   "#define Monster_AddMonsterPart mu_func_00404060::Monster_AddMonsterPart /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "void Parts_SetManData(Rec_S* r, void* pkt, int a, long long slot, long long k, long long z);",
    "#endif /* merge_units */",
-   "void Parts_SetManData(void*, void*, int, long long, long long, long long); /* merge_units */",
    "namespace mu_func_00404060 { extern \"C\" void Parts_SetManData(Rec_S* r, void* pkt, int a, long long slot, long long k, long long z); } /* merge_units */",
    "#define Parts_SetManData mu_func_00404060::Parts_SetManData /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -51816,11 +51842,11 @@
   ],
   "after": [
    "{",
-   "    int id = e->free;",
-   "    int slot;",
-   "    if (ok) {",
-   "        slot = e->used;",
-   ""
+   "    unsigned int j;",
+   "    void* p;",
+   "    int n;",
+   "    int i;",
+   "    int a;"
   ],
   "after_new": [
    "{",
@@ -51832,8 +51858,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 100,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2667,
   "before": [
    "",
    "",
@@ -51874,8 +51900,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 110,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2677,
   "before": [
    "    int a;",
    "    char* name;",
@@ -52034,8 +52060,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 228,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2795,
   "before": [
    "            c->recs[j][0].h = c->recs[j][1].h;",
    "            c->recs[j][0].b6 = c->recs[j][1].b6;",
@@ -52060,7 +52086,7 @@
    "static inline void merge_flush_func_00400160(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00400160 */",
-   ""
+   "#undef D_005712F0 /* merge_units */"
   ],
   "after_new": [
    "    }",
@@ -52068,12 +52094,12 @@
    "",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef cHogFile_GetBlockSize /* merge_units */"
+   "#undef D_005712F0 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 230,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2797,
   "before": [
    "            c->recs[j][0].b7 = c->recs[j][1].b7;",
    "            c->recs[j][0].f8 = c->recs[j][1].f8;",
@@ -52089,19 +52115,22 @@
    "",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_005712F0 /* merge_units */",
+   "#undef D_005712F8 /* merge_units */",
    "#undef cHogFile_GetBlockSize /* merge_units */",
    "#undef cHogFile_GetBlockName /* merge_units */",
    "#undef cHogFile_GetBlock_int /* merge_units */",
+   "#undef Monster_AddMonsterPart /* merge_units */",
    "#undef Parts_SetManData /* merge_units */",
    "static inline void merge_flush_func_00404060(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00400160 */",
+   "/* merge_units: end func_00404060 */",
    "",
-   "/* merge_units: begin func_004002B0 */",
+   "/* merge_units: begin func_00404690 */",
    "#pragma push /* merge_units */",
-   "typedef struct KTex { short a; short b; } KTex;"
+   "typedef struct K690 { char pad0[0xC0]; unsigned int count; char pad1[0x2C10 - 0xC4]; __int128 keys[1]; } K690;"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -52113,12 +52142,12 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 239,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2809,
   "before": [
-   "#undef cHogFile_GetBlockSize /* merge_units */",
    "#undef cHogFile_GetBlockName /* merge_units */",
    "#undef cHogFile_GetBlock_int /* merge_units */",
+   "#undef Monster_AddMonsterPart /* merge_units */",
    "#undef Parts_SetManData /* merge_units */",
    "static inline void merge_flush_func_00404060(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
@@ -52147,10 +52176,10 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 241,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2811,
   "before": [
-   "#undef cHogFile_GetBlock_int /* merge_units */",
+   "#undef Monster_AddMonsterPart /* merge_units */",
    "#undef Parts_SetManData /* merge_units */",
    "static inline void merge_flush_func_00404060(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -52181,8 +52210,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 243,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2813,
   "before": [
    "static inline void merge_flush_func_00404060(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -52266,8 +52295,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 253,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2823,
   "before": [
    "    asm {",
    "        pceqw t, a, b",
@@ -52319,8 +52348,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 259,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2829,
   "before": [
    "unsigned int FindPartNumber__7MonsterF1(K690* s, __int128 key) {",
    "    unsigned int i;",
@@ -52414,8 +52443,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 261,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2831,
   "before": [
    "    for (i = 0; i < s->count; i++) {",
    "        if (k690eq(key, s->keys[i]))",
@@ -52449,8 +52478,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 264,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2834,
   "before": [
    "    }",
    "    return 0;",
@@ -52483,8 +52512,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 266,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2836,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -52517,8 +52546,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 268,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2838,
   "before": [
    "static inline void merge_flush_func_00404690(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -52561,8 +52590,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 274,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2844,
   "before": [
    "typedef struct K6F0 { char pad0[0x80]; __int128 mask; char pad1[0xC0 - 0x90]; unsigned int count; char pad2[0x2C10 - 0xC4]; __int128 keys[1]; } K6F0;",
    "static inline __int128 k6f0and(__int128 a, __int128 b) {",
@@ -52599,8 +52628,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 278,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2848,
   "before": [
    "    return t;",
    "}",
@@ -52637,8 +52666,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 281,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2851,
   "before": [
    "    __int128 t;",
    "    long long r;",
@@ -52671,8 +52700,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 283,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2853,
   "before": [
    "    asm {",
    "        pceqw t, a, b",
@@ -52761,8 +52790,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 291,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2861,
   "before": [
    "    for (i = 0; i < s->count; i++) {",
    "        if (k6f0eq(k6f0and(s->mask, s->keys[i]), k6f0and(s->mask, key)))",
@@ -52796,8 +52825,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 294,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2864,
   "before": [
    "    }",
    "    return -1;",
@@ -52830,8 +52859,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 296,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2866,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -52864,8 +52893,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 298,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2868,
   "before": [
    "static inline void merge_flush_func_004046F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -52907,28 +52936,29 @@
    "#if 0 /* merge_units */",
    "extern __int128 g_AgentPartCache;",
    "#endif /* merge_units */",
-   "extern char g_AgentPartCache []; /* merge_units */",
    "#define g_AgentPartCache (*(__int128*)&g_AgentPartCache) /* merge_units */",
    "",
-   "extern __int128 D_0055DE00;",
    "extern __int128 D_00493A70[2];",
    "extern Key_4750 D_00493AE0;",
    "extern char D_004BE850[];",
    "int sprintf(char* d, const char* f, ...);",
+   "#if 0 /* merge_units */",
    "void cFileMan_EncodeFilename_charP_cHogFileR_bool(Hog_4750* h, char* name, int a, int b);",
+   "#endif /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "int cFileMan_Open(Hog_4750* h);",
    "#endif /* merge_units */",
-   "int cFileMan_Open(void*); /* merge_units */",
+   "",
    "",
    ""
   ],
   "after": [
    "",
    "#if 0 /* merge_units */",
-   "void SwapDependencies__7MonsterFR3SKLR8ManParts11(KState* s, KOut* out, short* sh, __int128 key, __int128 k);",
+   "int cFileMan_GetSize(Hog_4750* h);",
    "#endif /* merge_units */",
-   "void SwapDependencies__7MonsterFR3SKLR8ManParts11(); /* merge_units */",
+   "",
    ""
   ],
   "after_new": [
@@ -52936,16 +52966,16 @@
    "#if 0 /* merge_units */",
    "int cFileMan_GetSize(Hog_4750* h);",
    "#endif /* merge_units */",
-   "int cFileMan_GetSize(void*); /* merge_units */",
+   "",
    ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 344,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2915,
   "before": [
    "#endif /* merge_units */",
-   "int cFileMan_Open(void*); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -52959,7 +52989,7 @@
   ],
   "after": [
    "#endif /* merge_units */",
-   "void SwapDependencies__7MonsterFR3SKLR8ManParts11(); /* merge_units */",
+   "",
    "",
    "int FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(KState* s, int step, __int128 key, __int128 cmp, unsigned int start, int idx, int mode, int flag, KOut* out, short* sh)",
    "{",
@@ -52967,7 +52997,7 @@
   ],
   "after_new": [
    "#endif /* merge_units */",
-   "int cFileMan_GetSize(void*); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -52975,8 +53005,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 346,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2917,
   "before": [
    "",
    "",
@@ -52989,15 +53019,15 @@
    "void SwapDependencies__7MonsterFR3SKLR8ManParts11(); /* merge_units */"
   ],
   "new": [
-   "int cFileMan_GetSize(void*); /* merge_units */"
+   ""
   ],
   "after": [
    "",
-   "int FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(KState* s, int step, __int128 key, __int128 cmp, unsigned int start, int idx, int mode, int flag, KOut* out, short* sh)",
-   "{",
-   "    __int128 m50;",
-   "    __int128 mask;",
-   "    __int128 K;"
+   "",
+   "",
+   "int GetFileStreamMan(void);",
+   "void cFileStreamMan_StreamRequest(int q, Hog_4750* h, void* cb, Rec_4750* r, int a, int b, int c);",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "",
@@ -53005,18 +53035,18 @@
    "",
    "int GetFileStreamMan(void);",
    "void cFileStreamMan_StreamRequest(int q, Hog_4750* h, void* cb, Rec_4750* r, int a, int b, int c);",
-   "void Parts_PartStreamReturn(void);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 348,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2919,
   "before": [
    "",
    "#if 0 /* merge_units */",
    "int cFileMan_GetSize(Hog_4750* h);",
    "#endif /* merge_units */",
-   "int cFileMan_GetSize(void*); /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -53027,7 +53057,10 @@
    "",
    "int GetFileStreamMan(void);",
    "void cFileStreamMan_StreamRequest(int q, Hog_4750* h, void* cb, Rec_4750* r, int a, int b, int c);",
+   "#if 0 /* merge_units */",
    "void Parts_PartStreamReturn(void);",
+   "#endif /* merge_units */",
+   "",
    "",
    "/* 128-bit key helpers (MMI pand/por/pceqw), as in FindPart__7MonsterF1 */",
    "static inline __int128 k4750and(__int128 a, __int128 b) {",
@@ -53053,11 +53086,11 @@
   ],
   "after": [
    "{",
-   "    __int128 m50;",
-   "    __int128 mask;",
-   "    __int128 K;",
-   "    __int128 K2;",
-   "    __int128 v;"
+   "    __int128 t, r;",
+   "    asm {",
+   "        pand t, m, b",
+   "        pand r, m, a",
+   "        pceqw r, r, t"
   ],
   "after_new": [
    "{",
@@ -53069,8 +53102,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 376,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2950,
   "before": [
    "        ppach r, t, t",
    "    }",
@@ -53138,8 +53171,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 383,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2957,
   "before": [
    "    asm {",
    "        pand t, m, b",
@@ -53182,7 +53215,7 @@
    "}",
    "",
    "void Monster_LoadAPart(Cache_4750* c, __int128 key, Hog_4750* hog)",
-   "{ extern int cFileMan_Open(Hog_4750* h); extern int cFileMan_GetSize(Hog_4750* h); /* merge_units */",
+   "{ extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(Hog_4750* h, char* name, int a, int b); extern int cFileMan_Open(Hog_4750* h); extern int cFileMan_GetSize(Hog_4750* h); extern void Parts_PartStreamReturn(void); /* merge_units */",
    "    char buf[32];",
    "    char t[16];",
    "    unsigned int i;",
@@ -53200,10 +53233,10 @@
   "after": [
    "        }",
    "    }",
-   "    for (start = start0; start < s->count; start += step) {",
-   "        if (kmeq(m50, s->keys[start], mask) && !kmeq2(s->m30, s->keys[start], v)) {",
-   "            out[idx + 2].key = s->keys[start];",
-   "            sh[idx + 0x200] = s->tex[start].a;"
+   "    if (c->count < 0x300) {",
+   "        slot = c->count;",
+   "        c->count++;",
+   "    } else {"
   ],
   "after_new": [
    "        }",
@@ -53215,8 +53248,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 417,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 2991,
   "before": [
    "    for (i = 0; i < c->count; i++) {",
    "        if (k4750eq(k4750and(c->mask, c->keys[i]), k4750and(c->mask, key))) {",
@@ -53263,8 +53296,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 427,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3001,
   "before": [
    "        int j;",
    "        /* free-slot scan whose result is never used (kept: retail has the loop) */",
@@ -53350,8 +53383,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 472,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3046,
   "before": [
    "                c->recs[slot][lod].b6 = 0;",
    "                c->recs[slot][lod].b7 = 0;",
@@ -53382,8 +53415,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 474,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3048,
   "before": [
    "                c->recs[slot][lod].f8 = 0;",
    "                c->recs[slot][lod].fC = 0;",
@@ -53417,8 +53450,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 477,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3051,
   "before": [
    "        }",
    "        if (lod == 0) c->h210[slot] = 1;",
@@ -53452,8 +53485,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 480,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3054,
   "before": [
    "    /* dead copy of the \"_MAKE_BLA_NONE\" key into a local; retail keeps the store */",
    "    if (!queued) *(Key_4750*)t = D_00493AE0;",
@@ -53486,8 +53519,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 482,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3056,
   "before": [
    "}",
    "#undef g_AgentPartCache /* merge_units */",
@@ -53520,8 +53553,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 484,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3058,
   "before": [
    "static inline void merge_flush_func_00404750(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -53620,10 +53653,12 @@
    "extern char D_00571300 []; /* merge_units */",
    "#define D_00571300 (*(Reg_404AA0*)&D_00571300) /* merge_units */",
    "",
+   "",
    "extern char D_004BE858[];",
    "#if 0 /* merge_units */",
    "int cHogFile_GetBlockSize(Npc_404AA0* npc, int i);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -53637,6 +53672,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i);",
    "#endif /* merge_units */",
@@ -53645,9 +53681,8 @@
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
+   "",
    "int strcmp(const char* a, const char* b);",
-   "#endif /* merge_units */",
    "",
    "",
    "",
@@ -53656,6 +53691,7 @@
    "#if 0 /* merge_units */",
    "unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -53670,6 +53706,7 @@
    "",
    "",
    "",
+   "",
    "static inline __int128 k4AA0and(__int128 a, __int128 b) {",
    "    __int128 t;",
    "    asm { pand t, a, b }",
@@ -53677,11 +53714,11 @@
   ],
   "after": [
    "}",
-   "static inline int kmeq3(__int128 a, __int128 b, __int128 m) {",
-   "    __int128 x, y;",
+   "static inline int k4AA0eq(__int128 a, __int128 b) {",
+   "    __int128 t;",
    "    long long r;",
    "    asm {",
-   "        pand x, m, a"
+   "        pceqw t, a, b"
   ],
   "after_new": [
    "}",
@@ -53693,8 +53730,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 575,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3153,
   "before": [
    "",
    "static inline __int128 k4AA0and(__int128 a, __int128 b) {",
@@ -53729,8 +53766,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 579,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3157,
   "before": [
    "    return t;",
    "}",
@@ -53767,8 +53804,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 584,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3162,
   "before": [
    "    asm {",
    "        pceqw t, a, b",
@@ -53804,8 +53841,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 589,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3167,
   "before": [
    "}",
    "",
@@ -53830,7 +53867,7 @@
    "}",
    "static inline __int128 kmerge_00400F20(__int128 key, __int128 cmp, __int128 m) {",
    "    __int128 c, r, n;",
-   "    asm { pnor n, m, m"
+   "{ extern int cHogFile_GetBlockSize(Npc_404AA0* npc, int i); extern char* cHogFile_GetBlockName(Npc_404AA0* npc, int i); extern void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i); extern unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k); extern void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z); /* merge_units */"
   ],
   "after_new": [
    "    }",
@@ -53838,12 +53875,12 @@
    "}",
    "",
    "void Monster_LoadParts(Cache_404AA0* c, Npc_404AA0* npc)",
-   "{ extern int cHogFile_GetBlockSize(Npc_404AA0* npc, int i); extern char* cHogFile_GetBlockName(Npc_404AA0* npc, int i); extern void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i); extern int strcmp(const char* a, const char* b); extern unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k); extern void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z); /* merge_units */"
+   "{ extern int cHogFile_GetBlockSize(Npc_404AA0* npc, int i); extern char* cHogFile_GetBlockName(Npc_404AA0* npc, int i); extern void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i); extern unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k); extern void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z); /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 594,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3172,
   "before": [
    "    asm {",
    "        pceqw t, a, b",
@@ -53867,7 +53904,7 @@
   "new": [
    "",
    "void Monster_LoadParts(Cache_404AA0* c, Npc_404AA0* npc)",
-   "{ extern int cHogFile_GetBlockSize(Npc_404AA0* npc, int i); extern char* cHogFile_GetBlockName(Npc_404AA0* npc, int i); extern void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i); extern int strcmp(const char* a, const char* b); extern unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k); extern void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z); /* merge_units */",
+   "{ extern int cHogFile_GetBlockSize(Npc_404AA0* npc, int i); extern char* cHogFile_GetBlockName(Npc_404AA0* npc, int i); extern void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i); extern unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k); extern void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z); /* merge_units */",
    "    char* name;",
    "    unsigned int j;",
    "    int slot;",
@@ -53875,11 +53912,11 @@
   ],
   "after": [
    "    int n;",
-   "    for (n = 0; n < 32; n++) {",
-   "        char c = ((char*)&skl->attr[n].part)[9];",
-   "        if (c >= '0' && c <= '9') return c;",
-   "        t = (char*)&skl->attr[n].tex;",
-   "        c = t[9];"
+   "    char* ext;",
+   "    int i;",
+   "    int lod;",
+   "    j = c->count;",
+   "    n = npc->list->n;"
   ],
   "after_new": [
    "    int n;",
@@ -53891,10 +53928,10 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 602,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3180,
   "before": [
-   "{ extern int cHogFile_GetBlockSize(Npc_404AA0* npc, int i); extern char* cHogFile_GetBlockName(Npc_404AA0* npc, int i); extern void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i); extern int strcmp(const char* a, const char* b); extern unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k); extern void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z); /* merge_units */",
+   "{ extern int cHogFile_GetBlockSize(Npc_404AA0* npc, int i); extern char* cHogFile_GetBlockName(Npc_404AA0* npc, int i); extern void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i); extern unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k); extern void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z); /* merge_units */",
    "    char* name;",
    "    unsigned int j;",
    "    int slot;",
@@ -53999,8 +54036,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 630,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3208,
   "before": [
    "            m = c->mask;",
    "            o = c->m10;",
@@ -54036,8 +54073,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 635,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3213,
   "before": [
    "            }",
    "        } else if (strcmp(ext, D_004BE858) == 0 && a) {",
@@ -54089,8 +54126,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 654,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3232,
   "before": [
    "            c->recs[j][0].b6 = c->recs[j][1].b6;",
    "            c->recs[j][0].b7 = c->recs[j][1].b7;",
@@ -54121,8 +54158,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 656,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3234,
   "before": [
    "            c->recs[j][0].f8 = c->recs[j][1].f8;",
    "            c->recs[j][0].fC = c->recs[j][1].fC;",
@@ -54156,8 +54193,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 659,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3237,
   "before": [
    "    }",
    "    c->fC8 = c->count;",
@@ -54190,8 +54227,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 661,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3239,
   "before": [
    "}",
    "#undef D_00571300 /* merge_units */",
@@ -54224,8 +54261,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 663,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3241,
   "before": [
    "static inline void merge_flush_func_00404AA0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -54268,7 +54305,7 @@
    "} Monster_00401290;",
    "void DELAY_DELETE_ARRAY(void* p);",
    "#if 0 /* merge_units */",
-   "void Monster_FindTheTexture(Monster_00401290* s, __int128 key, manAttribs* a, short* pa, short* pb, unsigned int sex, char race);"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "    __int128 names[0x300];",
@@ -54276,12 +54313,12 @@
    "};",
    "",
    "extern \"C\" {",
-   "extern __int128 D_005716E0;"
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 677,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3255,
   "before": [
    "struct Cache {",
    "    char pad0[0xC8];",
@@ -54300,34 +54337,35 @@
    "};",
    "",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "extern __int128 D_005716E0;"
   ],
   "after": [
-   "#if 0 /* merge_units */",
-   "void Monster_FindTheTexture(Monster_00401290* s, __int128 key, manAttribs* a, short* pa, short* pb, unsigned int sex, char race);",
    "#endif /* merge_units */",
-   "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
+   "#define D_005716E0 (*(__int128*)&D_005716E0) /* merge_units */",
    "",
-   "static inline __int128 kor_00401290(__int128 a, __int128 b) { asm { por b, a, b } return b; }"
-  ],
-  "after_new": [
    "#if 0 /* merge_units */",
    "void cFileMan_ctor_void(Res* r);",
+   "#endif /* merge_units */"
+  ],
+  "after_new": [
    "#endif /* merge_units */",
-   "void cFileMan_ctor_void(void*); /* merge_units */",
-   "namespace mu_func_00404D90 { extern \"C\" void cFileMan_ctor_void(Res* r); } /* merge_units */",
-   "#define cFileMan_ctor_void mu_func_00404D90::cFileMan_ctor_void /* merge_units */"
+   "#define D_005716E0 (*(__int128*)&D_005716E0) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "void cFileMan_ctor_void(Res* r);",
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 683,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3265,
   "before": [
-   "    Slot slots[0x100][2];",
-   "};",
-   "",
-   "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "extern __int128 D_005716E0;",
+   "#endif /* merge_units */",
+   "#define D_005716E0 (*(__int128*)&D_005716E0) /* merge_units */",
+   "",
    "#if 0 /* merge_units */"
   ],
   "old": [
@@ -54338,28 +54376,28 @@
   ],
   "after": [
    "#endif /* merge_units */",
-   "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
    "",
    "static inline __int128 kor_00401290(__int128 a, __int128 b) { asm { por b, a, b } return b; }",
+   "",
    "static inline __int128 kor2(__int128 a, __int128 b) { __int128 r; asm { por r, b, a } return r; }",
    "static inline int kmeq_00401290(__int128 a, __int128 b, __int128 m) {"
   ],
   "after_new": [
    "#endif /* merge_units */",
-   "void cFileMan_ctor_void(void*); /* merge_units */",
    "namespace mu_func_00404D90 { extern \"C\" void cFileMan_ctor_void(Res* r); } /* merge_units */",
    "#define cFileMan_ctor_void mu_func_00404D90::cFileMan_ctor_void /* merge_units */",
+   "",
    "",
    ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 685,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3267,
   "before": [
+   "#endif /* merge_units */",
+   "#define D_005716E0 (*(__int128*)&D_005716E0) /* merge_units */",
    "",
-   "extern \"C\" {",
-   "extern __int128 D_005716E0;",
    "#if 0 /* merge_units */",
    "void cFileMan_ctor_void(Res* r);",
    "#endif /* merge_units */"
@@ -54368,36 +54406,35 @@
    "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */"
   ],
   "new": [
-   "void cFileMan_ctor_void(void*); /* merge_units */",
    "namespace mu_func_00404D90 { extern \"C\" void cFileMan_ctor_void(Res* r); } /* merge_units */",
    "#define cFileMan_ctor_void mu_func_00404D90::cFileMan_ctor_void /* merge_units */"
   ],
   "after": [
    "",
-   "static inline __int128 kor_00401290(__int128 a, __int128 b) { asm { por b, a, b } return b; }",
-   "static inline __int128 kor2(__int128 a, __int128 b) { __int128 r; asm { por r, b, a } return r; }",
-   "static inline int kmeq_00401290(__int128 a, __int128 b, __int128 m) {",
-   "    __int128 y;",
-   "    long long x;"
+   "",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "void Libc_Strcpy(char* d, const char* s);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void Libc_Strcpy(char* d, const char* s);",
-   "#endif /* merge_units */"
+   "void Libc_Strcpy(char* d, const char* s);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 689,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3271,
   "before": [
    "void cFileMan_ctor_void(Res* r);",
    "#endif /* merge_units */",
-   "void cFileMan_ctor_void(void*); /* merge_units */",
    "namespace mu_func_00404D90 { extern \"C\" void cFileMan_ctor_void(Res* r); } /* merge_units */",
    "#define cFileMan_ctor_void mu_func_00404D90::cFileMan_ctor_void /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -54426,13 +54463,14 @@
    "",
    "",
    "",
+   "",
    "void Libc_Strcat(char* d, const char* s);",
    "#if 0 /* merge_units */",
    "void cFileMan_EncodeFilename_charP_cFileIOP_bool(Res* r, char* name, int a, int b);",
    "#endif /* merge_units */",
-   "void cFileMan_EncodeFilename_charP_cFileIOP_bool(void*, void*, int, int); /* merge_units */",
    "namespace mu_func_00404D90 { extern \"C\" void cFileMan_EncodeFilename_charP_cFileIOP_bool(Res* r, char* name, int a, int b); } /* merge_units */",
    "#define cFileMan_EncodeFilename_charP_cFileIOP_bool mu_func_00404D90::cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -54441,6 +54479,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_00404D90 { extern \"C\" void* GetFileStreamMan(void); } /* merge_units */",
    "#define GetFileStreamMan mu_func_00404D90::GetFileStreamMan /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -54454,6 +54493,7 @@
    "",
    "",
    "",
+   "",
    "void* cFileMan_dtor(void* r, short flags);",
    "",
    "",
@@ -54461,11 +54501,11 @@
   ],
   "after": [
    "}",
-   "static inline int kmeq2_00401290(__int128 a, __int128 b, __int128 m) {",
-   "    __int128 y;",
-   "    long long x;",
-   "    asm {",
-   "        pand x, m, a"
+   "",
+   "/* quad/byte clear loop with addi counters and hand-placed nops (retail shape); no C equivalent */",
+   "static inline void MemClear(void* d0, int n0)",
+   "{",
+   "    int n = n0;"
   ],
   "after_new": [
    "}",
@@ -54477,8 +54517,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 733,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3318,
   "before": [
    "",
    "void* cFileMan_dtor(void* r, short flags);",
@@ -54551,8 +54591,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 768,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3353,
   "before": [
    "        sb $zero, 0(dst)",
    "        bgtz n, bytes",
@@ -54591,8 +54631,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 769,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3354,
   "before": [
    "        bgtz n, bytes",
    "        addiu dst, dst, 1",
@@ -54627,8 +54667,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 773,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3358,
   "before": [
    "    }",
    "}",
@@ -54706,8 +54746,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 789,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3374,
   "before": [
    "        for (k = 1; k > 0; k--) {",
    "            if (c->slots[i][k].stream != c->slots[i][k - 1].stream && c->slots[i][k].stream) {",
@@ -54740,8 +54780,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 791,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3376,
   "before": [
    "                name[0xE] = '0' + k;",
    "                cFileMan_EncodeFilename_charP_cFileIOP_bool(&r, name, 0, 0);",
@@ -54764,30 +54804,30 @@
   "after": [
    "    }",
    "}",
+   "#undef D_005716E0 /* merge_units */",
    "#undef Monster_FindTheTexture /* merge_units */",
    "static inline void merge_flush_func_00401290(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00401290 */"
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "    }",
    "}",
+   "#undef D_005716E0 /* merge_units */",
    "#undef cFileMan_ctor_void /* merge_units */",
    "#undef Libc_Strcpy /* merge_units */",
-   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
-   "#undef GetFileStreamMan /* merge_units */"
+   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 801,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3387,
   "before": [
-   "        }",
    "        MemClear(&c->slots[i][0], 16);",
    "        c->names[i] = D_005716E0;",
    "        cFileMan_dtor(&r, -1);",
    "    }",
-   "}"
+   "}",
+   "#undef D_005716E0 /* merge_units */"
   ],
   "old": [
    "#undef Monster_FindTheTexture /* merge_units */",
@@ -54807,7 +54847,7 @@
    "",
    "/* merge_units: begin func_00401570 */",
    "#pragma push /* merge_units */",
-   "/* Monster_FindNextSamePart (00401570) - manUtils.cc; badSex=0 initialised before mask build steers mask temp to t0; (int) casts on top assignment defeat CSE */"
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -54815,12 +54855,12 @@
    "",
    "/* merge_units: begin func_00404FD0 */",
    "#pragma push /* merge_units */",
-   "#include \"canonical_key_copy.h\""
+   "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 808,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3394,
   "before": [
    "#undef Libc_Strcpy /* merge_units */",
    "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
@@ -54839,22 +54879,22 @@
    "",
    "/* merge_units: begin func_00401570 */",
    "#pragma push /* merge_units */",
-   "/* Monster_FindNextSamePart (00401570) - manUtils.cc; badSex=0 initialised before mask build steers mask temp to t0; (int) casts on top assignment defeat CSE */",
-   "",
-   "typedef struct Monster_00401570 {"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00404FD0 { extern \"C\" int cMemMan_Deallocate(...); } /* merge_units */"
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_00404FD0 */",
    "#pragma push /* merge_units */",
-   "#include \"canonical_key_copy.h\"",
-   "",
-   "/* library prototypes shared by the blocks below (C linkage) */"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00404FD0 { extern \"C\" int cMemMan_Deallocate(...); } /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 810,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3396,
   "before": [
    "#undef GetFileStreamMan /* merge_units */",
    "#undef cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode /* merge_units */",
@@ -54871,31 +54911,31 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "/* Monster_FindNextSamePart (00401570) - manUtils.cc; badSex=0 initialised before mask build steers mask temp to t0; (int) casts on top assignment defeat CSE */",
-   "",
-   "typedef struct Monster_00401570 {",
-   "    __int128 blank;",
-   "    __int128 none;"
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00404FD0 { extern \"C\" int cMemMan_Deallocate(...); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Deallocate mu_func_00404FD0::cMemMan_Deallocate /* merge_units */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#include \"canonical_key_copy.h\"",
-   "",
-   "/* library prototypes shared by the blocks below (C linkage) */",
-   "#include \"SFOLobby_helpers.h\"",
-   ""
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00404FD0 { extern \"C\" int cMemMan_Deallocate(...); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cMemMan_Deallocate mu_func_00404FD0::cMemMan_Deallocate /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 812,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3403,
   "before": [
-   "static inline void merge_flush_func_00404D90(void) {} /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00404FD0 { extern \"C\" int cMemMan_Deallocate(...); } /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00404D90 */",
-   "",
-   "/* merge_units: begin func_00404FD0 */",
-   "#pragma push /* merge_units */"
+   "#define cMemMan_Deallocate mu_func_00404FD0::cMemMan_Deallocate /* merge_units */"
   ],
   "old": [
    "/* Monster_FindNextSamePart (00401570) - manUtils.cc; badSex=0 initialised before mask build steers mask temp to t0; (int) casts on top assignment defeat CSE */",
@@ -54928,9 +54968,9 @@
    "#if 0 /* merge_units */",
    "void Monster_FindTheTexture(Monster_00401570* s, __int128 key, manAttribs* a, short* pa, short* pb, unsigned int sex, char race);",
    "#endif /* merge_units */",
-   "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
    "",
-   "static inline __int128 kor_00401570(__int128 a, __int128 b) { asm { por b, a, b } return b; }"
+   "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
+   ""
   ],
   "after_new": [
    "#if 0 /* merge_units */",
@@ -54942,8 +54982,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 818,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3409,
   "before": [
    "#include \"canonical_key_copy.h\"",
    "",
@@ -54960,11 +55000,11 @@
   ],
   "after": [
    "#endif /* merge_units */",
+   "",
    "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
    "",
    "static inline __int128 kor_00401570(__int128 a, __int128 b) { asm { por b, a, b } return b; }",
-   "static inline int kmeq_00401570(__int128 a, __int128 b, __int128 m) {",
-   "    __int128 y;"
+   "static inline int kmeq_00401570(__int128 a, __int128 b, __int128 m) {"
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -54972,19 +55012,19 @@
    "",
    "",
    "",
-   "#pragma cplusplus on"
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 820,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3412,
   "before": [
-   "/* library prototypes shared by the blocks below (C linkage) */",
    "#include \"SFOLobby_helpers.h\"",
    "",
    "#if 0 /* merge_units */",
    "int sprintf(void *, const void *, ...);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   ""
   ],
   "old": [
    "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */"
@@ -55008,14 +55048,14 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 821,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3413,
   "before": [
-   "#include \"SFOLobby_helpers.h\"",
    "",
    "#if 0 /* merge_units */",
    "int sprintf(void *, const void *, ...);",
    "#endif /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -55084,15 +55124,11 @@
    "    MC_File sub0;",
    "} MC_State;",
    "extern \"C\" {",
-   "extern unsigned char g_ProfileLockEnabled;",
-   "extern int g_ProfileLockDepth;",
-   "void Alloc_Lock(int id);",
-   "void EnableIntc(int id);",
-   "extern int g_TextureMgr;",
    "#if 0 /* merge_units */",
    "extern int D_00571300;",
    "#endif /* merge_units */",
    "#define D_00571300 (*(int*)&D_00571300) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -55102,14 +55138,12 @@
    "namespace mu_func_00404FD0 { extern \"C\" void cFileMan_ctor_void(MC_File* f); } /* merge_units */",
    "#define cFileMan_ctor_void mu_func_00404FD0::cFileMan_ctor_void /* merge_units */",
    "",
-   "",
-   "",
-   "void* cFileMan_dtor(void* f, short del);",
    "#if 0 /* merge_units */",
    "void cFileMan_EncodeFilename_charP_cFileIOP_bool(MC_File* f, char* name, int a, int b);",
    "#endif /* merge_units */",
    "namespace mu_func_00404FD0 { extern \"C\" void cFileMan_EncodeFilename_charP_cFileIOP_bool(MC_File* f, char* name, int a, int b); } /* merge_units */",
    "#define cFileMan_EncodeFilename_charP_cFileIOP_bool mu_func_00404FD0::cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -55121,11 +55155,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(void* m, MC_File* f, int a);",
    "#endif /* merge_units */",
    "namespace mu_func_00404FD0 { extern \"C\" void cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(void* m, MC_File* f, int a); } /* merge_units */",
    "#define cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode mu_func_00404FD0::cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -55135,11 +55171,11 @@
   ],
   "after": [
    "}",
-   "int Monster_FindNextSamePart(Monster_00401570* self, int direction, __int128 fullPartName, unsigned int partNumber, unsigned int bodyPart, unsigned int sex, unsigned int race, SKL* skl, ManParts* parts)",
+   "/* Mesh/texture cache destructor: releases cached LOD meshes and textures, frees buffers. */",
+   "MC_State* Monster_dtor(MC_State* s, short del)",
    "{",
-   "    __int128 badSex = 0;",
-   "    __int128 mask = kpair(0xFFFFFFFF0000LL, 0xFFFFFFFFFF00LL);",
-   "    partNumber += direction;"
+   "    MC_File fm;",
+   "    char name[32];"
   ],
   "after_new": [
    "}",
@@ -55151,8 +55187,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 903,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3491,
   "before": [
    "",
    "",
@@ -55186,8 +55222,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 906,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3494,
   "before": [
    "void operator_delete(void* p);",
    "MC_State* Monster_dtor(MC_State* s, short del);",
@@ -55252,8 +55288,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 925,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3513,
   "before": [
    "                if (h != l[-1].h && h != 0) {",
    "                    name[14] = j + '0';",
@@ -55291,8 +55327,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 931,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3519,
   "before": [
    "            if (s->lods[i][0].h) {",
    "                name[14] = '0';",
@@ -55354,8 +55390,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 948,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3536,
   "before": [
    "            }",
    "            {",
@@ -55387,8 +55423,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 949,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3537,
   "before": [
    "            {",
    "                /* loading the library first orders lui before the index add */",
@@ -55439,21 +55475,21 @@
    "    return -1;",
    "}",
    "#undef Monster_FindTheTexture /* merge_units */",
-   "static inline void merge_flush_func_00401570(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "static inline void merge_flush_func_00401570(void) {} /* merge_units */"
   ],
   "after_new": [
    "    }",
    "    return s;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef D_00571300 /* merge_units */",
-   "#undef cFileMan_ctor_void /* merge_units */"
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef D_00571300 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 984,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3572,
   "before": [
    "        cFileMan_dtor(&fm, -1);",
    "        cFileMan_dtor((char*)s + 0x134AC, -1);",
@@ -55471,23 +55507,23 @@
   "after": [
    "}",
    "#undef Monster_FindTheTexture /* merge_units */",
+   "#undef cMemMan_Deallocate /* merge_units */",
    "static inline void merge_flush_func_00401570(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00401570 */",
-   ""
+   "/* merge_units: end func_00401570 */"
   ],
   "after_new": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Deallocate /* merge_units */",
    "#undef D_00571300 /* merge_units */",
    "#undef cFileMan_ctor_void /* merge_units */",
-   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
-   "#undef GetFileStreamMan /* merge_units */"
+   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 986,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3574,
   "before": [
    "        cFileMan_dtor((char*)s + 0x13410, -1);",
    "        if (del > 0)",
@@ -55502,6 +55538,7 @@
   ],
   "new": [
    "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cMemMan_Deallocate /* merge_units */",
    "#undef D_00571300 /* merge_units */",
    "#undef cFileMan_ctor_void /* merge_units */",
    "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
@@ -55511,11 +55548,11 @@
   ],
   "after": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00401570 */",
+   "/* merge_units: end func_00404FD0 */",
    "",
-   "/* merge_units: begin func_00401970 */",
+   "/* merge_units: begin func_004053B0 */",
    "#pragma push /* merge_units */",
-   "/* Monster_FindNextPart (00401970) - manUtils.cc; sibling of FindNextSamePart (00401570) */"
+   "/* 0x004053B0 Monster_MonsterInit (mw38). Quad copies use lq/sq GCC asm; operator= decl order"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -55523,12 +55560,12 @@
    "",
    "/* merge_units: begin func_004053B0 */",
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */"
+   "/* 0x004053B0 Monster_MonsterInit (mw38). Quad copies use lq/sq GCC asm; operator= decl order"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 994,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3583,
   "before": [
    "#undef cFileMan_ctor_void /* merge_units */",
    "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
@@ -55547,22 +55584,22 @@
    "",
    "/* merge_units: begin func_00401970 */",
    "#pragma push /* merge_units */",
-   "/* Monster_FindNextPart (00401970) - manUtils.cc; sibling of FindNextSamePart (00401570) */",
-   "",
-   "typedef struct Monster_00401970 {"
+   "/* 0x004053B0 Monster_MonsterInit (mw38). Quad copies use lq/sq GCC asm; operator= decl order",
+   "   reproduces the dead duplicate addiu pair. Empty asm barrier (no code) keeps axis on the stack. */",
+   "#pragma cplusplus on"
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_004053B0 */",
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_004053B0 { extern \"C\" int sprintf(void *, const void *, ...); } /* merge_units */"
+   "/* 0x004053B0 Monster_MonsterInit (mw38). Quad copies use lq/sq GCC asm; operator= decl order",
+   "   reproduces the dead duplicate addiu pair. Empty asm barrier (no code) keeps axis on the stack. */",
+   "#pragma cplusplus on"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 996,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3585,
   "before": [
    "#undef GetFileStreamMan /* merge_units */",
    "#undef cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode /* merge_units */",
@@ -55579,24 +55616,24 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "/* Monster_FindNextPart (00401970) - manUtils.cc; sibling of FindNextSamePart (00401570) */",
-   "",
-   "typedef struct Monster_00401970 {",
-   "    __int128 blank;",
-   "    __int128 none;"
+   "/* 0x004053B0 Monster_MonsterInit (mw38). Quad copies use lq/sq GCC asm; operator= decl order",
+   "   reproduces the dead duplicate addiu pair. Empty asm barrier (no code) keeps axis on the stack. */",
+   "#pragma cplusplus on",
+   "#pragma always_inline on",
+   "#pragma inline_depth(8)"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_004053B0 { extern \"C\" int sprintf(void *, const void *, ...); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define sprintf mu_func_004053B0::sprintf /* merge_units */"
+   "/* 0x004053B0 Monster_MonsterInit (mw38). Quad copies use lq/sq GCC asm; operator= decl order",
+   "   reproduces the dead duplicate addiu pair. Empty asm barrier (no code) keeps axis on the stack. */",
+   "#pragma cplusplus on",
+   "#pragma always_inline on",
+   "#pragma inline_depth(8)"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 998,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3587,
   "before": [
    "static inline void merge_flush_func_00404FD0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -55628,11 +55665,6 @@
    "} Monster_00401970;"
   ],
   "new": [
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_004053B0 { extern \"C\" int sprintf(void *, const void *, ...); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define sprintf mu_func_004053B0::sprintf /* merge_units */",
    "/* 0x004053B0 Monster_MonsterInit (mw38). Quad copies use lq/sq GCC asm; operator= decl order",
    "   reproduces the dead duplicate addiu pair. Empty asm barrier (no code) keeps axis on the stack. */",
    "#pragma cplusplus on",
@@ -55655,11 +55687,11 @@
   ],
   "after": [
    "#if 0 /* merge_units */",
-   "void Monster_FindTheTexture(Monster_00401970* s, __int128 key, manAttribs* a, short* pa, short* pb, unsigned int sex, char race);",
+   "void cFileMan_ctor_void(File* f);",
    "#endif /* merge_units */",
-   "#define Monster_FindTheTexture(a0, a1, a2, a3, a4, a5, a6) (Monster_FindTheTexture((Monster *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
-   "",
-   "static inline __int128 kor_00401970(__int128 a, __int128 b) { asm { por b, a, b } return b; }"
+   "namespace mu_func_004053B0 { extern \"C\" void cFileMan_ctor_void(File* f); } /* merge_units */",
+   "#define cFileMan_ctor_void mu_func_004053B0::cFileMan_ctor_void /* merge_units */",
+   ""
   ],
   "after_new": [
    "#if 0 /* merge_units */",
@@ -55671,8 +55703,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1023,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3607,
   "before": [
    "struct File {",
    "    int x0;",
@@ -55705,8 +55737,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1025,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3609,
   "before": [
    "    char name[0x9C];",
    "};",
@@ -55727,21 +55759,21 @@
    "static inline __int128 kor_00401970(__int128 a, __int128 b) { asm { por b, a, b } return b; }",
    "static inline int kmeq_00401970(__int128 a, __int128 b, __int128 m) {",
    "    __int128 y;",
-   "    long long x;",
-   "    asm {"
+   "",
+   "    long long x;"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "#if 0 /* merge_units */",
-   "void cFileMan_EncodeFilename_charP_cFileIOP_bool(File* f, const char* path, int a, int b);"
+   "",
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1028,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3612,
   "before": [
    "#if 0 /* merge_units */",
    "void cFileMan_ctor_void(File* f);",
@@ -55765,11 +55797,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cFileMan_EncodeFilename_charP_cFileIOP_bool(File* f, const char* path, int a, int b);",
    "#endif /* merge_units */",
    "namespace mu_func_004053B0 { extern \"C\" void cFileMan_EncodeFilename_charP_cFileIOP_bool(File* f, const char* path, int a, int b); } /* merge_units */",
    "#define cFileMan_EncodeFilename_charP_cFileIOP_bool mu_func_004053B0::cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -55782,7 +55816,13 @@
    "",
    "",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "void cFileMan_Close(File* f);",
+   "#endif /* merge_units */",
+   "namespace mu_func_004053B0 { extern \"C\" void cFileMan_Close(File* f); } /* merge_units */",
+   "#define cFileMan_Close mu_func_004053B0::cFileMan_Close /* merge_units */",
+   "",
    "void* cFileMan_dtor(void* f, short flags);",
    "",
    "",
@@ -55795,8 +55835,18 @@
    "    float m1E0[3][4];",
    "};",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "void Monster_ReadSortTable(Man*, const char*);",
+   "#endif /* merge_units */",
+   "namespace mu_func_004053B0 { extern \"C\" void Monster_ReadSortTable(Man*, const char*); } /* merge_units */",
+   "#define Monster_ReadSortTable mu_func_004053B0::Monster_ReadSortTable /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void Monster_LoadLights(Man*, const char*, void*, M*);",
+   "#endif /* merge_units */",
+   "namespace mu_func_004053B0 { extern \"C\" void Monster_LoadLights(Man*, const char*, void*, M*); } /* merge_units */",
+   "#define Monster_LoadLights mu_func_004053B0::Monster_LoadLights /* merge_units */",
+   "",
    "void cMatrix_Rotate(M*, M*);",
    "M* cMatrix_ctor_cMatrixR(M* d, const M* s);",
    "M* cMatrix_Transpose(M* m);",
@@ -55808,17 +55858,30 @@
    "",
    "",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "char* cFileMan_Read_void(File*);",
+   "#endif /* merge_units */",
+   "namespace mu_func_004053B0 { extern \"C\" char* cFileMan_Read_void(File*); } /* merge_units */",
+   "#define cFileMan_Read_void mu_func_004053B0::cFileMan_Read_void /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void SKL_ConvertSKL(void*, char*, int);",
+   "#endif /* merge_units */",
+   "namespace mu_func_004053B0 { extern \"C\" void SKL_ConvertSKL(void*, char*, int); } /* merge_units */",
+   "#define SKL_ConvertSKL mu_func_004053B0::SKL_ConvertSKL /* merge_units */",
+   "",
    "extern const char D_004BE860[];",
    "extern const char D_004BE880[];",
    "extern const char D_004BE8A0[];",
    "extern const char D_004BE8C0[];",
    "extern const char D_004BE8E0[];",
    "extern const char D_004BE770[];",
+   "#if 0 /* merge_units */",
    "extern char D_00493A60;",
-   "extern char D_0055D510[];",
-   "extern char D_0055D950[];",
+   "#endif /* merge_units */",
+   "#define D_00493A60 (*(char*)&D_00493A60) /* merge_units */",
+   "",
    "}",
    "static inline void RotMul(M* a, const V& ax, float ang) { M rot; cMatrix_ctor_void(&rot); cMatrix_SetWithAxisAngle(&rot, ax.x, ax.y, ax.z, ang); cMatrix_Rotate(a, &rot); }",
    "static inline M* TransCopy(M* d, const M* s) { M tmp; return cMatrix_ctor_cMatrixR(d, cMatrix_Transpose(cMatrix_ctor_cMatrixR(&tmp, s))); }",
@@ -55888,24 +55951,24 @@
   ],
   "after": [
    "    }",
-   "    return x == -1;",
    "}",
-   "static inline int kmeq2_00401970(__int128 a, __int128 b, __int128 m) {",
-   "    __int128 y;",
-   "    long long x;"
+   "#pragma pop",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cFileMan_ctor_void /* merge_units */",
+   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */"
   ],
   "after_new": [
    "    }",
    "}",
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef sprintf /* merge_units */",
-   "#undef cFileMan_ctor_void /* merge_units */"
+   "#undef cFileMan_ctor_void /* merge_units */",
+   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1152,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3767,
   "before": [
    "        }",
    "        int size = cFileMan_GetSize(&f);",
@@ -55922,22 +55985,22 @@
    "}",
    "static inline int kmeq2_00401970(__int128 a, __int128 b, __int128 m) {",
    "    __int128 y;",
-   "    long long x;",
    "    asm {",
-   "        pand x, m, a"
+   "        pand x, m, a",
+   "#undef cFileMan_Open /* merge_units */"
   ],
   "after_new": [
    "}",
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef sprintf /* merge_units */",
    "#undef cFileMan_ctor_void /* merge_units */",
-   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */"
+   "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
+   "#undef cFileMan_Open /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1153,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3768,
   "before": [
    "        int size = cFileMan_GetSize(&f);",
    "        SKL_ConvertSKL(D_0055D950, cFileMan_Read_void(&f), size);",
@@ -55959,11 +56022,16 @@
   "new": [
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef sprintf /* merge_units */",
    "#undef cFileMan_ctor_void /* merge_units */",
    "#undef cFileMan_EncodeFilename_charP_cFileIOP_bool /* merge_units */",
    "#undef cFileMan_Open /* merge_units */",
+   "#undef cFileMan_Close /* merge_units */",
+   "#undef Monster_ReadSortTable /* merge_units */",
+   "#undef Monster_LoadLights /* merge_units */",
    "#undef cFileMan_GetSize /* merge_units */",
+   "#undef cFileMan_Read_void /* merge_units */",
+   "#undef SKL_ConvertSKL /* merge_units */",
+   "#undef D_00493A60 /* merge_units */",
    "static inline void merge_flush_func_004053B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_004053B0 */",
@@ -55987,18 +56055,18 @@
    "#pragma inline_bottom_up on",
    "typedef unsigned long u64;",
    "typedef __int128 u128;",
-   "struct cVector {",
+   "struct cVector_00405660 {",
    "    float x, y, z, w;",
-   "    cVector() {}",
-   "    cVector(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }",
-   "    cVector(const cVector& o) { __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(this), \"r\"(&o) : \"memory\"); }",
-   "    cVector& operator=(const cVector& o) { void* xx = this; __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
+   "    cVector_00405660() {}",
+   "    cVector_00405660(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }",
+   "    cVector_00405660(const cVector_00405660& o) { __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(this), \"r\"(&o) : \"memory\"); }",
+   "    cVector_00405660& operator=(const cVector_00405660& o) { void* xx = this; __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
    "} __attribute__((aligned(16)));",
    "struct cBox {",
-   "    cVector min, max;",
-   "    void Reset() { min = cVector(3.4028235e38f, 3.4028235e38f, 3.4028235e38f, 1.0f); max = cVector(-3.4028235e38f, -3.4028235e38f, -3.4028235e38f, 1.0f); }",
-   "    void Extend(const cVector& p) {",
-   "        cVector* lo = &min; cVector* hi = &max; const cVector* pp = &p;",
+   "    cVector_00405660 min, max;",
+   "    void Reset() { min = cVector_00405660(3.4028235e38f, 3.4028235e38f, 3.4028235e38f, 1.0f); max = cVector_00405660(-3.4028235e38f, -3.4028235e38f, -3.4028235e38f, 1.0f); }",
+   "    void Extend(const cVector_00405660& p) {",
+   "        cVector_00405660* lo = &min; cVector_00405660* hi = &max; const cVector_00405660* pp = &p;",
    "        asm {",
    "            lqc2 vf1, 0(lo)",
    "            lqc2 vf2, 0(hi)",
@@ -56011,24 +56079,24 @@
   ],
   "after": [
    "    }",
-   "    return x == -1;",
-   "}",
-   "static inline __int128 kmerge_00401970(__int128 key, __int128 cmp, __int128 m) {",
-   "    __int128 c, r, n;",
-   "    asm { pnor n, m, m"
+   "};",
+   "struct S16 { char c[16]; } __attribute__((aligned(16)));",
+   "struct Monster_00405660 {",
+   "    u128 blank, none, RACE_MASK, SEX_MASK, LEFT_MASK, NAME_MASK, SUB_MASK, TYPE_MASK, LOD_MASK, FULL_MASK, NAMEL_MASK, X_MASK;",
+   "    unsigned int monsterPartCount, monsterHandFaceCount, monsterCoreCount, manTexCount, texCoreCount;"
   ],
   "after_new": [
    "    }",
    "};",
    "struct S16 { char c[16]; } __attribute__((aligned(16)));",
-   "struct Monster {",
+   "struct Monster_00405660 {",
    "    u128 blank, none, RACE_MASK, SEX_MASK, LEFT_MASK, NAME_MASK, SUB_MASK, TYPE_MASK, LOD_MASK, FULL_MASK, NAMEL_MASK, X_MASK;",
    "    unsigned int monsterPartCount, monsterHandFaceCount, monsterCoreCount, manTexCount, texCoreCount;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1205,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3825,
   "before": [
    "            vmini.xyz vf1, vf1, vf3",
    "            vmax.xyz vf2, vf2, vf3",
@@ -56051,7 +56119,7 @@
   "new": [
    "};",
    "struct S16 { char c[16]; } __attribute__((aligned(16)));",
-   "struct Monster {",
+   "struct Monster_00405660 {",
    "    u128 blank, none, RACE_MASK, SEX_MASK, LEFT_MASK, NAME_MASK, SUB_MASK, TYPE_MASK, LOD_MASK, FULL_MASK, NAMEL_MASK, X_MASK;",
    "    unsigned int monsterPartCount, monsterHandFaceCount, monsterCoreCount, manTexCount, texCoreCount;",
    "    u128* savedPartNames;",
@@ -56068,12 +56136,18 @@
    "#define D_00571300 (*(int*)&D_00571300) /* merge_units */",
    "",
    "",
+   "",
    "extern char D_00571304[];",
    "extern char D_004BE900[];",
-   "extern cVector* D_00571484;",
-   "extern cVector D_00571570[];",
+   "extern cVector_00405660* D_00571484;",
+   "extern cVector_00405660 D_00571570[];",
    "extern cBox D_005716C0;",
+   "#if 0 /* merge_units */",
    "void cFileMan_ctor_void(void*);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00405660 { extern \"C\" void cFileMan_ctor_void(void*); } /* merge_units */",
+   "#define cFileMan_ctor_void mu_func_00405660::cFileMan_ctor_void /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "void strCpyPad(void*, int, void*);",
    "#endif /* merge_units */",
@@ -56081,34 +56155,34 @@
    "#define strCpyPad mu_func_00405660::strCpyPad /* merge_units */",
    "",
    "",
-   "Monster* Monster_ctor(Monster* self);"
+   ""
   ],
   "after": [
+   "Monster_00405660* Monster_ctor(Monster_00405660* self);",
    "}",
-   "static inline __int128 kmergeB(__int128 key, __int128 cmp, __int128 m) {",
-   "    __int128 c, r, n;",
-   "    asm { pand c, cmp, m",
-   " pnor n, m, m",
-   " pand r, key, n"
+   "static inline u128 kfrom_00405660(u64 v) { u128 r; asm { pcpyld r, zero, v } return r; }",
+   "static inline u128 kpair_00405660(u64 hi, u128 lo) { u128 r; asm { pcpyld r, hi, lo } return r; }",
+   "static inline u128 kinto(u128 hi, long lo) { asm { pcpyld hi, hi, lo } return hi; }",
+   "Monster_00405660* Monster_ctor(Monster_00405660* self)"
   ],
   "after_new": [
+   "Monster_00405660* Monster_ctor(Monster_00405660* self);",
    "}",
-   "static inline u128 kfrom(u64 v) { u128 r; asm { pcpyld r, zero, v } return r; }",
-   "static inline u128 kpair(u64 hi, u128 lo) { u128 r; asm { pcpyld r, hi, lo } return r; }",
+   "static inline u128 kfrom_00405660(u64 v) { u128 r; asm { pcpyld r, zero, v } return r; }",
+   "static inline u128 kpair_00405660(u64 hi, u128 lo) { u128 r; asm { pcpyld r, hi, lo } return r; }",
    "static inline u128 kinto(u128 hi, long lo) { asm { pcpyld hi, hi, lo } return hi; }",
-   "Monster* Monster_ctor(Monster* self)",
-   "{"
+   "Monster_00405660* Monster_ctor(Monster_00405660* self)"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1239,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3866,
   "before": [
-   "namespace mu_func_00405660 { extern \"C\" void strCpyPad(void*, int, void*); } /* merge_units */",
    "#define strCpyPad mu_func_00405660::strCpyPad /* merge_units */",
    "",
    "",
-   "Monster* Monster_ctor(Monster* self);",
+   "",
+   "Monster_00405660* Monster_ctor(Monster_00405660* self);",
    "}"
   ],
   "old": [
@@ -56121,10 +56195,10 @@
    "    return r;"
   ],
   "new": [
-   "static inline u128 kfrom(u64 v) { u128 r; asm { pcpyld r, zero, v } return r; }",
-   "static inline u128 kpair(u64 hi, u128 lo) { u128 r; asm { pcpyld r, hi, lo } return r; }",
+   "static inline u128 kfrom_00405660(u64 v) { u128 r; asm { pcpyld r, zero, v } return r; }",
+   "static inline u128 kpair_00405660(u64 hi, u128 lo) { u128 r; asm { pcpyld r, hi, lo } return r; }",
    "static inline u128 kinto(u128 hi, long lo) { asm { pcpyld hi, hi, lo } return hi; }",
-   "Monster* Monster_ctor(Monster* self)",
+   "Monster_00405660* Monster_ctor(Monster_00405660* self)",
    "{",
    "    S16 blankName;",
    "    S16 noneName;",
@@ -56146,67 +56220,68 @@
    "    noneName = D_00493AD0;",
    "    self->none = *(u128*)&noneName;",
    "    RACE_MASK1 = 0xFF00;",
-   "    self->RACE_MASK = kpair(RACE_MASK1, (u128)0);",
+   "    self->RACE_MASK = kpair_00405660(RACE_MASK1, (u128)0);",
    "    SEX_MASK2 = 0xFF;",
-   "    self->SEX_MASK = kfrom(SEX_MASK2);",
+   "    self->SEX_MASK = kfrom_00405660(SEX_MASK2);",
    "    LEFT_MASK2 = 0xFF0000000000;",
-   "    self->LEFT_MASK = kfrom(LEFT_MASK2);",
+   "    self->LEFT_MASK = kfrom_00405660(LEFT_MASK2);",
    "    NAME_MASK2 = 0xFFFFFFFF00;",
-   "    self->NAME_MASK = kfrom(NAME_MASK2);",
+   "    self->NAME_MASK = kfrom_00405660(NAME_MASK2);",
    "    SUB_MASK1 = 0xFF;",
    "    SUB_MASK2 = 0xFFFF000000000000;",
-   "    self->SUB_MASK = kpair(SUB_MASK1, SUB_MASK2);",
+   "    self->SUB_MASK = kpair_00405660(SUB_MASK1, SUB_MASK2);",
    "    TYPE_MASK1 = 0xFFFFFFFF0000;",
    "    TYPE_MASK2 = 0;",
-   "    self->TYPE_MASK = kpair(TYPE_MASK1, TYPE_MASK2);",
+   "    self->TYPE_MASK = kpair_00405660(TYPE_MASK1, TYPE_MASK2);",
    "    LOD_MASK1 = 0xFF00FFFFFFFFFFFF;",
    "    LOD_MASK2 = 0xFFFFFFFFFFFFFFFF;",
-   "    self->LOD_MASK = kpair(LOD_MASK1, LOD_MASK2);",
+   "    self->LOD_MASK = kpair_00405660(LOD_MASK1, LOD_MASK2);",
    "    self->FULL_MASK = kinto(SEX_MASK2, (long)0xFFFF00FFFFFFFF00);",
    "    NAMEL_MASK2 = 0xFFFFFFFFFF00;",
-   "    self->NAMEL_MASK = kfrom(NAMEL_MASK2);",
+   "    self->NAMEL_MASK = kfrom_00405660(NAMEL_MASK2);",
    "    X_MASK2 = 0xFFFFFF00;",
-   "    self->X_MASK = kfrom(X_MASK2);",
+   "    self->X_MASK = kfrom_00405660(X_MASK2);",
    "    D_00571300 = 1;",
    "    strCpyPad(D_00571304, 0xF, D_004BE900);",
    "    D_00571484 = D_00571570;",
-   "    cVector boneScale(1.0f, 1.0f, 1.0f, 1.0f);",
+   "    cVector_00405660 boneScale(1.0f, 1.0f, 1.0f, 1.0f);",
    "    for (j = 0; j < 21; j++) D_00571570[j] = boneScale;",
    "    D_005716C0.Reset();",
-   "    D_005716C0.Extend(cVector(0.0f, 0.0f, 0.0f, 0.0f));",
+   "    D_005716C0.Extend(cVector_00405660(0.0f, 0.0f, 0.0f, 0.0f));",
    "    return self;"
   ],
   "after": [
    "}",
-   "#if 0 /* merge_units */",
-   "void SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(Monster_00401970* self, SKL* skl, ManParts* parts, __int128 oldPart, __int128 newPart, unsigned int sex, unsigned int race);",
-   "#endif /* merge_units */",
-   "#define SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(a0, a1, a2, a3, a4, a5, a6) (SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi((Monster_00401290 *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
-   ""
+   "#undef D_00571300 /* merge_units */",
+   "#undef cFileMan_ctor_void /* merge_units */",
+   "#undef strCpyPad /* merge_units */",
+   "static inline void merge_flush_func_00405660(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "}",
    "#undef D_00571300 /* merge_units */",
+   "#undef cFileMan_ctor_void /* merge_units */",
    "#undef strCpyPad /* merge_units */",
    "static inline void merge_flush_func_00405660(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00405660 */"
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1294,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3921,
   "before": [
-   "    cVector boneScale(1.0f, 1.0f, 1.0f, 1.0f);",
+   "    cVector_00405660 boneScale(1.0f, 1.0f, 1.0f, 1.0f);",
    "    for (j = 0; j < 21; j++) D_00571570[j] = boneScale;",
    "    D_005716C0.Reset();",
-   "    D_005716C0.Extend(cVector(0.0f, 0.0f, 0.0f, 0.0f));",
+   "    D_005716C0.Extend(cVector_00405660(0.0f, 0.0f, 0.0f, 0.0f));",
    "    return self;",
    "}"
   ],
   "old": [],
   "new": [
    "#undef D_00571300 /* merge_units */",
+   "#undef cFileMan_ctor_void /* merge_units */",
    "#undef strCpyPad /* merge_units */",
    "static inline void merge_flush_func_00405660(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -56220,99 +56295,99 @@
    "extern char D_004BE920[];"
   ],
   "after": [
-   "#if 0 /* merge_units */",
-   "void SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(Monster_00401970* self, SKL* skl, ManParts* parts, __int128 oldPart, __int128 newPart, unsigned int sex, unsigned int race);",
-   "#endif /* merge_units */",
-   "#define SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(a0, a1, a2, a3, a4, a5, a6) (SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi((Monster_00401290 *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
    "",
-   "int Monster_FindNextPart(Monster_00401970* self, int direction, __int128 fullPartName, unsigned int partNumber, unsigned int bodyPart, unsigned int sex, unsigned int race, SKL* skl, ManParts* parts)"
+   "extern char D_0057124C[];",
+   "#if 0 /* merge_units */",
+   "extern int SKL_FindSex(HM_Pack* p);",
+   "#endif /* merge_units */",
+   ""
   ],
   "after_new": [
-   "#if 0 /* merge_units */",
-   "extern char g_AgentPartCache[];",
-   "#endif /* merge_units */",
-   "#define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */",
    "",
-   "extern char D_0057124C[];"
+   "extern char D_0057124C[];",
+   "#if 0 /* merge_units */",
+   "extern int SKL_FindSex(HM_Pack* p);",
+   "#endif /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1307,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3935,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct HM_Pair { __int128 a; __int128 b; } HM_Pair;",
    "typedef struct HM_Pack { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; HM_Pair pairs[32]; } HM_Pack;",
    "extern char D_004BE910[];",
    "extern char D_004BE920[];",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "old": [
    "void SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(Monster_00401970* self, SKL* skl, ManParts* parts, __int128 oldPart, __int128 newPart, unsigned int sex, unsigned int race);"
   ],
   "new": [
-   "extern char g_AgentPartCache[];"
+   "extern char D_0057124C[];"
   ],
   "after": [
-   "#endif /* merge_units */",
-   "#define SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(a0, a1, a2, a3, a4, a5, a6) (SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi((Monster_00401290 *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */",
-   "",
-   "int Monster_FindNextPart(Monster_00401970* self, int direction, __int128 fullPartName, unsigned int partNumber, unsigned int bodyPart, unsigned int sex, unsigned int race, SKL* skl, ManParts* parts)",
-   "{",
-   "    __int128 badSex = 0;"
-  ],
-  "after_new": [
-   "#endif /* merge_units */",
-   "#define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */",
-   "",
-   "extern char D_0057124C[];",
-   "extern int Libc_Strncmp(const char* a, const char* b, int n);",
-   "extern int SKL_FindSex(HM_Pack* p);"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1309,
-  "before": [
-   "typedef struct HM_Pack { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; HM_Pair pairs[32]; } HM_Pack;",
-   "extern char D_004BE910[];",
-   "extern char D_004BE920[];",
    "#if 0 /* merge_units */",
-   "extern char g_AgentPartCache[];",
-   "#endif /* merge_units */"
-  ],
-  "old": [
-   "#define SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(a0, a1, a2, a3, a4, a5, a6) (SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi((Monster_00401290 *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */"
-  ],
-  "new": [
-   "#define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */"
-  ],
-  "after": [
+   "extern int SKL_FindSex(HM_Pack* p);",
+   "#endif /* merge_units */",
    "",
-   "int Monster_FindNextPart(Monster_00401970* self, int direction, __int128 fullPartName, unsigned int partNumber, unsigned int bodyPart, unsigned int sex, unsigned int race, SKL* skl, ManParts* parts)",
-   "{",
-   "    __int128 badSex = 0;",
-   "    __int128 search;",
-   "    partNumber += direction;"
+   "#if 0 /* merge_units */",
+   "extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg);"
   ],
   "after_new": [
-   "",
-   "extern char D_0057124C[];",
-   "extern int Libc_Strncmp(const char* a, const char* b, int n);",
+   "#if 0 /* merge_units */",
    "extern int SKL_FindSex(HM_Pack* p);",
+   "#endif /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1311,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3937,
   "before": [
+   "typedef struct HM_Pack { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; HM_Pair pairs[32]; } HM_Pack;",
+   "extern char D_004BE910[];",
    "extern char D_004BE920[];",
-   "#if 0 /* merge_units */",
-   "extern char g_AgentPartCache[];",
+   "",
+   "extern char D_0057124C[];",
+   "#if 0 /* merge_units */"
+  ],
+  "old": [
+   "#define SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(a0, a1, a2, a3, a4, a5, a6) (SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi((Monster_00401290 *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */"
+  ],
+  "new": [
+   "extern int SKL_FindSex(HM_Pack* p);"
+  ],
+  "after": [
    "#endif /* merge_units */",
-   "#define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg);",
+   "#endif /* merge_units */",
+   ""
+  ],
+  "after_new": [
+   "#endif /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg);",
+   "#endif /* merge_units */",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3935,
+  "before": [
+   "#pragma push /* merge_units */",
+   "typedef struct HM_Pair { __int128 a; __int128 b; } HM_Pair;",
+   "typedef struct HM_Pack { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; HM_Pair pairs[32]; } HM_Pack;",
+   "extern char D_004BE910[];",
+   "extern char D_004BE920[];",
    ""
   ],
   "old": [
@@ -56374,15 +56449,18 @@
   ],
   "new": [
    "extern char D_0057124C[];",
-   "extern int Libc_Strncmp(const char* a, const char* b, int n);",
+   "#if 0 /* merge_units */",
    "extern int SKL_FindSex(HM_Pack* p);",
+   "#endif /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg);",
    "#endif /* merge_units */",
    "",
+   "",
    "/* Requests the hard mesh (slot 2) when asked, then every pair's part mesh; returns the part count. */",
    "int SKL_LoadSKLParts(HM_Pack* p, int hard, void* arg)",
-   "{ extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg); /* merge_units */",
+   "{ extern int SKL_FindSex(HM_Pack* p); extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg); /* merge_units */",
    "    int i;",
    "    if (hard) {",
    "        if (Libc_Strncmp((char*)&p->q20 + 1, D_004BE910, 4) == 0) {",
@@ -56397,11 +56475,11 @@
   ],
   "after": [
    "        }",
-   "    }    return -1;",
-   "}",
-   "#undef Monster_FindTheTexture /* merge_units */",
-   "#undef SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi /* merge_units */",
-   "static inline void merge_flush_func_00401970(void) {} /* merge_units */"
+   "    }",
+   "    for (i = 0; p->pairs[i].a; i++)",
+   "        Monster_LoadAPart(g_AgentPartCache, p->pairs[i].a, D_0057124C, arg);",
+   "    return i;",
+   "}"
   ],
   "after_new": [
    "        }",
@@ -56413,8 +56491,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1333,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 3960,
   "before": [
    "            if (SKL_FindSex(p) == 0)",
    "                *(char*)&p->q20 = '2';",
@@ -56433,7 +56511,6 @@
    "    return i;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef g_AgentPartCache /* merge_units */",
    "static inline void merge_flush_func_00405940(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00405940 */",
@@ -56462,12 +56539,12 @@
    "extern char D_004BE938[];",
    "extern char D_004BE940[];",
    "extern A60Hog* D_00571248;",
-   "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
    "#if 0 /* merge_units */",
    "void cMemMan_Deallocate(int pool, void* p, char* file, int line);",
    "#endif /* merge_units */",
    "namespace mu_func_00405A60 { extern \"C\" void cMemMan_Deallocate(int pool, void* p, char* file, int line); } /* merge_units */",
    "#define cMemMan_Deallocate mu_func_00405A60::cMemMan_Deallocate /* merge_units */",
+   "",
    "",
    "",
    "void cHogFile_OpenHog(A60Hog* h, A60Hog* t, int a, int b);",
@@ -56478,7 +56555,6 @@
    "namespace mu_func_00405A60 { extern \"C\" char* cHogFile_GetBlockName(A60Hog* h, int i); } /* merge_units */",
    "#define cHogFile_GetBlockName mu_func_00405A60::cHogFile_GetBlockName /* merge_units */",
    "",
-   "int Libc_Strncmp(const char* a, const char* b, int n);",
    "",
    "void SKL_HideLockedTex(A60Obj* o, void* list, __int128* keys, int n);",
    "void SKL_UpgradeSmallPatch(A60Obj* o, int idx, __int128* keys, int n);",
@@ -56536,11 +56612,11 @@
   ],
   "after": [
    "}",
-   "#undef Monster_FindTheTexture /* merge_units */",
-   "#undef SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi /* merge_units */",
-   "static inline void merge_flush_func_00401970(void) {} /* merge_units */",
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef cHogFile_GetBlockName /* merge_units */",
+   "static inline void merge_flush_func_00405A60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00401970 */"
+   "/* merge_units: end func_00405A60 */"
   ],
   "after_new": [
    "}",
@@ -56552,8 +56628,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1440,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 4065,
   "before": [
    "    if (k2 != -1) SKL_UpgradeBigPatch(o, k2, keys, count);",
    "    {",
@@ -56582,8 +56658,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/manUtils_2.c",
-  "line": 1444,
+  "file": "src/Libs/SFOLib/Source/manUtils.c",
+  "line": 4069,
   "before": [
    "    }",
    "}",
@@ -399730,7 +399806,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 118,
+  "line": 124,
   "before": [
    "    extern char D_004BE648[]; extern char D_004BE650[]; extern char D_004BE658[]; extern char D_004BE660[]; extern char D_004BE668[]; extern char D_004BE670[];",
    "    extern char D_004BE678[]; extern char D_004BE680[]; extern char D_004BE688[]; extern char D_004BE690[]; extern char D_004BE698[]; extern char D_004BE6A0[];",
@@ -399746,6 +399822,8 @@
    "#pragma opt_propagation off",
    "#define ComparePartName(label, count) (partName = p + 1, Libc_Strncmp(label, partName, count))",
    "#else",
+   "",
+   "#undef ComparePartName /* merge_units */",
    "#define ComparePartName(label, count) Libc_Strncmp(label, p + 1, count)",
    "#endif"
   ],
@@ -399768,7 +399846,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 131,
+  "line": 139,
   "before": [
    "void Parts_SetTypeFlag(SkmPkt* b, int a, int c)",
    "{",
@@ -399863,7 +399941,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/manUtils.c",
-  "line": 167,
+  "line": 175,
   "before": [
    "    if (ComparePartName(D_004BE710, 9) == 0) { kind = 0x14; flag = 0x80; }",
    "    if (ComparePartName(D_004BE720, 9) == 0 || ComparePartName(D_004BE730, 9) == 0 ||",

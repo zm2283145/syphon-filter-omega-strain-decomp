@@ -1,5 +1,21 @@
 # Game source consolidation handoff · December 10, 2026
 
+## manUtils join; two merge_units declaration fixes (claude-merge-4)
+
+Two `tools/merge_units.py` changes for the recurring `cMemMan_Deallocate` conflicts. Each changes only the merged text; every join still has to pass the byte check.
+
+- A C block's unprototyped `int cMemMan_Deallocate();` that a later C++ block inherits as a namespace redeclaration is now written `int cMemMan_Deallocate(...)`. In C++, `()` means no parameters, so the four-argument calls failed with "does not match mu_<block>::cMemMan_Deallocate()" (manUtils, MovieSubtitles_4, NPCInfoObject_16, particle_3).
+- The void-to-value upgrade (vu1) is skipped when a header that the group includes declares the function `void` and also uses it. `tstr_types.h` does this in `TStr_Free`, so the upgraded `int` prototype gave "illegal function overloading" (guiManager_4).
+
+Tests: `tests/test_merge_knr_header_void.py` (6 tests; the old tool fails them).
+
+Join: manUtils with manUtils_2 (manUtils: 3 to 2 files). `region_retarget.py --base ce40b40b` moved Korean hunks 1029 and 7057-7059. There are now 3,140 report units. US, PAL and Korean results and both replays are unchanged.
+
+These now compile but stay separate:
+- guiManager_4 with guiManager_3: region_retarget refuses it because Korean hunk 750 (guiManager_3.c:328) has no rebuilt context.
+- MovieSubtitles_4 with MovieSubtitles_2: the join gates, but PAL hunks 51 and 54 in MovieSubtitles_2 go stale ("not found" in the replay). This is the same problem as MovieSubtitles with MovieSubtitles_2.
+- NPCInfoObject_16: the code is now 0x20 bytes shorter than the units.
+
 ## _copyRefImage relocations in the comparison target (claude-merge-3)
 
 A fresh US report now reads 14,348 / 14,348 functions. `_copyRefImage`

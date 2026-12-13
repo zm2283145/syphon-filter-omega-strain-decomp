@@ -313,7 +313,10 @@ How each block is put together:
   that uses the function without declaring it (it relied on the earlier
   block's declaration in its own file) gets the same redeclaration, but only
   if every use is inside a function definition. A file-scope macro might
-  define the function.
+  define the function. When the carried prototype was written in a C block
+  with an empty parameter list (`int f();`, any arguments in C), the C++
+  namespace declaration is written `int f(...)`, because `()` means no
+  parameters in C++ (manUtils, cMemMan_Deallocate).
 - **Assembler-label aliases** (GCC kinds only; the last form tried for a
   gcc/gcc29/gcc296 group). GCC rejects a block-scope `extern` whose type
   conflicts with a visible file-scope declaration, so LOCAL cannot help in C.
@@ -369,7 +372,11 @@ How each block is put together:
   type (a pointer to a block type becomes `void *`). Calls that discard the
   result compile the same, as does a definition that never sets it, and the
   other blocks then use the result (through a call macro if their parameters
-  differ).
+  differ). The upgrade is not made when a header included by one of the blocks
+  declares the function `void` and also uses it (for example in an inline
+  function, as `tstr_types.h` does with `cMemMan_Deallocate`): that declaration
+  cannot be renamed away, so the upgraded type would conflict with it. The
+  blocks then call the void function (guiManager).
 - **Header redeclaring a function** (an earlier block declared it with
   another prototype; C++ rejects the pair as "illegal function
   overloading"): when the header only declares the function (no definition,

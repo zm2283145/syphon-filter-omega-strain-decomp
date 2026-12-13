@@ -1317,7 +1317,6 @@
   "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_10": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/manUtils_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget": "cwps2-3.0b38",
@@ -1478,7 +1477,6 @@
   "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model_5": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_manager_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextListWidget": "cwps2-3.0b38",
@@ -1549,5 +1547,6 @@
   "main/ska/ska_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/particle_3": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/particle_3": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38"
 }

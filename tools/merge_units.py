@@ -968,6 +968,26 @@ def void_upgrades(chunks):
             if n in voids and len(r) == 1 and None not in r and n not in defined}
 
 
+def header_voids(chunks, unit_dir, names):
+    """The names among names that a header included by one of the chunks declares
+    with a void result and also names elsewhere (outside its #defines), e.g. in an
+    inline function, so that header_conflicts cannot rename its declaration away."""
+    out, seen = set(), set()
+    for c in chunks if names else ():
+        for m in re.finditer(r'^\s*#\s*include\s*"([^"]+)"', c.text, re.M):
+            path = HEADERS.resolve(m.group(1), unit_dir)
+            if path is None or path in seen:
+                continue
+            seen.add(path)
+            body = "\n".join(it.text for it in split_items(header_text(path))
+                             if not (it.pp and it.kind == "define"))
+            for n in names - out:
+                if re.search(r"\bvoid\s+" + re.escape(n) + r"\s*\(", body) \
+                        and len(re.findall(r"\b" + re.escape(n) + r"\b", body)) > 1:
+                    out.add(n)
+    return out
+
+
 def c_text(vals):
     """Tokens joined back into readable C: `void* f(void* p, short d)`."""
     t = " ".join(vals)
@@ -1392,6 +1412,12 @@ def local_ok(it, p, cxx, in_c, here):
     return not in_c and '"C"' not in [v for _, v in it.s]
 
 
+def knr_variadic(decl, name):
+    """A C prototype with an empty parameter list (`int f()`, any arguments in C) as a
+    C++ declaration that still accepts any arguments (`int f(...)`); others unchanged."""
+    return re.sub(r"\b(" + re.escape(name) + r")\s*\(\s*\)", r"\1(...)", decl, count=1)
+
+
 def cxx_local(it, name, label):
     """A C++ block's own extern "C" prototype of name, in a namespace of the block,
     and a macro that makes the block's uses of name refer to it (MW accepts the
@@ -1478,6 +1504,11 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     if kr:
         chunks = anon_tags(chunks, kr)
     upgrades = void_upgrades(chunks) if cast else {}
+    for n in header_voids(chunks, unit_dir, set(upgrades)):
+        # a header the group includes declares it void and also uses it, so that
+        # declaration cannot be renamed away (header_conflicts): an upgraded result
+        # type would only conflict with it; the blocks keep calling the void function
+        del upgrades[n]
     for k, r in list(kr.items()):
         if r == "void" and k[1] in upgrades:
             # the void definition takes the upgraded result (see void_upgrades): so
@@ -1515,6 +1546,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     obj_carried = {}  # object -> object macro of the latest block that declared it with one
     file_obj = {}  # (merged source file, object) -> macro of the file's first block declaring it
     local_carried = {}  # function -> prototype the latest block redeclared it with (cast=LOCAL)
+    local_c = set()  # functions whose local_carried prototype was written in a C block
     hdr_cast = {}  # function -> (pointer type, signature) of a header declaration renamed away
     hdr_types = []
     for c in chunks:
@@ -1651,6 +1683,10 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 continue  # e.g. a macro at file scope that defines the function
             use = uses[0][1]
             if use:
+                if n in local_c:
+                    # a C block's unprototyped `T f()` means any arguments; in the C++
+                    # namespace declaration `()` would mean none, so it becomes `T f(...)`
+                    d = knr_variadic(d, n)
                 fake = SimpleNamespace(text=d)
                 block.append(f"#pragma push {TAG}\n#pragma cplusplus on {TAG}\n"
                              + cxx_local(fake, n, c.label).split("\n")[0]
@@ -2025,7 +2061,9 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 local_carried.pop(n, None)
         carried.update(block_mac)
         local_carried.update({n: d for n, d in block_local.items() if n not in c.disabled})
+        local_c.update(n for n in block_local if n not in c.disabled)
         local_carried.update({n: d for n, d in block_local_x.items() if n not in c.disabled})
+        local_c.difference_update(n for n in block_local_x if n not in c.disabled)
         hdr_cast.update(block_hdr)
         for n in block_objs:
             obj_carried.pop(n, None)

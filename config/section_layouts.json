@@ -3138,15 +3138,6 @@
       "D_004BE190"
     ]
   },
-  "Libs/SFOLib/Source/manUtils": {
-    "merge_data/d_004BE770": [
-      "@4140"
-    ],
-    "merge_data/d_004BE820": [
-      "@5054",
-      "@5055"
-    ]
-  },
   "Libs/SFOLib/Source/guiTextEditWidget": {
     "merge_data/d_004BF150": [
       "D_004BF150",
@@ -4560,6 +4551,15 @@
     ],
     "merge_data/d_004BCF98": [
       "D_004BCF98"
+    ]
+  },
+  "Libs/SFOLib/Source/manUtils": {
+    "merge_data/d_004BE770": [
+      "@4140"
+    ],
+    "merge_data/d_004BE820": [
+      "@5054",
+      "@5055"
     ]
   }
 }

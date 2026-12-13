@@ -11,6 +11,8 @@
 | Safe tool joins: game, humanIk, playerControls, main/human | 271 | 214 | 57 | 509 | 238 |
 | SFOLib ska, man and collision joins | 271 | 214 | 57 | 498 | 227 |
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
+| manUtils | 271 | 214 | 57 | 495 | 224 |
+| manUtils | 271 | 214 | 57 | 495 | 224 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -25,7 +27,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 281 |
-| SFOLib | 72 | 28 | 191 |
+| SFOLib | 72 | 28 | 190 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -34,8 +36,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 214 |
-| 2 | 8 |
-| 3 | 15 |
+| 2 | 9 |
+| 3 | 14 |
 | 4–5 | 22 |
 | 6–9 | 7 |
 | 10 or more | 5 |
@@ -82,7 +84,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
-| `Libs/SFOLib/Source/manUtils` | 6 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
 | `SFOGame/Source/gameCamera` | 7 | 3 |
@@ -94,6 +95,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/playerControls` | 11 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 2 |
+| `Libs/SFOLib/Source/manUtils` | 6 | 2 |
 | `Libs/SFOLib/Source/message` | 2 | 2 |
 | `Libs/SFOLib/Source/texman` | 7 | 2 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 2 |
@@ -421,7 +423,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### Libs/SFOLib/Source/manUtils
 
 - `src/Libs/SFOLib/Source/manUtils.c`
-- `src/Libs/SFOLib/Source/manUtils_2.c`
 - `src/Libs/SFOLib/Source/manUtils_6.c`
 
 ### Libs/SFOLib/Source/materialProperties

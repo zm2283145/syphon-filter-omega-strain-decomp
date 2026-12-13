@@ -1,3 +1,11 @@
+/*
+ * SFOGame/Source/GuiSlideShow: 2 files, 003292C0-00329860
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin func_003292C0 */
+#pragma push /* merge_units */
 /* std_vector_imp_Slide_insert: vector<T>::insert(pos, n, value) for a 0x2C-byte element holding two strings
  * (copy-constructed by std_basic_string_char_char_traits_char_ctor_basicstringR); same shape as std_vector_imp_GuiAnimationTrack_insert. */
 #pragma cplusplus on
@@ -11,7 +19,13 @@ extern char D_004B88C0[];
 void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s);
 E_3292C0* std_copy_backward_Slide_copy_backward(E_3292C0* first, E_3292C0* last, E_3292C0* result);
 void std_fill_n_Slide_int_fill_n(E_3292C0* p, unsigned int n, const E_3292C0* v);
+#if 0 /* merge_units */
 void std_swap_vectordeleterR_vectordeleterR_26(V_3292C0* a, V_3292C0* b);
+#endif /* merge_units */
+struct PtrVec; /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_26(PtrVec* a, PtrVec* b); /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_26(a0, a1) (std_swap_vectordeleterR_vectordeleterR_26((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
+
 void std_vector_deleter_Slide_dtor(void* v, short f);
 }
 
@@ -107,3 +121,36 @@ extern "C" void std_vector_imp_Slide_insert(V_3292C0* v, T* pos, unsigned int n,
         std_vector_deleter_Slide_dtor(&tmp, -1);
     }
 }
+#undef std_swap_vectordeleterR_vectordeleterR_26 /* merge_units */
+static inline void merge_flush_func_003292C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003292C0 */
+
+/* merge_units: begin func_00329860 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+
+void std_swap_vectordeleterR_vectordeleterR_26(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+static inline void merge_flush_func_00329860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00329860 */

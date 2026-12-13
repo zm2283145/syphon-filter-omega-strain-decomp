@@ -25,6 +25,7 @@
 | claude-tool-1: MovieSubtitles parts | 271 | 214 | 57 | 488 | 217 |
 | claude-tool-1: MemCard_5 into MemCard_3 | 271 | 214 | 57 | 487 | 216 |
 | claude-attr-1: AgentData tail orphans | 271 | 213 | 58 | 489 | 218 |
+| claude-attr-1: gameobj, GuiSlideShow, NetMsgThrottle orphans | 271 | 211 | 60 | 493 | 222 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -38,8 +39,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 123 | 28 | 284 |
-| SFOLib | 72 | 28 | 181 |
+| SFOGame | 122 | 29 | 287 |
+| SFOLib | 71 | 29 | 182 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -47,10 +48,10 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 213 |
-| 2 | 12 |
+| 1 | 211 |
+| 2 | 13 |
 | 3 | 16 |
-| 4–5 | 19 |
+| 4–5 | 20 |
 | 6–9 | 6 |
 | 10 or more | 5 |
 
@@ -88,6 +89,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/gameFrontEnd` | 6 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
 | `SFOGame/Source/humanAnimData` | 7 | 4 |
+| `SFOGame/Source/NetMsgThrottle` | 3 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 3 |
@@ -104,6 +106,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
+| `Libs/SFOLib/Source/gameobj` | 6 | 2 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 2 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
@@ -113,7 +116,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 2 |
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
-| `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
+| `SFOGame/Source/GuiSlideShow` | 2 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
 | `SFOGame/Source/playerControls` | 11 | 2 |
 
@@ -137,7 +140,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/fileman` | 1 | `src/Libs/SFOLib/Source/fileman.c` |
 | `Libs/SFOLib/Source/font` | 1 | `src/Libs/SFOLib/Source/font.c` |
 | `Libs/SFOLib/Source/fstream` | 2 | `src/Libs/SFOLib/Source/fstream.c` |
-| `Libs/SFOLib/Source/gameobj` | 6 | `src/Libs/SFOLib/Source/gameobj.c` |
 | `Libs/SFOLib/Source/GenInfoObject` | 9 | `src/Libs/SFOLib/Source/GenInfoObject.c` |
 | `Libs/SFOLib/Source/globalization` | 4 | `src/Libs/SFOLib/Source/globalization.c` |
 | `Libs/SFOLib/Source/gobj` | 1 | `src/Libs/SFOLib/Source/gobj.c` |
@@ -275,7 +277,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/GuiQuickChat` | 1 | `src/SFOGame/Source/GuiQuickChat.c` |
 | `SFOGame/Source/GuiRanks` | 1 | `src/SFOGame/Source/GuiRanks.c` |
 | `SFOGame/Source/GuiRatings` | 2 | `src/SFOGame/Source/GuiRatings.c` |
-| `SFOGame/Source/GuiSlideShow` | 2 | `src/SFOGame/Source/GuiSlideShow.c` |
 | `SFOGame/Source/GuiSubTitleDisplay` | 4 | `src/SFOGame/Source/GuiSubTitleDisplay.c` |
 | `SFOGame/Source/GuiTitleScreen` | 2 | `src/SFOGame/Source/GuiTitleScreen.c` |
 | `SFOGame/Source/GuiWeaponDisplay` | 3 | `src/SFOGame/Source/GuiWeaponDisplay.c` |
@@ -366,6 +367,11 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/DME_3.c`
 - `src/Libs/SFOLib/Source/DME_5.c`
 - `src/Libs/SFOLib/Source/DME_7.c`
+
+### Libs/SFOLib/Source/gameobj
+
+- `src/Libs/SFOLib/Source/gameobj.c`
+- `src/Libs/SFOLib/Source/gameobj_2.c`
 
 ### Libs/SFOLib/Source/GobjMan
 
@@ -625,6 +631,11 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/main/GuiScoresEquip/GuiScoresEquip_2.c`
 - `src/main/GuiScoresEquip/GuiScoresEquip.c`
 
+### SFOGame/Source/GuiSlideShow
+
+- `src/SFOGame/Source/GuiSlideShow.c`
+- `src/SFOGame/Source/GuiSlideShow_2.c`
+
 ### SFOGame/Source/GuiStartMenu
 
 - `src/SFOGame/Source/GuiStartMenu.c`
@@ -704,6 +715,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 ### SFOGame/Source/NetMsgThrottle
 
+- `src/SFOGame/Source/NetMsgThrottle_2.c`
+- `src/SFOGame/Source/NetMsgThrottle_3.c`
 - `src/SFOGame/Source/NetMsgThrottle.c`
 - `src/main/NetMsgThrottle/NetMsgThrottle.c`
 

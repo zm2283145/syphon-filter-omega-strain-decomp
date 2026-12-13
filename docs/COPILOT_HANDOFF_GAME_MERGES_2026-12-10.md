@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## gameobj, GuiSlideShow and NetMsgThrottle orphans attributed (claude-attr-1, 2026-12-13)
+
+Eight `src/main/func_*.c` units moved into their modules and merged: `Libs/SFOLib/Source/gameobj` (4 units, 0x397400-0x3976C0, one part), `SFOGame/Source/GuiSlideShow` (0x3292C0, 0x329860, one part `GuiSlideShow_2`), `SFOGame/Source/NetMsgThrottle` (0x471AA0, 0x471B00, two parts). This overrules orph1 (Dec 4) in two places. GuiSlideShow, not GuiKeyboard: the functions are `vector<GuiSlideShow::Slide>` instantiations, matched by name in both prototypes. NetMsgThrottle, not inventory: the `cArray<cInventory::tRecord>` dtor's prototype twin has NetMsgThrottle.cc's own DWARF, and inventory.cc ends at 0x471A9C. The six String helper units between GuiSlideShow's part and `GuiSlideShow_2` (0x328830-0x3291D0) are still unattributed, so the GuiSlideShow.cc range was not extended over them.
+
 ## AgentData tail orphans attributed (claude-attr-1, 2026-12-13)
 
 35 `src/main/func_*.c` units at 0x339880-0x33C11C (vector/deleter/cArray instantiations of AgentData's types) moved into `SFOGame/Source/AgentData/` and merged by merge_units into `AgentData_2` ... `AgentData_7` (6 parts; units 3,128 -> 3,099). The AgentData part with region hunks was skipped. `config/tu_ranges.txt` extends AgentData.cc to 0x33C118 and ends NetGrenadeMsg.cc at 0x27C324 (the rest is EE-GCC netcnfif code). Mechanism note: a single moved unit next to a skipped (region-hunked) part keeps its `func_` name; merge_units renames lone units only inside a run it regroups. Left out: the 123-file humanAnimData / gameCameraCollision run (the prototype evidence is mixed: gameCameraCollision.cc has its own DWARF cSka template instantiations and most direct callers of the contested copies), the GuiLobbyScreen pair at 0x33C120 (RatingRecord code that may belong to AgentData) and the three netcnfif functions graded NetGrenadeMsg.

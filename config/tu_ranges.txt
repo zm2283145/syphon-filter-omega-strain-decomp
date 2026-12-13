@@ -171,7 +171,7 @@
 0x003780D0 0x0037FC9C Libs/SFOLib/Source/xlib.cc
 0x0037FCA0 0x0038365C Libs/SFOLib/Source/texman.cc
 0x00383660 0x0039237C Libs/SFOLib/Source/man.cc
-0x00392380 0x0039649C Libs/SFOLib/Source/gameobj.cc
+0x00392380 0x003976C0 Libs/SFOLib/Source/gameobj.cc
 0x00397840 0x003A611C Libs/SFOLib/Source/particle.cc
 0x003A6120 0x003A6ACC Libs/SFOLib/Source/libinit.c
 0x003A6AD0 0x003A8C7C Libs/989snd/ee/989snd.c
@@ -286,5 +286,5 @@
 0x00464820 0x00464C6C SFOGame/Source/GuiMapScreen.cc
 0x00464C70 0x00465F9C SFOGame/Source/gameCanvas.cc
 0x00470200 0x00471A9C SFOGame/Source/inventory.cc
-0x00471BF0 0x0047273C SFOGame/Source/NetMsgThrottle.cc
+0x00471AA0 0x0047273C SFOGame/Source/NetMsgThrottle.cc
 0x00472740 0x004765AC SFOGame/Source/humanLadder.cc

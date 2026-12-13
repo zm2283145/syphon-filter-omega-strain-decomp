@@ -1599,7 +1599,6 @@ segments:
       - [0x30CFF0, c, Libs/SFOLib/Source/MemCard]
       - [0x30D5D0, c, Libs/SFOLib/Source/MemCard_2]
       - [0x30D600, c, Libs/SFOLib/Source/MemCard_3]
-      - [0x30E5D0, c, Libs/SFOLib/Source/MemCard_5]
       - [0x30F3E0, c, Libs/SFOLib/Source/motionManager]
       - [0x30F9F0, c, Libs/SFOLib/Source/MovieSubtitles]
       - [0x311860, c, Libs/SFOLib/Source/MovieSubtitles_3]

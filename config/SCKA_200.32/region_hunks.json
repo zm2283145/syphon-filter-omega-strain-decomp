@@ -5572,12 +5572,12 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 12,
+  "line": 13,
   "before": [
    "",
-   "#include \"region.h\"",
    "/* merge_units: begin func_0040D600 */",
    "#pragma push /* merge_units */",
+   "",
    "#include \"types.h\"",
    "typedef struct ED600 { char pad[0x1C]; char item[0x1C]; } ED600;"
   ],
@@ -5606,7 +5606,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 32,
+  "line": 33,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0040D600 */",
@@ -5640,7 +5640,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 62,
+  "line": 64,
   "before": [
    "",
    "/* merge_units: begin func_0040D740 */",
@@ -5674,7 +5674,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 77,
+  "line": 79,
   "before": [
    "extern int g_ProfileLockDepth;",
    "extern int g_TimerAccum;",
@@ -5693,24 +5693,24 @@
    "extern char* D_pal_0049B5F0;",
    "extern char* D_pal_0049B5F8;",
    "#endif",
-   "extern int D_00493C40[];",
    "#if 0 /* merge_units */",
-   "extern int MemCard_MemCardMain(MCP* p);"
+   "extern int D_00493C40[];",
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "extern char* D_pal_0049B5F0;",
    "extern char* D_pal_0049B5F8;",
    "#endif",
-   "extern int D_00493C40[];",
    "#if 0 /* merge_units */",
-   "extern int MemCard_MemCardMain(MCP* p);"
+   "extern int D_00493C40[];",
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 99,
+  "line": 107,
   "before": [
-   "#define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((void *)(a0), (const void *)(a1))) /* merge_units */",
+   "",
    "",
    "extern void Libc_Strcat(char* d, const char* s);",
    "extern void cFileMan_EncodeFilename_charP_cFileIOP_bool(Res* r, char* name, int a, int b);",
@@ -5743,7 +5743,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 160,
+  "line": 169,
   "before": [
    "        addiu d, d, 1",
    "    done:",
@@ -5777,7 +5777,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 168,
+  "line": 177,
   "before": [
    "#endif",
    "#pragma push",
@@ -5811,7 +5811,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 202,
+  "line": 211,
   "before": [
    "    if (go) {",
    "        cFileMan_ctor_void(&r);",
@@ -5846,7 +5846,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 207,
+  "line": 216,
   "before": [
    "        if (!(unsigned char)cFileMan_Open(&r)) {",
    "#if REGION_KOR",
@@ -5878,7 +5878,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 210,
+  "line": 219,
   "before": [
    "            size = cFileMan_GetBuffer(&r) ? BufSize_D740(&r) : cFileMan_GetSize(&r);",
    "#else",
@@ -5912,7 +5912,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 215,
+  "line": 224,
   "before": [
    "            g_ProfileLockDepth++;",
    "            m = cMemMan_Allocate(0, size, D_004BED38, REGION_KSEL(1017, 1039));",
@@ -5946,7 +5946,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 223,
+  "line": 232,
   "before": [
    "            if ((unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F0, data, dsize, 1) != 0)) {",
    "                ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;",
@@ -5980,7 +5980,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 237,
+  "line": 246,
   "before": [
    "                        ok = cMemCard_SaveFile(c, D_004BED48, D_00493C40, 964, 1);",
    "                        cFileMan_dtor(&r, -1);",
@@ -6021,7 +6021,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 327,
+  "line": 336,
   "before": [
    "",
    "/* merge_units: begin func_0040DB10 */",
@@ -6041,7 +6041,7 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDB10* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ],
   "after_new": [
@@ -6049,13 +6049,13 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDB10* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 359,
+  "line": 368,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0040DB10 */",
@@ -6089,7 +6089,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 392,
+  "line": 402,
   "before": [
    "/* merge_units: end func_0040DBB0 */",
    "",
@@ -6109,7 +6109,7 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDC80* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ],
   "after_new": [
@@ -6117,13 +6117,13 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDC80* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 441,
+  "line": 451,
   "before": [
    "",
    "/* merge_units: begin func_0040DDC0 */",
@@ -6143,7 +6143,7 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDDC0* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ],
   "after_new": [
@@ -6151,13 +6151,13 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDDC0* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 489,
+  "line": 499,
   "before": [
    "/* merge_units: end func_0040DDC0 */",
    "",
@@ -6177,7 +6177,7 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDF00* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ],
   "after_new": [
@@ -6185,13 +6185,13 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(PDF00* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 518,
+  "line": 529,
   "before": [
    "        return 0;",
    "    p = c->p;",
@@ -6225,7 +6225,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 545,
+  "line": 555,
   "before": [
    "",
    "/* merge_units: begin func_0040E090 */",
@@ -6245,7 +6245,7 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(P090* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ],
   "after_new": [
@@ -6253,13 +6253,13 @@
    "#if 0 /* merge_units */",
    "extern int MemCard_MemCardMain(P090* p);",
    "#endif /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */",
+   "int MemCard_MemCardMain(); /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 688,
+  "line": 702,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0040E370 */",
@@ -6277,23 +6277,23 @@
   "after": [
    "struct Ctx40E4C0 { Card40E4C0* card; bool busy; char pad[3]; void (*cb)(void); unsigned char cancel; };",
    "extern \"C\" {",
-   "extern char D_004BED38[];",
    "#if 0 /* merge_units */",
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (const char *)(a2), (a3))) /* merge_units */"
   ],
   "after_new": [
    "struct Ctx40E4C0 { Card40E4C0* card; bool busy; char pad[3]; void (*cb)(void); unsigned char cancel; };",
    "extern \"C\" {",
-   "extern char D_004BED38[];",
    "#if 0 /* merge_units */",
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   "#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (const char *)(a2), (a3))) /* merge_units */"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 708,
+  "line": 730,
   "before": [
    "",
    "",
@@ -6327,7 +6327,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 712,
+  "line": 734,
   "before": [
    "static inline void* new40E4C0(void) {",
    "    AllocGuard guard;",
@@ -6361,12 +6361,12 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 14,
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 765,
   "before": [
+   "",
    "/* merge_units: begin func_0040E5D0 */",
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
    "typedef struct E40E5D0 { int h; char p0[0x10]; int size; char p1[4]; char name[0x1C]; } E40E5D0;",
    "typedef struct S40E5D0 {",
    "    E40E5D0 ent[1]; char p0[0x3F4 - 0x38]; char path[0x14C];"
@@ -6380,23 +6380,23 @@
   "after": [
    "    int idx; int retries; int cnt; int x570; int res; int r; char p57C[0x20]; unsigned char flag;",
    "} S40E5D0;",
-   "extern char* D_00494010;",
    "extern char D_00571C50[];",
    "extern int sprintf(char*, const char*, ...);",
-   "extern int sceMc2CheckAsync(int*, int*);"
+   "extern int sceMc2CheckAsync(int*, int*);",
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "    int idx; int retries; int cnt; int x570; int res; int r; char p57C[0x20]; unsigned char flag;",
    "} S40E5D0;",
-   "extern char* D_00494010;",
    "extern char D_00571C50[];",
    "extern int sprintf(char*, const char*, ...);",
-   "extern int sceMc2CheckAsync(int*, int*);"
+   "extern int sceMc2CheckAsync(int*, int*);",
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 91,
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 846,
   "before": [
    "        MemCard_MemCardUpdateMan(s);",
    "        break;",
@@ -6434,8 +6434,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 100,
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 855,
   "before": [
    "            char* b = D_00571C50;",
    "            if (sz == -1) sz = s->ent[s->idx].size;",
@@ -6466,8 +6466,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 405,
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 1165,
   "before": [
    "/* merge_units: end func_0040EED0 */",
    "",
@@ -6500,8 +6500,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 435,
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 1196,
   "before": [
    "        s->sub = 1;",
    "        break;",
@@ -6534,8 +6534,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 490,
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 1251,
   "before": [
    "    int iconParams[3];",
    "    char pad3[0x440 - 0x40C];",

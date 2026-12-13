@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## MemCard_5 joined into MemCard_3 (claude-tool-1, 2026-12-13)
+
+Libs/SFOLib/Source/MemCard goes from 4 to 3 units. PAL hunk 43 is placed in its own layer (`layer moved`). US, PAL and Korean results and both replays are unchanged. The round trip passes.
+
 ## MovieSubtitles parts joined (claude-tool-1, 2026-12-13)
 
 Libs/SFOLib/Source/MovieSubtitles goes from 4 to 2 units (MovieSubtitles_2 and _4 joined into MovieSubtitles). PAL hunks 51 and 54 had gone stale in earlier attempts. They are now placed in their own layer (`layer context` and `layer moved`). US, PAL and Korean results and both replays are unchanged. The round trip passes.

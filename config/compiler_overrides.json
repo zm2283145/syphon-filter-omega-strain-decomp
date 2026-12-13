@@ -1168,7 +1168,6 @@
   "Libs/SFOLib/Source/console": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gobjController": "cwps2-3.0b38",
   "main/materialProperties/materialProperties": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/MemCard_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget_4": "cwps2-3.0b50",
   "Libs/SFOLib/Source/DME_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
@@ -1224,7 +1223,6 @@
   "Libs/SFOLib/Source/interface_gobj": "cwps2-3.0b38",
   "Libs/SFOLib/Source/hoglist": "cwps2-3.0b38",
   "Libs/SFOLib/Source/DisableMsg": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiScrollBarWidget": "cwps2-3.0b38",
   "main/guiMLTextWidget/guiMLTextWidget": "cwps2-3.0b38",
@@ -1541,5 +1539,6 @@
   "Libs/SFOLib/Source/guiWidget_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiManager_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38"
 }

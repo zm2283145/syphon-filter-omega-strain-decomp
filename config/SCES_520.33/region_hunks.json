@@ -1487,7 +1487,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 77,
+  "line": 79,
   "before": [
    "extern int g_ProfileLockDepth;",
    "extern int g_TimerAccum;",
@@ -1504,25 +1504,25 @@
    "#endif"
   ],
   "after": [
-   "extern int D_00493C40[];",
    "#if 0 /* merge_units */",
-   "extern int MemCard_MemCardMain(MCP* p);",
+   "extern int D_00493C40[];",
    "#endif /* merge_units */",
-   "int MemCard_MemCardMain(int a0); /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */"
+   "extern char D_00493C40 []; /* merge_units */",
+   "#define D_00493C40 (*(int (*)[])&D_00493C40) /* merge_units */",
+   ""
   ],
   "after_new": [
-   "extern int D_00493C40[];",
    "#if 0 /* merge_units */",
-   "extern int MemCard_MemCardMain(MCP* p);",
+   "extern int D_00493C40[];",
    "#endif /* merge_units */",
-   "int MemCard_MemCardMain(int a0); /* merge_units */",
-   "#define MemCard_MemCardMain(a0) (MemCard_MemCardMain((int)(a0))) /* merge_units */"
+   "extern char D_00493C40 []; /* merge_units */",
+   "#define D_00493C40 (*(int (*)[])&D_00493C40) /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 161,
+  "line": 178,
   "before": [
    "",
    "#pragma push",
@@ -1623,7 +1623,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 291,
+  "line": 322,
   "before": [
    "            }",
    "        }",
@@ -1638,7 +1638,7 @@
   ],
   "after": [
    "#pragma pop",
-   "#undef MemCard_MemCardMain /* merge_units */",
+   "#undef D_00493C40 /* merge_units */",
    "#undef Libc_Strcpy /* merge_units */",
    "#undef cMemCard_SaveFile /* merge_units */",
    "static inline void merge_flush_func_0040D740(void) {} /* merge_units */",
@@ -1646,7 +1646,7 @@
   ],
   "after_new": [
    "#pragma pop",
-   "#undef MemCard_MemCardMain /* merge_units */",
+   "#undef D_00493C40 /* merge_units */",
    "#undef Libc_Strcpy /* merge_units */",
    "#undef cMemCard_SaveFile /* merge_units */",
    "static inline void merge_flush_func_0040D740(void) {} /* merge_units */",
@@ -1654,8 +1654,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 426,
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 1196,
   "before": [
    "        s->sub = 1;",
    "        break;",

@@ -19,6 +19,7 @@
 | claude-tool-1: xlib_5 into xlib_4 | 271 | 214 | 57 | 491 | 220 |
 | claude-tool-1: guiManager_3 + guiManager_4 | 271 | 214 | 57 | 490 | 219 |
 | claude-tool-1: MovieSubtitles parts | 271 | 214 | 57 | 488 | 217 |
+| claude-tool-1: MemCard_5 into MemCard_3 | 271 | 214 | 57 | 487 | 216 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -33,7 +34,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 27 | 280 |
-| SFOLib | 72 | 28 | 184 |
+| SFOLib | 72 | 28 | 183 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
 
@@ -43,8 +44,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | --- | ---: |
 | 1 | 214 |
 | 2 | 11 |
-| 3 | 15 |
-| 4–5 | 20 |
+| 3 | 16 |
+| 4–5 | 19 |
 | 6–9 | 6 |
 | 10 or more | 5 |
 
@@ -73,7 +74,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 4 |
 | `Libs/SFOLib/Source/materialProperties` | 4 | 4 |
-| `Libs/SFOLib/Source/MemCard` | 4 | 4 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 4 |
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
@@ -88,6 +88,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLib/Source/guiWidget` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/man` | 8 | 3 |
+| `Libs/SFOLib/Source/MemCard` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
 | `SFOGame/Source/gameCamera` | 7 | 3 |
@@ -440,7 +441,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/MemCard.c`
 - `src/Libs/SFOLib/Source/MemCard_2.c`
 - `src/Libs/SFOLib/Source/MemCard_3.c`
-- `src/Libs/SFOLib/Source/MemCard_5.c`
 
 ### Libs/SFOLib/Source/message
 

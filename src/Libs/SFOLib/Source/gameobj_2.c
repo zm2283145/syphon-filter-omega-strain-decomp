@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/gameobj: 4 files, 00397400-003975F0
+ * Libs/SFOLib/Source/gameobj: 5 files, 00397400-003976D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -16,6 +16,7 @@ int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc();
 #endif /* merge_units */
 int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc(char* p, int pool, int flag, char* file, int line); /* merge_units */
 #define opDelete_cSkaPlaybackGroupP_int_bool_charP_etc(a0, a1, a2, a3, a4) (opDelete_cSkaPlaybackGroupP_int_bool_charP_etc((char *)(a0), (int)(a1), (int)(a2), (char *)(a3), (int)(a4))) /* merge_units */
+
              
 void* cMessage_dtor(void* self, short deleteFlag);                         
 int cArray_cTimedEvent_dtor();                            
@@ -24,30 +25,35 @@ int cArray_FixedSize_cSkaAnimEvent_7_dtor();
 int cLList_cSkaPlaybackGroupPtr_dtor();
 #endif /* merge_units */
 void* cLList_cSkaPlaybackGroupPtr_dtor(void* self, short deleteFlag); /* merge_units */
+
                             
 #if 0 /* merge_units */
 int opNe_cLListIteratorR_cLListIteratorR_9();
 #endif /* merge_units */
 int opNe_cLListIteratorR_cLListIteratorR_9(); /* merge_units */
+
                         
 #if 0 /* merge_units */
 int cLList_cSkaPlaybackGroupPtr_End();
 #endif /* merge_units */
 int cLList_cSkaPlaybackGroupPtr_End(); /* merge_units */
+
                           
 #if 0 /* merge_units */
 int cLListIterator_cSkaPlaybackGroupPtr_opInc();
 #endif /* merge_units */
 Iter * cLListIterator_cSkaPlaybackGroupPtr_opInc(); /* merge_units */
 #define cLListIterator_cSkaPlaybackGroupPtr_opInc(...) ((int)cLListIterator_cSkaPlaybackGroupPtr_opInc(__VA_ARGS__)) /* merge_units */
+
                                
 int *cLListIterator_cSkaPlaybackGroupPtr_opMul();                            
 int cLList_cSkaPlaybackGroupPtr_Begin();                          
 #if 0 /* merge_units */
 int operator_delete();
 #endif /* merge_units */
-void operator_delete(void* allocation); /* merge_units */
+int operator_delete(void* allocation); /* merge_units */
 #define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
+
                           
 extern char D_004BC528;
 extern char D_004DA930;
@@ -103,10 +109,14 @@ static inline void merge_flush_func_00397400(void) {} /* merge_units */
 /* merge_units: begin func_00397540 */
 #pragma push /* merge_units */
 #pragma cplusplus on
+#define operator_delete operator_delete__mu_func_00397540 /* merge_units */
 #include "base_dtor_chain.h"
+#undef operator_delete /* merge_units */
+#define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
 
 /* Deleting destructor that runs the base destructor. */
 DEFINE_BASE_DTOR_CHAIN(cLList_cSkaPlaybackGroupPtr_dtor, cLList_voidPtr_dtor)
+#undef operator_delete /* merge_units */
 static inline void merge_flush_func_00397540(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00397540 */
@@ -144,7 +154,13 @@ static inline void merge_flush_func_003975A0(void) {} /* merge_units */
 #include "alloc_guard.h"
 extern "C" {
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#if 0 /* merge_units */
 void Group_Cleanup(void* p, int n);
+#endif /* merge_units */
+struct GroupD4; /* merge_units */
+GroupD4* Group_Cleanup(GroupD4* g, short flag); /* merge_units */
+#define Group_Cleanup(a0, a1) ((void)Group_Cleanup((GroupD4 *)(a0), (short)(a1))) /* merge_units */
+
 }
 extern "C" int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc(char* p, int pool, int flag, char* file, int line)
 {
@@ -153,6 +169,31 @@ extern "C" int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc(char* p, int pool,
         Group_Cleanup(p + 4, -1);
     cMemMan_Deallocate(pool, p, file, line);
 }
+#undef Group_Cleanup /* merge_units */
 static inline void merge_flush_func_003975F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003975F0 */
+
+/* merge_units: begin gameobj_3 */
+#pragma push /* merge_units */
+typedef struct GroupInnerD4 { int a; } GroupInnerD4;
+typedef struct GroupD4 { GroupInnerD4 inner; } GroupD4;
+extern void Group_Clear(GroupInnerD4* g, int n);
+#if 0 /* merge_units */
+extern void operator_delete(void*);
+#endif /* merge_units */
+#define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
+
+GroupD4* Group_Cleanup(GroupD4* g, short flag)
+{
+    if (g) {
+        GroupInnerD4* m = &g->inner;
+        if (m) Group_Clear(m, 0);
+        if (flag > 0) operator_delete(g);
+    }
+    return g;
+}
+#undef operator_delete /* merge_units */
+static inline void merge_flush_gameobj_3(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end gameobj_3 */

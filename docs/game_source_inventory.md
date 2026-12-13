@@ -35,6 +35,7 @@
 | claude-attr-1: gameobj, GuiSlideShow, NetMsgThrottle orphans | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: game_3 into game_12 | 268 | 206 | 62 | 492 | 224 |
 | claude-merge-6: interface_model_4 into interface_model_5 | 268 | 206 | 62 | 491 | 223 |
+| claude-merge-6: gameobj_3 into gameobj_2 | 268 | 206 | 62 | 490 | 222 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -49,7 +50,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 119 | 32 | 289 |
-| SFOLib | 72 | 28 | 181 |
+| SFOLib | 72 | 28 | 180 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 1 | 0 | 1 |
 
@@ -58,8 +59,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 206 |
-| 2 | 14 |
-| 3 | 17 |
+| 2 | 15 |
+| 3 | 16 |
 | 4–5 | 20 |
 | 6–9 | 6 |
 | 10 or more | 5 |
@@ -101,7 +102,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/NetMsgThrottle` | 3 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
-| `Libs/SFOLib/Source/gameobj` | 6 | 3 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/man` | 8 | 3 |
@@ -116,6 +116,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
+| `Libs/SFOLib/Source/gameobj` | 6 | 2 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 2 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
@@ -378,7 +379,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 - `src/Libs/SFOLib/Source/gameobj.c`
 - `src/Libs/SFOLib/Source/gameobj_2.c`
-- `src/Libs/SFOLib/Source/gameobj_3.c`
 
 ### Libs/SFOLib/Source/GobjMan
 

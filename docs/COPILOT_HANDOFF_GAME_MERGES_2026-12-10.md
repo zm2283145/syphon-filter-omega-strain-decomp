@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## gameobj_3 joined into gameobj_2 (claude-merge-6)
+
+The former legacy `main/group/group_3976D0` (moved to `gameobj_3`) joins `gameobj_2` (byte-identical). gameobj_2 into gameobj still fails ("illegal use of namespace name": a carried `mu_` namespace macro meets a later use).
+
 ## interface_model_4 joined into interface_model_5 (claude-merge-6)
 
 The former legacy `main/interface_model/interface_model` (now `interface_model_4`, 0x3F1E40) joins `interface_model_5` (0x3EF120) after the move (byte-identical). `interface_model_6` (the former legacy `interface_model_4`) still hits illegal function overloading (DEFINE_VECTOR_DESTROY_DTOR_FILE helpers).

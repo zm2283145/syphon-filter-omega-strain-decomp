@@ -24,7 +24,6 @@
   "main/func_0013ACD0": "cwps2-3.0b38",
   "main/func_00100B60": "cwps2-3.0b38",
   "main/func_0013AB50": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/gameobj_3": "cwps2-3.0b38",
   "lib/libc/libc_129C30": "ee-gcc2.96",
   "main/func_001811C0": "cwps2-3.0b38",
   "main/func_001827C0": "cwps2-3.0b38",
@@ -1508,9 +1507,9 @@
   "SFOGame/Source/AgentData_6": "cwps2-3.0b38",
   "SFOGame/Source/AgentData_7": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/NetMsgThrottle_2": "cwps2-3.0b38",
   "SFOGame/Source/NetMsgThrottle_3": "cwps2-3.0b38",
   "SFOGame/Source/game_3": "cwps2-3.0b50",
-  "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38"
 }

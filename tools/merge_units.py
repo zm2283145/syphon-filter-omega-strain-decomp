@@ -782,10 +782,15 @@ def read_chunks(path, kind):
     pre = re.sub(r"\A\s*/\*.*?\*/\n?", lambda m: "" if "merge_units" in m.group(0) else m.group(0), pre, flags=re.S)
     pre = re.sub(r"^/\* headers shared by the blocks below \*/\n", "", pre.strip("\n") + "\n", flags=re.M)
     preamble = untag(pre.split("\n")) if pre.strip() else []
+    between = []  # lines outside any block after the first (e.g. a region `#include "region.h"`)
     for l in lines:
         m = BEGIN.match(l)
         if m:
-            cur, label = ([] if chunks else list(preamble)), m.group(1); continue
+            # Text between two blocks belongs to the next block, so a later merge keeps it.
+            carried = [x for x in between if x.strip()]
+            cur, label = ([] if chunks else list(preamble)) + carried, m.group(1)
+            between = []
+            continue
         m = END.match(l)
         if m and cur is not None:
             body = untag(cur)
@@ -810,6 +815,12 @@ def read_chunks(path, kind):
             cur = None; continue
         if cur is not None:
             cur.append(l)
+        elif chunks:
+            between.append(l)
+    tail = [x for x in between if x.strip()]
+    if tail and chunks:
+        # Text after the last block's end marker stays with the last block.
+        chunks[-1].text = chunks[-1].text + "\n".join(tail) + "\n"
     return chunks
 
 
@@ -1742,7 +1753,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     n, d = it.names[0], norm(it.text)
                     if n in macros and macros[n] != d:
                         block.append(lead); lead = ""
-                        block.append(f"#undef {n} {TAG}\n")
+                        block.append(f"{bol(block, lead)}#undef {n} {TAG}\n")
                     elif macros.get(n) == d:
                         keep = False
                     macros[n] = d
@@ -1998,7 +2009,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 if p:
                     protos.setdefault(p[0], p[1])
             if keep:
-                block.append(lead + it.text)
+                # a directive must start a line, also after an item without a final newline
+                block.append(lead + (bol(block, lead) if it.pp else "") + it.text)
             else:
                 # keep a dropped item's comment unless it repeats one already kept
                 if lead.strip() and lead.strip() not in comments:

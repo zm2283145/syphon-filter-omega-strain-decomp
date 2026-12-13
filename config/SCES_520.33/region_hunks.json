@@ -4620,8 +4620,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1154,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1740,
   "before": [
    "    self->screen.frame1 = (u_long)fbp | ((u_long)(fbw >> 6) << 16) | ((u_long)psm << 24) | ((u_long)fbmsk << 32);",
    "    self->screen.frame2 = (u_long)fbp | ((u_long)(fbw >> 6) << 16) | ((u_long)psm << 24) | ((u_long)0xFFFFFF << 32);",
@@ -4656,8 +4656,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1167,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1755,
   "before": [
    "    unsigned int kVertBuffByteSize;",
    "    unsigned int kStripBuffByteSize;",
@@ -4690,8 +4690,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1233,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1823,
   "before": [
    "    self->flipMat.m[0][0] = 1.0f; self->flipMat.m[1][0] = 0.0f; self->flipMat.m[2][0] = 0.0f; self->flipMat.m[3][0] = 0.0f;",
    "    self->flipMat.m[0][1] = 0.0f; self->flipMat.m[1][1] = 0.0f; self->flipMat.m[2][1] = 1.0f; self->flipMat.m[3][1] = 0.0f;",
@@ -4724,8 +4724,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1238,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1828,
   "before": [
    "    {",
    "        void* p = XNew(0x494, LN_XI(0x14B));",
@@ -4758,8 +4758,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1294,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1884,
   "before": [
    "    self->maxFrameVerts = maxVerts;",
    "    self->maxFrameStrips = maxStrips;",
@@ -4792,8 +4792,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1297,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1887,
   "before": [
    "    kStripBuffByteSize = self->maxFrameStrips * sizeof(tVU1InputBuffHeader) + 16;",
    "    for (b = 0; b < 2; b++) {",
@@ -4826,8 +4826,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1299,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1889,
   "before": [
    "        tXPrimBuf& buf = self->primBuf[b];",
    "        buf.vertsMem = (char*)XNew(kVertBuffByteSize, LN_XI(0x1A8));",
@@ -4860,8 +4860,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1301,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1891,
   "before": [
    "        memset(buf.vertsMem, 0, kVertBuffByteSize);",
    "        buf.normsMem = 0;",
@@ -4894,8 +4894,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_6.c",
-  "line": 1327,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1917,
   "before": [
    "            for (i = 0; i < 12; i++)",
    "                buf.frameStrips[s].adcInds[i] = 0;",

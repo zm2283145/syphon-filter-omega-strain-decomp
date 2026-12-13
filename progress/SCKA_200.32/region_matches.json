@@ -5181,7 +5181,7 @@
   {
    "name": "XLib_FullScreenSprite",
    "symbol": "XLib_FullScreenSprite",
-   "unit": "Libs/SFOLib/Source/xlib_9",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A0A50",
    "us_address": "0x0037B810",
    "size": 1208,
@@ -5190,7 +5190,7 @@
   {
    "name": "XLib_FrameBuffToUserEnv",
    "symbol": "XLib_FrameBuffToUserEnv",
-   "unit": "Libs/SFOLib/Source/xlib_9",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A0F10",
    "us_address": "0x0037BD40",
    "size": 1424,
@@ -5199,7 +5199,7 @@
   {
    "name": "XLib_SetModelContext",
    "symbol": "XLib_SetModelContext",
-   "unit": "Libs/SFOLib/Source/xlib_9",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A14A0",
    "us_address": "0x0037C350",
    "size": 1252,
@@ -5208,7 +5208,7 @@
   {
    "name": "Renderer_Teardown",
    "symbol": "Renderer_Teardown",
-   "unit": "Libs/SFOLib/Source/xlib_6",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A3440",
    "us_address": "0x0037E320",
    "size": 1120,
@@ -5217,7 +5217,7 @@
   {
    "name": "XLib_Init",
    "symbol": "XLib_Init",
-   "unit": "Libs/SFOLib/Source/xlib_6",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A38A0",
    "us_address": "0x0037E780",
    "size": 3824,
@@ -5442,7 +5442,7 @@
   {
    "name": "cParticleSystem_Clear",
    "symbol": "cParticleSystem_Clear",
-   "unit": "Libs/SFOLib/Source/particle_4",
+   "unit": "Libs/SFOLib/Source/particle_3",
    "region_address": "0x003C8830",
    "us_address": "0x003A3670",
    "size": 544,
@@ -7144,7 +7144,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/particle_4",
+   "unit": "Libs/SFOLib/Source/particle_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7234,13 +7234,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/xlib_6",
+   "unit": "Libs/SFOLib/Source/xlib_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },

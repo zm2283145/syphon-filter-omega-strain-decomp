@@ -1,5 +1,21 @@
 # Game source consolidation handoff · December 10, 2026
 
+## merge_units text fixes; particle and xlib joins
+
+Two `tools/merge_units.py` fixes change only the merged text, never code generation:
+
+- A preprocessor directive that follows an item with no final newline now starts a new line. Before, the tool wrote `}#undef RS` and `};#define HALF`, which blocked particle.
+- Text between two blocks, and after the last block, of an already-merged file is kept. It belongs to the next or last block. A region `#include "region.h"` between blocks of xlib_4 used to be dropped, which left REGION_SEL undefined.
+
+Joins:
+
+- particle_4 with particle_7 (particle: 6 to 5 files)
+- xlib_9 with xlib_6 (xlib: 6 to 5 files)
+
+xlib_5 was skipped. It now compiles together with xlib_4, but region_retarget cannot place Korean hunk 1579.
+
+There are now 3,141 report units. US, PAL and Korean results and both replays are unchanged.
+
 ## SFOLib ska, man and collision joins
 
 `tools/merge_units.py --section-aware` joined 11 units in Libs/SFOLib:

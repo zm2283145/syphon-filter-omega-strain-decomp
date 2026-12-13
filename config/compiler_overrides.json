@@ -837,7 +837,6 @@
   "Libs/SFOLib/Source/dmaman_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/dmaman_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/vu1man": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/xlib_9": "cwps2-3.0b38",
   "Libs/SFOLib/Source/physics": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/text": "cwps2-3.0b38",
@@ -1143,7 +1142,6 @@
   "SFOGame/Source/fire": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_6": "cwps2-3.0b38",
   "SFOGame/Source/gameCameraCollision": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/xlib_6": "cwps2-3.0b38",
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
   "main/libmpeg/libmpeg": "cwps2-3.0b38",
   "lib/libcdvd/libcdvd_2": "ee-gcc2.9-991111",
@@ -1201,7 +1199,6 @@
   "SFOGame/Source/humanCollision_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/globalization": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/particle_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",
   "SFOGame/Source/game_11": "cwps2-3.0b38",
   "SFOGame/Source/game_12": "cwps2-3.0b38",
@@ -1335,7 +1332,6 @@
   "SFOGame/Source/SpecFxDefs_5": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_5": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/particle_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/text_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_5": "cwps2-3.0b38",
   "main/interface_model/interface_model_4": "cwps2-3.0b38",
@@ -1551,5 +1547,7 @@
   "Libs/SFOLib/Source/ska_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
   "main/ska/ska_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/collision_4": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/collision_4": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/particle_3": "cwps2-3.0b38"
 }

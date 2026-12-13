@@ -3777,7 +3777,7 @@
   {
    "name": "Renderer_Teardown",
    "symbol": "Renderer_Teardown",
-   "unit": "Libs/SFOLib/Source/xlib_6",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A0140",
    "us_address": "0x0037E320",
    "size": 1120,
@@ -3786,7 +3786,7 @@
   {
    "name": "XLib_Init",
    "symbol": "XLib_Init",
-   "unit": "Libs/SFOLib/Source/xlib_6",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A05A0",
    "us_address": "0x0037E780",
    "size": 3824,
@@ -4600,7 +4600,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/particle_4",
+   "unit": "Libs/SFOLib/Source/particle_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -4678,13 +4678,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/xlib_6",
+   "unit": "Libs/SFOLib/Source/xlib_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },

@@ -18,13 +18,13 @@ coverage counts verified ranges, not an independent link.
 | Release and report | Tracked functions matched | Matched data (US weighted; PAL/Korea physical) |
 | --- | ---: | ---: |
 | [US · SCUS_972.64](progress/report.json) | 14,348 / 14,348 | 339,664 / 339,664 (100%) |
-| [PAL · SCES_520.33](progress/SCES_520.33/report.json) | 14,387 / 14,388 | 344,688 / 344,688 (100%) |
-| [Korea · SCKA_200.32](progress/SCKA_200.32/report.json) | 14,413 / 14,415 | 345,952 / 345,952 (100%) |
+| [PAL · SCES_520.33](progress/SCES_520.33/report.json) | 14,388 / 14,388 | 344,688 / 344,688 (100%) |
+| [Korea · SCKA_200.32](progress/SCKA_200.32/report.json) | 14,415 / 14,415 | 345,952 / 345,952 (100%) |
 
 | ELF inventory | Verified bytes | Unmatched functions | Unverified bytes (code + possible padding + data) |
 | --- | ---: | ---: | ---: |
-| [PAL](progress/SCES_520.33/image_inventory.json) | 4,101,740 / 4,103,336 (99.96%) | 1 | 1,540 + 56 + 0 = 1,596 |
-| [Korea](progress/SCKA_200.32/image_inventory.json) | 4,124,660 / 4,127,400 (99.93%) | 2 | 2,280 + 460 + 0 = 2,740 |
+| [PAL](progress/SCES_520.33/image_inventory.json) | 4,103,280 / 4,103,336 (99.9986%) | 0 | 0 + 56 + 0 = 56 |
+| [Korea](progress/SCKA_200.32/image_inventory.json) | 4,126,940 / 4,127,400 (99.9889%) | 0 | 0 + 460 + 0 = 460 |
 
 The US count includes `_copyRefImage`: raw objdiff marks it partial because
 of how relocations are represented, but its linked bytes match retail.

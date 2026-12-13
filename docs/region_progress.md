@@ -175,7 +175,7 @@ category is named after the serial. Data is measured against that serial's
 SHA-256-checked retail image, not the US unit weights.
 
 `regional/additional` adds distinct regional-only entries, verified helper
-copies and supplemental compiler matches. `regional/unmatched` lists
+copies and supplemental compiler matches. When present, `regional/unmatched` lists
 unverified functions by entry address from `config/<serial>/unmatched_code.txt`.
 Each line is a hexadecimal start and exclusive end. The audit rejects overlaps,
 invalid endings and nonzero gaps outside these ranges. Remove a range only
@@ -386,16 +386,16 @@ direct calls and twelve by relinking compiler sections, including paired
 HI16/LO16 references. Both primary and additional instances must match.
 These checks do not establish original translation-unit ownership.
 
-The compiler pass verifies 12 supplemental functions (3,080 bytes) in PAL
-and 30 (6,892 bytes) in Korea, including both placements of `Utf8_CharSize`.
+The compiler pass verifies 13 supplemental functions (4,620 bytes) in PAL
+and 32 (9,172 bytes) in Korea, including both placements of `Utf8_CharSize`.
 Korea also has 27 helper instances (10,788 bytes). The full alignment pass
 requires the US build and regional objects from `region_match.py check`.
 Without `--compiler` the audit omits these checks and reports more gaps.
 The full PAL pass verifies 64,512 bytes of map or alignment padding and 4,424
 zero bytes within corresponding US input sections.
 
-PAL has 14,387/14,388 functions matched and 1,596 unverified file bytes.
-Korea has 14,413/14,415 functions matched and 2,740 unverified file bytes.
+All 14,388 PAL and 14,415 Korean tracked functions match. The remaining
+56 PAL and 460 Korean file bytes are zero-filled gaps, not pending functions.
 The incremental update retains the previous padding and section coverage;
 only exact matches within previously unverified function ranges were added.
 These are coverage audits, not comparisons against independently linked ELFs.

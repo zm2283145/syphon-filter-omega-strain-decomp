@@ -230,6 +230,9 @@ def supplemental_bindings(serial):
                         GuiWidget_onRemove=0x445DF0, GuiMessageBox_SetInfo=0x2B4220,
                         Gui_Manager=0x43AFF0, GuiManager_FindOpenGui=0x43F240,
                         GuiOnlineConnect_ShowError=0x29F080, GuiOnlineConnect_ShowOpenError=0x29F030,
+                        Gui_Canvas=0x43B000, GetDNASErrorStrings=0x2A2E00, String_Append=0x209E10,
+                        PushMessage=0x2A9120, PopMessage=0x2A8F70, PollJoystick=0x38E900,
+                        AdvanceFrontEnd=0x2AA030, RenderFrontEnd=0x2A9FD0,
                         GuiKeyboard_onRemove=0x333E20, GuiMessageBox_SetCallback=0x2B4790,
                         CharMap_ReverseLookup=0x423330, AbstractWidgetClassRep_ctor=0x446720,
                         MemCard_MemCardMain=0x434210, MemCard_Wait=0x4331F0, CharMap_ctor=0x466F20,
@@ -249,6 +252,15 @@ def supplemental_bindings(serial):
                         EnableIntc=0x10DCA8, g_ProfileLockEnabled=0x54B4A0, g_ProfileLockDepth=0x54B4A8,
                         cMemMan_Deallocate=0x3903F0, operator_delete=0x100740)
     korean = serial == "SCKA_200.32"
+    if korean:
+        bindings.update(Globalization_LocalToUtf8=0x4229E0, cMemMan_Allocate=0x390440,
+                        MapReady=0x57AB30, GlobalizationFile=0x4CDBE0, MapSize=0x574728, MapData=0x57472C)
+    else:
+        bindings.update(Globalization_LocalToUtf8=0x41ED90, cMemMan_Allocate=0x38CF80,
+                        MapReady=0x568690, GlobalizationFile=0x4C7ED0, LocalMap=0x567BD0,
+                        g_ProfileLockEnabled=0x53E9B0, g_ProfileLockDepth=0x53E9B8,
+                        cMemMan_Deallocate=0x38CF30, String_Text=0x1C04D0, String_Init=0x13B820,
+                        String_Assign=0x13DA20, Alloc_Lock=0x10DC40, EnableIntc=0x10DCA8)
     bindings.update(NetStatus_Parse=0x364AB8 if korean else 0x3628A8,
                     NetEvents=0x49F940 if korean else 0x499E40, strchr=0x129088, strcmp=0x129218)
     for label, offset in (("Abort", 0), ("Busy", 8), ("InUse", 16), ("Dial", 32), ("Answer", 48),
@@ -268,10 +280,12 @@ def supplemental_units(serial):
         ("net_format", "build/src/lib/libezctl/libezctl.raw.o", {"NetStatus_Format"}),
         ("net_parse", "build/src/lib/libezctl/libezctl.raw.o", {"NetStatus_Parse"}),
         ("key_size", "build/src/SFOGame/Source/GuiKeyboard.raw.o", {"GuiKeyboard_MaxKeySize"}),
+        ("local_to_utf8", "build/src/SFOGame/Source/GuiKeyboard.raw.o", {"Globalization_LocalToUtf8"}),
     )
     if serial == "SCKA_200.32":
         template = "build/src/SFOGame/Source/GuiKeyboard.raw.o"
         yield "char_map", template, {"CharMap_dtor"}
+        yield "connection", template, {"GuiOnlineConnect_ShowError"}
         yield "iterators", template, {"Utf8_CountThrough", "Utf8_ByteOffset", "Utf8_Length"}
         yield "interface", template, {
             "GuiOnlineConnect_ShowOpenError", "GuiKeyboard_onRemove", "GuiMessageBox_SetCallback",
@@ -295,8 +309,8 @@ def supplemental(root, image, serial="SCES_520.33", *, rebuild=True):
 
 
 def compile_unit(root, serial, unit, template, path):
-    folder = "kor" if unit in ("interface", "char_map", "iterators") else "pal"
-    path.parent.mkdir(parents=True, exist_ok=True)
+    folder = "kor" if unit in ("interface", "char_map", "iterators", "connection") else "pal"
+    (root / path).parent.mkdir(parents=True, exist_ok=True)
     command = region_match.ninja_command(template)
     if not command:
         raise ValueError(f"missing build recipe: {template}")

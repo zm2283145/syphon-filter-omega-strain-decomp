@@ -1,6 +1,6 @@
 extern unsigned char KeyBuffer[];
 
-static inline int EncodeChar(char *out, int capacity, unsigned int code)
+static inline int EncodeChar(char *buf, int used, int capacity, unsigned int code, int measureOnly)
 {
     int n, i;
     if (code < 0x80) {
@@ -18,9 +18,10 @@ static inline int EncodeChar(char *out, int capacity, unsigned int code)
         for (i = 1; i < n; i++)
             KeyBuffer[i] = 0x80 + ((code >> (6 * (n - 1 - i))) & 0x3F);
     }
-    if (out && n <= capacity) {
-        for (i = 0; i < n; i++)
-            out[i] = KeyBuffer[i];
+    if (!measureOnly && buf + used && n <= capacity) {
+        int j;
+        for (j = 0; j < n; j++)
+            ((unsigned char *)buf + used)[j] = KeyBuffer[j];
         return n;
     }
     return -n;

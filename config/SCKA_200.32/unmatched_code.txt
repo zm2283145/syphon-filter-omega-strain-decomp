@@ -1,3 +1,1 @@
 # Start and exclusive end, hex. Excludes surrounding alignment.
-29F080 29F364
-4229E0 422FE4

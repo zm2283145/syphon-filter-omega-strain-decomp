@@ -177,6 +177,27 @@ class MergeLinesTest(unittest.TestCase):
         self.assertEqual(replay(new, out), new)
 
 
+class SharedHeaderTest(unittest.TestCase):
+    def test_two_parts_header_hunks_change_the_line_once(self):
+        hdr = " * m: 23 files, 00100000-00100400"
+        a = change(2, ["/*"], [" * main/m: 8 files, 00100000-00100100"], [hdr], [" */"])
+        b = change(2, ["/*"], [" * main/m: 15 files, 00100100-00100400"], [hdr], [" */"])
+        other = change(9, ["x"], ["y"], ["z"], ["w"])
+        hunks = [a, other, b]
+        self.assertEqual(rr.share_headers(hunks, {0, 1, 2}), [(2, 0)])
+        self.assertEqual(hunks[0], a)
+        self.assertEqual(hunks[2], dict(b, old=[hdr]))
+        # Replayed in order on the file with the first part's header, the line changes once.
+        lines = ["/*", " * main/m: 8 files, 00100000-00100100", " */", "int x;"]
+        for c in (hunks[0], hunks[2]):
+            p = rr.ROOT / c["file"]
+            if not rh.is_applied({p: lines}, [p], c):
+                lines = replay(lines, c)
+        self.assertEqual(lines, ["/*", hdr, " */", "int x;"])
+        # Hunks not retargeted in this run are left alone.
+        self.assertEqual(rr.share_headers([a, b], {1}), [])
+
+
 class OrdinaryHunkTest(unittest.TestCase):
     def test_mid_file_hunk_retargets_as_before(self):
         body = [f"int f{i}(void) {{ return {i}; }}" for i in range(20)]

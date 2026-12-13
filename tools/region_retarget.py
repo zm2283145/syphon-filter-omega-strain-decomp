@@ -26,15 +26,8 @@ redefinition, a duplicate declaration put under `#if 0`), the hunk's new text be
 the merged text of the same span ("rewritten"). Hunks recorded from a tree that ran
 merge_units earlier are followed too: the ` * <unit>: N files, A-B` header line takes
 the new header ("header") and a hunk that creates a whole merged file takes the whole
-new file ("whole file"). A hunk that appends whole region-only blocks after a part's
-last block is found by its block labels ("block insert"); a hunk that only inserts
-merge_units lines takes the generated lines the merged file now has there, possibly none
-("merge lines"); a layered hunk whose alignment does not hold in its own layer is placed
-again with the later layers' hunks undone ("layer ..."). The Korean manifest is done
-before the PAL one and each manifest last hunk first, so cases that take context from
-the merged file can take it as of their own moment in the replay (later changes undone).
-A hunk that cannot be placed is reported and nothing is written: leave that module
-unmerged. docs/region_retarget.md lists every case.
+new file ("whole file"). A hunk that cannot be placed is reported and nothing is
+written: leave that module unmerged.
 
 Units merged into one unit must agree on their region compiler override (all the
 same, or none); otherwise the tool stops without writing (the merge must be undone or
@@ -626,6 +619,27 @@ def retarget_block(c, blk, fmap, new_lines, i0, j0, texts, p, out):
     return None, "block insert not found at the merged blocks"
 
 
+def share_headers(hunks, ks):
+    """Header hunks (one ` * <unit>: N files, A-B` line changed into another) among hunks[k]
+    for k in ks that now change the same line of the same file, because their part files
+    were merged into one: the first keeps the change, each later one keeps the merged header
+    as an unchanged line (old = new), so a replay changes the line once. Returns
+    [(k, first k)] for the hunks changed."""
+    seen, out = {}, []
+    for k in sorted(ks):
+        c = hunks[k]
+        if not (len(c["old"]) == len(c["new"]) == 1 and c["old"] != c["new"]
+                and MERGE_HEADER.match(c["new"][0]) and MERGE_HEADER.match(c["old"][0])):
+            continue
+        key = (c["file"], c.get("line"))
+        if key in seen:
+            hunks[k] = dict(c, old=list(c["new"]))
+            out.append((k, seen[key]))
+        else:
+            seen[key] = k
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", default="HEAD", help="revision before the merge (default HEAD)")
@@ -724,7 +738,7 @@ def main():
             hunks = json.loads(p.read_text())
             later_serials = [s for s in serials[serials.index(serial) + 1:] if s in final]
             olds, news, fmaps, texts = {}, {}, {}, {}
-            moved = 0
+            moved, retargeted = 0, set()
             # Last first: a hunk's own-moment context undoes the later hunks, already retargeted.
             for k in reversed(range(len(hunks))):
                 c = hunks[k]
@@ -761,6 +775,11 @@ def main():
                     moved += 1
                     report[serial].append((k, f"hunk {k}: {f}:{c.get('line')} -> {nf}:{new_c['line']} ({why})"))
                 hunks[k] = new_c
+                retargeted.add(k)
+            for k, k0 in share_headers(hunks, retargeted):
+                report[serial].append((k, f"hunk {k}: {hunks[k]['file']}:{hunks[k].get('line')} header line "
+                                          f"also changed by hunk {k0} (now unchanged)"))
+                moved += 1
             final[serial] = hunks
             if moved:
                 writes[p] = json.dumps(hunks, indent=1) + "\n"

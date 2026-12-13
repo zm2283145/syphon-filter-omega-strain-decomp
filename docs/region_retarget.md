@@ -69,6 +69,12 @@ file that was already merged is merged again, text after its last
 way, check the merged file and add the lost text back by hand. Then point the hunk at
 it, or skip the module.
 
+**Shared header line.** Two parts that both carry a Korean `header` hunk
+(` * <unit>: N files, A-B` changed) end up changing the same header line once they are
+merged (KOR 735 and 753 for guiManager_3 and guiManager_4). The first keeps the change.
+Each later one keeps the merged header as an unchanged line (`old` = `new`), so a replay
+changes the line only once. The report says "header line also changed by hunk K".
+
 Further refusals: a `block insert` whose blocks are not found or not delimited in the merged
 file; a block insert or `merge lines` span that contains a change of its own layer or a
 later one (that text would be replayed twice); two `merge lines` hunks that take the

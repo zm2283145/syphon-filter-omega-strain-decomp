@@ -1,5 +1,5 @@
 /*
- * main/ska: 24 files, 003B8100-003B9070
+ * main/ska: 27 files, 003B8100-003B9550
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -71,6 +71,7 @@ namespace mu_func_003B81B0 { extern "C" void cString4_opAssign(Elem_3B81B0* dst,
 
 
 
+
 void cSkaAnimAnchor_opAssign(void* dst, void* src);
 
 
@@ -109,6 +110,7 @@ void std_swap_vectordeleterR_vectordeleterR_41(V003B8230* a, V003B8230* b);
 #endif /* merge_units */
 namespace mu_func_003B8230 { extern "C" void std_swap_vectordeleterR_vectordeleterR_41(V003B8230* a, V003B8230* b); } /* merge_units */
 #define std_swap_vectordeleterR_vectordeleterR_41 mu_func_003B8230::std_swap_vectordeleterR_vectordeleterR_41 /* merge_units */
+
 
 
 
@@ -153,7 +155,16 @@ typedef struct Tree_3B83D0 { int pad; Node_3B83D0* root; } Tree_3B83D0;
 typedef struct Res_3B83D0 { Node_3B83D0* node; bool inserted; } Res_3B83D0;
 extern "C" {
 int Libc_Memcmp(const char* a, const char* b, int n);
+#if 0 /* merge_units */
 Node_3B83D0* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR(Tree_3B83D0* t, Node_3B83D0* y, bool comp, bool leftmost, const char* key);
+#endif /* merge_units */
+struct TN_3B9840; /* merge_units */
+struct TT_3B9840; /* merge_units */
+struct TV_3B9840; /* merge_units */
+TN_3B9840* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR(TT_3B9840* tree, TN_3B9840* parent, int left, int first, const TV_3B9840* src); /* merge_units */
+namespace mu_func_003B83D0 { extern "C" Node_3B83D0* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR(Tree_3B83D0* t, Node_3B83D0* y, bool comp, bool leftmost, const char* key); } /* merge_units */
+#define std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR mu_func_003B83D0::std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR /* merge_units */
+
 static bool D_00493518 = true;
 extern const bool D_00493520;
 }
@@ -190,6 +201,7 @@ extern "C" void std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_on
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR /* merge_units */
 static inline void merge_flush_func_003B83D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003B83D0 */
@@ -201,7 +213,16 @@ typedef struct Node_3B8550 { struct Node_3B8550* left; struct Node_3B8550* right
 typedef struct Tree_3B8550 { int pad; Node_3B8550* root; } Tree_3B8550;
 typedef struct Res_3B8550 { Node_3B8550* node; bool inserted; } Res_3B8550;
 extern "C" {
+#if 0 /* merge_units */
 Node_3B8550* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2(Tree_3B8550* t, Node_3B8550* y, bool comp, bool leftmost, const char* key);
+#endif /* merge_units */
+struct TN_3B99D0; /* merge_units */
+struct TT_3B99D0; /* merge_units */
+struct TV_3B99D0; /* merge_units */
+TN_3B99D0* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2(TT_3B99D0* tree, TN_3B99D0* parent, int left, int first, const TV_3B99D0* src); /* merge_units */
+namespace mu_func_003B8550 { extern "C" Node_3B8550* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2(Tree_3B8550* t, Node_3B8550* y, bool comp, bool leftmost, const char* key); } /* merge_units */
+#define std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2 mu_func_003B8550::std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2 /* merge_units */
+
 static bool D_00493508 = true;
 extern const bool D_00493510;
 }
@@ -238,6 +259,7 @@ extern "C" void std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_on
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2 /* merge_units */
 static inline void merge_flush_func_003B8550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003B8550 */
@@ -253,6 +275,7 @@ extern void opDelete_cSkaSystemRequestP_int_bool_charP_etc(void*, int, int, char
 extern void _cdeque_deleter_int_1_pop_front(C6Arr_3B86D0*);
 #endif /* merge_units */
 void _cdeque_deleter_int_1_pop_front(); /* merge_units */
+
 
 
 extern char D_004BC4D0[];
@@ -288,12 +311,14 @@ extern void std_deque_deleter_cSkaSystem_Request_clear(Deq_3B87A0*);
 
 
 
+
 extern void* std_deque_deleter_common_cSkaSystem_Request_front(Deq_3B87A0*);
 extern void* cSkaSystem_Request_dtor(void*, short);
 #if 0 /* merge_units */
 extern void _cdeque_deleter_int_1_pop_front(Deq_3B87A0*);
 #endif /* merge_units */
 void _cdeque_deleter_int_1_pop_front(); /* merge_units */
+
 
 
 
@@ -336,6 +361,7 @@ SkaQuadWords* _cdeque_imp_cSkaSystem_RequestPtr_1_ctor(SkaQuadWords* self, int a
 namespace mu_func_003B8880 { extern "C" BaDeq* _cdeque_imp_cSkaSystem_RequestPtr_1_ctor(BaDeq* self, unsigned int n, char** value, void* alloc); } /* merge_units */
 #define _cdeque_imp_cSkaSystem_RequestPtr_1_ctor mu_func_003B8880::_cdeque_imp_cSkaSystem_RequestPtr_1_ctor /* merge_units */
 
+
 #if 0 /* merge_units */
 BaDeq* _cdeque_imp_cSkaSystem_RequestPtr_1_opAssign(BaDeq* self, const BaDeq* x);
 #endif /* merge_units */
@@ -343,6 +369,7 @@ struct DqBuf; /* merge_units */
 DqBuf* _cdeque_imp_cSkaSystem_RequestPtr_1_opAssign(DqBuf* self, const DqBuf* x); /* merge_units */
 namespace mu_func_003B8880 { extern "C" BaDeq* _cdeque_imp_cSkaSystem_RequestPtr_1_opAssign(BaDeq* self, const BaDeq* x); } /* merge_units */
 #define _cdeque_imp_cSkaSystem_RequestPtr_1_opAssign mu_func_003B8880::_cdeque_imp_cSkaSystem_RequestPtr_1_opAssign /* merge_units */
+
 
 void _cdeque_deleter_int_1_reserve(BaDeq* self, unsigned int n);
 void _cdeque_deleter_int_1_push_back(BaDeq* self, char** value);
@@ -354,6 +381,7 @@ BlendRecord* cSkaSystem_Request_ctor(BlendRecord* d, BlendRecord* s); /* merge_u
 namespace mu_func_003B8880 { extern "C" void cSkaSystem_Request_ctor(void* self, const void* src); } /* merge_units */
 #define cSkaSystem_Request_ctor mu_func_003B8880::cSkaSystem_Request_ctor /* merge_units */
 
+
 void _cdeque_deleter_common_int_swap(BaDeq* x, BaDeq* y);
 void _cdeque_imp_cSkaSystem_RequestPtr_1_dtor(BaDeq* self, short flag);
 #if 0 /* merge_units */
@@ -363,12 +391,14 @@ int alloc_ptr_cSkaSystem_Request_int_allocator(char* self); /* merge_units */
 namespace mu_func_003B8880 { extern "C" BlockArray* alloc_ptr_cSkaSystem_Request_int_allocator(BaGuard* g); } /* merge_units */
 #define alloc_ptr_cSkaSystem_Request_int_allocator mu_func_003B8880::alloc_ptr_cSkaSystem_Request_int_allocator /* merge_units */
 
+
 #if 0 /* merge_units */
 char* alloc_ptr_cSkaSystem_Request_int_get(BaGuard* g);
 #endif /* merge_units */
 int alloc_ptr_cSkaSystem_Request_int_get(char* self); /* merge_units */
 namespace mu_func_003B8880 { extern "C" char* alloc_ptr_cSkaSystem_Request_int_get(BaGuard* g); } /* merge_units */
 #define alloc_ptr_cSkaSystem_Request_int_get mu_func_003B8880::alloc_ptr_cSkaSystem_Request_int_get /* merge_units */
+
 
 #if 0 /* merge_units */
 int alloc_ptr_cSkaSystem_Request_int_capacity(BaGuard* g);
@@ -377,6 +407,7 @@ int alloc_ptr_cSkaSystem_Request_int_capacity(char* self); /* merge_units */
 namespace mu_func_003B8880 { extern "C" int alloc_ptr_cSkaSystem_Request_int_capacity(BaGuard* g); } /* merge_units */
 #define alloc_ptr_cSkaSystem_Request_int_capacity mu_func_003B8880::alloc_ptr_cSkaSystem_Request_int_capacity /* merge_units */
 
+
 #if 0 /* merge_units */
 void cAllocator_cSkaSystem_Request_deallocate(BlockArray* owner, char* p, int n);
 #endif /* merge_units */
@@ -384,12 +415,14 @@ void cAllocator_cSkaSystem_Request_deallocate(void* self, void* p); /* merge_uni
 namespace mu_func_003B8880 { extern "C" void cAllocator_cSkaSystem_Request_deallocate(BlockArray* owner, char* p, int n); } /* merge_units */
 #define cAllocator_cSkaSystem_Request_deallocate mu_func_003B8880::cAllocator_cSkaSystem_Request_deallocate /* merge_units */
 
+
 #if 0 /* merge_units */
 BaDeq* details_compressed_pair_imp_cAllocator_int_int_1_second(BlockArray* self);
 #endif /* merge_units */
 void* details_compressed_pair_imp_cAllocator_int_int_1_second(void* self); /* merge_units */
 namespace mu_func_003B8880 { extern "C" BaDeq* details_compressed_pair_imp_cAllocator_int_int_1_second(BlockArray* self); } /* merge_units */
 #define details_compressed_pair_imp_cAllocator_int_int_1_second mu_func_003B8880::details_compressed_pair_imp_cAllocator_int_int_1_second /* merge_units */
+
 
 
 
@@ -542,14 +575,17 @@ typedef struct RangeColl { int unk0; int begin; int end; } RangeColl;
 RangeColl* cLList_GuiWidgetPtr_ctor(RangeColl* self, RangeColl* src); /* gsynth: defined below */
 #endif /* merge_units */
 RangeColl * cLList_GuiWidgetPtr_ctor(); /* merge_units */
+
 #if 0 /* merge_units */
 SkaFlaggedVec* NotifyRange_CopyConstruct(SkaFlaggedVec* dst, SkaFlaggedVec* src); /* gsynth: defined below */
 #endif /* merge_units */
 SkaFlaggedVec * NotifyRange_CopyConstruct(); /* merge_units */
+
 #if 0 /* merge_units */
 SkaNotifyTable* cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(SkaNotifyTable* dst, SkaNotifyTable* src); /* gsynth: defined below */
 #endif /* merge_units */
 SkaNotifyTable * cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(); /* merge_units */
+
 extern char D_004DFD80[]; /* base message vtable */
 extern char D_004DA930[]; /* blend channel vtable */
 
@@ -599,16 +635,19 @@ extern void cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(Track* dst, T
 SkaNotifyTable * cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void NotifyRange_CopyConstruct(Curve* dst, Curve* src);
 #endif /* merge_units */
 SkaFlaggedVec * NotifyRange_CopyConstruct(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cLList_GuiWidgetPtr_ctor(Ramp* dst, Ramp* src);
 #endif /* merge_units */
 RangeColl * cLList_GuiWidgetPtr_ctor(); /* merge_units */
+
 
 
 
@@ -687,6 +726,7 @@ extern void List_CopyRange(RangeColl* self, int end, int beginRef);
 void List_CopyRange(); /* merge_units */
 
 
+
 /* Copy constructor: default-initializes self, then inserts src's range. */
 RangeColl* cLList_GuiWidgetPtr_ctor(RangeColl* self, RangeColl* src)
 {
@@ -718,11 +758,13 @@ Array20* std_vector_imp_cTimedEvent_ctor_vectorimpR(Array20* self, Array20* src)
 #endif /* merge_units */
 Array20 * std_vector_imp_cTimedEvent_ctor_vectorimpR(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern SkaFlaggedVec* std_vector_imp_cTimedEvent_ctor_vectorimpR(SkaFlaggedVec* dst, SkaFlaggedVec* src);
 #endif /* merge_units */
 Array20 * std_vector_imp_cTimedEvent_ctor_vectorimpR(); /* merge_units */
 #define std_vector_imp_cTimedEvent_ctor_vectorimpR(...) ((SkaFlaggedVec *)std_vector_imp_cTimedEvent_ctor_vectorimpR(__VA_ARGS__)) /* merge_units */
+
 
 
 
@@ -798,7 +840,14 @@ struct DqIt {
 };
 struct DqTag { char c; };
 extern "C" {
+#if 0 /* merge_units */
 void _cdeque_deleter_int_1_do_assign(DqBuf* self, DqIt first, DqIt last, DqTag t);
+#endif /* merge_units */
+struct DqIt_003B9550; /* merge_units */
+void _cdeque_deleter_int_1_do_assign(DqBuf* self, DqIt_003B9550 first, DqIt_003B9550 last, DqTag t); /* merge_units */
+namespace mu_func_003B9070 { extern "C" void _cdeque_deleter_int_1_do_assign(DqBuf* self, DqIt first, DqIt last, DqTag t); } /* merge_units */
+#define _cdeque_deleter_int_1_do_assign mu_func_003B9070::_cdeque_deleter_int_1_do_assign /* merge_units */
+
 }
 static inline DqIt DqBegin(const DqBuf* x) { return DqIt(x, x->start); }
 static inline DqIt DqEnd(const DqBuf* x)
@@ -814,6 +863,7 @@ extern "C" DqBuf* _cdeque_imp_cSkaSystem_RequestPtr_1_opAssign(DqBuf* self, cons
     }
     return self;
 }
+#undef _cdeque_deleter_int_1_do_assign /* merge_units */
 static inline void merge_flush_func_003B9070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003B9070 */
@@ -824,6 +874,7 @@ static inline void merge_flush_func_003B9070(void) {} /* merge_units */
 extern void _cdeque_deleter_int_1_init(SkaQuadWords* self, int a1, int a2);
 #endif /* merge_units */
 void _cdeque_deleter_int_1_init(char* arg0, unsigned int arg1, int* arg2); /* merge_units */
+
 
 
 
@@ -858,18 +909,21 @@ int *cMemMan_Allocate(...);
 #endif /* merge_units */
 namespace mu_func_003B91B0 { extern "C" int *cMemMan_Allocate(...); } /* merge_units */
 #define cMemMan_Allocate mu_func_003B91B0::cMemMan_Allocate /* merge_units */
+
                      
 #if 0 /* merge_units */
 int Libc_Abort(...);
 #endif /* merge_units */
 namespace mu_func_003B91B0 { extern "C" int Libc_Abort(...); } /* merge_units */
 #define Libc_Abort mu_func_003B91B0::Libc_Abort /* merge_units */
+
                                   
 #if 0 /* merge_units */
 int Libc_Fprintf(...);
 #endif /* merge_units */
 namespace mu_func_003B91B0 { extern "C" int Libc_Fprintf(...); } /* merge_units */
 #define Libc_Fprintf mu_func_003B91B0::Libc_Fprintf /* merge_units */
+
                           
 unsigned int _cdeque_deleter_common_int_max_size(...);                                
 #if 0 /* merge_units */
@@ -877,7 +931,13 @@ extern char * D_00489738;
 #endif /* merge_units */
 #define D_00489738 (*(char **)&D_00489738) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern char D_0049AE50;
+#endif /* merge_units */
+extern char D_0049AE50 []; /* merge_units */
+#define D_0049AE50 (*(char*)&D_0049AE50) /* merge_units */
+
 extern unsigned char g_ProfileLockEnabled;
 }
 extern "C" void _cdeque_deleter_int_1_init(char * arg0, unsigned int arg1, int *arg2) {
@@ -912,6 +972,7 @@ extern "C" void _cdeque_deleter_int_1_init(char * arg0, unsigned int arg1, int *
 #undef Libc_Abort /* merge_units */
 #undef Libc_Fprintf /* merge_units */
 #undef D_00489738 /* merge_units */
+#undef D_0049AE50 /* merge_units */
 static inline void merge_flush_func_003B91B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003B91B0 */
@@ -953,11 +1014,13 @@ namespace mu_func_003B9310 { extern "C" void Libc_Fprintf(int, const char*); } /
 #define Libc_Fprintf mu_func_003B9310::Libc_Fprintf /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void Libc_Abort(void);
 #endif /* merge_units */
 namespace mu_func_003B9310 { extern "C" void Libc_Abort(void); } /* merge_units */
 #define Libc_Abort mu_func_003B9310::Libc_Abort /* merge_units */
+
 
 
 }
@@ -1042,3 +1105,195 @@ void List_CopyRange(void* list, LCIter_c7 first, LCIter_c7 last) { LCNode_c7* n;
 static inline void merge_flush_func_003B94D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003B94D0 */
+
+/* merge_units: begin func_003B9550 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct DqIt_003B9550 { int* cur; int* data; int* beg; int* lim; };
+extern "C" {
+extern char D_0049AF00[];
+#if 0 /* merge_units */
+extern char D_0049AE50[];
+#endif /* merge_units */
+#define D_0049AE50 (*(char (*)[])&D_0049AE50) /* merge_units */
+
+unsigned int _cdeque_deleter_common_int_suggest_new_cap(DqBuf* self, unsigned int n);
+}
+static inline int Distance(DqIt_003B9550 first, DqIt_003B9550 last)
+{
+    int* beg = last.beg;
+    int n = last.cur - first.cur;
+    if (last.cur >= beg) {
+        if (first.cur < beg)
+            n -= last.lim - last.data;
+    } else {
+        if (first.cur >= beg)
+            n += last.lim - last.data;
+    }
+    return n;
+}
+static inline void Dealloc(int* p)
+{
+    if (p) {
+        AllocGuard g;
+        cMemMan_Deallocate(0, p, D_0049AF00, 0x64);
+    }
+}
+extern "C" void _cdeque_deleter_int_1_do_assign(DqBuf* self, DqIt_003B9550 first, DqIt_003B9550 last, DqTag t)
+{
+    unsigned int n = Distance(first, last);
+    self->size = 0;
+    self->start = 0;
+    if ((self->cap == 0 ? 0 : self->cap - 1) < n) {
+        unsigned int c = _cdeque_deleter_common_int_suggest_new_cap(self, n);
+        if (self->data) {
+            Dealloc(self->data);
+            self->data = 0;
+            self->cap = 0;
+        }
+        self->data = (int*)TStr_Alloc((c + 1) * 4, D_0049AE50, 0x5C);
+        self->cap = c + 1;
+    }
+    {
+        int* d = self->data;
+        DqIt_003B9550 f = first;
+        DqIt_003B9550 l = last;
+        while (f.cur != l.cur) {
+            *d = *f.cur;
+            if (++f.cur == f.lim)
+                f.cur = f.data;
+            d++;
+        }
+    }
+    self->size = n;
+}
+#undef D_0049AE50 /* merge_units */
+static inline void merge_flush_func_003B9550(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B9550 */
+
+/* merge_units: begin func_003B9840 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma opt_common_subs off
+
+struct TV_3B9840 { __int128 q[3]; int w; };
+struct TN_3B9840 { TN_3B9840* left; TN_3B9840* right; unsigned int parentAndColor; int pad; TV_3B9840 value; };
+struct TT_3B9840 { unsigned int count; TN_3B9840* root; int pad; TN_3B9840* leftmost; };
+extern "C" { extern char D_004BCEF0[]; }
+extern "C" { char D_004BCF98[] = "allocator.hh"; }
+extern "C" {
+void std_red_black_tree_1_balance_insert(void* node, void* root);
+}
+/* 3-quad copy loop (hand-written in the original) */
+static inline void Copy3(void* d0, const void* s0)
+{
+    int n = 3;
+    __int128 t;
+    const void* s = s0;
+    void* d = d0;
+    asm {
+        .set noreorder
+    loop:
+        lq t, 0(s)
+        addiu d, d, 16
+        addi n, n, -1
+        addiu s, s, 16
+        bgtz n, loop
+        sq t, -16(d)
+        .set reorder
+    }
+}
+/* with opt_propagation/opt_common_subs off, max_size() - 1 is computed at run time */
+static inline unsigned int MaxSize() { unsigned int r; r = 0xFFFFFFFFU; return r; }
+extern "C" TN_3B9840* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR(TT_3B9840* tree, TN_3B9840* parent, int left, int first, const TV_3B9840* src)
+{
+    if (tree->count > MaxSize() - 1) {
+        Libc_Fprintf(D_00489738->stream, D_004BCEF0);
+        Libc_Abort();
+    }
+    TN_3B9840* node = (TN_3B9840*)TStr_Alloc(0x50, D_004BCF98, 0x5C);
+    TV_3B9840* v = &node->value;
+    if (v) {
+        Copy3(v, src);
+        v->w = src->w;
+    }
+    node->right = 0;
+    node->left = 0;
+    node->parentAndColor = (unsigned int)parent | (node->parentAndColor & 1);
+    if (left)
+        parent->left = node;
+    else
+        parent->right = node;
+    tree->count++;
+    std_red_black_tree_1_balance_insert(node, tree->root);
+    if (first)
+        tree->leftmost = node;
+    return node;
+}
+static inline void merge_flush_func_003B9840(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B9840 */
+
+/* merge_units: begin func_003B99D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma opt_common_subs off
+
+struct TV_3B99D0 { __int128 q[2]; int w; };
+struct TN_3B99D0 { TN_3B99D0* left; TN_3B99D0* right; unsigned int parentAndColor; int pad; TV_3B99D0 value; };
+struct TT_3B99D0 { unsigned int count; TN_3B99D0* root; int pad; TN_3B99D0* leftmost; };
+extern "C" { }
+extern "C" { char D_004BCF88[] = "allocator.hh"; }
+extern "C" {
+}
+/* 2-quad copy loop (hand-written in the original) */
+static inline void Copy2(void* d0, const void* s0)
+{
+    int n = 2;
+    __int128 t;
+    const void* s = s0;
+    void* d = d0;
+    asm {
+        .set noreorder
+    loop:
+        lq t, 0(s)
+        addiu d, d, 16
+        addi n, n, -1
+        addiu s, s, 16
+        bgtz n, loop
+        sq t, -16(d)
+        .set reorder
+    }
+}
+extern "C" TN_3B99D0* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2(TT_3B99D0* tree, TN_3B99D0* parent, int left, int first, const TV_3B99D0* src)
+{
+    if (tree->count > MaxSize() - 1) {
+        Libc_Fprintf(D_00489738->stream, D_004BCEF0);
+        Libc_Abort();
+    }
+    TN_3B99D0* node = (TN_3B99D0*)TStr_Alloc(0x40, D_004BCF88, 0x5C);
+    TV_3B99D0* v = &node->value;
+    if (v) {
+        Copy2(v, src);
+        v->w = src->w;
+    }
+    node->right = 0;
+    node->left = 0;
+    node->parentAndColor = (unsigned int)parent | (node->parentAndColor & 1);
+    if (left)
+        parent->left = node;
+    else
+        parent->right = node;
+    tree->count++;
+    std_red_black_tree_1_balance_insert(node, tree->root);
+    if (first)
+        tree->leftmost = node;
+    return node;
+}
+static inline void merge_flush_func_003B99D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B99D0 */

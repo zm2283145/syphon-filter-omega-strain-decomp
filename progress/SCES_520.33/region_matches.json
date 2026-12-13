@@ -3804,7 +3804,7 @@
   {
    "name": "cMan_MergeSKLs",
    "symbol": "cMan_MergeSKLs",
-   "unit": "Libs/SFOLib/Source/man_5",
+   "unit": "Libs/SFOLib/Source/man_3",
    "region_address": "0x003B2320",
    "us_address": "0x00390940",
    "size": 1660,
@@ -3813,7 +3813,7 @@
   {
    "name": "cMan_AddDisguise",
    "symbol": "cMan_AddDisguise",
-   "unit": "Libs/SFOLib/Source/man_12",
+   "unit": "Libs/SFOLib/Source/man_3",
    "region_address": "0x003B2A00",
    "us_address": "0x00391020",
    "size": 496,
@@ -3822,7 +3822,7 @@
   {
    "name": "cMan_RemoveCostume",
    "symbol": "cMan_RemoveCostume",
-   "unit": "Libs/SFOLib/Source/man_12",
+   "unit": "Libs/SFOLib/Source/man_3",
    "region_address": "0x003B2BF0",
    "us_address": "0x00391210",
    "size": 228,
@@ -3831,7 +3831,7 @@
   {
    "name": "cMan_dtor",
    "symbol": "cMan_dtor",
-   "unit": "Libs/SFOLib/Source/man_12",
+   "unit": "Libs/SFOLib/Source/man_3",
    "region_address": "0x003B3C40",
    "us_address": "0x00392260",
    "size": 276,
@@ -4570,13 +4570,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/man_12",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/man_5",
+   "unit": "Libs/SFOLib/Source/man_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -4636,21 +4630,21 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/ska_21",
+   "unit": "Libs/SFOLib/Source/ska_3",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/ska_5",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__8Str_5580Fv",
-   "unit": "Libs/SFOLib/Source/ska_21",
+   "unit": "Libs/SFOLib/Source/ska_5",
    "region_address": "0x001386F0",
    "size": 88
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/ska_8",
-   "region_address": "0x0012F7A0",
-   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
@@ -11539,49 +11533,49 @@
   {
    "region_address": "0x004C5DF0",
    "size": 7,
-   "unit": "Libs/SFOLib/Source/man_10",
+   "unit": "Libs/SFOLib/Source/man_3",
    "owner": "ActorModel_Release",
    "align": 8
   },
   {
    "region_address": "0x004C5E68",
    "size": 7,
-   "unit": "Libs/SFOLib/Source/man_5",
+   "unit": "Libs/SFOLib/Source/man_3",
    "owner": "cMan_NextFaceShape",
    "align": 8
   },
   {
    "region_address": "0x004C5E70",
    "size": 6,
-   "unit": "Libs/SFOLib/Source/man_5",
+   "unit": "Libs/SFOLib/Source/man_3",
    "owner": "cMan_SetGunOffsets",
    "align": 8
   },
   {
    "region_address": "0x004C5E78",
    "size": 5,
-   "unit": "Libs/SFOLib/Source/man_5",
+   "unit": "Libs/SFOLib/Source/man_3",
    "owner": "cMan_SetGunOffsets",
    "align": 8
   },
   {
    "region_address": "0x004C5EB0",
    "size": 9,
-   "unit": "Libs/SFOLib/Source/man_12",
+   "unit": "Libs/SFOLib/Source/man_3",
    "owner": "cMan_ManInit",
    "align": 8
   },
   {
    "region_address": "0x004C5EC0",
    "size": 10,
-   "unit": "Libs/SFOLib/Source/man_12",
+   "unit": "Libs/SFOLib/Source/man_3",
    "owner": "cMan_ManInit",
    "align": 8
   },
   {
    "region_address": "0x004C5ED0",
    "size": 12,
-   "unit": "Libs/SFOLib/Source/man_12",
+   "unit": "Libs/SFOLib/Source/man_3",
    "owner": "cMan_SetBoneSet",
    "align": 8
   },
@@ -11877,6 +11871,13 @@
    "size": 12,
    "unit": "Libs/SFOLib/Source/skeleton",
    "owner": "cSkeletonDataBank_AddSkeletonData_charP_cFileManR",
+   "align": 8
+  },
+  {
+   "region_address": "0x004C6A60",
+   "size": 8,
+   "unit": "Libs/SFOLib/Source/ska_3",
+   "owner": "cSkaParams_StartTransPlayback",
    "align": 8
   },
   {

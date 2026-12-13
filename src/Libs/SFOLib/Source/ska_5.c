@@ -1,303 +1,838 @@
 /*
- * Libs/SFOLib/Source/ska: 5 files, 003AB510-003AB960
+ * Libs/SFOLib/Source/ska: 10 files, 003B50A0-003B6690
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003AB510 */
+/* merge_units: begin func_003B50A0 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #include "types.h"
+typedef struct Str_50A0 { unsigned int word; unsigned int length; char* data; } Str_50A0;
+typedef struct It_50A0 { char* p; } It_50A0;
+typedef struct Obj_50A0 { char pad[0x148]; struct { int a; int n; }* p148; } Obj_50A0;
+extern int cHogFile_GetBlock_int(Obj_50A0* o, int i);
+extern char* cHogFile_GetBlockName(Obj_50A0* o, int i);
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_charP(Str_50A0* s, char* c);
+#endif /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */
+
+
+extern void* String_Dtor(void* s, short f);
+
+extern void std_basic_string_char_char_traits_char_begin(It_50A0* out, Str_50A0* s);
+extern void std_basic_string_char_char_traits_char_end(It_50A0* out, Str_50A0* s);
+extern int std_opNe_wrapiteratorR_wrapiteratorR(It_50A0* a, It_50A0* b);
+extern char* std_wrap_iterator_basic_string_char_charPtr_opMul(It_50A0* a);
+extern void std_wrap_iterator_basic_string_char_charPtr_opInc(It_50A0* a);
+extern int std_basic_string_char_char_traits_char_rfind_basicstringR_uint(Str_50A0* s, Str_50A0* t, int n);
+#if 0 /* merge_units */
+extern void cString_Substr(Str_50A0* out, Str_50A0* s, int a, int b);
+#endif /* merge_units */
+int cString_Substr(); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int cString_Length(Str_50A0* s);
+#endif /* merge_units */
+int cString_Length(void* s); /* merge_units */
+
+
+#if 0 /* merge_units */
+extern char* cString_opCast_constcharPtr(Str_50A0* s);
+#endif /* merge_units */
+char* cString_opCast_constcharPtr(void* s); /* merge_units */
+
+
+extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(int* out, void* self, char* name, int clip);
+extern char D_004BCD78[];
+
+void cSkaAnimationSet_AddAllAnimationsFromSkaHog(void* self, Obj_50A0* o)
+{ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_50A0* s, char* c); extern int cString_Length(Str_50A0* s); extern char* cString_opCast_constcharPtr(Str_50A0* s); /* merge_units */
+    int r;
+    It_50A0 it;
+    It_50A0 end;
+    Str_50A0 s;
+    Str_50A0 t;
+    Str_50A0 u;
+    char name[0x30];
+    int n = o->p148->n;
+    int i;
+    for (i = 0; i < n; i++) {
+        int clip = cHogFile_GetBlock_int(o, i);
+        if (clip) {
+            int idx;
+            std_basic_string_char_char_traits_char_ctor_charP(&s, cHogFile_GetBlockName(o, i));
+            std_basic_string_char_char_traits_char_begin(&it, &s);
+            std_basic_string_char_char_traits_char_end(&end, &s);
+            while (std_opNe_wrapiteratorR_wrapiteratorR(&it, &end)) {
+                if (*std_wrap_iterator_basic_string_char_charPtr_opMul(&it) >= 'A' && *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) <= 'Z') *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) += 0x20;
+                std_wrap_iterator_basic_string_char_charPtr_opInc(&it);
+            }
+            std_basic_string_char_char_traits_char_ctor_charP(&t, D_004BCD78);
+            idx = std_basic_string_char_char_traits_char_rfind_basicstringR_uint(&s, &t, -1);
+            String_Dtor(&t, 0);
+            if (idx != -1) {
+                int j;
+                cString_Substr(&u, &s, 0, idx);
+                for (j = 0; j < 47; j++) {
+                    name[j] = (j < cString_Length(&u)) ? cString_opCast_constcharPtr(&u)[j] : 0;
+                }
+                name[j] = 0;
+                String_Dtor(&u, 0);
+                cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(&r, self, name, clip);
+            }
+            String_Dtor(&s, 0);
+        }
+    }
+}
+static inline void merge_flush_func_003B50A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B50A0 */
+
+/* merge_units: begin func_003B52B0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_substr(void* tmp);
+#endif /* merge_units */
+void std_basic_string_char_char_traits_char_substr(); /* merge_units */
+
+
+extern void std_basic_string_char_char_traits_char_ctor_basicstringR(void* self, void* tmp);
+extern void* String_Dtor(void* tmp, short flag);
+
+
+/* Builds a temporary object, applies it to self, then destroys it; returns 0. */
+int cString_Substr(void* self) {
+    char tmp[16];
+    std_basic_string_char_char_traits_char_substr(tmp);
+    std_basic_string_char_char_traits_char_ctor_basicstringR(self, tmp);
+    String_Dtor(tmp, -1);
+    return 0;
+}
+static inline void merge_flush_func_003B52B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B52B0 */
+
+/* merge_units: begin func_003B5300 */
+#pragma push /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_basicstringR_uint_uint_cAllocatorR(int a, int b, int c, int d, int e);
+void std_basic_string_char_char_traits_char_substr(int a, int b, int c, int d) {
+    std_basic_string_char_char_traits_char_ctor_basicstringR_uint_uint_cAllocatorR(a, b, c, d, b);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003B5300(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B5300 */
+
+/* merge_units: begin func_003B5310 */
+#pragma push /* merge_units */
+void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(int a, void* str, unsigned int* desc); /* gsynth: defined below */
 #pragma cplusplus on
-#pragma bool on
 #include "alloc_guard.h"
+typedef struct Str_5310 { unsigned int word; unsigned int length; char* data; } Str_5310;
+struct Buf_5310 { char* p; };
+typedef struct File_5310 { int a; char name[1]; } File_5310;
+typedef struct Self_5310 { char pad[0x14]; char list[1]; } Self_5310;
+extern "C" {
+int cFileMan_Open(File_5310* f);
+int cFileMan_GetSize(File_5310* f);
+int cFileMan_Read_charPP_int(File_5310* f, char** buf, int size);
+void cFileMan_Close(File_5310* f);
+void* cMemMan_Allocate(int a, int size, char* file, int line);
+#if 0 /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_charP(Str_5310* s, char* c);
+#endif /* merge_units */
+namespace mu_func_003B5310 { extern "C" void std_basic_string_char_char_traits_char_ctor_charP(Str_5310* s, char* c); } /* merge_units */
+#define std_basic_string_char_char_traits_char_ctor_charP mu_func_003B5310::std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
 
-typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_3AB510;
-typedef struct M_3AB510 { V4_3AB510 r[4]; } M_3AB510;
-typedef struct LIt_3AB510 { int w[1]; } LIt_3AB510;
 
-struct BIt_3AB510;
-static inline bool BEq(const BIt_3AB510* a, const BIt_3AB510* b);
-struct BIt_3AB510 {
-    char* volatile p;
-    BIt_3AB510(char* q) : p(q) {}
-    BIt_3AB510(const BIt_3AB510& o) : p(o.p) {}
-    bool operator==(const BIt_3AB510& o) const { return BEq(this, &o); }
-    bool operator!=(const BIt_3AB510& o) const { return !(*this == o); }
-    BIt_3AB510& operator++() { p += 0x1D0; return *this; }
-};
+void* String_Dtor(void* s, short f);
 
-static inline bool BEq(const BIt_3AB510* a, const BIt_3AB510* b) { char* bp = b->p; return a->p == bp; }
-extern "C" char** std_vector_deleter_cBone_data_void(void* self);
-extern "C" char D_004BCFD8[];
+#if 0 /* merge_units */
+void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(Self_5310* self, Str_5310* s, char* buf);
+#endif /* merge_units */
+void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(int a, void* str, unsigned int* desc); /* merge_units */
+namespace mu_func_003B5310 { extern "C" void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(Self_5310* self, Str_5310* s, char* buf); } /* merge_units */
+#define cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR mu_func_003B5310::cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR /* merge_units */
 
-struct BVec_3AB510 {
-    int x0;
+
+
+void std_vector_charPtr_push_back_charPR(void* list, struct Buf_5310* buf);
+#if 0 /* merge_units */
+extern char D_004BCD70;
+#endif /* merge_units */
+extern char D_004BCD70 []; /* merge_units */
+#define D_004BCD70 (*(char*)&D_004BCD70) /* merge_units */
+
+}
+static inline void MemCopy_5310(void* dst, void* src, int n0)
+{
+    int n = n0;
+    int t;
+    int m;
+    asm {
+        .set noreorder
+        blez n, done
+        andi m, src, 0xF
+        andi t, dst, 0xF
+        or m, m, t
+        andi t, n, 0xF
+        or m, m, t
+        nop
+        bgtz m, bytes
+        nop
+    quads:
+        lq t, 0(src)
+        addiu dst, dst, 0x10
+        addi n, n, -0x10
+        addiu src, src, 0x10
+        bgtz n, quads
+        sq t, -0x10(dst)
+        b done
+        nop
+    bytes:
+        lb t, 0(src)
+        addiu dst, dst, 1
+        addi n, n, -1
+        addiu src, src, 1
+        bgtz n, bytes
+        sb t, -1(dst)
+    done:
+        .set reorder
+    }
+}
+extern "C" void cSkaAnimationSet_AddAnimation_cFileManR(Self_5310* self, File_5310* f)
+{
+    Buf_5310 buf;
+    Buf_5310 tmp;
     int size;
-    char* data;
-    BIt_3AB510 begin() { return BIt_3AB510(*std_vector_deleter_cBone_data_void(this)); }
-    BIt_3AB510 end() { return BIt_3AB510(*std_vector_deleter_cBone_data_void(this) + size * 0x1D0); }
-};
+    int r;
+    if (cFileMan_Open(f) & 0xFF) return;
+    size = cFileMan_GetSize(f);
+    { char* p; { AllocGuard g; p = (char*)cMemMan_Allocate(0, size, &D_004BCD70, 0x1A3); } buf.p = p; }
+    if (!buf.p) return;
+    tmp = buf;
+    r = cFileMan_Read_charPP_int(f, &tmp.p, size);
+    cFileMan_Close(f);
+    if (r & 0xFF) return;
+    { char* dst; char* src = tmp.p; dst = buf.p; if (src != dst) MemCopy_5310(dst, src, size); }
+    {
+        Str_5310 s;
+        std_basic_string_char_char_traits_char_ctor_charP(&s, f->name);
+        cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(self, &s, buf.p);
+        String_Dtor(&s, 0);
+    }
+    std_vector_charPtr_push_back_charPR(self->list, &buf);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
+#undef cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR /* merge_units */
+#undef D_004BCD70 /* merge_units */
+static inline void merge_flush_func_003B5310(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B5310 */
 
-struct Out_3AB510 {
-    virtual void v00(); virtual void v01();
-    virtual void SetXform(M_3AB510* m); virtual void SetPos(void* p);
-};
+/* merge_units: begin func_003B54C0 */
+#pragma push /* merge_units */
+extern int cString_Length(void* s);
+extern char* cString_opCast_constcharPtr(void* s);
+#if 0 /* merge_units */
+extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(int* out, int a, char* name, unsigned int* desc);
+#endif /* merge_units */
 
-typedef struct Skel_3AB510 {
-    char pad0[0x18];
-    BVec_3AB510 bones;
-    char pad24[0x28 - 0x24];
-    Out_3AB510* out;
-} Skel_3AB510;
 
-typedef struct Pair_3AB510 {
-    int a;
-    int b;
-} Pair_3AB510;
 
-typedef struct Root_3AB510 {
-    char pad0[0x10];
-    V4_3AB510 quat;
-    char tail[0x10];
-} Root_3AB510;
+void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(int a, void* str, unsigned int* desc)
+{ extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(int* out, int a, char* name, unsigned int* desc); /* merge_units */
+    int out;
+    char buf[0x30];
+    if (*desc < 4) {
+        int i;
+        for (i = 0; i < 0x2F; i++) {
+            char c;
+            if (i < cString_Length(str)) c = cString_opCast_constcharPtr(str)[i]; else c = 0;
+            buf[i] = c;
+        }
+        buf[i] = 0;
+        cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(&out, a, buf, desc);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003B54C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B54C0 */
 
-typedef struct AnimModel_3AB510 {
-    char pad0[0x10];
-    unsigned int count;
-    float hist[4];
-    char pad24[0x30 - 0x24];
-    Skel_3AB510* skel;
-    char ctl[0x7C - 0x34];
-    int list[3];
-    char chans[0x9C - 0x88];
-    unsigned int npairs;
-    Pair_3AB510* pairs;
-    char padA4[0xB0 - 0xA4];
-    Root_3AB510 root;
-} AnimModel_3AB510;
+/* merge_units: begin func_003B5580 */
+#pragma push /* merge_units */
+typedef struct Str_6150 { unsigned int word; unsigned int length; char* data; } Str_6150;
+typedef struct Src_6150 { char* data; unsigned int len; } Src_6150;
+typedef struct Tok_6150 { Src_6150* s; unsigned int pos; unsigned char empty; } Tok_6150;
+Tok_6150* cSkaAnimationSet_cMyIStream_opShr(Tok_6150* self, Str_6150* out); /* gsynth: defined below */
+#pragma cplusplus on
+#pragma inline_depth(8)
+extern "C" {struct StrP_5580 { unsigned int word; unsigned int length; char* data; };
+typedef struct Str2_5580 { unsigned int word; unsigned int length; char* data; } Str2_5580;
+typedef struct Src_5580 { char* data; unsigned int len; } Src_5580;
+typedef struct Tok_5580 { Src_5580* s; unsigned int pos; unsigned char empty; } Tok_5580;
+typedef struct Vec_5580 { unsigned int cap; unsigned int count; int* data; } Vec_5580;
+typedef struct Skas_5580 { float f0; Vec_5580 keys; char pad10[0x24]; Vec_5580 clips; } Skas_5580;
+#if REGION_KOR
+static inline int*& Data_5580(Vec_5580* v) { return v->data; }
+#define KDATA_5580(v) Data_5580(&(v))
+#else
+#undef KDATA_5580 /* merge_units */
+#define KDATA_5580(v) ((v).data)
+#endif
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_charP(StrP_5580* s, char* c);
+#endif /* merge_units */
+namespace mu_func_003B5580 { extern "C" void std_basic_string_char_char_traits_char_ctor_charP(StrP_5580* s, char* c); } /* merge_units */
+#define std_basic_string_char_char_traits_char_ctor_charP mu_func_003B5580::std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_assign_basicstringR(StrP_5580* d, StrP_5580* s);
+#endif /* merge_units */
+void std_basic_string_char_char_traits_char_assign_basicstringR(void*, void*); /* merge_units */
+namespace mu_func_003B5580 { extern "C" void std_basic_string_char_char_traits_char_assign_basicstringR(StrP_5580* d, StrP_5580* s); } /* merge_units */
+#define std_basic_string_char_char_traits_char_assign_basicstringR mu_func_003B5580::std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_opAddAssign(StrP_5580* s, char c);
+#endif /* merge_units */
+void std_basic_string_char_char_traits_char_opAddAssign(void*, char); /* merge_units */
+namespace mu_func_003B5580 { extern "C" void std_basic_string_char_char_traits_char_opAddAssign(StrP_5580* s, char c); } /* merge_units */
+#define std_basic_string_char_char_traits_char_opAddAssign mu_func_003B5580::std_basic_string_char_char_traits_char_opAddAssign /* merge_units */
+
+
+extern int std_basic_string_char_char_traits_char_compare_charP(StrP_5580* s, char* c);
+extern void cString_ctor_void(Str2_5580* s);
+extern void* String_Dtor_138350(void* s, short f);
+#if 0 /* merge_units */
+extern Tok_5580* cSkaAnimationSet_cMyIStream_opShr(Tok_5580* self, Str2_5580* out);
+#endif /* merge_units */
+Tok_6150* cSkaAnimationSet_cMyIStream_opShr(Tok_6150* self, Str_6150* out); /* merge_units */
+namespace mu_func_003B5580 { extern "C" Tok_5580* cSkaAnimationSet_cMyIStream_opShr(Tok_5580* self, Str2_5580* out); } /* merge_units */
+#define cSkaAnimationSet_cMyIStream_opShr mu_func_003B5580::cSkaAnimationSet_cMyIStream_opShr /* merge_units */
+
+
+
+extern char* cString_CStr(Str2_5580* s);
+extern int atoi(const char* s);
+extern long long atof(char* s);
+extern float SoftFloat_DoubleToFloat(long long a);
+#if 0 /* merge_units */
+extern int cString_Length(StrP_5580* s);
+#endif /* merge_units */
+namespace mu_func_003B5580 { extern "C" int cString_Length(StrP_5580* s); } /* merge_units */
+#define cString_Length mu_func_003B5580::cString_Length /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern char* cString_opCast_constcharPtr(StrP_5580* s);
+#endif /* merge_units */
+namespace mu_func_003B5580 { extern "C" char* cString_opCast_constcharPtr(StrP_5580* s); } /* merge_units */
+#define cString_opCast_constcharPtr mu_func_003B5580::cString_opCast_constcharPtr /* merge_units */
+
+
+
+extern int std_vector_imp_cString4_insert(Vec_5580* v, int* pos, int n, char* value);
+extern void opAdd_cStringR_charP(StrP_5580* out, StrP_5580* a, char* b);
+extern char* std_basic_string_char_char_traits_char_c_str(StrP_5580* s);
+extern unsigned int* cHogFile_GetBlock_charP_bool(void* o, char* name, int n);
+#if 0 /* merge_units */
+extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(int* out, void* self, char* name, unsigned int* clip);
+#endif /* merge_units */
+namespace mu_func_003B5580 { extern "C" void cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(int* out, void* self, char* name, unsigned int* clip); } /* merge_units */
+#define cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR mu_func_003B5580::cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR /* merge_units */
+
+
+
+extern void std_vector_imp_cString4_reserve(Vec_5580* v, unsigned int n);
+extern void std_vector_pod_int_reserve(Vec_5580* v, int n);
+extern char D_004BD008[];
+extern char D_00499C70[];
+extern char D_004BCD80[];
+extern char D_004BCD90[];
+extern char D_004BCDA0[];
+extern char D_004BCDC0[];
+extern char D_004BCDD0[];
+extern char D_004BCDE0[];
+#define isspace_(c) ((D_00499C70 + 1)[c] & 8)
+
+}struct Str_5580 : StrP_5580 { Str_5580() { int i; unsigned int* p = &word; for (i = 0; i < 3; i++) *p++ = 0; } __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Str_5580() { String_Dtor(this, 0); } };
+static inline void Str_Init(StrP_5580* s) { s->word = 0; s->length = 0; s->data = 0; }
+
+static inline void ReadToken(Tok_5580* self, StrP_5580* out)
+{
+    int started;
+    {
+        StrP_5580 t;
+        std_basic_string_char_char_traits_char_ctor_charP(&t, D_004BD008);
+        std_basic_string_char_char_traits_char_assign_basicstringR(out, &t);
+        String_Dtor(&t, 0);
+    }
+    started = 0;
+    if (self->s) {
+        for (; self->pos < self->s->len; self->pos++) {
+            char c = self->s->data[self->pos];
+            int sp = isspace_(c) != 0;
+            if (!(unsigned char)started && !sp) started = 1;
+            if ((unsigned char)started == 1) {
+                if (sp) break;
+                std_basic_string_char_char_traits_char_opAddAssign(out, c);
+            }
+        }
+    }
+    self->empty = (unsigned char)started == 0;
+}
+
+static inline int ReadInt0(Tok_5580* tok)
+{
+    int r;
+    Str2_5580 t;
+    cString_ctor_void(&t);
+    cSkaAnimationSet_cMyIStream_opShr(tok, &t);
+    r = atoi(cString_CStr(&t));
+    String_Dtor_138350(&t, -1);
+    return r;
+}
+
+static inline void ReadFloat0(Tok_5580* tok, float* out)
+{
+    Str2_5580 t;
+    cString_ctor_void(&t);
+    cSkaAnimationSet_cMyIStream_opShr(tok, &t);
+    *out = SoftFloat_DoubleToFloat(atof(cString_CStr(&t)));
+    String_Dtor_138350(&t, -1);
+}
+
+static inline int ReadInt(Tok_5580* tok) { return ReadInt0(tok); }
+static inline void ReadFloat(Tok_5580* tok, float* out) { ReadFloat0(tok, out); }
+
+#define RET return
+
+extern "C" void cSkaAnimationSet_InitWithSkasFile(Skas_5580* self, Tok_5580* tok, void* list)
+{
+    char key[4];
+    int clipRes;
+    Str_5580 a;
+    Str_5580 b;
+    Str_5580 c;
+    StrP_5580 tmp;
+    int count;
+    unsigned int pass;
+    count = 0;
+    for (pass = 0; pass < 2; pass++) {
+        int state = 0;
+        int nKeys = 0;
+        int nClips = 0;
+        while (!tok->empty) {
+            ReadToken(tok, &a);
+            switch (state) {
+            case 0:
+                if (!tok->empty) {
+                    if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCD80) == 0) {
+                        ReadToken(tok, &a);
+                        if (!tok->empty && std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCD90) == 0) state++;
+                        else RET;
+                    } else {
+                        if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDA0) == 0 || std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDC0) == 0) RET;
+                    }
+                } else RET;
+                break;
+            case 1:
+                if (!tok->empty) {
+                    if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDD0) == 0) {
+                        count = ReadInt(tok);
+                        if (!tok->empty) {
+                            state++;
+                            if (count > 1) RET;
+                        } else RET;
+                        break;
+                    }
+                } else RET;
+                if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDA0) != 0) break;
+                state++;            case 2:
+                if (!tok->empty) {
+                    if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDA0) == 0) {
+                        ReadFloat(tok, &self->f0);
+                        if (!tok->empty) state++;
+                        else RET;
+                    } else {
+                        if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDC0) == 0) RET;
+                    }
+                } else RET;
+                break;
+            case 3:
+                if (!tok->empty) {
+                    if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDE0) == 0) {
+                        ReadToken(tok, &a);
+                        if (!tok->empty) {
+                            switch (pass) {
+                            case 0:
+                                nKeys++;
+                                break;
+                            case 1: {
+                                int i;
+                                for (i = 0; i < sizeof(key); i++)
+                                    key[i] = (i < cString_Length(&a)) ? cString_opCast_constcharPtr(&a)[i] : 0;
+                                std_vector_imp_cString4_insert(&self->keys, KDATA_5580(self->keys) + self->keys.count, 1, key);
+                                break;
+                            }
+                            }
+                        } else RET;
+                    } else if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDC0) == 0) {
+                        ReadToken(tok, &a);
+                        if (!tok->empty) {
+                            switch (pass) {
+                            case 0:
+                                nClips++;
+                                break;
+                            case 1: {
+                                unsigned int* clip;
+                                if (count > 0) {
+                                    std_basic_string_char_char_traits_char_assign_basicstringR(&c, &a);
+                                    ReadToken(tok, &a);
+                                }
+                                opAdd_cStringR_charP(&tmp, &a, D_004BCD78);
+                                std_basic_string_char_char_traits_char_assign_basicstringR(&b, &tmp);
+                                String_Dtor(&tmp, 0);
+                                clip = cHogFile_GetBlock_charP_bool(list, std_basic_string_char_char_traits_char_c_str(&b), 0);
+                                if (!clip) RET;
+                                if (*clip > 3) RET;
+                                if (count > 0) {
+                                    char name[0x30];
+                                    int i;
+                                    for (i = 0; i < 0x2F; i++)
+                                        name[i] = (i < cString_Length(&c)) ? cString_opCast_constcharPtr(&c)[i] : 0;
+                                    name[i] = 0;
+                                    cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(&clipRes, self, name, clip);
+                                }
+                                break;
+                            }
+                            }
+                        } else RET;
+                    } else if (std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCD80) == 0 || std_basic_string_char_char_traits_char_compare_charP(&a, D_004BCDA0) == 0) {
+                        RET;
+                    }
+                }
+                break;
+            }
+        }
+        if (pass == 0) {
+            std_vector_imp_cString4_reserve(&self->keys, nKeys);
+            std_vector_pod_int_reserve(&self->clips, nClips);
+            tok->pos = 0;
+            tok->empty = 0;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
+#undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
+#undef std_basic_string_char_char_traits_char_opAddAssign /* merge_units */
+#undef cSkaAnimationSet_cMyIStream_opShr /* merge_units */
+#undef cString_Length /* merge_units */
+#undef cString_opCast_constcharPtr /* merge_units */
+#undef cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR /* merge_units */
+static inline void merge_flush_func_003B5580(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B5580 */
+
+/* merge_units: begin func_003B6150 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_charP(Str_6150* s, char* c);
+#endif /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_6150* d, Str_6150* s);
+#endif /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_opAddAssign(Str_6150* s, char c);
+#endif /* merge_units */
+
+
+
+Tok_6150* cSkaAnimationSet_cMyIStream_opShr(Tok_6150* self, Str_6150* out)
+{ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_6150* s, char* c); extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_6150* d, Str_6150* s); extern void std_basic_string_char_char_traits_char_opAddAssign(Str_6150* s, char c); /* merge_units */
+    int started;
+    {
+        Str_6150 t;
+        std_basic_string_char_char_traits_char_ctor_charP(&t, D_004BD008);
+        std_basic_string_char_char_traits_char_assign_basicstringR(out, &t);
+        String_Dtor(&t, 0);
+    }
+    started = 0;
+    if (self->s) {
+        for (; self->pos < self->s->len; self->pos++) {
+            char c = self->s->data[self->pos];
+            int sp = isspace_(c) != 0;
+            if (!(unsigned char)started && !sp) started = 1;
+            if ((unsigned char)started == 1) {
+                if (sp) break;
+                std_basic_string_char_char_traits_char_opAddAssign(out, c);
+            }
+        }
+    }
+    self->empty = (unsigned char)started == 0;
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003B6150(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B6150 */
+
+/* merge_units: begin func_003B6270 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Load a SKA clip by (a, b) key, then finish registering it. */
+struct Key_3B6270 { int a; int b; };
+struct Desc_3B6270 { Key_3B6270* key; int n; unsigned char flag; };
 
 extern "C" {
 #if 0 /* merge_units */
-void cSkaSliderValueList_NextFrame(void* ch, float dt, float inv);
+void cSkaAnimationSet_InitWithSkasFile(void* self, Desc_3B6270* d, void* arg);
 #endif /* merge_units */
-struct ChannelsE6; /* merge_units */
-void cSkaSliderValueList_NextFrame(ChannelsE6* self, float dt, float rate); /* merge_units */
-namespace mu_func_003AB510 { extern "C" void cSkaSliderValueList_NextFrame(void* ch, float dt, float inv); } /* merge_units */
-#define cSkaSliderValueList_NextFrame mu_func_003AB510::cSkaSliderValueList_NextFrame /* merge_units */
+namespace mu_func_003B6270 { extern "C" void cSkaAnimationSet_InitWithSkasFile(void* self, Desc_3B6270* d, void* arg); } /* merge_units */
+#define cSkaAnimationSet_InitWithSkasFile mu_func_003B6270::cSkaAnimationSet_InitWithSkasFile /* merge_units */
 
-void cLList_cSkaTransPlaybackPtr_Begin(LIt_3AB510* out, void* list);
-void cLList_cSkaTransPlaybackPtr_End(LIt_3AB510* out, void* list);
-int opNe_cLListIteratorR_cLListIteratorR_8(LIt_3AB510* a, LIt_3AB510* b);
-int* cLListIterator_cSkaTransPlaybackPtr_opMul(LIt_3AB510* it);
-void cLListIterator_cSkaTransPlaybackPtr_opInc(LIt_3AB510* it);
-int cSkaTransPlayback_NextFrame(int e, void* key);
+
+
 #if 0 /* merge_units */
-void cLList_cSkaTransPlaybackPtr_Remove(void* list, int* v);
+void cSkaAnimationSet_AddAllAnimationsFromSkaHog(void* self, void* arg);
 #endif /* merge_units */
-void cLList_cSkaTransPlaybackPtr_Remove(void* self, int value); /* merge_units */
-namespace mu_func_003AB510 { extern "C" void cLList_cSkaTransPlaybackPtr_Remove(void* list, int* v); } /* merge_units */
-#define cLList_cSkaTransPlaybackPtr_Remove mu_func_003AB510::cLList_cSkaTransPlaybackPtr_Remove /* merge_units */
+namespace mu_func_003B6270 { extern "C" void cSkaAnimationSet_AddAllAnimationsFromSkaHog(void* self, void* arg); } /* merge_units */
+#define cSkaAnimationSet_AddAllAnimationsFromSkaHog mu_func_003B6270::cSkaAnimationSet_AddAllAnimationsFromSkaHog /* merge_units */
 
-void opDelete_cSkaTransPlaybackP_int_bool_charP_etc(int p, int pool, int flags, char* file, int line);
-void cBone_AnimationClearAccumulation(char* b);
-void cBone_AnimationSetWeightedOffset(char* b);
-void cBone_AnimationSetWeightedRotation(char* b);
-void cSkaAnimAnchorList_ClearAccumulation(Root_3AB510* r);
-void AnimCtl_Update(void* ctl, void* m, float dt);
-void cSkaAnimAnchorList_Update(Root_3AB510* r);
+
 }
 
-static inline void ResetAll_3AB510(BIt_3AB510 first, BIt_3AB510 last)
+extern "C" void cSkaAnimationSet_InitWithSkasFile_And_AddAllAnimationsFromSkaHog(void* self, int a, int b, void* arg)
 {
-    for (; first != last; ++first)
-        cBone_AnimationClearAccumulation(first.p);
+    Key_3B6270 key;
+    Desc_3B6270 d;
+    key.b = 0;
+    key.a = a;
+    key.b = b;
+    d.key = &key;
+    d.n = 0;
+    d.flag = 0;
+    cSkaAnimationSet_InitWithSkasFile(self, &d, arg);
+    cSkaAnimationSet_AddAllAnimationsFromSkaHog(self, arg);
 }
-
-static inline void FinAll_3AB510(BIt_3AB510 first, BIt_3AB510 last)
-{
-    for (; first != last; ++first) {
-        cBone_AnimationSetWeightedOffset(first.p);
-        cBone_AnimationSetWeightedRotation(first.p);
-    }
-}
-
-static inline void CopyPairs_3AB510(Pair_3AB510* p, unsigned int n)
-{
-    unsigned int i;
-    for (i = 0; i < n; i++, p++) {
-        p->b = p->a;
-    }
-}
-
-static inline M_3AB510* QuatToMtx_3AB510(M_3AB510* a, V4_3AB510* b)
-{
-    asm {
-        lqc2 vf1, 0x0(b)
-        vadd.xyzw vf2, vf1, vf1
-        vaddw.xyz vf3, vf0, vf0w
-        vmulx.w vf8, vf0, vf0x
-        vmulx.w vf9, vf0, vf0x
-        vmuly.xyzw vf5, vf1, vf2y
-        vmulz.xyzw vf6, vf1, vf2z
-        vmulx.xyzw vf4, vf1, vf2x
-        vmulx.w vf10, vf0, vf0x
-        vsubay.x ACC, vf3, vf5y
-        vmsubz.x vf8, vf3, vf6z
-        vsubw.x vf9, vf5, vf6w
-        vaddw.x vf10, vf6, vf5w
-        vaddw.y vf8, vf4, vf6w
-        vsubax.y ACC, vf3, vf4x
-        vmsubz.y vf9, vf3, vf6z
-        vsubw.y vf10, vf6, vf4w
-        vsubw.z vf8, vf4, vf5w
-        vaddw.z vf9, vf5, vf4w
-        vsubax.z ACC, vf3, vf4x
-        vmsuby.z vf10, vf3, vf5y
-        sqc2 vf0, 0x30(a)
-        sqc2 vf8, 0x0(a)
-        sqc2 vf9, 0x10(a)
-        sqc2 vf10, 0x20(a)
-    }
-    return a;
-}
-
-static inline void PurgeList_3AB510(int* list, void* key)
-{
-    LIt_3AB510 it;
-    LIt_3AB510 e;
-    cLList_cSkaTransPlaybackPtr_Begin(&it, list);
-    cLList_cSkaTransPlaybackPtr_End(&e, list);
-    while (opNe_cLListIteratorR_cLListIteratorR_8(&it, &e)) {
-        if ((unsigned char)cSkaTransPlayback_NextFrame(*cLListIterator_cSkaTransPlaybackPtr_opMul(&it), key)) {
-            int v = *cLListIterator_cSkaTransPlaybackPtr_opMul(&it);
-            cLListIterator_cSkaTransPlaybackPtr_opInc(&it);
-            cLList_cSkaTransPlaybackPtr_Remove(list, &v);
-            opDelete_cSkaTransPlaybackP_int_bool_charP_etc(v, 0, 1, D_004BCFD8, 0x49A);
-        } else {
-            cLListIterator_cSkaTransPlaybackPtr_opInc(&it);
-        }
-    }
-}
-
-#pragma opt_rotateloops off
-#pragma opt_unroll_loops off
-#pragma opt_propagation off
-#pragma opt_common_subs off
-extern "C" void cSkaSystem_NextFrame(AnimModel_3AB510* m, float dt)
-{
-    {
-        unsigned int c = m->count;
-        if (c < 4) {
-            m->hist[c] = dt;
-            m->count++;
-        }
-    }
-    cSkaSliderValueList_NextFrame(m->chans, dt, 1.0f / dt);
-    PurgeList_3AB510(m->list, &m->count);
-    {
-        BIt_3AB510 it = BIt_3AB510(m->skel->bones.begin());
-        BIt_3AB510 e = BIt_3AB510(m->skel->bones.end());
-        for (; it != e; ++it) {
-            cBone_AnimationClearAccumulation(it.p);
-        }
-    }
-    cSkaAnimAnchorList_ClearAccumulation(&m->root);
-    AnimCtl_Update(m->ctl, &m->count, dt);
-    {
-        BIt_3AB510 it = BIt_3AB510(m->skel->bones.begin());
-        BIt_3AB510 e = BIt_3AB510(m->skel->bones.end());
-        for (; it != e; ++it) {
-            cBone_AnimationSetWeightedOffset(it.p);
-            cBone_AnimationSetWeightedRotation(it.p);
-        }
-    }
-    cSkaAnimAnchorList_Update(&m->root);
-    {
-        Skel_3AB510* sk = m->skel;
-        Root_3AB510* r = &m->root;
-        sk->out->SetPos(r->tail);
-    }
-    {
-        Skel_3AB510* sk = m->skel;
-        /* scheduling barrier: emits no code */
-        asm { .set reorder }
-        Root_3AB510* r = &m->root;
-        V4_3AB510* q = &r->quat;
-        M_3AB510 mtx;
-        /* scheduling barrier: emits no code */
-        asm { .set reorder }
-        QuatToMtx_3AB510(&mtx, q);
-        sk->out->SetXform(&mtx);
-    }
-    {
-        unsigned int n = m->npairs;
-        if (n) {
-            CopyPairs_3AB510(m->pairs, n);
-        }
-    }
-    {
-        unsigned int c = m->count;
-        if (c) {
-            m->count = c - 1;
-        }
-    }
-}
-#undef cSkaSliderValueList_NextFrame /* merge_units */
-#undef cLList_cSkaTransPlaybackPtr_Remove /* merge_units */
-static inline void merge_flush_func_003AB510(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+#undef cSkaAnimationSet_InitWithSkasFile /* merge_units */
+#undef cSkaAnimationSet_AddAllAnimationsFromSkaHog /* merge_units */
+static inline void merge_flush_func_003B6270(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003AB510 */
+/* merge_units: end func_003B6270 */
 
-/* merge_units: begin func_003AB880 */
+/* merge_units: begin func_003B62E0 */
 #pragma push /* merge_units */
-typedef struct Alloc { char unused; } Alloc;
-typedef struct TaggedInt { Alloc alloc; int value; } TaggedInt;
-extern void std_list_imp_voidPtr_remove_if(void* self, TaggedInt arg);
-/* Forwards value, paired with an empty allocator tag, to std_list_imp_voidPtr_remove_if. */
-void cLList_cSkaTransPlaybackPtr_Remove(void* self, int value)
-{
-    Alloc alloc;
-    TaggedInt arg;
-    arg.alloc = alloc;
-    arg.value = value;
-    std_list_imp_voidPtr_remove_if(self, arg);
+#pragma cplusplus on
+
+/* cSkaAnimationSet_dtor: skeleton-set destructor (ska.cc): delete the owned objects of the vector at
+ * +0x34, free the map values at +0x44 and the buffers of the vector at +0x14, run the member
+ * destructors and free the object when the delete flag is positive. */
+
+struct Obj { virtual void Destroy(int flag); };
+struct It { void* p; };
+struct Raw { void* p; };
+struct MapNode { char pad[0x30]; void* value; };
+
+struct SkSet {
+    int x0;
+    char v4[0x10];
+    char v14[0x10];
+    char v24[0x10];
+    char v34[0x10];
+    char m44[0x10];
+};
+
+extern "C" {
+#if 0 /* merge_units */
+extern char D_004BCD70[];
+#endif /* merge_units */
+#define D_004BCD70 (*(char (*)[])&D_004BCD70) /* merge_units */
+
+
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+void operator_delete(void* p);
+#if 0 /* merge_units */
+void* std_vector_imp_cSkaNodePtr_1_begin(void* v);
+#endif /* merge_units */
+int std_vector_imp_cSkaNodePtr_1_begin(char* self); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void* std_vector_imp_cSkaNodePtr_1_begin(void* v); } /* merge_units */
+#define std_vector_imp_cSkaNodePtr_1_begin mu_func_003B62E0::std_vector_imp_cSkaNodePtr_1_begin /* merge_units */
+
+#if 0 /* merge_units */
+void std_vector_cSkaNodePtr_pointer2iterator(It* out, void* v, void* const& r);
+#endif /* merge_units */
+void std_vector_cSkaNodePtr_pointer2iterator(Iter* out, void* self, Iter* src); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void std_vector_cSkaNodePtr_pointer2iterator(It* out, void* v, void* const& r); } /* merge_units */
+#define std_vector_cSkaNodePtr_pointer2iterator mu_func_003B62E0::std_vector_cSkaNodePtr_pointer2iterator /* merge_units */
+
+#if 0 /* merge_units */
+Raw std_vector_cSkaNodePtr_end(void* v);
+#endif /* merge_units */
+void std_vector_cSkaNodePtr_end(Iter* out, PtrVec* v); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" Raw std_vector_cSkaNodePtr_end(void* v); } /* merge_units */
+#define std_vector_cSkaNodePtr_end mu_func_003B62E0::std_vector_cSkaNodePtr_end /* merge_units */
+
+#if 0 /* merge_units */
+void cArray_cSkaNodePtr_Iterator_ctor(It* out, const Raw& r);
+#endif /* merge_units */
+Word* cArray_cSkaNodePtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void cArray_cSkaNodePtr_Iterator_ctor(It* out, const Raw& r); } /* merge_units */
+#define cArray_cSkaNodePtr_Iterator_ctor mu_func_003B62E0::cArray_cSkaNodePtr_Iterator_ctor /* merge_units */
+
+#if 0 /* merge_units */
+void std_tree_pair_cString16N_value_compare_cAllocator_pair_begin(It* out, void* m);
+#endif /* merge_units */
+void std_tree_pair_cString16N_value_compare_cAllocator_pair_begin(Iter* out, Tree* t); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void std_tree_pair_cString16N_value_compare_cAllocator_pair_begin(It* out, void* m); } /* merge_units */
+#define std_tree_pair_cString16N_value_compare_cAllocator_pair_begin mu_func_003B62E0::std_tree_pair_cString16N_value_compare_cAllocator_pair_begin /* merge_units */
+
+#if 0 /* merge_units */
+void std_tree_pair_cString16N_value_compare_cAllocator_pair_end(It* out, void* m);
+#endif /* merge_units */
+void std_tree_pair_cString16N_value_compare_cAllocator_pair_end(Iter* out, Tree* t); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void std_tree_pair_cString16N_value_compare_cAllocator_pair_end(It* out, void* m); } /* merge_units */
+#define std_tree_pair_cString16N_value_compare_cAllocator_pair_end mu_func_003B62E0::std_tree_pair_cString16N_value_compare_cAllocator_pair_end /* merge_units */
+
+void std_red_black_tree_1_increment(It* it);
+#if 0 /* merge_units */
+void* std_vector_imp_charPtr_1_begin(void* v);
+#endif /* merge_units */
+int std_vector_imp_charPtr_1_begin(char* self); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void* std_vector_imp_charPtr_1_begin(void* v); } /* merge_units */
+#define std_vector_imp_charPtr_1_begin mu_func_003B62E0::std_vector_imp_charPtr_1_begin /* merge_units */
+
+#if 0 /* merge_units */
+void* std_vector_imp_charPtr_1_end(void* v);
+#endif /* merge_units */
+int* std_vector_imp_charPtr_1_end(PtrVec* v); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void* std_vector_imp_charPtr_1_end(void* v); } /* merge_units */
+#define std_vector_imp_charPtr_1_end mu_func_003B62E0::std_vector_imp_charPtr_1_end /* merge_units */
+
+#if 0 /* merge_units */
+void std_vector_charPtr_pointer2iterator(It* out, void* v, void* const& r);
+#endif /* merge_units */
+void std_vector_charPtr_pointer2iterator(Iter* out, void* self, Iter* src); /* merge_units */
+namespace mu_func_003B62E0 { extern "C" void std_vector_charPtr_pointer2iterator(It* out, void* v, void* const& r); } /* merge_units */
+#define std_vector_charPtr_pointer2iterator mu_func_003B62E0::std_vector_charPtr_pointer2iterator /* merge_units */
+
+void std_map_cString16N_2_cSkaAnimationBlendPtr_cAllocator_pair_dtor(void* p, int flag);
+void std_vector_cSkaNodePtr_dtor(void* p, int flag);
+void std_map_cString16N_3_int_cAllocator_pair_dtor(void* p, int flag);
+void std_vector_charPtr_dtor_void(void* p, int flag);
+void std_vector_deleter_cString4_dtor(void* p, int flag);
+SkSet* cSkaAnimationSet_dtor(SkSet* s, short flag);
 }
-static inline void merge_flush_func_003AB880(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_003AB880 */
 
-/* merge_units: begin func_003AB8B0 */
-#pragma push /* merge_units */
+static inline Raw MkRaw(void* p) { Raw r; r.p = p; return r; }
+static inline int Eq(void* a, void* b) { return a == b; }
+
 #pragma bool off
-
-typedef struct CurveE6 { char pad[0x3C]; } CurveE6;
-typedef struct ChannelsE6 { CurveE6* data; int count; } ChannelsE6;
-
-#if 0 /* merge_units */
-extern CurveE6** std_vector_deleter_cSkaSliderValue_data(ChannelsE6* self);
-#endif /* merge_units */
-void * std_vector_deleter_cSkaSliderValue_data(); /* merge_units */
-#define std_vector_deleter_cSkaSliderValue_data(...) ((CurveE6 * *)std_vector_deleter_cSkaSliderValue_data(__VA_ARGS__)) /* merge_units */
-
-extern void cSplinedMotion_float_NextFrame(CurveE6* c, float dt, float rate);
-
-static inline int CurveE6_Ne(CurveE6* a, CurveE6* b) { return (a == b) ^ 1; }
-
-/* Advances every scalar curve channel. */
-void cSkaSliderValueList_NextFrame(ChannelsE6* self, float dt, float rate)
+SkSet* cSkaAnimationSet_dtor(SkSet* s, short flag)
 {
-    CurveE6* it = *std_vector_deleter_cSkaSliderValue_data(self);
-    CurveE6* end = *std_vector_deleter_cSkaSliderValue_data(self) + self->count;
-    for (; CurveE6_Ne(it, end); it++) {
-        cSplinedMotion_float_NextFrame(it, dt, rate);
+    It itB;
+    if (s) {
+        {
+            It e;
+            It b;
+            Obj* o;
+            Obj** it;
+            std_vector_cSkaNodePtr_pointer2iterator(&b, s->v34, std_vector_imp_cSkaNodePtr_1_begin(s->v34));
+            it = (Obj**)b.p;
+            while ((cArray_cSkaNodePtr_Iterator_ctor(&e, std_vector_cSkaNodePtr_end(s->v34)), Eq(it, e.p) ^ 1)) {
+                o = *it;
+                {
+                    AllocGuard g;
+                    o->Destroy(-1);
+                    cMemMan_Deallocate(0, o, D_004BCD70, 0x35);
+                }
+                it++;
+            }
+        }
+        {
+            It b;
+            It e;
+            MapNode* end;
+            std_tree_pair_cString16N_value_compare_cAllocator_pair_begin(&b, s->m44);
+            itB = b;
+            std_tree_pair_cString16N_value_compare_cAllocator_pair_end(&e, s->m44);
+            end = (MapNode*)e.p;
+            while (Eq(itB.p, end) ^ 1) {
+                void* v = ((MapNode*)itB.p)->value;
+                {
+                    AllocGuard g;
+                    cMemMan_Deallocate(0, v, D_004BCD70, 0x42);
+                }
+                std_red_black_tree_1_increment(&itB);
+            }
+        }
+        {
+            It b;
+            It e;
+            void** it;
+            void** end;
+            std_vector_charPtr_pointer2iterator(&b, s->v14, std_vector_imp_charPtr_1_begin(s->v14));
+            it = (void**)b.p;
+            std_vector_charPtr_pointer2iterator(&e, s->v14, std_vector_imp_charPtr_1_end(s->v14));
+            end = (void**)e.p;
+            /* volatile: retail re-reads e.p for the entry test (end is loaded in the delay slot) */
+            if (Eq(it, *(void** volatile*)&e.p) ^ 1) {
+                do {
+                    void* v = *it;
+                    {
+                        AllocGuard g;
+                        cMemMan_Deallocate(0, v, D_004BCD70, 0x4F);
+                    }
+                    it++;
+                } while (Eq(it, end) ^ 1);
+            }
+        }
+        if (s->m44) std_map_cString16N_2_cSkaAnimationBlendPtr_cAllocator_pair_dtor(s->m44, -1);
+        if (s->v34) std_vector_cSkaNodePtr_dtor(s->v34, -1);
+        if (s->v24) std_map_cString16N_3_int_cAllocator_pair_dtor(s->v24, -1);
+        if (s->v14) std_vector_charPtr_dtor_void(s->v14, -1);
+        { void* p = s->v4; if (p) if (p) if (p) std_vector_deleter_cString4_dtor(p, 0); }
+        if (flag > 0) operator_delete(s);
     }
+    return s;
 }
-#undef std_vector_deleter_cSkaSliderValue_data /* merge_units */
-static inline void merge_flush_func_003AB8B0(void) {} /* merge_units */
+#undef D_004BCD70 /* merge_units */
+#undef std_vector_imp_cSkaNodePtr_1_begin /* merge_units */
+#undef std_vector_cSkaNodePtr_pointer2iterator /* merge_units */
+#undef std_vector_cSkaNodePtr_end /* merge_units */
+#undef cArray_cSkaNodePtr_Iterator_ctor /* merge_units */
+#undef std_tree_pair_cString16N_value_compare_cAllocator_pair_begin /* merge_units */
+#undef std_tree_pair_cString16N_value_compare_cAllocator_pair_end /* merge_units */
+#undef std_vector_imp_charPtr_1_begin /* merge_units */
+#undef std_vector_imp_charPtr_1_end /* merge_units */
+#undef std_vector_charPtr_pointer2iterator /* merge_units */
+static inline void merge_flush_func_003B62E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003AB8B0 */
+/* merge_units: end func_003B62E0 */
 
-/* merge_units: begin func_003AB960 */
+/* merge_units: begin func_003B6690 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -305,56 +840,42 @@ static inline void merge_flush_func_003AB8B0(void) {} /* merge_units */
  */
 
 
-void* std_vector_deleter_cSkaSliderValue_data(char* self) {
-    return self + 8;
+int* std_vector_imp_charPtr_1_end(PtrVec* v) {
+    return v->data + v->count;
 }
-static inline void merge_flush_func_003AB960(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_003AB960 */
 
-/* merge_units: begin func_003AB970 */
-#pragma push /* merge_units */
-typedef struct F6Msg { void* vtable; char pad[0x20]; int value; } F6Msg;
-typedef struct F6Link { int id; int target; } F6Link;
-typedef struct F6Slot { unsigned char active; char pad[0x17]; float weight; char pad2[0x78]; unsigned char notify; char pad3[3]; F6Link link; } F6Slot;
-typedef struct F6Host { char pad[0x18]; char arr[1]; } F6Host;
-extern void std_deque_deleter_cSkaSystem_Request_push_back(void* arr, void* item);
-extern F6Slot* std_deque_deleter_common_cSkaSystem_Request_back_void(void* arr);
-extern char D_00542B68[];
-extern void Event_PackHeader();
-extern void cMessage_getSOBJClassId();
-extern void cSkaAnimEventMessage_dtor();
-extern void cSkaAnimEventMessage_Clone();
-void * const D_004DFBD0[8] = { (void*)0x0, (void*)0x0, (void*)cSkaAnimEventMessage_dtor, (void*)cSkaAnimEventMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
-extern void cMessage_ctor_cMessageNameR(F6Msg* m, void* type);
-extern void QueueMessage_cMessageR_cSystemP_int(F6Msg* m, int target, int immediate);
-extern void* cMessage_dtor(void* m, short flags);
-static inline int F6LinkValid(F6Link* l) { return l->target != 0 && ~l->id != 0; }
-void cSkaRequestStream_StartPlayingItem(float w, F6Host* h, void* req, int stop)
-{
-    F6Slot* s;
-    std_deque_deleter_cSkaSystem_Request_push_back(h->arr, req);
-    s = std_deque_deleter_common_cSkaSystem_Request_back_void(h->arr);
-    s->weight = w;
-    s->active = 1;
-    if (stop) {
-        F6Slot* e = std_deque_deleter_common_cSkaSystem_Request_back_void(h->arr);
-        if (e->notify) {
-            F6Link* l = &e->link;
-            if (F6LinkValid(l)) {
-                int v = l->id;
-                F6Msg msg;
-                cMessage_ctor_cMessageNameR(&msg, D_00542B68);
-                msg.vtable = ((char*)D_004DFBD0);
-                msg.value = v;
-                QueueMessage_cMessageR_cSystemP_int(&msg, l->target, 1);
-                msg.vtable = ((char*)D_004DFBD0);
-                cMessage_dtor(&msg, 0);
-            }
-        }
-        e->active = 0;
-    }
+void std_vector_charPtr_pointer2iterator(Iter* out, void* self, Iter* src) {
+    out->p = src->p;
 }
-static inline void merge_flush_func_003AB970(void) {} /* merge_units */
+
+int std_vector_imp_charPtr_1_begin(char* self) {
+    return *(int*)(self + 8);
+}
+
+void std_tree_pair_cString16N_value_compare_cAllocator_pair_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+void std_tree_pair_cString16N_value_compare_cAllocator_pair_begin(Iter* out, Tree* t) {
+    out->p = t->leftmost;
+}
+
+Word* cArray_cSkaNodePtr_Iterator_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_vector_cSkaNodePtr_end(Iter* out, PtrVec* v) {
+    out->p = v->data + v->count;
+}
+
+void std_vector_cSkaNodePtr_pointer2iterator(Iter* out, void* self, Iter* src) {
+    out->p = src->p;
+}
+
+int std_vector_imp_cSkaNodePtr_1_begin(char* self) {
+    return *(int*)(self + 8);
+}
+static inline void merge_flush_func_003B6690(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003AB970 */
+/* merge_units: end func_003B6690 */

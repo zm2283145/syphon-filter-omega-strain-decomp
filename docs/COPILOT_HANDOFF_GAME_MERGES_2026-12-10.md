@@ -1,5 +1,30 @@
 # Game source consolidation handoff · December 10, 2026
 
+## SFOLib ska, man and collision joins
+
+`tools/merge_units.py --section-aware` joined 11 units in Libs/SFOLib:
+
+- ska: 14 to 8 files
+- main/ska: 4 to 3 files
+- man: 7 to 4 files (man_8, man_10, man_5, man_17 and man_12 into two units). man_2 was skipped: region_retarget cannot place Korean hunk 1063, which appends a Korean-only block after man_2's last block.
+- collision: collision_4 with collision_7
+
+`region_retarget.py --base 7ca5e119` updated the manifests. There are now 3,143 report units.
+
+US, PAL and Korean results and both replays are unchanged. Region output changes:
+
+- Each region gains one native-literal record. It is the 8-byte constant of cSkaParams_StartTransPlayback, now owned by the joined ska_3.
+- region_only drops one duplicate `__dt__10AllocGuardFv` row. This weak helper is emitted once per translation unit.
+
+Deferred, because region_retarget refuses them:
+
+- guiWidget_3 with guiWidget_5 (Korean hunk 854)
+- xlib_5 with xlib_9 (Korean hunk 1579)
+
+Both hunks append a Korean-only block at the end of the part file.
+
+Deferred, because of stale PAL hunks: MovieSubtitles with MovieSubtitles_2. Its PAL layered hunks 51 and 54 need a hand retarget; the replay showed 1 apply and 1 not found.
+
 ## Four safe tool joins
 
 `tools/merge_units.py --section-aware` merged four pairs unchanged:

@@ -4559,5 +4559,24 @@
     "merge_data/d_004BF190": [
       "@33"
     ]
+  },
+  "Libs/SFOLib/Source/MovieSubtitles": {
+    "merge_data/d_004BEEA8": [
+      "D_004BEEA8",
+      "D_004BEEB0",
+      "D_004BEEB8",
+      "D_004BEEC0",
+      "D_004BEEC8",
+      "D_004BEED0",
+      "D_004BEEE0"
+    ],
+    "merge_data/d_004BEEF8": [
+      "D_004BEEF8",
+      "D_004BEF00",
+      "D_004BEF08"
+    ],
+    "merge_data/d_004E08B8": [
+      "D_004E08B8"
+    ]
   }
 }

@@ -7568,10 +7568,10 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 19,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 246,
   "before": [
-   "#include \"alloc_guard.h\"",
+   "#pragma cplusplus on",
    "#pragma pop",
    "",
    "#pragma cplusplus on",
@@ -7602,8 +7602,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 70,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 297,
   "before": [
    "    return p;",
    "}",
@@ -7636,8 +7636,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 125,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 352,
   "before": [
    "            e->count = 0;",
    "        }",
@@ -7670,8 +7670,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 131,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 358,
   "before": [
    "            if (e->count < REGION_KSEL(REGION_SEL(3, 4), 4)) {",
    "                char* d = e->text[e->count];",
@@ -7702,8 +7702,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 133,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 360,
   "before": [
    "                int i;",
    "                if (*p == '\"') p++;",
@@ -7734,15 +7734,15 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 271,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 511,
   "before": [
-   "extern \"C\" {",
-   "int cFileMan_Open(void* file);",
-   "int cFileMan_GetSize(void* file);",
-   "void cFileMan_Read_charPP_int(void* file, char** out, int z);",
-   "void cFileMan_Close(void* file);",
-   "void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);"
+   "#if 0 /* merge_units */",
+   "void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00410C20 { extern \"C\" void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end); } /* merge_units */",
+   "#define cSubtitleFeed_ParseINI mu_func_00410C20::cSubtitleFeed_ParseINI /* merge_units */",
+   ""
   ],
   "old": [
    "#if REGION_PAL"
@@ -7768,8 +7768,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 279,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 519,
   "before": [
    "int strlen(const char* s);",
    "char* Libc_Strcat(char* s1, const char* s2);",
@@ -7803,8 +7803,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 285,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 525,
   "before": [
    "#if REGION_KOR",
    "void* cFileMan_Read_void(void* file);",
@@ -7819,6 +7819,8 @@
    "#if REGION_KOR",
    "#define MC_T $a0",
    "#else",
+   "",
+   "#undef MC_T /* merge_units */",
    "#define MC_T $v1",
    "#endif"
   ],
@@ -7828,7 +7830,7 @@
    "        .set noreorder",
    "        blez n, done",
    "        nop",
-   "        andi $v1, dst, 0xF"
+   "        andi MC_T, dst, 0xF"
   ],
   "after_new": [
    "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
@@ -7840,8 +7842,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 296,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 538,
   "before": [
    "#endif",
    "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
@@ -7874,8 +7876,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 298,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 540,
   "before": [
    "    asm {",
    "        .set noreorder",
@@ -7908,8 +7910,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 300,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 542,
   "before": [
    "        blez n, done",
    "        nop",
@@ -7942,8 +7944,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 305,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 547,
   "before": [
    "        nop",
    "        bgtz MC_T, bytes",
@@ -7974,8 +7976,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 307,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 549,
   "before": [
    "        srl $v0, n, 4",
    "        nop",
@@ -8006,8 +8008,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 328,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 570,
   "before": [
    "    }",
    "}",
@@ -8040,8 +8042,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 334,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 576,
   "before": [
    "    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_KSEL(REGION_SEL(0x2A9, 0x2C5), 0x454));",
    "}",
@@ -8074,8 +8076,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 338,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 580,
   "before": [
    "{",
    "    AllocGuard g;",
@@ -8108,8 +8110,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 348,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 590,
   "before": [
    " * the offset is computed into a block-local temporary (the arm stays two statements until register",
    " * allocation, so retail's `b; nop` after the arm survives); `f = 0` follows the first Open call. */",
@@ -8143,8 +8145,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 353,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 595,
   "before": [
    "    int size;",
    "#if REGION_KOR",
@@ -8175,8 +8177,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 376,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 618,
   "before": [
    "    if (!r) f = fm;",
    "    else if (!(unsigned char)cFileMan_Open(file)) f = file;",
@@ -8209,8 +8211,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 380,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 622,
   "before": [
    "        buf = Alloc_410C20(size);",
    "        MemClear_410C20(buf, size);",
@@ -10064,8 +10066,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_4.c",
-  "line": 206,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 1198,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -10100,8 +10102,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_4.c",
-  "line": 212,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 1204,
   "before": [
    "#if REGION_KOR",
    "void cTexMan_RemoveTexture(void* m, int id, int a);",
@@ -10134,8 +10136,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_4.c",
-  "line": 217,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 1209,
   "before": [
    "}",
    "struct V411730 { char pad[REGION_KSEL(REGION_SEL(0x8A74, 0xa2f4), 0xCE4)]; void* vtable; };",
@@ -398928,8 +398930,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_4.c",
-  "line": 99,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 1093,
   "before": [
    "} Font411600;",
    "typedef struct Tex411600 { char pad[4]; unsigned short h; } Tex411600;",
@@ -398943,8 +398945,6 @@
    "#if REGION_KOR",
    "#pragma opt_strength_reduction off",
    "extern int KOR_004A11A0, KOR_004A11A8;",
-   "#include \"korean_glyphs.h\"",
-   "",
    "void cSubtitleFont_GetBounds(Font411600* f, const char* start, const char* end, float* w, float* h)",
    "{",
    "    float th, scale, tw, adv, hangul;",
@@ -399020,8 +399020,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_4.c",
-  "line": 193,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 1185,
   "before": [
    "        s++;",
    "        tw += adv;",
@@ -399036,7 +399036,7 @@
   ],
   "after": [
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_00411600(void) {}",
+   "static inline void merge_flush_func_00411600(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00411600 */",
    "",
@@ -399044,7 +399044,7 @@
   ],
   "after_new": [
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_00411600(void) {}",
+   "static inline void merge_flush_func_00411600(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00411600 */",
    "",
@@ -403117,8 +403117,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 469,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 713,
   "before": [
    "    float spaceWidth;",
    "    char pad098;",
@@ -403152,8 +403152,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 475,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 719,
   "before": [
    "#if REGION_KOR",
    "    char padBE0[0xCF0 - 0xBE0];",
@@ -403171,21 +403171,21 @@
    "",
    "extern \"C\" {",
    "extern XLib g_Video;",
-   "const float* XLib_GetVPScale(const XLib*);",
-   "const float* XLib_GetVPOffset(const XLib*);"
+   "#if 0 /* merge_units */",
+   "const float* XLib_GetVPScale(const XLib*);"
   ],
   "after_new": [
    "};",
    "",
    "extern \"C\" {",
    "extern XLib g_Video;",
-   "const float* XLib_GetVPScale(const XLib*);",
-   "const float* XLib_GetVPOffset(const XLib*);"
+   "#if 0 /* merge_units */",
+   "const float* XLib_GetVPScale(const XLib*);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 504,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 769,
   "before": [
    "    p.y *= scale[1] * q;",
    "    p.x += offset[0];",
@@ -403364,8 +403364,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 722,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 987,
   "before": [
    "        cp++;",
    "        ix += charSpcW;",
@@ -403379,11 +403379,17 @@
    "#endif"
   ],
   "after": [
+   "#undef XLib_GetVPScale /* merge_units */",
+   "#undef XLib_GetVPOffset /* merge_units */",
+   "#undef XLib_GetCompMat /* merge_units */",
    "static inline void merge_flush_MovieSubtitles_8(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end MovieSubtitles_8 */"
   ],
   "after_new": [
+   "#undef XLib_GetVPScale /* merge_units */",
+   "#undef XLib_GetVPOffset /* merge_units */",
+   "#undef XLib_GetCompMat /* merge_units */",
    "static inline void merge_flush_MovieSubtitles_8(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end MovieSubtitles_8 */"

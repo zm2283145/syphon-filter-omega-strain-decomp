@@ -6135,7 +6135,7 @@
   {
    "name": "cSubtitleFeed_ParseINISectionFEED",
    "symbol": "cSubtitleFeed_ParseINISectionFEED",
-   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles",
    "region_address": "0x00435B80",
    "us_address": "0x0040FF20",
    "size": 1796,
@@ -6144,7 +6144,7 @@
   {
    "name": "cSubtitleFeed_LoadINI",
    "symbol": "cSubtitleFeed_LoadINI",
-   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles",
    "region_address": "0x00436880",
    "us_address": "0x00410C20",
    "size": 728,
@@ -6153,7 +6153,7 @@
   {
    "name": "cSubtitleFont_Display",
    "symbol": "cSubtitleFont_Display",
-   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles",
    "region_address": "0x00436B60",
    "us_address": "0x00410E50",
    "size": 4664,
@@ -6162,7 +6162,7 @@
   {
    "name": "cSubtitleFont_GetBounds",
    "symbol": "cSubtitleFont_GetBounds",
-   "unit": "Libs/SFOLib/Source/MovieSubtitles_4",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles",
    "region_address": "0x00438050",
    "us_address": "0x00411600",
    "size": 968,
@@ -6171,7 +6171,7 @@
   {
    "name": "cSubtitleFont_dtor",
    "symbol": "cSubtitleFont_dtor",
-   "unit": "Libs/SFOLib/Source/MovieSubtitles_4",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles",
    "region_address": "0x00438420",
    "us_address": "0x00411730",
    "size": 160,
@@ -6952,7 +6952,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -10132,7 +10132,7 @@
   {
    "region_address": "0x004A11C0",
    "size": 32,
-   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles",
    "owner": "cSubtitleFeed_LoadINI",
    "align": 16
   },

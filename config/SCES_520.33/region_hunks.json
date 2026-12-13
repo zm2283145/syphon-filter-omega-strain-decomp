@@ -1756,10 +1756,10 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 19,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 246,
   "before": [
-   "#include \"alloc_guard.h\"",
+   "#pragma cplusplus on",
    "#pragma pop",
    "",
    "#pragma cplusplus on",
@@ -1792,8 +1792,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 70,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 297,
   "before": [
    "    return p;",
    "}",
@@ -1826,8 +1826,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 125,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 352,
   "before": [
    "            e->count = 0;",
    "        }",
@@ -1860,15 +1860,15 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 269,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 512,
   "before": [
-   "extern \"C\" {",
-   "int cFileMan_Open(void* file);",
-   "int cFileMan_GetSize(void* file);",
-   "void cFileMan_Read_charPP_int(void* file, char** out, int z);",
-   "void cFileMan_Close(void* file);",
-   "void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);"
+   "#if 0 /* merge_units */",
+   "void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00410C20 { extern \"C\" void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end); } /* merge_units */",
+   "#define cSubtitleFeed_ParseINI mu_func_00410C20::cSubtitleFeed_ParseINI /* merge_units */",
+   ""
   ],
   "old": [],
   "new": [
@@ -1884,23 +1884,23 @@
   "after": [
    "}",
    "",
-   "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
-   "    asm {",
-   "        .set noreorder",
-   "        blez n, done"
+   "/* Korean: the shared helper's own temporaries ($a0/$v0); the pad before `quads` falls away at this address. */",
+   "#if REGION_KOR",
+   "#define MC_T $a0",
+   "#else"
   ],
   "after_new": [
    "}",
    "",
-   "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
-   "    asm {",
-   "        .set noreorder",
-   "        blez n, done"
+   "/* Korean: the shared helper's own temporaries ($a0/$v0); the pad before `quads` falls away at this address. */",
+   "#if REGION_KOR",
+   "#define MC_T $a0",
+   "#else"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 314,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 570,
   "before": [
    "    }",
    "}",
@@ -1933,8 +1933,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 320,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 576,
   "before": [
    "    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_SEL(0x2A9, 0x2C5));",
    "}",
@@ -1967,8 +1967,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 324,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 581,
   "before": [
    "{",
    "    AllocGuard g;",
@@ -2052,8 +2052,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 407,
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles.c",
+  "line": 672,
   "before": [
    "    }",
    "    }",
@@ -2068,19 +2068,19 @@
   ],
   "after": [
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_00410C20(void) {}",
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef cSubtitleFeed_ParseINI /* merge_units */",
+   "static inline void merge_flush_func_00410C20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00410C20 */",
-   "",
-   "/* merge_units: begin MovieSubtitles_8 */"
+   "/* merge_units: end func_00410C20 */"
   ],
   "after_new": [
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_00410C20(void) {}",
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef cSubtitleFeed_ParseINI /* merge_units */",
+   "static inline void merge_flush_func_00410C20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00410C20 */",
-   "",
-   "/* merge_units: begin MovieSubtitles_8 */"
+   "/* merge_units: end func_00410C20 */"
   ]
  },
  {

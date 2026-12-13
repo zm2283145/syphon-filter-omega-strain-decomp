@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## MovieSubtitles parts joined (claude-tool-1, 2026-12-13)
+
+Libs/SFOLib/Source/MovieSubtitles goes from 4 to 2 units (MovieSubtitles_2 and _4 joined into MovieSubtitles). PAL hunks 51 and 54 had gone stale in earlier attempts. They are now placed in their own layer (`layer context` and `layer moved`). US, PAL and Korean results and both replays are unchanged. The round trip passes.
+
 ## guiManager_3 and guiManager_4 joined (claude-tool-1, 2026-12-13)
 
 Libs/SFOLib/Source/guiManager goes from 3 to 2 units (guiManager_2.c). KOR hunk 750 is a `block insert`. The two parts' Korean header hunks (735, 753) now share the merged header line: 753 keeps it unchanged. US, PAL and Korean results and both replays are unchanged. The round trip passes.

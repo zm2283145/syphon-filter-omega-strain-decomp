@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/materialProperties: 17 files, 004084D0-004092D0
+ * Libs/SFOLib/Source/materialProperties: 26 files, 004084D0-00409520
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -16,12 +16,26 @@ extern void std_basic_string_char_char_traits_char_ctor_charP(S4D0Str* s, const 
 #endif /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(char* s, char* c); /* merge_units */
 
+
 extern void* String_Dtor(void* s, short del);
+#if 0 /* merge_units */
 extern void std_tree_pair_cString_value_compare_find_cStringR_3(S4D0It* out, void* map, S4D0Str* key);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TreeFindIter; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TreeFindTree; /* merge_units */
+#pragma pop /* merge_units */
+struct TreeFindIter std_tree_pair_cString_value_compare_find_cStringR_3(struct TreeFindTree* tree, const void* key); /* merge_units */
+
 #if 0 /* merge_units */
 extern void std_map_cString_char_end(S4D0It* out, void* map);
 #endif /* merge_units */
 void std_map_cString_char_end(); /* merge_units */
+
 
 
 
@@ -32,8 +46,9 @@ Word * cAssocArray_cString_char_Iterator_ctor(); /* merge_units */
 
 
 
+
 /* Looks up name in the object's map and returns its byte value. */
-int cMaterialPropertiesTable_Lookup_charP_ucharR(S4D0Obj* o, const char* name, unsigned char* out) { extern void std_basic_string_char_char_traits_char_ctor_charP(S4D0Str* s, const char* c); /* merge_units */
+int cMaterialPropertiesTable_Lookup_charP_ucharR(S4D0Obj* o, const char* name, unsigned char* out) { extern void std_basic_string_char_char_traits_char_ctor_charP(S4D0Str* s, const char* c); extern void std_tree_pair_cString_value_compare_find_cStringR_3(S4D0It* out, void* map, S4D0Str* key); /* merge_units */
     S4D0It e2;
     S4D0It it;
     S4D0It e1;
@@ -87,13 +102,21 @@ extern "C" {
 void cString_ctor_void(MStr* s);
 void* String_Dtor(void* s, short flag);
 
+#if 0 /* merge_units */
 void cMaterialProperties_MatPropInfo_ctor_void(void);
+#endif /* merge_units */
+struct Unk409750; /* merge_units */
+Unk409750* cMaterialProperties_MatPropInfo_ctor_void(Unk409750* self); /* merge_units */
+namespace mu_func_004085A0 { extern "C" void cMaterialProperties_MatPropInfo_ctor_void(void); } /* merge_units */
+#define cMaterialProperties_MatPropInfo_ctor_void mu_func_004085A0::cMaterialProperties_MatPropInfo_ctor_void /* merge_units */
+
 #if 0 /* merge_units */
 void cMaterialProperties_MatPropInfo_dtor(void);
 #endif /* merge_units */
 void* cMaterialProperties_MatPropInfo_dtor(void* self, short del); /* merge_units */
 namespace mu_func_004085A0 { extern "C" void cMaterialProperties_MatPropInfo_dtor(void); } /* merge_units */
 #define cMaterialProperties_MatPropInfo_dtor mu_func_004085A0::cMaterialProperties_MatPropInfo_dtor /* merge_units */
+
 
 void __construct_array(void* arr, void* ctor, void* dtor, int size, int count);
 void __destroy_array(void* arr, void* dtor, int size, int count);
@@ -135,6 +158,7 @@ void cMaterialPropertiesTable_Init_void(MProps_00409020* s); /* merge_units */
 namespace mu_func_004085A0 { extern "C" void cMaterialPropertiesTable_Init_void(MProps* s); } /* merge_units */
 #define cMaterialPropertiesTable_Init_void mu_func_004085A0::cMaterialPropertiesTable_Init_void /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(MStr* s, const char* c);
 #endif /* merge_units */
@@ -142,11 +166,15 @@ namespace mu_func_004085A0 { extern "C" void std_basic_string_char_char_traits_c
 #define std_basic_string_char_char_traits_char_ctor_charP mu_func_004085A0::std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_tree_pair_cString_value_compare_find_cStringR_3(MIt* out, void* map, MStr* key);
 #endif /* merge_units */
+struct TreeFindIter; /* merge_units */
+struct TreeFindTree; /* merge_units */
 namespace mu_func_004085A0 { extern "C" void std_tree_pair_cString_value_compare_find_cStringR_3(MIt* out, void* map, MStr* key); } /* merge_units */
 #define std_tree_pair_cString_value_compare_find_cStringR_3 mu_func_004085A0::std_tree_pair_cString_value_compare_find_cStringR_3 /* merge_units */
+
 
 
 void* String_Dtor_138350(void* s, short flag);
@@ -157,11 +185,13 @@ namespace mu_func_004085A0 { extern "C" void std_map_cString_char_end(MIt* out, 
 #define std_map_cString_char_end mu_func_004085A0::std_map_cString_char_end /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cAssocArray_cString_char_Iterator_ctor(MIt* out, MIt* src);
 #endif /* merge_units */
 namespace mu_func_004085A0 { extern "C" void cAssocArray_cString_char_Iterator_ctor(MIt* out, MIt* src); } /* merge_units */
 #define cAssocArray_cString_char_Iterator_ctor mu_func_004085A0::cAssocArray_cString_char_Iterator_ctor /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -171,17 +201,30 @@ int std_basic_string_char_char_traits_char_assign_basicstringR(void* d, char* s)
 namespace mu_func_004085A0 { extern "C" void std_basic_string_char_char_traits_char_assign_basicstringR(MStr* d, const MStr* s); } /* merge_units */
 #define std_basic_string_char_char_traits_char_assign_basicstringR mu_func_004085A0::std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
 
+
 void cString_ctor_charP(MStr* s, const char* c);
+#if 0 /* merge_units */
 void cString_opAssign(MStr* d, MStr* s);
+#endif /* merge_units */
+void cString_opAssign(void*, void*); /* merge_units */
+namespace mu_func_004085A0 { extern "C" void cString_opAssign(MStr* d, MStr* s); } /* merge_units */
+#define cString_opAssign mu_func_004085A0::cString_opAssign /* merge_units */
+
 #if 0 /* merge_units */
 void std_vector_imp_cMaterialProperties_insert(MVec* v, Material* pos, int n, Material* value);
 #endif /* merge_units */
-int std_vector_imp_cMaterialProperties_insert(MVec* v, Material* pos, int n, Material* value); /* merge_units */
+struct std_vector_imp_cMaterialProperties_insert_V; /* merge_units */
+struct std_vector_imp_cMaterialProperties_insert_E; /* merge_units */
+void std_vector_imp_cMaterialProperties_insert(std_vector_imp_cMaterialProperties_insert_V* v, std_vector_imp_cMaterialProperties_insert_E* pos, unsigned int n, const std_vector_imp_cMaterialProperties_insert_E* value); /* merge_units */
+namespace mu_func_004085A0 { extern "C" void std_vector_imp_cMaterialProperties_insert(MVec* v, Material* pos, int n, Material* value); } /* merge_units */
+#define std_vector_imp_cMaterialProperties_insert mu_func_004085A0::std_vector_imp_cMaterialProperties_insert /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_basicstringR(MStr* d, const MStr* s);
 #endif /* merge_units */
 int std_basic_string_char_char_traits_char_ctor_basicstringR(MStr* d, const MStr* s); /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_make_pair_cString_uchar(MPair* out, MStr* key, unsigned char val);
@@ -191,12 +234,14 @@ int std_make_pair_cString_uchar(L4FlagVec* v, int a1, int flag); /* merge_units 
 namespace mu_func_004085A0 { extern "C" void std_make_pair_cString_uchar(MPair* out, MStr* key, unsigned char val); } /* merge_units */
 #define std_make_pair_cString_uchar mu_func_004085A0::std_make_pair_cString_uchar /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_tree_pair_cString_value_compare_insert_one_pairR_3(MRes* out, void* map, MPair* p);
 #endif /* merge_units */
 void std_tree_pair_cString_value_compare_insert_one_pairR_3(void*, void*, void*); /* merge_units */
 namespace mu_func_004085A0 { extern "C" void std_tree_pair_cString_value_compare_insert_one_pairR_3(MRes* out, void* map, MPair* p); } /* merge_units */
 #define std_tree_pair_cString_value_compare_insert_one_pairR_3 mu_func_004085A0::std_tree_pair_cString_value_compare_insert_one_pairR_3 /* merge_units */
+
 
 }
 
@@ -307,6 +352,7 @@ extern "C" unsigned char cMaterialPropertiesTable_AddPropertyInfo(MProps* s, con
     }
     return 1;
 }
+#undef cMaterialProperties_MatPropInfo_ctor_void /* merge_units */
 #undef cMaterialProperties_MatPropInfo_dtor /* merge_units */
 #undef cMaterialPropertiesTable_Init_void /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
@@ -314,6 +360,8 @@ extern "C" unsigned char cMaterialPropertiesTable_AddPropertyInfo(MProps* s, con
 #undef std_map_cString_char_end /* merge_units */
 #undef cAssocArray_cString_char_Iterator_ctor /* merge_units */
 #undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
+#undef cString_opAssign /* merge_units */
+#undef std_vector_imp_cMaterialProperties_insert /* merge_units */
 #undef std_make_pair_cString_uchar /* merge_units */
 #undef std_tree_pair_cString_value_compare_insert_one_pairR_3 /* merge_units */
 static inline void merge_flush_func_004085A0(void) {} /* merge_units */
@@ -368,6 +416,7 @@ extern int std_basic_string_char_char_traits_char_ctor_basicstringR(L4FlagVec*, 
 #endif /* merge_units */
 
 
+
 int std_make_pair_cString_uchar(L4FlagVec* v, int a1, int flag) { extern int std_basic_string_char_char_traits_char_ctor_basicstringR(L4FlagVec*, int); /* merge_units */
     int ret = std_basic_string_char_char_traits_char_ctor_basicstringR(v, a1);
 
@@ -412,6 +461,7 @@ struct MProps_00409020; /* merge_units */
 namespace mu_func_004089F0 { extern "C" void cMaterialPropertiesTable_Init_void(MProps_004089F0* s); } /* merge_units */
 #define cMaterialPropertiesTable_Init_void mu_func_004089F0::cMaterialPropertiesTable_Init_void /* merge_units */
 
+
 void std_tree_pair_cString_value_compare_ctor_valuecompareR_cAllocatorR_4(TMap* m, Cmp* c, Alloc* a);
 #if 0 /* merge_units */
 void std_map_cString_int_dtor(TMap* m, int f);
@@ -421,12 +471,14 @@ T8D80* std_map_cString_int_dtor(T8D80* t, short del); /* merge_units */
 namespace mu_func_004089F0 { extern "C" void std_map_cString_int_dtor(TMap* m, int f); } /* merge_units */
 #define std_map_cString_int_dtor mu_func_004089F0::std_map_cString_int_dtor /* merge_units */
 
+
 #if 0 /* merge_units */
 Material_004089F0** std_vector_deleter_cMaterialProperties_data(MVec_004089F0* v);
 #endif /* merge_units */
 void* std_vector_deleter_cMaterialProperties_data(char* self); /* merge_units */
 namespace mu_func_004089F0 { extern "C" Material_004089F0** std_vector_deleter_cMaterialProperties_data(MVec_004089F0* v); } /* merge_units */
 #define std_vector_deleter_cMaterialProperties_data mu_func_004089F0::std_vector_deleter_cMaterialProperties_data /* merge_units */
+
 
 #if 0 /* merge_units */
 Material_004089F0* std_vector_imp_cMaterialProperties_end(MVec_004089F0* v);
@@ -435,12 +487,14 @@ L4Elem124* std_vector_imp_cMaterialProperties_end(L4Elem124Vec* v); /* merge_uni
 namespace mu_func_004089F0 { extern "C" Material_004089F0* std_vector_imp_cMaterialProperties_end(MVec_004089F0* v); } /* merge_units */
 #define std_vector_imp_cMaterialProperties_end mu_func_004089F0::std_vector_imp_cMaterialProperties_end /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_vector_cMaterialProperties_pointer2iterator(MIt_004089F0* out, MVec_004089F0* v, Material_004089F0** p);
 #endif /* merge_units */
 void std_vector_cMaterialProperties_pointer2iterator(Iter* out, void* self, Iter* src); /* merge_units */
 namespace mu_func_004089F0 { extern "C" void std_vector_cMaterialProperties_pointer2iterator(MIt_004089F0* out, MVec_004089F0* v, Material_004089F0** p); } /* merge_units */
 #define std_vector_cMaterialProperties_pointer2iterator mu_func_004089F0::std_vector_cMaterialProperties_pointer2iterator /* merge_units */
+
 
 int cString_Length(MStr_004089F0* s);
 char* std_basic_string_char_char_traits_char_c_str(MStr_004089F0* s);
@@ -451,18 +505,28 @@ void std_basic_string_char_char_traits_char_ctor_basicstringR(MStr_004089F0* d, 
 namespace mu_func_004089F0 { extern "C" void std_basic_string_char_char_traits_char_ctor_basicstringR(MStr_004089F0* d, MStr_004089F0* s); } /* merge_units */
 #define std_basic_string_char_char_traits_char_ctor_basicstringR mu_func_004089F0::std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
 
+
 void* String_Dtor(void* s, short f);
 void Libc_Strcpy(char* d, const char* s);
 char* strstr(const char* a, const char* b);
 void Libc_Strcat(char* d, const char* s);
 void cParticleSystem_RequestEffectLoad(void* lib, char* name, int* out);
+#if 0 /* merge_units */
 void std_tree_pair_cString_value_compare_find_cStringR_4(TIt* out, TMap* m, MStr_004089F0* key);
+#endif /* merge_units */
+struct TreeFindIter; /* merge_units */
+struct TreeFindTree; /* merge_units */
+TreeFindIter std_tree_pair_cString_value_compare_find_cStringR_4(TreeFindTree* tree, const void* key); /* merge_units */
+namespace mu_func_004089F0 { extern "C" void std_tree_pair_cString_value_compare_find_cStringR_4(TIt* out, TMap* m, MStr_004089F0* key); } /* merge_units */
+#define std_tree_pair_cString_value_compare_find_cStringR_4 mu_func_004089F0::std_tree_pair_cString_value_compare_find_cStringR_4 /* merge_units */
+
 #if 0 /* merge_units */
 void std_map_cString_int_end(TIt* out, TMap* m);
 #endif /* merge_units */
 void std_map_cString_int_end(Iter* out, Tree* t); /* merge_units */
 namespace mu_func_004089F0 { extern "C" void std_map_cString_int_end(TIt* out, TMap* m); } /* merge_units */
 #define std_map_cString_int_end mu_func_004089F0::std_map_cString_int_end /* merge_units */
+
 
 #if 0 /* merge_units */
 void cAssocArray_cString_int_Iterator_ctor(TIt* out, TIt* in);
@@ -471,12 +535,14 @@ Word* cAssocArray_cString_int_Iterator_ctor(Word* dst, Word* src); /* merge_unit
 namespace mu_func_004089F0 { extern "C" void cAssocArray_cString_int_Iterator_ctor(TIt* out, TIt* in); } /* merge_units */
 #define cAssocArray_cString_int_Iterator_ctor mu_func_004089F0::cAssocArray_cString_int_Iterator_ctor /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_make_pair_cString_int(TPair* out, MStr_004089F0* k, int v);
 #endif /* merge_units */
 int std_make_pair_cString_int(L4Elem124Vec* v, int a1, int value); /* merge_units */
 namespace mu_func_004089F0 { extern "C" void std_make_pair_cString_int(TPair* out, MStr_004089F0* k, int v); } /* merge_units */
 #define std_make_pair_cString_int mu_func_004089F0::std_make_pair_cString_int /* merge_units */
+
 
 void std_tree_pair_cString_value_compare_insert_one_pairR_4(TIns* out, TMap* m, TPair* p);
 void cFileMan_ctor_void(Res* r);
@@ -572,6 +638,7 @@ void cMaterialPropertiesTable_Init_cHogFileR(MProps_004089F0* s, int arc)
 #undef std_vector_imp_cMaterialProperties_end /* merge_units */
 #undef std_vector_cMaterialProperties_pointer2iterator /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
+#undef std_tree_pair_cString_value_compare_find_cStringR_4 /* merge_units */
 #undef std_map_cString_int_end /* merge_units */
 #undef cAssocArray_cString_int_Iterator_ctor /* merge_units */
 #undef std_make_pair_cString_int /* merge_units */
@@ -619,6 +686,7 @@ extern int std_basic_string_char_char_traits_char_ctor_basicstringR(L4Elem124Vec
 #endif /* merge_units */
 
 
+
 void std_vector_cMaterialProperties_pointer2iterator(Iter* out, void* self, Iter* src) {
     out->p = src->p;
 }
@@ -653,6 +721,8 @@ static inline void merge_flush_func_00408DF0(void) {} /* merge_units */
 
 /* merge_units: begin func_00408EA0 */
 #pragma push /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 typedef struct T8FB0 { int m0; void* m4; } T8FB0;
 T8FB0* cAssocArray_cString_char_dtor(T8FB0* t, short del); /* gsynth: defined below */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -662,10 +732,12 @@ T8FB0* cAssocArray_cString_char_dtor(T8FB0* t, short del); /* gsynth: defined be
 int Alloc_Lock(int);
 #endif /* merge_units */
 
+
                                     
 #if 0 /* merge_units */
 int EnableIntc(int);
 #endif /* merge_units */
+
 
                                   
 int cTimerDisable_dtor(char *, int);                            
@@ -678,13 +750,22 @@ T8FB0* cAssocArray_cString_char_dtor(T8FB0* t, short del); /* merge_units */
 
 
 
+
                             
-int std_vector_deleter_cMaterialProperties_dtor(int, int);                            
+#if 0 /* merge_units */
+int std_vector_deleter_cMaterialProperties_dtor(int, int);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct std_vector_imp_cMaterialProperties_insert_V; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_deleter_cMaterialProperties_dtor(struct std_vector_imp_cMaterialProperties_insert_V* v, int flags); /* merge_units */
+                            
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 
 typedef struct PS0_00408EA0 { int f0; int f4; unsigned char f8; } PS0_00408EA0;
-void cMaterialPropertiesTable_Reset(PS0_00408EA0 *arg0) { extern int Alloc_Lock(int); extern int EnableIntc(int); extern int cAssocArray_cString_char_dtor(int, int); /* merge_units */
+void cMaterialPropertiesTable_Reset(PS0_00408EA0 *arg0) { extern int Alloc_Lock(int); extern int EnableIntc(int); extern int cAssocArray_cString_char_dtor(int, int); extern int std_vector_deleter_cMaterialProperties_dtor(int, int); /* merge_units */
     int sp38[2];
     int temp_s1;
     int temp_s1_2;
@@ -714,6 +795,7 @@ void cMaterialPropertiesTable_Reset(PS0_00408EA0 *arg0) { extern int Alloc_Lock(
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Deallocate /* merge_units */
 static inline void merge_flush_func_00408EA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00408EA0 */
@@ -743,6 +825,11 @@ static inline void merge_flush_func_00408FB0(void) {} /* merge_units */
 
 /* merge_units: begin func_00409020 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00409020 { extern "C" void cMaterialProperties_MatPropInfo_ctor_void(void); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMaterialProperties_MatPropInfo_ctor_void mu_func_00409020::cMaterialProperties_MatPropInfo_ctor_void /* merge_units */
 #pragma cplusplus on
 
 /* cMaterialPropertiesTable_Init_void: build the material table once (a vector of materials and a name -> index
@@ -756,13 +843,20 @@ struct It { int p; };
 extern "C" {
 extern char D_004BEB80[];
 extern char D_004BEB98[];
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+namespace mu_func_00409020 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_00409020::cMemMan_Allocate /* merge_units */
+
 #if 0 /* merge_units */
 void details_compressed_pair_imp_cAllocator_cMaterialProperties_int_1_ctor(MVec_00409020* v, int n);
 #endif /* merge_units */
 int* details_compressed_pair_imp_cAllocator_cMaterialProperties_int_1_ctor(int* self, int value); /* merge_units */
 namespace mu_func_00409020 { extern "C" void details_compressed_pair_imp_cAllocator_cMaterialProperties_int_1_ctor(MVec_00409020* v, int n); } /* merge_units */
 #define details_compressed_pair_imp_cAllocator_cMaterialProperties_int_1_ctor mu_func_00409020::details_compressed_pair_imp_cAllocator_cMaterialProperties_int_1_ctor /* merge_units */
+
 
 void std_tree_pair_cString_value_compare_ctor_valuecompareR_cAllocatorR_3(void* m, void* cmp, void* alloc);
 void cAllocator_char_ctor(Material_00409020* m);
@@ -773,12 +867,14 @@ void cMaterialProperties_MatPropInfo_dtor(void);
 namespace mu_func_00409020 { extern "C" void cMaterialProperties_MatPropInfo_dtor(void); } /* merge_units */
 #define cMaterialProperties_MatPropInfo_dtor mu_func_00409020::cMaterialProperties_MatPropInfo_dtor /* merge_units */
 
+
 void std_basic_string_char_char_traits_char_ctor_charP(char* s, char* c);
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, char* s);
 #endif /* merge_units */
 namespace mu_func_00409020 { extern "C" void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, char* s); } /* merge_units */
 #define std_basic_string_char_char_traits_char_assign_basicstringR mu_func_00409020::std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -789,12 +885,14 @@ void cAssocArray_cString_char_Find(MatIter* out, int a1, int a2); /* merge_units
 namespace mu_func_00409020 { extern "C" void cAssocArray_cString_char_Find(It* out, void* map, Material_00409020* key); } /* merge_units */
 #define cAssocArray_cString_char_Find mu_func_00409020::cAssocArray_cString_char_Find /* merge_units */
 
+
 #if 0 /* merge_units */
 void cAssocArray_cString_char_End(It* out, void* map);
 #endif /* merge_units */
 void cAssocArray_cString_char_End(Iter* out, Tree* t); /* merge_units */
 namespace mu_func_00409020 { extern "C" void cAssocArray_cString_char_End(It* out, void* map); } /* merge_units */
 #define cAssocArray_cString_char_End mu_func_00409020::cAssocArray_cString_char_End /* merge_units */
+
 
 #if 0 /* merge_units */
 int cAssocArray_cString_char_Iterator_opNe(It* a, It* b);
@@ -803,6 +901,7 @@ int cAssocArray_cString_char_Iterator_opNe(Iter* a, Iter* b); /* merge_units */
 namespace mu_func_00409020 { extern "C" int cAssocArray_cString_char_Iterator_opNe(It* a, It* b); } /* merge_units */
 #define cAssocArray_cString_char_Iterator_opNe mu_func_00409020::cAssocArray_cString_char_Iterator_opNe /* merge_units */
 
+
 #if 0 /* merge_units */
 unsigned char* cAssocArray_cString_char_Iterator_opMul(It* it);
 #endif /* merge_units */
@@ -810,6 +909,7 @@ struct MatIter; /* merge_units */
 int* cAssocArray_cString_char_Iterator_opMul(MatIter* it); /* merge_units */
 namespace mu_func_00409020 { extern "C" unsigned char* cAssocArray_cString_char_Iterator_opMul(It* it); } /* merge_units */
 #define cAssocArray_cString_char_Iterator_opMul mu_func_00409020::cAssocArray_cString_char_Iterator_opMul /* merge_units */
+
 
 #if 0 /* merge_units */
 Material_00409020* cArray_cMaterialProperties_opIndex(MVec_00409020* v, int i);
@@ -820,12 +920,14 @@ MaterialProps* cArray_cMaterialProperties_opIndex(MaterialVec* v, int i); /* mer
 namespace mu_func_00409020 { extern "C" Material_00409020* cArray_cMaterialProperties_opIndex(MVec_00409020* v, int i); } /* merge_units */
 #define cArray_cMaterialProperties_opIndex mu_func_00409020::cArray_cMaterialProperties_opIndex /* merge_units */
 
+
 #if 0 /* merge_units */
 void cMaterialProperties_opAssign(Material_00409020* d, Material_00409020* s);
 #endif /* merge_units */
 int cMaterialProperties_opAssign(int arg0, int arg1); /* merge_units */
 namespace mu_func_00409020 { extern "C" void cMaterialProperties_opAssign(Material_00409020* d, Material_00409020* s); } /* merge_units */
 #define cMaterialProperties_opAssign mu_func_00409020::cMaterialProperties_opAssign /* merge_units */
+
 
 #if 0 /* merge_units */
 int cArray_cMaterialProperties_Size(MVec_00409020* v);
@@ -835,6 +937,7 @@ int cArray_cMaterialProperties_Size(MaterialVec* v); /* merge_units */
 namespace mu_func_00409020 { extern "C" int cArray_cMaterialProperties_Size(MVec_00409020* v); } /* merge_units */
 #define cArray_cMaterialProperties_Size mu_func_00409020::cArray_cMaterialProperties_Size /* merge_units */
 
+
 #if 0 /* merge_units */
 void cArray_cMaterialProperties_PushBackActual(MVec_00409020* v, Material_00409020* m);
 #endif /* merge_units */
@@ -842,6 +945,7 @@ struct MaterialVec; /* merge_units */
 int cArray_cMaterialProperties_PushBackActual(MaterialVec* v, int value); /* merge_units */
 namespace mu_func_00409020 { extern "C" void cArray_cMaterialProperties_PushBackActual(MVec_00409020* v, Material_00409020* m); } /* merge_units */
 #define cArray_cMaterialProperties_PushBackActual mu_func_00409020::cArray_cMaterialProperties_PushBackActual /* merge_units */
+
 
 #if 0 /* merge_units */
 Material_00409020* cArray_cMaterialProperties_Back(MVec_00409020* v);
@@ -852,6 +956,7 @@ MaterialProps* cArray_cMaterialProperties_Back(MaterialVec* v); /* merge_units *
 namespace mu_func_00409020 { extern "C" Material_00409020* cArray_cMaterialProperties_Back(MVec_00409020* v); } /* merge_units */
 #define cArray_cMaterialProperties_Back mu_func_00409020::cArray_cMaterialProperties_Back /* merge_units */
 
+
 #if 0 /* merge_units */
 void cAssocArray_cString_char_Add(void* map, Material_00409020* m, signed char* idx);
 #endif /* merge_units */
@@ -859,6 +964,7 @@ struct S92Str; /* merge_units */
 unsigned char cAssocArray_cString_char_Add(void* map, const S92Str* name, unsigned char* val); /* merge_units */
 namespace mu_func_00409020 { extern "C" void cAssocArray_cString_char_Add(void* map, Material_00409020* m, signed char* idx); } /* merge_units */
 #define cAssocArray_cString_char_Add mu_func_00409020::cAssocArray_cString_char_Add /* merge_units */
+
 
 void cMaterialPropertiesTable_Init_void(MProps_00409020* s);
 }
@@ -933,6 +1039,8 @@ void cMaterialPropertiesTable_Init_void(MProps_00409020* s)
         String_Dtor(&mat, 0);
     }
 }
+#undef cMaterialProperties_MatPropInfo_ctor_void /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
 #undef details_compressed_pair_imp_cAllocator_cMaterialProperties_int_1_ctor /* merge_units */
 #undef cMaterialProperties_MatPropInfo_dtor /* merge_units */
 #undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
@@ -959,13 +1067,16 @@ typedef struct S92Res { void* it; unsigned char ok; } S92Res;
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(S92Str* dst, const S92Str* src);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_make_pair_cString_uchar(S92Pair* out, S92Str* key, unsigned char val);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_tree_pair_cString_value_compare_insert_one_pairR_3(S92Res* out, void* map, S92Pair* p);
 #endif /* merge_units */
+
 
 /* Inserts (name, value) into the map; returns whether it was inserted. */
 unsigned char cAssocArray_cString_char_Add(void* map, const S92Str* name, unsigned char* val) { extern void std_basic_string_char_char_traits_char_ctor_basicstringR(S92Str* dst, const S92Str* src); extern void std_make_pair_cString_uchar(S92Pair* out, S92Str* key, unsigned char val); extern void std_tree_pair_cString_value_compare_insert_one_pairR_3(S92Res* out, void* map, S92Pair* p); /* merge_units */
@@ -1004,13 +1115,14 @@ extern int std_vector_imp_cMaterialProperties_insert(MaterialVec* v, MaterialPro
 #endif /* merge_units */
 
 
+
 /* back() */
 MaterialProps* cArray_cMaterialProperties_Back(MaterialVec* v) {
     return &v->data[v->count] - 1;
 }
 
 /* push_back(v, value) */
-int cArray_cMaterialProperties_PushBackActual(MaterialVec* v, int value) { extern int std_vector_imp_cMaterialProperties_insert(MaterialVec* v, MaterialProps* pos, int n, int value);   /* insert */; /* merge_units */
+int cArray_cMaterialProperties_PushBackActual(MaterialVec* v, int value) { extern int std_vector_imp_cMaterialProperties_insert(MaterialVec* v, MaterialProps* pos, int n, int value); /* merge_units */
     return std_vector_imp_cMaterialProperties_insert(v, v->data + v->count, 1, value);
 }
 
@@ -1029,6 +1141,7 @@ static inline void merge_flush_func_00409370(void) {} /* merge_units */
 #if 0 /* merge_units */
 int std_basic_string_char_char_traits_char_assign_basicstringR();
 #endif /* merge_units */
+
                     
 
 int cMaterialProperties_opAssign(int arg0, int arg1) { extern int std_basic_string_char_char_traits_char_assign_basicstringR(); /* merge_units */
@@ -1061,6 +1174,7 @@ static inline void merge_flush_cMaterialProperties_opAssign(void) {} /* merge_un
 #if 0 /* merge_units */
 extern void std_tree_pair_cString_value_compare_find_cStringR_3(MatIter* out, int a1, int a2);
 #endif /* merge_units */
+
 
 
 /* &v->data[i] */
@@ -1096,3 +1210,215 @@ int* details_compressed_pair_imp_cAllocator_cMaterialProperties_int_1_ctor(int* 
 static inline void merge_flush_func_00409480(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00409480 */
+
+/* merge_units: begin func_00409520 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void cMaterialPropertiesTable_Reset(void* self);
+#endif /* merge_units */
+
+/* Deleting destructor: run the member destructor, then delete. */
+void* cMaterialPropertiesTable_dtor(void* self, short del)
+{ extern void cMaterialPropertiesTable_Reset(void* self); /* merge_units */
+    if (self) {
+        cMaterialPropertiesTable_Reset(self);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_func_00409520(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409520 */
+
+/* merge_units: begin func_00409580 */
+#pragma push /* merge_units */
+Unk409580* cMaterialPropertiesTable_ctor(Unk409580* self) {
+    self->unk00 = 0;
+    self->unk04 = 0;
+    self->unk08 = 0;
+    return self;
+}
+static inline void merge_flush_func_00409580(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409580 */
+
+/* merge_units: begin func_004095A0 */
+#pragma push /* merge_units */
+typedef struct S409 { int a[4]; } S409;
+typedef struct O409 { int f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c; float f30; unsigned char b34; } O409;
+extern int String_CompareNoCase(const char*, const char*);
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_charP(S409*, char*);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_assign_basicstringR(void*, S409*);
+#endif /* merge_units */
+
+extern void* String_Dtor(void*, short);
+O409* cMaterialProperties_MatPropInfo_ctor_charP_int_charP_charP_etc(O409* o, char* a, int b, char* c, char* d, float f, unsigned char g) { extern void std_basic_string_char_char_traits_char_ctor_charP(S409*, char*); extern void std_basic_string_char_char_traits_char_assign_basicstringR(void*, S409*); /* merge_units */
+    S409 s1;
+    S409 s2;
+    S409 s3;
+    o->f0 = 0;
+    o->f4 = 0;
+    o->f8 = 0;
+    o->f14 = 0;
+    o->f18 = 0;
+    o->f1c = 0;
+    o->f20 = 0;
+    o->f24 = 0;
+    o->f28 = 0;
+    o->f30 = f;
+    o->b34 = g;
+    if (a && !String_CompareNoCase(a, "none")) {
+        o->fc = -2;
+    } else {
+        std_basic_string_char_char_traits_char_ctor_charP(&s1, a);
+        std_basic_string_char_char_traits_char_assign_basicstringR(o, &s1);
+        String_Dtor(&s1, 0);
+        o->fc = -1;
+    }
+    if (c && !String_CompareNoCase(c, "none")) {
+        o->f10 = -2;
+    } else if (!c || !*c) {
+        o->f10 = -1;
+    } else {
+        o->f10 = b;
+        std_basic_string_char_char_traits_char_ctor_charP(&s2, c);
+        std_basic_string_char_char_traits_char_assign_basicstringR(&o->f14, &s2);
+        String_Dtor(&s2, 0);
+    }
+    if (d && !String_CompareNoCase(d, "none")) {
+        o->f2c = -2;
+    } else {
+        std_basic_string_char_char_traits_char_ctor_charP(&s3, d);
+        std_basic_string_char_char_traits_char_assign_basicstringR(&o->f20, &s3);
+        String_Dtor(&s3, 0);
+        o->f2c = -1;
+    }
+    return o;
+}
+static inline void merge_flush_func_004095A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004095A0 */
+
+/* merge_units: begin func_00409750 */
+#pragma push /* merge_units */
+Unk409750* cMaterialProperties_MatPropInfo_ctor_void(Unk409750* self) {
+    self->unk00 = 0;
+    self->unk04 = 0;
+    self->unk08 = 0;
+    self->unk0C = -1;
+    self->unk10 = -1;
+    self->unk14 = 0;
+    self->unk18 = 0;
+    self->unk1C = 0;
+    self->unk20 = 0;
+    self->unk24 = 0;
+    self->unk28 = 0;
+    self->unk2C = -1;
+    self->unk30 = 0.2f;
+    self->unk34 = 0;
+    return self;
+}
+static inline void merge_flush_func_00409750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409750 */
+
+/* merge_units: begin func_004097A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_find.h"
+
+/* Find a key in a tree; end() when absent. */
+DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_3, std_basic_string_char_char_traits_char_compare_basicstringR)
+static inline void merge_flush_func_004097A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004097A0 */
+
+/* merge_units: begin func_00409870 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Find a key in a tree; end() when absent. */
+DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_4, std_basic_string_char_char_traits_char_compare_basicstringR)
+static inline void merge_flush_func_00409870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409870 */
+
+/* merge_units: begin func_00409940 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_insert_fill_obj.h"
+
+extern "C" { char D_004BEBB0[] = "vector::insert length error\n"; }
+DEFINE_VECTOR_INSERT_FILL_OBJ(std_vector_imp_cMaterialProperties_insert, 0x124, 0x542A1, 0x2A150, D_004BEBB0, D_004BEC98, 0x5C, opNew_uint_voidP, cMaterialProperties_ctor, std_copy_backward_cMaterialProperties_copy_backward, std_fill_n_cMaterialProperties_int_fill_n, std_swap_vectordeleterR_vectordeleterR_47, std_vector_deleter_cMaterialProperties_dtor)
+static inline void merge_flush_func_00409940(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409940 */
+
+/* merge_units: begin func_00409DF0 */
+#pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00409DF0 { extern "C" /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_47(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_47 mu_func_00409DF0::std_swap_vectordeleterR_vectordeleterR_47 /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_47 /* merge_units */
+static inline void merge_flush_func_00409DF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409DF0 */
+
+/* merge_units: begin func_00409E30 */
+#pragma push /* merge_units */
+typedef struct E124 { char d[0x38]; } E124;
+typedef struct T124 { char base[0xC]; E124 e[5]; } T124;
+#if 0 /* merge_units */
+extern void cString_opAssign(T124* d, const T124* s);
+#endif /* merge_units */
+
+extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s);
+static inline void t124_assign(T124* d, const T124* s) { extern void cString_opAssign(T124* d, const T124* s); /* merge_units */
+    E124* a;
+    const E124* b;
+    cString_opAssign(d, s);
+    a = d->e;
+    b = s->e;
+    do {
+        cMaterialProperties_MatPropInfo_opAssign(a, b);
+        a++;
+        b++;
+    } while (a != d->e + 5);
+}/* Fills n records with a copy of v. */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00409E30 { extern "C" /* merge_units */
+void std_fill_n_cMaterialProperties_int_fill_n(T124* d, unsigned int n, const T124* v) {
+    for (; n != 0; n--, d++)
+        t124_assign(d, v);
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_fill_n_cMaterialProperties_int_fill_n mu_func_00409E30::std_fill_n_cMaterialProperties_int_fill_n /* merge_units */
+#undef std_fill_n_cMaterialProperties_int_fill_n /* merge_units */
+static inline void merge_flush_func_00409E30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00409E30 */

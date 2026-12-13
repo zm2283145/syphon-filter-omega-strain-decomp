@@ -1,5 +1,26 @@
 # Game source consolidation handoff · December 10, 2026
 
+## materialProperties join; K&R, object-macro and implicit-call fixes in merge_units (claude-merge-5)
+
+Six `tools/merge_units.py` fixes. Each changes only the merged text, and every join still has to pass the byte check.
+
+- **K&R declarations read as C++.** humanCollision_4's block turns on C++ after a comment, so its declarations are C++. The unprototyped `float cPlane_C();` that the tool writes there meant "no parameters", so its calls with arguments failed. When the block makes such calls in C++ mode, the declaration is now written under `#pragma cplusplus off`. MW keeps it unprototyped, and the later C definition is still compatible.
+- **K&R result types.** The tool now spells the result type with the name in scope only if that name means the same type as in the defining block. It finds that type through earlier blocks of the defining block's merged file. Otherwise it uses the tagged form. Anonymous typedefs with `} __attribute__((aligned(16))) V4;` can be tagged now (humanCollision `V4`).
+- **K&R and narrow arguments.** A declaring block whose own prototype has `char` or `short` parameters now calls through a macro that converts those arguments (weapon `cWeapon_RemoveWeapon(INV*, unsigned char, ...)`). A block with `float` parameters keeps its prototype.
+- **Per-file object macros.** On a re-merge, a block keeps its own generated object macro instead of the latest earlier block's. weapon's `func_00142320` reads `g_WeaponDatabase` as `void *`; the block before it reads it as `int`.
+- **Implicit calls.** A C block calls `cMemMan_Deallocate` without any declaration in scope, and a later block's `tstr_types.h` declares it. The C block now gets the header's prototype and a call macro, so C++ no longer rejects the header's declaration as an overload (materialProperties_2).
+- **Macro-defined void functions.** The void-to-value upgrade is not made when a file-scope macro defines the function `void` (`DEFINE_VECTOR_INSERT_FILL_OBJ`).
+
+Tests: `tests/test_merge_knr_cxx_objmacro.py` has 12 tests, and the old tool fails 8 of them.
+
+Regeneration check: all 790 merged files were synthesized with the old tool and an intermediate version in every cast mode. 2,255 results were identical, and 46 results in 23 files differed. Those 23 files were then synthesized again with the final tool. The final tool can only differ from the old one in this set. 17 of the files still differ:
+- 15 files differ only in a block's object-macro line. In each case the new tool writes the block's own committed line, which the old tool did not reproduce. The files are MoviePlayer, NPCInfoObject_6, animtexman, interface_model_5, ska_10, AgentData, GameParticle, GuiAccountLogin, GuiAgentModify, GuiStartMenu_3, NIEvent, game_11, weapon, weapon_3 and usbkb.
+- humanCollision.c gains the narrow-argument macro for `cCollisionModel_GetVertex`. Its regenerated object code is identical under both tools.
+- machine.c gains three `cplusplus off` wraps. If it is ever merged again, the result must go through the byte gate, as noted for the earlier machine.c change.
+Join: materialProperties with materialProperties_2 (materialProperties: 2 files to 1; the module is complete). `region_retarget.py` moved the Korean hunks of materialProperties.c. There are now 3,131 report units. US, PAL and Korean results and both replays are unchanged.
+
+humanCollision_5 now gets past the K&R and `V4` errors. It is still blocked: its blocks define the template `FA` with `operator[](int)`, but humanCollision.c defines it with `operator[](unsigned int)`.
+
 ## Static-initialiser files renamed (claude-attr-1, 2026-12-13)
 
 The 203 files in `src/main/sinit/` are now named after the function each defines (`StaticInit_<name>.c`) instead of `func_<ADDR>.c`. Unit names change; bytes, totals and the unit count do not. `region_retarget.py --base` moved the 20 region hunks that name these files (PAL 1035-1037, KOR 6959-6975). merge_units still excludes `main/sinit`; moving a static initialiser into its module's file needs a section-aware sinit split (see the survey in `build/agents/survey_1213_s1`). The suspected GuiObjectives / GuiSubTitleDisplay swap was the prototype matcher's pairing, not the function names: each initialiser registers its own class name string.

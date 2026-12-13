@@ -1296,7 +1296,6 @@
   "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/animtexman": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
   "main/NetObjectMgr/NetObjectMgr": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObjectMgr_2": "cwps2-3.0b38",
   "SFOGame/Source/game_9": "cwps2-3.0b38",
@@ -1359,7 +1358,6 @@
   "lib/libinsck/libinsck_5": "ee-gcc2.9-991111",
   "main/game/game_7": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/materialProperties_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan": "cwps2-3.0b38",
   "SFOGame/Source/weapon_2": "cwps2-3.0b38",
   "SFOGame/Source/hotbox": "cwps2-3.0b38",
@@ -1540,5 +1538,6 @@
   "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiManager_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38"
 }

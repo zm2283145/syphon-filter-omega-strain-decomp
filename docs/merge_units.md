@@ -516,6 +516,51 @@ How each block is put together:
 - **Directives after comments.** A directive that follows a block comment on the
   same line (` */#pragma cplusplus on`) is read as a directive; the comment
   stays in front of it, unchanged (humanCollision).
+- **m5 consistency fixes** (each still only accepted through the byte check):
+  - *K&R declarations read as C++.* A block can switch to C++ in the middle
+    (`... */#pragma cplusplus on`), so its declarations are C++ although the
+    block is not a C++ chunk. There the unprototyped `ret f();` of "A
+    prototype that a later block's definition contradicts" would mean "no
+    parameters". When the block calls the function with arguments in C++ mode,
+    the declaration is now written between `#pragma push` /
+    `#pragma cplusplus off` / `#pragma pop`. MW keeps such a declaration
+    unprototyped, so the C++ calls still pass their arguments, and the later C
+    definition is compatible (humanCollision_5).
+  - *K&R result types.* The result type of that declaration is spelled with the
+    name in scope only if that name means the same type as in the defining
+    block. The defining block's type is looked up in the block itself, or else
+    in the latest earlier block of its merged source file, where its duplicate
+    definition had been dropped. Otherwise the tagged form `struct T__mu_tag *`
+    is used. Anonymous typedefs with an attribute after the closing brace
+    (`} __attribute__((aligned(16))) V4;`) can be tagged too. A tag is only
+    added when the typedef comes after the declaring block (humanCollision
+    `V4`).
+  - *K&R and narrow arguments.* When the declaring block's own prototype has
+    `char` or `short` parameters, its calls go through a call macro that
+    converts those arguments as the prototype did,
+    `#define f(a0, a1) (f((a0), (unsigned char)(a1)))`. Unprototyped calls
+    would pass them without the conversion (weapon:
+    `cWeapon_RemoveWeapon(INV*, unsigned char, ...)`). The other arguments are
+    passed as they are. No K&R declaration is made for `float` or `double`
+    parameters of the declaring block, which a cast cannot keep single.
+  - *Per-file object macros keep the block's own view.* When re-merging an
+    already-merged file, a block that had its own generated object macro
+    (`#define g_WeaponDatabase (*(void **)&g_WeaponDatabase)`) gets that macro
+    again, not the latest earlier block's view (`int`). This also reproduces
+    the committed text of MoviePlayer, NPCInfoObject_6, animtexman,
+    interface_model_5 and 11 more merged files, which the previous tool would
+    have regenerated with another block's view.
+  - *Implicitly declared calls.* A C block that calls a function nothing
+    declares before it (an implicit `int f()`) conflicts in C++ with the
+    prototype that a later block's header or macro declares ("illegal function
+    overloading"). When that prototype names only built-in types, the block now
+    declares it the same way and calls it through a call macro, e.g.
+    `cMemMan_Deallocate` from `tstr_types.h` (materialProperties).
+  - *Functions a macro defines keep `void`.* The void-to-value upgrade is not
+    made for a function that no block defines in its own text, that a
+    file-scope macro invocation names, and whose definition in the expanded
+    text is `void`. That definition cannot take the upgraded result
+    (`DEFINE_VECTOR_INSERT_FILL_OBJ`, materialProperties).
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

@@ -4578,5 +4578,14 @@
       "@831",
       "@832"
     ]
+  },
+  "Libs/SFOLib/Source/materialProperties": {
+    "merge_data/d_004BEB80": [
+      "@483"
+    ],
+    "merge_data/d_004BEBA0": [
+      "@712",
+      "D_004BEBB0"
+    ]
   }
 }

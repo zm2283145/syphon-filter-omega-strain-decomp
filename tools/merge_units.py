@@ -840,8 +840,12 @@ def read_chunks(path, kind):
                     dis.append(x)
             chunks[-1].disabled = {n for it in split_items("\n".join(dis) + "\n")
                                    if not it.pp and it.kind == "decl" for n in it.names}
-            chunks[-1].tag_defs = {m.group(1) for x in cur if x.rstrip().endswith(TAG)
-                                   and (m := re.match(r"\s*#\s*define\s+(\w+)", x))}
+            # name -> the generated #define line (without the tag); the first one wins
+            tag_defs = {}
+            for x in cur:
+                if x.rstrip().endswith(TAG) and (m := re.match(r"\s*#\s*define\s+(\w+)", x)):
+                    tag_defs.setdefault(m.group(1), x.rstrip()[:-len(TAG)].strip())
+            chunks[-1].tag_defs = tag_defs
             chunks[-1].src = str(path)
             cur = None; continue
         if cur is not None:
@@ -868,6 +872,12 @@ def bol(block, lead):
     return "\n"
 
 
+class KrRet(str):
+    """A knr_declarations result type; tdefs: the defining block's own definitions
+    of the type names it uses (name -> normalized text)."""
+    tdefs = {}
+
+
 def knr_declarations(chunks):
     """{(chunk index, function): return type}: prototypes in C blocks of functions
     that a later C block defines with another prototype (no parameter that
@@ -875,7 +885,7 @@ def knr_declarations(chunks):
     prototype and with the definition's return type, `ret f();`, which C accepts
     before the definition; the build check decides whether the calls still give
     the retail code."""
-    defs, decls, tags = {}, [], {}
+    defs, decls, tags, tdefs = {}, [], {}, {}
     for ci, c in enumerate(chunks):
         if c.cpp:
             continue
@@ -883,6 +893,8 @@ def knr_declarations(chunks):
             if it.pp:
                 continue
             if it.kind == "type":
+                for n in it.names:
+                    tdefs.setdefault((ci, n), norm(it.text))
                 # `typedef struct TAG {...} T;` / `typedef struct TAG T;`: T is struct TAG
                 v = [x for _, x in it.s]
                 if v[:2] in (["typedef", "struct"], ["typedef", "union"]) and len(v) > 3 \
@@ -890,7 +902,9 @@ def knr_declarations(chunks):
                         and re.fullmatch(r"[A-Za-z_]\w*", v[-2]) and (v[3] == "{" or len(v) == 5):
                     tags.setdefault((ci, v[-2]), f"{v[1]} {v[2]}")
                 elif v[:3] in (["typedef", "struct", "{"], ["typedef", "union", "{"]) and v[-1] == ";" \
-                        and re.fullmatch(r"[A-Za-z_]\w*", v[-2]) and v[-3] == "}":
+                        and re.fullmatch(r"[A-Za-z_]\w*", v[-2]) and "}" in v \
+                        and (v[-3] == "}" or v[len(v) - v[::-1].index("}")] == "__attribute__"):
+                    # (also `} __attribute__((aligned(16))) T;`)
                     # an anonymous one: synthesize gives it a tag (see anon_tags)
                     tags.setdefault((ci, v[-2]), f"{v[1]} {v[-2]}__mu_tag")
                 continue
@@ -903,6 +917,15 @@ def knr_declarations(chunks):
                 defs.setdefault(p[0], (ci, p[1]))
             else:
                 decls.append((ci, p[0], p[1]))
+    def type_block(ci, w):
+        # the block defining type w for block ci: ci itself, else the latest earlier
+        # block of its merged source file (where ci's duplicate definition was dropped)
+        j = ci
+        while (j, w) not in tdefs and j > 0 and chunks[j].src is not None \
+                and chunks[j - 1].src == chunks[j].src:
+            j -= 1
+        return j if (j, w) in tdefs else None
+
     out = {}
     for ci, n, vals in decls:
         if n not in defs or defs[n][0] <= ci or defs[n][1] == vals:
@@ -910,19 +933,29 @@ def knr_declarations(chunks):
         a, b = split_proto(n, vals), split_proto(n, defs[n][1])
         if not a or not b or a[2] or b[2]:
             continue
-        if any(set(t) & {"char", "short", "float", "_Bool", "bool"} and "*" not in t for t in b[1]):
+        if any(set(t) & {"char", "short", "float", "_Bool", "bool"} and "*" not in t for t in b[1]) \
+                or any(set(t) & {"float", "double"} and "*" not in t for t in a[1]):
+            # default promotions would change the definition's parameters, or the
+            # declaring block's float arguments (a cast cannot keep them single)
             continue
         ret = b[0]
+        plain = KrRet(" ".join(ret))
+        plain.tdefs = {}
+        for w in ret:
+            if (j := type_block(defs[n][0], w)) is not None:
+                plain.tdefs[w] = tdefs[(j, w)]
         if len(ret) > 1 and set(ret[1:]) == {"*"} and re.fullmatch(r"[A-Za-z_]\w*", ret[0]) \
                 and ret[0] not in BUILTIN_TYPE_WORDS:
             # a pointer to a typedef'd struct of the defining block: an earlier block
             # can name it through its tag (`struct TAG;` declares it there), which C
             # treats as the same type as the typedef. A typedef a macro defines is
             # assumed to be `struct T` (if not, the merged file does not compile)
-            tag = tags.get((defs[n][0], ret[0]), f"struct {ret[0]}")
-            out[(ci, n)] = (" ".join(ret), tag + " " + " ".join(ret[1:]), defs[n][0])
+            tci = type_block(defs[n][0], ret[0])
+            tci = defs[n][0] if tci is None else tci
+            tag = tags.get((tci, ret[0]), f"struct {ret[0]}")
+            out[(ci, n)] = (plain, tag + " " + " ".join(ret[1:]), tci)
         else:
-            out[(ci, n)] = " ".join(ret)
+            out[(ci, n)] = plain
     return out
 
 
@@ -930,8 +963,12 @@ def kr_ret(ret, types):
     """The result type a knr_declarations entry can be declared with where `types`
     are in scope (the typedef itself, else its `struct TAG *` form), or None."""
     plain, tagged = (ret[0], ret[1]) if isinstance(ret, tuple) else (ret, None)
+    own = getattr(plain, "tdefs", {})
     if all(w in BUILTIN_TYPE_WORDS or w in types or not re.fullmatch(r"[A-Za-z_]\w*", w)
-           for w in plain.split()):
+           for w in plain.split()) \
+            and not any(w in types and w in own and types[w] != own[w] for w in plain.split()):
+        # (a type name in scope here that the defining block defines otherwise names
+        # another type: that block's own is renamed, humanCollision `V4`)
         return plain
     return tagged
 
@@ -941,8 +978,12 @@ def anon_tags(chunks, kr):
     knr_declarations result type an earlier block names as `struct T__mu_tag *`
     (a C struct tag changes no code or data)."""
     out = list(chunks)
-    for r in kr.values():
+    for k, r in kr.items():
         if not isinstance(r, tuple) or not r[1].split()[1].endswith("__mu_tag"):
+            continue
+        if r[2] <= k[0]:
+            # the typedef is in scope in the declaring block already (an earlier block of
+            # the defining block's merged file defines it): its name is used, no tag
             continue
         kw, tag = r[1].split()[:2]
         name, ci = tag[:-len("__mu_tag")], r[2]
@@ -1555,6 +1596,22 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         # declaration cannot be renamed away (header_conflicts): an upgraded result
         # type would only conflict with it; the blocks keep calling the void function
         del upgrades[n]
+    macro_only = set()
+    if upgrades:
+        # functions no block defines in its own text, named by a file-scope macro
+        # invocation: if the macro defines them void (see below), that definition
+        # cannot take the upgraded result (DEFINE_VECTOR_INSERT_FILL_OBJ, materialProperties)
+        defined, named = set(), set()
+        for c in chunks:
+            for it in split_items(c.text):
+                if it.pp:
+                    continue
+                if it.kind == "func":
+                    defined.update(it.names)
+                elif it.kind == "macrocall":
+                    named.update(v for k_, v in it.s if k_ == "id")
+        macro_only = {n for n in upgrades if n in named and n not in defined}
+    kr_void = {k for k, r in kr.items() if r == "void"}
     for k, r in list(kr.items()):
         if r == "void" and k[1] in upgrades:
             # the void definition takes the upgraded result (see void_upgrades): so
@@ -1564,6 +1621,14 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     if cast:
         base = synthesize(chunks, unit_dir, mw, title)
         pinned, tags = hidden_protos(base, chunks, unit_dir)
+        for n in sorted(macro_only):
+            pv = pinned.get(n)
+            if pv and len(pv) == 2 and (sp := split_proto(n, pv[0])) and sp[0] == ["void"]:
+                # the macro's definition (in the expanded text) is void
+                del upgrades[n]
+                for k in kr_void:
+                    if k[1] == n:
+                        kr[k] = "void"
         for n, ret in upgrades.items():
             # a pinned void prototype (e.g. of the definition) takes the upgraded result too
             pv = pinned.get(n)
@@ -1718,6 +1783,32 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if use is not None and (mac := call_macro(n, mine, theirs, not use)):
                 block.append(f"{mac} {TAG}\n")
                 undefs.append(n)
+        if cast:
+            for n, (vals, first) in sorted((n, pv) for n, pv in pinned.items() if len(pv) == 2):
+                # a C block calls a function nothing declares before it (an implicit `int
+                # f()`), which a later block's header or macro declares with a prototype:
+                # C++ would reject that declaration after the implicit one ("illegal
+                # function overloading"), so the block declares it like the header does
+                # and calls it through a call macro (materialProperties: cMemMan_Deallocate)
+                if first <= ci or n in own or n in declared or n in protos or n in macros \
+                        or n in undefs or n in carried or not (sp := split_proto(n, vals)) \
+                        or not builtin(sp[0]) or not all(builtin(x) for x in sp[1]) \
+                        or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
+                    continue
+                uses = [md for it, md in zip(items, modes)
+                        if not it.pp and re.search(r"\b" + re.escape(n) + r"\b", it.text)]
+                if not uses or any(uses) or any(not it.pp and it.kind != "func"
+                                                and re.search(r"\b" + re.escape(n) + r"\b", it.text)
+                                                for it in items):
+                    continue
+                block.append(f"{c_text(vals)}; {TAG}\n")
+                mac = call_macro(n, ["int", n, "(", ")"], vals, True)
+                if mac:
+                    block.append(f"{mac} {TAG}\n")
+                    undefs.append(n)
+                protos[n] = vals
+                declared.add(n)
+                pin_done.add(n)
         for n, d in local_carried.items():
             # a later block using a function an earlier block redeclared for itself (its
             # declaration was in scope from that block in their original file)
@@ -1762,6 +1853,13 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 mac = file_obj.get((c.src, n))
                 if mac is None:
                     continue
+            elif c.tag_defs is not None and re.fullmatch(
+                    r"#\s*define\s+" + re.escape(n) + r"\s+\(.*&\s*" + re.escape(n) + r"\s*\)?\)",
+                    c.tag_defs[n]):
+                # the block's own merged file gave it this object macro: the block's own
+                # view of the object, not the latest earlier block's (weapon: func_00142320
+                # reads g_WeaponDatabase as void*, the block before it as int)
+                mac = c.tag_defs[n]
             if n in block_objs or n in here or n in undefs \
                     or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
                 continue
@@ -1918,9 +2016,30 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     fwd = ""
                     if ret.startswith(("struct ", "union ")):
                         fwd = " ".join(ret.split()[:2]) + "; "
-                    block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{fwd}{ret} {p[0]}(); {TAG}\n")
+                    kdecl = f"{fwd}{ret} {p[0]}(); {TAG}\n"
+                    if cxx and any(md and not x.pp and re.search(r"\b" + re.escape(p[0]) + r"\s*\(\s*[^\s)]", x.text)
+                                   for x, md in zip(items, modes) if x is not it):
+                        # in C++ `()` means no parameters: declared in C mode, MW keeps the
+                        # declaration unprototyped, so the block's C++ calls still pass their
+                        # arguments, and the later C definition is compatible (humanCollision_5)
+                        kdecl = f"#pragma push {TAG}\n#pragma cplusplus off {TAG}\n{kdecl}#pragma pop {TAG}\n"
+                    block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{kdecl}")
                     own = split_proto(p[0], p[1])
-                    if own and own[0] not in (ret.split(), ["void"]) and ret != "void":
+                    narrow = own and not own[2] and any(
+                        set(x) & {"char", "short", "_Bool", "bool"} and "*" not in x for x in own[1])
+                    if narrow:
+                        # the block's own char/short parameters: its calls convert those
+                        # arguments as the prototype did (weapon: `unsigned char slot`), the
+                        # others are passed as they are (default promotions)
+                        args = [f"a{i}" for i in range(len(own[1]))]
+                        conv = ", ".join(f"({' '.join(x)})({a})" if set(x) & {"char", "short", "_Bool", "bool"}
+                                         and "*" not in x else f"({a})" for a, x in zip(args, own[1]))
+                        body = f"{p[0]}({conv})"
+                        if own[0] not in (ret.split(), ["void"]) and ret != "void":
+                            body = f"({' '.join(own[0])})" + body
+                        block.append(f"#define {p[0]}({', '.join(args)}) ({body}) {TAG}\n")
+                        undefs.append(p[0])
+                    elif own and own[0] not in (ret.split(), ["void"]) and ret != "void":
                         # the block's calls keep their own result type (`*f(x)` loads
                         # an int, not the definition's char)
                         block.append(f"#define {p[0]}(...) (({' '.join(own[0])}){p[0]}(__VA_ARGS__)) {TAG}\n")

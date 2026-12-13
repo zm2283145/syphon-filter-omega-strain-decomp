@@ -101,3 +101,51 @@ hunks of the affected files (`region_retarget.revert`), apply both manifests to 
 with `region_hunks.py apply` in a scratch root, and compare the result with the tree, before
 and after the join. Hunk `old`/`new` contents should be the same, apart from
 `/* merge_units */` lines and the merged-file cases above.
+
+## Reviewed source edits inside hunk-owned lines (`--source-edit`)
+
+A join sometimes needs a US source edit in lines that region hunks own. For example,
+scriptUtils needs each guarded local `ScriptArg` copy replaced by
+`#include "script_arg.h"`, but Korean hunks inserted the `#ifndef SCRIPT_ARG_DEFINED` guard
+lines around those copies. The normal mode refuses such an edit, and still does. The opt-in
+mode carries the edit into both region layers:
+
+```sh
+# make the edit in the work tree, then list its spans (1-based lines at --base):
+#   [{"file": "src/...c", "lines": [a, b], "reason": "..."}]
+python tools/region_retarget.py --source-edit EDITS.json --dry-run -v   # review first
+python tools/region_retarget.py --source-edit EDITS.json -v
+```
+
+Each listed file goes through these steps:
+
+1. The tool takes the file at `--base` (T, Korean-applied) and undoes the Korean hunks
+   (P) and then the PAL hunks (U), keeping track of which lines each hunk owns.
+2. Each span is checked. The edit may not change anything outside the listed spans. A hunk
+   whose lines cross a span edge is refused. Inside a span, the layers may differ only in
+   `/* merge_units */` lines, blank lines, or preprocessor-only lines (`#ifndef`,
+   `#ifdef`, `#define`, `#undef`, `#endif`) without a `REGION_` token. Any regional code
+   line or `REGION_` conditional inside a span is refused, and the error names the hunk
+   and the line.
+   One more case counts as neutral: a hunk inside a span may split code onto other lines
+   (for example `proto; typedef ...;` split around an inserted guard), provided its code
+   lines, joined and with whitespace ignored, are identical in `old` and `new`. A single
+   changed token makes it regional code, and the hunk is refused (scriptUtils_5 KOR 6071
+   is the accepted case).
+3. The span is replaced by the edited lines in all three layers, giving US+edit, PAL+edit
+   and KOR+edit.
+4. The hunks inside a span are retired. They become empty insertions (`old` = `new` = [])
+   that keep their place and their index, so replay counts stay the same. The tool prints
+   every retired hunk with its exact lines (`retire <serial> hunk K`); copy that list into
+   the commit body.
+5. Hunks inside a span or next to one take their context from their own layer's edited
+   text, as of their moment in the replay. Other hunks of the file only have their line
+   numbers shifted.
+6. Before writing, the tool runs a round trip, which is mandatory. The rewritten
+   manifests, applied with `region_hunks.py apply` to US+edit in a scratch root, must give
+   exactly PAL+edit and then KOR+edit. Any refusal or round-trip failure writes nothing.
+   `--dry-run` prints everything, round trip included, without writing.
+
+After the edit, commit or keep the tree as the base of the join. Run merge_units and the
+normal retarget against that base, then the full gate (US SHA, both region checks with
+0 carried-over not matching, both replays).

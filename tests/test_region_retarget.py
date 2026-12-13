@@ -1,3 +1,4 @@
+import difflib
 import unittest
 
 from tools import region_hunks as rh
@@ -210,6 +211,174 @@ class OrdinaryHunkTest(unittest.TestCase):
         out, why = retarget(c, tree_old, new)
         self.assertEqual(why, "moved")
         self.assertEqual(out, dict(c, line=c["line"] + len(block("z_0FF000", ["int z;"]))))
+
+
+def export(a, b, file=FILE):
+    """region_hunks.py export of the change a -> b (as `git diff -U6` would give it)."""
+    diff = "".join(difflib.unified_diff([l + "\n" for l in a], [l + "\n" for l in b],
+                                        "a/" + file, "b/" + file, n=rh.CONTEXT))
+    out = []
+    for f, start, hunk in rh.parse_diff("diff --git a/x b/x\n" + diff):
+        out.extend(rh.split_changes(file, start, hunk))
+    return out
+
+
+SERIALS = ["SCES_520.33", "SCKA_200.32"]
+
+
+class SourceEditTest(unittest.TestCase):
+    """--source-edit (plan_source_edit + round_trip) on a scriptUtils-shaped file."""
+
+    TYPEDEF = "typedef union ScriptArg { int i; void* p; } ScriptArg;"
+    GUARD = ["#ifndef SCRIPT_ARG_DEFINED", "#define SCRIPT_ARG_DEFINED"]
+    INCLUDE = '#include "script_arg.h"'
+
+    def layers(self, kor_extra=None):
+        us = HDR + ["/* merge_units: begin b_100100 */", "#pragma push /* merge_units */",
+                    "#include \"types.h\"", self.TYPEDEF, "extern int g(void);", "extern int h(void);",
+                    "int f(ScriptArg* a) { return a[0].i + g() + h(); }",
+                    "static inline void merge_flush_b_100100(void) {} /* merge_units */",
+                    "#pragma pop /* merge_units */", "/* merge_units: end b_100100 */", ""]
+        pal = list(us)
+        i = pal.index("extern int g(void);")
+        pal[i:i + 1] = ["#if REGION_PAL", "extern int g(int);", "#else", "extern int g(void);", "#endif"]
+        kor = list(pal)
+        i = kor.index(self.TYPEDEF)
+        kor[i:i + 1] = self.GUARD + [self.TYPEDEF, "#endif"]
+        if kor_extra:
+            kor = kor_extra(kor)
+        return us, pal, kor
+
+    def plan(self, us, pal, kor, edit, spans):
+        man = {SERIALS[0]: export(us, pal), SERIALS[1]: export(pal, kor)}
+        kor1 = edit(kor)
+        return man, rr.plan_source_edit(man, SERIALS, {FILE: (kor, kor1, spans)}), kor1
+
+    def guard_edit(self, kor):
+        i = kor.index(self.GUARD[0])
+        return kor[:i] + [self.INCLUDE] + kor[i + 4:], (i + 1, i + 4)
+
+    def test_scriptutils_shape_is_carried_into_every_layer(self):
+        us, pal, kor = self.layers()
+        _, span = self.guard_edit(kor)
+        man, (new_man, retired, report, errors, checks), kor1 = self.plan(
+            us, pal, kor, lambda t: self.guard_edit(t)[0], [span])
+        self.assertEqual(errors, [])
+        # The Korean guard hunks are retired (they become empty insertions), with their lines listed.
+        self.assertEqual(sorted(t for _, t, _, _ in retired), [("SCKA_200.32", 0), ("SCKA_200.32", 1)])
+        self.assertTrue(all(not c["old"] and not c["new"] for c in new_man["SCKA_200.32"]))
+        self.assertIn(self.GUARD[0], [l for _, _, old, new in retired for l in new])
+        edit = lambda t: [self.INCLUDE if l == self.TYPEDEF else l for l in t]
+        f, u1, p1, t1 = checks[0]
+        self.assertEqual((u1, p1, t1), (edit(us), edit(pal), kor1))
+        self.assertEqual(rr.round_trip(SERIALS, new_man, checks), [])
+        # The PAL hunk next to the span keeps its change and gets the edited context.
+        self.assertIn(self.INCLUDE, new_man["SCES_520.33"][0]["before"])
+
+    def test_korean_hunk_that_splits_a_line_around_the_guard(self):
+        # scriptUtils_5: the US line holds a prototype and the typedef; the Korean edit splits
+        # it and puts the guard around the typedef. The span takes the prototype line too.
+        proto = "int setcallout(int a); /* gsynth: defined below */"
+        us, pal, kor = self.layers()
+        us = [proto + self.TYPEDEF if l == self.TYPEDEF else l for l in us]
+        pal = [proto + self.TYPEDEF if l == self.TYPEDEF else l for l in pal]
+        i = kor.index(self.GUARD[0])
+        kor = kor[:i] + [proto] + kor[i:]
+        def edit(t):
+            j = t.index(proto)
+            return t[:j + 1] + [self.INCLUDE] + t[j + 5:]
+        man = {SERIALS[0]: export(us, pal), SERIALS[1]: export(pal, kor)}
+        kor1 = edit(kor)
+        new_man, retired, report, errors, checks = rr.plan_source_edit(man, SERIALS, {FILE: (kor, kor1, [(i + 1, i + 5)])})
+        self.assertEqual(errors, [])
+        self.assertEqual(len(retired), 1)
+        lift = lambda t: [x for l in t for x in ([proto, self.INCLUDE] if l == proto + self.TYPEDEF else [l])]
+        f, u1, p1, t1 = checks[0]
+        self.assertEqual((u1, p1, t1), (lift(us), lift(pal), kor1))
+        self.assertEqual(rr.round_trip(SERIALS, new_man, checks), [])
+
+    def test_split_line_with_one_token_changed_is_refused(self):
+        # Near miss of the split-line case: the Korean side also changes a token of the code,
+        # so the hunk is regional code, not a re-split.
+        proto = "int setcallout(int a); /* gsynth: defined below */"
+        us, pal, kor = self.layers()
+        us = [proto + self.TYPEDEF if l == self.TYPEDEF else l for l in us]
+        pal = [proto + self.TYPEDEF if l == self.TYPEDEF else l for l in pal]
+        i = kor.index(self.GUARD[0])
+        kor = kor[:i] + [proto.replace("int a", "int b")] + kor[i:]
+        kor1 = kor[:i + 1] + [self.INCLUDE] + kor[i + 5:]
+        man = {SERIALS[0]: export(us, pal), SERIALS[1]: export(pal, kor)}
+        _, retired, _, errors, _ = rr.plan_source_edit(man, SERIALS, {FILE: (kor, kor1, [(i + 1, i + 5)])})
+        self.assertEqual(retired, [])
+        self.assertTrue(any("hunk 0 has regional code inside span" in e for e in errors), errors)
+        self.assertFalse(rr.resplit({"old": [proto + self.TYPEDEF],
+                                     "new": [proto.replace("int a", "int b"), self.TYPEDEF]}))
+        self.assertTrue(rr.resplit({"old": [proto + self.TYPEDEF], "new": [proto, "#ifndef X", self.TYPEDEF, "#endif"]}))
+
+    def test_edit_next_to_a_korean_hunk(self):
+        def extra(kor):
+            i = kor.index("extern int h(void);")
+            return kor[:i + 1] + ["#if REGION_KOR", "int kor(void);", "#endif"] + kor[i + 1:]
+        us, pal, kor = self.layers(extra)
+        i = kor.index("extern int h(void);")
+        rename = lambda t: [("extern int h(int);" if l == "extern int h(void);" else
+                             l.replace("h()", "h(0)")) for l in t]
+        spans = [(i + 1, i + 1), (kor.index(next(l for l in kor if l.startswith("int f("))) + 1,) * 2]
+        man, (new_man, retired, report, errors, checks), kor1 = self.plan(us, pal, kor, rename, spans)
+        self.assertEqual(errors, [])
+        self.assertEqual(retired, [])
+        f, u1, p1, t1 = checks[0]
+        self.assertEqual((u1, p1, t1), (rename(us), rename(pal), kor1))
+        self.assertEqual(rr.round_trip(SERIALS, new_man, checks), [])
+        k = next(c for c in new_man["SCKA_200.32"] if "int kor(void);" in c["new"])
+        self.assertEqual(k["before"][-1], "extern int h(int);")
+
+    def refused(self, extra, edit_span):
+        us, pal, kor = self.layers(extra)
+        t1, span = edit_span(kor)
+        man = {SERIALS[0]: export(us, pal), SERIALS[1]: export(pal, kor)}
+        _, retired, _, errors, _ = rr.plan_source_edit(man, SERIALS, {FILE: (kor, t1, [span])})
+        return errors
+
+    def test_korean_code_inside_the_span_is_refused(self):
+        def extra(kor):
+            i = kor.index(self.TYPEDEF)
+            return kor[:i + 1] + ["int kor_only(void);"] + kor[i + 1:]
+        errors = self.refused(extra, lambda kor: (kor[:kor.index(self.GUARD[0])] + [self.INCLUDE]
+                                                  + kor[kor.index(self.GUARD[0]) + 5:],
+                                                  (kor.index(self.GUARD[0]) + 1, kor.index(self.GUARD[0]) + 5)))
+        self.assertTrue(any("regional code inside span" in e and "kor_only" in e for e in errors), errors)
+
+    def test_region_conditional_inside_the_span_is_refused(self):
+        def extra(kor):
+            i = kor.index(self.TYPEDEF)
+            return kor[:i] + ["#if REGION_KOR", "#endif"] + kor[i:]
+        def edit(kor):
+            i = kor.index(self.GUARD[0])
+            return kor[:i] + [self.INCLUDE] + kor[i + 6:], (i + 1, i + 6)
+        errors = self.refused(extra, edit)
+        self.assertTrue(any("REGION_KOR" in e for e in errors), errors)
+
+    def test_hunk_across_the_span_edge_is_refused(self):
+        def edit(kor):  # the span leaves out the #define of the Korean guard insertion
+            i = kor.index(self.GUARD[1])
+            return kor[:i] + [self.INCLUDE] + kor[i + 3:], (i + 1, i + 3)
+        errors = self.refused(None, edit)
+        self.assertTrue(any("straddles the edge" in e for e in errors), errors)
+
+    def test_change_outside_the_listed_span_is_refused(self):
+        def edit(kor):
+            t1, span = self.guard_edit(kor)
+            return [l.replace("h()", "h(1)") for l in t1], span
+        errors = self.refused(None, edit)
+        self.assertTrue(any("outside the listed spans" in e for e in errors), errors)
+
+    def test_without_the_flag_the_edit_is_still_refused(self):
+        us, pal, kor = self.layers()
+        t1, _ = self.guard_edit(kor)
+        hunk = export(pal, kor)[0]
+        out, why = retarget(hunk, kor, t1)
+        self.assertIsNone(out, why)
 
 
 if __name__ == "__main__":

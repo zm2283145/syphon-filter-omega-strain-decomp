@@ -195094,7 +195094,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1042,
+  "line": 1073,
   "before": [
    "static inline void Free_00130B10(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_0049A890, line); }",
    "static inline void Del_00130B10(void* p, int line) { if (p) { AllocGuard g; cMemMan_Deallocate(0, p, D_0049A890, line); } }",
@@ -195142,7 +195142,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1068,
+  "line": 1099,
   "before": [
    "        Del_00130B10(e->b, REGION_SEL(0x94B, 0x955));",
    "        e->a = 0;",
@@ -195174,7 +195174,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1131,
+  "line": 1169,
   "before": [
    "",
    "    temp_s3 = strlen(arg2) + 1;",
@@ -195208,7 +195208,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1144,
+  "line": 1182,
   "before": [
    "    if (arg3 != 0) {",
    "        temp_s4 = strlen(arg3) + 1;",
@@ -195242,7 +195242,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1155,
+  "line": 1193,
   "before": [
    "        Libc_Strcpy(var_s4, arg3);",
    "    }",
@@ -195276,7 +195276,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1211,
+  "line": 1249,
   "before": [
    "    Entry** entries;",
    "} Table;",
@@ -195321,7 +195321,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1232,
+  "line": 1270,
   "before": [
    "        Entry* e = t->entries[i];",
    "        if (!String_CompareNoCase(e->name, name) || (e->alias && !String_CompareNoCase(e->alias, name))) {",
@@ -195353,7 +195353,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1248,
+  "line": 1286,
   "before": [
    "#pragma opt_strength_reduction off",
    "",
@@ -195399,7 +195399,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1270,
+  "line": 1308,
   "before": [
    "        Entry* e = t->entries[i];",
    "        if (!String_CompareNoCase(e->name, name) && e->alias && !String_CompareNoCase(e->alias, alias)) {",
@@ -195431,7 +195431,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1295,
+  "line": 1333,
   "before": [
    "    unsigned char b2C;",
    "    unsigned char b2D;",
@@ -195465,7 +195465,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1361,
+  "line": 1400,
   "before": [
    "    virtual void Activate(int on);",
    "    virtual void Deactivate(int on);",
@@ -195499,7 +195499,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1430,
+  "line": 1470,
   "before": [
    "    virtual void Attach(int on);",
    "    virtual void Detach(int on);",
@@ -197391,7 +197391,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1492,
+  "line": 1537,
   "before": [
    "    pos.node = list->first;",
    "    return std_list_deleter_voidPtr_insert(&result, list, &pos, value);",
@@ -197425,7 +197425,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1501,
+  "line": 1546,
   "before": [
    "",
    "/* Appends node to the list at world +0x9C. */",
@@ -197444,7 +197444,7 @@
    "}",
    "",
    "/* Inserts *value at the back of the list (before the header node). */",
-   "ListIter* std_list_cGOBJPtr_push_back(LinkList* list, int* value) {",
+   "ListIter* std_list_cGOBJPtr_push_back(LinkList* list, int* value) { extern ListIter* std_list_deleter_voidPtr_insert(ListIter* out, LinkList* list, ListIter* pos, void* value); /* merge_units */",
    "    ListIter pos;",
    "    ListIter result;"
   ],
@@ -197452,18 +197452,18 @@
    "}",
    "",
    "/* Inserts *value at the back of the list (before the header node). */",
-   "ListIter* std_list_cGOBJPtr_push_back(LinkList* list, int* value) {",
+   "ListIter* std_list_cGOBJPtr_push_back(LinkList* list, int* value) { extern ListIter* std_list_deleter_voidPtr_insert(ListIter* out, LinkList* list, ListIter* pos, void* value); /* merge_units */",
    "    ListIter pos;",
    "    ListIter result;"
   ]
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 584,
+  "line": 595,
   "before": [
-   "extern char D_0049A890;",
    "#endif /* merge_units */",
    "#define D_0049A890 (*(char*)&D_0049A890) /* merge_units */",
+   "",
    "",
    "extern unsigned char g_ProfileLockEnabled;",
    "}"
@@ -197493,7 +197493,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 597,
+  "line": 608,
   "before": [
    "    int temp_v1;",
    "    char * var_a0;",
@@ -197527,7 +197527,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 635,
+  "line": 646,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001303F0 */",
@@ -197563,9 +197563,9 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 690,
+  "line": 707,
   "before": [
-   "#define cMemMan_Allocate mu_func_00130520::cMemMan_Allocate /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -197582,6 +197582,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_00130520 { extern \"C\" void Libc_Strcpy(char* d, const char* s); } /* merge_units */",
    "#define Libc_Strcpy mu_func_00130520::Libc_Strcpy /* merge_units */",
+   "",
    "",
    "extern char KOR_004A7688[];",
    "extern char KOR_004A7690[];",
@@ -197607,7 +197608,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 727,
+  "line": 745,
   "before": [
    "            char buf[0x80];",
    "            sprintf(buf, D_0049A950);",
@@ -197656,7 +197657,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 748,
+  "line": 766,
   "before": [
    "            cFileMan_EncodeFilename_charP_cHogFileR_bool(&sub, subName, cHogList_Open(o->f3c, subHog, 0, 0), 0);",
    "        }",
@@ -197690,7 +197691,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 760,
+  "line": 778,
   "before": [
    "        case 4: sel = 5; break;",
    "        case 3: sel = 4; break;",
@@ -197726,7 +197727,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 767,
+  "line": 785,
   "before": [
    "        if (l != 0 && l != 7) {",
    "            if (l == 7) lang = 1;",
@@ -197758,7 +197759,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 775,
+  "line": 793,
   "before": [
    "        } else {",
    "            Subtitles_SelectTrack(-1);",
@@ -197792,7 +197793,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 777,
+  "line": 795,
   "before": [
    "            Subtitles_SetEnabled(0);",
    "        }",
@@ -197828,7 +197829,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 784,
+  "line": 802,
   "before": [
    "        if (p) p = KOR_0041E9F0(p, &hog, &sub, sel);",
    "        o->fb0 = p;",
@@ -197860,7 +197861,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 866,
+  "line": 888,
   "before": [
    "}",
    "#pragma opt_common_subs off",
@@ -197894,7 +197895,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 871,
+  "line": 893,
   "before": [
    "",
    "    temp_s1 = F_(arg0, REGION_KSEL(REGION_SEL(0xDC, 0xe4), 0xe4), int);",
@@ -197928,7 +197929,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 876,
+  "line": 898,
   "before": [
    "        cHud_dtor(temp_s1, -1);",
    "        cMemMan_Deallocate(0, temp_s1, &D_0049A890, REGION_KSEL(REGION_SEL(0x97D, 0x987), 0x99e));",
@@ -197962,7 +197963,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 879,
+  "line": 901,
   "before": [
    "    }",
    "    {",
@@ -197996,7 +197997,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 881,
+  "line": 903,
   "before": [
    "        AllocGuard g;",
    "    var_s1 = cMemMan_Allocate(0, 0x700, &D_0049A890, REGION_KSEL(REGION_SEL(0x97F, 0x989), 0x9a0));",
@@ -198030,7 +198031,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 910,
+  "line": 934,
   "before": [
    "",
    "/* Formats D_0049AA00 with \"GAMEDATA\" into a buffer and assigns it to the string at self+0x3C. */",
@@ -198064,7 +198065,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 922,
+  "line": 946,
   "before": [
    "/* merge_units: begin func_001309A0 */",
    "#pragma push /* merge_units */",
@@ -198098,7 +198099,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 977,
+  "line": 1006,
   "before": [
    "    it = tb;",
    "    while (End_09A0(self, &end), Ne_09A0(&it, &end)) {",
@@ -198132,13 +198133,13 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1522,
+  "line": 1564,
   "before": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001313D0 */",
+   "",
    "/* merge_units: begin func_00131470 */",
    "#pragma push /* merge_units */",
-   "",
-   "#include \"types.h\"",
-   "",
    "typedef struct Cfg_1470 { char pad[5]; unsigned char v; } Cfg_1470;"
   ],
   "old": [
@@ -198149,24 +198150,24 @@
   ],
   "after": [
    "typedef struct G_1470 { char pad[0xC]; unsigned char flag; } G_1470;",
+   "#if 0 /* merge_units */",
    "extern unsigned char g_IsMultiplayer;",
-   "extern G_1470* g_Fader;",
-   "void nRumbleManager_StopAll(void);",
-   "void nRumbleManager_SetEnabled(unsigned char v);",
-   "void cGameSystem_PauseGame(S_1470* self, unsigned char on)"
+   "#endif /* merge_units */",
+   "#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */",
+   ""
   ],
   "after_new": [
    "typedef struct G_1470 { char pad[0xC]; unsigned char flag; } G_1470;",
+   "#if 0 /* merge_units */",
    "extern unsigned char g_IsMultiplayer;",
-   "extern G_1470* g_Fader;",
-   "void nRumbleManager_StopAll(void);",
-   "void nRumbleManager_SetEnabled(unsigned char v);",
-   "void cGameSystem_PauseGame(S_1470* self, unsigned char on)"
+   "#endif /* merge_units */",
+   "#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1555,
+  "line": 1602,
   "before": [
    "    int v0;",
    "    int cond;",
@@ -198200,7 +198201,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1559,
+  "line": 1606,
   "before": [
    "    cond = a1 != v0;",
    "    if (cond) goto L00131500;",
@@ -198234,7 +198235,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1572,
+  "line": 1619,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001314F0 */",
@@ -198268,7 +198269,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 1647,
+  "line": 1692,
   "before": [
    "    virtual V GetPos();",
    "    VPAD2(f) VPAD1(g)",
@@ -198289,7 +198290,7 @@
    "extern signed char g_HeadNodeCode;",
    "extern float D_00489BD8, D_00489BC8, D_00489BD0;",
    "extern char g_LosRequestMsgClass[], D_004D9180[], g_Game[], g_LosCheckService[];",
-   "void* cSKM_GOBJ_GetSkeleton_void(H*);"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "",
@@ -198297,15 +198298,15 @@
    "extern signed char g_HeadNodeCode;",
    "extern float D_00489BD8, D_00489BC8, D_00489BD0;",
    "extern char g_LosRequestMsgClass[], D_004D9180[], g_Game[], g_LosCheckService[];",
-   "void* cSKM_GOBJ_GetSkeleton_void(H*);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 928,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3036,
   "before": [
-   "extern void std_list_imp_voidPtr_remove_if(int* list, AlPred_c pred);",
-   "extern char D_0049A890[];",
+   "#define D_0049A890 (*(char (*)[])&D_0049A890) /* merge_units */",
+   "",
    "extern char g_TargetVisMgr[];",
    "}",
    "",
@@ -198335,8 +198336,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 956,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3064,
   "before": [
    "        w->d4 = 0;",
    "    }",
@@ -198356,27 +198357,27 @@
    "        cLList_cScenePtr_Clear((struct Container*)GetSceneManager());",
    "    }",
    "}",
-   "static inline void merge_flush_func_00132A40(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef cLList_cScenePtr_Clear /* merge_units */"
   ],
   "after_new": [
    "        }",
    "        cLList_cScenePtr_Clear((struct Container*)GetSceneManager());",
    "    }",
    "}",
-   "static inline void merge_flush_func_00132A40(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef cLList_cScenePtr_Clear /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1108,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3228,
   "before": [
    "struct Rs { char pad[0xA80]; Mq mtx[1]; };",
    "struct Fog { char pad0[0x64]; float x64; char pad68[0x14]; unsigned char b7C; };",
    "struct Env { char pad0[0xC]; Fog* fog; unsigned char b10; char pad11[0xB]; float t; char pad20[0x18]; float a; float b; };",
-   "struct Cam { char pad0[0x60]; float x60; };",
-   "struct CamHolder { char pad0[8]; Cam* cam; };",
+   "struct Cam_00132E50 { char pad0[0x60]; float x60; };",
+   "struct CamHolder { char pad0[8]; Cam_00132E50* cam; };",
    "struct World {"
   ],
   "old": [
@@ -198403,11 +198404,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1143,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3264,
   "before": [
-   "namespace mu_func_00132E50 { extern \"C\" Mq cXform_GetInverseMatrix(void* xf); } /* merge_units */",
    "#define cXform_GetInverseMatrix mu_func_00132E50::cXform_GetInverseMatrix /* merge_units */",
+   "",
    "",
    "void cSceneManager_UpdateActivation(void* self);",
    "void cSceneManager_Render(void* self);",
@@ -198437,8 +198438,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1147,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3268,
   "before": [
    "void cSceneManager_Render(void* self);",
    "void cBulletManager_Render(void);",
@@ -198473,8 +198474,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1221,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3342,
   "before": [
    "    SetTop(cXform_GetInverseMatrix(cGOBJ_GetXform_void(cam)));",
    "    D_00538C68 = 1;",
@@ -198507,8 +198508,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1230,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3351,
   "before": [
    "    cHud_Render(self->xDC);",
    "    D_00538C68 = 1;",
@@ -198543,12 +198544,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1015,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3132,
   "before": [
-   "ListIter* cLList_cScenePtr_PushBackActual(LinkList*, void**);",
-   "extern char D_0049A890[];",
-   "extern char g_TargetVisMgr[];",
+   "#endif /* merge_units */",
+   "#define D_0049A890 (*(char (*)[])&D_0049A890) /* merge_units */",
+   "",
    "}",
    "",
    "struct World132BC0 {"
@@ -198577,8 +198578,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1030,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3147,
   "before": [
    "{",
    "    void* o;",
@@ -198611,8 +198612,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1042,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3159,
   "before": [
    "    w->c0 = o;",
    "    nGobjManager_AddGOBJ(w->c0);",
@@ -198645,8 +198646,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_3.c",
-  "line": 1054,
+  "file": "src/SFOGame/Source/game_2.c",
+  "line": 3171,
   "before": [
    "    w->d4 = o;",
    "    nGobjManager_AddGOBJ(w->d4);",
@@ -199451,7 +199452,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 254,
+  "line": 257,
   "before": [
    "        i = cur;",
    "        if (i <= count) r = e[i - 1];",
@@ -199485,7 +199486,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 269,
+  "line": 272,
   "before": [
    "        bool done = !cMoviePlayer_NextFrame(self->b0, cGameSystem_UpdateTimeStep());",
    "        if (done) {",
@@ -199519,7 +199520,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 284,
+  "line": 287,
   "before": [
    "        if (q) {",
    "            if (!q->AtEnd()) {",
@@ -199553,7 +199554,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 304,
+  "line": 307,
   "before": [
    "/* merge_units: begin func_0012FF50 */",
    "#pragma push /* merge_units */",
@@ -199587,7 +199588,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 307,
+  "line": 310,
   "before": [
    "    int v1;",
    "    int cond;",
@@ -199621,7 +199622,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 311,
+  "line": 314,
   "before": [
    "    cond = a0 == 0;",
    "    if (cond) goto L0012FF70;",
@@ -199655,7 +199656,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 350,
+  "line": 354,
   "before": [
    "    int count;",
    "    char pad140[0x48];",
@@ -199689,7 +199690,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 355,
+  "line": 359,
   "before": [
    "typedef struct Obj12FF80 {",
    "    char pad0[REGION_KSEL(REGION_SEL(0x50, 0x54), 0x54)];",
@@ -199723,7 +199724,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 548,
+  "line": 558,
   "before": [
    "    char * temp_v0;",
    "",
@@ -199757,7 +199758,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_2.c",
-  "line": 558,
+  "line": 568,
   "before": [
    "        sprintf(sp30, \"DEMO%2.2d.PSS\", D_00489BE0 + 1);",
    "        if (cHogFile_GetBlockIndex(temp_v0, sp30, 1) != -1) {",
@@ -240936,7 +240937,7 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
+  "file": "src/SFOGame/Source/humanIk_3.c",
   "line": 2,
   "before": [
    "/*"
@@ -240945,7 +240946,7 @@
    " * SFOGame/Source/humanIk: 4 files, 001D29F0-001D2C10"
   ],
   "new": [
-   " * SFOGame/Source/humanIk: 13 files, 001D8A60-001DB8A0"
+   " * SFOGame/Source/humanIk: 34 files, 001D8A60-001DD0C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -240965,8 +240966,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 349,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 367,
   "before": [
    "#pragma pop",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -240999,8 +241000,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 351,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 369,
   "before": [
    "static inline void merge_flush_func_001DB850(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -241045,8 +241046,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 357,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 375,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -241088,8 +241089,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 359,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 377,
   "before": [
    " * Original translation unit not identified yet; functions are named by address",
    " * until real names are known.",
@@ -241164,8 +241165,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 368,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 386,
   "before": [
    "    return dst;",
    "}",
@@ -241206,8 +241207,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 378,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 396,
   "before": [
    "",
    "typedef struct IkBytePair_001DB8C0 { signed char a; signed char b; } IkBytePair_001DB8C0;",
@@ -241274,8 +241275,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 397,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 415,
   "before": [
    "    GQ(&d->sp.s0.b, &s->s0.b);",
    "    d->sp.s0.f = s->s0.f;",
@@ -241313,8 +241314,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 401,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 419,
   "before": [
    "    d->sp.s1.f = s->s1.f;",
    "}",
@@ -241334,34 +241335,34 @@
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_cWeaponSlotPair_value_compare_find(IkIter* out, int a1, int a2);",
    "#endif /* merge_units */",
-   "void std_tree_pair_cWeaponSlotPair_value_compare_find(int* it, void* map, short* key); /* merge_units */"
+   "#pragma push /* merge_units */"
   ],
   "after": [
-   "",
-   "extern \"C\" unsigned char nIk_ApplyJointLimits(cQuaternion& output, const cQuaternion& input, const cJointLimits& oneOverLimitSinHalfAngleSquared)",
-   "",
-   "{",
-   "    if (input.IsZeroXYZ()) {",
-   "        output = input;"
+   "#pragma cplusplus on /* merge_units */",
+   "struct I1DE2D0; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct T1DE2D0; /* merge_units */"
   ],
   "after_new": [
-   "",
-   "",
-   "",
-   "/* Iterator equality. */",
-   "int cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Iterator_opEq(IkIter* a, IkIter* b) {",
-   "    return (unsigned int)(a->node ^ b->node) < 1u;"
+   "#pragma cplusplus on /* merge_units */",
+   "struct I1DE2D0; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct T1DE2D0; /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 408,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 439,
   "before": [
-   "#pragma push /* merge_units */",
-   "#if 0 /* merge_units */",
-   "extern void std_tree_pair_cWeaponSlotPair_value_compare_find(IkIter* out, int a1, int a2);",
-   "#endif /* merge_units */",
-   "void std_tree_pair_cWeaponSlotPair_value_compare_find(int* it, void* map, short* key); /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct K1DE2D0; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "void std_tree_pair_cWeaponSlotPair_value_compare_find(struct I1DE2D0* out, struct T1DE2D0* t, const struct K1DE2D0* k); /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -241415,8 +241416,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 414,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 445,
   "before": [
    "",
    "",
@@ -241461,8 +241462,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 428,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 459,
   "before": [
    "",
    "    std_tree_pair_cWeaponSlotPair_value_compare_find(&tmp, a1, a2);",
@@ -241495,8 +241496,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 430,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 461,
   "before": [
    "    out->node = tmp.node;",
    "}",
@@ -241529,8 +241530,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 432,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 463,
   "before": [
    "static inline void merge_flush_func_001DB940(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -241576,14 +241577,19 @@
    "typedef struct R_1DB9A0 { int w[3]; } R_1DB9A0;",
    "extern void std_map_cWeaponSlotPair_cIkTarget_LeftRight_end(int* it, void* map);",
    "extern void cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Iterator_ctor(int* dst, int* src);",
+   "#if 0 /* merge_units */",
    "extern void std_tree_pair_cWeaponSlotPair_value_compare_find(int* it, void* map, short* key);",
+   "#endif /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "extern A_1DB9A0* cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(A_1DB9A0* a, void* val);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_make_pair_cWeaponSlotPair_cIkTargetLeftRight(B_1DB9A0* b, short key, A_1DB9A0* a);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -241597,6 +241603,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(R_1DB9A0* r, void* map, C_1DB9A0* c);",
    "#endif /* merge_units */",
@@ -241605,8 +241612,9 @@
    "",
    "",
    "",
+   "",
    "void* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_Add_WithRedundancyCheck(void* map, short* key, void* val)",
-   "{ extern A_1DB9A0* cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(A_1DB9A0* a, void* val); extern void std_make_pair_cWeaponSlotPair_cIkTargetLeftRight(B_1DB9A0* b, short key, A_1DB9A0* a); extern C_1DB9A0* std_pair_cWeaponSlotPair_cIkTarget_LeftRight_ctor_pairR(C_1DB9A0* c, B_1DB9A0* b); /* merge_units */",
+   "{ extern void std_tree_pair_cWeaponSlotPair_value_compare_find(int* it, void* map, short* key); extern A_1DB9A0* cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(A_1DB9A0* a, void* val); extern void std_make_pair_cWeaponSlotPair_cIkTargetLeftRight(B_1DB9A0* b, short key, A_1DB9A0* a); extern C_1DB9A0* std_pair_cWeaponSlotPair_cIkTarget_LeftRight_ctor_pairR(C_1DB9A0* c, B_1DB9A0* b); /* merge_units */",
    "    int e[1];",
    "    int f[1];",
    "    int t[1];",
@@ -241639,8 +241647,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 483,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 521,
   "before": [
    "    cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Iterator_ctor(e, t);",
    "    std_tree_pair_cWeaponSlotPair_value_compare_find(f, map, key);",
@@ -241671,8 +241679,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 485,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 523,
   "before": [
    "    if (f[0] == e[0]) {",
    "        std_make_pair_cWeaponSlotPair_cIkTargetLeftRight(&b, *key, cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(&a, val));",
@@ -241705,8 +241713,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 487,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 525,
   "before": [
    "        std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(&r, map, std_pair_cWeaponSlotPair_cIkTarget_LeftRight_ctor_pairR(&c, &b));",
    "    }",
@@ -241739,8 +241747,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 489,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 527,
   "before": [
    "    return map;",
    "}",
@@ -241773,15 +241781,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 498,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 537,
   "before": [
-   " * Matched functions (byte-identical with the retail executable).",
    " * Original translation unit not identified yet; functions are named by address",
    " * until real names are known.",
    " */",
    "",
-   ""
+   "",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "void* cJointInfo_BoneSpaceToJointSpaceTransform(char* self) {",
@@ -241789,17 +241797,19 @@
   ],
   "new": [
    "extern void std_tree_pair_cWeaponSlotPair_value_compare_insert_one(int, int, int);",
+   "#endif /* merge_units */",
    "",
-   "void std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(int a0, int a1, int a2) {",
+   "",
+   "void std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(int a0, int a1, int a2) { extern void std_tree_pair_cWeaponSlotPair_value_compare_insert_one(int, int, int); /* merge_units */",
    "    std_tree_pair_cWeaponSlotPair_value_compare_insert_one(a0, a1, a2);"
   ],
   "after": [
    "}",
-   "static inline void merge_flush_func_001D2C00(void) {} /* merge_units */",
+   "static inline void merge_flush_func_001DBA50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001D2C00 */",
+   "/* merge_units: end func_001DBA50 */",
    "",
-   "/* merge_units: begin func_001D2C10 */"
+   "/* merge_units: begin func_001DBA60 */"
   ],
   "after_new": [
    "}",
@@ -241811,13 +241821,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 503,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 544,
   "before": [
+   "#endif /* merge_units */",
    "",
-   "extern void std_tree_pair_cWeaponSlotPair_value_compare_insert_one(int, int, int);",
    "",
-   "void std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(int a0, int a1, int a2) {",
+   "void std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(int a0, int a1, int a2) { extern void std_tree_pair_cWeaponSlotPair_value_compare_insert_one(int, int, int); /* merge_units */",
    "    std_tree_pair_cWeaponSlotPair_value_compare_insert_one(a0, a1, a2);",
    "}"
   ],
@@ -241845,11 +241855,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 505,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 546,
   "before": [
    "",
-   "void std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(int a0, int a1, int a2) {",
+   "void std_map_cWeaponSlotPair_cIkTarget_LeftRight_insert(int a0, int a1, int a2) { extern void std_tree_pair_cWeaponSlotPair_value_compare_insert_one(int, int, int); /* merge_units */",
    "    std_tree_pair_cWeaponSlotPair_value_compare_insert_one(a0, a1, a2);",
    "}",
    "static inline void merge_flush_func_001DBA50(void) {} /* merge_units */",
@@ -241879,8 +241889,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 507,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 548,
   "before": [
    "    std_tree_pair_cWeaponSlotPair_value_compare_insert_one(a0, a1, a2);",
    "}",
@@ -241913,8 +241923,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 509,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 550,
   "before": [
    "static inline void merge_flush_func_001DBA50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -241947,8 +241957,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 511,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 552,
   "before": [
    "/* merge_units: end func_001DBA50 */",
    "",
@@ -242001,8 +242011,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 535,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 576,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -242040,8 +242050,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 543,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 584,
   "before": [
    "/* SegPair from two Segs: member-wise copies; pointer-temp placement steers mw38 register coloring. */",
    "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;",
@@ -242097,8 +242107,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 568,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 609,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -242147,8 +242157,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 587,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 628,
   "before": [
    "extern float Libc_Sinf(float);",
    "}",
@@ -242184,8 +242194,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 593,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 634,
   "before": [
    "    cVector_001DBB20() {}",
    "    cVector_001DBB20(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }",
@@ -242218,8 +242228,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 595,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 636,
   "before": [
    "    cVector_001DBB20(const cVector_001DBB20& o) { cVector_001DBB20* d = this; const cVector_001DBB20* s = &o; __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(t) : \"r\"(d), \"r\"(s) : \"memory\"); }",
    "    cVector_001DBB20& operator=(const cVector_001DBB20& o) { cVector_001DBB20* d = this; const cVector_001DBB20* s = &o; __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(t) : \"r\"(d), \"r\"(s) : \"memory\"); return *this; }",
@@ -242258,8 +242268,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 600,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 641,
   "before": [
    "public:",
    "    float x, y, z;",
@@ -242298,8 +242308,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 606,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 647,
   "before": [
    "class cAxisAngle {",
    "public:",
@@ -242391,8 +242401,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 666,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 707,
   "before": [
    "    cQuaternion_001DBB20 operator*(const cQuaternion_001DBB20& c) const { cQuaternion_001DBB20 l0; l0.SetMul(*this, c); return l0; }",
    "    cQuaternion_001DBB20& Rotate(const cQuaternion_001DBB20& q) { *this = q * *this; return *this; }",
@@ -242434,8 +242444,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 667,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 708,
   "before": [
    "    cQuaternion_001DBB20& Rotate(const cQuaternion_001DBB20& q) { *this = q * *this; return *this; }",
    "    cQuaternion_001DBB20(int) { cQuaternion_001DBB20* p = this; asm volatile { sqc2 vf0, 0(p) } }",
@@ -242473,8 +242483,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 674,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 715,
   "before": [
    "public:",
    "    cQuaternion_001DBB20 rot;",
@@ -242516,8 +242526,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 681,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 722,
   "before": [
    "public:",
    "    cQuatVec_001DBB20 mTransform;",
@@ -242550,8 +242560,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 683,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 724,
   "before": [
    "    signed char mParentBoneId;",
    "    cIkTarget_001DBB20(const cQuatVec_001DBB20& transform, signed char parentBoneId) : mTransform(transform), mParentBoneId(parentBoneId) {}",
@@ -242581,7 +242591,7 @@
    "class cWeaponSlotIkTargetTable;",
    "",
    "extern \"C\" {",
-   "cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight_001DBB20& target);"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "};",
@@ -242589,12 +242599,12 @@
    "class cWeaponSlotIkTargetTable;",
    "",
    "extern \"C\" {",
-   "cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight_001DBB20& target);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 688,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 729,
   "before": [
    "public:",
    "    cIkTarget_001DBB20 mLeft;",
@@ -242612,23 +242622,23 @@
   "after": [
    "",
    "extern \"C\" void nIk_TwoLimbIK(cQuaternion_001D2C10& a, cQuaternion_001D2C10& b, const cVector_001D2C10& c, const cVector_001D2C10& d, const cQuaternion_001D2C10& e,",
+   "#if 0 /* merge_units */",
    "cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight_001DBB20& target);",
-   "void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight_001DBB20& target);",
-   "extern \"C\" void cBoneIk_LimbPose_CalculateSkelSpaceInfo(cBoneIk* self);",
-   "extern \"C\" void cBoneIk_LimbPose_CalculateSkelSpacePos(cBoneIk* self);"
+   "#endif /* merge_units */",
+   "struct SegList; /* merge_units */"
   ],
   "after_new": [
    "",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight_001DBB20& target);",
-   "void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight_001DBB20& target);",
-   "extern cWeaponSlotIkTargetTable* D_004F2D80;",
-   "}"
+   "#endif /* merge_units */",
+   "struct SegList; /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 690,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 731,
   "before": [
    "    cIkTarget_001DBB20 mRight;",
    "    cIkTarget_LeftRight_001DBB20(const cIkTarget_001DBB20& left, const cIkTarget_001DBB20& right) : mLeft(left), mRight(right) {}",
@@ -242703,8 +242713,24 @@
   ],
   "new": [
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight_001DBB20& target);",
+   "#endif /* merge_units */",
+   "struct SegList; /* merge_units */",
+   "struct SegPair_001DD0C0; /* merge_units */",
+   "SegList* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(SegList* l, int unused, const SegPair_001DD0C0* s); /* merge_units */",
+   "namespace mu_func_001DBB20 { extern \"C\" cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight_001DBB20& target); } /* merge_units */",
+   "#define cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck mu_func_001DBB20::cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight_001DBB20& target);",
+   "#endif /* merge_units */",
+   "struct SegList; /* merge_units */",
+   "struct SegPair_001DD0C0; /* merge_units */",
+   "void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(SegList* l, const SegPair_001DD0C0* s); /* merge_units */",
+   "namespace mu_func_001DBB20 { extern \"C\" void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight_001DBB20& target); } /* merge_units */",
+   "#define cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual mu_func_001DBB20::cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual /* merge_units */",
+   "",
    "extern cWeaponSlotIkTargetTable* D_004F2D80;"
   ],
   "after": [
@@ -242725,12 +242751,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 696,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 753,
   "before": [
-   "extern \"C\" {",
-   "cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight_001DBB20& target);",
-   "void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight_001DBB20& target);",
+   "namespace mu_func_001DBB20 { extern \"C\" void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight_001DBB20& target); } /* merge_units */",
+   "#define cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual mu_func_001DBB20::cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual /* merge_units */",
+   "",
    "extern cWeaponSlotIkTargetTable* D_004F2D80;",
    "}",
    ""
@@ -242760,8 +242786,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 701,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 758,
   "before": [
    "",
    "#define PI 3.1415927f",
@@ -242794,8 +242820,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 703,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 760,
   "before": [
    "#define A35 0.61086524f",
    "#define PB cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck",
@@ -242864,29 +242890,31 @@
   ],
   "after": [
    "}",
+   "#undef cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck /* merge_units */",
+   "#undef cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual /* merge_units */",
    "static inline void merge_flush_func_001DBB20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001DBB20 */",
-   ""
+   "/* merge_units: end func_001DBB20 */"
   ],
   "after_new": [
    "}",
+   "#undef cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck /* merge_units */",
+   "#undef cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual /* merge_units */",
    "static inline void merge_flush_func_001DBB20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001DBB20 */",
-   ""
+   "/* merge_units: end func_001DBB20 */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 714,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 773,
   "before": [
-   "            3, cIkTarget_LeftRight_001DBB20(",
-   "                cIkTarget_001DBB20(cQuatVec_001DBB20(cQuaternion_001DBB20::GetIdentity().Rotate(cQuaternion_001DBB20(cAxisAngle(1.0f, 0.0f, 0.0f, H))).Rotate(cQuaternion_001DBB20(cAxisAngle(0.0f, 1.0f, 0.0f, -A35))).Rotate(cQuaternion_001DBB20(cAxisAngle(0.0f, 0.0f, 1.0f, -PI))), cVector_001DBB20(0.5f, 0.75f, 0.5f, 1.0f)), 2),",
    "                cIkTarget_001DBB20(cQuatVec_001DBB20(cQuaternion_001DBB20::GetIdentity().Rotate(cQuaternion_001DBB20(cAxisAngle(1.0f, 0.0f, 0.0f, H))).Rotate(cQuaternion_001DBB20(cAxisAngle(0.0f, 1.0f, 0.0f, A35))).Rotate(cQuaternion_001DBB20(cAxisAngle(0.0f, 0.0f, 1.0f, PI))), cVector_001DBB20(0.5f, 0.75f, 0.5f, 1.0f)), 2))),",
    "            4, cIkTarget_LeftRight_001DBB20(ET(H, 0.0f, -PI, -0.5f, 0.75f, 0.0f, 0), ET(H, 0.0f, PI, 0.5f, 0.75f, 0.0f, 0))),",
    "        cIkTarget_LeftRight_001DBB20(ET(H, 0.0f, -PI, -0.5f, 0.75f, 0.0f, 0), ET(H, 0.0f, PI, 0.5f, 0.75f, 0.0f, 0)));",
-   "}"
+   "}",
+   "#undef cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck /* merge_units */",
+   "#undef cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual /* merge_units */"
   ],
   "old": [
    "static inline void merge_flush_func_001D2C10(void) {} /* merge_units */"
@@ -242897,22 +242925,28 @@
   "after": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001D2C10 */",
-   ""
+   "",
+   "/* merge_units: begin func_001DD0C0 */",
+   "#pragma push /* merge_units */",
+   "/* Bounded push of a SegPair into a 6-entry list; member-wise copies (pointer-temp placement steers mw38 coloring). */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001DBB20 */",
-   ""
+   "",
+   "/* merge_units: begin func_001DD0C0 */",
+   "#pragma push /* merge_units */",
+   "/* Bounded push of a SegPair into a 6-entry list; member-wise copies (pointer-temp placement steers mw38 coloring). */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanIk_8.c",
-  "line": 716,
+  "file": "src/SFOGame/Source/humanIk_3.c",
+  "line": 775,
   "before": [
-   "                cIkTarget_001DBB20(cQuatVec_001DBB20(cQuaternion_001DBB20::GetIdentity().Rotate(cQuaternion_001DBB20(cAxisAngle(1.0f, 0.0f, 0.0f, H))).Rotate(cQuaternion_001DBB20(cAxisAngle(0.0f, 1.0f, 0.0f, A35))).Rotate(cQuaternion_001DBB20(cAxisAngle(0.0f, 0.0f, 1.0f, PI))), cVector_001DBB20(0.5f, 0.75f, 0.5f, 1.0f)), 2))),",
-   "            4, cIkTarget_LeftRight_001DBB20(ET(H, 0.0f, -PI, -0.5f, 0.75f, 0.0f, 0), ET(H, 0.0f, PI, 0.5f, 0.75f, 0.0f, 0))),",
    "        cIkTarget_LeftRight_001DBB20(ET(H, 0.0f, -PI, -0.5f, 0.75f, 0.0f, 0), ET(H, 0.0f, PI, 0.5f, 0.75f, 0.0f, 0)));",
    "}",
+   "#undef cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck /* merge_units */",
+   "#undef cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual /* merge_units */",
    "static inline void merge_flush_func_001DBB20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ],
@@ -242923,10 +242957,20 @@
    "/* merge_units: end func_001DBB20 */"
   ],
   "after": [
-   ""
+   "",
+   "/* merge_units: begin func_001DD0C0 */",
+   "#pragma push /* merge_units */",
+   "/* Bounded push of a SegPair into a 6-entry list; member-wise copies (pointer-temp placement steers mw38 coloring). */",
+   "",
+   "typedef struct Seg_001DD0C0 { V4 p; V4 q; signed char f; } Seg_001DD0C0;"
   ],
   "after_new": [
-   ""
+   "",
+   "/* merge_units: begin func_001DD0C0 */",
+   "#pragma push /* merge_units */",
+   "/* Bounded push of a SegPair into a 6-entry list; member-wise copies (pointer-temp placement steers mw38 coloring). */",
+   "",
+   "typedef struct Seg_001DD0C0 { V4 p; V4 q; signed char f; } Seg_001DD0C0;"
   ]
  },
  {
@@ -342368,8 +342412,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1240,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1303,
   "before": [
    "static inline unsigned char IWA(char* a) { char* sec = AP(0x3314); return sec ? cHumanIkRoutine_IsWeaponAimed((int)sec) : 0; }",
    "static inline unsigned char GateOk()",
@@ -342402,8 +342446,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1567,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1630,
   "before": [
    "}",
    "static inline void CpN(V4* d, const V4* src) { long128 q; __asm__ volatile(\"lq %0, 0x0(%1)\\n\\tsq %0, 0x0(%2)\" : \"=r\"(q) : \"r\"(src), \"r\"(d) : \"memory\"); }",
@@ -342436,8 +342480,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1616,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1679,
   "before": [
    "            float a10 = AxR(pd, 0x194 + PJ);",
    "            float a11 = AxR(pd, 0x190 + PJ);",
@@ -342470,8 +342514,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1626,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1689,
   "before": [
    "            b.f[0] = U2F(q0);",
    "#endif",
@@ -342504,8 +342548,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1649,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1712,
   "before": [
    "            b.f[17] = a2;",
    "            b.f[21] = U2F(q21);",
@@ -342538,8 +342582,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1653,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1716,
   "before": [
    "        }",
    "    }",
@@ -342572,8 +342616,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1657,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1720,
   "before": [
    "#endif",
    "    Vec2f_0024B5D0 l = StickL(pd + 0x40 STICK_MODE_ARG);",
@@ -342606,8 +342650,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1676,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1739,
   "before": [
    "        ls.y = -l.y * k;",
    "        ls.x = l.x * k;",
@@ -342642,8 +342686,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1882,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1945,
   "before": [
    "                        *(unsigned char*)(q + 0x186) = 0;",
    "                    }",
@@ -342676,8 +342720,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1884,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1947,
   "before": [
    "                    cSndFx_SetSndFx(&sd, 3, D_004A77B8, 0, 0);",
    "                    SendFx(&sd);",
@@ -342716,8 +342760,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 1918,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 1981,
   "before": [
    "                int h = *(int*)PP(g_Hud, 0x54);",
    "                int bp = cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(a, 0, 0);",
@@ -342750,8 +342794,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 2310,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 2373,
   "before": [
    "            SendMot(o, &mv, m, lookY * rate, quiet);",
    "            cPlayerControls_UpdateCharacterZRotation(s, a, bigWalk, hgt);",
@@ -342884,9 +342928,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 4,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 12,
   "before": [
+   "",
+   "/* merge_units: begin func_0024A5A0 */",
+   "#pragma push /* merge_units */",
+   "/* Combined playerControls range: 39 blocks, 0024A5A0-00250470. */",
+   "",
    "/*"
   ],
   "old": [
@@ -342900,21 +342949,21 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* headers shared by the blocks below */",
-   "#include \"types.h\""
+   "#include \"types.h\"",
+   "typedef struct PlayerInput_24A5A0 {"
   ],
   "after_new": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0024A5A0 */",
-   "#pragma push /* merge_units */"
+   "#include \"types.h\"",
+   "typedef struct PlayerInput_24A5A0 {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 9,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 17,
   "before": [
    "/*",
    " * SFOGame/Source/playerControls: 4 files, 0024A5A0-0024A600",
@@ -342927,35 +342976,35 @@
    "/* headers shared by the blocks below */"
   ],
   "new": [
-   "/* merge_units: begin func_0024A5A0 */",
-   "#pragma push /* merge_units */"
+   "#include \"types.h\"",
+   "typedef struct PlayerInput_24A5A0 {"
   ],
   "after": [
-   "#include \"types.h\"",
-   "",
-   "/* merge_units: begin func_0024A600 */",
-   "#pragma push /* merge_units */",
-   "typedef struct TryStandPhys_e8 { char pad[0x3D2]; unsigned char crouchBlock; } TryStandPhys_e8;",
-   "typedef struct TryStandActor_e8 {"
-  ],
-  "after_new": [
-   "#include \"types.h\"",
-   "typedef struct PlayerInput_24A5A0 {",
    "    char p00[0x24];",
    "    unsigned char b24;",
    "    char p25[0x3C - 0x25];",
-   "    int flags;"
+   "    int flags;",
+   "} PlayerInput_24A5A0;",
+   "#if 0 /* merge_units */"
+  ],
+  "after_new": [
+   "    char p00[0x24];",
+   "    unsigned char b24;",
+   "    char p25[0x3C - 0x25];",
+   "    int flags;",
+   "} PlayerInput_24A5A0;",
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 12,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 18,
   "before": [
+   " * SFOGame/Source/playerControls: 4 files, 0024A5A0-0024A600",
+   " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0024A5A0 */",
-   "#pragma push /* merge_units */",
    "#include \"types.h\""
   ],
   "old": [],
@@ -342973,10 +343022,12 @@
    "#define cPlayerControls_ExitCrawl_cHumanR(...) ((unsigned char)cPlayerControls_ExitCrawl_cHumanR(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern unsigned char cPlayerControls_EnterCrawl(PlayerInput_24A5A0* p);",
    "#endif /* merge_units */",
    "unsigned char cPlayerControls_EnterCrawl(); /* merge_units */",
+   "",
    "",
    "unsigned char cPlayerControls_ToggleCrawl(PlayerInput_24A5A0* p) {",
    "    unsigned char result = 0;",
@@ -343010,8 +343061,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 53,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 61,
   "before": [
    "typedef struct TryStandActor_e8 {",
    "    char pad[0x3204];",
@@ -343028,6 +343079,7 @@
    "int cPlayerControls_ExitCrawl_cHumanR(void* self, TryStandActor_e8* actor); /* gsynth: defined below */",
    "#endif /* merge_units */",
    "int cPlayerControls_ExitCrawl_cHumanR(); /* merge_units */",
+   "",
    "",
    "typedef struct CzZone { char pad0[0x4C]; int type; } CzZone;"
   ],
@@ -343049,8 +343101,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 63,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 72,
   "before": [
    "",
    "typedef struct CzZone { char pad0[0x4C]; int type; } CzZone;",
@@ -343069,26 +343121,26 @@
   "after": [
    "",
    "",
+   "",
    "static inline CzZone* Cz(CzZone* z) { return (z && z->type == g_HumanActorClassKey) ? z : 0; } int cPlayerControls_ExitCrawl_cGOBJP(void* p, CzZone* z) { CzZone* c = Cz(z); if (c) return cPlayerControls_ExitCrawl_cHumanR(p, c); return 0; }",
    "#undef cPlayerControls_ExitCrawl_cHumanR /* merge_units */",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0024A600(void) {}"
+   "/* merge_units: generate this block's code under its own pragmas */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "static inline CzZone* Cz(CzZone* z) { return (z && z->type == g_HumanActorClassKey) ? z : 0; } int cPlayerControls_ExitCrawl_cGOBJP(void* p, CzZone* z) { CzZone* c = Cz(z); if (c) return cPlayerControls_ExitCrawl_cHumanR(p, c); return 0; }",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0024A600(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "static inline void merge_flush_func_0024A600(void) {} /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 68,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 78,
   "before": [
-   "#endif /* merge_units */",
    "int cPlayerControls_ExitCrawl_cHumanR(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -343116,10 +343168,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 69,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 79,
   "before": [
-   "int cPlayerControls_ExitCrawl_cHumanR(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -343150,8 +343202,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 83,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 93,
   "before": [
    "    int flags;",
    "} PlayerInput_24A660;",
@@ -343168,9 +343220,9 @@
    "extern unsigned char cPlayerControls_EnterCrawl(PlayerInput_24A660* p, Obj_24A660* o);",
    "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {",
    "unsigned char cPlayerControls_EnterCrawl(); /* merge_units */",
-   "    if ((p->flags >> 4) & 1) {",
    "",
-   "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {"
+   "    if ((p->flags >> 4) & 1) {",
+   ""
   ],
   "after_new": [
    "extern unsigned char cPlayerControls_EnterCrawl(PlayerInput_24A660* p, Obj_24A660* o);",
@@ -343178,12 +343230,12 @@
    "unsigned char cPlayerControls_EnterCrawl(); /* merge_units */",
    "",
    "",
-   "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 85,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 95,
   "before": [
    "typedef struct Obj_24A660 {",
    "    char p00[0x4C];",
@@ -343202,25 +343254,25 @@
    ""
   ],
   "after": [
+   "",
    "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {",
    "    if ((p->flags >> 4) & 1) {",
    "        o = (o && o->type == g_HumanActorClassKey) ? o : 0;",
    "        if (o)",
-   "            return cPlayerControls_EnterCrawl(p, o);",
-   "        return 0;"
+   "            return cPlayerControls_EnterCrawl(p, o);"
   ],
   "after_new": [
+   "",
    "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {",
    "    if ((p->flags >> 4) & 1) {",
    "        o = (o && o->type == g_HumanActorClassKey) ? o : 0;",
    "        if (o)",
-   "            return cPlayerControls_EnterCrawl(p, o);",
-   "        return 0;"
+   "            return cPlayerControls_EnterCrawl(p, o);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 99,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 110,
   "before": [
    "            return cPlayerControls_EnterCrawl(p, o);",
    "        return 0;",
@@ -343253,8 +343305,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_7.c",
-  "line": 146,
+  "file": "src/SFOGame/Source/playerControls_3.c",
+  "line": 159,
   "before": [
    "        cMessage_dtor(&msg, 0);",
    "        return 1;",
@@ -392231,7 +392283,7 @@
    " * main/human: 3 files, 001BE870-001BEAA0"
   ],
   "new": [
-   " * main/human: 13 files, 001BE560-001BEB20"
+   " * main/human: 20 files, 001BE560-001BF350"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -392255,7 +392307,7 @@
   "line": 7,
   "before": [
    "/*",
-   " * main/human: 13 files, 001BE560-001BEB20",
+   " * main/human: 20 files, 001BE560-001BF350",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -392443,7 +392495,7 @@
  },
  {
   "file": "src/main/human/human_3.c",
-  "line": 152,
+  "line": 154,
   "before": [
    "    out->ring.cur = c0; out->ring.begin = c1; out->ring.x8 = c2; out->ring.end = c3;",
    "    out->elem = blk + (idx & 7) * 248;",
@@ -392477,36 +392529,41 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk_3.c",
-  "line": 1154,
+  "line": 1924,
   "before": [
-   "/*"
+   "#undef std_tree_pair_cWeaponSlotPair_value_compare_insert_node_at /* merge_units */",
+   "static inline void merge_flush_func_001DF650(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001DF650 */",
+   "",
+   "/* merge_units: begin func_001DF780 */"
   ],
   "old": [
    " * main/humanIk: 2 files, 001DF780-001DF7A0"
   ],
   "new": [
-   " * main/humanIk: 5 files, 001DF780-001DF910"
+   "#pragma push /* merge_units */"
   ],
   "after": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
-   "/* merge_units: begin func_001DF780 */",
-   "#pragma push /* merge_units */"
+   "Map* std_tree_pair_cWeaponSlotPair_value_compare_ctor(Map* m, unsigned char* cmp) {",
+   "    m->count = 0;",
+   "    m->head = 0;",
+   "    m->cmp = *cmp;",
+   "    m->hp = &m->head;",
+   "    return m;"
   ],
   "after_new": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
-   "/* merge_units: begin func_001DF780 */",
-   "#pragma push /* merge_units */"
+   "Map* std_tree_pair_cWeaponSlotPair_value_compare_ctor(Map* m, unsigned char* cmp) {",
+   "    m->count = 0;",
+   "    m->head = 0;",
+   "    m->cmp = *cmp;",
+   "    m->hp = &m->head;",
+   "    return m;"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanIk_3.c",
-  "line": 1178,
+  "line": 1942,
   "before": [
    "/* merge_units: begin func_001DF7A0 */",
    "#pragma push /* merge_units */",
@@ -392567,7 +392624,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanIk_3.c",
-  "line": 1212,
+  "line": 1976,
   "before": [
    "        tree->leftmost = node;",
    "    return node;",
@@ -392581,14 +392638,13 @@
    "",
    "/* merge_units: begin func_001DF910 */",
    "#pragma push /* merge_units */",
-   "typedef struct IkBytePair { signed char a; signed char b; } IkBytePair;",
-   "typedef struct IkPose { IkBytePair bp; SegPair sp; } IkPose;",
+   "typedef struct IkPose_001DF910 { IkBytePair bp; SegPair_001DD0C0 sp; } IkPose_001DF910;",
    "/* GCC-style volatile lq/sq quad copy (c57da idiom): keeps the unfolded addiu address regs */",
    "static inline void V4_Copy(V4* d, const V4* s) { __int128 q; __asm__ volatile(\"lq %0, 0(%2); sq %0, 0(%1)\" : \"=&r\"(q) : \"r\"(d), \"r\"(s) : \"memory\"); }",
    "void* std_pair_cWeaponSlotPair_cIkTarget_LeftRight_ctor_pairR_2(void* dv, const void* sv)",
    "{",
-   "    IkPose* d = (IkPose*)dv;",
-   "    const IkPose* s = (const IkPose*)sv;",
+   "    IkPose_001DF910* d = (IkPose_001DF910*)dv;",
+   "    const IkPose_001DF910* s = (const IkPose_001DF910*)sv;",
    "    V4* dp = &d->sp.a.p;",
    "    d->bp.a = s->bp.a;",
    "    d->bp.b = s->bp.b;",
@@ -392614,6 +392670,7 @@
    "void* cBoneIk_dtor(void* self, short deleteFlag); /* merge_units */",
    "namespace mu_humanIk_1DF980 { extern \"C\" void cBoneIk_dtor(void); } /* merge_units */",
    "#define cBoneIk_dtor mu_humanIk_1DF980::cBoneIk_dtor /* merge_units */",
+   "",
    "",
    "",
    "void operator_delete(void* p); }",

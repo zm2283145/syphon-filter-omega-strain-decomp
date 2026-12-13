@@ -8,6 +8,7 @@
 | Data round 59: GameGOBJ and DME joins | 271 | 214 | 57 | 522 | 251 |
 | Data round 60: humanIk join | 271 | 214 | 57 | 521 | 250 |
 | Late game joins (game_7/8, 19/5/18/29/6, 4) | 271 | 214 | 57 | 513 | 242 |
+| Safe tool joins: game, humanIk, playerControls, main/human | 271 | 214 | 57 | 509 | 238 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -21,7 +22,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 285 |
+| SFOGame | 124 | 27 | 281 |
 | SFOLib | 72 | 28 | 204 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -32,8 +33,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | --- | ---: |
 | 1 | 214 |
 | 2 | 8 |
-| 3 | 14 |
-| 4–5 | 20 |
+| 3 | 15 |
+| 4–5 | 19 |
 | 6–9 | 9 |
 | 10 or more | 6 |
 
@@ -41,13 +42,13 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
-| `SFOGame/Source/human` | 55 | 28 |
-| `SFOGame/Source/game` | 28 | 14 |
+| `SFOGame/Source/human` | 55 | 27 |
+| `SFOGame/Source/game` | 28 | 13 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
 | `SFOGame/Source/GameGOBJ` | 17 | 11 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/collision` | 10 | 10 |
-| `SFOGame/Source/humanIk` | 14 | 8 |
+| `SFOGame/Source/humanIk` | 14 | 7 |
 | `SFOGame/Source/scriptUtils` | 12 | 9 |
 | `SFOGame/Source/npc` | 15 | 8 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 7 |
@@ -76,7 +77,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/gameFrontEnd` | 6 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
 | `SFOGame/Source/humanAnimData` | 7 | 4 |
-| `SFOGame/Source/playerControls` | 11 | 4 |
+| `SFOGame/Source/playerControls` | 11 | 3 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
@@ -559,7 +560,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 - `src/SFOGame/Source/game.c`
 - `src/SFOGame/Source/game_2.c`
-- `src/SFOGame/Source/game_3.c`
 - `src/lib/game/func_00133300.c`
 - `src/SFOGame/Source/game_9.c`
 - `src/SFOGame/Source/game_11.c`
@@ -673,7 +673,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/main/human/human_1BC330.c`
 - `src/main/human/human_2.c`
 - `src/main/human/human_3.c`
-- `src/main/human/human_5.c`
 
 ### SFOGame/Source/humanAnimData
 
@@ -699,7 +698,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/humanIk_7.c`
 - `src/SFOGame/Source/humanIk/func_001D5730.c`
 - `src/SFOGame/Source/humanIk_9.c`
-- `src/SFOGame/Source/humanIk_8.c`
 - `src/SFOGame/Source/humanIk_3.c`
 
 ### SFOGame/Source/NetMsgThrottle
@@ -745,8 +743,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 - `src/SFOGame/Source/playerControls.c`
 - `src/SFOGame/Source/playerControls_2.c`
-- `src/SFOGame/Source/playerControls_7.c`
-- `src/SFOGame/Source/playerControls_14.c`
+- `src/SFOGame/Source/playerControls_3.c`
 
 ### SFOGame/Source/scriptUtils
 

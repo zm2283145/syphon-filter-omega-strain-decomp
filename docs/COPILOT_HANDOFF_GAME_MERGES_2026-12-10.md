@@ -1,5 +1,19 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Four safe tool joins
+
+`tools/merge_units.py --section-aware` merged four pairs unchanged:
+
+- game_2 with game_3 (0x0012FA00-0x00131E70)
+- humanIk_3 with humanIk_8 (0x001D8A60-0x001DD0C0)
+- playerControls_7 with playerControls_14, now playerControls_3
+  (0x0024A5A0-0x002504C0)
+- main/human human_3 with human_5 (0x001BE560-0x001BF350)
+
+`region_retarget.py --base 26084da5` updated the manifests. There are
+now 3,154 report units, 509 active game files and 238 remaining joins.
+US, PAL and Korean results and both replays are unchanged.
+
 ## Late game joins (Claude, after the verified Copilot batch)
 
 Copilot left eight more game joins uncommitted, and they are now

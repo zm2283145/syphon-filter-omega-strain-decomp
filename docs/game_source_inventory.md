@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| playerControls join (claude-merge-5) | 271 | 214 | 57 | 484 | 213 |
 | weapon join (claude-merge-5) | 271 | 214 | 57 | 485 | 214 |
 | materialProperties join (claude-merge-5) | 271 | 214 | 57 | 486 | 215 |
 | humanCollision | 271 | 214 | 57 | 494 | 223 |
@@ -35,7 +36,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 27 | 279 |
+| SFOGame | 124 | 27 | 278 |
 | SFOLib | 72 | 28 | 182 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 4 | 0 | 4 |
@@ -45,8 +46,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 214 |
-| 2 | 11 |
-| 3 | 17 |
+| 2 | 12 |
+| 3 | 16 |
 | 4–5 | 19 |
 | 6–9 | 5 |
 | 10 or more | 5 |
@@ -99,7 +100,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
-| `SFOGame/Source/playerControls` | 11 | 3 |
 | `SFOGame/Source/WaterFx` | 3 | 3 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 2 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 2 |
@@ -112,6 +112,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | 2 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
+| `SFOGame/Source/playerControls` | 11 | 2 |
 
 ## In one file
 
@@ -733,7 +734,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 - `src/SFOGame/Source/playerControls.c`
 - `src/SFOGame/Source/playerControls_2.c`
-- `src/SFOGame/Source/playerControls_3.c`
 
 ### SFOGame/Source/scriptUtils
 

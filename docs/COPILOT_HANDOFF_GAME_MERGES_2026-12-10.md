@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## playerControls join (claude-merge-5)
+
+Join: playerControls_3 into playerControls_2 (playerControls: 3 to 2 files). On e1ffc141 the pair also joins with the old merge_units tool. `region_retarget.py` moved PAL and Korean hunks from playerControls_3.c into playerControls_2.c. There are now 3,129 report units. US, PAL and Korean results and both replays are unchanged.
+
 ## weapon join (claude-merge-5)
 
 Join: weapon with weapon_3 (weapon: 6 to 5 files). Two of the merge_units fixes in the previous section allow it: the block's own `g_WeaponDatabase` object macro, and the narrow-argument call macro for `cWeapon_RemoveWeapon`. `region_retarget.py` moved the Korean hunks of weapon_3.c into weapon.c. There are now 3,130 report units. US, PAL and Korean results and both replays are unchanged.

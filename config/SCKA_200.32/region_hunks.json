@@ -344427,8 +344427,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1303,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3094,
   "before": [
    "static inline unsigned char IWA(char* a) { char* sec = AP(0x3314); return sec ? cHumanIkRoutine_IsWeaponAimed((int)sec) : 0; }",
    "static inline unsigned char GateOk()",
@@ -344461,8 +344461,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1630,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3429,
   "before": [
    "}",
    "static inline void CpN(V4* d, const V4* src) { long128 q; __asm__ volatile(\"lq %0, 0x0(%1)\\n\\tsq %0, 0x0(%2)\" : \"=r\"(q) : \"r\"(src), \"r\"(d) : \"memory\"); }",
@@ -344495,8 +344495,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1679,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3478,
   "before": [
    "            float a10 = AxR(pd, 0x194 + PJ);",
    "            float a11 = AxR(pd, 0x190 + PJ);",
@@ -344529,8 +344529,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1689,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3488,
   "before": [
    "            b.f[0] = U2F(q0);",
    "#endif",
@@ -344563,8 +344563,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1712,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3511,
   "before": [
    "            b.f[17] = a2;",
    "            b.f[21] = U2F(q21);",
@@ -344597,8 +344597,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1716,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3515,
   "before": [
    "        }",
    "    }",
@@ -344631,8 +344631,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1720,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3519,
   "before": [
    "#endif",
    "    Vec2f_0024B5D0 l = StickL(pd + 0x40 STICK_MODE_ARG);",
@@ -344665,8 +344665,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1739,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3538,
   "before": [
    "        ls.y = -l.y * k;",
    "        ls.x = l.x * k;",
@@ -344701,8 +344701,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1945,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3744,
   "before": [
    "                        *(unsigned char*)(q + 0x186) = 0;",
    "                    }",
@@ -344735,8 +344735,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1947,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3746,
   "before": [
    "                    cSndFx_SetSndFx(&sd, 3, D_004A77B8, 0, 0);",
    "                    SendFx(&sd);",
@@ -344775,8 +344775,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 1981,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 3780,
   "before": [
    "                int h = *(int*)PP(g_Hud, 0x54);",
    "                int bp = cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(a, 0, 0);",
@@ -344809,8 +344809,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 2373,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 4172,
   "before": [
    "            SendMot(o, &mv, m, lookY * rate, quiet);",
    "            cPlayerControls_UpdateCharacterZRotation(s, a, bigWalk, hgt);",
@@ -344878,7 +344878,7 @@
  },
  {
   "file": "src/SFOGame/Source/playerControls_2.c",
-  "line": 882,
+  "line": 940,
   "before": [
    "#pragma cplusplus on",
    "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
@@ -344912,7 +344912,7 @@
  },
  {
   "file": "src/SFOGame/Source/playerControls_2.c",
-  "line": 887,
+  "line": 945,
   "before": [
    "/* .word 0x46000006 is mov.s $f0,$f0: CW deletes the self-move of the max.s idiom after a branch. */",
    "#if REGION_KOR",
@@ -344943,8 +344943,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 12,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1707,
   "before": [
    "",
    "/* merge_units: begin func_0024A5A0 */",
@@ -344964,21 +344964,21 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "#include \"types.h\"",
-   "typedef struct PlayerInput_24A5A0 {"
+   "typedef struct PlayerInput_24A5A0 {",
+   "    char p00[0x24];"
   ],
   "after_new": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "#include \"types.h\"",
-   "typedef struct PlayerInput_24A5A0 {"
+   "typedef struct PlayerInput_24A5A0 {",
+   "    char p00[0x24];"
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 17,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1712,
   "before": [
    "/*",
    " * SFOGame/Source/playerControls: 4 files, 0024A5A0-0024A600",
@@ -344991,7 +344991,6 @@
    "/* headers shared by the blocks below */"
   ],
   "new": [
-   "#include \"types.h\"",
    "typedef struct PlayerInput_24A5A0 {"
   ],
   "after": [
@@ -345012,15 +345011,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 18,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1712,
   "before": [
+   "/*",
    " * SFOGame/Source/playerControls: 4 files, 0024A5A0-0024A600",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
-   "",
-   "#include \"types.h\""
+   ""
   ],
   "old": [],
   "new": [
@@ -345038,10 +345037,12 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern unsigned char cPlayerControls_EnterCrawl(PlayerInput_24A5A0* p);",
    "#endif /* merge_units */",
    "unsigned char cPlayerControls_EnterCrawl(); /* merge_units */",
+   "",
    "",
    "",
    "unsigned char cPlayerControls_ToggleCrawl(PlayerInput_24A5A0* p) {",
@@ -345076,8 +345077,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 61,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1757,
   "before": [
    "typedef struct TryStandActor_e8 {",
    "    char pad[0x3204];",
@@ -345094,6 +345095,7 @@
    "int cPlayerControls_ExitCrawl_cHumanR(void* self, TryStandActor_e8* actor); /* gsynth: defined below */",
    "#endif /* merge_units */",
    "int cPlayerControls_ExitCrawl_cHumanR(); /* merge_units */",
+   "",
    "",
    "",
    "typedef struct CzZone { char pad0[0x4C]; int type; } CzZone;"
@@ -345116,8 +345118,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 72,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1769,
   "before": [
    "",
    "typedef struct CzZone { char pad0[0x4C]; int type; } CzZone;",
@@ -345137,24 +345139,24 @@
    "",
    "",
    "",
+   "",
    "static inline CzZone* Cz(CzZone* z) { return (z && z->type == g_HumanActorClassKey) ? z : 0; } int cPlayerControls_ExitCrawl_cGOBJP(void* p, CzZone* z) { CzZone* c = Cz(z); if (c) return cPlayerControls_ExitCrawl_cHumanR(p, c); return 0; }",
-   "#undef cPlayerControls_ExitCrawl_cHumanR /* merge_units */",
-   "/* merge_units: generate this block's code under its own pragmas */"
+   "#undef cPlayerControls_ExitCrawl_cHumanR /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "static inline CzZone* Cz(CzZone* z) { return (z && z->type == g_HumanActorClassKey) ? z : 0; } int cPlayerControls_ExitCrawl_cGOBJP(void* p, CzZone* z) { CzZone* c = Cz(z); if (c) return cPlayerControls_ExitCrawl_cHumanR(p, c); return 0; }",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0024A600(void) {} /* merge_units */"
+   "/* merge_units: generate this block's code under its own pragmas */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 78,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1776,
   "before": [
-   "int cPlayerControls_ExitCrawl_cHumanR(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -345183,8 +345185,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 79,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1777,
   "before": [
    "",
    "",
@@ -345217,8 +345219,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 93,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1791,
   "before": [
    "    int flags;",
    "} PlayerInput_24A660;",
@@ -345249,8 +345251,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 95,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1793,
   "before": [
    "typedef struct Obj_24A660 {",
    "    char p00[0x4C];",
@@ -345270,24 +345272,24 @@
   ],
   "after": [
    "",
-   "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {",
-   "    if ((p->flags >> 4) & 1) {",
-   "        o = (o && o->type == g_HumanActorClassKey) ? o : 0;",
-   "        if (o)",
-   "            return cPlayerControls_EnterCrawl(p, o);"
-  ],
-  "after_new": [
    "",
    "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {",
    "    if ((p->flags >> 4) & 1) {",
    "        o = (o && o->type == g_HumanActorClassKey) ? o : 0;",
-   "        if (o)",
-   "            return cPlayerControls_EnterCrawl(p, o);"
+   "        if (o)"
+  ],
+  "after_new": [
+   "",
+   "",
+   "unsigned char cPlayerControls_StayInCrawl(PlayerInput_24A660* p, Obj_24A660* o) {",
+   "    if ((p->flags >> 4) & 1) {",
+   "        o = (o && o->type == g_HumanActorClassKey) ? o : 0;",
+   "        if (o)"
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 110,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1809,
   "before": [
    "            return cPlayerControls_EnterCrawl(p, o);",
    "        return 0;",
@@ -345320,8 +345322,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/playerControls_3.c",
-  "line": 159,
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1851,
   "before": [
    "        cMessage_dtor(&msg, 0);",
    "        return 1;",

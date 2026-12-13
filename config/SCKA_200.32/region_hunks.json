@@ -57399,7 +57399,7 @@
    " * Libs/SFOLib/Source/man: 7 files, 00384A00-00385330"
   ],
   "new": [
-   " * Libs/SFOLib/Source/man: 16 files, 00384A00-00389A50"
+   " * Libs/SFOLib/Source/man: 28 files, 00384A00-0038A620"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -57472,29 +57472,29 @@
    ""
   ],
   "after": [
+   "",
    "void* cArray_cBone_opIndex_int(void* nodes, int i);",
    "void* cBone_Xform(void* n);",
    "M* cXform_GetMatrix(void* x);",
    "void cMatrix_GetTransformed(M* out, M* a, M* b);",
-   "void cMatrix_ctor_cMatrixR(M* d, M* s);",
-   "int Libc_Rand(void);"
+   "void cMatrix_ctor_cMatrixR(M* d, M* s);"
   ],
   "after_new": [
+   "",
    "void* cArray_cBone_opIndex_int(void* nodes, int i);",
    "void* cBone_Xform(void* n);",
    "#if 0 /* merge_units */",
    "M* cXform_GetMatrix(void* x);",
-   "#endif /* merge_units */",
-   "void* cXform_GetMatrix(void*); /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 126,
+  "line": 127,
   "before": [
-   "void cMan_GetGunMatrix_WithoutFlippingAxes(Actor_385420* a, Mtx_385420* out, int i); /* merge_units */",
    "namespace mu_func_00384A70 { extern \"C\" void cMan_GetGunMatrix_WithoutFlippingAxes(Weapon* w, M* out, int i); } /* merge_units */",
    "#define cMan_GetGunMatrix_WithoutFlippingAxes mu_func_00384A70::cMan_GetGunMatrix_WithoutFlippingAxes /* merge_units */",
+   "",
    "",
    "void* cArray_cBone_opIndex_int(void* nodes, int i);",
    "void* cBone_Xform(void* n);"
@@ -57522,9 +57522,9 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 128,
+  "line": 129,
   "before": [
-   "#define cMan_GetGunMatrix_WithoutFlippingAxes mu_func_00384A70::cMan_GetGunMatrix_WithoutFlippingAxes /* merge_units */",
+   "",
    "",
    "void* cArray_cBone_opIndex_int(void* nodes, int i);",
    "void* cBone_Xform(void* n);",
@@ -57538,15 +57538,16 @@
    "namespace mu_func_00384A70 { extern \"C\" M* cXform_GetMatrix(void* x); } /* merge_units */",
    "#define cXform_GetMatrix mu_func_00384A70::cXform_GetMatrix /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "void cMatrix_GetTransformed(M* out, M* a, M* b);",
-   "void cMatrix_ctor_cMatrixR(M* d, M* s);",
-   "int Libc_Rand(void);",
-   "int cMan_GetGunShellLocOrient(Weapon* w, int i, V* pos, V* rot);",
-   "void cMan_FireShell(Weapon* w, int i);",
-   "}"
+   "#endif /* merge_units */",
+   "void cMatrix_GetTransformed(void*, void*, void*); /* merge_units */",
+   "namespace mu_func_00384A70 { extern \"C\" void cMatrix_GetTransformed(M* out, M* a, M* b); } /* merge_units */",
+   "#define cMatrix_GetTransformed mu_func_00384A70::cMatrix_GetTransformed /* merge_units */",
+   ""
   ],
   "after_new": [
    "void cMatrix_GetTransformed(M* out, M* a, M* b);",
@@ -57559,11 +57560,11 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 135,
+  "line": 137,
   "before": [
-   "void* cXform_GetMatrix(void*); /* merge_units */",
    "namespace mu_func_00384A70 { extern \"C\" M* cXform_GetMatrix(void* x); } /* merge_units */",
    "#define cXform_GetMatrix mu_func_00384A70::cXform_GetMatrix /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void cMatrix_GetTransformed(M* out, M* a, M* b);"
@@ -57575,15 +57576,16 @@
    "namespace mu_func_00384A70 { extern \"C\" void cMatrix_GetTransformed(M* out, M* a, M* b); } /* merge_units */",
    "#define cMatrix_GetTransformed mu_func_00384A70::cMatrix_GetTransformed /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "void cMatrix_ctor_cMatrixR(M* d, M* s);",
-   "int Libc_Rand(void);",
-   "int cMan_GetGunShellLocOrient(Weapon* w, int i, V* pos, V* rot);",
-   "void cMan_FireShell(Weapon* w, int i);",
-   "}",
-   "static inline void QuatToMtx(void* a_, void* b) {"
+   "#endif /* merge_units */",
+   "void* cMatrix_ctor_cMatrixR(void*, void*); /* merge_units */",
+   "namespace mu_func_00384A70 { extern \"C\" void cMatrix_ctor_cMatrixR(M* d, M* s); } /* merge_units */",
+   "#define cMatrix_ctor_cMatrixR mu_func_00384A70::cMatrix_ctor_cMatrixR /* merge_units */",
+   ""
   ],
   "after_new": [
    "void cMatrix_ctor_cMatrixR(M* d, M* s);",
@@ -57596,11 +57598,11 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 142,
+  "line": 145,
   "before": [
-   "void cMatrix_GetTransformed(void*, void*, void*); /* merge_units */",
    "namespace mu_func_00384A70 { extern \"C\" void cMatrix_GetTransformed(M* out, M* a, M* b); } /* merge_units */",
    "#define cMatrix_GetTransformed mu_func_00384A70::cMatrix_GetTransformed /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void cMatrix_ctor_cMatrixR(M* d, M* s);"
@@ -57614,25 +57616,25 @@
    ""
   ],
   "after": [
+   "",
    "int Libc_Rand(void);",
    "int cMan_GetGunShellLocOrient(Weapon* w, int i, V* pos, V* rot);",
    "void cMan_FireShell(Weapon* w, int i);",
    "}",
-   "static inline void QuatToMtx(void* a_, void* b) {",
-   "    void* a = a_;"
+   "static inline void QuatToMtx(void* a_, void* b) {"
   ],
   "after_new": [
+   "",
    "int Libc_Rand(void);",
    "int cMan_GetGunShellLocOrient(Weapon* w, int i, V* pos, V* rot);",
    "void cMan_FireShell(Weapon* w, int i);",
    "}",
-   "static inline void QuatToMtx(void* a_, void* b) {",
-   "    void* a = a_;"
+   "static inline void QuatToMtx(void* a_, void* b) {"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 397,
+  "line": 401,
   "before": [
    "        MulV(&p, &att, &p);",
    "        Copy(pos, &p);",
@@ -57667,7 +57669,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 534,
+  "line": 538,
   "before": [
    "    void SetZAxisW(const cVector& v) { SetZAxis(v); } /* one inline level deeper, as retail's schedule needs */",
    "} __attribute__((aligned(16)));",
@@ -57691,30 +57693,30 @@
   "after": [
    "",
    "",
+   "",
    "extern \"C\" cMatrix cMan_GetGunBarrelMatrix(cMan* self, int hand)",
    "{",
-   "    cMatrix gunMat_WorldSpace;",
-   "    cMan_GetGunBarrelMatrix_WithoutFlippingAxes(self, &gunMat_WorldSpace, hand);"
+   "    cMatrix gunMat_WorldSpace;"
   ],
   "after_new": [
    "",
    "",
+   "",
    "extern \"C\" cMatrix cMan_GetGunBarrelMatrix(cMan* self, int hand)",
    "{",
-   "    cMatrix gunMat_WorldSpace;",
-   "    cMan_GetGunBarrelMatrix_WithoutFlippingAxes(self, &gunMat_WorldSpace, hand);"
+   "    cMatrix gunMat_WorldSpace;"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 570,
+  "line": 576,
   "before": [
-   "    Q value;",
    "} Result385;",
    "",
    "#if 0 /* merge_units */",
    "extern void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(void* src, Result385* out);",
-   "#endif /* merge_units */"
+   "#endif /* merge_units */",
+   ""
   ],
   "old": [
    "#define cMan_GetGunBarrelMatrix_WithoutFlippingAxes(a0, a1) (cMan_GetGunBarrelMatrix_WithoutFlippingAxes((void *)(a0), (Result385 *)(a1))) /* merge_units */"
@@ -57741,10 +57743,10 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 574,
+  "line": 580,
   "before": [
-   "extern void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(void* src, Result385* out);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -57775,7 +57777,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 579,
+  "line": 585,
   "before": [
    "/* Computes a result block from src and copies its quadword at +0x30 to out. */",
    "void cMan_GetGunBarrelEnd(Q* out, void* src) { extern void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(void* src, Result385* out); /* merge_units */",
@@ -57804,7 +57806,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/man_2.c",
-  "line": 582,
+  "line": 588,
   "before": [
    "    cMan_GetGunBarrelMatrix_WithoutFlippingAxes(src, &result);",
    "    *out = result.value;",
@@ -57864,6 +57866,7 @@
    "",
    "",
    "",
+   "",
    "extern \"C\" void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(Weapon_00385370* w, M_00385370* m, int i)",
    "{",
    "    cMan_GetGunMatrix_WithoutFlippingAxes(w, m, i);",
@@ -57885,13 +57888,16 @@
    "extern Mtx_385420* cXform_GetMatrix(void*);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cMatrix_GetTransformed(Mtx_385420*, Mtx_385420*, Mtx_385420*);",
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cMatrix_ctor_cMatrixR(Mtx_385420*, Mtx_385420*);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "/* Indexing through an unsized-array view emits idx*0x50 + base (retail addu order). */",
@@ -58978,12 +58984,14 @@
    "namespace mu_func_003870C0 { extern \"C\" M_003870C0* cMatrix_ctor_cMatrixR(M_003870C0* d, const M_003870C0* s); } /* merge_units */",
    "#define cMatrix_ctor_cMatrixR mu_func_003870C0::cMatrix_ctor_cMatrixR /* merge_units */",
    "",
+   "",
    "M_003870C0* cMatrix_InvertRotTrans(M_003870C0* m);",
    "#if 0 /* merge_units */",
    "M_003870C0* cMatrix_Transpose(M_003870C0* m);",
    "#endif /* merge_units */",
    "namespace mu_func_003870C0 { extern \"C\" M_003870C0* cMatrix_Transpose(M_003870C0* m); } /* merge_units */",
    "#define cMatrix_Transpose mu_func_003870C0::cMatrix_Transpose /* merge_units */",
+   "",
    "",
    "void cMatrix_Set_ColumnMajorForm(M_003870C0* m, float, float, float, float, float, float, float, float, float);",
    "float SIN(float);",
@@ -59144,7 +59152,12 @@
    "    M_003870C0 stk[32];",
    "};",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "extern Ctx g_Video;",
+   "#endif /* merge_units */",
+   "extern char g_Video []; /* merge_units */",
+   "#define g_Video (*(Ctx*)&g_Video) /* merge_units */",
+   "",
    "extern int D_00538C64;",
    "extern int D_00538C60;",
    "extern char D_00538C68;",
@@ -59183,6 +59196,7 @@
    "extern char g_VideoFrameCounter []; /* merge_units */",
    "#define g_VideoFrameCounter (*(u32*)&g_VideoFrameCounter) /* merge_units */",
    "",
+   "",
    "extern M_003870C0 D_0055DF00;",
    "extern float D_00537DD0[3][4];",
    "extern char D_0047DB00[];",
@@ -59194,10 +59208,25 @@
    "namespace mu_func_003870C0 { extern \"C\" void cMan_CheckLoading(void); } /* merge_units */",
    "#define cMan_CheckLoading mu_func_003870C0::cMan_CheckLoading /* merge_units */",
    "",
+   "",
    "unsigned int XLib_SetModelContext(Ctx*, const M_003870C0*, unsigned int, unsigned int);",
    "void cDmaMan_InsertChain(void*, int, int, int);",
+   "#if 0 /* merge_units */",
    "U64 cMan_ManRequestTextures(cMan_003870C0*, int, int);",
+   "#endif /* merge_units */",
+   "struct TxModel; /* merge_units */",
+   "long long cMan_ManRequestTextures(TxModel* self, int which, int override, unsigned char flag); /* merge_units */",
+   "namespace mu_func_003870C0 { extern \"C\" U64 cMan_ManRequestTextures(cMan_003870C0*, int, int); } /* merge_units */",
+   "#define cMan_ManRequestTextures mu_func_003870C0::cMan_ManRequestTextures /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cMan_GetLocal2ScreenMatrix(M_003870C0*, M_003870C0*);",
+   "#endif /* merge_units */",
+   "struct cMatrix_0038B120; /* merge_units */",
+   "void cMan_GetLocal2ScreenMatrix(cMatrix_0038B120& local2ScreenMatrix, const cMatrix_0038B120& local2CameraMatrix); /* merge_units */",
+   "namespace mu_func_003870C0 { extern \"C\" void cMan_GetLocal2ScreenMatrix(M_003870C0*, M_003870C0*); } /* merge_units */",
+   "#define cMan_GetLocal2ScreenMatrix mu_func_003870C0::cMan_GetLocal2ScreenMatrix /* merge_units */",
+   "",
    "void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M_003870C0*, const V_003870C0&, const V_003870C0&, const V_003870C0&, const V_003870C0&);",
    "}",
    "static inline void Set4(M_003870C0* m, const V_003870C0& a, const V_003870C0& b, const V_003870C0& c, const V_003870C0& d) { cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(m, a, b, c, d); }",
@@ -59211,11 +59240,13 @@
    "namespace mu_func_003870C0 { extern \"C\" void cMan_ManDMAHeader(cMan_003870C0*, Pkt_003870C0&, M_003870C0&, cBoneRenderMatrices_003870C0&, U64, int, int, int, int); } /* merge_units */",
    "#define cMan_ManDMAHeader mu_func_003870C0::cMan_ManDMAHeader /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "char* cMan_ManDMA(cMan_003870C0*, char*, int, int, ...);",
    "#endif /* merge_units */",
    "namespace mu_func_003870C0 { extern \"C\" char* cMan_ManDMA(cMan_003870C0*, char*, int, int, ...); } /* merge_units */",
    "#define cMan_ManDMA mu_func_003870C0::cMan_ManDMA /* merge_units */",
+   "",
    "",
    "void* cArray_cBone_opIndex_int(void*, int);",
    "#if 0 /* merge_units */",
@@ -59224,11 +59255,13 @@
    "namespace mu_func_003870C0 { extern \"C\" XformNode* cBone_Xform(void*); } /* merge_units */",
    "#define cBone_Xform mu_func_003870C0::cBone_Xform /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "M_003870C0* cXform_GetMatrix(XformNode*);",
    "#endif /* merge_units */",
    "namespace mu_func_003870C0 { extern \"C\" M_003870C0* cXform_GetMatrix(XformNode*); } /* merge_units */",
    "#define cXform_GetMatrix mu_func_003870C0::cXform_GetMatrix /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "char* cMan_ManDMAGuns(cMan_003870C0*, char*, int, int, int);",
@@ -59236,11 +59269,13 @@
    "namespace mu_func_003870C0 { extern \"C\" char* cMan_ManDMAGuns(cMan_003870C0*, char*, int, int, int); } /* merge_units */",
    "#define cMan_ManDMAGuns mu_func_003870C0::cMan_ManDMAGuns /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "char* cMan_ManDMAShells(cMan_003870C0*, char*, int);",
    "#endif /* merge_units */",
    "namespace mu_func_003870C0 { extern \"C\" char* cMan_ManDMAShells(cMan_003870C0*, char*, int); } /* merge_units */",
    "#define cMan_ManDMAShells mu_func_003870C0::cMan_ManDMAShells /* merge_units */",
+   "",
    "",
    "void cDmaMan_EndChain_int_ulongP(void*, unsigned char, void*);",
    "void XLib_Restore(Ctx*);",
@@ -59583,8 +59618,11 @@
    "}",
    "#undef cMatrix_ctor_cMatrixR /* merge_units */",
    "#undef cMatrix_Transpose /* merge_units */",
+   "#undef g_Video /* merge_units */",
    "#undef g_VideoFrameCounter /* merge_units */",
    "#undef cMan_CheckLoading /* merge_units */",
+   "#undef cMan_ManRequestTextures /* merge_units */",
+   "#undef cMan_GetLocal2ScreenMatrix /* merge_units */",
    "#undef cMan_ManDMAHeader /* merge_units */",
    "#undef cMan_ManDMA /* merge_units */",
    "#undef cBone_Xform /* merge_units */",
@@ -59636,7 +59674,12 @@
    "} SkMdl;",
    "extern \"C\" {",
    "extern MCache g_AgentPartCache;",
+   "#if 0 /* merge_units */",
    "extern TMgr* g_TextureMgr;",
+   "#endif /* merge_units */",
+   "extern char g_TextureMgr []; /* merge_units */",
+   "#define g_TextureMgr (*(TMgr **)&g_TextureMgr) /* merge_units */",
+   "",
    "int FindPart__7MonsterF1(MCache* c, __int128 key);",
    "void cMan_SetGunOffsets(SkMdl* m);",
    "}",
@@ -59690,6 +59733,7 @@
    "    }",
    "    return m->missing;",
    "}",
+   "#undef g_TextureMgr /* merge_units */",
    "static inline void merge_flush_func_00389A50(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00389A50 */",
@@ -59802,16 +59846,47 @@
    "#endif /* merge_units */",
    "#define g_VideoFrameCounter (*(int*)&g_VideoFrameCounter) /* merge_units */",
    "",
+   "",
    "extern float D_00493348;",
    "extern float D_00493350;",
    "V_00389FA0* cVector_ctor_cVectorR(V_00389FA0* d, const V_00389FA0* s);",
    "V_00389FA0* cVector_SetW(V_00389FA0* v, float w);",
    "int cSkeletonBBoxContribution_BoneIndex(Sphere* s);",
+   "#if 0 /* merge_units */",
    "M_00389FA0* cBone_GetMatrix(void* n);",
+   "#endif /* merge_units */",
+   "struct XformNode_0038A7C0; /* merge_units */",
+   "void* cBone_GetMatrix(XformNode_0038A7C0* self); /* merge_units */",
+   "namespace mu_func_00389FA0 { extern \"C\" M_00389FA0* cBone_GetMatrix(void* n); } /* merge_units */",
+   "#define cBone_GetMatrix mu_func_00389FA0::cBone_GetMatrix /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cSkeletonBBoxContribution_ContributeToBBox(Sphere* s, Box* b, M_00389FA0* m);",
+   "#endif /* merge_units */",
+   "struct Sphere_0038A620; /* merge_units */",
+   "struct Box_0038A620; /* merge_units */",
+   "struct M_0038A620; /* merge_units */",
+   "void cSkeletonBBoxContribution_ContributeToBBox(Sphere_0038A620* s, Box_0038A620* box, M_0038A620* m); /* merge_units */",
+   "namespace mu_func_00389FA0 { extern \"C\" void cSkeletonBBoxContribution_ContributeToBBox(Sphere* s, Box* b, M_00389FA0* m); } /* merge_units */",
+   "#define cSkeletonBBoxContribution_ContributeToBBox mu_func_00389FA0::cSkeletonBBoxContribution_ContributeToBBox /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cMan_Bloodlost(Actor* a);",
+   "#endif /* merge_units */",
+   "struct Model_B8D0; /* merge_units */",
+   "void cMan_Bloodlost(Model_B8D0* m); /* merge_units */",
+   "namespace mu_func_00389FA0 { extern \"C\" void cMan_Bloodlost(Actor* a); } /* merge_units */",
+   "#define cMan_Bloodlost mu_func_00389FA0::cMan_Bloodlost /* merge_units */",
+   "",
    "void cMan_LipSyncUpdate(Actor* a);",
+   "#if 0 /* merge_units */",
    "void cMan_UpdateMorphs(Actor* a);",
+   "#endif /* merge_units */",
+   "struct Equip_38B530; /* merge_units */",
+   "void cMan_UpdateMorphs(Equip_38B530* e); /* merge_units */",
+   "namespace mu_func_00389FA0 { extern \"C\" void cMan_UpdateMorphs(Actor* a); } /* merge_units */",
+   "#define cMan_UpdateMorphs mu_func_00389FA0::cMan_UpdateMorphs /* merge_units */",
+   "",
    "void cMan_EyeTracking(Actor* a);",
    "#if 0 /* merge_units */",
    "M_00389FA0* cXform_GetMatrix(void* t);",
@@ -59819,17 +59894,20 @@
    "namespace mu_func_00389FA0 { extern \"C\" M_00389FA0* cXform_GetMatrix(void* t); } /* merge_units */",
    "#define cXform_GetMatrix mu_func_00389FA0::cXform_GetMatrix /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cMatrix_GetTransformed(M_00389FA0* out, M_00389FA0* a, M_00389FA0* b);",
    "#endif /* merge_units */",
    "namespace mu_func_00389FA0 { extern \"C\" void cMatrix_GetTransformed(M_00389FA0* out, M_00389FA0* a, M_00389FA0* b); } /* merge_units */",
    "#define cMatrix_GetTransformed mu_func_00389FA0::cMatrix_GetTransformed /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cMatrix_ctor_cMatrixR(M_00389FA0* d, M_00389FA0* s);",
    "#endif /* merge_units */",
    "namespace mu_func_00389FA0 { extern \"C\" void cMatrix_ctor_cMatrixR(M_00389FA0* d, M_00389FA0* s); } /* merge_units */",
    "#define cMatrix_ctor_cMatrixR mu_func_00389FA0::cMatrix_ctor_cMatrixR /* merge_units */",
+   "",
    "",
    "}",
    "inline Box::Box(const Box& o) { cBox_ctor_cBoxR(this, &o); }",
@@ -60009,6 +60087,10 @@
    "    }",
    "}",
    "#undef g_VideoFrameCounter /* merge_units */",
+   "#undef cBone_GetMatrix /* merge_units */",
+   "#undef cSkeletonBBoxContribution_ContributeToBBox /* merge_units */",
+   "#undef cMan_Bloodlost /* merge_units */",
+   "#undef cMan_UpdateMorphs /* merge_units */",
    "#undef cXform_GetMatrix /* merge_units */",
    "#undef cMatrix_GetTransformed /* merge_units */",
    "#undef cMatrix_ctor_cMatrixR /* merge_units */",
@@ -60016,8 +60098,16 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00389FA0 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_0038A620 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_0038A620 */",
+   "#pragma push /* merge_units */"
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/man_3.c",
@@ -60120,8 +60210,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/man_8.c",
-  "line": 1151,
+  "file": "src/Libs/SFOLib/Source/man_2.c",
+  "line": 4028,
   "before": [
    "                    if (!self->parts.bloodData[j]) {",
    "                        bloodQWC = self->parts.bodyParts[0][j].patchCount * 2;",

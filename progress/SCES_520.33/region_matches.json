@@ -3795,7 +3795,7 @@
   {
    "name": "cMan_BloodHit",
    "symbol": "cMan_BloodHit",
-   "unit": "Libs/SFOLib/Source/man_8",
+   "unit": "Libs/SFOLib/Source/man_2",
    "region_address": "0x003ADB50",
    "us_address": "0x0038C050",
    "size": 1136,

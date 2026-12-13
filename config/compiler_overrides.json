@@ -964,7 +964,6 @@
   "lib/func_002E76D0": "ee-gcc2.96-G0",
   "lib/func_00322FC0": "ee-gcc2.96",
   "Libs/SFOLib/Source/man": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/man_8": "cwps2-3.0b38",
   "Libs/SFOLib/Source/skybox": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_30": "cwps2-3.0b38",
@@ -1313,7 +1312,6 @@
   "SFOGame/Source/human_8": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_4": "cwps2-3.0b38",
   "main/gameFrontEnd/gameFrontEnd_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_10": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget_3": "cwps2-3.0b38",
@@ -1547,5 +1545,6 @@
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision": "cwps2-3.0b38"
+  "SFOGame/Source/humanCollision": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/man_2": "cwps2-3.0b38"
 }

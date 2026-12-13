@@ -5289,7 +5289,7 @@
   {
    "name": "cMan_BloodHit",
    "symbol": "cMan_BloodHit",
-   "unit": "Libs/SFOLib/Source/man_8",
+   "unit": "Libs/SFOLib/Source/man_2",
    "region_address": "0x003B1200",
    "us_address": "0x0038C050",
    "size": 1412,
@@ -7108,13 +7108,13 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/man_3",
+   "unit": "Libs/SFOLib/Source/man_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/man_8",
+   "unit": "Libs/SFOLib/Source/man_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },

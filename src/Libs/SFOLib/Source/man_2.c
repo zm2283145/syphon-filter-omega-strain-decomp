@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/man: 16 files, 00384A00-00389A50
+ * Libs/SFOLib/Source/man: 28 files, 00384A00-0038A620
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -121,6 +121,7 @@ void cMan_GetGunMatrix_WithoutFlippingAxes(Actor_385420* a, Mtx_385420* out, int
 namespace mu_func_00384A70 { extern "C" void cMan_GetGunMatrix_WithoutFlippingAxes(Weapon* w, M* out, int i); } /* merge_units */
 #define cMan_GetGunMatrix_WithoutFlippingAxes mu_func_00384A70::cMan_GetGunMatrix_WithoutFlippingAxes /* merge_units */
 
+
 void* cArray_cBone_opIndex_int(void* nodes, int i);
 void* cBone_Xform(void* n);
 #if 0 /* merge_units */
@@ -130,6 +131,7 @@ void* cXform_GetMatrix(void*); /* merge_units */
 namespace mu_func_00384A70 { extern "C" M* cXform_GetMatrix(void* x); } /* merge_units */
 #define cXform_GetMatrix mu_func_00384A70::cXform_GetMatrix /* merge_units */
 
+
 #if 0 /* merge_units */
 void cMatrix_GetTransformed(M* out, M* a, M* b);
 #endif /* merge_units */
@@ -137,12 +139,14 @@ void cMatrix_GetTransformed(void*, void*, void*); /* merge_units */
 namespace mu_func_00384A70 { extern "C" void cMatrix_GetTransformed(M* out, M* a, M* b); } /* merge_units */
 #define cMatrix_GetTransformed mu_func_00384A70::cMatrix_GetTransformed /* merge_units */
 
+
 #if 0 /* merge_units */
 void cMatrix_ctor_cMatrixR(M* d, M* s);
 #endif /* merge_units */
 void* cMatrix_ctor_cMatrixR(void*, void*); /* merge_units */
 namespace mu_func_00384A70 { extern "C" void cMatrix_ctor_cMatrixR(M* d, M* s); } /* merge_units */
 #define cMatrix_ctor_cMatrixR mu_func_00384A70::cMatrix_ctor_cMatrixR /* merge_units */
+
 
 int Libc_Rand(void);
 int cMan_GetGunShellLocOrient(Weapon* w, int i, V* pos, V* rot);
@@ -539,6 +543,7 @@ namespace mu_func_00385240 { extern "C" void cMan_GetGunBarrelMatrix_WithoutFlip
 
 
 
+
 extern "C" cMatrix cMan_GetGunBarrelMatrix(cMan* self, int hand)
 {
     cMatrix gunMat_WorldSpace;
@@ -567,6 +572,7 @@ typedef struct Result385 {
 #if 0 /* merge_units */
 extern void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(void* src, Result385* out);
 #endif /* merge_units */
+
 
 
 
@@ -628,6 +634,7 @@ namespace mu_func_00385370 { extern "C" void cMan_GetGunMatrix_WithoutFlippingAx
 
 
 
+
 extern "C" void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(Weapon_00385370* w, M_00385370* m, int i)
 {
     cMan_GetGunMatrix_WithoutFlippingAxes(w, m, i);
@@ -649,13 +656,16 @@ extern void* cBone_Xform(void*);
 extern Mtx_385420* cXform_GetMatrix(void*);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cMatrix_GetTransformed(Mtx_385420*, Mtx_385420*, Mtx_385420*);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cMatrix_ctor_cMatrixR(Mtx_385420*, Mtx_385420*);
 #endif /* merge_units */
+
 
 
 /* Indexing through an unsized-array view emits idx*0x50 + base (retail addu order). */
@@ -1742,12 +1752,14 @@ M_003870C0* cMatrix_ctor_cMatrixR(M_003870C0* d, const M_003870C0* s);
 namespace mu_func_003870C0 { extern "C" M_003870C0* cMatrix_ctor_cMatrixR(M_003870C0* d, const M_003870C0* s); } /* merge_units */
 #define cMatrix_ctor_cMatrixR mu_func_003870C0::cMatrix_ctor_cMatrixR /* merge_units */
 
+
 M_003870C0* cMatrix_InvertRotTrans(M_003870C0* m);
 #if 0 /* merge_units */
 M_003870C0* cMatrix_Transpose(M_003870C0* m);
 #endif /* merge_units */
 namespace mu_func_003870C0 { extern "C" M_003870C0* cMatrix_Transpose(M_003870C0* m); } /* merge_units */
 #define cMatrix_Transpose mu_func_003870C0::cMatrix_Transpose /* merge_units */
+
 
 void cMatrix_Set_ColumnMajorForm(M_003870C0* m, float, float, float, float, float, float, float, float, float);
 float SIN(float);
@@ -1908,7 +1920,12 @@ struct Ctx {
     M_003870C0 stk[32];
 };
 extern "C" {
+#if 0 /* merge_units */
 extern Ctx g_Video;
+#endif /* merge_units */
+extern char g_Video []; /* merge_units */
+#define g_Video (*(Ctx*)&g_Video) /* merge_units */
+
 extern int D_00538C64;
 extern int D_00538C60;
 extern char D_00538C68;
@@ -1947,6 +1964,7 @@ extern u32 g_VideoFrameCounter;
 extern char g_VideoFrameCounter []; /* merge_units */
 #define g_VideoFrameCounter (*(u32*)&g_VideoFrameCounter) /* merge_units */
 
+
 extern M_003870C0 D_0055DF00;
 extern float D_00537DD0[3][4];
 extern char D_0047DB00[];
@@ -1958,10 +1976,25 @@ signed char cMan_CheckLoading(SkMdl* m); /* merge_units */
 namespace mu_func_003870C0 { extern "C" void cMan_CheckLoading(void); } /* merge_units */
 #define cMan_CheckLoading mu_func_003870C0::cMan_CheckLoading /* merge_units */
 
+
 unsigned int XLib_SetModelContext(Ctx*, const M_003870C0*, unsigned int, unsigned int);
 void cDmaMan_InsertChain(void*, int, int, int);
+#if 0 /* merge_units */
 U64 cMan_ManRequestTextures(cMan_003870C0*, int, int);
+#endif /* merge_units */
+struct TxModel; /* merge_units */
+long long cMan_ManRequestTextures(TxModel* self, int which, int override, unsigned char flag); /* merge_units */
+namespace mu_func_003870C0 { extern "C" U64 cMan_ManRequestTextures(cMan_003870C0*, int, int); } /* merge_units */
+#define cMan_ManRequestTextures mu_func_003870C0::cMan_ManRequestTextures /* merge_units */
+
+#if 0 /* merge_units */
 void cMan_GetLocal2ScreenMatrix(M_003870C0*, M_003870C0*);
+#endif /* merge_units */
+struct cMatrix_0038B120; /* merge_units */
+void cMan_GetLocal2ScreenMatrix(cMatrix_0038B120& local2ScreenMatrix, const cMatrix_0038B120& local2CameraMatrix); /* merge_units */
+namespace mu_func_003870C0 { extern "C" void cMan_GetLocal2ScreenMatrix(M_003870C0*, M_003870C0*); } /* merge_units */
+#define cMan_GetLocal2ScreenMatrix mu_func_003870C0::cMan_GetLocal2ScreenMatrix /* merge_units */
+
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M_003870C0*, const V_003870C0&, const V_003870C0&, const V_003870C0&, const V_003870C0&);
 }
 static inline void Set4(M_003870C0* m, const V_003870C0& a, const V_003870C0& b, const V_003870C0& c, const V_003870C0& d) { cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(m, a, b, c, d); }
@@ -1975,11 +2008,13 @@ void cMan_ManDMAHeader(cMan_003870C0*, Pkt_003870C0&, M_003870C0&, cBoneRenderMa
 namespace mu_func_003870C0 { extern "C" void cMan_ManDMAHeader(cMan_003870C0*, Pkt_003870C0&, M_003870C0&, cBoneRenderMatrices_003870C0&, U64, int, int, int, int); } /* merge_units */
 #define cMan_ManDMAHeader mu_func_003870C0::cMan_ManDMAHeader /* merge_units */
 
+
 #if 0 /* merge_units */
 char* cMan_ManDMA(cMan_003870C0*, char*, int, int, ...);
 #endif /* merge_units */
 namespace mu_func_003870C0 { extern "C" char* cMan_ManDMA(cMan_003870C0*, char*, int, int, ...); } /* merge_units */
 #define cMan_ManDMA mu_func_003870C0::cMan_ManDMA /* merge_units */
+
 
 void* cArray_cBone_opIndex_int(void*, int);
 #if 0 /* merge_units */
@@ -1988,11 +2023,13 @@ XformNode* cBone_Xform(void*);
 namespace mu_func_003870C0 { extern "C" XformNode* cBone_Xform(void*); } /* merge_units */
 #define cBone_Xform mu_func_003870C0::cBone_Xform /* merge_units */
 
+
 #if 0 /* merge_units */
 M_003870C0* cXform_GetMatrix(XformNode*);
 #endif /* merge_units */
 namespace mu_func_003870C0 { extern "C" M_003870C0* cXform_GetMatrix(XformNode*); } /* merge_units */
 #define cXform_GetMatrix mu_func_003870C0::cXform_GetMatrix /* merge_units */
+
 
 #if 0 /* merge_units */
 char* cMan_ManDMAGuns(cMan_003870C0*, char*, int, int, int);
@@ -2000,11 +2037,13 @@ char* cMan_ManDMAGuns(cMan_003870C0*, char*, int, int, int);
 namespace mu_func_003870C0 { extern "C" char* cMan_ManDMAGuns(cMan_003870C0*, char*, int, int, int); } /* merge_units */
 #define cMan_ManDMAGuns mu_func_003870C0::cMan_ManDMAGuns /* merge_units */
 
+
 #if 0 /* merge_units */
 char* cMan_ManDMAShells(cMan_003870C0*, char*, int);
 #endif /* merge_units */
 namespace mu_func_003870C0 { extern "C" char* cMan_ManDMAShells(cMan_003870C0*, char*, int); } /* merge_units */
 #define cMan_ManDMAShells mu_func_003870C0::cMan_ManDMAShells /* merge_units */
+
 
 void cDmaMan_EndChain_int_ulongP(void*, unsigned char, void*);
 void XLib_Restore(Ctx*);
@@ -2347,8 +2386,11 @@ void cMan_003870C0::ManRender(cSkeleton& skeleton, unsigned int dcode, int a3, i
 }
 #undef cMatrix_ctor_cMatrixR /* merge_units */
 #undef cMatrix_Transpose /* merge_units */
+#undef g_Video /* merge_units */
 #undef g_VideoFrameCounter /* merge_units */
 #undef cMan_CheckLoading /* merge_units */
+#undef cMan_ManRequestTextures /* merge_units */
+#undef cMan_GetLocal2ScreenMatrix /* merge_units */
 #undef cMan_ManDMAHeader /* merge_units */
 #undef cMan_ManDMA /* merge_units */
 #undef cBone_Xform /* merge_units */
@@ -2400,7 +2442,12 @@ typedef struct SkMdl {
 } SkMdl;
 extern "C" {
 extern MCache g_AgentPartCache;
+#if 0 /* merge_units */
 extern TMgr* g_TextureMgr;
+#endif /* merge_units */
+extern char g_TextureMgr []; /* merge_units */
+#define g_TextureMgr (*(TMgr **)&g_TextureMgr) /* merge_units */
+
 int FindPart__7MonsterF1(MCache* c, __int128 key);
 void cMan_SetGunOffsets(SkMdl* m);
 }
@@ -2454,6 +2501,7 @@ extern "C" signed char cMan_CheckLoading(SkMdl* m)
     }
     return m->missing;
 }
+#undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_00389A50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00389A50 */
@@ -2566,16 +2614,47 @@ extern int g_VideoFrameCounter;
 #endif /* merge_units */
 #define g_VideoFrameCounter (*(int*)&g_VideoFrameCounter) /* merge_units */
 
+
 extern float D_00493348;
 extern float D_00493350;
 V_00389FA0* cVector_ctor_cVectorR(V_00389FA0* d, const V_00389FA0* s);
 V_00389FA0* cVector_SetW(V_00389FA0* v, float w);
 int cSkeletonBBoxContribution_BoneIndex(Sphere* s);
+#if 0 /* merge_units */
 M_00389FA0* cBone_GetMatrix(void* n);
+#endif /* merge_units */
+struct XformNode_0038A7C0; /* merge_units */
+void* cBone_GetMatrix(XformNode_0038A7C0* self); /* merge_units */
+namespace mu_func_00389FA0 { extern "C" M_00389FA0* cBone_GetMatrix(void* n); } /* merge_units */
+#define cBone_GetMatrix mu_func_00389FA0::cBone_GetMatrix /* merge_units */
+
+#if 0 /* merge_units */
 void cSkeletonBBoxContribution_ContributeToBBox(Sphere* s, Box* b, M_00389FA0* m);
+#endif /* merge_units */
+struct Sphere_0038A620; /* merge_units */
+struct Box_0038A620; /* merge_units */
+struct M_0038A620; /* merge_units */
+void cSkeletonBBoxContribution_ContributeToBBox(Sphere_0038A620* s, Box_0038A620* box, M_0038A620* m); /* merge_units */
+namespace mu_func_00389FA0 { extern "C" void cSkeletonBBoxContribution_ContributeToBBox(Sphere* s, Box* b, M_00389FA0* m); } /* merge_units */
+#define cSkeletonBBoxContribution_ContributeToBBox mu_func_00389FA0::cSkeletonBBoxContribution_ContributeToBBox /* merge_units */
+
+#if 0 /* merge_units */
 void cMan_Bloodlost(Actor* a);
+#endif /* merge_units */
+struct Model_B8D0; /* merge_units */
+void cMan_Bloodlost(Model_B8D0* m); /* merge_units */
+namespace mu_func_00389FA0 { extern "C" void cMan_Bloodlost(Actor* a); } /* merge_units */
+#define cMan_Bloodlost mu_func_00389FA0::cMan_Bloodlost /* merge_units */
+
 void cMan_LipSyncUpdate(Actor* a);
+#if 0 /* merge_units */
 void cMan_UpdateMorphs(Actor* a);
+#endif /* merge_units */
+struct Equip_38B530; /* merge_units */
+void cMan_UpdateMorphs(Equip_38B530* e); /* merge_units */
+namespace mu_func_00389FA0 { extern "C" void cMan_UpdateMorphs(Actor* a); } /* merge_units */
+#define cMan_UpdateMorphs mu_func_00389FA0::cMan_UpdateMorphs /* merge_units */
+
 void cMan_EyeTracking(Actor* a);
 #if 0 /* merge_units */
 M_00389FA0* cXform_GetMatrix(void* t);
@@ -2583,17 +2662,20 @@ M_00389FA0* cXform_GetMatrix(void* t);
 namespace mu_func_00389FA0 { extern "C" M_00389FA0* cXform_GetMatrix(void* t); } /* merge_units */
 #define cXform_GetMatrix mu_func_00389FA0::cXform_GetMatrix /* merge_units */
 
+
 #if 0 /* merge_units */
 void cMatrix_GetTransformed(M_00389FA0* out, M_00389FA0* a, M_00389FA0* b);
 #endif /* merge_units */
 namespace mu_func_00389FA0 { extern "C" void cMatrix_GetTransformed(M_00389FA0* out, M_00389FA0* a, M_00389FA0* b); } /* merge_units */
 #define cMatrix_GetTransformed mu_func_00389FA0::cMatrix_GetTransformed /* merge_units */
 
+
 #if 0 /* merge_units */
 void cMatrix_ctor_cMatrixR(M_00389FA0* d, M_00389FA0* s);
 #endif /* merge_units */
 namespace mu_func_00389FA0 { extern "C" void cMatrix_ctor_cMatrixR(M_00389FA0* d, M_00389FA0* s); } /* merge_units */
 #define cMatrix_ctor_cMatrixR mu_func_00389FA0::cMatrix_ctor_cMatrixR /* merge_units */
+
 
 }
 inline Box::Box(const Box& o) { cBox_ctor_cBoxR(this, &o); }
@@ -2773,9 +2855,1198 @@ extern "C" void cMan_ManNextFrame(Actor* a, float dt)
     }
 }
 #undef g_VideoFrameCounter /* merge_units */
+#undef cBone_GetMatrix /* merge_units */
+#undef cSkeletonBBoxContribution_ContributeToBBox /* merge_units */
+#undef cMan_Bloodlost /* merge_units */
+#undef cMan_UpdateMorphs /* merge_units */
 #undef cXform_GetMatrix /* merge_units */
 #undef cMatrix_GetTransformed /* merge_units */
 #undef cMatrix_ctor_cMatrixR /* merge_units */
 static inline void merge_flush_func_00389FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00389FA0 */
+
+/* merge_units: begin func_0038A620 */
+#pragma push /* merge_units */
+#include "region.h"
+
+#pragma cplusplus on
+struct V_0038A620 {
+    float x, y, z, w;
+    V_0038A620() {}
+    V_0038A620(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V_0038A620(const V_0038A620& o) { void* xx = this; /* dead on purpose: retail keeps this addiu */ __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); }
+    V_0038A620& operator=(const V_0038A620& o) { void* xx = this; /* dead on purpose: retail keeps this addiu */ __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+struct M_0038A620 { V_0038A620 r[4]; };
+struct Box_0038A620 { V_0038A620 mn; V_0038A620 mx; };
+struct Sphere_0038A620 { int w0; unsigned char b4; char pad5[3]; float r; int wC; V_0038A620 c; };
+static inline V_0038A620 Sub_0038A620(const V_0038A620& a0, const V_0038A620& b0) {
+    V_0038A620 r; V_0038A620* p = &r; const V_0038A620* a = &a0; const V_0038A620* b = &b0;
+    asm {
+        lqc2 vf1, 0x0(a)
+        lqc2 vf2, 0x0(b)
+        vsub.xyzw vf1, vf1, vf2
+        sqc2 vf1, 0x0(p)
+    }
+    return r;
+}
+static inline V_0038A620 Add_0038A620(const V_0038A620& a0, const V_0038A620& b0) {
+    V_0038A620 r; V_0038A620* p = &r; const V_0038A620* a = &a0; const V_0038A620* b = &b0;
+    asm {
+        lqc2 vf1, 0x0(a)
+        lqc2 vf2, 0x0(b)
+        vadd.xyzw vf1, vf1, vf2
+        sqc2 vf1, 0x0(p)
+    }
+    return r;
+}
+static inline void Union(Box_0038A620* bx, const V_0038A620& p0) {
+    V_0038A620* mx = &bx->mx; const V_0038A620* p = &p0;
+    asm {
+        lqc2 vf1, 0x0(bx)
+        lqc2 vf2, 0x0(mx)
+        lqc2 vf3, 0x0(p)
+        vmini.xyz vf1, vf1, vf3
+        vmax.xyz vf2, vf2, vf3
+        sqc2 vf1, 0x0(bx)
+        sqc2 vf2, 0x0(mx)
+    }
+}
+static inline void Xform_0038A620(V_0038A620& o, const V_0038A620& in, M_0038A620* m) {
+    o = in;
+    V_0038A620* out = &o;
+    asm {
+        lqc2 vf8, 0x0(out)
+        lqc2 vf4, 0x0(m)
+        lqc2 vf5, 0x10(m)
+        lqc2 vf6, 0x20(m)
+        lqc2 vf7, 0x30(m)
+        vmulax.xyzw ACC, vf4, vf8x
+        vmadday.xyzw ACC, vf5, vf8y
+        vmaddaz.xyzw ACC, vf6, vf8z
+        vmaddw.xyzw vf12, vf7, vf8w
+        sqc2 vf12, 0x0(out)
+    }
+}
+extern "C" void cSkeletonBBoxContribution_ContributeToBBox(Sphere_0038A620* s, Box_0038A620* box, M_0038A620* m)
+{
+    V_0038A620 c = s->c;
+    if (!s->b4)
+        Xform_0038A620(c, s->c, m);
+    else
+        c = m->r[3];
+    if (s->r > 0.0f) {
+        V_0038A620 rv(s->r, s->r, s->r, 0.0f);
+        Union(box, Sub_0038A620(c, rv));
+        Union(box, Add_0038A620(c, rv));
+    } else {
+        Union(box, c);
+    }
+}
+static inline void merge_flush_func_0038A620(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038A620 */
+
+/* merge_units: begin func_0038A7C0 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+/* Virtual-call view of XformNode: only the slots used here are named (vtable offset in comments). */
+struct XformNode_0038A7C0 {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual void Update(); /* +0x58 */
+    char pad04[0x10 - 4];
+    char transform[0x40]; /* +0x10 */
+    unsigned char dirty;  /* +0x50 */
+};
+
+/* Brings the cached transform up to date (virtual +0x58) if dirty and returns it. */
+extern "C" void* cBone_GetMatrix(XformNode_0038A7C0* self)
+{
+    if (self->dirty)
+        self->Update();
+    return &self->transform;
+}
+static inline void merge_flush_func_0038A7C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038A7C0 */
+
+/* merge_units: begin func_0038A800 */
+#pragma push /* merge_units */
+/* Prepare model and equipped-object texture handles in EE scratchpad.
+ * Local declaration order preserves CodeWarrior register allocation.
+ * Volatile debug-ID reads retain the original per-entry lookup order.
+ */
+#pragma cplusplus on
+typedef struct TxEntry {
+    char pad[0x50];
+    long long value;
+} TxEntry;
+typedef struct TxManager {
+    int pad[2];
+    TxEntry**entries;
+    char padc[10];
+    unsigned char flag;
+    char pad17;
+    unsigned count;
+    short queue[512];
+} TxManager;
+typedef struct TxEquip {
+    char pad[0x3c0];
+    short cur[8],prev[8];
+    char pad3e0[0x40c-0x3e0];
+    unsigned char count;
+    char pad40d[4];
+    signed char special;
+    char pad412[5];
+    signed char state;
+} TxEquip;
+typedef struct TxModel {
+    char pad[0x22c0];
+    short cur[32],prev[32];
+    char pad2340[0x80];
+    unsigned short count;
+    char pad23c2[0x2410-0x23c2];
+    TxEquip* equips[8];
+    char pad2430[8];
+    signed char disabled[8];
+    char pad2440[0x2bd0-0x2440];
+    int special;
+    char pad2bd4[0x2c12-0x2bd4];
+    signed char extra;
+    char pad2c13[0x2dd0-0x2c13];
+    signed char selector[32];
+} TxModel;
+extern "C" {
+    
+#if 0 /* merge_units */
+extern TxManager* g_TextureMgr;
+#endif /* merge_units */
+#define g_TextureMgr (*(TxManager **)&g_TextureMgr) /* merge_units */
+
+    extern int g_VisionThermal,D_0055DE90;
+    extern short D_0053B360[],D_0053B362,D_0053B364,D_0053B366,D_0053B368;
+    void cTexMan_EndBatch(TxManager*);
+}
+static inline void tx_queue(TxManager* m,int id){
+    unsigned n=m->count;
+    if(n<512){
+        if(n==0||m->queue[n-1]!=id)m->queue[m->count++]=id;
+    }
+}
+extern "C" long long cMan_ManRequestTextures(TxModel* self,int which,int override,unsigned char flag){
+    long long result=0;
+    int count=self->count;
+    TxManager* mgr=g_TextureMgr;
+    if(override){
+        int n;
+        long long*p;
+        long long*dst;
+        TxEquip*e;
+        int i;
+        char*base;
+        dst=(long long*)0x70000a50;
+        while(count>0){
+            *dst++=0x20059a019930acc0LL;
+            count--;
+        }
+        *dst=0x20059a019930acc0LL;
+        i=0;
+        base=(char*)0x70000000;
+        for(;i<8;i++,base+=64){
+            e=self->equips[i];
+            if(e){
+                n=e->count;
+                p=(long long*)(base+0xb50);
+                while(n>0){
+                    *p++=0x20059a019930acc0LL;
+                    n--;
+                }
+            }
+        }
+        return 0x20059a019930acc0LL;
+    }
+    if(g_VisionThermal){
+        mgr->count=0;
+        mgr->flag=0;
+        tx_queue(mgr,D_0053B360[0]);
+        tx_queue(mgr,D_0053B362);
+        tx_queue(mgr,D_0053B364);
+        tx_queue(mgr,D_0053B366);
+        tx_queue(mgr,D_0053B368);
+        cTexMan_EndBatch(mgr);
+        struct Scratch {
+            char pad[0xa50];
+            long long values[40];
+        };
+        int i;
+        Scratch* sc=(Scratch*)0x70000000;
+        for(i=0;i<count;i++)sc->values[i]=mgr->entries[D_0053B360[self->selector[i]]]->value;
+        result=mgr->entries[D_0053B360[self->selector[i]]]->value;
+        {
+            int special;
+            int k;
+            Scratch*dp;
+            int n;
+            int j;
+            TxModel*walk;
+            char*base;
+            TxEquip*e;
+            j=0;
+            walk=self;
+            base=(char*)0x70000000;
+            for(;j<8;j++,walk=(TxModel*)((char*)walk+4),base+=64){
+                e=walk->equips[0];
+                if(e){
+                    n=e->count;
+                    special=e->special;
+                    for(k=0;k<n;k++){
+                        dp=(Scratch*)(base+k*8);
+                        if(k!=special)dp->values[32]=mgr->entries[*(volatile short*)&D_0053B362]->value;
+                        else dp->values[32]=mgr->entries[*(volatile short*)&D_0053B368]->value;
+                    }
+                }
+            }
+        }  if(self->extra)*(long long*)0x700024d0=mgr->entries[D_0053B366]->value;
+        return result;
+    }
+    mgr->count=0;
+    mgr->flag=0;
+    short* ids;
+    if(which==0)ids=self->cur;
+    else ids=self->prev;
+    int n=count;
+    while(n>0){
+        tx_queue(mgr,*ids++);
+        n--;
+    }
+    if(self->special)tx_queue(mgr,*ids);
+    {
+        TxEquip*e;
+        int i;
+        int z;
+        int id;
+        TxModel*walk;
+        short*p;
+        i=0;
+        walk=self;
+        for(;i<8;i++,walk=(TxModel*)((char*)walk+4)){
+            e=walk->equips[0];
+            if(e&&!self->disabled[i]&&!e->state){
+                if(which==0)p=e->cur;
+                else p=e->prev;
+                z=e->count;
+                while(z>0){
+                    id=*p++;
+                    unsigned qn=mgr->count;
+                    if(qn<512){
+                        if(qn==0||mgr->queue[qn-1]!=id)mgr->queue[mgr->count++]=id;
+                    }z--;
+                }
+            }
+        }
+    } if(self->extra)tx_queue(mgr,D_0055DE90);
+    cTexMan_EndBatch(mgr);
+    if(which==0)ids=self->cur;
+    else ids=self->prev;
+    long long*dst=(long long*)0x70000a50;
+    while(count>0){
+        count--;
+        *dst++=mgr->entries[*ids++]->value;
+    }
+    if(self->special)result=mgr->entries[*ids]->value;
+    {
+        int i;
+        int n;
+        TxModel*walk;
+        char*base;
+        TxEquip*e;
+        long long*d;
+        short*p;
+        i=0;
+        walk=self;
+        base=(char*)0x70000000;
+        for(;i<8;i++,walk=(TxModel*)((char*)walk+4),base+=64){
+            e=walk->equips[0];
+            if(e&&!self->disabled[i]&&!e->state){
+                if(which==0)p=e->cur;
+                else p=e->prev;
+                n=e->count;
+                d=(long long*)(base+0xb50);
+                while(n>0){
+                    n--;
+                    *d++=mgr->entries[*p++]->value;
+                }
+            }
+        }
+    } if(self->extra)*(long long*)0x700024d0=mgr->entries[D_0055DE90]->value;
+    return result;
+}
+#undef g_TextureMgr /* merge_units */
+static inline void merge_flush_func_0038A800(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038A800 */
+
+/* merge_units: begin func_0038B120 */
+#pragma push /* merge_units */
+// cMan::GetLocal2ScreenMatrix(cMatrix&, const cMatrix&) @ 0x0038B120 (lane k3)
+// scaleNOffsetMatrix = cMatrix(cMatrix(16 floats), cVector) per prototype out-of-line ctors.
+#pragma cplusplus on
+#pragma inline_depth(8)
+
+struct cVector_0038B120 {
+    float x, y, z, w;
+    cVector_0038B120() {}
+    cVector_0038B120(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    cVector_0038B120(const cVector_0038B120& o) { void* xx = this; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); }
+    cVector_0038B120& operator=(const cVector_0038B120& o) { void* xx = this; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+
+struct cMatrix_0038B120 {
+    float m[4][4];
+    cMatrix_0038B120() {}
+    cMatrix_0038B120(float m00, float m01, float m02, float m03, float m10, float m11, float m12, float m13,
+            float m20, float m21, float m22, float m23, float m30, float m31, float m32, float m33) {
+        m[0][0] = m00; m[0][1] = m01; m[0][2] = m02; m[0][3] = m03;
+        m[1][0] = m10; m[1][1] = m11; m[1][2] = m12; m[1][3] = m13;
+        m[2][0] = m20; m[2][1] = m21; m[2][2] = m22; m[2][3] = m23;
+        m[3][0] = m30; m[3][1] = m31; m[3][2] = m32; m[3][3] = m33;
+    }
+    cMatrix_0038B120(const cMatrix_0038B120& o, const cVector_0038B120& t) {
+        m[0][0] = o.m[0][0]; m[0][1] = o.m[0][1]; m[0][2] = o.m[0][2];
+        m[1][0] = o.m[1][0]; m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2];
+        m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
+        m[0][3] = o.m[0][3]; m[1][3] = o.m[1][3]; m[2][3] = o.m[2][3];
+        *(cVector_0038B120*)m[3] = t;
+    }
+} __attribute__((aligned(16)));
+
+struct cXViewport;
+extern "C" void cXViewport_Validate(const cXViewport* vp);
+
+struct cXViewport {
+    char win[16];
+    cMatrix_0038B120 orthoMat;
+    cMatrix_0038B120 perspMat;
+    cVector_0038B120 scale;
+    cVector_0038B120 offset;
+    char padB0[0x104 - 0xB0];
+    unsigned char isOrtho;
+    unsigned char isOnScreen;
+    unsigned char isDirty;
+    unsigned long scissorReg;
+    void Validate() const { cXViewport_Validate(this); }
+    const cVector_0038B120& GetScale() const { Validate(); return scale; }
+    const cVector_0038B120& GetOffset() const { Validate(); return offset; }
+    const cMatrix_0038B120& GetProjMatrix() const { Validate(); if (isOrtho) return orthoMat; return perspMat; }
+};
+
+struct cXVideo {
+    char pad[0x1F0];
+    cXViewport viewports[1];
+};
+
+extern "C" {
+#if 0 /* merge_units */
+extern cXVideo g_Video;
+#endif /* merge_units */
+#define g_Video (*(cXVideo*)&g_Video) /* merge_units */
+
+extern float D_00538258[];
+extern float D_00538268[];
+extern int D_00538278;
+extern cMatrix_0038B120 g_IdentityMatrix;
+extern cMatrix_0038B120 D_00539070;
+}
+
+static inline cXViewport& GetViewport() { return g_Video.viewports[D_00538C60]; }
+static inline const cMatrix_0038B120& GetScreenMatrix() { if (GetViewport().isOrtho) return g_IdentityMatrix; return D_00539070; }
+
+static inline void MatMul(cMatrix_0038B120& d, const cMatrix_0038B120& a, const cMatrix_0038B120& b) { __asm__ volatile("lqc2 vf4, 0x0(%2); lqc2 vf5, 0x10(%2); lqc2 vf6, 0x20(%2); lqc2 vf7, 0x30(%2); lqc2 vf8, 0x0(%1); lqc2 vf9, 0x10(%1); lqc2 vf10, 0x20(%1); lqc2 vf11, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; vmulax.xyzw ACC, vf4, vf9x; vmadday.xyzw ACC, vf5, vf9y; vmaddaz.xyzw ACC, vf6, vf9z; vmaddw.xyzw vf13, vf7, vf9w; vmulax.xyzw ACC, vf4, vf10x; vmadday.xyzw ACC, vf5, vf10y; vmaddaz.xyzw ACC, vf6, vf10z; vmaddw.xyzw vf14, vf7, vf10w; vmulax.xyzw ACC, vf4, vf11x; vmadday.xyzw ACC, vf5, vf11y; vmaddaz.xyzw ACC, vf6, vf11z; vmaddw.xyzw vf15, vf7, vf11w; sqc2 vf12, 0x0(%0); sqc2 vf13, 0x10(%0); sqc2 vf14, 0x20(%0); sqc2 vf15, 0x30(%0)" : : "r"(&d), "r"(&b), "r"(&a) : "memory"); }
+
+static inline void MatMul2(cMatrix_0038B120& d, const cMatrix_0038B120& b, const cMatrix_0038B120& a) { MatMul(d, a, b); }
+extern "C" void cMan_GetLocal2ScreenMatrix(cMatrix_0038B120& local2ScreenMatrix, const cMatrix_0038B120& local2CameraMatrix)
+{
+    cMatrix_0038B120 camera2ScreenMatrix;
+    cXViewport& viewPort = GetViewport();
+    cVector_0038B120 scale = viewPort.GetScale();
+    cVector_0038B120 offset = viewPort.GetOffset();
+    float diagScaleX = 0.0625f / (float)D_00538258[D_00538278];
+    float diagScaleY = 0.0625f / D_00538268[D_00538278];
+    cMatrix_0038B120 scaleNOffsetMatrix(cMatrix_0038B120(diagScaleX * scale.x, 0.0f, 0.0f, 0.0f,
+                                       0.0f, diagScaleY * scale.y, 0.0f, 0.0f,
+                                       0.0f, 0.0f, 0.0625f * scale.z, 0.0f,
+                                       0.0f, 0.0f, 0.0f, 1.0f),
+                               cVector_0038B120(0.0625f * offset.x, 0.0625f * offset.y, 0.0625f * offset.z, 1.0f));
+    MatMul2(camera2ScreenMatrix, GetScreenMatrix(), viewPort.GetProjMatrix());
+    MatMul(camera2ScreenMatrix, scaleNOffsetMatrix, camera2ScreenMatrix);
+    MatMul(local2ScreenMatrix, camera2ScreenMatrix, local2CameraMatrix);
+}
+#undef g_Video /* merge_units */
+static inline void merge_flush_func_0038B120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038B120 */
+
+/* merge_units: begin func_0038B530 */
+#pragma push /* merge_units */
+typedef struct KtKey { int t; float v; } KtKey;
+#if 0 /* merge_units */
+float AnimMix(int t, KtKey* keys); /* gsynth: defined below */
+#endif /* merge_units */
+float AnimMix(); /* merge_units */
+
+
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+
+typedef struct Grip_38B530 { u8 pad[0x40D]; u8 n; } Grip_38B530;
+typedef struct GripTab_38B530 { s8 a[0x18]; s8 b[0x18]; } GripTab_38B530;
+
+typedef struct Equip_38B530 {
+    u8 pad0[0x23D0];
+    float w0;
+    float w0b;
+    int pad23D8;
+    int k0;
+    float w1;
+    float w1b;
+    int pad23E8;
+    int k1;
+    float vals[8];
+    Grip_38B530* g0;
+    Grip_38B530* g1;
+    u8 pad2418[0x2BC1 - 0x2418];
+    u8 count;
+    u8 ids[8];
+    u8 pad2BCA[0x2C0C - 0x2BCA];
+    u8 type;
+    u8 pad2C0D[0x2D90 - 0x2C0D];
+    u8 s0;
+    u8 s1;
+    u8 s2;
+    u8 pad2D93;
+    s16 timer;
+    s16 pad2D96;
+    u16 limit;
+} Equip_38B530;
+
+extern GripTab_38B530 D_00571510[];
+extern u8 D_0053B340[];
+extern u8 D_0053B348[];
+extern char g_MorphCurveGrip[]; extern char g_MorphCurveActive[]; extern char g_MorphCurvePeriodic[];
+#if 0 /* merge_units */
+extern float AnimMix(int frame, char* track);
+#endif /* merge_units */
+float AnimMix(); /* merge_units */
+
+
+
+
+extern int Libc_Rand(void);
+
+void cMan_UpdateMorphs(Equip_38B530* e)
+{
+    u8 s;
+    int i;
+    float f;
+    s = e->s0;
+    if (s && e->g0) {
+        if (s == 1) {
+            i = e->g0->n + 1;
+            e->w0b = 0.0f;
+            if (i >= 0) {
+                e->k0 = D_00571510[e->type].a[i];
+                e->w0 = 1.0f;
+            } else {
+                e->w0 = 0.0f;
+            }
+        }
+        f = AnimMix(e->s0, g_MorphCurveGrip);
+        e->w0 = f;
+        e->w0b = 1.0f - f;
+    }
+    s = e->s1;
+    if (s && e->g1) {
+        if (s == 1) {
+            i = e->g1->n + 1;
+            e->w1b = 0.0f;
+            if (i >= 0) {
+                e->k1 = D_00571510[e->type].b[i];
+                e->w1 = 1.0f;
+            } else {
+                e->w1 = 0.0f;
+            }
+        }
+        f = AnimMix(e->s1, g_MorphCurveGrip);
+        e->w1 = f;
+        e->w1b = 1.0f - f;
+    }
+    s = e->s2;
+    if (s) {
+        if (s == 1) {
+            e->timer = 300;
+            e->limit = 3000;
+        }
+        if (e->count < 8) {
+            e->ids[e->count] = D_0053B340[e->type];
+            e->vals[e->count] = AnimMix(e->s2, g_MorphCurveActive);
+            if (!e->vals[e->count]) {
+            } else {
+                e->count++;
+            }
+        }
+        e->s2++;
+        if (e->s2 > 72) {
+            e->s2 = 0;
+        }
+    } else if (e->timer >= 0) {
+        if (e->timer >= e->limit) {
+            e->timer = 0;
+            e->limit = (Libc_Rand() & 0x3FF) + 300;
+        }
+        if (e->count < 8) {
+            e->ids[e->count] = D_0053B348[e->type];
+            e->vals[e->count] = AnimMix(e->timer, g_MorphCurvePeriodic);
+            if (!e->vals[e->count]) {
+            } else {
+                e->count++;
+            }
+        }
+        e->timer++;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0038B530(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038B530 */
+
+/* merge_units: begin func_0038B800 */
+#pragma push /* merge_units */
+float AnimMix(int t, KtKey* keys)
+{
+    int i = 0;
+    int kt;
+    float a, b;
+    while (t > (kt = keys[i].t)) i++;
+    if (t == kt) return keys[i].v;
+    b = keys[i].v;
+    a = keys[i - 1].v;
+    if (a == b) return b;
+    {
+        int pt = keys[i - 1].t;
+        int span = kt - pt;
+        float r;
+        t -= pt;
+        r = (float)t / (float)span;
+        return a - r * (a - b);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0038B800(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038B800 */
+
+/* merge_units: begin func_0038B8B0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Stores a value in a 256-entry table indexed by a byte.
+ */
+
+
+extern int WoundEffectTable[256];
+
+void cMan_SetBloodEffect(int index, int value) {
+    WoundEffectTable[index & 0xFF] = value;
+}
+static inline void merge_flush_func_0038B8B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038B8B0 */
+
+/* merge_units: begin func_0038B8D0 */
+#pragma push /* merge_units */
+typedef struct Grp_B8D0 { unsigned char pad[7]; unsigned char count; unsigned char* data; unsigned char pad2[4]; } Grp_B8D0;
+typedef struct Model_B8D0 {
+    unsigned char pad0[0x1EC0];
+    Grp_B8D0 groups[0x48];
+    unsigned char* bufs[0x20];
+    unsigned short numGroups;
+} Model_B8D0;
+void cMan_Bloodlost(Model_B8D0* m)
+{
+    unsigned int i;
+    unsigned int n;
+    unsigned char* d;
+    unsigned char* buf;
+    unsigned int j;
+    unsigned char* p;
+    unsigned int c;
+    unsigned int k;
+    for (i = 0; i < m->numGroups; i++) {
+        buf = m->bufs[i];
+        if (buf != 0) {
+            n = m->groups[i].count;
+            d = m->groups[i].data; d += 2;
+            for (j = 0; j < n; j++) {
+                c = d[1];
+                d += 2;
+                p = buf;
+                buf += 0x20;
+                for (k = 0; k < c; k++) {
+                    if (*p != 0) *p = 0x5A;
+                    p++;
+                }
+            }
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0038B8D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038B8D0 */
+
+/* merge_units: begin func_0038B990 */
+#pragma push /* merge_units */
+typedef struct HgPair { unsigned char a; unsigned char n; } HgPair;
+typedef struct HgDef { char pad0[2]; HgPair p[1]; } HgDef;
+typedef struct HgEnt {
+    char pad0[7];
+    unsigned char count;
+    HgDef* def;
+    char padC[4];
+} HgEnt;
+typedef struct HitGore {
+    char pad0[0x1EC0];
+    HgEnt ents[32];
+    char pad20C0[0x2340 - 0x20C0];
+    unsigned char* items[32];
+    unsigned short count;
+    char pad23c2[0x2C08 - 0x23C2];
+    unsigned int age;
+} HitGore;
+
+void cMan_BloodUpdate(HitGore* self)
+{
+    unsigned int i;
+    unsigned int cnt;
+    HgPair* pr;
+    unsigned char* p;
+    unsigned int k;
+    unsigned char* q;
+    unsigned int n;
+    unsigned int b;
+    unsigned char* buf;
+    if (self->age) {
+        for (i = 0; i < self->count; i++) {
+            p = self->items[i];
+            buf = p;
+            if (buf) {
+                cnt = self->ents[i].count;
+                pr = (HgPair*)self->ents[i].def; pr++;
+                for (k = 0; k < cnt; k++) {
+                    n = pr->n;
+                    q = buf;
+                    buf += 0x20;
+                    pr++;
+                    for (b = 0; b < n; b++, q++) {
+                        unsigned int v = *q;
+                        if (v) {
+                            v += self->age;
+                            if (v > 0x5A) v = 0x5A;
+                            *q = v;
+                        }
+                    }
+                }
+            }
+        }
+        self->age = 1;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0038B990(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038B990 */
+
+/* merge_units: begin func_0038BA80 */
+#pragma push /* merge_units */
+/* cMan::BloodHitVert(bloodHitInfo&) - man.cc (mw38) */
+typedef unsigned int u_long128 __attribute__((mode(TI)));
+
+typedef struct { float x, y, z, w; } cVector_0038BA80;
+typedef struct hexVect { unsigned int x, y, z, w; } hexVect;
+typedef struct manRefs_0038BA80 { unsigned char qwc; unsigned char vertCount; } manRefs_0038BA80;
+
+typedef struct bloodHitInfo {
+    cVector_0038BA80 vert;
+    cVector_0038BA80 normal;
+    float closestDist;
+    float closestY;
+    int closestHitType;
+    short closestVert;
+    short closestPatch;
+    short closestPart;
+    short pad;
+    float farthestDist;
+    float farthestY;
+    int farthestHitType;
+    char bones[8];
+    char boneCount;
+    float hitRadius;
+} bloodHitInfo;
+
+typedef struct manPart {
+    u_long128* data;
+    char pad4[4];
+    manRefs_0038BA80* refs;
+    char padC[4];
+} manPart;
+
+typedef struct cMan_0038BA80 {
+    char pad0[0x1EC0];
+    manPart parts[32];
+} cMan_0038BA80;
+
+static inline void WaitVif0(void)
+{
+    int a = 7;
+    int b = 7;
+    int c;
+    while (*(volatile int*)0x10008000 & 0x100) {
+        asm { div c, a, b }
+    }
+    for (c = *(volatile int*)0x10003800; c & 7; c = *(volatile int*)0x10003800) {
+        __asm__ volatile("vnop");
+        __asm__ volatile("sync");
+    }
+    __asm__ volatile("vnop");
+    __asm__ volatile("sync");
+}
+
+void cMan_BloodHitVert(cMan_0038BA80* self, bloodHitInfo* hitInfo)
+{
+    cVector_0038BA80* results1 = (cVector_0038BA80*)0x11004050;
+    hexVect* bones = (hexVect*)0x11004670;
+    manRefs_0038BA80* refData;
+    u_long128* part;
+    int qwc;
+    unsigned int i;
+    int bonesBase;
+    unsigned int j;
+    int boneNumber;
+
+    refData = self->parts[hitInfo->closestPart].refs;
+    part = self->parts[hitInfo->closestPart].data;
+    refData++;
+    for (i = 0; i < hitInfo->closestPatch; i++) {
+        part += refData->qwc;
+        refData++;
+    }
+    qwc = refData->qwc;
+    WaitVif0();
+    *(volatile int*)0x10008020 = qwc;
+    *(volatile int*)0x10008010 = (int)part;
+    *(volatile int*)0x10008000 = 0x101;
+    __asm__ volatile("sync");
+    WaitVif0();
+    *(u_long128*)&hitInfo->vert = *(u_long128*)&results1[hitInfo->closestVert << 1];
+    hitInfo->boneCount = bones->z & 0xF;
+    bones--;
+    bonesBase = bones->x;
+    for (j = 0; j < hitInfo->boneCount; j++) {
+        boneNumber = (bones->z - 133) / 7;
+        if (bones->x - bonesBase <= hitInfo->closestVert && bones->x - bonesBase + bones->y >= hitInfo->closestVert) {
+            hitInfo->bones[j] = boneNumber;
+            if (boneNumber == 2 || boneNumber == 5 || boneNumber == 8 || boneNumber == 10) {
+                if (hitInfo->closestHitType != 20) hitInfo->closestHitType = 12;
+            }
+            if (boneNumber == 9 || boneNumber == 14) {
+                if (hitInfo->closestHitType == 8) hitInfo->closestHitType = 4;
+            }
+        } else {
+            hitInfo->bones[j] = -boneNumber;
+        }
+        bones--;
+    }
+}
+static inline void merge_flush_func_0038BA80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038BA80 */
+
+/* merge_units: begin func_0038BD30 */
+#pragma push /* merge_units */
+/* 0038BD30 cMan::BloodHitPart(bloodHitInfo&, int, int) - SFOLib man.cc */
+
+
+typedef struct Parts_0038BD30 {
+    u_long128* part;
+    unsigned short qwc;
+    unsigned char type;
+    unsigned char patchCount;
+    manRefs_0038BA80* Refs;
+    unsigned int* blends;
+} Parts_0038BD30;
+
+typedef struct ManParts {
+    Parts_0038BD30 bodyParts[64];
+    short manTexID[32];
+    short manTexID2[32];
+    u_long128* bloodData[32];
+    unsigned short manAttribsCount;
+} ManParts;
+
+typedef struct cMan_0038BD30 {
+    char pad0[0x1EC0];
+    ManParts parts;
+} cMan_0038BD30;
+
+/* fabsf: mw38 keeps the dead r = 0 init (mtc1 zero) only when asm writes r. */
+static inline float AbsZ(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
+/* float->int: asm keeps the dead distance = 0 init (daddu zero) like retail. */
+static inline int F2I(float f) { int r = 0; float t; asm { cvt.w.s t, f; mfc1 r, t } return r; }
+
+static inline void WaitVif0_0038BD30(void)
+{
+    int a, b, c;
+    while (*(volatile int*)0x10008000 & 0x100) {
+        a = 7;
+        b = 7;
+        /* dead 7/7 delay div; every C form is DCE'd */
+        asm { div c, a, b }
+    }
+    for (c = *(volatile int*)0x10003800; c & 7; c = *(volatile int*)0x10003800) {
+        __asm__ volatile("vnop");
+        __asm__ volatile("sync");
+    }
+    __asm__ volatile("vnop");
+    __asm__ volatile("sync");
+}
+
+void cMan_BloodHitPart(cMan_0038BD30* self, bloodHitInfo* hitInfo, int j, int unused)
+{
+    cVector_0038BA80* results = (cVector_0038BA80*)0x70000540;
+    manRefs_0038BA80* refData;
+    u_long128* part;
+    unsigned int patchCount;
+    int qwc;
+    int nextVertCount;
+    int vertCount;
+    u_long128* blood128;
+    unsigned char* bloodChars;
+    int partHitType;
+    unsigned int i;
+    unsigned int k;
+    float dist;
+    float distCalc;
+    int distance;
+
+    partHitType = self->parts.bodyParts[j].type & 0x1C;
+    refData = self->parts.bodyParts[j].Refs;
+    patchCount = self->parts.bodyParts[j].patchCount;
+    blood128 = self->parts.bloodData[j];
+    part = self->parts.bodyParts[j].part;
+    refData++;
+    qwc = refData->qwc;
+    nextVertCount = refData->vertCount;
+    WaitVif0_0038BD30();
+    *(volatile int*)0x10008020 = qwc;
+    *(volatile int*)0x10008010 = (int)part;
+    *(volatile int*)0x10008000 = 0x101;
+    __asm__ volatile("sync");
+    part += qwc;
+    refData++;
+    for (i = 0; i < patchCount; i++) {
+        vertCount = nextVertCount;
+        WaitVif0_0038BD30();
+        {
+            u_long128* dst;
+            u_long128* src;
+            int n;
+            n = vertCount;
+            src = (u_long128*)0x11004050;
+            dst = (u_long128*)results;
+            while (n) {
+                *dst = *src;
+                n--;
+                src += 2;
+                dst++;
+            }
+        }
+        bloodChars = (unsigned char*)blood128;
+        blood128 += 2;
+        if (i < patchCount - 1) {
+            qwc = refData->qwc;
+            nextVertCount = refData->vertCount;
+            *(volatile int*)0x10008020 = qwc;
+            *(volatile int*)0x10008010 = (int)part;
+            *(volatile int*)0x10008000 = 0x101;
+            __asm__ volatile("sync");
+            part += qwc;
+            refData++;
+        }
+        for (k = 0; k < vertCount; k++) {
+            {
+                float x;
+                float z;
+                z = results[k].z;
+                x = results[k].x;
+                dist = z * z + x * x;
+            }
+            if (dist < 0.04f) {
+                distCalc = 0.25f * results[k].y + AbsZ(dist);
+                if (distCalc < hitInfo->closestDist) {
+                    hitInfo->closestDist = distCalc;
+                    hitInfo->closestY = results[k].y;
+                    hitInfo->closestHitType = partHitType;
+                    hitInfo->closestVert = k;
+                    hitInfo->closestPatch = i;
+                    hitInfo->closestPart = j;
+                }
+                if (distCalc > hitInfo->farthestDist) {
+                    hitInfo->farthestDist = distCalc;
+                    hitInfo->farthestY = results[k].y;
+                    hitInfo->farthestHitType = partHitType;
+                }
+                dist = 200.0f - dist * 16000.0f;
+                distance = F2I(dist);
+                if (distance <= 0) distance = 1;
+                distance += *bloodChars;
+                if (distance > 90) distance = 90;
+                *bloodChars = distance;
+            }
+            bloodChars++;
+        }
+    }
+}
+static inline void merge_flush_func_0038BD30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038BD30 */
+
+/* merge_units: begin func_0038C050 */
+#pragma push /* merge_units */
+/* 0038C050 cMan::BloodHit(bloodHitInfo&, int) - SFOLib man.cc */
+#pragma cplusplus on
+#include "alloc_guard.h"
+#include "canonical_key_copy.h"
+
+
+typedef struct ManParts_0038C050 {
+    Parts_0038BD30 bodyParts[2][32];
+    short manTexID[32];
+    short manTexID2[32];
+    u_long128* bloodData[32];
+    unsigned short manAttribsCount;
+} ManParts_0038C050;
+
+typedef struct cMan_0038C050 {
+    char pad0[0x1EC0];
+    ManParts_0038C050 parts;
+    char pad23C4[0x2C08 - 0x23C4];
+    int bloodSpurt;
+} cMan_0038C050;
+
+extern "C" {
+extern int D_00542D40;
+extern int D_00542D48;
+extern unsigned int D_004937C0[];
+extern unsigned int D_004937D0[];
+extern char D_004BC310[];
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#if 0 /* merge_units */
+void cMan_BloodHitPart(cMan_0038C050* self, bloodHitInfo* hitInfo, int j, int bloodyAll);
+#endif /* merge_units */
+namespace mu_func_0038C050 { extern "C" void cMan_BloodHitPart(cMan_0038C050* self, bloodHitInfo* hitInfo, int j, int bloodyAll); } /* merge_units */
+#define cMan_BloodHitPart mu_func_0038C050::cMan_BloodHitPart /* merge_units */
+
+
+#if 0 /* merge_units */
+void cMan_BloodHitVert(cMan_0038C050* self, bloodHitInfo* hitInfo);
+#endif /* merge_units */
+namespace mu_func_0038C050 { extern "C" void cMan_BloodHitVert(cMan_0038C050* self, bloodHitInfo* hitInfo); } /* merge_units */
+#define cMan_BloodHitVert mu_func_0038C050::cMan_BloodHitVert /* merge_units */
+
+
+}
+
+static inline void WaitVif0_0038C050(void)
+{
+    int a, b, c;
+    while (*(volatile int*)0x10008000 & 0x100) {
+        a = 7;
+        b = 7;
+        asm { div c, a, b }
+    }
+    for (c = *(volatile int*)0x10003800; c & 7; c = *(volatile int*)0x10003800) {
+        __asm__ volatile("vnop");
+        __asm__ volatile("sync");
+    }
+    __asm__ volatile("vnop");
+    __asm__ volatile("sync");
+}
+
+/* VU1 output gather; a separate inline gives n/src/dst the a1..a3 coloring retail has */
+static inline void CopyVerts(u_long128* dst, u_long128* src, int n)
+{
+    while (n) {
+        *dst = *src;
+        n--;
+        src += 2;
+        dst++;
+    }
+}
+
+extern "C" unsigned int cMan_BloodHit(cMan_0038C050* self, bloodHitInfo* hitInfo, int bloodyAll)
+{
+    int bone;
+    u_long128* bonesSrc;
+    u_long128* boneDest;
+    cVector_0038BA80* results;
+    manRefs_0038BA80* refData;
+    unsigned int patchCount;
+    int partHitType;
+    unsigned int hit;
+    int applyBlood;
+    int bloodSpurt;
+    float hitRadSquared;
+    int j;
+    int qwc;
+    int vertCount;
+    int nextVertCount;
+    u_long128* part;
+    unsigned int i;
+    unsigned int blood;
+    unsigned int k;
+    float dist;
+    float distCalc;
+    int bloodQWC;
+
+    boneDest = (u_long128*)0x11004AC0;
+    bonesSrc = (u_long128*)0x70000000;
+    for (bone = 0; bone < 21; bone++) {
+        boneDest[0] = bonesSrc[0];
+        boneDest[1] = bonesSrc[1];
+        boneDest[2] = bonesSrc[2];
+        boneDest[3] = bonesSrc[3];
+        bonesSrc += 4;
+        boneDest += 4;
+    }
+    {
+        int idx = D_00542D40;
+        if (idx != D_00542D48) {
+            unsigned int end = D_004937D0[idx];
+            unsigned int start = D_004937C0[idx];
+            *(volatile int*)0x10008020 = (end - start) >> 4;
+            *(volatile int*)0x10008010 = start;
+            *(volatile int*)0x10008000 = 0x101;
+            __asm__ volatile("sync");
+            D_00542D48 = idx;
+        }
+    }
+    results = (cVector_0038BA80*)0x70000540;
+    hit = 0;
+    bloodSpurt = 0;
+    hitInfo->closestDist = 1e7f;
+    hitInfo->farthestDist = -1e7f;
+    hitRadSquared = hitInfo->hitRadius * hitInfo->hitRadius;
+    for (j = self->parts.manAttribsCount - 1; j >= 0; j--) {
+        refData = self->parts.bodyParts[1][j].Refs;
+        partHitType = self->parts.bodyParts[1][j].type & 0x1C;
+        patchCount = self->parts.bodyParts[1][j].patchCount;
+        part = self->parts.bodyParts[1][j].part;
+        refData++;
+        applyBlood = bloodyAll == 2 || (partHitType < 12 && bloodyAll == 1);
+        if (self->parts.bodyParts[0][j].type & 0x80) applyBlood = 0;
+        if (part && partHitType != 0x1C) {
+            qwc = refData->qwc;
+            nextVertCount = refData->vertCount;
+            WaitVif0_0038C050();
+            *(volatile int*)0x10008020 = qwc;
+            *(volatile int*)0x10008010 = (int)part;
+            *(volatile int*)0x10008000 = 0x101;
+            __asm__ volatile("sync");
+            part += qwc;
+            refData++;
+            for (i = 0; i < patchCount; i++) {
+                WaitVif0_0038C050();
+                vertCount = nextVertCount;
+                blood = 0;
+                CopyVerts((u_long128*)results, (u_long128*)0x11004050, vertCount);
+                if (i < patchCount - 1) {
+                    qwc = refData->qwc;
+                    nextVertCount = refData->vertCount;
+                    *(volatile int*)0x10008020 = qwc;
+                    *(volatile int*)0x10008010 = (int)part;
+                    *(volatile int*)0x10008000 = 0x101;
+                    __asm__ volatile("sync");
+                    part += qwc;
+                    refData++;
+                }
+                for (k = 0; k < vertCount; k++) {
+                    {
+                        float x;
+                        float z;
+                        z = results[k].z;
+                        x = results[k].x;
+                        dist = z * z + x * x;
+                    }
+                    if (dist < hitRadSquared) {
+                        hit = 1;
+                        blood = 1;
+                        distCalc = 0.25f * results[k].y + AbsZ(dist);
+                        if (distCalc < hitInfo->closestDist) {
+                            hitInfo->closestDist = distCalc;
+                            hitInfo->closestY = results[k].y;
+                            hitInfo->closestHitType = partHitType;
+                            hitInfo->closestVert = k;
+                            hitInfo->closestPatch = i;
+                            hitInfo->closestPart = j;
+                        }
+                        if (distCalc > hitInfo->farthestDist) {
+                            hitInfo->farthestDist = distCalc;
+                            hitInfo->farthestY = results[k].y;
+                            hitInfo->farthestHitType = partHitType;
+                        }
+                        if (applyBlood) break;
+                    }
+                }
+#if !REGION_PAL
+                if (blood && applyBlood) {
+                    bloodSpurt = 1;
+                    if (!self->parts.bloodData[j]) {
+                        bloodQWC = self->parts.bodyParts[0][j].patchCount * 2;
+                        {
+                            void* p;
+                            {
+                                AllocGuard guard;
+                                p = cMemMan_Allocate(0, bloodQWC * 16, D_004BC310, REGION_KSEL(0xB24, 0xb2b));
+                            }
+                            self->parts.bloodData[j] = (u_long128*)p;
+                        }
+                        ckc_qzero(self->parts.bloodData[j], bloodQWC);
+                    }
+                    cMan_BloodHitPart(self, hitInfo, j, bloodyAll);
+                    break;
+                }
+#endif
+            }
+        }
+    }
+    if (hit) {
+        cMan_BloodHitVert(self, hitInfo);
+        if (bloodSpurt) self->bloodSpurt = 1;
+        return hitInfo->closestHitType;
+    }
+    return 0;
+}
+#undef cMan_BloodHitPart /* merge_units */
+#undef cMan_BloodHitVert /* merge_units */
+static inline void merge_flush_func_0038C050(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0038C050 */

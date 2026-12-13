@@ -4021,8 +4021,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/man_8.c",
-  "line": 1142,
+  "file": "src/Libs/SFOLib/Source/man_2.c",
+  "line": 4019,
   "before": [
    "                            hitInfo->farthestY = results[k].y;",
    "                            hitInfo->farthestHitType = partHitType;",
@@ -4053,8 +4053,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/man_8.c",
-  "line": 1160,
+  "file": "src/Libs/SFOLib/Source/man_2.c",
+  "line": 4037,
   "before": [
    "                        }",
    "                        ckc_qzero(self->parts.bloodData[j], bloodQWC);",

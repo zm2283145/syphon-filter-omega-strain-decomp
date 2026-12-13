@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## man_8 joined into man_2 (claude-tool-1, 2026-12-13)
+
+Libs/SFOLib/Source/man goes from 4 to 3 units. region_retarget used to refuse this join: KOR hunk 1063 appends Korean-only blocks after man_2's last block and has no after-context. The hunk is now placed as a `block insert` (docs/region_retarget.md). US, PAL and Korean results and both replays are unchanged. The from-scratch round trip of the affected files passes.
+
 ## humanCollision join; three more merge_units fixes (claude-merge-4)
 
 Three `tools/merge_units.py` fixes. Each changes only the merged text, and every join still has to pass the byte check.

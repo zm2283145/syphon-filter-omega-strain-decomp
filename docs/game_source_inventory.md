@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| claude-merge-6: legacy main/game moved into game | 271 | 211 | 60 | 493 | 222 |
 | collision join (claude-merge-5) | 271 | 214 | 57 | 483 | 212 |
 | playerControls join (claude-merge-5) | 271 | 214 | 57 | 484 | 213 |
 | weapon join (claude-merge-5) | 271 | 214 | 57 | 485 | 214 |
@@ -574,12 +575,12 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/game_11.c`
 - `src/SFOGame/Source/game_13.c`
 - `src/SFOGame/Source/game_12.c`
-- `src/main/game/game_5.c`
-- `src/main/game/game.c`
-- `src/main/game/game_6.c`
-- `src/main/game/game_7.c`
-- `src/main/game/game_2.c`
-- `src/main/game/game_3.c`
+- `src/SFOGame/Source/game_3.c`
+- `src/SFOGame/Source/game_4.c`
+- `src/SFOGame/Source/game_5.c`
+- `src/SFOGame/Source/game_6.c`
+- `src/SFOGame/Source/game_7.c`
+- `src/SFOGame/Source/game_8.c`
 
 ### SFOGame/Source/gameCamera
 

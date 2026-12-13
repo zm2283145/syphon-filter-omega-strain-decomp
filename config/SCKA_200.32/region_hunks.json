@@ -392643,7 +392643,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 2,
   "before": [
    "/*"
@@ -392672,7 +392672,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 31,
   "before": [
    "struct Q_0013BD40 { int a; int b; int c; int d; };",
@@ -392710,7 +392710,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 37,
   "before": [
    "namespace mu_game_13BD40 { extern \"C\" void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, void* s); } /* merge_units */",
@@ -392747,7 +392747,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 73,
   "before": [
    "    String_Dtor(&q, 0);",
@@ -392779,7 +392779,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 78,
   "before": [
    "#undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */",
@@ -392879,13 +392879,13 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/game: 5 files, 0013C130-0013C2F0"
+   " * main/game: 14 files, 0013BCB0-0013BF00"
   ],
   "new": [
    " * main/game: 14 files, 0013BCB0-0013BF00"
@@ -392908,7 +392908,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 148,
   "before": [
    "#include \"tree_node_free.h\"",
@@ -392942,7 +392942,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 151,
   "before": [
    "#pragma pop /* merge_units */",
@@ -393070,7 +393070,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 260,
   "before": [
    "static const unsigned int dat_00489C00[2] = { 0 };",
@@ -393106,7 +393106,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 336,
   "before": [
    "static inline int ItEq(void* a, It_0013C270* b) { return a == b->n; }",
@@ -393142,7 +393142,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_3.c",
+  "file": "src/SFOGame/Source/game_8.c",
   "line": 345,
   "before": [
    "",
@@ -393178,7 +393178,7 @@
   ]
  },
  {
-  "file": "src/main/game/game_6.c",
+  "file": "src/SFOGame/Source/game_5.c",
   "line": 1,
   "before": [],
   "old": [],

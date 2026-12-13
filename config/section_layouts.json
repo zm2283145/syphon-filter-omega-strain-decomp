@@ -17,7 +17,7 @@
       "D_004988B8"
     ]
   },
-  "main/game/game_5": {
+  "SFOGame/Source/game_3": {
     "merge_data/d_0049AB70": [
       "D_0049AB70",
       "D_0049AB90"
@@ -1162,7 +1162,7 @@
       "D_004DAE50"
     ]
   },
-  "main/game/game_6": {
+  "SFOGame/Source/game_5": {
     "merge_data/d_0049AE10": [
       "D_0049AE10"
     ],
@@ -1703,7 +1703,7 @@
       "section:8:.rodata"
     ]
   },
-  "main/game/game_7": {
+  "SFOGame/Source/game_6": {
     "merge_data/d_0049ADF0": [
       "@153"
     ],
@@ -1777,7 +1777,7 @@
       "D_004BB680"
     ]
   },
-  "main/game/game_2": {
+  "SFOGame/Source/game_7": {
     "merge_data/d_0049AD10": [
       "D_0049AD10",
       "D_0049AD30",
@@ -1920,7 +1920,7 @@
       "@14"
     ]
   },
-  "main/game/game_3": {
+  "SFOGame/Source/game_8": {
     "merge_data/d_00489BF8": [
       "dat_00489BF8",
       "dat_00489C00"

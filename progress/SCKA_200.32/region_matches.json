@@ -465,7 +465,7 @@
   {
    "name": "std_vector_pod_int_insert",
    "symbol": "std_vector_pod_int_insert",
-   "unit": "main/game/game_5",
+   "unit": "SFOGame/Source/game_3",
    "region_address": "0x001396C0",
    "us_address": "0x00139200",
    "size": 1200,
@@ -474,7 +474,7 @@
   {
    "name": "std_vector_pod_int_reserve",
    "symbol": "std_vector_pod_int_reserve",
-   "unit": "main/game/game_5",
+   "unit": "SFOGame/Source/game_3",
    "region_address": "0x00139B70",
    "us_address": "0x001396D0",
    "size": 576,
@@ -7798,6 +7798,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/game_3",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/game_9",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8075,12 +8081,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/func_002886D0",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/game/game_5",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -10299,7 +10299,7 @@
   {
    "region_address": "0x004A7B90",
    "size": 13,
-   "unit": "main/game/game_5",
+   "unit": "SFOGame/Source/game_3",
    "owner": "std_list_deleter_cHogFile_erase_listdeleter_listdeleter",
    "align": 8
   },

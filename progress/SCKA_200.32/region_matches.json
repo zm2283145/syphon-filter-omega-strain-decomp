@@ -2094,7 +2094,7 @@
   {
    "name": "PtrVector_Erase_2939D0",
    "symbol": "PtrVector_Erase_2939D0",
-   "unit": "main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0",
+   "unit": "SFOGame/Source/GuiAgentLoad_2",
    "region_address": "0x00295A80",
    "us_address": "0x002939D0",
    "size": 272,
@@ -2103,7 +2103,7 @@
   {
    "name": "Vector_Insert_293AF0",
    "symbol": "Vector_Insert_293AF0",
-   "unit": "main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0",
+   "unit": "SFOGame/Source/GuiAgentLoad_2",
    "region_address": "0x00295B90",
    "us_address": "0x00293AF0",
    "size": 1200,
@@ -7426,6 +7426,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiAgentLoad_2",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiAgentModify",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8089,12 +8095,6 @@
    "unit": "lib/libezctl/libezctl",
    "region_address": "0x003645E0",
    "size": 184
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0",
-   "region_address": "0x0012F7A0",
-   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",

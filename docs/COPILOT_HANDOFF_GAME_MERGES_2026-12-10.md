@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Two name-guessed legacy files moved to their files by position (claude-merge-6)
+
+`main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0` is `SFOGame/Source/GuiAgentLoad_2` (right after GuiAgentLoad.cc's range; GuiSaveAgentWidget.cc is at 0x441270) and `main/message/message_464790` is `SFOGame/Source/GuiEndGameStatistics_2` (right after the GuiEndGameStatistics part; message.cc is at 0x3C8AD0). Paths only; byte-identical build.
+
 ## Single-file legacy folders moved into their original files (claude-merge-6)
 
 GuiPersonnelScreen (now `SFOGame/Source/GuiPersonnelScreen`; tu_ranges line corrected to 0x356810-0x357124, the old 0x357150-0x35736C range was libinsck code), GuiMissionStatList -> `GuiMissionStatistics_2`, GuiFrontendCanvas -> `gameCanvas_2`, group_3976D0 -> `Libs/SFOLib/Source/gameobj_3`. Each by DWARF or by position as the template tail of its file. The legacy rows `main/GuiMissionStatList`, `main/GuiFrontendCanvas` and `main/group` leave the inventory (their files are parts of those modules now).

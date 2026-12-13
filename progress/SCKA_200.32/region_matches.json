@@ -5676,7 +5676,7 @@
   {
    "name": "std_vector_imp_EnumField_erase",
    "symbol": "std_vector_imp_EnumField_erase",
-   "unit": "main/scriptManager/scriptManager",
+   "unit": "Libs/SFOLib/Source/scriptManager_2",
    "region_address": "0x00408B10",
    "us_address": "0x003E3480",
    "size": 456,
@@ -5730,7 +5730,7 @@
   {
    "name": "cKeyframeAnimation_float_Update",
    "symbol": "cKeyframeAnimation_float_Update",
-   "unit": "main/interface_model/interface_model_4",
+   "unit": "Libs/SFOLib/Source/interface_model_6",
    "region_address": "0x00419500",
    "us_address": "0x003F3E70",
    "size": 328,
@@ -7102,6 +7102,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/interface_model_6",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/manUtils",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -7169,6 +7175,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/scriptManager_10",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/scriptManager_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -8111,18 +8123,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/guiMLTextWidget/guiMLTextWidget",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/interface_model/interface_model_4",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/scriptManager/scriptManager",
    "region_address": "0x0012F7A0",
    "size": 120
   }

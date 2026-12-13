@@ -390164,7 +390164,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 2,
   "before": [
    "/*"
@@ -390193,7 +390193,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 41,
   "before": [
    "extern \"C\" void std_tree_pair_int_value_compare_insert_one_pairR_5(PendingTransferInsertResult* result, RbTree* tree,",
@@ -390227,7 +390227,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 56,
   "before": [
    " * until real names are known.",
@@ -390259,7 +390259,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 58,
   "before": [
    "",
@@ -390294,7 +390294,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 72,
   "before": [
    "        std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);",
@@ -390328,7 +390328,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 75,
   "before": [
    "        tree->leftmost = &tree->root;",
@@ -390617,13 +390617,13 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/NetObjectMgr: 2 files, 0042F510-0042F720"
+   " * main/NetObjectMgr: 25 files, 0042F2C0-004304F0"
   ],
   "new": [
    " * main/NetObjectMgr: 25 files, 0042F2C0-004304F0"
@@ -390646,7 +390646,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 334,
   "before": [
    "#undef std_tree_pair_int_value_compare_alloc_void_2 /* merge_units */",
@@ -390680,7 +390680,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 338,
   "before": [
    "/* merge_units: end std_tree_pair_int_value_compare_destroy_nodeP_7 */",
@@ -390714,7 +390714,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 339,
   "before": [
    "",
@@ -390748,7 +390748,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 342,
   "before": [
    "#pragma cplusplus on",
@@ -390787,7 +390787,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 345,
   "before": [
    "#include \"transfer_tree_allocator.h\"",
@@ -390827,7 +390827,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 352,
   "before": [
    "",
@@ -390861,7 +390861,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 355,
   "before": [
    "    RbTree* tree, ObjectAllocator::Node* parent, int left, int first,",
@@ -390902,7 +390902,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 366,
   "before": [
    "    ObjectAllocator::release(node, pool, flags, file, line);",
@@ -390939,7 +390939,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 370,
   "before": [
    "",
@@ -390974,7 +390974,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 376,
   "before": [
    "    ObjectAllocator::deallocate(allocator, node, count);",
@@ -391008,7 +391008,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 378,
   "before": [
    "} /* merge_units */",
@@ -391042,7 +391042,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 380,
   "before": [
    "#undef opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
@@ -391076,7 +391076,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 389,
   "before": [
    "    return self + 4;",
@@ -391108,7 +391108,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 382,
   "before": [
    "static inline void merge_flush_func_004304F0(void) {} /* merge_units */",
@@ -391563,7 +391563,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 805,
   "before": [
    "}",
@@ -391731,7 +391731,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 935,
   "before": [
    "        R1Tree_31660* t = &o->tree;",
@@ -391763,7 +391763,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 937,
   "before": [
    "            R1TreeDtor_31660(t);",
@@ -391792,7 +391792,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
   "line": 940,
   "before": [
    "    }",
@@ -391816,7 +391816,7 @@
   ]
  },
  {
-  "file": "src/main/collision/collision.c",
+  "file": "src/Libs/SFOLib/Source/collision_3.c",
   "line": 2,
   "before": [
    "/*"
@@ -391845,7 +391845,7 @@
   ]
  },
  {
-  "file": "src/main/collision/collision.c",
+  "file": "src/Libs/SFOLib/Source/collision_3.c",
   "line": 662,
   "before": [
    "/* cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrixR_cSphereR: recursive per-actor LOS candidate gather (child walk of cCollisionModelList_CollectFaces_MainCode_cArrayR_cRayMatrixR_int) */",
@@ -391879,7 +391879,7 @@
   ]
  },
  {
-  "file": "src/main/collision/collision.c",
+  "file": "src/Libs/SFOLib/Source/collision_3.c",
   "line": 697,
   "before": [
    "extern \"C\" {",
@@ -391913,7 +391913,7 @@
   ]
  },
  {
-  "file": "src/main/collision/collision.c",
+  "file": "src/Libs/SFOLib/Source/collision_3.c",
   "line": 766,
   "before": [
    "            if (Live(node) && !Has(&self->list, node)) {",
@@ -391947,7 +391947,7 @@
   ]
  },
  {
-  "file": "src/main/collision/collision.c",
+  "file": "src/Libs/SFOLib/Source/collision_3.c",
   "line": 772,
   "before": [
    "                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR((CtMeshS*)cCollisionModelMaster_GetData(sh->mesh), (CtOut*)&s1, (CtBox*)&bx);",
@@ -391981,7 +391981,7 @@
   ]
  },
  {
-  "file": "src/main/collision/collision.c",
+  "file": "src/Libs/SFOLib/Source/collision_3.c",
   "line": 835,
   "before": [
    "#undef nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP /* merge_units */",
@@ -394869,7 +394869,7 @@
   ]
  },
  {
-  "file": "src/main/interface_model/interface_model_4.c",
+  "file": "src/Libs/SFOLib/Source/interface_model_6.c",
   "line": 2,
   "before": [
    "/*"
@@ -394898,8 +394898,8 @@
   ]
  },
  {
-  "file": "src/main/interface_model/interface_model_4.c",
-  "line": 110,
+  "file": "src/Libs/SFOLib/Source/interface_model_6.c",
+  "line": 112,
   "before": [
    "        }",
    "    }",
@@ -394932,8 +394932,8 @@
   ]
  },
  {
-  "file": "src/main/interface_model/interface_model_4.c",
-  "line": 125,
+  "file": "src/Libs/SFOLib/Source/interface_model_6.c",
+  "line": 127,
   "before": [
    "#pragma pop",
    "",
@@ -394966,8 +394966,8 @@
   ]
  },
  {
-  "file": "src/main/interface_model/interface_model_4.c",
-  "line": 135,
+  "file": "src/Libs/SFOLib/Source/interface_model_6.c",
+  "line": 137,
   "before": [
    "/* merge_units: begin std_vector_deleter_cKeyframe_cXyz_dtor */",
    "#pragma push /* merge_units */",
@@ -395000,8 +395000,8 @@
   ]
  },
  {
-  "file": "src/main/interface_model/interface_model_4.c",
-  "line": 145,
+  "file": "src/Libs/SFOLib/Source/interface_model_6.c",
+  "line": 147,
   "before": [
    "/* merge_units: begin std_vector_deleter_cKeyframe_tRGB_dtor */",
    "#pragma push /* merge_units */",
@@ -395030,8 +395030,8 @@
   ]
  },
  {
-  "file": "src/main/interface_model/interface_model_4.c",
-  "line": 148,
+  "file": "src/Libs/SFOLib/Source/interface_model_6.c",
+  "line": 150,
   "before": [
    "",
    "/* Destroy a vector: destroy elements, free the buffer, optionally delete. */",
@@ -395195,7 +395195,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/materialProperties/materialProperties_2.c",
+  "file": "src/Libs/SFOLib/Source/materialProperties_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -395224,7 +395224,7 @@
   ]
  },
  {
-  "file": "src/main/materialProperties/materialProperties_2.c",
+  "file": "src/Libs/SFOLib/Source/materialProperties_2.c",
   "line": 153,
   "before": [
    "    }",

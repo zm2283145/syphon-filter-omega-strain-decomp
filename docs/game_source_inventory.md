@@ -13,6 +13,7 @@
 | merge_units text fixes; particle and xlib joins | 271 | 214 | 57 | 496 | 225 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
 | manUtils | 271 | 214 | 57 | 495 | 224 |
+| claude-merge-6: legacy SFOLib tails moved | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/ska moved into ska | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/human moved into human | 271 | 211 | 60 | 493 | 222 |
 | claude-merge-6: legacy main/game moved into game | 271 | 211 | 60 | 493 | 222 |
@@ -357,7 +358,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/collision_12.c`
 - `src/Libs/SFOLib/Source/collision_5.c`
 - `src/Libs/SFOLib/Source/collision_4.c`
-- `src/main/collision/collision.c`
+- `src/Libs/SFOLib/Source/collision_3.c`
 
 ### Libs/SFOLib/Source/dmaman
 
@@ -428,8 +429,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/interface_model_3.c`
 - `src/Libs/SFOLib/Source/interface_model_10.c`
 - `src/Libs/SFOLib/Source/interface_model_5.c`
-- `src/main/interface_model/interface_model.c`
-- `src/main/interface_model/interface_model_4.c`
+- `src/Libs/SFOLib/Source/interface_model_4.c`
+- `src/Libs/SFOLib/Source/interface_model_6.c`
 
 ### Libs/SFOLib/Source/man
 
@@ -445,8 +446,8 @@ The current map also has **203** separate static-initializer stubs and **520** u
 ### Libs/SFOLib/Source/materialProperties
 
 - `src/Libs/SFOLib/Source/materialProperties.c`
-- `src/main/materialProperties/materialProperties_2.c`
-- `src/main/materialProperties/materialProperties.c`
+- `src/Libs/SFOLib/Source/materialProperties_2.c`
+- `src/Libs/SFOLib/Source/materialProperties_3.c`
 
 ### Libs/SFOLib/Source/MemCard
 
@@ -475,14 +476,14 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/Libs/SFOLib/Source/NetObj.c`
 - `src/Libs/SFOLib/Source/NetObj_5.c`
 - `src/Libs/SFOLib/Source/NetObj_3.c`
-- `src/main/NetObj/NetObj_4.c`
+- `src/Libs/SFOLib/Source/NetObj_2.c`
 
 ### Libs/SFOLib/Source/NetObjectMgr
 
 - `src/main/NetObjectMgr/NetObjectMgr.c`
 - `src/Libs/SFOLib/Source/NetObjectMgr.c`
 - `src/Libs/SFOLib/Source/NetObjectMgr_2.c`
-- `src/main/NetObjectMgr/NetObjectMgr_2.c`
+- `src/Libs/SFOLib/Source/NetObjectMgr_3.c`
 
 ### Libs/SFOLib/Source/NPCInfoObject
 
@@ -504,7 +505,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 - `src/Libs/SFOLib/Source/scriptManager.c`
 - `src/Libs/SFOLib/Source/scriptManager_10.c`
-- `src/main/scriptManager/scriptManager.c`
+- `src/Libs/SFOLib/Source/scriptManager_2.c`
 
 ### Libs/SFOLib/Source/ska
 

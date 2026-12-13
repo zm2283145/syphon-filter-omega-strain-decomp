@@ -40,6 +40,19 @@ in order, and the report names the case used for each hunk:
 | `rewritten` | The merge changed the hunk's own lines, for example `#undef X /* merge_units */` before a macro redefinition, or a duplicate declaration under `#if 0`. | The new text becomes the merged text of the same span. |
 | `layered context`, `position` | The hunk is not found in the base file with its own context, because a later layer (usually a Korean edit) rewrote the lines around it. `region_hunks.py` only finds it with those edits undone. | Aligns the hunk's lines with the base file. Lines that match a surviving base line are kept with their manifest text. Lines the merge deleted are dropped. Lines the merge inserted are placed directly after the previous surviving line. Lines from the other layer are kept. `position` means only `file` and `line` changed. |
 | `header`, `whole file` | Korean hunks were recorded in a tree that had already run merge_units. | `header`: the ` * <unit>: N files, A-B` header line takes the new header. `whole file`: a hunk that creates a whole merged file takes the whole new file. |
+| `block insert` | The hunk appends whole merge_units blocks after a block end marker and has no after-context: a region-only block at the end of a part file (KOR 1063 in `man_2.c`, 854 in `guiWidget_3.c`). After a join, merge_units may rewrite the blocks (blank lines, `#if 0` wrappers, regenerated `#undef`/flush lines) and the end of the block before them, and the next part's first block follows. | Finds the blocks by their begin/end labels, nearest the mapped position, so a block with the same label as the block after it is still found. The new lines are the merged text of the blocks. The before-context is rebuilt from the merged file. The after-context is the next block's opening lines, cut before any `#include "region.h"` line. |
+| `merge lines`, `merge lines dropped` | The hunk only inserts merge_units bookkeeping lines (call macros, `#if 0` wrappers, `#undef`s that a region-only block made necessary), and the rebuilt contexts do not match. | The hunk's lines become the generated lines that the merged file now has between the surviving lines around it. `merge lines dropped`: the new merge no longer writes them. The hunk then becomes an empty insertion that keeps its place and replays as `already`. Code lines in that gap are refused. |
+| `layer context`, `layer moved`, ... | A layered hunk (a PAL hunk under Korean edits) whose `layered context` alignment does not hold up in its own layer. For example, merge_units put an `#undef X /* merge_units */` inside a Korean `#else` branch next to the PAL hunk (PAL 51 and 54 in `MovieSubtitles_2.c`). | The hunk is retargeted again, in the old and new files with the later layers' hunks undone (the Korean hunks as at the base and as already retargeted). Its context is then its own layer's text. `line` stays a merged-file line. The case after `layer` is the one used in that view. |
+
+**Order and own-moment context.** The tool retargets the Korean manifest before the PAL
+one, and each manifest last hunk first. This way the hunks that apply after a hunk are
+already in their final form when it is placed. The `rewritten`, `block insert` and
+`merge lines` cases take context lines from the merged file, which also holds those later
+changes. Their `before` and `after` are therefore taken from the merged file with the
+later changes undone, which is the text a replay from the base sources sees. `after_new`
+(everything applied) stays the merged file's text. For example, KOR 1577 (`xlib_5.c`,
+merged into `xlib_4.c`) has KOR 1578's deleted line in its after-context. If nothing
+later lies near the hunk, the result is the same as before.
 
 **Refusals.** If merged units have different region compiler overrides (for example
 KOR `AgentData_9` with mw38), the tool writes nothing and stops. The same happens if
@@ -56,6 +69,12 @@ file that was already merged is merged again, text after its last
 way, check the merged file and add the lost text back by hand. Then point the hunk at
 it, or skip the module.
 
+Further refusals: a `block insert` whose blocks are not found or not delimited in the merged
+file; a block insert or `merge lines` span that contains a change of its own layer or a
+later one (that text would be replayed twice); two `merge lines` hunks that take the
+same lines; a layered hunk that cannot be found in its own layer's view; and, for the
+merged-file cases, a later change inside the hunk's own lines.
+
 **Not rewritten.** `progress/<serial>/report.json` is not touched;
 `region_progress.py` regenerates it.
 
@@ -64,8 +83,15 @@ file before the merge.
 
 **Check layered hunks.** A merge can insert lines into another region's edit, for
 example `#undef X /* merge_units */` lines that belong to a Korean block next to a PAL
-hunk. A `layered context` hunk can then get lines that `region_hunks.py` does not see
-once the Korean edits are undone. The apply dry run shows such a hunk as `apply`
-instead of `already`. Remove the extra lines from its `after`/`after_new` by hand and
-run the dry run again. In the orph2 merges this happened once, in PAL hunk 413
-(GuiKeyboard).
+hunk. The tool now checks every `layered context` result against the merged file and its
+own layer's view of it (the later layers' hunks undone). If neither holds the hunk, the
+tool places it in that view (`layer ...`) or refuses it. Hand edits like the one in
+the orph2 merges (PAL hunk 413, GuiKeyboard) are no longer needed. Still run the apply dry
+runs: a hunk shown as `apply` instead of `already` means the manifests are stale.
+
+**From-scratch check.** The dry runs only show that each hunk is present in the tree. To
+check that the manifests still rebuild the regional text, undo the Korean and then the PAL
+hunks of the affected files (`region_retarget.revert`), apply both manifests to that text
+with `region_hunks.py apply` in a scratch root, and compare the result with the tree, before
+and after the join. Hunk `old`/`new` contents should be the same, apart from
+`/* merge_units */` lines and the merged-file cases above.

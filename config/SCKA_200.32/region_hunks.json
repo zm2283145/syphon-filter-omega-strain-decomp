@@ -198473,7 +198473,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_12.c",
+  "file": "src/SFOGame/Source/game_3.c",
   "line": 80,
   "before": [
    "#pragma pop",
@@ -199431,7 +199431,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_12.c",
+  "file": "src/SFOGame/Source/game_3.c",
   "line": 2,
   "before": [
    "/*"
@@ -199440,7 +199440,7 @@
    " * main/game: 2 files, 00138C60-00138DA0"
   ],
   "new": [
-   " * SFOGame/Source/game: 10 files, 001387C0-00138C60"
+   " * SFOGame/Source/game: 15 files, 001387C0-00139060"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -199460,8 +199460,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_12.c",
-  "line": 183,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 185,
   "before": [
    "#pragma cplusplus on",
    "#include \"object_list_erase_range.h\"",
@@ -199492,8 +199492,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_12.c",
-  "line": 194,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 196,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -199520,8 +199520,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_12.c",
-  "line": 197,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 199,
   "before": [
    "",
    "/* Erase one node from a linked list. */",

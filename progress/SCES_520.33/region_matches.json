@@ -5188,12 +5188,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/game_12",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/game_13",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -5201,6 +5195,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/game_2",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/game_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7335,6 +7335,13 @@
    "size": 13,
    "unit": "SFOGame/Source/game_11",
    "owner": "cGameSystem_InitAgentData",
+   "align": 8
+  },
+  {
+   "region_address": "0x004A1FF0",
+   "size": 13,
+   "unit": "SFOGame/Source/game_3",
+   "owner": "std_list_deleter_cHogFile_erase_listdeleter_listdeleter",
    "align": 8
   },
   {

@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## game_3 joined into game_12 (claude-merge-6)
+
+After the move, the former legacy `main/game/game_5` (now `game_3`, 0x139060) is address-adjacent to `game_12` (0x1387C0) in the same module; `merge_units` joins them (byte-identical, regional manifests via `region_retarget`). The other game pairs stay split: data anchors (game_11, game_4, game_5) and illegal function overloading (game_13, game_12 + game_6, game_8).
+
 ## Two name-guessed legacy files moved to their files by position (claude-merge-6)
 
 `main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0` is `SFOGame/Source/GuiAgentLoad_2` (right after GuiAgentLoad.cc's range; GuiSaveAgentWidget.cc is at 0x441270) and `main/message/message_464790` is `SFOGame/Source/GuiEndGameStatistics_2` (right after the GuiEndGameStatistics part; message.cc is at 0x3C8AD0). Paths only; byte-identical build.

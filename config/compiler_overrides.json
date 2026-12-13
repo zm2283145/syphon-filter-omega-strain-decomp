@@ -1108,7 +1108,6 @@
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
   "main/libmpeg/libmpeg": "cwps2-3.0b38",
   "lib/libcdvd/libcdvd_2": "ee-gcc2.9-991111",
-  "SFOGame/Source/game_3": "cwps2-3.0b50",
   "SFOGame/Source/player_5": "cwps2-3.0b50",
   "SFOGame/Source/human_9": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_15": "cwps2-3.0b38",
@@ -1161,7 +1160,6 @@
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",
   "SFOGame/Source/game_11": "cwps2-3.0b38",
-  "SFOGame/Source/game_12": "cwps2-3.0b38",
   "SFOGame/Source/game_13": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_5": "cwps2-3.0b38",
   "SFOGame/Source/gameGobjController": "cwps2-3.0b38",
@@ -1514,5 +1512,6 @@
   "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/NetMsgThrottle_2": "cwps2-3.0b38",
-  "SFOGame/Source/NetMsgThrottle_3": "cwps2-3.0b38"
+  "SFOGame/Source/NetMsgThrottle_3": "cwps2-3.0b38",
+  "SFOGame/Source/game_3": "cwps2-3.0b50"
 }

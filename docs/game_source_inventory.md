@@ -33,6 +33,7 @@
 | claude-tool-1: MemCard_5 into MemCard_3 | 271 | 214 | 57 | 487 | 216 |
 | claude-attr-1: AgentData tail orphans | 271 | 213 | 58 | 489 | 218 |
 | claude-attr-1: gameobj, GuiSlideShow, NetMsgThrottle orphans | 271 | 211 | 60 | 493 | 222 |
+| claude-merge-6: game_3 into game_12 | 268 | 206 | 62 | 492 | 224 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -46,7 +47,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 119 | 32 | 290 |
+| SFOGame | 119 | 32 | 289 |
 | SFOLib | 72 | 28 | 182 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 1 | 0 | 1 |
@@ -67,7 +68,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
 | `SFOGame/Source/human` | 55 | 27 |
-| `SFOGame/Source/game` | 28 | 13 |
+| `SFOGame/Source/game` | 28 | 12 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 11 |
@@ -573,7 +574,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 - `src/SFOGame/Source/game_9.c`
 - `src/SFOGame/Source/game_11.c`
 - `src/SFOGame/Source/game_13.c`
-- `src/SFOGame/Source/game_12.c`
 - `src/SFOGame/Source/game_3.c`
 - `src/SFOGame/Source/game_4.c`
 - `src/SFOGame/Source/game_5.c`

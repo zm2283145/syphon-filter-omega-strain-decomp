@@ -11,15 +11,20 @@ builds and proprietary compilers are not distributed here.
 
 ## Status
 
-**The US executable rebuilds byte for byte.** All three releases match their
-tracked code. PAL and Korea are verified function by function, not yet by
-comparing complete linked executables.
+**Only the US executable has been rebuilt byte for byte.** The regional
+tracker includes functions missed by the original US-derived list. ELF
+coverage counts verified ranges, not an independent link.
 
-| Release and report | Tracked functions matched | Matched data (US-weighted bytes) |
+| Release and report | Tracked functions matched | Matched data (US weighted; PAL/Korea physical) |
 | --- | ---: | ---: |
 | [US · SCUS_972.64](progress/report.json) | 14,348 / 14,348 | 339,664 / 339,664 (100%) |
-| [PAL · SCES_520.33](progress/SCES_520.33/report.json) | 14,342 / 14,342 | 335,158 / 339,664 (98.67%) |
-| [Korea · SCKA_200.32](progress/SCKA_200.32/report.json) | 14,342 / 14,342 | 335,012 / 339,664 (98.63%) |
+| [PAL · SCES_520.33](progress/SCES_520.33/report.json) | 14,384 / 14,388 | 344,688 / 344,688 (100%) |
+| [Korea · SCKA_200.32](progress/SCKA_200.32/report.json) | 14,368 / 14,415 | 345,952 / 345,952 (100%) |
+
+| ELF inventory | Verified bytes | Unmatched functions | Unverified bytes (code + possible padding + data) |
+| --- | ---: | ---: | ---: |
+| [PAL](progress/SCES_520.33/image_inventory.json) | 4,099,644 / 4,103,336 (99.91%) | 4 | 3,636 + 56 + 0 = 3,692 |
+| [Korea](progress/SCKA_200.32/image_inventory.json) | 4,108,292 / 4,127,400 (99.54%) | 47 | 18,648 + 460 + 0 = 19,108 |
 
 The US count includes `_copyRefImage`: raw objdiff marks it partial because
 of how relocations are represented, but its linked bytes match retail.
@@ -28,8 +33,12 @@ and are linked but excluded from the tracked count.
 
 The [regional reports](docs/region_progress.md) combine shared code with
 separately compiled regional variants. Each excludes six US functions absent
-from that release. Data is weighted by the US inventory, so a remaining score
-gap is not a count of differing bytes in a regional executable.
+from that release. PAL and Korea count each verified address once against
+their own retail image. Unassigned gaps, including possible padding, count
+as unverified, not proven differences. PAL and Korean data, including the software-key objects, match the retail
+images. The key words are generated locally and are not committed. The previous US-weighted comparisons
+remain available for [PAL](progress/SCES_520.33/us_weighted_report.json)
+and [Korea](progress/SCKA_200.32/us_weighted_report.json).
 
 The [script inventory and recovery instructions](src/gamedata/README.md)
 cover all 139 US, 143 PAL and 142 Korean scripts. The [component reports](docs/component_progress.md)

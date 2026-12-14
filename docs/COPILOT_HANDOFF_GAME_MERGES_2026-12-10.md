@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GobjMan parts joined (overloading strategy) (claude-merge-6)
+
+GobjMan_2 joined with merge_units' namespace strategy for illegal function overloading (byte-identical; see docs/merge_units.md, m6).
+
 ## merge_units: namespaces for C-linkage prototype conflicts; materialProperties_3 joined (claude-merge-6)
 
 materialProperties_3 joined with merge_units' namespace strategy for illegal function overloading (byte-identical; see docs/merge_units.md, m6).

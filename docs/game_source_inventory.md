@@ -43,6 +43,7 @@
 | claude-merge-6: humanLadder in one file | 267 | 206 | 61 | 487 | 220 |
 | claude-merge-6: envSettings counted as its own module | 268 | 207 | 61 | 488 | 220 |
 | claude-merge-6: overloading strategy, materialProperties | 268 | 207 | 61 | 487 | 219 |
+| claude-merge-6: GobjMan (overloading strategy) | 268 | 207 | 61 | 486 | 218 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -57,7 +58,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 121 | 31 | 290 |
-| SFOLib | 72 | 28 | 177 |
+| SFOLib | 72 | 28 | 176 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -67,8 +68,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 207 |
 | 2 | 15 |
-| 3 | 15 |
-| 4–5 | 20 |
+| 3 | 16 |
+| 4–5 | 19 |
 | 6–9 | 6 |
 | 10 or more | 5 |
 
@@ -97,7 +98,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/humanCollision` | 9 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
-| `Libs/SFOLib/Source/GobjMan` | 4 | 4 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 4 |
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
@@ -109,6 +109,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/humanAnimData` | 7 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
+| `Libs/SFOLib/Source/GobjMan` | 4 | 3 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/man` | 8 | 3 |
@@ -388,7 +389,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### Libs/SFOLib/Source/GobjMan
 
 - `src/Libs/SFOLib/Source/GobjMan.c`
-- `src/Libs/SFOLib/Source/GobjMan_2.c`
 - `src/Libs/SFOLib/Source/GobjMan_10.c`
 - `src/Libs/SFOLib/Source/GobjMan_4.c`
 

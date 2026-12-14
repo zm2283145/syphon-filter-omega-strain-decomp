@@ -4390,7 +4390,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/GobjMan_2",
+   "unit": "Libs/SFOLib/Source/GobjMan",
    "region_address": "0x0012F7A0",
    "size": 120
   },

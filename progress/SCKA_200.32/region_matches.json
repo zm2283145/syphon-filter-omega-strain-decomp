@@ -5946,7 +5946,7 @@
   {
    "name": "cBaseObjList_Purge",
    "symbol": "cBaseObjList_Purge",
-   "unit": "Libs/SFOLib/Source/GobjMan_2",
+   "unit": "Libs/SFOLib/Source/GobjMan",
    "region_address": "0x00430F20",
    "us_address": "0x0040B510",
    "size": 432,
@@ -5955,7 +5955,7 @@
   {
    "name": "cBaseObjList_dtor",
    "symbol": "cBaseObjList_dtor",
-   "unit": "Libs/SFOLib/Source/GobjMan_2",
+   "unit": "Libs/SFOLib/Source/GobjMan",
    "region_address": "0x00431240",
    "us_address": "0x0040B830",
    "size": 240,
@@ -6910,7 +6910,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/GobjMan_2",
+   "unit": "Libs/SFOLib/Source/GobjMan",
    "region_address": "0x0012F7A0",
    "size": 120
   },

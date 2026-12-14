@@ -22950,7 +22950,7 @@
   "after_new": []
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "file": "src/Libs/SFOLib/Source/collision.c",
   "line": 2,
   "before": [
    "/*"
@@ -22959,14 +22959,14 @@
    " * Libs/SFOLib/Source/collision: 2 files, 003BD0A0-003BD3D0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/collision: 29 files, 003BD0A0-003BFAB0"
+   " * Libs/SFOLib/Source/collision: 33 files, 003BCDD0-003BD0A0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003BD0A0 */",
+   "/* merge_units: begin func_003BCDD0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -22974,13 +22974,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003BD0A0 */",
+   "/* merge_units: begin func_003BCDD0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 48,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 194,
   "before": [
    "    V Unit() const { V r = *this; r.Normalize(); return r; }",
    "} __attribute__((aligned(16)));",
@@ -23011,8 +23011,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 50,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 196,
   "before": [
    "static inline float Sqrt(float x) { float r = 0.0f; __asm__ volatile(\"sqrt.s %0, %1\" : \"+f\"(r) : \"f\"(x)); return r; }",
    "static inline float Max(float a, float b) { float r = 0.0f; __asm__ volatile(\"max.s %0, %1, %2\" : \"+f\"(r) : \"f\"(a), \"f\"(b)); return r; }",
@@ -23027,6 +23027,7 @@
    "void cBox_Empty(void* b); /* merge_units */",
    "namespace mu_func_003BD0A0 { extern \"C\" void cBox_Empty(cBox* b); } /* merge_units */",
    "#define cBox_Empty mu_func_003BD0A0::cBox_Empty /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
@@ -23049,11 +23050,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 58,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 205,
   "before": [
-   "namespace mu_func_003BD0A0 { extern \"C\" void cBox_Empty(cBox* b); } /* merge_units */",
    "#define cBox_Empty mu_func_003BD0A0::cBox_Empty /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -23069,24 +23070,24 @@
   ],
   "after": [
    "",
-   "#if 0 /* merge_units */",
-   "void cBox_Grow(cBox* b, float f);",
-   "#endif /* merge_units */",
-   "struct Box; /* merge_units */",
-   "void cBox_Grow(Box* b, float rad); /* merge_units */"
-  ],
-  "after_new": [
    "",
    "#if 0 /* merge_units */",
    "void cBox_Grow(cBox* b, float f);",
    "#endif /* merge_units */",
-   "struct Box; /* merge_units */",
-   "void cBox_Grow(Box* b, float rad); /* merge_units */"
+   "struct Box; /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "void cBox_Grow(cBox* b, float f);",
+   "#endif /* merge_units */",
+   "struct Box; /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 69,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 217,
   "before": [
    "",
    "#if 0 /* merge_units */",
@@ -23106,30 +23107,30 @@
   "after": [
    "",
    "",
+   "",
    "V cVector_opAdd(const V* a, const V* b);",
    "}",
-   "struct Probe {",
-   "    unsigned char collisionFeature;"
+   "struct Probe {"
   ],
   "after_new": [
    "",
    "",
+   "",
    "V cVector_opAdd(const V* a, const V* b);",
    "}",
-   "struct Probe {",
-   "    unsigned char collisionFeature;"
+   "struct Probe {"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 136,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 294,
   "before": [
-   "                }",
-   "            }",
    "        }",
    "    }",
    "    return 0;",
-   "}"
+   "}",
+   "} /* merge_units */",
+   "#define cCollisionProbe_SphereSweptRay_TestPoint mu_func_003BD0A0::cCollisionProbe_SphereSweptRay_TestPoint /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -23138,24 +23139,24 @@
   ],
   "after": [
    "#undef cBox_Grow /* merge_units */",
+   "#undef cCollisionProbe_SphereSweptRay_TestPoint /* merge_units */",
+   "#undef cCollisionProbe_SphereSweptRay_TestPoint /* merge_units */",
    "static inline void merge_flush_func_003BD0A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_003BD0A0 */",
-   "",
-   "/* merge_units: begin func_003BD3D0 */"
+   "/* merge_units: end func_003BD0A0 */"
   ],
   "after_new": [
    "#undef cBox_Grow /* merge_units */",
+   "#undef cCollisionProbe_SphereSweptRay_TestPoint /* merge_units */",
+   "#undef cCollisionProbe_SphereSweptRay_TestPoint /* merge_units */",
    "static inline void merge_flush_func_003BD0A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_003BD0A0 */",
-   "",
-   "/* merge_units: begin func_003BD3D0 */"
+   "/* merge_units: end func_003BD0A0 */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 169,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 328,
   "before": [
    "    { void* xx = &b->max; /* dead on purpose: retail keeps this addiu */ }",
    "    b->max += r;",
@@ -23224,11 +23225,13 @@
    "#define cBox_Empty mu_func_003BD450::cBox_Empty /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cBox_Include(cBox_003BD450* b, const V_003BD450* v);",
    "#endif /* merge_units */",
    "namespace mu_func_003BD450 { extern \"C\" void cBox_Include(cBox_003BD450* b, const V_003BD450* v); } /* merge_units */",
    "#define cBox_Include mu_func_003BD450::cBox_Include /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -23238,11 +23241,13 @@
    "#define cBox_Grow mu_func_003BD450::cBox_Grow /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V_003BD450 cVector_opAdd(const V_003BD450* a, const V_003BD450* b);",
    "#endif /* merge_units */",
    "namespace mu_func_003BD450 { extern \"C\" V_003BD450 cVector_opAdd(const V_003BD450* a, const V_003BD450* b); } /* merge_units */",
    "#define cVector_opAdd mu_func_003BD450::cVector_opAdd /* merge_units */",
+   "",
    "",
    "",
    "}",
@@ -23380,14 +23385,16 @@
    "#define std_vector_deleter_cCollisionFace_data_void mu_func_003BD900::std_vector_deleter_cCollisionFace_data_void /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CqQuery* q, CqTri* t);",
    "#endif /* merge_units */",
-   "struct CQ; /* merge_units */",
+   "struct CQ_003BDF60; /* merge_units */",
    "struct CT; /* merge_units */",
-   "extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CQ* q, CT* tri); /* merge_units */",
+   "extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CQ_003BDF60* q, CT* tri); /* merge_units */",
    "namespace mu_func_003BD900 { extern \"C\" void cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CqQuery* q, CqTri* t); } /* merge_units */",
    "#define cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR mu_func_003BD900::cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR /* merge_units */",
+   "",
    "",
    "",
    "inline bool CqEq(CqTri* const& a, CqTri* const& b) { return a == b; }",
@@ -23474,9 +23481,9 @@
    "#if 0 /* merge_units */",
    "V_003BDA00* cVector_opAssign(V_003BDA00* d, const V_003BDA00* s);",
    "#endif /* merge_units */",
-   "void* cVector_opAssign(void* d, const void* s); /* merge_units */",
    "namespace mu_func_003BDA00 { extern \"C\" V_003BDA00* cVector_opAssign(V_003BDA00* d, const V_003BDA00* s); } /* merge_units */",
    "#define cVector_opAssign mu_func_003BDA00::cVector_opAssign /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -23485,6 +23492,7 @@
    "int cVector_IsZero(void* v); /* merge_units */",
    "namespace mu_func_003BDA00 { extern \"C\" unsigned char cVector_IsZero(const V_003BDA00* v); } /* merge_units */",
    "#define cVector_IsZero mu_func_003BDA00::cVector_IsZero /* merge_units */",
+   "",
    "",
    "",
    "V_003BDA00 cVector_GetNormalized_void(const V_003BDA00* v);",
@@ -23496,12 +23504,14 @@
    "#define cVector_GetZero mu_func_003BDA00::cVector_GetZero /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V_003BDA00* cVector_ctor_cVectorR(V_003BDA00* d, const V_003BDA00* s);",
    "#endif /* merge_units */",
    "void* cVector_ctor_cVectorR(void*, void*); /* merge_units */",
    "namespace mu_func_003BDA00 { extern \"C\" V_003BDA00* cVector_ctor_cVectorR(V_003BDA00* d, const V_003BDA00* s); } /* merge_units */",
    "#define cVector_ctor_cVectorR mu_func_003BDA00::cVector_ctor_cVectorR /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -23512,11 +23522,13 @@
    "#define cVector_Dot mu_func_003BDA00::cVector_Dot /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cBox_Empty(cBox_003BDA00* b);",
    "#endif /* merge_units */",
    "namespace mu_func_003BDA00 { extern \"C\" void cBox_Empty(cBox_003BDA00* b); } /* merge_units */",
    "#define cBox_Empty mu_func_003BDA00::cBox_Empty /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -23526,6 +23538,7 @@
    "#define cBox_Include mu_func_003BDA00::cBox_Include /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V_003BDA00 cVector_opAdd(const V_003BDA00* a, const V_003BDA00* b);",
    "#endif /* merge_units */",
@@ -23533,11 +23546,13 @@
    "#define cVector_opAdd mu_func_003BDA00::cVector_opAdd /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cBox_Grow(cBox_003BDA00* b, float f);",
    "#endif /* merge_units */",
    "namespace mu_func_003BDA00 { extern \"C\" void cBox_Grow(cBox_003BDA00* b, float f); } /* merge_units */",
    "#define cBox_Grow mu_func_003BDA00::cBox_Grow /* merge_units */",
+   "",
    "",
    "",
    "struct FaceVec { cCollisionFace* data; };",
@@ -23549,13 +23564,15 @@
    "#define std_vector_deleter_cCollisionFace_data_void mu_func_003BDA00::std_vector_deleter_cCollisionFace_data_void /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(Probe_003BDA00* p, const cCollisionFace* f);",
    "#endif /* merge_units */",
-   "struct CQ; /* merge_units */",
+   "struct CQ_003BDF60; /* merge_units */",
    "struct CT; /* merge_units */",
    "namespace mu_func_003BDA00 { extern \"C\" void cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(Probe_003BDA00* p, const cCollisionFace* f); } /* merge_units */",
    "#define cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR mu_func_003BDA00::cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR /* merge_units */",
+   "",
    "",
    "",
    "}",
@@ -24020,12 +24037,14 @@
    "#define D_00542D00 (*(VecRecordList **)&D_00542D00) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V_003BDF60* cCollisionFace_UnitNormal(CT* t);",
    "#endif /* merge_units */",
    "void* cCollisionFace_UnitNormal(char* self); /* merge_units */",
    "namespace mu_func_003BDF60 { extern \"C\" V_003BDF60* cCollisionFace_UnitNormal(CT* t); } /* merge_units */",
    "#define cCollisionFace_UnitNormal mu_func_003BDF60::cCollisionFace_UnitNormal /* merge_units */",
+   "",
    "",
    "",
    "float cVector_X_void(V_003BDF60* v);",
@@ -24036,6 +24055,7 @@
    "namespace mu_func_003BDF60 { extern \"C\" float cVector_Y_void(V_003BDF60* v); } /* merge_units */",
    "#define cVector_Y_void mu_func_003BDF60::cVector_Y_void /* merge_units */",
    "",
+   "",
    "float cVector_Z_void(V_003BDF60* v);",
    "float Math_Fabs(float f);",
    "#if 0 /* merge_units */",
@@ -24043,6 +24063,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_003BDF60 { extern \"C\" V_003BDF60* cCollisionFace_Vertex(CT* t, int i); } /* merge_units */",
    "#define cCollisionFace_Vertex mu_func_003BDF60::cCollisionFace_Vertex /* merge_units */",
+   "",
    "",
    "",
    "void cVector_opSub(V_003BDF60* out, const V_003BDF60* a, const V_003BDF60* b);",
@@ -24057,11 +24078,13 @@
    "#define CheckPotentiallyStoppedByTaperingSpace mu_func_003BDF60::CheckPotentiallyStoppedByTaperingSpace /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cBox_Empty(Box_003BDF60* b);",
    "#endif /* merge_units */",
    "namespace mu_func_003BDF60 { extern \"C\" void cBox_Empty(Box_003BDF60* b); } /* merge_units */",
    "#define cBox_Empty mu_func_003BDF60::cBox_Empty /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -24071,11 +24094,13 @@
    "#define cBox_Include mu_func_003BDF60::cBox_Include /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cVector_opAdd(V_003BDF60* out, V_003BDF60* a, V_003BDF60* b);",
    "#endif /* merge_units */",
    "namespace mu_func_003BDF60 { extern \"C\" void cVector_opAdd(V_003BDF60* out, V_003BDF60* a, V_003BDF60* b); } /* merge_units */",
    "#define cVector_opAdd mu_func_003BDF60::cVector_opAdd /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -24085,9 +24110,10 @@
    "#define cBox_Grow mu_func_003BDF60::cBox_Grow /* merge_units */",
    "",
    "",
+   "",
    "int std_vector_imp_cVector_insert(VecRecordList* list, V_003BDF60* pos, int n, V_003BDF60* value);",
    "}",
-   "struct CQ {",
+   "struct CQ_003BDF60 {",
    "    unsigned char b0; char pad1[0xF];",
    "    V_003BDF60 v10; char pad20[0x20];",
    "    V_003BDF60 v40; char pad50[0x10];",
@@ -24114,7 +24140,12 @@
    "    void UM1() { UM2(); }",
    "    void UpdateMove() { UM1(); }",
    "};",
-   "extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices(CQ* q, CT* tri, void* r);",
+   "#if 0 /* merge_units */",
+   "extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices(CQ_003BDF60* q, CT* tri, void* r);",
+   "#endif /* merge_units */",
+   "namespace mu_func_003BDF60 { extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices(CQ_003BDF60* q, CT* tri, void* r); } /* merge_units */",
+   "#define cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices mu_func_003BDF60::cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices /* merge_units */",
+   "",
    "",
    "static inline unsigned char TriBoxOverlap(CT* tri, Box_003BDF60* b)",
    "{",
@@ -24209,18 +24240,18 @@
    "static inline bool PIT1(CT* tri, const V_003BDF60* P) { return PIT2(tri, P); }",
    "static inline bool PointInTri(CT* tri, const V_003BDF60* P) { return PIT1(tri, P); }",
    "static inline int Is(unsigned char m, int k) { return m == k; }",
-   "static inline bool A1(CQ* q)",
+   "static inline bool A1(CQ_003BDF60* q)",
    "{",
    "    unsigned char m = q->b110;",
    "    return Is(m, 4) || Is(m, 5);",
    "}",
-   "static inline bool A2(CQ* q) { bool r = true; if (!A1(q) && !Is(q->b110, 1)) r = false; return r; }",
-   "static inline bool A3(CQ* q) { bool r = true; if (!A2(q) && !Is(q->b110, 2)) r = false; return r; }",
-   "static inline bool A4(CQ* q) { bool r = true; if (!A3(q) && !Is(q->b110, 3)) r = false; return r; }",
-   "static inline bool Allowed(CQ* q) { bool r = false; if (A4(q) && q->b118) r = true; return r; }",
+   "static inline bool A2(CQ_003BDF60* q) { bool r = true; if (!A1(q) && !Is(q->b110, 1)) r = false; return r; }",
+   "static inline bool A3(CQ_003BDF60* q) { bool r = true; if (!A2(q) && !Is(q->b110, 2)) r = false; return r; }",
+   "static inline bool A4(CQ_003BDF60* q) { bool r = true; if (!A3(q) && !Is(q->b110, 3)) r = false; return r; }",
+   "static inline bool Allowed(CQ_003BDF60* q) { bool r = false; if (A4(q) && q->b118) r = true; return r; }",
    "",
    "",
-   "extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CQ* q, CT* tri)",
+   "extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CQ_003BDF60* q, CT* tri)",
    "{",
    "    unsigned char hit = 0;",
    "    if (!TriBoxOverlap(tri, &q->box))",
@@ -24328,6 +24359,7 @@
    "#undef cBox_Include /* merge_units */",
    "#undef cVector_opAdd /* merge_units */",
    "#undef cBox_Grow /* merge_units */",
+   "#undef cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices /* merge_units */",
    "static inline void merge_flush_func_003BDF60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_003BDF60 */",
@@ -24447,7 +24479,6 @@
    "",
    "/* merge_units: begin func_003BF470 */",
    "#pragma push /* merge_units */",
-   "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;",
    "static inline void QF470(void* d, const void* s) { __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(t) : \"r\"(d), \"r\"(s) : \"memory\"); }",
    "typedef struct LosResult { signed char hit; char pad[0xF]; V4 a; V4 b; V4 c; V4 d; V4 e; V4 f; } LosResult;",
    "typedef struct LosHit { signed char hit; char pad[0xF]; V4 p; V4 n; V4 t; V4 r; V4 q; } LosHit;",
@@ -24503,10 +24534,12 @@
    "extern char D_004E1D90 []; /* merge_units */",
    "#define D_004E1D90 (*(V_003BF540*)&D_004E1D90) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void* D_00542D00;",
    "#endif /* merge_units */",
    "#define D_00542D00 (*(void **)&D_00542D00) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -24517,11 +24550,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int cVector_IsZero(V_003BF540* v);",
    "#endif /* merge_units */",
    "namespace mu_func_003BF540 { extern \"C\" int cVector_IsZero(V_003BF540* v); } /* merge_units */",
    "#define cVector_IsZero mu_func_003BF540::cVector_IsZero /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -24531,11 +24566,13 @@
    "#define cVector_GetNormalized_void mu_func_003BF540::cVector_GetNormalized_void /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V_003BF540* cVector_GetZero(void);",
    "#endif /* merge_units */",
    "namespace mu_func_003BF540 { extern \"C\" V_003BF540* cVector_GetZero(void); } /* merge_units */",
    "#define cVector_GetZero mu_func_003BF540::cVector_GetZero /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -24546,11 +24583,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "float cVector_Dot(V_003BF540* a, V_003BF540* b);",
    "#endif /* merge_units */",
    "namespace mu_func_003BF540 { extern \"C\" float cVector_Dot(V_003BF540* a, V_003BF540* b); } /* merge_units */",
    "#define cVector_Dot mu_func_003BF540::cVector_Dot /* merge_units */",
+   "",
    "",
    "",
    "void cBox_Empty(void* b);",
@@ -24561,6 +24600,7 @@
    "#define cBox_Include mu_func_003BF540::cBox_Include /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cVector_opAdd(V_003BF540* out, V_003BF540* a, V_003BF540* b);",
    "#endif /* merge_units */",
@@ -24568,11 +24608,13 @@
    "#define cVector_opAdd mu_func_003BF540::cVector_opAdd /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cBox_Grow(void* b, float r);",
    "#endif /* merge_units */",
    "namespace mu_func_003BF540 { extern \"C\" void cBox_Grow(void* b, float r); } /* merge_units */",
    "#define cBox_Grow mu_func_003BF540::cBox_Grow /* merge_units */",
+   "",
    "",
    "",
    "void std_vector_deleter_cVector_clear(void* l);",
@@ -24660,15 +24702,16 @@
    "struct Elem112; struct Elem112 * std_vector_cCollisionFace_opIndex(); /* merge_units */",
    "#define std_vector_cCollisionFace_opIndex(...) ((void *)std_vector_cCollisionFace_opIndex(__VA_ARGS__)) /* merge_units */",
    "",
-   "extern void* cVector_ctor_void(void* p);",
    "#if 0 /* merge_units */",
    "extern V4* cCollisionFace_Vertex(void* base, int i);",
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern V4* cVector_opAssign(V4* d, V4* s);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -24681,6 +24724,7 @@
    "struct A1_P1; /* merge_units */",
    "#pragma pop /* merge_units */",
    "int cVector_YLessEqual(struct A1_P1* p, float x); /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void ColFaceList_ClipFaceAgainstPlane(void* e, VecE* v, int i, float f, V4* t);",
@@ -24699,10 +24743,12 @@
    "#pragma pop /* merge_units */",
    "void ColFaceList_ClipFaceAgainstPlane(struct CTri* q, struct CMesh* mesh, int idx, struct V4_ceList_ClipFaceAgainstPlane* v, float h); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cCollisionFace_ProjectAndSetNormal(void* e, V4* t);",
    "#endif /* merge_units */",
    "void cCollisionFace_ProjectAndSetNormal(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -24756,6 +24802,7 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "extern void cVector_Cross(V4* out, V4* a, V4* b);",
    "#if 0 /* merge_units */",
    "extern float cCollisionFace_GetNormalSign(V4* p);",
@@ -24765,11 +24812,13 @@
    "",
    "",
    "",
+   "",
    "extern void cVector_opMul(V4* out, V4* v, float s);",
    "extern V4* cVector_Normalize_void(V4* v);",
    "#if 0 /* merge_units */",
    "extern V4* cVector_ctor_cVectorR(V4* d, V4* s);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -24852,23 +24901,23 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "file": "src/Libs/SFOLib/Source/collision.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * Libs/SFOLib/Source/collision: 29 files, 003BD0A0-003BFAB0"
+   " * Libs/SFOLib/Source/collision: 33 files, 003BCDD0-003BD0A0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/collision: 29 files, 003BD0A0-003BFAB0"
+   " * Libs/SFOLib/Source/collision: 33 files, 003BCDD0-003BD0A0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003BD0A0 */",
+   "/* merge_units: begin func_003BCDD0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -24876,13 +24925,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003BD0A0 */",
+   "/* merge_units: begin func_003BCDD0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 1837,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2044,
   "before": [
    "    return -1.0f;",
    "}",
@@ -24915,11 +24964,13 @@
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" V4_ceList_ClipFaceAgainstPlane* cVector_ctor_void(V4_ceList_ClipFaceAgainstPlane* v); } /* merge_units */",
    "#define cVector_ctor_void mu_ColFaceList_ClipFaceAgainstPlane::cVector_ctor_void /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V4_ceList_ClipFaceAgainstPlane* cVector_ctor_cVectorR(V4_ceList_ClipFaceAgainstPlane* d, const V4_ceList_ClipFaceAgainstPlane* s);",
    "#endif /* merge_units */",
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" V4_ceList_ClipFaceAgainstPlane* cVector_ctor_cVectorR(V4_ceList_ClipFaceAgainstPlane* d, const V4_ceList_ClipFaceAgainstPlane* s); } /* merge_units */",
    "#define cVector_ctor_cVectorR mu_ColFaceList_ClipFaceAgainstPlane::cVector_ctor_cVectorR /* merge_units */",
+   "",
    "",
    "}",
    "/* copy constructor out of line (cVector_ctor_cVectorR); assignment is a quadword copy whose dead xx",
@@ -24953,11 +25004,13 @@
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" V4_ceList_ClipFaceAgainstPlane cVector_opSub(const V4_ceList_ClipFaceAgainstPlane* a, const V4_ceList_ClipFaceAgainstPlane* b); } /* merge_units */",
    "#define cVector_opSub mu_ColFaceList_ClipFaceAgainstPlane::cVector_opSub /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "float cVector_Y_void(const V4_ceList_ClipFaceAgainstPlane* v);",
    "#endif /* merge_units */",
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" float cVector_Y_void(const V4_ceList_ClipFaceAgainstPlane* v); } /* merge_units */",
    "#define cVector_Y_void mu_ColFaceList_ClipFaceAgainstPlane::cVector_Y_void /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "V4_ceList_ClipFaceAgainstPlane cVector_opMul(const V4_ceList_ClipFaceAgainstPlane* v, float k);",
@@ -24965,17 +25018,20 @@
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" V4_ceList_ClipFaceAgainstPlane cVector_opMul(const V4_ceList_ClipFaceAgainstPlane* v, float k); } /* merge_units */",
    "#define cVector_opMul mu_ColFaceList_ClipFaceAgainstPlane::cVector_opMul /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V4_ceList_ClipFaceAgainstPlane cVector_opAdd(const V4_ceList_ClipFaceAgainstPlane* a, const V4_ceList_ClipFaceAgainstPlane* b);",
    "#endif /* merge_units */",
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" V4_ceList_ClipFaceAgainstPlane cVector_opAdd(const V4_ceList_ClipFaceAgainstPlane* a, const V4_ceList_ClipFaceAgainstPlane* b); } /* merge_units */",
    "#define cVector_opAdd mu_ColFaceList_ClipFaceAgainstPlane::cVector_opAdd /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cVector_opAssign(void* d, const void* s);",
    "#endif /* merge_units */",
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" void cVector_opAssign(void* d, const void* s); } /* merge_units */",
    "#define cVector_opAssign mu_ColFaceList_ClipFaceAgainstPlane::cVector_opAssign /* merge_units */",
+   "",
    "",
    "void cVector_SetZero(V4_ceList_ClipFaceAgainstPlane* v);",
    "float* cVector_X_void_2(V4_ceList_ClipFaceAgainstPlane* v);",
@@ -24993,12 +25049,14 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void func_003C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v);",
    "#endif /* merge_units */",
    "void func_003C01B0(Q* table, int index, Q* value); /* merge_units */",
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" void func_003C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v); } /* merge_units */",
    "#define func_003C01B0 mu_ColFaceList_ClipFaceAgainstPlane::func_003C01B0 /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -25012,6 +25070,7 @@
    "",
    "",
    "",
+   "",
    "void cCollisionFace_ctor_cCollisionFaceR(CTri* d, const CTri* s);",
    "#if 0 /* merge_units */",
    "void std_vector_cCollisionFace_push_back(CMesh* m, CTri* t);",
@@ -25021,6 +25080,7 @@
    "int std_vector_cCollisionFace_push_back(Vec112* v, Elem112* value); /* merge_units */",
    "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" void std_vector_cCollisionFace_push_back(CMesh* m, CTri* t); } /* merge_units */",
    "#define std_vector_cCollisionFace_push_back mu_ColFaceList_ClipFaceAgainstPlane::std_vector_cCollisionFace_push_back /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -25158,8 +25218,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2088,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2306,
   "before": [
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
@@ -25195,8 +25255,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2093,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2311,
   "before": [
    "",
    "#include \"loose03_types.h\"",
@@ -25232,8 +25292,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2097,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2315,
   "before": [
    "extern int std_vector_imp_cCollisionFace_insert(Vec112* v, Elem112* pos, int count, Elem112* value);",
    "",
@@ -25266,8 +25326,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2099,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2317,
   "before": [
    "/* push_back: insert one element at the end. */",
    "int std_vector_cCollisionFace_push_back(Vec112* v, Elem112* value) {",
@@ -25300,8 +25360,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2101,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2319,
   "before": [
    "    return std_vector_imp_cCollisionFace_insert(v, &v->data[v->count], 1, value);",
    "}",
@@ -25334,8 +25394,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2103,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2321,
   "before": [
    "static inline void merge_flush_std_vector_cCollisionFace_push_back(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -25371,8 +25431,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2110,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2328,
   "before": [
    " * unitNormal = normalize(((v1 - v0) ^ (v2 - v0)) * sign(face->x)), where face is the model face the",
    " * face locator points at and sign is FloatSign_3C0180 (+1/-1). Matched by lane X3.",
@@ -25404,8 +25464,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2113,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2331,
   "before": [
    " * copies are inline asm because C cannot express them. The GCC-style volatile asm also reproduces",
    " * retail's per-site address recomputation (MW drops its address CSE around such statements). */",
@@ -25456,8 +25516,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2133,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2351,
   "before": [
    "static inline void SubV(const cVector* pb, cVector* o, const cVector* a) { __asm__ volatile(\"lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)\" : : \"r\"(o), \"r\"(a), \"r\"(pb) : \"memory\"); }",
    "static inline void CrossV(cVector* o, const cVector* a, const cVector* pb) { __asm__ volatile(\"lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vopmula.xyz $ACC, $vf1, $vf2; vopmsub.xyz $vf3, $vf2, $vf1; vsubw.w $vf3, $vf0, $vf0w; sqc2 $vf3, 0x0(%0)\" : : \"r\"(o), \"r\"(a), \"r\"(pb) : \"memory\"); }",
@@ -25500,8 +25560,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2144,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2362,
   "before": [
    "    inline cVector operator^(const cVector& b) const { cVector r; CrossV(&r, this, &b); return r; }",
    "    inline cVector operator*(float s) const { cVector r; MulV_isionFace_UpdateUnitNormal(this, &r, s); return r; }",
@@ -25546,8 +25606,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2156,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2374,
   "before": [
    "    char pad53[0xD];",
    "    cCollisionModel_FaceLocator_isionFace_UpdateUnitNormal faceLocator;",
@@ -25598,8 +25658,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2162,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2380,
   "before": [
    "    cVector e1 = self->vertices[1] - self->vertices[0];",
    "    cVector e2 = self->vertices[2] - self->vertices[0];",
@@ -25660,8 +25720,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2172,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2390,
   "before": [
    "/* merge_units: begin FloatSign_3C0180 */",
    "#pragma push /* merge_units */",
@@ -25707,8 +25767,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2185,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2403,
   "before": [
    "void func_003C01B0(Q* table, int index, Q* value) {",
    "    Q tmp;",
@@ -25775,8 +25835,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2189,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2407,
   "before": [
    "    table[index] = tmp;",
    "}",
@@ -25809,8 +25869,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2191,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2409,
   "before": [
    "",
    "void std_vector_cCollisionFace_pop_back(Counted* self) {",
@@ -25843,8 +25903,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2193,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2411,
   "before": [
    "    self->count = self->count - 1;",
    "}",
@@ -25877,8 +25937,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2195,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2413,
   "before": [
    "static inline void merge_flush_func_003C01B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -25915,8 +25975,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2201,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2419,
   "before": [
    "typedef struct A1_P1 { int a; float b; } A1_P1;",
    "int cVector_YLessEqual(A1_P1* p, float x) { return p->b <= x; }",
@@ -25954,8 +26014,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2207,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2425,
   "before": [
    "/* merge_units: begin std_vector_cCollisionFace_opIndex */",
    "#pragma push /* merge_units */",
@@ -25988,8 +26048,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2209,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2427,
   "before": [
    "/* Address of element `index` in a vector of 112-byte elements. */",
    "Elem112* std_vector_cCollisionFace_opIndex(Vec112* v, int index) {",
@@ -26022,8 +26082,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2211,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2429,
   "before": [
    "    return &v->data[index];",
    "}",
@@ -26056,8 +26116,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2213,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2431,
   "before": [
    "static inline void merge_flush_std_vector_cCollisionFace_opIndex(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -26089,6 +26149,7 @@
    "extern void cCollisionProbe_SphereSweptRay_Reset_CommonCode(ColQuery* q, int kind);",
    "#endif /* merge_units */",
    "",
+   "",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on /* merge_units */",
    "namespace mu_func_003C0220 { extern \"C\" /* merge_units */",
@@ -26112,8 +26173,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2232,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2451,
   "before": [
    "",
    "#pragma push /* merge_units */",
@@ -26161,8 +26222,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2242,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2461,
   "before": [
    "    q->b11A = 0;",
    "}",
@@ -26195,8 +26256,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2244,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2463,
   "before": [
    "} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -26229,8 +26290,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2246,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2465,
   "before": [
    "#define cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc mu_func_003C0220::cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc /* merge_units */",
    "#undef cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc /* merge_units */",
@@ -26263,8 +26324,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2249,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2468,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_003C0220 */",
@@ -26300,8 +26361,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2251,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2470,
   "before": [
    "",
    "/* merge_units: begin func_003C0280 */",
@@ -26337,8 +26398,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2255,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2474,
   "before": [
    "struct V_003C0280 {",
    "    float x, y, z, w;",
@@ -26384,8 +26445,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2259,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2478,
   "before": [
    "    V_003C0280& operator=(const V_003C0280& o) { void* xx = this; __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(q) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
    "} __attribute__((aligned(16)));",
@@ -26417,8 +26478,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2263,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2482,
   "before": [
    "    M_003C0280& operator=(const M_003C0280& o) { void* xx = this; __int128 qa, qb; __asm__ volatile(\"lq %0, 0x0(%2); lq %1, 0x10(%2); sq %0, 0x0(%3); lq %0, 0x20(%2); sq %1, 0x10(%3); lq %1, 0x30(%2); sq %0, 0x20(%3); sq %1, 0x30(%3)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(&o), \"r\"(this) : \"memory\"); return *this; }",
    "};",
@@ -26459,27 +26520,27 @@
   "after": [
    "#define D_004E1D90 (*(V_003C0280*)&D_004E1D90) /* merge_units */",
    "",
+   "",
    "extern M_003C0280 g_IdentityMatrix;",
    "}",
-   "static inline const V_003C0280& Zero_003C0280()",
-   "{"
+   "static inline const V_003C0280& Zero_003C0280()"
   ],
   "after_new": [
    "#define D_004E1D90 (*(V_003C0280*)&D_004E1D90) /* merge_units */",
    "",
+   "",
    "extern M_003C0280 g_IdentityMatrix;",
    "}",
-   "static inline const V_003C0280& Zero_003C0280()",
-   "{"
+   "static inline const V_003C0280& Zero_003C0280()"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2269,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2489,
   "before": [
-   "extern V_003C0280 D_004E1D90;",
    "#endif /* merge_units */",
    "#define D_004E1D90 (*(V_003C0280*)&D_004E1D90) /* merge_units */",
+   "",
    "",
    "extern M_003C0280 g_IdentityMatrix;",
    "}"
@@ -26508,8 +26569,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2272,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2492,
   "before": [
    "",
    "extern M_003C0280 g_IdentityMatrix;",
@@ -26540,8 +26601,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2273,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2493,
   "before": [
    "extern M_003C0280 g_IdentityMatrix;",
    "}",
@@ -26572,8 +26633,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2280,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2500,
   "before": [
    "        D_004E1D90.y = 0.0f;",
    "        D_004E1D90.z = 0.0f;",
@@ -26625,8 +26686,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2301,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2521,
   "before": [
    "    unsigned char b118, b119, b11A;",
    "    M_003C0280 m120, m160, m1A0;",
@@ -26725,8 +26786,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2341,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2561,
   "before": [
    "    r->m120 = g_IdentityMatrix;",
    "    r->m160 = g_IdentityMatrix;",
@@ -26761,8 +26822,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2343,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2563,
   "before": [
    "    r->m1A0 = g_IdentityMatrix;",
    "    return r;",
@@ -26795,8 +26856,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2345,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2565,
   "before": [
    "}",
    "#undef D_004E1D90 /* merge_units */",
@@ -26829,8 +26890,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2347,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2567,
   "before": [
    "static inline void merge_flush_func_003C0280(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -26861,6 +26922,7 @@
    "extern int D_00542D00;",
    "#endif /* merge_units */",
    "#define D_00542D00 (*(int*)&D_00542D00) /* merge_units */",
+   "",
    "",
    "",
    "void cCollisionProbe_SphereSweptRay_InitStatics(int arg0) {",
@@ -26904,8 +26966,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2386,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2607,
   "before": [
    "            std_vector_cVector_reserve(temp_s1, cArrayCapacity_Int(&sp3C));",
    "            F_(temp_s1, 0xC, signed char) = 1;",
@@ -26940,8 +27002,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2390,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2611,
   "before": [
    "    }",
    "}",
@@ -26974,8 +27036,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2392,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2613,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_00542D00 /* merge_units */",
@@ -27008,8 +27070,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2394,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2615,
   "before": [
    "static inline void merge_flush_func_003C06B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -27068,28 +27130,28 @@
   "after": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t);",
-   "#endif /* merge_units */",
-   "void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(struct GObj* obj, struct GVec* vec, struct GTri* tri); /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t);",
-   "#endif /* merge_units */",
-   "void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(struct GObj* obj, struct GVec* vec, struct GTri* tri); /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2425,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2647,
   "before": [
-   "extern void std_vector_deleter_cCollisionEdge_clear(void* a);",
    "#if 0 /* merge_units */",
    "extern TriC0790** std_vector_deleter_cCollisionFace_data_void(VecC0790* v);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
@@ -27105,7 +27167,7 @@
    "",
    "",
    "",
-   "#pragma opt_rotateloops off"
+   ""
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -27113,15 +27175,15 @@
    "",
    "",
    "",
-   "static inline int NeC0790(TriC0790* a, TriC0790* b) { return (a == b) ^ 1; }"
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2427,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2649,
   "before": [
-   "extern TriC0790** std_vector_deleter_cCollisionFace_data_void(VecC0790* v);",
    "#endif /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t);",
@@ -27137,26 +27199,26 @@
    "",
    "",
    "",
+   "",
    "#pragma opt_rotateloops off",
-   "void cCollisionEdgeCollector_GetAngledEdgesFromFaceList(void* ctx, void* a, VecC0790* v) { extern TriC0790** std_vector_deleter_cCollisionFace_data_void(VecC0790* v); extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t); /* merge_units */",
-   "#pragma opt_common_subs off"
+   "void cCollisionEdgeCollector_GetAngledEdgesFromFaceList(void* ctx, void* a, VecC0790* v) { extern TriC0790** std_vector_deleter_cCollisionFace_data_void(VecC0790* v); extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t); /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "static inline int NeC0790(TriC0790* a, TriC0790* b) { return (a == b) ^ 1; }",
-   "void cCollisionEdgeCollector_GetAngledEdgesFromFaceList(void* ctx, void* a, VecC0790* v) { extern TriC0790** std_vector_deleter_cCollisionFace_data_void(VecC0790* v); extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t); /* merge_units */",
-   "    TriC0790* it;"
+   "void cCollisionEdgeCollector_GetAngledEdgesFromFaceList(void* ctx, void* a, VecC0790* v) { extern TriC0790** std_vector_deleter_cCollisionFace_data_void(VecC0790* v); extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t); /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2431,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2654,
   "before": [
-   "extern void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(void* ctx, void* a, TriC0790* t);",
    "#endif /* merge_units */",
    "void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(struct GObj* obj, struct GVec* vec, struct GTri* tri); /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -27228,8 +27290,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2443,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2666,
   "before": [
    "    end = *std_vector_deleter_cCollisionFace_data_void(v) + v->count;",
    "    while (NeC0790(it, end)) {",
@@ -27264,8 +27326,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2446,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2669,
   "before": [
    "        it++;",
    "    }",
@@ -27298,8 +27360,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2448,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2671,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -27332,8 +27394,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2450,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2673,
   "before": [
    "static inline void merge_flush_func_003C0790(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -27389,8 +27451,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2474,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2697,
   "before": [
    "int cCollisionModel_EdgeLocator_IsSameEdge(EdgeRef*, GKey*, void*);",
    "int std_vector_cCollisionEdge_capacity(GVec*);",
@@ -27411,7 +27473,7 @@
    "",
    "",
    "",
-   "extern void cVector_opMul(V4* out, V4* v, float s);"
+   ""
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -27419,12 +27481,12 @@
    "#define cVector_opAssign mu_func_003C0850::cVector_opAssign /* merge_units */",
    "",
    "",
-   "void* cCollisionModel_GetXform(void*);"
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2476,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2699,
   "before": [
    "void std_vector_imp_cCollisionEdge_reserve(GVec*, int);",
    "void std_vector_imp_cCollisionEdge_resize(GVec*, int, GElem*);",
@@ -27444,28 +27506,28 @@
   "after": [
    "",
    "",
+   "",
    "extern void cVector_opMul(V4* out, V4* v, float s);",
    "extern V4* cVector_Normalize_void(V4* v);",
-   "#if 0 /* merge_units */",
-   "extern V4* cVector_ctor_cVectorR(V4* d, V4* s);"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "void* cCollisionModel_GetXform(void*);",
    "GV4* cXform_GetMatrix(void*);",
-   "void cVector_Transform_cMatrixR(GV4*, GV4*);",
-   "void cCollisionModel_GetEdgeFlags(GImg*, void*, GKey*);"
+   "void cVector_Transform_cMatrixR(GV4*, GV4*);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2480,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2704,
   "before": [
-   "void cVector_opAssign(GV4*, GV4*);",
    "#endif /* merge_units */",
    "namespace mu_func_003C0850 { extern \"C\" void cVector_opAssign(GV4*, GV4*); } /* merge_units */",
    "#define cVector_opAssign mu_func_003C0850::cVector_opAssign /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -27498,8 +27560,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2486,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2710,
   "before": [
    "void* cCollisionModel_GetXform(void*);",
    "GV4* cXform_GetMatrix(void*);",
@@ -27519,8 +27581,8 @@
    "#define cVector_ctor_cVectorR(a0, a1) ((V4 *)cVector_ctor_cVectorR((void *)(a0), (void *)(a1))) /* merge_units */",
    "",
    "",
-   "extern void cCollisionFace_SetUnitNormal(V4* p, V4* v);",
-   "#pragma push"
+   "",
+   "extern void cCollisionFace_SetUnitNormal(V4* p, V4* v);"
   ],
   "after_new": [
    "#endif /* merge_units */",
@@ -27528,12 +27590,12 @@
    "#define cVector_opSub mu_func_003C0850::cVector_opSub /* merge_units */",
    "",
    "",
-   "GV4* cVector_Normalize_floatR(GV4*, float*);"
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2488,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2712,
   "before": [
    "void cVector_Transform_cMatrixR(GV4*, GV4*);",
    "void cCollisionModel_GetEdgeFlags(GImg*, void*, GKey*);",
@@ -27552,28 +27614,28 @@
   "after": [
    "",
    "",
+   "",
    "extern void cCollisionFace_SetUnitNormal(V4* p, V4* v);",
    "#pragma push",
-   "#pragma opt_unroll_loops off",
-   "#pragma opt_rotateloops off"
+   "#pragma opt_unroll_loops off"
   ],
   "after_new": [
    "",
    "",
+   "",
    "GV4* cVector_Normalize_floatR(GV4*, float*);",
    "void cCollisionModel_EdgeLocator_Set(EdgeRef*, GKey*, void*);",
-   "}",
-   ""
+   "}"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2492,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2717,
   "before": [
-   "void cVector_opSub(GV4*, GV4*, GV4*);",
    "#endif /* merge_units */",
    "namespace mu_func_003C0850 { extern \"C\" void cVector_opSub(GV4*, GV4*, GV4*); } /* merge_units */",
    "#define cVector_opSub mu_func_003C0850::cVector_opSub /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -27626,10 +27688,10 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2495,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2720,
   "before": [
-   "#define cVector_opSub mu_func_003C0850::cVector_opSub /* merge_units */",
+   "",
    "",
    "",
    "GV4* cVector_Normalize_floatR(GV4*, float*);",
@@ -27662,8 +27724,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2496,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2721,
   "before": [
    "",
    "",
@@ -27775,8 +27837,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2556,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2781,
   "before": [
    "        tEdgeFlags_opAssign(&e->b30, &GImg);",
    "        GV4 d;",
@@ -27806,8 +27868,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2557,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2782,
   "before": [
    "        GV4 d;",
    "        cVector_opSub(&d, &e->v1, &e->v0);",
@@ -27835,8 +27897,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_2.c",
-  "line": 2562,
+  "file": "src/Libs/SFOLib/Source/collision.c",
+  "line": 2787,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -27855,7 +27917,7 @@
   "after_new": []
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -27864,7 +27926,7 @@
    " * Libs/SFOLib/Source/collision: 2 files, 003BDF20-003BDF60"
   ],
   "new": [
-   " * Libs/SFOLib/Source/collision: 18 files, 003C19A0-003C3110"
+   " * Libs/SFOLib/Source/collision: 25 files, 003C19A0-003C3C40"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -27884,11 +27946,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 7,
   "before": [
    "/*",
-   " * Libs/SFOLib/Source/collision: 18 files, 003C19A0-003C3110",
+   " * Libs/SFOLib/Source/collision: 25 files, 003C19A0-003C3C40",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -27918,7 +27980,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 10,
   "before": [
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
@@ -27971,7 +28033,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 29,
   "before": [
    "        cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(arg0, &sp1C);",
@@ -28006,7 +28068,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 32,
   "before": [
    "    sp18 = F_(arg0, 0x10, int);",
@@ -28040,7 +28102,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 34,
   "before": [
    "}",
@@ -28074,7 +28136,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 36,
   "before": [
    "static inline void merge_flush_func_003C19A0(void) {} /* merge_units */",
@@ -28198,10 +28260,12 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern char* tFaceFlags_ctor(Bytes4* p);",
    "#endif /* merge_units */",
    "char * tFaceFlags_ctor(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -28212,6 +28276,7 @@
    "extern void cVector_Cross(V4* out, V4* a, V4* b);",
    "#endif /* merge_units */",
    "void cVector_Cross(void*, void*, void*); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -28286,8 +28351,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 166,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 169,
   "before": [
    "        }",
    "        for (j3 = 0; j3 < 3; j3++) {",
@@ -28337,8 +28402,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 182,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 185,
   "before": [
    "    unsigned int j;",
    "    int v;",
@@ -28380,8 +28445,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 190,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 193,
   "before": [
    "    if (h->tris) h->tris = (int)((char*)h + h->tris);",
    "    if (h->verts) h->verts = (int)((char*)h + h->verts);",
@@ -28422,8 +28487,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 197,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 200,
   "before": [
    "    for (i = 0; i < h->nNodes; i++) {",
    "        n = &((ColNode*)h->nodes)[i];",
@@ -28462,8 +28527,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 202,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 205,
   "before": [
    "    }",
    "",
@@ -28508,8 +28573,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 213,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 216,
   "before": [
    "        } else if (v < 5) {",
    "            Col_FixTri((char*)&((ColTri20*)h->tris)[k], (V4*)h->verts, v);",
@@ -28550,8 +28615,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 220,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 223,
   "before": [
    "    if (h->version >= 3) {",
    "        for (i = 0; i < h->nSurf; i++) {",
@@ -28599,8 +28664,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 231,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 234,
   "before": [
    "                if (h->version < 2) {",
    "                    *p <<= 1;",
@@ -28706,8 +28771,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 303,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 306,
   "before": [
    "    cVector& Asg0(const cVector& o) { void* xx = this; __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
    "    cVector& operator=(const cVector& o)",
@@ -28747,8 +28812,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 309,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 312,
   "before": [
    "    cVector operator+(const cVector& o) const",
    "    {",
@@ -28786,8 +28851,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 315,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 318,
   "before": [
    "    cVector operator*(float s) const",
    "    {",
@@ -28827,8 +28892,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 321,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 324,
   "before": [
    "    float Length() const",
    "    {",
@@ -28875,11 +28940,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cVector_Cross(cVector* ret, const cVector* a, const cVector* b);",
    "#endif /* merge_units */",
    "namespace mu_func_003C2210 { extern \"C\" void cVector_Cross(cVector* ret, const cVector* a, const cVector* b); } /* merge_units */",
    "#define cVector_Cross mu_func_003C2210::cVector_Cross /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -28938,8 +29005,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 397,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 402,
   "before": [
    "        cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(m, &x, &fwd, &y, cVector_ctor_float_float_float_float(&t, 0.0f, 0.0f, 0.0f, 1.0f));",
    "    } else if (!cVector_IsZeroXYZ(&dir)) {",
@@ -28984,8 +29051,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 408,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 413,
   "before": [
    "        cVector t;",
    "        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));",
@@ -29081,8 +29148,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 470,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 475,
   "before": [
    "            zAxis.z *= invXZScale;",
    "            trans.z *= invXZScale;",
@@ -29151,6 +29218,7 @@
    "#define D_00542CC8 (*(int*)&D_00542CC8) /* merge_units */",
    "",
    "",
+   "",
    "extern int D_00542D38;",
    "extern int D_00542D48;",
    "extern int D_00542D1C;",
@@ -29162,11 +29230,13 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "extern void cCollisionModelList_CollectFaces_MainCode_cArrayR_cRayMatrixR_int(int g, int s, Bnd26* b, int a3);",
    "extern V4* cVector_GetZero(void);",
    "#if 0 /* merge_units */",
    "extern void cVector_ctor_cVectorR(V4* d, V4* s);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "extern void cVector_Get0001(V4* d);",
@@ -29186,6 +29256,7 @@
    "#pragma pop /* merge_units */",
    "int cCollisionProbe_Ray_DetectForCollision_cArrayR_4(struct Pt2_LQ* q, struct Pt2_LVec* v); /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cCollisionProbe_Ray_DetectForCollision_cArrayR_3(Q26* q, int s);",
    "#endif /* merge_units */",
@@ -29198,6 +29269,7 @@
    "struct Pt2_LVec; /* merge_units */",
    "#pragma pop /* merge_units */",
    "int cCollisionProbe_Ray_DetectForCollision_cArrayR_3(struct Pt2_LQ* q, struct Pt2_LVec* v); /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cCollisionProbe_Ray_DetectForCollision_cArrayR_2(Q26* q, int s);",
@@ -29212,12 +29284,14 @@
    "#pragma pop /* merge_units */",
    "int cCollisionProbe_Ray_DetectForCollision_cArrayR_2(struct C6Query_3C37A0* q, struct C6Coll_3C37A0* coll); /* merge_units */",
    "",
+   "",
    "extern void cCollisionProbe_Ray_DetectForCollision_cArrayR(Q26* q, int s);",
    "extern void* cVector_ctor_void(void* p);",
    "#if 0 /* merge_units */",
    "extern void cCollisionFace_Set_cCollisionModelFaceLocatorR(Tri26* t, void* p);",
    "#endif /* merge_units */",
    "void cCollisionFace_Set_cCollisionModelFaceLocatorR(void*, void*); /* merge_units */",
+   "",
    "",
    "extern void cCollisionModel_FaceProperties_opAssign(void* d, void* s);",
    "extern void cCollisionModel_FaceLocator_opAssign(void* d, void* s);",
@@ -29260,8 +29334,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 612,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 624,
   "before": [
    "        .set noreorder",
    "        ctc2.ni a, vi27",
@@ -29324,8 +29398,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 641,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 653,
   "before": [
    "    unsigned char res;",
    "",
@@ -29360,8 +29434,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 644,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 656,
   "before": [
    "        int k, f, r;",
    "        asm {",
@@ -29394,8 +29468,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 649,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 661,
   "before": [
    "            and r, zero, zero",
    "            ori k, zero, 0xE",
@@ -29430,8 +29504,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 656,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 668,
   "before": [
    "            bne k, f, done",
    "            nop",
@@ -29633,8 +29707,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 721,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 733,
   "before": [
    "        res = 1;",
    "    } else {",
@@ -29733,8 +29807,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 733,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 745,
   "before": [
    "/* merge_units: begin func_003C2A80 */",
    "#pragma push /* merge_units */",
@@ -29799,22 +29873,22 @@
    "",
    "static inline unsigned char TriBoxOverlap(CT* tri, Box* b)",
    "",
+   "",
    "{",
-   "    int r;",
-   "    V* p0 = &tri->p[0];"
+   "    int r;"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern void* D_00542CD0;",
-   "#endif /* merge_units */"
+   "extern void* D_00542CD0;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 739,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 751,
   "before": [
    "extern char D_004BD0A0[];",
    "#if 0 /* merge_units */",
@@ -29874,11 +29948,13 @@
   "new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void* D_00542CD0;",
    "#endif /* merge_units */",
    "extern char D_00542CD0 []; /* merge_units */",
    "#define D_00542CD0 (*(void **)&D_00542CD0) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -29888,11 +29964,13 @@
    "#define D_00542CD8 (*(void **)&D_00542CD8) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern VObj_3C2A80* D_00542CE0;",
    "#endif /* merge_units */",
    "extern char D_00542CE0 []; /* merge_units */",
    "#define D_00542CE0 (*(VObj_3C2A80 **)&D_00542CE0) /* merge_units */",
+   "",
    "",
    "",
    "extern void* D_00542D00;",
@@ -29918,8 +29996,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 767,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 783,
   "before": [
    "",
    "extern void* D_00542D00;",
@@ -29965,8 +30043,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 779,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 795,
   "before": [
    "static inline void C3_3C2A80(void* p) { if (p) std_vector_deleter_cVector_dtor(p, 0); }",
    "static inline void C2_3C2A80(void* p) { if (p) C3_3C2A80(p); }",
@@ -30039,8 +30117,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 786,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 802,
   "before": [
    "    if ((p = D_00542CC8) != 0) { { AllocGuard g; A1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x41); } D_00542CC8 = 0; }",
    "    if ((p = D_00542CD0) != 0) { { AllocGuard g; A1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x47); } D_00542CD0 = 0; }",
@@ -30088,12 +30166,14 @@
    "namespace mu_func_003C2DE0 { extern \"C\" void cArray_cGOBJPtr_ctor(void* p, int* n, int k); } /* merge_units */",
    "#define cArray_cGOBJPtr_ctor mu_func_003C2DE0::cArray_cGOBJPtr_ctor /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cArray_FixedCapacity_cGOBJPtr_2_ctor(void* p);",
    "#endif /* merge_units */",
    "int* cArray_FixedCapacity_cGOBJPtr_2_ctor(int* self); /* merge_units */",
    "namespace mu_func_003C2DE0 { extern \"C\" void cArray_FixedCapacity_cGOBJPtr_2_ctor(void* p); } /* merge_units */",
    "#define cArray_FixedCapacity_cGOBJPtr_2_ctor mu_func_003C2DE0::cArray_FixedCapacity_cGOBJPtr_2_ctor /* merge_units */",
+   "",
    "",
    "void cCollisionProbe_SphereSweptRay_InitStatics(int a);"
   ],
@@ -30115,12 +30195,12 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 823,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 841,
   "before": [
-   "int* cArray_FixedCapacity_cGOBJPtr_2_ctor(int* self); /* merge_units */",
    "namespace mu_func_003C2DE0 { extern \"C\" void cArray_FixedCapacity_cGOBJPtr_2_ctor(void* p); } /* merge_units */",
    "#define cArray_FixedCapacity_cGOBJPtr_2_ctor mu_func_003C2DE0::cArray_FixedCapacity_cGOBJPtr_2_ctor /* merge_units */",
+   "",
    "",
    "void cCollisionProbe_SphereSweptRay_InitStatics(int a);",
    "}"
@@ -30143,26 +30223,26 @@
    "",
    "",
    "",
+   "",
    "extern \"C\" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CQ* q, CT* tri)",
-   "{",
-   "    unsigned char hit = 0;"
+   "{"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "extern \"C\" ScrA* D_00542CD0;",
-   "#endif /* merge_units */"
+   "extern \"C\" ScrA* D_00542CD0;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 832,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 851,
   "before": [
-   "extern \"C\" ScrA* D_00542CC8;",
    "#endif /* merge_units */",
    "#define D_00542CC8 (*(ScrA **)&D_00542CC8) /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -30268,6 +30348,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" ScrA* D_00542CD8;",
    "#endif /* merge_units */",
@@ -30275,10 +30356,12 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" ScrB* D_00542CE0;",
    "#endif /* merge_units */",
    "#define D_00542CE0 (*(ScrB **)&D_00542CE0) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -30313,8 +30396,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 866,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 888,
   "before": [
    "        if (p) {",
    "            int n = a0;",
@@ -30375,8 +30458,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 898,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 920,
   "before": [
    "            p->vt = D_004D9140;",
    "            cArray_cGOBJPtr_ctor(p->w, &n, 1);",
@@ -30413,8 +30496,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 900,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 922,
   "before": [
    "            cArray_FixedCapacity_cGOBJPtr_2_ctor(p->x);",
    "        }",
@@ -30454,8 +30537,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_4.c",
-  "line": 909,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 931,
   "before": [
    "#undef D_00542CC8 /* merge_units */",
    "#undef D_00542CD0 /* merge_units */",
@@ -391818,23 +391901,23 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_3.c",
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/collision: 6 files, 003C3C40-003C5190"
+   " * Libs/SFOLib/Source/collision: 25 files, 003C19A0-003C3C40"
   ],
   "new": [
-   " * main/collision: 7 files, 003C3C40-003C55C0"
+   " * Libs/SFOLib/Source/collision: 25 files, 003C19A0-003C3C40"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003C3C40 */",
+   "/* merge_units: begin func_003C19A0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -391842,13 +391925,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003C3C40 */",
+   "/* merge_units: begin func_003C19A0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_3.c",
-  "line": 662,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 2185,
   "before": [
    "/* cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrixR_cSphereR: recursive per-actor LOS candidate gather (child walk of cCollisionModelList_CollectFaces_MainCode_cArrayR_cRayMatrixR_int) */",
    "#pragma cplusplus on",
@@ -391865,7 +391948,7 @@
   ],
   "after": [
    "struct Shp { int pad0; int mesh; };",
-   "struct M40 { V4 r[4]; };",
+   "struct M40 { V4_003C4F00 r[4]; };",
    "struct Scene;",
    "struct Shape;",
    "struct Xf;",
@@ -391873,7 +391956,7 @@
   ],
   "after_new": [
    "struct Shp { int pad0; int mesh; };",
-   "struct M40 { V4 r[4]; };",
+   "struct M40 { V4_003C4F00 r[4]; };",
    "struct Scene;",
    "struct Shape;",
    "struct Xf;",
@@ -391881,8 +391964,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_3.c",
-  "line": 697,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 2220,
   "before": [
    "extern \"C\" {",
    "void cRayMatrix_opAssign(Q70*, Box*);",
@@ -391915,8 +391998,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_3.c",
-  "line": 766,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 2301,
   "before": [
    "            if (Live(node) && !Has(&self->list, node)) {",
    "                cRayMatrix_opAssign(&bx, box);",
@@ -391949,8 +392032,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_3.c",
-  "line": 772,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 2307,
   "before": [
    "                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR((CtMeshS*)cCollisionModelMaster_GetData(sh->mesh), (CtOut*)&s1, (CtBox*)&bx);",
    "            }",
@@ -391983,8 +392066,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/collision_3.c",
-  "line": 835,
+  "file": "src/Libs/SFOLib/Source/collision_2.c",
+  "line": 2370,
   "before": [
    "#undef nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP /* merge_units */",
    "#undef cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR /* merge_units */",
@@ -392033,9 +392116,24 @@
    "unsigned char cCollisionModel_Data_TestFace(CtMesh* m, V4_003C55C0* a, V4_003C55C0* b, V4_003C55C0* c);",
    "void cCollisionFaceCollector_AddFace(CtOut* out, CtMesh* m, CtTri* t, int i);",
    "void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cRayMatrixR(CtMesh* m, CtOut* out, CtNode* node, CtBox* box);",
+   "#if 0 /* merge_units */",
    "CtNode* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(CtMesh* m, H* h);",
+   "#endif /* merge_units */",
+   "namespace mu_func_003C55C0 { extern \"C\" CtNode* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(CtMesh* m, H* h); } /* merge_units */",
+   "#define cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2 mu_func_003C55C0::cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2 /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "CtLeaf* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(CtMesh* m, H* h);",
+   "#endif /* merge_units */",
+   "namespace mu_func_003C55C0 { extern \"C\" CtLeaf* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(CtMesh* m, H* h); } /* merge_units */",
+   "#define cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress mu_func_003C55C0::cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMesh* m, CtOut* out, CtBox* box);",
+   "#endif /* merge_units */",
+   "namespace mu_func_003C55C0 { extern \"C\" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMesh* m, CtOut* out, CtBox* box); } /* merge_units */",
+   "#define cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR mu_func_003C55C0::cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR /* merge_units */",
+   "",
    "}",
    "",
    "static inline void SetMpg(int a) {",
@@ -392049,7 +392147,9 @@
    "}",
    "",
    "",
-   "extern \"C\" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMesh* m, CtOut* out, CtBox* box)",
+   "#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR /* merge_units */",
+   "namespace mu_func_003C55C0 { extern \"C\" /* merge_units */",
+   "void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMesh* m, CtOut* out, CtBox* box)",
    "{",
    "    HO hr;",
    "    HO hl;",
@@ -392135,12 +392235,22 @@
    "        }",
    "    }",
    "}",
+   "} /* merge_units */",
+   "#define cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR mu_func_003C55C0::cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR /* merge_units */",
+   "#undef cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2 /* merge_units */",
+   "#undef cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress /* merge_units */",
+   "#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR /* merge_units */",
+   "#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR /* merge_units */",
    "static inline void merge_flush_func_003C55C0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_003C55C0 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/SFOGame/Source/envSettings.c",

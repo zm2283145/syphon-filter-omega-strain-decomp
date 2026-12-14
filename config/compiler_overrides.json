@@ -803,7 +803,6 @@
   "Libs/SFOLib/Source/dmaman_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/vu1man": "cwps2-3.0b38",
   "Libs/SFOLib/Source/physics": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/text": "cwps2-3.0b38",
   "Libs/SFOLib/Source/scriptManager_10": "cwps2-3.0b38",
   "Libs/SFOLib/Source/callback": "cwps2-3.0b38",
@@ -1225,7 +1224,6 @@
   "SFOGame/Source/VisionFxMan": "cwps2-3.0b38",
   "SFOGame/Source/hud_loading": "cwps2-3.0b38",
   "SFOGame/Source/hud_radar": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/collision_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_vibuf": "cwps2-3.0b38",
   "lib/LargeInt/LargeInt": "ee-gcc2.96-G0",
   "SFOGame/Source/gameSound_msg": "cwps2-3.0b38",
@@ -1475,7 +1473,6 @@
   "Libs/SFOLib/Source/ska_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_7": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/collision_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
@@ -1489,7 +1486,6 @@
   "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
   "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38",
   "SFOGame/Source/AgentData_2": "cwps2-3.0b50",
   "SFOGame/Source/AgentData_3": "cwps2-3.0b38",
   "SFOGame/Source/AgentData_4": "cwps2-3.0b38",
@@ -1506,5 +1502,7 @@
   "SFOGame/Source/humanLadder": "cwps2-3.0b38",
   "Libs/SFOLib/Source/materialProperties_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38"
 }

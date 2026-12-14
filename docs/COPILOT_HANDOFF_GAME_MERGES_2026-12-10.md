@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## collision parts joined (overloading strategy) (claude-merge-6)
+
+collision_2, collision_3 joined with merge_units' namespace strategy for illegal function overloading (byte-identical; see docs/merge_units.md, m6).
+
 ## NetObj parts joined (overloading strategy) (claude-merge-6)
 
 NetObj_2 joined with merge_units' namespace strategy for illegal function overloading (byte-identical; see docs/merge_units.md, m6).

@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Overloading strategy joins and the gameCanvas join (claude-merge-6)
+
+`tools/merge_units.py` now resolves "illegal function overloading" between C-linkage declarations of different blocks with block namespaces (docs/merge_units.md, "m6"; tests/test_merge_ovl_namespace.py). Joins, each gated: materialProperties_3, GobjMan_2, NetObj_2, collision_2 + collision_3, interface_model_6; plus gameCanvas_2 into gameCanvas (module in one file) under the owner's rule for regional completeness: SCKA_200.32 us-weighted complete_code 3,584,220 -> 3,581,560 and complete_data 327,440 -> 327,324 bytes (gameCanvas_2 carries a Korean difference). Refused only by region_retarget: guiWidget_2 + guiWidget_3 (Korean hunk 854, guiWidget_3.c:386, "rebuilt context not found at the mapped line"). Still queued with the new tool: SFOLobby_Callback, AgentData, GameGOBJ, NetMsgThrottle, game, hotbox, humanCollision, gameCamera.
+
 ## interface_model parts joined (overloading strategy) (claude-merge-6)
 
 interface_model_6 joined with merge_units' namespace strategy for illegal function overloading (byte-identical; see docs/merge_units.md, m6).

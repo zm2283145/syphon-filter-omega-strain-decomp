@@ -613,6 +613,19 @@ How each block is put together:
     result type is disabled with `#if 0`; the C declaration stays in force
     (vtable initialisers in GuiStartMenu, hotbox, human; SFOLobby_Callback
     `SFOLobby_IgnoreCallbacks` from `SFOLobby_helpers.h`).
+  - *Joins this strategy made* (claude-merge-6, December 13, each gated on its
+    own): materialProperties_3, GobjMan_2, NetObj_2, collision_2 and collision_3,
+    interface_model_6. Refused by `tools/region_retarget.py` although the merged
+    file matches: guiWidget_2 + guiWidget_3 (Korean hunk 854 at guiWidget_3.c:386,
+    "rebuilt context not found at the mapped line"; nothing written).
+  - *Regional completeness drops a join may cause* (allowed by the owner on
+    December 13 when it is the only effect: a clean part joined with a part that
+    carries a regional difference, so the joined unit counts as incomplete in that
+    region's us-weighted report):
+
+    | Join | Region | complete_code | complete_data |
+    | --- | --- | --- | --- |
+    | gameCanvas_2 into gameCanvas | SCKA_200.32 | 3,584,220 -> 3,581,560 | 327,440 -> 327,324 |
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

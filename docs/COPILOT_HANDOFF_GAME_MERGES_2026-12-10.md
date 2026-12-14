@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Five more legacy files moved (claude-merge-6)
+
+`humanLadder_2` (main/NetMsgThrottle: cActivateBodyTossMsg_*, right after humanLadder.cc), `Libs/SFOLib/Source/WeaponVisChangeMsg_2` (main/guiMLTextWidget; cNetMsg_InitNet inside it has a weak NetMsg.cc DWARF match and is recorded as mixed), `gameCamera_2` and `gameCamera_4` (main/collision CollectFaces functions in gameCamera.cc's tail gap), `NIEvent_2` (main/NIEvent; its last seven functions carry RestoreBody.cc DWARF, contiguous, but the file moves whole because those blocks own section-aware data and the file has Korean hunks). Paths only; byte-identical.
+
 ## Legacy main/ folders: what moved, what stays (claude-merge-6)
 
 Moved (each by the template/inline-tail position after the file's DWARF range, or by DWARF): main/game, human, ska, collision/collision, scriptManager, interface_model, NetObj, materialProperties, NetObjectMgr/NetObjectMgr_2, GameGOBJ, gameFrontEnd/gameFrontEnd_3, GuiScoresEquip, GuiPersonnelScreen, GuiMissionStatList, GuiFrontendCanvas, group, GuiSaveAgentWidget_2939D0 and message_464790. Joins after the move: game_3 + game_12, interface_model_4 + _5, gameobj_3 + gameobj_2, GuiEndGameStatistics (one file). gameCanvas_2 + gameCanvas builds byte-identical but was not committed: the Korean us-weighted report's complete_code/complete_data would drop (one part carries a Korean difference, so the joined unit counts as incomplete).

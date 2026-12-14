@@ -4456,6 +4456,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/fileman",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -5423,12 +5429,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/gameFrontEnd/gameFrontEnd",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
    "region_address": "0x0012F7A0",
    "size": 120
   }
@@ -12576,35 +12576,35 @@
   {
    "region_address": "0x004C9D18",
    "size": 3,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "CharMap_Parse",
    "align": 4
   },
   {
    "region_address": "0x004C9D40",
    "size": 22,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "cNetTransferRecvMsg_v01",
    "align": 16
   },
   {
    "region_address": "0x004C9D58",
    "size": 13,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "cNetLevelInfoMsg_NetReceive",
    "align": 8
   },
   {
    "region_address": "0x004C9D70",
    "size": 33,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "NetLevelInfoMsg_Send",
    "align": 16
   },
   {
    "region_address": "0x004C9DB0",
    "size": 19,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "cNetLevelInfoMsg_v01",
    "align": 16
   },

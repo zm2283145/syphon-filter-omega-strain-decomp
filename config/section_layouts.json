@@ -881,7 +881,7 @@
       "D_004E0FC0"
     ]
   },
-  "main/guiMLTextWidget/guiMLTextWidget": {
+  "Libs/SFOLib/Source/WeaponVisChangeMsg_2": {
     "merge_data/d_004C02D8": [
       "@44"
     ],
@@ -1153,7 +1153,7 @@
       "@97"
     ]
   },
-  "main/NIEvent/NIEvent": {
+  "SFOGame/Source/NIEvent_2": {
     "merge_data/d_004A7148": [
       "D_004A7148"
     ],
@@ -1659,7 +1659,7 @@
       "D_004BFDB0"
     ]
   },
-  "main/NetMsgThrottle/NetMsgThrottle": {
+  "SFOGame/Source/humanLadder_2": {
     "merge_data/d_004C36D0": [
       "D_004C36D0"
     ],

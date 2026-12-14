@@ -1698,7 +1698,7 @@
   {
    "name": "std_vector_imp_FloatKey_erase",
    "symbol": "std_vector_imp_FloatKey_erase",
-   "unit": "main/NIEvent/NIEvent",
+   "unit": "SFOGame/Source/NIEvent_2",
    "region_address": "0x0025D0A0",
    "us_address": "0x00240570",
    "size": 480,
@@ -1707,7 +1707,7 @@
   {
    "name": "std_vector_imp_VisKey_erase",
    "symbol": "std_vector_imp_VisKey_erase",
-   "unit": "main/NIEvent/NIEvent",
+   "unit": "SFOGame/Source/NIEvent_2",
    "region_address": "0x0025DF50",
    "us_address": "0x00241430",
    "size": 336,
@@ -6630,7 +6630,7 @@
   {
    "name": "CharMap_Parse",
    "symbol": "CharMap_Parse",
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "region_address": "0x00466F80",
    "us_address": "0x0043FE20",
    "size": 620,
@@ -6971,6 +6971,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7672,6 +7678,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/NIEvent_2",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/NIEvent_4",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8092,12 +8104,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/NIEvent/NIEvent",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "main/func_002886D0",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -8111,12 +8117,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/gameFrontEnd/gameFrontEnd",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
    "region_address": "0x0012F7A0",
    "size": 120
   }
@@ -15858,42 +15858,42 @@
   {
    "region_address": "0x004CFAB8",
    "size": 13,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "CharMap_Parse",
    "align": 8
   },
   {
    "region_address": "0x004CFAC8",
    "size": 3,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "CharMap_Parse",
    "align": 4
   },
   {
    "region_address": "0x004CFAF0",
    "size": 22,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "cNetTransferRecvMsg_v01",
    "align": 16
   },
   {
    "region_address": "0x004CFB08",
    "size": 13,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "cNetLevelInfoMsg_NetReceive",
    "align": 8
   },
   {
    "region_address": "0x004CFB20",
    "size": 33,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "NetLevelInfoMsg_Send",
    "align": 16
   },
   {
    "region_address": "0x004CFB60",
    "size": 19,
-   "unit": "main/guiMLTextWidget/guiMLTextWidget",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg_2",
    "owner": "cNetLevelInfoMsg_v01",
    "align": 16
   },

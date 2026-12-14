@@ -389258,7 +389258,7 @@
   ]
  },
  {
-  "file": "src/main/NIEvent/NIEvent.c",
+  "file": "src/SFOGame/Source/NIEvent_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -389287,7 +389287,7 @@
   ]
  },
  {
-  "file": "src/main/NIEvent/NIEvent.c",
+  "file": "src/SFOGame/Source/NIEvent_2.c",
   "line": 49,
   "before": [
    "    v->count -= last - first;",
@@ -389319,7 +389319,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -389348,7 +389348,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 19,
   "before": [
    "#include \"net_msg_clone.h\"",
@@ -389380,7 +389380,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 21,
   "before": [
    "/* Two-level destructor: restore vtables, run base destructor, optionally delete. */",
@@ -389416,7 +389416,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 46,
   "before": [
    "        if (deleteFlag > 0)",
@@ -389448,7 +389448,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 88,
   "before": [
    "#pragma cplusplus on",
@@ -389480,7 +389480,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 90,
   "before": [
    "union Arg476740 { int i; float f; void* p; };",
@@ -389516,7 +389516,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 96,
   "before": [
    "#endif /* merge_units */",
@@ -389552,7 +389552,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 102,
   "before": [
    "#endif /* merge_units */",
@@ -389586,7 +389586,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 128,
   "before": [
    "    m.vtable = D_004DCF10;",
@@ -389617,7 +389617,7 @@
   ]
  },
  {
-  "file": "src/main/NetMsgThrottle/NetMsgThrottle.c",
+  "file": "src/SFOGame/Source/humanLadder_2.c",
   "line": 134,
   "before": [
    "#undef cMessage_ctor_cMessageNameR /* merge_units */",
@@ -398795,8 +398795,8 @@
   ]
  },
  {
-  "file": "src/main/guiMLTextWidget/guiMLTextWidget.c",
-  "line": 10,
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg_2.c",
+  "line": 11,
   "before": [
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -398807,7 +398807,6 @@
   ],
   "old": [],
   "new": [
-   "#include \"region.h\"",
    "#if REGION_KOR",
    "#pragma cplusplus on",
    "#include \"alloc_guard.h\"",
@@ -398854,27 +398853,28 @@
    "    return 1;",
    "}",
    "}",
-   "#else"
+   "#else",
+   "typedef struct S43F { int n; unsigned short v[1]; } S43F;"
   ],
   "after": [
-   "typedef struct S43F { int n; unsigned short v[1]; } S43F;",
    "extern char D_004C02A0[];",
    "extern int Libc_Sscanf(const char*, const char*, ...);",
    "extern char* strchr(const char*, int);",
    "int CharMap_Parse(S43F* s, char* text) {",
-   "    int ver[1];"
+   "    int ver[1];",
+   "    int n[1];"
   ],
   "after_new": [
-   "typedef struct S43F { int n; unsigned short v[1]; } S43F;",
    "extern char D_004C02A0[];",
    "extern int Libc_Sscanf(const char*, const char*, ...);",
    "extern char* strchr(const char*, int);",
    "int CharMap_Parse(S43F* s, char* text) {",
-   "    int ver[1];"
+   "    int ver[1];",
+   "    int n[1];"
   ]
  },
  {
-  "file": "src/main/guiMLTextWidget/guiMLTextWidget.c",
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg_2.c",
   "line": 80,
   "before": [
    "        if (v[0] & 0xFFFF0000) return 0;",

@@ -1257,7 +1257,7 @@
   "lib/medius/medius_89": "ee-gcc2.96",
   "lib/medius/medius_112": "ee-gcc2.96",
   "Libs/SFOLib/Source/animtexman": "cwps2-3.0b38",
-  "main/NetObjectMgr/NetObjectMgr": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/NetObjectMgr_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObjectMgr_2": "cwps2-3.0b38",
   "SFOGame/Source/game_9": "cwps2-3.0b38",
   "SFOGame/Source/path_3": "cwps2-3.0b38",

@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## NetObjectMgr legacy file moved (claude-merge-6)
+
+`Libs/SFOLib/Source/NetObjectMgr_4` (main/NetObjectMgr/NetObjectMgr: cNetObjectMgr transfer-timer functions without DWARF just before NetObjectMgr.cc's range; three std::map helpers in the middle carry console.cc DWARF, kept as part of the file by judgment; tu_ranges start now 0x42CF30). `src/main/` now holds only libmpeg, sinit, the top-level func_ files and LargeInt/func_002EFCC0 (left: configure.py builds every lib/ unit with EE-GCC).
+
 ## gameFrontEnd and envSettings legacy files moved (claude-merge-6)
 
 `gameFrontEnd_3` (main/gameFrontEnd: nine cGameFrontEnd_/FrontEnd_ functions without DWARF just before gameFrontEnd.cc's DWARF range; tu_ranges start now 0x2C7C00) and the new original file `SFOGame/Source/envSettings` (13 of 14 functions carry the prototype's Env.cc DWARF, but retail links them separately at 0x1780A0-0x178A9C; tu_ranges line fixed). Paths only; byte-identical.

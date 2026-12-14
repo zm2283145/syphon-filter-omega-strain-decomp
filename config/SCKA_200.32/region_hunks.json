@@ -389790,7 +389790,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 2,
   "before": [
    "/*"
@@ -389819,7 +389819,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 7,
   "before": [
    "/*",
@@ -389939,7 +389939,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 121,
   "before": [
    "}",
@@ -389971,7 +389971,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 129,
   "before": [
    "/* merge_units: end cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor */",
@@ -390005,7 +390005,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 130,
   "before": [
    "",
@@ -390037,7 +390037,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 134,
   "before": [
    "",
@@ -390073,7 +390073,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 141,
   "before": [
    "#define std_map_cString_cConsCommandPtr_end_void_2 mu_func_0042D110::std_map_cString_cConsCommandPtr_end_void_2 /* merge_units */",
@@ -390108,7 +390108,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 144,
   "before": [
    "#if 0 /* merge_units */",
@@ -390140,7 +390140,7 @@
   ]
  },
  {
-  "file": "src/main/NetObjectMgr/NetObjectMgr.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",
   "line": 193,
   "before": [
    "    } else {",

@@ -39,6 +39,7 @@
 | claude-merge-6: GuiEndGameStatistics in one file | 268 | 207 | 61 | 489 | 221 |
 | claude-merge-6: five more legacy files moved | 268 | 206 | 62 | 489 | 221 |
 | claude-merge-6: gameFrontEnd, envSettings legacy files moved | 267 | 205 | 62 | 488 | 221 |
+| claude-merge-6: NetObjectMgr legacy file moved | 267 | 205 | 62 | 488 | 221 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -472,7 +473,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 ### Libs/SFOLib/Source/NetObjectMgr
 
-- `src/main/NetObjectMgr/NetObjectMgr.c`
+- `src/Libs/SFOLib/Source/NetObjectMgr_4.c`
 - `src/Libs/SFOLib/Source/NetObjectMgr.c`
 - `src/Libs/SFOLib/Source/NetObjectMgr_2.c`
 - `src/Libs/SFOLib/Source/NetObjectMgr_3.c`

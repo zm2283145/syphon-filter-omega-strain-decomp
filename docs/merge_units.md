@@ -576,6 +576,43 @@ How each block is put together:
     file-scope macro invocation names, and whose definition in the expanded
     text is `void`. That definition cannot take the upgraded result
     (`DEFINE_VECTOR_INSERT_FILL_OBJ`, materialProperties).
+- **m6: C-linkage prototypes that other blocks give another type** ("illegal
+  function overloading"; each still only accepted through the byte check):
+  - *The defining block's own prototype.* A C++ block that declares an
+    `extern "C"` function (inside `extern "C" { }` or with the specifier) and
+    defines it later, after an earlier block (or a C++ macro invocation)
+    declared it with another prototype, now declares it in its namespace,
+    `namespace mu_<block> { extern "C" <prototype>; }` with
+    `#define f mu_<block>::f`, so its calls before the definition keep the
+    block's own view. The definition follows `#undef f` and is emitted in the
+    same namespace, as for "Definitions after a conflicting declaration"
+    (collision_2 `cCollisionProbe_SphereSweptRay_TestPoint`, ska_3
+    `cSkaSystem_Request_Process`, main/collision and main/materialProperties).
+    MWCC accepts the second C declaration there; the symbol keeps its name.
+  - *Definitions after a void upgrade.* The conflict check for a definition
+    compares the prototype that was in scope before the void-to-value upgrade
+    gave the definition the other blocks' result type (SpecFxDefs
+    `Global_Shatter`: the upgraded definition had looked like the earlier
+    prototype, so it was not moved into its namespace).
+  - *Macro invocations.* A file-scope C++ macro invocation whose expansion
+    (expanded from the macros in scope, nested macros included) declares or
+    defines `extern "C"` functions that an earlier block or macro declared with
+    another prototype is emitted inside `namespace mu_<block> { ... }`, and
+    the functions it defines or that clash get `#define f mu_<block>::f` for
+    the rest of the block (GobjMan `DEFINE_STRING_INT_PAIR_COPY_CTOR` after
+    `DEFINE_TREE_INSERT_OBJ`; guiWidget/guiArrayWidget
+    `DEFINE_GUARDED_NEW_CTOR`; game, hotbox, humanCollision and
+    main/interface_model destructor macros). Not done when the expansion
+    defines types, C++-linkage functions or objects, or statics (their names
+    or meaning would change in a namespace), or when it also declares a
+    function that is already declared alike at file scope: MWCC then reports
+    an ambiguous access inside the namespace (GuiStartMenu
+    `DEFINE_VTABLE2_BASE_DTOR_PV`).
+  - *Empty parameter lists.* `extern "C" T f();` in C++ (no parameters) after a
+    C block's or a C-mode header's `T f();` (any arguments) with the same
+    result type is disabled with `#if 0`; the C declaration stays in force
+    (vtable initialisers in GuiStartMenu, hotbox, human; SFOLobby_Callback
+    `SFOLobby_IgnoreCallbacks` from `SFOLobby_helpers.h`).
 - **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
   merge then stops early instead of flooding (or hanging on) cascade errors,
   and the reported first error survives `check_match`'s output truncation.

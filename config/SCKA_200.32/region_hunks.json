@@ -395204,7 +395204,7 @@
    " * main/materialProperties: 5 files, 00409EC0-0040A070"
   ],
   "new": [
-   " * main/materialProperties: 6 files, 00409EC0-0040A380"
+   " * Libs/SFOLib/Source/materialProperties: 12 files, 00409EC0-0040A6F0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -395225,11 +395225,11 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/materialProperties_2.c",
-  "line": 153,
+  "line": 156,
   "before": [
-   "    }",
-   "    cMemMan_Deallocate(pool, allocation, file, line);",
-   "}",
+   "} /* merge_units */",
+   "#define opDelete_cMaterialPropertiesP_int_bool_charP_etc mu_func_0040A290::opDelete_cMaterialPropertiesP_int_bool_charP_etc /* merge_units */",
+   "#undef opDelete_cMaterialPropertiesP_int_bool_charP_etc /* merge_units */",
    "static inline void merge_flush_func_0040A290(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0040A290 */"
@@ -395248,8 +395248,22 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end materialProperties_40A380 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_0040A6F0 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "",
+   "/* Allocator release(ptr, pool, destroy, file, line): destroy the element's member at +4, then cMemMan_Deallocate under the guard. */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_0040A6F0 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "",
+   "/* Allocator release(ptr, pool, destroy, file, line): destroy the element's member at +4, then cMemMan_Deallocate under the guard. */"
+  ]
  },
  {
   "file": "src/main/sinit/StaticInit_playerControls.c",

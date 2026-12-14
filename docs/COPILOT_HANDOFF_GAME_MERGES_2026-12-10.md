@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## merge_units: namespaces for C-linkage prototype conflicts; materialProperties_3 joined (claude-merge-6)
+
+materialProperties_3 joined with merge_units' namespace strategy for illegal function overloading (byte-identical; see docs/merge_units.md, m6).
+
 ## humanLadder in one file (claude-merge-6)
 
 The former legacy `main/NetMsgThrottle/NetMsgThrottle` (moved by position to `humanLadder_2`) joins `SFOGame/Source/humanLadder`; the module is one file (byte-identical).

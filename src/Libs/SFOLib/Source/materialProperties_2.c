@@ -1,5 +1,5 @@
 /*
- * main/materialProperties: 6 files, 00409EC0-0040A380
+ * Libs/SFOLib/Source/materialProperties: 12 files, 00409EC0-0040A6F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -43,10 +43,10 @@ extern void cString_opAssign(T124* d, const T124* s);
 #if 0 /* merge_units */
 extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s);
 #endif /* merge_units */
-#define cMaterialProperties_MatPropInfo_opAssign(a0, a1) ((void)cMaterialProperties_MatPropInfo_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
 
 
-static inline void t124_assign(T124* d, const T124* s) {
+
+static inline void t124_assign(T124* d, const T124* s) { extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s); /* merge_units */
     E124* a;
     const E124* b;
     cString_opAssign(d, s);
@@ -66,7 +66,6 @@ T124* std_copy_backward_cMaterialProperties_copy_backward(T124* first, T124* las
     }
     return result;
 }
-#undef cMaterialProperties_MatPropInfo_opAssign /* merge_units */
 static inline void merge_flush_func_0040A070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040A070 */
@@ -136,7 +135,8 @@ void __destroy_array(void* p, void* dtor, int size, int n);
 void cMaterialProperties_MatPropInfo_dtor(void);
 void* String_Dtor_138350(void* self, short flags);
 }
-extern "C" void opDelete_cMaterialPropertiesP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line)
+namespace mu_func_0040A290 { extern "C" /* merge_units */
+void opDelete_cMaterialPropertiesP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line)
 {
     AllocGuard guard;
     if (destroy) {
@@ -147,6 +147,9 @@ extern "C" void opDelete_cMaterialPropertiesP_int_bool_charP_etc(void* allocatio
     }
     cMemMan_Deallocate(pool, allocation, file, line);
 }
+} /* merge_units */
+#define opDelete_cMaterialPropertiesP_int_bool_charP_etc mu_func_0040A290::opDelete_cMaterialPropertiesP_int_bool_charP_etc /* merge_units */
+#undef opDelete_cMaterialPropertiesP_int_bool_charP_etc /* merge_units */
 static inline void merge_flush_func_0040A290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040A290 */
@@ -161,3 +164,196 @@ DEFINE_TREE_ERASE3_STRVAL(std_tree_pair_cString_value_compare_destroy_nodeP_3, s
 static inline void merge_flush_materialProperties_40A380(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end materialProperties_40A380 */
+
+/* merge_units: begin func_0040A6F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Allocator release(ptr, pool, destroy, file, line): destroy the element's member at +4, then cMemMan_Deallocate under the guard. */
+extern "C" {
+#if 0 /* merge_units */
+void* std_pair_cString_char_dtor(void* self, short flags);
+#endif /* merge_units */
+namespace mu_func_0040A6F0 { extern "C" void* std_pair_cString_char_dtor(void* self, short flags); } /* merge_units */
+#define std_pair_cString_char_dtor mu_func_0040A6F0::std_pair_cString_char_dtor /* merge_units */
+
+#if 0 /* merge_units */
+void opDelete_nodeP_int_bool_charP_etc_8(void* allocation, int pool, int destroy, char* file, int line);
+#endif /* merge_units */
+namespace mu_func_0040A6F0 { extern "C" void opDelete_nodeP_int_bool_charP_etc_8(void* allocation, int pool, int destroy, char* file, int line); } /* merge_units */
+#define opDelete_nodeP_int_bool_charP_etc_8 mu_func_0040A6F0::opDelete_nodeP_int_bool_charP_etc_8 /* merge_units */
+
+}
+#undef opDelete_nodeP_int_bool_charP_etc_8 /* merge_units */
+namespace mu_func_0040A6F0 { extern "C" /* merge_units */
+void opDelete_nodeP_int_bool_charP_etc_8(void* allocation, int pool, int destroy, char* file, int line)
+{
+    AllocGuard guard;
+    if (destroy) {
+        if (allocation)
+            std_pair_cString_char_dtor((char*)allocation + 12, -1);
+    }
+    cMemMan_Deallocate(pool, allocation, file, line);
+}
+} /* merge_units */
+#define opDelete_nodeP_int_bool_charP_etc_8 mu_func_0040A6F0::opDelete_nodeP_int_bool_charP_etc_8 /* merge_units */
+#undef std_pair_cString_char_dtor /* merge_units */
+#undef opDelete_nodeP_int_bool_charP_etc_8 /* merge_units */
+#undef opDelete_nodeP_int_bool_charP_etc_8 /* merge_units */
+static inline void merge_flush_func_0040A6F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0040A6F0 */
+
+/* merge_units: begin func_0040A7D0 */
+#pragma push /* merge_units */
+extern char D_004BEC78[];
+extern void cTimerDisable_ctor(int* g);
+extern void cTimerDisable_dtor(int* g, int del);
+extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0040A7D0 { extern "C" /* merge_units */
+void cAllocator_node_deallocate_nodeP_uint_9(void* self, void* p)
+{
+    if (p) {
+        int g[1];
+        cTimerDisable_ctor(g);
+        cMemMan_Deallocate(0, p, D_004BEC78, 100);
+        cTimerDisable_dtor(g, -1);
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define cAllocator_node_deallocate_nodeP_uint_9 mu_func_0040A7D0::cAllocator_node_deallocate_nodeP_uint_9 /* merge_units */
+#undef cAllocator_node_deallocate_nodeP_uint_9 /* merge_units */
+static inline void merge_flush_func_0040A7D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0040A7D0 */
+
+/* merge_units: begin func_0040A830 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose04_types.h"
+
+extern void* String_Dtor_138350(void* obj, short flags);
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0040A830 { extern "C" /* merge_units */
+void* std_tree_pair_cString_value_compare_node_alloc_void(char* self) {
+    return self + 4;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_tree_pair_cString_value_compare_node_alloc_void mu_func_0040A830::std_tree_pair_cString_value_compare_node_alloc_void /* merge_units */
+
+
+/* Destroys obj (flags -1) when it is non-null. */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0040A830 { extern "C" /* merge_units */
+void cAllocator_pair_cString_destroy_pairP(void* self, void* obj) {
+    if (obj != 0) {
+        String_Dtor_138350(obj, -1);
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define cAllocator_pair_cString_destroy_pairP mu_func_0040A830::cAllocator_pair_cString_destroy_pairP /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0040A830 { extern "C" /* merge_units */
+void* std_tree_pair_cString_value_compare_alloc_void(void* self) {
+    return self;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_tree_pair_cString_value_compare_alloc_void mu_func_0040A830::std_tree_pair_cString_value_compare_alloc_void /* merge_units */
+#undef std_tree_pair_cString_value_compare_node_alloc_void /* merge_units */
+#undef cAllocator_pair_cString_destroy_pairP /* merge_units */
+#undef std_tree_pair_cString_value_compare_alloc_void /* merge_units */
+static inline void merge_flush_func_0040A830(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0040A830 */
+
+/* merge_units: begin func_0040A880 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct K1C4770 { int w[4]; };
+struct N1C4770 { N1C4770* left; N1C4770* right; int color; K1C4770 key; };
+struct T1C4770 { int count; N1C4770* root; };
+struct R1C4770 { N1C4770* node; unsigned char inserted; };
+extern "C" {
+static const unsigned int dat_00493C18[2] = { 0x1, 0x0 };
+static const unsigned int dat_00493C20[2] = { 0 };
+int std_basic_string_char_char_traits_char_compare_basicstringR(const K1C4770* a, const K1C4770* b);
+N1C4770* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(T1C4770* t, N1C4770* parent, bool left, bool leftmost, const K1C4770* k); }
+static inline int K1C4770_less(const K1C4770* a, const K1C4770* b) { int r = std_basic_string_char_char_traits_char_compare_basicstringR(a, b) < 0; return r; }
+extern "C" void std_tree_pair_cString_value_compare_insert_one_pairR_3(R1C4770* out, T1C4770* t, const K1C4770* k)
+{
+    N1C4770* j;
+    N1C4770* y;
+    N1C4770* x;
+    bool left;
+    bool leftmost;
+    left = true;
+    leftmost = left;
+    j = 0;
+    y = (N1C4770*)&t->root;
+    x = t->root;
+
+    while (x) {
+        y = x;
+        if (K1C4770_less(k, &x->key)) {
+            x = x->left;
+            left = true;
+        } else {
+            j = x;
+            x = x->right;
+            left = false;
+            leftmost = false;
+        }
+    }
+    if (j == 0 || K1C4770_less(&j->key, k)) {
+        out->node = std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(t, y, left, leftmost, k);
+        out->inserted = (*(unsigned char*)dat_00493C18);
+    } else {
+        out->node = j;
+        out->inserted = (*(unsigned char*)dat_00493C20);
+    }
+}
+static inline void merge_flush_func_0040A880(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0040A880 */
+
+/* merge_units: begin func_0040A9A0 */
+#pragma push /* merge_units */
+Map* std_tree_pair_cString_value_compare_ctor_valuecompareR_cAllocatorR_3(Map* m, unsigned char* cmp) {
+    m->count = 0;
+    m->head = 0;
+    m->cmp = *cmp;
+    m->hp = &m->head;
+    return m;
+}
+static inline void merge_flush_func_0040A9A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0040A9A0 */
+
+/* merge_units: begin materialProperties_40A9C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" { char D_004BEC68[] = "allocator.hh"; }
+DEFINE_TREE_ERASE3_STRVAL(std_tree_pair_cString_value_compare_destroy_nodeP_4, std_tree_pair_cString_value_compare_alloc_void_2, std_tree_pair_cString_value_compare_node_alloc_void_2, cAllocator_pair_cString_destroy_pairP_2, cAllocator_node_deallocate_nodeP_uint_10, opDelete_nodeP_int_bool_charP_etc_9, D_004BEC68, std_pair_cString_int_dtor, details_compressed_pair_imp_rep_s_2_first_void, std_basic_string_char_char_traits_char_long_cap, std_basic_string_char_char_traits_char_long_pointer, std_basic_string_char_char_traits_char_alloc, opDelete_charP_int_bool_charP_etc, D_0049AE90)
+static inline void merge_flush_materialProperties_40A9C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end materialProperties_40A9C0 */

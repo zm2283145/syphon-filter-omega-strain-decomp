@@ -333,15 +333,6 @@
       "D_004E06C0"
     ]
   },
-  "Libs/SFOLib/Source/materialProperties_3": {
-    "merge_data/d_00493C18": [
-      "dat_00493C18",
-      "dat_00493C20"
-    ],
-    "merge_data/d_004BEC68": [
-      "D_004BEC68"
-    ]
-  },
   "Libs/SFOLib/Source/guiArrayWidget_3": {
     "merge_data/d_004BF6D0": [
       "D_004BF6D0"
@@ -1162,14 +1153,6 @@
     ],
     "merge_data/d_004A7178": [
       "D_004A7178"
-    ]
-  },
-  "Libs/SFOLib/Source/materialProperties_2": {
-    "merge_data/d_004BEC78": [
-      "D_004BEC78"
-    ],
-    "merge_data/d_004BEC88": [
-      "D_004BEC88"
     ]
   },
   "Libs/SFOLib/Source/NetObjectMgr_3": {
@@ -4629,6 +4612,21 @@
     ],
     "merge_data/d_004E1AE0": [
       "D_004E1AE0"
+    ]
+  },
+  "Libs/SFOLib/Source/materialProperties_2": {
+    "merge_data/d_00493C18": [
+      "dat_00493C18",
+      "dat_00493C20"
+    ],
+    "merge_data/d_004BEC68": [
+      "D_004BEC68"
+    ],
+    "merge_data/d_004BEC78": [
+      "D_004BEC78"
+    ],
+    "merge_data/d_004BEC88": [
+      "D_004BEC88"
     ]
   }
 }

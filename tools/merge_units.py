@@ -1320,6 +1320,89 @@ def type_macro(call, macros, partial=False):
     return [(norm(it.text), it.names) for it in items]
 
 
+def macro_expand(call, macros, painted=frozenset(), depth=0):
+    """Text of a file-scope invocation of a function-like macro, with the macro and
+    the function-like macros its expansion invokes expanded from their normalized
+    definitions in macros (`#x` becomes a string literal), or None."""
+    m = re.match(r"\s*(\w+)\s*\((.*)\)\s*$", call, re.S)
+    d = macros.get(m.group(1)) if m and m.group(1) not in painted else None
+    dm = re.match(r"#\s*define\s+(\w+)\s*\(([^)]*)\)(.*)", d or "", re.S)
+    if not dm or depth > 8:
+        return None
+    params = [x.strip() for x in dm.group(2).split(",") if x.strip()]
+    args, lvl, cur = [], 0, []
+    for _, v in sig(m.group(2)):
+        if v == "," and lvl == 0:
+            args.append(" ".join(cur)); cur = []
+            continue
+        lvl += v in "([{"
+        lvl -= v in ")]}"
+        cur.append(v)
+    args.append(" ".join(cur))
+    if not params and args == [""]:
+        args = []
+    if len(args) != len(params) or "..." in params:
+        return None
+    body = [v for _, v in sig(dm.group(3)) if v != "\\"]
+    k = 0
+    while k + 1 < len(body):
+        if body[k] == body[k + 1] == "#":
+            body[k:k + 2] = ["##"]
+        k += 1
+    sub = dict(zip(params, args))
+    out, k = [], 0
+    while k < len(body):
+        if body[k] == "#" and k + 1 < len(body) and body[k + 1] in sub:
+            out.append('"' + sub[body[k + 1]].replace('"', "") + '"'); k += 2
+            continue
+        out.append(sub.get(body[k], body[k])); k += 1
+    text = re.sub(r"\s*##\s*", "", " ".join(out))
+    painted = painted | {m.group(1)}
+    toks, res, i = sig(text), [], 0
+    while i < len(toks):
+        kd, v = toks[i]
+        if kd == "id" and v in macros and v not in painted and i + 1 < len(toks) and toks[i + 1][1] == "(":
+            lvl, j = 0, i + 1
+            while j < len(toks):
+                lvl += toks[j][1] in "([{"
+                lvl -= toks[j][1] in ")]}"
+                if lvl == 0:
+                    break
+                j += 1
+            e = macro_expand(" ".join(x for _, x in toks[i:j + 1]), macros, painted, depth + 1)
+            if e is not None:
+                res.append(e); i = j + 1
+                continue
+        res.append(v); i += 1
+    return " ".join(res)
+
+
+def macro_decls(text):
+    """([(name, signature, defines it)] of the C-linkage functions an expanded macro
+    text declares or defines, movable): movable is True if everything the text
+    defines has C linkage and it defines no types, so that it means the same inside
+    a namespace (its symbols keep their names)."""
+    out, ok, in_c = [], True, 0
+    for it in split_items(text):
+        if it.pp:
+            ok = False
+            continue
+        if it.kind == "linkage":
+            in_c += 1 if it.text.rstrip().endswith("{") else -1
+            continue
+        vals = [v for _, v in it.s]
+        if not vals:
+            continue
+        clink = bool(in_c) or '"C"' in vals
+        if it.kind == "type" or "namespace" in vals or "template" in vals \
+                or (it.kind in ("func", "var") and (it.static or not clink)):
+            ok = False
+        p = proto(it)
+        if p and clink and (s := proto_sig(p[0], p[1])) is not None:
+            out.append((p[0], s, it.kind == "func"))
+    return out, ok
+
+
 def struct_tags(text):
     """Names of the named structs/classes/unions the text defines at file scope
     (`struct X {`, `typedef struct X {...} X;`): a C++ block may declare them
@@ -1657,6 +1740,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     obj_carried = {}  # object -> object macro of the latest block that declared it with one
     file_obj = {}  # (merged source file, object) -> macro of the file's first block declaring it
     local_carried = {}  # function -> prototype the latest block redeclared it with (cast=LOCAL)
+    mac_protos = {}  # function -> first signature a C++ file-scope macro invocation gave it (cast=LOCAL)
+    proto_cxx = {}  # function -> whether its first prototype in protos was written in C++ mode
     local_c = set()  # functions whose local_carried prototype was written in a C block
     hdr_cast = {}  # function -> (pointer type, signature) of a header declaration renamed away
     hdr_types = []
@@ -1765,6 +1850,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         block_mac, block_plain, block_hdr = {}, set(), {}
         block_local = {}  # function -> the block's own prototype, declared in its functions (cast=LOCAL)
         block_local_x = {}  # likewise, declared in a namespace of a C++ block
+        block_qual = set()  # functions the block defines after declaring them in its namespace
         modes, mode, stack = [], False, []
         for it in items:
             pm = re.match(r"\s*#\s*pragma\s+(push|pop|cplusplus\s+(on|off|reset))\b", it.text) if it.pp else None
@@ -1936,6 +2022,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                                 for n, d in mc.items():
                                     macros.setdefault(n, d)
                                 for n, d in pr.items():
+                                    if n not in protos:
+                                        proto_cxx[n] = bool(cxx)
                                     protos.setdefault(n, d)
                                     declared.add(n)
                 elif it.kind == "define" and it.names:
@@ -1953,6 +2041,32 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             elif it.kind == "macrocall":
                 if cxx:
                     mac_named.update(v for k, v in it.s if k == "id")
+                if cast == LOCAL and cxx and (mx := macro_expand(it.text, macros)) is not None:
+                    md, movable = macro_decls(mx)
+                    clash, same = [], False
+                    for n, s, d in md:
+                        e = proto_sig(n, protos[n]) if n in protos else mac_protos.get(n)
+                        if e is not None and e != s and n not in macros and n not in undefs and n not in clash:
+                            clash.append(n)
+                        elif e is not None and e == s and not d:
+                            # declared alike at file scope already: inside the namespace MW
+                            # would find both declarations ("ambiguous access", GuiStartMenu)
+                            same = True
+                        mac_protos.setdefault(n, s)
+                    if clash and movable and not same:
+                        # a C++ macro invocation that declares or defines extern "C" functions
+                        # an earlier block declared with other prototypes: the invocation goes
+                        # into a namespace of the block (MW accepts the second extern "C"
+                        # declaration there; the symbols keep their names), and the block's
+                        # later uses of those names refer to it
+                        ns = f"mu_{c.label}"
+                        block.append(f"{lead}{bol(block, lead)}namespace {ns} {{ {TAG}\n{it.text.strip()}\n}} {TAG}\n")
+                        for n in dict.fromkeys([n for n, _, d in md if d] + clash):
+                            block.append(f"#define {n} {ns}::{n} {TAG}\n")
+                            undefs.append(n)
+                        if lead.strip():
+                            comments.add(lead.strip())
+                        continue
                 ex = type_macro(it.text, macros)
                 if ex and all(nt in decl_seen or not any(n in types for n in ns) for nt, ns in ex) \
                         and any(nt in decl_seen for nt, _ in ex):
@@ -2061,8 +2175,31 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     declared.add(p[0])
                     block_plain.add(p[0])
                     continue
+                elif cast and p and cxx and p[0] in protos and proto_cxx.get(p[0]) is False \
+                        and p[0] not in here and p[0] not in macros \
+                        and protos[p[0]][-2:] == ["(", ")"] and p[1][-2:] == ["(", ")"] \
+                        and protos[p[0]][:protos[p[0]].index(p[0])] == p[1][:p[1].index(p[0])]:
+                    # `extern "C" T f();` in C++ (no parameters) after a C block's `T f();`
+                    # (any arguments): the C declaration stays in force; the block's calls
+                    # have no arguments, and its uses of the address are the same
+                    block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n")
+                    block_plain.add(p[0])
+                    continue
                 elif p and p[0] in here:
-                    pass
+                    own_s = proto_sig(p[0], p[1])
+                    prev_s = proto_sig(p[0], protos[p[0]]) if p[0] in protos else mac_protos.get(p[0])
+                    if cast == LOCAL and cxx and not it.static and (in_c or '"C"' in [v for _, v in it.s]) \
+                            and p[0] not in macros and p[0] not in undefs \
+                            and own_s is not None and prev_s is not None and own_s != prev_s:
+                        # the block's own extern "C" prototype of a function it defines, after
+                        # an earlier block's other prototype: declared in a namespace of the
+                        # block, and defined there (below)
+                        block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n")
+                        block.append(cxx_local(it, p[0], c.label))
+                        undefs.append(p[0])
+                        block_qual.add(p[0])
+                        declared.add(p[0])
+                        continue
                 elif cast and p and len(pinned.get(p[0], ())) == 2 and p[0] not in macros and (ci, p[0]) not in kr \
                         and (pin := pin_decl(it, p, pinned[p[0]], ci, cxx, in_c, types,
                                              p[0] in pin_done or (cxx and knr_before(kr, ci, p[0])), tags,
@@ -2152,6 +2289,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     objdecls.setdefault(it.names[0], nt)
                 decl_seen.add(nt)
                 if p:
+                    if p[0] not in protos:
+                        proto_cxx[p[0]] = bool(cxx)
                     protos.setdefault(p[0], p[1])
                     block_plain.add(p[0])
                 declared.update(it.names)
@@ -2177,6 +2316,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     alias_defs.setdefault(p[0], norm(it.text))
                 if it.kind == "func" and block_local and not cxx and not in_c:
                     it.text = with_local_decls(it.text, block_local)
+                prev_proto = protos.get(p[0]) if p else None
                 if it.kind == "func" and p and p[0] in upgrades and not it.static \
                         and (not cxx or in_c or '"C"' in [v for _, v in it.s]) \
                         and (m := re.match(r'(\s*(?:extern\s+"C"\s+)?)void(\s+)' + re.escape(p[0]) + r"\s*\(", it.text)):
@@ -2185,10 +2325,16 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     p = (p[0], upgrades[p[0]] + p[1][p[1].index(p[0]):])
                     protos[p[0]] = p[1]
                 nt = norm(it.text)
-                if cast == LOCAL and it.kind == "func" and p and not it.static and p[0] not in undefs \
-                        and (in_c or '"C"' in [v for _, v in it.s] or not cxx) \
-                        and (p[0] in prev_named or (p[0] in protos and proto_sig(p[0], protos[p[0]]) is not None
-                                                     and proto_sig(p[0], protos[p[0]]) != proto_sig(p[0], p[1]))):
+                qual = it.kind == "func" and p and p[0] in block_qual and not it.static
+                if qual:
+                    # declared in the block's namespace above (`#define f mu_<label>::f`)
+                    block.append(f"{lead}{bol(block, lead)}#undef {p[0]} {TAG}\n")
+                    lead = ""
+                if cast == LOCAL and it.kind == "func" and p and not it.static and (p[0] not in undefs or qual) \
+                        and (in_c or '"C"' in [v for _, v in it.s] or not cxx or qual) \
+                        and (qual or p[0] in prev_named
+                             or (prev_proto is not None and proto_sig(p[0], prev_proto) is not None
+                                 and proto_sig(p[0], prev_proto) != proto_sig(p[0], p[1]))):
                     # an extern "C" definition of a function an earlier block declared with
                     # another prototype (itself, or a C++ macro it invokes): defined in a
                     # namespace of the block, which MW accepts as the same C function (a C
@@ -2218,6 +2364,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                         statics[n] = nt
                     declared.add(n)
                 if p:
+                    if p[0] not in protos:
+                        proto_cxx[p[0]] = bool(cxx)
                     protos.setdefault(p[0], p[1])
             if keep:
                 # a directive must start a line, also after an item without a final newline

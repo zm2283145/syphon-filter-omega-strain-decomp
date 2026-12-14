@@ -1131,7 +1131,6 @@
   "Libs/SFOLib/Source/scriptManager_2": "cwps2-3.0b50",
   "Libs/SFOLib/Source/console": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gobjController": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/materialProperties_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget_4": "cwps2-3.0b50",
   "Libs/SFOLib/Source/DME_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
@@ -1234,7 +1233,6 @@
   "SFOGame/Source/gameSound_msg": "cwps2-3.0b38",
   "SFOGame/Source/game_5": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b50",
-  "Libs/SFOLib/Source/materialProperties_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObjectMgr_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiZeusShell": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiSliderWidget": "cwps2-3.0b38",
@@ -1509,5 +1507,6 @@
   "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
-  "SFOGame/Source/humanLadder": "cwps2-3.0b38"
+  "SFOGame/Source/humanLadder": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/materialProperties_2": "cwps2-3.0b38"
 }

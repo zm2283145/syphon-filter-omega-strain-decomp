@@ -7767,6 +7767,12 @@
    "size": 120
   },
   {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/gameCanvas",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
    "symbol": "KOR_002AA330",
    "unit": "SFOGame/Source/gameFrontEnd",
    "region_address": "0x002AA330",
@@ -16259,6 +16265,13 @@
    "size": 8,
    "unit": "SFOGame/Source/gameCanvas",
    "owner": "GuiCommonCanvas_NextFrame",
+   "align": 8
+  },
+  {
+   "region_address": "0x004D0C98",
+   "size": 13,
+   "unit": "SFOGame/Source/gameCanvas",
+   "owner": "GuiGameCanvas_Create",
    "align": 8
   },
   {

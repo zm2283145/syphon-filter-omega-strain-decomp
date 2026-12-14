@@ -1136,7 +1136,6 @@
   "Libs/SFOLobby/SFOLobby/SFO_MGCL": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_10": "cwps2-3.0b38",
   "SFOGame/Source/flashlight": "cwps2-3.0b38",
-  "SFOGame/Source/gameCanvas_2": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd": "cwps2-3.0b38",
   "lib/libgraph/libgraph_7": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_11": "ee-gcc2.9-991111",
@@ -1387,7 +1386,6 @@
   "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38",
   "SFOGame/Source/NetCopyMsg": "cwps2-3.0b38",
   "SFOGame/Source/GuiTitleScreen": "cwps2-3.0b38",
-  "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
   "SFOGame/Source/Generator": "cwps2-3.0b38",
   "SFOGame/Source/GuiWeaponDisplay": "cwps2-3.0b38",
@@ -1504,5 +1502,6 @@
   "Libs/SFOLib/Source/GobjMan": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38",
+  "SFOGame/Source/gameCanvas": "cwps2-3.0b38"
 }

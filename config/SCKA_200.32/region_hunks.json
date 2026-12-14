@@ -187963,7 +187963,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 217,
+  "line": 223,
   "before": [
    "        } else {",
    "            if (o->b6D) {",
@@ -187997,7 +187997,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 280,
+  "line": 287,
   "before": [
    "static inline unsigned char Down_4650C0(Ev_4650C0* e) { unsigned char r = 0; if (e->type == 1 && e->b2 == 0) r = 1; return r; }",
    "static inline unsigned char Btn_4650C0(Ev_4650C0* e, int b) { unsigned char r = 0; if (Down_4650C0(e) && e->btn == b) r = 1; return r; }",
@@ -188031,7 +188031,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 319,
+  "line": 330,
   "before": [
    "static inline bool Btn3_4650C0(Ev_4650C0* e, int b) { return Btn2_4650C0(e, b) && e->b6 == 0; }",
    "#define PalHud_4650C0_g ((PalHud_4650C0*)g_Hud)",
@@ -188065,7 +188065,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 448,
+  "line": 463,
   "before": [
    "",
    "extern int StopGuiSound(void* self, int id);",
@@ -188098,7 +188098,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 456,
+  "line": 471,
   "before": [
    "#endif",
    "int GuiGameCanvas_onMessage(void* self, void* b, unsigned short type, int idx, int e)",
@@ -188131,7 +188131,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 680,
+  "line": 700,
   "before": [
    "/* merge_units: begin func_00465870 */",
    "#pragma push /* merge_units */",
@@ -188167,7 +188167,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 688,
+  "line": 708,
   "before": [
    "#define g_Pad0State D_pal_00565630",
    "#endif",
@@ -188201,8 +188201,11 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 709,
+  "line": 732,
   "before": [
+   "extern char* nGlobalization_GetString_charP(char*);",
+   "#endif /* merge_units */",
+   "",
    "",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(S465*, char*);",
    "extern char* std_basic_string_char_char_traits_char_c_str(S465*);"
@@ -188215,18 +188218,24 @@
   ],
   "after": [
    "extern void cGameSystem_PauseGame(char*, int);",
+   "#if 0 /* merge_units */",
    "extern void* String_Dtor(void*, short);",
-   "extern void cGameFrontEnd_PopMessageBox(int, int);"
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */"
   ],
   "after_new": [
    "extern void cGameSystem_PauseGame(char*, int);",
+   "#if 0 /* merge_units */",
    "extern void* String_Dtor(void*, short);",
-   "extern void cGameFrontEnd_PopMessageBox(int, int);"
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 730,
+  "line": 761,
   "before": [
    "                std_basic_string_char_char_traits_char_ctor_charP(&b, nGlobalization_GetString_charP(\"NoCtrlMessage\"));",
    "                {",
@@ -188251,7 +188260,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 741,
+  "line": 772,
   "before": [
    "            }",
    "        } else if (D_00497BE8 != -1) {",
@@ -188285,7 +188294,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 910,
+  "line": 943,
   "before": [
    "extern void* cMessage_dtor(void* m, short flags);",
    "",
@@ -188319,7 +188328,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 916,
+  "line": 949,
   "before": [
    "#if REGION_KOR",
    "extern unsigned char KOR_005A2C08;",
@@ -188353,7 +188362,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 579,
+  "line": 597,
   "before": [
    "extern char D_00586FD0[];",
    "extern char D_00587170[];",
@@ -188378,7 +188387,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameCanvas.c",
-  "line": 605,
+  "line": 624,
   "before": [
    "            } else {",
    "                D_004FFC04->f35 = 0;",

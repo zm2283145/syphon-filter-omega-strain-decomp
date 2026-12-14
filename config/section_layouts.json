@@ -405,16 +405,6 @@
       "D_004E1620"
     ]
   },
-  "SFOGame/Source/gameCanvas_2": {
-    "merge_data/d_004C29B0": [
-      "D_004C29B0",
-      "D_004C29D0",
-      "D_004C29F0"
-    ],
-    "merge_data/d_004C2B38": [
-      "@335"
-    ]
-  },
   "SFOGame/Source/gameFrontEnd": {
     "merge_data/d_0048C0D0": [
       "@1113"
@@ -2650,39 +2640,6 @@
       "D_004DD0A0"
     ]
   },
-  "SFOGame/Source/gameCanvas": {
-    "merge_data/d_00497BE0": [
-      "D_00497BE0"
-    ],
-    "merge_data/d_00497BF0": [
-      "D_00497BF0"
-    ],
-    "merge_data/d_004C2960": [
-      "@324"
-    ],
-    "merge_data/d_004C2990": [
-      "@489",
-      "@490"
-    ],
-    "merge_data/d_004C2B68": [
-      "@20"
-    ],
-    "merge_data/d_004C2B78": [
-      "@30"
-    ],
-    "merge_data/d_004C2B90": [
-      "@644"
-    ],
-    "merge_data/d_004C2BB0": [
-      "@654"
-    ],
-    "merge_data/d_004E1940": [
-      "D_004E1940"
-    ],
-    "merge_data/d_004E19B0": [
-      "D_004E19B0"
-    ]
-  },
   "SFOGame/Source/GuiNetContacts": {
     "merge_data/d_0048BCB8": [
       "dat_0048BCB8",
@@ -4627,6 +4584,47 @@
     ],
     "merge_data/d_004BE3A0": [
       "D_004BE3A0"
+    ]
+  },
+  "SFOGame/Source/gameCanvas": {
+    "merge_data/d_00497BE0": [
+      "D_00497BE0"
+    ],
+    "merge_data/d_00497BF0": [
+      "D_00497BF0"
+    ],
+    "merge_data/d_004C2960": [
+      "@324"
+    ],
+    "merge_data/d_004C2990": [
+      "@489",
+      "@490"
+    ],
+    "merge_data/d_004C29B0": [
+      "D_004C29B0",
+      "D_004C29D0",
+      "D_004C29F0"
+    ],
+    "merge_data/d_004C2B38": [
+      "@1016"
+    ],
+    "merge_data/d_004C2B68": [
+      "@20"
+    ],
+    "merge_data/d_004C2B78": [
+      "@30"
+    ],
+    "merge_data/d_004C2B90": [
+      "@644"
+    ],
+    "merge_data/d_004C2BB0": [
+      "@654"
+    ],
+    "merge_data/d_004E1940": [
+      "D_004E1940"
+    ],
+    "merge_data/d_004E19B0": [
+      "D_004E19B0"
     ]
   }
 }

@@ -39302,8 +39302,8 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
-  "line": 388,
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
+  "line": 336,
   "before": [
    "            cGameFrontEnd_DisplayLocalizedImage(D_004ACEA8, 3000);",
    "        }",
@@ -39344,8 +39344,8 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
-  "line": 405,
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
+  "line": 402,
   "before": [
    "            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, D_004ACEB0);",
    "        }",

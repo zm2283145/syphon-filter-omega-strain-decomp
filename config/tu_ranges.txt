@@ -25,7 +25,7 @@
 0x00173810 0x00174B5C SFOGame/Source/terrain.cc
 0x00174B60 0x0017533C SFOGame/Source/Env.cc
 0x00175400 0x00177F5C SFOGame/Source/player.cc
-0x001780A0 0x00178630 envSettings.cc?
+0x001780A0 0x00178A9C SFOGame/Source/envSettings.cc
 0x00178B80 0x00178EEC SFOGame/Source/population.cc
 0x00178EF0 0x00179E1C SFOGame/Source/gamelight.cc
 0x00179E20 0x00179F2C SFOGame/Source/gameCollision.cc
@@ -113,7 +113,7 @@
 0x002C6370 0x002C668C SFOGame/Source/NetCreateBlastMsg.cc
 0x002C6690 0x002C780C SFOGame/Source/NetCreateCharacterMsg.cc
 0x002C7810 0x002C7BFC SFOGame/Source/NetGenerator.cc
-0x002C84B0 0x002CE41C SFOGame/Source/gameFrontEnd.cc
+0x002C7C00 0x002CE41C SFOGame/Source/gameFrontEnd.cc
 0x002D0FE0 0x002D15BC SFOGame/Source/NetGeneratorCreate.cc
 0x002D15C0 0x002D193C SFOGame/Source/NetGeneratorDelete.cc
 0x002D1940 0x002D252C SFOGame/Source/NetHuman.cc

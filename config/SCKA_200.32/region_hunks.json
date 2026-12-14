@@ -392141,7 +392141,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/envSettings/envSettings.c",
+  "file": "src/SFOGame/Source/envSettings.c",
   "line": 2,
   "before": [
    "/*"
@@ -392170,7 +392170,7 @@
   ]
  },
  {
-  "file": "src/main/envSettings/envSettings.c",
+  "file": "src/SFOGame/Source/envSettings.c",
   "line": 22,
   "before": [
    "void cEnvSettings_v0E(void) {",
@@ -392204,7 +392204,7 @@
   ]
  },
  {
-  "file": "src/main/envSettings/envSettings.c",
+  "file": "src/SFOGame/Source/envSettings.c",
   "line": 53,
   "before": [
    "    Sky* sky = env->sky;",
@@ -392238,7 +392238,7 @@
   ]
  },
  {
-  "file": "src/main/envSettings/envSettings.c",
+  "file": "src/SFOGame/Source/envSettings.c",
   "line": 84,
   "before": [
    "    Sky_00178100* sky = ((cEnvSettings_00178100*)args[0].p)->sky;",
@@ -392272,7 +392272,7 @@
   ]
  },
  {
-  "file": "src/main/envSettings/envSettings.c",
+  "file": "src/SFOGame/Source/envSettings.c",
   "line": 110,
   "before": [
    "}",
@@ -392306,7 +392306,7 @@
   ]
  },
  {
-  "file": "src/main/envSettings/envSettings.c",
+  "file": "src/SFOGame/Source/envSettings.c",
   "line": 263,
   "before": [
    "        }",
@@ -393346,7 +393346,7 @@
   "after_new": []
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 565,
   "before": [
    "            D_0048C350 = -1;",
@@ -393380,7 +393380,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 619,
   "before": [
    "    if (!o->active) {",
@@ -401970,8 +401970,8 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
-  "line": 78,
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
+  "line": 79,
   "before": [
    "#if 0 /* merge_units */",
    "extern void GuiWidget_SendMessage(int, int, int, int, int);",
@@ -402020,7 +402020,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 102,
   "before": [
    "#endif",
@@ -402055,7 +402055,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 110,
   "before": [
    "    LoadingPad* pad;",
@@ -402138,7 +402138,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 296,
   "before": [
    "extern char D_004ACED8[];",
@@ -402187,7 +402187,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 336,
   "before": [
    "            cGameFrontEnd_DisplayLocalizedImage(D_004ACEA8, 3000);",
@@ -402273,7 +402273,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 402,
   "before": [
    "            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, D_004ACEB0);",
@@ -402307,7 +402307,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 427,
   "before": [
    "                }",
@@ -402345,7 +402345,7 @@
   ]
  },
  {
-  "file": "src/main/gameFrontEnd/gameFrontEnd.c",
+  "file": "src/SFOGame/Source/gameFrontEnd_3.c",
   "line": 439,
   "before": [
    "#endif",

@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## gameFrontEnd and envSettings legacy files moved (claude-merge-6)
+
+`gameFrontEnd_3` (main/gameFrontEnd: nine cGameFrontEnd_/FrontEnd_ functions without DWARF just before gameFrontEnd.cc's DWARF range; tu_ranges start now 0x2C7C00) and the new original file `SFOGame/Source/envSettings` (13 of 14 functions carry the prototype's Env.cc DWARF, but retail links them separately at 0x1780A0-0x178A9C; tu_ranges line fixed). Paths only; byte-identical.
+
 ## Five more legacy files moved (claude-merge-6)
 
 `humanLadder_2` (main/NetMsgThrottle: cActivateBodyTossMsg_*, right after humanLadder.cc), `Libs/SFOLib/Source/WeaponVisChangeMsg_2` (main/guiMLTextWidget; cNetMsg_InitNet inside it has a weak NetMsg.cc DWARF match and is recorded as mixed), `gameCamera_2` and `gameCamera_4` (main/collision CollectFaces functions in gameCamera.cc's tail gap), `NIEvent_2` (main/NIEvent; its last seven functions carry RestoreBody.cc DWARF, contiguous, but the file moves whole because those blocks own section-aware data and the file has Korean hunks). Paths only; byte-identical.

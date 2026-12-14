@@ -2013,7 +2013,7 @@
   {
    "name": "FrontEnd_SetLoadingScreen",
    "symbol": "FrontEnd_SetLoadingScreen",
-   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "unit": "SFOGame/Source/gameFrontEnd_3",
    "region_address": "0x002A41B0",
    "us_address": "0x002C7D90",
    "size": 648,
@@ -2022,7 +2022,7 @@
   {
    "name": "FrontEnd_StopSplashThread",
    "symbol": "FrontEnd_StopSplashThread",
-   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "unit": "SFOGame/Source/gameFrontEnd_3",
    "region_address": "0x002A4650",
    "us_address": "0x002C81D0",
    "size": 284,
@@ -2031,7 +2031,7 @@
   {
    "name": "FrontEnd_StartSplashThread",
    "symbol": "FrontEnd_StartSplashThread",
-   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "unit": "SFOGame/Source/gameFrontEnd_3",
    "region_address": "0x002A4770",
    "us_address": "0x002C82F0",
    "size": 364,
@@ -5170,6 +5170,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/gameFrontEnd_3",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/gameFrontEnd_4",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -5423,12 +5429,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/func_002886D0",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/gameFrontEnd/gameFrontEnd",
    "region_address": "0x0012F7A0",
    "size": 120
   }
@@ -8880,21 +8880,21 @@
   {
    "region_address": "0x004B2890",
    "size": 33,
-   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "unit": "SFOGame/Source/gameFrontEnd_3",
    "owner": "cGameFrontEnd_DisplayLocalizedImage",
    "align": 16
   },
   {
    "region_address": "0x004B28F0",
    "size": 48,
-   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "unit": "SFOGame/Source/gameFrontEnd_3",
    "owner": "FrontEnd_FlushMessages",
    "align": 16
   },
   {
    "region_address": "0x004B2920",
    "size": 16,
-   "unit": "main/gameFrontEnd/gameFrontEnd",
+   "unit": "SFOGame/Source/gameFrontEnd_3",
    "owner": "FrontEnd_StopSplashThread",
    "align": 16
   },

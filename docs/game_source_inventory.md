@@ -38,6 +38,7 @@
 | claude-merge-6: gameobj_3 into gameobj_2 | 268 | 206 | 62 | 490 | 222 |
 | claude-merge-6: GuiEndGameStatistics in one file | 268 | 207 | 61 | 489 | 221 |
 | claude-merge-6: five more legacy files moved | 268 | 206 | 62 | 489 | 221 |
+| claude-merge-6: gameFrontEnd, envSettings legacy files moved | 267 | 205 | 62 | 488 | 221 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -54,13 +55,13 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | SFOGame | 119 | 32 | 290 |
 | SFOLib | 72 | 28 | 178 |
 | SFOLobby | 14 | 2 | 20 |
-| Legacy named game modules | 1 | 0 | 1 |
+| Legacy named game modules | 0 | 0 | 0 |
 
 ## Distribution
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 206 |
+| 1 | 205 |
 | 2 | 15 |
 | 3 | 16 |
 | 4–5 | 20 |
@@ -224,7 +225,6 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Servers` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Servers.c` |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Support` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Support.c` |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Wrap` | 1 | `src/Libs/SFOLobby/SFOLobby/SFOLobby_Wrap.c` |
-| `main/envSettings` | 1 | `src/main/envSettings/envSettings.c` |
 | `SFOGame/Source/activation` | 1 | `src/SFOGame/Source/activation.c` |
 | `SFOGame/Source/AIMsgs` | 1 | `src/SFOGame/Source/AIMsgs.c` |
 | `SFOGame/Source/backpack` | 5 | `src/SFOGame/Source/backpack.c` |
@@ -596,7 +596,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 ### SFOGame/Source/gameFrontEnd
 
-- `src/main/gameFrontEnd/gameFrontEnd.c`
+- `src/SFOGame/Source/gameFrontEnd_3.c`
 - `src/SFOGame/Source/gameFrontEnd.c`
 - `src/SFOGame/Source/gameFrontEnd_4.c`
 - `src/SFOGame/Source/gameFrontEnd_2.c`

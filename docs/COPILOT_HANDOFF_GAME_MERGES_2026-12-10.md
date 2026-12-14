@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## humanLadder in one file (claude-merge-6)
+
+The former legacy `main/NetMsgThrottle/NetMsgThrottle` (moved by position to `humanLadder_2`) joins `SFOGame/Source/humanLadder`; the module is one file (byte-identical).
+
 ## NetObjectMgr legacy file moved (claude-merge-6)
 
 `Libs/SFOLib/Source/NetObjectMgr_4` (main/NetObjectMgr/NetObjectMgr: cNetObjectMgr transfer-timer functions without DWARF just before NetObjectMgr.cc's range; three std::map helpers in the middle carry console.cc DWARF, kept as part of the file by judgment; tu_ranges start now 0x42CF30). `src/main/` now holds only libmpeg, sinit, the top-level func_ files and LargeInt/func_002EFCC0 (left: configure.py builds every lib/ unit with EE-GCC).

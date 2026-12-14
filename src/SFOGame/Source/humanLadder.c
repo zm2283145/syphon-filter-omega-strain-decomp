@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanLadder: 15 files, 00472740-00475EE0
+ * SFOGame/Source/humanLadder: 22 files, 00472740-004765B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -151,6 +151,7 @@ V_00475EE0 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475EE0* l, int i);
 namespace mu_func_004728D0 { extern "C" V cHuman_CalculateClosestLadderRungToStopAt(Lad* l, int i); } /* merge_units */
 #define cHuman_CalculateClosestLadderRungToStopAt mu_func_004728D0::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
 
+
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
 #if 0 /* merge_units */
 V* cQuatVec_Translation(void*);
@@ -160,9 +161,16 @@ namespace mu_func_004728D0 { extern "C" V* cQuatVec_Translation(void*); } /* mer
 #define cQuatVec_Translation mu_func_004728D0::cQuatVec_Translation /* merge_units */
 
 
+
 V* cQuatVec_Rotation(void*);
 float cSkaParams_GetSliderValue(char* owner, int i);
+#if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
+#endif /* merge_units */
+int QueueMessage_cMessageR_cSystemP_int(char**, int, int); /* merge_units */
+namespace mu_func_004728D0 { extern "C" void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); } /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int mu_func_004728D0::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 void cHuman_DismountFromLadder(Lad* a);
 }
 static inline float fab(float x) { float r; asm { abs.s r, x } return r; }
@@ -229,6 +237,7 @@ void cHuman_DismountFromLadder(Lad* a)
 }
 #undef cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
 #undef cQuatVec_Translation /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 static inline void merge_flush_func_004728D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004728D0 */
@@ -337,6 +346,7 @@ namespace mu_func_00472E10 { extern "C" float cSkaParams_GetSliderValue(void* p,
 
 
 
+
 #if 0 /* merge_units */
 int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f);
 #endif /* merge_units */
@@ -346,8 +356,20 @@ namespace mu_func_00472E10 { extern "C" int cHuman_ShouldLeftHandBeGraspingTheHi
 #define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_func_00472E10::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void* m, void* t);
+#endif /* merge_units */
+int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */
+namespace mu_func_00472E10 { extern "C" void cMessage_ctor_cMessageNameR(void* m, void* t); } /* merge_units */
+#define cMessage_ctor_cMessageNameR mu_func_00472E10::cMessage_ctor_cMessageNameR /* merge_units */
+
+#if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
+#endif /* merge_units */
+namespace mu_func_00472E10 { extern "C" void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); } /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int mu_func_00472E10::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 
 
 void* cMessage_dtor(void* m, short f);
@@ -646,12 +668,24 @@ extern "C" void cHuman_HandleGetOffLadderMessage(Act_L* actor0, Msg_L* msg)
 #pragma pop
 #undef cSkaParams_GetSliderValue /* merge_units */
 #undef cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 static inline void merge_flush_func_00472E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00472E10 */
 
 /* merge_units: begin NetMsgThrottle_474050 */
 #pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" void cMessage_ctor_cMessageNameR(void* m, void* t); } /* merge_units */
+#pragma pop /* merge_units */
+#define cMessage_ctor_cMessageNameR mu_NetMsgThrottle_474050::cMessage_ctor_cMessageNameR /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); } /* merge_units */
+#pragma pop /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int mu_NetMsgThrottle_474050::QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #pragma cplusplus on
 #pragma always_inline on
 #pragma opt_rotateloops off
@@ -700,12 +734,14 @@ namespace mu_NetMsgThrottle_474050 { extern "C" float cSkaParams_GetSliderValue(
 
 
 
+
 #if 0 /* merge_units */
 int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f);
 #endif /* merge_units */
 struct H1Actor6120; /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f); } /* merge_units */
 #define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_NetMsgThrottle_474050::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
+
 
 
 
@@ -859,6 +895,7 @@ void cHuman_GetLadderMotionRequests(H1Actor62A0* self, unsigned char* outSlide, 
 namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z); } /* merge_units */
 #define cHuman_GetLadderMotionRequests mu_NetMsgThrottle_474050::cHuman_GetLadderMotionRequests /* merge_units */
 
+
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);
 
 float* cQuatVec_Translation(void* p);
@@ -871,6 +908,7 @@ struct H1Anim; /* merge_units */
 unsigned char cSkaParams_HasJustArrivedAtTarget(H1Anim* a, int ch, float thr); /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" unsigned char cSkaParams_HasJustArrivedAtTarget(void* a, int ch, float thr); } /* merge_units */
 #define cSkaParams_HasJustArrivedAtTarget mu_NetMsgThrottle_474050::cSkaParams_HasJustArrivedAtTarget /* merge_units */
+
 
 
 void cHuman_HandleLadderStepEvent(Act_L_gThrottle_474050* a);
@@ -891,6 +929,7 @@ namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_LadderClearOneRungOf
 #define cHuman_LadderClearOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderClearOneRungOff /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cHuman_LadderSetOneRungOff(Act_L_gThrottle_474050* a, bool top);
 #endif /* merge_units */
@@ -898,6 +937,7 @@ struct Ladder; /* merge_units */
 void cHuman_LadderSetOneRungOff(Ladder* l, int top); /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_LadderSetOneRungOff(Act_L_gThrottle_474050* a, bool top); } /* merge_units */
 #define cHuman_LadderSetOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderSetOneRungOff /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -909,11 +949,13 @@ namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_InterpolateLadderAnc
 #define cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary mu_NetMsgThrottle_474050::cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a);
 #endif /* merge_units */
 namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a); } /* merge_units */
 #define cHuman_DismountFromLadder mu_NetMsgThrottle_474050::cHuman_DismountFromLadder /* merge_units */
+
 
 
 
@@ -1253,6 +1295,8 @@ extern "C" void cHuman_LadderMotion_NextFrame(Act_L_gThrottle_474050* actor, flo
     }
 }
 #pragma pop
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cSkaParams_GetSliderValue /* merge_units */
 #undef cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
 #undef cHuman_GetLadderMotionRequests /* merge_units */
@@ -1338,12 +1382,14 @@ namespace mu_func_00475C00 { extern "C" V_00475C00* cQuatVec_Translation(void*);
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*);
 #endif /* merge_units */
 extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, void*); /* merge_units */
 namespace mu_func_00475C00 { extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*); } /* merge_units */
 #define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475C00::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+
 
 
 
@@ -1408,6 +1454,7 @@ namespace mu_func_00475D80 { extern "C" V_00475D80 cHuman_CalculateClosestLadder
 #define cHuman_CalculateClosestLadderRungToStopAt mu_func_00475D80::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" V_00475D80* cQuatVec_Translation(void*);
 #endif /* merge_units */
@@ -1416,11 +1463,13 @@ namespace mu_func_00475D80 { extern "C" V_00475D80* cQuatVec_Translation(void*);
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*);
 #endif /* merge_units */
 namespace mu_func_00475D80 { extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*); } /* merge_units */
 #define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475D80::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+
 
 
 
@@ -1487,6 +1536,7 @@ namespace mu_func_00475EE0 { extern "C" V_00475EE0* cQuatVec_Translation(void*);
 #define cQuatVec_Translation mu_func_00475EE0::cQuatVec_Translation /* merge_units */
 
 
+
 #if 0 /* merge_units */
 float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* l, int i);
 #endif /* merge_units */
@@ -1494,6 +1544,7 @@ struct H1Actor; /* merge_units */
 float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(H1Actor* self, int unused); /* merge_units */
 namespace mu_func_00475EE0 { extern "C" float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* l, int i); } /* merge_units */
 #define cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs mu_func_00475EE0::cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs /* merge_units */
+
 
 
 float Libc_Floorf(float x);
@@ -1558,6 +1609,7 @@ extern float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspab
 
 
 
+
 extern float Libc_Floorf(float x);
 extern float Libc_Fmodf(float x, float y);
 static inline float h1_fabs_00476120(float x) { asm { abs.s x, x } return x; }
@@ -1594,6 +1646,7 @@ extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* root);
 #if 0 /* merge_units */
 extern Vec4* cQuatVec_Translation(void* placement);
 #endif /* merge_units */
+
 
 
 static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }
@@ -1678,9 +1731,11 @@ typedef struct NavDirMsg_h5 {
 extern void cMessage_ctor_cMessageNameR(NavDirMsg_h5* msg, void* name);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(NavDirMsg_h5* msg, void* target, int flags);
 #endif /* merge_units */
+
 
 extern void* cMessage_dtor(void* msg, short flags);
 
@@ -1717,3 +1772,269 @@ int cHuman_TriggerGetOffLadderRequest(void* actor, float* dir)
 static inline void merge_flush_func_00476490(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00476490 */
+
+/* merge_units: begin NetMsgThrottle_4765B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable2_base_dtor.h"
+#include "net_msg_clone.h"
+
+/* Two-level destructor: restore vtables, run base destructor, optionally delete. */
+extern "C" {
+extern "C" void cMessage_getSOBJClassId();
+extern "C" NetMsgHeader* cActivateBodyTossMsg_v01(NetMsgHeader* self);
+#if 0 /* merge_units */
+extern "C" void cActivateBodyTossMsg_v04();
+#endif /* merge_units */
+void cActivateBodyTossMsg_v04(BodyTossMsg* self); /* merge_units */
+namespace mu_NetMsgThrottle_4765B0 { extern "C" void cActivateBodyTossMsg_v04(); } /* merge_units */
+#define cActivateBodyTossMsg_v04 mu_NetMsgThrottle_4765B0::cActivateBodyTossMsg_v04 /* merge_units */
+
+
+extern "C" int cActivateBodyTossMsg_v05(void);
+extern "C" void cNetMsg_Pack();
+extern void * const D_004E1AE0[];
+extern char D_004DCF10[];
+void* cMessage_dtor(void* self, short deleteFlag);
+}
+extern "C" Vtable2Object* cActivateBodyTossMsg_dtor(Vtable2Object* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004E1AE0);
+        if (self) {
+            self->vtable = D_004DCF10;
+            cMessage_dtor(self, 0);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004E1AE0[8] = { (void*)0x0, (void*)0x0, (void*)cActivateBodyTossMsg_dtor, (void*)cActivateBodyTossMsg_v01, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cActivateBodyTossMsg_v04, (void*)cActivateBodyTossMsg_v05 };
+#undef cActivateBodyTossMsg_v04 /* merge_units */
+static inline void merge_flush_NetMsgThrottle_4765B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end NetMsgThrottle_4765B0 */
+
+/* merge_units: begin func_00476620 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cActivateBodyTossMsg method; address lies after NetMsgThrottle.cc (ends 0x00472370).
+ */
+
+
+extern int D_00588040;
+
+int cActivateBodyTossMsg_v05(void) {
+    return D_00588040;
+}
+static inline void merge_flush_func_00476620(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00476620 */
+
+/* merge_units: begin func_00476630 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
+#define NMC_F(off) (*(float*)((char*)p + (off)) = *(float*)((char*)self + (off)))
+extern "C" { char D_004C36D0[] = "activateBodyTossMsg.hh"; }
+extern "C" { }
+DEFINE_NET_MSG_CLONE_DECLARED_VTABLE(cActivateBodyTossMsg_v01, 0x28, D_004C36D0, 0x23, D_004E1AE0, NMC_UB(0x24))
+static inline void merge_flush_func_00476630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00476630 */
+
+/* merge_units: begin func_00476740 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Msg476740 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[0xB]; };
+union Arg476740 { int i; float f; void* p; };
+extern "C" {
+extern char D_00588038[];
+void* cGOBJ_SOBJ_convert(void* id);
+#if 0 /* merge_units */
+void cMessage_ctor_cMessageNameR(void* m, void* type);
+#endif /* merge_units */
+namespace mu_func_00476740 { extern "C" void cMessage_ctor_cMessageNameR(void* m, void* type); } /* merge_units */
+#define cMessage_ctor_cMessageNameR mu_func_00476740::cMessage_ctor_cMessageNameR /* merge_units */
+
+
+#if 0 /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
+#endif /* merge_units */
+namespace mu_func_00476740 { extern "C" void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); } /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int mu_func_00476740::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
+
+void* cMessage_dtor(void* m, short flags);
+
+}
+extern "C" int Script_ActivateBodyToss_2(Arg476740* args) {
+    bool on;
+void* target;
+Msg476740 t;
+Msg476740 m;
+    on = args[1].i != 0;
+    target = cGOBJ_SOBJ_convert(args[0].p);
+    cMessage_ctor_cMessageNameR(&t, D_00588038);
+    t.vtable = (void*)D_004E1AE0;
+    t.b24 = on;
+    t.b20 = 8;
+    t.f1C = 0x40;
+    cMessage_ctor_cMessageNameR(&m, D_00588038);
+    m.vtable = (void*)D_004E1AE0;
+    m.b24 = on;
+    QueueMessage_cMessageR_cSystemP_int(&m, target, 0);
+    m.vtable = D_004DCF10;
+    cMessage_dtor(&m, 0);
+    t.vtable = D_004DCF10;
+    cMessage_dtor(&t, 0);
+    return 0;
+}
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+static inline void merge_flush_func_00476740(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00476740 */
+
+/* merge_units: begin NetMsgThrottle_476810 */
+#pragma push /* merge_units */
+/* Body-toss message (vtable, base data, parameters). */
+typedef struct TossMsg {
+    void* vtable;
+    char base[0x18];
+    int size;
+    unsigned char kind;
+    char pad[3];
+    unsigned char enable;
+    char pad2[0xB];
+} TossMsg;
+
+typedef struct ScriptArgs1 {
+    int target;
+} ScriptArgs1;
+
+#if 0 /* merge_units */
+extern int cGOBJ_SOBJ_convert(int handle);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(TossMsg* msg, void* name);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(TossMsg* msg, void* target, int flags);
+#endif /* merge_units */
+
+
+
+/* Script native: ActivateBodyToss(target). */
+int Script_ActivateBodyToss(ScriptArgs1* args) { extern int cGOBJ_SOBJ_convert(int handle); extern void cMessage_ctor_cMessageNameR(TossMsg* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(TossMsg* msg, void* target, int flags); /* merge_units */
+    TossMsg unused;
+    TossMsg sent;
+    int target = cGOBJ_SOBJ_convert(args->target);
+    cMessage_ctor_cMessageNameR(&unused, D_00588038);
+    unused.vtable = ((char*)D_004E1AE0);
+    unused.enable = 1;
+    unused.kind = 8;
+    unused.size = 0x40;
+    cMessage_ctor_cMessageNameR(&sent, D_00588038);
+    sent.vtable = ((char*)D_004E1AE0);
+    sent.enable = 1;
+    QueueMessage_cMessageR_cSystemP_int(&sent, (void*)target, 0);
+    sent.vtable = D_004DCF10;
+    cMessage_dtor(&sent, 0);
+    unused.vtable = D_004DCF10;
+    cMessage_dtor(&unused, 0);
+    return 0;
+}
+static inline void merge_flush_NetMsgThrottle_476810(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end NetMsgThrottle_476810 */
+
+/* merge_units: begin cActivateBodyTossMsg_NetReceive */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+int cMessage_ctor_cMessageNameR(char **, char *);                       
+int QueueMessage_cMessageR_cSystemP_int(char **, int, int);                         
+void* cMessage_dtor(void*, short);
+                           
+#if 0 /* merge_units */
+extern char D_004DCF10;
+#endif /* merge_units */
+extern char D_004DCF10 []; /* merge_units */
+#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern char D_004E1AE0;
+#endif /* merge_units */
+#define D_004E1AE0 (*(char*)&D_004E1AE0) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern signed char *D_005061D0;
+#endif /* merge_units */
+extern char D_005061D0 []; /* merge_units */
+#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern char D_00588038;
+#endif /* merge_units */
+extern char D_00588038 []; /* merge_units */
+#define D_00588038 (*(char*)&D_00588038) /* merge_units */
+
+
+
+void cActivateBodyTossMsg_NetReceive(int arg0) {
+    struct { char * f20[8]; signed char f40[4]; signed char f44[12]; } sl;
+    signed char temp_v1;
+
+    cMessage_ctor_cMessageNameR(sl.f20, &D_00588038);
+    sl.f20[0] = &D_004E1AE0;
+    temp_v1 = *D_005061D0;
+    D_005061D0 += 1;
+    sl.f44[0] = temp_v1 != 0;
+    if (arg0 != 0) {
+        sl.f40[0] = 1;
+        QueueMessage_cMessageR_cSystemP_int(sl.f20, arg0, 1);
+    }
+    sl.f20[0] = &D_004DCF10;
+    cMessage_dtor(sl.f20, 0);
+}
+#undef D_004DCF10 /* merge_units */
+#undef D_004E1AE0 /* merge_units */
+#undef D_005061D0 /* merge_units */
+#undef D_00588038 /* merge_units */
+static inline void merge_flush_cActivateBodyTossMsg_NetReceive(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cActivateBodyTossMsg_NetReceive */
+
+/* merge_units: begin func_00476970 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern unsigned char* D_005061D0; /* write cursor of a byte stream */
+#endif /* merge_units */
+#define D_005061D0 (*(unsigned char **)&D_005061D0) /* merge_units */
+
+
+
+
+/* Appends the message's byte at +0x24 to the stream and advances the cursor. */
+void cActivateBodyTossMsg_v04(BodyTossMsg* self) {
+    unsigned char value;
+
+    value = self->unk24;
+    *D_005061D0 = value;
+    D_005061D0 = D_005061D0 + 1;
+}
+#undef D_005061D0 /* merge_units */
+static inline void merge_flush_func_00476970(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00476970 */

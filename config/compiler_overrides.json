@@ -1284,8 +1284,6 @@
   "Libs/SFOLib/Source/interface_model_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GenInfoObject": "cwps2-3.0b38",
-  "SFOGame/Source/humanLadder": "cwps2-3.0b38",
-  "SFOGame/Source/humanLadder_2": "cwps2-3.0b38",
   "lib/libmpeg/libmpeg_8": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_4": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_15": "ee-gcc2.9-991111",
@@ -1510,5 +1508,6 @@
   "SFOGame/Source/game_3": "cwps2-3.0b50",
   "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50"
+  "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
+  "SFOGame/Source/humanLadder": "cwps2-3.0b38"
 }

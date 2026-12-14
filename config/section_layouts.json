@@ -1659,14 +1659,6 @@
       "D_004BFDB0"
     ]
   },
-  "SFOGame/Source/humanLadder_2": {
-    "merge_data/d_004C36D0": [
-      "D_004C36D0"
-    ],
-    "merge_data/d_004E1AE0": [
-      "D_004E1AE0"
-    ]
-  },
   "lib/libdbc/libdbc": {
     "merge_data/d_0048B250": [
       "D_0048B250"
@@ -4629,6 +4621,14 @@
     ],
     "merge_data/d_004E1840": [
       "D_004E1840"
+    ]
+  },
+  "SFOGame/Source/humanLadder": {
+    "merge_data/d_004C36D0": [
+      "D_004C36D0"
+    ],
+    "merge_data/d_004E1AE0": [
+      "D_004E1AE0"
     ]
   }
 }

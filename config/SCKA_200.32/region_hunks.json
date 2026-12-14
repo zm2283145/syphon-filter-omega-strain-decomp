@@ -255096,7 +255096,7 @@
    " * SFOGame/Source/humanLadder: 6 files, 00472740-00474050"
   ],
   "new": [
-   " * SFOGame/Source/humanLadder: 15 files, 00472740-00475EE0"
+   " * SFOGame/Source/humanLadder: 22 files, 00472740-004765B0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -255248,12 +255248,12 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 155,
+  "line": 156,
   "before": [
-   "struct Ladder_00475EE0; /* merge_units */",
    "V_00475EE0 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475EE0* l, int i); /* merge_units */",
    "namespace mu_func_004728D0 { extern \"C\" V cHuman_CalculateClosestLadderRungToStopAt(Lad* l, int i); } /* merge_units */",
    "#define cHuman_CalculateClosestLadderRungToStopAt mu_func_004728D0::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */",
+   "",
    "",
    "void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);"
   ],
@@ -255280,10 +255280,10 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 157,
+  "line": 158,
   "before": [
-   "namespace mu_func_004728D0 { extern \"C\" V cHuman_CalculateClosestLadderRungToStopAt(Lad* l, int i); } /* merge_units */",
    "#define cHuman_CalculateClosestLadderRungToStopAt mu_func_004728D0::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */",
+   "",
    "",
    "void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);",
    "#if 0 /* merge_units */",
@@ -255299,24 +255299,24 @@
   ],
   "after": [
    "",
-   "V* cQuatVec_Rotation(void*);",
-   "float cSkaParams_GetSliderValue(char* owner, int i);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);",
-   "void cHuman_DismountFromLadder(Lad* a);",
-   "}"
-  ],
-  "after_new": [
    "",
    "V* cQuatVec_Rotation(void*);",
    "float cSkaParams_GetSliderValue(char* owner, int i);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);",
-   "void cHuman_DismountFromLadder(Lad* a);",
-   "}"
+   "#if 0 /* merge_units */",
+   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);"
+  ],
+  "after_new": [
+   "",
+   "",
+   "V* cQuatVec_Rotation(void*);",
+   "float cSkaParams_GetSliderValue(char* owner, int i);",
+   "#if 0 /* merge_units */",
+   "void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 231,
+  "line": 239,
   "before": [
    "                Send(Msg(m), a);",
    "            }",
@@ -255330,25 +255330,25 @@
    "#undef cQuatVec_Translation /* merge_units */"
   ],
   "after": [
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "static inline void merge_flush_func_004728D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_004728D0 */",
    "",
-   "/* merge_units: begin func_00472E10 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00472E10 */"
   ],
   "after_new": [
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "static inline void merge_flush_func_004728D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_004728D0 */",
    "",
-   "/* merge_units: begin func_00472E10 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00472E10 */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 334,
+  "line": 343,
   "before": [
    "void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);",
    "void __destroy_array(void* p, void* dtor, int size, int n);",
@@ -255369,25 +255369,25 @@
    "",
    "",
    "",
+   "",
    "int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f);",
-   "void cMessage_ctor_cMessageNameR(void* m, void* t);",
-   "#if 0 /* merge_units */"
+   "void cMessage_ctor_cMessageNameR(void* m, void* t);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f);",
-   "#endif /* merge_units */"
+   "int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 340,
+  "line": 350,
   "before": [
-   "namespace mu_func_00472E10 { extern \"C\" float cSkaParams_GetSliderValue(void* p, int i); } /* merge_units */",
    "#define cSkaParams_GetSliderValue mu_func_00472E10::cSkaParams_GetSliderValue /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -255416,7 +255416,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 342,
+  "line": 352,
   "before": [
    "",
    "",
@@ -255436,32 +255436,32 @@
    ""
   ],
   "after": [
+   "",
+   "#if 0 /* merge_units */",
    "void cMessage_ctor_cMessageNameR(void* m, void* t);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
-   "",
-   "",
-   "void* cMessage_dtor(void* m, short f);",
-   ""
+   "#endif /* merge_units */",
+   "int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */",
+   "namespace mu_func_00472E10 { extern \"C\" void cMessage_ctor_cMessageNameR(void* m, void* t); } /* merge_units */"
   ],
   "after_new": [
+   "",
+   "#if 0 /* merge_units */",
    "void cMessage_ctor_cMessageNameR(void* m, void* t);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
-   "",
-   "",
-   "void* cMessage_dtor(void* m, short f);",
-   ""
+   "#endif /* merge_units */",
+   "int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */",
+   "namespace mu_func_00472E10 { extern \"C\" void cMessage_ctor_cMessageNameR(void* m, void* t); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 350,
+  "line": 368,
   "before": [
-   "int cHuman_ShouldLeftHandBeGraspingTheHigherRung(H1Actor6120* self, int invert); /* merge_units */",
-   "namespace mu_func_00472E10 { extern \"C\" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f); } /* merge_units */",
-   "#define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_func_00472E10::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */",
+   "#endif /* merge_units */",
+   "int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */",
+   "namespace mu_func_00472E10 { extern \"C\" void cMessage_ctor_cMessageNameR(void* m, void* t); } /* merge_units */",
+   "#define cMessage_ctor_cMessageNameR mu_func_00472E10::cMessage_ctor_cMessageNameR /* merge_units */",
    "",
-   "",
-   "void cMessage_ctor_cMessageNameR(void* m, void* t);"
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "#if 0 /* merge_units */"
@@ -255470,30 +255470,30 @@
   "after": [
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
    "#endif /* merge_units */",
-   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */",
+   "namespace mu_func_00472E10 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00472E10::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "",
-   "",
-   "#if 0 /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
-   "",
-   "",
-   "void* cMessage_dtor(void* m, short f);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00472E10 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00472E10::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 351,
+  "line": 373,
   "before": [
-   "namespace mu_func_00472E10 { extern \"C\" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f); } /* merge_units */",
-   "#define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_func_00472E10::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */",
-   "",
-   "",
-   "void cMessage_ctor_cMessageNameR(void* m, void* t);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);"
+   "#if 0 /* merge_units */",
+   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00472E10 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00472E10::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   ""
   ],
   "old": [
    "#endif /* merge_units */",
@@ -255519,12 +255519,12 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 353,
+  "line": 375,
   "before": [
+   "#endif /* merge_units */",
+   "namespace mu_func_00472E10 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00472E10::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "",
-   "",
-   "void cMessage_ctor_cMessageNameR(void* m, void* t);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
    "",
    ""
   ],
@@ -255551,11 +255551,11 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 354,
+  "line": 376,
   "before": [
+   "namespace mu_func_00472E10 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00472E10::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "",
-   "void cMessage_ctor_cMessageNameR(void* m, void* t);",
-   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
    "",
    "",
    "void* cMessage_dtor(void* m, short f);"
@@ -255584,7 +255584,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 648,
+  "line": 670,
   "before": [
    "        break;",
    "    }",
@@ -255601,25 +255601,25 @@
    "#undef cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */"
   ],
   "after": [
+   "#undef cMessage_ctor_cMessageNameR /* merge_units */",
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "static inline void merge_flush_func_00472E10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00472E10 */",
-   "",
-   "/* merge_units: begin NetMsgThrottle_474050 */",
-   "#pragma push /* merge_units */"
+   ""
   ],
   "after_new": [
+   "#undef cMessage_ctor_cMessageNameR /* merge_units */",
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "static inline void merge_flush_func_00472E10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00472E10 */",
-   "",
-   "/* merge_units: begin NetMsgThrottle_474050 */",
-   "#pragma push /* merge_units */"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 698,
+  "line": 732,
   "before": [
    "};",
    "",
@@ -255639,23 +255639,23 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f);",
-   "#endif /* merge_units */",
-   "struct H1Actor6120; /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f);",
-   "#endif /* merge_units */",
-   "struct H1Actor6120; /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 707,
+  "line": 742,
   "before": [
    "",
    "",
@@ -255674,28 +255674,28 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);",
-   "#endif /* merge_units */",
-   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "}static inline void NameAssignT_L(Name_L* dst, Name_L* tmp, char* src) {",
-   "    unsigned char ckc_end = 0; int ckc_i = 0; char ckc_c;",
-   "    for (; ckc_i < 0x2F; ckc_i++) { if (src[ckc_i] == 0) ckc_end = 1; if (ckc_end) ckc_c = 0; else ckc_c = src[ckc_i]; tmp->c[ckc_i] = ckc_c; }"
+   "    unsigned char ckc_end = 0; int ckc_i = 0; char ckc_c;"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 711,
+  "line": 747,
   "before": [
-   "#endif /* merge_units */",
    "struct H1Actor6120; /* merge_units */",
    "namespace mu_NetMsgThrottle_474050 { extern \"C\" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f); } /* merge_units */",
    "#define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_NetMsgThrottle_474050::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -255730,7 +255730,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 851,
+  "line": 887,
   "before": [
    "}",
    "",
@@ -255762,13 +255762,13 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 862,
+  "line": 899,
   "before": [
-   "#endif /* merge_units */",
    "struct H1Actor62A0; /* merge_units */",
    "void cHuman_GetLadderMotionRequests(H1Actor62A0* self, unsigned char* outSlide, unsigned char* outUp, unsigned char* outDown, unsigned char* slide, unsigned char* up, unsigned char* down); /* merge_units */",
    "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z); } /* merge_units */",
    "#define cHuman_GetLadderMotionRequests mu_NetMsgThrottle_474050::cHuman_GetLadderMotionRequests /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -255794,12 +255794,12 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 863,
+  "line": 900,
   "before": [
-   "struct H1Actor62A0; /* merge_units */",
    "void cHuman_GetLadderMotionRequests(H1Actor62A0* self, unsigned char* outSlide, unsigned char* outUp, unsigned char* outDown, unsigned char* slide, unsigned char* up, unsigned char* down); /* merge_units */",
    "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z); } /* merge_units */",
    "#define cHuman_GetLadderMotionRequests mu_NetMsgThrottle_474050::cHuman_GetLadderMotionRequests /* merge_units */",
+   "",
    "",
    "void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);"
   ],
@@ -255827,11 +255827,11 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 864,
+  "line": 901,
   "before": [
-   "void cHuman_GetLadderMotionRequests(H1Actor62A0* self, unsigned char* outSlide, unsigned char* outUp, unsigned char* outDown, unsigned char* slide, unsigned char* up, unsigned char* down); /* merge_units */",
    "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z); } /* merge_units */",
    "#define cHuman_GetLadderMotionRequests mu_NetMsgThrottle_474050::cHuman_GetLadderMotionRequests /* merge_units */",
+   "",
    "",
    "void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);",
    ""
@@ -255859,10 +255859,10 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 865,
+  "line": 902,
   "before": [
-   "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z); } /* merge_units */",
    "#define cHuman_GetLadderMotionRequests mu_NetMsgThrottle_474050::cHuman_GetLadderMotionRequests /* merge_units */",
+   "",
    "",
    "void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);",
    "",
@@ -255892,7 +255892,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 867,
+  "line": 904,
   "before": [
    "",
    "void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);",
@@ -255924,7 +255924,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 869,
+  "line": 906,
   "before": [
    "",
    "float* cQuatVec_Translation(void* p);",
@@ -255944,24 +255944,24 @@
   ],
   "after": [
    "",
-   "void cHuman_HandleLadderStepEvent(Act_L_gThrottle_474050* a);",
-   "void cSkaParams_SetSliderValue_int_float(void* a, int ch, float v);",
-   "unsigned char AnimPriority_Helper3(void* p, int i);",
-   "void AnimPriority_Helper2(void* p, int i, int f);",
-   "void AnimPriority_Helper1(void* p);"
-  ],
-  "after_new": [
    "",
    "void cHuman_HandleLadderStepEvent(Act_L_gThrottle_474050* a);",
    "void cSkaParams_SetSliderValue_int_float(void* a, int ch, float v);",
    "unsigned char AnimPriority_Helper3(void* p, int i);",
-   "void AnimPriority_Helper2(void* p, int i, int f);",
-   "void AnimPriority_Helper1(void* p);"
+   "void AnimPriority_Helper2(void* p, int i, int f);"
+  ],
+  "after_new": [
+   "",
+   "",
+   "void cHuman_HandleLadderStepEvent(Act_L_gThrottle_474050* a);",
+   "void cSkaParams_SetSliderValue_int_float(void* a, int ch, float v);",
+   "unsigned char AnimPriority_Helper3(void* p, int i);",
+   "void AnimPriority_Helper2(void* p, int i, int f);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 885,
+  "line": 923,
   "before": [
    "void AnimPriority_Helper2(void* p, int i, int f);",
    "void AnimPriority_Helper1(void* p);",
@@ -255993,7 +255993,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 887,
+  "line": 925,
   "before": [
    "void AnimPriority_Helper0(void* p, int i, unsigned char t);",
    "void cString16N_3_ctor_cString16NR(void* p, void* name);",
@@ -256011,6 +256011,7 @@
    "#define cHuman_LadderClearOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderClearOneRungOff /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
@@ -256032,10 +256033,10 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 896,
+  "line": 935,
   "before": [
-   "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_LadderClearOneRungOff(Act_L_gThrottle_474050* a); } /* merge_units */",
    "#define cHuman_LadderClearOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderClearOneRungOff /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -256050,6 +256051,7 @@
    "#define cHuman_LadderSetOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderSetOneRungOff /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
@@ -256071,10 +256073,10 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 905,
+  "line": 945,
   "before": [
-   "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_LadderSetOneRungOff(Act_L_gThrottle_474050* a, bool top); } /* merge_units */",
    "#define cHuman_LadderSetOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderSetOneRungOff /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -256091,26 +256093,26 @@
   ],
   "after": [
    "",
-   "#if 0 /* merge_units */",
-   "void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a);",
-   "#endif /* merge_units */",
-   "#define cHuman_DismountFromLadder(a0) (cHuman_DismountFromLadder((Lad *)(a0))) /* merge_units */",
-   ""
-  ],
-  "after_new": [
    "",
    "#if 0 /* merge_units */",
    "void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a);",
    "#endif /* merge_units */",
-   "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a); } /* merge_units */",
-   "#define cHuman_DismountFromLadder mu_NetMsgThrottle_474050::cHuman_DismountFromLadder /* merge_units */"
+   "#define cHuman_DismountFromLadder(a0) (cHuman_DismountFromLadder((Lad *)(a0))) /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a);",
+   "#endif /* merge_units */",
+   "namespace mu_NetMsgThrottle_474050 { extern \"C\" void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a); } /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 915,
+  "line": 956,
   "before": [
-   "#define cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary mu_NetMsgThrottle_474050::cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -256128,27 +256130,27 @@
   "after": [
    "",
    "",
+   "",
    "}",
    "",
-   "static inline float Min_L(float a, float b) { asm { min.s b, a, b } return b; }",
-   "static inline float Max_L(float a, float b) { asm { max.s a, a, b } return a; }"
+   "static inline float Min_L(float a, float b) { asm { min.s b, a, b } return b; }"
   ],
   "after_new": [
    "",
    "",
+   "",
    "}",
    "",
-   "static inline float Min_L(float a, float b) { asm { min.s b, a, b } return b; }",
-   "static inline float Max_L(float a, float b) { asm { max.s a, a, b } return a; }"
+   "static inline float Min_L(float a, float b) { asm { min.s b, a, b } return b; }"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1259,
+  "line": 1303,
   "before": [
-   "    }",
-   "}",
    "#pragma pop",
+   "#undef cMessage_ctor_cMessageNameR /* merge_units */",
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "#undef cSkaParams_GetSliderValue /* merge_units */",
    "#undef cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */",
    "#undef cHuman_GetLadderMotionRequests /* merge_units */"
@@ -256184,7 +256186,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1267,
+  "line": 1311,
   "before": [
    "#undef cHuman_LadderSetOneRungOff /* merge_units */",
    "#undef cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary /* merge_units */",
@@ -256269,12 +256271,14 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*);",
    "#endif /* merge_units */",
    "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, void*); /* merge_units */",
    "namespace mu_func_00475C00 { extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*); } /* merge_units */",
    "#define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475C00::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -256339,6 +256343,7 @@
    "#define cHuman_CalculateClosestLadderRungToStopAt mu_func_00475D80::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" V_00475D80* cQuatVec_Translation(void*);",
    "#endif /* merge_units */",
@@ -256347,11 +256352,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*);",
    "#endif /* merge_units */",
    "namespace mu_func_00475D80 { extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*); } /* merge_units */",
    "#define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475D80::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -256414,10 +256421,10 @@
    "/*"
   ],
   "old": [
-   " * SFOGame/Source/humanLadder: 4 files, 00476120-00476230"
+   " * SFOGame/Source/humanLadder: 22 files, 00472740-004765B0"
   ],
   "new": [
-   " * SFOGame/Source/humanLadder: 15 files, 00472740-00475EE0"
+   " * SFOGame/Source/humanLadder: 22 files, 00472740-004765B0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -256438,7 +256445,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1462,
+  "line": 1511,
   "before": [
    "#undef cQuatVec_Translation /* merge_units */",
    "#undef cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */",
@@ -256472,7 +256479,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1464,
+  "line": 1513,
   "before": [
    "static inline void merge_flush_func_00475D80(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -256504,7 +256511,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1465,
+  "line": 1514,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00475D80 */",
@@ -256540,6 +256547,7 @@
    "#define cQuatVec_Translation mu_func_00475EE0::cQuatVec_Translation /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* l, int i);",
    "#endif /* merge_units */",
@@ -256547,6 +256555,7 @@
    "float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(H1Actor* self, int unused); /* merge_units */",
    "namespace mu_func_00475EE0 { extern \"C\" float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(struct H1Actor* l, int i); } /* merge_units */",
    "#define cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs mu_func_00475EE0::cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs /* merge_units */",
+   "",
    "",
    "",
    "float Libc_Floorf(float x);",
@@ -256618,7 +256627,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1554,
+  "line": 1605,
   "before": [
    "typedef struct H1Actor6120 {",
    "    char pad0000[0x3248];",
@@ -256650,7 +256659,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1556,
+  "line": 1607,
   "before": [
    "    int flags;               /* 0x3248 */",
    "    char pad324C[0x3310 - 0x324C];",
@@ -256670,21 +256679,21 @@
    "",
    "",
    "extern float Libc_Floorf(float x);",
-   "extern float Libc_Fmodf(float x, float y);",
-   "extern float D_004A0418;"
+   "",
+   "extern float Libc_Fmodf(float x, float y);"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "",
    "",
    "",
-   "extern float Libc_Floorf(float x);",
-   "extern float Libc_Fmodf(float x, float y);"
+   "",
+   "extern float Libc_Floorf(float x);"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1558,
+  "line": 1609,
   "before": [
    "    void* phys;              /* 0x3310 */",
    "} H1Actor6120;",
@@ -256702,26 +256711,26 @@
   ],
   "after": [
    "",
+   "",
    "extern float Libc_Floorf(float x);",
    "extern float Libc_Fmodf(float x, float y);",
    "static inline float h1_fabs_00476120(float x) { asm { abs.s x, x } return x; }",
-   "",
-   "static inline unsigned char h1_aligning(H1Actor6120* s) { unsigned char r = 1; if (!((s->flags >> 25) & 1) && !((s->flags >> 26) & 1)) r = 0; return r; }"
+   ""
   ],
   "after_new": [
    "",
+   "",
    "extern float Libc_Floorf(float x);",
    "extern float Libc_Fmodf(float x, float y);",
    "static inline float h1_fabs_00476120(float x) { asm { abs.s x, x } return x; }",
-   "",
-   "static inline unsigned char h1_aligning(H1Actor6120* s) { unsigned char r = 1; if (!((s->flags >> 25) & 1) && !((s->flags >> 26) & 1)) r = 0; return r; }"
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1563,
+  "line": 1615,
   "before": [
-   "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -256751,7 +256760,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1569,
+  "line": 1621,
   "before": [
    "static inline float h1_fabs_00476120(float x) { asm { abs.s x, x } return x; }",
    "",
@@ -256785,7 +256794,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1579,
+  "line": 1631,
   "before": [
    "        }",
    "        if (flip) r = !r;",
@@ -256817,7 +256826,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1592,
+  "line": 1644,
   "before": [
    "typedef struct H1Actor {",
    "    char pad0000[0x3298];",
@@ -256849,7 +256858,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1593,
+  "line": 1645,
   "before": [
    "    char pad0000[0x3298];",
    "    void* laddRoot;",
@@ -256868,21 +256877,21 @@
    "#endif /* merge_units */",
    "",
    "",
-   "static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }",
-   "#pragma peephole off"
+   "",
+   "static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }"
   ],
   "after_new": [
    "extern Vec4* cQuatVec_Translation(void* placement);",
    "#endif /* merge_units */",
    "",
    "",
-   "static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }",
-   "#pragma peephole off"
+   "",
+   "static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1596,
+  "line": 1648,
   "before": [
    "    H1Phys* phys;",
    "} H1Actor;",
@@ -256898,27 +256907,27 @@
    ""
   ],
   "after": [
+   "",
    "static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }",
    "#pragma peephole off",
    "#pragma opt_propagation off",
    "float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(H1Actor* self, int unused) { extern Vec4* cQuatVec_Translation(void* placement); /* merge_units */",
-   "    H1Actor* s = self;",
-   "    if (self->phys != 0) {"
+   "    H1Actor* s = self;"
   ],
   "after_new": [
+   "",
    "static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }",
    "#pragma peephole off",
    "#pragma opt_propagation off",
    "float cHuman_GetDistanceAlongLadderFromEntryPointInTermsOfNumberOfGraspableRungs(H1Actor* self, int unused) { extern Vec4* cQuatVec_Translation(void* placement); /* merge_units */",
-   "    H1Actor* s = self;",
-   "    if (self->phys != 0) {"
+   "    H1Actor* s = self;"
   ]
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1602,
+  "line": 1655,
   "before": [
-   "#endif /* merge_units */",
+   "",
    "",
    "",
    "static inline void h1_cp(Vec4* d, const Vec4* s) { *d = *s; }",
@@ -256950,7 +256959,7 @@
  },
  {
   "file": "src/SFOGame/Source/humanLadder.c",
-  "line": 1614,
+  "line": 1667,
   "before": [
    "        return z - ref.z;",
    "    }",
@@ -389319,23 +389328,23 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
+  "file": "src/SFOGame/Source/humanLadder.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/NetMsgThrottle: 4 files, 004765B0-00476620"
+   " * SFOGame/Source/humanLadder: 22 files, 00472740-004765B0"
   ],
   "new": [
-   " * main/NetMsgThrottle: 7 files, 004765B0-004768E0"
+   " * SFOGame/Source/humanLadder: 22 files, 00472740-004765B0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin NetMsgThrottle_4765B0 */",
+   "/* merge_units: begin func_00472740 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -389343,13 +389352,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin NetMsgThrottle_4765B0 */",
+   "/* merge_units: begin func_00472740 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 19,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1786,
   "before": [
    "#include \"net_msg_clone.h\"",
    "",
@@ -389365,23 +389374,23 @@
   "after": [
    "extern \"C\" void cActivateBodyTossMsg_v04();",
    "extern \"C\" int cActivateBodyTossMsg_v05(void);",
-   "extern \"C\" void cNetMsg_Pack();",
    "extern void * const D_004E1AE0[];",
-   "extern char D_004DCF10[];",
-   "void* cMessage_dtor(void* self, short deleteFlag);"
+   "namespace mu_NetMsgThrottle_4765B0 { extern \"C\" void cActivateBodyTossMsg_v04(); } /* merge_units */",
+   "#define cActivateBodyTossMsg_v04 mu_NetMsgThrottle_4765B0::cActivateBodyTossMsg_v04 /* merge_units */",
+   ""
   ],
   "after_new": [
    "extern \"C\" void cActivateBodyTossMsg_v04();",
    "#endif /* merge_units */",
-   "struct BodyTossMsg; /* merge_units */",
    "void cActivateBodyTossMsg_v04(BodyTossMsg* self); /* merge_units */",
-   "#define cActivateBodyTossMsg_v04(a0) (cActivateBodyTossMsg_v04((BodyTossMsg *)(a0))) /* merge_units */",
+   "namespace mu_NetMsgThrottle_4765B0 { extern \"C\" void cActivateBodyTossMsg_v04(); } /* merge_units */",
+   "#define cActivateBodyTossMsg_v04 mu_NetMsgThrottle_4765B0::cActivateBodyTossMsg_v04 /* merge_units */",
    ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 21,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1788,
   "before": [
    "/* Two-level destructor: restore vtables, run base destructor, optionally delete. */",
    "extern \"C\" {",
@@ -389393,9 +389402,10 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "struct BodyTossMsg; /* merge_units */",
    "void cActivateBodyTossMsg_v04(BodyTossMsg* self); /* merge_units */",
-   "#define cActivateBodyTossMsg_v04(a0) (cActivateBodyTossMsg_v04((BodyTossMsg *)(a0))) /* merge_units */",
+   "namespace mu_NetMsgThrottle_4765B0 { extern \"C\" void cActivateBodyTossMsg_v04(); } /* merge_units */",
+   "#define cActivateBodyTossMsg_v04 mu_NetMsgThrottle_4765B0::cActivateBodyTossMsg_v04 /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -389416,8 +389426,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 46,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1814,
   "before": [
    "        if (deleteFlag > 0)",
    "            operator_delete(self);",
@@ -389448,8 +389458,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 88,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1856,
   "before": [
    "#pragma cplusplus on",
    "struct Msg476740 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[0xB]; };",
@@ -389465,23 +389475,23 @@
   "after": [
    "void cMessage_ctor_cMessageNameR(void* m, void* type);",
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);",
-   "void* cMessage_dtor(void* m, short flags);",
-   "}",
-   "extern \"C\" int Script_ActivateBodyToss_2(Arg476740* args) {",
-   "    bool on;"
+   "namespace mu_func_00476740 { extern \"C\" void cMessage_ctor_cMessageNameR(void* m, void* type); } /* merge_units */",
+   "#define cMessage_ctor_cMessageNameR mu_func_00476740::cMessage_ctor_cMessageNameR /* merge_units */",
+   "",
+   "extern \"C\" int Script_ActivateBodyToss_2(Arg476740* args) {"
   ],
   "after_new": [
    "void cMessage_ctor_cMessageNameR(void* m, void* type);",
    "#endif /* merge_units */",
-   "int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */",
-   "#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */",
+   "namespace mu_func_00476740 { extern \"C\" void cMessage_ctor_cMessageNameR(void* m, void* type); } /* merge_units */",
+   "#define cMessage_ctor_cMessageNameR mu_func_00476740::cMessage_ctor_cMessageNameR /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 90,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1858,
   "before": [
    "union Arg476740 { int i; float f; void* p; };",
    "extern \"C\" {",
@@ -389493,35 +389503,36 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */",
-   "#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */",
+   "namespace mu_func_00476740 { extern \"C\" void cMessage_ctor_cMessageNameR(void* m, void* type); } /* merge_units */",
+   "#define cMessage_ctor_cMessageNameR mu_func_00476740::cMessage_ctor_cMessageNameR /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);",
-   "void* cMessage_dtor(void* m, short flags);",
-   "}",
-   "extern \"C\" int Script_ActivateBodyToss_2(Arg476740* args) {",
-   "    bool on;",
-   "void* target;"
+   "#endif /* merge_units */",
+   "namespace mu_func_00476740 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00476740::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "",
+   ""
   ],
   "after_new": [
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);",
    "#endif /* merge_units */",
-   "int QueueMessage_cMessageR_cSystemP_int(char**, int, int); /* merge_units */",
-   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (int)(a1), (a2))) /* merge_units */",
+   "namespace mu_func_00476740 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00476740::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 96,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1865,
   "before": [
-   "#endif /* merge_units */",
-   "int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */",
-   "#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */",
+   "namespace mu_func_00476740 { extern \"C\" void cMessage_ctor_cMessageNameR(void* m, void* type); } /* merge_units */",
+   "#define cMessage_ctor_cMessageNameR mu_func_00476740::cMessage_ctor_cMessageNameR /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);"
@@ -389529,43 +389540,41 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "int QueueMessage_cMessageR_cSystemP_int(char**, int, int); /* merge_units */",
-   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (int)(a1), (a2))) /* merge_units */",
+   "namespace mu_func_00476740 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00476740::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "after": [
    "void* cMessage_dtor(void* m, short flags);",
+   "",
    "}",
    "extern \"C\" int Script_ActivateBodyToss_2(Arg476740* args) {",
    "    bool on;",
-   "void* target;",
-   "Msg476740 t;"
+   "void* target;"
   ],
   "after_new": [
    "void* cMessage_dtor(void* m, short flags);",
-   "#endif /* merge_units */",
-   "#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */",
    "",
    "}",
-   "extern \"C\" int Script_ActivateBodyToss_2(Arg476740* args) {"
+   "extern \"C\" int Script_ActivateBodyToss_2(Arg476740* args) {",
+   "    bool on;",
+   "void* target;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 102,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1871,
   "before": [
    "#endif /* merge_units */",
-   "int QueueMessage_cMessageR_cSystemP_int(char**, int, int); /* merge_units */",
-   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (int)(a1), (a2))) /* merge_units */",
+   "namespace mu_func_00476740 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); } /* merge_units */",
+   "#define QueueMessage_cMessageR_cSystemP_int mu_func_00476740::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
+   "",
    "void* cMessage_dtor(void* m, short flags);"
   ],
   "old": [],
   "new": [
-   "#endif /* merge_units */",
-   "#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */",
    ""
   ],
   "after": [
@@ -389586,8 +389595,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 128,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1895,
   "before": [
    "    m.vtable = D_004DCF10;",
    "    cMessage_dtor(&m, 0);",
@@ -389599,13 +389608,15 @@
   "old": [],
   "new": [
    "#undef cMessage_ctor_cMessageNameR /* merge_units */",
-   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
-   "#undef cMessage_dtor /* merge_units */"
+   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */"
   ],
   "after": [
    "static inline void merge_flush_func_00476740(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00476740 */"
+   "/* merge_units: end func_00476740 */",
+   "",
+   "/* merge_units: begin NetMsgThrottle_476810 */",
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "static inline void merge_flush_func_00476740(void) {} /* merge_units */",
@@ -389617,12 +389628,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanLadder_2.c",
-  "line": 134,
+  "file": "src/SFOGame/Source/humanLadder.c",
+  "line": 1900,
   "before": [
+   "}",
    "#undef cMessage_ctor_cMessageNameR /* merge_units */",
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
-   "#undef cMessage_dtor /* merge_units */",
    "static inline void merge_flush_func_00476740(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00476740 */"
@@ -389650,26 +389661,21 @@
    "#if 0 /* merge_units */",
    "extern int cGOBJ_SOBJ_convert(int handle);",
    "#endif /* merge_units */",
-   "#define cGOBJ_SOBJ_convert(a0) ((int)cGOBJ_SOBJ_convert((void *)(a0))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void cMessage_ctor_cMessageNameR(TossMsg* msg, void* name);",
    "#endif /* merge_units */",
-   "#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void QueueMessage_cMessageR_cSystemP_int(TossMsg* msg, void* target, int flags);",
    "#endif /* merge_units */",
-   "#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (int)(a1), (a2))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "extern void* cMessage_dtor(void* msg, short flags);",
-   "#endif /* merge_units */",
-   "#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */",
    "",
    "",
    "/* Script native: ActivateBodyToss(target). */",
-   "int Script_ActivateBodyToss(ScriptArgs1* args) {",
+   "int Script_ActivateBodyToss(ScriptArgs1* args) { extern int cGOBJ_SOBJ_convert(int handle); extern void cMessage_ctor_cMessageNameR(TossMsg* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(TossMsg* msg, void* target, int flags); /* merge_units */",
    "    TossMsg unused;",
    "    TossMsg sent;",
    "    int target = cGOBJ_SOBJ_convert(args->target);",
@@ -389688,10 +389694,6 @@
    "    cMessage_dtor(&unused, 0);",
    "    return 0;",
    "}",
-   "#undef cGOBJ_SOBJ_convert /* merge_units */",
-   "#undef cMessage_ctor_cMessageNameR /* merge_units */",
-   "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
-   "#undef cMessage_dtor /* merge_units */",
    "static inline void merge_flush_NetMsgThrottle_476810(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end NetMsgThrottle_476810 */",
@@ -389703,10 +389705,7 @@
    "#pragma mpwc_relax on",
    "int cMessage_ctor_cMessageNameR(char **, char *);                       ",
    "int QueueMessage_cMessageR_cSystemP_int(char **, int, int);                         ",
-   "#if 0 /* merge_units */",
    "void* cMessage_dtor(void*, short);",
-   "#endif /* merge_units */",
-   "#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */",
    "                           ",
    "#if 0 /* merge_units */",
    "extern char D_004DCF10;",
@@ -389714,10 +389713,12 @@
    "extern char D_004DCF10 []; /* merge_units */",
    "#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern char D_004E1AE0;",
    "#endif /* merge_units */",
    "#define D_004E1AE0 (*(char*)&D_004E1AE0) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern signed char *D_005061D0;",
@@ -389725,11 +389726,13 @@
    "extern char D_005061D0 []; /* merge_units */",
    "#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern char D_00588038;",
    "#endif /* merge_units */",
    "extern char D_00588038 []; /* merge_units */",
    "#define D_00588038 (*(char*)&D_00588038) /* merge_units */",
+   "",
    "",
    "",
    "void cActivateBodyTossMsg_NetReceive(int arg0) {",
@@ -389748,7 +389751,6 @@
    "    sl.f20[0] = &D_004DCF10;",
    "    cMessage_dtor(sl.f20, 0);",
    "}",
-   "#undef cMessage_dtor /* merge_units */",
    "#undef D_004DCF10 /* merge_units */",
    "#undef D_004E1AE0 /* merge_units */",
    "#undef D_005061D0 /* merge_units */",
@@ -389759,17 +389761,11 @@
    "",
    "/* merge_units: begin func_00476970 */",
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * cActivateBodyTossMsg method; address lies after NetMsgThrottle.cc (ends 0x00472370).",
-   " */",
-   "",
-   "#include \"loose05_types.h\"",
-   "",
    "#if 0 /* merge_units */",
    "extern unsigned char* D_005061D0; /* write cursor of a byte stream */",
    "#endif /* merge_units */",
    "#define D_005061D0 (*(unsigned char **)&D_005061D0) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -389786,8 +389782,12 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00476970 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr_4.c",

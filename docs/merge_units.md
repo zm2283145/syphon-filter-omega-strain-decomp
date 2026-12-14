@@ -32,8 +32,13 @@ DWARF compilation unit) were moved into that file's folder as ordinary part file
 renamed in `splat.yaml`, `compiler_overrides.json` and `section_layouts.json`, region
 manifests through `tools/region_retarget.py --base`. `module_of()` then groups them
 with the module's other parts, so merge_units can join address-adjacent ones; link
-order is unchanged, since `splat.yaml` stays in address order. Legacy folders whose
-evidence conflicts (DWARF against position) stay where they are.
+order is unchanged, since `splat.yaml` stays in address order. Placement: a
+function's own DWARF unit first, else the file whose end it directly follows,
+names only for ties; where one file holds functions of two units it moved whole
+(the merge handoff records these mixed parts). Only `src/main/libmpeg/`,
+`src/main/sinit/`, the top-level `src/main/func_*.c` files (477) and
+`main/LargeInt/func_002EFCC0.c` (Metrowerks-built, and configure.py builds every
+`lib/` unit with EE-GCC) remain in `src/main/`.
 
 `tools/merge_units.py` merges runs of adjacent units of one module into one
 translation unit. It only keeps a merge if the merged file reproduces the

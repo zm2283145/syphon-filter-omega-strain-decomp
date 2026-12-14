@@ -41,10 +41,11 @@
 | claude-merge-6: gameFrontEnd, envSettings legacy files moved | 267 | 205 | 62 | 488 | 221 |
 | claude-merge-6: NetObjectMgr legacy file moved | 267 | 205 | 62 | 488 | 221 |
 | claude-merge-6: humanLadder in one file | 267 | 206 | 61 | 487 | 220 |
+| claude-merge-6: envSettings counted as its own module | 268 | 207 | 61 | 488 | 220 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
-The current map also has **203** separate static-initializer stubs and **520** unassigned top-level `main/func_*` files. SDK and runtime libraries, middleware, assembly and data units are outside the table. Legacy `main/<module>` files that are the template/inline tail of an original file (they start right after its DWARF range) are parts of that module under the original path (claude-merge-6, December 13); the legacy folders left are listed with their conflicting evidence in the merge handoff. The detailed list below shows every path.
+The current map also has **203** separate static-initializer stubs and **477** unassigned top-level `main/func_*` files. SDK and runtime libraries, middleware, assembly and data units are outside the table. Legacy `main/<module>` files that are the template/inline tail of an original file (they start right after its DWARF range) are parts of that module under the original path (claude-merge-6, December 13); no legacy game folder is left (the merge handoff records the evidence per file and the mixed parts). The detailed list below shows every path.
 
 ## Newly in one source file
 
@@ -54,7 +55,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 120 | 31 | 289 |
+| SFOGame | 121 | 31 | 290 |
 | SFOLib | 72 | 28 | 178 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -63,7 +64,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 206 |
+| 1 | 207 |
 | 2 | 14 |
 | 3 | 16 |
 | 4–5 | 20 |
@@ -346,6 +347,7 @@ The current map also has **203** separate static-initializer stubs and **520** u
 | `SFOGame/Source/terrain` | 1 | `src/SFOGame/Source/terrain.c` |
 | `SFOGame/Source/tremor` | 1 | `src/SFOGame/Source/tremor.c` |
 | `SFOGame/Source/VisionFxMan` | 1 | `src/SFOGame/Source/VisionFxMan.c` |
+| `SFOGame/Source/envSettings` | 1 | `src/SFOGame/Source/envSettings.c` |
 
 ## Files in each split module
 

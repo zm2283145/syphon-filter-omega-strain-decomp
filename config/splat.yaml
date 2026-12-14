@@ -1520,7 +1520,6 @@ segments:
       - [0x2ED250, c, Libs/SFOLib/Source/interface_model_3]
       - [0x2EF0F0, c, Libs/SFOLib/Source/interface_model_10]
       - [0x2EF120, c, Libs/SFOLib/Source/interface_model_4]
-      - [0x2F38C0, c, Libs/SFOLib/Source/interface_model_6]
       - [0x2F3FF0, c, Libs/SFOLib/Source/animator]
       - [0x2F45C0, c, Libs/SFOLib/Source/mp_vibuf]
       - [0x2F56D0, c, Libs/SFOLib/Source/mp_videodec]

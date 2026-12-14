@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## interface_model parts joined (overloading strategy) (claude-merge-6)
+
+interface_model_6 joined with merge_units' namespace strategy for illegal function overloading (byte-identical; see docs/merge_units.md, m6).
+
 ## gameCanvas in one file (claude-merge-6)
 
 The former legacy `main/GuiFrontendCanvas/GuiFrontendCanvas` (moved to `gameCanvas_2`) joins `SFOGame/Source/gameCanvas`; the module is one file again (byte-identical).

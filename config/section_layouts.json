@@ -4507,18 +4507,6 @@
       "D_0049AE90"
     ]
   },
-  "Libs/SFOLib/Source/interface_model_4": {
-    "merge_data/d_004BE0B0": [
-      "@1798"
-    ],
-    "merge_data/d_004BE0E0": [
-      "D_004BE0E0",
-      "D_004BE100"
-    ],
-    "merge_data/d_004BE190": [
-      "D_004BE190"
-    ]
-  },
   "SFOGame/Source/GuiEndGameStatistics": {
     "merge_data/d_004C27B0": [
       "@360"
@@ -4625,6 +4613,18 @@
     ],
     "merge_data/d_004E19B0": [
       "D_004E19B0"
+    ]
+  },
+  "Libs/SFOLib/Source/interface_model_4": {
+    "merge_data/d_004BE0B0": [
+      "@1798"
+    ],
+    "merge_data/d_004BE0E0": [
+      "D_004BE0E0",
+      "D_004BE100"
+    ],
+    "merge_data/d_004BE190": [
+      "D_004BE190"
     ]
   }
 }

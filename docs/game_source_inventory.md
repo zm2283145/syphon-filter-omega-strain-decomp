@@ -47,6 +47,7 @@
 | claude-merge-6: NetObj (overloading strategy) | 268 | 207 | 61 | 485 | 217 |
 | claude-merge-6: collision (overloading strategy) | 268 | 207 | 61 | 483 | 215 |
 | claude-merge-6: gameCanvas in one file | 268 | 208 | 60 | 482 | 214 |
+| claude-merge-6: interface_model (overloading strategy) | 268 | 208 | 60 | 481 | 213 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -61,7 +62,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 122 | 30 | 289 |
-| SFOLib | 72 | 28 | 173 |
+| SFOLib | 72 | 28 | 172 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -72,8 +73,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | 1 | 208 |
 | 2 | 14 |
 | 3 | 17 |
-| 4–5 | 19 |
-| 6–9 | 5 |
+| 4–5 | 20 |
+| 6–9 | 4 |
 | 10 or more | 5 |
 
 ## Still split
@@ -89,9 +90,9 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/npc` | 15 | 8 |
 | `SFOGame/Source/AgentData` | 16 | 7 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
-| `Libs/SFOLib/Source/interface_model` | 8 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
+| `Libs/SFOLib/Source/interface_model` | 8 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
 | `Libs/SFOLib/Source/particle` | 9 | 5 |
 | `SFOGame/Source/gameCamera` | 7 | 5 |
@@ -433,7 +434,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/Libs/SFOLib/Source/interface_model_3.c`
 - `src/Libs/SFOLib/Source/interface_model_10.c`
 - `src/Libs/SFOLib/Source/interface_model_4.c`
-- `src/Libs/SFOLib/Source/interface_model_6.c`
 
 ### Libs/SFOLib/Source/man
 

@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/interface_model: 30 files, 003EF120-003F1E40
+ * Libs/SFOLib/Source/interface_model: 38 files, 003EF120-003F38C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -26,6 +26,7 @@ extern char g_TextureMgr []; /* merge_units */
 #define g_TextureMgr (*(int*)&g_TextureMgr) /* merge_units */
 
 
+
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 It_3EF120 std_list_cInterfaceElementPtr_end(void* l);
 void cLListIterator_cInterfaceElementPtr_ctor(It_3EF120* out, It_3EF120* in);
@@ -37,6 +38,7 @@ void ReceiverList_Dtor_3EF5E0(void* p, int f);
 void* ReceiverList_Dtor_3EF5E0(void* self, short deleteFlag); /* merge_units */
 namespace mu_func_003EF120 { extern "C" void ReceiverList_Dtor_3EF5E0(void* p, int f); } /* merge_units */
 #define ReceiverList_Dtor_3EF5E0 mu_func_003EF120::ReceiverList_Dtor_3EF5E0 /* merge_units */
+
 
 
 
@@ -152,12 +154,14 @@ extern TexMgr_EF660* g_TextureMgr;
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #endif /* merge_units */
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
 namespace mu_func_003EF660 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
 #define cMemMan_Allocate mu_func_003EF660::cMemMan_Allocate /* merge_units */
+
 
 extern void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 extern void* memcpy(void* d, const void* s, unsigned int n);
@@ -173,12 +177,14 @@ namespace mu_func_003EF660 { extern "C" void cFileMan_ctor_void(FileMan_EF660* f
 
 
 
+
 #if 0 /* merge_units */
 extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan_EF660* f, char* name, int a);
 #endif /* merge_units */
 void cFileMan_EncodeFilename_charP_cFileManR(void*, char*, int); /* merge_units */
 namespace mu_func_003EF660 { extern "C" void cFileMan_EncodeFilename_charP_cFileManR(FileMan_EF660* f, char* name, int a); } /* merge_units */
 #define cFileMan_EncodeFilename_charP_cFileManR mu_func_003EF660::cFileMan_EncodeFilename_charP_cFileManR /* merge_units */
+
 
 
 
@@ -193,6 +199,7 @@ namespace mu_func_003EF660 { extern "C" void std_vector_AnimType_ctor(Vec_EF660*
 
 
 
+
 #if 0 /* merge_units */
 extern void std_vector_pod_AnimType_reserve(Vec_EF660* v, int n);
 #endif /* merge_units */
@@ -201,6 +208,7 @@ void std_vector_pod_AnimType_reserve(BVec_3F2300* v, unsigned int n); /* merge_u
 namespace mu_func_003EF660 { extern "C" void std_vector_pod_AnimType_reserve(Vec_EF660* v, int n); } /* merge_units */
 #define std_vector_pod_AnimType_reserve mu_func_003EF660::std_vector_pod_AnimType_reserve /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* CreateAnimation(Self_EF660* self, char** cursor, Vec_EF660* types);
 #endif /* merge_units */
@@ -208,6 +216,7 @@ struct Self_0BD0; /* merge_units */
 void* CreateAnimation(Self_0BD0* self, char** cursor, void* names); /* merge_units */
 namespace mu_func_003EF660 { extern "C" void* CreateAnimation(Self_EF660* self, char** cursor, Vec_EF660* types); } /* merge_units */
 #define CreateAnimation mu_func_003EF660::CreateAnimation /* merge_units */
+
 
 
 
@@ -221,6 +230,7 @@ namespace mu_func_003EF660 { extern "C" void CreateFeature(Self_EF660* self, cha
 
 
 
+
 #if 0 /* merge_units */
 extern void PatchAnimation(Self_EF660* self, Vec_EF660* types);
 #endif /* merge_units */
@@ -231,12 +241,14 @@ namespace mu_func_003EF660 { extern "C" void PatchAnimation(Self_EF660* self, Ve
 #define PatchAnimation mu_func_003EF660::PatchAnimation /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void std_vector_AnimType_dtor(Vec_EF660* v, int f);
 #endif /* merge_units */
 void* std_vector_AnimType_dtor(void* self, short deleteFlag); /* merge_units */
 namespace mu_func_003EF660 { extern "C" void std_vector_AnimType_dtor(Vec_EF660* v, int f); } /* merge_units */
 #define std_vector_AnimType_dtor mu_func_003EF660::std_vector_AnimType_dtor /* merge_units */
+
 
 
 
@@ -567,15 +579,18 @@ extern void cFileMan_ctor_void(FileMan05A0* f);
 
 
 
+
 #if 0 /* merge_units */
 extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan05A0* f, char* name, int a);
 #endif /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern int cTexMan_AddTextureFromFile_cFileManR(int mgr, FileMan05A0* f);
 #endif /* merge_units */
+
 
 
 
@@ -626,11 +641,6 @@ static inline void merge_flush_func_003F05A0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F0770 */
 #pragma push /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-namespace mu_func_003F0770 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
-#pragma pop /* merge_units */
-#define cMemMan_Allocate mu_func_003F0770::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 
 /* CreateFeature: interface-model chunk reader for the two direction tags - a line (two points read
@@ -763,18 +773,12 @@ extern "C" int CreateFeature(Self0770* self, char** cursor)
     }
     return 1;
 }
-#undef cMemMan_Allocate /* merge_units */
 static inline void merge_flush_func_003F0770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F0770 */
 
 /* merge_units: begin func_003F0BD0 */
 #pragma push /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-namespace mu_func_003F0BD0 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
-#pragma pop /* merge_units */
-#define cMemMan_Allocate mu_func_003F0BD0::cMemMan_Allocate /* merge_units */
 #pragma cplusplus on
 extern "C" {
 typedef struct PStr_0BD0 { signed char len; char text[0x80]; } PStr_0BD0;
@@ -819,6 +823,7 @@ namespace mu_func_003F0BD0 { extern "C" void std_vector_AnimType_push_back(void*
 #define std_vector_AnimType_push_back mu_func_003F0BD0::std_vector_AnimType_push_back /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void* cAnimator_ctor(void* self);
 #endif /* merge_units */
@@ -826,6 +831,7 @@ struct IfModelItem; /* merge_units */
 IfModelItem* cAnimator_ctor(IfModelItem* self); /* merge_units */
 namespace mu_func_003F0BD0 { extern "C" void* cAnimator_ctor(void* self); } /* merge_units */
 #define cAnimator_ctor mu_func_003F0BD0::cAnimator_ctor /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -837,6 +843,7 @@ namespace mu_func_003F0BD0 { extern "C" void cArray_cAnimatorPtr_ctor(Vec_0BD0* 
 #define cArray_cAnimatorPtr_ctor mu_func_003F0BD0::cArray_cAnimatorPtr_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cStreamingBuffer_opShr(char** cursor, int* out);
 #endif /* merge_units */
@@ -845,12 +852,14 @@ namespace mu_func_003F0BD0 { extern "C" void cStreamingBuffer_opShr(char** curso
 #define cStreamingBuffer_opShr mu_func_003F0BD0::cStreamingBuffer_opShr /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cArray_cAnimatorPtr_ReserveActual(Vec_0BD0* v, int n);
 #endif /* merge_units */
 int cArray_cAnimatorPtr_ReserveActual(int a0, int a1); /* merge_units */
 namespace mu_func_003F0BD0 { extern "C" void cArray_cAnimatorPtr_ReserveActual(Vec_0BD0* v, int n); } /* merge_units */
 #define cArray_cAnimatorPtr_ReserveActual mu_func_003F0BD0::cArray_cAnimatorPtr_ReserveActual /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -862,12 +871,14 @@ namespace mu_func_003F0BD0 { extern "C" void* cKeyframeAnimation_cXyz_ctor(void*
 #define cKeyframeAnimation_cXyz_ctor mu_func_003F0BD0::cKeyframeAnimation_cXyz_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cArray_cAnimatorPtr_PushBackActual(Vec_0BD0* v, void** p);
 #endif /* merge_units */
 int cArray_cAnimatorPtr_PushBackActual(PtrVec* v, int value); /* merge_units */
 namespace mu_func_003F0BD0 { extern "C" void cArray_cAnimatorPtr_PushBackActual(Vec_0BD0* v, void** p); } /* merge_units */
 #define cArray_cAnimatorPtr_PushBackActual mu_func_003F0BD0::cArray_cAnimatorPtr_PushBackActual /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -879,6 +890,7 @@ namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_tRGB_ctor(Vec_0BD0
 #define cArray_cKeyframe_tRGB_ctor mu_func_003F0BD0::cArray_cKeyframe_tRGB_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cArray_cKeyframe_tRGB_ReserveActual(Vec_0BD0* v, int n);
 #endif /* merge_units */
@@ -887,7 +899,15 @@ namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_tRGB_ReserveActual
 #define cArray_cKeyframe_tRGB_ReserveActual mu_func_003F0BD0::cArray_cKeyframe_tRGB_ReserveActual /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern V4_0BD0* cKeyframe_tRGB_ctor(V4_0BD0* out, char** cursor);
+#endif /* merge_units */
+struct FloatVec3; /* merge_units */
+FloatVec3* cKeyframe_tRGB_ctor(FloatVec3* dst, float** cursor); /* merge_units */
+namespace mu_func_003F0BD0 { extern "C" V4_0BD0* cKeyframe_tRGB_ctor(V4_0BD0* out, char** cursor); } /* merge_units */
+#define cKeyframe_tRGB_ctor mu_func_003F0BD0::cKeyframe_tRGB_ctor /* merge_units */
+
 #if 0 /* merge_units */
 extern void cArray_cKeyframe_tRGB_PushBackActual(Vec_0BD0* v, V4_0BD0* p);
 #endif /* merge_units */
@@ -895,6 +915,7 @@ struct RawVec; /* merge_units */
 int cArray_cKeyframe_tRGB_PushBackActual(RawVec* v, int value); /* merge_units */
 namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_tRGB_PushBackActual(Vec_0BD0* v, V4_0BD0* p); } /* merge_units */
 #define cArray_cKeyframe_tRGB_PushBackActual mu_func_003F0BD0::cArray_cKeyframe_tRGB_PushBackActual /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -906,12 +927,14 @@ namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_float_ctor(Vec_0BD
 #define cArray_cKeyframe_float_ctor mu_func_003F0BD0::cArray_cKeyframe_float_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cArray_cKeyframe_float_ReserveActual(Vec_0BD0* v, int n);
 #endif /* merge_units */
 int cArray_cKeyframe_float_ReserveActual(int a0, int a1); /* merge_units */
 namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_float_ReserveActual(Vec_0BD0* v, int n); } /* merge_units */
 #define cArray_cKeyframe_float_ReserveActual mu_func_003F0BD0::cArray_cKeyframe_float_ReserveActual /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -922,6 +945,7 @@ Vec2f* cKeyframe_float_ctor(Vec2f* dst, float** cursor); /* merge_units */
 namespace mu_func_003F0BD0 { extern "C" V2_0BD0* cKeyframe_float_ctor(V2_0BD0* out, char** cursor); } /* merge_units */
 #define cKeyframe_float_ctor mu_func_003F0BD0::cKeyframe_float_ctor /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cArray_cKeyframe_float_PushBackActual(Vec_0BD0* v, V2_0BD0* p);
 #endif /* merge_units */
@@ -929,6 +953,7 @@ struct RawVec; /* merge_units */
 int cArray_cKeyframe_float_PushBackActual(RawVec* v, int value); /* merge_units */
 namespace mu_func_003F0BD0 { extern "C" void cArray_cKeyframe_float_PushBackActual(Vec_0BD0* v, V2_0BD0* p); } /* merge_units */
 #define cArray_cKeyframe_float_PushBackActual mu_func_003F0BD0::cArray_cKeyframe_float_PushBackActual /* merge_units */
+
 
 
 }
@@ -1046,7 +1071,6 @@ extern "C" void* CreateAnimation(Self_0BD0* self, char** cursor, void* names)
     CASEC(D_004BE0A8, D_004939E0, 0xB1, 0xCC)
     return 0;
 }
-#undef cMemMan_Allocate /* merge_units */
 #undef std_vector_AnimType_push_back /* merge_units */
 #undef cAnimator_ctor /* merge_units */
 #undef cArray_cAnimatorPtr_ctor /* merge_units */
@@ -1056,6 +1080,7 @@ extern "C" void* CreateAnimation(Self_0BD0* self, char** cursor, void* names)
 #undef cArray_cAnimatorPtr_PushBackActual /* merge_units */
 #undef cArray_cKeyframe_tRGB_ctor /* merge_units */
 #undef cArray_cKeyframe_tRGB_ReserveActual /* merge_units */
+#undef cKeyframe_tRGB_ctor /* merge_units */
 #undef cArray_cKeyframe_tRGB_PushBackActual /* merge_units */
 #undef cArray_cKeyframe_float_ctor /* merge_units */
 #undef cArray_cKeyframe_float_ReserveActual /* merge_units */
@@ -1090,6 +1115,7 @@ struct E_003F24A0; /* merge_units */
 #pragma pop /* merge_units */
 void std_vector_imp_cKeyframe_float_insert(struct std_vector_imp_cKeyframe_float_insert_V* v, struct E_003F24A0* pos, unsigned int n, const struct E_003F24A0* value); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int std_vector_cKeyframe_float_reserve(int a0, int a1);
 #endif /* merge_units */
@@ -1098,6 +1124,7 @@ extern int std_vector_cKeyframe_float_reserve(int a0, int a1);
 struct Vec_3F29B0; /* merge_units */
 #pragma pop /* merge_units */
 int std_vector_cKeyframe_float_reserve(struct Vec_3F29B0* v0, unsigned int n0); /* merge_units */
+
 
 
 /* push_back on a vector of 8-byte elements. */
@@ -1135,7 +1162,16 @@ struct E_003F3370; /* merge_units */
 #pragma pop /* merge_units */
 void std_vector_imp_cKeyframe_tRGB_insert(struct std_vector_imp_cKeyframe_tRGB_insert_V* v, struct E_003F3370* pos, unsigned int n, const struct E_003F3370* value); /* merge_units */
 
+
+#if 0 /* merge_units */
 extern int std_vector_cKeyframe_tRGB_reserve(int a0, int a1);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Vec_3F3900; /* merge_units */
+#pragma pop /* merge_units */
+int std_vector_cKeyframe_tRGB_reserve(struct Vec_3F3900* v0, unsigned int n0); /* merge_units */
+
 
 /* Clears the three vector words. */
 OwnedVec* std_vector_imp_cKeyframe_float_ctor(OwnedVec* v) {
@@ -1150,7 +1186,7 @@ int cArray_cKeyframe_tRGB_PushBackActual(RawVec* v, int value) { extern int std_
     return std_vector_imp_cKeyframe_tRGB_insert(v, v->data + (v->count << 4), 1, value);
 }
 
-int cArray_cKeyframe_tRGB_ReserveActual(int a0, int a1) {
+int cArray_cKeyframe_tRGB_ReserveActual(int a0, int a1) { extern int std_vector_cKeyframe_tRGB_reserve(int a0, int a1); /* merge_units */
     return std_vector_cKeyframe_tRGB_reserve(a0, a1);
 }
 
@@ -1204,6 +1240,7 @@ OwnedVec * std_vector_cKeyframe_cXyz_ctor(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern void std_vector_cKeyframe_cXyz_reserve(EVec* v, int n);
 #endif /* merge_units */
@@ -1212,6 +1249,7 @@ extern void std_vector_cKeyframe_cXyz_reserve(EVec* v, int n);
 struct Vec_3F3150; /* merge_units */
 #pragma pop /* merge_units */
 void std_vector_cKeyframe_cXyz_reserve(struct Vec_3F3150* v0, unsigned int n0); /* merge_units */
+
 
 extern FloatVec3* cKeyframe_cXyz_ctor(FloatVec3* dst, float** cursor);
 #if 0 /* merge_units */
@@ -1226,6 +1264,7 @@ struct std_vector_imp_cKeyframe_cXyz_insert_V; /* merge_units */
 struct E_003F2BC0; /* merge_units */
 #pragma pop /* merge_units */
 void std_vector_imp_cKeyframe_cXyz_insert(struct std_vector_imp_cKeyframe_cXyz_insert_V* v, struct E_003F2BC0* pos, unsigned int n, const struct E_003F2BC0* value); /* merge_units */
+
 
 IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** cursor)
 { extern void std_vector_cKeyframe_cXyz_reserve(EVec* v, int n); extern int std_vector_imp_cKeyframe_cXyz_insert(EVec* v, FloatVec3* pos, int n, FloatVec3* val); /* merge_units */
@@ -1314,6 +1353,7 @@ extern int std_vector_pod_AnimType_insert(RawVec* v, char* pos, int n, int value
 struct BVVec; /* merge_units */
 #pragma pop /* merge_units */
 void std_vector_pod_AnimType_insert(struct BVVec* v, char* pos, unsigned int n, const char* value); /* merge_units */
+
 
 
 /* Clears the three vector words. */
@@ -1488,6 +1528,7 @@ void *memcpy();
 
 
 
+
 #pragma cplusplus on
 #pragma inline_depth(10)
 
@@ -1576,6 +1617,7 @@ extern struct TStrErr* D_00489738;
 #define D_00489738 (*(struct TStrErr **)&D_00489738) /* merge_units */
 
 
+
 extern char D_004BE100[];
 extern char D_004BE140[];
 extern char D_004BE170[];
@@ -1588,6 +1630,7 @@ namespace mu_std_vector_cKeyframe_float_reserve { extern "C" void Libc_Fprintf(v
 #define Libc_Fprintf mu_std_vector_cKeyframe_float_reserve::Libc_Fprintf /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_swap_vectordeleterR_vectordeleterR_43(Vec_3F29B0* a, Vec_3F29B0* b);
 #endif /* merge_units */
@@ -1596,11 +1639,13 @@ namespace mu_std_vector_cKeyframe_float_reserve { extern "C" void std_swap_vecto
 
 
 
+
 #if 0 /* merge_units */
 void std_vector_deleter_cKeyframe_float_clear(Vec_3F29B0* a);
 #endif /* merge_units */
 namespace mu_std_vector_cKeyframe_float_reserve { extern "C" void std_vector_deleter_cKeyframe_float_clear(Vec_3F29B0* a); } /* merge_units */
 #define std_vector_deleter_cKeyframe_float_clear mu_std_vector_cKeyframe_float_reserve::std_vector_deleter_cKeyframe_float_clear /* merge_units */
+
 
 
 }
@@ -1710,6 +1755,7 @@ extern struct TStrErr* D_00489738;
 #define D_00489738 (*(struct TStrErr **)&D_00489738) /* merge_units */
 
 
+
 extern char D_004BE130[];
 extern char D_004BE160[];
 #if 0 /* merge_units */
@@ -1717,6 +1763,7 @@ void Libc_Fprintf(void* s, char* msg);
 #endif /* merge_units */
 namespace mu_std_vector_cKeyframe_cXyz_reserve { extern "C" void Libc_Fprintf(void* s, char* msg); } /* merge_units */
 #define Libc_Fprintf mu_std_vector_cKeyframe_cXyz_reserve::Libc_Fprintf /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -1727,11 +1774,13 @@ namespace mu_std_vector_cKeyframe_cXyz_reserve { extern "C" void std_swap_vector
 
 
 
+
 #if 0 /* merge_units */
 void std_vector_deleter_cKeyframe_cXyz_clear(Vec_3F3150* a);
 #endif /* merge_units */
 namespace mu_std_vector_cKeyframe_cXyz_reserve { extern "C" void std_vector_deleter_cKeyframe_cXyz_clear(Vec_3F3150* a); } /* merge_units */
 #define std_vector_deleter_cKeyframe_cXyz_clear mu_std_vector_cKeyframe_cXyz_reserve::std_vector_deleter_cKeyframe_cXyz_clear /* merge_units */
+
 
 
 }
@@ -1794,3 +1843,315 @@ DEFINE_VECTOR_INSERT_FILL_CSE(std_vector_imp_cKeyframe_tRGB_insert, E_003F3370, 
 static inline void merge_flush_func_003F3370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F3370 */
+
+/* merge_units: begin func_003F38C0 */
+#pragma push /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_003F38C0 { extern "C" /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_45(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_45 mu_func_003F38C0::std_swap_vectordeleterR_vectordeleterR_45 /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_45 /* merge_units */
+static inline void merge_flush_func_003F38C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F38C0 */
+
+/* merge_units: begin std_vector_cKeyframe_tRGB_reserve */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(10)
+
+struct E_3F3900 { float x, y, z, w; E_3F3900(const E_3F3900& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
+struct Vec_3F3900 { unsigned int cap; unsigned int count; E_3F3900* data; };
+typedef struct Err_3F3900 { char pad[0xC]; void* stream; } Err_3F3900;
+extern "C" {
+#if 0 /* merge_units */
+extern Err_3F3900* D_00489738;
+#endif /* merge_units */
+#define D_00489738 (*(Err_3F3900 **)&D_00489738) /* merge_units */
+
+extern char D_004BE120[];
+extern char D_004BE150[];
+#if 0 /* merge_units */
+void Libc_Fprintf(void* s, char* msg);
+#endif /* merge_units */
+namespace mu_std_vector_cKeyframe_tRGB_reserve { extern "C" void Libc_Fprintf(void* s, char* msg); } /* merge_units */
+#define Libc_Fprintf mu_std_vector_cKeyframe_tRGB_reserve::Libc_Fprintf /* merge_units */
+
+#if 0 /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_45(Vec_3F3900* a, Vec_3F3900* b);
+#endif /* merge_units */
+namespace mu_std_vector_cKeyframe_tRGB_reserve { extern "C" void std_swap_vectordeleterR_vectordeleterR_45(Vec_3F3900* a, Vec_3F3900* b); } /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_45 mu_std_vector_cKeyframe_tRGB_reserve::std_swap_vectordeleterR_vectordeleterR_45 /* merge_units */
+
+
+
+#if 0 /* merge_units */
+void std_vector_deleter_cKeyframe_tRGB_clear(Vec_3F3900* a);
+#endif /* merge_units */
+namespace mu_std_vector_cKeyframe_tRGB_reserve { extern "C" void std_vector_deleter_cKeyframe_tRGB_clear(Vec_3F3900* a); } /* merge_units */
+#define std_vector_deleter_cKeyframe_tRGB_clear mu_std_vector_cKeyframe_tRGB_reserve::std_vector_deleter_cKeyframe_tRGB_clear /* merge_units */
+
+
+
+}
+
+static inline E_3F3900* Alloc_3F3900(unsigned int n) { AllocGuard g; return (E_3F3900*)cMemMan_Allocate(0, n * sizeof(E_3F3900), D_004BE150, 0x5C); }
+#pragma push
+#pragma peephole off
+#pragma opt_propagation off
+extern "C" int std_vector_cKeyframe_tRGB_reserve(Vec_3F3900* v0, unsigned int n0)
+{
+    Vec_3F3900* v = v0;
+    unsigned int n = n0;
+    if (v0->cap < n) {
+        if (n > 0x600000) {
+            Libc_Fprintf(D_00489738->stream, D_004BE100);
+            Libc_Abort();
+        }
+        {
+            E_3F3900* d; E_3F3900* s; E_3F3900* e; Vec_3F3900 tmp;
+            tmp.cap = 0;
+            tmp.count = 0;
+            tmp.data = 0;
+            tmp.data = Alloc_3F3900(n);
+            tmp.cap = n;
+            s = v->data;
+            e = s + v->count;
+            d = tmp.data;
+            for (; s < e; s++, d++) {
+                new (d) E_3F3900(*s);
+                tmp.count++;
+            }
+            std_swap_vectordeleterR_vectordeleterR_45(&tmp, v);
+            std_vector_deleter_cKeyframe_tRGB_clear(&tmp);
+            {
+                E_3F3900* p = tmp.data;
+                if (p) { if (p) { AllocGuard g; cMemMan_Deallocate(0, p, D_004BE120, 0x64); } }
+            }
+        }
+    }
+}
+#pragma pop
+#undef D_00489738 /* merge_units */
+#undef Libc_Fprintf /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_45 /* merge_units */
+#undef std_vector_deleter_cKeyframe_tRGB_clear /* merge_units */
+static inline void merge_flush_std_vector_cKeyframe_tRGB_reserve(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_cKeyframe_tRGB_reserve */
+
+/* merge_units: begin std_vector_deleter_cKeyframe_float_dtor */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+namespace mu_std_vector_deleter_cKeyframe_float_dtor { /* merge_units */
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cKeyframe_float_dtor, std_vector_deleter_cKeyframe_float_clear, D_004BE140)
+} /* merge_units */
+#define std_vector_deleter_cKeyframe_float_dtor mu_std_vector_deleter_cKeyframe_float_dtor::std_vector_deleter_cKeyframe_float_dtor /* merge_units */
+#define std_vector_deleter_cKeyframe_float_clear mu_std_vector_deleter_cKeyframe_float_dtor::std_vector_deleter_cKeyframe_float_clear /* merge_units */
+#undef std_vector_deleter_cKeyframe_float_dtor /* merge_units */
+#undef std_vector_deleter_cKeyframe_float_clear /* merge_units */
+static inline void merge_flush_std_vector_deleter_cKeyframe_float_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_deleter_cKeyframe_float_dtor */
+
+/* merge_units: begin std_vector_deleter_cKeyframe_cXyz_dtor */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+namespace mu_std_vector_deleter_cKeyframe_cXyz_dtor { /* merge_units */
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cKeyframe_cXyz_dtor, std_vector_deleter_cKeyframe_cXyz_clear, D_004BE130)
+} /* merge_units */
+#define std_vector_deleter_cKeyframe_cXyz_dtor mu_std_vector_deleter_cKeyframe_cXyz_dtor::std_vector_deleter_cKeyframe_cXyz_dtor /* merge_units */
+#define std_vector_deleter_cKeyframe_cXyz_clear mu_std_vector_deleter_cKeyframe_cXyz_dtor::std_vector_deleter_cKeyframe_cXyz_clear /* merge_units */
+#undef std_vector_deleter_cKeyframe_cXyz_dtor /* merge_units */
+#undef std_vector_deleter_cKeyframe_cXyz_clear /* merge_units */
+static inline void merge_flush_std_vector_deleter_cKeyframe_cXyz_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_deleter_cKeyframe_cXyz_dtor */
+
+/* merge_units: begin std_vector_deleter_cKeyframe_tRGB_dtor */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+namespace mu_std_vector_deleter_cKeyframe_tRGB_dtor { /* merge_units */
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cKeyframe_tRGB_dtor, std_vector_deleter_cKeyframe_tRGB_clear, D_004BE120)
+} /* merge_units */
+#define std_vector_deleter_cKeyframe_tRGB_dtor mu_std_vector_deleter_cKeyframe_tRGB_dtor::std_vector_deleter_cKeyframe_tRGB_dtor /* merge_units */
+#define std_vector_deleter_cKeyframe_tRGB_clear mu_std_vector_deleter_cKeyframe_tRGB_dtor::std_vector_deleter_cKeyframe_tRGB_clear /* merge_units */
+#undef std_vector_deleter_cKeyframe_tRGB_dtor /* merge_units */
+#undef std_vector_deleter_cKeyframe_tRGB_clear /* merge_units */
+static inline void merge_flush_std_vector_deleter_cKeyframe_tRGB_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_deleter_cKeyframe_tRGB_dtor */
+
+/* merge_units: begin func_003F3DF0 */
+#pragma push /* merge_units */
+/* Reads a float and then a 3-float vector from a stream cursor.
+ * (Local declaration order matters for register allocation.) */
+FloatVec3* cKeyframe_cXyz_ctor(FloatVec3* dst, float** cursor) {
+    float* p;
+    float x;
+    float y;
+    float z;
+
+    x = *(*cursor)++;
+    dst->f = x;
+    p = *cursor;
+    *cursor = p + 3;
+    y = p[1];
+    z = p[2];
+    x = p[0];
+    dst->v[0] = x;
+    dst->v[1] = y;
+    dst->v[2] = z;
+    return dst;
+}
+
+/* Reads a float and then a 3-float vector from a stream cursor.
+ * (Local declaration order matters for register allocation.) */
+FloatVec3* cKeyframe_tRGB_ctor(FloatVec3* dst, float** cursor) {
+    float* p;
+    float x;
+    float y;
+    float z;
+
+    x = *(*cursor)++;
+    dst->f = x;
+    p = *cursor;
+    *cursor = p + 3;
+    y = p[1];
+    z = p[2];
+    x = p[0];
+    dst->v[0] = x;
+    dst->v[1] = y;
+    dst->v[2] = z;
+    return dst;
+}
+static inline void merge_flush_func_003F3DF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F3DF0 */
+
+/* merge_units: begin func_003F3E70 */
+#pragma push /* merge_units */
+/* cKeyframeAnimation_float_Update: piecewise-linear curve evaluation (interface_model area). */
+typedef struct Key { float t; float v; } Key;
+typedef struct Curve {
+    char pad0[0x18];
+    int cur;
+    float* out;
+    char pad20[4];
+    int count;
+    Key* keys;
+} Curve;
+
+static inline Key* KeyAt(Key* k, int i) { return &k[i]; }
+static inline Key* Last(Curve* c) { return c->keys + c->count - 1; }
+
+#if REGION_KOR
+static inline Key** KeysPtr(Curve* curve) { return &curve->keys; }
+#endif
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
+void cKeyframeAnimation_float_Update(Curve* c, float t)
+{
+    /* Local declaration order matters for register allocation.
+     * `cc` (an un-propagated alias of c) makes the second scan loop reload
+     * keys from memory each iteration, as retail does. */
+#if REGION_KOR
+    Key** next;
+#endif
+    Curve* cc = c;
+    int i;
+    Key* keys;
+    Key** pk;
+    if (*(volatile int*)&c->count > 0) {
+        pk = &c->keys;
+        keys = c->keys;
+        if (t <= KeyAt(keys, 0)->t) {
+            *c->out = KeyAt(keys, 0)->v;
+            c->cur = 0;
+        } else if (!(t < Last(c)->t)) {
+            *c->out = Last(c)->v;
+            c->cur = c->count - 1;
+        } else {
+            i = c->cur;
+#if REGION_KOR
+            if (t < KeyAt(keys, i)->t) {
+                do {
+                    i--;
+                } while (t < KeyAt(*pk, i)->t);
+            }
+            if (t > KeyAt(keys, i + 1)->t) {
+                do {
+                    next = KeysPtr(cc);
+                    i++;
+                } while (t > KeyAt(*next, i + 1)->t);
+            }
+#else
+            while (t < KeyAt(keys, i)->t)
+                i--;
+            if (t > KeyAt(keys, i + 1)->t) {
+                do {
+                    i++;
+                } while (t > KeyAt(cc->keys, i + 1)->t);
+            }
+#endif
+            c->cur = i;
+            {
+                Key* ks = *pk;
+                Key* k0 = &ks[i];
+                Key* k1 = &ks[i + 1];
+                float t0;
+                t0 = k0->t;
+                *c->out = (1.0f / (k1->t - t0)) * (k1->v * (t - t0) + k0->v * (k1->t - t));
+            }
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003F3E70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F3E70 */
+
+/* merge_units: begin func_003F3FC0 */
+#pragma push /* merge_units */
+typedef struct Key3F3FC0 { float t; float pad; } Key3F3FC0;
+typedef struct List3F3FC0 { char pad[0x24]; int count; Key3F3FC0* keys; } List3F3FC0;
+float cKeyframeAnimation_float_NumFrames(List3F3FC0* l)
+{
+    int n = l->count;
+    unsigned int off = n * sizeof(Key3F3FC0);
+    if (n > 0)
+        return ((Key3F3FC0*)((char*)l->keys + off))[-1].t;
+    return 0.0f;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003F3FC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003F3FC0 */

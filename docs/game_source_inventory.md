@@ -44,6 +44,7 @@
 | claude-merge-6: envSettings counted as its own module | 268 | 207 | 61 | 488 | 220 |
 | claude-merge-6: overloading strategy, materialProperties | 268 | 207 | 61 | 487 | 219 |
 | claude-merge-6: GobjMan (overloading strategy) | 268 | 207 | 61 | 486 | 218 |
+| claude-merge-6: NetObj (overloading strategy) | 268 | 207 | 61 | 485 | 217 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -58,7 +59,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 121 | 31 | 290 |
-| SFOLib | 72 | 28 | 176 |
+| SFOLib | 72 | 28 | 175 |
 | SFOLobby | 14 | 2 | 20 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -68,8 +69,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 207 |
 | 2 | 15 |
-| 3 | 16 |
-| 4–5 | 19 |
+| 3 | 17 |
+| 4–5 | 18 |
 | 6–9 | 6 |
 | 10 or more | 5 |
 
@@ -98,7 +99,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/humanCollision` | 9 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
-| `Libs/SFOLib/Source/NetObj` | 5 | 4 |
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLib/Source/xlib` | 7 | 4 |
@@ -115,6 +115,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/man` | 8 | 3 |
 | `Libs/SFOLib/Source/MemCard` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
+| `Libs/SFOLib/Source/NetObj` | 5 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
@@ -471,7 +472,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 - `src/Libs/SFOLib/Source/NetObj.c`
 - `src/Libs/SFOLib/Source/NetObj_5.c`
-- `src/Libs/SFOLib/Source/NetObj_3.c`
 - `src/Libs/SFOLib/Source/NetObj_2.c`
 
 ### Libs/SFOLib/Source/NetObjectMgr

@@ -1,5 +1,5 @@
 /*
- * lib/libkernl: 6 files, 0010D5E0-0010D5F0
+ * lib/libkernl: 14 files, 0010D5E0-0010D938
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -61,6 +61,7 @@ extern int D_00486190;
 #endif /* merge_units */
 #define D_00486190 (*(int*)&D_00486190) /* merge_units */
 
+
 extern int sceTtyInit(void);
 extern int sceTtyWrite(int, int);
 int Libc_Write(int mode, int a, int b)
@@ -119,3 +120,105 @@ int Libc_Close(void) {
     return -1;
 }
 /* merge_units: end libkernl_10D820 */
+
+/* merge_units: begin func_0010D850 */
+int Libc_Ioctl(void) {
+    return -1;
+}
+/* merge_units: end func_0010D850 */
+
+/* merge_units: begin libkernl_10D858 */
+int Libc_Lseek(void) {
+    return -1;
+}
+/* merge_units: end libkernl_10D858 */
+
+/* merge_units: begin libkernl_10D860 */
+extern unsigned int D_00486194;
+extern unsigned int EndOfHeap(void);
+#if 0 /* merge_units */
+extern int *Newlib_Errno(void);
+#endif /* merge_units */
+#define Newlib_Errno() ((int *)Newlib_Errno()) /* merge_units */
+
+unsigned int Libc_Sbrk(int incr)
+{
+    int s, v;
+    unsigned int n, old;
+    __asm__ volatile("mfc0 %0, $12" : "=r"(s));
+    s &= 0x10000;
+    if (s) {
+        do {
+            __asm__ volatile("di");
+            __asm__ volatile("sync.p");
+            __asm__ volatile("mfc0 %0, $12" : "=r"(v));
+        } while (v & 0x10000);
+    }
+    n = D_00486194 + incr;
+    if (EndOfHeap() < n) {
+        *Newlib_Errno() = 12;
+        if (s) __asm__ volatile("ei");
+        return -1;
+    }
+    old = D_00486194;
+    D_00486194 = n;
+    if (s) __asm__ volatile("ei");
+    return old;
+}
+#undef Newlib_Errno /* merge_units */
+/* merge_units: end libkernl_10D860 */
+
+/* merge_units: begin func_0010D910 */
+int Libc_Isatty(void) {
+    return 1;
+}
+/* merge_units: end func_0010D910 */
+
+/* merge_units: begin libkernl_10D918 */
+typedef struct Obj { int pad0; int size; char pad8[0x40]; long unk48; } Obj;
+/* Resets the object's 64-bit field at +0x48 and sets size 0x2000. */
+int Libc_Fstat(int unused, Obj* o)
+{
+    o->unk48 = 0;
+    o->size = 0x2000;
+    return 0;
+}
+/* merge_units: end libkernl_10D918 */
+
+/* merge_units: begin func_0010D930 */
+int Libc_Getpid(void) {
+    return 1;
+}
+/* merge_units: end func_0010D930 */
+
+/* merge_units: begin func_0010D938 */
+/* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
+
+extern void Exit_2(int arg);
+
+/* Handles command 1 by forwarding its argument to Exit_2; always returns 0. */
+int Libc_Kill(int cmd, int arg)
+{
+    if (cmd == 1)
+        Exit_2(arg);
+    return 0;
+}
+/* merge_units: end func_0010D938 */
+
+/* merge_units: begin func_0010D960 */
+int Libc_Stat(void) {
+    int tmp0;
+
+    tmp0 = Newlib_Errno();
+    *(int*)((char*)tmp0) = 5;
+    return -1;
+}
+
+int Libc_Unlink(void) {
+    int tmp0;
+
+    tmp0 = Newlib_Errno();
+    *(int*)((char*)tmp0) = 5;
+    return -1;
+}
+/* merge_units: end func_0010D960 */

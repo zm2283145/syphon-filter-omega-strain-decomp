@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## libkernl parts joined (claude-merge-7)
+
+lib/libkernl: 10 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## gameCamera parts joined (claude-merge-7)
 
 SFOGame/Source/gameCamera: 81 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

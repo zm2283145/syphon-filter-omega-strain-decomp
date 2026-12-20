@@ -62,6 +62,7 @@
 | lib_libgcc | 268 | 209 | 59 | 468 | 200 |
 | Libs_SFOLib_Source_WeaponVisChangeMsg | 268 | 210 | 58 | 467 | 199 |
 | SFOGame_Source_playerControls | 268 | 211 | 57 | 466 | 198 |
+| SFOGame_Source_GameGOBJ | 268 | 211 | 57 | 465 | 197 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -75,7 +76,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 28 | 276 |
+| SFOGame | 124 | 28 | 275 |
 | SFOLib | 73 | 27 | 171 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -99,7 +100,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/game` | 28 | 11 |
-| `SFOGame/Source/GameGOBJ` | 17 | 11 |
+| `SFOGame/Source/GameGOBJ` | 17 | 10 |
 | `SFOGame/Source/npc` | 15 | 8 |
 | `SFOGame/Source/scriptUtils` | 12 | 8 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
@@ -613,7 +614,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/GameGOBJ_41.c`
 - `src/SFOGame/Source/GameGOBJ_42.c`
 - `src/SFOGame/Source/GameGOBJ_6.c`
-- `src/SFOGame/Source/GameGOBJ_7.c`
 
 ### SFOGame/Source/GuiAgentLoad
 

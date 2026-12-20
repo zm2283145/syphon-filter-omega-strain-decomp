@@ -106881,7 +106881,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_6.c",
-  "line": 393,
+  "line": 398,
   "before": [
    "        msg.size = 0x40;",
    "        cDisableMsg_SendDisabled(&msg, o->target, -1);",
@@ -106922,7 +106922,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_6.c",
-  "line": 405,
+  "line": 410,
   "before": [
    "            i++;",
    "        } while (i < o->n);",
@@ -106954,7 +106954,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_6.c",
-  "line": 474,
+  "line": 479,
   "before": [
    "        msg.size = 0x40;",
    "        cEnableMsg_SendEnabled(&msg, o->target);",
@@ -106995,7 +106995,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_6.c",
-  "line": 486,
+  "line": 491,
   "before": [
    "            i++;",
    "        } while (i < o->n);",
@@ -388074,137 +388074,8 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/GameGOBJ_7.c",
-  "line": 2,
-  "before": [
-   "/*"
-  ],
-  "old": [
-   " * main/GameGOBJ: range (2 files, 0021BF30-0021BFA0)"
-  ],
-  "new": [
-   " * main/GameGOBJ: 7 files, 0021BDD0-0021BF30"
-  ],
-  "after": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
-   "/* merge_units: begin func_0021BDD0 */",
-   "#include \"types.h\""
-  ],
-  "after_new": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
-   "/* merge_units: begin func_0021BDD0 */",
-   "#pragma push /* merge_units */"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/GameGOBJ_7.c",
-  "line": 7,
-  "before": [
-   "/*",
-   " * main/GameGOBJ: 7 files, 0021BDD0-0021BF30",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   ""
-  ],
-  "old": [
-   "/* headers shared by the blocks below */"
-  ],
-  "new": [
-   "/* merge_units: begin func_0021BDD0 */",
-   "#pragma push /* merge_units */"
-  ],
-  "after": [
-   "#pragma cplusplus on",
-   "",
-   "#include \"types.h\"",
-   "#include \"vtable_member_base_dtor.h\"",
-   "",
-   "DEFINE_VTABLE_MEMBER_BASE_DTOR(cInteractGOBJ_dtor, D_004DB160, 0x98, std_vector_cGameGOBJPtr_dtor, cGameGOBJ_dtor)"
-  ],
-  "after_new": [
-   "#pragma cplusplus on",
-   "",
-   "#include \"types.h\"",
-   "#include \"vtable_member_base_dtor.h\"",
-   "",
-   "DEFINE_VTABLE_MEMBER_BASE_DTOR(cInteractGOBJ_dtor, D_004DB160, 0x98, std_vector_cGameGOBJPtr_dtor, cGameGOBJ_dtor)"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/GameGOBJ_7.c",
-  "line": 74,
-  "before": [
-   "#pragma pop",
-   "#pragma push",
-   "#pragma cplusplus on",
-   "#include \"vector_destroy_dtor.h\"",
-   "#pragma pop",
-   ""
-  ],
-  "old": [
-   "/* merge_units: begin func_0021BF30 */",
-   "#pragma push /* merge_units */"
-  ],
-  "new": [],
-  "after": [
-   "#pragma cplusplus on",
-   "",
-   "DEFINE_RESIZE_ELEMENT(Elem16_0021BF30, 16)",
-   "#pragma opt_common_subs off",
-   "DEFINE_VECTOR_RESIZE(std_vector_imp_cQuaternion_resize, Elem16_0021BF30, std_vector_imp_cQuaternion_insert, std_vector_imp_cQuaternion_erase)",
-   "#pragma opt_common_subs reset"
-  ],
-  "after_new": [
-   "#pragma cplusplus on",
-   "",
-   "DEFINE_RESIZE_ELEMENT(Elem16_0021BF30, 16)",
-   "#pragma opt_common_subs off",
-   "DEFINE_VECTOR_RESIZE(std_vector_imp_cQuaternion_resize, Elem16_0021BF30, std_vector_imp_cQuaternion_insert, std_vector_imp_cQuaternion_erase)",
-   "#pragma opt_common_subs reset"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/GameGOBJ_7.c",
-  "line": 80,
-  "before": [
-   "#pragma cplusplus on",
-   "",
-   "DEFINE_RESIZE_ELEMENT(Elem16_0021BF30, 16)",
-   "#pragma opt_common_subs off",
-   "DEFINE_VECTOR_RESIZE(std_vector_imp_cQuaternion_resize, Elem16_0021BF30, std_vector_imp_cQuaternion_insert, std_vector_imp_cQuaternion_erase)",
-   "#pragma opt_common_subs reset"
-  ],
-  "old": [],
-  "new": [
-   "static inline void merge_flush_func_0021BF30(void) {} /* merge_units */"
-  ],
-  "after": [
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0021BF30 */",
-   "",
-   "/* merge_units: begin func_0021BFA0 */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
-  ],
-  "after_new": [
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0021BF30 */",
-   "",
-   "/* merge_units: begin func_0021BFA0 */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/GameGOBJ_7.c",
-  "line": 93,
+  "file": "src/SFOGame/Source/GameGOBJ_6.c",
+  "line": 1560,
   "before": [
    "",
    "extern \"C\" {",
@@ -388231,33 +388102,6 @@
    "#pragma push /* merge_units */",
    "#pragma cplusplus on"
   ]
- },
- {
-  "file": "src/SFOGame/Source/GameGOBJ_7.c",
-  "line": 96,
-  "before": [
-   "}",
-   "DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cSafePtr_cGOBJ_dtor, std_vector_deleter_cSafePtr_cGOBJ_clear, D_004A4A08)",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0021BFA0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0021BFA0 */"
-  ],
-  "old": [],
-  "new": [
-   "",
-   "/* merge_units: begin func_0021C090 */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "",
-   "extern \"C\" { char D_004A49F8[] = \"allocator.hh\"; }",
-   "DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cQuaternion_dtor, std_vector_deleter_cQuaternion_clear, D_004A49F8)",
-   "static inline void merge_flush_func_0021C090(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0021C090 */"
-  ],
-  "after": [],
-  "after_new": []
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard.c",

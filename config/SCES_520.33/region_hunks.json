@@ -40834,7 +40834,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_6.c",
-  "line": 1250,
+  "line": 1287,
   "before": [
    "    int a28;",
    "};",
@@ -40850,6 +40850,8 @@
    "#if REGION_PAL || REGION_KOR",
    "#define GAME_GOBJ_HEADER \"GameGOBJ.hh\"",
    "#else",
+   "",
+   "#undef GAME_GOBJ_HEADER /* merge_units */",
    "#define GAME_GOBJ_HEADER \"gamegobj.hh\"",
    "#endif",
    "char D_004A4A58[] = GAME_GOBJ_HEADER;"
@@ -40873,7 +40875,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_6.c",
-  "line": 1283,
+  "line": 1322,
   "before": [
    "};",
    "",
@@ -40907,7 +40909,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_6.c",
-  "line": 1313,
+  "line": 1353,
   "before": [
    "};",
    "",

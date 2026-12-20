@@ -1,5 +1,16 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GameGOBJ in fewer files after declaration fixes (claude-merge-7)
+
+Five records in the Korean region_hunks.json for GameGOBJ_7.c described an
+earlier re-merge of that file (block begin/end comments, the file header
+count, generated flush lines and one whole block with no region text that
+is in the file verbatim), not a Korean edit. region_retarget.py could not
+place them once GameGOBJ_7 joins GameGOBJ_6, so they are removed
+(tools-side helper: build/agents/merge_1220_m7/drop_scaffold_hunks.py).
+The Korean source in the tree is unchanged; the manifest replay count drops
+by the same five.
+
 ## playerControls in fewer files after declaration fixes (claude-merge-7)
 
 loose01_types.h and playerControls_types.h both define Vec2f and Vec3f

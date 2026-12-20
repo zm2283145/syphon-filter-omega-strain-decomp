@@ -626,7 +626,6 @@ segments:
       - [0x119CC0, c, SFOGame/Source/GameGOBJ_41]
       - [0x11A170, c, SFOGame/Source/GameGOBJ_42]
       - [0x11A200, c, SFOGame/Source/GameGOBJ_6]
-      - [0x11BDD0, c, SFOGame/Source/GameGOBJ_7]
       - [0x11C180, c, SFOGame/Source/Generator]
       - [0x122B50, c, main/func_00222B50]
       - [0x122B78, c, lib/usbkb/usbkb]

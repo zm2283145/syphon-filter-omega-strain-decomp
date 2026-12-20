@@ -1299,14 +1299,12 @@
   "SFOGame/Source/game_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_6": "cwps2-3.0b38",
   "SFOGame/Source/player_2": "cwps2-3.0b38",
-  "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
   "SFOGame/Source/game_8": "cwps2-3.0b38",
   "SFOGame/Source/ai_3": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_6": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_9": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib": "cwps2-3.0b38",
   "SFOGame/Source/terrain": "cwps2-3.0b38",
-  "SFOGame/Source/GameGOBJ_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/font": "cwps2-3.0b38",
   "Libs/SFOLib/Source/fileman": "cwps2-3.0b38",
   "Libs/SFOLib/Source/skeleton": "cwps2-3.0b38",
@@ -1484,5 +1482,6 @@
   "lib/libcdvd/libcdvd_4": "ee-gcc2.9-991111-as296",
   "lib/libgcc/libgcc_6": "ee-gcc2.96-G0",
   "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls": "cwps2-3.0b38"
+  "SFOGame/Source/playerControls": "cwps2-3.0b38",
+  "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38"
 }

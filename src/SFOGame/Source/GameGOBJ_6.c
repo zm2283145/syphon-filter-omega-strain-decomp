@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GameGOBJ: 24 files, 0021A200-0021ADD0
+ * SFOGame/Source/GameGOBJ: 31 files, 0021A200-0021BDD0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -89,6 +89,7 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* me
 namespace mu_func_0021A200 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
 #define cMemMan_Allocate mu_func_0021A200::cMemMan_Allocate /* merge_units */
 
+
 #if 0 /* merge_units */
 void cCBData_ctor(void* e, int t, int a, int b);
 #endif /* merge_units */
@@ -98,6 +99,7 @@ namespace mu_func_0021A200 { extern "C" void cCBData_ctor(void* e, int t, int a,
 #define cCBData_ctor mu_func_0021A200::cCBData_ctor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cSafePtr_cGOBJ_ctor_void(Handle* h);
 #endif /* merge_units */
@@ -105,6 +107,7 @@ struct Rec0C; /* merge_units */
 Rec0C* cSafePtr_cGOBJ_ctor_void(Rec0C* r); /* merge_units */
 namespace mu_func_0021A200 { extern "C" void cSafePtr_cGOBJ_ctor_void(Handle* h); } /* merge_units */
 #define cSafePtr_cGOBJ_ctor_void mu_func_0021A200::cSafePtr_cGOBJ_ctor_void /* merge_units */
+
 
 
 void cVector_ctor_void(V* v);
@@ -362,6 +365,7 @@ extern "C" unsigned char g_IsMultiplayer;
 #define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
 
 
+
 extern "C" char g_cDisableMsgClass[];
 extern "C" char D_004E0860[];
 #if 0 /* merge_units */
@@ -369,6 +373,7 @@ extern "C" void cMessage_ctor_cMessageNameR(C1Msg_21A9* m, void* type);
 #endif /* merge_units */
 namespace mu_func_0021A940 { extern "C" void cMessage_ctor_cMessageNameR(C1Msg_21A9* m, void* type); } /* merge_units */
 #define cMessage_ctor_cMessageNameR mu_func_0021A940::cMessage_ctor_cMessageNameR /* merge_units */
+
 
 
 extern "C" void cDisableMsg_SendDisabled(C1Msg_21A9* m, int target, int x);
@@ -538,6 +543,7 @@ namespace mu_func_0021ABC0 { extern "C" void cTargetManager_RemoveGobj(void* lis
 
 
 
+
 /* Notifies the path (virtual +0x60), runs the base handler, then cTargetManager_RemoveGobj(g_TargetVisMgr, self). */
 extern "C" void cGameGOBJ_Deactivate(cPathedGOBJ* self, void* arg)
 {
@@ -641,11 +647,13 @@ namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Render(); } /* merge_unit
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cGameGOBJ_CriticalNextFrame();
 #endif /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_CriticalNextFrame(); } /* merge_units */
 #define cGameGOBJ_CriticalNextFrame mu_func_0021AC80::cGameGOBJ_CriticalNextFrame /* merge_units */
+
 
 
 
@@ -657,11 +665,13 @@ namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NextFrame(); } /* merge_u
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cGameGOBJ_HandleMessage();
 #endif /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_HandleMessage(); } /* merge_units */
 #define cGameGOBJ_HandleMessage mu_func_0021AC80::cGameGOBJ_HandleMessage /* merge_units */
+
 
 
 
@@ -673,11 +683,13 @@ namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Disable(); } /* merge_uni
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cGameGOBJ_Enable();
 #endif /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Enable(); } /* merge_units */
 #define cGameGOBJ_Enable mu_func_0021AC80::cGameGOBJ_Enable /* merge_units */
+
 
 
 
@@ -689,11 +701,13 @@ namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetDeactivate(); } /* mer
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cGameGOBJ_NetActivate();
 #endif /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetActivate(); } /* merge_units */
 #define cGameGOBJ_NetActivate mu_func_0021AC80::cGameGOBJ_NetActivate /* merge_units */
+
 
 
 
@@ -705,11 +719,13 @@ namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Deactivate(); } /* merge_
 
 
 
+
 #if 0 /* merge_units */
 extern "C" void cGameGOBJ_Activate();
 #endif /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_Activate(); } /* merge_units */
 #define cGameGOBJ_Activate mu_func_0021AC80::cGameGOBJ_Activate /* merge_units */
+
 
 
 
@@ -720,12 +736,14 @@ void cGameGOBJ_NetEnable(cGOBJ* self); /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetEnable(); } /* merge_units */
 #define cGameGOBJ_NetEnable mu_func_0021AC80::cGameGOBJ_NetEnable /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void cGameGOBJ_NetDisable();
 #endif /* merge_units */
 void cGameGOBJ_NetDisable(cGOBJ* self); /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_NetDisable(); } /* merge_units */
 #define cGameGOBJ_NetDisable mu_func_0021AC80::cGameGOBJ_NetDisable /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cGameGOBJ_GetCollisionModel();
@@ -735,7 +753,14 @@ int cGameGOBJ_GetCollisionModel(Holder* self); /* merge_units */
 namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_GetCollisionModel(); } /* merge_units */
 #define cGameGOBJ_GetCollisionModel mu_func_0021AC80::cGameGOBJ_GetCollisionModel /* merge_units */
 
+
+#if 0 /* merge_units */
 extern "C" void cGameGOBJ_IsNetworked();
+#endif /* merge_units */
+int cGameGOBJ_IsNetworked(void); /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void cGameGOBJ_IsNetworked(); } /* merge_units */
+#define cGameGOBJ_IsNetworked mu_func_0021AC80::cGameGOBJ_IsNetworked /* merge_units */
+
 extern "C" void cGOBJ_GetTransform_ForFloorTravel();
 extern "C" void cGOBJ_GetCameraCollisionReferencePoint();
 extern "C" void cGOBJ_GetTransform_ForCameraTracking();
@@ -758,7 +783,13 @@ extern "C" void cGOBJ_Init();
 extern "C" void cGOBJ_ProcessMessage();
 extern void * const D_004DB4C0[];
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#if 0 /* merge_units */
 void std_vector_deleter_cSafePtr_cGOBJ_dtor(void* p, int f);
+#endif /* merge_units */
+void* std_vector_deleter_cSafePtr_cGOBJ_dtor(void* self, short deleteFlag); /* merge_units */
+namespace mu_func_0021AC80 { extern "C" void std_vector_deleter_cSafePtr_cGOBJ_dtor(void* p, int f); } /* merge_units */
+#define std_vector_deleter_cSafePtr_cGOBJ_dtor mu_func_0021AC80::std_vector_deleter_cSafePtr_cGOBJ_dtor /* merge_units */
+
 void std_vector_cGOBJPtr_dtor(void* p, int f);
 void* cGOBJ_dtor(void* p, short f);
 void operator_delete(void* p);
@@ -802,6 +833,8 @@ void * const D_004DB4C0[72] = { (void*)0x0, (void*)0x0, (void*)cGameGOBJ_dtor, (
 #undef cGameGOBJ_NetEnable /* merge_units */
 #undef cGameGOBJ_NetDisable /* merge_units */
 #undef cGameGOBJ_GetCollisionModel /* merge_units */
+#undef cGameGOBJ_IsNetworked /* merge_units */
+#undef std_vector_deleter_cSafePtr_cGOBJ_dtor /* merge_units */
 static inline void merge_flush_func_0021AC80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021AC80 */
@@ -874,6 +907,7 @@ namespace mu_func_0021ADD0 { extern "C" void std_vector_cSafePtr_cGOBJ_ctor(Rel_
 
 
 
+
 int String_CompareNoCase(const char* a, const char* b);
 char* strchr(const char* s, int c);
 void Libc_Strcpy(char* d, const char* s);
@@ -895,6 +929,7 @@ void cGOBJ_CreateXform(GObj_21ADD0* o, Mat_21ADD0* m, int z);
 #endif /* merge_units */
 namespace mu_func_0021ADD0 { extern "C" void cGOBJ_CreateXform(GObj_21ADD0* o, Mat_21ADD0* m, int z); } /* merge_units */
 #define cGOBJ_CreateXform mu_func_0021ADD0::cGOBJ_CreateXform /* merge_units */
+
 
 void cGOBJ_SetXformPointer(VUM_21ADD0* v, void* xf);
 void cTerrain_AddActivation(GObj_21ADD0* found, GObj_21ADD0* o, int a, GObj_21ADD0* b);
@@ -1128,9 +1163,11 @@ extern int D_004DAF10;
 extern char D_004DAF10 []; /* merge_units */
 #define D_004DAF10 (*(int*)&D_004DAF10) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(TriggerEventMsg*, void*);
 #endif /* merge_units */
+
 
 
 /* Constructor: cGOBJTriggerEventMsg(event, param, source, other). */
@@ -1250,6 +1287,8 @@ extern "C" {
 #if REGION_PAL || REGION_KOR
 #define GAME_GOBJ_HEADER "GameGOBJ.hh"
 #else
+
+#undef GAME_GOBJ_HEADER /* merge_units */
 #define GAME_GOBJ_HEADER "gamegobj.hh"
 #endif
 char D_004A4A58[] = GAME_GOBJ_HEADER;
@@ -1296,6 +1335,7 @@ static inline void merge_flush_func_0021BA80(void) {} /* merge_units */
 extern "C" char D_004DAF10[];
 #endif /* merge_units */
 #define D_004DAF10 (*(char (*)[])&D_004DAF10) /* merge_units */
+
 
 
 
@@ -1427,3 +1467,106 @@ extern "C" int cGameGOBJ_GetCollisionModel(Holder* self)
 static inline void merge_flush_func_0021BD90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021BD90 */
+
+/* merge_units: begin func_0021BDD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_member_base_dtor.h"
+
+namespace mu_func_0021BDD0 { /* merge_units */
+DEFINE_VTABLE_MEMBER_BASE_DTOR(cInteractGOBJ_dtor, D_004DB160, 0x98, std_vector_cGameGOBJPtr_dtor, cGameGOBJ_dtor)
+} /* merge_units */
+#define cInteractGOBJ_dtor mu_func_0021BDD0::cInteractGOBJ_dtor /* merge_units */
+#define cGameGOBJ_dtor mu_func_0021BDD0::cGameGOBJ_dtor /* merge_units */
+#undef cInteractGOBJ_dtor /* merge_units */
+#undef cGameGOBJ_dtor /* merge_units */
+static inline void merge_flush_func_0021BDD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BDD0 */
+
+/* merge_units: begin func_0021BE50 */
+#pragma push /* merge_units */
+int cGameGOBJ_IsNetworked(void) {
+    return 1;
+}
+static inline void merge_flush_func_0021BE50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BE50 */
+
+/* merge_units: begin func_0021BE60 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "vector_resize.h"
+#pragma pop
+
+#pragma cplusplus on
+
+namespace mu_func_0021BE60 { /* merge_units */
+DEFINE_VTABLE_BASE_DTOR(cFacingGOBJ_dtor, D_004DB3A0, cGameGOBJ_dtor)
+} /* merge_units */
+#define cFacingGOBJ_dtor mu_func_0021BE60::cFacingGOBJ_dtor /* merge_units */
+#define cGameGOBJ_dtor mu_func_0021BE60::cGameGOBJ_dtor /* merge_units */
+#undef cFacingGOBJ_dtor /* merge_units */
+#undef cGameGOBJ_dtor /* merge_units */
+static inline void merge_flush_func_0021BE60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BE60 */
+
+/* merge_units: begin func_0021BEC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_RESIZE_ELEMENT(Elem16_0021BEC0, 16)
+#pragma opt_common_subs off
+DEFINE_VECTOR_RESIZE(std_vector_imp_cVector_resize, Elem16_0021BEC0, std_vector_imp_cVector_insert, std_vector_imp_cVector_erase)
+#pragma opt_common_subs reset
+static inline void merge_flush_func_0021BEC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BEC0 */
+
+/* merge_units: begin func_0021BF30 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+DEFINE_RESIZE_ELEMENT(Elem16_0021BF30, 16)
+#pragma opt_common_subs off
+DEFINE_VECTOR_RESIZE(std_vector_imp_cQuaternion_resize, Elem16_0021BF30, std_vector_imp_cQuaternion_insert, std_vector_imp_cQuaternion_erase)
+#pragma opt_common_subs reset
+static inline void merge_flush_func_0021BF30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BF30 */
+
+/* merge_units: begin func_0021BFA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+char D_004A4A08[] = "allocator.hh";
+}
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cSafePtr_cGOBJ_dtor, std_vector_deleter_cSafePtr_cGOBJ_clear, D_004A4A08)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BFA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BFA0 */
+
+/* merge_units: begin func_0021C090 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" { char D_004A49F8[] = "allocator.hh"; }
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cQuaternion_dtor, std_vector_deleter_cQuaternion_clear, D_004A49F8)
+static inline void merge_flush_func_0021C090(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021C090 */

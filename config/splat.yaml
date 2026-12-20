@@ -1625,7 +1625,6 @@ segments:
       - [0x345F40, c, main/func_00445F40]
       - [0x345F90, c, Libs/SFOLobby/SFOLobby/SFOLobby_Callback]
       - [0x346340, c, Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2]
-      - [0x347790, c, Libs/SFOLobby/SFOLobby/SFOLobby_Callback_4]
       - [0x347B90, c, lib/func_00447B90]
       - [0x347BB0, c, Libs/SFOLobby/SFOLobby/SFOLobby_Callback_5]
       - [0x347D90, c, Libs/SFOLobby/SFOLobby/SFOLobby_Cell]

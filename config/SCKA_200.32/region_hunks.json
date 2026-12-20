@@ -94943,7 +94943,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2.c",
-  "line": 863,
+  "line": 947,
   "before": [
    "    if (SFOLobby_IgnoreCallbacks() == 0) {",
    "        D_00585E60->gotLogin = 1;",
@@ -94977,7 +94977,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2.c",
-  "line": 866,
+  "line": 950,
   "before": [
    "        case MediusSuccess:",
    "            break;",
@@ -95011,7 +95011,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2.c",
-  "line": 872,
+  "line": 956,
   "before": [
    "            SFOLobby_SetError(D_00585E60, REGION_KSEL(REGION_SEL(0x3B, 0x3c), 0x3c), &D_004C0CB0, 0x2E0);",
    "            break;",

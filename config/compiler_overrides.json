@@ -792,7 +792,6 @@
   "CW_PS2Support/gcc_wrapper_2": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFO_MGCL_4": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback": "cwps2-3.0b38",
-  "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_4": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_5": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Cell": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Config": "cwps2-3.0b38",
@@ -1165,7 +1164,6 @@
   "SFOGame/Source/GuiMapScreen": "cwps2-3.0b38",
   "SFOGame/Source/decals": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan_4": "cwps2-3.0b38",
-  "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2": "cwps2-3.0b38",
   "SFOGame/Source/human_6": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_7": "cwps2-3.0b38",
   "lib/medius/medius_76": "ee-gcc2.96",
@@ -1502,5 +1500,6 @@
   "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38",
   "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
+  "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2": "cwps2-3.0b38"
 }

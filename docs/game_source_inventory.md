@@ -48,6 +48,7 @@
 | claude-merge-6: collision (overloading strategy) | 268 | 207 | 61 | 483 | 215 |
 | claude-merge-6: gameCanvas in one file | 268 | 208 | 60 | 482 | 214 |
 | claude-merge-6: interface_model (overloading strategy) | 268 | 208 | 60 | 481 | 213 |
+| Libs_SFOLobby_SFOLobby_SFOLobby_Callback | 268 | 208 | 60 | 480 | 212 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -63,7 +64,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: | ---: | ---: |
 | SFOGame | 122 | 30 | 289 |
 | SFOLib | 72 | 28 | 172 |
-| SFOLobby | 14 | 2 | 20 |
+| SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
 ## Distribution
@@ -72,8 +73,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 208 |
 | 2 | 14 |
-| 3 | 17 |
-| 4–5 | 20 |
+| 3 | 18 |
+| 4–5 | 19 |
 | 6–9 | 4 |
 | 10 or more | 5 |
 
@@ -105,7 +106,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLib/Source/xlib` | 7 | 4 |
-| `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
 | `SFOGame/Source/ai` | 5 | 4 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
@@ -120,6 +120,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
+| `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/NetMsgThrottle` | 3 | 3 |
@@ -550,7 +551,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 - `src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback.c`
 - `src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2.c`
-- `src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_4.c`
 - `src/Libs/SFOLobby/SFOLobby/SFOLobby_Callback_5.c`
 
 ### SFOGame/Source/AgentData

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/AgentData: 20 files, 00339880-0033B680
+ * SFOGame/Source/AgentData: 35 files, 00339880-0033C030
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -200,7 +200,14 @@ static inline void merge_flush_func_0033A700(void) {} /* merge_units */
 #pragma cplusplus on
 struct Tag3A9E0 {};
 struct V3A9E0 { int cap; int size; char* buf; };
+#if 0 /* merge_units */
 extern "C" void std_vector_pod_eRequirementState_do_assign(V3A9E0* self, char* b, char* e, Tag3A9E0 t);
+#endif /* merge_units */
+struct V33B980; /* merge_units */
+extern "C" void std_vector_pod_eRequirementState_do_assign(V33B980* v, char* first, char* last); /* merge_units */
+namespace mu_func_0033A9E0 { extern "C" void std_vector_pod_eRequirementState_do_assign(V3A9E0* self, char* b, char* e, Tag3A9E0 t); } /* merge_units */
+#define std_vector_pod_eRequirementState_do_assign mu_func_0033A9E0::std_vector_pod_eRequirementState_do_assign /* merge_units */
+
 extern "C" V3A9E0* std_vector_pod_eRequirementState_opAssign(V3A9E0* self, V3A9E0* o)
 {
     if (self != o) {
@@ -209,6 +216,7 @@ extern "C" V3A9E0* std_vector_pod_eRequirementState_opAssign(V3A9E0* self, V3A9E
     }
     return self;
 }
+#undef std_vector_pod_eRequirementState_do_assign /* merge_units */
 static inline void merge_flush_func_0033A9E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0033A9E0 */
@@ -218,11 +226,19 @@ static inline void merge_flush_func_0033A9E0(void) {} /* merge_units */
 typedef struct Alloc { char tag; } Alloc;
 typedef struct ByteVec { int unk0; int count; char* data; } ByteVec;
 
+#if 0 /* merge_units */
 extern void std_vector_pod_eRequirementState_init(ByteVec* self, char* begin, char* end, Alloc alloc);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct V33B860; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_pod_eRequirementState_init(struct V33B860* v, char* first, char* last); /* merge_units */
+
 
 /* Copy-constructs a byte vector from src's [data, data + count) range; returns self. */
 ByteVec* std_vector_pod_eRequirementState_ctor(ByteVec* self, ByteVec* src)
-{
+{ extern void std_vector_pod_eRequirementState_init(ByteVec* self, char* begin, char* end, Alloc alloc); /* merge_units */
     Alloc alloc;
     self->unk0 = 0;
     self->count = 0;
@@ -301,6 +317,7 @@ void std_swap_vectordeleterR_vectordeleterR_36(PtrVec* a, PtrVec* b) {
 #define std_swap_vectordeleterR_vectordeleterR_36 mu_func_0033B3D0::std_swap_vectordeleterR_vectordeleterR_36 /* merge_units */
 
 
+
 #pragma push /* merge_units */
 #pragma cplusplus on /* merge_units */
 namespace mu_func_0033B3D0 { extern "C" /* merge_units */
@@ -371,3 +388,262 @@ DEFINE_GUARDED_BUFFER_CALL_DTOR(std_vector_deleter_tRankInfo_dtor, std_vector_de
 static inline void merge_flush_func_0033B680(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0033B680 */
+
+/* merge_units: begin func_0033B770 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" { char D_004B9868[] = "allocator.hh"; }
+namespace mu_func_0033B770 { /* merge_units */
+DEFINE_GUARDED_BUFFER_CALL_DTOR(std_vector_deleter_PartData_dtor, std_vector_deleter_PartData_clear, D_004B9868)
+} /* merge_units */
+#define std_vector_deleter_PartData_dtor mu_func_0033B770::std_vector_deleter_PartData_dtor /* merge_units */
+#undef std_vector_deleter_PartData_dtor /* merge_units */
+static inline void merge_flush_func_0033B770(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033B770 */
+
+/* merge_units: begin func_0033B860 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tstr_types.h"
+
+struct V33B860 { unsigned int cap; unsigned int count; char* data; };
+extern "C" {
+extern char D_004B98B8[];
+}
+static inline void Cp33B860(char* d, const char* f, const char* l) { memcpy(d, f, l - f); }
+/* Byte vector constructed from the range [first, last). */
+extern "C" void std_vector_pod_eRequirementState_init(V33B860* v, char* first, char* last)
+{
+    v->count = v->cap = last - first;
+    if (v->count > 0x6000000) {
+        Libc_Fprintf(D_00489738->stream, "vector length error\n");
+        Libc_Abort();
+    }
+    if (v->count) {
+        { char** pdata = &v->data; *pdata = TStr_Alloc(v->count, D_004B98B8, 0x5C); }
+        Cp33B860(v->data, first, last);
+    }
+}
+static inline void merge_flush_func_0033B860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033B860 */
+
+/* merge_units: begin func_0033B980 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct V33B980 { unsigned int cap; unsigned int count; char* data; };
+extern "C" {
+extern char D_004B99B8[];
+}
+static inline void Cp33B980(char* d, const char* f, const char* l) { memcpy(d, f, l - f); }
+/* Byte vector assign(first, last): grows the buffer when needed, then copies. */
+extern "C" void std_vector_pod_eRequirementState_do_assign(V33B980* v, char* first, char* last)
+{
+    unsigned int n = last - first;
+    if (v->cap < n) {
+        if (n > 0x6000000) {
+            Libc_Fprintf(D_00489738->stream, "vector::assign length error\n");
+            Libc_Abort();
+        }
+        v->count = 0;
+        if (v->data) {
+            if (v->data) TStr_Free(v->data, D_004B99B8, 0x64);
+            v->data = 0;
+            v->cap = 0;
+        }
+        { char** pdata = &v->data; *pdata = TStr_Alloc(n, D_004B98B8, 0x5C); }
+        v->cap = n;
+    }
+    Cp33B980(v->data, first, last);
+    v->count = n;
+}
+static inline void merge_flush_func_0033B980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033B980 */
+
+/* merge_units: begin func_0033BB40 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0033BB40 { extern "C" /* merge_units */
+void std_vector_deleter_tParTimes_clear(char* self) {
+    *(int*)(self + 4) = 0;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_vector_deleter_tParTimes_clear mu_func_0033BB40::std_vector_deleter_tParTimes_clear /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0033BB40 { extern "C" /* merge_units */
+void std_vector_deleter_RatingRecord_clear(char* self) {
+    *(int*)(self + 4) = 0;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_vector_deleter_RatingRecord_clear mu_func_0033BB40::std_vector_deleter_RatingRecord_clear /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0033BB40 { extern "C" /* merge_units */
+void std_vector_deleter_tRankInfo_clear(char* self) {
+    *(int*)(self + 4) = 0;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_vector_deleter_tRankInfo_clear mu_func_0033BB40::std_vector_deleter_tRankInfo_clear /* merge_units */
+
+
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_0033BB40 { extern "C" /* merge_units */
+void std_vector_deleter_PartData_clear(char* self) {
+    *(int*)(self + 4) = 0;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define std_vector_deleter_PartData_clear mu_func_0033BB40::std_vector_deleter_PartData_clear /* merge_units */
+#undef std_vector_deleter_tParTimes_clear /* merge_units */
+#undef std_vector_deleter_RatingRecord_clear /* merge_units */
+#undef std_vector_deleter_tRankInfo_clear /* merge_units */
+#undef std_vector_deleter_PartData_clear /* merge_units */
+static inline void merge_flush_func_0033BB40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BB40 */
+
+/* merge_units: begin func_0033BB80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "nested_null_dtor.h"
+
+DEFINE_NESTED_NULL_DTOR2(cArray_tParTimes_dtor, std_vector_imp_tParTimes_dtor)
+static inline void merge_flush_func_0033BB80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BB80 */
+
+/* merge_units: begin func_0033BBE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+namespace mu_func_0033BBE0 { /* merge_units */
+DEFINE_GUARDED_BUFFER_CLEAR_DTOR(std_vector_imp_tParTimes_dtor, D_004B9898)
+} /* merge_units */
+#define std_vector_imp_tParTimes_dtor mu_func_0033BBE0::std_vector_imp_tParTimes_dtor /* merge_units */
+#undef std_vector_imp_tParTimes_dtor /* merge_units */
+static inline void merge_flush_func_0033BBE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BBE0 */
+
+/* merge_units: begin func_0033BCD0 */
+#pragma push /* merge_units */
+Rel* std_vector_tParTimes_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_0033BCD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BCD0 */
+
+/* merge_units: begin func_0033BCF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_NESTED_NULL_DTOR2(cArray_tRankInfo_dtor, std_vector_imp_tRankInfo_dtor)
+static inline void merge_flush_func_0033BCF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BCF0 */
+
+/* merge_units: begin func_0033BD50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+namespace mu_func_0033BD50 { /* merge_units */
+DEFINE_GUARDED_BUFFER_CLEAR_DTOR(std_vector_imp_tRankInfo_dtor, D_004B9878)
+} /* merge_units */
+#define std_vector_imp_tRankInfo_dtor mu_func_0033BD50::std_vector_imp_tRankInfo_dtor /* merge_units */
+#undef std_vector_imp_tRankInfo_dtor /* merge_units */
+static inline void merge_flush_func_0033BD50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BD50 */
+
+/* merge_units: begin func_0033BE40 */
+#pragma push /* merge_units */
+Rel* std_vector_tRankInfo_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_0033BE40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BE40 */
+
+/* merge_units: begin func_0033BE60 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_NESTED_NULL_DTOR2(cArray_PartData_dtor, std_vector_imp_PartData_dtor)
+static inline void merge_flush_func_0033BE60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BE60 */
+
+/* merge_units: begin func_0033BEC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+namespace mu_func_0033BEC0 { /* merge_units */
+DEFINE_GUARDED_BUFFER_CLEAR_DTOR(std_vector_imp_PartData_dtor, D_004B9868)
+} /* merge_units */
+#define std_vector_imp_PartData_dtor mu_func_0033BEC0::std_vector_imp_PartData_dtor /* merge_units */
+#undef std_vector_imp_PartData_dtor /* merge_units */
+static inline void merge_flush_func_0033BEC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BEC0 */
+
+/* merge_units: begin func_0033BFB0 */
+#pragma push /* merge_units */
+Rel* std_vector_PartData_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_0033BFB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BFB0 */
+
+/* merge_units: begin func_0033BFD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_NESTED_NULL_DTOR2(cArray_RatingRecord_dtor, std_vector_imp_RatingRecord_dtor)
+static inline void merge_flush_func_0033BFD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033BFD0 */
+
+/* merge_units: begin func_0033C030 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+namespace mu_func_0033C030 { /* merge_units */
+DEFINE_GUARDED_BUFFER_CLEAR_DTOR(std_vector_imp_RatingRecord_dtor, D_004B9888)
+} /* merge_units */
+#define std_vector_imp_RatingRecord_dtor mu_func_0033C030::std_vector_imp_RatingRecord_dtor /* merge_units */
+#undef std_vector_imp_RatingRecord_dtor /* merge_units */
+static inline void merge_flush_func_0033C030(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033C030 */

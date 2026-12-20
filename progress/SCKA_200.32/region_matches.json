@@ -12678,6 +12678,20 @@
    "align": 8
   },
   {
+   "region_address": "0x004C6450",
+   "size": 21,
+   "unit": "SFOGame/Source/AgentData_2",
+   "owner": "std_vector_pod_eRequirementState_init",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6470",
+   "size": 29,
+   "unit": "SFOGame/Source/AgentData_2",
+   "owner": "std_vector_pod_eRequirementState_do_assign",
+   "align": 16
+  },
+  {
    "region_address": "0x004C6490",
    "size": 20,
    "unit": "main/sinit/StaticInit_AgentData",

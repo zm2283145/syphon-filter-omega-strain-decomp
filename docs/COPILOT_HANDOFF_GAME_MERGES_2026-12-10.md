@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## AgentData parts joined (claude-merge-7)
+
+SFOGame/Source/AgentData: 6 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## SFOLobby_Callback parts joined (claude-merge-7)
 
 Libs/SFOLobby/SFOLobby/SFOLobby_Callback: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

@@ -170008,7 +170008,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs.c",
-  "line": 79,
+  "line": 82,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -170035,13 +170035,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_14.c",
-  "line": 119,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 147,
   "before": [
-   "extern int Global_RainLorelei(void);",
-   "extern int Global_RainTokyo(void);",
-   "extern int Global_SmokeToronto3(void);",
    "extern int Global_SnowBelarus2(void);",
+   "#endif /* merge_units */",
+   "int Global_SnowBelarus2(); /* merge_units */",
+   "",
    "",
    "int Script_SnowBelarus2(void) {"
   ],
@@ -170067,11 +170067,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_14.c",
-  "line": 121,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 149,
   "before": [
-   "extern int Global_SmokeToronto3(void);",
-   "extern int Global_SnowBelarus2(void);",
+   "int Global_SnowBelarus2(); /* merge_units */",
+   "",
    "",
    "int Script_SnowBelarus2(void) {",
    "#if !REGION_KOR",
@@ -170168,7 +170168,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 230,
+  "line": 421,
   "before": [
    "}",
    "extern \"C\" int SfxAtmosphericParticleEffect_eEffectName_float_float_float_etc(signed char type, void* src, float a, float b, float c, float d)",
@@ -170202,7 +170202,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 234,
+  "line": 425,
   "before": [
    "    cPlayer_AtmosphericParticleEffect(w, 0);",
    "    if (type == 0x16 || type == 0x17 || type == 0x18) {",
@@ -170223,7 +170223,7 @@
    "    }",
    "}",
    "#undef g_LocalPlayer /* merge_units */",
-   "static inline void merge_flush_func_00232C00(void) {} /* merge_units */"
+   "#undef cSnowEffect_ctor /* merge_units */"
   ],
   "after_new": [
    "        if (p) p = cCameraAtmosphericEffect_ctor(p, type, a, b, c, d);",
@@ -170231,19 +170231,19 @@
    "    }",
    "}",
    "#undef g_LocalPlayer /* merge_units */",
-   "static inline void merge_flush_func_00232C00(void) {} /* merge_units */"
+   "#undef cSnowEffect_ctor /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 580,
+  "line": 859,
   "before": [
-   "Tracer10* cParticle_ctor(void* p, int id, M4* m, float scale);",
    "void cParticle_NextFrame(Tracer10* t, float dt, M4* m, int z);",
    "void cParticle_SetBoxData_cGOBJP_float_float_float_etc(Tracer10* t, float a, float b, Cam10* cam, float c, int flag);",
    "void cParticleBox_SetBoxData(Tracer10* t, Cam10* cam, Box0* box, bool flag);",
    "void cParticle_SetBoxData_float_float(Tracer10* t, float s, float f);",
-   "void cWind_NextFrame(void* p, float dt);"
+   "void cWind_NextFrame(void* p, float dt);",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "Box func_00234110(Box0* a, Box0* b);"
@@ -170252,25 +170252,25 @@
    "Box KeepInBox(Box0* a, Box0* b);"
   ],
   "after": [
-   "}",
-   "",
-   "static inline FxDef* GetDef_(int id)",
-   "{",
-   "    if ((unsigned int)id < 41) return &SpecFxTable[id];",
-   "    return 0;"
+   "#endif /* merge_units */",
+   "struct Box_nBox; /* merge_units */",
+   "struct Box0_nBox; /* merge_units */",
+   "Box_nBox KeepInBox(Box0_nBox* a, Box0_nBox* b); /* merge_units */",
+   "namespace mu_func_00232F10 { extern \"C\" Box KeepInBox(Box0* a, Box0* b); } /* merge_units */",
+   "#define KeepInBox mu_func_00232F10::KeepInBox /* merge_units */"
   ],
   "after_new": [
-   "}",
-   "",
-   "static inline FxDef* GetDef_(int id)",
-   "{",
-   "    if ((unsigned int)id < 41) return &SpecFxTable[id];",
-   "    return 0;"
+   "#endif /* merge_units */",
+   "struct Box_nBox; /* merge_units */",
+   "struct Box0_nBox; /* merge_units */",
+   "Box_nBox KeepInBox(Box0_nBox* a, Box0_nBox* b); /* merge_units */",
+   "namespace mu_func_00232F10 { extern \"C\" Box KeepInBox(Box0* a, Box0* b); } /* merge_units */",
+   "#define KeepInBox mu_func_00232F10::KeepInBox /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 730,
+  "line": 1016,
   "before": [
    "                bool found = 0;",
    "                for (Begin(&it, self->list); NotEnd(&it, self->list); it.n = it.n->next) {",
@@ -170304,7 +170304,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 733,
+  "line": 1019,
   "before": [
    "                    asm { .set noat }",
    "                }",
@@ -170338,7 +170338,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 753,
+  "line": 1039,
   "before": [
    "            cur = it;",
    "            Entry10* e3 = *cur;",
@@ -170372,7 +170372,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 777,
+  "line": 1063,
   "before": [
    "            }",
    "        }",
@@ -170406,7 +170406,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 789,
+  "line": 1075,
   "before": [
    "        cWind_NextFrame(D_0053B5C0, dt);",
    "        for (Begin(&it, self->list); NotEnd(&it, self->list); it.n = it.n->next) {",
@@ -170677,42 +170677,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 7,
-  "before": [
-   "/*",
-   " * SFOGame/Source/SpecFxDefs: 6 files, 00234110-00234860",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   ""
-  ],
-  "old": [
-   "/* merge_units: begin func_00234110 */"
-  ],
-  "new": [
-   "/* merge_units: begin KeepInBox */"
-  ],
-  "after": [
-   "#pragma push /* merge_units */",
-   "#include \"region.h\"",
-   "",
-   "#pragma cplusplus on",
-   "#pragma inline_depth(10)",
-   ""
-  ],
-  "after_new": [
-   "#pragma push /* merge_units */",
-   "#include \"region.h\"",
-   "",
-   "#pragma cplusplus on",
-   "#pragma inline_depth(10)",
-   ""
-  ]
- },
- {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 48,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 1199,
   "before": [
    "    }",
    "    unsigned char Empty() const { return lo.x > hi.x; }",
@@ -170725,12 +170691,12 @@
    "extern \"C\" Box func_00234110(Box0* a, Box0* b)"
   ],
   "new": [
-   "extern \"C\" Box KeepInBox(Box0* a, Box0* b)"
+   "extern \"C\" Box_nBox KeepInBox(Box0_nBox* a, Box0_nBox* b)"
   ],
   "after": [
    "{",
    "    V4 p;",
-   "    Box r;",
+   "    Box_nBox r;",
    "    r.Reset();",
    "    p.x = Max(a->lo.x, b->lo.x);",
    "    p.y = Max(a->lo.y, b->lo.y);"
@@ -170738,49 +170704,15 @@
   "after_new": [
    "{",
    "    V4 p;",
-   "    Box r;",
+   "    Box_nBox r;",
    "    r.Reset();",
    "    p.x = Max(a->lo.x, b->lo.x);",
    "    p.y = Max(a->lo.y, b->lo.y);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 79,
-  "before": [
-   "        r.Extend(&p);",
-   "    }",
-   "    return r;",
-   "}",
-   "static inline void merge_flush_KeepInBox(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
-  ],
-  "old": [
-   "/* merge_units: end func_00234110 */"
-  ],
-  "new": [
-   "/* merge_units: end KeepInBox */"
-  ],
-  "after": [
-   "",
-   "/* merge_units: begin func_002345D0 */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "#include \"alloc_guard.h\"",
-   "extern \"C\" {"
-  ],
-  "after_new": [
-   "",
-   "/* merge_units: begin func_002345D0 */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "#include \"alloc_guard.h\"",
-   "extern \"C\" {"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 141,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 1304,
   "before": [
    "            for (; End2(&end, &self->list), it.n != end.n; it.n = it.n->next) {",
    "                E_345D0* e = it.n->value;",
@@ -171202,7 +171134,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 167,
+  "line": 349,
   "before": [
    "    case 1:",
    "        Global_RainTokyo();",
@@ -171234,7 +171166,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 171,
+  "line": 353,
   "before": [
    "        Global_RainLorelei();",
    "        break;",
@@ -171265,14 +171197,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 529,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 1708,
   "before": [
-   "static inline void FreeEntry(Entry4C* e)",
+   "static inline void FreeEntry_00234C40(Entry4C* e)",
    "{",
    "    AllocGuard g;",
    "    if (e) {",
-   "        FreeTracer(e->t);",
+   "        FreeTracer_00234C40(e->t);",
    "    }"
   ],
   "old": [
@@ -171283,7 +171215,7 @@
   ],
   "after": [
    "}",
-   "static inline Tracer4C* MakeTracer(Self4C* self, M4* m, int line)",
+   "static inline Tracer4C* MakeTracer_00234C40(Self4C* self, M4_00234C40* m, int line)",
    "{",
    "    void* p;",
    "    {",
@@ -171291,7 +171223,7 @@
   ],
   "after_new": [
    "}",
-   "static inline Tracer4C* MakeTracer(Self4C* self, M4* m, int line)",
+   "static inline Tracer4C* MakeTracer_00234C40(Self4C* self, M4_00234C40* m, int line)",
    "{",
    "    void* p;",
    "    {",
@@ -171299,8 +171231,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 627,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 1806,
   "before": [
    "        }",
    "    }",
@@ -171313,7 +171245,7 @@
    "            ne = NewEntryM(0x30C);"
   ],
   "new": [
-   "            ne = NewEntryM(REGION_KSEL(0x30C, 0x30F));"
+   "            ne = NewEntryM_00234C40(REGION_KSEL(0x30C, 0x30F));"
   ],
   "after": [
    "            if (ne) {",
@@ -171333,8 +171265,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 639,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 1818,
   "before": [
    "                off.x = Libc_Cosf(ang);",
    "                off.y = Libc_Sinf(ang);",
@@ -171347,12 +171279,12 @@
    "                t = MakeTracerM(self, &m, 0x318);"
   ],
   "new": [
-   "                t = MakeTracerM(self, &m, REGION_KSEL(0x318, 0x31B));"
+   "                t = MakeTracerM_00234C40(self, &m, REGION_KSEL(0x318, 0x31B));"
   ],
   "after": [
    "                ne->t = t;",
    "                ne->pos = m.r3;",
-   "                ne->t->alpha = Fade(self, Length(camPos - ne->pos));",
+   "                ne->t->alpha = Fade(self, Length_00234C40(camPos - ne->pos));",
    "                std_list_cElementPtr_push_back_cElementPR_2(self->list, &ne);",
    "            }",
    "        }"
@@ -171360,17 +171292,17 @@
   "after_new": [
    "                ne->t = t;",
    "                ne->pos = m.r3;",
-   "                ne->t->alpha = Fade(self, Length(camPos - ne->pos));",
+   "                ne->t->alpha = Fade(self, Length_00234C40(camPos - ne->pos));",
    "                std_list_cElementPtr_push_back_cElementPR_2(self->list, &ne);",
    "            }",
    "        }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 674,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 1853,
   "before": [
-   "            if (Length((*it)->pos - spot) < self->minDist) {",
+   "            if (Length_00234C40((*it)->pos - spot) < self->minDist) {",
    "                found = 1;",
    "                break;",
    "            }",
@@ -171381,13 +171313,13 @@
    "            ne2 = NewEntryM(0x342);"
   ],
   "new": [
-   "            ne2 = NewEntryM(REGION_KSEL(0x342, 0x345));"
+   "            ne2 = NewEntryM_00234C40(REGION_KSEL(0x342, 0x345));"
   ],
   "after": [
    "            if (ne2) {",
    "                Tracer4C* t;",
    "                m.Pos() = spot;",
-   "                t = MakeTracerM(self, &m, 0x346);",
+   "                t = MakeTracerM_00234C40(self, &m, REGION_KSEL(0x346, 0x349));",
    "                ne2->t = t;",
    "                ne2->t->alpha = 0.0f;"
   ],
@@ -171395,18 +171327,18 @@
    "            if (ne2) {",
    "                Tracer4C* t;",
    "                m.Pos() = spot;",
-   "                t = MakeTracerM(self, &m, REGION_KSEL(0x346, 0x349));",
+   "                t = MakeTracerM_00234C40(self, &m, REGION_KSEL(0x346, 0x349));",
    "                ne2->t = t;",
    "                ne2->t->alpha = 0.0f;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
-  "line": 678,
+  "file": "src/SFOGame/Source/SpecFxDefs_2.c",
+  "line": 1857,
   "before": [
    "        }",
    "        if (!found) {",
-   "            ne2 = NewEntryM(REGION_KSEL(0x342, 0x345));",
+   "            ne2 = NewEntryM_00234C40(REGION_KSEL(0x342, 0x345));",
    "            if (ne2) {",
    "                Tracer4C* t;",
    "                m.Pos() = spot;"
@@ -171415,7 +171347,7 @@
    "                t = MakeTracerM(self, &m, 0x346);"
   ],
   "new": [
-   "                t = MakeTracerM(self, &m, REGION_KSEL(0x346, 0x349));"
+   "                t = MakeTracerM_00234C40(self, &m, REGION_KSEL(0x346, 0x349));"
   ],
   "after": [
    "                ne2->t = t;",
@@ -405889,7 +405821,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 298,
+  "line": 494,
   "before": [
    "",
    "",
@@ -405943,7 +405875,7 @@
  },
  {
   "file": "src/SFOGame/Source/SpecFxDefs_2.c",
-  "line": 329,
+  "line": 525,
   "before": [
    "    ListIt232E00 first;",
    "    ListIt232E00 last;",

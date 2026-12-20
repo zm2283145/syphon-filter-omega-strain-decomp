@@ -77,6 +77,7 @@
 | Libs_SFOLib_Source_NetObjectMgr | 268 | 214 | 54 | 451 | 183 |
 | SFOGame_Source_human | 268 | 214 | 54 | 449 | 181 |
 | SFOGame_Source_hudTargets | 268 | 214 | 54 | 448 | 180 |
+| SFOGame_Source_SpecFxDefs | 268 | 214 | 54 | 443 | 175 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -90,7 +91,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 28 | 269 |
+| SFOGame | 124 | 28 | 264 |
 | SFOLib | 76 | 24 | 160 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -103,21 +104,21 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | 2 | 14 |
 | 3 | 18 |
 | 4–5 | 14 |
-| 6–9 | 3 |
-| 10 or more | 5 |
+| 6–9 | 4 |
+| 10 or more | 4 |
 
 ## Still split
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
 | `SFOGame/Source/human` | 55 | 25 |
-| `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/game` | 28 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 10 |
 | `SFOGame/Source/npc` | 15 | 8 |
 | `SFOGame/Source/scriptUtils` | 12 | 8 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
+| `SFOGame/Source/SpecFxDefs` | 16 | 7 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
@@ -757,15 +758,10 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### SFOGame/Source/SpecFxDefs
 
 - `src/SFOGame/Source/SpecFxDefs.c`
-- `src/SFOGame/Source/SpecFxDefs_3.c`
 - `src/SFOGame/Source/SpecFxDefs_4.c`
 - `src/SFOGame/Source/SpecFxDefs_30.c`
 - `src/SFOGame/Source/SpecFxDefs_5.c`
-- `src/SFOGame/Source/SpecFxDefs_14.c`
 - `src/SFOGame/Source/SpecFxDefs_2.c`
-- `src/SFOGame/Source/SpecFxDefs_19.c`
-- `src/SFOGame/Source/SpecFxDefs_6.c`
-- `src/SFOGame/Source/SpecFxDefs_23.c`
 - `src/SFOGame/Source/SpecFxDefs_7.c`
 - `src/SFOGame/Source/SpecFxDefs_29.c`
 

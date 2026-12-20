@@ -1,5 +1,14 @@
 # Game source consolidation handoff · December 10, 2026
 
+## SpecFxDefs in fewer files after declaration fixes (claude-merge-7)
+
+Parts matched under another CodeWarrior build are rebuilt with the
+module's build; where the code differed, merge_units --permute-locals 120
+reordered leading local declarations until each function matched again.
+Two records in the Korean region_hunks.json for SpecFxDefs_6.c only renamed
+a merge_units block comment (func_00234110 -> KeepInBox); they are removed,
+since region_retarget.py refused the join because of them.
+
 ## hudTargets in fewer files after declaration fixes (claude-merge-7)
 
 hudTargets.c and hudTargets_3.c each define static inline list helpers

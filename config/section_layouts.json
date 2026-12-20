@@ -570,14 +570,6 @@
       "D_004DBA20"
     ]
   },
-  "SFOGame/Source/SpecFxDefs": {
-    "merge_data/d_004A6E38": [
-      "D_004A6E38"
-    ],
-    "merge_data/d_004DBAC0": [
-      "D_004DBAC0"
-    ]
-  },
   "Libs/SFOLib/Source/guiDecorator": {
     "merge_data/d_004BF0C0": [
       "@131",
@@ -4649,6 +4641,14 @@
     ],
     "merge_data/d_004DE650": [
       "D_004DE650"
+    ]
+  },
+  "SFOGame/Source/SpecFxDefs": {
+    "merge_data/d_004A6E38": [
+      "D_004A6E38"
+    ],
+    "merge_data/d_004DBAC0": [
+      "D_004DBAC0"
     ]
   }
 }

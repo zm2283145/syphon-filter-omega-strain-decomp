@@ -1365,7 +1365,7 @@
   {
    "name": "Script_SnowBelarus2",
    "symbol": "Script_SnowBelarus2",
-   "unit": "SFOGame/Source/SpecFxDefs_14",
+   "unit": "SFOGame/Source/SpecFxDefs_2",
    "region_address": "0x00232DE0",
    "us_address": "0x00232690",
    "size": 8,
@@ -1410,7 +1410,7 @@
   {
    "name": "cSnowEffect_dtor",
    "symbol": "cSnowEffect_dtor",
-   "unit": "SFOGame/Source/SpecFxDefs_6",
+   "unit": "SFOGame/Source/SpecFxDefs_2",
    "region_address": "0x00234CB0",
    "us_address": "0x002345D0",
    "size": 656,
@@ -1419,7 +1419,7 @@
   {
    "name": "cCameraAtmosphericEffect_NextFrame",
    "symbol": "cCameraAtmosphericEffect_NextFrame",
-   "unit": "SFOGame/Source/SpecFxDefs_6",
+   "unit": "SFOGame/Source/SpecFxDefs_2",
    "region_address": "0x00235320",
    "us_address": "0x00234C40",
    "size": 3416,
@@ -7685,12 +7685,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/SpecFxDefs_30",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/SpecFxDefs_6",
    "region_address": "0x0012F7A0",
    "size": 120
   },

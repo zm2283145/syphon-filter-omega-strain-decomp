@@ -1,12 +1,13 @@
 /*
- * SFOGame/Source/SpecFxDefs: 3 files, 00230470-002304E0
+ * SFOGame/Source/SpecFxDefs: 4 files, 00230470-00230610
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_00230470 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #pragma cplusplus on
 #include "vtable2_base_dtor.h"
 
@@ -19,12 +20,14 @@ struct NetMsgHeader; /* merge_units */
 NetMsgHeader* cNetSpawnLightMsg_Clone(NetMsgHeader* self); /* merge_units */
 #define cNetSpawnLightMsg_Clone(a0) ((void)cNetSpawnLightMsg_Clone((NetMsgHeader *)(a0))) /* merge_units */
 
+
 extern "C" void cNetSpawnLightMsg_Pack();
 #if 0 /* merge_units */
 extern "C" void cNetSpawnLightMsg_GetMsgId();
 #endif /* merge_units */
 int cNetSpawnLightMsg_GetMsgId(void); /* merge_units */
 #define cNetSpawnLightMsg_GetMsgId() ((void)cNetSpawnLightMsg_GetMsgId()) /* merge_units */
+
 
 extern "C" void cNetMsg_Pack();
 extern void * const D_004DBAC0[];
@@ -80,3 +83,31 @@ DEFINE_NET_MSG_CLONE_PV(cNetSpawnLightMsg_Clone, 0x30, D_004A6E38, REGION_KSEL(0
 static inline void merge_flush_func_002304F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002304F0 */
+
+/* merge_units: begin func_00230610 */
+#pragma push /* merge_units */
+typedef union ScriptArg {
+    int i;
+    float f;
+    void* p;
+} ScriptArg;
+
+extern void* cGOBJ_SOBJ_convert(void*);
+extern void Global_SpawnLight(void*, int, float, float);
+
+/* Script: SpawnLight(owner, a, b); arguments are staged through the stack. */
+int Script_SpawnLight(ScriptArg* args) {
+    int a[1];
+    int b[1];
+    float bValue;
+    void* owner;
+    b[0] = args[2].i;
+    a[0] = args[1].i;
+    bValue = *(float*)b;
+    owner = cGOBJ_SOBJ_convert(args[0].p);
+    Global_SpawnLight(owner, 1, *(float*)a, bValue);
+    return 0;
+}
+static inline void merge_flush_func_00230610(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00230610 */

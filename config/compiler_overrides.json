@@ -922,7 +922,6 @@
   "Libs/SFOLib/Source/keyframe": "cwps2-3.0b38",
   "Libs/SFOLib/Source/nellymoser_wrapper": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_18": "cwps2-3.0b38",
-  "SFOGame/Source/SpecFxDefs_6": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_7": "cwps2-3.0b38",
   "SFOGame/Source/human_19": "cwps2-3.0b38",
   "SFOGame/Source/human_26": "cwps2-3.0b38",
@@ -1133,7 +1132,6 @@
   "SFOGame/Source/game_11": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_5": "cwps2-3.0b38",
   "SFOGame/Source/gameGobjController": "cwps2-3.0b38",
-  "SFOGame/Source/SpecFxDefs": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiDecorator": "cwps2-3.0b38",
   "SFOGame/Source/GuiCharacterDisplay": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiButtonWidget": "cwps2-3.0b38",
@@ -1168,7 +1166,6 @@
   "lib/libkernl/libkernl_10": "ee-gcc2.9-991111",
   "lib/medius/medius_69": "ee-gcc2.96-G0",
   "lib/medius/medius_111": "ee-gcc2.96-G0",
-  "SFOGame/Source/SpecFxDefs_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ActivateMsg": "cwps2-3.0b38",
   "lib/libkernl/libkernl": "ee-gcc2.9-991111",
   "SFOGame/Source/game": "cwps2-3.0b38",
@@ -1465,5 +1462,7 @@
   "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38",
   "SFOGame/Source/human_23": "cwps2-3.0b38",
-  "SFOGame/Source/hudTargets": "cwps2-3.0b38"
+  "SFOGame/Source/hudTargets": "cwps2-3.0b38",
+  "SFOGame/Source/SpecFxDefs": "cwps2-3.0b38",
+  "SFOGame/Source/SpecFxDefs_2": "cwps2-3.0b38"
 }

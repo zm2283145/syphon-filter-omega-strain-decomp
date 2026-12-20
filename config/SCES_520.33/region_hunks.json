@@ -30927,12 +30927,12 @@
  },
  {
   "file": "src/SFOGame/Source/gameConsole.c",
-  "line": 22,
+  "line": 34,
   "before": [
-   "extern \"C\" {",
-   "extern Wrap_288510 g_MemCard;",
-   "extern char D_00499C70[];",
-   "Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);",
+   "#endif /* merge_units */",
+   "Rel* std_vector_charPtr_ctor_void_2(Rel* r); /* merge_units */",
+   "#define std_vector_charPtr_ctor_void_2(a0) ((Vec_288510 *)std_vector_charPtr_ctor_void_2((Rel *)(a0))) /* merge_units */",
+   "",
    "void* std_vector_charPtr_dtor_void_2(void* v, short del);",
    "void cMemCard_GetFilenames(Wrap_288510* o, Vec_288510* v);"
   ],
@@ -30943,25 +30943,25 @@
    "#endif"
   ],
   "after": [
+   "#if 0 /* merge_units */",
    "char** std_vector_charPtr_opIndex_uint_2(Vec_288510* v, int i);",
-   "char* strchr(const char* s, int c);",
-   "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);",
-   "}",
-   "/* Returns whether the memory card holds at least one valid saved agent file. */",
-   "extern \"C\" unsigned char GuiTitleScreen_SavedAgentExists(void)"
+   "#endif /* merge_units */",
+   "int* std_vector_charPtr_opIndex_uint_2(PtrVec* v, int i); /* merge_units */",
+   "#define std_vector_charPtr_opIndex_uint_2(a0, a1) ((char * *)std_vector_charPtr_opIndex_uint_2((PtrVec *)(a0), (a1))) /* merge_units */",
+   ""
   ],
   "after_new": [
+   "#if 0 /* merge_units */",
    "char** std_vector_charPtr_opIndex_uint_2(Vec_288510* v, int i);",
-   "char* strchr(const char* s, int c);",
-   "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);",
-   "}",
-   "/* Returns whether the memory card holds at least one valid saved agent file. */",
-   "extern \"C\" unsigned char GuiTitleScreen_SavedAgentExists(void)"
+   "#endif /* merge_units */",
+   "int* std_vector_charPtr_opIndex_uint_2(PtrVec* v, int i); /* merge_units */",
+   "#define std_vector_charPtr_opIndex_uint_2(a0, a1) ((char * *)std_vector_charPtr_opIndex_uint_2((PtrVec *)(a0), (a1))) /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/gameConsole.c",
-  "line": 33,
+  "line": 50,
   "before": [
    "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);",
    "}",

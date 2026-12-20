@@ -4674,5 +4674,16 @@
     "merge_data/d_0049EE00": [
       "D_0049EE00"
     ]
+  },
+  "SFOGame/Source/gameConsole": {
+    "merge_data/d_004A9630": [
+      "D_004A9630"
+    ],
+    "merge_data/d_004A9660": [
+      "D_004A9660"
+    ],
+    "merge_data/d_004DD120": [
+      "D_004DD120"
+    ]
   }
 }

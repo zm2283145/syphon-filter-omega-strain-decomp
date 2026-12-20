@@ -191810,10 +191810,10 @@
  },
  {
   "file": "src/SFOGame/Source/gameConsole.c",
-  "line": 14,
+  "line": 15,
   "before": [
-   "/* merge_units: begin func_00288510 */",
    "#pragma push /* merge_units */",
+   "",
    "#pragma cplusplus on",
    "#pragma opt_strength_reduction off",
    "#include \"types.h\"",
@@ -191846,7 +191846,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameConsole.c",
-  "line": 20,
+  "line": 21,
   "before": [
    "#if REGION_KOR",
    "struct Mc_288510 { char pad[0x5A1]; unsigned char a; unsigned char b; unsigned char c; char pad5A4[8]; int slotId; }; /* Korean: bytes 4 higher; card slot id at 0x5AC */",
@@ -191864,26 +191864,26 @@
    "extern \"C\" {",
    "extern Wrap_288510 g_MemCard;",
    "extern char D_00499C70[];",
-   "Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);",
-   "void* std_vector_charPtr_dtor_void_2(void* v, short del);"
+   "#if 0 /* merge_units */",
+   "Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);"
   ],
   "after_new": [
    "struct Wrap_288510 { Mc_288510* p; };",
    "extern \"C\" {",
    "extern Wrap_288510 g_MemCard;",
    "extern char D_00499C70[];",
-   "Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);",
-   "void* std_vector_charPtr_dtor_void_2(void* v, short del);"
+   "#if 0 /* merge_units */",
+   "Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameConsole.c",
-  "line": 28,
+  "line": 34,
   "before": [
-   "extern \"C\" {",
-   "extern Wrap_288510 g_MemCard;",
-   "extern char D_00499C70[];",
-   "Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);",
+   "#endif /* merge_units */",
+   "Rel* std_vector_charPtr_ctor_void_2(Rel* r); /* merge_units */",
+   "#define std_vector_charPtr_ctor_void_2(a0) ((Vec_288510 *)std_vector_charPtr_ctor_void_2((Rel *)(a0))) /* merge_units */",
+   "",
    "void* std_vector_charPtr_dtor_void_2(void* v, short del);",
    "void cMemCard_GetFilenames(Wrap_288510* o, Vec_288510* v);"
   ],
@@ -191896,23 +191896,23 @@
   "after": [
    "int cMemCard_IconExists(Wrap_288510* o);",
    "#endif",
+   "#if 0 /* merge_units */",
    "char** std_vector_charPtr_opIndex_uint_2(Vec_288510* v, int i);",
-   "char* strchr(const char* s, int c);",
-   "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);",
-   "}"
+   "#endif /* merge_units */",
+   "int* std_vector_charPtr_opIndex_uint_2(PtrVec* v, int i); /* merge_units */"
   ],
   "after_new": [
    "int cMemCard_IconExists(Wrap_288510* o);",
    "#endif",
+   "#if 0 /* merge_units */",
    "char** std_vector_charPtr_opIndex_uint_2(Vec_288510* v, int i);",
-   "char* strchr(const char* s, int c);",
-   "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);",
-   "}"
+   "#endif /* merge_units */",
+   "int* std_vector_charPtr_opIndex_uint_2(PtrVec* v, int i); /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameConsole.c",
-  "line": 39,
+  "line": 50,
   "before": [
    "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);",
    "}",
@@ -191954,7 +191954,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameConsole.c",
-  "line": 66,
+  "line": 77,
   "before": [
    "                ok = 1;",
    "                break;",
@@ -191972,18 +191972,18 @@
   "after": [
    "    return ok;",
    "}",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00288510 */",
-   "",
-   "/* merge_units: begin func_00288670 */"
+   "#undef std_vector_charPtr_ctor_void_2 /* merge_units */",
+   "#undef std_vector_charPtr_opIndex_uint_2 /* merge_units */",
+   "static inline void merge_flush_func_00288510(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "    return ok;",
    "}",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00288510 */",
-   "",
-   "/* merge_units: begin func_00288670 */"
+   "#undef std_vector_charPtr_ctor_void_2 /* merge_units */",
+   "#undef std_vector_charPtr_opIndex_uint_2 /* merge_units */",
+   "static inline void merge_flush_func_00288510(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
   ]
  },
  {
@@ -404327,8 +404327,8 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/gameConsole/func_002886D0.c",
-  "line": 59,
+  "file": "src/SFOGame/Source/gameConsole.c",
+  "line": 151,
   "before": [
    "",
    "/* Base update, then record whether an agent is selected. */",
@@ -404349,7 +404349,7 @@
    "    return selected;",
    "}",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_002888B0 */"
+   "static inline void merge_flush_func_002888B0(void) {} /* merge_units */"
   ],
   "after_new": [
    "    selected = Game_CountAttractMovies(&g_Game);",
@@ -404357,12 +404357,12 @@
    "    return selected;",
    "#endif",
    "}",
-   "#pragma pop /* merge_units */"
+   "static inline void merge_flush_func_002888B0(void) {} /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameConsole/func_002886D0.c",
-  "line": 65,
+  "file": "src/SFOGame/Source/gameConsole.c",
+  "line": 157,
   "before": [
    "#if REGION_KOR",
    "    self->unk48 = 0;",
@@ -404377,19 +404377,19 @@
   ],
   "after": [
    "}",
+   "static inline void merge_flush_func_002888B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002888B0 */",
    "",
-   "/* merge_units: begin func_00288920 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00288920 */"
   ],
   "after_new": [
    "}",
+   "static inline void merge_flush_func_002888B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002888B0 */",
    "",
-   "/* merge_units: begin func_00288920 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00288920 */"
   ]
  },
  {

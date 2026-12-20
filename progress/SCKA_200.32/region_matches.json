@@ -1896,7 +1896,7 @@
   {
    "name": "GuiTitleScreen_onAdd",
    "symbol": "GuiTitleScreen_onAdd",
-   "unit": "SFOGame/Source/gameConsole/func_002886D0",
+   "unit": "SFOGame/Source/gameConsole",
    "region_address": "0x002889E0",
    "us_address": "0x002888E0",
    "size": 40,
@@ -7732,7 +7732,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/gameConsole/func_002886D0",
+   "unit": "SFOGame/Source/gameConsole",
    "region_address": "0x0012F7A0",
    "size": 120
   },

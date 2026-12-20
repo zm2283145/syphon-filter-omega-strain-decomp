@@ -42,7 +42,6 @@
   "main/func_00165200": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_00182150": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_00183730": "cwps2-3.0b38",
-  "SFOGame/Source/gameConsole/func_002886D0": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AE620": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow/func_00328E00": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj/func_003FCB00": "cwps2-3.0b38",
@@ -71,8 +70,6 @@
   "main/func_00100AE0": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow/func_00328830": "cwps2-3.0b38",
   "main/func_0033C190": "cwps2-3.0b38",
-  "SFOGame/Source/gameConsole/func_00288C70": "cwps2-3.0b38",
-  "SFOGame/Source/gameConsole/func_00288D40": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionSetup/func_002A1B00": "cwps2-3.0b38",
   "lib/func_002B5F98": "ee-gcc2.96",
   "lib/func_002B5FD8": "ee-gcc2.96",
@@ -752,7 +749,6 @@
   "SFOGame/Source/scriptUtils_24": "cwps2-3.0b38",
   "SFOGame/Source/AIMsgs": "cwps2-3.0b38",
   "SFOGame/Source/NetGrenadeMsg": "cwps2-3.0b38",
-  "SFOGame/Source/gameConsole": "cwps2-3.0b38",
   "SFOGame/Source/NetTargetInfo": "cwps2-3.0b38",
   "SFOGame/Source/NetRemoveHudObjectiveMsg": "cwps2-3.0b38",
   "SFOGame/Source/enableSuperJumpMsg": "cwps2-3.0b38",
@@ -1405,5 +1401,6 @@
   "SFOGame/Source/game_6": "cwps2-3.0b38",
   "SFOGame/Source/game_12": "cwps2-3.0b38",
   "SFOGame/Source/human_16": "cwps2-3.0b38",
-  "SFOGame/Source/human_20": "cwps2-3.0b50"
+  "SFOGame/Source/human_20": "cwps2-3.0b50",
+  "SFOGame/Source/gameConsole": "cwps2-3.0b38"
 }

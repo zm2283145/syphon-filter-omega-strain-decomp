@@ -5110,7 +5110,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/gameConsole/func_002886D0",
+   "unit": "SFOGame/Source/gameConsole",
    "region_address": "0x0012F7A0",
    "size": 120
   },

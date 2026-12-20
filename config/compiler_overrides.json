@@ -622,7 +622,6 @@
   "lib/func_002BC2D8": "ee-gcc2.96-G0",
   "lib/func_002BC4A0": "ee-gcc2.96-G0",
   "lib/func_002BC620": "ee-gcc2.96-G0",
-  "lib/libkernl/libkernl_1115B0": "ee-gcc2.9-991111",
   "lib/libinsck/libinsck_357190": "ee-gcc2.9-991111",
   "lib/libgcc/libgcc_119F58": "ee-gcc2.96-G0",
   "lib/libgcc/libgcc_11EDD0": "ee-gcc2.96-G0",
@@ -1175,8 +1174,6 @@
   "lib/libmpeg/libmpeg_21": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_9": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_10": "ee-gcc2.9-991111",
-  "lib/libkernl/libkernl_13": "ee-gcc2.9-991111",
-  "lib/libkernl/libkernl_14": "ee-gcc2.9-991111",
   "lib/medius/medius_69": "ee-gcc2.96-G0",
   "lib/medius/medius_111": "ee-gcc2.96-G0",
   "SFOGame/Source/SpecFxDefs_2": "cwps2-3.0b38",
@@ -1480,5 +1477,6 @@
   "SFOGame/Source/playerControls": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
   "lib/medius/medius_66": "ee-gcc2.96",
-  "lib/medius/medius_67": "ee-gcc2.96"
+  "lib/medius/medius_67": "ee-gcc2.96",
+  "lib/libkernl/libkernl_13": "ee-gcc2.9-991111"
 }

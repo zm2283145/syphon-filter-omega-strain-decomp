@@ -1,5 +1,12 @@
 # Game source consolidation handoff · December 10, 2026
 
+## libkernl in fewer files after declaration fixes (claude-merge-7)
+
+Tool-only join. The earlier attempt was rejected because two adjacent
+carried data records of the regional data inventories become one record
+when their units join (same bytes, same status); the commit check now
+compares the inventories with adjacent same-status records joined.
+
 ## medius in fewer files after declaration fixes (claude-merge-7)
 
 Tool-only join. The earlier attempt was rejected because two adjacent

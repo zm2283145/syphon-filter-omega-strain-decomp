@@ -64,6 +64,7 @@
 | SFOGame_Source_playerControls | 268 | 211 | 57 | 466 | 198 |
 | SFOGame_Source_GameGOBJ | 268 | 211 | 57 | 465 | 197 |
 | lib_medius | 268 | 211 | 57 | 465 | 197 |
+| lib_libkernl | 268 | 211 | 57 | 465 | 197 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 

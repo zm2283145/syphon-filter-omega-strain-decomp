@@ -1478,7 +1478,6 @@ segments:
       - [0x361FA0, c, SFOGame/Source/GuiEndGameObjectives]
       - [0x362F40, c, main/func_00462F40]
       - [0x362FA0, c, SFOGame/Source/GuiEndGameStatistics]
-      - [0x364810, c, SFOGame/Source/GuiEndGameStatistics/func_00464810]
       - [0x364820, c, SFOGame/Source/GuiMapScreen]
       - [0x364C70, c, SFOGame/Source/gameCanvas]
       - [0x366A28, c, lib/medius/medius_108]

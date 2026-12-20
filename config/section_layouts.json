@@ -4118,26 +4118,6 @@
       "D_004DE610"
     ]
   },
-  "SFOGame/Source/GuiEndGameStatistics": {
-    "merge_data/d_004C27B0": [
-      "@360"
-    ],
-    "merge_data/d_004C27C0": [
-      "D_004C27C0"
-    ],
-    "merge_data/d_004C27F8": [
-      "@902"
-    ],
-    "merge_data/d_004C2840": [
-      "@59"
-    ],
-    "merge_data/d_004C2860": [
-      "@69"
-    ],
-    "merge_data/d_004E1840": [
-      "D_004E1840"
-    ]
-  },
   "SFOGame/Source/humanLadder": {
     "merge_data/d_004C36D0": [
       "D_004C36D0"
@@ -4690,6 +4670,26 @@
     ],
     "merge_data/d_004E1160": [
       "D_004E1160"
+    ]
+  },
+  "SFOGame/Source/GuiEndGameStatistics": {
+    "merge_data/d_004C27B0": [
+      "@360"
+    ],
+    "merge_data/d_004C27C0": [
+      "D_004C27C0"
+    ],
+    "merge_data/d_004C27F8": [
+      "@902"
+    ],
+    "merge_data/d_004C2840": [
+      "@59"
+    ],
+    "merge_data/d_004C2860": [
+      "@69"
+    ],
+    "merge_data/d_004E1840": [
+      "D_004E1840"
     ]
   }
 }

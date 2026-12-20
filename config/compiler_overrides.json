@@ -635,7 +635,6 @@
   "lib/func_0030BC98": "ee-gcc2.96",
   "lib/func_0034A4C0": "ee-gcc2.96",
   "lib/func_0034CCF0": "ee-gcc2.96",
-  "SFOGame/Source/NetLabelMsg/func_002D2BD0": "cwps2-3.0b38",
   "lib/func_0031FEA8": "ee-gcc2.96",
   "lib/func_00300248": "ee-gcc2.96-G0",
   "lib/func_00320D50": "ee-gcc2.96-G0",
@@ -806,7 +805,6 @@
   "SFOGame/Source/NetCalloutMsg": "cwps2-3.0b38",
   "SFOGame/Source/Rumble": "cwps2-3.0b38",
   "Libs/SFOLib/Source/infobar": "cwps2-3.0b38",
-  "SFOGame/Source/NetLabelMsg": "cwps2-3.0b38",
   "SFOGame/Source/NetCreateBlastMsg": "cwps2-3.0b38",
   "SFOGame/Source/NetShatterMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/bboxman": "cwps2-3.0b38",
@@ -1392,5 +1390,6 @@
   "Libs/SFOLib/Source/mp_vobuf": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetActivateAndControlMsg_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/NetActivateAndControlMsg_2": "cwps2-3.0b38",
+  "SFOGame/Source/NetLabelMsg": "cwps2-3.0b38"
 }

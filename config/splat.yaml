@@ -782,7 +782,6 @@ segments:
       - [0x1D15C0, c, SFOGame/Source/NetGeneratorDelete]
       - [0x1D1940, c, SFOGame/Source/NetHuman]
       - [0x1D2530, c, SFOGame/Source/NetLabelMsg]
-      - [0x1D2BD0, c, SFOGame/Source/NetLabelMsg/func_002D2BD0]
       - [0x1D2C20, c, SFOGame/Source/NetNPC]
       - [0x1D6380, c, SFOGame/Source/NetNPCMsgs]
       - [0x1D74A0, c, SFOGame/Source/NetObjectiveMsg]

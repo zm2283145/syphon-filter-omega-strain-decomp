@@ -168339,7 +168339,7 @@
    " * SFOGame/Source/NetLabelMsg: 7 files, 002D2530-002D2850"
   ],
   "new": [
-   " * SFOGame/Source/NetLabelMsg: 8 files, 002D2530-002D2B20"
+   " * SFOGame/Source/NetLabelMsg: 9 files, 002D2530-002D2BD0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -168360,7 +168360,7 @@
  },
  {
   "file": "src/SFOGame/Source/NetLabelMsg.c",
-  "line": 258,
+  "line": 260,
   "before": [
    "    return 0;",
    "}",

@@ -73,6 +73,7 @@
 | Libs_SFOLib_Source_particle | 268 | 214 | 54 | 457 | 189 |
 | SFOGame_Source_GuiStartMenu | 268 | 214 | 54 | 455 | 187 |
 | SFOGame_Source_WaterFx | 268 | 214 | 54 | 454 | 186 |
+| Libs_SFOLib_Source_interface_model | 268 | 214 | 54 | 452 | 184 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -87,7 +88,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 28 | 272 |
-| SFOLib | 76 | 24 | 163 |
+| SFOLib | 76 | 24 | 161 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -97,8 +98,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 214 |
 | 2 | 13 |
-| 3 | 17 |
-| 4–5 | 16 |
+| 3 | 18 |
+| 4–5 | 15 |
 | 6–9 | 3 |
 | 10 or more | 5 |
 
@@ -116,7 +117,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/humanIk` | 14 | 7 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
-| `Libs/SFOLib/Source/interface_model` | 8 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
@@ -133,6 +133,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
+| `Libs/SFOLib/Source/interface_model` | 8 | 3 |
 | `Libs/SFOLib/Source/man` | 8 | 3 |
 | `Libs/SFOLib/Source/MemCard` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
@@ -445,8 +446,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/Libs/SFOLib/Source/interface_model.c`
 - `src/Libs/SFOLib/Source/interface_model_2.c`
 - `src/Libs/SFOLib/Source/interface_model_3.c`
-- `src/Libs/SFOLib/Source/interface_model_10.c`
-- `src/Libs/SFOLib/Source/interface_model_4.c`
 
 ### Libs/SFOLib/Source/man
 

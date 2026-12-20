@@ -1225,7 +1225,6 @@
   "SFOGame/Source/GameGOBJ_4": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_10": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gobj": "cwps2-3.0b38",
@@ -1442,7 +1441,6 @@
   "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38",
   "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2": "cwps2-3.0b38",
   "SFOGame/Source/AgentData_2": "cwps2-3.0b50",
   "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
@@ -1468,5 +1466,6 @@
   "Libs/SFOLib/Source/text": "cwps2-3.0b38",
   "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_3": "cwps2-3.0b38",
-  "SFOGame/Source/WaterFx": "cwps2-3.0b38"
+  "SFOGame/Source/WaterFx": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38"
 }

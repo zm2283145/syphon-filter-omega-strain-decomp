@@ -4546,7 +4546,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/interface_model_4",
+   "unit": "Libs/SFOLib/Source/interface_model_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -12201,9 +12201,16 @@
    "align": 8
   },
   {
+   "region_address": "0x004C7AB0",
+   "size": 19,
+   "unit": "Libs/SFOLib/Source/interface_model_3",
+   "owner": "cInterfaceModel_DestroyInstance",
+   "align": 16
+  },
+  {
    "region_address": "0x004C7B30",
    "size": 40,
-   "unit": "Libs/SFOLib/Source/interface_model_4",
+   "unit": "Libs/SFOLib/Source/interface_model_3",
    "owner": "PatchAnimation",
    "align": 16
   },

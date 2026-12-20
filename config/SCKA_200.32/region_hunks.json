@@ -937,7 +937,7 @@
    " * CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 4 files, 00100410-001005E0"
   ],
   "new": [
-   " * CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 5 files, 00100320-00100410"
+   " * CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 6 files, 00100320-00100740"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -961,7 +961,7 @@
   "line": 7,
   "before": [
    "/*",
-   " * CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 5 files, 00100320-00100410",
+   " * CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 6 files, 00100320-00100740",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -1056,18 +1056,18 @@
   "after": [
    "extern void FunctionList_CallEach(void* a, void* b, void* c, void* d);",
    "extern void StaticInit_flashlight();",
+   "",
    "extern void StaticInit_game();",
    "extern void StaticInit_weapon();",
-   "extern void StaticInit_npc();",
-   "extern void StaticInit_Node();"
+   "extern void StaticInit_npc();"
   ],
   "after_new": [
    "extern void FunctionList_CallEach(void* a, void* b, void* c, void* d);",
    "#endif /* merge_units */",
    "",
+   "",
    "extern void StaticInit_flashlight();",
-   "extern void StaticInit_game();",
-   "extern void StaticInit_weapon();"
+   "extern void StaticInit_game();"
   ]
  },
  {
@@ -1087,25 +1087,25 @@
    ""
   ],
   "after": [
+   "",
    "extern void StaticInit_flashlight();",
    "extern void StaticInit_game();",
    "extern void StaticInit_weapon();",
    "extern void StaticInit_npc();",
-   "extern void StaticInit_Node();",
-   "extern void StaticInit_path();"
+   "extern void StaticInit_Node();"
   ],
   "after_new": [
+   "",
    "extern void StaticInit_flashlight();",
    "extern void StaticInit_game();",
    "extern void StaticInit_weapon();",
    "extern void StaticInit_npc();",
-   "extern void StaticInit_Node();",
-   "extern void StaticInit_path();"
+   "extern void StaticInit_Node();"
   ]
  },
  {
   "file": "src/CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2.c",
-  "line": 272,
+  "line": 274,
   "before": [
    "extern void StaticInit_NetMsgThrottle();",
    "extern void StaticInit_RegisterActivateBodyToss();",
@@ -1118,7 +1118,7 @@
    "void mwInit(void) { FunctionList_CallEach(((char*)dat_004D8D10), ((char*)dat_004D903C), D_004E1B00, D_004E1B00); }"
   ],
   "new": [
-   "void mwInit(void) { extern void FunctionList_CallEach(void* a, void* b, void* c, void* d); /* merge_units */ FunctionList_CallEach(((char*)dat_004D8D10), ((char*)dat_004D903C), D_004E1B00, D_004E1B00); }"
+   "void mwInit(void) { extern void FunctionList_CallEach(void* a, void* b, void* c, void* d); /* merge_units */ extern void FunctionList_CallEach(void* a, void* b, void* c, void* d); /* merge_units */ FunctionList_CallEach(((char*)dat_004D8D10), ((char*)dat_004D903C), D_004E1B00, D_004E1B00); }"
   ],
   "after": [
    "static inline void merge_flush_func_00100410(void) {} /* merge_units */",

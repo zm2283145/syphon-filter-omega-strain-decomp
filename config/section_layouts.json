@@ -4691,5 +4691,19 @@
     "merge_data/d_004E1840": [
       "D_004E1840"
     ]
+  },
+  "CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2_2": {
+    "merge_data/d_00485E80": [
+      "D_00485E80"
+    ],
+    "merge_data/d_00485E88": [
+      "D_00485E88"
+    ],
+    "merge_data/d_00497F58": [
+      "@18"
+    ],
+    "merge_data/d_004D9040": [
+      "D_004D9040"
+    ]
   }
 }

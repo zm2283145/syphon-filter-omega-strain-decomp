@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## mwUtils_PS2 parts joined (claude-merge-7)
+
+CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 9 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## Move 7 loose main/func_ CodeWarrior runtime functions into mwUtils_PS2's folder (claude-merge-7)
 
 Seven top-level src/main/func_*.c units right after the CodeWarrior

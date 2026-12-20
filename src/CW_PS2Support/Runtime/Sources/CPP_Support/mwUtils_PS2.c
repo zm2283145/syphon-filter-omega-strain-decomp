@@ -1,5 +1,5 @@
 /*
- * CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 5 files, 00100320-00100410
+ * CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2: 6 files, 00100320-00100740
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -61,6 +61,7 @@ static inline void merge_flush_func_00100320(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern void FunctionList_CallEach(void* a, void* b, void* c, void* d);
 #endif /* merge_units */
+
 
 extern void StaticInit_flashlight();
 extern void StaticInit_game();
@@ -493,7 +494,7 @@ static const unsigned int dat_004D903C[1] = { 0x0 };
 #endif
 extern char D_004E1B00[];
 #pragma opt_common_subs off
-void mwInit(void) { extern void FunctionList_CallEach(void* a, void* b, void* c, void* d); /* merge_units */ FunctionList_CallEach(((char*)dat_004D8D10), ((char*)dat_004D903C), D_004E1B00, D_004E1B00); }
+void mwInit(void) { extern void FunctionList_CallEach(void* a, void* b, void* c, void* d); /* merge_units */ extern void FunctionList_CallEach(void* a, void* b, void* c, void* d); /* merge_units */ FunctionList_CallEach(((char*)dat_004D8D10), ((char*)dat_004D903C), D_004E1B00, D_004E1B00); }
 static inline void merge_flush_func_00100410(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00100410 */
@@ -577,3 +578,16 @@ extern "C" void* __construct_new_array(void* block, CD_001005E0 ctor, CD_001005E
 static inline void merge_flush_func_001005E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001005E0 */
+
+/* merge_units: begin func_00100740 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" void Libc_Free(void *p);
+extern "C" void operator_delete(void *p) throw()
+{
+    Libc_Free(p);
+}
+static inline void merge_flush_func_00100740(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00100740 */

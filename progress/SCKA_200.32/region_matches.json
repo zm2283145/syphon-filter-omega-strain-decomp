@@ -5433,7 +5433,7 @@
   {
    "name": "cParticle_Render",
    "symbol": "cParticle_Render",
-   "unit": "Libs/SFOLib/Source/particle_11",
+   "unit": "Libs/SFOLib/Source/particle_2",
    "region_address": "0x003C6C80",
    "us_address": "0x003A1AD0",
    "size": 2348,
@@ -5442,7 +5442,7 @@
   {
    "name": "cParticleSystem_Clear",
    "symbol": "cParticleSystem_Clear",
-   "unit": "Libs/SFOLib/Source/particle_3",
+   "unit": "Libs/SFOLib/Source/particle_2",
    "region_address": "0x003C8830",
    "us_address": "0x003A3670",
    "size": 544,
@@ -7120,19 +7120,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/particle_11",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/particle_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/particle_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },

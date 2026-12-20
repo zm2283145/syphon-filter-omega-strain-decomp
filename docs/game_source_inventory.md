@@ -70,6 +70,7 @@
 | Libs_SFOLib_Source_DME | 268 | 213 | 55 | 461 | 193 |
 | Libs_SFOLib_Source_materialProperties | 268 | 214 | 54 | 460 | 192 |
 | Libs_SFOLib_Source_text | 268 | 214 | 54 | 459 | 191 |
+| Libs_SFOLib_Source_particle | 268 | 214 | 54 | 457 | 189 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -84,7 +85,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 28 | 275 |
-| SFOLib | 76 | 24 | 165 |
+| SFOLib | 76 | 24 | 163 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -94,8 +95,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 214 |
 | 2 | 12 |
-| 3 | 16 |
-| 4–5 | 18 |
+| 3 | 17 |
+| 4–5 | 17 |
 | 6–9 | 3 |
 | 10 or more | 5 |
 
@@ -115,7 +116,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
-| `Libs/SFOLib/Source/particle` | 9 | 5 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
@@ -136,6 +136,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/MemCard` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 3 |
+| `Libs/SFOLib/Source/particle` | 9 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
 | `Libs/SFOLib/Source/text` | 4 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
@@ -499,8 +500,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/Libs/SFOLib/Source/particle.c`
 - `src/Libs/SFOLib/Source/particle_5.c`
 - `src/Libs/SFOLib/Source/particle_2.c`
-- `src/Libs/SFOLib/Source/particle_11.c`
-- `src/Libs/SFOLib/Source/particle_3.c`
 
 ### Libs/SFOLib/Source/scriptManager
 

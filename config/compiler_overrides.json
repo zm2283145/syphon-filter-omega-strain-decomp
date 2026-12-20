@@ -921,7 +921,6 @@
   "Libs/SFOLib/Source/collision_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/keyframe": "cwps2-3.0b38",
   "Libs/SFOLib/Source/nellymoser_wrapper": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/particle_11": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_18": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_6": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_7": "cwps2-3.0b38",
@@ -1364,7 +1363,6 @@
   "Libs/SFOLib/Source/texman": "cwps2-3.0b38",
   "Libs/SFOLib/Source/texman_2": "cwps2-3.0b50",
   "Libs/SFOLib/Source/particle": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_manager_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget": "cwps2-3.0b38",
@@ -1432,7 +1430,6 @@
   "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/particle_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
@@ -1472,5 +1469,6 @@
   "Libs/SFOLib/Source/guiManager": "cwps2-3.0b38",
   "Libs/SFOLib/Source/DME": "cwps2-3.0b38",
   "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/text": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/text": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38"
 }

@@ -1,5 +1,12 @@
 # Game source consolidation handoff · December 10, 2026
 
+## particle in fewer files after declaration fixes (claude-merge-7)
+
+particle_11 declared the random-vector table D_0053B6A0 as an unnamed
+struct, which no other declaration of the symbol can agree with; the
+struct now has a name (RandTbl_3A1990), and merge_units reconciles it with
+the other blocks' views as it already does elsewhere in the module.
+
 ## text in fewer files after declaration fixes (claude-merge-7)
 
 cTextSystem_dtor is declared as the function it is (it was a char array

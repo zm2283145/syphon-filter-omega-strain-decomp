@@ -814,7 +814,6 @@
   "Libs/SFOLib/Source/NetTransferMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject_8": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject_16": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_22": "cwps2-3.0b38",
   "SFOGame/Source/population": "cwps2-3.0b38",
   "SFOGame/Source/gameCollision": "cwps2-3.0b38",
@@ -1172,7 +1171,6 @@
   "Libs/SFOLib/Source/DisableMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiScrollBarWidget": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/WeaponVisChangeMsg_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_3": "cwps2-3.0b38",
   "SFOGame/Source/gameOptions": "cwps2-3.0b50",
   "SFOGame/Source/GuiEndGameAwards": "cwps2-3.0b38",
@@ -1486,5 +1484,6 @@
   "Libs/989snd/ee/989snd": "cwps2-3.0b38",
   "lib/libgraph/libgraph_8": "ee-gcc2.9-991111",
   "lib/libcdvd/libcdvd_4": "ee-gcc2.9-991111-as296",
-  "lib/libgcc/libgcc_6": "ee-gcc2.96-G0"
+  "lib/libgcc/libgcc_6": "ee-gcc2.96-G0",
+  "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38"
 }

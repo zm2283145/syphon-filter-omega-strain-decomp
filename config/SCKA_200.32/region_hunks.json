@@ -13536,9 +13536,9 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 86,
+  "line": 89,
   "before": [
-   "}",
+   "static inline void merge_flush_func_0043FB40(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0043FB40 */",
    "",
@@ -13578,7 +13578,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 103,
+  "line": 106,
   "before": [
    "typedef struct Map_FBB0 {",
    "    int count;",
@@ -13610,7 +13610,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 123,
+  "line": 135,
   "before": [
    "{",
    "    File_FBB0 f;",
@@ -13644,7 +13644,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 140,
+  "line": 152,
   "before": [
    "        cFileIO_dtor(&f, -1);",
    "        return 0;",
@@ -13678,7 +13678,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 144,
+  "line": 156,
   "before": [
    "    m->pages[0] = m->buf[0];",
    "    n = 1;",
@@ -13710,7 +13710,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 148,
+  "line": 160,
   "before": [
    "#else",
    "    for (i = 0; i < 32; i++) m->pages[0][i] = i;",
@@ -13744,9 +13744,9 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 165,
+  "line": 179,
   "before": [
-   "}",
+   "static inline void merge_flush_func_0043FBB0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0043FBB0 */",
    "",
@@ -13798,7 +13798,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
-  "line": 197,
+  "line": 211,
   "before": [
    "    self->count = 0;",
    "    for (index = 0; index < 256; index++) {",
@@ -13812,12 +13812,20 @@
    "#endif"
   ],
   "after": [
+   "static inline void merge_flush_CharMap_ctor(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end CharMap_ctor */"
+   "/* merge_units: end CharMap_ctor */",
+   "",
+   "/* merge_units: begin guiMLTextWidget_43FE20 */",
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
+   "static inline void merge_flush_CharMap_ctor(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end CharMap_ctor */"
+   "/* merge_units: end CharMap_ctor */",
+   "",
+   "/* merge_units: begin guiMLTextWidget_43FE20 */",
+   "#pragma push /* merge_units */"
   ]
  },
  {
@@ -400035,28 +400043,29 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg_2.c",
-  "line": 11,
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 219,
   "before": [
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end CharMap_ctor */",
    "",
    "/* merge_units: begin guiMLTextWidget_43FE20 */",
    "#pragma push /* merge_units */",
-   "#include \"types.h\""
+   "extern char* strchr(const char*, int);"
   ],
   "old": [],
   "new": [
    "#if REGION_KOR",
    "#pragma cplusplus on",
-   "#include \"alloc_guard.h\"",
    "struct S43F { unsigned char owned; int capacity; int n; unsigned short* v; };",
    "extern \"C\" {",
+   "#if 0 /* merge_units */",
    "void* cMemMan_Allocate(int, int, char*, int);",
+   "#endif /* merge_units */",
+   "#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */",
+   "",
    "void cMemMan_Deallocate(int, void*, char*, int);",
-   "extern char D_004C02A0[];",
    "extern int Libc_Sscanf(const char*, const char*, ...);",
-   "extern char* strchr(const char*, int);",
    "int CharMap_Parse(S43F* s, char* text) {",
    "    int ver[1];",
    "    int n[1];",
@@ -400097,25 +400106,25 @@
    "typedef struct S43F { int n; unsigned short v[1]; } S43F;"
   ],
   "after": [
-   "extern char D_004C02A0[];",
-   "extern int Libc_Sscanf(const char*, const char*, ...);",
-   "extern char* strchr(const char*, int);",
    "int CharMap_Parse(S43F* s, char* text) {",
    "    int ver[1];",
-   "    int n[1];"
+   "    int n[1];",
+   "    int v[1];",
+   "    int i;",
+   "    s->n = 0;"
   ],
   "after_new": [
-   "extern char D_004C02A0[];",
-   "extern int Libc_Sscanf(const char*, const char*, ...);",
-   "extern char* strchr(const char*, int);",
    "int CharMap_Parse(S43F* s, char* text) {",
    "    int ver[1];",
-   "    int n[1];"
+   "    int n[1];",
+   "    int v[1];",
+   "    int i;",
+   "    s->n = 0;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg_2.c",
-  "line": 80,
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 286,
   "before": [
    "        if (v[0] & 0xFFFF0000) return 0;",
    "        s->v[i] = v[0];",
@@ -400129,20 +400138,20 @@
    "#endif"
   ],
   "after": [
+   "#undef cMemMan_Allocate /* merge_units */",
    "static inline void merge_flush_guiMLTextWidget_43FE20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end guiMLTextWidget_43FE20 */",
    "",
-   "/* merge_units: begin func_0043FF70 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_0043FF70 */"
   ],
   "after_new": [
+   "#undef cMemMan_Allocate /* merge_units */",
    "static inline void merge_flush_guiMLTextWidget_43FE20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end guiMLTextWidget_43FE20 */",
    "",
-   "/* merge_units: begin func_0043FF70 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_0043FF70 */"
   ]
  },
  {

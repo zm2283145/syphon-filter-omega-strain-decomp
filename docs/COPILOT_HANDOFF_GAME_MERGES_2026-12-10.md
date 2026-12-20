@@ -1,5 +1,12 @@
 # Game source consolidation handoff · December 10, 2026
 
+## WeaponVisChangeMsg in fewer files after declaration fixes (claude-merge-7)
+
+The Korean and US branches of CharMap_Parse each declared strchr inside
+their own #if branch; merge_units kept only the first, so the US branch
+compiled without a prototype once the files were joined. The prototype now
+stands before the #if.
+
 ## libgcc parts joined (claude-merge-7)
 
 lib/libgcc: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

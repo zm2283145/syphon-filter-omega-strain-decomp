@@ -839,21 +839,6 @@
       "D_004E0FC0"
     ]
   },
-  "Libs/SFOLib/Source/WeaponVisChangeMsg_2": {
-    "merge_data/d_004C02D8": [
-      "@44"
-    ],
-    "merge_data/d_004C0300": [
-      "@77"
-    ],
-    "merge_data/d_004C0318": [
-      "@208",
-      "@232"
-    ],
-    "merge_data/d_004C0370": [
-      "@152"
-    ]
-  },
   "SFOGame/Source/GuiStartMenu_3": {
     "merge_data/d_00497980": [
       "dat_00497980",
@@ -4630,6 +4615,24 @@
     ],
     "merge_data/d_00498D20": [
       "section:7:.rodata"
+    ]
+  },
+  "Libs/SFOLib/Source/WeaponVisChangeMsg": {
+    "merge_data/d_004C0280": [
+      "@30"
+    ],
+    "merge_data/d_004C02D8": [
+      "@207"
+    ],
+    "merge_data/d_004C0300": [
+      "@225"
+    ],
+    "merge_data/d_004C0318": [
+      "@353",
+      "@377"
+    ],
+    "merge_data/d_004C0370": [
+      "@297"
     ]
   }
 }

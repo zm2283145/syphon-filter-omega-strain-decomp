@@ -795,7 +795,6 @@
   "Libs/SFOLib/Source/dmaman_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/vu1man": "cwps2-3.0b38",
   "Libs/SFOLib/Source/physics": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/text": "cwps2-3.0b38",
   "Libs/SFOLib/Source/scriptManager_10": "cwps2-3.0b38",
   "Libs/SFOLib/Source/callback": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_videodec_2": "cwps2-3.0b38",
@@ -1242,7 +1241,6 @@
   "SFOGame/Source/GameGOBJ": "cwps2-3.0b38",
   "SFOGame/Source/activation": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_5": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/text_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GenInfoObject": "cwps2-3.0b38",
@@ -1473,5 +1471,6 @@
   "Libs/SFOLib/Source/guiWidget_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiManager": "cwps2-3.0b38",
   "Libs/SFOLib/Source/DME": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/text": "cwps2-3.0b38"
 }

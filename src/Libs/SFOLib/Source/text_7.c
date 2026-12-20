@@ -13,7 +13,7 @@ extern M3D1020 D_00543760;
 extern char D_00543764[];
 extern char D_00543770[];
 extern char D_00543748[];
-extern char cTextSystem_dtor[];
+void* cTextSystem_dtor(void* self, short del);
 extern void std_list_deleter_cText_ctor(void* p);
 extern void std_list_deleter_voidPtr_ctor_void(void* p);
 extern void __register_global_object(void* o, void* d, void* l);
@@ -27,7 +27,7 @@ M3D1020* GetTextSystem(void)
         std_list_deleter_cText_ctor(D_00543764);
         std_list_deleter_voidPtr_ctor_void(D_00543770);
         m->b1C = 1;
-        __register_global_object(m, cTextSystem_dtor, D_00543748);
+        __register_global_object(m, (void*)cTextSystem_dtor, D_00543748);
         D_00543740 = 1;
     }
     return &D_00543760;

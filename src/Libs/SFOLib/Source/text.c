@@ -1,12 +1,13 @@
 /*
- * Libs/SFOLib/Source/text: 10 files, 003CF220-003D04C0
+ * Libs/SFOLib/Source/text: 16 files, 003CF220-003D0B90
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin func_003CF220 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #include "types.h"
 #pragma cplusplus on
 #ifndef TREE_INSERT_V8X_H
@@ -87,6 +88,7 @@ extern void* memcpy(void* d, const void* s, unsigned int n);
 extern int TextObj_GetLineCount(TextLayout*);
 #endif /* merge_units */
 int TextObj_GetLineCount(); /* merge_units */
+
 
 extern char D_004BD310[];
 s32 cTextArea_Render(TextLayout *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
@@ -758,25 +760,13 @@ typedef struct T04C0 {
     unsigned char b5B;
 } T04C0;
 extern int cString_Length(void* s);
-#if 0 /* merge_units */
 extern char* std_basic_string_char_char_traits_char_c_str(void* s);
-#endif /* merge_units */
-#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((a0))) /* merge_units */
 
-#if 0 /* merge_units */
 extern char* strchr(const char* s, int c);
-#endif /* merge_units */
-#define strchr(a0, a1) (strchr((a0), (a1))) /* merge_units */
 
-#if 0 /* merge_units */
 extern int strlen(const char* s);
-#endif /* merge_units */
-#define strlen(a0) (strlen((a0))) /* merge_units */
 
-#if 0 /* merge_units */
 extern int cFont_GetStringWidth(void* font, const char* s, int n);
-#endif /* merge_units */
-#define cFont_GetStringWidth(a0, a1, a2) (cFont_GetStringWidth((a0), (a1), (a2))) /* merge_units */
 
 
 int TextObj_GetLineCount(T04C0* t)
@@ -874,10 +864,6 @@ int TextObj_GetLineCount(T04C0* t)
     } while (p && *p);
     return lines;
 }
-#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
-#undef strchr /* merge_units */
-#undef strlen /* merge_units */
-#undef cFont_GetStringWidth /* merge_units */
 static inline void merge_flush_func_003D04C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D04C0 */
@@ -919,13 +905,17 @@ static inline void merge_flush_func_003D0850(void) {} /* merge_units */
 #define NULL 0
 #pragma mpwc_relax on
 /*fc*/
-int std_basic_string_char_char_traits_char_ctor_charP();                      
+#if 0 /* merge_units */
+int std_basic_string_char_char_traits_char_ctor_charP();
+#endif /* merge_units */
+int std_basic_string_char_char_traits_char_ctor_charP(void*, const char*); /* merge_units */
+                      
 typedef struct Tag_08B0 { char c; } Tag_08B0;
 int std_basic_string_char_char_traits_char_do_replace(void*, int, int, int, int, Tag_08B0);                  
 void* String_Dtor(void* self, short deleteFlag);                            
 int std_basic_string_char_char_traits_char_assign_basicstringR();                          
 
-void cTextArea_SetText(char * arg0, int arg1) {
+void cTextArea_SetText(char * arg0, int arg1) { extern int std_basic_string_char_char_traits_char_ctor_charP(); /* merge_units */
     int sp20[3];
 
     if (arg1 != 0) {
@@ -953,7 +943,7 @@ extern M3D1020 D_00543760;
 extern char D_00543764[];
 extern char D_00543770[];
 extern char D_00543748[];
-extern char cTextSystem_dtor[];
+void* cTextSystem_dtor(void* self, short del);
 extern int D_004937F0;
 extern void std_list_deleter_cText_ctor(void* p);
 extern void std_list_deleter_voidPtr_ctor_void(void* p);
@@ -968,7 +958,7 @@ static inline M3D1020* Def_3D0940(void)
         std_list_deleter_cText_ctor(D_00543764);
         std_list_deleter_voidPtr_ctor_void(D_00543770);
         m->b1C = 1;
-        __register_global_object(m, cTextSystem_dtor, D_00543748);
+        __register_global_object(m, (void*)cTextSystem_dtor, D_00543748);
         D_00543740 = 1;
     }
     return &D_00543760;
@@ -1037,14 +1027,15 @@ static inline void merge_flush_func_003D0A90(void) {} /* merge_units */
 /* merge_units: begin func_003D0B10 */
 #pragma push /* merge_units */
 typedef struct T0B10 { int m0; int m4; int m8; } T0B10;
-extern void std_list_deleter_cText_erase(int* out, T0B10* self, int* first, int* last);
 #if 0 /* merge_units */
-extern void operator_delete(void* p);
+extern void std_list_deleter_cText_erase(int* out, T0B10* self, int* first, int* last);
 #endif /* merge_units */
-#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+void std_list_deleter_cText_erase(void*, void*, void*, void*); /* merge_units */
+
+extern void operator_delete(void* p);
 
 T0B10* std_list_cText_dtor(T0B10* self, short del)
-{
+{ extern void std_list_deleter_cText_erase(int* out, T0B10* self, int* first, int* last); /* merge_units */
     if (self) {
         if (self) {
             if (self) {
@@ -1061,7 +1052,308 @@ T0B10* std_list_cText_dtor(T0B10* self, short del)
     }
     return self;
 }
-#undef operator_delete /* merge_units */
 static inline void merge_flush_func_003D0B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D0B10 */
+
+/* merge_units: begin func_003D0B90 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_list_cTextAreaPtr_dtor(void* self, short del);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_list_cText_dtor(void* self, short del);
+#endif /* merge_units */
+
+void* cTextSystem_dtor(void* self, short del)
+{ extern void std_list_cTextAreaPtr_dtor(void* self, short del); extern void std_list_cText_dtor(void* self, short del); /* merge_units */
+    if (self) {
+        void* a = (char*)self + 0x10;
+        void* b;
+        if (a)
+            std_list_cTextAreaPtr_dtor(a, 0);
+        b = (char*)self + 4;
+        if (b)
+            std_list_cText_dtor(b, 0);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_func_003D0B90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D0B90 */
+
+/* merge_units: begin func_003D0C10 */
+#pragma push /* merge_units */
+typedef struct Word_003D0C10 { int value; } Word_003D0C10;
+typedef struct Node3D { struct Node3D* prev; struct Node3D* next; int f8; int fC; int f10[3]; int f1C; char pad20[0x10]; float f30; float f34; } Node3D;
+typedef struct List3D { int size; Node3D hdr; } List3D;
+typedef struct Vec3D { int pad; Node3D* nodes_unused; Node3D* data; } Vec3D;
+typedef struct Dummy {
+    int f0;
+    List3D list;
+    char padx[0x10 - 4 - sizeof(List3D) > 0 ? 0x10 - 4 - sizeof(List3D) : 1];
+} Dummy;
+typedef struct Obj3D {
+    int f0;
+    int size;
+    Node3D* prev;
+    Node3D* next;
+    char vec[0xC];
+    unsigned char b1C;
+} Obj3D;
+#if 0 /* merge_units */
+extern Node3D* std_list_deleter_cText_tail(void* l);
+#endif /* merge_units */
+void * std_list_deleter_cText_tail(); /* merge_units */
+#define std_list_deleter_cText_tail(...) ((Node3D *)std_list_deleter_cText_tail(__VA_ARGS__)) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern Word_003D0C10* std_list_deleter_cText_generic_iterator_ctor_nodeP(Word_003D0C10* w, void* v);
+#endif /* merge_units */
+Word * std_list_deleter_cText_generic_iterator_ctor_nodeP(); /* merge_units */
+#define std_list_deleter_cText_generic_iterator_ctor_nodeP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodeP(__VA_ARGS__)) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern Word_003D0C10* std_list_deleter_cText_generic_iterator_ctor_nodebaseP(Word_003D0C10* w, void* v);
+#endif /* merge_units */
+Word * std_list_deleter_cText_generic_iterator_ctor_nodebaseP(); /* merge_units */
+#define std_list_deleter_cText_generic_iterator_ctor_nodebaseP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodebaseP(__VA_ARGS__)) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_list_cTextAreaPtr_begin(Word_003D0C10* w, void* v);
+#endif /* merge_units */
+void std_list_cTextAreaPtr_begin(); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern Word_003D0C10* cLListIterator_cTextAreaPtr_ctor(Word_003D0C10* d, Word_003D0C10* s);
+#endif /* merge_units */
+Word * cLListIterator_cTextAreaPtr_ctor(); /* merge_units */
+#define cLListIterator_cTextAreaPtr_ctor(...) ((Word_003D0C10 *)cLListIterator_cTextAreaPtr_ctor(__VA_ARGS__)) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_list_cTextAreaPtr_end(Word_003D0C10* w, void* v);
+#endif /* merge_units */
+void std_list_cTextAreaPtr_end(); /* merge_units */
+
+
+
+extern int cString_CStr(void* p);
+#if 0 /* merge_units */
+extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void TextObj_Draw(int c);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_list_deleter_cText_erase(Word_003D0C10* out, int* size, Word_003D0C10* first, Word_003D0C10* last);
+#endif /* merge_units */
+
+static inline int ne3D(Node3D* n, Word_003D0C10* w) { return n != (Node3D*)w->value; }
+void cTextSystem_Render(Obj3D* o)
+{ extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r); extern void TextObj_Draw(int c); extern void std_list_deleter_cText_erase(Word_003D0C10* out, int* size, Word_003D0C10* first, Word_003D0C10* last); /* merge_units */
+    Word_003D0C10 end, end2, b, d, it, e, out, first, last, a, c;
+    Word_003D0C10* pe;
+    Node3D* n;
+    Word_003D0C10* pf;
+    Node3D* m;
+    if (o->b1C) {
+        std_list_deleter_cText_generic_iterator_ctor_nodeP(&it, std_list_deleter_cText_tail(&o->size)->next);
+        n = (Node3D*)it.value;
+        std_list_deleter_cText_generic_iterator_ctor_nodebaseP(&e, std_list_deleter_cText_tail(&o->size));
+        end.value = e.value;
+        pe = &end;
+        for (; ne3D(n, pe); n = n->next) {
+            int* s = (int*)((char*)n + 0x10);
+            cFont_Display_charP_tRGBAR_float_float_etc(s[3], cString_CStr(s), s + 4, *(float*)(s + 8), *(float*)(s + 9), 0.001f, 0.0f, 0.0f, 0.0f);
+        }
+        std_list_cTextAreaPtr_begin(&a, o->vec);
+        cLListIterator_cTextAreaPtr_ctor(&b, &a);
+        m = (Node3D*)b.value;
+        std_list_cTextAreaPtr_end(&c, o->vec);
+        cLListIterator_cTextAreaPtr_ctor(&d, &c);
+        end2.value = d.value;
+        pf = &end2;
+        for (; ne3D(m, pf); m = m->next)
+            TextObj_Draw(m->f8);
+    }
+    last.value = (int)&o->prev;
+    first.value = (int)o->next;
+    std_list_deleter_cText_erase(&out, &o->size, &first, &last);
+}
+#undef std_list_deleter_cText_tail /* merge_units */
+#undef std_list_deleter_cText_generic_iterator_ctor_nodeP /* merge_units */
+#undef std_list_deleter_cText_generic_iterator_ctor_nodebaseP /* merge_units */
+#undef cLListIterator_cTextAreaPtr_ctor /* merge_units */
+static inline void merge_flush_func_003D0C10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D0C10 */
+
+/* merge_units: begin func_003D0D70 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose04_types.h"
+
+#if 0 /* merge_units */
+extern int cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(void* self, int a1, int first, int a2, float f0, float f1);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Obj; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Vec4f; /* merge_units */
+#pragma pop /* merge_units */
+int cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(struct Obj* self, const char* name, int id, struct Vec4f* v, float a, float b); /* merge_units */
+
+
+
+void std_list_cTextAreaPtr_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+Word* cLListIterator_cTextAreaPtr_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_list_cTextAreaPtr_begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+
+Word* std_list_deleter_cText_generic_iterator_ctor_nodebaseP(Word* self, int value) {
+    self->value = value;
+    return self;
+}
+
+Word* std_list_deleter_cText_generic_iterator_ctor_nodeP(Word* self, int value) {
+    self->value = value;
+    return self;
+}
+
+void* std_list_deleter_cText_tail(char* self) {
+    return self + 4;
+}
+
+/* Forwards to cTextSystem_Print_charP_cFontR_tRGBAR_float_etc with the object's first word inserted as the third argument. */
+int cTextSystem_Print_charP_tRGBAR_float_float(Word* self, int a1, int a2, float f0, float f1) { extern int cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(void* self, int a1, int first, int a2, float f0, float f1); /* merge_units */
+    return cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(self, a1, self->value, a2, f0, f1);
+}
+static inline void merge_flush_func_003D0D70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D0D70 */
+
+/* merge_units: begin func_003D0DE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(cText_dtor, String_Dtor)
+static inline void merge_flush_func_003D0DE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D0DE0 */
+
+/* merge_units: begin gobj_3D0E40 */
+#pragma push /* merge_units */
+typedef struct String { int words[3]; } String;
+typedef struct Vec4f { float x, y, z, w; } Vec4f;
+typedef struct Entry { String name; int id; Vec4f v; float a; float b; int extra[4]; } Entry;
+typedef struct Obj { int unk0; int list; int head; } Obj;
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void std_list_deleter_cText_insert(void* result, void* list, int* where, Entry* entry);
+#endif /* merge_units */
+void std_list_deleter_cText_insert(void*, void*, void*, void*); /* merge_units */
+
+
+extern void* String_Dtor(void* s, short flags);
+
+/* Appends a named entry (id, vector, two floats) to the object's list. */
+int cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(Obj* self, const char* name, int id, Vec4f* v, float a, float b)
+{ extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text); extern void std_list_deleter_cText_insert(void* result, void* list, int* where, Entry* entry); /* merge_units */
+    int result;
+    int where;
+    Entry entry;
+    std_basic_string_char_char_traits_char_ctor_charP(&entry.name, name);
+    entry.id = id;
+    entry.v.x = v->x;
+    entry.v.y = v->y;
+    entry.v.z = v->z;
+    entry.v.w = v->w;
+    entry.a = a;
+    entry.b = b;
+    where = (int)&self->head;
+    std_list_deleter_cText_insert(&result, &self->list, &where, &entry);
+    String_Dtor(&entry.name, 0);
+}
+static inline void merge_flush_gobj_3D0E40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end gobj_3D0E40 */
+
+/* merge_units: begin gobj_3D0EF0 */
+#pragma push /* merge_units */
+typedef struct Str3D { int a, b, c; } Str3D;
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_EF0;
+typedef struct Ent3D {
+    Str3D name;
+    int i;
+    V4_EF0 v;
+    float f0, f1;
+} Ent3D;
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_ctor_charP(Str3D* s, const char* c);
+#endif /* merge_units */
+
+
+extern void* String_Dtor(void* s, short d);
+
+#if 0 /* merge_units */
+extern void std_list_deleter_cText_insert(Word* out, void* list, Word* pos, Ent3D* e);
+#endif /* merge_units */
+
+
+void cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(char* o, const char* name, int i, V4_EF0* v, int a, int b)
+{ extern void std_basic_string_char_char_traits_char_ctor_charP(Str3D* s, const char* c); extern void std_list_deleter_cText_insert(Word* out, void* list, Word* pos, Ent3D* e); /* merge_units */
+    Ent3D e;
+    Word out;
+    Word pos;
+    std_basic_string_char_char_traits_char_ctor_charP(&e.name, name);
+    e.i = i;
+    e.v.x = v->x;
+    e.v.y = v->y;
+    e.v.z = v->z;
+    e.v.w = v->w;
+    e.f0 = (float)a;
+    e.f1 = (float)b;
+    pos.value = (int)(o + 8);
+    std_list_deleter_cText_insert(&out, o + 4, &pos, &e);
+    String_Dtor(&e.name, 0);
+}
+static inline void merge_flush_gobj_3D0EF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end gobj_3D0EF0 */

@@ -1472,7 +1472,6 @@ segments:
       - [0x2CC0F0, c, Libs/SFOLib/Source/db]
       - [0x2CC250, c, Libs/SFOLib/Source/gobj]
       - [0x2CF220, c, Libs/SFOLib/Source/text]
-      - [0x2D0B90, c, Libs/SFOLib/Source/text_2]
       - [0x2D0FB0, c, Libs/SFOLib/Source/text_6]
       - [0x2D1020, c, Libs/SFOLib/Source/text_7]
       - [0x2D1400, c, Libs/SFOLib/Source/USBKeybd]

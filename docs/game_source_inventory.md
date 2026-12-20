@@ -69,6 +69,7 @@
 | Libs_SFOLib_Source_guiManager | 268 | 212 | 56 | 463 | 195 |
 | Libs_SFOLib_Source_DME | 268 | 213 | 55 | 461 | 193 |
 | Libs_SFOLib_Source_materialProperties | 268 | 214 | 54 | 460 | 192 |
+| Libs_SFOLib_Source_text | 268 | 214 | 54 | 459 | 191 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -83,7 +84,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 28 | 275 |
-| SFOLib | 76 | 24 | 166 |
+| SFOLib | 76 | 24 | 165 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -93,8 +94,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 214 |
 | 2 | 12 |
-| 3 | 15 |
-| 4–5 | 19 |
+| 3 | 16 |
+| 4–5 | 18 |
 | 6–9 | 3 |
 | 10 or more | 5 |
 
@@ -120,7 +121,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/collision` | 10 | 4 |
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 4 |
-| `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLib/Source/xlib` | 7 | 4 |
 | `SFOGame/Source/ai` | 5 | 4 |
 | `SFOGame/Source/gameCamera` | 7 | 4 |
@@ -137,6 +137,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
+| `Libs/SFOLib/Source/text` | 4 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
@@ -529,7 +530,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### Libs/SFOLib/Source/text
 
 - `src/Libs/SFOLib/Source/text.c`
-- `src/Libs/SFOLib/Source/text_2.c`
 - `src/Libs/SFOLib/Source/text_6.c`
 - `src/Libs/SFOLib/Source/text_7.c`
 

@@ -1,5 +1,11 @@
 # Game source consolidation handoff · December 10, 2026
 
+## text in fewer files after declaration fixes (claude-merge-7)
+
+cTextSystem_dtor is declared as the function it is (it was a char array
+whose address was passed to __register_global_object) in text.c and
+text_7.c, so text.c and text_2.c, which defines it, can share a file.
+
 ## materialProperties in fewer files after declaration fixes (claude-merge-7)
 
 Vector and pair destructors declared the way they are defined

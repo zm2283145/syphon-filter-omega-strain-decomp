@@ -86109,7 +86109,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 81,
+  "line": 82,
   "before": [
    "extern char *std_basic_string_char_char_traits_char_c_str(void*);",
    "extern void Libc_Strcpy(char*,const char*);",
@@ -86132,7 +86132,7 @@
    "#endif /* merge_units */",
    "int TextObj_GetLineCount(); /* merge_units */",
    "",
-   "extern char D_004BD310[];"
+   ""
   ],
   "after_new": [
    "#if 0 /* merge_units */",
@@ -86140,12 +86140,12 @@
    "#endif /* merge_units */",
    "int TextObj_GetLineCount(); /* merge_units */",
    "",
-   "extern char D_004BD310[];"
+   ""
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 109,
+  "line": 111,
   "before": [
    "    f32 temp_f1_2;",
    "    f32 temp_f1;",
@@ -86179,7 +86179,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 114,
+  "line": 116,
   "before": [
    "    s32 var_s3;",
    "#if REGION_KOR",
@@ -86215,7 +86215,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 186,
+  "line": 188,
   "before": [
    "            temp_f20 = (f32) cFont_GetStringWidth(arg0->font, D_004BD310, 3);",
    "            temp_f24 = temp_f21 - (var_f23 + temp_f20);",
@@ -86250,7 +86250,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 192,
+  "line": 194,
   "before": [
    "#if REGION_KOR",
    "                /* Korean: UTF-8 text is copied one character (1..6 bytes) at a time. */",
@@ -86305,7 +86305,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 250,
+  "line": 252,
   "before": [
    "check31:",
    "                temp_v1_2=*var_s4;",
@@ -86339,7 +86339,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 252,
+  "line": 254,
   "before": [
    "                if(temp_v1_2!=0 && (float)var_s0<=temp_f24)goto loop_31;",
    "end31:",
@@ -86373,7 +86373,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 382,
+  "line": 384,
   "before": [
    "    f32 temp_f1_2;",
    "    f32 temp_f1;",
@@ -86407,7 +86407,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 386,
+  "line": 388,
   "before": [
    "    void* temp_a0;",
    "    s8 *var_s4;",
@@ -86442,7 +86442,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 392,
+  "line": 394,
   "before": [
    "#if REGION_KOR",
    "    int nb;",
@@ -86478,7 +86478,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 421,
+  "line": 423,
   "before": [
    "    s32 var_v0_2;",
    "    s32 var_v0_3;",
@@ -86510,7 +86510,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 423,
+  "line": 425,
   "before": [
    "    s32 var_v0_4;",
    "    s64 var_v1;",
@@ -86542,7 +86542,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 510,
+  "line": 512,
   "before": [
    "                    temp_f24 = temp_f21 - (var_f23 + temp_f20_2);",
    "                    if (temp_f24 <= 0.0f) {",
@@ -86576,7 +86576,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 515,
+  "line": 517,
   "before": [
    "                    }",
    "#if REGION_KOR",
@@ -86625,7 +86625,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 555,
+  "line": 557,
   "before": [
    "                    var_s0=cFont_GetStringWidth(arg0->font,spC0,var_s2);",
    "                    if(!((float)var_s0<=temp_f24)){var_s0=temp_s1;var_s2--;}",
@@ -86659,7 +86659,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 559,
+  "line": 561,
   "before": [
    "                    temp_v1=*var_s4;",
    "                    if(temp_v1!=0 && (float)var_s0<=temp_f24)goto loop_55;",
@@ -86693,7 +86693,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 596,
+  "line": 598,
   "before": [
    "                      if(temp_v1_3==32 || temp_v1_3==10)break;",
    "                    }",
@@ -86738,7 +86738,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 616,
+  "line": 618,
   "before": [
    "                if (var_s1 != 0) {",
    "                    var_s3 = var_s1 - var_s4;",
@@ -86770,7 +86770,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 621,
+  "line": 623,
   "before": [
    "                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, var_s3);",
    "#endif",
@@ -86804,7 +86804,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 626,
+  "line": 628,
   "before": [
    "                    var_f23 += (f32) var_s0;",
    "#if REGION_PAL || REGION_KOR",
@@ -86863,7 +86863,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 670,
+  "line": 672,
   "before": [
    "                var_s7=temp_v0_8;buflen++;next++;",
    "                *output=var_s4[var_s0];var_s0++;output++;",
@@ -86895,7 +86895,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 672,
+  "line": 674,
   "before": [
    "            }while(var_s0<var_s3);",
    "            }",
@@ -86929,7 +86929,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 685,
+  "line": 687,
   "before": [
    "                        } else {",
    "                            goto loop_76;",
@@ -86965,7 +86965,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
+  "file": "src/Libs/SFOLib/Source/text.c",
   "line": 2,
   "before": [
    "/*"
@@ -86974,14 +86974,14 @@
    " * main/gobj: 2 files, 003D0B90-003D0C10"
   ],
   "new": [
-   " * Libs/SFOLib/Source/text: 6 files, 003D0B90-003D0EF0"
+   " * Libs/SFOLib/Source/text: 16 files, 003CF220-003D0B90"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003D0B90 */",
+   "/* merge_units: begin func_003CF220 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -86989,13 +86989,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003D0B90 */",
+   "/* merge_units: begin func_003CF220 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 28,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1084,
   "before": [
    "            std_list_cText_dtor(b, 0);",
    "        if (del > 0)",
@@ -87026,8 +87026,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 51,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1107,
   "before": [
    "    int size;",
    "    Node3D* prev;",
@@ -87058,8 +87058,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 53,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1109,
   "before": [
    "    Node3D* next;",
    "    char vec[0xC];",
@@ -87075,15 +87075,16 @@
    "#define std_list_deleter_cText_tail(...) ((Node3D *)std_list_deleter_cText_tail(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern Word_003D0C10* std_list_deleter_cText_generic_iterator_ctor_nodeP(Word_003D0C10* w, void* v);",
-   "extern Word_003D0C10* std_list_deleter_cText_generic_iterator_ctor_nodebaseP(Word_003D0C10* w, void* v);",
-   "extern void std_list_cTextAreaPtr_begin(Word_003D0C10* w, void* v);",
-   "extern Word_003D0C10* cLListIterator_cTextAreaPtr_ctor(Word_003D0C10* d, Word_003D0C10* s);",
-   "extern void std_list_cTextAreaPtr_end(Word_003D0C10* w, void* v);",
-   "extern int cString_CStr(void* p);"
+   "#endif /* merge_units */",
+   "Word * std_list_deleter_cText_generic_iterator_ctor_nodeP(); /* merge_units */",
+   "#define std_list_deleter_cText_generic_iterator_ctor_nodeP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodeP(__VA_ARGS__)) /* merge_units */",
+   "",
+   ""
   ],
   "after_new": [
    "extern Word_003D0C10* std_list_deleter_cText_generic_iterator_ctor_nodeP(Word_003D0C10* w, void* v);",
@@ -87095,11 +87096,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 60,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1117,
   "before": [
-   "void * std_list_deleter_cText_tail(); /* merge_units */",
    "#define std_list_deleter_cText_tail(...) ((Node3D *)std_list_deleter_cText_tail(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -87112,15 +87113,16 @@
    "#define std_list_deleter_cText_generic_iterator_ctor_nodeP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodeP(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern Word_003D0C10* std_list_deleter_cText_generic_iterator_ctor_nodebaseP(Word_003D0C10* w, void* v);",
-   "extern void std_list_cTextAreaPtr_begin(Word_003D0C10* w, void* v);",
-   "extern Word_003D0C10* cLListIterator_cTextAreaPtr_ctor(Word_003D0C10* d, Word_003D0C10* s);",
-   "extern void std_list_cTextAreaPtr_end(Word_003D0C10* w, void* v);",
-   "extern int cString_CStr(void* p);",
-   "extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r);"
+   "#endif /* merge_units */",
+   "Word * std_list_deleter_cText_generic_iterator_ctor_nodebaseP(); /* merge_units */",
+   "#define std_list_deleter_cText_generic_iterator_ctor_nodebaseP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodebaseP(__VA_ARGS__)) /* merge_units */",
+   "",
+   ""
   ],
   "after_new": [
    "extern Word_003D0C10* std_list_deleter_cText_generic_iterator_ctor_nodebaseP(Word_003D0C10* w, void* v);",
@@ -87132,11 +87134,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 67,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1125,
   "before": [
-   "Word * std_list_deleter_cText_generic_iterator_ctor_nodeP(); /* merge_units */",
    "#define std_list_deleter_cText_generic_iterator_ctor_nodeP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodeP(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -87149,15 +87151,16 @@
    "#define std_list_deleter_cText_generic_iterator_ctor_nodebaseP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodebaseP(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern void std_list_cTextAreaPtr_begin(Word_003D0C10* w, void* v);",
-   "extern Word_003D0C10* cLListIterator_cTextAreaPtr_ctor(Word_003D0C10* d, Word_003D0C10* s);",
-   "extern void std_list_cTextAreaPtr_end(Word_003D0C10* w, void* v);",
-   "extern int cString_CStr(void* p);",
-   "extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r);",
-   "extern void TextObj_Draw(int c);"
+   "#endif /* merge_units */",
+   "void std_list_cTextAreaPtr_begin(); /* merge_units */",
+   "",
+   "",
+   ""
   ],
   "after_new": [
    "extern void std_list_cTextAreaPtr_begin(Word_003D0C10* w, void* v);",
@@ -87165,15 +87168,15 @@
    "void std_list_cTextAreaPtr_begin(); /* merge_units */",
    "",
    "",
-   "#if 0 /* merge_units */"
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 74,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1133,
   "before": [
-   "Word * std_list_deleter_cText_generic_iterator_ctor_nodebaseP(); /* merge_units */",
    "#define std_list_deleter_cText_generic_iterator_ctor_nodebaseP(...) ((Word_003D0C10 *)std_list_deleter_cText_generic_iterator_ctor_nodebaseP(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -87185,15 +87188,16 @@
    "void std_list_cTextAreaPtr_begin(); /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern Word_003D0C10* cLListIterator_cTextAreaPtr_ctor(Word_003D0C10* d, Word_003D0C10* s);",
-   "extern void std_list_cTextAreaPtr_end(Word_003D0C10* w, void* v);",
-   "extern int cString_CStr(void* p);",
-   "extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r);",
-   "extern void TextObj_Draw(int c);",
-   "extern void std_list_deleter_cText_erase(Word_003D0C10* out, int* size, Word_003D0C10* first, Word_003D0C10* last);"
+   "#endif /* merge_units */",
+   "Word * cLListIterator_cTextAreaPtr_ctor(); /* merge_units */",
+   "#define cLListIterator_cTextAreaPtr_ctor(...) ((Word_003D0C10 *)cLListIterator_cTextAreaPtr_ctor(__VA_ARGS__)) /* merge_units */",
+   "",
+   ""
   ],
   "after_new": [
    "extern Word_003D0C10* cLListIterator_cTextAreaPtr_ctor(Word_003D0C10* d, Word_003D0C10* s);",
@@ -87205,11 +87209,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 80,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1140,
   "before": [
-   "#endif /* merge_units */",
    "void std_list_cTextAreaPtr_begin(); /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -87222,15 +87226,16 @@
    "#define cLListIterator_cTextAreaPtr_ctor(...) ((Word_003D0C10 *)cLListIterator_cTextAreaPtr_ctor(__VA_ARGS__)) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "extern void std_list_cTextAreaPtr_end(Word_003D0C10* w, void* v);",
-   "extern int cString_CStr(void* p);",
-   "extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r);",
-   "extern void TextObj_Draw(int c);",
-   "extern void std_list_deleter_cText_erase(Word_003D0C10* out, int* size, Word_003D0C10* first, Word_003D0C10* last);",
-   "static inline int ne3D(Node3D* n, Word_003D0C10* w) { return n != (Node3D*)w->value; }"
+   "#endif /* merge_units */",
+   "void std_list_cTextAreaPtr_end(); /* merge_units */",
+   "",
+   "",
+   ""
   ],
   "after_new": [
    "extern void std_list_cTextAreaPtr_end(Word_003D0C10* w, void* v);",
@@ -87238,15 +87243,15 @@
    "void std_list_cTextAreaPtr_end(); /* merge_units */",
    "",
    "",
-   "extern int cString_CStr(void* p);"
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 87,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1148,
   "before": [
-   "Word * cLListIterator_cTextAreaPtr_ctor(); /* merge_units */",
    "#define cLListIterator_cTextAreaPtr_ctor(...) ((Word_003D0C10 *)cLListIterator_cTextAreaPtr_ctor(__VA_ARGS__)) /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -87260,25 +87265,25 @@
    ""
   ],
   "after": [
+   "",
    "extern int cString_CStr(void* p);",
+   "#if 0 /* merge_units */",
    "extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r);",
-   "extern void TextObj_Draw(int c);",
-   "extern void std_list_deleter_cText_erase(Word_003D0C10* out, int* size, Word_003D0C10* first, Word_003D0C10* last);",
-   "static inline int ne3D(Node3D* n, Word_003D0C10* w) { return n != (Node3D*)w->value; }",
-   "void cTextSystem_Render(Obj3D* o)"
+   "#endif /* merge_units */",
+   ""
   ],
   "after_new": [
+   "",
    "extern int cString_CStr(void* p);",
+   "#if 0 /* merge_units */",
    "extern void cFont_Display_charP_tRGBAR_float_float_etc(int a0, int a1, void* a2, float x, float y, float z, float p, float q, float r);",
-   "extern void TextObj_Draw(int c);",
-   "extern void std_list_deleter_cText_erase(Word_003D0C10* out, int* size, Word_003D0C10* first, Word_003D0C10* last);",
-   "static inline int ne3D(Node3D* n, Word_003D0C10* w) { return n != (Node3D*)w->value; }",
-   "void cTextSystem_Render(Obj3D* o)"
+   "#endif /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 127,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1198,
   "before": [
    "            TextObj_Draw(m->f8);",
    "    }",
@@ -87309,8 +87314,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/text_2.c",
-  "line": 134,
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 1205,
   "before": [
    "#undef std_list_deleter_cText_generic_iterator_ctor_nodeP /* merge_units */",
    "#undef std_list_deleter_cText_generic_iterator_ctor_nodebaseP /* merge_units */",
@@ -87344,7 +87349,7 @@
    "struct Vec4f; /* merge_units */",
    "#pragma pop /* merge_units */",
    "int cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(struct Obj* self, const char* name, int id, struct Vec4f* v, float a, float b); /* merge_units */",
-   "#define cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(a0, a1, a2, a3, a4, a5) (cTextSystem_Print_charP_cFontR_tRGBAR_float_etc((void *)(a0), (const char *)(a1), (a2), (void *)(a3), (a4), (a5))) /* merge_units */",
+   "",
    "",
    "",
    "void std_list_cTextAreaPtr_end(Iter* out, Tree* t) {",
@@ -87375,10 +87380,9 @@
    "}",
    "",
    "/* Forwards to cTextSystem_Print_charP_cFontR_tRGBAR_float_etc with the object's first word inserted as the third argument. */",
-   "int cTextSystem_Print_charP_tRGBAR_float_float(Word* self, int a1, int a2, float f0, float f1) {",
+   "int cTextSystem_Print_charP_tRGBAR_float_float(Word* self, int a1, int a2, float f0, float f1) { extern int cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(void* self, int a1, int first, int a2, float f0, float f1); /* merge_units */",
    "    return cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(self, a1, self->value, a2, f0, f1);",
    "}",
-   "#undef cTextSystem_Print_charP_cFontR_tRGBAR_float_etc /* merge_units */",
    "static inline void merge_flush_func_003D0D70(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_003D0D70 */",
@@ -87403,20 +87407,19 @@
    "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);",
    "#endif /* merge_units */",
-   "void std_basic_string_char_char_traits_char_ctor_charP(void*, const char*); /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern void std_list_deleter_cText_insert(void* result, void* list, int* where, Entry* entry);",
    "#endif /* merge_units */",
    "void std_list_deleter_cText_insert(void*, void*, void*, void*); /* merge_units */",
-   "#define std_list_deleter_cText_insert(a0, a1, a2, a3) (std_list_deleter_cText_insert((a0), (a1), (void *)(a2), (void *)(a3))) /* merge_units */",
+   "",
    "",
    "extern void* String_Dtor(void* s, short flags);",
    "",
    "/* Appends a named entry (id, vector, two floats) to the object's list. */",
    "int cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(Obj* self, const char* name, int id, Vec4f* v, float a, float b)",
-   "{",
+   "{ extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text); extern void std_list_deleter_cText_insert(void* result, void* list, int* where, Entry* entry); /* merge_units */",
    "    int result;",
    "    int where;",
    "    Entry entry;",
@@ -87432,8 +87435,6 @@
    "    std_list_deleter_cText_insert(&result, &self->list, &where, &entry);",
    "    String_Dtor(&entry.name, 0);",
    "}",
-   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
-   "#undef std_list_deleter_cText_insert /* merge_units */",
    "static inline void merge_flush_gobj_3D0E40(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end gobj_3D0E40 */",
@@ -87451,20 +87452,17 @@
    "#if 0 /* merge_units */",
    "extern void std_basic_string_char_char_traits_char_ctor_charP(Str3D* s, const char* c);",
    "#endif /* merge_units */",
-   "#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
+   "",
    "extern void* String_Dtor(void* s, short d);",
-   "#endif /* merge_units */",
-   "#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "extern void std_list_deleter_cText_insert(Word* out, void* list, Word* pos, Ent3D* e);",
    "#endif /* merge_units */",
-   "#define std_list_deleter_cText_insert(a0, a1, a2, a3) (std_list_deleter_cText_insert((void *)(a0), (a1), (void *)(a2), (void *)(a3))) /* merge_units */",
+   "",
    "",
    "void cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(char* o, const char* name, int i, V4_EF0* v, int a, int b)",
-   "{",
+   "{ extern void std_basic_string_char_char_traits_char_ctor_charP(Str3D* s, const char* c); extern void std_list_deleter_cText_insert(Word* out, void* list, Word* pos, Ent3D* e); /* merge_units */",
    "    Ent3D e;",
    "    Word out;",
    "    Word pos;",
@@ -87480,15 +87478,16 @@
    "    std_list_deleter_cText_insert(&out, o + 4, &pos, &e);",
    "    String_Dtor(&e.name, 0);",
    "}",
-   "#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */",
-   "#undef String_Dtor /* merge_units */",
-   "#undef std_list_deleter_cText_insert /* merge_units */",
    "static inline void merge_flush_gobj_3D0EF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end gobj_3D0EF0 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   ""
+  ],
+  "after_new": [
+   ""
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/texture.c",
@@ -401952,7 +401951,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 824,
+  "line": 814,
   "before": [
    "                        break;",
    "                }",
@@ -401986,7 +401985,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 831,
+  "line": 821,
   "before": [
    "            cnt = next ? KOR_003F6520(p, next) : 1;",
    "#else",
@@ -402018,7 +402017,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 836,
+  "line": 826,
   "before": [
    "                cnt = strlen(p) + 1;",
    "#endif",
@@ -402052,7 +402051,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 840,
+  "line": 830,
   "before": [
    "                p = next;",
    "                x += wd;",
@@ -402086,7 +402085,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 847,
+  "line": 837,
   "before": [
    "                int i;",
    "#endif",
@@ -402120,7 +402119,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 851,
+  "line": 841,
   "before": [
    "                    if (!(x + cFont_GetStringWidth(t->font, p, i + 1) < right))",
    "                        break;",
@@ -402152,7 +402151,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 853,
+  "line": 843,
   "before": [
    "#if REGION_KOR",
    "                    q += KOR_003F63C0(q);",
@@ -402187,7 +402186,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 862,
+  "line": 852,
   "before": [
    "#endif",
    "                p = q;",

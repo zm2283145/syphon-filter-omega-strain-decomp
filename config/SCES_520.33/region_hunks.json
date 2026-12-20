@@ -4081,7 +4081,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 106,
+  "line": 113,
   "before": [
    "    int temp_f0;",
    "    void* temp_a0;",
@@ -4115,7 +4115,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 178,
+  "line": 190,
   "before": [
    "            if (temp_f24 <= 0.0f) {",
    "                var_f23 += temp_f20;",
@@ -4168,7 +4168,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 214,
+  "line": 251,
   "before": [
    "                if(!((float)var_s0<=temp_f24)){var_s0=temp_s1_2;var_s2--;}",
    "check31:",
@@ -4200,7 +4200,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 350,
+  "line": 387,
   "before": [
    "    f32 temp_f0;",
    "    void* temp_a0;",
@@ -4234,7 +4234,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 466,
+  "line": 514,
   "before": [
    "                        var_f23 += temp_f20_2;",
    "                        Libc_Strcpy(spC0, D_004BD310);",
@@ -4279,7 +4279,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 487,
+  "line": 553,
   "before": [
    "loop_55:",
    "                    if(temp_v1==10)goto end55;",
@@ -4311,7 +4311,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 491,
+  "line": 557,
   "before": [
    "                    var_s0=cFont_GetStringWidth(arg0->font,spC0,var_s2);",
    "                    if(!((float)var_s0<=temp_f24)){var_s0=temp_s1;var_s2--;}",
@@ -4345,7 +4345,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 542,
+  "line": 622,
   "before": [
    "                }",
    "                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, var_s3);",
@@ -4379,7 +4379,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 564,
+  "line": 673,
   "before": [
    "                *output=var_s4[var_s0];var_s0++;output++;",
    "            }while(var_s0<var_s3);",
@@ -4413,7 +4413,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 568,
+  "line": 259,
   "before": [
    "                } else {",
    "block_102:",
@@ -4445,7 +4445,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 718,
+  "line": 825,
   "before": [
    "            else",
    "                cnt = strlen(p) + 1;",
@@ -4479,7 +4479,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 733,
+  "line": 482,
   "before": [
    "                }",
    "                p = q;",
@@ -4513,7 +4513,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/text.c",
-  "line": 737,
+  "line": 856,
   "before": [
    "            if (next && *next == '\\n')",
    "                break;",

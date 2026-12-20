@@ -205603,15 +205603,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 156,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 975,
   "before": [
-   "void * std_vector_pod_int_data(); /* merge_units */",
-   "#define std_vector_pod_int_data(...) ((int * *)std_vector_pod_int_data(__VA_ARGS__)) /* merge_units */",
    "",
-   "extern unsigned char D_005721C0;",
+   "#if 0 /* merge_units */",
    "extern unsigned char g_IsMultiplayer;",
-   "extern char D_004DAF10[];"
+   "#endif /* merge_units */",
+   "#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */",
+   ""
   ],
   "old": [],
   "new": [
@@ -205620,6 +205620,7 @@
    "static inline int** DataP_1C90(PtrVec* v) { return (int**)&v->data; }",
    "#define ITEM_1C90(self, i) ((*DataP_1C90(&(self)->items))[i])",
    "#else",
+   "",
    "#undef ITEM_1C90 /* merge_units */",
    "#define ITEM_1C90(self, i) ((self)->items.data[i])",
    "#endif"
@@ -205630,7 +205631,7 @@
    "#pragma push",
    "#pragma opt_strength_reduction off",
    "int cHotbox_HandleInteract(Obj_1C90* self, int arg)",
-   "{"
+   "{ extern void cGOBJTriggerEventMsg_ctor(Msg_1C90* m, int type, int a, int b, Obj_1C90* src); extern int QueueMessage_cMessageR_cSystemP_int(Msg_1C90*, void*, int); /* merge_units */"
   ],
   "after_new": [
    "static inline unsigned char IsLocal_1C90(void) { unsigned char v; if (g_IsMultiplayer) v = D_005721C0; else v = 1; return v; }",
@@ -205638,12 +205639,12 @@
    "#pragma push",
    "#pragma opt_strength_reduction off",
    "int cHotbox_HandleInteract(Obj_1C90* self, int arg)",
-   "{"
+   "{ extern void cGOBJTriggerEventMsg_ctor(Msg_1C90* m, int type, int a, int b, Obj_1C90* src); extern int QueueMessage_cMessageR_cSystemP_int(Msg_1C90*, void*, int); /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 179,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 999,
   "before": [
    "    case 8:",
    "    for (i = 0; i < self->items.count; i++) {",
@@ -205676,8 +205677,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 182,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1002,
   "before": [
    "        cGOBJTriggerEventMsg_ctor(&m, 4, self->f94, arg, self);",
    "        if (g_IsMultiplayer) {",
@@ -205710,8 +205711,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 191,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1011,
   "before": [
    "            }",
    "            if (self->f90 == 0x12 || owned)",
@@ -205744,7 +205745,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_3.c",
+  "file": "src/SFOGame/Source/hotbox_2.c",
   "line": 2,
   "before": [
    "/*"
@@ -205753,7 +205754,7 @@
    " * SFOGame/Source/hotbox: 2 files, 00170DB0-00170E20"
   ],
   "new": [
-   " * SFOGame/Source/hotbox: 4 files, 00170DB0-00171020"
+   " * SFOGame/Source/hotbox: 29 files, 00170DB0-00171B30"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -205773,7 +205774,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_3.c",
+  "file": "src/SFOGame/Source/hotbox_2.c",
   "line": 55,
   "before": [
    "extern char D_0049C878[];",
@@ -205805,7 +205806,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_3.c",
+  "file": "src/SFOGame/Source/hotbox_2.c",
   "line": 57,
   "before": [
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
@@ -205824,25 +205825,25 @@
    ""
   ],
   "after": [
+   "",
    "void nGobjManager_AddGOBJ(void* o);",
+   "#if 0 /* merge_units */",
    "void cHotbox_AddTarget(HotboxH* h, void* o);",
-   "HotboxH* cHotboxMan_CreateInteractBox(void* unused, void* o, int flag, int big);",
-   "}",
-   "static inline V4H& Zero()",
-   "{"
+   "#endif /* merge_units */",
+   "struct cHotbox; /* merge_units */"
   ],
   "after_new": [
+   "",
    "void nGobjManager_AddGOBJ(void* o);",
+   "#if 0 /* merge_units */",
    "void cHotbox_AddTarget(HotboxH* h, void* o);",
-   "HotboxH* cHotboxMan_CreateInteractBox(void* unused, void* o, int flag, int big);",
-   "}",
-   "static inline V4H& Zero()",
-   "{"
+   "#endif /* merge_units */",
+   "struct cHotbox; /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_3.c",
-  "line": 111,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 119,
   "before": [
    "    }",
    "    nGobjManager_AddGOBJ(h);",
@@ -205856,26 +205857,29 @@
    "#undef cLList_cHotboxPtr_PushBackActual /* merge_units */"
   ],
   "after": [
-   "static inline void merge_flush_func_00170E20(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00170E20 */"
-  ],
-  "after_new": [
+   "#undef cHotbox_AddTarget /* merge_units */",
    "static inline void merge_flush_func_00170E20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00170E20 */",
    "",
-   "/* merge_units: begin func_00171020 */",
-   "#pragma push /* merge_units */"
+   "/* merge_units: begin func_00171020 */"
+  ],
+  "after_new": [
+   "#undef cHotbox_AddTarget /* merge_units */",
+   "static inline void merge_flush_func_00170E20(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00170E20 */",
+   "",
+   "/* merge_units: begin func_00171020 */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_3.c",
-  "line": 115,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 124,
   "before": [
-   "    return h;",
    "}",
    "#undef cLList_cHotboxPtr_PushBackActual /* merge_units */",
+   "#undef cHotbox_AddTarget /* merge_units */",
    "static inline void merge_flush_func_00170E20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00170E20 */"
@@ -205918,6 +205922,7 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "typedef struct Obj {",
    "    char pad[0x70];",
    "    Bounds b;",
@@ -205933,12 +205938,26 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00171050 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_001710A0 */",
+   "#pragma push /* merge_units */",
+   "/* 001710A0 @unnamed@hotbox_cc@::CalculateInteractBoxDimensionsAndLocation(const cGOBJ*, bool) */",
+   "#pragma cplusplus on",
+   ""
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_001710A0 */",
+   "#pragma push /* merge_units */",
+   "/* 001710A0 @unnamed@hotbox_cc@::CalculateInteractBoxDimensionsAndLocation(const cGOBJ*, bool) */",
+   "#pragma cplusplus on",
+   ""
+  ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 293,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1126,
   "before": [
    "",
    "",
@@ -205955,6 +205974,7 @@
    "static inline T171**& Items171(A171* v) { return v->data; }",
    "#define ITEMS171(o) Items171((A171*)&(o)->pad[0x60])",
    "#else",
+   "",
    "#undef ITEMS171 /* merge_units */",
    "#define ITEMS171(o) ((o)->items)",
    "#endif"
@@ -205977,8 +205997,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 314,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1148,
   "before": [
    "                if (ev) id = cNetObj_GetOwner((ev)->fc); \\",
    "                cMessage_ctor_cMessageNameR(&mi, g_cDisableMsgClass); \\",
@@ -206011,8 +206031,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 322,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1156,
   "before": [
    "                cMessage_dtor(&mi, 0); \\",
    "            } else { \\",
@@ -398629,8 +398649,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 439,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1275,
   "before": [
    "#include \"cmessage.h\"",
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
@@ -398663,10 +398683,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 476,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1316,
   "before": [
-   "#define D_004FFBD4 (*(int*)&D_004FFBD4) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -398679,6 +398699,8 @@
    "static inline int** HotboxDataPtr(PtrVec* v) { return &v->data; }",
    "#define HOTBOX_TARGETS(v) (*HotboxDataPtr(&(v)))",
    "#else",
+   "",
+   "#undef HOTBOX_TARGETS /* merge_units */",
    "#define HOTBOX_TARGETS(v) ((v).data)",
    "#endif"
   ],
@@ -398700,8 +398722,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 523,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1365,
   "before": [
    "        }",
    "        var_s4 = 0;",
@@ -398740,8 +398762,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 535,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1377,
   "before": [
    "                flags = 0x40;",
    "                kind = 1;",
@@ -398775,8 +398797,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 567,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1409,
   "before": [
    "        goto done;",
    "    case 3:",
@@ -398809,8 +398831,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 580,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1422,
   "before": [
    "        break;",
    "    case 4:",
@@ -398843,8 +398865,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 678,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1520,
   "before": [
    "        cMessage_dtor(&sp1A0, 0);",
    "        break;",
@@ -398860,18 +398882,18 @@
   "after": [
    "",
    "#pragma pop",
+   "#undef D_004D9940 /* merge_units */",
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "#undef cEnvMan_SetCurrent /* merge_units */",
-   "#undef D_004EE698 /* merge_units */",
-   "#undef D_004FFBD4 /* merge_units */"
+   "#undef D_004EE698 /* merge_units */"
   ],
   "after_new": [
    "",
    "#pragma pop",
+   "#undef D_004D9940 /* merge_units */",
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
    "#undef cEnvMan_SetCurrent /* merge_units */",
-   "#undef D_004EE698 /* merge_units */",
-   "#undef D_004FFBD4 /* merge_units */"
+   "#undef D_004EE698 /* merge_units */"
   ]
  },
  {

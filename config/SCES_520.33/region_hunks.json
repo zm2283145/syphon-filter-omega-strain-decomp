@@ -35177,8 +35177,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 439,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1275,
   "before": [
    "#include \"cmessage.h\"",
    "#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */",
@@ -35212,8 +35212,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hotbox_4.c",
-  "line": 444,
+  "file": "src/SFOGame/Source/hotbox_2.c",
+  "line": 1280,
   "before": [
    "struct TeleportMsg { CMSG_HEADER; signed char mode; char pad25[0xB]; float matrix[16]; } __attribute__((aligned(16)));",
    "#if REGION_PAL",
@@ -35231,16 +35231,16 @@
    "#if 0 /* merge_units */",
    "void cEnvMan_SetCurrent(int,void*);",
    "#endif /* merge_units */",
-   "#define cEnvMan_SetCurrent(a0, a1) (cEnvMan_SetCurrent((void *)(a0), (int)(a1))) /* merge_units */",
-   ""
+   "namespace mu_func_00172400 { extern \"C\" void cEnvMan_SetCurrent(int,void*); } /* merge_units */",
+   "#define cEnvMan_SetCurrent mu_func_00172400::cEnvMan_SetCurrent /* merge_units */"
   ],
   "after_new": [
    "extern \"C\" {",
    "#if 0 /* merge_units */",
    "void cEnvMan_SetCurrent(int,void*);",
    "#endif /* merge_units */",
-   "#define cEnvMan_SetCurrent(a0, a1) (cEnvMan_SetCurrent((void *)(a0), (int)(a1))) /* merge_units */",
-   ""
+   "namespace mu_func_00172400 { extern \"C\" void cEnvMan_SetCurrent(int,void*); } /* merge_units */",
+   "#define cEnvMan_SetCurrent mu_func_00172400::cEnvMan_SetCurrent /* merge_units */"
   ]
  },
  {

@@ -2343,17 +2343,6 @@
       "D_004D9760"
     ]
   },
-  "SFOGame/Source/hotbox_4": {
-    "merge_data/d_0049C890": [
-      "@245"
-    ],
-    "merge_data/d_0049C8E0": [
-      "@375"
-    ],
-    "merge_data/d_004D9AC0": [
-      "D_004D9AC0"
-    ]
-  },
   "SFOGame/Source/human_3": {
     "merge_data/d_0049DBE0": [
       "@1357"
@@ -4621,6 +4610,20 @@
     ],
     "merge_data/d_004D9960": [
       "D_004D9960"
+    ]
+  },
+  "SFOGame/Source/hotbox_2": {
+    "merge_data/d_0049C890": [
+      "@1170"
+    ],
+    "merge_data/d_0049C8E0": [
+      "@1300"
+    ],
+    "merge_data/d_004D99A0": [
+      "D_004D99A0"
+    ],
+    "merge_data/d_004D9AC0": [
+      "D_004D9AC0"
     ]
   }
 }

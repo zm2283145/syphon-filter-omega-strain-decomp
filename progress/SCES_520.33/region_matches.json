@@ -429,7 +429,7 @@
   {
    "name": "cHotbox_HandleEnter",
    "symbol": "cHotbox_HandleEnter",
-   "unit": "SFOGame/Source/hotbox_4",
+   "unit": "SFOGame/Source/hotbox_2",
    "region_address": "0x00170E70",
    "us_address": "0x00172400",
    "size": 1324,
@@ -5242,6 +5242,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/hotbox_2",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/hud",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -7474,14 +7480,14 @@
   {
    "region_address": "0x004A3970",
    "size": 76,
-   "unit": "SFOGame/Source/hotbox_4",
+   "unit": "SFOGame/Source/hotbox_2",
    "owner": "cHotbox_HandleExit",
    "align": 16
   },
   {
    "region_address": "0x004A39C0",
    "size": 76,
-   "unit": "SFOGame/Source/hotbox_4",
+   "unit": "SFOGame/Source/hotbox_2",
    "owner": "cHotbox_HandleEnter",
    "align": 16
   },

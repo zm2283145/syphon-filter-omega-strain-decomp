@@ -1349,7 +1349,6 @@
   "SFOGame/Source/npc_2": "cwps2-3.0b38",
   "SFOGame/Source/npc_3": "cwps2-3.0b38",
   "SFOGame/Source/path": "cwps2-3.0b38",
-  "SFOGame/Source/hotbox_4": "cwps2-3.0b38",
   "SFOGame/Source/human_3": "cwps2-3.0b38",
   "SFOGame/Source/human_4": "cwps2-3.0b38",
   "SFOGame/Source/human_5": "cwps2-3.0b38",
@@ -1450,7 +1449,6 @@
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38",
   "SFOGame/Source/human_18": "cwps2-3.0b38",
-  "SFOGame/Source/hotbox_3": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionList": "cwps2-3.0b38",
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b50",
@@ -1493,5 +1491,6 @@
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2": "cwps2-3.0b38",
   "SFOGame/Source/AgentData_2": "cwps2-3.0b50",
   "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
-  "SFOGame/Source/game_3": "cwps2-3.0b50"
+  "SFOGame/Source/game_3": "cwps2-3.0b50",
+  "SFOGame/Source/hotbox_2": "cwps2-3.0b38"
 }

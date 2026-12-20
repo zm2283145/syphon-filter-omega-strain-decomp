@@ -59,10 +59,10 @@ class CompilerSelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "unknown C unit"):
             configure.compiler_overrides(self.config, self.subs)
 
-    def test_gcc_override_rejected(self):
-        self.write_overrides({"lib/example": "cwps2-3.04"})
-        with self.assertRaisesRegex(SystemExit, "GCC unit"):
-            configure.compiler_overrides(self.config, self.subs)
+    def test_metrowerks_override_on_library_unit(self):
+        overrides = {"lib/example": "cwps2-3.04"}
+        self.write_overrides(overrides)
+        self.assertEqual(configure.compiler_overrides(self.config, self.subs), overrides)
 
     def test_eegcc_override_on_gcc_unit(self):
         overrides = {"lib/example": "ee-gcc2.96"}

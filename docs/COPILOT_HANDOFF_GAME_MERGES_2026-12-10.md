@@ -1,5 +1,16 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Allow Metrowerks library units; move 139 loose main/func_ library functions into their libraries (claude-merge-7)
+
+Library units may now name a Metrowerks build in
+config/compiler_overrides.json (configure.py builds such a src/lib/ unit
+with that CodeWarrior build instead of EE-GCC; owner decision 2026-12-20).
+With that, the 139 top-level src/main/func_*.c units that sit between the
+units of one library (medius 132 with neighbours, libkernl, libgraph,
+libgcc, sprintf, lgaud) move into that library's folder as per-function
+units and keep the Metrowerks build they were matched with. Objects, link
+order and the report measures are unchanged.
+
 ## SFOLobby_Account parts joined (claude-merge-7)
 
 Libs/SFOLobby/SFOLobby/SFOLobby_Account: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

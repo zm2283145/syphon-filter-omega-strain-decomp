@@ -198,11 +198,11 @@ def compiler_overrides(path, subs):
     for name in overrides:
         if name not in units:
             sys.exit(f"{path}: compiler override names unknown C unit {name}")
-        is_gcc = overrides[name].startswith("ee-gcc")
-        if name.startswith("lib/") != is_gcc:
-            if is_gcc:
-                sys.exit(f"{path}: cannot assign an EE-GCC compiler to Metrowerks unit {name}")
-            sys.exit(f"{path}: cannot assign a Metrowerks compiler to GCC unit {name}")
+        # src/lib/ units default to EE-GCC, but a library unit may name a Metrowerks
+        # build (code that sits between a library's objects but was built with
+        # CodeWarrior); a game unit never takes EE-GCC.
+        if overrides[name].startswith("ee-gcc") and not name.startswith("lib/"):
+            sys.exit(f"{path}: cannot assign an EE-GCC compiler to Metrowerks unit {name}")
     return overrides
 
 
@@ -257,7 +257,7 @@ def same_invocation(path, subs, overrides):
         for other in [name, *earlier]:
             if other not in units or data_only(other):
                 sys.exit(f"{path}: unknown C unit {other}")
-            if other.startswith("lib/"):
+            if other.startswith("lib/") and overrides.get(other, "ee-gcc").startswith("ee-gcc"):
                 sys.exit(f"{path}: {other} is an EE-GCC unit; only Metrowerks units share an invocation")
             if overrides.get(other) != overrides.get(name):
                 sys.exit(f"{path}: {other} is not built with the same compiler as {name}")
@@ -586,7 +586,7 @@ def main():
             elif text_tail is not None:
                 link = Path("build") / "src" / (name + ".link.o")
                 relinks.append((obj, link, text_tail, None))
-            c_units.append((src, out, target_s, target, "gcc" if name.startswith("lib/") else "cc",
+            c_units.append((src, out, target_s, target, "gcc" if name.startswith("lib/") and overrides.get(name, "ee-gcc").startswith("ee-gcc") else "cc",
                             next(a for a in (16, 8, 4) if (start + 0x100000) % a == 0), vram))
             link_objs.append(link)
             units.append({"name": name, "target_path": str(target).replace("\\", "/"),

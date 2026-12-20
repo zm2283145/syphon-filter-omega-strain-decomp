@@ -1,5 +1,13 @@
 # Game source consolidation handoff · December 10, 2026
 
+## guiManager in fewer files after declaration fixes (claude-merge-7)
+
+cMemMan/GuiManager declarations that only the Korean branch of
+GuiManager_ConstructGui made (GuiScreenList, the
+GuiManager_ConstructWidget_charP_GuiWidgetP prototype, D_004BF138) now
+stand before the #if: merge_units drops later repeats without looking at
+the #if around the first one, so the US branch lost them in the joined file.
+
 ## guiWidget in fewer files after declaration fixes (claude-merge-7)
 
 The Korean region_hunks.json records for guiWidget_2.c / guiWidget_3.c that

@@ -805,7 +805,6 @@
   "Libs/SFOLib/Source/NetObj_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MemCard": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_manager": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/guiManager": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/DeactivateMsg": "cwps2-3.0b38",
@@ -1443,7 +1442,6 @@
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/guiManager_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
@@ -1477,5 +1475,6 @@
   "lib/medius/medius_66": "ee-gcc2.96",
   "lib/medius/medius_67": "ee-gcc2.96",
   "lib/libkernl/libkernl_13": "ee-gcc2.9-991111",
-  "Libs/SFOLib/Source/guiWidget_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/guiWidget_2": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/guiManager": "cwps2-3.0b38"
 }

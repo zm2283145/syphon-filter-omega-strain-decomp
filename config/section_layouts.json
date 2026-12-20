@@ -4195,21 +4195,6 @@
       "D_004DAD20"
     ]
   },
-  "Libs/SFOLib/Source/guiManager_2": {
-    "merge_data/d_004940F0": [
-      "dat_004940F0",
-      "dat_004940F8"
-    ],
-    "merge_data/d_004BF148": [
-      "@326"
-    ],
-    "merge_data/d_004BF180": [
-      "D_004BF180"
-    ],
-    "merge_data/d_004BF190": [
-      "@33"
-    ]
-  },
   "Libs/SFOLib/Source/MovieSubtitles": {
     "merge_data/d_004BEEA8": [
       "D_004BEEA8",
@@ -4632,6 +4617,24 @@
     ],
     "merge_data/d_004E0C00": [
       "D_004E0C00"
+    ]
+  },
+  "Libs/SFOLib/Source/guiManager": {
+    "merge_data/d_004940F0": [
+      "dat_004940F0",
+      "dat_004940F8"
+    ],
+    "merge_data/d_004BF0A0": [
+      "D_004BF0A0"
+    ],
+    "merge_data/d_004BF148": [
+      "@625"
+    ],
+    "merge_data/d_004BF180": [
+      "D_004BF180"
+    ],
+    "merge_data/d_004BF190": [
+      "@350"
     ]
   }
 }

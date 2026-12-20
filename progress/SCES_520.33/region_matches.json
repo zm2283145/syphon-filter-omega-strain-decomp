@@ -4528,12 +4528,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/guiManager_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/guiTextEditWidget",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -12451,14 +12445,14 @@
   {
    "region_address": "0x004C8B98",
    "size": 7,
-   "unit": "Libs/SFOLib/Source/guiManager_2",
+   "unit": "Libs/SFOLib/Source/guiManager",
    "owner": "GuiManager_ConstructWidget_cHogFileR_charP_GuiWidgetP",
    "align": 8
   },
   {
    "region_address": "0x004C8BE0",
    "size": 10,
-   "unit": "Libs/SFOLib/Source/guiManager_2",
+   "unit": "Libs/SFOLib/Source/guiManager",
    "owner": "GuiWidget_GetClassName",
    "align": 8
   },

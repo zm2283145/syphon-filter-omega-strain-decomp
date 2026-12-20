@@ -376,7 +376,6 @@ segments:
       - [0x0810D0, c, main/func_001810D0]
       - [0x0811C0, c, main/func_001811C0]
       - [0x081260, c, SFOGame/Source/gameCamera_2]
-      - [0x081270, c, SFOGame/Source/gameCamera_4]
       - [0x0815A0, c, main/func_001815A0]
       - [0x0815E0, c, main/func_001815E0]
       - [0x081CB0, c, main/func_00181CB0]

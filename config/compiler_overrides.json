@@ -611,7 +611,6 @@
   "main/func_00102510": "cwps2-3.0b38",
   "main/func_001025D0": "cwps2-3.0b50",
   "lib/func_00352C30": "ee-gcc2.96",
-  "SFOGame/Source/gameCamera_4": "cwps2-3.0b38",
   "lib/medius/medius_3039B8": "ee-gcc2.96",
   "lib/medius/medius_3043E8": "ee-gcc2.96",
   "lib/func_002BADC0": "ee-gcc2.96-G0",
@@ -1491,5 +1490,6 @@
   "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
   "SFOGame/Source/game_3": "cwps2-3.0b50",
   "SFOGame/Source/hotbox_2": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision_2": "cwps2-3.0b38"
+  "SFOGame/Source/humanCollision_2": "cwps2-3.0b38",
+  "SFOGame/Source/gameCamera_2": "cwps2-3.0b38"
 }

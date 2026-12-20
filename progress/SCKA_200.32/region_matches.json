@@ -6486,7 +6486,7 @@
   {
    "name": "cDME_CreateLobby",
    "symbol": "cDME_CreateLobby",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x004502E0",
    "us_address": "0x00429510",
    "size": 196,
@@ -6495,7 +6495,7 @@
   {
    "name": "cDME_SvrResponseCallback",
    "symbol": "cDME_SvrResponseCallback",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x00450430",
    "us_address": "0x00429660",
    "size": 260,
@@ -6504,7 +6504,7 @@
   {
    "name": "cDME_RemoteClientDisconnectCallback",
    "symbol": "cDME_RemoteClientDisconnectCallback",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x004506F0",
    "us_address": "0x00429920",
    "size": 380,
@@ -6513,7 +6513,7 @@
   {
    "name": "cDME_HostChangeCallback",
    "symbol": "cDME_HostChangeCallback",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x00450870",
    "us_address": "0x00429A60",
    "size": 124,
@@ -6522,7 +6522,7 @@
   {
    "name": "DME_Update",
    "symbol": "DME_Update",
-   "unit": "Libs/SFOLib/Source/DME_5",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x00450B90",
    "us_address": "0x00429D30",
    "size": 1108,
@@ -6531,7 +6531,7 @@
   {
    "name": "cDME_JoinGame",
    "symbol": "cDME_JoinGame",
-   "unit": "Libs/SFOLib/Source/DME_5",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x00451050",
    "us_address": "0x0042A1B0",
    "size": 980,
@@ -6540,7 +6540,7 @@
   {
    "name": "cDME_Init",
    "symbol": "cDME_Init",
-   "unit": "Libs/SFOLib/Source/DME_7",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x00451E10",
    "us_address": "0x0042AF00",
    "size": 188,
@@ -6549,7 +6549,7 @@
   {
    "name": "cDME_Init_PreLobby",
    "symbol": "cDME_Init_PreLobby",
-   "unit": "Libs/SFOLib/Source/DME_7",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x00451F10",
    "us_address": "0x0042B000",
    "size": 176,
@@ -6558,7 +6558,7 @@
   {
    "name": "cDME_ExitGame",
    "symbol": "cDME_ExitGame",
-   "unit": "Libs/SFOLib/Source/DME_7",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x00452130",
    "us_address": "0x0042B230",
    "size": 156,
@@ -6892,13 +6892,7 @@
  "region_only": [
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/DME_3",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/DME_7",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -15818,21 +15812,21 @@
   {
    "region_address": "0x004CF1A0",
    "size": 7,
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "owner": "cDME_CreateLobby",
    "align": 8
   },
   {
    "region_address": "0x004CF1A8",
    "size": 13,
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "owner": "DME_OnConnectResult",
    "align": 8
   },
   {
    "region_address": "0x004CF1E0",
    "size": 19,
-   "unit": "Libs/SFOLib/Source/DME_5",
+   "unit": "Libs/SFOLib/Source/DME",
    "owner": "DME_Update",
    "align": 16
   },

@@ -285,10 +285,14 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 412,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 459,
   "before": [
    "extern unsigned char D_00572418[];  /* per-client \"disconnected\" flags */",
+   "#endif /* merge_units */",
+   "extern char D_00572418 []; /* merge_units */",
+   "#define D_00572418 (*(unsigned char (*)[])&D_00572418) /* merge_units */",
+   "",
    "extern int g_DmeClientLevelInfo[];",
    "extern unsigned char D_005721C0;   /* this machine is the host */",
    "extern int snprintf(char* buf, int n, const char* fmt, ...);",
@@ -297,13 +301,13 @@
   ],
   "old": [],
   "new": [
-   "#if REGION_PAL",
+   "#if REGION_PAL || REGION_KOR",
    "extern unsigned char D_pal_0057D440;",
    "extern char D_pal_0057D450[16];",
    "extern char D_pal_0057D460[0x80];",
    "extern char D_pal_004C9420[];",
    "extern char D_pal_004C9430[];",
-   "extern char* nGlobalization_GetString_charP(char* key);",
+   "extern char* nGlobalization_GetString_charP(const char* key);",
    "#endif"
   ],
   "after": [
@@ -324,8 +328,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 450,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 496,
   "before": [
    "    int slot;",
    "    unsigned char ok;",
@@ -363,8 +367,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 468,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 514,
   "before": [
    "            snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));",
    "            D_pal_0057D440 = 1;",
@@ -395,8 +399,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 500,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 556,
   "before": [
    "",
    "",
@@ -407,22 +411,17 @@
   ],
   "old": [],
   "new": [
-   "#if REGION_PAL",
-   "extern unsigned char D_pal_0057D440;",
-   "extern char D_pal_0057D450[16];",
-   "extern char D_pal_0057D460[0x80];",
-   "extern char D_pal_004C9420[];",
-   "extern char D_pal_004C9430[];",
-   "extern char* nGlobalization_GetString_charP(char* key);",
+   "#if REGION_PAL || REGION_KOR",
+   "",
    "#endif"
   ],
   "after": [
    "void cDME_HostChangeCallback(void)",
    "{",
    "    D_00572410 = 1;",
-   "    D_005721D8 = 1;",
-   "    snprintf(D_005721E0, 16, D_004BF9D0);",
-   "}"
+   "#if REGION_PAL",
+   "    if (!D_pal_0057D440) {",
+   "        D_005721D8 = 1;"
   ],
   "after_new": [
    "void cDME_HostChangeCallback(void)",
@@ -434,11 +433,9 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 517,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 562,
   "before": [
-   "extern char D_pal_004C9430[];",
-   "extern char* nGlobalization_GetString_charP(char* key);",
    "#endif",
    "void cDME_HostChangeCallback(void)",
    "{",
@@ -459,6 +456,8 @@
    "    D_005721D8 = 1;",
    "    snprintf(D_005721E0, 16, D_004BF9D0);",
    "}",
+   "#undef D_00572410 /* merge_units */",
+   "#undef D_005721D8 /* merge_units */",
    "#undef D_005721E0 /* merge_units */",
    "static inline void merge_flush_func_00429A60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
@@ -468,13 +467,15 @@
    "    snprintf(D_005721E0, 16, D_004BF9D0);",
    "#endif",
    "}",
+   "#undef D_00572410 /* merge_units */",
+   "#undef D_005721D8 /* merge_units */",
    "#undef D_005721E0 /* merge_units */",
    "static inline void merge_flush_func_00429A60(void) {} /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_3.c",
-  "line": 535,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 580,
   "before": [
    "        snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));",
    "        D_pal_0057D440 = 1;",
@@ -489,6 +490,8 @@
   ],
   "after": [
    "}",
+   "#undef D_00572410 /* merge_units */",
+   "#undef D_005721D8 /* merge_units */",
    "#undef D_005721E0 /* merge_units */",
    "static inline void merge_flush_func_00429A60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -497,6 +500,8 @@
   ],
   "after_new": [
    "}",
+   "#undef D_00572410 /* merge_units */",
+   "#undef D_005721D8 /* merge_units */",
    "#undef D_005721E0 /* merge_units */",
    "static inline void merge_flush_func_00429A60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -505,8 +510,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 123,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 798,
   "before": [
    "void NetGetClientStatus(unsigned int* out, int net, int i);",
    "void NetGetClientBufferStatus(int net, int i, int* a, int* b, int* c, int* d);",
@@ -517,13 +522,8 @@
   ],
   "old": [],
   "new": [
-   "#if REGION_PAL",
-   "extern unsigned char D_pal_0057D440;",
-   "extern char D_pal_0057D450[16];",
-   "extern char D_pal_0057D460[0x80];",
-   "extern char D_pal_004C9420[];",
-   "extern char D_pal_004C9430[];",
-   "extern char* nGlobalization_GetString_charP(char* key);",
+   "#if REGION_PAL || REGION_KOR",
+   "",
    "#endif"
   ],
   "after": [
@@ -544,15 +544,15 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 139,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 809,
   "before": [
    "static inline void NetBusyEnter(void) { if (!D_005723C8) D_005723C8 = 1; }",
    "static inline void NetBusyLeave(void) { D_005723C8 = 0; }",
    "/* Called from the DME thread: sends pending NetLevelInfoMsgs, records pings,",
    "   pumps the network and checks for dropped connections; also updates the lobby. */",
    "int DME_Update(void)",
-   "{"
+   "{ extern void cMessage_ctor_cMessageNameR(NetLevelInfoMsg* m, void* type); /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -578,8 +578,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 164,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 834,
   "before": [
    "            m.vt = D_004E1180;",
    "            m.value = v;",
@@ -612,8 +612,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 171,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 841,
   "before": [
    "            }",
    "            D_00572428[i] = -1;",
@@ -646,8 +646,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 175,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 845,
   "before": [
    "        }",
    "    }",
@@ -678,8 +678,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 180,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 850,
   "before": [
    "    { int* p1 = &g1; int* p2 = &g2; } /* two unused frame slots in retail */",
    "#endif",
@@ -710,8 +710,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 182,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 852,
   "before": [
    "    ret = 0xFFFFFF;",
    "    if (D_005723D0) {",
@@ -742,8 +742,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 217,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 887,
   "before": [
    "                for (k = 0; k < 4; k++) {",
    "                    int v = connStates[k + 1];",
@@ -781,8 +781,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 227,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 897,
   "before": [
    "                                snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));",
    "                                D_pal_0057D440 = 1;",
@@ -813,8 +813,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 232,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 902,
   "before": [
    "                            snprintf(D_005721E0, 0x10, \"GAME_DISCONNECT\");",
    "#endif",
@@ -847,8 +847,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 240,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 910,
   "before": [
    "#endif",
    "        }",
@@ -882,8 +882,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 246,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 916,
   "before": [
    "#if REGION_PAL",
    "        SFOLobby_Intel(g_DmeLobby);",
@@ -900,40 +900,35 @@
    "    }",
    "    return ret;",
    "}",
-   "#undef cMessage_dtor /* merge_units */",
-   "static inline void merge_flush_func_00429D30(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef D_004BF9B0 /* merge_units */",
+   "#undef D_00572428 /* merge_units */",
+   "#undef D_00572270 /* merge_units */"
   ],
   "after_new": [
    "    }",
    "    return ret;",
    "}",
-   "#undef cMessage_dtor /* merge_units */",
-   "static inline void merge_flush_func_00429D30(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef D_004BF9B0 /* merge_units */",
+   "#undef D_00572428 /* merge_units */",
+   "#undef D_00572270 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 291,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 971,
   "before": [
-   "extern int D_00572508;",
-   "extern unsigned char g_ProfileLockEnabled;",
-   "extern int D_005721A8;",
+   "#endif /* merge_units */",
+   "#define g_DmeThreadExited (*(bool*)&g_DmeThreadExited) /* merge_units */",
+   "",
    "extern char D_00497540;",
    "extern char D_004BFA10[]; /* \"Foo\" */",
    "extern char D_004BFA18[]; /* \"F_TO_JOINGAME\" */"
   ],
   "old": [],
   "new": [
-   "#if REGION_PAL",
-   "extern unsigned char D_pal_0057D440;",
-   "extern char D_pal_0057D450[16];",
-   "extern char D_pal_0057D460[0x80];",
+   "#if REGION_PAL || REGION_KOR",
+   "",
    "extern char D_pal_004C9460[];",
-   "extern char D_pal_004C9430[];",
-   "extern char* nGlobalization_GetString_charP(char* key);",
-   "extern int snprintf(char* buf, int n, const char* fmt, ...);",
    "#endif"
   ],
   "after": [
@@ -941,21 +936,21 @@
    "int ReferThreadStatus(int tid, EeThreadParam* st);",
    "#endif /* merge_units */",
    "int ReferThreadStatus(int, void*); /* merge_units */",
-   "#define ReferThreadStatus(a0, a1) (ReferThreadStatus((a0), (void *)(a1))) /* merge_units */",
-   ""
+   "namespace mu_func_0042A1B0 { extern \"C\" int ReferThreadStatus(int tid, EeThreadParam* st); } /* merge_units */",
+   "#define ReferThreadStatus mu_func_0042A1B0::ReferThreadStatus /* merge_units */"
   ],
   "after_new": [
    "#if 0 /* merge_units */",
    "int ReferThreadStatus(int tid, EeThreadParam* st);",
    "#endif /* merge_units */",
    "int ReferThreadStatus(int, void*); /* merge_units */",
-   "#define ReferThreadStatus(a0, a1) (ReferThreadStatus((a0), (void *)(a1))) /* merge_units */",
-   ""
+   "namespace mu_func_0042A1B0 { extern \"C\" int ReferThreadStatus(int tid, EeThreadParam* st); } /* merge_units */",
+   "#define ReferThreadStatus mu_func_0042A1B0::ReferThreadStatus /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 337,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 1022,
   "before": [
    "{",
    "    D_00497540 = 1;",
@@ -993,8 +988,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_5.c",
-  "line": 347,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 1032,
   "before": [
    "        snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));",
    "        D_pal_0057D440 = 1;",
@@ -1025,8 +1020,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 672,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 2171,
   "before": [
    "    NetLeave(0);",
    "    NetDisconnect(0);",
@@ -1038,7 +1033,7 @@
   "old": [],
   "new": [
    "#if REGION_PAL",
-   "extern unsigned char D_pal_0057D440;",
+   "",
    "#endif"
   ],
   "after": [
@@ -1059,12 +1054,12 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 677,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 2176,
   "before": [
    "/* Clears the session flags and ids back to their defaults. */",
    "#if REGION_PAL",
-   "extern unsigned char D_pal_0057D440;",
+   "",
    "#endif",
    "void cDME_ExitGame(void) {",
    "    D_005721D8 = 0;"
@@ -1093,8 +1088,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 681,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 2180,
   "before": [
    "void cDME_ExitGame(void) {",
    "    D_005721D8 = 0;",
@@ -1125,8 +1120,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/DME_7.c",
-  "line": 688,
+  "file": "src/Libs/SFOLib/Source/DME.c",
+  "line": 2187,
   "before": [
    "    D_005723B8 = 0;",
    "#endif",

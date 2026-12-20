@@ -330,15 +330,6 @@
       "D_004BF710"
     ]
   },
-  "Libs/SFOLib/Source/DME_5": {
-    "merge_data/d_004941A0": [
-      "dat_004941A0"
-    ],
-    "merge_data/d_004BF9E0": [
-      "@219",
-      "@220"
-    ]
-  },
   "Libs/SFOLib/Source/NetActivateAndControlMsg": {
     "merge_data/d_004BFA90": [
       "@51"
@@ -514,17 +505,6 @@
     ],
     "merge_data/d_004DB8F0": [
       "D_004DB8F0"
-    ]
-  },
-  "Libs/SFOLib/Source/DME_3": {
-    "merge_data/d_004BF9B0": [
-      "@103"
-    ],
-    "merge_data/d_004BF9B8": [
-      "@190"
-    ],
-    "merge_data/d_004E0EC0": [
-      "D_004E0EC0"
     ]
   },
   "Libs/SFOLib/Source/globalization": {
@@ -4635,6 +4615,27 @@
     ],
     "merge_data/d_004BF190": [
       "@350"
+    ]
+  },
+  "Libs/SFOLib/Source/DME": {
+    "merge_data/d_00494180": [
+      "D_00494180"
+    ],
+    "merge_data/d_004941A0": [
+      "dat_004941A0"
+    ],
+    "merge_data/d_004BF9B0": [
+      "@103"
+    ],
+    "merge_data/d_004BF9B8": [
+      "@190"
+    ],
+    "merge_data/d_004BF9E0": [
+      "@500",
+      "@501"
+    ],
+    "merge_data/d_004E0EC0": [
+      "D_004E0EC0"
     ]
   }
 }

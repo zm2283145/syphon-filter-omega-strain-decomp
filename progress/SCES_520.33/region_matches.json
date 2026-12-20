@@ -4164,7 +4164,7 @@
   {
    "name": "cDME_CreateLobby",
    "symbol": "cDME_CreateLobby",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0044AFF0",
    "us_address": "0x00429510",
    "size": 196,
@@ -4173,7 +4173,7 @@
   {
    "name": "cDME_SvrResponseCallback",
    "symbol": "cDME_SvrResponseCallback",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0044B140",
    "us_address": "0x00429660",
    "size": 260,
@@ -4182,7 +4182,7 @@
   {
    "name": "cDME_RemoteClientDisconnectCallback",
    "symbol": "cDME_RemoteClientDisconnectCallback",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0044B400",
    "us_address": "0x00429920",
    "size": 380,
@@ -4191,7 +4191,7 @@
   {
    "name": "cDME_HostChangeCallback",
    "symbol": "cDME_HostChangeCallback",
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0044B580",
    "us_address": "0x00429A60",
    "size": 124,
@@ -4200,7 +4200,7 @@
   {
    "name": "DME_Update",
    "symbol": "DME_Update",
-   "unit": "Libs/SFOLib/Source/DME_5",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0044B8A0",
    "us_address": "0x00429D30",
    "size": 1108,
@@ -4209,7 +4209,7 @@
   {
    "name": "cDME_JoinGame",
    "symbol": "cDME_JoinGame",
-   "unit": "Libs/SFOLib/Source/DME_5",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0044BD60",
    "us_address": "0x0042A1B0",
    "size": 980,
@@ -4218,7 +4218,7 @@
   {
    "name": "cDME_ExitGame",
    "symbol": "cDME_ExitGame",
-   "unit": "Libs/SFOLib/Source/DME_7",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0044CE50",
    "us_address": "0x0042B230",
    "size": 156,
@@ -4372,13 +4372,7 @@
  "region_only": [
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/DME_3",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/DME_7",
+   "unit": "Libs/SFOLib/Source/DME",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -12522,21 +12516,21 @@
   {
    "region_address": "0x004C9400",
    "size": 7,
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "owner": "cDME_CreateLobby",
    "align": 8
   },
   {
    "region_address": "0x004C9408",
    "size": 13,
-   "unit": "Libs/SFOLib/Source/DME_3",
+   "unit": "Libs/SFOLib/Source/DME",
    "owner": "DME_OnConnectResult",
    "align": 8
   },
   {
    "region_address": "0x004C9440",
    "size": 19,
-   "unit": "Libs/SFOLib/Source/DME_5",
+   "unit": "Libs/SFOLib/Source/DME",
    "owner": "DME_Update",
    "align": 16
   },

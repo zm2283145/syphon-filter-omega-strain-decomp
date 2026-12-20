@@ -1,5 +1,24 @@
 # Game source consolidation handoff · December 10, 2026
 
+## DME in fewer files after declaration fixes (claude-merge-7)
+
+Declarations made to agree across the three former parts:
+- g_DmeLobbyActive is an unsigned char and g_DmeConnectRetries /
+  g_DmeConnectMaxRetries are ints everywhere (were char arrays written
+  through casts in some blocks); D_004BF9B8 is a char array everywhere.
+- Net_CreateGame returns the network error code (its caller
+  cDME_ConnectToGame already tested the result; retail leaves
+  NetSetDefaultHostPeerToPeerParams' / NetHostPeerToPeer's result in v0).
+- cDME_ConnectToGame passes its argument on to Net_ConnectGame(void* addr)
+  (retail leaves a0 untouched at the call).
+- Net_StartSessionSingleTry and cDME_ExitGame are void, as their definitions
+  and other callers have them.
+- The PAL/Korean-only declarations (D_pal_0057D440..., and
+  nGlobalization_GetString_charP with a const char* key) are declared under
+  REGION_PAL || REGION_KOR at their first use; merge_units drops later
+  repeats without looking at the #if around them, which left the Korean
+  build of the joined file without them.
+
 ## guiManager in fewer files after declaration fixes (claude-merge-7)
 
 cMemMan/GuiManager declarations that only the Korean branch of

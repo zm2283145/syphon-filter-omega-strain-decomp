@@ -918,7 +918,6 @@
   "Libs/SFOLib/Source/interface_model": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_30": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd_7": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/DME_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/charActionMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/keyframe": "cwps2-3.0b38",
@@ -1113,7 +1112,6 @@
   "Libs/SFOLib/Source/console": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gobjController": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget_4": "cwps2-3.0b50",
-  "Libs/SFOLib/Source/DME_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetPlayGameMsg": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFO_MGCL": "cwps2-3.0b38",
@@ -1132,7 +1130,6 @@
   "SFOGame/Source/Checkpoint": "cwps2-3.0b38",
   "lib/libinsck/libinsck_3": "ee-gcc2.9-991111",
   "Libs/SFOLib/Source/text_7": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/DME_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/globalization": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",
@@ -1476,5 +1473,6 @@
   "lib/medius/medius_67": "ee-gcc2.96",
   "lib/libkernl/libkernl_13": "ee-gcc2.9-991111",
   "Libs/SFOLib/Source/guiWidget_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/guiManager": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/guiManager": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/DME": "cwps2-3.0b38"
 }

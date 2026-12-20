@@ -97439,7 +97439,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 53,
+  "line": 54,
   "before": [
    "    Libc_Strcpy(m.a, D_004C0B50);",
    "    Libc_Strcpy(m.b, s + 0x2418);",
@@ -97473,7 +97473,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 59,
+  "line": 60,
   "before": [
    "        SFOLobby_SetError(s, 9, D_004C0B60, REGION_KSEL(REGION_SEL(0x2F9, 0x2f1), 0x2f1));",
    "        return 0;",
@@ -97507,7 +97507,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 63,
+  "line": 64,
   "before": [
    "        SFOLobby_GuiCallback(s, 0, 0);",
    "        if (*(int*)(s + 0x24C)) {",
@@ -97541,7 +97541,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 97,
+  "line": 98,
   "before": [
    "    Libc_Strcpy(m.c, s + 0x243D);",
    "    Libc_Strcpy(m.d, s + 0x245D);",
@@ -97575,7 +97575,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 103,
+  "line": 104,
   "before": [
    "        SFOLobby_SetError(s, 10, D_004C0B60, REGION_KSEL(REGION_SEL(0x2B0, 0x2a8), 0x2a8));",
    "        return 0;",
@@ -97609,7 +97609,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 107,
+  "line": 108,
   "before": [
    "        SFOLobby_GuiCallback(s, 0, 0);",
    "        if (*(int*)(s + 0x24C)) {",
@@ -97643,7 +97643,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 131,
+  "line": 132,
   "before": [
    "    int t;",
    "} Msg_445570;",
@@ -97677,7 +97677,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 143,
+  "line": 144,
   "before": [
    "    *(int*)(s + 0x1BC) = 0;",
    "    *(int*)(s + 0x2410) = SFOLobby_GetMillisecs();",
@@ -97711,7 +97711,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 147,
+  "line": 148,
   "before": [
    "        SFOLobby_GuiCallback(s, 0, 0);",
    "        if (*(int*)(s + 0x24C) != 0) {",
@@ -97745,7 +97745,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 151,
+  "line": 152,
   "before": [
    "        }",
    "        if (!SFOLobby_Poll(s, *(int*)(s + 0x2410), D_00497890, 0)) {",
@@ -97779,10 +97779,10 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 197,
+  "line": 201,
   "before": [
+   "extern int MediusGetPolicy(R445*, void*);",
    "extern void SFOLobby_Callback_GetPolicy();",
-   "extern char D_004C0B60[];",
    "/* Requests the usage or privacy policy text and waits for the reply. */",
    "int SFOLobby_GetPolicy(O445* o, int mode) {",
    "    R445 rec;",
@@ -97813,7 +97813,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 211,
+  "line": 215,
   "before": [
    "    o->f1b8 = 0;",
    "    o->f2410 = SFOLobby_GetMillisecs();",
@@ -97847,7 +97847,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 215,
+  "line": 219,
   "before": [
    "        SFOLobby_GuiCallback(o, 0, 0);",
    "        if (o->f24c != 0) {",
@@ -97881,7 +97881,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 219,
+  "line": 223,
   "before": [
    "        }",
    "        if (!SFOLobby_Poll(o, o->f2410, D_00497890, 0)) {",
@@ -97915,7 +97915,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 248,
+  "line": 252,
   "before": [
    "        memset(&m, 0, sizeof(m));",
    "        Libc_Strcpy(m.a, D_004C0B50);",
@@ -97949,7 +97949,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 254,
+  "line": 258,
   "before": [
    "            SFOLobby_SetError(s, 9, D_004C0B60, REGION_KSEL(REGION_SEL(0x1E8, 0x1e0), 0x1e0));",
    "            return 0;",
@@ -97983,7 +97983,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 259,
+  "line": 263,
   "before": [
    "            if (!SFOLobby_Poll(s, *(int*)(s + 0x2410), D_00497890, 0)) {",
    "                SFOLobby_SetError(s, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0x1F2, 0x1ea), 0x1ea));",
@@ -98017,7 +98017,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 265,
+  "line": 269,
   "before": [
    "            SFOLobby_SetError(s, 9, D_004C0B60, REGION_KSEL(REGION_SEL(0x1FE, 0x1f6), 0x1f6));",
    "            return 0;",
@@ -98051,7 +98051,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 336,
+  "line": 332,
   "before": [
    "{",
    "    strncpy(s + 0x243D, a, 0x20);",
@@ -98085,7 +98085,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 342,
+  "line": 338,
   "before": [
    "            SFOLobby_SetError(s, 1, D_004C0B60, REGION_KSEL(REGION_SEL(0x187, 0x17f), 0x17f));",
    "            return 0;",
@@ -98119,7 +98119,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 351,
+  "line": 347,
   "before": [
    "        } else {",
    "            return 0;",
@@ -98137,23 +98137,23 @@
   "after": [
    "    return 1;",
    "}",
-   "#undef SFOLobby_AccountLoginRequest /* merge_units */",
-   "#undef SFOLobby_AccountLogoutRequest /* merge_units */",
-   "static inline void merge_flush_func_00445A40(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "static inline void merge_flush_SFOLobby_AccountLogIn(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end SFOLobby_AccountLogIn */",
+   ""
   ],
   "after_new": [
    "    return 1;",
    "}",
-   "#undef SFOLobby_AccountLoginRequest /* merge_units */",
-   "#undef SFOLobby_AccountLogoutRequest /* merge_units */",
-   "static inline void merge_flush_func_00445A40(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "static inline void merge_flush_SFOLobby_AccountLogIn(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end SFOLobby_AccountLogIn */",
+   ""
   ]
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 374,
+  "line": 367,
   "before": [
    "int SFOLobby_AccountCreate(S445B90* s, char* arg1, char* arg2)",
    "{",
@@ -98187,7 +98187,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 380,
+  "line": 373,
   "before": [
    "#if !REGION_PAL && !REGION_KOR",
    "        SFOLobby_SetError(s, 3, D_004C0B60, 0xD5);",
@@ -98221,7 +98221,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 397,
+  "line": 390,
   "before": [
    "    s->done = 0;",
    "    s->f2410 = SFOLobby_GetMillisecs();",
@@ -98255,7 +98255,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 401,
+  "line": 394,
   "before": [
    "        SFOLobby_GuiCallback(s, 0, 0);",
    "        if (s->f24C != 0) {",
@@ -98289,7 +98289,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 407,
+  "line": 400,
   "before": [
    "            SFOLobby_SetError(s, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0xFC, 0xF7), 0xF7));",
    "            return 0;",
@@ -98323,7 +98323,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 409,
+  "line": 402,
   "before": [
    "        }",
    "    }",
@@ -98357,7 +98357,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 413,
+  "line": 406,
   "before": [
    "            SFOLobby_SetError(s, REGION_KSEL(REGION_SEL(0x3D, 0x3E), 0x3E), D_004C0B60, REGION_KSEL(REGION_SEL(0x105, 0x100), 0x100));",
    "        } else {",

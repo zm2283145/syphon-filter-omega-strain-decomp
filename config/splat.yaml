@@ -1435,7 +1435,6 @@ segments:
       - [0x343EA0, c, Libs/SFOLobby/SFOLobby/SFO_MGCL_4]
       - [0x3446A0, c, Libs/SFOLobby/SFOLobby/SFO_MGCL]
       - [0x3452D0, c, Libs/SFOLobby/SFOLobby/SFOLobby_Account]
-      - [0x345F40, c, Libs/SFOLobby/SFOLobby/SFOLobby_Account/func_00445F40]
       - [0x345F90, c, Libs/SFOLobby/SFOLobby/SFOLobby_Callback]
       - [0x346340, c, Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2]
       - [0x347B90, c, lib/func_00447B90]

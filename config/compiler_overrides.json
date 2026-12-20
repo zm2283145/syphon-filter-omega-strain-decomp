@@ -234,7 +234,6 @@
   "SFOGame/Source/gameCamera/func_00182290": "cwps2-3.0b38",
   "main/func_00306BF0": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_001831F0": "cwps2-3.0b38",
-  "Libs/SFOLobby/SFOLobby/SFOLobby_Account/func_00445F40": "cwps2-3.0b38",
   "lib/medius/medius_2E4A30": "ee-gcc2.96-G0",
   "lib/libkernl/libkernl_1158F8": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_1159F0": "ee-gcc2.9-991111",
@@ -691,7 +690,6 @@
   "lib/func_002FF4D8": "ee-gcc2.96-G0",
   "CW_PS2Support/gcc_wrapper": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Servers": "cwps2-3.0b38",
-  "Libs/SFOLobby/SFOLobby/SFOLobby_Account": "cwps2-3.0b38",
   "CW_PS2Support/gcc_wrapper_2": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFO_MGCL_4": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback": "cwps2-3.0b38",
@@ -1390,5 +1388,6 @@
   "Libs/SFOLib/Source/NetActivateAndControlMsg_2": "cwps2-3.0b38",
   "SFOGame/Source/NetLabelMsg": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
-  "Libs/SFOLobby/SFOLobby/SFOLobby_Mission": "cwps2-3.0b38"
+  "Libs/SFOLobby/SFOLobby/SFOLobby_Mission": "cwps2-3.0b38",
+  "Libs/SFOLobby/SFOLobby/SFOLobby_Account": "cwps2-3.0b38"
 }

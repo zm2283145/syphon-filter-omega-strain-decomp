@@ -4924,7 +4924,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 374,
+  "line": 367,
   "before": [
    "int SFOLobby_AccountCreate(S445B90* s, char* arg1, char* arg2)",
    "{",
@@ -4956,7 +4956,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 376,
+  "line": 369,
   "before": [
    "    struct { char f40[0x15]; char f55[0x13]; int f68; char f6C[0x20]; char f8C[0x20]; } req;",
    "",
@@ -4988,7 +4988,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 380,
+  "line": 374,
   "before": [
    "#if !REGION_PAL",
    "        SFOLobby_SetError(s, 3, D_004C0B60, 0xD5);",
@@ -5020,7 +5020,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 382,
+  "line": 375,
   "before": [
    "#endif",
    "        return 0;",
@@ -5052,7 +5052,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 397,
+  "line": 390,
   "before": [
    "    s->done = 0;",
    "    s->f2410 = SFOLobby_GetMillisecs();",
@@ -5086,7 +5086,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 401,
+  "line": 394,
   "before": [
    "        SFOLobby_GuiCallback(s, 0, 0);",
    "        if (s->f24C != 0) {",
@@ -5120,7 +5120,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 407,
+  "line": 400,
   "before": [
    "            SFOLobby_SetError(s, 2, D_004C0B60, REGION_SEL(0xFC, 0xF7));",
    "            return 0;",
@@ -5154,7 +5154,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 409,
+  "line": 402,
   "before": [
    "        }",
    "    }",
@@ -5188,7 +5188,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c",
-  "line": 413,
+  "line": 406,
   "before": [
    "            SFOLobby_SetError(s, REGION_SEL(0x3D, 0x3E), D_004C0B60, REGION_SEL(0x105, 0x100));",
    "        } else {",

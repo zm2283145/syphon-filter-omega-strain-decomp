@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## SFOLobby_Account parts joined (claude-merge-7)
+
+Libs/SFOLobby/SFOLobby/SFOLobby_Account: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## SFOLobby_Mission parts joined (claude-merge-7)
 
 Libs/SFOLobby/SFOLobby/SFOLobby_Mission: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

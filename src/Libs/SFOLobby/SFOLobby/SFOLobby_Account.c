@@ -1,12 +1,13 @@
 /*
- * Libs/SFOLobby/SFOLobby/SFOLobby_Account: 13 files, 004452D0-00445E80
+ * Libs/SFOLobby/SFOLobby/SFOLobby_Account: 14 files, 004452D0-00445F40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin SFOLobby_Account_4452D0 */
 #pragma push /* merge_units */
+#include "region.h"
+
 /*
  * Address lies just before SFOLobby_Account.cc (starts 0x004452F0).
  */
@@ -158,13 +159,18 @@ static inline void merge_flush_func_00445570(void) {} /* merge_units */
 /* merge_units: begin func_004456C0 */
 #pragma push /* merge_units */
 typedef struct O445 { char pad[0x1B8]; int f1b8; char pad2[0x90]; int f24c; char pad3[0x234]; char f484[0x11C]; signed char c5a0; char pad4[0x1E6F]; int f2410; char p2414[4]; char f2418[0x20]; } O445;
+#if 0 /* merge_units */
 int SFOLobby_GetPolicy(O445* o, int mode);
+#endif /* merge_units */
+int SFOLobby_GetPolicy(); /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int SFOLobby_GetPolicy(void* self, int enable);
 #endif /* merge_units */
-#define SFOLobby_GetPolicy(a0, a1) (SFOLobby_GetPolicy((O445 *)(a0), (a1))) /* merge_units */
+int SFOLobby_GetPolicy(); /* merge_units */
+
 
 
 
@@ -178,7 +184,6 @@ int SFOLobby_GetPrivacyPolicy(void* self) {
 int SFOLobby_GetUsagePolicy(void* self) {
     return SFOLobby_GetPolicy(self, 0);
 }
-#undef SFOLobby_GetPolicy /* merge_units */
 static inline void merge_flush_func_004456C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004456C0 */
@@ -189,7 +194,6 @@ typedef struct R445 { char name[0x15]; char id[0x13]; int mode; } R445;
 
 extern int MediusGetPolicy(R445*, void*);
 extern void SFOLobby_Callback_GetPolicy();
-extern char D_004C0B60[];
 /* Requests the usage or privacy policy text and waits for the reply. */
 int SFOLobby_GetPolicy(O445* o, int mode) {
     R445 rec;
@@ -276,21 +280,21 @@ static inline void merge_flush_func_00445850(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern int SFOLobby_AccountLoginRequest(LobbyAccount* self);
 #endif /* merge_units */
-#define SFOLobby_AccountLoginRequest(a0) (SFOLobby_AccountLoginRequest((char *)(a0))) /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 extern int SFOLobby_AccountLogoutRequest(LobbyAccount* self);
 #endif /* merge_units */
-#define SFOLobby_AccountLogoutRequest(a0) (SFOLobby_AccountLogoutRequest((char *)(a0))) /* merge_units */
+
 
 
 
 
 /* Submit the two account fields, then clear their first bytes after use. */
 unsigned char SFOLobby_AccountLoginValid(LobbyAccount* self, const char* first, const char* second)
-{
+{ extern int SFOLobby_AccountLoginRequest(LobbyAccount* self); extern int SFOLobby_AccountLogoutRequest(LobbyAccount* self); /* merge_units */
     unsigned char result;
     strncpy(self->first, first, 32);
     strncpy(self->second, second, 32);
@@ -301,25 +305,17 @@ unsigned char SFOLobby_AccountLoginValid(LobbyAccount* self, const char* first, 
     self->second[0] = 0;
     return result;
 }
-#undef SFOLobby_AccountLoginRequest /* merge_units */
-#undef SFOLobby_AccountLogoutRequest /* merge_units */
-static inline void merge_flush_func_004459D0(void) {} /* merge_units */
+static inline void merge_flush_SFOLobby_AccountLoginValid(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end SFOLobby_AccountLoginValid */
 
 /* merge_units: begin SFOLobby_AccountLogIn */
 #pragma push /* merge_units */
-#if 0 /* merge_units */
 extern int SFOLobby_AccountLoginRequest(char*);
-#endif /* merge_units */
-#define SFOLobby_AccountLoginRequest(a0) (SFOLobby_AccountLoginRequest((a0))) /* merge_units */
 
 
 
-#if 0 /* merge_units */
 extern int SFOLobby_AccountLogoutRequest(char*);
-#endif /* merge_units */
-#define SFOLobby_AccountLogoutRequest(a0) (SFOLobby_AccountLogoutRequest((a0))) /* merge_units */
 
 
 
@@ -351,9 +347,7 @@ int SFOLobby_AccountLogIn(char* s, const char* a, const char* b)
     SFOLobby_SetError(s, 0, D_004C0B60, REGION_KSEL(REGION_SEL(0x1AB, 0x1a3), 0x1a3));
     return 1;
 }
-#undef SFOLobby_AccountLoginRequest /* merge_units */
-#undef SFOLobby_AccountLogoutRequest /* merge_units */
-static inline void merge_flush_func_00445A40(void) {} /* merge_units */
+static inline void merge_flush_SFOLobby_AccountLogIn(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end SFOLobby_AccountLogIn */
 
@@ -362,7 +356,6 @@ static inline void merge_flush_func_00445A40(void) {} /* merge_units */
 typedef struct S445B90 { char p0[0x198]; int done; char p19C[0xB0]; int f24C; char p250[0xDC]; int f32C; char p330[0x20E0]; int f2410; char p2414[4]; char name[0x14C]; } S445B90;
 extern int SFOLobby_ServerTextFilter(S445B90*, char*, int);
 extern int MediusAccountRegistration(void*, void*);
-extern char D_004C0B50[];
 extern char SFOLobby_Callback_AccountRegistration[];
 /* Filters the name and registers a new Medius account, waiting for the reply. */
 int SFOLobby_AccountCreate(S445B90* s, char* arg1, char* arg2)
@@ -464,11 +457,14 @@ static inline void merge_flush_func_00445E60(void) {} /* merge_units */
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
 int SFOLobbyList_AllocList(int, int, int, int);                      
-int SFOLobby_SetCallback();                                  
+#if 0 /* merge_units */
+int SFOLobby_SetCallback();
+#endif /* merge_units */
+                                  
 
 typedef struct PS0_00445E80 { char p0[9208]; int f23F8; int f23FC; int f2400; char p2404[344]; int f255C; } PS0_00445E80;
 /* Enters the account screen and allocates its list. */
-int SFOLobby_AccountScreenStart(PS0_00445E80 *arg0, int arg1, int arg2, int arg3, char * arg4) {
+int SFOLobby_AccountScreenStart(PS0_00445E80 *arg0, int arg1, int arg2, int arg3, char * arg4) { extern int SFOLobby_SetCallback(); /* merge_units */
     if (arg0->f255C != 9) {
         return 0;
     }
@@ -485,3 +481,19 @@ int SFOLobby_AccountScreenStart(PS0_00445E80 *arg0, int arg1, int arg2, int arg3
 static inline void merge_flush_func_00445E80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00445E80 */
+
+/* merge_units: begin func_00445F40 */
+#pragma push /* merge_units */
+typedef struct S445 { char c[21]; } S445;
+typedef struct N445 { S445 name; int x; } N445;
+extern char *D_00585E60;
+void SFOLobby_Callback_SetLocalizationParams(int d0, int d1, int d2, N445 *src) {
+    N445 *d;
+    *(int *)(D_00585E60 + 0x188) = 1;
+    d = (N445 *)(D_00585E60 + 0x334);
+    d->name = src->name;
+    d->x = src->x;
+}
+static inline void merge_flush_func_00445F40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00445F40 */

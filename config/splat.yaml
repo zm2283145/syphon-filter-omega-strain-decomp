@@ -1525,7 +1525,6 @@ segments:
       - [0x305E10, c, Libs/SFOLib/Source/manUtils_6]
       - [0x307DA0, c, Libs/SFOLib/Source/DamageMsg]
       - [0x3084D0, c, Libs/SFOLib/Source/materialProperties]
-      - [0x309EC0, c, Libs/SFOLib/Source/materialProperties_2]
       - [0x30AD30, c, Libs/SFOLib/Source/GobjMan]
       - [0x30BC10, c, Libs/SFOLib/Source/GobjMan_10]
       - [0x30BCC0, c, Libs/SFOLib/Source/GobjMan_4]

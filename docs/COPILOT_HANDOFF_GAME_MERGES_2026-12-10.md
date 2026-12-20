@@ -1,5 +1,15 @@
 # Game source consolidation handoff · December 10, 2026
 
+## materialProperties in fewer files after declaration fixes (claude-merge-7)
+
+Vector and pair destructors declared the way they are defined
+(void* f(void* self, short deleteFlag), base_dtor_chain.h /
+DEFINE_VECTOR_RELEASE_DTOR):
+- vector_insert_fill_obj.h and tree_erase3_strval.h declared their
+  destructor argument as void f(T*, int);
+- cMaterialPropertiesTable_Reset declared
+  std_vector_deleter_cMaterialProperties_dtor as int f(int, int).
+
 ## DME in fewer files after declaration fixes (claude-merge-7)
 
 Declarations made to agree across the three former parts:

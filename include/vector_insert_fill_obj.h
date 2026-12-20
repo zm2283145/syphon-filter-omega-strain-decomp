@@ -21,7 +21,7 @@
     void copyBackFn(name##_E* first, name##_E* last, name##_E* dlast);        \
     void fillFn(name##_E* first, unsigned int n, const name##_E* value);      \
     void swapFn(name##_V* a, name##_V* b);                                    \
-    void dtorFn(name##_V* v, int flags);                                      \
+    void* dtorFn(void* v, short flags);                                       \
     }                                                                         \
     static inline void name##_Construct(name##_E* p, const name##_E* src)     \
     {                                                                         \

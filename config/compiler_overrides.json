@@ -1441,13 +1441,11 @@
   "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
   "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
   "SFOGame/Source/humanLadder": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/materialProperties_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
@@ -1474,5 +1472,6 @@
   "lib/libkernl/libkernl_13": "ee-gcc2.9-991111",
   "Libs/SFOLib/Source/guiWidget_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiManager": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/DME": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/DME": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38"
 }

@@ -4209,15 +4209,6 @@
       "@832"
     ]
   },
-  "Libs/SFOLib/Source/materialProperties": {
-    "merge_data/d_004BEB80": [
-      "@483"
-    ],
-    "merge_data/d_004BEBA0": [
-      "@712",
-      "D_004BEBB0"
-    ]
-  },
   "SFOGame/Source/weapon": {
     "merge_data/d_00489C10": [
       "D_00489C10"
@@ -4269,21 +4260,6 @@
     ],
     "merge_data/d_004E1AE0": [
       "D_004E1AE0"
-    ]
-  },
-  "Libs/SFOLib/Source/materialProperties_2": {
-    "merge_data/d_00493C18": [
-      "dat_00493C18",
-      "dat_00493C20"
-    ],
-    "merge_data/d_004BEC68": [
-      "D_004BEC68"
-    ],
-    "merge_data/d_004BEC78": [
-      "D_004BEC78"
-    ],
-    "merge_data/d_004BEC88": [
-      "D_004BEC88"
     ]
   },
   "Libs/SFOLib/Source/GobjMan": {
@@ -4636,6 +4612,28 @@
     ],
     "merge_data/d_004E0EC0": [
       "D_004E0EC0"
+    ]
+  },
+  "Libs/SFOLib/Source/materialProperties": {
+    "merge_data/d_00493C18": [
+      "dat_00493C18",
+      "dat_00493C20"
+    ],
+    "merge_data/d_004BEB80": [
+      "@483"
+    ],
+    "merge_data/d_004BEBA0": [
+      "@712",
+      "D_004BEBB0"
+    ],
+    "merge_data/d_004BEC68": [
+      "D_004BEC68"
+    ],
+    "merge_data/d_004BEC78": [
+      "D_004BEC78"
+    ],
+    "merge_data/d_004BEC88": [
+      "D_004BEC88"
     ]
   }
 }

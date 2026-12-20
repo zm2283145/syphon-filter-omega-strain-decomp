@@ -21,7 +21,7 @@ struct TSFlag { unsigned int w; };
     void destroyFn(void* a, int* v);                                          \
     void deallocFn(void* a, TSNode* n, int count);                            \
     void freeFn(TSNode* n, int a, int b, char* file, int line);               \
-    void valDtorFn(int* v, int flags);                                        \
+    void* valDtorFn(void* v, short flags);                                    \
     TSFlag* flagFn(int* s);                                                   \
     unsigned int lenFn(int* s);                                               \
     char** dataFn(int* s);                                                    \

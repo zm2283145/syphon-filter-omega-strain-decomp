@@ -1429,7 +1429,6 @@ segments:
       - [0x3404E0, c, SFOGame/Source/GuiWeaponDisplay]
       - [0x341270, c, SFOGame/Source/GuiSaveAgentWidget]
       - [0x342510, c, Libs/SFOLobby/SFOLobby/SFOLobby_Mission]
-      - [0x342750, c, Libs/SFOLobby/SFOLobby/SFOLobby_Mission/func_00442750]
       - [0x342840, c, Libs/SFOLobby/SFOLobby/SFOLobby_Servers]
       - [0x342FB0, c, Libs/SFOLobby/SFOLobby/SFOLobby_Support]
       - [0x343E60, c, Libs/SFOLobby/SFOLobby/SFOLobby_Wrap]

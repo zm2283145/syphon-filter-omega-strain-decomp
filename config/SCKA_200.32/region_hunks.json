@@ -104286,7 +104286,7 @@
  },
  {
   "file": "src/Libs/SFOLobby/SFOLobby/SFOLobby_Mission.c",
-  "line": 40,
+  "line": 53,
   "before": [
    "            if (!SFOLobby_JoinMissionChannel(l, buf)) return 0;",
    "        }",

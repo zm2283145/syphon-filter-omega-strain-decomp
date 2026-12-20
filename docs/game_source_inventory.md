@@ -80,6 +80,7 @@
 | SFOGame_Source_SpecFxDefs | 268 | 214 | 54 | 443 | 175 |
 | Loose main/func_ tails moved | 268 | 198 | 70 | 718 | 450 |
 | SFOGame_Source_humanAnimData | 268 | 198 | 70 | 619 | 351 |
+| Libs_SFOLib_Source_collision | 268 | 198 | 70 | 608 | 340 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -94,7 +95,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 112 | 40 | 417 |
-| SFOLib | 74 | 26 | 181 |
+| SFOLib | 74 | 26 | 170 |
 | SFOLobby | 12 | 4 | 21 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -105,9 +106,9 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | 1 | 198 |
 | 2 | 19 |
 | 3 | 20 |
-| 4–5 | 13 |
+| 4–5 | 14 |
 | 6–9 | 10 |
-| 10 or more | 8 |
+| 10 or more | 7 |
 
 ## Still split
 
@@ -117,7 +118,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/human` | 55 | 28 |
 | `SFOGame/Source/humanAnimData` | 7 | 23 |
 | `SFOGame/Source/npc` | 15 | 17 |
-| `Libs/SFOLib/Source/collision` | 10 | 16 |
 | `SFOGame/Source/game` | 28 | 15 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 10 |
@@ -131,6 +131,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/gameCameraCollision` | 1 | 6 |
 | `SFOGame/Source/GuiOnlineOptions` | 3 | 6 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 6 |
+| `Libs/SFOLib/Source/collision` | 10 | 5 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
@@ -402,18 +403,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/Libs/SFOLib/Source/collision_12.c`
 - `src/Libs/SFOLib/Source/collision_5.c`
 - `src/Libs/SFOLib/Source/collision_2.c`
-- `src/Libs/SFOLib/Source/collision/func_003C58A0.c`
-- `src/Libs/SFOLib/Source/collision/func_003C5B70.c`
-- `src/Libs/SFOLib/Source/collision/func_003C5B80.c`
-- `src/Libs/SFOLib/Source/collision/func_003C5BB0.c`
-- `src/Libs/SFOLib/Source/collision/func_003C5BD0.c`
-- `src/Libs/SFOLib/Source/collision/func_003C5EA0.c`
-- `src/Libs/SFOLib/Source/collision/func_003C61A0.c`
-- `src/Libs/SFOLib/Source/collision/func_003C61D0.c`
-- `src/Libs/SFOLib/Source/collision/func_003C62F0.c`
-- `src/Libs/SFOLib/Source/collision/func_003C6330.c`
-- `src/Libs/SFOLib/Source/collision/func_003C6410.c`
-- `src/Libs/SFOLib/Source/collision/func_003C6420.c`
+- `src/Libs/SFOLib/Source/collision_3.c`
 
 ### Libs/SFOLib/Source/dmaman
 

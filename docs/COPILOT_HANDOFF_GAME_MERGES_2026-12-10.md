@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## collision parts joined (claude-merge-7)
+
+Libs/SFOLib/Source/collision: 13 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## humanAnimData parts joined (claude-merge-7)
 
 SFOGame/Source/humanAnimData: 137 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

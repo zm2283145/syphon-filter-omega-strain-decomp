@@ -80,8 +80,6 @@ segments:
       - [0x002EB8, c, lib/libgraph/libgraph_8]
       - [0x0037A8, c, lib/libgraph/libgraph_2]
       - [0x003D08, c, lib/libgraph/libgraph_3]
-      - [0x004310, c, lib/libgraph/func_00104310]
-      - [0x004348, c, lib/libgraph/libgraph_4]
       - [0x004430, c, lib/libgraph/func_00104430]
       - [0x004450, c, lib/libgraph/libgraph_5]
       - [0x004980, c, lib/libgraph/libgraph_6]

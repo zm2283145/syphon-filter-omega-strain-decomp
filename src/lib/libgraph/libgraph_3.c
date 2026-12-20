@@ -1,5 +1,5 @@
 /*
- * lib/libgraph: 12 files, 00103D08-00103D68
+ * lib/libgraph: 16 files, 00103D08-00104348
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -49,21 +49,15 @@ typedef struct DmaChan {
 
 typedef struct sceDmaEnv { unsigned char d[0x14]; } sceDmaEnv;
 
-#if 0 /* merge_units */
-extern DmaChan *D_00485EE0[10];
-#endif /* merge_units */
-#define D_00485EE0 ((DmaChan **)&D_00485EE0) /* merge_units */
+#define D_00485EE0 D_00485EE0__mu_libgraph_103D68 /* merge_units */
+extern DmaChan *D_00485EE0[10] __asm__("D_00485EE0");
 
 static int D_00498320[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
-#if 0 /* merge_units */
-extern void memclr(void *, int);
-#endif /* merge_units */
-#define memclr(a0, a1) (memclr((signed char *)(a0), (a1))) /* merge_units */
+#define memclr memclr__mu_libgraph_103D68 /* merge_units */
+extern void memclr(void *, int) __asm__("memclr");
 
-#if 0 /* merge_units */
-extern int sceDmaPutEnv(sceDmaEnv *);
-#endif /* merge_units */
-int sceDmaPutEnv(); /* merge_units */
+#define sceDmaPutEnv sceDmaPutEnv__mu_libgraph_103D68 /* merge_units */
+extern int sceDmaPutEnv(sceDmaEnv *) __asm__("sceDmaPutEnv");
 
 
 
@@ -93,6 +87,7 @@ int sceDmaReset(int mode)
 }
 #undef D_00485EE0 /* merge_units */
 #undef memclr /* merge_units */
+#undef sceDmaPutEnv /* merge_units */
 /* merge_units: end libgraph_103D68 */
 
 /* merge_units: begin libgraph_103E48 */
@@ -157,10 +152,8 @@ int sceDmaPutEnv(sceDmaEnv_aph_103E48 *env)
 
 /* merge_units: begin func_00104020 */
 typedef struct S4020 { int w[5]; } S4020;
-#if 0 /* merge_units */
-extern S4020 D_004E1DB8;
-#endif /* merge_units */
-#define D_004E1DB8 (*(S4020*)&D_004E1DB8) /* merge_units */
+#define D_004E1DB8 D_004E1DB8__mu_func_00104020 /* merge_units */
+extern S4020 D_004E1DB8 __asm__("D_004E1DB8");
 
 
 S4020* sceDmaGetEnv(S4020* d)
@@ -190,11 +183,7 @@ int sceDmaPutStallAddr(int a0) {
 
 /* merge_units: begin func_00104070 */
 typedef struct DmaChan_00104070 { volatile int chcr; int p0[3]; volatile unsigned int madr; int p1[3]; volatile unsigned int qwc; int p2[3]; volatile unsigned int tadr; } DmaChan_00104070;
-#if 0 /* merge_units */
 extern void WaitDma(DmaChan_00104070 *);
-#endif /* merge_units */
-void WaitDma(void*); /* merge_units */
-#define WaitDma(a0) (WaitDma((void *)(a0))) /* merge_units */
 
 
 extern unsigned int CheckAddress(void *);
@@ -208,7 +197,6 @@ void sceDmaSend(DmaChan_00104070 *d, void *tag)
     d->qwc = 0;
     d->chcr = (c & ~0xC) | 0x105;
 }
-#undef WaitDma /* merge_units */
 /* merge_units: end func_00104070 */
 
 /* merge_units: begin func_001040D8 */
@@ -239,10 +227,8 @@ void sceDmaSendI(DmaChan *d, void *addr, int qwc)
 
 /* merge_units: begin func_001041C8 */
 typedef struct DmaChan41C8 { volatile int chcr; int p0[3]; volatile unsigned int madr; int p1[3]; volatile unsigned int qwc; } DmaChan41C8;
-#if 0 /* merge_units */
-extern void WaitDma(DmaChan41C8 *);
-#endif /* merge_units */
-#define WaitDma(a0) (WaitDma((void *)(a0))) /* merge_units */
+#define WaitDma WaitDma__mu_func_001041C8 /* merge_units */
+extern void WaitDma(DmaChan41C8 *) __asm__("WaitDma");
 
 
 
@@ -286,3 +272,73 @@ void sceDmaRecvI(DmaChan *d, void *addr, int qwc)
     d->chcr = (((c & ~0xC) | 8) & ~1) | 0x100;
 }
 /* merge_units: end func_00104290 */
+
+/* merge_units: begin func_00104310 */
+#define WaitDma WaitDma__mu_func_00104310 /* merge_units */
+extern int WaitDma(unsigned int*) __asm__("WaitDma");
+
+/* mode 1: return bit 8 of the first word; otherwise call WaitDma and return 0. */
+int sceDmaSync_2(unsigned int* a0, int mode) {
+    if (mode == 1) {
+        return (*a0 >> 8) & 1;
+    }
+    WaitDma(a0);
+    return 0;
+}
+#undef WaitDma /* merge_units */
+/* merge_units: end func_00104310 */
+
+/* merge_units: begin libgraph_104348 */
+/* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
+
+typedef struct Ctx { char pad[0x10]; unsigned int limit; } Ctx;
+extern void WatchDma(Ctx* ctx, unsigned int value, int arg);
+
+/* Mode 1: returns whether ctx->limit < value; otherwise calls WatchDma(ctx, value, arg) and returns 0. */
+int sceDmaWatch(Ctx* ctx, unsigned int value, int mode, int arg)
+{
+    int result;
+    if (mode == 1)
+        result = ctx->limit < value;
+    else {
+        WatchDma(ctx, value, arg);
+        result = 0;
+    }
+    return result;
+}
+/* merge_units: end libgraph_104348 */
+
+/* merge_units: begin libgraph_104380 */
+extern int DIntr(void);
+extern void EIntr(void);
+unsigned int sceDmaPause(volatile unsigned int *p)
+{
+    int s = DIntr();
+    unsigned int en = *(volatile unsigned int *)0x1000F520;
+    unsigned int r;
+    if (!(en & 0x10000)) *(volatile unsigned int *)0x1000F590 = en | 0x10000;
+    *(volatile unsigned int *)0x1000E000;
+    r = *p;
+    *p = r & ~0x100;
+    *(volatile unsigned int *)0x1000F590 = en;
+    if (s) EIntr();
+    return r;
+}
+/* merge_units: end libgraph_104380 */
+
+/* merge_units: begin libgraph_104418 */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+int sceDmaRestart(int a0, int a1) {
+    int tmp0;
+
+    tmp0 = *(int*)(char*)a0;
+    *(int*)((char*)a0) = a1;
+    return (((unsigned int)(tmp0) >> 8) & 1);
+}
+/* merge_units: end libgraph_104418 */

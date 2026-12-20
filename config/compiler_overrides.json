@@ -801,7 +801,6 @@
   "lib/libgraph/func_00102B40": "ee-gcc2.9-991111",
   "lib/libgraph/libgraph": "ee-gcc2.9-991111",
   "lib/libgraph/libgraph_2": "ee-gcc2.9-991111",
-  "lib/libgraph/libgraph_4": "ee-gcc2.9-991111",
   "lib/libgraph/libgraph_5": "ee-gcc2.9-991111",
   "lib/libgraph/libgraph_6": "ee-gcc2.9-991111",
   "lib/libmpeg/libmpeg": "ee-gcc2.9-991111",
@@ -933,7 +932,6 @@
   "SFOGame/Source/fire": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character_6": "cwps2-3.0b38",
   "SFOGame/Source/gameCameraCollision": "cwps2-3.0b38",
-  "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
   "main/libmpeg/libmpeg": "cwps2-3.0b38",
   "lib/libcdvd/libcdvd_2": "ee-gcc2.9-991111",
   "SFOGame/Source/player_5": "cwps2-3.0b50",
@@ -1337,7 +1335,6 @@
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Mission": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Account": "cwps2-3.0b38",
-  "lib/libgraph/func_00104310": "mwcps2-3.0.3-020716",
   "lib/libgraph/func_00104430": "mwcps2-3.0.3-020716",
   "lib/libkernl/func_0010DC30": "cwps2-3.0b38",
   "lib/libkernl/func_0010F730": "mwcps2-3.0.3-020716",
@@ -1481,5 +1478,6 @@
   "SFOGame/Source/gameCamera_10": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_11": "cwps2-3.0b38",
   "lib/libkernl/libkernl": "ee-gcc2.9-991111",
-  "lib/libkernl/libkernl_2": "ee-gcc2.9-991111"
+  "lib/libkernl/libkernl_2": "ee-gcc2.9-991111",
+  "lib/libgraph/libgraph_3": "ee-gcc2.9-991111"
 }

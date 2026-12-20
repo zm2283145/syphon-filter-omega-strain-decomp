@@ -55,6 +55,7 @@
 | SFOGame_Source_hotbox | 268 | 209 | 59 | 471 | 203 |
 | SFOGame_Source_humanCollision | 268 | 209 | 59 | 470 | 202 |
 | SFOGame_Source_gameCamera | 268 | 209 | 59 | 469 | 201 |
+| SFOGame_Source_scriptUtils | 268 | 209 | 59 | 468 | 200 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -68,7 +69,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 123 | 29 | 278 |
+| SFOGame | 123 | 29 | 277 |
 | SFOLib | 72 | 28 | 172 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -93,8 +94,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/game` | 28 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 11 |
-| `SFOGame/Source/scriptUtils` | 12 | 9 |
 | `SFOGame/Source/npc` | 15 | 8 |
+| `SFOGame/Source/scriptUtils` | 12 | 8 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
@@ -764,7 +765,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 - `src/SFOGame/Source/scriptUtils.c`
 - `src/SFOGame/Source/scriptUtils_2.c`
-- `src/SFOGame/Source/scriptUtils_5.c`
 - `src/SFOGame/Source/scriptUtils_13.c`
 - `src/SFOGame/Source/scriptUtils_6.c`
 - `src/SFOGame/Source/scriptUtils_20.c`

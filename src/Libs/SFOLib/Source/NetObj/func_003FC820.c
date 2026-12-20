@@ -1,5 +1,0 @@
-#include "types.h"
-#pragma cplusplus on
-#include "tree_erase3.h"
-
-DEFINE_TREE_ERASE3(std_tree_pair_int_value_compare_destroy_nodeP_2, 0xC, std_tree_pair_int_value_compare_alloc_void, std_tree_pair_int_value_compare_node_alloc_void, cAllocator_pair_int_destroy_pairP_3, cAllocator_node_deallocate_nodeP_uint_8, opDelete_nodeP_int_bool_charP_etc_7, D_0049ED08, 0x64)

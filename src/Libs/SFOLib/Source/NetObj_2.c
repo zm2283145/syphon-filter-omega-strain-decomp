@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/NetObj: 11 files, 003FBEC0-003FC6A0
+ * Libs/SFOLib/Source/NetObj: 14 files, 003FBEC0-003FCBB0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -91,6 +91,7 @@ void std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP_3(void* t, st
 
 
 
+
 /* Clears the tree: erases all nodes from the root down, then resets the header. */
 void std_tree_pair_int_value_compare_cAllocator_pair_clear_void(RbTree* tree) { extern void std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP_3(RbTree* tree, void* node); /* merge_units */
     if (tree->root != 0) {
@@ -117,10 +118,18 @@ static inline void merge_flush_func_003FC0C0(void) {} /* merge_units */
 
 /* merge_units: begin func_003FC200 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_destroy_nodeP_2(RbTree* tree, void* node);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TENode; /* merge_units */
+#pragma pop /* merge_units */
+void std_tree_pair_int_value_compare_destroy_nodeP_2(void* t, struct TENode* x); /* merge_units */
+
 
 /* Clears the tree: erases all nodes from the root down, then resets the header. */
-void std_tree_pair_int_value_compare_clear_void(RbTree* tree) {
+void std_tree_pair_int_value_compare_clear_void(RbTree* tree) { extern void std_tree_pair_int_value_compare_destroy_nodeP_2(RbTree* tree, void* node); /* merge_units */
     if (tree->root != 0) {
         std_tree_pair_int_value_compare_destroy_nodeP_2(tree, tree->root);
         tree->count = 0;
@@ -273,6 +282,7 @@ void* std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3(char* se
 #define std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3 mu_std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3::std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3 /* merge_units */
 
 
+
 #pragma push /* merge_units */
 #pragma cplusplus on /* merge_units */
 namespace mu_std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3 { extern "C" /* merge_units */
@@ -281,6 +291,7 @@ void cAllocator_pair_int_destroy_pairP_2(void) {
 } /* merge_units */
 #pragma pop /* merge_units */
 #define cAllocator_pair_int_destroy_pairP_2 mu_std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3::cAllocator_pair_int_destroy_pairP_2 /* merge_units */
+
 
 
 #pragma push /* merge_units */
@@ -298,3 +309,45 @@ void* std_tree_pair_int_value_compare_cAllocator_pair_alloc_void_3(void* self) {
 static inline void merge_flush_std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3 */
+
+/* merge_units: begin func_003FC820 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_TREE_ERASE3(std_tree_pair_int_value_compare_destroy_nodeP_2, 0xC, std_tree_pair_int_value_compare_alloc_void, std_tree_pair_int_value_compare_node_alloc_void, cAllocator_pair_int_destroy_pairP_3, cAllocator_node_deallocate_nodeP_uint_8, opDelete_nodeP_int_bool_charP_etc_7, D_0049ED08, 0x64)
+static inline void merge_flush_func_003FC820(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FC820 */
+
+/* merge_units: begin func_003FCB00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Free an allocation under the allocator guard. */
+namespace mu_func_003FCB00 { /* merge_units */
+DEFINE_GUARDED_RELEASE(opDelete_nodeP_int_bool_charP_etc_7)
+} /* merge_units */
+#define opDelete_nodeP_int_bool_charP_etc_7 mu_func_003FCB00::opDelete_nodeP_int_bool_charP_etc_7 /* merge_units */
+#undef opDelete_nodeP_int_bool_charP_etc_7 /* merge_units */
+static inline void merge_flush_func_003FCB00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FCB00 */
+
+/* merge_units: begin func_003FCBB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" { extern char D_0049ED08[]; }
+namespace mu_func_003FCBB0 { extern "C" /* merge_units */
+void cAllocator_node_deallocate_nodeP_uint_8(void* tree, void* node)
+{
+    if (node) {
+        AllocGuard guard;
+        cMemMan_Deallocate(0, node, D_0049ED08, 0x64);
+    }
+}
+} /* merge_units */
+#define cAllocator_node_deallocate_nodeP_uint_8 mu_func_003FCBB0::cAllocator_node_deallocate_nodeP_uint_8 /* merge_units */
+#undef cAllocator_node_deallocate_nodeP_uint_8 /* merge_units */
+static inline void merge_flush_func_003FCBB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FCBB0 */

@@ -43,7 +43,6 @@
   "SFOGame/Source/gameCamera/func_00183730": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AE620": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow/func_00328E00": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObj/func_003FCB00": "cwps2-3.0b38",
   "lib/libkernl/libkernl_117D30": "ee-gcc2.96-G0",
   "lib/libgcc/libgcc_11D980": "ee-gcc2.96-G0",
   "lib/libgcc/libgcc_11FBF8": "ee-gcc2.96-G0",
@@ -160,7 +159,6 @@
   "lib/medius/medius_46B140": "ee-gcc2.96-G0",
   "SFOGame/Source/gameCamera/func_00181CF0": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_00183D90": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObj/func_003FCBB0": "cwps2-3.0b38",
   "lib/func_002B4FA8": "ee-gcc2.96-G0",
   "lib/func_002BB738": "ee-gcc2.96-G0",
   "lib/func_002BB788": "ee-gcc2.96-G0",
@@ -176,7 +174,6 @@
   "lib/medius/medius_2FD288": "ee-gcc2.96-G0",
   "lib/lgaud/func_003254B0": "ee-gcc2.96-G0",
   "SFOGame/Source/GuiMissionSetup/func_002A1A90": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObj/func_003FC820": "cwps2-3.0b38",
   "lib/rand/rand": "ee-gcc2.96-G0",
   "lib/medius/medius_2DD030": "ee-gcc2.96-G0",
   "lib/medius/medius_2E2B18": "ee-gcc2.96-G0",
@@ -1345,7 +1342,6 @@
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
   "SFOGame/Source/humanLadder": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision_2": "cwps2-3.0b38",
   "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
@@ -1400,5 +1396,6 @@
   "SFOGame/Source/human_16": "cwps2-3.0b38",
   "SFOGame/Source/human_20": "cwps2-3.0b50",
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
-  "SFOGame/Source/GuiScoresEquip_3": "cwps2-3.0b50"
+  "SFOGame/Source/GuiScoresEquip_3": "cwps2-3.0b50",
+  "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38"
 }

@@ -1099,7 +1099,6 @@
   "SFOGame/Source/human_9": "cwps2-3.0b38",
   "SFOGame/Source/game_msg": "cwps2-3.0b38",
   "SFOGame/Source/frontend": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls": "cwps2-3.0b38",
   "SFOGame/Source/RestoreBody": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_8": "cwps2-3.0b38",
   "SFOGame/Source/BeamMsg": "cwps2-3.0b38",
@@ -1461,7 +1460,6 @@
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
   "SFOGame/Source/weapon": "cwps2-3.0b38",
-  "SFOGame/Source/playerControls_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
@@ -1485,5 +1483,6 @@
   "lib/libgraph/libgraph_8": "ee-gcc2.9-991111",
   "lib/libcdvd/libcdvd_4": "ee-gcc2.9-991111-as296",
   "lib/libgcc/libgcc_6": "ee-gcc2.96-G0",
-  "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38",
+  "SFOGame/Source/playerControls": "cwps2-3.0b38"
 }

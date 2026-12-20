@@ -1545,7 +1545,7 @@
   {
    "name": "cPlayerControls_KillPickup",
    "symbol": "cPlayerControls_KillPickup",
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "region_address": "0x0023D300",
    "us_address": "0x00247320",
    "size": 180,
@@ -1554,7 +1554,7 @@
   {
    "name": "cPlayerControls_DecrementTargetFrameTimer_AndClearStickyTargetedObjectIfNecessary",
    "symbol": "cPlayerControls_DecrementTargetFrameTimer_AndClearStickyTargetedObjectIfNecessary",
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "region_address": "0x0023F310",
    "us_address": "0x00249330",
    "size": 136,
@@ -1563,7 +1563,7 @@
   {
    "name": "PlayerInput_Update",
    "symbol": "PlayerInput_Update",
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "region_address": "0x002415B0",
    "us_address": "0x0024B5D0",
    "size": 17944,
@@ -8026,19 +8026,19 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "region_address": "0x0012F7A0",
    "size": 120
   },
   {
    "symbol": "__dt__13MsgB_00249670Fv",
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "region_address": "0x00141F70",
    "size": 96
   },
   {
    "symbol": "__dt__4MsgBFv",
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "region_address": "0x00141F70",
    "size": 96
   },
@@ -11029,225 +11029,232 @@
   {
    "region_address": "0x004B4050",
    "size": 18,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_KillPickup",
    "align": 16
   },
   {
    "region_address": "0x004B4080",
    "size": 34,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 16
   },
   {
    "region_address": "0x004B40B0",
    "size": 37,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 16
   },
   {
    "region_address": "0x004B40D8",
    "size": 7,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B40E0",
    "size": 19,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 16
   },
   {
    "region_address": "0x004B40F8",
    "size": 5,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4100",
    "size": 21,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 16
   },
   {
    "region_address": "0x004B4118",
    "size": 14,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4128",
    "size": 6,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4130",
    "size": 20,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 16
   },
   {
    "region_address": "0x004B4148",
    "size": 12,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4158",
    "size": 11,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4168",
    "size": 11,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4180",
    "size": 20,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 16
   },
   {
    "region_address": "0x004B4198",
    "size": 5,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B41A0",
    "size": 11,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B41B0",
    "size": 33,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 16
   },
   {
    "region_address": "0x004B41D8",
    "size": 5,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B41E0",
    "size": 8,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B41E8",
    "size": 8,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B41F0",
    "size": 8,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B41F8",
    "size": 7,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4200",
    "size": 5,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4208",
    "size": 7,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4210",
    "size": 11,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4220",
    "size": 9,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4230",
    "size": 8,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4238",
    "size": 6,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4240",
    "size": 5,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4248",
    "size": 14,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B4258",
    "size": 14,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "cPlayerControls_PrintDebugInfoToScreen",
    "align": 8
   },
   {
    "region_address": "0x004B42B0",
    "size": 48,
-   "unit": "SFOGame/Source/playerControls_2",
+   "unit": "SFOGame/Source/playerControls",
    "owner": "PlayerInput_Update",
+   "align": 16
+  },
+  {
+   "region_address": "0x004B4430",
+   "size": 18,
+   "unit": "SFOGame/Source/playerControls",
+   "owner": "cMenuChoiceMsg_Clone",
    "align": 16
   },
   {

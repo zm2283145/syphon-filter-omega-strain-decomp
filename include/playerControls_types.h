@@ -54,12 +54,18 @@ typedef struct Pair8Vec {
     Pair8* data;
 } Pair8Vec;
 
+#ifndef VEC3F_DEFINED
+#define VEC3F_DEFINED
 typedef struct Vec3f {
     float x, y, z;
 } Vec3f;
+#endif
 
+#ifndef VEC2F_DEFINED
+#define VEC2F_DEFINED
 typedef struct Vec2f {
     float x, y;
 } Vec2f;
+#endif
 
 #endif

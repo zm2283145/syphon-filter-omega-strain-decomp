@@ -1,5 +1,11 @@
 # Game source consolidation handoff · December 10, 2026
 
+## playerControls in fewer files after declaration fixes (claude-merge-7)
+
+loose01_types.h and playerControls_types.h both define Vec2f and Vec3f
+(same layout); each definition now sits under a VEC2F_DEFINED /
+VEC3F_DEFINED guard so one translation unit can include both.
+
 ## WeaponVisChangeMsg in fewer files after declaration fixes (claude-merge-7)
 
 The Korean and US branches of CharMap_Parse each declared strchr inside

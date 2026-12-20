@@ -101,10 +101,13 @@ typedef struct MotionEntry24 {
     int unk20;             /* 0x20, -1 */
 } MotionEntry24;
 
+#ifndef VEC2F_DEFINED
+#define VEC2F_DEFINED
 typedef struct Vec2f {
     float x;
     float y;
 } Vec2f;
+#endif
 
 /* Object built by cSkaRotatableAnim_ctor on top of cSkaAnim_ctor_eType_cSkaAnimR_eAxisOfMotion_bool (>= 0x70 bytes). */
 typedef struct Unk1F0540 {
@@ -187,11 +190,14 @@ typedef struct FxLightSet {
     FxLight lights[5];     /* 0x74 */
 } FxLightSet;
 
+#ifndef VEC3F_DEFINED
+#define VEC3F_DEFINED
 typedef struct Vec3f {
     float x;
     float y;
     float z;
 } Vec3f;
+#endif
 
 /* Value with "valid" flag: id -1 and flag cleared by tLoadRec_ctor. */
 typedef struct IdFlag {

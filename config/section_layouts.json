@@ -182,21 +182,6 @@
       "@14"
     ]
   },
-  "SFOGame/Source/GuiScoresEquip_3": {
-    "merge_data/d_004BB6A0": [
-      "D_004BB6A0"
-    ],
-    "merge_data/d_004BB6F0": [
-      "D_004BB6F0"
-    ],
-    "merge_data/d_004BB700": [
-      "D_004BB700",
-      "D_004BB720"
-    ],
-    "merge_data/d_004BB740": [
-      "D_004BB740"
-    ]
-  },
   "Libs/SFOLib/Source/db": {
     "merge_data/d_004BD208": [
       "@35"
@@ -4684,6 +4669,24 @@
     ],
     "merge_data/d_004DD120": [
       "D_004DD120"
+    ]
+  },
+  "SFOGame/Source/GuiScoresEquip_3": {
+    "merge_data/d_004BB6A0": [
+      "D_004BB6A0"
+    ],
+    "merge_data/d_004BB6F0": [
+      "D_004BB6F0"
+    ],
+    "merge_data/d_004BB700": [
+      "D_004BB700",
+      "D_004BB720"
+    ],
+    "merge_data/d_004BB740": [
+      "D_004BB740"
+    ],
+    "merge_data/d_004DF350": [
+      "GuiAgentInfo_vtable"
     ]
   }
 }

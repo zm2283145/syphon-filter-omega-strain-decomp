@@ -1896,7 +1896,7 @@
   {
    "name": "GuiTitleScreen_onAdd",
    "symbol": "GuiTitleScreen_onAdd",
-   "unit": "main/func_002886D0",
+   "unit": "SFOGame/Source/gameConsole/func_002886D0",
    "region_address": "0x002889E0",
    "us_address": "0x002888E0",
    "size": 40,
@@ -7731,6 +7731,12 @@
    "size": 120
   },
   {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/gameConsole/func_002886D0",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
    "symbol": "KOR_002AA330",
    "unit": "SFOGame/Source/gameFrontEnd",
    "region_address": "0x002AA330",
@@ -8071,12 +8077,6 @@
    "unit": "lib/libezctl/libezctl",
    "region_address": "0x003645E0",
    "size": 184
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/func_002886D0",
-   "region_address": "0x0012F7A0",
-   "size": 120
   }
  ],
  "unchanged_code": [

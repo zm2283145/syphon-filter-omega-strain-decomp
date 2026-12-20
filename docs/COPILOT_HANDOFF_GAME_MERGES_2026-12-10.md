@@ -1,5 +1,17 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Loose template tails moved into their modules (claude-merge-7)
+
+Top-level src/main/func_*.c units that are the template/inline tail of an
+original source file move into that file's folder as per-function units
+(<file>/func_XXXXXXXX.c), by the placement rule in docs/merge_units.md: a
+unit run is moved when the unit right before it in link order belongs to a
+named game module and no function in the run has prototype DWARF naming
+another file (five such runs stay in src/main). Unit names change in
+splat.yaml, compiler_overrides.json, same_invocation.json,
+section_layouts.json and the region manifests (region_retarget.py); link
+order and code are unchanged.
+
 ## SpecFxDefs in fewer files after declaration fixes (claude-merge-7)
 
 Parts matched under another CodeWarrior build are rebuilt with the

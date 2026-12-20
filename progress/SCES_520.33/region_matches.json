@@ -5110,6 +5110,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/gameConsole/func_002886D0",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/gameFrontEnd",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -5383,12 +5389,6 @@
    "unit": "lib/libezctl/libezctl",
    "region_address": "0x003623D0",
    "size": 184
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "main/func_002886D0",
-   "region_address": "0x0012F7A0",
-   "size": 120
   }
  ],
  "unchanged_code": [

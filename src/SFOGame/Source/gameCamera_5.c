@@ -1,912 +1,1457 @@
 /*
- * SFOGame/Source/gameCamera: 18 files, 0017F8B0-001807A0
+ * SFOGame/Source/gameCamera: 26 files, 001815A0-00183070
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0017F8B0 */
+/* merge_units: begin func_001815A0 */
 #pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
 #include "types.h"
 
-#pragma peephole off
-typedef struct { int x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct Obj { unsigned char on; char pad[0xF]; V4 a; V4 b; } Obj;
-#if 0 /* merge_units */
-extern signed char D_004E1D88;
-#endif /* merge_units */
-extern char D_004E1D88 []; /* merge_units */
-#define D_004E1D88 (*(signed char*)&D_004E1D88) /* merge_units */
-
-
-#if 0 /* merge_units */
-extern V4 D_004E1D90;
-#endif /* merge_units */
-extern char D_004E1D90 []; /* merge_units */
-#define D_004E1D90 (*(V4*)&D_004E1D90) /* merge_units */
-
-
-/* Inlined cVector_GetZero (cVector_GetZero): lazily zeroed shared vector. */
-static inline V4* Vec4_Zero(void) {
-    if (!D_004E1D88) {
-        D_004E1D90.x = 0;
-        D_004E1D88 = 1;
-        D_004E1D90.y = 0;
-        D_004E1D90.z = 0;
-        D_004E1D90.w = 0;
-    }
-    return &D_004E1D90;
+int cArray_cGOBJPtr_Iterator_opNe(Iter* a, Iter* b) {
+    return !(a->p == b->p);
 }
-/* Sets the flag and clears both vectors. */
-Obj* CameraRig_InitVectorPair(Obj* o) {
-    o->on = 1;
-    o->a = *Vec4_Zero();
-    o->b = *Vec4_Zero();
-    return o;
+
+Iter* cArray_cGOBJPtr_Iterator_opInc(Iter* it) {
+    it->p++;
+    return it;
 }
-/* merge_units: generate this block's code under its own pragmas */
-#undef D_004E1D88 /* merge_units */
-#undef D_004E1D90 /* merge_units */
-static inline void merge_flush_func_0017F8B0(void) {} /* merge_units */
+static inline void merge_flush_func_001815A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0017F8B0 */
+/* merge_units: end func_001815A0 */
 
-/* merge_units: begin func_0017F960 */
+/* merge_units: begin func_001815E0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_0017F960;
-V4_0017F960 cVector_Get0001(void) {
-    V4_0017F960 l0;
-    V4_0017F960* q1 = &l0;
-    asm {
-        sqc2 vf0, 0x0(q1)
-    }
-    return l0;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0017F960(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0017F960 */
-
-/* merge_units: begin func_0017F980 */
-#pragma push /* merge_units */
-#if 0 /* merge_units */
-Rel* std_vector_imp_cVector_ctor(Rel* r); /* gsynth: defined below */
-#endif /* merge_units */
-Rel * std_vector_imp_cVector_ctor(); /* merge_units */
-
-
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
-#if 0 /* merge_units */
-extern Rel* std_vector_imp_cVector_ctor(Rel*);
-#endif /* merge_units */
-Rel * std_vector_imp_cVector_ctor(); /* merge_units */
-
-
-
-
-/* Clears the three words and sets byte +0xC. */
-Rel* cArray_cVector_ctor(Rel* r) {
-    std_vector_imp_cVector_ctor(r);
-    *((char*)r + 12) = 1;
-    return r;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0017F980(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0017F980 */
-
-/* merge_units: begin func_0017F9B0 */
-#pragma push /* merge_units */
-#if 0 /* merge_units */
-extern void* const D_004DA330[]; /* vtable */
-#endif /* merge_units */
-extern char D_004DA330 []; /* merge_units */
-#define D_004DA330 (*(void * const (*)[])&D_004DA330) /* merge_units */
-
-
-Rel* std_vector_imp_cVector_ctor(Rel* r) {
-    r->a = 0;
-    r->b = 0;
-    r->c = 0;
-    return r;
-}
-
-/* Sets the vtable pointer. */
-char* cCollisionRoutine_cBox_ctor(char* self) {
-    *(char**)self = ((char*)D_004DA330);
-    return self;
-}
-/* merge_units: generate this block's code under its own pragmas */
-#undef D_004DA330 /* merge_units */
-static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0017F9B0 */
-
-/* merge_units: begin func_0017F9F0 */
-#pragma push /* merge_units */
-typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_0017F9F0;
-typedef struct VP { V4_0017F9F0 a; V4_0017F9F0 b; } VP;
-
-extern char D_004DA470[]; extern char D_004DA580[]; extern char D_004DAD90[]; extern char D_004DAD70[]; extern char D_004DA440[]; extern char D_004DA410[]; extern char D_004DA3E0[]; extern char D_004DA2F0[];
-extern char g_IdentityMatrix[];
-extern float D_0048A158; extern float D_0048A160;
-extern float D_004A3FC8;
-extern signed char D_004E1D80;
-extern VP D_00497F00;
-
-void cGOBJ_ctor(void*, int, int, int*);
-void cGOBJ_CreateXform(void*, void*, int);
-#if 0 /* merge_units */
-void cCollisionRoutine_cBox_ctor(void*);
-#endif /* merge_units */
-
-
-V4_0017F9F0* cVector_GetZero(void);
-void cVector_ctor_cVectorR(void*, V4_0017F9F0*);
-void cQuaternion_ctor_void(void*);
-#if 0 /* merge_units */
-void cArray_cVector_ctor(void*);
-#endif /* merge_units */
-
-
-#if 0 /* merge_units */
-V4_0017F9F0 cVector_Get0001(void);
-#endif /* merge_units */
-
-
-#if 0 /* merge_units */
-void CameraRig_InitVectorPair(void*);
-#endif /* merge_units */
-
-
-float gameCamera_ConvertFov(float);
-V4_0017F9F0 cQuaternion_GetIdentity(void);
-void cQuaternion_ctor_cQuaternionR(void*, V4_0017F9F0*);
-V4_0017F9F0 cQuaternion_GetZero(void);
-void cSplinedMotion_cQuaternion_ctor(void*, V4_0017F9F0*, V4_0017F9F0*);
-void cSplinedMotion_cVector_ctor(void*, V4_0017F9F0*, V4_0017F9F0*);
-void cSplinedMotion_float_ctor_floatR_floatR(void*, float*, float*);
-void cQuatVec_ctor_cQuaternionR_cVectorR(VP*, V4_0017F9F0*, V4_0017F9F0*);
-void cQuatVec_ctor_cQuatVecR(VP*, VP*);
-void cSplinedMotion_Scalar_ctor(void*);
-void cCameraShake_cPulsedShakeMagnitude_ctor(void*);
-void cSplinedMotion_Vector_ctor(void*);
-void cCollisionModelList_ctor(void*, int*, int*);
-void cActivationTracker_ctor(void*);
-
-#define F(T, p, o) (*(T*)((char*)(p) + (o)))
-
-static inline void Box_Init(char* b)
-{
-    F(void*, b, 0) = 0;
-    F(float, b, 0x10) = 3.4028235e38f;
-    F(float, b, 0x14) = 3.4028235e38f;
-    F(float, b, 0x18) = 3.4028235e38f;
-    F(float, b, 0x1C) = 1.0f;
-    F(float, b, 0x20) = -3.4028235e38f;
-    F(float, b, 0x24) = -3.4028235e38f;
-    F(float, b, 0x28) = -3.4028235e38f;
-    F(float, b, 0x2C) = 1.0f;
-    F(int, b, 0x30) = 0;
-    F(void*, b, 0x34) = 0;
-}
-
-static inline void GObj_Init(char* self, int a1)
-{
-    int z;
-    z = 0;
-    cGOBJ_ctor(self, a1, 9, &z);
-}
-
-static inline void GObj_Init2(char* self, int a1)
-{
-    GObj_Init(self, a1);
-}
-
-static inline void Rig_Init(char* m0)
-{ extern void cCollisionRoutine_cBox_ctor(void*); extern void cArray_cVector_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); extern void CameraRig_InitVectorPair(void*); /* merge_units */
-    char* m = m0;
-    V4_0017F9F0 t0, t1, t2;
-    cCollisionRoutine_cBox_ctor(m);
-    F(void*, m, 0) = D_004DAD90;
-    cVector_ctor_cVectorR(m + 0x10, cVector_GetZero());
-    cQuaternion_ctor_void(m + 0x20);
-    cArray_cVector_ctor(m + 0x30);
-    t0 = cVector_Get0001();
-    cVector_ctor_cVectorR(m + 0x40, &t0);
-    t1 = cVector_Get0001();
-    cVector_ctor_cVectorR(m + 0x50, &t1);
-    F(unsigned char, m, 0x60) = 0;
-    t2 = cVector_Get0001();
-    cVector_ctor_cVectorR(m + 0x70, &t2);
-    F(unsigned char, m, 0x80) = 0;
-    CameraRig_InitVectorPair(m + 0x90);
-}
-
-static inline void Fov_Init(char* m0)
-{ extern void cCollisionRoutine_cBox_ctor(void*); extern V4_0017F9F0 cVector_Get0001(void); /* merge_units */
-    char* m = m0;
-    V4_0017F9F0 q, t;
-    cCollisionRoutine_cBox_ctor(m);
-    F(void*, m, 0) = D_004DAD70;
-    F(unsigned char, m, 4) = 0;
-    F(float, m, 8) = gameCamera_ConvertFov(D_004A3FC8);
-    q = cQuaternion_GetIdentity();
-    cQuaternion_ctor_cQuaternionR(m + 0x10, &q);
-    F(int, m, 0x20) = 0;
-    F(int, m, 0x24) = 0;
-    t = cVector_Get0001();
-    cVector_ctor_cVectorR(m + 0x30, &t);
-    cVector_ctor_cVectorR(m + 0x40, cVector_GetZero());
-}
-
-static inline void QCurve_Init(char* m0, unsigned char on)
-{
-    char* m = m0;
-    V4_0017F9F0 q, r;
-    q = cQuaternion_GetIdentity();
-    r = cQuaternion_GetZero();
-    cSplinedMotion_cQuaternion_ctor(m, &q, &r);
-    F(void*, m, 0) = D_004DA440;
-    F(unsigned char, m, 0xC0) = on;
-}
-
-static inline void VCurve_Init(char* m0)
-{ extern V4_0017F9F0 cVector_Get0001(void); /* merge_units */
-    char* m = m0;
-    V4_0017F9F0 t;
-    t = cVector_Get0001();
-    cSplinedMotion_cVector_ctor(m, &t, cVector_GetZero());
-    F(void*, m, 0) = D_004DA410;
-}
-
-static inline void CopyCameraVector(V4_0017F9F0* d, V4_0017F9F0* s)
-{
-    __int128 t;
-    __asm__ volatile("lq %0, 0(%1)" : "=r"(t) : "r"(s));
-    __asm__ volatile("sq %0, 0(%1)" : : "r"(t), "r"(d) : "memory");
-}
-
-static inline void VPCopy(VP* d, VP* s)
-{
-    CopyCameraVector(&d->a, &s->a);
-    CopyCameraVector(&d->b, &s->b);
-}
-
-static inline void Set4(V4_0017F9F0* d, float x, float y, float z, float w)
-{
-    d->x = x;
-    d->y = y;
-    d->z = z;
-    d->w = w;
-}
-
-static inline void Phys_Init(char* m0)
-{
-    char* m = m0;
-    cSplinedMotion_float_ctor_floatR_floatR(m, &D_0048A158, &D_0048A160);
-    F(void*, m, 0) = D_004DA3E0;
-}
-
-static inline void Track_Init(char* m0)
-{
-    char* m = m0;
-    cSplinedMotion_Scalar_ctor(m);
-    cCameraShake_cPulsedShakeMagnitude_ctor(m + 0x38);
-    cSplinedMotion_Vector_ctor(m + 0x80);
-}
-
-static inline void Tgt_Init(char* m0)
-{
-    char* m = m0;
-    int c, d;
-    d = 0;
-    c = 0;
-    cCollisionModelList_ctor(m, &c, &d);
-    F(void*, m, 0) = D_004DA2F0;
-    F(int, m, 0x20) = 0;
-    cVector_ctor_cVectorR(m + 0x30, cVector_GetZero());
-    cActivationTracker_ctor(m + 0x40);
-    F(int, m, 0x60) = 0;
-}
-
-static inline VP* PlacementIdentity(void)
-{ extern V4_0017F9F0 cVector_Get0001(void); /* merge_units */
-    if (!D_004E1D80) {
-        V4_0017F9F0 q, o;
-        q = cQuaternion_GetIdentity();
-        o = cVector_Get0001();
-        cQuatVec_ctor_cQuaternionR_cVectorR(&D_00497F00, &q, &o);
-        D_004E1D80 = 1;
-    }
-    return &D_00497F00;
-}
-
-void* Camera_ConstructFov(char* self, int a1, float fov, int a2)
-{
-    int c, d;
-    VP p;
-    V4_0017F9F0 idc;
-    V4_0017F9F0 id;
-
-    GObj_Init2(self, a1);
-    F(void*, self, 0) = D_004DA470;
-    F(float, self, 0x60) = 0.5f * fov;
-    F(int, self, 0x64) = 0;
-    cGOBJ_CreateXform(self, g_IdentityMatrix, 0);
-    F(int, self, 0x30) = 0;
-    F(void*, self, 0) = D_004DA580;
-    Rig_Init(self + 0x70);
-    Box_Init(self + 0x130);
-    Fov_Init(self + 0x170);
-    Box_Init(self + 0x1C0);
-    F(unsigned char, self, 0x200) = 0;
-    F(unsigned char, self, 0x201) = 1;
-    QCurve_Init(self + 0x210, 1);
-    VCurve_Init(self + 0x2E0);
-    VCurve_Init(self + 0x3A0);
-    QCurve_Init(self + 0x460, 0);
-    QCurve_Init(self + 0x530, 0);
-    VCurve_Init(self + 0x600);
-    VCurve_Init(self + 0x6C0);
-    QCurve_Init(self + 0x780, 1);
-    VCurve_Init(self + 0x850);
-    VCurve_Init(self + 0x910);
-    VCurve_Init(self + 0x9D0);
-    Phys_Init(self + 0xA90);
-    PlacementIdentity();
-    cQuatVec_ctor_cQuatVecR(&p, &D_00497F00);
-    { __int128 t2; V4_0017F9F0* ss = &p.a; char* dd = self + 0xAD0; __int128 t1; __asm__ volatile("lq %0, 0(%2); sq %0, 0(%1)" : "=&r"(t1), "+r"(dd) : "r"(ss) : "memory"); __asm__ volatile("lq %0, 0(%2); sq %0, 0(%1)" : "=&r"(t2) : "r"(self + 0xAE0), "r"(&p.b) : "memory"); }
-    {
-        V4_0017F9F0* q1 = &id;
-        asm { sqc2 vf0, 0x0(q1) }
-    }
-    { __int128 t1, t2; __asm__ volatile("lq %0, 0(%5); sq %0, 0(%4); lq %1, 0(%3); sq %1, 0(%2)" : "=&r"(t1), "=&r"(t2) : "r"(self + 0xAF0), "r"(&idc), "r"(&idc), "r"(&id) : "memory"); }
-    Set4((V4_0017F9F0*)(self + 0xB00), 0.0f, 0.0f, 0.0f, 1.0f);
-    Set4((V4_0017F9F0*)(self + 0xB10), 0.0f, 0.0f, 0.0f, 1.0f);
-    Track_Init(self + 0xB20);
-    F(unsigned char, self, 0xC60) = 0;
-    F(unsigned char, self, 0xC62) = 0;
-    F(float, self, 0xC64) = fov;
-    F(float, self, 0xC68) = fov;
-    Tgt_Init(self + 0xC70);
-    F(int, self, 0xCE8) = a2;
-    F(void*, self, 0x130) = self + 0xC70;
-    F(void*, self, 0x164) = self + 0x70;
-    F(int, self, 0x160) = 1;
-    F(void*, self, 0x1C0) = self + 0xC70;
-    F(void*, self, 0x1F4) = self + 0x170;
-    F(int, self, 0x1F0) = 4;
-    F(float, self, 0x4B0) = 15.0f;
-    F(float, self, 0x580) = 15.0f;
-    F(float, self, 0x650) = 15.0f;
-    F(float, self, 0x710) = 15.0f;
-    F(float, self, 0x7D0) = 15.0f;
-    F(float, self, 0x8A0) = 15.0f;
-    F(float, self, 0x960) = 15.0f;
-    F(float, self, 0xA20) = 15.0f;
-    F(float, self, 0xAA4) = 15.0f;
-    F(int, self, 0xCE0) = 0;
-    F(unsigned char, self, 0xCE4) = 0;
-    return self;
-}
-static inline void merge_flush_func_0017F9F0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0017F9F0 */
-
-/* merge_units: begin func_00180020 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
-/* Adds *delta to the floats at +0x04, +0x08, +0x10, +0x18 and +0x20. */
-void cSplinedMotion_float_TeleportByDelta(char* self, float* delta) {
-    *(float*)(self + 4) = *(float*)(self + 4) + *delta;
-    *(float*)(self + 8) = *(float*)(self + 8) + *delta;
-    *(float*)(self + 16) = *(float*)(self + 16) + *delta;
-    *(float*)(self + 24) = *(float*)(self + 24) + *delta;
-    *(float*)(self + 32) = *(float*)(self + 32) + *delta;
-}
-
-float cSplinedMotion_Scalar_InitPos(void) {
-    return 0.0f;
-}
-
-float cSplinedMotion_Scalar_ZeroVel(void) {
-    return 0.0f;
-}
-static inline void merge_flush_func_00180020(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00180020 */
-
-/* merge_units: begin func_001800A0 */
-#pragma push /* merge_units */
-V4 cSplinedMotion_Vector_InitPos(void) {
-    V4 l0;
-    V4* q1 = &l0;
-    asm {
-        sqc2 vf0, 0x0(q1)
-    }
-    return l0;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001800A0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001800A0 */
-
-/* merge_units: begin func_001800C0 */
-#pragma push /* merge_units */
-#if 0 /* merge_units */
-extern char D_004E1D88;
-#endif /* merge_units */
-#define D_004E1D88 (*(char*)&D_004E1D88) /* merge_units */
-
-
-#if 0 /* merge_units */
-extern Vec4 D_004E1D90;
-#endif /* merge_units */
-#define D_004E1D90 (*(Vec4*)&D_004E1D90) /* merge_units */
-
-
-void cSplinedMotion_Vector_ZeroVel(Vec4* out) {
-    if (!D_004E1D88) {
-        D_004E1D90.x = 0.0f;
-        D_004E1D88 = 1;
-        D_004E1D90.y = 0.0f;
-        D_004E1D90.z = 0.0f;
-        D_004E1D90.w = 0.0f;
-    }
-    *out = D_004E1D90;
-}
-/* merge_units: generate this block's code under its own pragmas */
-#undef D_004E1D88 /* merge_units */
-#undef D_004E1D90 /* merge_units */
-static inline void merge_flush_func_001800C0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001800C0 */
-
-/* merge_units: begin func_00180110 */
-#pragma push /* merge_units */
-/* Sets the float at +0x2C to 1.0f. */
-void cSplinedMotion_Vector_FixUpResultOfSplineEvaluation(char* self) {
-    *(float*)(self + 44) = 1.0f;
-}
-static inline void merge_flush_func_00180110(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00180110 */
-
-/* merge_units: begin func_00180120 */
-#pragma push /* merge_units */
+/* cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cBoxR_cSphereR: recursive per-actor collision gather (child walk of cCollisionModelList_CollectFaces_MainCode_cArrayR_cBoxR_int).
+ * The node's own shape is tested with inlined sphere/transform helpers; children go through the
+ * out-of-line ones, as in cCollisionModelList_CollectFaces_MainCode_cArrayR_cBoxR_int. */
 #pragma cplusplus on
-#pragma always_inline on
-#pragma opt_common_subs off
-#pragma peephole off
+#pragma opt_propagation off
+struct V4 { float x, y, z, w; } __attribute__((aligned(16)));
+struct Sph { float r; float pad[3]; V4 c; };
+struct Bnd { V4 lo, hi; };
+struct Box2 { __int128 a, b; };
+struct M40 { V4 r[4]; };
+struct Src { float x, y, z; };
+struct Mesh;
+struct Shp { int pad0; char* node; };
+struct It { int* p; };
+struct Xf {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void Update();
+    char pad4[0xC];
+    M40 transform;
+    unsigned char dirty;
+};
+struct Lst { int cap; int count; int* data; };
+struct PA { int count; int items[1]; };
+struct Actor {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void* Children(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual Shp* GetShape();
+    char pad4[0x28]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x21]; Xf* xf;
+};
+struct Gath {
+    virtual void v0(); virtual Lst* GetList(); virtual void v2(); virtual void Begin();
+    char pad[0x10];
+    PA list;
+};
+static inline int Eq(It* a, It* b) { int* y = b->p; int* x = a->p; return x == y; }
+static inline bool Ne(It* a, It* b) { return !Eq(a, b); }
+static inline bool Live(Actor* a) { return a->b2D && a->b2C && !a->b2E; }
+static inline Actor** Find(Actor** b, Actor** e, Actor* v)
+{
+    for (; b != e; b++)
+        if (*b == v) return b;
+    return e;
+}
+static inline bool Has(PA* l, Actor* v)
+{
+    Actor** e = (Actor**)&l->items[l->count];
+    return Find((Actor**)l->items, e, v) != e;
+}
+static inline M40* GetUpdated(Xf* x)
+{
+    if (x->dirty)
+        x->Update();
+    return &x->transform;
+}
+static inline void CopySph(Sph* d, Sph* s)
+{
+    __int128* sp; __int128* dp; __int128 v;
+    d->r = s->r;
+    sp = (__int128*)&s->c; dp = (__int128*)&d->c;
+    __asm__ volatile("lq %0, 0(%1)" : "=r"(v) : "r"(sp));
+    __asm__ volatile("sq %0, 0(%1)" : : "r"(v), "r"(dp) : "memory");
+}
+static inline void XformSph(Sph* a, M40* b)
+{
+    char* po = (char*)a + 0x10;
+    char* pi = (char*)a + 0x10;
+    asm {
+        lqc2 vf8, 0x0(pi)
+        lqc2 vf4, 0x0(b)
+        lqc2 vf5, 0x10(b)
+        lqc2 vf6, 0x20(b)
+        lqc2 vf7, 0x30(b)
+        vmulax.xyzw ACC, vf4, vf8x
+        vmadday.xyzw ACC, vf5, vf8y
+        vmaddaz.xyzw ACC, vf6, vf8z
+        vmaddw.xyzw vf12, vf7, vf8w
+        sqc2 vf12, 0x0(po)
+    }
+}
+static inline bool Overlaps(Sph* a, Sph* b)
+{
+    int t; float d;
+    asm {
+        lqc2 vf1, 0x10(a)
+        lqc2 vf2, 0x10(b)
+        vsub.xyzw vf3, vf2, vf1
+        lqc2 vf5, 0x0(a)
+        lqc2 vf6, 0x0(b)
+        vadd.x vf7, vf5, vf6
+        vmul.xyz vf4, vf3, vf3
+        vaddw.x vf9, vf0, vf0w
+        vmul.x vf8, vf7, vf7
+        vmulax.x ACC, vf9, vf4x
+        vmadday.x ACC, vf9, vf4y
+        vmaddaz.x ACC, vf9, vf4z
+        vmsubw.x vf10, vf8, vf0w
+        qmfc2.ni t, vf10
+    }
+    asm { mtc1 t, d }
+    bool r = d <= 0.0f; return r;
+}
+static inline void SetEmpty(Bnd* b)
+{
+    b->lo.x = 3.4028235e38f;
+    b->lo.y = 3.4028235e38f;
+    b->lo.z = 3.4028235e38f;
+    b->lo.w = 1.0f;
+    b->hi.x = -3.4028235e38f;
+    b->hi.y = -3.4028235e38f;
+    b->hi.z = -3.4028235e38f;
+    b->hi.w = 1.0f;
+}
+extern "C" {
+#if 0 /* merge_units */
+void* cGOBJ_GetMovementInfo(Actor*);
+#endif /* merge_units */
+struct Unk001827A0; /* merge_units */
+int cGOBJ_GetMovementInfo(Unk001827A0* self); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void* cGOBJ_GetMovementInfo(Actor*); } /* merge_units */
+#define cGOBJ_GetMovementInfo mu_func_001815E0::cGOBJ_GetMovementInfo /* merge_units */
 
-typedef unsigned int u_long128 __attribute__((mode(TI)));
-struct cQuaternion {
-    float x, y, z, w;
-    cQuaternion() {}
-    cQuaternion(const cQuaternion& source) { cQuaternion* refThis = this; const cQuaternion* ps = &source; asm { lq ps, 0(ps); sq ps, 0(refThis) } }
-    cQuaternion& operator=(const cQuaternion& source) { cQuaternion* refThis = this; const cQuaternion* ps = &source; { u_long128 reg; asm { lq reg, 0(ps); sq reg, 0(refThis) } } return *refThis; }
-    static void VU0Multiply(cQuaternion* result, const cQuaternion* quat0, const cQuaternion* quat1)
-    {
-        asm {
-            lqc2 vf1, 0x0(quat0)
-            lqc2 vf2, 0x0(quat1)
-            vmul.xyzw vf3, vf1, vf2
-            vopmula.xyz ACC, vf1, vf2
-            vmaddaw.xyz ACC, vf1, vf2w
-            vmaddaw.xyz ACC, vf2, vf1w
-            vopmsub.xyz vf4, vf2, vf1
-            vsubaz.w ACC, vf3, vf3z
-            vmsubay.w ACC, vf0, vf3y
-            vmsubx.w vf4, vf0, vf3x
-            sqc2 vf4, 0x0(result)
+#if 0 /* merge_units */
+unsigned char cMovement_WasMovingLastFrame(void*);
+#endif /* merge_units */
+unsigned char cMovement_WasMovingLastFrame(unsigned char* self); /* merge_units */
+namespace mu_func_001815E0 { extern "C" unsigned char cMovement_WasMovingLastFrame(void*); } /* merge_units */
+#define cMovement_WasMovingLastFrame mu_func_001815E0::cMovement_WasMovingLastFrame /* merge_units */
+
+#if 0 /* merge_units */
+void* cMovement_PrevTransform(void*);
+#endif /* merge_units */
+void* cMovement_PrevTransform(char* self); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void* cMovement_PrevTransform(void*); } /* merge_units */
+#define cMovement_PrevTransform mu_func_001815E0::cMovement_PrevTransform /* merge_units */
+
+M40* cXform_GetMatrix(Xf*);
+#if 0 /* merge_units */
+void cBox_ctor_cBoxR(Box2*, Bnd*);
+#endif /* merge_units */
+struct QPair; /* merge_units */
+QPair* cBox_ctor_cBoxR(QPair* dst, QPair* src); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cBox_ctor_cBoxR(Box2*, Bnd*); } /* merge_units */
+#define cBox_ctor_cBoxR mu_func_001815E0::cBox_ctor_cBoxR /* merge_units */
+
+#if 0 /* merge_units */
+void cMatrix_Copy_InvertRotTrans(M40*, void*);
+#endif /* merge_units */
+void cMatrix_Copy_InvertRotTrans(void*, void*); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cMatrix_Copy_InvertRotTrans(M40*, void*); } /* merge_units */
+#define cMatrix_Copy_InvertRotTrans mu_func_001815E0::cMatrix_Copy_InvertRotTrans /* merge_units */
+
+#if 0 /* merge_units */
+void cBox_Transform(void*, M40*);
+#endif /* merge_units */
+struct cBox; /* merge_units */
+struct cMatrix; /* merge_units */
+void cBox_Transform(cBox* self, const cMatrix& m); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cBox_Transform(void*, M40*); } /* merge_units */
+#define cBox_Transform mu_func_001815E0::cBox_Transform /* merge_units */
+
+#if 0 /* merge_units */
+void cBox_opAssign(Bnd*, Bnd*);
+#endif /* merge_units */
+struct QPair; /* merge_units */
+QPair* cBox_opAssign(QPair* dst, QPair* src); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cBox_opAssign(Bnd*, Bnd*); } /* merge_units */
+#define cBox_opAssign mu_func_001815E0::cBox_opAssign /* merge_units */
+
+#if 0 /* merge_units */
+void cBox_opAddAssign(Bnd*, Box2*);
+#endif /* merge_units */
+struct Box_00182290; /* merge_units */
+Box_00182290* cBox_opAddAssign(Box_00182290* a, Box_00182290* b); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cBox_opAddAssign(Bnd*, Box2*); } /* merge_units */
+#define cBox_opAddAssign mu_func_001815E0::cBox_opAddAssign /* merge_units */
+
+#if 0 /* merge_units */
+void cXform_GetInverseMatrix(M40*, Xf*);
+#endif /* merge_units */
+void cXform_GetInverseMatrix(void*, void*); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cXform_GetInverseMatrix(M40*, Xf*); } /* merge_units */
+#define cXform_GetInverseMatrix mu_func_001815E0::cXform_GetInverseMatrix /* merge_units */
+
+#if 0 /* merge_units */
+void cCollisionFaceCollector_ResetModelInstance(Src*, Shp*);
+#endif /* merge_units */
+struct IntPair; /* merge_units */
+void cCollisionFaceCollector_ResetModelInstance(IntPair* self, int value); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cCollisionFaceCollector_ResetModelInstance(Src*, Shp*); } /* merge_units */
+#define cCollisionFaceCollector_ResetModelInstance mu_func_001815E0::cCollisionFaceCollector_ResetModelInstance /* merge_units */
+
+#if 0 /* merge_units */
+Mesh* cCollisionModelMaster_GetData(char*);
+#endif /* merge_units */
+struct IntPair; /* merge_units */
+int cCollisionModelMaster_GetData(IntPair* self); /* merge_units */
+namespace mu_func_001815E0 { extern "C" Mesh* cCollisionModelMaster_GetData(char*); } /* merge_units */
+#define cCollisionModelMaster_GetData mu_func_001815E0::cCollisionModelMaster_GetData /* merge_units */
+
+#if 0 /* merge_units */
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR(Mesh*, Src*, Bnd*);
+#endif /* merge_units */
+struct T_181CF0; /* merge_units */
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR(T_181CF0* t, void* a, void* b); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR(Mesh*, Src*, Bnd*); } /* merge_units */
+#define cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR mu_func_001815E0::cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR /* merge_units */
+
+#if 0 /* merge_units */
+int std_vector_imp_cGOBJPtr_1_begin(void*);
+#endif /* merge_units */
+int* std_vector_imp_cGOBJPtr_1_begin(PtrVec* v); /* merge_units */
+namespace mu_func_001815E0 { extern "C" int std_vector_imp_cGOBJPtr_1_begin(void*); } /* merge_units */
+#define std_vector_imp_cGOBJPtr_1_begin mu_func_001815E0::std_vector_imp_cGOBJPtr_1_begin /* merge_units */
+
+#if 0 /* merge_units */
+int std_vector_imp_cGOBJPtr_1_end_void(void*);
+#endif /* merge_units */
+int* std_vector_imp_cGOBJPtr_1_end_void(PtrVec* v); /* merge_units */
+namespace mu_func_001815E0 { extern "C" int std_vector_imp_cGOBJPtr_1_end_void(void*); } /* merge_units */
+#define std_vector_imp_cGOBJPtr_1_end_void mu_func_001815E0::std_vector_imp_cGOBJPtr_1_end_void /* merge_units */
+
+#if 0 /* merge_units */
+void std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR(It*, void*, int*);
+#endif /* merge_units */
+void std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR(Iter* out, void* self, Iter* src); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR(It*, void*, int*); } /* merge_units */
+#define std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR mu_func_001815E0::std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR /* merge_units */
+
+Xf* cGOBJ_GetXform_void_2(Actor*);
+Sph* cCollisionModel_BoundingSphere_LocalSpace(Shp*);
+void cSphere_ctor_cSphereR(Sph*, Sph*);
+void Sphere_Transform(Sph*, M40*);
+int cSphere_Intersects(Sph*, Sph*);
+int cGOBJ_IsActive(Actor*);
+#if 0 /* merge_units */
+int* cArray_FixedCapacity_cGOBJPtr_2_Find(PA*, Actor**);
+#endif /* merge_units */
+struct A_183070; /* merge_units */
+int* cArray_FixedCapacity_cGOBJPtr_2_Find(A_183070* a, int* key); /* merge_units */
+namespace mu_func_001815E0 { extern "C" int* cArray_FixedCapacity_cGOBJPtr_2_Find(PA*, Actor**); } /* merge_units */
+#define cArray_FixedCapacity_cGOBJPtr_2_Find mu_func_001815E0::cArray_FixedCapacity_cGOBJPtr_2_Find /* merge_units */
+
+#if 0 /* merge_units */
+int* cArray_FixedCapacity_cGOBJPtr_2_End(PA*);
+#endif /* merge_units */
+void** cArray_FixedCapacity_cGOBJPtr_2_End(PtrStack* s); /* merge_units */
+namespace mu_func_001815E0 { extern "C" int* cArray_FixedCapacity_cGOBJPtr_2_End(PA*); } /* merge_units */
+#define cArray_FixedCapacity_cGOBJPtr_2_End mu_func_001815E0::cArray_FixedCapacity_cGOBJPtr_2_End /* merge_units */
+
+#if 0 /* merge_units */
+void cBox_ctor_void(Bnd*);
+#endif /* merge_units */
+struct Bounds; /* merge_units */
+Bounds* cBox_ctor_void(Bounds* b); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cBox_ctor_void(Bnd*); } /* merge_units */
+#define cBox_ctor_void mu_func_001815E0::cBox_ctor_void /* merge_units */
+
+#if 0 /* merge_units */
+void nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP(Bnd*, Bnd*, Actor*, Xf*);
+#endif /* merge_units */
+struct Box_001828E0; /* merge_units */
+struct Owner; /* merge_units */
+struct Xf_001828E0; /* merge_units */
+void nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP(Box_001828E0* out, Box_001828E0* in, Owner* o, Xf_001828E0* xf); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP(Bnd*, Bnd*, Actor*, Xf*); } /* merge_units */
+#define nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP mu_func_001815E0::nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP /* merge_units */
+
+#if 0 /* merge_units */
+void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR(Shp*, Src*, Bnd*);
+#endif /* merge_units */
+struct E3CgObj; /* merge_units */
+struct E3CgVec; /* merge_units */
+void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR(E3CgObj* obj, E3CgVec* pos, int arg); /* merge_units */
+namespace mu_func_001815E0 { extern "C" void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR(Shp*, Src*, Bnd*); } /* merge_units */
+#define cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR mu_func_001815E0::cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR /* merge_units */
+
+void cArray_cGOBJPtr_Begin(It*, void*);
+void cArray_cGOBJPtr_End(It*, void*);
+#if 0 /* merge_units */
+int cArray_cGOBJPtr_Iterator_opNe(It*, It*);
+#endif /* merge_units */
+namespace mu_func_001815E0 { extern "C" int cArray_cGOBJPtr_Iterator_opNe(It*, It*); } /* merge_units */
+#define cArray_cGOBJPtr_Iterator_opNe mu_func_001815E0::cArray_cGOBJPtr_Iterator_opNe /* merge_units */
+
+#if 0 /* merge_units */
+Actor** cArray_cGOBJPtr_Iterator_opMul(It*);
+#endif /* merge_units */
+int cArray_cGOBJPtr_Iterator_opMul(Word* w); /* merge_units */
+namespace mu_func_001815E0 { extern "C" Actor** cArray_cGOBJPtr_Iterator_opMul(It*); } /* merge_units */
+#define cArray_cGOBJPtr_Iterator_opMul mu_func_001815E0::cArray_cGOBJPtr_Iterator_opMul /* merge_units */
+
+#if 0 /* merge_units */
+It* cArray_cGOBJPtr_Iterator_opInc(It*);
+#endif /* merge_units */
+namespace mu_func_001815E0 { extern "C" It* cArray_cGOBJPtr_Iterator_opInc(It*); } /* merge_units */
+#define cArray_cGOBJPtr_Iterator_opInc mu_func_001815E0::cArray_cGOBJPtr_Iterator_opInc /* merge_units */
+
+void cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cBoxR_cSphereR(Gath* self, Src* src, Actor* node, Bnd* box, Sph* e0);
+}
+
+void cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cBoxR_cSphereR(Gath* self, Src* src, Actor* node, Bnd* box, Sph* e0)
+{
+    It p;
+    It e;
+    It ib;
+    It ie;
+    int tb;
+    int te;
+    Actor* act;
+    It it1;
+    It it2;
+    Sph xs;
+    Bnd bb;
+    Box2 b4;
+    M40 m1;
+    M40 m2;
+    M40 m3;
+    Sph xs2;
+    Bnd bnd;
+    Shp* sh;
+    Xf* xf;
+    void* ch;
+
+    sh = node->GetShape();
+    if (sh != 0) {
+        xf = node->xf;
+        if (xf != 0) {
+            CopySph(&xs, (Sph*)(sh->node + 16));
+            XformSph(&xs, GetUpdated(xf));
+            if (Overlaps(&xs, e0) && Live(node) && !Has(&self->list, node)) {
+                void* t;
+                SetEmpty(&bb);
+                t = cGOBJ_GetMovementInfo(node);
+                if (t != 0 && cMovement_WasMovingLastFrame(t)) {
+                    void* m = cMovement_PrevTransform(t);
+                    M40* u = cXform_GetMatrix(xf);
+                    cBox_ctor_cBoxR(&b4, box);
+                    cMatrix_Copy_InvertRotTrans(&m1, m);
+                    cBox_Transform(&b4, &m1);
+                    cBox_opAssign(&bb, box);
+                    cMatrix_Copy_InvertRotTrans(&m2, u);
+                    cBox_Transform(&bb, &m2);
+                    cBox_opAddAssign(&bb, &b4);
+                } else {
+                    cBox_opAssign(&bb, box);
+                    cXform_GetInverseMatrix(&m3, xf);
+                    cBox_Transform(&bb, &m3);
+                }
+                Src s1 = *src;
+                cCollisionFaceCollector_ResetModelInstance(&s1, sh);
+                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR(cCollisionModelMaster_GetData(sh->node), &s1, &bb);
+            }
+        } else {
+            if (Overlaps((Sph*)(sh->node + 16), e0) && Live(node) && !Has(&self->list, node)) {
+                Src s2 = *src;
+                cCollisionFaceCollector_ResetModelInstance(&s2, sh);
+                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR(cCollisionModelMaster_GetData(sh->node), &s2, box);
+            }
         }
     }
-    cQuaternion operator*(const cQuaternion& quaternion) const { cQuaternion result; VU0Multiply(&result, this, &quaternion); return result; }
-} __attribute__((aligned(16)));
-struct cHermiteSplineControlPoint { cQuaternion mPosition; cQuaternion mTangent; };
-struct cControlPoints { cHermiteSplineControlPoint a[2]; cHermiteSplineControlPoint& operator[](int i) { return a[i]; } };
-struct cSplinedMotion_QuaternionLERP {
-    void* vtable; char pad4[0xC];
-    cQuaternion prev;
-    cQuaternion curr;
-    cQuaternion vel;
-    cQuaternion target;
-    float damp;
-    cControlPoints mControlPoints; /* spline at 0x60 */
-    void TeleportByDelta(const cQuaternion& delta);
-};
-inline void cSplinedMotion_QuaternionLERP::TeleportByDelta(const cQuaternion& delta)
-{
-    prev = delta * prev;
-    curr = delta * curr;
-    target = delta * target;
-    { cQuaternion& p = mControlPoints[0].mPosition; p = delta * p; }
-    { cQuaternion& p = mControlPoints[1].mPosition; p = delta * p; }
+    ch = node->Children();
+    if (ch != 0) {
+        /* argument pointers taken into locals first: retail sets a2 before a0 for both converter calls */
+        tb = std_vector_imp_cGOBJPtr_1_begin(ch);
+        { int* pt = &tb; It* pi = &ib; std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR(pi, ch, pt); }
+        p = ib;
+        te = std_vector_imp_cGOBJPtr_1_end_void(ch);
+        { int* pt = &te; It* pi = &ie; std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR(pi, ch, pt); }
+        e = ie;
+        while (Ne(&p, &e)) {
+            act = *(Actor**)p.p;
+            {
+                Shp* s = act->GetShape();
+                if (s != 0) {
+                    Xf* x = cGOBJ_GetXform_void_2(act);
+                    if (x != 0) {
+                        cSphere_ctor_cSphereR(&xs2, cCollisionModel_BoundingSphere_LocalSpace(s));
+                        Sphere_Transform(&xs2, cXform_GetMatrix(x));
+                        if ((unsigned char)cSphere_Intersects(&xs2, e0) && cGOBJ_IsActive(act)
+                            && cArray_FixedCapacity_cGOBJPtr_2_Find(&self->list, &act) == cArray_FixedCapacity_cGOBJPtr_2_End(&self->list)) {
+                            cBox_ctor_void(&bnd);
+                            nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP(&bnd, box, act, x);
+                            cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR(s, src, &bnd);
+                        }
+                    } else {
+                        if ((unsigned char)cSphere_Intersects(cCollisionModel_BoundingSphere_LocalSpace(s), e0) && cGOBJ_IsActive(act)
+                            && cArray_FixedCapacity_cGOBJPtr_2_Find(&self->list, &act) == cArray_FixedCapacity_cGOBJPtr_2_End(&self->list)) {
+                            cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR(s, src, box);
+                        }
+                    }
+                }
+            }
+            {
+                void* c2 = act->Children();
+                if (c2 != 0) {
+                    cArray_cGOBJPtr_Begin(&it1, c2);
+                    cArray_cGOBJPtr_End(&it2, c2);
+                    while (cArray_cGOBJPtr_Iterator_opNe(&it1, &it2)) {
+                        cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cBoxR_cSphereR(self, src, *cArray_cGOBJPtr_Iterator_opMul(&it1), box, e0);
+                        cArray_cGOBJPtr_Iterator_opInc(&it1);
+                    }
+                }
+            }
+            p.p++;
+        }
+    }
 }
-extern "C" void cSplinedMotion_QuaternionLERP_1_TeleportByDelta(cSplinedMotion_QuaternionLERP* o, const cQuaternion& d) { o->TeleportByDelta(d); }
-static inline void merge_flush_func_00180120(void) {} /* merge_units */
+#undef cGOBJ_GetMovementInfo /* merge_units */
+#undef cMovement_WasMovingLastFrame /* merge_units */
+#undef cMovement_PrevTransform /* merge_units */
+#undef cBox_ctor_cBoxR /* merge_units */
+#undef cMatrix_Copy_InvertRotTrans /* merge_units */
+#undef cBox_Transform /* merge_units */
+#undef cBox_opAssign /* merge_units */
+#undef cBox_opAddAssign /* merge_units */
+#undef cXform_GetInverseMatrix /* merge_units */
+#undef cCollisionFaceCollector_ResetModelInstance /* merge_units */
+#undef cCollisionModelMaster_GetData /* merge_units */
+#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR /* merge_units */
+#undef std_vector_imp_cGOBJPtr_1_begin /* merge_units */
+#undef std_vector_imp_cGOBJPtr_1_end_void /* merge_units */
+#undef std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR /* merge_units */
+#undef cArray_FixedCapacity_cGOBJPtr_2_Find /* merge_units */
+#undef cArray_FixedCapacity_cGOBJPtr_2_End /* merge_units */
+#undef cBox_ctor_void /* merge_units */
+#undef nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP /* merge_units */
+#undef cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR /* merge_units */
+#undef cArray_cGOBJPtr_Iterator_opNe /* merge_units */
+#undef cArray_cGOBJPtr_Iterator_opMul /* merge_units */
+#undef cArray_cGOBJPtr_Iterator_opInc /* merge_units */
+static inline void merge_flush_func_001815E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00180120 */
+/* merge_units: end func_001815E0 */
 
-/* merge_units: begin func_001802D0 */
+/* merge_units: begin func_00181CB0 */
 #pragma push /* merge_units */
-#include "zero_quad_store.h"
+int* std_vector_imp_cGOBJPtr_1_end_void(PtrVec* v) {
+    return v->data + v->count;
+}
 
+void std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR(Iter* out, void* self, Iter* src) {
+    out->p = src->p;
+}
+
+int* std_vector_imp_cGOBJPtr_1_begin(PtrVec* v) {
+    return v->data;
+}
+static inline void merge_flush_func_00181CB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00181CB0 */
+
+/* merge_units: begin func_00181CF0 */
+#pragma push /* merge_units */
+typedef struct H_181CF0 { int h; } H_181CF0;
+typedef struct N_181CF0 { char pad[0x20]; int child[8]; } N_181CF0;
+typedef struct T_181CF0 { char pad0[2]; signed char kind; char pad3; int count; int root; char padC[4]; int leaf; } T_181CF0;
+#if 0 /* merge_units */
+extern N_181CF0* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(T_181CF0* t, H_181CF0* h);
+#endif /* merge_units */
+int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(); /* merge_units */
+#define cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(...) ((N_181CF0 *)cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cBox_Intersects(N_181CF0* n, void* b);
+#endif /* merge_units */
+unsigned char cBox_Intersects(); /* merge_units */
+#define cBox_Intersects(...) ((int)cBox_Intersects(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cCollisionModel_TreeLink_opNe(int* c, int f);
+#endif /* merge_units */
+int cCollisionModel_TreeLink_opNe(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cCollisionModel_TreeLink_ctor(H_181CF0* out, int* c);
+#endif /* merge_units */
+Word * cCollisionModel_TreeLink_ctor(); /* merge_units */
+
+#if 0 /* merge_units */
+extern unsigned char cCollisionModel_Data_IsTreeLeaf(T_181CF0* t, H_181CF0* h);
+#endif /* merge_units */
+int cCollisionModel_Data_IsTreeLeaf(); /* merge_units */
+#define cCollisionModel_Data_IsTreeLeaf(...) ((unsigned char)cCollisionModel_Data_IsTreeLeaf(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cCollisionModel_TreeLink_dtor(H_181CF0* h, int f);
+#endif /* merge_units */
+void* cCollisionModel_TreeLink_dtor(void* self, short deleteFlag); /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cCollisionModel_Data_GetTreeNode(T_181CF0* t, H_181CF0* h);
+#endif /* merge_units */
+int cCollisionModel_Data_GetTreeNode(); /* merge_units */
+#define cCollisionModel_Data_GetTreeNode(...) ((void *)cCollisionModel_Data_GetTreeNode(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cCollisionModel_Data_GetTreeLeaf(T_181CF0* t, H_181CF0* h);
+#endif /* merge_units */
+int cCollisionModel_Data_GetTreeLeaf(); /* merge_units */
+#define cCollisionModel_Data_GetTreeLeaf(...) ((void *)cCollisionModel_Data_GetTreeLeaf(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(T_181CF0* t, H_181CF0* h);
+#endif /* merge_units */
+int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(); /* merge_units */
+#define cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(...) ((void *)cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(__VA_ARGS__)) /* merge_units */
+
+extern void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(T_181CF0* t, void* a, void* n, void* b);
+extern void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(T_181CF0* t, void* a, void* n, void* b);
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cBoxR(T_181CF0* t, void* a, void* b)
+{ extern void cCollisionModel_TreeLink_dtor(H_181CF0* h, int f); /* merge_units */
+    H_181CF0 h8C;
+    H_181CF0 h88;
+    H_181CF0 h84;
+    H_181CF0 h80;
+    H_181CF0 h7C;
+    if (t->kind != 'F') return;
+    if (t->count > 0) {
+        N_181CF0* n;
+        h8C.h = t->root;
+        n = cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(t, &h8C);
+        if (cBox_Intersects(n, b)) {
+            int* c = n->child;
+            unsigned int i;
+            for (i = 0; i < 8; i++, c++) {
+                if (cCollisionModel_TreeLink_opNe(c, 0)) {
+                    unsigned char leaf;
+                    cCollisionModel_TreeLink_ctor(&h84, c);
+                    leaf = cCollisionModel_Data_IsTreeLeaf(t, &h84);
+                    cCollisionModel_TreeLink_dtor(&h84, -1);
+                    if (!leaf) {
+                        cCollisionModel_TreeLink_ctor(&h80, c);
+                        cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(t, a, cCollisionModel_Data_GetTreeNode(t, &h80), b);
+                        cCollisionModel_TreeLink_dtor(&h80, -1);
+                    } else {
+                        cCollisionModel_TreeLink_ctor(&h7C, c);
+                        cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(t, a, cCollisionModel_Data_GetTreeLeaf(t, &h7C), b);
+                        cCollisionModel_TreeLink_dtor(&h7C, -1);
+                    }
+                }
+            }
+        }
+    } else {
+        h88.h = t->leaf;
+        cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(t, a, cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(t, &h88), b);
+    }
+}
+#undef cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2 /* merge_units */
+#undef cBox_Intersects /* merge_units */
+#undef cCollisionModel_Data_IsTreeLeaf /* merge_units */
+#undef cCollisionModel_Data_GetTreeNode /* merge_units */
+#undef cCollisionModel_Data_GetTreeLeaf /* merge_units */
+#undef cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress /* merge_units */
+static inline void merge_flush_func_00181CF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00181CF0 */
+
+/* merge_units: begin func_00181E80 */
+#pragma push /* merge_units */
+#include "loose00_types.h"
+
+extern int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(void* self, int* it);
+
+/* Iterator dereference (returns *it). */
+int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(void* self, int* it) {
+    return it[0];
+}
+
+/* Pass a copy of the iterator to cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2. */
+int cCollisionModel_Data_GetTreeLeaf(void* self, int* it) {
+    int copy[1];
+
+    copy[0] = it[0];
+    return cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(self, copy);
+}
+static inline void merge_flush_func_00181E80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00181E80 */
+
+/* merge_units: begin func_00181EC0 */
+#pragma push /* merge_units */
+// cCollisionModel_Data::GetNearFaces<cBox>(collector, const TreeNode&, const cBox&): one recursion level of
+// the child walk is inlined (as in the cRayMatrix variant, cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cRayMatrixR). `asm volatile` on the inlined box
+// test gives retail's unrotated loops and unfolded stack-handle stores.
+#pragma cplusplus on
+
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_00181EC0;
+struct H { int v; H(int x) { v = x; } };
+struct HO { int v; };
+struct CtBox { V4_00181EC0 lo, hi; };
+struct CtNode { CtBox box; int child[8]; };
+struct CtLeaf;
+struct CtMesh;
+struct CtOut;
+
+extern "C" {
+#if 0 /* merge_units */
+int cCollisionModel_Data_IsTreeLeaf(CtMesh* m, const H& h);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" int cCollisionModel_Data_IsTreeLeaf(CtMesh* m, const H& h); } /* merge_units */
+#define cCollisionModel_Data_IsTreeLeaf mu_func_00181EC0::cCollisionModel_Data_IsTreeLeaf /* merge_units */
+
+#if 0 /* merge_units */
+CtNode* cCollisionModel_Data_GetTreeNode(CtMesh* m, const H& h);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" CtNode* cCollisionModel_Data_GetTreeNode(CtMesh* m, const H& h); } /* merge_units */
+#define cCollisionModel_Data_GetTreeNode mu_func_00181EC0::cCollisionModel_Data_GetTreeNode /* merge_units */
+
+#if 0 /* merge_units */
+CtLeaf* cCollisionModel_Data_GetTreeLeaf(CtMesh* m, const H& h);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" CtLeaf* cCollisionModel_Data_GetTreeLeaf(CtMesh* m, const H& h); } /* merge_units */
+#define cCollisionModel_Data_GetTreeLeaf mu_func_00181EC0::cCollisionModel_Data_GetTreeLeaf /* merge_units */
+
+#if 0 /* merge_units */
+unsigned char cBox_Intersects(CtBox* a, const CtBox* b);
+#endif /* merge_units */
+struct Box; /* merge_units */
+namespace mu_func_00181EC0 { extern "C" unsigned char cBox_Intersects(CtBox* a, const CtBox* b); } /* merge_units */
+#define cBox_Intersects mu_func_00181EC0::cBox_Intersects /* merge_units */
+
+#if 0 /* merge_units */
+int cCollisionModel_TreeLink_opNe(int* p, int z);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" int cCollisionModel_TreeLink_opNe(int* p, int z); } /* merge_units */
+#define cCollisionModel_TreeLink_opNe mu_func_00181EC0::cCollisionModel_TreeLink_opNe /* merge_units */
+
+#if 0 /* merge_units */
+void cCollisionModel_TreeLink_ctor(HO* d, int* s);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" void cCollisionModel_TreeLink_ctor(HO* d, int* s); } /* merge_units */
+#define cCollisionModel_TreeLink_ctor mu_func_00181EC0::cCollisionModel_TreeLink_ctor /* merge_units */
+
+#if 0 /* merge_units */
+void cCollisionModel_TreeLink_dtor(HO* h, int f);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" void cCollisionModel_TreeLink_dtor(HO* h, int f); } /* merge_units */
+#define cCollisionModel_TreeLink_dtor mu_func_00181EC0::cCollisionModel_TreeLink_dtor /* merge_units */
+
+#if 0 /* merge_units */
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(CtMesh* m, CtOut* out, CtLeaf* l, const CtBox* b);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(CtMesh* m, CtOut* out, CtLeaf* l, const CtBox* b); } /* merge_units */
+#define cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR mu_func_00181EC0::cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR /* merge_units */
+
+#if 0 /* merge_units */
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(CtMesh* m, CtOut* out, CtNode* node, const CtBox* b);
+#endif /* merge_units */
+namespace mu_func_00181EC0 { extern "C" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(CtMesh* m, CtOut* out, CtNode* node, const CtBox* b); } /* merge_units */
+#define cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR mu_func_00181EC0::cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR /* merge_units */
+
+}
+
+static inline unsigned char BoxIntersects(const CtBox* a, const CtBox* b)
+{
+    const V4_00181EC0* ahi = &a->hi;
+    const V4_00181EC0* bhi = &b->hi;
+    int r;
+    asm volatile {
+        .set noreorder
+        lqc2 vf1, 0(a)
+        lqc2 vf2, 0(bhi)
+        vsub.xyz vf3, vf2, vf1
+        vnop
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni r, vi17
+        andi r, r, 0xE0
+        bnel r, zero, done
+        addi r, zero, 0
+        lqc2 vf1, 0(ahi)
+        lqc2 vf2, 0(b)
+        vsub.xyz vf3, vf1, vf2
+        vnop
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni r, vi17
+        andi r, r, 0xE0
+        bnel r, zero, done
+        addi r, zero, 0
+        addi r, zero, 1
+    done:
+        .set reorder
+    }
+    return r;
+}
+
+#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR /* merge_units */
+namespace mu_func_00181EC0 { extern "C" /* merge_units */
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(CtMesh* m, CtOut* out, CtNode* node, const CtBox* b)
+{
+    if (BoxIntersects(&node->box, b)) {
+        int* ref;
+        unsigned int i;
+        ref = node->child;
+        for (i = 0; i < 8; i++, ref++) {
+            if (*ref) {
+                HO h1;
+                HO h2;
+                HO h6;
+                HO* p1 = &h1;
+                p1->v = *ref;
+                if (!(unsigned char)cCollisionModel_Data_IsTreeLeaf(m, *(H*)p1)) {
+                    CtNode* sub;
+                    HO* p2 = &h2;
+                    p2->v = *ref;
+                    sub = cCollisionModel_Data_GetTreeNode(m, *(H*)p2);
+                    if (cBox_Intersects(&sub->box, b)) {
+                        int* c;
+                        unsigned int j;
+                        c = sub->child;
+                        for (j = 0; j < 8; j++, c++) {
+                            if (cCollisionModel_TreeLink_opNe(c, 0)) {
+                                unsigned char leaf;
+                                {
+                                    HO h;
+                                    cCollisionModel_TreeLink_ctor(&h, c);
+                                    leaf = cCollisionModel_Data_IsTreeLeaf(m, *(H*)&h);
+                                    cCollisionModel_TreeLink_dtor(&h, -1);
+                                }
+                                if (!leaf) {
+                                    HO h;
+                                    cCollisionModel_TreeLink_ctor(&h, c);
+                                    cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(m, out, cCollisionModel_Data_GetTreeNode(m, *(H*)&h), b);
+                                    cCollisionModel_TreeLink_dtor(&h, -1);
+                                } else {
+                                    HO h;
+                                    cCollisionModel_TreeLink_ctor(&h, c);
+                                    cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(m, out, cCollisionModel_Data_GetTreeLeaf(m, *(H*)&h), b);
+                                    cCollisionModel_TreeLink_dtor(&h, -1);
+                                }
+                            }
+                        }
+                    }
+                    sub = 0;
+                } else {
+                    HO* p6 = &h6;
+                    p6->v = *ref;
+                    cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(m, out, cCollisionModel_Data_GetTreeLeaf(m, *(H*)p6), b);
+                }
+            }
+        }
+    }
+}
+} /* merge_units */
+#define cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR mu_func_00181EC0::cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR /* merge_units */
+#undef cCollisionModel_Data_IsTreeLeaf /* merge_units */
+#undef cCollisionModel_Data_GetTreeNode /* merge_units */
+#undef cCollisionModel_Data_GetTreeLeaf /* merge_units */
+#undef cBox_Intersects /* merge_units */
+#undef cCollisionModel_TreeLink_opNe /* merge_units */
+#undef cCollisionModel_TreeLink_ctor /* merge_units */
+#undef cCollisionModel_TreeLink_dtor /* merge_units */
+#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR /* merge_units */
+#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR /* merge_units */
+#undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR /* merge_units */
+static inline void merge_flush_func_00181EC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00181EC0 */
+
+/* merge_units: begin func_00182120 */
+#pragma push /* merge_units */
+/* Pass a copy of the iterator to cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2. */
+int cCollisionModel_Data_GetTreeNode(void* self, int* it) {
+    int copy[1];
+
+    copy[0] = it[0];
+    return cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(self, copy);
+}
+static inline void merge_flush_func_00182120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182120 */
+
+/* merge_units: begin func_00182150 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "trivial_dtor.h"
+
+/* Deleting destructor with nothing to destroy. */
+DEFINE_TRIVIAL_DTOR(cCollisionModel_TreeLink_dtor)
+static inline void merge_flush_func_00182150(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182150 */
+
+/* merge_units: begin func_001821A0 */
+#pragma push /* merge_units */
+int cCollisionModel_Data_IsTreeLeaf(Leaf* l, int* addr) {
+    return *addr >= l->limit;
+}
+
+Word* cCollisionModel_TreeLink_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+/* Word differs from value. */
+int cCollisionModel_TreeLink_opNe(Word* w, int value) {
+    return (w->value ^ value) != 0;
+}
+static inline void merge_flush_func_001821A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001821A0 */
+
+/* merge_units: begin func_001821E0 */
+#pragma push /* merge_units */
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_001821E0;
+typedef struct Box { V4_001821E0 lo, hi; } Box;
+unsigned char cBox_Intersects(Box* a, Box* b) {
+    V4_001821E0* ahi = &a->hi;
+    V4_001821E0* bhi = &b->hi;
+    int r;
+    asm {
+        .set noreorder
+        lqc2 vf1, 0(a)
+        lqc2 vf2, 0(bhi)
+        vsub.xyz vf3, vf2, vf1
+        vnop
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni r, vi17
+        andi r, r, 0xE0
+        bnel r, zero, done
+        addi r, zero, 0
+        lqc2 vf1, 0(ahi)
+        lqc2 vf2, 0(b)
+        vsub.xyz vf3, vf1, vf2
+        vnop
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni r, vi17
+        andi r, r, 0xE0
+        bnel r, zero, done
+        addi r, zero, 0
+        addi r, zero, 1
+    done:
+        .set reorder
+    }
+    return r;
+}
+static inline void merge_flush_func_001821E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001821E0 */
+
+/* merge_units: begin func_00182260 */
+#pragma push /* merge_units */
+/* Iterator dereference (returns *it). */
+int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(void* self, int* it) {
+    return it[0];
+}
+
+int cCollisionModelMaster_GetData(IntPair* self) {
+    return self->a;
+}
+
+/* Store the gather source word at +0x04 (research COL_GATHER_NATIVE.md). */
+void cCollisionFaceCollector_ResetModelInstance(IntPair* self, int value) {
+    self->b = value;
+}
+static inline void merge_flush_func_00182260(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182260 */
+
+/* merge_units: begin func_00182290 */
+#pragma push /* merge_units */
+#include "vu0_ops.h"
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_00182290;
+typedef struct Box_00182290 { V4_00182290 lo, hi; } Box_00182290;
+static inline void BoxExt2_(void* box, void* q, int off) {
+    char* hi = (char*)box + 0x10;
+    char* p = (char*)q + off;
+    asm {
+        lqc2 vf1, 0(box)
+        lqc2 vf2, 0(hi)
+        lqc2 vf3, 0(p)
+        vmini.xyz vf1, vf1, vf3
+        vmax.xyz vf2, vf2, vf3
+        sqc2 vf1, 0(box)
+        sqc2 vf2, 0(hi)
+    }
+}
 #pragma push
 #pragma opt_common_subs off
-V4 cSplinedMotion_QuaternionLERP_1_InitPos(void) {
-    V4 l0;
-    V4* q1;
-    q1 = &l0;
-    asm {
-        sqc2 vf0, 0x0(q1)
+Box_00182290* cBox_opAddAssign(Box_00182290* a, Box_00182290* b) {
+    if (b->lo.x <= b->hi.x) {
+        VU0_BoxExtend(a, &b->lo);
+        BoxExt2_(a, b, 0x10);
     }
-    return l0;
+    return a;
 }
 #pragma pop
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001802D0(void) {} /* merge_units */
+static inline void merge_flush_func_00182290(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001802D0 */
+/* merge_units: end func_00182290 */
 
-/* merge_units: begin func_001802F0 */
+/* merge_units: begin func_001822F0 */
 #pragma push /* merge_units */
-#pragma opt_propagation off
-#pragma opt_common_subs off
-ZERO_QUAD_STORE(cSplinedMotion_QuaternionLERP_1_ZeroVel)
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
-static inline void merge_flush_func_001802F0(void) {} /* merge_units */
+/* Two consecutive quadwords (32 bytes). */
+typedef struct QPair {
+    Q a;
+    Q b;
+} QPair;
+
+/* Copies a 32-byte pair of quadwords and returns the destination. */
+QPair* cBox_opAssign(QPair* dst, QPair* src) {
+    *dst = *src;
+    return dst;
+}
+static inline void merge_flush_func_001822F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001802F0 */
+/* merge_units: end func_001822F0 */
 
-/* merge_units: begin func_00180310 */
+/* merge_units: begin func_00182310 */
 #pragma push /* merge_units */
+// cBox::Transform(const cMatrix&): transform the 8 box corners by m and rebuild the box.
+// The 16-byte copies use the volatile lq/sq idiom (as in cBox_Empty); it also gives retail's
+// unshared constant materialisation.
 #pragma cplusplus on
 #pragma inline_depth(8)
 
-/* lq/sq quad copies and VU0 dot/negate/scale as GCC-style volatile asm; the unused xx locals keep retail's dead addius */
+struct cMatrix {
+    float m[4][4];
+} __attribute__((aligned(16)));
+
+struct cVector {
+    float x, y, z, w;
+    cVector() {}
+    cVector(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    cVector(const cVector& o)
+    {
+        cVector* d = this;
+        const cVector* s = &o;
+        __int128 q;
+        __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory");
+    }
+    cVector& operator=(const cVector& o)
+    {
+        cVector* d = this;
+        const cVector* s = &o;
+        __int128 q;
+        __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory");
+        return *this;
+    }
+    void WSet1() { w = 1.0f; }
+    cVector& Transform(const cMatrix& m)
+    {
+        cVector* p = this;
+        const cMatrix* mp = &m;
+        asm {
+            lqc2 vf8, 0x0(p)
+            lqc2 vf4, 0x0(mp)
+            lqc2 vf5, 0x10(mp)
+            lqc2 vf6, 0x20(mp)
+            lqc2 vf7, 0x30(mp)
+            vmulax.xyzw ACC, vf4, vf8x
+            vmadday.xyzw ACC, vf5, vf8y
+            vmaddaz.xyzw ACC, vf6, vf8z
+            vmaddw.xyzw vf12, vf7, vf8w
+            sqc2 vf12, 0x0(p)
+        }
+        return *p;
+    }
+    cVector GetTransformed(const cMatrix& m) const
+    {
+        cVector v(*this);
+        cVector& r = v.Transform(m);
+        return r;
+    }
+} __attribute__((aligned(16)));
+
+struct cBox {
+    cVector min;
+    cVector max;
+    void Empty()
+    {
+        min = cVector(3.4028235e38f, 3.4028235e38f, 3.4028235e38f, 1.0f);
+        max = cVector(-3.4028235e38f, -3.4028235e38f, -3.4028235e38f, 1.0f);
+    }
+    void Include(const cVector& v)
+    {
+        cBox* b = this;
+        cVector* pv0 = &max;
+        const cVector* pv = &v;
+        asm {
+            lqc2 vf1, 0x0(b)
+            lqc2 vf2, 0x0(pv0)
+            lqc2 vf3, 0x0(pv)
+            vmini.xyz vf1, vf1, vf3
+            vmax.xyz vf2, vf2, vf3
+            sqc2 vf1, 0x0(b)
+            sqc2 vf2, 0x0(pv0)
+        }
+    }
+};
+
+extern "C" void cBox_Transform(cBox* self, const cMatrix& m)
+{
+    cVector oldMin(self->min);
+    oldMin.WSet1();
+    cVector oldMax(self->max);
+    oldMax.WSet1();
+    self->Empty();
+    self->Include(oldMin.GetTransformed(m));
+    self->Include(cVector(oldMin.x, oldMin.y, oldMax.z, 1.0f).Transform(m));
+    self->Include(cVector(oldMin.x, oldMax.y, oldMin.z, 1.0f).Transform(m));
+    self->Include(cVector(oldMin.x, oldMax.y, oldMax.z, 1.0f).Transform(m));
+    self->Include(cVector(oldMax.x, oldMin.y, oldMin.z, 1.0f).Transform(m));
+    self->Include(cVector(oldMax.x, oldMin.y, oldMax.z, 1.0f).Transform(m));
+    self->Include(cVector(oldMax.x, oldMax.y, oldMin.z, 1.0f).Transform(m));
+    self->Include(oldMax.GetTransformed(m));
+}
+static inline void merge_flush_func_00182310(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182310 */
+
+/* merge_units: begin func_00182760 */
+#pragma push /* merge_units */
+#pragma peephole off
+/* Copies a pair of quadwords and returns the destination (unit built with the peephole pass off). */
+QPair* cBox_ctor_cBoxR(QPair* dst, QPair* src)
+{
+    dst->a = src->a;
+    dst->b = src->b;
+    return dst;
+}
+#pragma peephole reset
+static inline void merge_flush_func_00182760(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182760 */
+
+/* merge_units: begin func_00182780 */
+#pragma push /* merge_units */
+void* cMovement_PrevTransform(char* self) {
+    return self + 16;
+}
+
+unsigned char cMovement_WasMovingLastFrame(unsigned char* self) {
+    return self[0];
+}
+
+int cGOBJ_GetMovementInfo(Unk001827A0* self) {
+    return self->unk54;
+}
+
+int cArray_cGOBJPtr_Iterator_opMul(Word* w) {
+    return w->value;
+}
+static inline void merge_flush_func_00182780(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182780 */
+
+/* merge_units: begin func_001827C0 */
+#pragma push /* merge_units */
+typedef struct E3CgVec { float x, y, z; } E3CgVec;
+typedef union E3CgQuery {
+    E3CgVec pos;
+    struct { float x; void* owner; float z; } q;
+} E3CgQuery;
+typedef struct E3CgTree {
+    char unk0;
+    char unk1;
+    signed char kind;   /* 0x2: 'F' = 0x46 */
+    char unk3;
+    int nodeCount;      /* 0x4 */
+} E3CgTree;
+typedef struct E3CgHolder { E3CgTree* tree; } E3CgHolder;
+typedef struct E3CgObj { int unk0; E3CgHolder* holder; } E3CgObj;
+
+#if 0 /* merge_units */
+extern int cCollisionModel_Data_GetTreeRootNode(E3CgTree* t);
+#endif /* merge_units */
+int cCollisionModel_Data_GetTreeRootNode(); /* merge_units */
+
+#if 0 /* merge_units */
+extern int cCollisionModel_Data_GetTreeSoleLeaf(E3CgTree* t);
+#endif /* merge_units */
+int cCollisionModel_Data_GetTreeSoleLeaf(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(E3CgTree* t, E3CgQuery* q, int node, int arg);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(E3CgTree* t, E3CgQuery* q, int leaf, int arg);
+#endif /* merge_units */
+
+
+/* Gathers collision from an 'F' tree, by node or by leaf. */
+void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cBoxR(E3CgObj* obj, E3CgVec* pos, int arg) { extern void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(E3CgTree* t, E3CgQuery* q, int node, int arg); extern void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(E3CgTree* t, E3CgQuery* q, int leaf, int arg); /* merge_units */
+    E3CgQuery query;
+    E3CgTree* tree;
+    query.pos = *pos;
+    query.q.owner = obj;
+    tree = obj->holder->tree;
+    if (tree->kind == 0x46) {
+        if (tree->nodeCount > 0) {
+            cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cBoxR(tree, &query, cCollisionModel_Data_GetTreeRootNode(tree), arg);
+        } else {
+            cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cBoxR(tree, &query, cCollisionModel_Data_GetTreeSoleLeaf(tree), arg);
+        }
+    }
+}
+static inline void merge_flush_func_001827C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001827C0 */
+
+/* merge_units: begin func_00182880 */
+#pragma push /* merge_units */
+extern int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(void* self, int* it);
+
+int cCollisionModel_Data_GetTreeSoleLeaf(Unk00182880* self) {
+    int it[1];
+
+    it[0] = self->unk10;
+    return cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(self, it);
+}
+
+int cCollisionModel_Data_GetTreeRootNode(Unk00182880* self) {
+    int it[1];
+
+    it[0] = self->unk08;
+    return cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(self, it);
+}
+static inline void merge_flush_func_00182880(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182880 */
+
+/* merge_units: begin func_001828E0 */
+#pragma push /* merge_units */
+// nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP: transform box by inverse node/transform matrices, union results.
+// GQ = lq/sq 128-bit copy idiom (asm only to pin register choice).
+#pragma cplusplus on
+#pragma inline_depth(8)
+#pragma opt_common_subs off
+#pragma opt_propagation off
+
+struct V4_001828E0 { float x, y, z, w; V4_001828E0() {} } __attribute__((aligned(16)));
+struct Box_001828E0 { V4_001828E0 mn, mx; };
+struct M44 { float f[16]; } __attribute__((aligned(16)));
+struct Xf_001828E0 {
+    void** vt; char pad4[0xC];
+    M44 m10;
+    unsigned char b50;
+};
+struct XfV {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void Update();
+};
+static inline M44* XfMtx(Xf_001828E0* t)
+{
+    if (t->b50) ((XfV*)t)->Update();
+    return &t->m10;
+}
+struct PNode { unsigned char b0; char pad1[0xF]; M44 m10; };
+struct Owner { char pad0[0x54]; PNode* p54; };
+
+extern "C" {
+#if 0 /* merge_units */
+void cMatrix_Copy_InvertRotTrans(M44* out, M44* in);
+#endif /* merge_units */
+namespace mu_func_001828E0 { extern "C" void cMatrix_Copy_InvertRotTrans(M44* out, M44* in); } /* merge_units */
+#define cMatrix_Copy_InvertRotTrans mu_func_001828E0::cMatrix_Copy_InvertRotTrans /* merge_units */
+
+#if 0 /* merge_units */
+void cXform_GetInverseMatrix(M44* out, Xf_001828E0* t);
+#endif /* merge_units */
+namespace mu_func_001828E0 { extern "C" void cXform_GetInverseMatrix(M44* out, Xf_001828E0* t); } /* merge_units */
+#define cXform_GetInverseMatrix mu_func_001828E0::cXform_GetInverseMatrix /* merge_units */
+
+V4_001828E0* cVector_ctor_cVectorR(V4_001828E0* d, const V4_001828E0* s);
+#if 0 /* merge_units */
+void cVector_WSet1(V4_001828E0* v);
+#endif /* merge_units */
+Vec4* cVector_WSet1(Vec4* v); /* merge_units */
+namespace mu_func_001828E0 { extern "C" void cVector_WSet1(V4_001828E0* v); } /* merge_units */
+#define cVector_WSet1 mu_func_001828E0::cVector_WSet1 /* merge_units */
+
+#if 0 /* merge_units */
+void cBox_Empty(Box_001828E0* b);
+#endif /* merge_units */
+struct Box_00182F80; /* merge_units */
+void cBox_Empty(Box_00182F80* b); /* merge_units */
+namespace mu_func_001828E0 { extern "C" void cBox_Empty(Box_001828E0* b); } /* merge_units */
+#define cBox_Empty mu_func_001828E0::cBox_Empty /* merge_units */
+
+V4_001828E0 cVector_GetTransformed(V4_001828E0* v, M44* m);
+V4_001828E0* cVector_Transform_cMatrixR(V4_001828E0* v, M44* m);
+V4_001828E0* cVector_ctor_float_float_float_float(V4_001828E0* o, float x, float y, float z, float w);
+void cBox_Include(Box_001828E0* b, V4_001828E0* v);
+}
+
+static inline void TB(Box_001828E0* b, M44* m)
+{
+    V4_001828E0 mn; cVector_ctor_cVectorR(&mn, &b->mn); cVector_WSet1(&mn);
+    V4_001828E0 mx; cVector_ctor_cVectorR(&mx, &b->mx); cVector_WSet1(&mx);
+    cBox_Empty(b);
+    { V4_001828E0 t = cVector_GetTransformed(&mn, m); cBox_Include(b, &t); }
+    { V4_001828E0 t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mn.x, mn.y, mx.z, 1.0f), m)); }
+    { V4_001828E0 t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mn.x, mx.y, mn.z, 1.0f), m)); }
+    { V4_001828E0 t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mn.x, mx.y, mx.z, 1.0f), m)); }
+    { V4_001828E0 t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mx.x, mn.y, mn.z, 1.0f), m)); }
+    { V4_001828E0 t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mx.x, mn.y, mx.z, 1.0f), m)); }
+    { V4_001828E0 t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mx.x, mx.y, mn.z, 1.0f), m)); }
+    { V4_001828E0 t = cVector_GetTransformed(&mx, m); cBox_Include(b, &t); }
+}
+
+static inline void Ext(Box_001828E0* b, V4_001828E0* v_)
+{
+    V4_001828E0* pv0 = &b->mx;
+    V4_001828E0* v = v_;
+    asm {
+        lqc2 vf1, 0x0(b)
+        lqc2 vf2, 0x0(pv0)
+        lqc2 vf3, 0x0(v)
+        vmini.xyz vf1, vf1, vf3
+        vmax.xyz vf2, vf2, vf3
+        sqc2 vf1, 0x0(b)
+        sqc2 vf2, 0x0(pv0)
+    }
+}
+
+static inline void GQ(V4_001828E0* d, V4_001828E0* s) { __int128 q; __asm__ volatile("lq %1, 0x0(%2); sq %1, 0x0(%0)" : "=r"(d), "=r"(q) : "r"(s), "0"(d) : "memory"); }
+static inline void CopyBox(Box_001828E0* out, Box_001828E0* in)
+{
+    __int128* d = (__int128*)out; __int128* s = (__int128*)in; __int128 qa = s[0]; __int128 qb = s[1]; d[0] = qa; d[1] = qb;
+}
+
+static inline void BoxUnion(Box_001828E0* out, Box_001828E0* b)
+{
+    if (b->mn.x <= b->mx.x) {
+        Ext(out, &b->mn);
+        Ext(out, &b->mx);
+    }
+}
+
+extern "C" void nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cBoxR_cBoxR_cGOBJP_cXformP(Box_001828E0* out, Box_001828E0* in, Owner* o, Xf_001828E0* xf)
+{
+    Box_001828E0 tmp;
+    M44 m1, m2, m3;
+    PNode* n = o->p54;
+    if (n && n->b0) {
+        M44* nm = &n->m10;
+        M44* xm = XfMtx(xf);
+        GQ(&tmp.mn, &in->mn); GQ(&tmp.mx, &in->mx);
+        cMatrix_Copy_InvertRotTrans(&m1, nm);
+        TB(&tmp, &m1);
+        CopyBox(out, in);
+        cMatrix_Copy_InvertRotTrans(&m2, xm);
+        TB(out, &m2);
+        BoxUnion(out, &tmp);
+    } else {
+        CopyBox(out, in);
+        cXform_GetInverseMatrix(&m3, xf);
+        TB(out, &m3);
+    }
+}
+#undef cMatrix_Copy_InvertRotTrans /* merge_units */
+#undef cXform_GetInverseMatrix /* merge_units */
+#undef cVector_WSet1 /* merge_units */
+#undef cBox_Empty /* merge_units */
+static inline void merge_flush_func_001828E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001828E0 */
+
+/* merge_units: begin func_00182F00 */
+#pragma push /* merge_units */
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_00182F00;
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00182F00 { extern "C" /* merge_units */
+V4_00182F00* cBox_Include(V4_00182F00* a, V4_00182F00* b) {
+    char* pv0 = (char*)a + 0x10;
+    asm {
+        lqc2 vf1, 0x0(a)
+        lqc2 vf2, 0x0(pv0)
+        lqc2 vf3, 0x0(b)
+        vmini.xyz vf1, vf1, vf3
+        vmax.xyz vf2, vf2, vf3
+        sqc2 vf1, 0x0(a)
+        sqc2 vf2, 0x0(pv0)
+    }
+    return a;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define cBox_Include mu_func_00182F00::cBox_Include /* merge_units */
+#undef cBox_Include /* merge_units */
+static inline void merge_flush_func_00182F00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182F00 */
+
+/* merge_units: begin func_00182F30 */
+#pragma push /* merge_units */
+#include "vc_copy.h"
+#include "v4_asm_copy.h"
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_00182F30;
+#pragma push
+#pragma peephole off
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+namespace mu_func_00182F30 { extern "C" /* merge_units */
+V4_00182F30 cVector_GetTransformed(V4_00182F30* vp, void* m) {
+    V4_00182F30 v;
+    V4_00182F30* p; V4_00182F30* d;
+    d = &v; VCopyF(d, vp);
+    p = &v;
+    asm {
+        lqc2 vf8, 0x0(p)
+        lqc2 vf4, 0x0(m)
+        lqc2 vf5, 0x10(m)
+        lqc2 vf6, 0x20(m)
+        lqc2 vf7, 0x30(m)
+        vmulax.xyzw ACC, vf4, vf8x
+        vmadday.xyzw ACC, vf5, vf8y
+        vmaddaz.xyzw ACC, vf6, vf8z
+        vmaddw.xyzw vf12, vf7, vf8w
+        sqc2 vf12, 0x0(p)
+    }
+    return *p;
+}
+} /* merge_units */
+#pragma pop /* merge_units */
+#define cVector_GetTransformed mu_func_00182F30::cVector_GetTransformed /* merge_units */
+
+#pragma pop
+#undef cVector_GetTransformed /* merge_units */
+static inline void merge_flush_func_00182F30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00182F30 */
+
+/* merge_units: begin func_00182F80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
 struct V {
     float x, y, z, w;
     V() {}
-    V(const V& o) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); }
+    V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
     V& operator=(const V& o) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
 } __attribute__((aligned(16)));
-
-struct VX : V { VX() {} VX(const VX& o) { void* xx = this; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); } } __attribute__((aligned(16)));
-static inline VX ZeroX() { VX z; __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&z) : "memory"); return z; }
-static inline float Dot(const V* a, const V* b)
+struct Box_00182F80 { V mn; V mx; };
+extern "C" void cBox_Empty(Box_00182F80* b);
+void cBox_Empty(Box_00182F80* b)
 {
-    int r;
-    float ret = 0.0f;
-    __asm__ volatile("lqc2 vf1, 0x0(%2); lqc2 vf2, 0x0(%3); vmul.xyzw vf3, vf1, vf2; mtsah $0, 0x6; vmulax.w ACC, vf0, vf3x; vmadday.w ACC, vf0, vf3y; vmaddaz.w ACC, vf0, vf3z; vmaddw.w vf4, vf0, vf3w; qmfc2.ni %1, vf4; qfsrv %1, %1, %1; mtc1 %1, %0" : "+f"(ret), "=&r"(r) : "r"(a), "r"(b) : "memory");
-    return ret;
+    V lo(3.4028235e38f, 3.4028235e38f, 3.4028235e38f, 1.0f);
+    b->mn = lo;
+    V hi(-3.4028235e38f, -3.4028235e38f, -3.4028235e38f, 1.0f);
+    b->mx = hi;
 }
-static inline void Neg1(V* v) { __asm__ volatile("lqc2 vf1, 0x0(%0); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(%0)" : : "r"(v) : "memory"); }
-static inline void Neg(V* d, const V* s) { __asm__ volatile("lqc2 vf1, 0x0(%1); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(%0)" : : "r"(d), "r"(s) : "memory"); }
-static inline void ScaleTo(V* d, const V* v, float k)
-{
-    int t;
-    __asm__ volatile(".set noreorder; lqc2 vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%1); .set reorder" : "=&r"(t) : "r"(d), "r"(v), "f"(k) : "memory");
-}
-static inline void ScaleTo2(V* d, const V* v, float k) { ScaleTo(d, v, k); }
-static inline V Scaled(const V& v, float k)
-{
-    V r;
-    ScaleTo2(&r, &v, k);
-    return r;
-}
-
-static inline void Asg(V* d, const V& s) { *d = s; }
-struct Spline {
-    char pad0[0x20];
-    V a;
-    V b;
-    float t;
-    void Set(const V& na, const V& nb) { V* p = &a; V* q = &a; *q = na; Asg(p + 1, nb); }
-};
-
-static inline void SetSc(Spline* s, const V& a, const V& z, float t) { s->Set(a, Scaled(z, t)); }
-struct VY : V { VY() {} VY(const VY& o) { V* d = this; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(&o) : "memory"); } } __attribute__((aligned(16)));
-static inline VY ZeroY() { VY z; __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&z) : "memory"); return z; }
-static inline VY ZeroWY() { return ZeroY(); }
-struct Ref { char pad0[0x40]; float f40; };
-
-struct Cam310 {
-    char pad0[0x20];
-    V p20;
-    V p30;
-    V p40;
-    char pad50[0x10];
-    Spline sp;
-    Ref* ref;
-    float fB4;
-    char padB8[8];
-    unsigned char bC0;
-};
-
-extern "C" {
-void* cHermiteSplineWithScaledDuration_cQuaternion_dtor(void* p, short f);
-void* opNew_uint_voidP(int size, void* p);
-void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V* a, V* b, V* c, V* d, float t);
-}
-
-extern "C" void cSplinedMotion_QuaternionLERP_1_UpdateSplinePoints(Cam310* c)
-{
-    Ref* r = c->ref; bool go = 0; float f = r->f40; bool eq = c->fB4 == f; if (eq && !(c->sp.t <= 0.0f)) go = 1;
-    if (go) {
-        if (c->bC0) {
-            V* p = &c->p40;
-            if (Dot(p, &c->p20) < 0.0f)
-                Neg1(p);
-        }
-        VX z = ZeroX();
-        cHermiteSplineWithScaledDuration_cQuaternion_dtor(&c->sp, -1);
-        void* p = opNew_uint_voidP(0x50, &c->sp);
-        if (p)
-            cHermiteSplineWithScaledDuration_cQuaternion_ctor(p, &c->p20, &c->p30, &c->p40, &z, c->sp.t);
-    } else {
-        bool zf = c->fB4 == 0.0f;
-        if ((zf != 0) ^ 1) {
-            if (c->bC0) {
-                const V* pa = &c->sp.a;
-                if (Dot(&c->p40, pa) < 0.0f)
-                    Neg(&c->p40, &c->p40);
-            }
-            VY z = ZeroWY();
-            __int128 tt = 0; /* dead paddub */
-            SetSc(&c->sp, c->p40, z, c->sp.t);
-        }
-    }
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00180310(void) {} /* merge_units */
+static inline void merge_flush_func_00182F80(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00180310 */
+/* merge_units: end func_00182F80 */
 
-/* merge_units: begin func_00180550 */
+/* merge_units: begin func_00183000 */
 #pragma push /* merge_units */
-void cSplinedMotion_QuaternionLERP_1_FixUpResultOfSplineEvaluation(V4* a) {
-    char* pv1 = (char*)a + 0x20;
-    asm {
-        lqc2 vf1, 0x0(pv1)
-        vmul.xyzw vf2, vf1, vf1
-        vmulax.w ACC, vf0, vf2x
-        vmadday.w ACC, vf0, vf2y
-        vmaddaz.w ACC, vf0, vf2z
-        vmaddw.w vf3, vf0, vf2w
-        vrsqrt Q, vf0w, vf3w
-        vwaitq 
-        vmulq.xyzw vf4, vf1, Q
-        sqc2 vf4, 0x0(pv1)
-    }
+/* Set w = 1.0 (homogeneous position). */
+Vec4* cVector_WSet1(Vec4* v) {
+    v->w = 1.0f;
+    return v;
 }
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00180550(void) {} /* merge_units */
+static inline void merge_flush_func_00183000(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00180550 */
+/* merge_units: end func_00183000 */
 
-/* merge_units: begin func_00180580 */
+/* merge_units: begin func_00183010 */
 #pragma push /* merge_units */
-/* 00180580 cSplinedMotion_QuaternionLERP<1>::UpdateVelocity(float, float) (CodeWarrior PS2 3.0b38).
- * Rebuilt from the prototype's out-of-line cQuaternion members (GetConjugate, GetInverseUnitQuat,
- * Rotate, GetRotated, operator*, Dot, operator-, the copy constructor's refThis/reg locals).
- *
- * Code-shape notes (all plain source, no pins or barriers):
- * - MW38 gives the 16-byte locals of inlined functions their stack slots in the order the inliner
- *   creates them, and it expands calls in passes (an argument of an inlined call, and the callee of a
- *   "return f();" wrapper, are expanded one pass later). Retail's slot order needs
- *     projectedRot = mRot.GetRotated(deltaRot)   (GetRotated returns delta * *this), and
- *     GetConjugate() returning GetInverseUnitQuat().
- * - operator*(quaternion, float) is a free function: the member form leaves one dead addiu.
- * - operator- names its three pointers (pr, pa, pb).
- * - the lq/sq quadword copies and the VU0 macro-mode operations are GCC-style volatile asm
- *   statements, as in the accepted UpdateSplinePoints block of gameCamera_24.c. */
-#pragma cplusplus on
-#pragma inline_depth(8)
+typedef struct Bounds {
+    Vec4 min;
+    Vec4 max;
+} Bounds;
 
-struct cQuaternion_00180580;
-static inline void VU0Scale(cQuaternion_00180580* d, const cQuaternion_00180580* v, float k);
-struct cQuaternion_00180580 {
-    float x, y, z, w;
-    cQuaternion_00180580() {}
-    cQuaternion_00180580(const cQuaternion_00180580& source) { cQuaternion_00180580& refThis = *this; __int128 reg; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(reg) : "r"(&refThis), "r"(&source) : "memory"); }
-    cQuaternion_00180580& operator=(const cQuaternion_00180580& o) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
-    static void VU0Multiply(cQuaternion_00180580* result, const cQuaternion_00180580* quat0, const cQuaternion_00180580* quat1)
-    {
-        __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); vmul.xyzw vf3, vf1, vf2; vopmula.xyz ACC, vf1, vf2; vmaddaw.xyz ACC, vf1, vf2w; vmaddaw.xyz ACC, vf2, vf1w; vopmsub.xyz vf4, vf2, vf1; vsubaz.w ACC, vf3, vf3z; vmsubay.w ACC, vf0, vf3y; vmsubx.w vf4, vf0, vf3x; sqc2 vf4, 0x0(%0)" : : "r"(result), "r"(quat0), "r"(quat1) : "memory");
-    }
-    cQuaternion_00180580 operator*(const cQuaternion_00180580& quaternion) const { cQuaternion_00180580 result; VU0Multiply(&result, this, &quaternion); return result; }
-    cQuaternion_00180580& Conjugate() { __asm__ volatile("lqc2 vf1, 0x0(%0); vsub.xyz vf1, vf0, vf1; sqc2 vf1, 0x0(%0)" : : "r"(this) : "memory"); return *this; }
-    cQuaternion_00180580 GetInverseUnitQuat() const { return cQuaternion_00180580(*this).Conjugate(); }
-    cQuaternion_00180580 GetConjugate() const { return GetInverseUnitQuat(); }
-    cQuaternion_00180580 GetRotated(const cQuaternion_00180580& delta) const { return delta * *this; }
-    cQuaternion_00180580& Rotate(const cQuaternion_00180580& delta) { *this = delta * *this; return *this; }
-    float Dot(const cQuaternion_00180580& quaternion) const
-    {
-        int r;
-        float ret = 0.0f;
-        __asm__ volatile("lqc2 vf1, 0x0(%2); lqc2 vf2, 0x0(%3); vmul.xyzw vf3, vf1, vf2; mtsah $0, 0x6; vmulax.w ACC, vf0, vf3x; vmadday.w ACC, vf0, vf3y; vmaddaz.w ACC, vf0, vf3z; vmaddw.w vf4, vf0, vf3w; qmfc2.ni %1, vf4; qfsrv %1, %1, %1; mtc1 %1, %0" : "+f"(ret), "=&r"(r) : "r"(this), "r"(&quaternion) : "memory");
-        return ret;
-    }
-    cQuaternion_00180580& Negate() { __asm__ volatile("lqc2 vf1, 0x0(%1); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(%0)" : : "r"(this), "r"(this) : "memory"); return *this; }
-    cQuaternion_00180580 operator-(const cQuaternion_00180580& quaternion) const
-    {
-        cQuaternion_00180580 result; cQuaternion_00180580* pr = &result; const cQuaternion_00180580* pa = this; const cQuaternion_00180580* pb = &quaternion;
-        __asm__ volatile("lqc2 vf1, 0x0(%0); lqc2 vf2, 0x0(%1); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%2)" : : "r"(pa), "r"(pb), "r"(pr) : "memory");
-        return result;
-    }
-    cQuaternion_00180580& operator*=(float scale)
-    {
-        __int128 t = 0;
-        __asm__ volatile(".set noreorder; lqc2 vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(this), "r"(this), "f"(scale) : "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-
-static inline void VU0Scale(cQuaternion_00180580* d, const cQuaternion_00180580* v, float k)
-{
-    __int128 t = 0;
-    __asm__ volatile(".set noreorder; lqc2 vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(d), "r"(v), "f"(k) : "memory");
+/* Resets a bounding box to empty (min = +FLT_MAX, max = -FLT_MAX, w = 1). */
+Bounds* cBox_ctor_void(Bounds* b) {
+    b->min.x = 3.4028235e38f;
+    b->min.y = 3.4028235e38f;
+    b->min.z = 3.4028235e38f;
+    b->min.w = 1.0f;
+    b->max.x = -3.4028235e38f;
+    b->max.y = -3.4028235e38f;
+    b->max.z = -3.4028235e38f;
+    b->max.w = 1.0f;
+    return b;
 }
-static inline cQuaternion_00180580 operator*(const cQuaternion_00180580& v, float scale) { cQuaternion_00180580 result; VU0Scale(&result, &v, scale); return result; }
-static inline float Max(float a, float b) { float r = 0.0f; asm { max.s r, a, b } return r; }
-
-struct cSplinedMotion_QuaternionLERP_00180580 {
-    void* vtable; char pad4[0xC];
-    cQuaternion_00180580 mPrev;
-    cQuaternion_00180580 mRot;
-    cQuaternion_00180580 mVel;
-    cQuaternion_00180580 mTarget;
-    float mDamping;
-    char pad54[0x6C];
-    unsigned char mShortest;
-    void UpdateVelocity(float timeStep, float oneOverTimeStep);
-};
-
-inline void cSplinedMotion_QuaternionLERP_00180580::UpdateVelocity(float timeStep, float oneOverTimeStep)
-{
-    cQuaternion_00180580 deltaRot = mPrev.GetConjugate().Rotate(mRot);
-    cQuaternion_00180580 projectedRot = mRot.GetRotated(deltaRot);
-    if (mShortest) {
-        if (projectedRot.Dot(mRot) < 0.0f)
-            projectedRot.Negate();
-    }
-    mVel = (projectedRot - mRot) * oneOverTimeStep;
-    mVel *= Max(0.0f, 1.0f - mDamping * timeStep);
-}
-extern "C" void cSplinedMotion_QuaternionLERP_1_UpdateVelocity(cSplinedMotion_QuaternionLERP_00180580* o, float timeStep, float oneOverTimeStep) { o->UpdateVelocity(timeStep, oneOverTimeStep); }
-static inline void merge_flush_func_00180580(void) {} /* merge_units */
+static inline void merge_flush_func_00183010(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00180580 */
+/* merge_units: end func_00183010 */
 
-/* merge_units: begin func_00180780 */
+/* merge_units: begin func_00183050 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
-void cCAMERA_GOBJ_Init(void) {
+/* End of a counted pointer array {count, items[]}. */
+void** cArray_FixedCapacity_cGOBJPtr_2_End(PtrStack* s) {
+    return &s->items[s->count];
 }
-
-void cCAMERA_GOBJ_Load(void) {
-}
-static inline void merge_flush_func_00180780(void) {} /* merge_units */
+static inline void merge_flush_func_00183050(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00180780 */
+/* merge_units: end func_00183050 */
 
-/* merge_units: begin func_001807A0 */
+/* merge_units: begin func_00183070 */
 #pragma push /* merge_units */
-#include "v4_asm_copy.h"
-
-#pragma cplusplus on
-struct V1807A0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); };
-union Q1807A0 { __int128 q; struct { float x, y, z, w; } f; };
-struct Sub1807A0 { char pad[0x10]; Q1807A0 pos; };
-struct T1807A0 { V1807A0 v; char pad4[0xC]; Sub1807A0 sub; char pad40[0x20]; unsigned char b50; };
-struct A1807A0 { char pad[0x50]; T1807A0* t; char pad54[0x10]; float heading; };
-extern "C" {
-float Libc_Atan2f(float y, float x);
-void cGOBJ_NextFrame(A1807A0* a, float dt);
-}
-extern "C" void cCAMERA_GOBJ_NextFrame(A1807A0* a, float dt)
+typedef struct A_183070 { int count; int items[1]; } A_183070;
+int* cArray_FixedCapacity_cGOBJPtr_2_Find(A_183070* a, int* key)
 {
-    T1807A0* t = a->t;
-    Q1807A0 p;
-    if (t->b50)
-        t->v.v20();
-    Sub1807A0* s = (Sub1807A0*)((char*)t + 0x10);
-    V4Copy(&p, &s->pos);
-    a->heading = Libc_Atan2f(p.f.x, *(volatile float*)&p.f.y);
-    cGOBJ_NextFrame(a, dt);
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001807A0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001807A0 */
-
-/* merge_units: begin func_00180820 */
-#pragma push /* merge_units */
-/* cGameCamera deleting destructor, written as plain C with explicit vtable stores:
- * each inline member dtor stores the derived then base vtable, guarded by its address. */
-typedef struct VO { void* vt; } VO;extern char D_004DA380[]; extern char D_004DA3B0[];extern char D_004DA350[]; 
-#if 0 /* merge_units */
-extern char D_004DA330[];
-#endif /* merge_units */
-#define D_004DA330 (*(char (*)[])&D_004DA330) /* merge_units */
-
-void cActivationTracker_dtor(void*, int);
-void cCollisionModelList_dtor(void*, int);
-void cSplinedMotion_cVector_dtor(void*, int);
-void cCameraShake_cPulsedShakeMagnitude_dtor(void*, int);
-void cSplinedMotion_Scalar_dtor_void(void*, int);
-void std_vector_deleter_cVector_dtor(void*, short);
-void* cGOBJ_dtor(void*, short);
-void operator_delete(void*);
-
-static inline void BaseD(VO* o, void* vt) { if (o) o->vt = vt; }
-static inline void CrvD(VO* o, void* vt, void* bvt) { if (o) { o->vt = vt; BaseD(o, bvt); } }
-static inline void S1D(void* o) { if (o) std_vector_deleter_cVector_dtor(o, 0); }
-static inline void S2D(void* o) { if (o) S1D(o); }
-static inline void S3D(void* o) { if (o) S2D(o); }
-
-void* cGameCamera_dtor(char* self, short flag)
-{
-    if (self) {
-        ((VO*)self)->vt = D_004DA580;
-        if ((VO*)(self + 0xC70)) {
-            ((VO*)(self + 0xC70))->vt = D_004DA2F0;
-            cActivationTracker_dtor(self + 0xCB0, -1);
-            cCollisionModelList_dtor(self + 0xC70, 0);
-        }
-        if ((VO*)(self + 0xB20)) {
-            cSplinedMotion_cVector_dtor(self + 0xBA0, -1);
-            cCameraShake_cPulsedShakeMagnitude_dtor(self + 0xB58, -1);
-            cSplinedMotion_Scalar_dtor_void(self + 0xB20, -1);
-        }
-        CrvD((VO*)(self + 0xA90), D_004DA3E0, D_004DA380);
-        CrvD((VO*)(self + 0x9D0), D_004DA410, D_004DA3B0);
-        CrvD((VO*)(self + 0x910), D_004DA410, D_004DA3B0);
-        CrvD((VO*)(self + 0x850), D_004DA410, D_004DA3B0);
-        CrvD((VO*)(self + 0x780), D_004DA440, D_004DA350);
-        CrvD((VO*)(self + 0x6C0), D_004DA410, D_004DA3B0);
-        CrvD((VO*)(self + 0x600), D_004DA410, D_004DA3B0);
-        CrvD((VO*)(self + 0x530), D_004DA440, D_004DA350);
-        CrvD((VO*)(self + 0x460), D_004DA440, D_004DA350);
-        CrvD((VO*)(self + 0x3A0), D_004DA410, D_004DA3B0);
-        CrvD((VO*)(self + 0x2E0), D_004DA410, D_004DA3B0);
-        CrvD((VO*)(self + 0x210), D_004DA440, D_004DA350);
-        CrvD((VO*)(self + 0x170), D_004DAD70, D_004DA330);
-        if ((VO*)(self + 0x70)) {
-            ((VO*)(self + 0x70))->vt = D_004DAD90;
-            S3D(self + 0xA0);
-            BaseD((VO*)(self + 0x70), D_004DA330);
-        }
-        if (self) {
-            ((VO*)self)->vt = D_004DA470;
-            cGOBJ_dtor(self, 0);
-        }
-        if (flag > 0) operator_delete(self);
+    int* it = a->items;
+    int* end = a->items + a->count;
+    for (; it != end; it++) {
+        if (*it == *key) return it;
     }
-    return self;
+    return end;
 }
-/* merge_units: generate this block's code under its own pragmas */
-#undef D_004DA330 /* merge_units */
-static inline void merge_flush_func_00180820(void) {} /* merge_units */
+static inline void merge_flush_func_00183070(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00180820 */
+/* merge_units: end func_00183070 */

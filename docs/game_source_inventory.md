@@ -100,6 +100,7 @@
 | Loose library functions moved (Metrowerks) | 268 | 204 | 64 | 571 | 303 |
 | Loose CW runtime tail moved | 268 | 204 | 64 | 571 | 303 |
 | CW_PS2Support_mwUtils_PS2 | 268 | 204 | 64 | 571 | 303 |
+| SFOGame_Source_gameCamera (2) | 268 | 204 | 64 | 507 | 239 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -113,7 +114,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 37 | 390 |
+| SFOGame | 115 | 37 | 326 |
 | SFOLib | 75 | 25 | 162 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -133,11 +134,11 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
-| `SFOGame/Source/gameCamera` | 7 | 76 |
 | `SFOGame/Source/human` | 55 | 23 |
 | `SFOGame/Source/humanAnimData` | 7 | 23 |
 | `SFOGame/Source/npc` | 15 | 17 |
 | `SFOGame/Source/game` | 28 | 13 |
+| `SFOGame/Source/gameCamera` | 7 | 12 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 10 |
 | `SFOGame/Source/GuiNetContacts` | 2 | 9 |
@@ -614,80 +615,16 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 - `src/SFOGame/Source/gameCamera.c`
 - `src/SFOGame/Source/gameCamera_3.c`
-- `src/SFOGame/Source/gameCamera_5.c`
-- `src/SFOGame/Source/gameCamera/func_00180B50.c`
-- `src/SFOGame/Source/gameCamera/func_00180B60.c`
-- `src/SFOGame/Source/gameCamera/func_00180BD0.c`
-- `src/SFOGame/Source/gameCamera/func_00181080.c`
-- `src/SFOGame/Source/gameCamera/func_001810D0.c`
-- `src/SFOGame/Source/gameCamera/func_001811C0.c`
+- `src/SFOGame/Source/gameCamera_4.c`
 - `src/SFOGame/Source/gameCamera_2.c`
-- `src/SFOGame/Source/gameCamera/func_001815A0.c`
-- `src/SFOGame/Source/gameCamera/func_001815E0.c`
-- `src/SFOGame/Source/gameCamera/func_00181CB0.c`
-- `src/SFOGame/Source/gameCamera/func_00181CF0.c`
-- `src/SFOGame/Source/gameCamera/func_00181E80.c`
-- `src/SFOGame/Source/gameCamera/func_00181EC0.c`
-- `src/SFOGame/Source/gameCamera/func_00182120.c`
-- `src/SFOGame/Source/gameCamera/func_00182150.c`
-- `src/SFOGame/Source/gameCamera/func_001821A0.c`
-- `src/SFOGame/Source/gameCamera/func_001821E0.c`
-- `src/SFOGame/Source/gameCamera/func_00182260.c`
-- `src/SFOGame/Source/gameCamera/func_00182290.c`
-- `src/SFOGame/Source/gameCamera/func_001822F0.c`
-- `src/SFOGame/Source/gameCamera/func_00182310.c`
-- `src/SFOGame/Source/gameCamera/func_00182760.c`
-- `src/SFOGame/Source/gameCamera/func_00182780.c`
-- `src/SFOGame/Source/gameCamera/func_001827C0.c`
-- `src/SFOGame/Source/gameCamera/func_00182880.c`
-- `src/SFOGame/Source/gameCamera/func_001828E0.c`
-- `src/SFOGame/Source/gameCamera/func_00182F00.c`
-- `src/SFOGame/Source/gameCamera/func_00182F30.c`
-- `src/SFOGame/Source/gameCamera/func_00182F80.c`
-- `src/SFOGame/Source/gameCamera/func_00183000.c`
-- `src/SFOGame/Source/gameCamera/func_00183010.c`
-- `src/SFOGame/Source/gameCamera/func_00183050.c`
-- `src/SFOGame/Source/gameCamera/func_00183070.c`
-- `src/SFOGame/Source/gameCamera/func_001830D0.c`
-- `src/SFOGame/Source/gameCamera/func_00183110.c`
-- `src/SFOGame/Source/gameCamera/func_00183170.c`
-- `src/SFOGame/Source/gameCamera/func_001831B0.c`
-- `src/SFOGame/Source/gameCamera/func_001831F0.c`
-- `src/SFOGame/Source/gameCamera/func_00183210.c`
-- `src/SFOGame/Source/gameCamera/func_00183230.c`
-- `src/SFOGame/Source/gameCamera/func_00183260.c`
-- `src/SFOGame/Source/gameCamera/func_00183270.c`
-- `src/SFOGame/Source/gameCamera/func_001832B0.c`
-- `src/SFOGame/Source/gameCamera/func_001832D0.c`
-- `src/SFOGame/Source/gameCamera/func_00183350.c`
-- `src/SFOGame/Source/gameCamera/func_00183380.c`
-- `src/SFOGame/Source/gameCamera/func_001833B0.c`
-- `src/SFOGame/Source/gameCamera/func_00183730.c`
-- `src/SFOGame/Source/gameCamera/func_00183780.c`
-- `src/SFOGame/Source/gameCamera/func_00183990.c`
-- `src/SFOGame/Source/gameCamera/func_001839F0.c`
-- `src/SFOGame/Source/gameCamera/func_00183A10.c`
-- `src/SFOGame/Source/gameCamera/func_00183A50.c`
-- `src/SFOGame/Source/gameCamera/func_00183AF0.c`
-- `src/SFOGame/Source/gameCamera/func_00183B60.c`
-- `src/SFOGame/Source/gameCamera/func_00183B70.c`
-- `src/SFOGame/Source/gameCamera/func_00183C00.c`
-- `src/SFOGame/Source/gameCamera/func_00183CD0.c`
-- `src/SFOGame/Source/gameCamera/func_00183D90.c`
-- `src/SFOGame/Source/gameCamera/func_00184210.c`
-- `src/SFOGame/Source/gameCamera/func_001842C0.c`
-- `src/SFOGame/Source/gameCamera/func_00184380.c`
-- `src/SFOGame/Source/gameCamera/func_00184390.c`
-- `src/SFOGame/Source/gameCamera/func_00184470.c`
-- `src/SFOGame/Source/gameCamera/func_00184480.c`
-- `src/SFOGame/Source/gameCamera/func_00184560.c`
-- `src/SFOGame/Source/gameCamera/func_00184630.c`
-- `src/SFOGame/Source/gameCamera/func_00184640.c`
-- `src/SFOGame/Source/gameCamera/func_00184720.c`
-- `src/SFOGame/Source/gameCamera/func_001847F0.c`
-- `src/SFOGame/Source/gameCamera/func_001848D0.c`
-- `src/SFOGame/Source/gameCamera/func_001849B0.c`
-- `src/SFOGame/Source/gameCamera/func_00184A80.c`
+- `src/SFOGame/Source/gameCamera_5.c`
+- `src/SFOGame/Source/gameCamera_6.c`
+- `src/SFOGame/Source/gameCamera_7.c`
+- `src/SFOGame/Source/gameCamera_8.c`
+- `src/SFOGame/Source/gameCamera_9.c`
+- `src/SFOGame/Source/gameCamera_10.c`
+- `src/SFOGame/Source/gameCamera_11.c`
+- `src/SFOGame/Source/gameCamera_12.c`
 
 ### SFOGame/Source/gameCameraCollision
 

@@ -187239,7 +187239,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
+  "file": "src/SFOGame/Source/gameCamera_4.c",
   "line": 2,
   "before": [
    "/*"
@@ -187248,7 +187248,7 @@
    " * SFOGame/Source/gameCamera: 13 files, 0017DBF0-0017E1B0"
   ],
   "new": [
-   " * SFOGame/Source/gameCamera: 18 files, 0017F8B0-001807A0"
+   " * SFOGame/Source/gameCamera: 24 files, 0017F8B0-001811C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -187268,11 +187268,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
+  "file": "src/SFOGame/Source/gameCamera_4.c",
   "line": 7,
   "before": [
    "/*",
-   " * SFOGame/Source/gameCamera: 18 files, 0017F8B0-001807A0",
+   " * SFOGame/Source/gameCamera: 24 files, 0017F8B0-001811C0",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -187302,7 +187302,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
+  "file": "src/SFOGame/Source/gameCamera_4.c",
   "line": 9,
   "before": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -187339,7 +187339,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
+  "file": "src/SFOGame/Source/gameCamera_4.c",
   "line": 11,
   "before": [
    " */",
@@ -187364,11 +187364,13 @@
    "#define D_004E1D88 (*(signed char*)&D_004E1D88) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern V4 D_004E1D90;",
    "#endif /* merge_units */",
    "extern char D_004E1D90 []; /* merge_units */",
    "#define D_004E1D90 (*(V4*)&D_004E1D90) /* merge_units */",
+   "",
    "",
    "",
    "/* Inlined cVector_GetZero (cVector_GetZero): lazily zeroed shared vector. */",
@@ -187400,8 +187402,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 39,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 41,
   "before": [
    "        D_004E1D90.y = 0;",
    "        D_004E1D90.z = 0;",
@@ -187444,8 +187446,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 51,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 53,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -187478,8 +187480,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 53,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 55,
   "before": [
    "#undef D_004E1D88 /* merge_units */",
    "#undef D_004E1D90 /* merge_units */",
@@ -187512,8 +187514,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 55,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 57,
   "before": [
    "static inline void merge_flush_func_0017F8B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -187552,8 +187554,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 60,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 62,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_0017F960;",
@@ -187592,8 +187594,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 64,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 66,
   "before": [
    "    V4_0017F960* q1 = &l0;",
    "    asm {",
@@ -187645,8 +187647,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 67,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 69,
   "before": [
    "    }",
    "    return l0;",
@@ -187679,8 +187681,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 69,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 71,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -187713,8 +187715,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 71,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 73,
   "before": [
    "static inline void merge_flush_func_0017F960(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -187743,28 +187745,28 @@
   "after": [
    "",
    "",
+   "",
    "/* merge_units: begin func_0017DD00 */",
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable)."
+   "/*"
   ],
   "after_new": [
    "",
    "",
+   "",
    "/*",
    " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known."
+   " * Original translation unit not identified yet; functions are named by address"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 77,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 80,
   "before": [
-   "#if 0 /* merge_units */",
    "Rel* std_vector_imp_cVector_ctor(Rel* r); /* gsynth: defined below */",
    "#endif /* merge_units */",
    "Rel * std_vector_imp_cVector_ctor(); /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -187791,8 +187793,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 84,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 87,
   "before": [
    " * Matched functions (byte-identical with the retail executable).",
    " * Original translation unit not identified yet; functions are named by address",
@@ -187810,6 +187812,7 @@
    "extern Rel* std_vector_imp_cVector_ctor(Rel*);",
    "#endif /* merge_units */",
    "Rel * std_vector_imp_cVector_ctor(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -187838,8 +187841,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 99,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 103,
   "before": [
    "Rel* cArray_cVector_ctor(Rel* r) {",
    "    std_vector_imp_cVector_ctor(r);",
@@ -187872,8 +187875,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 101,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 105,
   "before": [
    "    *((char*)r + 12) = 1;",
    "    return r;",
@@ -187906,8 +187909,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 103,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 107,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -187940,8 +187943,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 106,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 110,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0017F980 */",
@@ -187961,6 +187964,7 @@
    "#endif /* merge_units */",
    "extern char D_004DA330 []; /* merge_units */",
    "#define D_004DA330 (*(void * const (*)[])&D_004DA330) /* merge_units */",
+   "",
    "",
    "",
    "Rel* std_vector_imp_cVector_ctor(Rel* r) {",
@@ -187994,8 +187998,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 126,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 131,
   "before": [
    "char* cCollisionRoutine_cBox_ctor(char* self) {",
    "    *(char**)self = ((char*)D_004DA330);",
@@ -188028,8 +188032,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 128,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 133,
   "before": [
    "    return self;",
    "}",
@@ -188062,8 +188066,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 130,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 135,
   "before": [
    "/* merge_units: generate this block's code under its own pragmas */",
    "#undef D_004DA330 /* merge_units */",
@@ -188096,8 +188100,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 132,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 137,
   "before": [
    "static inline void merge_flush_func_0017F9B0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -188132,6 +188136,7 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "V4_0017F9F0* cVector_GetZero(void);",
    "void cVector_ctor_cVectorR(void*, V4_0017F9F0*);",
    "void cQuaternion_ctor_void(void*);",
@@ -188140,14 +188145,17 @@
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "V4_0017F9F0 cVector_Get0001(void);",
    "#endif /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void CameraRig_InitVectorPair(void*);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "float gameCamera_ConvertFov(float);",
@@ -188187,8 +188195,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 186,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 195,
   "before": [
    "void cActivationTracker_ctor(void*);",
    "",
@@ -188267,8 +188275,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 199,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 208,
   "before": [
    "    F(float, b, 0x28) = -3.4028235e38f;",
    "    F(float, b, 0x2C) = 1.0f;",
@@ -188310,8 +188318,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 206,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 215,
   "before": [
    "{",
    "    int z;",
@@ -188347,8 +188355,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 211,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 220,
   "before": [
    "",
    "static inline void GObj_Init2(char* self, int a1)",
@@ -188402,8 +188410,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 231,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 240,
   "before": [
    "    t2 = cVector_Get0001();",
    "    cVector_ctor_cVectorR(m + 0x70, &t2);",
@@ -188451,8 +188459,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 248,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 257,
   "before": [
    "    F(int, m, 0x24) = 0;",
    "    t = cVector_Get0001();",
@@ -188494,8 +188502,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 259,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 268,
   "before": [
    "    r = cQuaternion_GetZero();",
    "    cSplinedMotion_cQuaternion_ctor(m, &q, &r);",
@@ -188535,8 +188543,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 267,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 276,
   "before": [
    "    char* m = m0;",
    "    V4_0017F9F0 t;",
@@ -188569,8 +188577,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 268,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 277,
   "before": [
    "    V4_0017F9F0 t;",
    "    t = cVector_Get0001();",
@@ -188694,8 +188702,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 327,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 336,
   "before": [
    "        V4_0017F9F0 q, o;",
    "        q = cQuaternion_GetIdentity();",
@@ -188775,8 +188783,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 369,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 378,
   "before": [
    "    cQuatVec_ctor_cQuatVecR(&p, &D_00497F00);",
    "    { __int128 t2; V4_0017F9F0* ss = &p.a; char* dd = self + 0xAD0; __int128 t1; __asm__ volatile(\"lq %0, 0(%2); sq %0, 0(%1)\" : \"=&r\"(t1), \"+r\"(dd) : \"r\"(ss) : \"memory\"); __asm__ volatile(\"lq %0, 0(%2); sq %0, 0(%1)\" : \"=&r\"(t2) : \"r\"(self + 0xAE0), \"r\"(&p.b) : \"memory\"); }",
@@ -188836,8 +188844,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 398,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 407,
   "before": [
    "    F(float, self, 0xA20) = 15.0f;",
    "    F(float, self, 0xAA4) = 15.0f;",
@@ -188871,8 +188879,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 400,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 409,
   "before": [
    "    F(int, self, 0xCE0) = 0;",
    "    F(unsigned char, self, 0xCE4) = 0;",
@@ -188905,8 +188913,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 402,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 411,
   "before": [
    "    return self;",
    "}",
@@ -188939,8 +188947,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 404,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 413,
   "before": [
    "static inline void merge_flush_func_0017F9F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -189015,8 +189023,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 437,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 446,
   "before": [
    "/* merge_units: begin func_001800A0 */",
    "#pragma push /* merge_units */",
@@ -189050,8 +189058,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 439,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 448,
   "before": [
    "V4 cSplinedMotion_Vector_InitPos(void) {",
    "    V4 l0;",
@@ -189084,8 +189092,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 441,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 450,
   "before": [
    "    V4* q1 = &l0;",
    "    asm {",
@@ -189145,10 +189153,12 @@
    "#define D_004E1D88 (*(char*)&D_004E1D88) /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern Vec4 D_004E1D90;",
    "#endif /* merge_units */",
    "#define D_004E1D90 (*(Vec4*)&D_004E1D90) /* merge_units */",
+   "",
    "",
    "",
    "void cSplinedMotion_Vector_ZeroVel(Vec4* out) {",
@@ -189177,8 +189187,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 468,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 479,
   "before": [
    "        D_004E1D90.x = 0.0f;",
    "        D_004E1D88 = 1;",
@@ -189212,8 +189222,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 471,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 482,
   "before": [
    "        D_004E1D90.z = 0.0f;",
    "        D_004E1D90.w = 0.0f;",
@@ -189258,8 +189268,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 485,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 496,
   "before": [
    "/* Sets the float at +0x2C to 1.0f. */",
    "void cSplinedMotion_Vector_FixUpResultOfSplineEvaluation(char* self) {",
@@ -189292,8 +189302,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 487,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 498,
   "before": [
    "    *(float*)(self + 44) = 1.0f;",
    "}",
@@ -189326,8 +189336,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 490,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 501,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00180110 */",
@@ -189359,8 +189369,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 491,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 502,
   "before": [
    "/* merge_units: end func_00180110 */",
    "",
@@ -189459,8 +189469,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 494,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 505,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -189501,8 +189511,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 502,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 513,
   "before": [
    "    float x, y, z, w;",
    "    cQuaternion() {}",
@@ -189549,8 +189559,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 516,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 527,
   "before": [
    "            vsubaz.w ACC, vf3, vf3z",
    "            vmsubay.w ACC, vf0, vf3y",
@@ -189604,8 +189614,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 538,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 549,
   "before": [
    "    prev = delta * prev;",
    "    curr = delta * curr;",
@@ -189646,8 +189656,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 543,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 554,
   "before": [
    "}",
    "extern \"C\" void cSplinedMotion_QuaternionLERP_1_TeleportByDelta(cSplinedMotion_QuaternionLERP* o, const cQuaternion& d) { o->TeleportByDelta(d); }",
@@ -189687,8 +189697,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 547,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 558,
   "before": [
    "/* merge_units: end func_00180120 */",
    "",
@@ -189752,8 +189762,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 556,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 567,
   "before": [
    "    V4 l0;",
    "    V4* q1;",
@@ -189784,8 +189794,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 558,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 569,
   "before": [
    "    q1 = &l0;",
    "    asm {",
@@ -189831,8 +189841,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 573,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 584,
   "before": [
    "#pragma opt_common_subs off",
    "ZERO_QUAD_STORE(cSplinedMotion_QuaternionLERP_1_ZeroVel)",
@@ -189865,8 +189875,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 575,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 586,
   "before": [
    "#pragma opt_common_subs reset",
    "#pragma opt_propagation reset",
@@ -189899,8 +189909,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 578,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 589,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001802F0 */",
@@ -189933,8 +189943,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 580,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 591,
   "before": [
    "",
    "/* merge_units: begin func_00180310 */",
@@ -189968,8 +189978,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 583,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 594,
   "before": [
    "#pragma cplusplus on",
    "#pragma inline_depth(8)",
@@ -190004,8 +190014,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 587,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 598,
   "before": [
    "struct V {",
    "    float x, y, z, w;",
@@ -190104,8 +190114,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 588,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 599,
   "before": [
    "    float x, y, z, w;",
    "    V() {}",
@@ -190178,8 +190188,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 592,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 603,
   "before": [
    "} __attribute__((aligned(16)));",
    "",
@@ -190219,8 +190229,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 597,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 608,
   "before": [
    "{",
    "    int r;",
@@ -190257,8 +190267,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 601,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 612,
   "before": [
    "    return ret;",
    "}",
@@ -190295,8 +190305,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 604,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 615,
   "before": [
    "static inline void Neg(V* d, const V* s) { __asm__ volatile(\"lqc2 vf1, 0x0(%1); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(%0)\" : : \"r\"(d), \"r\"(s) : \"memory\"); }",
    "static inline void ScaleTo(V* d, const V* v, float k)",
@@ -190330,8 +190340,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 607,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 618,
   "before": [
    "    int t;",
    "    __asm__ volatile(\".set noreorder; lqc2 vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%1); .set reorder\" : \"=&r\"(t) : \"r\"(d), \"r\"(v), \"f\"(k) : \"memory\");",
@@ -190368,8 +190378,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 611,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 622,
   "before": [
    "static inline V Scaled(const V& v, float k)",
    "{",
@@ -190437,8 +190447,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 645,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 656,
   "before": [
    "",
    "extern \"C\" {",
@@ -190472,8 +190482,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 648,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 659,
   "before": [
    "void* opNew_uint_voidP(int size, void* p);",
    "void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V* a, V* b, V* c, V* d, float t);",
@@ -190531,8 +190541,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 674,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 685,
   "before": [
    "            VY z = ZeroWY();",
    "            __int128 tt = 0; /* dead paddub */",
@@ -190573,8 +190583,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 679,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 690,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -190649,8 +190659,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 695,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 706,
   "before": [
    "        vmaddw.w vf3, vf0, vf2w",
    "        vrsqrt Q, vf0w, vf3w",
@@ -190718,8 +190728,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 729,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 740,
   "before": [
    "    float x, y, z, w;",
    "    cQuaternion_00180580() {}",
@@ -190761,8 +190771,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 731,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 742,
   "before": [
    "    cQuaternion_00180580(const cQuaternion_00180580& source) { cQuaternion_00180580& refThis = *this; __int128 reg; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(reg) : \"r\"(&refThis), \"r\"(&source) : \"memory\"); }",
    "    cQuaternion_00180580& operator=(const cQuaternion_00180580& o) { __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(q) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
@@ -190817,8 +190827,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 739,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 750,
   "before": [
    "    cQuaternion_00180580 GetInverseUnitQuat() const { return cQuaternion_00180580(*this).Conjugate(); }",
    "    cQuaternion_00180580 GetConjugate() const { return GetInverseUnitQuat(); }",
@@ -190856,8 +190866,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 744,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 755,
   "before": [
    "    {",
    "        int r;",
@@ -190900,8 +190910,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 747,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 758,
   "before": [
    "        __asm__ volatile(\"lqc2 vf1, 0x0(%2); lqc2 vf2, 0x0(%3); vmul.xyzw vf3, vf1, vf2; mtsah $0, 0x6; vmulax.w ACC, vf0, vf3x; vmadday.w ACC, vf0, vf3y; vmaddaz.w ACC, vf0, vf3z; vmaddw.w vf4, vf0, vf3w; qmfc2.ni %1, vf4; qfsrv %1, %1, %1; mtc1 %1, %0\" : \"+f\"(ret), \"=&r\"(r) : \"r\"(this), \"r\"(&quaternion) : \"memory\");",
    "        return ret;",
@@ -190939,8 +190949,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 751,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 762,
   "before": [
    "    cQuaternion_00180580 operator-(const cQuaternion_00180580& quaternion) const",
    "    {",
@@ -190976,8 +190986,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 753,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 764,
   "before": [
    "        cQuaternion_00180580 result; cQuaternion_00180580* pr = &result; const cQuaternion_00180580* pa = this; const cQuaternion_00180580* pb = &quaternion;",
    "        __asm__ volatile(\"lqc2 vf1, 0x0(%0); lqc2 vf2, 0x0(%1); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%2)\" : : \"r\"(pa), \"r\"(pb), \"r\"(pr) : \"memory\");",
@@ -191020,8 +191030,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 757,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 768,
   "before": [
    "    cQuaternion_00180580& operator*=(float scale)",
    "    {",
@@ -191086,8 +191096,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 787,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 798,
   "before": [
    "    cQuaternion_00180580 deltaRot = mPrev.GetConjugate().Rotate(mRot);",
    "    cQuaternion_00180580 projectedRot = mRot.GetRotated(deltaRot);",
@@ -191133,8 +191143,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 790,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 801,
   "before": [
    "        if (projectedRot.Dot(mRot) < 0.0f)",
    "            projectedRot.Negate();",
@@ -191168,8 +191178,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 793,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 804,
   "before": [
    "    mVel = (projectedRot - mRot) * oneOverTimeStep;",
    "    mVel *= Max(0.0f, 1.0f - mDamping * timeStep);",
@@ -191202,8 +191212,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 795,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 806,
   "before": [
    "}",
    "extern \"C\" void cSplinedMotion_QuaternionLERP_1_UpdateVelocity(cSplinedMotion_QuaternionLERP_00180580* o, float timeStep, float oneOverTimeStep) { o->UpdateVelocity(timeStep, oneOverTimeStep); }",
@@ -191236,8 +191246,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 797,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 808,
   "before": [
    "static inline void merge_flush_func_00180580(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -191314,8 +191324,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 809,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 820,
   "before": [
    "",
    "void cCAMERA_GOBJ_Init(void) {",
@@ -191340,8 +191350,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameCamera_5.c",
-  "line": 811,
+  "file": "src/SFOGame/Source/gameCamera_4.c",
+  "line": 822,
   "before": [
    "}",
    "",

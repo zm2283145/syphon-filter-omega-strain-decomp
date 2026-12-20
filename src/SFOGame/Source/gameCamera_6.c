@@ -1,4 +1,12 @@
 /*
+ * SFOGame/Source/gameCamera: 1 file, 001830D0
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin func_001830D0 */
+#pragma push /* merge_units */
+/*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
  * until real names are known.
@@ -20,3 +28,6 @@ int cGOBJ_IsActive(Unk001830D0* self) {
     }
     return v0;
 }
+static inline void merge_flush_func_001830D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001830D0 */

@@ -236,7 +236,6 @@ segments:
       - [0x028910, c, lib/libc/libc_128910]
       - [0x028A10, c, lib/snprintf/snprintf]
       - [0x028B48, c, lib/sprintf/sprintf]
-      - [0x028C60, c, lib/sprintf/func_00128C60]
       - [0x028C68, c, lib/libc/libc_128C68]
       - [0x028D10, c, lib/stdio/stdio]
       - [0x028E80, c, lib/libc/libc_128E80]

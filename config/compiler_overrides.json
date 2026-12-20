@@ -93,7 +93,6 @@
   "lib/refill/refill": "ee-gcc2.96-G0",
   "lib/libc/libc_128658": "ee-gcc2.96-G0",
   "lib/snprintf/snprintf": "ee-gcc2.96-G0",
-  "lib/sprintf/sprintf": "ee-gcc2.96-G0",
   "lib/libc/libc_128C68": "ee-gcc2.96-G0",
   "lib/vfiprintf/vfiprintf": "ee-gcc2.96-G0",
   "lib/libc/libc_12DD18": "ee-gcc2.96-G0",
@@ -1341,7 +1340,6 @@
   "lib/libkernl/func_00115BD0": "mwcps2-3.0.3-020716",
   "lib/libkernl/func_00116788": "cwps2-3.0b38",
   "lib/libgcc/func_00123310": "mwcps2-3.0.3-020716",
-  "lib/sprintf/func_00128C60": "mwcps2-3.0.3-020716",
   "lib/medius/func_002D0EE0": "cwps2-3.0b38",
   "lib/medius/func_002D7730": "mwcps2-3.0.3-020716",
   "lib/medius/func_002D7740": "mwcps2-3.0.3-020716",
@@ -1479,5 +1477,6 @@
   "SFOGame/Source/gameCamera_11": "cwps2-3.0b38",
   "lib/libkernl/libkernl": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_2": "ee-gcc2.9-991111",
-  "lib/libgraph/libgraph_3": "ee-gcc2.9-991111"
+  "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
+  "lib/sprintf/sprintf": "ee-gcc2.96-G0"
 }

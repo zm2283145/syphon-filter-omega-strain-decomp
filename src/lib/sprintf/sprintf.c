@@ -1,3 +1,10 @@
+/*
+ * lib/sprintf: 2 files, 00128B48-00128C60
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin sprintf */
 /* newlib sprintf.c: _sprintf_r and sprintf.  Compiler: EE-GCC 2.96 -O2 -G0. */
 typedef unsigned int size_t;
 typedef __builtin_va_list va_list;
@@ -54,3 +61,18 @@ int sprintf(char *str, const char *fmt, ...)
     *f._p = 0;
     return ret;
 }
+/* merge_units: end sprintf */
+
+/* merge_units: begin func_00128C60 */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+
+int Newlib_Eofread(void) {
+    return 0;
+}
+/* merge_units: end func_00128C60 */

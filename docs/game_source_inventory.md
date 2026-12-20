@@ -89,6 +89,7 @@
 | SFOGame_Source_GuiScoresEquip | 268 | 199 | 69 | 585 | 317 |
 | Libs_SFOLib_Source_NetObj | 268 | 199 | 69 | 582 | 314 |
 | SFOGame_Source_GuiNetMessages | 268 | 199 | 69 | 581 | 313 |
+| SFOGame_Source_GuiMissionSetup | 268 | 199 | 69 | 580 | 312 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -102,7 +103,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 113 | 39 | 393 |
+| SFOGame | 113 | 39 | 392 |
 | SFOLib | 74 | 26 | 167 |
 | SFOLobby | 12 | 4 | 21 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -112,8 +113,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 199 |
-| 2 | 22 |
-| 3 | 21 |
+| 2 | 23 |
+| 3 | 20 |
 | 4–5 | 13 |
 | 6–9 | 6 |
 | 10 or more | 7 |
@@ -163,7 +164,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
 | `Libs/SFOLib/Source/text` | 4 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
-| `SFOGame/Source/GuiMissionSetup` | 3 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 3 |
 | `SFOGame/Source/NIEvent` | 8 | 3 |
@@ -182,6 +182,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
 | `SFOGame/Source/GuiEndGameStatistics` | 2 | 2 |
 | `SFOGame/Source/GuiLobbyScreen` | 2 | 2 |
+| `SFOGame/Source/GuiMissionSetup` | 3 | 2 |
 | `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiNetAgencyCell` | 3 | 2 |
 | `SFOGame/Source/GuiNetMessages` | 2 | 2 |
@@ -761,8 +762,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### SFOGame/Source/GuiMissionSetup
 
 - `src/SFOGame/Source/GuiMissionSetup.c`
-- `src/SFOGame/Source/GuiMissionSetup/func_002A1A90.c`
-- `src/SFOGame/Source/GuiMissionSetup/func_002A1B00.c`
+- `src/SFOGame/Source/GuiMissionSetup_2.c`
 
 ### SFOGame/Source/GuiMissionStatistics
 

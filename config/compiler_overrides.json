@@ -66,7 +66,6 @@
   "main/func_00100AE0": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow/func_00328830": "cwps2-3.0b38",
   "main/func_0033C190": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionSetup/func_002A1B00": "cwps2-3.0b38",
   "lib/func_002B5F98": "ee-gcc2.96",
   "lib/func_002B5FD8": "ee-gcc2.96",
   "lib/func_002B6018": "ee-gcc2.96",
@@ -172,7 +171,6 @@
   "lib/medius/medius_2FB128": "ee-gcc2.96-G0",
   "lib/medius/medius_2FD288": "ee-gcc2.96-G0",
   "lib/lgaud/func_003254B0": "ee-gcc2.96-G0",
-  "SFOGame/Source/GuiMissionSetup/func_002A1A90": "cwps2-3.0b38",
   "lib/rand/rand": "ee-gcc2.96-G0",
   "lib/medius/medius_2DD030": "ee-gcc2.96-G0",
   "lib/medius/medius_2E2B18": "ee-gcc2.96-G0",
@@ -1397,5 +1395,6 @@
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
   "SFOGame/Source/GuiScoresEquip_3": "cwps2-3.0b50",
   "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38",
+  "SFOGame/Source/GuiMissionSetup_2": "cwps2-3.0b38"
 }

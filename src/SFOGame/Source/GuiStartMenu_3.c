@@ -1,38 +1,431 @@
 /*
- * SFOGame/Source/GuiStartMenu: 19 files, 00455A20-00456830
+ * SFOGame/Source/GuiStartMenu: 33 files, 00454F80-00456BF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_00454F80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "types.h"
+
+struct WpnState { int f0; int weaponId; char pad[8]; };
+struct cWeapon { void* mAirTaser; WpnState mWpnStates[8];
+    int GetSlotWeapon(unsigned char slot) { return mWpnStates[slot].weaponId; }
+};
+struct tInvItem { int id; int count; };
+struct cArray { int f0; int count; tInvItem* data; int fC; tInvItem& operator[](unsigned int n) { return data[n]; } };
+struct cInventory { cArray mItems; void* mOwner; };
+struct cHuman { char pad[0x4C]; int type; char pad50[0x3524 - 0x50]; cWeapon* mWeapon; cInventory* mInventory; };
+struct cPlayer { char pad[0x30]; cHuman* mActor;
+    cHuman* GetHuman() { return (mActor && mActor->type == g_HumanActorClassKey) ? mActor : 0; }
+    static int g_HumanActorClassKey;
+};
+struct GuiWeaponDisplay { char pad[0x48]; int mWeapon; };
+struct GuiWidget;
+struct GuiEquipmentPane { char pad[0x48]; GuiWeaponDisplay* mWeaponDisplay; void* mWeaponDescription; void* mWeaponName; void* mWeaponStats; };
+
+extern "C" {
+extern cPlayer* g_LocalPlayer;
+extern int g_HumanActorClassKey;
+GuiWidget* Gui_Canvas(void);
+void GuiWidget_SendMessage(void* to, GuiWidget* from, int msg, int a, int b);
+namespace EquipmentSelectCalls { extern "C" void GuiEquipmentPane_SetWeapon(GuiEquipmentPane* o, cHuman* h, int id); }
+}
+
+static inline cHuman* GetHuman(cPlayer* p) { cHuman* a = p->mActor; return (a && a->type == g_HumanActorClassKey) ? a : 0; }
+
+extern "C" void GuiEquipmentPane_SelectNext(GuiEquipmentPane* self, int next)
+{
+    cPlayer* player = g_LocalPlayer;
+    GuiWeaponDisplay* disp = self->mWeaponDisplay;
+    if (player && GetHuman(player) && disp) {
+        int i;
+        bool found;
+        int j;
+        cWeapon& weapon = *GetHuman(player)->mWeapon;
+        int equipIds[64];
+        int equipNum = -1;
+        int numEquipIds;
+        for (i = 0, numEquipIds = 0; i < 8; i++) {
+            int slotWeapon = weapon.GetSlotWeapon(i);
+            if (slotWeapon != -1) {
+                found = false;
+                for (j = 0; j < numEquipIds; j++) {
+                    if (slotWeapon == equipIds[j]) { found = true; break; }
+                }
+                if (!found) {
+                    equipIds[numEquipIds] = slotWeapon;
+                    if (equipNum < 0 && slotWeapon == self->mWeaponDisplay->mWeapon) equipNum = numEquipIds;
+                    numEquipIds++;
+                }
+            }
+        }
+        cInventory* inv = GetHuman(player)->mInventory;
+        for (int i = 0; i < inv->mItems.count; i++) {
+            if (inv->mItems[i].count > 0) {
+                int id = inv->mItems[i].id + 10000;
+                equipIds[numEquipIds] = id;
+                if (equipNum < 0 && id == self->mWeaponDisplay->mWeapon) equipNum = numEquipIds;
+                numEquipIds++;
+            }
+        }
+        if (equipNum < 0 && numEquipIds > 0) equipNum = 0;
+        if (equipNum == -1) return;
+        equipNum += (unsigned char)next == 0 ? -1 : 1;
+        if (equipNum < 0) equipNum = numEquipIds - 1;
+        else if (equipNum >= numEquipIds) equipNum = 0;
+        if (numEquipIds > 1) GuiWidget_SendMessage(self->mWeaponDisplay, Gui_Canvas(), 16, 0, 0);
+        EquipmentSelectCalls::GuiEquipmentPane_SetWeapon(self, GetHuman(player), equipIds[equipNum]);
+    }
+}
+static inline void merge_flush_func_00454F80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00454F80 */
+
+/* merge_units: begin func_00455260 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct Itm_455260 { char pad[0x28]; int f28; } Itm_455260;
+typedef struct L_455260 { char pad[0x14]; unsigned short f14; } L_455260;
+typedef struct O_455260 { char pad[0x48]; void* f48; void* f4C; void* f50; L_455260* f54; } O_455260;
+typedef struct A_455260 { char pad[0x3528]; void* f3528; } A_455260;
+extern "C" {
+extern Itm_455260* D_00587FF8;
+extern void* g_WeaponDatabase;
+extern char D_004C1A38[];
+extern char D_004C1A40[];
+extern char D_004C1A50[];
+int cInventory_GetShortName(int);
+char* cInventory_GetLongName(int);
+int cInventory_GetCount_int(void*, int);
+void GuiWeaponDisplay_SetItem(void*, int, int, int);
+void GuiWeaponDisplay_SetWeapon(void*, int);
+#if 0 /* merge_units */
+void GuiTextArrayWidget_SetText(void*, int, int, char*);
+#endif /* merge_units */
+int GuiTextArrayWidget_SetText(void*, int, int, char*); /* merge_units */
+
+char* nGlobalization_GetString_charP(char*);
+int sprintf(char*, const char*, ...);
+char* cWeaponDB_GetEntry(void*, int);
+char* strncpy(char*, const char*, unsigned int);
+int cWeapon_GetWeaponSlot(int);
+void GuiWeaponStats_SetWeaponStats(void*, int);
+void GuiMLTextWidget_Clear(void*);
+void GuiMLTextWidget_AddText(void*, char*);
+#if 0 /* merge_units */
+void GuiTextWidget_SetText(void*, char*, int);
+#endif /* merge_units */
+int GuiTextWidget_SetText(void*, char*, int); /* merge_units */
+
+void GuiEquipmentPane_SetWeapon(O_455260* o, A_455260* a, int id);
+}
+
+static inline void Zero(char* q, int n)
+{
+    if (q) {
+        do {
+            *q++ = 0;
+        } while (--n);
+    }
+}
+
+static inline void Fill(L_455260* p, int cnt)
+{
+    char buf[16];
+    int i = 0;
+    do {
+        GuiTextArrayWidget_SetText(p, 0, i, D_004C1A38);
+        GuiTextArrayWidget_SetText(p, 1, i, D_004C1A38);
+        i++;
+    } while (i < 3);
+    GuiTextArrayWidget_SetText(p, 0, 2, nGlobalization_GetString_charP(D_004C1A40));
+    sprintf(buf, D_004C1A50, cnt);
+    GuiTextArrayWidget_SetText(p, 1, 2, buf);
+}
+
+void GuiEquipmentPane_SetWeapon(O_455260* o, A_455260* a, int id)
+{
+    void* inv = a->f3528;
+    int item;
+    item = -1; if (id >= 10000) item = id - 10000;
+    if (o->f48) {
+        if (item > -1) {
+            Itm_455260* t = &D_00587FF8[item]; int x = t->f28;
+            GuiWeaponDisplay_SetItem(o->f48, id, x, cInventory_GetShortName(item));
+        } else {
+            GuiWeaponDisplay_SetWeapon(o->f48, id);
+        }
+    }
+    if (o->f50 && o->f4C && o->f54) {
+        char* name = 0;
+        char* desc = 0;
+        bool flag = 0;
+        if (item > -1) {
+            name = cInventory_GetLongName(item);
+            desc = (char*)cInventory_GetShortName(item);
+            Fill(o->f54, cInventory_GetCount_int(inv, item));
+            flag = 1;
+        } else if (id > -1) {
+            char* w = cWeaponDB_GetEntry(g_WeaponDatabase, id);
+            char key[16] = {0};
+
+            key[0] = 'D';
+            key[1] = '_';
+            strncpy(key + 2, w + 0x80, 13);
+            name = nGlobalization_GetString_charP(key);
+            desc = nGlobalization_GetString_charP(w + 0x80);
+            if (!desc) desc = w + 0x80;
+            if ((unsigned char)cWeapon_GetWeaponSlot(id) < 6) {
+                GuiWeaponStats_SetWeaponStats(o->f54, id);
+                flag = 1;
+            }
+        }
+        {
+            L_455260* l = o->f54;
+            if (flag) l->f14 |= 2;
+            else l->f14 &= ~2;
+        }
+        {
+            void* t = o->f4C;
+            GuiMLTextWidget_Clear(t);
+            GuiMLTextWidget_AddText(t, name ? name : D_004C1A38);
+        }
+        GuiTextWidget_SetText(o->f50, desc ? desc : D_004C1A38, 0);
+    }
+}
+static inline void merge_flush_func_00455260(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00455260 */
+
+/* merge_units: begin func_00455550 */
+#pragma push /* merge_units */
+typedef struct A_455550 { char pad[0x4C]; int type; } A_455550;
+typedef struct G_455550 { char pad[0x30]; A_455550* f30; } G_455550;
+typedef struct O_455550 { char pad[0x48]; void* f48; } O_455550;
+#if 0 /* merge_units */
+extern G_455550* g_LocalPlayer;
+#endif /* merge_units */
+#define g_LocalPlayer (*(G_455550 **)&g_LocalPlayer) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void GuiWidget_onWake(O_455550*);
+#endif /* merge_units */
+int GuiWidget_onWake(O_455550*); /* merge_units */
+
+extern int cPlayer_GetActiveWeapon(G_455550*);
+struct GuiEquipmentPane;
+#if 0 /* merge_units */
+extern void GuiEquipmentPane_SelectNext(struct GuiEquipmentPane*, int);
+#endif /* merge_units */
+
+
+struct O_455260; struct A_455260;
+#if 0 /* merge_units */
+extern void GuiEquipmentPane_SetWeapon(struct O_455260*, struct A_455260*, int);
+#endif /* merge_units */
+
+
+
+
+void GuiEquipmentPane_onWake(O_455550* o)
+{ extern void GuiEquipmentPane_SelectNext(struct GuiEquipmentPane*, int); extern void GuiEquipmentPane_SetWeapon(struct O_455260*, struct A_455260*, int); /* merge_units */
+    G_455550* g;
+    GuiWidget_onWake(o);
+    if (o->f48 && (g = g_LocalPlayer)) {
+        if (cPlayer_GetActiveWeapon(g) == -1) {
+            GuiEquipmentPane_SelectNext((struct GuiEquipmentPane*)o, 1);
+        } else {
+            A_455550* a = g->f30;
+            a = (a && a->type == g_HumanActorClassKey) ? a : 0;
+            GuiEquipmentPane_SetWeapon((struct O_455260*)o, (struct A_455260*)a, cPlayer_GetActiveWeapon(g));
+        }
+    }
+}
+#undef g_LocalPlayer /* merge_units */
+static inline void merge_flush_func_00455550(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00455550 */
+
+/* merge_units: begin func_00455610 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "gui_widget_vslots.h"
+struct W_455610 : GuiWidgetV { char pad4[0x10]; unsigned short f14; char pad16[0x4A]; int f60; char pad64[0x18]; GuiWidgetV* f7C; };
+struct S_455610 { char pad0[0x48]; GuiWidgetV* f48; W_455610* f4C; GuiWidgetV* f50; GuiWidgetV* f54; };
+extern "C" {
+extern char* D_00497998;
+extern char D_004C1A60[];
+extern char D_004C19C0[];
+extern char D_004C1A78[];
+extern char D_004C19B0[];
+extern char D_004BB3D0[];
+extern char D_004A7520[];
+extern char D_004C1D88[];
+extern char D_004AAE20[];
+extern char D_004AAE00[];
+void GuiWidget_onAdd(S_455610* s);
+}
+extern "C" void GuiEquipmentPane_onAdd(S_455610* s)
+{
+    GuiWidget_onAdd(s);
+    s->f48 = GuiFindAs(s, D_00497998, D_004BB3D0);
+    s->f50 = GuiFindAs(s, D_004C1A60, D_004A7520);
+    s->f54 = GuiFindAs(s, D_004C19C0, D_004C1D88);
+    s->f4C = (W_455610*)GuiFindAs(s, D_004C1A78, D_004AAE20);
+    if (s->f4C) {
+        s->f4C->f60 = 0;
+        s->f4C->f7C = GuiFindAs(s, D_004C19B0, D_004AAE00);
+        s->f4C->f14 |= 0x80;
+    }
+}
+static inline void merge_flush_func_00455610(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00455610 */
+
+/* merge_units: begin func_004557C0 */
+#pragma push /* merge_units */
+typedef struct E4557C0 { unsigned short a0; unsigned short a2; short pad4; unsigned short a6; unsigned short a8; } E4557C0;
+extern int GuiStartMenu_ReturnToMenu(void* self, E4557C0* e);
+extern int GuiArrayWidget_onInput(void* self, E4557C0* e);
+int GuiWeaponStats_HandleInput(void* self, E4557C0* e)
+{
+    int b = e->a0 == 1 && e->a2 == 0 && e->a8 == 0x10 && e->a6 == 0;
+    if (b) {
+        GuiStartMenu_ReturnToMenu(self, e);
+        return 1;
+    }
+    return GuiArrayWidget_onInput(self, e);
+}
+static inline void merge_flush_func_004557C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004557C0 */
+
+/* merge_units: begin func_00455840 */
+#pragma push /* merge_units */
+typedef struct Wpn_00455840 { char pad0[0x60]; int f60; int f64; char pad68[8]; int f70; int f74; } Wpn_00455840;
+typedef struct G_00455840 { char pad0[0x30]; int f30; } G_00455840;
+#if 0 /* merge_units */
+extern G_00455840* g_LocalPlayer;
+#endif /* merge_units */
+#define g_LocalPlayer (*(G_00455840 **)&g_LocalPlayer) /* merge_units */
+
+
+
+
+#if 0 /* merge_units */
+extern int g_WeaponDatabase;
+#endif /* merge_units */
+#define g_WeaponDatabase (*(int*)&g_WeaponDatabase) /* merge_units */
+
+
+
+extern char D_004C1A88[];
+extern char D_004C1A98[];
+int sprintf(char* d, const char* f, ...);
+
+char* nGlobalization_GetString_charP(char* key);
+
+#if 0 /* merge_units */
+void GuiTextArrayWidget_SetText(void* list, int col, int row, char* text);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+Wpn_00455840* cWeaponDB_GetEntry(int db, int id);
+#endif /* merge_units */
+
+
+
+void Libc_Strcpy(char* d, const char* s);
+int cGameFrontEnd_GetConvertedWeaponFireRate(int a);
+int cGameFrontEnd_GetConvertedWeaponDamage(int a);
+void cGameFrontEnd_ConvertIntToRomanNumeral(int a, char* buf, int n);
+int cHuman_AdjustMaxClips(int actor, int a);
+void GuiWeaponStats_SetWeaponStats(void* list, int id)
+{ extern void GuiTextArrayWidget_SetText(void* list, int col, int row, char* text); extern Wpn_00455840* cWeaponDB_GetEntry(int db, int id); /* merge_units */
+    char key[0x10];
+    char buf[0x20];
+    int i;
+    Wpn_00455840* w;
+    for (i = 0; i < 4; i++) {
+        char* t;
+        sprintf(key, D_004C1A88, i);
+        t = nGlobalization_GetString_charP(key);
+        GuiTextArrayWidget_SetText(list, 0, i, t ? t : D_004C1A38);
+    }
+    w = cWeaponDB_GetEntry(g_WeaponDatabase, id);
+    if (w) {
+        int actor = g_LocalPlayer->f30;
+        for (i = 0; i < 4; i++) {
+            Libc_Strcpy(buf, D_004C1A98);
+            switch (i) {
+            case 0:
+                if (w->f60)
+                    cGameFrontEnd_ConvertIntToRomanNumeral(cGameFrontEnd_GetConvertedWeaponFireRate(w->f60), buf, 0x20);
+                break;
+            case 1:
+                if (w->f64)
+                    cGameFrontEnd_ConvertIntToRomanNumeral(cGameFrontEnd_GetConvertedWeaponDamage(w->f64), buf, 0x20);
+                break;
+            case 2:
+                if (w->f70)
+                    sprintf(buf, D_004C1A50, w->f70);
+                break;
+            case 3: {
+                int n = w->f70 * cHuman_AdjustMaxClips(actor, w->f74);
+                if (n)
+                    sprintf(buf, D_004C1A50, n);
+                break;
+            }
+            }
+            GuiTextArrayWidget_SetText(list, 1, i, buf);
+        }
+    }
+}
+#undef g_LocalPlayer /* merge_units */
+#undef g_WeaponDatabase /* merge_units */
+static inline void merge_flush_func_00455840(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00455840 */
+
 /* merge_units: begin func_00455A20 */
 #pragma push /* merge_units */
 #include "region.h"
-
-#include "types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-#if 0 /* merge_units */
-char *nGlobalization_GetString_charP(char *);
-#endif /* merge_units */
-int nGlobalization_GetString_charP(...); /* merge_units */
+
                              
-int GuiTextArrayWidget_SetText(int, int, int, char *);                  
+#if 0 /* merge_units */
+int GuiTextArrayWidget_SetText(int, int, int, char *);
+#endif /* merge_units */
+                  
 #if 0 /* merge_units */
 int sprintf(char *, char *, int);
 #endif /* merge_units */
-int sprintf(char*, const char*, ...); /* merge_units */
+
                              
 #if 0 /* merge_units */
 extern char D_004C1A38;
 #endif /* merge_units */
-extern char D_004C1A38 []; /* merge_units */
 #define D_004C1A38 (*(char*)&D_004C1A38) /* merge_units */
 
-extern char D_004C1A40;
-extern char D_004C1A50;
 
-void GuiWeaponStats_SetItemStats(int arg0, int arg1) { extern char *nGlobalization_GetString_charP(char *); extern int sprintf(char *, char *, int); /* merge_units */
+#if 0 /* merge_units */
+extern char D_004C1A40;
+#endif /* merge_units */
+#define D_004C1A40 (*(char*)&D_004C1A40) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004C1A50;
+#endif /* merge_units */
+#define D_004C1A50 (*(char*)&D_004C1A50) /* merge_units */
+
+
+void GuiWeaponStats_SetItemStats(int arg0, int arg1) { extern int GuiTextArrayWidget_SetText(int, int, int, char *); extern int sprintf(char *, char *, int); /* merge_units */
     int sp40[4];
     int var_s0;
 
@@ -47,6 +440,8 @@ void GuiWeaponStats_SetItemStats(int arg0, int arg1) { extern char *nGlobalizati
     GuiTextArrayWidget_SetText(arg0, 1, 2, sp40);
 }
 #undef D_004C1A38 /* merge_units */
+#undef D_004C1A40 /* merge_units */
+#undef D_004C1A50 /* merge_units */
 static inline void merge_flush_func_00455A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00455A20 */
@@ -85,7 +480,12 @@ extern "C" void GuiTextArrayWidget_onAdd(Menu* self);
 extern "C" void GuiArrayWidget_SetColumnWidth(Menu* self, int column, int width);
 extern "C" void GuiTextArrayWidget_SetFont(Menu* self, const char* name);
 extern "C" void GuiTextArrayWidget_SetTextFormat(Menu* self, int value);
+#if 0 /* merge_units */
 extern "C" void GuiWeaponStats_SetWeaponStats(Menu* self, int index);
+#endif /* merge_units */
+namespace mu_func_00455B60 { extern "C" void GuiWeaponStats_SetWeaponStats(Menu* self, int index); } /* merge_units */
+#define GuiWeaponStats_SetWeaponStats mu_func_00455B60::GuiWeaponStats_SetWeaponStats /* merge_units */
+
 #if REGION_PAL || REGION_KOR
 extern "C" unsigned char Loc_GetLanguage(void);
 #endif
@@ -106,6 +506,7 @@ extern "C" void GuiWeaponStats_onAdd(Menu* self)
     GuiTextArrayWidget_SetTextFormat(self, 0);
     GuiWeaponStats_SetWeaponStats(self, -1);
 }
+#undef GuiWeaponStats_SetWeaponStats /* merge_units */
 static inline void merge_flush_func_00455B60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00455B60 */
@@ -114,11 +515,7 @@ static inline void merge_flush_func_00455B60(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct FlagByte { unsigned char flag : 1; unsigned char rest : 7; } FlagByte;
 typedef struct FlagRow { FlagByte b[16]; } FlagRow;
-#if 0 /* merge_units */
-extern FlagRow* D_004EE620;
-#endif /* merge_units */
-extern unsigned char* D_004EE620; /* merge_units */
-#define D_004EE620 (*(FlagRow **)&D_004EE620) /* merge_units */
+extern unsigned char* D_004EE620;
 
 
 
@@ -127,9 +524,8 @@ extern unsigned char* D_004EE620; /* merge_units */
 /* Clears flag bit 0 of byte [col] in row [row] of the global flag table. */
 void TeamDelEnemy_int_int_3(int row, int col)
 {
-    D_004EE620[row].b[col].flag = 0;
+    ((FlagRow*)D_004EE620)[row].b[col].flag = 0;
 }
-#undef D_004EE620 /* merge_units */
 static inline void merge_flush_func_00455BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00455BF0 */
@@ -141,11 +537,6 @@ typedef struct SlotFlags {
     unsigned char set : 1;
 } SlotFlags;
 
-#if 0 /* merge_units */
-extern char* D_004EE620; /* table of 16-byte rows of flag bytes */
-#endif /* merge_units */
-#define D_004EE620 (*(char **)&D_004EE620) /* merge_units */
-
 
 
 
@@ -156,7 +547,6 @@ void TeamSetEnemy_int_int_3(int row, int col) {
     SlotFlags* flags = (SlotFlags*)(D_004EE620 + row * 16 + col);
     flags->set = 1;
 }
-#undef D_004EE620 /* merge_units */
 static inline void merge_flush_func_00455C20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00455C20 */
@@ -176,29 +566,22 @@ static inline void merge_flush_func_00455C50(void) {} /* merge_units */
 struct V455 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(char*); };
 typedef struct W455 { char pad[0x48]; void* f48; } W455;
 extern "C" {
-extern void GuiWidget_onWake(W455*);
 #if 0 /* merge_units */
-extern char* nGlobalization_GetString_charP(char*);
+extern void GuiWidget_onWake(W455*);
 #endif /* merge_units */
-namespace mu_func_00455CB0 { extern "C" char* nGlobalization_GetString_charP(char*); } /* merge_units */
-#define nGlobalization_GetString_charP mu_func_00455CB0::nGlobalization_GetString_charP /* merge_units */
+namespace mu_func_00455CB0 { extern "C" void GuiWidget_onWake(W455*); } /* merge_units */
+#define GuiWidget_onWake mu_func_00455CB0::GuiWidget_onWake /* merge_units */
+
+extern char* nGlobalization_GetString_charP(char*);
 
 extern void GuiMLTextWidget_Clear(void*);
 extern void GuiMLTextWidget_AddText(void*, char*);
 #if 0 /* merge_units */
 extern V455* GuiWidget_FindChild_charP(W455*, char*);
 #endif /* merge_units */
-void** GuiWidget_FindChild_charP(...); /* merge_units */
 namespace mu_func_00455CB0 { extern "C" V455* GuiWidget_FindChild_charP(W455*, char*); } /* merge_units */
 #define GuiWidget_FindChild_charP mu_func_00455CB0::GuiWidget_FindChild_charP /* merge_units */
 
-
-
-extern char D_004A7520[];
-#if 0 /* merge_units */
-extern char D_004C1A38[];
-#endif /* merge_units */
-#define D_004C1A38 ((char*)&D_004C1A38) /* merge_units */
 
 
 
@@ -207,9 +590,9 @@ extern char g_LevelDirName[];
 #if 0 /* merge_units */
 extern void GuiTextWidget_SetText(V455*, char*, int);
 #endif /* merge_units */
-int GuiTextWidget_SetText(...); /* merge_units */
 namespace mu_func_00455CB0 { extern "C" void GuiTextWidget_SetText(V455*, char*, int); } /* merge_units */
 #define GuiTextWidget_SetText mu_func_00455CB0::GuiTextWidget_SetText /* merge_units */
+
 
 }
 extern "C" void GuiBriefingPane_onWake(W455* w) {
@@ -228,9 +611,8 @@ extern "C" void GuiBriefingPane_onWake(W455* w) {
         GuiTextWidget_SetText(p, t ? t : g_LevelDirName, 0);
     }
 }
-#undef nGlobalization_GetString_charP /* merge_units */
+#undef GuiWidget_onWake /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
-#undef D_004C1A38 /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 static inline void merge_flush_func_00455CB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -275,11 +657,7 @@ struct M_455E10 {
 typedef struct Ev_455E10 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_455E10;
 typedef struct O_455E10 { char pad[0x48]; void* f48; } O_455E10;
 extern "C" {
-#if 0 /* merge_units */
 extern void* g_Hud;
-#endif /* merge_units */
-extern char g_Hud []; /* merge_units */
-#define g_Hud (*(void **)&g_Hud) /* merge_units */
 
 extern char g_Game[];
 void GuiMLTextWidget_ScrollUp(void* p, int v);
@@ -287,19 +665,18 @@ void GuiMLTextWidget_ScrollDown(void* p, int v);
 #if 0 /* merge_units */
 M_455E10* Gui_Canvas(void);
 #endif /* merge_units */
-void* Gui_Canvas(void); /* merge_units */
 namespace mu_func_00455E10 { extern "C" M_455E10* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_func_00455E10::Gui_Canvas /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 void GuiStartMenu_ReturnToMenu(O_455E10* o);
 #endif /* merge_units */
-struct W4561; /* merge_units */
-void GuiStartMenu_ReturnToMenu(W4561* g); /* merge_units */
 namespace mu_func_00455E10 { extern "C" void GuiStartMenu_ReturnToMenu(O_455E10* o); } /* merge_units */
 #define GuiStartMenu_ReturnToMenu mu_func_00455E10::GuiStartMenu_ReturnToMenu /* merge_units */
+
 
 
 void cHud_DeactivateObjectiveMenu(void* p);
@@ -335,7 +712,6 @@ int GuiBriefingPane_onInput(O_455E10* o, Ev_455E10* ev)
     }
     return 0;
 }
-#undef g_Hud /* merge_units */
 #undef Gui_Canvas /* merge_units */
 #undef GuiStartMenu_ReturnToMenu /* merge_units */
 static inline void merge_flush_func_00455E10(void) {} /* merge_units */
@@ -366,18 +742,40 @@ typedef struct Screen_456020 {
     Panel_456020* panel;       /* +0x48 */
 } Screen_456020;
 extern "C" char D_004C19A0[];
+#if 0 /* merge_units */
 extern "C" char D_004C19B0[];
+#endif /* merge_units */
+#define D_004C19B0 (*(char (*)[])&D_004C19B0) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" char D_004C19C0[];
+#endif /* merge_units */
+#define D_004C19C0 (*(char (*)[])&D_004C19C0) /* merge_units */
+
 static void * const dat_00497980[1] = { (void*)D_004C19A0 };
 static void * const dat_00497988[3] = { (void*)D_004C19B0, (void*)0x0, (void*)D_004C19C0 };
+#if 0 /* merge_units */
 extern "C" char D_004AAE20[];
+#endif /* merge_units */
+#define D_004AAE20 (*(char (*)[])&D_004AAE20) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" char D_004AAE00[];
+#endif /* merge_units */
+#define D_004AAE00 (*(char (*)[])&D_004AAE00) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void GuiWidget_onAdd(Screen_456020* self);
+#endif /* merge_units */
+namespace mu_func_00456020 { extern "C" void GuiWidget_onAdd(Screen_456020* self); } /* merge_units */
+#define GuiWidget_onAdd mu_func_00456020::GuiWidget_onAdd /* merge_units */
+
 #if 0 /* merge_units */
 extern "C" Widget_456020* GuiWidget_FindChild_charP(Screen_456020* self, int id);
 #endif /* merge_units */
 namespace mu_func_00456020 { extern "C" Widget_456020* GuiWidget_FindChild_charP(Screen_456020* self, int id); } /* merge_units */
 #define GuiWidget_FindChild_charP mu_func_00456020::GuiWidget_FindChild_charP /* merge_units */
+
 
 
 
@@ -397,6 +795,11 @@ extern "C" void GuiBriefingPane_onAdd(Screen_456020* self)
         self->panel->flags |= 0x80;
     }
 }
+#undef D_004C19B0 /* merge_units */
+#undef D_004C19C0 /* merge_units */
+#undef D_004AAE20 /* merge_units */
+#undef D_004AAE00 /* merge_units */
+#undef GuiWidget_onAdd /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
 static inline void merge_flush_func_00456020(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -404,7 +807,6 @@ static inline void merge_flush_func_00456020(void) {} /* merge_units */
 
 /* merge_units: begin func_00456100 */
 #pragma push /* merge_units */
-#define g_Hud (*(void **)&g_Hud) /* merge_units */
 /* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
 #pragma cplusplus on
 
@@ -423,6 +825,7 @@ namespace mu_func_00456100 { extern "C" Manager* Gui_Canvas(void); } /* merge_un
 
 
 
+
 extern "C" void cHud_DeactivateObjectiveMenu(void* p);
 extern "C" void cGameSystem_PauseGame(void* p, int n);
 
@@ -435,7 +838,6 @@ extern "C" void GuiStartMenu_PopStartMenu(void* self)
     cHud_DeactivateObjectiveMenu(g_Hud);
     cGameSystem_PauseGame(g_Game, 0);
 }
-#undef g_Hud /* merge_units */
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_00456100(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -448,12 +850,7 @@ struct V4561 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int
 typedef struct W4561 { char pad[0x10]; int f10; unsigned short flags; short h16; } W4561;
 extern "C" {
 extern int Gui_Manager(void);
-#if 0 /* merge_units */
 extern W4561* GuiManager_OpenGui(int, char*, char*);
-#endif /* merge_units */
-void* GuiManager_OpenGui(int, char*, char*); /* merge_units */
-namespace mu_func_00456160 { extern "C" W4561* GuiManager_OpenGui(int, char*, char*); } /* merge_units */
-#define GuiManager_OpenGui mu_func_00456160::GuiManager_OpenGui /* merge_units */
 
 
 extern void* GuiManager_FindOpenGui(int, char*);
@@ -464,11 +861,13 @@ namespace mu_func_00456160 { extern "C" W4561* GuiWidget_FindChild_charP(void*, 
 #define GuiWidget_FindChild_charP mu_func_00456160::GuiWidget_FindChild_charP /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern V4561* Gui_Canvas(void);
 #endif /* merge_units */
 namespace mu_func_00456160 { extern "C" V4561* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_func_00456160::Gui_Canvas /* merge_units */
+
 
 
 extern char D_004C1AD8[];
@@ -478,7 +877,8 @@ extern char D_004C1B20[];
 extern char D_004C1B28[];
 extern char D_004C1B38[];
 }
-extern "C" void GuiStartMenu_ReturnToMenu(W4561* g) {
+namespace mu_func_00456160 { extern "C" /* merge_units */
+void GuiStartMenu_ReturnToMenu(W4561* g) {
     W4561* w = GuiManager_OpenGui(Gui_Manager(), D_004C1AD8, "INGAMENU");
     void* p;
     if (!w) return;
@@ -503,9 +903,11 @@ extern "C" void GuiStartMenu_ReturnToMenu(W4561* g) {
         if (b) b->flags |= 2;
     }
 }
-#undef GuiManager_OpenGui /* merge_units */
+} /* merge_units */
+#define GuiStartMenu_ReturnToMenu mu_func_00456160::GuiStartMenu_ReturnToMenu /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
 #undef Gui_Canvas /* merge_units */
+#undef GuiStartMenu_ReturnToMenu /* merge_units */
 static inline void merge_flush_func_00456160(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00456160 */
@@ -527,11 +929,6 @@ extern "C" {
 extern void* D_004FFC04;
 extern unsigned char g_GameState;
 extern unsigned char g_IsMultiplayer;
-#if 0 /* merge_units */
-char* nGlobalization_GetString_charP(char* key);
-#endif /* merge_units */
-namespace mu_func_004562E0 { extern "C" char* nGlobalization_GetString_charP(char* key); } /* merge_units */
-#define nGlobalization_GetString_charP mu_func_004562E0::nGlobalization_GetString_charP /* merge_units */
 
 
 int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_4562E0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
@@ -543,11 +940,13 @@ namespace mu_func_004562E0 { extern "C" void* Gui_Manager(void); } /* merge_unit
 
 
 
+
 #if 0 /* merge_units */
 Pg_4562E0* GuiManager_OpenGui(void* a, char* b, char* c);
 #endif /* merge_units */
 namespace mu_func_004562E0 { extern "C" Pg_4562E0* GuiManager_OpenGui(void* a, char* b, char* c); } /* merge_units */
 #define GuiManager_OpenGui mu_func_004562E0::GuiManager_OpenGui /* merge_units */
+
 
 
 
@@ -559,6 +958,7 @@ namespace mu_func_004562E0 { extern "C" Pg_4562E0* GuiManager_FindOpenGui(void* 
 
 
 
+
 #if 0 /* merge_units */
 Pg_4562E0* GuiWidget_FindChild_charP(Pg_4562E0* a, char* b);
 #endif /* merge_units */
@@ -567,11 +967,13 @@ namespace mu_func_004562E0 { extern "C" Pg_4562E0* GuiWidget_FindChild_charP(Pg_
 
 
 
+
 #if 0 /* merge_units */
 Ui_4562E0* Gui_Canvas(void);
 #endif /* merge_units */
 namespace mu_func_004562E0 { extern "C" Ui_4562E0* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_func_004562E0::Gui_Canvas /* merge_units */
+
 
 
 
@@ -672,7 +1074,6 @@ extern "C" void GuiStartMenu_ActivateOption(Self_4562E0* self, int which)
         Gui_Canvas()->Show(pg, prev);
     }
 }
-#undef nGlobalization_GetString_charP /* merge_units */
 #undef Gui_Manager /* merge_units */
 #undef GuiManager_OpenGui /* merge_units */
 #undef GuiManager_FindOpenGui /* merge_units */
@@ -691,25 +1092,36 @@ static inline void merge_flush_func_004562E0(void) {} /* merge_units */
 
 struct VC00456600 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(...); };
 extern "C" {
-int nGlobalization_GetString_charP(...);                             
-int GuiTextWidget_SetText(...);                   
-void **GuiWidget_FindChild_charP(...);                          
+#if 0 /* merge_units */
+int GuiTextWidget_SetText(...);
+#endif /* merge_units */
+namespace mu_func_00456600 { extern "C" int GuiTextWidget_SetText(...); } /* merge_units */
+#define GuiTextWidget_SetText mu_func_00456600::GuiTextWidget_SetText /* merge_units */
+                   
+#if 0 /* merge_units */
+void **GuiWidget_FindChild_charP(...);
+#endif /* merge_units */
+namespace mu_func_00456600 { extern "C" void **GuiWidget_FindChild_charP(...); } /* merge_units */
+#define GuiWidget_FindChild_charP mu_func_00456600::GuiWidget_FindChild_charP /* merge_units */
+                          
 #if 0 /* merge_units */
 int sprintf(...);
 #endif /* merge_units */
 namespace mu_func_00456600 { extern "C" int sprintf(...); } /* merge_units */
 #define sprintf mu_func_00456600::sprintf /* merge_units */
+
                            
 #if 0 /* merge_units */
 extern int D_004A7520;
 #endif /* merge_units */
-extern char D_004A7520 []; /* merge_units */
 #define D_004A7520 (*(int*)&D_004A7520) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int D_004C1A38;
 #endif /* merge_units */
 #define D_004C1A38 (*(int*)&D_004C1A38) /* merge_units */
+
 
 }
 extern "C" void GuiStartMenu_SetCurrentOption(int arg0, int arg1) {
@@ -722,7 +1134,7 @@ extern "C" void GuiStartMenu_SetCurrentOption(int arg0, int arg1) {
     var_s0 = ((var_s0 != NULL) && (((VC00456600 *)(var_s0))->v20(&D_004A7520) != 0)) ? var_s0 : NULL;
     if (var_s0 != NULL) {
         sprintf(sp30, ((int*)"StartMenuOpt%d"), arg1);
-        temp_v0 = nGlobalization_GetString_charP(sp30);
+        temp_v0 = (int)nGlobalization_GetString_charP((char*)sp30);
         if (temp_v0 != NULL) {
             GuiTextWidget_SetText(var_s0, temp_v0, 0);
             return;
@@ -730,6 +1142,8 @@ extern "C" void GuiStartMenu_SetCurrentOption(int arg0, int arg1) {
         GuiTextWidget_SetText(var_s0, &D_004C1A38, 0);
     }
 }
+#undef GuiTextWidget_SetText /* merge_units */
+#undef GuiWidget_FindChild_charP /* merge_units */
 #undef sprintf /* merge_units */
 #undef D_004A7520 /* merge_units */
 #undef D_004C1A38 /* merge_units */
@@ -745,10 +1159,6 @@ typedef struct Sel_4566D0 { char pad[0x1C]; void* f1C; } Sel_4566D0;
 typedef struct Mgr_4566D0 { char pad[0x20]; Sel_4566D0* sel; } Mgr_4566D0;
 typedef struct O_4566D0 { char pad[REGION_KSEL(0xAC, 0xB0)]; void* fAC; } O_4566D0;
 extern "C" {
-#if 0 /* merge_units */
-extern void* g_Hud;
-#endif /* merge_units */
-#define g_Hud (*(void **)&g_Hud) /* merge_units */
 
 extern unsigned char D_004FFBB7;
 #if 0 /* merge_units */
@@ -756,6 +1166,7 @@ Mgr_4566D0* Gui_Canvas(void);
 #endif /* merge_units */
 namespace mu_func_004566D0 { extern "C" Mgr_4566D0* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_func_004566D0::Gui_Canvas /* merge_units */
+
 
 int GuiObjectives_onInput(O_4566D0* o, Ev_4566D0* ev);
 int GuiStartMenu_onInput(O_4566D0* o, Ev_4566D0* ev);
@@ -780,7 +1191,6 @@ int GuiStartMenu_onInput(O_4566D0* o, Ev_4566D0* ev)
     }
     return GuiObjectives_onInput(o, ev);
 }
-#undef g_Hud /* merge_units */
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_004566D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -796,15 +1206,12 @@ struct W456830 { char p[REGION_KSEL(0xB0, 0xB4)]; int id; };
 extern "C" {
 extern char D_004C1C60[];
 extern char D_004C1C70[];
-#if 0 /* merge_units */
-extern char D_004C1A38[];
-#endif /* merge_units */
-#define D_004C1A38 ((char*)&D_004C1A38) /* merge_units */
 
 #if 0 /* merge_units */
 extern int g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(int*)&g_Hud) /* merge_units */
+
 
 #if 0 /* merge_units */
 VObj45* GuiWidget_FindChild_charP(W456830*, char*);
@@ -812,12 +1219,6 @@ VObj45* GuiWidget_FindChild_charP(W456830*, char*);
 namespace mu_func_00456830 { extern "C" VObj45* GuiWidget_FindChild_charP(W456830*, char*); } /* merge_units */
 #define GuiWidget_FindChild_charP mu_func_00456830::GuiWidget_FindChild_charP /* merge_units */
 
-int sprintf(char*, const char*, ...);
-#if 0 /* merge_units */
-char* nGlobalization_GetString_charP(char*);
-#endif /* merge_units */
-namespace mu_func_00456830 { extern "C" char* nGlobalization_GetString_charP(char*); } /* merge_units */
-#define nGlobalization_GetString_charP mu_func_00456830::nGlobalization_GetString_charP /* merge_units */
 
 #if 0 /* merge_units */
 void GuiTextWidget_SetText(VObj45*, char*, int);
@@ -825,11 +1226,13 @@ void GuiTextWidget_SetText(VObj45*, char*, int);
 namespace mu_func_00456830 { extern "C" void GuiTextWidget_SetText(VObj45*, char*, int); } /* merge_units */
 #define GuiTextWidget_SetText mu_func_00456830::GuiTextWidget_SetText /* merge_units */
 
+
 #if 0 /* merge_units */
 Mgr45* Gui_Canvas(void);
 #endif /* merge_units */
 namespace mu_func_00456830 { extern "C" Mgr45* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_func_00456830::Gui_Canvas /* merge_units */
+
 
 #if 0 /* merge_units */
 void GuiStartMenu_ActivateOption(W456830*, int);
@@ -837,11 +1240,13 @@ void GuiStartMenu_ActivateOption(W456830*, int);
 namespace mu_func_00456830 { extern "C" void GuiStartMenu_ActivateOption(W456830*, int); } /* merge_units */
 #define GuiStartMenu_ActivateOption mu_func_00456830::GuiStartMenu_ActivateOption /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHud_DeactivateObjectiveMenu(int);
 #endif /* merge_units */
 namespace mu_func_00456830 { extern "C" void cHud_DeactivateObjectiveMenu(int); } /* merge_units */
 #define cHud_DeactivateObjectiveMenu mu_func_00456830::cHud_DeactivateObjectiveMenu /* merge_units */
+
 
 void cGameSystem_Restart(void*, int);
 void cGameSystem_PauseGame(void*, int);
@@ -890,10 +1295,8 @@ extern "C" int GuiStartMenu_onMessage(W456830* self, Ev45* ev, int code, int a3,
     }
     return GuiObjectives_onMessage(self, ev, code, a3, a4);
 }
-#undef D_004C1A38 /* merge_units */
 #undef g_Hud /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
-#undef nGlobalization_GetString_charP /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 #undef Gui_Canvas /* merge_units */
 #undef GuiStartMenu_ActivateOption /* merge_units */
@@ -944,12 +1347,6 @@ static inline void merge_flush_func_00456A60(void) {} /* merge_units */
 
 /* merge_units: begin func_00456AB0 */
 #pragma push /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-namespace mu_func_00456AB0 { extern "C" char* nGlobalization_GetString_charP(char*); } /* merge_units */
-#pragma pop /* merge_units */
-#define nGlobalization_GetString_charP mu_func_00456AB0::nGlobalization_GetString_charP /* merge_units */
-#define D_004C1A38 ((char*)&D_004C1A38) /* merge_units */
 #pragma cplusplus on
 struct VObj_456AB0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(void*); };
 struct C_456AB0 { char p[0x14]; unsigned short flags; };
@@ -969,6 +1366,7 @@ namespace mu_func_00456AB0 { extern "C" VObj_456AB0* GuiWidget_FindChild_charP(W
 #define GuiWidget_FindChild_charP mu_func_00456AB0::GuiWidget_FindChild_charP /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void GuiTextWidget_SetText(VObj_456AB0*, char*, int);
 #endif /* merge_units */
@@ -976,7 +1374,13 @@ namespace mu_func_00456AB0 { extern "C" void GuiTextWidget_SetText(VObj_456AB0*,
 #define GuiTextWidget_SetText mu_func_00456AB0::GuiTextWidget_SetText /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void* Gui_Canvas(void);
+#endif /* merge_units */
+namespace mu_func_00456AB0 { extern "C" void* Gui_Canvas(void); } /* merge_units */
+#define Gui_Canvas mu_func_00456AB0::Gui_Canvas /* merge_units */
+
 
 void GuiCanvas_SetFocus(void*, void*);
 }
@@ -1011,10 +1415,336 @@ extern "C" void GuiStartMenu_onWake(W_456AB0* self)
     if (self->items[6]) KSetGrey_456AB0((C_456AB0*)self->items[6], !g_IsMultiplayer);
 #endif
 }
-#undef nGlobalization_GetString_charP /* merge_units */
-#undef D_004C1A38 /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
+#undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_00456AB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00456AB0 */
+
+/* merge_units: begin func_00456BF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct LNode { LNode* prev; LNode* next; int* obj; };
+struct O456 {
+    char pad[0x8C]; void* f8C; void* arr[REGION_KSEL(7, 8)]; char* acc; int fB0;
+};
+
+extern "C" {
+extern char* D_00497960;
+extern char* D_00497978;
+void std_list_deleter_voidPtr_begin_void(void*, void*);
+void cLListIterator_GuiWidgetPtr_ctor_listR(void*, void*);
+void std_list_GuiWidgetPtr_end(void*, void*);
+void std_list_GuiWidgetPtr_generic_iterator_ctor(void*, void*);
+void GuiObjectives_onAdd(void*);
+#if 0 /* merge_units */
+void GuiTextWidget_SetText(void*, char*, int);
+#endif /* merge_units */
+namespace mu_func_00456BF0 { extern "C" void GuiTextWidget_SetText(void*, char*, int); } /* merge_units */
+#define GuiTextWidget_SetText mu_func_00456BF0::GuiTextWidget_SetText /* merge_units */
+
+void GuiStartMenu_onAdd(O456* o);
+}
+
+void GuiStartMenu_onAdd(O456* o)
+{
+    LNode* end;
+    LNode* it;
+    int a;
+    int t;
+    char buf[16];
+    GuiWidgetV* w;
+
+    o->acc = (char*)GuiWidget_FindChild_charP(o, D_00497960);
+    if (o->acc) {
+        int i = 0;
+        LNode* n;
+        std_list_deleter_voidPtr_begin_void(&a, o->acc + 0x28);
+        std_list_GuiWidgetPtr_generic_iterator_ctor(&it, &a);
+        n = it;
+        while ((std_list_GuiWidgetPtr_end(&t, o->acc + 0x28), cLListIterator_GuiWidgetPtr_ctor_listR(&end, &t), n != end) && i < REGION_KSEL(7, 8)) {
+            n->obj[4] = i;
+            o->arr[i] = n->obj;
+            i++;
+            n = n->next;
+        }
+    }
+    o->f8C = GuiWidget_FindChild_charP(o, D_00497978);
+    GuiObjectives_onAdd(o);
+    o->fB0 = 0;
+    w = GuiFindAs(o, D_004C1C60, D_004A7520);
+    if (w) {
+        char* s;
+        sprintf(buf, D_004C1C70, 0);
+        s = nGlobalization_GetString_charP(buf);
+        if (s) GuiTextWidget_SetText(w, s, 0);
+        else GuiTextWidget_SetText(w, D_004C1A38, 0);
+    }
+}
+#undef GuiTextWidget_SetText /* merge_units */
+static inline void merge_flush_func_00456BF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456BF0 */
+
+/* merge_units: begin func_00456D90 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Address lies before GuiSubTitleDisplay.cc (starts 0x00457AA0); gui widget code.
+ */
+
+
+/* vtable */
+extern void GuiObjectives_onAdvanceTime();
+extern void GuiWidget_FindPrevFocus();
+extern void GuiWidget_FindNextFocus();
+extern void GuiWidget_FindLastFocus();
+extern void GuiWidget_onAction();
+extern void GuiWidget_onLoseFocus();
+extern void GuiWidget_onGainFocus();
+#if 0 /* merge_units */
+extern void GuiWidget_onRender();
+#endif /* merge_units */
+
+extern void GuiWidget_onDeactivate();
+extern void GuiWidget_onActivate();
+extern void GuiWidget_onRemove();
+extern void GuiWidget_Load();
+#if 0 /* merge_units */
+extern void GuiStartMenu_onInput();
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void GuiStartMenu_onMessage();
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void GuiStartMenu_onSleep();
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void GuiStartMenu_FindFirstFocus();
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void GuiStartMenu_onWake();
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void GuiStartMenu_onAdd();
+#endif /* merge_units */
+
+
+extern void GuiStartMenu_dtor();
+extern void GuiStartMenu_GetClassName();
+extern void GuiStartMenu_IsClass();
+#if REGION_KOR
+extern void GuiObjectives_onRender(void* self);
+#endif
+void * const D_004E1430[24] = { (void*)0x0, (void*)0x0, (void*)GuiStartMenu_dtor, (void*)GuiStartMenu_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiStartMenu_onWake, (void*)GuiStartMenu_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiStartMenu_onInput, (void*)REGION_KSEL(GuiWidget_onRender, GuiObjectives_onRender), (void*)GuiWidget_onAction, (void*)GuiObjectives_onAdvanceTime, (void*)GuiStartMenu_onMessage, (void*)GuiWidget_Load, (void*)GuiStartMenu_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiStartMenu_GetClassName, (void*)GuiStartMenu_IsClass, (void*)0x0 };
+extern int GuiObjectives_ctor(void* self, int a1, int a2);
+
+/* Constructor: base built by GuiObjectives_ctor, fields cleared, flag bit 5 cleared. */
+GuiWidget456D90* GuiStartMenu_ctor(GuiWidget456D90* self) {
+    GuiObjectives_ctor(self, 1, 1);
+    self->vtable = ((char*)D_004E1430);
+    self->unk90 = 0;
+    self->unk94 = 0;
+    self->unk98 = 0;
+    self->unk9C = 0;
+    self->unkA0 = 0;
+    self->unkA4 = 0;
+    self->unkA8 = 0;
+#if REGION_KOR
+    *(int*)((char*)self + 0xAC) = 0;
+#endif
+    self->flags &= ~0x20;
+    return self;
+}
+static inline void merge_flush_func_00456D90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456D90 */
+
+/* merge_units: begin func_00456E00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+
+/* Derived destructor: restore vtable, run base destructor, optionally delete. */
+DEFINE_VTABLE_BASE_DTOR(GuiObjectives_dtor_2, D_004DF5C0, GuiWidget_dtor)
+static inline void merge_flush_func_00456E00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456E00 */
+
+/* merge_units: begin func_00456E60 */
+#pragma push /* merge_units */
+int cSystemContainer_GetSystem(int *, int *);                       
+int SoundMgr_SetGroupsPaused(int, int);                            
+int cInfoBar_SetVisible(int, int);                            
+#if 0 /* merge_units */
+int GuiWidget_onSleep(int);
+#endif /* merge_units */
+                               
+extern int D_004F2CC0;
+#if 0 /* merge_units */
+extern int g_Game;
+#endif /* merge_units */
+#define g_Game (*(int*)&g_Game) /* merge_units */
+
+#if 0 /* merge_units */
+extern int g_Hud;
+#endif /* merge_units */
+#define g_Hud (*(int*)&g_Hud) /* merge_units */
+
+
+void GuiStartMenuBackdrop_OnSleep(int arg0) { extern int GuiWidget_onSleep(int); /* merge_units */
+    if (g_IsMultiplayer == 0) {
+        SoundMgr_SetGroupsPaused(cSystemContainer_GetSystem(&g_Game, &D_004F2CC0), 0);
+    }
+    cInfoBar_SetVisible(g_Hud + 0x100, 1);
+    GuiWidget_onSleep(arg0);
+}
+#undef g_Game /* merge_units */
+#undef g_Hud /* merge_units */
+static inline void merge_flush_func_00456E60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456E60 */
+
+/* merge_units: begin func_00456ED0 */
+#pragma push /* merge_units */
+#define g_Game (*(int*)&g_Game) /* merge_units */
+#define g_Hud (*(int*)&g_Hud) /* merge_units */
+                            
+#if 0 /* merge_units */
+int GuiWidget_onWake(int);
+#endif /* merge_units */
+
+
+void GuiStartMenuBackdrop_OnWake(int arg0) { extern int GuiWidget_onWake(int); /* merge_units */
+    if (g_IsMultiplayer == 0) {
+        SoundMgr_SetGroupsPaused(cSystemContainer_GetSystem(&g_Game, &D_004F2CC0), 1);
+    }
+    cInfoBar_SetVisible(g_Hud + 0x100, 0);
+    GuiWidget_onWake(arg0);
+}
+#undef g_Game /* merge_units */
+#undef g_Hud /* merge_units */
+static inline void merge_flush_func_00456ED0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456ED0 */
+
+/* merge_units: begin func_00456F40 */
+#pragma push /* merge_units */
+extern int GuiWidget_onMessage(GuiWidget456D90* self, void* sender, int message);
+
+/* Consume message 16 for values 2 and 3; defer other messages to the base. */
+int GuiStartMenuBackdrop_OnEvent(GuiWidget456D90* self, void* sender, int message, int value) {
+    if ((message & 0xFFFF) == 16 && (value == 2 || value == 3)) {
+        return 1;
+    }
+    return GuiWidget_onMessage(self, sender, message);
+}
+static inline void merge_flush_func_00456F40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456F40 */
+
+/* merge_units: begin func_00456F90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct V456 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(char*); };
+extern "C" {
+#if 0 /* merge_units */
+extern void GuiWidget_onAdd(void*);
+#endif /* merge_units */
+namespace mu_func_00456F90 { extern "C" void GuiWidget_onAdd(void*); } /* merge_units */
+#define GuiWidget_onAdd mu_func_00456F90::GuiWidget_onAdd /* merge_units */
+
+#if 0 /* merge_units */
+extern V456* GuiWidget_FindChild_charP(void*, char*);
+#endif /* merge_units */
+namespace mu_func_00456F90 { extern "C" V456* GuiWidget_FindChild_charP(void*, char*); } /* merge_units */
+#define GuiWidget_FindChild_charP mu_func_00456F90::GuiWidget_FindChild_charP /* merge_units */
+
+
+extern int cGameSystem_GetAgentData(char*, int);
+extern char* cAgentData_GetUserName(int);
+#if 0 /* merge_units */
+extern void GuiTextWidget_SetText(V456*, char*, int);
+#endif /* merge_units */
+namespace mu_func_00456F90 { extern "C" void GuiTextWidget_SetText(V456*, char*, int); } /* merge_units */
+#define GuiTextWidget_SetText mu_func_00456F90::GuiTextWidget_SetText /* merge_units */
+
+
+}
+extern "C" void GuiStartMenuBackdrop_onAdd(void* w) {
+    V456* p;
+    GuiWidget_onAdd(w);
+    p = GuiWidget_FindChild_charP(w, "value_agentname");
+    p = (p && p->v20(D_004A7520)) ? p : 0;
+    if (p) {
+        char* s = cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1));
+        GuiTextWidget_SetText(p, s ? s : D_004C1A38, 0);
+    }
+}
+#undef GuiWidget_onAdd /* merge_units */
+#undef GuiWidget_FindChild_charP /* merge_units */
+#undef GuiTextWidget_SetText /* merge_units */
+static inline void merge_flush_func_00456F90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456F90 */
+
+/* merge_units: begin GuiStartMenu_SetNavigateButtonsActive */
+#pragma push /* merge_units */
+#include "GuiGameScreen_types.h"
+
+#if 0 /* merge_units */
+extern void* Gui_Manager(void);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void* GuiManager_FindOpenGui(void* manager, const char* name);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern GuiGameChild* GuiWidget_FindChild_charP(void* parent, const char* name);
+#endif /* merge_units */
+
+
+static inline void set_active(GuiGameChild* widget, int active)
+{
+    if (widget) {
+        if (active)
+            widget->flags |= 2;
+        else
+            widget->flags &= ~2;
+    }
+}
+
+/* Toggle the first pair of named widgets when their parent is available. */
+void GuiStartMenu_SetNavigateButtonsActive(int active)
+{ extern void* Gui_Manager(void); extern void* GuiManager_FindOpenGui(void* manager, const char* name); extern GuiGameChild* GuiWidget_FindChild_charP(void* parent, const char* name); /* merge_units */
+    void* parent = GuiManager_FindOpenGui(Gui_Manager(), D_004C1B00);
+    if (parent) {
+        GuiGameChild* first = GuiWidget_FindChild_charP(parent, D_004C1B28);
+        GuiGameChild* second = GuiWidget_FindChild_charP(parent, D_004C1B38);
+        set_active(first, active);
+        set_active(second, active);
+    }
+}
+
+/* Toggle the second pair of named widgets when their parent is available. */
+void GuiStartMenu_SetSelectButtonsActive(int active)
+{ extern void* Gui_Manager(void); extern void* GuiManager_FindOpenGui(void* manager, const char* name); extern GuiGameChild* GuiWidget_FindChild_charP(void* parent, const char* name); /* merge_units */
+    void* parent = GuiManager_FindOpenGui(Gui_Manager(), D_004C1B00);
+    if (parent) {
+        GuiGameChild* first = GuiWidget_FindChild_charP(parent, D_004C1B18);
+        GuiGameChild* second = GuiWidget_FindChild_charP(parent, D_004C1B20);
+        set_active(first, active);
+        set_active(second, active);
+    }
+}
+static inline void merge_flush_GuiStartMenu_SetNavigateButtonsActive(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiStartMenu_SetNavigateButtonsActive */

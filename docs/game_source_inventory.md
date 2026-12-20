@@ -71,6 +71,7 @@
 | Libs_SFOLib_Source_materialProperties | 268 | 214 | 54 | 460 | 192 |
 | Libs_SFOLib_Source_text | 268 | 214 | 54 | 459 | 191 |
 | Libs_SFOLib_Source_particle | 268 | 214 | 54 | 457 | 189 |
+| SFOGame_Source_GuiStartMenu | 268 | 214 | 54 | 455 | 187 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -84,7 +85,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 28 | 275 |
+| SFOGame | 124 | 28 | 273 |
 | SFOLib | 76 | 24 | 163 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -95,8 +96,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 214 |
 | 2 | 12 |
-| 3 | 17 |
-| 4–5 | 17 |
+| 3 | 18 |
+| 4–5 | 16 |
 | 6–9 | 3 |
 | 10 or more | 5 |
 
@@ -116,7 +117,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
-| `SFOGame/Source/GuiStartMenu` | 8 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/collision` | 10 | 4 |
@@ -141,6 +141,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/text` | 4 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
+| `SFOGame/Source/GuiStartMenu` | 8 | 3 |
 | `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
@@ -639,9 +640,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### SFOGame/Source/GuiStartMenu
 
 - `src/SFOGame/Source/GuiStartMenu.c`
-- `src/SFOGame/Source/GuiStartMenu_34.c`
 - `src/SFOGame/Source/GuiStartMenu_3.c`
-- `src/SFOGame/Source/GuiStartMenu_10.c`
 - `src/SFOGame/Source/GuiStartMenu_2.c`
 
 ### SFOGame/Source/hotbox

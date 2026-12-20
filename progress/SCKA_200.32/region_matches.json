@@ -4119,7 +4119,7 @@
   {
    "name": "GuiStartMenu_onAdd",
    "symbol": "GuiStartMenu_onAdd",
-   "unit": "SFOGame/Source/GuiStartMenu_10",
+   "unit": "SFOGame/Source/GuiStartMenu_3",
    "region_address": "0x003776A0",
    "us_address": "0x00456BF0",
    "size": 404,
@@ -4128,7 +4128,7 @@
   {
    "name": "GuiStartMenu_ctor",
    "symbol": "GuiStartMenu_ctor",
-   "unit": "SFOGame/Source/GuiStartMenu_10",
+   "unit": "SFOGame/Source/GuiStartMenu_3",
    "region_address": "0x00377840",
    "us_address": "0x00456D90",
    "size": 104,
@@ -13910,7 +13910,7 @@
   {
    "region_address": "0x004C9BC0",
    "size": 16,
-   "unit": "SFOGame/Source/GuiStartMenu_10",
+   "unit": "SFOGame/Source/GuiStartMenu_3",
    "owner": "GuiStartMenuBackdrop_onAdd",
    "align": 16
   },

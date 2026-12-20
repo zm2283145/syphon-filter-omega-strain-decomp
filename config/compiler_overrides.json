@@ -1113,7 +1113,6 @@
   "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetPlayGameMsg": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFO_MGCL": "cwps2-3.0b38",
-  "SFOGame/Source/GuiStartMenu_10": "cwps2-3.0b38",
   "SFOGame/Source/flashlight": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd": "cwps2-3.0b38",
   "lib/libgraph/libgraph_7": "ee-gcc2.9-991111",
@@ -1159,7 +1158,6 @@
   "Libs/SFOLib/Source/DisableMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiScrollBarWidget": "cwps2-3.0b38",
-  "SFOGame/Source/GuiStartMenu_3": "cwps2-3.0b38",
   "SFOGame/Source/gameOptions": "cwps2-3.0b50",
   "SFOGame/Source/GuiEndGameAwards": "cwps2-3.0b38",
   "lib/libmpeg/libmpeg_2": "ee-gcc2.9-991111",
@@ -1399,7 +1397,6 @@
   "SFOGame/Source/human_130": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
-  "SFOGame/Source/GuiStartMenu_34": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
   "SFOGame/Source/targetManager": "cwps2-3.0b50",
   "SFOGame/Source/hud": "cwps2-3.0b38",
@@ -1470,5 +1467,6 @@
   "Libs/SFOLib/Source/DME": "cwps2-3.0b38",
   "Libs/SFOLib/Source/materialProperties": "cwps2-3.0b38",
   "Libs/SFOLib/Source/text": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38",
+  "SFOGame/Source/GuiStartMenu_3": "cwps2-3.0b38"
 }

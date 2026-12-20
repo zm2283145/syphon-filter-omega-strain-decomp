@@ -1,5 +1,16 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GuiStartMenu in fewer files after declaration fixes (claude-merge-7)
+
+Declarations made to agree between GuiStartMenu_34, _3 and _10:
+- GuiEquipmentPane_onWake declares GuiEquipmentPane_SelectNext and
+  GuiEquipmentPane_SetWeapon with the parameter types of their definitions
+  in the same file (it already cast its arguments to them).
+- D_004EE620 is an unsigned char* in every block, as
+  DEFINE_GRID16_FLAG_TEST declares it; the flag-row view is a cast.
+- nGlobalization_GetString_charP is char* f(char*) in
+  GuiStartMenu_SetCurrentOption's block (was int f(...)).
+
 ## particle in fewer files after declaration fixes (claude-merge-7)
 
 particle_11 declared the random-vector table D_0053B6A0 as an unnamed

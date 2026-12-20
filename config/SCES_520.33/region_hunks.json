@@ -29731,14 +29731,14 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_3.c",
-  "line": 89,
+  "line": 489,
   "before": [
-   "",
-   "extern \"C\" void GuiTextArrayWidget_onAdd(Menu* self);",
-   "extern \"C\" void GuiArrayWidget_SetColumnWidth(Menu* self, int column, int width);",
-   "extern \"C\" void GuiTextArrayWidget_SetFont(Menu* self, const char* name);",
-   "extern \"C\" void GuiTextArrayWidget_SetTextFormat(Menu* self, int value);",
-   "extern \"C\" void GuiWeaponStats_SetWeaponStats(Menu* self, int index);"
+   "#if 0 /* merge_units */",
+   "extern \"C\" void GuiWeaponStats_SetWeaponStats(Menu* self, int index);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00455B60 { extern \"C\" void GuiWeaponStats_SetWeaponStats(Menu* self, int index); } /* merge_units */",
+   "#define GuiWeaponStats_SetWeaponStats mu_func_00455B60::GuiWeaponStats_SetWeaponStats /* merge_units */",
+   ""
   ],
   "old": [],
   "new": [
@@ -29765,7 +29765,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_3.c",
-  "line": 98,
+  "line": 498,
   "before": [
    "",
    "/* Menu setup: base init, virtual +0x5C(2, 4), two column widths, the \"callout\" name, then GuiWeaponStats_SetWeaponStats(-1). */",
@@ -29801,14 +29801,9 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_3.c",
-  "line": 537,
+  "line": 934,
   "before": [
    "extern unsigned char g_IsMultiplayer;",
-   "#if 0 /* merge_units */",
-   "char* nGlobalization_GetString_charP(char* key);",
-   "#endif /* merge_units */",
-   "namespace mu_func_004562E0 { extern \"C\" char* nGlobalization_GetString_charP(char* key); } /* merge_units */",
-   "#define nGlobalization_GetString_charP mu_func_004562E0::nGlobalization_GetString_charP /* merge_units */",
    "",
    ""
   ],
@@ -29841,7 +29836,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiStartMenu_3.c",
-  "line": 629,
+  "line": 1031,
   "before": [
    "        break;",
    "    case 6:",

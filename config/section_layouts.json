@@ -355,14 +355,6 @@
       "dat_004C0B48"
     ]
   },
-  "SFOGame/Source/GuiStartMenu_10": {
-    "merge_data/d_004C1C80": [
-      "@137"
-    ],
-    "merge_data/d_004E1430": [
-      "D_004E1430"
-    ]
-  },
   "SFOGame/Source/flashlight": {
     "merge_data/d_00497A20": [
       "FlashDazzleSize"
@@ -809,45 +801,6 @@
     ],
     "merge_data/d_004E0FC0": [
       "D_004E0FC0"
-    ]
-  },
-  "SFOGame/Source/GuiStartMenu_3": {
-    "merge_data/d_00497980": [
-      "dat_00497980",
-      "dat_00497988"
-    ],
-    "merge_data/d_004C1AA0": [
-      "@41",
-      "@111",
-      "@112"
-    ],
-    "merge_data/d_004C1AE8": [
-      "@350",
-      "D_004C1B00",
-      "D_004C1B18",
-      "D_004C1B20",
-      "D_004C1B28",
-      "D_004C1B38",
-      "D_004C1B48",
-      "D_004C1B58",
-      "D_004C1B68",
-      "D_004C1B78",
-      "D_004C1B90",
-      "D_004C1BA0",
-      "D_004C1BB0",
-      "D_004C1BC8",
-      "D_004C1BD0",
-      "D_004C1BE0",
-      "D_004C1BE8",
-      "D_004C1BF8",
-      "D_004C1C08",
-      "D_004C1C18",
-      "D_004C1C28",
-      "@421"
-    ],
-    "merge_data/d_004C1C60": [
-      "@445",
-      "@446"
     ]
   },
   "SFOGame/Source/gameOptions": {
@@ -4642,6 +4595,51 @@
     ],
     "merge_data/d_004DFB10": [
       "D_004DFB10"
+    ]
+  },
+  "SFOGame/Source/GuiStartMenu_3": {
+    "merge_data/d_00497980": [
+      "dat_00497980",
+      "dat_00497988"
+    ],
+    "merge_data/d_004C1AA0": [
+      "@563",
+      "@633",
+      "@634"
+    ],
+    "merge_data/d_004C1AE8": [
+      "@872",
+      "D_004C1B00",
+      "D_004C1B18",
+      "D_004C1B20",
+      "D_004C1B28",
+      "D_004C1B38",
+      "D_004C1B48",
+      "D_004C1B58",
+      "D_004C1B68",
+      "D_004C1B78",
+      "D_004C1B90",
+      "D_004C1BA0",
+      "D_004C1BB0",
+      "D_004C1BC8",
+      "D_004C1BD0",
+      "D_004C1BE0",
+      "D_004C1BE8",
+      "D_004C1BF8",
+      "D_004C1C08",
+      "D_004C1C18",
+      "D_004C1C28",
+      "@943"
+    ],
+    "merge_data/d_004C1C60": [
+      "@967",
+      "@968"
+    ],
+    "merge_data/d_004C1C80": [
+      "@1291"
+    ],
+    "merge_data/d_004E1430": [
+      "D_004E1430"
     ]
   }
 }

@@ -91,6 +91,7 @@
 | SFOGame_Source_GuiNetMessages | 268 | 199 | 69 | 581 | 313 |
 | SFOGame_Source_GuiMissionSetup | 268 | 199 | 69 | 580 | 312 |
 | Libs_SFOLib_Source_mp_vobuf | 268 | 200 | 68 | 578 | 310 |
+| Libs_SFOLib_Source_gameobj | 268 | 200 | 68 | 576 | 308 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -105,7 +106,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 113 | 39 | 392 |
-| SFOLib | 75 | 25 | 165 |
+| SFOLib | 75 | 25 | 163 |
 | SFOLobby | 12 | 4 | 21 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -114,9 +115,9 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 200 |
-| 2 | 23 |
+| 2 | 24 |
 | 3 | 19 |
-| 4–5 | 13 |
+| 4–5 | 12 |
 | 6–9 | 6 |
 | 10 or more | 7 |
 
@@ -143,7 +144,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
-| `Libs/SFOLib/Source/gameobj` | 6 | 4 |
 | `Libs/SFOLib/Source/xlib` | 7 | 4 |
 | `SFOGame/Source/ai` | 5 | 4 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 4 |
@@ -169,6 +169,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
+| `Libs/SFOLib/Source/gameobj` | 6 | 2 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
 | `Libs/SFOLib/Source/MovieSubtitles` | 4 | 2 |
@@ -425,8 +426,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 - `src/Libs/SFOLib/Source/gameobj.c`
 - `src/Libs/SFOLib/Source/gameobj_2.c`
-- `src/Libs/SFOLib/Source/gameobj/func_00397730.c`
-- `src/Libs/SFOLib/Source/gameobj/func_00397820.c`
 
 ### Libs/SFOLib/Source/GobjMan
 

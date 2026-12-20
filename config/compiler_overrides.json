@@ -33,7 +33,6 @@
   "main/sinit/StaticInit_vu1man": "cwps2-3.0b38",
   "main/sinit/StaticInit_los": "cwps2-3.04",
   "main/sinit/StaticInit_message": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/gameobj/func_00397730": "cwps2-3.0b38",
   "lib/medius/medius_31C668": "ee-gcc2.96",
   "lib/medius/medius_31EBC8": "ee-gcc2.96",
   "SFOGame/Source/GuiNetContacts/func_002AE9F0": "cwps2-3.0b38",
@@ -1332,7 +1331,6 @@
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
   "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
   "SFOGame/Source/humanLadder": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan": "cwps2-3.0b38",
@@ -1394,5 +1392,6 @@
   "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionSetup_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/mp_vobuf": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/mp_vobuf": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38"
 }

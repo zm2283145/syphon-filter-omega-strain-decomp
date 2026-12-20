@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/gameobj: 5 files, 00397400-003976D0
+ * Libs/SFOLib/Source/gameobj: 7 files, 00397400-00397820
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -17,6 +17,7 @@ int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc();
 int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc(char* p, int pool, int flag, char* file, int line); /* merge_units */
 #define opDelete_cSkaPlaybackGroupP_int_bool_charP_etc(a0, a1, a2, a3, a4) (opDelete_cSkaPlaybackGroupP_int_bool_charP_etc((char *)(a0), (int)(a1), (int)(a2), (char *)(a3), (int)(a4))) /* merge_units */
 
+
              
 void* cMessage_dtor(void* self, short deleteFlag);                         
 int cArray_cTimedEvent_dtor();                            
@@ -26,17 +27,20 @@ int cLList_cSkaPlaybackGroupPtr_dtor();
 #endif /* merge_units */
 void* cLList_cSkaPlaybackGroupPtr_dtor(void* self, short deleteFlag); /* merge_units */
 
+
                             
 #if 0 /* merge_units */
 int opNe_cLListIteratorR_cLListIteratorR_9();
 #endif /* merge_units */
 int opNe_cLListIteratorR_cLListIteratorR_9(); /* merge_units */
 
+
                         
 #if 0 /* merge_units */
 int cLList_cSkaPlaybackGroupPtr_End();
 #endif /* merge_units */
 int cLList_cSkaPlaybackGroupPtr_End(); /* merge_units */
+
 
                           
 #if 0 /* merge_units */
@@ -45,14 +49,25 @@ int cLListIterator_cSkaPlaybackGroupPtr_opInc();
 Iter * cLListIterator_cSkaPlaybackGroupPtr_opInc(); /* merge_units */
 #define cLListIterator_cSkaPlaybackGroupPtr_opInc(...) ((int)cLListIterator_cSkaPlaybackGroupPtr_opInc(__VA_ARGS__)) /* merge_units */
 
+
                                
-int *cLListIterator_cSkaPlaybackGroupPtr_opMul();                            
-int cLList_cSkaPlaybackGroupPtr_Begin();                          
+#if 0 /* merge_units */
+int *cLListIterator_cSkaPlaybackGroupPtr_opMul();
+#endif /* merge_units */
+void * cLListIterator_cSkaPlaybackGroupPtr_opMul(); /* merge_units */
+#define cLListIterator_cSkaPlaybackGroupPtr_opMul(...) ((int *)cLListIterator_cSkaPlaybackGroupPtr_opMul(__VA_ARGS__)) /* merge_units */
+                            
+#if 0 /* merge_units */
+int cLList_cSkaPlaybackGroupPtr_Begin();
+#endif /* merge_units */
+int cLList_cSkaPlaybackGroupPtr_Begin(); /* merge_units */
+                          
 #if 0 /* merge_units */
 int operator_delete();
 #endif /* merge_units */
 int operator_delete(void* allocation); /* merge_units */
 #define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
+
 
                           
 extern char D_004BC528;
@@ -101,6 +116,7 @@ char * cSkaSystem_Request_dtor(char * arg0, short arg1) {
 }
 #undef opDelete_cSkaPlaybackGroupP_int_bool_charP_etc /* merge_units */
 #undef cLListIterator_cSkaPlaybackGroupPtr_opInc /* merge_units */
+#undef cLListIterator_cSkaPlaybackGroupPtr_opMul /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_00397400(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -161,6 +177,7 @@ struct GroupD4; /* merge_units */
 GroupD4* Group_Cleanup(GroupD4* g, short flag); /* merge_units */
 #define Group_Cleanup(a0, a1) ((void)Group_Cleanup((GroupD4 *)(a0), (short)(a1))) /* merge_units */
 
+
 }
 extern "C" int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc(char* p, int pool, int flag, char* file, int line)
 {
@@ -178,11 +195,21 @@ static inline void merge_flush_func_003975F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct GroupInnerD4 { int a; } GroupInnerD4;
 typedef struct GroupD4 { GroupInnerD4 inner; } GroupD4;
+#if 0 /* merge_units */
 extern void Group_Clear(GroupInnerD4* g, int n);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct GrpG; /* merge_units */
+#pragma pop /* merge_units */
+struct GrpG* Group_Clear(struct GrpG* g, short flags); /* merge_units */
+#define Group_Clear(a0, a1) ((void)Group_Clear((void *)(a0), (short)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void operator_delete(void*);
 #endif /* merge_units */
 #define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
+
 
 GroupD4* Group_Cleanup(GroupD4* g, short flag)
 {
@@ -193,7 +220,72 @@ GroupD4* Group_Cleanup(GroupD4* g, short flag)
     }
     return g;
 }
+#undef Group_Clear /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_gameobj_3(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end gameobj_3 */
+
+/* merge_units: begin func_00397730 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern char D_004BC4C0[];
+#if 0 /* merge_units */
+void cMemMan_Deallocate(int, void*, char*, int);
+#endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+}
+struct GrpG { char pad[8]; void* buf; };
+extern "C" void std_vector_deleter_cSkaPlaybackItem_clear(GrpG* g);
+#if 0 /* merge_units */
+extern "C" void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
+
+extern "C" GrpG* Group_Clear(GrpG* g, short flags)
+{
+    if (g) {
+        if (g) {
+            void* b;
+            std_vector_deleter_cSkaPlaybackItem_clear(g);
+            b = g->buf;
+            if (b) {
+                if (b) {
+                    AllocGuard g2;
+                    cMemMan_Deallocate(0, b, D_004BC4C0, 100);
+                }
+            }
+        }
+        if (flags > 0) operator_delete(g);
+    }
+    return g;
+}
+#undef cMemMan_Deallocate /* merge_units */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_00397730(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397730 */
+
+/* merge_units: begin func_00397820 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+/* Address 8 bytes past the iterator position (payload of a tree node). */
+void* cLListIterator_cSkaPlaybackGroupPtr_opMul(Iter* it) {
+    return it->p + 2;
+}
+
+/* begin() */
+int cLList_cSkaPlaybackGroupPtr_Begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+static inline void merge_flush_func_00397820(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397820 */

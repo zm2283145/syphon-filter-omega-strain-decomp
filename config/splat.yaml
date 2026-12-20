@@ -1288,8 +1288,6 @@ segments:
       - [0x28C5E0, c, Libs/SFOLib/Source/man_3]
       - [0x292380, c, Libs/SFOLib/Source/gameobj]
       - [0x297400, c, Libs/SFOLib/Source/gameobj_2]
-      - [0x297730, c, Libs/SFOLib/Source/gameobj/func_00397730]
-      - [0x297820, c, Libs/SFOLib/Source/gameobj/func_00397820]
       - [0x297840, c, Libs/SFOLib/Source/particle]
       - [0x29B110, c, Libs/SFOLib/Source/particle_5]
       - [0x29EEF0, c, Libs/SFOLib/Source/particle_2]

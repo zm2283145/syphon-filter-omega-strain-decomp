@@ -1,5 +1,13 @@
 # Game source consolidation handoff · December 10, 2026
 
+## hudTargets in fewer files after declaration fixes (claude-merge-7)
+
+hudTargets.c and hudTargets_3.c each define static inline list helpers
+(beg0, end0, ne, deref, ...) over their own iterator types; the ones in
+hudTargets_3.c now carry a _list suffix. Its calls to cHudTargetInfo_ctor
+and cHudTargetInfo_SetModel pass the record pointer cast to the parameter
+type of the definitions in the same module.
+
 ## human parts joined (claude-merge-7)
 
 SFOGame/Source/human: 4 source files changed by merge_units (--permute-locals 120); see the commit body.

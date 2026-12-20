@@ -209573,7 +209573,7 @@
    " * SFOGame/Source/hudTargets: 2 files, 00272AC0-00272AD0"
   ],
   "new": [
-   " * SFOGame/Source/hudTargets: 9 files, 00272AC0-00273540"
+   " * SFOGame/Source/hudTargets: 34 files, 00272AC0-00273570"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -209611,16 +209611,16 @@
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
    "void cIE_GOBJ_AnimateOff(void* p);",
    "int cInterfaceModel_CreateInstance(int id);",
-   "void* cIE_GOBJ_ctor(void* self, int a1, void* a2);",
-   "void cInterfaceElement_SetFilterColor(int a, char* b);",
+   "namespace mu_func_00272AD0 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_00272AD0::cMemMan_Allocate /* merge_units */",
    ""
   ],
   "after_new": [
    "void* cMemMan_Allocate(int pool, int size, char* file, int line);",
    "#endif /* merge_units */",
    "int cMemMan_Allocate(...); /* merge_units */",
-   "#define cMemMan_Allocate(a0, a1, a2, a3) ((void *)cMemMan_Allocate((int)(a0), (int)(a1), (char *)(a2), (int)(a3))) /* merge_units */",
-   "",
+   "namespace mu_func_00272AD0 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_00272AD0::cMemMan_Allocate /* merge_units */",
    ""
   ]
  },
@@ -209639,7 +209639,9 @@
   "new": [
    "#endif /* merge_units */",
    "int cMemMan_Allocate(...); /* merge_units */",
-   "#define cMemMan_Allocate(a0, a1, a2, a3) ((void *)cMemMan_Allocate((int)(a0), (int)(a1), (char *)(a2), (int)(a3))) /* merge_units */",
+   "namespace mu_func_00272AD0 { extern \"C\" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */",
+   "#define cMemMan_Allocate mu_func_00272AD0::cMemMan_Allocate /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */"
@@ -209648,25 +209650,25 @@
    "void cIE_GOBJ_AnimateOff(void* p);",
    "#endif /* merge_units */",
    "int cIE_GOBJ_AnimateOff(...); /* merge_units */",
-   "#define cIE_GOBJ_AnimateOff(a0) ((void)cIE_GOBJ_AnimateOff((void *)(a0))) /* merge_units */",
-   "",
+   "namespace mu_func_00272AD0 { extern \"C\" void cIE_GOBJ_AnimateOff(void* p); } /* merge_units */",
+   "#define cIE_GOBJ_AnimateOff mu_func_00272AD0::cIE_GOBJ_AnimateOff /* merge_units */",
    ""
   ],
   "after_new": [
    "void cIE_GOBJ_AnimateOff(void* p);",
    "#endif /* merge_units */",
    "int cIE_GOBJ_AnimateOff(...); /* merge_units */",
-   "#define cIE_GOBJ_AnimateOff(a0) ((void)cIE_GOBJ_AnimateOff((void *)(a0))) /* merge_units */",
-   "",
+   "namespace mu_func_00272AD0 { extern \"C\" void cIE_GOBJ_AnimateOff(void* p); } /* merge_units */",
+   "#define cIE_GOBJ_AnimateOff mu_func_00272AD0::cIE_GOBJ_AnimateOff /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/hudTargets.c",
-  "line": 45,
+  "line": 47,
   "before": [
-   "int cMemMan_Allocate(...); /* merge_units */",
-   "#define cMemMan_Allocate(a0, a1, a2, a3) ((void *)cMemMan_Allocate((int)(a0), (int)(a1), (char *)(a2), (int)(a3))) /* merge_units */",
+   "#define cMemMan_Allocate mu_func_00272AD0::cMemMan_Allocate /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -209676,16 +209678,18 @@
   "new": [
    "#endif /* merge_units */",
    "int cIE_GOBJ_AnimateOff(...); /* merge_units */",
-   "#define cIE_GOBJ_AnimateOff(a0) ((void)cIE_GOBJ_AnimateOff((void *)(a0))) /* merge_units */",
+   "namespace mu_func_00272AD0 { extern \"C\" void cIE_GOBJ_AnimateOff(void* p); } /* merge_units */",
+   "#define cIE_GOBJ_AnimateOff mu_func_00272AD0::cIE_GOBJ_AnimateOff /* merge_units */",
+   "",
    ""
   ],
   "after": [
    "",
    "int cInterfaceModel_CreateInstance(int id);",
    "void* cIE_GOBJ_ctor(void* self, int a1, void* a2);",
+   "#if 0 /* merge_units */",
    "void cInterfaceElement_SetFilterColor(int a, char* b);",
-   "}",
-   "struct U_2AD0 { char pad[0x60]; int f60; };"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
@@ -209698,10 +209702,10 @@
  },
  {
   "file": "src/SFOGame/Source/hudTargets.c",
-  "line": 52,
+  "line": 56,
   "before": [
-   "int cIE_GOBJ_AnimateOff(...); /* merge_units */",
-   "#define cIE_GOBJ_AnimateOff(a0) ((void)cIE_GOBJ_AnimateOff((void *)(a0))) /* merge_units */",
+   "#define cIE_GOBJ_AnimateOff mu_func_00272AD0::cIE_GOBJ_AnimateOff /* merge_units */",
+   "",
    "",
    "",
    "int cInterfaceModel_CreateInstance(int id);",
@@ -209715,22 +209719,22 @@
    "void cInterfaceElement_SetFilterColor(int a, char* b);",
    "}",
    "struct U_2AD0 { char pad[0x60]; int f60; };",
-   "struct T_2AD0 { void* vt; U_2AD0* u; void* obj; };",
-   "",
-   "struct S_2AD0 { char pad[0x3C]; T_2AD0* cur; };"
+   "namespace mu_func_00272AD0 { extern \"C\" void cInterfaceElement_SetFilterColor(int a, char* b); } /* merge_units */",
+   "#define cInterfaceElement_SetFilterColor mu_func_00272AD0::cInterfaceElement_SetFilterColor /* merge_units */",
+   ""
   ],
   "after_new": [
    "void cInterfaceElement_SetFilterColor(int a, char* b);",
    "#endif /* merge_units */",
    "int cInterfaceElement_SetFilterColor(...); /* merge_units */",
-   "#define cInterfaceElement_SetFilterColor(a0, a1) ((void)cInterfaceElement_SetFilterColor((int)(a0), (char *)(a1))) /* merge_units */",
-   "",
+   "namespace mu_func_00272AD0 { extern \"C\" void cInterfaceElement_SetFilterColor(int a, char* b); } /* merge_units */",
+   "#define cInterfaceElement_SetFilterColor mu_func_00272AD0::cInterfaceElement_SetFilterColor /* merge_units */",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/hudTargets.c",
-  "line": 54,
+  "line": 58,
   "before": [
    "",
    "",
@@ -209743,7 +209747,9 @@
   "new": [
    "#endif /* merge_units */",
    "int cInterfaceElement_SetFilterColor(...); /* merge_units */",
-   "#define cInterfaceElement_SetFilterColor(a0, a1) ((void)cInterfaceElement_SetFilterColor((int)(a0), (char *)(a1))) /* merge_units */",
+   "namespace mu_func_00272AD0 { extern \"C\" void cInterfaceElement_SetFilterColor(int a, char* b); } /* merge_units */",
+   "#define cInterfaceElement_SetFilterColor mu_func_00272AD0::cInterfaceElement_SetFilterColor /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -209765,7 +209771,7 @@
  },
  {
   "file": "src/SFOGame/Source/hudTargets.c",
-  "line": 101,
+  "line": 107,
   "before": [
    "            cInterfaceElement_SetFilterColor(t->u->f60, D_004FFD90);",
    "        }",
@@ -209796,7 +209802,7 @@
  },
  {
   "file": "src/SFOGame/Source/hudTargets.c",
-  "line": 107,
+  "line": 113,
   "before": [
    "#undef cMemMan_Allocate /* merge_units */",
    "#undef cIE_GOBJ_AnimateOff /* merge_units */",
@@ -209893,98 +209899,126 @@
    "int cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(...);",
    "#endif /* merge_units */",
    "Word* cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(Word* dst, Word* src); /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR mu_func_00272D50::cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int opNe_cLListIteratorR_cLListIteratorR_5(...);",
    "#endif /* merge_units */",
    "int opNe_cLListIteratorR_cLListIteratorR_5(ListPos* a, ListPos* b); /* merge_units */",
-   "#define opNe_cLListIteratorR_cLListIteratorR_5(a0, a1) (opNe_cLListIteratorR_cLListIteratorR_5((ListPos *)(a0), (ListPos *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int opNe_cLListIteratorR_cLListIteratorR_5(...); } /* merge_units */",
+   "#define opNe_cLListIteratorR_cLListIteratorR_5 mu_func_00272D50::opNe_cLListIteratorR_cLListIteratorR_5 /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLList_cHudTargetInfoPtr_End(...);",
    "#endif /* merge_units */",
    "int cLList_cHudTargetInfoPtr_End(Iter* out, Tree* t); /* merge_units */",
-   "#define cLList_cHudTargetInfoPtr_End(a0, a1) (cLList_cHudTargetInfoPtr_End((Iter *)(a0), (Tree *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLList_cHudTargetInfoPtr_End(...); } /* merge_units */",
+   "#define cLList_cHudTargetInfoPtr_End mu_func_00272D50::cLList_cHudTargetInfoPtr_End /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLListIterator_cHudTargetInfoPtr_opInc(...);",
    "#endif /* merge_units */",
    "ListPos* cLListIterator_cHudTargetInfoPtr_opInc(ListPos* it); /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_opInc(a0) ((int)cLListIterator_cHudTargetInfoPtr_opInc((ListPos *)(a0))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_opInc(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_opInc mu_func_00272D50::cLListIterator_cHudTargetInfoPtr_opInc /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int* cLListIterator_cHudTargetInfoPtr_opMul(...);",
    "#endif /* merge_units */",
    "int* cLListIterator_cHudTargetInfoPtr_opMul(ListPos* it); /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_opMul(a0) (cLListIterator_cHudTargetInfoPtr_opMul((ListPos *)(a0))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int* cLListIterator_cHudTargetInfoPtr_opMul(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_opMul mu_func_00272D50::cLListIterator_cHudTargetInfoPtr_opMul /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLListIterator_cHudTargetInfoPtr_opAssign(...);",
    "#endif /* merge_units */",
    "float* cLListIterator_cHudTargetInfoPtr_opAssign(float* dst, float* src); /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_opAssign(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_opAssign((float *)(a0), (float *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_opAssign(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_opAssign mu_func_00272D50::cLListIterator_cHudTargetInfoPtr_opAssign /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLList_cHudTargetInfoPtr_Begin(...);",
    "#endif /* merge_units */",
    "int cLList_cHudTargetInfoPtr_Begin(Iter* out, PtrVec* v); /* merge_units */",
-   "#define cLList_cHudTargetInfoPtr_Begin(a0, a1) (cLList_cHudTargetInfoPtr_Begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLList_cHudTargetInfoPtr_Begin(...); } /* merge_units */",
+   "#define cLList_cHudTargetInfoPtr_Begin mu_func_00272D50::cLList_cHudTargetInfoPtr_Begin /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLListIterator_cHudTargetInfoPtr_ctor_void(...);",
    "#endif /* merge_units */",
    "void* cLListIterator_cHudTargetInfoPtr_ctor_void(void* self); /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_ctor_void(a0) ((int)cLListIterator_cHudTargetInfoPtr_ctor_void((void *)(a0))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_ctor_void(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_void mu_func_00272D50::cLListIterator_cHudTargetInfoPtr_ctor_void /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
    "#endif /* merge_units */",
    "Word* cLListIterator_cHudTargetsObserverPtr_ctor(Word* dst, Word* src); /* merge_units */",
-   "#define cLListIterator_cHudTargetsObserverPtr_ctor(a0, a1) ((int)cLListIterator_cHudTargetsObserverPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLListIterator_cHudTargetsObserverPtr_ctor(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetsObserverPtr_ctor mu_func_00272D50::cLListIterator_cHudTargetsObserverPtr_ctor /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetsObserverPtr_end(...);",
    "#endif /* merge_units */",
    "int std_list_cHudTargetsObserverPtr_end(Iter* out, Tree* t); /* merge_units */",
-   "#define std_list_cHudTargetsObserverPtr_end(a0, a1) (std_list_cHudTargetsObserverPtr_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int std_list_cHudTargetsObserverPtr_end(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_end mu_func_00272D50::std_list_cHudTargetsObserverPtr_end /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
    "#endif /* merge_units */",
    "Word* std_list_cHudTargetsObserverPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */",
-   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor(a0, a1) ((int)std_list_cHudTargetsObserverPtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor mu_func_00272D50::std_list_cHudTargetsObserverPtr_generic_iterator_ctor /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_end_void_2(...);",
    "#endif /* merge_units */",
    "int std_list_cHudTargetInfoPtr_end_void_2(Iter* out, Tree* t); /* merge_units */",
-   "#define std_list_cHudTargetInfoPtr_end_void_2(a0, a1) (std_list_cHudTargetInfoPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int std_list_cHudTargetInfoPtr_end_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_end_void_2 mu_func_00272D50::std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
    "#endif /* merge_units */",
    "Word* cLListIterator_cHudTargetInfoPtr_ctor_listR(Word* dst, Word* src); /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_ctor_listR((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_ctor_listR(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR mu_func_00272D50::cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
    "#endif /* merge_units */",
    "int std_list_cHudTargetInfoPtr_begin_void_2(Iter* out, PtrVec* v); /* merge_units */",
-   "#define std_list_cHudTargetInfoPtr_begin_void_2(a0, a1) (std_list_cHudTargetInfoPtr_begin_void_2((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */",
+   "namespace mu_func_00272D50 { extern \"C\" int std_list_cHudTargetInfoPtr_begin_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_begin_void_2 mu_func_00272D50::std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
+   "",
    "",
    "",
    "int std_list_deleter_voidPtr_begin_void(...);",
@@ -209994,6 +210028,7 @@
    "#endif /* merge_units */",
    "extern char D_004A8F60 []; /* merge_units */",
    "#define D_004A8F60 (*(char*)&D_004A8F60) /* merge_units */",
+   "",
    "",
    "",
    "extern unsigned char D_0048B308;",
@@ -210109,7 +210144,7 @@
    "#if 0 /* merge_units */",
    "extern int cHudTargetManager_Remove(ObjMarkerMgr* mgr, int* id, int send);",
    "#endif /* merge_units */",
-   "#define cHudTargetManager_Remove(a0, a1, a2) (cHudTargetManager_Remove((char *)(a0), (a1), (unsigned char)(a2))) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -210179,10 +210214,9 @@
    "}",
    "",
    "/* Removes the marker for object id (map marker kinds). */",
-   "int cHudTargetManager_RemoveObjective(ObjMarkerMgr* mgr, int* id) {",
+   "int cHudTargetManager_RemoveObjective(ObjMarkerMgr* mgr, int* id) { extern int cHudTargetManager_Remove(ObjMarkerMgr* mgr, int* id, int send); /* merge_units */",
    "    return cHudTargetManager_Remove(mgr, id, 1);",
    "}",
-   "#undef cHudTargetManager_Remove /* merge_units */",
    "static inline void merge_flush_func_00273100(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00273100 */",
@@ -210208,59 +210242,87 @@
    "#if 0 /* merge_units */",
    "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
    "#endif /* merge_units */",
-   "#define cLListIterator_cHudTargetsObserverPtr_ctor(a0, a1) ((int)cLListIterator_cHudTargetsObserverPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int cLListIterator_cHudTargetsObserverPtr_ctor(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetsObserverPtr_ctor mu_func_00273210::cLListIterator_cHudTargetsObserverPtr_ctor /* merge_units */",
+   "",
    "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetsObserverPtr_end(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetsObserverPtr_end(a0, a1) (std_list_cHudTargetsObserverPtr_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetsObserverPtr_end(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_end mu_func_00273210::std_list_cHudTargetsObserverPtr_end /* merge_units */",
+   "",
    "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor(a0, a1) ((int)std_list_cHudTargetsObserverPtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor mu_func_00273210::std_list_cHudTargetsObserverPtr_generic_iterator_ctor /* merge_units */",
+   "",
    "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_end_void_2(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetInfoPtr_end_void_2(a0, a1) (std_list_cHudTargetInfoPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_end_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_end_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
+   "",
    "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
    "#endif /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_ctor_listR((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_ctor_listR(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR mu_func_00273210::cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
+   "",
    "",
    "",
    "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetInfoPtr_begin_void_2(a0, a1) (std_list_cHudTargetInfoPtr_begin_void_2((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_begin_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_begin_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
+   "",
    "",
    "",
    "int std_basic_string_char_char_traits_char_assign_basicstringR(...);",
    "int cInterfaceElement_SetFilterColor(...);",
    "int std_basic_string_char_char_traits_char_ctor_charP(...);",
+   "#if 0 /* merge_units */",
    "int cHudTargetInfo_SetModel(...);",
+   "#endif /* merge_units */",
+   "struct Marker274750; /* merge_units */",
+   "int cHudTargetInfo_SetModel(Marker274750* m, signed char big); /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int cHudTargetInfo_SetModel(...); } /* merge_units */",
+   "#define cHudTargetInfo_SetModel mu_func_00273210::cHudTargetInfo_SetModel /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "char* cHudTargetInfo_ctor(...);",
+   "#endif /* merge_units */",
+   "ObjMarkerRecord* cHudTargetInfo_ctor(ObjMarkerRecord* self); /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" char* cHudTargetInfo_ctor(...); } /* merge_units */",
+   "#define cHudTargetInfo_ctor mu_func_00273210::cHudTargetInfo_ctor /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_push_back(...);",
    "#endif /* merge_units */",
    "ListPos* std_list_cHudTargetInfoPtr_push_back(MarkerList* list, int value); /* merge_units */",
-   "#define std_list_cHudTargetInfoPtr_push_back(a0, a1) ((int)std_list_cHudTargetInfoPtr_push_back((MarkerList *)(a0), (int)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_push_back(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_push_back mu_func_00273210::std_list_cHudTargetInfoPtr_push_back /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern char D_004A8F60;",
    "#endif /* merge_units */",
    "#define D_004A8F60 (*(char*)&D_004A8F60) /* merge_units */",
+   "",
    "",
    "",
    "extern char D_004A8F70;",
@@ -210269,6 +210331,7 @@
    "#endif /* merge_units */",
    "extern char D_004FFDA0 []; /* merge_units */",
    "#define D_004FFDA0 (*(char*)&D_004FFDA0) /* merge_units */",
+   "",
    "",
    "",
    "}",
@@ -210350,6 +210413,8 @@
    "#undef std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
    "#undef cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
    "#undef std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
+   "#undef cHudTargetInfo_SetModel /* merge_units */",
+   "#undef cHudTargetInfo_ctor /* merge_units */",
    "#undef std_list_cHudTargetInfoPtr_push_back /* merge_units */",
    "#undef D_004A8F60 /* merge_units */",
    "#undef D_004FFDA0 /* merge_units */",
@@ -210375,23 +210440,23 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
+  "file": "src/SFOGame/Source/hudTargets.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * SFOGame/Source/hudTargets: 4 files, 00272CC0-00272D50"
+   " * SFOGame/Source/hudTargets: 34 files, 00272AC0-00273570"
   ],
   "new": [
-   " * SFOGame/Source/hudTargets: 25 files, 00273570-00274750"
+   " * SFOGame/Source/hudTargets: 34 files, 00272AC0-00273570"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00273570 */",
+   "/* merge_units: begin func_00272AC0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -210399,14 +210464,17 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00273570 */",
+   "/* merge_units: begin func_00272AC0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 763,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1544,
   "before": [
+   "#undef D_004FFDF0 /* merge_units */",
+   "#undef D_0048B310 /* merge_units */",
+   "static inline void merge_flush_func_00274260(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00274260 */",
    ""
@@ -210426,29 +210494,30 @@
    "namespace mu_func_00274750 { extern \"C\" void* cMemMan_Allocate(int, int, char*, int); } /* merge_units */",
    "#define cMemMan_Allocate mu_func_00274750::cMemMan_Allocate /* merge_units */",
    "",
+   "",
    "int cInterfaceModel_CreateInstance(int);",
+   "#if 0 /* merge_units */",
    "void cIE_GOBJ_ctor(void*, int, void*);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00274750 { extern \"C\" void cIE_GOBJ_ctor(void*, int, void*); } /* merge_units */",
+   "#define cIE_GOBJ_ctor mu_func_00274750::cIE_GOBJ_ctor /* merge_units */",
+   "",
    "#if 0 /* merge_units */",
    "void cInterfaceElement_SetFilterColor(int, void*);",
    "#endif /* merge_units */",
    "namespace mu_func_00274750 { extern \"C\" void cInterfaceElement_SetFilterColor(int, void*); } /* merge_units */",
    "#define cInterfaceElement_SetFilterColor mu_func_00274750::cInterfaceElement_SetFilterColor /* merge_units */",
    "",
+   "",
    "extern char D_004A8F40[];",
    "extern char D_004A8F50[];",
-   "#if 0 /* merge_units */",
-   "extern char D_004A8F60[];",
-   "#endif /* merge_units */",
-   "#define D_004A8F60 (*(char (*)[])&D_004A8F60) /* merge_units */",
    "",
    "extern char D_004DC810[];",
-   "extern char D_004E0360[];",
    "extern int D_004FFD50;",
    "extern int D_004FFD58;",
    "extern int D_004FFD60;",
    "extern int D_004FFD68;",
    "extern int D_004FFD70;",
-   "extern int D_004FFD78;",
    "extern char g_IdentityMatrix[];",
    "}",
    "",
@@ -210506,8 +210575,8 @@
    "    m->icon->SetProp(g_IdentityMatrix, 0);",
    "}",
    "#undef cMemMan_Allocate /* merge_units */",
+   "#undef cIE_GOBJ_ctor /* merge_units */",
    "#undef cInterfaceElement_SetFilterColor /* merge_units */",
-   "#undef D_004A8F60 /* merge_units */",
    "static inline void merge_flush_func_00274750(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00274750 */",
@@ -210524,6 +210593,7 @@
    "struct W274A60; /* merge_units */",
    "#pragma pop /* merge_units */",
    "int cHudTargetInfo_GetObjectiveString(struct W274A60* w); /* merge_units */",
+   "",
    "",
    "                                ",
    "int sprintf(int, int *, int, int);                      ",
@@ -210568,6 +210638,7 @@
    "#define std_basic_string_char_char_traits_char_c_str mu_func_00274A60::std_basic_string_char_char_traits_char_c_str /* merge_units */",
    "",
    "",
+   "",
    "static inline O274A60* Get274A60(H274A60* h) {",
    "    bool isNull;",
    "    bool ok;",
@@ -210604,17 +210675,23 @@
   "after": [
    "#pragma push /* merge_units */",
    "/* Clears a fresh marker record. */",
-   "ObjMarkerRecord* cHudTargetInfo_ctor(ObjMarkerRecord* self) {"
+   "ObjMarkerRecord* cHudTargetInfo_ctor(ObjMarkerRecord* self) {",
+   "    self->id = 0;",
+   "    self->icon0 = 0;",
+   "    self->icon1 = 0;"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
    "/* Clears a fresh marker record. */",
-   "ObjMarkerRecord* cHudTargetInfo_ctor(ObjMarkerRecord* self) {"
+   "ObjMarkerRecord* cHudTargetInfo_ctor(ObjMarkerRecord* self) {",
+   "    self->id = 0;",
+   "    self->icon0 = 0;",
+   "    self->icon1 = 0;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 955,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1739,
   "before": [
    "/* Clears a fresh marker record. */",
    "ObjMarkerRecord* cHudTargetInfo_ctor(ObjMarkerRecord* self) {",
@@ -210645,8 +210722,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 949,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1733,
   "before": [
    "static inline void merge_flush_func_00274A60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -210691,6 +210768,7 @@
    "",
    "",
    "",
+   "",
    "extern unsigned char g_IsMultiplayer;",
    "extern char D_0052ACF8[];",
    "extern void cMessage_getSOBJClassId();",
@@ -210698,6 +210776,7 @@
    "extern void cNetRemoveHudObjectiveMsg_dtor();",
    "#endif /* merge_units */",
    "void* cNetRemoveHudObjectiveMsg_dtor(void* self, short deleteFlag); /* merge_units */",
+   "",
    ""
   ],
   "after": [
@@ -210718,12 +210797,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 991,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1777,
   "before": [
-   "extern void cNetRemoveHudObjectiveMsg_dtor();",
    "#endif /* merge_units */",
    "void* cNetRemoveHudObjectiveMsg_dtor(void* self, short deleteFlag); /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -210743,10 +210822,12 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cNetObj_SendMessage_int_cMessageR_int_int(int, E2HudMsg*, int, int);",
    "#endif /* merge_units */",
    "int cNetObj_SendMessage_int_cMessageR_int_int(int, char**, int, int); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -210788,8 +210869,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1028,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1816,
   "before": [
    "        msg.vtbl = ((char*)D_004DE650);",
    "        cMessage_dtor(&msg, 0);",
@@ -210822,8 +210903,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1030,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1818,
   "before": [
    "    }",
    "    cHudTargetManager_Remove(g_Hud + 0x90, &obj->marker, 1);",
@@ -210856,8 +210937,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1032,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1820,
   "before": [
    "    return 0;",
    "}",
@@ -210890,8 +210971,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1034,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1822,
   "before": [
    "static inline void merge_flush_game_274B60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -210938,6 +211019,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cMessage_ctor_cMessageNameR(HudObjMsg_e1* msg, void* name);",
    "#endif /* merge_units */",
@@ -210945,9 +211027,11 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, HudObjMsg_e1* msg, int a, int b);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -210991,8 +211075,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1096,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1887,
   "before": [
    "        msg.vtable = ((char*)D_004DE650);",
    "        cMessage_dtor(&msg, 0);",
@@ -211026,8 +211110,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1098,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1889,
   "before": [
    "    }",
    "    cHudTargetManager_Remove(g_Hud + 0x90, &obj->id, 1);",
@@ -211060,8 +211144,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1100,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1891,
   "before": [
    "    return 0;",
    "}",
@@ -211094,8 +211178,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1102,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1893,
   "before": [
    "static inline void merge_flush_func_00274C80(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -211130,6 +211214,7 @@
    "",
    "",
    "",
+   "",
    "extern void* cMessage_dtor(void* m, short f);",
    "",
    "",
@@ -211140,6 +211225,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_00274D40 { extern \"C\" void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_274D40*, int, int); } /* merge_units */",
    "#define cNetObj_SendMessage_int_cMessageR_int_int mu_func_00274D40::cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -211161,12 +211247,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1134,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1927,
   "before": [
-   "#endif /* merge_units */",
    "namespace mu_func_00274D40 { extern \"C\" void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_274D40*, int, int); } /* merge_units */",
    "#define cNetObj_SendMessage_int_cMessageR_int_int mu_func_00274D40::cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */",
+   "",
    "",
    "",
    ""
@@ -211204,6 +211290,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*);"
   ],
@@ -211212,26 +211299,26 @@
    "namespace mu_func_00274D40 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
    "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_00274D40::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
    "",
-   "}",
-   "/* the script args are read through unions; with propagation off they stay in stack slots and are reloaded once into saved registers */"
+   "",
+   "}"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "namespace mu_func_00274D40 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
    "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_00274D40::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
    "",
-   "}",
-   "/* the script args are read through unions; with propagation off they stay in stack slots and are reloaded once into saved registers */"
+   "",
+   "}"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1157,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1952,
   "before": [
-   "extern void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*);",
    "#endif /* merge_units */",
    "namespace mu_func_00274D40 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
    "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_00274D40::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
+   "",
    "",
    "}"
   ],
@@ -211289,7 +211376,7 @@
    "",
    "/* merge_units: begin func_00274EC0 */",
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */"
+   "#pragma opt_propagation off"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -211297,12 +211384,12 @@
    "",
    "/* merge_units: begin func_00274EC0 */",
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */"
+   "#pragma opt_propagation off"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1200,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1995,
   "before": [
    "#undef cMessage_ctor_cMessageNameR /* merge_units */",
    "#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */",
@@ -211321,22 +211408,22 @@
    "",
    "/* merge_units: begin func_00272D50 */",
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_00274EC0 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */"
+   "#pragma opt_propagation off",
+   "#pragma cplusplus on",
+   "typedef struct HudObjMsg_274EC0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274EC0;"
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_00274EC0 */",
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_00274EC0 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */"
+   "#pragma opt_propagation off",
+   "#pragma cplusplus on",
+   "typedef struct HudObjMsg_274EC0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274EC0;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1202,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1997,
   "before": [
    "#undef cGOBJ_SOBJ_convert /* merge_units */",
    "#undef cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
@@ -211353,24 +211440,24 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_00274EC0 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_00274EC0::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */"
+   "#pragma opt_propagation off",
+   "#pragma cplusplus on",
+   "typedef struct HudObjMsg_274EC0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274EC0;",
+   "typedef struct HudObjGObj_274EC0 { char pad[0xC]; int marker; } HudObjGObj_274EC0;",
+   "union HudObjArg_274EC0 { int i; char* p; };"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_00274EC0 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_00274EC0::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */"
+   "#pragma opt_propagation off",
+   "#pragma cplusplus on",
+   "typedef struct HudObjMsg_274EC0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274EC0;",
+   "typedef struct HudObjGObj_274EC0 { char pad[0xC]; int marker; } HudObjGObj_274EC0;",
+   "union HudObjArg_274EC0 { int i; char* p; };"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1204,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1999,
   "before": [
    "static inline void merge_flush_func_00274D40(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -211383,11 +211470,6 @@
    "// cHudTargetManager::Remove(const cObjectId&, bool) (hudTargets.cc)"
   ],
   "new": [
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_00274EC0 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_00274EC0::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
    "#pragma opt_propagation off"
   ],
   "after": [
@@ -211408,13 +211490,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1211,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2001,
   "before": [
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_00274EC0 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_00274EC0::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
+   "/* merge_units: end func_00274D40 */",
+   "",
+   "/* merge_units: begin func_00274EC0 */",
+   "#pragma push /* merge_units */",
    "#pragma opt_propagation off",
    "#pragma cplusplus on"
   ],
@@ -211438,6 +211520,7 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_274EC0*, int, int);",
    "#endif /* merge_units */",
@@ -211448,11 +211531,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern HudObjGObj_274EC0* cGOBJ_SOBJ_convert(int);",
    "#endif /* merge_units */",
    "namespace mu_func_00274EC0 { extern \"C\" HudObjGObj_274EC0* cGOBJ_SOBJ_convert(int); } /* merge_units */",
    "#define cGOBJ_SOBJ_convert mu_func_00274EC0::cGOBJ_SOBJ_convert /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -211494,7 +211579,6 @@
    "    }",
    "    return 0;",
    "}",
-   "#undef cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
    "#undef cMessage_ctor_cMessageNameR /* merge_units */",
    "#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */",
    "#undef cGOBJ_SOBJ_convert /* merge_units */",
@@ -211523,8 +211607,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1292,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2084,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00274EC0 */",
@@ -211554,25 +211638,25 @@
    "",
    "",
    "",
+   "",
    "struct MRec;",
-   "struct LNode { LNode* x0; LNode* next; MRec* data; };",
-   "union It { LNode* p; float f; };"
+   "struct LNode { LNode* x0; LNode* next; MRec* data; };"
   ],
   "after_new": [
    "",
    "",
    "",
    "",
-   "void nHudTargets_RemoveHudObjective(char * arg0, int arg1) {",
-   "    struct { char * f30[8]; signed char f50[4]; int f54[3]; } sl;"
+   "",
+   "void nHudTargets_RemoveHudObjective(char * arg0, int arg1) {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1307,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2100,
   "before": [
-   "extern char D_0052ACF8 []; /* merge_units */",
    "#define D_0052ACF8 (*(char*)&D_0052ACF8) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -211602,10 +211686,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1308,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2101,
   "before": [
-   "#define D_0052ACF8 (*(char*)&D_0052ACF8) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -211637,11 +211721,6 @@
    "",
    "/* merge_units: begin func_002750E0 */",
    "#pragma push /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_002750E0 { extern \"C\" void cHudTargetManager_AddObjective_cObjectIdR_charP_charP(void*, int*, char*, char*); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_002750E0::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
    "#pragma cplusplus on",
    "typedef struct HudObjMsg_2750E0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_2750E0;",
    "typedef struct HudObjGObj_2750E0 { char pad[0xC]; int marker; } HudObjGObj_2750E0;"
@@ -211664,11 +211743,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1340,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2128,
   "before": [
-   "#pragma pop /* merge_units */",
-   "#define cHudTargetManager_AddObjective_cObjectIdR_charP_charP mu_func_002750E0::cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
+   "/* merge_units: begin func_002750E0 */",
+   "#pragma push /* merge_units */",
    "#pragma cplusplus on",
    "typedef struct HudObjMsg_2750E0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_2750E0;",
    "typedef struct HudObjGObj_2750E0 { char pad[0xC]; int marker; } HudObjGObj_2750E0;",
@@ -211795,11 +211874,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_2750E0*, int, int);",
    "#endif /* merge_units */",
    "namespace mu_func_002750E0 { extern \"C\" void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_2750E0*, int, int); } /* merge_units */",
    "#define cNetObj_SendMessage_int_cMessageR_int_int mu_func_002750E0::cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -211831,8 +211912,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1369,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2159,
   "before": [
    "{",
    "    char* text = nGlobalization_GetString_charP(a);",
@@ -211860,7 +211941,6 @@
    "    }",
    "    cHudTargetManager_AddObjective_cObjectIdR_charP_charP(g_Hud + 0x90, &obj->marker, text, b);",
    "}",
-   "#undef cHudTargetManager_AddObjective_cObjectIdR_charP_charP /* merge_units */",
    "#undef cMessage_ctor_cMessageNameR /* merge_units */",
    "#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */",
    "static inline void merge_flush_func_002750E0(void) {} /* merge_units */",
@@ -211871,11 +211951,11 @@
    "#pragma push /* merge_units */",
    "#pragma global_optimizer off",
    "",
-   "typedef union ScriptArg { int i; float f; void* p; } ScriptArg;",
    "#if 0 /* merge_units */",
    "extern float D_004FFDF0;",
    "#endif /* merge_units */",
    "#define D_004FFDF0 (*(float*)&D_004FFDF0) /* merge_units */",
+   "",
    "extern float D_004FFDF4; extern float D_004FFDF8; extern float D_004FFDFC;",
    "",
    "static inline void Global_SetRadarThreatCol(int r, int g, int b, float a)",
@@ -211913,6 +211993,7 @@
    "extern float D_004FFDE0;",
    "#endif /* merge_units */",
    "#define D_004FFDE0 (*(float*)&D_004FFDE0) /* merge_units */",
+   "",
    "extern float D_004FFDE4; extern float D_004FFDE8; extern float D_004FFDEC;",
    "",
    "static inline void Global_SetRadarNoLosEnemyCol(int r, int g, int b, float a)",
@@ -211950,6 +212031,7 @@
    "extern float D_004FFDD0;",
    "#endif /* merge_units */",
    "#define D_004FFDD0 (*(float*)&D_004FFDD0) /* merge_units */",
+   "",
    "extern float D_004FFDD4; extern float D_004FFDD8; extern float D_004FFDDC;",
    "",
    "static inline void Global_SetRadarEnemyCol(int r, int g, int b, float a)",
@@ -211987,6 +212069,7 @@
    "extern float D_004FFDB0;",
    "#endif /* merge_units */",
    "#define D_004FFDB0 (*(float*)&D_004FFDB0) /* merge_units */",
+   "",
    "extern float D_004FFDB4; extern float D_004FFDB8; extern float D_004FFDBC;",
    "",
    "static inline void Global_SetRadarFriendCol(int r, int g, int b, float a)",
@@ -212024,6 +212107,7 @@
    "extern float g_HudPlayerMarkerColour;",
    "#endif /* merge_units */",
    "#define g_HudPlayerMarkerColour (*(float*)&g_HudPlayerMarkerColour) /* merge_units */",
+   "",
    "extern float D_004FFDC4; extern float D_004FFDC8; extern float D_004FFDCC;",
    "",
    "static inline void Global_SetRadarTeamCol(int r, int g, int b, float a)",
@@ -212065,8 +212149,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1575,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2368,
   "before": [
    "    g[0] = args[1].i;",
    "    r[0] = args[0].i;",
@@ -212093,8 +212177,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 1577,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 2370,
   "before": [
    "    Global_SetRadarTeamCol(*(int*)r, *(int*)g, *(int*)b, *(float*)a);",
    "    return 0;",
@@ -212117,23 +212201,23 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
+  "file": "src/SFOGame/Source/hudTargets.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * SFOGame/Source/hudTargets: 2 files, 00273100-00273210"
+   " * SFOGame/Source/hudTargets: 34 files, 00272AC0-00273570"
   ],
   "new": [
-   " * SFOGame/Source/hudTargets: 25 files, 00273570-00274750"
+   " * SFOGame/Source/hudTargets: 34 files, 00272AC0-00273570"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00273100 */",
+   "/* merge_units: begin func_00272AC0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -212141,16 +212225,16 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00273570 */",
+   "/* merge_units: begin func_00272AC0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
+  "file": "src/SFOGame/Source/hudTargets.c",
   "line": 7,
   "before": [
    "/*",
-   " * SFOGame/Source/hudTargets: 25 files, 00273570-00274750",
+   " * SFOGame/Source/hudTargets: 34 files, 00272AC0-00273570",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -212246,67 +212330,67 @@
    "/* merge_units: begin func_00273210 */"
   ],
   "new": [
-   "/* merge_units: begin func_00273570 */"
+   "/* merge_units: begin func_00272AC0 */"
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "#include \"alloc_guard.h\"",
-   "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
-   "#define NULL 0",
-   "#pragma mpwc_relax on"
+   "/*",
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Original translation unit not identified yet; functions are named by address",
+   " * until real names are known.",
+   " */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
-   "#include \"types.h\"",
-   "#include \"alloc_guard.h\"",
-   "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
-   "#define NULL 0"
+   "/*",
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Original translation unit not identified yet; functions are named by address",
+   " * until real names are known.",
+   " */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 10,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 28,
   "before": [
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00272AC0 */",
    "",
-   "/* merge_units: begin func_00273570 */",
+   "/* merge_units: begin func_00272AD0 */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on"
   ],
   "old": [],
   "new": [
-   "#include \"types.h\""
+   "#include \"alloc_guard.h\""
   ],
   "after": [
-   "#include \"alloc_guard.h\"",
-   "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
-   "#define NULL 0",
-   "#pragma mpwc_relax on",
-   "",
-   "union It8 { char* p; long long ll; };"
+   "extern \"C\" {",
+   "extern char D_004A8F60[];",
+   "extern char D_004E0360[];",
+   "extern int D_004FFD78;",
+   "extern int D_004FFD80;",
+   "extern char D_004FFD90[];"
   ],
   "after_new": [
-   "#include \"alloc_guard.h\"",
-   "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
-   "#define NULL 0",
-   "#pragma mpwc_relax on",
-   "",
-   "union It8 { char* p; long long ll; };"
+   "extern \"C\" {",
+   "extern char D_004A8F60[];",
+   "extern char D_004E0360[];",
+   "extern int D_004FFD78;",
+   "extern int D_004FFD80;",
+   "extern char D_004FFD90[];"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 30,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 540,
   "before": [
    "    virtual void OnAdd(char* rec);",
    "};",
    "",
    "extern \"C\" {",
    "int cMemMan_Allocate(...);",
-   "void* String_Dtor(void* self, short deleteFlag);"
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "#if 0 /* merge_units */"
@@ -212314,66 +212398,66 @@
   "new": [],
   "after": [
    "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int cLListIterator_cHudTargetsObserverPtr_ctor(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetsObserverPtr_ctor mu_func_00273210::cLListIterator_cHudTargetsObserverPtr_ctor /* merge_units */",
+   "",
+   ""
+  ],
+  "after_new": [
+   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int cLListIterator_cHudTargetsObserverPtr_ctor(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetsObserverPtr_ctor mu_func_00273210::cLListIterator_cHudTargetsObserverPtr_ctor /* merge_units */",
+   "",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 549,
+  "before": [
+   "#define cLListIterator_cHudTargetsObserverPtr_ctor mu_func_00273210::cLListIterator_cHudTargetsObserverPtr_ctor /* merge_units */",
+   "",
+   "",
+   "",
+   "",
+   "#if 0 /* merge_units */"
+  ],
+  "old": [
    "#endif /* merge_units */",
    "#define cLListIterator_cHudTargetsObserverPtr_ctor(a0, a1) ((int)cLListIterator_cHudTargetsObserverPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int std_list_cHudTargetsObserverPtr_end(...);"
-  ],
-  "after_new": [
-   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
-   "int std_list_cHudTargetsObserverPtr_end(...);",
-   "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
-   "int std_list_cHudTargetInfoPtr_end_void_2(...);",
-   "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
-   "int std_list_cHudTargetInfoPtr_begin_void_2(...);"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 31,
-  "before": [
-   "};",
-   "",
-   "extern \"C\" {",
-   "int cMemMan_Allocate(...);",
-   "void* String_Dtor(void* self, short deleteFlag);",
-   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);"
-  ],
-  "old": [
-   "#endif /* merge_units */",
-   "#define cLListIterator_cHudTargetsObserverPtr_ctor(a0, a1) ((int)cLListIterator_cHudTargetsObserverPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */",
-   "",
    "#if 0 /* merge_units */"
   ],
   "new": [],
   "after": [
    "int std_list_cHudTargetsObserverPtr_end(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetsObserverPtr_end(a0, a1) (std_list_cHudTargetsObserverPtr_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetsObserverPtr_end(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_end mu_func_00273210::std_list_cHudTargetsObserverPtr_end /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);"
+   ""
   ],
   "after_new": [
    "int std_list_cHudTargetsObserverPtr_end(...);",
-   "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
-   "int std_list_cHudTargetInfoPtr_end_void_2(...);",
-   "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
-   "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
-   "int std_list_deleter_voidPtr_begin_void(...);"
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetsObserverPtr_end(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_end mu_func_00273210::std_list_cHudTargetsObserverPtr_end /* merge_units */",
+   "",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 32,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 558,
   "before": [
+   "#define std_list_cHudTargetsObserverPtr_end mu_func_00273210::std_list_cHudTargetsObserverPtr_end /* merge_units */",
    "",
-   "extern \"C\" {",
-   "int cMemMan_Allocate(...);",
-   "void* String_Dtor(void* self, short deleteFlag);",
-   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
-   "int std_list_cHudTargetsObserverPtr_end(...);"
+   "",
+   "",
+   "",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "#endif /* merge_units */",
@@ -212385,30 +212469,30 @@
   "after": [
    "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor(a0, a1) ((int)std_list_cHudTargetsObserverPtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor mu_func_00273210::std_list_cHudTargetsObserverPtr_generic_iterator_ctor /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int std_list_cHudTargetInfoPtr_end_void_2(...);"
+   ""
   ],
   "after_new": [
    "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
-   "int std_list_cHudTargetInfoPtr_end_void_2(...);",
-   "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
-   "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
-   "int std_list_deleter_voidPtr_begin_void(...);",
-   "int std_basic_string_char_char_traits_char_assign_basicstringR(...);"
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...); } /* merge_units */",
+   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor mu_func_00273210::std_list_cHudTargetsObserverPtr_generic_iterator_ctor /* merge_units */",
+   "",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 33,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 567,
   "before": [
-   "extern \"C\" {",
-   "int cMemMan_Allocate(...);",
-   "void* String_Dtor(void* self, short deleteFlag);",
-   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
-   "int std_list_cHudTargetsObserverPtr_end(...);",
-   "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);"
+   "#define std_list_cHudTargetsObserverPtr_generic_iterator_ctor mu_func_00273210::std_list_cHudTargetsObserverPtr_generic_iterator_ctor /* merge_units */",
+   "",
+   "",
+   "",
+   "",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "#endif /* merge_units */",
@@ -212420,30 +212504,30 @@
   "after": [
    "int std_list_cHudTargetInfoPtr_end_void_2(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetInfoPtr_end_void_2(a0, a1) (std_list_cHudTargetInfoPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_end_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_end_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);"
+   ""
   ],
   "after_new": [
    "int std_list_cHudTargetInfoPtr_end_void_2(...);",
-   "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
-   "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
-   "int std_list_deleter_voidPtr_begin_void(...);",
-   "int std_basic_string_char_char_traits_char_assign_basicstringR(...);",
-   "int cInterfaceElement_SetFilterColor(...);"
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_end_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_end_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
+   "",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 34,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 576,
   "before": [
-   "int cMemMan_Allocate(...);",
-   "void* String_Dtor(void* self, short deleteFlag);",
-   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
-   "int std_list_cHudTargetsObserverPtr_end(...);",
-   "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
-   "int std_list_cHudTargetInfoPtr_end_void_2(...);"
+   "#define std_list_cHudTargetInfoPtr_end_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
+   "",
+   "",
+   "",
+   "",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "#endif /* merge_units */",
@@ -212455,30 +212539,30 @@
   "after": [
    "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
    "#endif /* merge_units */",
-   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR(a0, a1) ((int)cLListIterator_cHudTargetInfoPtr_ctor_listR((Word *)(a0), (Word *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_ctor_listR(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR mu_func_00273210::cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
    "",
-   "#if 0 /* merge_units */",
-   "int std_list_cHudTargetInfoPtr_begin_void_2(...);"
+   ""
   ],
   "after_new": [
    "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
-   "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
-   "int std_list_deleter_voidPtr_begin_void(...);",
-   "int std_basic_string_char_char_traits_char_assign_basicstringR(...);",
-   "int cInterfaceElement_SetFilterColor(...);",
-   "int std_basic_string_char_char_traits_char_ctor_charP(...);"
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_ctor_listR(...); } /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR mu_func_00273210::cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
+   "",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 35,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 585,
   "before": [
-   "void* String_Dtor(void* self, short deleteFlag);",
-   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
-   "int std_list_cHudTargetsObserverPtr_end(...);",
-   "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
-   "int std_list_cHudTargetInfoPtr_end_void_2(...);",
-   "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);"
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR mu_func_00273210::cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
+   "",
+   "",
+   "",
+   "",
+   "#if 0 /* merge_units */"
   ],
   "old": [
    "#endif /* merge_units */",
@@ -212490,29 +212574,29 @@
   "after": [
    "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
    "#endif /* merge_units */",
-   "#define std_list_cHudTargetInfoPtr_begin_void_2(a0, a1) (std_list_cHudTargetInfoPtr_begin_void_2((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_begin_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_begin_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
    "",
-   "int std_list_deleter_voidPtr_begin_void(...);",
-   "#if 0 /* merge_units */"
+   ""
   ],
   "after_new": [
    "int std_list_cHudTargetInfoPtr_begin_void_2(...);",
-   "int std_list_deleter_voidPtr_begin_void(...);",
-   "int std_basic_string_char_char_traits_char_assign_basicstringR(...);",
-   "int cInterfaceElement_SetFilterColor(...);",
-   "int std_basic_string_char_char_traits_char_ctor_charP(...);",
-   "#if 0 /* merge_units */"
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_begin_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_begin_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
+   "",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 36,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 586,
   "before": [
-   "int cLListIterator_cHudTargetsObserverPtr_ctor(...);",
-   "int std_list_cHudTargetsObserverPtr_end(...);",
-   "int std_list_cHudTargetsObserverPtr_generic_iterator_ctor(...);",
-   "int std_list_cHudTargetInfoPtr_end_void_2(...);",
-   "int cLListIterator_cHudTargetInfoPtr_ctor_listR(...);",
+   "",
+   "",
+   "",
+   "",
+   "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_begin_void_2(...);"
   ],
   "old": [
@@ -212522,96 +212606,96 @@
   ],
   "new": [],
   "after": [
-   "int std_list_deleter_voidPtr_begin_void(...);",
-   "int std_basic_string_char_char_traits_char_assign_basicstringR(...);",
-   "int cInterfaceElement_SetFilterColor(...);",
-   "int std_basic_string_char_char_traits_char_ctor_charP(...);",
-   "#if 0 /* merge_units */",
-   "int cHudTargetInfo_SetModel(...);"
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_begin_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_begin_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
+   "",
+   "",
+   ""
   ],
   "after_new": [
-   "int std_list_deleter_voidPtr_begin_void(...);",
-   "int std_basic_string_char_char_traits_char_assign_basicstringR(...);",
-   "int cInterfaceElement_SetFilterColor(...);",
-   "int std_basic_string_char_char_traits_char_ctor_charP(...);",
-   "#if 0 /* merge_units */",
-   "int cHudTargetInfo_SetModel(...);"
+   "#endif /* merge_units */",
+   "namespace mu_func_00273210 { extern \"C\" int std_list_cHudTargetInfoPtr_begin_void_2(...); } /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_begin_void_2 mu_func_00273210::std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
+   "",
+   "",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 70,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 639,
   "before": [
-   "extern char D_004FFDA0;",
+   "",
    "}",
    "",
    "struct Hnd { char* obj; int id; };",
-   "struct MRec { int id; char* icon0; char* icon1; int pad0C; int kind; Hnd h; };",
-   "class OObj { public: int x; virtual void v0(); virtual void OnAdd(MRec* r); };"
+   "struct MRec_00273210 { int id; char* icon0; char* icon1; int pad0C; int kind; Hnd h; };",
+   "class OObj_00273210 { public: int x; virtual void v0(); virtual void OnAdd(MRec_00273210* r); };"
   ],
   "old": [
    "static inline void HSet(Hnd* h, char* o, int& def) { int* p; h->obj = o; if (o) p = (int*)(o + 0xC); else { def = -1; p = &def; } h->id = *p; }"
   ],
   "new": [],
   "after": [
-   "static inline bool IsMapKind(MRec* r) { return r->kind == 1 || r->kind == 2; }",
-   "static inline void beg0(It* o, char* l) { It r; std_list_cHudTargetInfoPtr_begin_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
-   "static inline void end0(It* o, char* l) { It r; std_list_cHudTargetInfoPtr_end_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
-   "static inline void end1(It* o, char* l) { It r; std_list_cHudTargetsObserverPtr_end(&r, l); cLListIterator_cHudTargetsObserverPtr_ctor(o, &r); }",
-   "static inline void beg2(It* o, char* l) { It r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetsObserverPtr_generic_iterator_ctor(o, &r); }",
-   "static inline bool ne(It* a, It* b) { return a->p != b->p; }"
+   "static inline void HSet(Hnd* h, char* o, int& def) { int* p; h->obj = o; if (o) p = (int*)(o + 0xC); else { def = -1; p = &def; } h->id = *p; }",
+   "static inline bool IsMapKind_00273210(MRec_00273210* r) { return r->kind == 1 || r->kind == 2; }",
+   "static inline void beg0_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_cHudTargetInfoPtr_begin_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
+   "static inline void end0_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_cHudTargetInfoPtr_end_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
+   "static inline void end1_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_cHudTargetsObserverPtr_end(&r, l); cLListIterator_cHudTargetsObserverPtr_ctor(o, &r); }",
+   "static inline void beg2_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetsObserverPtr_generic_iterator_ctor(o, &r); }"
   ],
   "after_new": [
-   "static inline bool IsMapKind(MRec* r) { return r->kind == 1 || r->kind == 2; }",
-   "static inline void beg0(It* o, char* l) { It r; std_list_cHudTargetInfoPtr_begin_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
-   "static inline void end0(It* o, char* l) { It r; std_list_cHudTargetInfoPtr_end_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
-   "static inline void end1(It* o, char* l) { It r; std_list_cHudTargetsObserverPtr_end(&r, l); cLListIterator_cHudTargetsObserverPtr_ctor(o, &r); }",
-   "static inline void beg2(It* o, char* l) { It r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetsObserverPtr_generic_iterator_ctor(o, &r); }",
-   "static inline bool ne(It* a, It* b) { return a->p != b->p; }"
+   "static inline void HSet(Hnd* h, char* o, int& def) { int* p; h->obj = o; if (o) p = (int*)(o + 0xC); else { def = -1; p = &def; } h->id = *p; }",
+   "static inline bool IsMapKind_00273210(MRec_00273210* r) { return r->kind == 1 || r->kind == 2; }",
+   "static inline void beg0_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_cHudTargetInfoPtr_begin_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
+   "static inline void end0_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_cHudTargetInfoPtr_end_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }",
+   "static inline void end1_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_cHudTargetsObserverPtr_end(&r, l); cLListIterator_cHudTargetsObserverPtr_ctor(o, &r); }",
+   "static inline void beg2_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetsObserverPtr_generic_iterator_ctor(o, &r); }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 79,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 649,
   "before": [
-   "static inline void end1(It* o, char* l) { It r; std_list_cHudTargetsObserverPtr_end(&r, l); cLListIterator_cHudTargetsObserverPtr_ctor(o, &r); }",
-   "static inline void beg2(It* o, char* l) { It r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetsObserverPtr_generic_iterator_ctor(o, &r); }",
-   "static inline bool ne(It* a, It* b) { return a->p != b->p; }",
-   "static inline void adv(It* a) { a->p = F_(a->p, 4, char*); }",
-   "static inline MRec* deref(It* a) { return F_(a->p, 8, MRec*); }",
+   "static inline void end1_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_cHudTargetsObserverPtr_end(&r, l); cLListIterator_cHudTargetsObserverPtr_ctor(o, &r); }",
+   "static inline void beg2_00273210(It_00273210* o, char* l) { It_00273210 r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetsObserverPtr_generic_iterator_ctor(o, &r); }",
+   "static inline bool ne_00273210(It_00273210* a, It_00273210* b) { return a->p != b->p; }",
+   "static inline void adv_00273210(It_00273210* a) { a->p = F_(a->p, 4, char*); }",
+   "static inline MRec_00273210* deref_00273210(It_00273210* a) { return F_(a->p, 8, MRec_00273210*); }",
    ""
   ],
   "old": [
    "extern \"C\" int cHudTargetManager_AddObjective_cObjectIdR_cObjectiveP_charP(char* mgr, int* id, char* obj, char* text) {"
   ],
   "new": [
-   "extern \"C\" int cHudTargetManager_AddObjective_cObjectIdR_charP_charP(char* mgr, int* id, char* name, char* text) {"
+   "extern \"C\" int cHudTargetManager_AddObjective_cObjectIdR_cObjectiveP_charP(char* mgr, int* id, char* obj, char* text) {"
   ],
   "after": [
-   "    It it;",
-   "    MRec* rec;",
-   "    It b;",
-   "    It e;",
-   "    It e1;",
-   "    It e2;"
+   "    It_00273210 it;",
+   "    MRec_00273210* rec;",
+   "    It_00273210 b;",
+   "    It_00273210 e;",
+   "    It_00273210 e1;",
+   "    It_00273210 e2;"
   ],
   "after_new": [
-   "    It it;",
-   "    MRec* rec;",
-   "    It b;",
-   "    It e;",
-   "    It e1;",
-   "    It e2;"
+   "    It_00273210 it;",
+   "    MRec_00273210* rec;",
+   "    It_00273210 b;",
+   "    It_00273210 e;",
+   "    It_00273210 e1;",
+   "    It_00273210 e2;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 99,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 669,
   "before": [
-   "    end0(&e1, mgr + 0xC);",
-   "    if (!ne(&it, &e1)) {",
+   "    end0_00273210(&e1, mgr + 0xC);",
+   "    if (!ne_00273210(&it, &e1)) {",
    "        {",
-   "            MRec* p;",
+   "            MRec_00273210* p;",
    "            {",
    "                AllocGuard g;"
   ],
@@ -212619,66 +212703,66 @@
    "                p = (MRec*)cMemMan_Allocate(0, 0x34, &D_004A8F60, 0x216);"
   ],
   "new": [
-   "                p = (MRec*)cMemMan_Allocate(0, 0x34, &D_004A8F60, 0x1F5);"
+   "                p = (MRec_00273210*)cMemMan_Allocate(0, 0x34, &D_004A8F60, 0x216);"
   ],
   "after": [
    "            }",
-   "            if (p != NULL) p = (MRec*)cHudTargetInfo_ctor(p);",
+   "            if (p != NULL) p = (MRec_00273210*)cHudTargetInfo_ctor(p);",
    "            rec = p;",
    "        }",
-   "        It b2;",
+   "        It_00273210 b2;",
    "        rec->id = *id;"
   ],
   "after_new": [
    "            }",
-   "            if (p != NULL) p = (MRec*)cHudTargetInfo_ctor(p);",
+   "            if (p != NULL) p = (MRec_00273210*)cHudTargetInfo_ctor(p);",
    "            rec = p;",
    "        }",
-   "        It b2;",
+   "        It_00273210 b2;",
    "        rec->id = *id;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 106,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 676,
   "before": [
    "            }",
-   "            if (p != NULL) p = (MRec*)cHudTargetInfo_ctor(p);",
+   "            if (p != NULL) p = (MRec_00273210*)cHudTargetInfo_ctor(p);",
    "            rec = p;",
    "        }",
-   "        It b2;",
+   "        It_00273210 b2;",
    "        rec->id = *id;"
   ],
   "old": [],
   "new": [
-   "        rec->kind = 2;"
+   "        {"
   ],
   "after": [
-   "        {",
    "            int def;",
    "            HSet(&rec->h, obj, def);",
    "        }",
    "        rec->kind = 1;",
-   "        cHudTargetInfo_SetModel(rec, 0);"
+   "        cHudTargetInfo_SetModel(rec, 0);",
+   "        {"
   ],
   "after_new": [
-   "        {",
-   "            Str s;",
-   "            std_basic_string_char_char_traits_char_ctor_charP(&s, name);",
-   "            std_basic_string_char_char_traits_char_assign_basicstringR((char*)rec + 0x1C, &s);",
-   "            String_Dtor(&s, 0);",
-   "        }"
+   "            int def;",
+   "            HSet(&rec->h, obj, def);",
+   "        }",
+   "        rec->kind = 1;",
+   "        cHudTargetInfo_SetModel(rec, 0);",
+   "        {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 108,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 677,
   "before": [
+   "            if (p != NULL) p = (MRec_00273210*)cHudTargetInfo_ctor(p);",
    "            rec = p;",
    "        }",
-   "        It b2;",
+   "        It_00273210 b2;",
    "        rec->id = *id;",
-   "        rec->kind = 2;",
    "        {"
   ],
   "old": [
@@ -212686,38 +212770,38 @@
    "            HSet(&rec->h, obj, def);"
   ],
   "new": [
-   "            Str s;",
-   "            std_basic_string_char_char_traits_char_ctor_charP(&s, name);",
-   "            std_basic_string_char_char_traits_char_assign_basicstringR((char*)rec + 0x1C, &s);",
-   "            String_Dtor(&s, 0);"
+   "            int def;",
+   "            HSet(&rec->h, obj, def);",
+   "        }",
+   "        rec->kind = 1;"
   ],
   "after": [
-   "        }",
-   "        rec->kind = 1;",
    "        cHudTargetInfo_SetModel(rec, 0);",
    "        {",
-   "            MRec* r = rec;",
-   "            cInterfaceElement_SetFilterColor(F_(r->icon1, 0x60, int), &D_004FFDA0);"
+   "            MRec_00273210* r = rec;",
+   "            cInterfaceElement_SetFilterColor(F_(r->icon1, 0x60, int), &D_004FFDA0);",
+   "            cInterfaceElement_SetFilterColor(F_(r->icon0, 0x60, int), &D_004FFDA0);",
+   "        }"
   ],
   "after_new": [
-   "        }",
    "        cHudTargetInfo_SetModel(rec, 0);",
    "        {",
-   "            MRec* r = rec;",
+   "            MRec_00273210* r = rec;",
    "            cInterfaceElement_SetFilterColor(F_(r->icon1, 0x60, int), &D_004FFDA0);",
-   "            cInterfaceElement_SetFilterColor(F_(r->icon0, 0x60, int), &D_004FFDA0);"
+   "            cInterfaceElement_SetFilterColor(F_(r->icon0, 0x60, int), &D_004FFDA0);",
+   "        }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 113,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 681,
   "before": [
+   "        rec->id = *id;",
    "        {",
-   "            Str s;",
-   "            std_basic_string_char_char_traits_char_ctor_charP(&s, name);",
-   "            std_basic_string_char_char_traits_char_assign_basicstringR((char*)rec + 0x1C, &s);",
-   "            String_Dtor(&s, 0);",
-   "        }"
+   "            int def;",
+   "            HSet(&rec->h, obj, def);",
+   "        }",
+   "        rec->kind = 1;"
   ],
   "old": [
    "        rec->kind = 1;"
@@ -212726,7 +212810,7 @@
   "after": [
    "        cHudTargetInfo_SetModel(rec, 0);",
    "        {",
-   "            MRec* r = rec;",
+   "            MRec_00273210* r = rec;",
    "            cInterfaceElement_SetFilterColor(F_(r->icon1, 0x60, int), &D_004FFDA0);",
    "            cInterfaceElement_SetFilterColor(F_(r->icon0, 0x60, int), &D_004FFDA0);",
    "        }"
@@ -212734,22 +212818,22 @@
   "after_new": [
    "        cHudTargetInfo_SetModel(rec, 0);",
    "        {",
-   "            MRec* r = rec;",
+   "            MRec_00273210* r = rec;",
    "            cInterfaceElement_SetFilterColor(F_(r->icon1, 0x60, int), &D_004FFDA0);",
    "            cInterfaceElement_SetFilterColor(F_(r->icon0, 0x60, int), &D_004FFDA0);",
    "        }"
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 142,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 896,
   "before": [
-   "    }",
-   "    return 0;",
-   "}",
+   "#undef std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
    "#undef cHudTargetInfo_SetModel /* merge_units */",
    "#undef cHudTargetInfo_ctor /* merge_units */",
-   "#undef D_004A8F60 /* merge_units */"
+   "#undef std_list_cHudTargetInfoPtr_push_back /* merge_units */",
+   "#undef D_004A8F60 /* merge_units */",
+   "#undef D_004FFDA0 /* merge_units */"
   ],
   "old": [
    "#undef cLListIterator_cHudTargetsObserverPtr_ctor /* merge_units */",
@@ -212777,6 +212861,11 @@
    "namespace mu_func_00273890 { extern \"C\" char* cHudTargetInfo_ctor(...); } /* merge_units */",
    "#pragma pop /* merge_units */",
    "#define cHudTargetInfo_ctor mu_func_00273890::cHudTargetInfo_ctor /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00273890 { extern \"C\" int std_list_cHudTargetInfoPtr_push_back(...); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_push_back mu_func_00273890::std_list_cHudTargetInfoPtr_push_back /* merge_units */",
    "#define D_004A8F60 (*(char*)&D_004A8F60) /* merge_units */",
    "#pragma cplusplus on",
    "#pragma mpwc_relax on",
@@ -212787,45 +212876,44 @@
    "int cGOBJ_Enemy(...);",
    "extern char* g_LocalPlayer;",
    "}",
-   "static inline void HSet(Hnd* h, char* o, int& def) { int* p; h->obj = o; if (o) p = (int*)(o + 0xC); else { def = -1; p = &def; } h->id = *p; }",
    "",
    "extern \"C\" int cHudTargetManager_Add(char* mgr, int* id, int force) {",
-   "    It it;",
-   "    MRec* rec;",
-   "    It b;",
-   "    It e;",
-   "    It e1;",
-   "    It e2;",
-   "    beg0(&b, mgr + 0xC);",
+   "    It_00273570 it;",
+   "    MRec_00273570* rec;",
+   "    It_00273570 b;",
+   "    It_00273570 e;",
+   "    It_00273570 e1;",
+   "    It_00273570 e2;",
+   "    beg0_list(&b, mgr + 0xC);",
    "    it = b;",
-   "    while ((end0(&e, mgr + 0xC), ne(&it, &e))) {",
-   "        MRec* r = deref(&it);",
+   "    while ((end0_list(&e, mgr + 0xC), ne_list(&it, &e))) {",
+   "        MRec_00273570* r = deref_list(&it);",
    "        if (r->id == *id && r->kind == 0) break;",
-   "        adv(&it);",
+   "        adv_list(&it);",
    "    }",
-   "    end0(&e1, mgr + 0xC);",
-   "    if (!ne(&it, &e1)) {",
+   "    end0_list(&e1, mgr + 0xC);",
+   "    if (!ne_list(&it, &e1)) {",
    "        char* obj = nGobjManager_LookupGOBJ_cObjectIdR(id);",
    "        if (obj != NULL && (force || F_(obj, 0x58, int) != 0)) {",
    "            int en = (unsigned char) cGOBJ_Enemy(F_(g_LocalPlayer, 0x30, int), obj);",
    "            {",
-   "                MRec* p;",
+   "                MRec_00273570* p;",
    "                {",
    "                    AllocGuard g;",
-   "                    p = (MRec*)cMemMan_Allocate(0, 0x34, &D_004A8F60, 0x1D6);",
+   "                    p = (MRec_00273570*)cMemMan_Allocate(0, 0x34, &D_004A8F60, 0x1D6);",
    "                }",
-   "                if (p != NULL) p = (MRec*)cHudTargetInfo_ctor(p);",
+   "                if (p != NULL) p = (MRec_00273570*)cHudTargetInfo_ctor((struct ObjMarkerRecord*)p);",
    "                rec = p;",
    "            }",
-   "            It b2;",
+   "            It_00273570 b2;",
    "            rec->id = *id;",
    "            rec->kind = 0;",
-   "            cHudTargetInfo_SetModel(rec, en);",
+   "            cHudTargetInfo_SetModel((struct Marker274750*)rec, en);",
    "            {",
-   "                beg2(&b2, mgr);",
+   "                beg2_list(&b2, mgr);",
    "                char* n = b2.p;",
-   "                for (; (end1(&e2, mgr), n != e2.p); n = F_(n, 4, char*)) {",
-   "                    OObj* o = F_(n, 8, OObj*);",
+   "                for (; (end1_list(&e2, mgr), n != e2.p); n = F_(n, 4, char*)) {",
+   "                    OObj_00273570* o = F_(n, 8, OObj_00273570*);",
    "                    o->OnAdd(rec);",
    "                }",
    "            }",
@@ -212837,6 +212925,7 @@
    "}",
    "#undef cHudTargetInfo_SetModel /* merge_units */",
    "#undef cHudTargetInfo_ctor /* merge_units */",
+   "#undef std_list_cHudTargetInfoPtr_push_back /* merge_units */",
    "#undef D_004A8F60 /* merge_units */",
    "static inline void merge_flush_func_00273890(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -212855,13 +212944,13 @@
    "class OObj_00273B40 { public: int x; virtual void Update(int a); };",
    "",
    "extern \"C\" {",
-   "int cMemMan_Deallocate(...);",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_generic_iterator_ctor(...);",
    "#endif /* merge_units */",
    "Word* std_list_cHudTargetInfoPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */",
    "namespace mu_func_00273B40 { extern \"C\" int std_list_cHudTargetInfoPtr_generic_iterator_ctor(...); } /* merge_units */",
    "#define std_list_cHudTargetInfoPtr_generic_iterator_ctor mu_func_00273B40::std_list_cHudTargetInfoPtr_generic_iterator_ctor /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -212872,12 +212961,7 @@
    "namespace mu_func_00273B40 { extern \"C\" int std_list_cHudTargetInfoPtr_generic_iterator_opCast(...); } /* merge_units */",
    "#define std_list_cHudTargetInfoPtr_generic_iterator_opCast mu_func_00273B40::std_list_cHudTargetInfoPtr_generic_iterator_opCast /* merge_units */",
    "",
-   "",
-   "",
-   "int std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(...);",
-   "int std_list_deleter_voidPtr_erase_listdeleter(...);",
    "int cHudRadar_SetDanger(float, char*, int);",
-   "int cIE_GOBJ_AnimateOff(...);",
    "int std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(...);",
    "int std_list_deleter_voidPtr_erase_listdeleter_listdeleter(...);",
    "#if 0 /* merge_units */",
@@ -212888,31 +212972,29 @@
    "namespace mu_func_00273B40 { extern \"C\" int cHudTargetInfo_Update(float, char*, char*, char*, float*); } /* merge_units */",
    "#define cHudTargetInfo_Update mu_func_00273B40::cHudTargetInfo_Update /* merge_units */",
    "",
-   "",
-   "extern unsigned char D_0048B308;",
    "extern char* g_Hud;",
    "void cHudTargetManager_Update(Mgr* mgr, int arg);",
    "}",
    "",
-   "static inline void beg0_00273B40(It* o, char* l) { It r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetInfoPtr_generic_iterator_ctor(o, &r); }",
+   "static inline void beg0_00273B40(It_00273570* o, char* l) { It_00273570 r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cHudTargetInfoPtr_generic_iterator_ctor(o, &r); }",
    "static inline void clr18(char* a) { int r; char* f; char* l; l = a + 0x1C; f = F_(a, 0x20, char*); std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(&r, a + 0x18, &f, &l); }",
    "static inline void clr24(char* a) { int r; char* f; char* l; l = a + 0x28; f = F_(a, 0x2C, char*); std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&r, a + 0x24, &f, &l); }",
-   "static inline void er2(char* l, It* a, It* o) { It c; It b; std_list_cHudTargetInfoPtr_generic_iterator_opCast(&b, a); std_list_deleter_voidPtr_erase_listdeleter(&c, l, &b); std_list_cHudTargetInfoPtr_generic_iterator_ctor(o, &c); }",
-   "static inline void er(char* l, It* it, It* out) { It o; It a; std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&a, it); er2(l, &a, &o); out->p = o.p; }",
-   "static inline void Beg0(It* o, char* l) { beg0_00273B40(o, l); }",
-   "static inline void End0(It* o, char* l) { end0(o, l); }",
-   "static inline void Beg2(It* o, char* l) { beg2(o, l); }",
-   "static inline void End1(It* o, char* l) { end1(o, l); }",
+   "static inline void er2(char* l, It_00273570* a, It_00273570* o) { It_00273570 c; It_00273570 b; std_list_cHudTargetInfoPtr_generic_iterator_opCast(&b, a); std_list_deleter_voidPtr_erase_listdeleter(&c, l, &b); std_list_cHudTargetInfoPtr_generic_iterator_ctor(o, &c); }",
+   "static inline void er(char* l, It_00273570* it, It_00273570* out) { It_00273570 o; It_00273570 a; std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&a, it); er2(l, &a, &o); out->p = o.p; }",
+   "static inline void Beg0(It_00273570* o, char* l) { beg0_00273B40(o, l); }",
+   "static inline void End0(It_00273570* o, char* l) { end0_list(o, l); }",
+   "static inline void Beg2(It_00273570* o, char* l) { beg2_list(o, l); }",
+   "static inline void End1(It_00273570* o, char* l) { end1_list(o, l); }",
    "",
    "void cHudTargetManager_Update(Mgr* mgr, int arg)",
    "{",
-   "    It it;",
+   "    It_00273570 it;",
    "    float dist;",
-   "    It t;",
-   "    It e;",
-   "    It e2;",
-   "    It e3;",
-   "    It b1;",
+   "    It_00273570 t;",
+   "    It_00273570 e;",
+   "    It_00273570 e2;",
+   "    It_00273570 e3;",
+   "    It_00273570 b1;",
    "    clr18((char*)mgr);",
    "    clr24((char*)mgr);",
    "    Beg0(&b1, (char*)&mgr->recs);",
@@ -212938,7 +213020,7 @@
    "                cMemMan_Deallocate(0, rec, &D_004A8F60, 0x193);",
    "            }",
    "            {",
-   "                It r;",
+   "                It_00273570 r;",
    "                er((char*)&mgr->recs, &it, &r);",
    "                t.p = r.p;",
    "                it = t;",
@@ -212949,7 +213031,7 @@
    "    }",
    "    if (mgr->sel != 0) {",
    "        bool found = false;",
-   "        It b2;",
+   "        It_00273570 b2;",
    "        Beg0(&b2, (char*)&mgr->l24);",
    "        char* n = b2.p;",
    "        for (; (End0(&e2, (char*)&mgr->l24), n != e2.p); n = F_(n, 4, char*)) {",
@@ -212959,7 +213041,7 @@
    "    }",
    "    cHudRadar_SetDanger(dist, g_Hud + 0xD0, 0);",
    "    {",
-   "        It b3;",
+   "        It_00273570 b3;",
    "        Beg2(&b3, (char*)mgr);",
    "        char* n = b3.p;",
    "        for (; (End1(&e3, (char*)mgr), n != e3.p); n = F_(n, 4, char*)) {",
@@ -212977,14 +213059,6 @@
    "",
    "/* merge_units: begin func_00273EE0 */",
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit: hudTargets.cc. Functions are named by address",
-   " * until real names are known.",
-   " */",
-   "",
-   "#include \"hudTargets_types.h\"",
-   "",
    "int std_list_cHudTargetInfoPtr_generic_iterator_opCast(int* dst, int* src) {",
    "    *dst = *src;",
    "}",
@@ -212999,6 +213073,21 @@
    "",
    "/* merge_units: begin func_00273F00 */",
    "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00273F00 { extern \"C\" int std_list_cHudTargetInfoPtr_end_void_2(...); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_end_void_2 mu_func_00273F00::std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00273F00 { extern \"C\" int cLListIterator_cHudTargetInfoPtr_ctor_listR(...); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cLListIterator_cHudTargetInfoPtr_ctor_listR mu_func_00273F00::cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_00273F00 { extern \"C\" int std_list_cHudTargetInfoPtr_begin_void_2(...); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define std_list_cHudTargetInfoPtr_begin_void_2 mu_func_00273F00::std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
    "#define D_004A8F60 (*(char*)&D_004A8F60) /* merge_units */",
    "#pragma cplusplus on",
    "#define VC_(p) ((int (*)())(p))",
@@ -213016,6 +213105,7 @@
    "namespace mu_func_00273F00 { extern \"C\" int std_list_cHudTargetsObserverPtr_dtor(...); } /* merge_units */",
    "#define std_list_cHudTargetsObserverPtr_dtor mu_func_00273F00::std_list_cHudTargetsObserverPtr_dtor /* merge_units */",
    "",
+   "",
    "                            ",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_dtor(...);",
@@ -213024,6 +213114,7 @@
    "namespace mu_func_00273F00 { extern \"C\" int std_list_cHudTargetInfoPtr_dtor(...); } /* merge_units */",
    "#define std_list_cHudTargetInfoPtr_dtor mu_func_00273F00::std_list_cHudTargetInfoPtr_dtor /* merge_units */",
    "",
+   "",
    "                               ",
    "#if 0 /* merge_units */",
    "int operator_delete(...);",
@@ -213031,6 +213122,7 @@
    "void operator_delete(void* allocation); /* merge_units */",
    "namespace mu_func_00273F00 { extern \"C\" int operator_delete(...); } /* merge_units */",
    "#define operator_delete mu_func_00273F00::operator_delete /* merge_units */",
+   "",
    "",
    "",
    "extern unsigned char g_ProfileLockEnabled;",
@@ -213103,6 +213195,9 @@
    "    }",
    "    return (int)(arg0);",
    "}",
+   "#undef std_list_cHudTargetInfoPtr_end_void_2 /* merge_units */",
+   "#undef cLListIterator_cHudTargetInfoPtr_ctor_listR /* merge_units */",
+   "#undef std_list_cHudTargetInfoPtr_begin_void_2 /* merge_units */",
    "#undef D_004A8F60 /* merge_units */",
    "#undef std_list_cHudTargetsObserverPtr_dtor /* merge_units */",
    "#undef std_list_cHudTargetInfoPtr_dtor /* merge_units */",
@@ -213206,11 +213301,13 @@
    "#define nGobjManager_LookupGOBJ_cObjectIdR mu_func_00274260::nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int std_list_cHudTargetInfoPtr_push_back(char* list, MRec_00274260** rec);",
    "#endif /* merge_units */",
    "namespace mu_func_00274260 { extern \"C\" int std_list_cHudTargetInfoPtr_push_back(char* list, MRec_00274260** rec); } /* merge_units */",
    "#define std_list_cHudTargetInfoPtr_push_back mu_func_00274260::std_list_cHudTargetInfoPtr_push_back /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -213220,11 +213317,13 @@
    "#define cInterfaceElement_SetFilterColor mu_func_00274260::cInterfaceElement_SetFilterColor /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "int cGOBJ_Enemy(int a, int b);",
    "#endif /* merge_units */",
    "namespace mu_func_00274260 { extern \"C\" int cGOBJ_Enemy(int a, int b); } /* merge_units */",
    "#define cGOBJ_Enemy mu_func_00274260::cGOBJ_Enemy /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -213234,12 +213333,14 @@
    "#define cIE_GOBJ_AnimateOff mu_func_00274260::cIE_GOBJ_AnimateOff /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cHudTargetInfo_SetModel(MRec_00274260* rec, unsigned char enemy);",
    "#endif /* merge_units */",
    "struct Marker274750; /* merge_units */",
    "namespace mu_func_00274260 { extern \"C\" void cHudTargetInfo_SetModel(MRec_00274260* rec, unsigned char enemy); } /* merge_units */",
    "#define cHudTargetInfo_SetModel mu_func_00274260::cHudTargetInfo_SetModel /* merge_units */",
+   "",
    "",
    "",
    "int cTargetManager_IsLosBlocked(char* a, int b, VObj* c, int d, int e);",
@@ -213252,11 +213353,13 @@
    "extern char D_004FFDB0 []; /* merge_units */",
    "#define D_004FFDB0 (*(float (*)[4])&D_004FFDB0) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern float g_HudPlayerMarkerColour[4];",
    "#endif /* merge_units */",
    "extern char g_HudPlayerMarkerColour []; /* merge_units */",
    "#define g_HudPlayerMarkerColour (*(float (*)[4])&g_HudPlayerMarkerColour) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern float D_004FFDD0[4];",
@@ -213264,11 +213367,13 @@
    "extern char D_004FFDD0 []; /* merge_units */",
    "#define D_004FFDD0 (*(float (*)[4])&D_004FFDD0) /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "extern float D_004FFDE0[4];",
    "#endif /* merge_units */",
    "extern char D_004FFDE0 []; /* merge_units */",
    "#define D_004FFDE0 (*(float (*)[4])&D_004FFDE0) /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "extern float D_004FFDF0[4];",
@@ -213276,7 +213381,12 @@
    "extern char D_004FFDF0 []; /* merge_units */",
    "#define D_004FFDF0 (*(float (*)[4])&D_004FFDF0) /* merge_units */",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "extern float D_0048B310;",
+   "#endif /* merge_units */",
+   "#define D_0048B310 (*(float*)&D_0048B310) /* merge_units */",
+   "",
    "}",
    "",
    "static inline bool Alive(VObj* o) { return o->b2D && o->b2C && !o->b2E; }",
@@ -213378,6 +213488,7 @@
    "#undef D_004FFDD0 /* merge_units */",
    "#undef D_004FFDE0 /* merge_units */",
    "#undef D_004FFDF0 /* merge_units */",
+   "#undef D_0048B310 /* merge_units */",
    "static inline void merge_flush_func_00274260(void) {} /* merge_units */"
   ],
   "after": [
@@ -213398,13 +213509,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/hudTargets_3.c",
-  "line": 761,
+  "file": "src/SFOGame/Source/hudTargets.c",
+  "line": 1542,
   "before": [
-   "#undef g_HudPlayerMarkerColour /* merge_units */",
    "#undef D_004FFDD0 /* merge_units */",
    "#undef D_004FFDE0 /* merge_units */",
    "#undef D_004FFDF0 /* merge_units */",
+   "#undef D_0048B310 /* merge_units */",
    "static inline void merge_flush_func_00274260(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ],
@@ -213433,7 +213544,7 @@
  },
  {
   "file": "src/SFOGame/Source/hudTargets.c",
-  "line": 666,
+  "line": 731,
   "before": [
    "",
    "/* push_back on a marker list whose sentinel node is at +4. */",

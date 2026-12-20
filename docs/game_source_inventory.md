@@ -76,6 +76,7 @@
 | Libs_SFOLib_Source_interface_model | 268 | 214 | 54 | 452 | 184 |
 | Libs_SFOLib_Source_NetObjectMgr | 268 | 214 | 54 | 451 | 183 |
 | SFOGame_Source_human | 268 | 214 | 54 | 449 | 181 |
+| SFOGame_Source_hudTargets | 268 | 214 | 54 | 448 | 180 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -89,7 +90,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 28 | 270 |
+| SFOGame | 124 | 28 | 269 |
 | SFOLib | 76 | 24 | 160 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -99,8 +100,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 214 |
-| 2 | 13 |
-| 3 | 19 |
+| 2 | 14 |
+| 3 | 18 |
 | 4–5 | 14 |
 | 6–9 | 3 |
 | 10 or more | 5 |
@@ -146,7 +147,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 3 |
-| `SFOGame/Source/hudTargets` | 5 | 3 |
 | `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
@@ -161,6 +161,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
 | `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiSlideShow` | 2 | 2 |
+| `SFOGame/Source/hudTargets` | 5 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
 | `SFOGame/Source/WaterFx` | 3 | 2 |
 
@@ -654,7 +655,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### SFOGame/Source/hudTargets
 
 - `src/SFOGame/Source/hudTargets.c`
-- `src/SFOGame/Source/hudTargets_3.c`
 - `src/SFOGame/Source/hudTargets_16.c`
 
 ### SFOGame/Source/human

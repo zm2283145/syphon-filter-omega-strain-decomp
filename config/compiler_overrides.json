@@ -626,8 +626,6 @@
   "lib/libkernl/libkernl_1115B0": "ee-gcc2.9-991111",
   "lib/libinsck/libinsck_357190": "ee-gcc2.9-991111",
   "lib/libgcc/libgcc_119F58": "ee-gcc2.96-G0",
-  "lib/libgcc/libgcc_11ACF8": "ee-gcc2.96-G0",
-  "lib/libgcc/libgcc_11B888": "ee-gcc2.96-G0",
   "lib/libgcc/libgcc_11EDD0": "ee-gcc2.96-G0",
   "lib/medius/medius_309518": "ee-gcc2.96-G0",
   "main/func_003C5BD0": "cwps2-3.0b38",
@@ -1487,5 +1485,6 @@
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd": "cwps2-3.0b38",
   "lib/libgraph/libgraph_8": "ee-gcc2.9-991111",
-  "lib/libcdvd/libcdvd_4": "ee-gcc2.9-991111-as296"
+  "lib/libcdvd/libcdvd_4": "ee-gcc2.9-991111-as296",
+  "lib/libgcc/libgcc_6": "ee-gcc2.96-G0"
 }

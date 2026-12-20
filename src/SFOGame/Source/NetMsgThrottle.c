@@ -1,8 +1,32 @@
 /*
- * SFOGame/Source/NetMsgThrottle: 13 files, 00471BF0-00471F90
+ * SFOGame/Source/NetMsgThrottle: 15 files, 00471AA0-00471BF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_00471AA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "nested_null_dtor.h"
+
+DEFINE_NESTED_NULL_DTOR2(cArray_tRecord_dtor, std_vector_imp_tRecord_dtor)
+static inline void merge_flush_func_00471AA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00471AA0 */
+
+/* merge_units: begin func_00471B00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_buffer_dtor.h"
+
+namespace mu_func_00471B00 { /* merge_units */
+DEFINE_GUARDED_BUFFER_CLEAR_DTOR(std_vector_imp_tRecord_dtor, D_004C33E0)
+} /* merge_units */
+#define std_vector_imp_tRecord_dtor mu_func_00471B00::std_vector_imp_tRecord_dtor /* merge_units */
+#undef std_vector_imp_tRecord_dtor /* merge_units */
+static inline void merge_flush_func_00471B00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00471B00 */
 
 /* merge_units: begin std_vector_tRecord_reserve */
 #pragma push /* merge_units */
@@ -22,6 +46,7 @@ extern int std_vector_imp_tRecord_reserve(int, int);
 struct Vec_471C20; /* merge_units */
 #pragma pop /* merge_units */
 int std_vector_imp_tRecord_reserve(struct Vec_471C20* v0, unsigned int n0); /* merge_units */
+
 
 
 
@@ -167,6 +192,7 @@ namespace mu_func_00471FF0 { extern "C" void* cLList_sMsgInfoPtr_dtor(void* self
 #define cLList_sMsgInfoPtr_dtor mu_func_00471FF0::cLList_sMsgInfoPtr_dtor /* merge_units */
 
 
+
 typedef struct Obj_3A6240 { int pad0; int member; } Obj_3A6240;
 
 extern "C" Obj_3A6240* std_pair_int_sMsgTypeInfo_dtor(Obj_3A6240* self, short deleteFlag)
@@ -268,17 +294,20 @@ namespace mu_func_00472080 { extern "C" void std_tree_pair_int_value_compare_beg
 
 
 
+
 #if 0 /* merge_units */
 ThrIt std_map_int_sMsgTypeInfo_end(void* map);
 #endif /* merge_units */
 namespace mu_func_00472080 { extern "C" ThrIt std_map_int_sMsgTypeInfo_end(void* map); } /* merge_units */
 #define std_map_int_sMsgTypeInfo_end mu_func_00472080::std_map_int_sMsgTypeInfo_end /* merge_units */
 
+
 #if 0 /* merge_units */
 void cAssocArray_int_sMsgTypeInfo_Iterator_ctor(ThrIt* r, const ThrIt& s);
 #endif /* merge_units */
 namespace mu_func_00472080 { extern "C" void cAssocArray_int_sMsgTypeInfo_Iterator_ctor(ThrIt* r, const ThrIt& s); } /* merge_units */
 #define cAssocArray_int_sMsgTypeInfo_Iterator_ctor mu_func_00472080::cAssocArray_int_sMsgTypeInfo_Iterator_ctor /* merge_units */
+
 
 /* ThrLIt has constructors, so these return it through a hidden pointer:
    ThrLIt std_list_sMsgInfoPtr_begin(ThrList *) / ThrLIt std_list_sMsgInfoPtr_end(ThrList *). */
@@ -311,6 +340,7 @@ static inline void LGet(ThrList* l, ThrLIt* b, ThrLIt* e)
 struct ThrL { int n; ThrListNode* head; ThrListNode*& Head() { return head; } };
 #define THR_HEAD(l) (((ThrL*)&(l)->pad0[4])->Head())
 #else
+
 #undef THR_HEAD /* merge_units */
 #define THR_HEAD(l) ((l)->head)
 #endif
@@ -414,6 +444,7 @@ struct TENode_func_00472410; /* merge_units */
 void std_tree_pair_int_value_compare_destroy_nodeP_6(void* t, struct TENode_func_00472410* x); /* merge_units */
 
 
+
 extern void operator_delete(void* p);
 
 
@@ -452,11 +483,13 @@ namespace mu_NetMsgThrottle_472410 { extern "C" void std_pair_int_sMsgTypeInfo_d
 #define std_pair_int_sMsgTypeInfo_dtor mu_NetMsgThrottle_472410::std_pair_int_sMsgTypeInfo_dtor /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLList_voidPtr_dtor(void* v, int flags);
 #endif /* merge_units */
 namespace mu_NetMsgThrottle_472410 { extern "C" void cLList_voidPtr_dtor(void* v, int flags); } /* merge_units */
 #define cLList_voidPtr_dtor mu_NetMsgThrottle_472410::cLList_voidPtr_dtor /* merge_units */
+
 
 void std_tree_pair_int_value_compare_destroy_nodeP_6(void* t, TENode_func_00472410* x);
 void operator_delete(void* p);

@@ -164981,7 +164981,7 @@
  },
  {
   "file": "src/SFOGame/Source/NetMsgThrottle.c",
-  "line": 309,
+  "line": 338,
   "before": [
    "    std_list_sMsgInfoPtr_begin((Iter*)&t, (PtrVec*)l);",
    "    cLListIterator_sMsgInfoPtr_ctor((Word*)b, (Word*)&t);",
@@ -164997,6 +164997,7 @@
    "struct ThrL { int n; ThrListNode* head; ThrListNode*& Head() { return head; } };",
    "#define THR_HEAD(l) (((ThrL*)&(l)->pad0[4])->Head())",
    "#else",
+   "",
    "#undef THR_HEAD /* merge_units */",
    "#define THR_HEAD(l) ((l)->head)",
    "#endif"
@@ -165020,7 +165021,7 @@
  },
  {
   "file": "src/SFOGame/Source/NetMsgThrottle.c",
-  "line": 347,
+  "line": 377,
   "before": [
    "            l->count = 1;",
    "            for (i = 0; i <= n; i++) {",

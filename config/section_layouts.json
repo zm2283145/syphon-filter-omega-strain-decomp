@@ -1917,14 +1917,6 @@
       "D_004DC6C0"
     ]
   },
-  "SFOGame/Source/NetMsgThrottle": {
-    "merge_data/d_004C33C0": [
-      "@208"
-    ],
-    "merge_data/d_004C3460": [
-      "@586"
-    ]
-  },
   "SFOGame/Source/GuiRatings": {
     "merge_data/d_004BA818": [
       "D_004BA818",
@@ -4623,6 +4615,14 @@
     ],
     "merge_data/d_004B9908": [
       "D_004B9908"
+    ]
+  },
+  "SFOGame/Source/NetMsgThrottle": {
+    "merge_data/d_004C33C0": [
+      "@252"
+    ],
+    "merge_data/d_004C3460": [
+      "@627"
     ]
   }
 }

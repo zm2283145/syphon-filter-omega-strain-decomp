@@ -1331,7 +1331,6 @@
   "Libs/SFOLib/Source/gui": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Support": "cwps2-3.0b38",
   "SFOGame/Source/grenade": "cwps2-3.0b38",
-  "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
   "SFOGame/Source/hud_netlobby": "cwps2-3.0b38",
   "SFOGame/Source/GuiRatings": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameObjectives": "cwps2-3.0b38",
@@ -1482,8 +1481,6 @@
   "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
-  "SFOGame/Source/NetMsgThrottle_2": "cwps2-3.0b38",
-  "SFOGame/Source/NetMsgThrottle_3": "cwps2-3.0b38",
   "SFOGame/Source/game_3": "cwps2-3.0b50",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
@@ -1496,5 +1493,6 @@
   "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2": "cwps2-3.0b38",
-  "SFOGame/Source/AgentData_2": "cwps2-3.0b50"
+  "SFOGame/Source/AgentData_2": "cwps2-3.0b50",
+  "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38"
 }

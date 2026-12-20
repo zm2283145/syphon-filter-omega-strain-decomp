@@ -768,7 +768,6 @@
   "lib/func_002E47B0": "ee-gcc2.96-G0",
   "lib/func_002E76D0": "ee-gcc2.96-G0",
   "lib/func_00322FC0": "ee-gcc2.96",
-  "Libs/SFOLib/Source/man": "cwps2-3.0b38",
   "Libs/SFOLib/Source/skybox": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_30": "cwps2-3.0b38",
@@ -1260,7 +1259,6 @@
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/man_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
@@ -1478,5 +1476,6 @@
   "lib/libkernl/libkernl": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_2": "ee-gcc2.9-991111",
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
-  "lib/sprintf/sprintf": "ee-gcc2.96-G0"
+  "lib/sprintf/sprintf": "ee-gcc2.96-G0",
+  "Libs/SFOLib/Source/man": "cwps2-3.0b38"
 }

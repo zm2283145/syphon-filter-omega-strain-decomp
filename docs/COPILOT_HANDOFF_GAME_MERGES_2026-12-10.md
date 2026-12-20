@@ -1,5 +1,15 @@
 # Game source consolidation handoff · December 10, 2026
 
+## man in fewer files after declaration fixes (claude-merge-7)
+
+man.c (gunList_GunRender) and man_2.c each define a matrix helper class
+called M; the one in man.c is now GunM, so the two parts can share a file.
+
+Records in the Korean region_hunks.json for man_2.c that only described an earlier
+re-merge (generated merge_units lines and one whole block with no region text
+that is in the file verbatim) are removed; region_retarget.py refused the join
+because of them. The Korean source in the tree is unchanged.
+
 ## sprintf parts joined (claude-merge-7)
 
 lib/sprintf: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

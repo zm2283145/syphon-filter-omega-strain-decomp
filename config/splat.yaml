@@ -1202,7 +1202,6 @@ segments:
       - [0x27FCA0, c, Libs/SFOLib/Source/texman]
       - [0x2809B0, c, Libs/SFOLib/Source/texman_2]
       - [0x283660, c, Libs/SFOLib/Source/man]
-      - [0x284A00, c, Libs/SFOLib/Source/man_2]
       - [0x28C5E0, c, Libs/SFOLib/Source/man_3]
       - [0x292380, c, Libs/SFOLib/Source/gameobj]
       - [0x297400, c, Libs/SFOLib/Source/gameobj_2]

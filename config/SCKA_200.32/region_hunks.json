@@ -173018,7 +173018,7 @@
    " * SFOGame/Source/WaterFx: 9 files, 002B1CB0-002B20E0"
   ],
   "new": [
-   " * SFOGame/Source/WaterFx: 13 files, 002B1CB0-002B2A40"
+   " * SFOGame/Source/WaterFx: 14 files, 002B1CB0-002B2F80"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -173058,24 +173058,24 @@
   ],
   "after": [
    "",
-   "#if 0 /* merge_units */",
-   "int cWake_Expired(cWake* w);",
-   "#endif /* merge_units */",
-   "struct Obj4; /* merge_units */",
-   "int cWake_Expired(Obj4* o); /* merge_units */"
-  ],
-  "after_new": [
    "",
    "#if 0 /* merge_units */",
    "int cWake_Expired(cWake* w);",
    "#endif /* merge_units */",
-   "struct Obj4; /* merge_units */",
-   "int cWake_Expired(Obj4* o); /* merge_units */"
+   "struct Obj4; /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "int cWake_Expired(cWake* w);",
+   "#endif /* merge_units */",
+   "struct Obj4; /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 93,
+  "line": 94,
   "before": [
    "",
    "#if 0 /* merge_units */",
@@ -173094,24 +173094,24 @@
   ],
   "after": [
    "",
-   "void cWake_NextFrame_float_cMatrixR_cVectorR(cWake* w, float dt, const cMatrix& m, const cVector& vel);",
-   "void cWake_NextFrame_float(cWake* w, float dt);",
-   "#if 0 /* merge_units */",
-   "void opDelete_tBodyP_int_bool_charP_etc(tBody* p, int a, int b, char* file, int line);",
-   "#endif /* merge_units */"
-  ],
-  "after_new": [
    "",
    "void cWake_NextFrame_float_cMatrixR_cVectorR(cWake* w, float dt, const cMatrix& m, const cVector& vel);",
    "void cWake_NextFrame_float(cWake* w, float dt);",
    "#if 0 /* merge_units */",
-   "void opDelete_tBodyP_int_bool_charP_etc(tBody* p, int a, int b, char* file, int line);",
-   "#endif /* merge_units */"
+   "void opDelete_tBodyP_int_bool_charP_etc(tBody* p, int a, int b, char* file, int line);"
+  ],
+  "after_new": [
+   "",
+   "",
+   "void cWake_NextFrame_float_cMatrixR_cVectorR(cWake* w, float dt, const cMatrix& m, const cVector& vel);",
+   "void cWake_NextFrame_float(cWake* w, float dt);",
+   "#if 0 /* merge_units */",
+   "void opDelete_tBodyP_int_bool_charP_etc(tBody* p, int a, int b, char* file, int line);"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 103,
+  "line": 105,
   "before": [
    "void cWake_NextFrame_float_cMatrixR_cVectorR(cWake* w, float dt, const cMatrix& m, const cVector& vel);",
    "void cWake_NextFrame_float(cWake* w, float dt);",
@@ -173130,24 +173130,24 @@
   ],
   "after": [
    "",
-   "void cWaterFx_NextFrame(cWaterFx* self, float dtime);",
-   "}",
-   "static inline bool Done(tBody& body) { return cSplash_Expired(&body.splash) && cWake_Expired(&body.wake); }",
-   "inline void cWaterFx::RemoveBody(int b) { if (b >= 0 && b < 20) { opDelete_tBodyP_int_bool_charP_etc(bodies[b], 0, 1, D_004ABFE0, 438); bodies[b] = 0; numBodies--; } }",
-   ""
-  ],
-  "after_new": [
    "",
    "void cWaterFx_NextFrame(cWaterFx* self, float dtime);",
    "}",
    "static inline bool Done(tBody& body) { return cSplash_Expired(&body.splash) && cWake_Expired(&body.wake); }",
-   "inline void cWaterFx::RemoveBody(int b) { if (b >= 0 && b < 20) { opDelete_tBodyP_int_bool_charP_etc(bodies[b], 0, 1, D_004ABFE0, 438); bodies[b] = 0; numBodies--; } }",
-   ""
+   "inline void cWaterFx::RemoveBody(int b) { if (b >= 0 && b < 20) { opDelete_tBodyP_int_bool_charP_etc(bodies[b], 0, 1, D_004ABFE0, 438); bodies[b] = 0; numBodies--; } }"
+  ],
+  "after_new": [
+   "",
+   "",
+   "void cWaterFx_NextFrame(cWaterFx* self, float dtime);",
+   "}",
+   "static inline bool Done(tBody& body) { return cSplash_Expired(&body.splash) && cWake_Expired(&body.wake); }",
+   "inline void cWaterFx::RemoveBody(int b) { if (b >= 0 && b < 20) { opDelete_tBodyP_int_bool_charP_etc(bodies[b], 0, 1, D_004ABFE0, 438); bodies[b] = 0; numBodies--; } }"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 209,
+  "line": 212,
   "before": [
    "#pragma pop /* merge_units */",
    "#pragma push /* merge_units */",
@@ -173164,22 +173164,22 @@
    "",
    "",
    "void cWaterFx_ChangeWaterHeight(WaterFxMgr_002B2210* w, int id, float h) {",
+   "",
    "    float y = 0.2f + h;",
-   "    if (id) {",
-   "        int i = cWaterFx_FindBodyIdx(w, id);"
+   "    if (id) {"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "void cWaterFx_ChangeWaterHeight(WaterFxMgr_002B2210* w, int id, float h) { extern int cWaterFx_FindBodyIdx(WaterFxMgr_002B2210* w, int id); /* merge_units */",
-   "    float y = 0.2f + h;",
-   "    if (id) {"
+   "    float y = 0.2f + h;"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 211,
+  "line": 214,
   "before": [
    "#pragma cplusplus on /* merge_units */",
    "struct WObj_2280; /* merge_units */",
@@ -173192,6 +173192,7 @@
    "void cWaterFx_ChangeWaterHeight(WaterFxMgr_002B2210* w, int id, float h) {"
   ],
   "new": [
+   "",
    "",
    "void cWaterFx_ChangeWaterHeight(WaterFxMgr_002B2210* w, int id, float h) { extern int cWaterFx_FindBodyIdx(WaterFxMgr_002B2210* w, int id); /* merge_units */"
   ],
@@ -173214,7 +173215,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 224,
+  "line": 228,
   "before": [
    "            o->h0 = y;",
    "            o->h1 = y;",
@@ -173246,7 +173247,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 280,
+  "line": 284,
   "before": [
    "extern char D_004DAE30[];",
    "void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, char* name, WObj_2330* a, int b);",
@@ -173266,23 +173267,23 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, void* target, int flags);",
-   "#endif /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, void* target, int flags);",
-   "#endif /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 289,
+  "line": 294,
   "before": [
    "",
    "",
@@ -173302,23 +173303,23 @@
   "after": [
    "",
    "",
+   "",
    "void* cFileMan_dtor(void* part, short flags);",
    "void* cMessage_dtor(void* msg, short flags);",
-   "void cWaterFx_RemoveBody(WMgr_2330* m, WObj_2330* target);",
-   "}"
+   "void cWaterFx_RemoveBody(WMgr_2330* m, WObj_2330* target);"
   ],
   "after_new": [
    "",
    "",
+   "",
    "void* cFileMan_dtor(void* part, short flags);",
    "void* cMessage_dtor(void* msg, short flags);",
-   "void cWaterFx_RemoveBody(WMgr_2330* m, WObj_2330* target);",
-   "}"
+   "void cWaterFx_RemoveBody(WMgr_2330* m, WObj_2330* target);"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 459,
+  "line": 465,
   "before": [
    "",
    "extern \"C\" {",
@@ -173339,24 +173340,24 @@
    "",
    "",
    "",
+   "",
    "void* opNew_uint_int_charP_int(int size, int pool, char* file, int line);",
-   "tBody_002B24C0* cWaterFx_tBody_ctor(void* p);",
-   "void WaterFx_InitSplash(cSplash_002B24C0* s, float size, float z);"
+   "tBody_002B24C0* cWaterFx_tBody_ctor(void* p);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "void* opNew_uint_int_charP_int(int size, int pool, char* file, int line);",
-   "#if 0 /* merge_units */",
-   "tBody_002B24C0* cWaterFx_tBody_ctor(void* p);"
+   "#if 0 /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 466,
+  "line": 473,
   "before": [
-   "#define cWaterFx_FindBodyIdx mu_func_002B24C0::cWaterFx_FindBodyIdx /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -173386,7 +173387,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 468,
+  "line": 475,
   "before": [
    "",
    "",
@@ -173405,25 +173406,25 @@
    ""
   ],
   "after": [
+   "",
    "void WaterFx_InitSplash(cSplash_002B24C0* s, float size, float z);",
    "void cSndFx_ctor_int_charP_cVectorR_int(cSndFx* s, int bank, char* name, cVector_002B24C0* pos, int pri);",
    "#if 0 /* merge_units */",
    "void EffectMsg_WrapRequest(cMessage* m, cSndFx* s);",
-   "#endif /* merge_units */",
-   "#define EffectMsg_WrapRequest(a0, a1) (EffectMsg_WrapRequest((void *)(a0), (void *)(a1))) /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
+   "",
    "void WaterFx_InitSplash(cSplash_002B24C0* s, float size, float z);",
    "void cSndFx_ctor_int_charP_cVectorR_int(cSndFx* s, int bank, char* name, cVector_002B24C0* pos, int pri);",
    "#if 0 /* merge_units */",
    "void EffectMsg_WrapRequest(cMessage* m, cSndFx* s);",
-   "#endif /* merge_units */",
-   "namespace mu_func_002B24C0 { extern \"C\" void EffectMsg_WrapRequest(cMessage* m, cSndFx* s); } /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 479,
+  "line": 487,
   "before": [
    "",
    "void WaterFx_InitSplash(cSplash_002B24C0* s, float size, float z);",
@@ -173444,22 +173445,22 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f);",
-   "#endif /* merge_units */"
+   "void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f);"
   ],
   "after_new": [
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f);",
-   "#endif /* merge_units */"
+   "void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f);"
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 488,
+  "line": 497,
   "before": [
    "",
    "",
@@ -173480,25 +173481,25 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
-   "void* cFileMan_dtor(void* f, short flags);",
-   "#endif /* merge_units */"
+   "void* cFileMan_dtor(void* f, short flags);"
   ],
   "after_new": [
    "",
    "",
    "",
-   "void* cFileMan_dtor(void* f, short flags);",
    "",
+   "void* cFileMan_dtor(void* f, short flags);",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 494,
+  "line": 504,
   "before": [
-   "namespace mu_func_002B24C0 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f); } /* merge_units */",
    "#define QueueMessage_cMessageR_cSystemP_int mu_func_002B24C0::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -173527,9 +173528,9 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 495,
+  "line": 505,
   "before": [
-   "#define QueueMessage_cMessageR_cSystemP_int mu_func_002B24C0::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -173560,7 +173561,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 498,
+  "line": 508,
   "before": [
    "",
    "",
@@ -173592,7 +173593,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 499,
+  "line": 509,
   "before": [
    "",
    "void* cFileMan_dtor(void* f, short flags);",
@@ -173625,7 +173626,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 570,
+  "line": 580,
   "before": [
    "                cFileMan_dtor(&sndFx.mSndFile, -1);",
    "            }",
@@ -173657,7 +173658,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 573,
+  "line": 583,
   "before": [
    "    }",
    "}",
@@ -173687,7 +173688,7 @@
  },
  {
   "file": "src/SFOGame/Source/WaterFx.c",
-  "line": 576,
+  "line": 586,
   "before": [
    "#undef cWaterFx_tBody_ctor /* merge_units */",
    "#undef EffectMsg_WrapRequest /* merge_units */",
@@ -173804,11 +173805,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void WaterFx_InitSplash(void *a, Vec4_2B2B70 *pos, float f, float g);",
    "#endif /* merge_units */",
    "namespace mu_func_002B2B70 { extern \"C\" void WaterFx_InitSplash(void *a, Vec4_2B2B70 *pos, float f, float g); } /* merge_units */",
    "#define WaterFx_InitSplash mu_func_002B2B70::WaterFx_InitSplash /* merge_units */",
+   "",
    "",
    "void cWaterFx_AddBody_cVectorR_float_float(WaterFx_002B2B70 *fx, Vec4_2B2B70 *pos, float a, float b);",
    "}",
@@ -173910,8 +173913,22 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_002B2D30 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin func_002B2F80 */",
+   "#pragma push /* merge_units */",
+   "#define WATERFX_SLOTS 20",
+   "",
+   "#if 0 /* merge_units */"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin func_002B2F80 */",
+   "#pragma push /* merge_units */",
+   "#define WATERFX_SLOTS 20",
+   "",
+   "#if 0 /* merge_units */"
+  ]
  },
  {
   "file": "src/SFOGame/Source/WaterFx_2.c",

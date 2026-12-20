@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## WaterFx parts joined (claude-merge-7)
+
+SFOGame/Source/WaterFx: 2 source files changed by merge_units (--permute-locals 120); see the commit body.
+
 ## GuiStartMenu in fewer files after declaration fixes (claude-merge-7)
 
 Declarations made to agree between GuiStartMenu_34, _3 and _10:

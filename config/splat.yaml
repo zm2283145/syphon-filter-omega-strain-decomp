@@ -789,7 +789,6 @@ segments:
       - [0x1B0BB0, c, SFOGame/Source/GuiZeusShell]
       - [0x1B0E80, c, SFOGame/Source/GuiQuickChat]
       - [0x1B1CB0, c, SFOGame/Source/WaterFx]
-      - [0x1B2F80, c, SFOGame/Source/WaterFx_5]
       - [0x1B3010, c, SFOGame/Source/WaterFx_2]
       - [0x1B4D08, c, lib/func_002B4D08]
       - [0x1B4E50, c, lib/func_002B4E50]

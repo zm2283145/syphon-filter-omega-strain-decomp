@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/WaterFx: 13 files, 002B1CB0-002B2A40
+ * SFOGame/Source/WaterFx: 14 files, 002B1CB0-002B2F80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -85,6 +85,7 @@ namespace mu_func_002B1D20 { extern "C" int cSplash_Expired(cSplash* s); } /* me
 #define cSplash_Expired mu_func_002B1D20::cSplash_Expired /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int cWake_Expired(cWake* w);
 #endif /* merge_units */
@@ -92,6 +93,7 @@ struct Obj4; /* merge_units */
 int cWake_Expired(Obj4* o); /* merge_units */
 namespace mu_func_002B1D20 { extern "C" int cWake_Expired(cWake* w); } /* merge_units */
 #define cWake_Expired mu_func_002B1D20::cWake_Expired /* merge_units */
+
 
 
 void cWake_NextFrame_float_cMatrixR_cVectorR(cWake* w, float dt, const cMatrix& m, const cVector& vel);
@@ -102,6 +104,7 @@ void opDelete_tBodyP_int_bool_charP_etc(tBody* p, int a, int b, char* file, int 
 void opDelete_tBodyP_int_bool_charP_etc(char* rec, int pool, int full, char* file, int line); /* merge_units */
 namespace mu_func_002B1D20 { extern "C" void opDelete_tBodyP_int_bool_charP_etc(tBody* p, int a, int b, char* file, int line); } /* merge_units */
 #define opDelete_tBodyP_int_bool_charP_etc mu_func_002B1D20::opDelete_tBodyP_int_bool_charP_etc /* merge_units */
+
 
 
 void cWaterFx_NextFrame(cWaterFx* self, float dtime);
@@ -209,6 +212,7 @@ int cWaterFx_FindBodyIdx(struct WMgr_2280* m, struct WObj_2280* target); /* merg
 
 
 
+
 void cWaterFx_ChangeWaterHeight(WaterFxMgr_002B2210* w, int id, float h) { extern int cWaterFx_FindBodyIdx(WaterFxMgr_002B2210* w, int id); /* merge_units */
     float y = 0.2f + h;
     if (id) {
@@ -282,12 +286,14 @@ namespace mu_func_002B2330 { extern "C" void EffectMsg_WrapRequest(EffectMsg* ms
 
 
 
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, void* target, int flags);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 namespace mu_func_002B2330 { extern "C" void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, void* target, int flags); } /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int mu_func_002B2330::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 
 
 
@@ -462,6 +468,7 @@ namespace mu_func_002B24C0 { extern "C" int cWaterFx_FindBodyIdx(cWaterFx_002B24
 
 
 
+
 void* opNew_uint_int_charP_int(int size, int pool, char* file, int line);
 #if 0 /* merge_units */
 tBody_002B24C0* cWaterFx_tBody_ctor(void* p);
@@ -470,6 +477,7 @@ struct E2WaterFx; /* merge_units */
 E2WaterFx* cWaterFx_tBody_ctor(E2WaterFx* s); /* merge_units */
 namespace mu_func_002B24C0 { extern "C" tBody_002B24C0* cWaterFx_tBody_ctor(void* p); } /* merge_units */
 #define cWaterFx_tBody_ctor mu_func_002B24C0::cWaterFx_tBody_ctor /* merge_units */
+
 
 void WaterFx_InitSplash(cSplash_002B24C0* s, float size, float z);
 void cSndFx_ctor_int_charP_cVectorR_int(cSndFx* s, int bank, char* name, cVector_002B24C0* pos, int pri);
@@ -482,11 +490,13 @@ namespace mu_func_002B24C0 { extern "C" void EffectMsg_WrapRequest(cMessage* m, 
 
 
 
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f);
 #endif /* merge_units */
 namespace mu_func_002B24C0 { extern "C" void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f); } /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int mu_func_002B24C0::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 
 
 
@@ -679,11 +689,13 @@ namespace mu_func_002B2B70 { extern "C" WaterFxRecord *cWaterFx_tBody_ctor(void 
 
 
 
+
 #if 0 /* merge_units */
 void WaterFx_InitSplash(void *a, Vec4_2B2B70 *pos, float f, float g);
 #endif /* merge_units */
 namespace mu_func_002B2B70 { extern "C" void WaterFx_InitSplash(void *a, Vec4_2B2B70 *pos, float f, float g); } /* merge_units */
 #define WaterFx_InitSplash mu_func_002B2B70::WaterFx_InitSplash /* merge_units */
+
 
 void cWaterFx_AddBody_cVectorR_float_float(WaterFx_002B2B70 *fx, Vec4_2B2B70 *pos, float a, float b);
 }
@@ -784,3 +796,28 @@ void cWaterFx_CreateWaterBaseCVs(cWaterFx_002B2D30* self)
 static inline void merge_flush_func_002B2D30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002B2D30 */
+
+/* merge_units: begin func_002B2F80 */
+#pragma push /* merge_units */
+#define WATERFX_SLOTS 20
+
+#if 0 /* merge_units */
+extern void opDelete_tBodyP_int_bool_charP_etc(int item, int a, int b, const char* file, int line);
+#endif /* merge_units */
+
+
+/* Releases every active water effect slot (+0x400, 20 slots) and decrements the count at +0x450. */
+void cWaterFx_Purge(char* self) { extern void opDelete_tBodyP_int_bool_charP_etc(int item, int a, int b, const char* file, int line); /* merge_units */
+    int i;
+    char* slot = self;
+    for (i = 0; i < WATERFX_SLOTS; i++, slot += 4) {
+        if (*(int*)(slot + 0x400) && i >= 0 && i < WATERFX_SLOTS) {
+            opDelete_tBodyP_int_bool_charP_etc(*(int*)(slot + 0x400), 0, 1, D_004ABFE0, 0x1B6);
+            *(int*)(slot + 0x400) = 0;
+            (*(int*)(self + 0x450))--;
+        }
+    }
+}
+static inline void merge_flush_func_002B2F80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B2F80 */

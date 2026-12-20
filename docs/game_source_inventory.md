@@ -72,6 +72,7 @@
 | Libs_SFOLib_Source_text | 268 | 214 | 54 | 459 | 191 |
 | Libs_SFOLib_Source_particle | 268 | 214 | 54 | 457 | 189 |
 | SFOGame_Source_GuiStartMenu | 268 | 214 | 54 | 455 | 187 |
+| SFOGame_Source_WaterFx | 268 | 214 | 54 | 454 | 186 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -85,7 +86,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 28 | 273 |
+| SFOGame | 124 | 28 | 272 |
 | SFOLib | 76 | 24 | 163 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -95,8 +96,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 214 |
-| 2 | 12 |
-| 3 | 18 |
+| 2 | 13 |
+| 3 | 17 |
 | 4–5 | 16 |
 | 6–9 | 3 |
 | 10 or more | 5 |
@@ -146,7 +147,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
-| `SFOGame/Source/WaterFx` | 3 | 3 |
 | `Libs/SFOLib/Source/gameobj` | 6 | 2 |
 | `Libs/SFOLib/Source/guiWidget` | 4 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
@@ -159,6 +159,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiSlideShow` | 2 | 2 |
 | `SFOGame/Source/Node` | 5 | 2 |
+| `SFOGame/Source/WaterFx` | 3 | 2 |
 
 ## In one file
 
@@ -773,7 +774,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### SFOGame/Source/WaterFx
 
 - `src/SFOGame/Source/WaterFx.c`
-- `src/SFOGame/Source/WaterFx_5.c`
 - `src/SFOGame/Source/WaterFx_2.c`
 
 ### SFOGame/Source/weapon

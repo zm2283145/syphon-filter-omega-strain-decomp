@@ -35902,10 +35902,10 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 362,
+  "file": "src/SFOGame/Source/human_16.c",
+  "line": 366,
   "before": [
-   "#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (char *)(a2), (a3))) /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -35937,8 +35937,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 404,
+  "file": "src/SFOGame/Source/human_16.c",
+  "line": 408,
   "before": [
    "            ScreenFx_Start(g_VisionFxMan, 1, 0.0f, 0.0f, 0.0f, 0.0f);",
    "            SetRespawning(self->actor, 1);",
@@ -35971,8 +35971,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 409,
+  "file": "src/SFOGame/Source/human_16.c",
+  "line": 413,
   "before": [
    "                AllocGuard g;",
    "                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED88, REGION_SEL(0x3DC3, 0x3E00));",
@@ -36005,8 +36005,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 416,
+  "file": "src/SFOGame/Source/human_16.c",
+  "line": 420,
   "before": [
    "            func_pal_0012EF90(D_pal_004F1BFC, 0, 1000);",
    "#endif",
@@ -36039,8 +36039,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_23.c",
-  "line": 430,
+  "file": "src/SFOGame/Source/human_16.c",
+  "line": 434,
   "before": [
    "        if (g_Fader->level == 0.0f) {",
    "            SetRespawning(self->actor, 0);",

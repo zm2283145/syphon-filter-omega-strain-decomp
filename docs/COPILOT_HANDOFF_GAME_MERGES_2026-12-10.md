@@ -1,5 +1,13 @@
 # Game source consolidation handoff · December 10, 2026
 
+## guiWidget in fewer files after declaration fixes (claude-merge-7)
+
+The Korean region_hunks.json records for guiWidget_2.c / guiWidget_3.c that
+only described an earlier re-merge (block comments, generated flush lines,
+blank lines, whole blocks with no region text that are in the file
+verbatim) are removed; region_retarget.py refused the join because of them
+("rebuilt context not found"). The Korean source in the tree is unchanged.
+
 ## libkernl in fewer files after declaration fixes (claude-merge-7)
 
 Tool-only join. The earlier attempt was rejected because two adjacent

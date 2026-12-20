@@ -4546,7 +4546,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/guiWidget_3",
+   "unit": "Libs/SFOLib/Source/guiWidget_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -12479,7 +12479,7 @@
   {
    "region_address": "0x004C8E20",
    "size": 13,
-   "unit": "Libs/SFOLib/Source/guiWidget_3",
+   "unit": "Libs/SFOLib/Source/guiWidget_2",
    "owner": "GuiWidget_dtor",
    "align": 8
   },

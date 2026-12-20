@@ -65,6 +65,7 @@
 | SFOGame_Source_GameGOBJ | 268 | 211 | 57 | 465 | 197 |
 | lib_medius | 268 | 211 | 57 | 465 | 197 |
 | lib_libkernl | 268 | 211 | 57 | 465 | 197 |
+| Libs_SFOLib_Source_guiWidget | 268 | 211 | 57 | 464 | 196 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -79,7 +80,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 124 | 28 | 275 |
-| SFOLib | 73 | 27 | 171 |
+| SFOLib | 73 | 27 | 170 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -88,8 +89,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 211 |
-| 2 | 13 |
-| 3 | 17 |
+| 2 | 14 |
+| 3 | 16 |
 | 4–5 | 19 |
 | 6–9 | 3 |
 | 10 or more | 5 |
@@ -128,7 +129,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 3 |
-| `Libs/SFOLib/Source/guiWidget` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
 | `Libs/SFOLib/Source/man` | 8 | 3 |
 | `Libs/SFOLib/Source/MemCard` | 4 | 3 |
@@ -144,6 +144,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/WaterFx` | 3 | 3 |
 | `Libs/SFOLib/Source/gameobj` | 6 | 2 |
 | `Libs/SFOLib/Source/guiManager` | 6 | 2 |
+| `Libs/SFOLib/Source/guiWidget` | 4 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
 | `Libs/SFOLib/Source/materialProperties` | 4 | 2 |
 | `Libs/SFOLib/Source/MovieSubtitles` | 4 | 2 |
@@ -435,7 +436,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### Libs/SFOLib/Source/guiWidget
 
 - `src/Libs/SFOLib/Source/guiWidget.c`
-- `src/Libs/SFOLib/Source/guiWidget_3.c`
 - `src/Libs/SFOLib/Source/guiWidget_2.c`
 
 ### Libs/SFOLib/Source/interface_manager

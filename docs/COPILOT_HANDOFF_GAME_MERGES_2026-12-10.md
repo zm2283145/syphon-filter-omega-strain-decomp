@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## libcdvd parts joined (claude-merge-7)
+
+lib/libcdvd: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## libgraph parts joined (claude-merge-7)
 
 lib/libgraph: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

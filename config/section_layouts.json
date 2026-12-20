@@ -4623,5 +4623,13 @@
       "@27",
       "@28"
     ]
+  },
+  "lib/libcdvd/libcdvd_4": {
+    "merge_data/d_00487980": [
+      "D_00487980"
+    ],
+    "merge_data/d_00498D20": [
+      "section:7:.rodata"
+    ]
   }
 }

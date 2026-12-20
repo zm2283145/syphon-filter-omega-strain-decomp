@@ -984,8 +984,6 @@
   "lib/libkernl/libkernl_21": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_22": "ee-gcc2.9-991111",
   "lib/libcdvd/libcdvd": "ee-gcc2.9-991111-as296",
-  "lib/libcdvd/libcdvd_5": "ee-gcc2.9-991111",
-  "lib/libcdvd/libcdvd_6": "ee-gcc2.9-991111-as296",
   "lib/libc/libc": "ee-gcc2.96-G0",
   "lib/libc/libc_2": "ee-gcc2.96-G0",
   "lib/libc/libc_4": "ee-gcc2.96",
@@ -1488,5 +1486,6 @@
   "SFOGame/Source/gameCamera_2": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd": "cwps2-3.0b38",
-  "lib/libgraph/libgraph_8": "ee-gcc2.9-991111"
+  "lib/libgraph/libgraph_8": "ee-gcc2.9-991111",
+  "lib/libcdvd/libcdvd_4": "ee-gcc2.9-991111-as296"
 }

@@ -1,18 +1,127 @@
 /*
- * lib/libcdvd: 9 files, 00119180-00119CD8
+ * lib/libcdvd: 11 files, 00118FA0-00119180
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00119180 */
-extern int D_004878A8;
+/* merge_units: begin func_00118FA0 */
+#if 0 /* merge_units */
+extern volatile int D_00487890;
+#endif /* merge_units */
+extern char D_00487890 []; /* merge_units */
+#define D_00487890 (*(volatile int*)&D_00487890) /* merge_units */
+
+extern char D_00489400[];
+extern int scePrintf(const char *, ...);
+extern int sceSifCheckStatRpc(void *);
+extern void DelayThread(int);
+
+int sceCdSyncS(int mode)
+{
+    if (mode == 0) {
+        if (D_00487890 > 0) scePrintf("S cmd wait
+");
+        while (sceSifCheckStatRpc(D_00489400)) DelayThread(0xFA0);
+        return 0;
+    }
+    return sceSifCheckStatRpc(D_00489400);
+}
+#undef D_00487890 /* merge_units */
+/* merge_units: end func_00118FA0 */
+
+/* merge_units: begin func_00119010 */
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+#if 0 /* merge_units */
+extern int D_00487890;
+#endif /* merge_units */
+#define D_00487890 (*(int*)&D_00487890) /* merge_units */
+
+
+#if 0 /* merge_units */
 extern volatile int D_004878AC;
+#endif /* merge_units */
+extern char D_004878AC []; /* merge_units */
+#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
+
+extern int D_00487898;
+extern int D_004878CC;
+extern int D_004E9D18;
+extern int D_004E9D20;
+#if 0 /* merge_units */
+extern RpcCd D_00489400;
+#endif /* merge_units */
+extern char D_00489400 []; /* merge_units */
+#define D_00489400 (*(RpcCd*)&D_00489400) /* merge_units */
+
+
+extern char D_00498D30[];
+extern char D_00498D58[];
+extern void cmd_sem_init(void);
+extern int PollSema(int);
+extern int SignalSema(int);
+extern int ReferThreadStatus(int, void *);
+#if 0 /* merge_units */
+extern int sceCdSyncS(int);
+#endif /* merge_units */
+#define sceCdSyncS(a0) (sceCdSyncS((a0))) /* merge_units */
+
+
+extern void sceSifInitRpc(int);
+extern int sceSifBindRpc(RpcCd *cd, unsigned int id, int mode);
+
+int _sceCd_scmd_prechk(int cmd)
+{
+    int i;
+    cmd_sem_init();
+    if (D_004878AC != PollSema(D_004878AC)) {
+        if (D_00487890 > 0) scePrintf(D_00498D30, cmd, D_00487898);
+        return 0;
+    }
+    D_00487898 = cmd;
+    ReferThreadStatus(D_004E9D18, &D_004E9D20);
+    if (sceCdSyncS(1)) {
+        SignalSema(D_004878AC);
+        return 0;
+    }
+    sceSifInitRpc(0);
+    if (D_004878CC >= 0) return 1;
+    while (1) {
+        if (sceSifBindRpc(&D_00489400, 0x80000593, 0) < 0) {
+            if (D_00487890 > 0) scePrintf(D_00498D58);
+            i = 0x100000;
+            while (i--) ;
+            continue;
+        }
+        if (D_00489400.serve != 0) break;
+        i = 0x100000;
+        while (i--) ;
+    }
+    D_004878CC = 0;
+    return 1;
+}
+#undef D_00487890 /* merge_units */
+#undef D_004878AC /* merge_units */
+#undef D_00489400 /* merge_units */
+#undef sceCdSyncS /* merge_units */
+/* merge_units: end func_00119010 */
+
+/* merge_units: begin func_00119180 */
+#if 0 /* merge_units */
+extern int D_004878A8;
+#endif /* merge_units */
+extern char D_004878A8 []; /* merge_units */
+#define D_004878A8 (*(int*)&D_004878A8) /* merge_units */
+
+#if 0 /* merge_units */
+extern volatile int D_004878AC;
+#endif /* merge_units */
+#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
+
 extern char D_00487900[];
 char D_00487980[0x1000] = { 0 };
 extern char D_00488A50[];
 extern char D_00488A80[];
 extern char D_00488EC0[];
-extern char D_00489400[];
 int _sceCdSC(int cmd,int *out){
  int v;
  if(cmd!=0x8001){
@@ -32,11 +141,18 @@ int _sceCdSC(int cmd,int *out){
  }else v=D_004878A8;
  *out=v; done: return 1;
 }
+#undef D_004878A8 /* merge_units */
+#undef D_004878AC /* merge_units */
 /* merge_units: end func_00119180 */
 
 /* merge_units: begin func_00119230 */
-typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+#define D_004878A8 (*(int*)&D_004878A8) /* merge_units */
+
+#if 0 /* merge_units */
 extern int D_00487890;
+#endif /* merge_units */
+#define D_00487890 (*(int*)&D_00487890) /* merge_units */
+
 extern int D_004878A4;
 extern int D_004878A0;
 #if 0 /* merge_units */
@@ -44,39 +160,40 @@ extern int D_004878AC;
 #endif /* merge_units */
 #define D_004878AC (*(int*)&D_004878AC) /* merge_units */
 
+
 extern volatile int D_004878B8;
 extern int D_004878BC;
 extern int D_004878C0;
 extern int D_004878C4;
 extern int D_004878C8;
-extern int D_004878CC;
 extern int D_004878D0;
 extern int D_004878D4;
-extern int D_004E9D18;
 extern RpcCd D_004E9F28;
 extern int D_004E9F80;
 #if 0 /* merge_units */
 extern int D_00488A80[];
 #endif /* merge_units */
-#define D_00488A80 ((int*)&D_00488A80) /* merge_units */
+extern char D_00488A80 []; /* merge_units */
+#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+
 
 extern char D_00498D70[];
 extern char D_00498D90[];
+#if 0 /* merge_units */
 extern int sceCdSyncS(int);
-extern void sceSifInitRpc(int);
+#endif /* merge_units */
+#define sceCdSyncS(a0) (sceCdSyncS((a0))) /* merge_units */
+
 extern int GetThreadId(void);
 extern void sceSifWriteBackDCache(void *, int);
 extern void cdvd_exit(void);
-extern void cmd_sem_init(void);
 extern int PowerOffCB(void);
-extern int sceSifBindRpc(RpcCd *cd, unsigned int id, int mode);
 #if 0 /* merge_units */
 extern int sceSifCallRpc(RpcCd *, int, int, void *, int, void *, int, void *, void *);
 #endif /* merge_units */
 int sceSifCallRpc(void* cd, int fno, int mode, void* send, int ssize, void* recv, int rsize, void* endf, void* endp); /* merge_units */
 #define sceSifCallRpc(a0, a1, a2, a3, a4, a5, a6, a7, a8) (sceSifCallRpc((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8))) /* merge_units */
 
-extern int scePrintf(const char *, ...);
 
 /* libcdvd: binds the init RPC and reads the IOP module's version reply.
  * The busy flag (D_004878A4) and the read mode (D_004878B8) are volatile;
@@ -160,12 +277,18 @@ int sceCdInit(int mode)
     }
     return ver;
 }
+#undef D_004878A8 /* merge_units */
+#undef D_00487890 /* merge_units */
 #undef D_004878AC /* merge_units */
 #undef D_00488A80 /* merge_units */
+#undef sceCdSyncS /* merge_units */
 #undef sceSifCallRpc /* merge_units */
 /* merge_units: end func_00119230 */
 
 /* merge_units: begin func_00119510 */
+#define sceCdSyncS(a0) (sceCdSyncS((a0))) /* merge_units */
+#define D_00487890 (*(int*)&D_00487890) /* merge_units */
+#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
 extern RpcCd D_004E9F50;
 /* asm label: same symbol, but changes gcse's name hash so the hi-part pseudos
    are numbered as in the original build (priority tie-break) */
@@ -173,26 +296,23 @@ extern int D_004E9F90 __asm__("D_004E9F90");
 #if 0 /* merge_units */
 extern int D_00488A80[];
 #endif /* merge_units */
-#define D_00488A80 ((int*)&D_00488A80) /* merge_units */
+#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+
 
 extern char D_00498DA0[];
 extern char D_00498DB8[];
 extern char D_00498DD8[];
-extern int PollSema(int);
-extern int SignalSema(int);
-#if 0 /* merge_units */
-extern void sceSifInitRpc(int);
-#endif /* merge_units */
-#define sceSifInitRpc(a0) (sceSifInitRpc((unsigned int)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern int sceSifCallRpc(RpcCd *, int, int, void *, int, void *, int, void *, void *);
 #endif /* merge_units */
 #define sceSifCallRpc(a0, a1, a2, a3, a4, a5, a6, a7, a8) (sceSifCallRpc((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void scePrintf(const char *, ...);
 #endif /* merge_units */
+
 
 
 /* busy-wait; the nop has no C equivalent */
@@ -234,12 +354,15 @@ int sceCdDiskReady_old(int mode)
     SignalSema(D_004878AC);
     return ret;
 }
+#undef sceCdSyncS /* merge_units */
+#undef D_00487890 /* merge_units */
+#undef D_004878AC /* merge_units */
 #undef D_00488A80 /* merge_units */
-#undef sceSifInitRpc /* merge_units */
 #undef sceSifCallRpc /* merge_units */
 /* merge_units: end func_00119510 */
 
 /* merge_units: begin func_00119708 */
+#define D_00487890 (*(int*)&D_00487890) /* merge_units */
 extern volatile int D_004878B0;
 extern int D_004E9F90;
 extern int D_00489300[];
@@ -249,19 +372,17 @@ extern int sceCdDiskReady_old(int);
 #endif /* merge_units */
 #define sceCdDiskReady_old(a0) (sceCdDiskReady_old((a0))) /* merge_units */
 
-#if 0 /* merge_units */
-extern void sceSifInitRpc(int);
-#endif /* merge_units */
-#define sceSifInitRpc(a0) (sceSifInitRpc((unsigned int)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern int sceSifCallRpc(RpcCd *, int, int, void *, int, void *, int, void *, void *);
 #endif /* merge_units */
 #define sceSifCallRpc(a0, a1, a2, a3, a4, a5, a6, a7, a8) (sceSifCallRpc((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void scePrintf(const char *, ...);
 #endif /* merge_units */
+
 
 
 /* busy-wait; the nop has no C equivalent */
@@ -308,12 +429,13 @@ int sceCdDiskReady(int mode)
     SignalSema(D_004878B0);
     return ret;
 }
+#undef D_00487890 /* merge_units */
 #undef sceCdDiskReady_old /* merge_units */
-#undef sceSifInitRpc /* merge_units */
 #undef sceSifCallRpc /* merge_units */
 /* merge_units: end func_00119708 */
 
 /* merge_units: begin func_00119910 */
+#define D_00487890 (*(int*)&D_00487890) /* merge_units */
 typedef struct CdRMode {
     unsigned char trycount;
     unsigned char spindlctrl;
@@ -338,17 +460,21 @@ extern volatile int D_004878A8;
 #endif /* merge_units */
 #define D_004878A8 (*(volatile int*)&D_004878A8) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int D_00487980[];
 #endif /* merge_units */
-#define D_00487980 ((int*)&D_00487980) /* merge_units */
+#define D_00487980 (*(int (*)[])&D_00487980) /* merge_units */
+
 
 extern int D_00488980[];
 extern int D_00488A40[];
 #if 0 /* merge_units */
 extern RpcCd D_00488A50;
 #endif /* merge_units */
+extern char D_00488A50 []; /* merge_units */
 #define D_00488A50 (*(RpcCd*)&D_00488A50) /* merge_units */
+
 
 extern char D_00498E08[];
 extern char D_00498E20[];
@@ -360,9 +486,11 @@ extern int sceSifCallRpc(RpcCd *, int, int, void *, int, void *, int, void *, vo
 #endif /* merge_units */
 #define sceSifCallRpc(a0, a1, a2, a3, a4, a5, a6, a7, a8) (sceSifCallRpc((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void scePrintf(const char *, ...);
 #endif /* merge_units */
+
 
 
 int sceCdRead(int lsn, int sectors, void *buf, CdRMode *mode)
@@ -421,6 +549,7 @@ int sceCdRead(int lsn, int sectors, void *buf, CdRMode *mode)
     }
     return 1;
 }
+#undef D_00487890 /* merge_units */
 #undef D_004878A8 /* merge_units */
 #undef D_00487980 /* merge_units */
 #undef D_00488A50 /* merge_units */
@@ -431,14 +560,20 @@ int sceCdRead(int lsn, int sectors, void *buf, CdRMode *mode)
 #if 0 /* merge_units */
 extern int D_00488A80[];
 #endif /* merge_units */
-#define D_00488A80 ((int*)&D_00488A80) /* merge_units */
+#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int D_004878AC;
 #endif /* merge_units */
 #define D_004878AC (*(int*)&D_004878AC) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern int _sceCd_scmd_prechk(int);
+#endif /* merge_units */
+#define _sceCd_scmd_prechk(a0) (_sceCd_scmd_prechk((a0))) /* merge_units */
+
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *endf, void *endp);
 
 int sceCdGetDiskType(void)
@@ -455,18 +590,22 @@ int sceCdGetDiskType(void)
 }
 #undef D_00488A80 /* merge_units */
 #undef D_004878AC /* merge_units */
+#undef _sceCd_scmd_prechk /* merge_units */
 /* merge_units: end func_00119AF0 */
 
 /* merge_units: begin func_00119B88 */
+#define _sceCd_scmd_prechk(a0) (_sceCd_scmd_prechk((a0))) /* merge_units */
 #if 0 /* merge_units */
 extern int D_00488A80[];
 #endif /* merge_units */
-#define D_00488A80 ((int*)&D_00488A80) /* merge_units */
+#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int D_004878AC;
 #endif /* merge_units */
 #define D_004878AC (*(int*)&D_004878AC) /* merge_units */
+
 
 
 int sceCdGetError(void)
@@ -481,15 +620,19 @@ int sceCdGetError(void)
     SignalSema(D_004878AC);
     return r;
 }
+#undef _sceCd_scmd_prechk /* merge_units */
 #undef D_00488A80 /* merge_units */
 #undef D_004878AC /* merge_units */
 /* merge_units: end func_00119B88 */
 
 /* merge_units: begin func_00119C20 */
+#define _sceCd_scmd_prechk(a0) (_sceCd_scmd_prechk((a0))) /* merge_units */
+#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
 #if 0 /* merge_units */
 extern int D_00488A80[];
 #endif /* merge_units */
-#define D_00488A80 ((int*)&D_00488A80) /* merge_units */
+#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+
 
 
 int sceCdBreak(void)
@@ -507,19 +650,24 @@ int sceCdBreak(void)
     SignalSema(D_004878AC);
     return r;
 }
+#undef _sceCd_scmd_prechk /* merge_units */
+#undef D_004878AC /* merge_units */
 #undef D_00488A80 /* merge_units */
 /* merge_units: end func_00119C20 */
 
 /* merge_units: begin func_00119CD8 */
+#define _sceCd_scmd_prechk(a0) (_sceCd_scmd_prechk((a0))) /* merge_units */
 #if 0 /* merge_units */
 extern int D_00488A80[];
 #endif /* merge_units */
-#define D_00488A80 ((int*)&D_00488A80) /* merge_units */
+#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern int D_004878AC;
 #endif /* merge_units */
 #define D_004878AC (*(int*)&D_004878AC) /* merge_units */
+
 
 #define UNCACHED(p) (*(int *)((unsigned int)(p) | 0x20000000))
 int sceCdPowerOff(int *out)
@@ -535,6 +683,7 @@ int sceCdPowerOff(int *out)
     SignalSema(D_004878AC);
     return r;
 }
+#undef _sceCd_scmd_prechk /* merge_units */
 #undef D_00488A80 /* merge_units */
 #undef D_004878AC /* merge_units */
 /* merge_units: end func_00119CD8 */

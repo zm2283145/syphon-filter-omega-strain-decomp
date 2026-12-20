@@ -333,8 +333,6 @@
   "main/func_002F5150": "cwps2-3.0b38",
   "lib/func_002BACB8": "ee-gcc2.96",
   "lib/func_002BAD00": "ee-gcc2.96",
-  "lib/libgraph/libgraph_102EB8": "ee-gcc2.9-991111",
-  "lib/libgraph/libgraph_103228": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_10DA58": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_10DB98": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_115A48": "ee-gcc2.9-991111",
@@ -1489,5 +1487,6 @@
   "SFOGame/Source/humanCollision_2": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_2": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_2": "cwps2-3.0b38",
-  "Libs/989snd/ee/989snd": "cwps2-3.0b38"
+  "Libs/989snd/ee/989snd": "cwps2-3.0b38",
+  "lib/libgraph/libgraph_8": "ee-gcc2.9-991111"
 }

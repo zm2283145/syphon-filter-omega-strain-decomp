@@ -57,6 +57,7 @@
 | SFOGame_Source_gameCamera | 268 | 209 | 59 | 469 | 201 |
 | SFOGame_Source_scriptUtils | 268 | 209 | 59 | 468 | 200 |
 | Libs_989snd_ee_989snd | 268 | 209 | 59 | 468 | 200 |
+| lib_libgraph | 268 | 209 | 59 | 468 | 200 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 

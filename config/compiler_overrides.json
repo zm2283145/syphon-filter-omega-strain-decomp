@@ -1217,7 +1217,6 @@
   "SFOGame/Source/WaterFx_2": "cwps2-3.0b38",
   "lib/medius/medius_112": "ee-gcc2.96",
   "Libs/SFOLib/Source/animtexman": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObjectMgr_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObjectMgr_2": "cwps2-3.0b38",
   "SFOGame/Source/game_9": "cwps2-3.0b38",
   "SFOGame/Source/path_3": "cwps2-3.0b38",
@@ -1467,5 +1466,6 @@
   "Libs/SFOLib/Source/particle_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_3": "cwps2-3.0b38",
   "SFOGame/Source/WaterFx": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38"
 }

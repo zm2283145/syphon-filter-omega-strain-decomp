@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## NetObjectMgr parts joined (claude-merge-7)
+
+Libs/SFOLib/Source/NetObjectMgr: 2 source files changed by merge_units (--permute-locals 120); see the commit body.
+
 ## interface_model parts joined (claude-merge-7)
 
 Libs/SFOLib/Source/interface_model: 3 source files changed by merge_units (--permute-locals 120); see the commit body.

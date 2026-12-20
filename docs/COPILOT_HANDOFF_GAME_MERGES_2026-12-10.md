@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## humanAnimData parts joined (claude-merge-7)
+
+SFOGame/Source/humanAnimData: 137 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## Loose template tails moved into their modules (claude-merge-7)
 
 Top-level src/main/func_*.c units that are the template/inline tail of an

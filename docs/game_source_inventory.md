@@ -79,6 +79,7 @@
 | SFOGame_Source_hudTargets | 268 | 214 | 54 | 448 | 180 |
 | SFOGame_Source_SpecFxDefs | 268 | 214 | 54 | 443 | 175 |
 | Loose main/func_ tails moved | 268 | 198 | 70 | 718 | 450 |
+| SFOGame_Source_humanAnimData | 268 | 198 | 70 | 619 | 351 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -92,7 +93,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 112 | 40 | 516 |
+| SFOGame | 112 | 40 | 417 |
 | SFOLib | 74 | 26 | 181 |
 | SFOLobby | 12 | 4 | 21 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -112,9 +113,9 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
-| `SFOGame/Source/humanAnimData` | 7 | 122 |
 | `SFOGame/Source/gameCamera` | 7 | 76 |
 | `SFOGame/Source/human` | 55 | 28 |
+| `SFOGame/Source/humanAnimData` | 7 | 23 |
 | `SFOGame/Source/npc` | 15 | 17 |
 | `Libs/SFOLib/Source/collision` | 10 | 16 |
 | `SFOGame/Source/game` | 28 | 15 |
@@ -895,124 +896,25 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/humanAnimData_2.c`
 - `src/SFOGame/Source/humanAnimData_5.c`
 - `src/SFOGame/Source/humanAnimData_10.c`
-- `src/SFOGame/Source/humanAnimData/func_00209810.c`
-- `src/SFOGame/Source/humanAnimData/func_00209870.c`
-- `src/SFOGame/Source/humanAnimData/func_00209880.c`
-- `src/SFOGame/Source/humanAnimData/func_002098B0.c`
-- `src/SFOGame/Source/humanAnimData/func_002098D0.c`
-- `src/SFOGame/Source/humanAnimData/func_00209920.c`
-- `src/SFOGame/Source/humanAnimData/func_00209940.c`
-- `src/SFOGame/Source/humanAnimData/func_00209950.c`
-- `src/SFOGame/Source/humanAnimData/func_00209980.c`
-- `src/SFOGame/Source/humanAnimData/func_002099B0.c`
-- `src/SFOGame/Source/humanAnimData/func_002099C0.c`
-- `src/SFOGame/Source/humanAnimData/func_002099F0.c`
-- `src/SFOGame/Source/humanAnimData/func_00209A20.c`
-- `src/SFOGame/Source/humanAnimData/func_00209D70.c`
-- `src/SFOGame/Source/humanAnimData/func_00209E20.c`
-- `src/SFOGame/Source/humanAnimData/func_00209E50.c`
-- `src/SFOGame/Source/humanAnimData/func_00209EB0.c`
-- `src/SFOGame/Source/humanAnimData/func_00209EE0.c`
-- `src/SFOGame/Source/humanAnimData/func_00209F00.c`
-- `src/SFOGame/Source/humanAnimData/func_00209F30.c`
-- `src/SFOGame/Source/humanAnimData/func_00209F50.c`
-- `src/SFOGame/Source/humanAnimData/func_00209F60.c`
-- `src/SFOGame/Source/humanAnimData/func_00209F70.c`
-- `src/SFOGame/Source/humanAnimData/func_00209FF0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A010.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A020.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A050.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A080.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A540.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A560.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A5D0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A5F0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A610.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A630.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A650.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A670.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A690.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A700.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A720.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A790.c`
-- `src/SFOGame/Source/humanAnimData/func_0020A910.c`
-- `src/SFOGame/Source/humanAnimData/func_0020ADD0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020ADF0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AE60.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AE80.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AEA0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AEC0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AEE0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AF50.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AF70.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AF80.c`
-- `src/SFOGame/Source/humanAnimData/func_0020AFC0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B000.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B050.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B060.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B080.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B0F0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B180.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B190.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B1B0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B220.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B270.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B2F0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B310.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B320.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B350.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B370.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B380.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B3B0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B3C0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B3E0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B3F0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020B570.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BA30.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BA50.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BAC0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BAE0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BB00.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BB20.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BB40.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BBB0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BBD0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BBE0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BC20.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BC90.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BCA0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BCC0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BD30.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BD90.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BDE0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BE20.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BEB0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BF00.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BF10.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BF40.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BF60.c`
-- `src/SFOGame/Source/humanAnimData/func_0020BFD0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C020.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C080.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C0D0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C110.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C1B0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C1D0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C1E0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C210.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C230.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C240.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C270.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C280.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C290.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C2A0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C420.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C4C0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C5A0.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C640.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C670.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C790.c`
-- `src/SFOGame/Source/humanAnimData/func_0020C840.c`
+- `src/SFOGame/Source/humanAnimData_3.c`
+- `src/SFOGame/Source/humanAnimData_4.c`
+- `src/SFOGame/Source/humanAnimData_6.c`
+- `src/SFOGame/Source/humanAnimData_7.c`
+- `src/SFOGame/Source/humanAnimData_8.c`
+- `src/SFOGame/Source/humanAnimData_9.c`
+- `src/SFOGame/Source/humanAnimData_11.c`
+- `src/SFOGame/Source/humanAnimData_12.c`
+- `src/SFOGame/Source/humanAnimData_13.c`
+- `src/SFOGame/Source/humanAnimData_14.c`
+- `src/SFOGame/Source/humanAnimData_15.c`
+- `src/SFOGame/Source/humanAnimData_16.c`
+- `src/SFOGame/Source/humanAnimData_17.c`
+- `src/SFOGame/Source/humanAnimData_18.c`
+- `src/SFOGame/Source/humanAnimData_19.c`
+- `src/SFOGame/Source/humanAnimData_20.c`
+- `src/SFOGame/Source/humanAnimData_21.c`
+- `src/SFOGame/Source/humanAnimData_22.c`
+- `src/SFOGame/Source/humanAnimData_23.c`
 
 ### SFOGame/Source/humanCollision
 

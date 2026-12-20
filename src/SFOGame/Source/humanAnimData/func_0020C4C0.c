@@ -1,5 +1,0 @@
-#include "types.h"
-#include "o1_tree_dtor.h"
-#pragma optimization_level 1
-DEFINE_O1_TREE_DTOR(std_vector_deleter_cSkaBlendSequenceItem_dtor, std_vector_deleter_cSkaBlendSequenceItem_clear, std_vector_deleter_cSkaBlendSequenceItem_data_void, std_vector_deleter_cSkaBlendSequenceItem_alloc_void_2, std_vector_deleter_cSkaBlendSequenceItem_cap_void, cAllocator_cSkaBlendSequenceItem_deallocate)
-#pragma optimization_level reset

@@ -1,7 +1,0 @@
-#include "types.h"
-#include "o1_vector_reserve.h"
-
-#pragma push
-#pragma optimization_level 1
-DEFINE_O1_VECTOR_RESERVE(std_vector_imp_cSkaTransBLEND_reserve, 0x24, D_004A3ED0, std_vector_imp_cSkaTransBLEND_capacity, std_vector_imp_cSkaTransBLEND_max_size, std_msl_error, std_vector_deleter_cSkaTransBLEND_alloc_void, std_vector_deleter_cSkaTransBLEND_ctor_cAllocatorR, cAllocator_cSkaTransBLEND_allocate, std_vector_deleter_cSkaTransBLEND_data_void, std_vector_deleter_cSkaTransBLEND_cap_void, std_vector_imp_cSkaTransBLEND_begin_void, std_vector_imp_cSkaTransBLEND_end_void, cAllocator_cSkaTransBLEND_construct, std_vector_deleter_cSkaTransBLEND_swap, std_vector_deleter_cSkaTransBLEND_dtor)
-#pragma pop

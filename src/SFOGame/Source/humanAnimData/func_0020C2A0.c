@@ -1,7 +1,0 @@
-#include "types.h"
-#include "o1_vector_reserve.h"
-
-#pragma push
-#pragma optimization_level 1
-DEFINE_O1_VECTOR_RESERVE(std_vector_imp_cSkaSwitchItem_reserve, 0x14, D_004A3ED0, std_vector_imp_cSkaSwitchItem_capacity, std_vector_imp_cSkaSwitchItem_max_size, std_msl_error, std_vector_deleter_cSkaSwitchItem_alloc_void, std_vector_deleter_cSkaSwitchItem_ctor_cAllocatorR, cAllocator_cSkaSwitchItem_allocate, std_vector_deleter_cSkaSwitchItem_data, std_vector_deleter_cSkaSwitchItem_cap_void, std_vector_imp_cSkaSwitchItem_begin, std_vector_imp_cSkaSwitchItem_end, cAllocator_cSkaSwitchItem_construct, std_vector_deleter_cSkaSwitchItem_swap, std_vector_deleter_cSkaSwitchItem_dtor)
-#pragma pop

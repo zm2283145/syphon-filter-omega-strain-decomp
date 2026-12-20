@@ -556,7 +556,6 @@
   "lib/medius/medius_316170": "ee-gcc2.96-G0",
   "main/sinit/StaticInit_playerControls": "cwps2-3.0b38",
   "lib/medius/medius_30FF20": "ee-gcc2.96-G0",
-  "Libs/SFOLib/Source/mp_vobuf/func_003F6480": "cwps2-3.0b38",
   "main/sinit/StaticInit_weapon": "cwps2-3.0b38",
   "main/sinit/StaticInit_SpecFxDefs": "cwps2-3.0b38",
   "lib/medius/medius_318C60": "ee-gcc2.96",
@@ -695,7 +694,6 @@
   "lib/func_002FE240": "ee-gcc2.96-G0",
   "main/sinit/StaticInit_bullet": "cwps2-3.0b38",
   "lib/func_002FF4D8": "ee-gcc2.96-G0",
-  "Libs/SFOLib/Source/mp_vobuf/func_003F6180": "cwps2-3.0b38",
   "CW_PS2Support/gcc_wrapper": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Mission": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Servers": "cwps2-3.0b38",
@@ -716,7 +714,6 @@
   "Libs/SFOLib/Source/scriptManager_10": "cwps2-3.0b38",
   "Libs/SFOLib/Source/callback": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_videodec_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/mp_vobuf": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_audiodec": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj_5": "cwps2-3.0b38",
@@ -1396,5 +1393,6 @@
   "SFOGame/Source/GuiScoresEquip_3": "cwps2-3.0b50",
   "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMissionSetup_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiMissionSetup_2": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/mp_vobuf": "cwps2-3.0b38"
 }

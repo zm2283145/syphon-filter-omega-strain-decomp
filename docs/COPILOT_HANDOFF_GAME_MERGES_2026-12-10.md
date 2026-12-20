@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## mp_vobuf parts joined (claude-merge-7)
+
+Libs/SFOLib/Source/mp_vobuf: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## GuiMissionSetup parts joined (claude-merge-7)
 
 SFOGame/Source/GuiMissionSetup: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

@@ -1356,8 +1356,6 @@ segments:
       - [0x2F57E0, c, Libs/SFOLib/Source/mp_videodec_2]
       - [0x2F5D40, c, Libs/SFOLib/Source/mp_videodec_3]
       - [0x2F5E80, c, Libs/SFOLib/Source/mp_vobuf]
-      - [0x2F6180, c, Libs/SFOLib/Source/mp_vobuf/func_003F6180]
-      - [0x2F6480, c, Libs/SFOLib/Source/mp_vobuf/func_003F6480]
       - [0x2F6630, c, Libs/SFOLib/Source/mp_audiodec]
       - [0x2F6FA0, c, Libs/SFOLib/Source/MoviePlayer]
       - [0x2F9520, c, Libs/SFOLib/Source/hoglist]

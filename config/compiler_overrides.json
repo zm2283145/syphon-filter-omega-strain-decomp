@@ -533,7 +533,6 @@
   "main/sinit/StaticInit_tank": "cwps2-3.0b38",
   "main/sinit/StaticInit_AgentData": "cwps2-3.0b38",
   "main/sinit/StaticInit_guiConstants": "cwps2-3.0b38",
-  "lib/medius/medius_317550": "ee-gcc2.96",
   "lib/func_002BB970": "ee-gcc2.96-G0",
   "lib/medius/medius_2E4EA8": "ee-gcc2.96-G0",
   "lib/medius/medius_2E5008": "ee-gcc2.96-G0",
@@ -1049,8 +1048,6 @@
   "lib/medius/medius_63": "ee-gcc2.96",
   "lib/medius/medius_64": "ee-gcc2.96",
   "lib/medius/medius_65": "ee-gcc2.96",
-  "lib/medius/medius_66": "ee-gcc2.96",
-  "lib/medius/medius_67": "ee-gcc2.96",
   "lib/medius/medius_68": "ee-gcc2.96-G0",
   "lib/medius/medius_70": "ee-gcc2.96-G0",
   "lib/medius/medius_71": "ee-gcc2.96-G0",
@@ -1067,7 +1064,6 @@
   "lib/medius/medius_85": "ee-gcc2.96-G0",
   "lib/medius/medius_86": "ee-gcc2.96-G0",
   "lib/medius/medius_87": "ee-gcc2.96-G0",
-  "lib/medius/medius_88": "ee-gcc2.96-G0",
   "lib/medius/medius_90": "ee-gcc2.96-G0",
   "lib/medius/medius_91": "ee-gcc2.96",
   "lib/medius/medius_92": "ee-gcc2.96",
@@ -1231,7 +1227,6 @@
   "SFOGame/Source/tremor": "cwps2-3.0b38",
   "SFOGame/Source/WaterFx": "cwps2-3.0b38",
   "SFOGame/Source/WaterFx_2": "cwps2-3.0b38",
-  "lib/medius/medius_89": "ee-gcc2.96",
   "lib/medius/medius_112": "ee-gcc2.96",
   "Libs/SFOLib/Source/animtexman": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObjectMgr_4": "cwps2-3.0b38",
@@ -1483,5 +1478,7 @@
   "lib/libgcc/libgcc_6": "ee-gcc2.96-G0",
   "Libs/SFOLib/Source/WeaponVisChangeMsg": "cwps2-3.0b38",
   "SFOGame/Source/playerControls": "cwps2-3.0b38",
-  "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38"
+  "SFOGame/Source/GameGOBJ_6": "cwps2-3.0b38",
+  "lib/medius/medius_66": "ee-gcc2.96",
+  "lib/medius/medius_67": "ee-gcc2.96"
 }

@@ -382203,7 +382203,7 @@
   "after_new": []
  },
  {
-  "file": "src/lib/medius/medius_89.c",
+  "file": "src/lib/medius/medius_67.c",
   "line": 2,
   "before": [
    "/*"
@@ -382212,34 +382212,34 @@
    " * lib/medius: 5 files, 003179A8-00317D08"
   ],
   "new": [
-   " * lib/medius: 5 files, 00317138-003171A8"
+   " * lib/medius: 11 files, 00317020-00317550"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_003179A8 */",
-   "typedef struct Obj {"
+   "/* merge_units: begin medius_317020 */",
+   "const float D_004B35D0[64] = { -2.678465f, -1.822714f, -1.383686f, -1.07363594f, -0.759582f, -0.46916798f, -0.192989991f, 0.096286f, 0.337326f, 0.55046297f, 0.74868095f, 0.963381f, 1.187827f, 1.411052f, 1.66342f, 1.9263549f, 2.17184f, 2.351791f, 2.5169468f, 2.6869388f, 2.849196f, 3.016487f, 3.19497f, 3.3850079f, 3.5813649f, 3.771962f, 3.9438348f, 4.1186748f, 4.296628f, 4.4657097f, 4.633854f, 4.822886f, 4.9861837f, 5.16135f, 5.3268447f, 5.5057216f, 5.670964f, 5.834819f, 6.0047956f, 6.1615577f, 6.3285037f, 6.491194f, 6.65538f, 6.831382f, 7.0066348f, 7.188119f, 7.3640337f, 7.5506077f, 7.728819f, 7.9082847f, 8.0859871f, 8.268371f, 8.4579964f, 8.652258f, 8.8719311f, 9.103826f, 9.339993f, 9.589082f, 9.85761f, 10.1507082f, 10.4537764f, 10.81271f, 11.2283183f, 11.7259741f };"
   ],
   "after_new": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin medius_317138 */",
-   "extern float D_004B36D0[];"
+   "/* merge_units: begin medius_317020 */",
+   "const float D_004B35D0[64] = { -2.678465f, -1.822714f, -1.383686f, -1.07363594f, -0.759582f, -0.46916798f, -0.192989991f, 0.096286f, 0.337326f, 0.55046297f, 0.74868095f, 0.963381f, 1.187827f, 1.411052f, 1.66342f, 1.9263549f, 2.17184f, 2.351791f, 2.5169468f, 2.6869388f, 2.849196f, 3.016487f, 3.19497f, 3.3850079f, 3.5813649f, 3.771962f, 3.9438348f, 4.1186748f, 4.296628f, 4.4657097f, 4.633854f, 4.822886f, 4.9861837f, 5.16135f, 5.3268447f, 5.5057216f, 5.670964f, 5.834819f, 6.0047956f, 6.1615577f, 6.3285037f, 6.491194f, 6.65538f, 6.831382f, 7.0066348f, 7.188119f, 7.3640337f, 7.5506077f, 7.728819f, 7.9082847f, 8.0859871f, 8.268371f, 8.4579964f, 8.652258f, 8.8719311f, 9.103826f, 9.339993f, 9.589082f, 9.85761f, 10.1507082f, 10.4537764f, 10.81271f, 11.2283183f, 11.7259741f };"
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 7,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 55,
   "before": [
-   "/*",
-   " * lib/medius: 5 files, 00317138-003171A8",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "    }",
+   "    if ((((float*)D_004B36D0)[best] - b) * (((float*)D_004B36D0)[best] - b) < (a - b) * (a - b)) hi = 1;",
+   "    return best + hi * 8;",
+   "}",
+   "/* merge_units: end func_003170A8 */",
    ""
   ],
   "old": [
@@ -382260,17 +382260,19 @@
   ],
   "new": [
    "/* merge_units: begin medius_317138 */",
-   "extern float D_004B36D0[];",
-   "extern float ScalarLUT(float *tbl, int n, int idx, float x);",
+   "#define D_004B36D0 D_004B36D0__mu_medius_317138 /* merge_units */",
+   "extern float D_004B36D0[] __asm__(\"D_004B36D0\");",
+   "#define ScalarLUT ScalarLUT__mu_medius_317138 /* merge_units */",
+   "extern float ScalarLUT(float *tbl, int n, int idx, float x) __asm__(\"ScalarLUT\");",
    "void UnQuanPvSC3(int v, float *a, float *b, float x)"
   ],
   "after": [
    "{",
-   "    Obj *o;",
-   "    if (pp == 0) return 1;",
-   "    *pp = 0;",
-   "    o = D_004E1D34(1, sizeof(Obj));",
-   "    if (o == 0) return 1;"
+   "    int hi = v & 8;",
+   "    float r = ScalarLUT(D_004B36D0, 8, v - hi, x);",
+   "    *b = r;",
+   "    if (hi == 0) *a = x;",
+   "    else *a = r;"
   ],
   "after_new": [
    "{",
@@ -382282,13 +382284,13 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 12,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 62,
   "before": [
-   "",
-   "/* merge_units: begin medius_317138 */",
-   "extern float D_004B36D0[];",
-   "extern float ScalarLUT(float *tbl, int n, int idx, float x);",
+   "#define D_004B36D0 D_004B36D0__mu_medius_317138 /* merge_units */",
+   "extern float D_004B36D0[] __asm__(\"D_004B36D0\");",
+   "#define ScalarLUT ScalarLUT__mu_medius_317138 /* merge_units */",
+   "extern float ScalarLUT(float *tbl, int n, int idx, float x) __asm__(\"ScalarLUT\");",
    "void UnQuanPvSC3(int v, float *a, float *b, float x)",
    "{"
   ],
@@ -382328,31 +382330,31 @@
   ],
   "after": [
    "}",
+   "#undef D_004B36D0 /* merge_units */",
+   "#undef ScalarLUT /* merge_units */",
    "/* merge_units: end func_003179A8 */",
    "",
-   "/* merge_units: begin func_00317AC0 */",
-   "typedef struct Obj7AC0 { void *p0; char a4[0xC]; char a10[4]; char a14[4]; char a18[0x30]; void *buf; } Obj7AC0;",
-   "extern void (*D_004E1D38)(void *p);"
+   "/* merge_units: begin func_00317AC0 */"
   ],
   "after_new": [
    "}",
+   "#undef D_004B36D0 /* merge_units */",
+   "#undef ScalarLUT /* merge_units */",
    "/* merge_units: end medius_317138 */",
    "",
-   "/* merge_units: begin func_003171A8 */",
-   "typedef struct Out71A8 { int x0; int x4; int x8; int xC[3]; } Out71A8;",
-   "typedef struct St71A8 { char pad[0x38]; float f38; float f3C; } St71A8;"
+   "/* merge_units: begin func_003171A8 */"
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 18,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 70,
   "before": [
-   "    int hi = v & 8;",
-   "    float r = ScalarLUT(D_004B36D0, 8, v - hi, x);",
    "    *b = r;",
    "    if (hi == 0) *a = x;",
    "    else *a = r;",
-   "}"
+   "}",
+   "#undef D_004B36D0 /* merge_units */",
+   "#undef ScalarLUT /* merge_units */"
   ],
   "old": [
    "/* merge_units: end func_003179A8 */"
@@ -382378,13 +382380,13 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 20,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 72,
   "before": [
-   "    *b = r;",
-   "    if (hi == 0) *a = x;",
    "    else *a = r;",
    "}",
+   "#undef D_004B36D0 /* merge_units */",
+   "#undef ScalarLUT /* merge_units */",
    "/* merge_units: end medius_317138 */",
    ""
   ],
@@ -382405,10 +382407,8 @@
    "typedef struct St71A8 { char pad[0x38]; float f38; float f3C; } St71A8;",
    "typedef struct Prm71A8 { float f0; float f4; float f8; float fC; float f10; int x14[3]; } Prm71A8;",
    "extern int QuanPvSC3(float a, float b, float c);",
-   "#if 0 /* merge_units */",
-   "extern void UnQuanPvSC3(float x, int v, float *a, float *b);",
-   "#endif /* merge_units */",
-   "#define UnQuanPvSC3 ((void(*) (float x, int v, float* a, float* b))UnQuanPvSC3) /* merge_units */",
+   "#define UnQuanPvSC3 UnQuanPvSC3__mu_func_003171A8 /* merge_units */",
+   "extern void UnQuanPvSC3(float x, int v, float *a, float *b) __asm__(\"UnQuanPvSC3\");",
    "",
    "extern int NellyQuanPitchSC3(float x);",
    "extern float NellyUnQuanPitchSC3(int v);",
@@ -382419,11 +382419,11 @@
   ],
   "after": [
    "{",
-   "    Obj7AC0 *o = *pp;",
-   "    if (o != 0) {",
-   "        FreeSpCBM(o);",
-   "        NellyFreePreProc(o->a4);",
-   "        NellyFreeLDPDA(o->a10);"
+   "    float *q = &p->f8;",
+   "    o->x4 = QuanPvSC3(st->f38, p->f4, q[1]);",
+   "    UnQuanPvSC3(st->f38, o->x4, &p->f4, &p->fC);",
+   "    o->x8 = NellyQuanPitchSC3(q[0]);",
+   "    q[0] = NellyUnQuanPitchSC3(o->x8);"
   ],
   "after_new": [
    "{",
@@ -382435,8 +382435,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 37,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 87,
   "before": [
    "extern float NellyUnQuanPitchSC3(int v);",
    "extern float UnQuanMidPitchSC3(float a, float b, float c, float d);",
@@ -382491,8 +382491,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 48,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 98,
   "before": [
    "    p->f0 = UnQuanMidPitchSC3(st->f3C, q[0], st->f38, q[1]);",
    "    o->x0 = QuanGainSC3(p->f10);",
@@ -382529,8 +382529,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 54,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 104,
   "before": [
    "#undef UnQuanPvSC3 /* merge_units */",
    "/* merge_units: end func_003171A8 */",
@@ -382600,8 +382600,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 56,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 106,
   "before": [
    "",
    "/* merge_units: begin func_00317278 */",
@@ -382653,8 +382653,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 67,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 117,
   "before": [
    "        sum = init;",
    "        for (i = 0; i < n; i++)",
@@ -382687,8 +382687,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 69,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 119,
   "before": [
    "            sum += x[i] * D_004E1D5C[(unsigned)(v * y[i] + 0x800000) >> 24];",
    "        if (*best < sum) { *best = sum; *pos = f; }",
@@ -382733,8 +382733,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 76,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 126,
   "before": [
    "typedef struct A {",
    "    int pad[2];",
@@ -382760,24 +382760,24 @@
   ],
   "after": [
    "",
-   "#if 0 /* merge_units */",
+   "#define Cepstrum4VocalFry Cepstrum4VocalFry__mu_func_00317330 /* merge_units */",
+   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p) __asm__(\"Cepstrum4VocalFry\");",
    "extern void NellyFftCenter512(float* a, int m, int n, void* c, void* d);",
    "#endif /* merge_units */",
-   "#define NellyFftCenter512(a0, a1, a2, a3, a4) (NellyFftCenter512((a0), (a1), (a2), (float *)(a3), (float *)(a4))) /* merge_units */",
-   ""
+   "#define NellyFftCenter512(a0, a1, a2, a3, a4) (NellyFftCenter512((a0), (a1), (a2), (float *)(a3), (float *)(a4))) /* merge_units */"
   ],
   "after_new": [
    "",
-   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p);",
+   "#define Cepstrum4VocalFry Cepstrum4VocalFry__mu_func_00317330 /* merge_units */",
+   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p) __asm__(\"Cepstrum4VocalFry\");",
    "",
    "int Detect_VocalFry(A *a, B *b, float *lpc, int p)",
-   "{",
-   "    float err, dist;"
+   "{"
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 82,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 132,
   "before": [
    "typedef struct B {",
    "    float x;",
@@ -382793,34 +382793,34 @@
    "#define NellyFftCenter512(a0, a1, a2, a3, a4) (NellyFftCenter512((a0), (a1), (a2), (float *)(a3), (float *)(a4))) /* merge_units */"
   ],
   "new": [
-   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p);"
+   "#define Cepstrum4VocalFry Cepstrum4VocalFry__mu_func_00317330 /* merge_units */"
   ],
   "after": [
-   "",
-   "void PitchAdaptiveSpectrum(void* a, void* b, float x, void* c, void* d, int* outm, int* outn)",
-   "{",
-   "    float buf[264];",
-   "    int m = NellyAdaptiveWindow(x);",
-   "    int n = EstOnset(a, b, 0x91, m, buf);"
-  ],
-  "after_new": [
+   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p) __asm__(\"Cepstrum4VocalFry\");",
    "",
    "int Detect_VocalFry(A *a, B *b, float *lpc, int p)",
    "{",
    "    float err, dist;",
-   "    float x = b->x, y = b->y;",
-   "    float *v;"
+   "    float x = b->x, y = b->y;"
+  ],
+  "after_new": [
+   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p) __asm__(\"Cepstrum4VocalFry\");",
+   "",
+   "int Detect_VocalFry(A *a, B *b, float *lpc, int p)",
+   "{",
+   "    float err, dist;",
+   "    float x = b->x, y = b->y;"
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 84,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 135,
   "before": [
-   "    float y;",
    "    float *cep;",
    "} B;",
    "",
-   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p);",
+   "#define Cepstrum4VocalFry Cepstrum4VocalFry__mu_func_00317330 /* merge_units */",
+   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p) __asm__(\"Cepstrum4VocalFry\");",
    ""
   ],
   "old": [
@@ -382847,12 +382847,12 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 86,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 137,
   "before": [
-   "} B;",
    "",
-   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p);",
+   "#define Cepstrum4VocalFry Cepstrum4VocalFry__mu_func_00317330 /* merge_units */",
+   "extern void Cepstrum4VocalFry(float *lpc, float gain, float *cep, float *err, float *dist, int p) __asm__(\"Cepstrum4VocalFry\");",
    "",
    "int Detect_VocalFry(A *a, B *b, float *lpc, int p)",
    "{"
@@ -382888,21 +382888,21 @@
    "        NellyFftCenter512(buf, m, 9, c, d);",
    "    *outm = m;",
    "}",
-   "#undef GetFrameSpCBM /* merge_units */",
-   "#undef nvuFftCenter512 /* merge_units */"
+   "#undef Cepstrum4VocalFry /* merge_units */",
+   "#undef GetFrameSpCBM /* merge_units */"
   ],
   "after_new": [
    "    else",
    "        r = 0;",
    "    return r;",
    "}",
-   "/* merge_units: end func_00317330 */",
-   ""
+   "#undef Cepstrum4VocalFry /* merge_units */",
+   "/* merge_units: end func_00317330 */"
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 100,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 151,
   "before": [
    "        h = v[0] * 0.5f;",
    "        if (h * 0x1.bd70a2p-1f < x && x < h * 0x1.266666p+0f) r = 1;",
@@ -382921,31 +382921,31 @@
   ],
   "after": [
    "}",
+   "#undef Cepstrum4VocalFry /* merge_units */",
    "#undef GetFrameSpCBM /* merge_units */",
    "#undef nvuFftCenter512 /* merge_units */",
    "#undef NellyFftCenter512 /* merge_units */",
-   "/* merge_units: end medius_317C08 */",
-   ""
+   "/* merge_units: end medius_317C08 */"
   ],
   "after_new": [
    "}",
+   "#undef Cepstrum4VocalFry /* merge_units */",
    "/* merge_units: end func_00317330 */",
    "",
    "/* merge_units: begin func_00317490 */",
-   "typedef struct G7V2 { float x, y; } G7V2;",
-   "typedef struct G7A { float a; float pad; G7V2 v; } G7A;"
+   "typedef struct G7V2 { float x, y; } G7V2;"
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 103,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 155,
   "before": [
-   "    if (r == 1 && err <= 2.0f && ((dist <= 0.5f && y >= 3.5f) || (dist <= 0x1.999998p-2f && y >= 2.5f) || (dist <= 0x1.999998p-4f && y >= 1.5f)))",
    "        r = 1;",
    "    else",
    "        r = 0;",
    "    return r;",
-   "}"
+   "}",
+   "#undef Cepstrum4VocalFry /* merge_units */"
   ],
   "old": [
    "#undef GetFrameSpCBM /* merge_units */",
@@ -382977,13 +382977,13 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 105,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 157,
   "before": [
-   "    else",
    "        r = 0;",
    "    return r;",
    "}",
+   "#undef Cepstrum4VocalFry /* merge_units */",
    "/* merge_units: end func_00317330 */",
    ""
   ],
@@ -383016,8 +383016,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 111,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 163,
   "before": [
    "/* merge_units: begin func_00317490 */",
    "typedef struct G7V2 { float x, y; } G7V2;",
@@ -383088,8 +383088,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 125,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 177,
   "before": [
    "        x = v->x;",
    "        y = v->y;",
@@ -383115,8 +383115,8 @@
   ]
  },
  {
-  "file": "src/lib/medius/medius_89.c",
-  "line": 130,
+  "file": "src/lib/medius/medius_67.c",
+  "line": 182,
   "before": [
    "    }",
    "    s = a->a;",

@@ -1,5 +1,12 @@
 # Game source consolidation handoff · December 10, 2026
 
+## medius in fewer files after declaration fixes (claude-merge-7)
+
+Tool-only join. The earlier attempt was rejected because two adjacent
+carried data records of the regional data inventories become one record
+when their units join (same bytes, same status); the commit check now
+compares the inventories with adjacent same-status records joined.
+
 ## GameGOBJ in fewer files after declaration fixes (claude-merge-7)
 
 Five records in the Korean region_hunks.json for GameGOBJ_7.c described an

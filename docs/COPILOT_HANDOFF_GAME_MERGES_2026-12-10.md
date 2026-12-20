@@ -1,5 +1,12 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Move 7 loose main/func_ CodeWarrior runtime functions into mwUtils_PS2's folder (claude-merge-7)
+
+Seven top-level src/main/func_*.c units right after the CodeWarrior
+runtime file mwUtils_PS2.c (operator delete and its neighbours, built with
+Metrowerks) move into that file's folder as per-function units, by the same
+placement rule as the game template tails.
+
 ## Allow Metrowerks library units; move 139 loose main/func_ library functions into their libraries (claude-merge-7)
 
 Library units may now name a Metrowerks build in

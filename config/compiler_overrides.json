@@ -1391,7 +1391,6 @@
   "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
   "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
   "SFOGame/Source/path_4": "cwps2-3.0b38",
-  "SFOGame/Source/human_130": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
@@ -1403,7 +1402,6 @@
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/human_2": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
-  "SFOGame/Source/human_137": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup": "cwps2-3.0b50",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38",
@@ -1467,5 +1465,6 @@
   "SFOGame/Source/GuiStartMenu_3": "cwps2-3.0b38",
   "SFOGame/Source/WaterFx": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38",
+  "SFOGame/Source/human_23": "cwps2-3.0b38"
 }

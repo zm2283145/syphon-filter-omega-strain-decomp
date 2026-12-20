@@ -270204,7 +270204,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
+  "file": "src/SFOGame/Source/human_23.c",
   "line": 33,
   "before": [
    "",
@@ -270238,7 +270238,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
+  "file": "src/SFOGame/Source/human_23.c",
   "line": 108,
   "before": [
    "#pragma cplusplus on",
@@ -270272,8 +270272,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 165,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 166,
   "before": [
    "/* merge_units: begin func_001B9C30 */",
    "#pragma push /* merge_units */",
@@ -270300,15 +270300,15 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_137.c",
-  "line": 20,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 594,
   "before": [
-   "",
-   "/* merge_units: begin func_001BAB20 */",
    "#pragma push /* merge_units */",
+   "#pragma push",
    "#pragma cplusplus on",
-   "#define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))",
-   "#define NMC_F(off) (*(float*)((char*)p + (off)) = *(float*)((char*)self + (off)))"
+   "#pragma pop",
+   "",
+   "#pragma cplusplus on"
   ],
   "old": [
    "DEFINE_NET_MSG_CLONE_PV(cNetShockMsg_Clone, 0x30, D_0049D8D0, REGION_SEL(0x45BB, 0x45fb), D_004DA9F0, NMC_UB(0x24); NMC_F(0x28); NMC_F(0x2C))"
@@ -270317,20 +270317,20 @@
    "DEFINE_NET_MSG_CLONE_PV(cNetShockMsg_Clone, 0x30, D_0049D8D0, REGION_KSEL(REGION_SEL(0x45BB, 0x45fb), 0x4643), D_004DA9F0, NMC_UB(0x24); NMC_F(0x28); NMC_F(0x2C))"
   ],
   "after": [
+   "static inline void merge_flush_func_001BAB20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001BAB20 */",
    "",
    "/* merge_units: begin func_001BAC40 */",
-   "#pragma push /* merge_units */",
-   "typedef struct D2_PtrVec { int f0; unsigned int count; int* data; } D2_PtrVec;"
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
+   "static inline void merge_flush_func_001BAB20(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001BAB20 */",
    "",
    "/* merge_units: begin func_001BAC40 */",
-   "#pragma push /* merge_units */",
-   "typedef struct D2_PtrVec { int f0; unsigned int count; int* data; } D2_PtrVec;"
+   "#pragma push /* merge_units */"
   ]
  },
  {
@@ -286070,11 +286070,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 359,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 362,
   "before": [
-   "namespace mu_func_001BA130 { extern \"C\" void* cMemMan_Allocate(int, int, const char*, int); } /* merge_units */",
-   "#define cMemMan_Allocate mu_func_001BA130::cMemMan_Allocate /* merge_units */",
+   "#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (char *)(a2), (a3))) /* merge_units */",
+   "",
    "",
    "",
    "void nCallback_SetCallback(Ev_A130*);",
@@ -286104,8 +286104,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 401,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 404,
   "before": [
    "            ScreenFx_Start(g_VisionFxMan, 1, 0.0f, 0.0f, 0.0f, 0.0f);",
    "            SetRespawning(self->actor, 1);",
@@ -286138,8 +286138,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 406,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 409,
   "before": [
    "                AllocGuard g;",
    "                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED88, REGION_KSEL(REGION_SEL(0x3DC3, 0x3E00), 0x3E16));",
@@ -286172,8 +286172,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 413,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 416,
   "before": [
    "            func_pal_0012EF90(D_pal_004F1BFC, 0, 1000);",
    "#endif",
@@ -286206,8 +286206,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 427,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 430,
   "before": [
    "        if (g_Fader->level == 0.0f) {",
    "            SetRespawning(self->actor, 0);",
@@ -286240,8 +286240,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 472,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 476,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001BA510 */",
@@ -286274,8 +286274,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 500,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 504,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001BA6B0 */",
@@ -286308,8 +286308,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_130.c",
-  "line": 531,
+  "file": "src/SFOGame/Source/human_23.c",
+  "line": 535,
   "before": [
    "/* merge_units: end func_001BA800 */",
    "",

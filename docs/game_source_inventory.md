@@ -75,6 +75,7 @@
 | SFOGame_Source_WaterFx | 268 | 214 | 54 | 454 | 186 |
 | Libs_SFOLib_Source_interface_model | 268 | 214 | 54 | 452 | 184 |
 | Libs_SFOLib_Source_NetObjectMgr | 268 | 214 | 54 | 451 | 183 |
+| SFOGame_Source_human | 268 | 214 | 54 | 449 | 181 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -88,7 +89,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 124 | 28 | 272 |
+| SFOGame | 124 | 28 | 270 |
 | SFOLib | 76 | 24 | 160 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -108,7 +109,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
-| `SFOGame/Source/human` | 55 | 27 |
+| `SFOGame/Source/human` | 55 | 25 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 12 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/game` | 28 | 11 |
@@ -677,9 +678,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/human_9.c`
 - `src/SFOGame/Source/human_14.c`
 - `src/SFOGame/Source/human_15.c`
-- `src/SFOGame/Source/human_130.c`
-- `src/SFOGame/Source/human_136.c`
-- `src/SFOGame/Source/human_137.c`
+- `src/SFOGame/Source/human_23.c`
 - `src/SFOGame/Source/human_16.c`
 - `src/SFOGame/Source/human_17.c`
 - `src/SFOGame/Source/human_20.c`

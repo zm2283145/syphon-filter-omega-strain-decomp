@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## human parts joined (claude-merge-7)
+
+SFOGame/Source/human: 4 source files changed by merge_units (--permute-locals 120); see the commit body.
+
 ## NetObjectMgr parts joined (claude-merge-7)
 
 Libs/SFOLib/Source/NetObjectMgr: 2 source files changed by merge_units (--permute-locals 120); see the commit body.

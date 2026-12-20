@@ -1,5 +1,17 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Loose units placed by prototype DWARF (claude-merge-7)
+
+Eleven top-level src/main/func_*.c units whose functions the prototype
+builds' debug information places in another original file than the one
+they follow move to that file's folder, by the first placement rule in
+docs/merge_units.md (own DWARF unit first): six vector/priority-queue
+helpers after path.cc to ai, one vector helper after grenade.cc to NIEvent,
+two cArray/vector helpers after AgentData.cc to GuiLobbyScreen (they also
+sit directly before GuiLobbyScreen's code), a light-source constructor after envSettings.cc to Env and GuiMapScreen's destructor
+after GuiEndGameObjectives.cc to GuiMapScreen. Link order and code are
+unchanged.
+
 ## man in fewer files after declaration fixes (claude-merge-7)
 
 man.c (gunList_GunRender) and man_2.c each define a matrix helper class

@@ -105,6 +105,7 @@
 | lib_libgraph (2) | 268 | 204 | 64 | 507 | 239 |
 | lib_sprintf | 268 | 204 | 64 | 507 | 239 |
 | Libs_SFOLib_Source_man | 268 | 204 | 64 | 506 | 238 |
+| Loose main/func_ units placed by DWARF | 268 | 202 | 66 | 517 | 249 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -118,7 +119,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 37 | 326 |
+| SFOGame | 113 | 39 | 337 |
 | SFOLib | 75 | 25 | 161 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -127,12 +128,12 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 204 |
-| 2 | 22 |
-| 3 | 17 |
-| 4–5 | 12 |
+| 1 | 202 |
+| 2 | 23 |
+| 3 | 16 |
+| 4–5 | 13 |
 | 6–9 | 6 |
-| 10 or more | 7 |
+| 10 or more | 8 |
 
 ## Still split
 
@@ -144,6 +145,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/game` | 28 | 13 |
 | `SFOGame/Source/gameCamera` | 7 | 12 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
+| `SFOGame/Source/ai` | 5 | 10 |
 | `SFOGame/Source/GameGOBJ` | 17 | 10 |
 | `SFOGame/Source/GuiNetContacts` | 2 | 9 |
 | `SFOGame/Source/GuiSlideShow` | 2 | 8 |
@@ -158,11 +160,12 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/xlib` | 7 | 4 |
-| `SFOGame/Source/ai` | 5 | 4 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
+| `SFOGame/Source/GuiLobbyScreen` | 2 | 4 |
 | `SFOGame/Source/hotbox` | 7 | 4 |
 | `SFOGame/Source/humanCollision` | 9 | 4 |
+| `SFOGame/Source/NIEvent` | 8 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 3 |
 | `Libs/SFOLib/Source/interface_manager` | 4 | 3 |
@@ -177,7 +180,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 3 |
-| `SFOGame/Source/NIEvent` | 8 | 3 |
 | `SFOGame/Source/path` | 11 | 3 |
 | `SFOGame/Source/player` | 4 | 3 |
 | `Libs/SFOLib/Source/gameobj` | 6 | 2 |
@@ -189,10 +191,11 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/texman` | 7 | 2 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 2 |
 | `SFOGame/Source/AgentData` | 16 | 2 |
+| `SFOGame/Source/Env` | 1 | 2 |
 | `SFOGame/Source/Generator` | 3 | 2 |
 | `SFOGame/Source/GuiAgentLoad` | 5 | 2 |
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 2 |
-| `SFOGame/Source/GuiLobbyScreen` | 2 | 2 |
+| `SFOGame/Source/GuiMapScreen` | 1 | 2 |
 | `SFOGame/Source/GuiMissionSetup` | 3 | 2 |
 | `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiNetAgencyCell` | 3 | 2 |
@@ -304,7 +307,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/Checkpoint` | 1 | `src/SFOGame/Source/Checkpoint.c` |
 | `SFOGame/Source/decals` | 1 | `src/SFOGame/Source/decals.c` |
 | `SFOGame/Source/enableSuperJumpMsg` | 1 | `src/SFOGame/Source/enableSuperJumpMsg.c` |
-| `SFOGame/Source/Env` | 1 | `src/SFOGame/Source/Env.c` |
 | `SFOGame/Source/envSettings` | 1 | `src/SFOGame/Source/envSettings.c` |
 | `SFOGame/Source/fire` | 1 | `src/SFOGame/Source/fire.c` |
 | `SFOGame/Source/flashlight` | 1 | `src/SFOGame/Source/flashlight.c` |
@@ -337,7 +339,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | `src/SFOGame/Source/GuiEquipmentSetup.c` |
 | `SFOGame/Source/GuiGameOptions` | 3 | `src/SFOGame/Source/GuiGameOptions.c` |
 | `SFOGame/Source/GuiKeyboard` | 8 | `src/SFOGame/Source/GuiKeyboard.c` |
-| `SFOGame/Source/GuiMapScreen` | 1 | `src/SFOGame/Source/GuiMapScreen.c` |
 | `SFOGame/Source/GuiMessageBox` | 2 | `src/SFOGame/Source/GuiMessageBox.c` |
 | `SFOGame/Source/GuiMissionList` | 6 | `src/SFOGame/Source/GuiMissionList.c` |
 | `SFOGame/Source/GuiMissionLobbyScreen` | 4 | `src/SFOGame/Source/GuiMissionLobbyScreen.c` |
@@ -593,10 +594,21 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 ### SFOGame/Source/ai
 
+- `src/SFOGame/Source/ai/func_00165200.c`
+- `src/SFOGame/Source/ai/func_00165250.c`
+- `src/SFOGame/Source/ai/func_00165270.c`
+- `src/SFOGame/Source/ai/func_001652E0.c`
+- `src/SFOGame/Source/ai/func_00165310.c`
+- `src/SFOGame/Source/ai/func_00165370.c`
 - `src/SFOGame/Source/ai.c`
 - `src/SFOGame/Source/ai_5.c`
 - `src/SFOGame/Source/ai_2.c`
 - `src/SFOGame/Source/ai_3.c`
+
+### SFOGame/Source/Env
+
+- `src/SFOGame/Source/Env.c`
+- `src/SFOGame/Source/Env/func_00178AA0.c`
 
 ### SFOGame/Source/game
 
@@ -682,8 +694,15 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 ### SFOGame/Source/GuiLobbyScreen
 
+- `src/SFOGame/Source/GuiLobbyScreen/func_0033C120.c`
+- `src/SFOGame/Source/GuiLobbyScreen/func_0033C190.c`
 - `src/SFOGame/Source/GuiLobbyScreen.c`
 - `src/SFOGame/Source/GuiLobbyScreen/func_0033D800.c`
+
+### SFOGame/Source/GuiMapScreen
+
+- `src/SFOGame/Source/GuiMapScreen/func_00462F40.c`
+- `src/SFOGame/Source/GuiMapScreen.c`
 
 ### SFOGame/Source/GuiMissionSetup
 
@@ -836,6 +855,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/NIEvent.c`
 - `src/SFOGame/Source/NIEvent_4.c`
 - `src/SFOGame/Source/NIEvent_2.c`
+- `src/SFOGame/Source/NIEvent/func_0025DBD0.c`
 
 ### SFOGame/Source/Node
 

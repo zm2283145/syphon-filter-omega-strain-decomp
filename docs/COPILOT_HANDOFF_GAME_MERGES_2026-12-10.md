@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## game parts joined (claude-merge-7)
+
+SFOGame/Source/game: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## NetMsgThrottle parts joined (claude-merge-7)
 
 SFOGame/Source/NetMsgThrottle: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

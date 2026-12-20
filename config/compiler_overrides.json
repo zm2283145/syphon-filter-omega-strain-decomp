@@ -1153,7 +1153,6 @@
   "SFOGame/Source/humanAnimData": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiWidget": "cwps2-3.0b38",
   "SFOGame/Source/game_11": "cwps2-3.0b38",
-  "SFOGame/Source/game_13": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_5": "cwps2-3.0b38",
   "SFOGame/Source/gameGobjController": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs": "cwps2-3.0b38",
@@ -1481,7 +1480,6 @@
   "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_2": "cwps2-3.0b38",
-  "SFOGame/Source/game_3": "cwps2-3.0b50",
   "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameStatistics": "cwps2-3.0b50",
   "SFOGame/Source/humanLadder": "cwps2-3.0b38",
@@ -1494,5 +1492,6 @@
   "Libs/SFOLib/Source/interface_model_4": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2": "cwps2-3.0b38",
   "SFOGame/Source/AgentData_2": "cwps2-3.0b50",
-  "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38"
+  "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
+  "SFOGame/Source/game_3": "cwps2-3.0b50"
 }

@@ -447,7 +447,7 @@
   {
    "name": "World_Construct",
    "symbol": "World_Construct",
-   "unit": "SFOGame/Source/game_13",
+   "unit": "SFOGame/Source/game_3",
    "region_address": "0x00137EE0",
    "us_address": "0x00137AB0",
    "size": 2340,
@@ -7828,12 +7828,6 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/game_13",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/game_2",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -10307,7 +10301,7 @@
   {
    "region_address": "0x004A7C08",
    "size": 7,
-   "unit": "SFOGame/Source/game_13",
+   "unit": "SFOGame/Source/game_3",
    "owner": "cLosRequestMessage_Clone",
    "align": 8
   },

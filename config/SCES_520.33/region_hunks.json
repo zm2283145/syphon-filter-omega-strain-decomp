@@ -34001,15 +34001,22 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 199,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 246,
   "before": [
    "void* cHotboxMan_ctor(void* p, int a);",
    "void* cGameOptions_ctor(void* p);",
    "void* cGameFrontEnd_ctor(void* p);",
    "void* cWeaponDB_ctor(void* p);",
    "void cSystemContainer_AddSystem(void* w, void* p);",
-   "void std_vector_pod_int_reserve(void* p, int n);"
+   "#if 0 /* merge_units */",
+   "void std_vector_pod_int_reserve(void* p, int n);",
+   "#endif /* merge_units */",
+   "struct PRVec; /* merge_units */",
+   "void std_vector_pod_int_reserve(PRVec* v, unsigned int n); /* merge_units */",
+   "namespace mu_func_00137AB0 { extern \"C\" void std_vector_pod_int_reserve(void* p, int n); } /* merge_units */",
+   "#define std_vector_pod_int_reserve mu_func_00137AB0::std_vector_pod_int_reserve /* merge_units */",
+   ""
   ],
   "old": [],
   "new": [
@@ -34035,8 +34042,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 215,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 264,
   "before": [
    "    void* vtbl;",
    "    char pad4[0x10 - 0x4];",
@@ -34069,8 +34076,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 238,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 289,
   "before": [
    "    unsigned char b65;",
    "    unsigned char b66;",
@@ -34103,8 +34110,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 428,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 481,
   "before": [
    "    w->f1C0 = 0;",
    "    w->f1D8 = 0;",
@@ -34129,6 +34136,9 @@
    "}",
    "#undef cMemMan_Allocate /* merge_units */",
    "#undef std_vector_tVUMNamePairPtr_ctor /* merge_units */",
+   "#undef std_list_deleter_cHogFile_ctor /* merge_units */",
+   "#undef std_list_deleter_voidPtr_ctor_void /* merge_units */",
+   "#undef std_vector_pod_int_reserve /* merge_units */",
    "static inline void merge_flush_func_00137AB0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ],
@@ -34137,6 +34147,9 @@
    "}",
    "#undef cMemMan_Allocate /* merge_units */",
    "#undef std_vector_tVUMNamePairPtr_ctor /* merge_units */",
+   "#undef std_list_deleter_cHogFile_ctor /* merge_units */",
+   "#undef std_list_deleter_voidPtr_ctor_void /* merge_units */",
+   "#undef std_vector_pod_int_reserve /* merge_units */",
    "static inline void merge_flush_func_00137AB0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */"
   ]

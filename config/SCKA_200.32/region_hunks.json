@@ -198431,13 +198431,13 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 201,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 248,
   "before": [
-   "void* cGameFrontEnd_ctor(void* p);",
-   "void* cWeaponDB_ctor(void* p);",
-   "void cSystemContainer_AddSystem(void* w, void* p);",
-   "void std_vector_pod_int_reserve(void* p, int n);",
+   "void std_vector_pod_int_reserve(PRVec* v, unsigned int n); /* merge_units */",
+   "namespace mu_func_00137AB0 { extern \"C\" void std_vector_pod_int_reserve(void* p, int n); } /* merge_units */",
+   "#define std_vector_pod_int_reserve mu_func_00137AB0::std_vector_pod_int_reserve /* merge_units */",
+   "",
    "#if REGION_PAL",
    "void* func_pal_0012EFB0(void* p);"
   ],
@@ -198464,8 +198464,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 219,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 266,
   "before": [
    "    int f10;",
    "    char pad14[0x2C - 0x14];",
@@ -198497,8 +198497,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 244,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 291,
   "before": [
    "    unsigned char b67;",
    "    unsigned char b68;",
@@ -198530,8 +198530,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/game_13.c",
-  "line": 441,
+  "file": "src/SFOGame/Source/game_3.c",
+  "line": 488,
   "before": [
    "    {",
    "        void* p;",
@@ -198556,7 +198556,7 @@
    "}",
    "#undef cMemMan_Allocate /* merge_units */",
    "#undef std_vector_tVUMNamePairPtr_ctor /* merge_units */",
-   "static inline void merge_flush_func_00137AB0(void) {} /* merge_units */"
+   "#undef std_list_deleter_cHogFile_ctor /* merge_units */"
   ],
   "after_new": [
    "#endif",
@@ -198564,12 +198564,12 @@
    "}",
    "#undef cMemMan_Allocate /* merge_units */",
    "#undef std_vector_tVUMNamePairPtr_ctor /* merge_units */",
-   "static inline void merge_flush_func_00137AB0(void) {} /* merge_units */"
+   "#undef std_list_deleter_cHogFile_ctor /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/game_3.c",
-  "line": 80,
+  "line": 746,
   "before": [
    "#pragma pop",
    "",
@@ -199535,14 +199535,14 @@
    " * main/game: 2 files, 00138C60-00138DA0"
   ],
   "new": [
-   " * SFOGame/Source/game: 15 files, 001387C0-00139060"
+   " * SFOGame/Source/game: 32 files, 001376D0-001387C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_001387C0 */",
+   "/* merge_units: begin func_001376D0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -199550,20 +199550,20 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_001387C0 */",
+   "/* merge_units: begin func_001376D0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
   "file": "src/SFOGame/Source/game_3.c",
-  "line": 185,
+  "line": 857,
   "before": [
-   "#pragma cplusplus on",
-   "#include \"object_list_erase_range.h\"",
-   "extern \"C\" { char D_0049AE80[] = \"allocator.hh\"; }",
-   "",
    "/* Erase a range of nodes from a linked list. */",
-   "DEFINE_OBJECT_LIST_ERASE_RANGE(std_list_deleter_voidPtr_erase_listdeleter_listdeleter)"
+   "namespace mu_func_00138C60 { /* merge_units */",
+   "DEFINE_OBJECT_LIST_ERASE_RANGE(std_list_deleter_voidPtr_erase_listdeleter_listdeleter)",
+   "} /* merge_units */",
+   "#define std_list_deleter_voidPtr_erase_listdeleter_listdeleter mu_func_00138C60::std_list_deleter_voidPtr_erase_listdeleter_listdeleter /* merge_units */",
+   "#undef std_list_deleter_voidPtr_erase_listdeleter_listdeleter /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -199588,7 +199588,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_3.c",
-  "line": 196,
+  "line": 868,
   "before": [
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
@@ -199616,7 +199616,7 @@
  },
  {
   "file": "src/SFOGame/Source/game_3.c",
-  "line": 199,
+  "line": 871,
   "before": [
    "",
    "/* Erase one node from a linked list. */",

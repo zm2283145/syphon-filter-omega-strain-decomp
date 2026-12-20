@@ -489,7 +489,6 @@ segments:
       - [0x0E5070, c, SFOGame/Source/humanCollision_5]
       - [0x0EAD50, c, SFOGame/Source/humanCollision_3]
       - [0x0ED8D0, c, SFOGame/Source/humanCollision_2]
-      - [0x0EF450, c, SFOGame/Source/humanCollision_15]
       - [0x0EFB60, c, SFOGame/Source/humanAnimData]
       - [0x0F3BB0, c, SFOGame/Source/humanAnimData_2]
       - [0x1020E0, c, SFOGame/Source/humanAnimData_5]

@@ -40,17 +40,6 @@
       "@868"
     ]
   },
-  "SFOGame/Source/humanCollision_15": {
-    "merge_data/d_004A04E0": [
-      "@119"
-    ],
-    "merge_data/d_004A0528": [
-      "D_004A0528"
-    ],
-    "merge_data/d_004A0538": [
-      "D_004A0538"
-    ]
-  },
   "SFOGame/Source/game_msg": {
     "merge_data/d_004A3FE0": [
       "@87"
@@ -1642,17 +1631,6 @@
     ],
     "merge_data/d_0049AE00": [
       "D_0049AE00"
-    ]
-  },
-  "SFOGame/Source/humanCollision_2": {
-    "merge_data/d_004A04C0": [
-      "D_004A04C0"
-    ],
-    "merge_data/d_004A0570": [
-      "@2110"
-    ],
-    "merge_data/d_004A0590": [
-      "@2089"
     ]
   },
   "SFOGame/Source/weapon_2": {
@@ -4624,6 +4602,26 @@
     ],
     "merge_data/d_004D9AC0": [
       "D_004D9AC0"
+    ]
+  },
+  "SFOGame/Source/humanCollision_2": {
+    "merge_data/d_004A04C0": [
+      "D_004A04C0"
+    ],
+    "merge_data/d_004A04E0": [
+      "@2435"
+    ],
+    "merge_data/d_004A0528": [
+      "D_004A0528"
+    ],
+    "merge_data/d_004A0538": [
+      "D_004A0538"
+    ],
+    "merge_data/d_004A0570": [
+      "@2110"
+    ],
+    "merge_data/d_004A0590": [
+      "@2089"
     ]
   }
 }

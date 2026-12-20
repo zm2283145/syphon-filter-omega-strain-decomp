@@ -1105,7 +1105,6 @@
   "lib/libcdvd/libcdvd_2": "ee-gcc2.9-991111",
   "SFOGame/Source/player_5": "cwps2-3.0b50",
   "SFOGame/Source/human_9": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision_15": "cwps2-3.0b38",
   "SFOGame/Source/game_msg": "cwps2-3.0b38",
   "SFOGame/Source/frontend": "cwps2-3.0b38",
   "SFOGame/Source/playerControls": "cwps2-3.0b38",
@@ -1305,7 +1304,6 @@
   "lib/libinsck/libinsck_4": "ee-gcc2.9-991111",
   "lib/libinsck/libinsck_5": "ee-gcc2.9-991111",
   "SFOGame/Source/game_6": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision_2": "cwps2-3.0b38",
   "SFOGame/Source/weapon_2": "cwps2-3.0b38",
   "SFOGame/Source/hotbox": "cwps2-3.0b38",
   "SFOGame/Source/human_7": "cwps2-3.0b38",
@@ -1492,5 +1490,6 @@
   "SFOGame/Source/AgentData_2": "cwps2-3.0b50",
   "SFOGame/Source/NetMsgThrottle": "cwps2-3.0b38",
   "SFOGame/Source/game_3": "cwps2-3.0b50",
-  "SFOGame/Source/hotbox_2": "cwps2-3.0b38"
+  "SFOGame/Source/hotbox_2": "cwps2-3.0b38",
+  "SFOGame/Source/humanCollision_2": "cwps2-3.0b38"
 }

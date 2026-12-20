@@ -53,6 +53,7 @@
 | SFOGame_Source_NetMsgThrottle | 268 | 209 | 59 | 473 | 205 |
 | SFOGame_Source_game | 268 | 209 | 59 | 472 | 204 |
 | SFOGame_Source_hotbox | 268 | 209 | 59 | 471 | 203 |
+| SFOGame_Source_humanCollision | 268 | 209 | 59 | 470 | 202 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -66,7 +67,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 123 | 29 | 280 |
+| SFOGame | 123 | 29 | 279 |
 | SFOLib | 72 | 28 | 172 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -101,7 +102,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/particle` | 9 | 5 |
 | `SFOGame/Source/gameCamera` | 7 | 5 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 5 |
-| `SFOGame/Source/humanCollision` | 9 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/collision` | 10 | 4 |
@@ -113,6 +113,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
 | `SFOGame/Source/hotbox` | 7 | 4 |
 | `SFOGame/Source/humanAnimData` | 7 | 4 |
+| `SFOGame/Source/humanCollision` | 9 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
 | `Libs/SFOLib/Source/DME` | 6 | 3 |
 | `Libs/SFOLib/Source/GobjMan` | 4 | 3 |
@@ -709,7 +710,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/humanCollision_5.c`
 - `src/SFOGame/Source/humanCollision_3.c`
 - `src/SFOGame/Source/humanCollision_2.c`
-- `src/SFOGame/Source/humanCollision_15.c`
 
 ### SFOGame/Source/humanIk
 

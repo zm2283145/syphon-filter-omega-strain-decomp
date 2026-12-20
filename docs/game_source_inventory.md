@@ -82,6 +82,7 @@
 | SFOGame_Source_humanAnimData | 268 | 198 | 70 | 619 | 351 |
 | Libs_SFOLib_Source_collision | 268 | 198 | 70 | 608 | 340 |
 | SFOGame_Source_GuiNetAgencyCell | 268 | 198 | 70 | 602 | 334 |
+| SFOGame_Source_GuiOnlineOptions | 268 | 198 | 70 | 598 | 330 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -95,7 +96,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 112 | 40 | 411 |
+| SFOGame | 112 | 40 | 407 |
 | SFOLib | 74 | 26 | 170 |
 | SFOLobby | 12 | 4 | 21 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -105,10 +106,10 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 198 |
-| 2 | 20 |
+| 2 | 21 |
 | 3 | 20 |
 | 4–5 | 14 |
-| 6–9 | 9 |
+| 6–9 | 8 |
 | 10 or more | 7 |
 
 ## Still split
@@ -129,7 +130,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/SpecFxDefs` | 16 | 7 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 6 |
 | `SFOGame/Source/gameCameraCollision` | 1 | 6 |
-| `SFOGame/Source/GuiOnlineOptions` | 3 | 6 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 6 |
 | `Libs/SFOLib/Source/collision` | 10 | 5 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
@@ -180,6 +180,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GuiLobbyScreen` | 2 | 2 |
 | `SFOGame/Source/GuiMissionStatistics` | 3 | 2 |
 | `SFOGame/Source/GuiNetAgencyCell` | 3 | 2 |
+| `SFOGame/Source/GuiOnlineOptions` | 3 | 2 |
 | `SFOGame/Source/hudTargets` | 5 | 2 |
 | `SFOGame/Source/NetLabelMsg` | 1 | 2 |
 | `SFOGame/Source/NetPlayer` | 1 | 2 |
@@ -800,11 +801,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### SFOGame/Source/GuiOnlineOptions
 
 - `src/SFOGame/Source/GuiOnlineOptions.c`
-- `src/SFOGame/Source/GuiOnlineOptions/func_002AA200.c`
-- `src/SFOGame/Source/GuiOnlineOptions/func_002AA6F0.c`
-- `src/SFOGame/Source/GuiOnlineOptions/func_002AAA30.c`
-- `src/SFOGame/Source/GuiOnlineOptions/func_002AAB20.c`
-- `src/SFOGame/Source/GuiOnlineOptions/func_002AAB70.c`
+- `src/SFOGame/Source/GuiOnlineOptions_2.c`
 
 ### SFOGame/Source/GuiScoresEquip
 

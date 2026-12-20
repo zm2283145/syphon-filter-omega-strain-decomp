@@ -4662,5 +4662,17 @@
     "merge_data/d_004ABDA8": [
       "D_004ABDA8"
     ]
+  },
+  "SFOGame/Source/GuiOnlineOptions_2": {
+    "merge_data/d_004AB830": [
+      "D_004AB830",
+      "D_004AB850"
+    ],
+    "merge_data/d_004AB870": [
+      "D_004AB870"
+    ],
+    "merge_data/d_004AB8B8": [
+      "D_004AB8B8"
+    ]
   }
 }

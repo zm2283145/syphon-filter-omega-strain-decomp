@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GuiOnlineOptions parts joined (claude-merge-7)
+
+SFOGame/Source/GuiOnlineOptions: 6 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## GuiNetAgencyCell parts joined (claude-merge-7)
 
 SFOGame/Source/GuiNetAgencyCell: 8 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

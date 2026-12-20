@@ -36,7 +36,6 @@
   "Libs/SFOLib/Source/gameobj/func_00397730": "cwps2-3.0b38",
   "lib/medius/medius_31C668": "ee-gcc2.96",
   "lib/medius/medius_31EBC8": "ee-gcc2.96",
-  "SFOGame/Source/GuiOnlineOptions/func_002AAA30": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AE9F0": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow/func_003291D0": "cwps2-3.0b38",
   "SFOGame/Source/GuiScoresEquip/func_003602F0": "cwps2-3.0b38",
@@ -75,7 +74,6 @@
   "SFOGame/Source/gameConsole/func_00288C70": "cwps2-3.0b38",
   "SFOGame/Source/gameConsole/func_00288D40": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionSetup/func_002A1B00": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineOptions/func_002AAB70": "cwps2-3.0b38",
   "lib/func_002B5F98": "ee-gcc2.96",
   "lib/func_002B5FD8": "ee-gcc2.96",
   "lib/func_002B6018": "ee-gcc2.96",
@@ -136,8 +134,6 @@
   "main/func_001024A0": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_00183070": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_00183270": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineOptions/func_002AA200": "cwps2-3.0b38",
-  "SFOGame/Source/GuiOnlineOptions/func_002AA6F0": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AE130": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AE6B0": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow/func_00328910": "cwps2-3.0b38",
@@ -1414,5 +1410,6 @@
   "SFOGame/Source/humanAnimData_22": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_23": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision_3": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetAgencyCell_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiNetAgencyCell_2": "cwps2-3.0b38",
+  "SFOGame/Source/GuiOnlineOptions_2": "cwps2-3.0b38"
 }

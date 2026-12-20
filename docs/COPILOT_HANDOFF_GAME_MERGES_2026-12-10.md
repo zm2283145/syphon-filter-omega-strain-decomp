@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## 989snd parts joined (claude-merge-7)
+
+Libs/989snd/ee/989snd: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## scriptUtils parts joined (claude-merge-7)
 
 SFOGame/Source/scriptUtils: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

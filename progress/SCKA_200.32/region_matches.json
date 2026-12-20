@@ -5487,7 +5487,7 @@
   {
    "name": "LibInit_LoadIrxModule",
    "symbol": "LibInit_LoadIrxModule",
-   "unit": "Libs/989snd/ee/989snd_3",
+   "unit": "Libs/989snd/ee/989snd",
    "region_address": "0x003CBCC0",
    "us_address": "0x003A6AD0",
    "size": 160,
@@ -15144,14 +15144,14 @@
   {
    "region_address": "0x004CC170",
    "size": 17,
-   "unit": "Libs/989snd/ee/989snd_3",
+   "unit": "Libs/989snd/ee/989snd",
    "owner": "LibInit_LoadIrxModule",
    "align": 16
   },
   {
    "region_address": "0x004CC190",
    "size": 43,
-   "unit": "Libs/989snd/ee/989snd_3",
+   "unit": "Libs/989snd/ee/989snd",
    "owner": "LibInit_LoadIrxModule",
    "align": 16
   },

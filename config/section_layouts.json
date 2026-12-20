@@ -985,16 +985,6 @@
       "@406"
     ]
   },
-  "Libs/989snd/ee/989snd_3": {
-    "merge_data/d_00493500": [
-      "D_00493500"
-    ],
-    "merge_data/d_004BC9A0": [
-      "@26",
-      "@27",
-      "@28"
-    ]
-  },
   "Libs/SFOLib/Source/scriptManager": {
     "merge_data/d_004BD440": [
       "@113",
@@ -4622,6 +4612,16 @@
     ],
     "merge_data/d_004A0590": [
       "@2089"
+    ]
+  },
+  "Libs/989snd/ee/989snd": {
+    "merge_data/d_00493500": [
+      "D_00493500"
+    ],
+    "merge_data/d_004BC9A0": [
+      "@26",
+      "@27",
+      "@28"
     ]
   }
 }

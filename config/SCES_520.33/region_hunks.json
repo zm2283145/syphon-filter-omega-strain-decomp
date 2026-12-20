@@ -205,8 +205,8 @@
   ]
  },
  {
-  "file": "src/Libs/989snd/ee/989snd_3.c",
-  "line": 18,
+  "file": "src/Libs/989snd/ee/989snd.c",
+  "line": 19,
   "before": [
    "#define NULL 0",
    "#pragma mpwc_relax on",
@@ -253,8 +253,8 @@
   ]
  },
  {
-  "file": "src/Libs/989snd/ee/989snd_3.c",
-  "line": 62,
+  "file": "src/Libs/989snd/ee/989snd.c",
+  "line": 63,
   "before": [
    "    }",
    "    if (var_s0 != 0) {",

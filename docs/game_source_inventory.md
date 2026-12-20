@@ -92,6 +92,7 @@
 | SFOGame_Source_GuiMissionSetup | 268 | 199 | 69 | 580 | 312 |
 | Libs_SFOLib_Source_mp_vobuf | 268 | 200 | 68 | 578 | 310 |
 | Libs_SFOLib_Source_gameobj | 268 | 200 | 68 | 576 | 308 |
+| Libs_SFOLib_Source_NetActivateAndControlMsg | 268 | 200 | 68 | 575 | 307 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -106,7 +107,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 113 | 39 | 392 |
-| SFOLib | 75 | 25 | 163 |
+| SFOLib | 75 | 25 | 162 |
 | SFOLobby | 12 | 4 | 21 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -115,8 +116,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Current source files per module | Number of modules |
 | --- | ---: |
 | 1 | 200 |
-| 2 | 24 |
-| 3 | 19 |
+| 2 | 25 |
+| 3 | 18 |
 | 4–5 | 12 |
 | 6–9 | 6 |
 | 10 or more | 7 |
@@ -157,7 +158,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/man` | 8 | 3 |
 | `Libs/SFOLib/Source/MemCard` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
-| `Libs/SFOLib/Source/NetActivateAndControlMsg` | 1 | 3 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 3 |
 | `Libs/SFOLib/Source/NetObjectMgr` | 4 | 3 |
 | `Libs/SFOLib/Source/particle` | 9 | 3 |
@@ -173,6 +173,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/guiWidget` | 4 | 2 |
 | `Libs/SFOLib/Source/manUtils` | 6 | 2 |
 | `Libs/SFOLib/Source/MovieSubtitles` | 4 | 2 |
+| `Libs/SFOLib/Source/NetActivateAndControlMsg` | 1 | 2 |
 | `Libs/SFOLib/Source/texman` | 7 | 2 |
 | `Libs/SFOLobby/SFOLobby/SFO_MGCL` | 3 | 2 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Account` | 1 | 2 |
@@ -497,8 +498,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### Libs/SFOLib/Source/NetActivateAndControlMsg
 
 - `src/Libs/SFOLib/Source/NetActivateAndControlMsg.c`
-- `src/Libs/SFOLib/Source/NetActivateAndControlMsg/func_0042CE10.c`
-- `src/Libs/SFOLib/Source/NetActivateAndControlMsg/func_0042CED0.c`
+- `src/Libs/SFOLib/Source/NetActivateAndControlMsg_2.c`
 
 ### Libs/SFOLib/Source/NetObj
 

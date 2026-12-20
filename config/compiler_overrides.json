@@ -89,7 +89,6 @@
   "SFOGame/Source/gameCamera/func_001810D0": "cwps2-3.0b38",
   "SFOGame/Source/NetPlayer/func_00316310": "cwps2-3.0b38",
   "main/func_003166B0": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetActivateAndControlMsg/func_0042CED0": "cwps2-3.0b38",
   "lib/medius/medius_301710": "ee-gcc2.96",
   "main/func_00100A80": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_00183B70": "cwps2-3.0b38",
@@ -235,7 +234,6 @@
   "SFOGame/Source/gameCamera/func_00182290": "cwps2-3.0b38",
   "main/func_00306BF0": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera/func_001831F0": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetActivateAndControlMsg/func_0042CE10": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Mission/func_00442750": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Account/func_00445F40": "cwps2-3.0b38",
   "lib/medius/medius_2E4A30": "ee-gcc2.96-G0",
@@ -1017,7 +1015,6 @@
   "Libs/SFOLib/Source/console": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gobjController": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget_4": "cwps2-3.0b50",
-  "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetPlayGameMsg": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFO_MGCL": "cwps2-3.0b38",
   "SFOGame/Source/flashlight": "cwps2-3.0b38",
@@ -1393,5 +1390,7 @@
   "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionSetup_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_vobuf": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/gameobj_2": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/NetActivateAndControlMsg": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/NetActivateAndControlMsg_2": "cwps2-3.0b38"
 }

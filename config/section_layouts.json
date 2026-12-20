@@ -1499,14 +1499,6 @@
       "section:8:.rodata"
     ]
   },
-  "SFOGame/Source/game_6": {
-    "merge_data/d_0049ADF0": [
-      "@153"
-    ],
-    "merge_data/d_0049AE00": [
-      "D_0049AE00"
-    ]
-  },
   "SFOGame/Source/weapon_2": {
     "merge_data/d_00489CE0": [
       "dat_00489CE0"
@@ -4673,6 +4665,14 @@
     ],
     "merge_data/d_004AB8B8": [
       "D_004AB8B8"
+    ]
+  },
+  "SFOGame/Source/game_6": {
+    "merge_data/d_0049ADF0": [
+      "@153"
+    ],
+    "merge_data/d_0049AE00": [
+      "D_0049AE00"
     ]
   }
 }

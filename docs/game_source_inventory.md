@@ -83,6 +83,7 @@
 | Libs_SFOLib_Source_collision | 268 | 198 | 70 | 608 | 340 |
 | SFOGame_Source_GuiNetAgencyCell | 268 | 198 | 70 | 602 | 334 |
 | SFOGame_Source_GuiOnlineOptions | 268 | 198 | 70 | 598 | 330 |
+| SFOGame_Source_game (2) | 268 | 198 | 70 | 596 | 328 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -96,7 +97,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 112 | 40 | 407 |
+| SFOGame | 112 | 40 | 405 |
 | SFOLib | 74 | 26 | 170 |
 | SFOLobby | 12 | 4 | 21 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -120,7 +121,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/human` | 55 | 28 |
 | `SFOGame/Source/humanAnimData` | 7 | 23 |
 | `SFOGame/Source/npc` | 15 | 17 |
-| `SFOGame/Source/game` | 28 | 15 |
+| `SFOGame/Source/game` | 28 | 13 |
 | `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 10 |
 | `SFOGame/Source/GuiNetContacts` | 2 | 9 |
@@ -610,10 +611,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/game_4.c`
 - `src/SFOGame/Source/game_5.c`
 - `src/SFOGame/Source/game_6.c`
-- `src/SFOGame/Source/game/func_0013A420.c`
-- `src/SFOGame/Source/game/func_0013A480.c`
-- `src/SFOGame/Source/game/func_0013A7F0.c`
-- `src/SFOGame/Source/game/func_0013A870.c`
+- `src/SFOGame/Source/game_10.c`
+- `src/SFOGame/Source/game_12.c`
 - `src/SFOGame/Source/game_7.c`
 - `src/SFOGame/Source/game_8.c`
 

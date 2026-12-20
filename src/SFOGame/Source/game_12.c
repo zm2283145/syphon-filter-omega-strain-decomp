@@ -1,3 +1,11 @@
+/*
+ * SFOGame/Source/game: 1 file, 0013A870
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin func_0013A870 */
+#pragma push /* merge_units */
 #include "types.h"
 typedef struct Q_A870 { __int128 q; } Q_A870;
 typedef struct S_A870 {
@@ -27,3 +35,6 @@ void cLosRequest_cCollisionModelList_Game_Reset(S_A870* self, Q_A870* a, Q_A870*
     self->dc = dc;
 }
 #pragma peephole reset
+static inline void merge_flush_func_0013A870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013A870 */

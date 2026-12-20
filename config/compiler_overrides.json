@@ -51,7 +51,6 @@
   "SFOGame/Source/npc/func_0015BDC0": "cwps2-3.0b38",
   "SFOGame/Source/npc/func_0015BE20": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AEAE0": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetMessages/func_00349BF0": "cwps2-3.0b38",
   "lib/libgcc/libgcc_11E950": "ee-gcc2.96-G0",
   "main/func_0013AC60": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AE010": "cwps2-3.0b38",
@@ -1397,5 +1396,6 @@
   "SFOGame/Source/human_20": "cwps2-3.0b50",
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
   "SFOGame/Source/GuiScoresEquip_3": "cwps2-3.0b50",
-  "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/NetObj_2": "cwps2-3.0b38",
+  "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38"
 }

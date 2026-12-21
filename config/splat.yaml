@@ -1392,7 +1392,7 @@ segments:
       - [0x35F250, c, SFOGame/Source/GuiEndGameAwards]
       - [0x360E90, c, SFOGame/Source/GuiEndGameAwards_2]
       - [0x361FA0, c, SFOGame/Source/GuiEndGameObjectives]
-      - [0x362F40, c, SFOGame/Source/GuiMapScreen/func_00462F40]
+      - [0x362F40, c, SFOGame/Source/GuiMapScreen_2]
       - [0x362FA0, c, SFOGame/Source/GuiEndGameStatistics]
       - [0x364820, c, SFOGame/Source/GuiMapScreen]
       - [0x364C70, c, SFOGame/Source/gameCanvas]

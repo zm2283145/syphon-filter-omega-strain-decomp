@@ -46,7 +46,6 @@
   "lib/libgcc/libgcc_11E950": "ee-gcc2.96-G0",
   "main/func_0013AC60": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts/func_002AE010": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMapScreen/func_00462F40": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentLoad_2": "cwps2-3.0b50",
   "lib/vfprintf/vfprintf": "ee-gcc2.96-G0",
   "lib/medius/medius_318658": "ee-gcc2.96",
@@ -1477,5 +1476,6 @@
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
   "lib/sprintf/sprintf": "ee-gcc2.96-G0",
   "Libs/SFOLib/Source/man": "cwps2-3.0b38",
-  "SFOGame/Source/Env_2": "cwps2-3.0b38"
+  "SFOGame/Source/Env_2": "cwps2-3.0b38",
+  "SFOGame/Source/GuiMapScreen_2": "cwps2-3.0b38"
 }

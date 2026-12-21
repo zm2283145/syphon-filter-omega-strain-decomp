@@ -75,7 +75,6 @@
   "SFOGame/Source/ai/func_00165270": "cwps2-3.0b38",
   "SFOGame/Source/ai/func_00165310": "cwps2-3.0b38",
   "SFOGame/Source/ai/func_00165370": "cwps2-3.0b38",
-  "SFOGame/Source/NetPlayer/func_00316310": "cwps2-3.0b38",
   "lib/medius/medius_301710": "ee-gcc2.96",
   "lib/medius/medius_301FF8": "ee-gcc2.96",
   "lib/medius/medius_303AA0": "ee-gcc2.96",
@@ -1477,5 +1476,6 @@
   "lib/sprintf/sprintf": "ee-gcc2.96-G0",
   "Libs/SFOLib/Source/man": "cwps2-3.0b38",
   "SFOGame/Source/Env_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiMapScreen_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiMapScreen_2": "cwps2-3.0b38",
+  "SFOGame/Source/NetPlayer_2": "cwps2-3.0b38"
 }

@@ -2316,8 +2316,9 @@ static inline void merge_flush_func_001E2100(void) {} /* merge_units */
  *  PAD      no-code statements (320 x `(void)0;`) that make a header inline too big for the bottom-up inliner, so it
  *           is expanded one level in the last round like retail's (larger) original. Steers stack-slot order and
  *           virtual-register creation order. On VV::operator- and the helpers that own a late stack local.
- *  NOREORD  `asm { .set noreorder / move a0, x / .set reorder }` before two calls (Ray constructor argument in
- *           RayQInit_L, Los_CombineResult): fixes a0 before the pass-1 scheduler can prefer the other argument.
+ *  REORD    `asm { .set reorder }` (directive only, no register named) after the Ray constructor's destination
+ *           address local in RayQInit_L: ends the scheduling block so the pass-1 scheduler cannot set up the
+ *           other argument first (replaces the former `.set noreorder / move a0, x / .set reorder` $a0 tie).
  *  FRAMEREL `(V4*)&l10D0 - 158` names the level-0 temporary reserved by Cp5c_L's by-value parameter (same device as
  *           the ledge unit) so that its address is a separate register evaluated first.
  *  BYVALUE  by-value parameter structs with empty or lq/sq copy constructors (P4, P4D, P4R, C4E) reserve level-0
@@ -2713,10 +2714,10 @@ static inline void RayQInit_L(RayQ_L* q, V4_001E2180* to, V4_001E2180* from) { P
     cVector_ctor_cVectorR(&q->b, &org);
     cCollisionModel_FaceLocator_ctor(q->part30);
     cVector_ctor_cVectorR(&q->to, to);
-    /* MATCHING DEVICE (NOREORD): a0 is set inside .set noreorder before the call so the pass-1 scheduler cannot order the other argument first. */
-    { V4_001E2180* dq = &q->from; asm { .set noreorder
- move a0, dq
- .set reorder } cVector_ctor_cVectorR(dq, from); }
+    /* MATCHING DEVICE (ordering barrier): the destination address is formed in a local before the directive-only
+     * asm statement `.set reorder` (emits nothing; ends the scheduling block), so the pass-1 scheduler cannot set up
+     * the source argument first. No register is named. */
+    { V4_001E2180* dq = &q->from; asm { .set reorder } cVector_ctor_cVectorR(dq, from); }
     q->b60 = 0;
     q->b61 = 0;
     q->b62 = 0;

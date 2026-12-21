@@ -596,7 +596,7 @@ struct if_inet {
     int tcp_nospace;            /* 0x38: TCP segments not sent (no memory) */
     int udp_in;                 /* 0x3c */
     int udp_out;                /* 0x40 */
-    int pad44;
+    int udp_in_drop;            /* 0x44: UDP datagrams dropped by udp_rcv / udp_recv_one */
     int udp_nospace;            /* 0x48: no buffer for the UDP header */
 };
 
@@ -3276,6 +3276,162 @@ void tcp_hdr_init(struct tcb *tp, struct netif *ifp)
     }
 }
 
+struct netif *route_ifp(u32 addr);                           /* @0x0e3e8 route_ifp */
+int wchan_wait(void *wc, int *ms);                           /* @0x0d558 wchan_wait */
+
+/* NOT MATCHED: 45 words differ, one block: retail writes "tp->error = 0" in both branches of
+ * the listen test (the active branch ends with "j" over the listening branch's copy, its
+ * delay slot filled from that copy); here gcc keeps one store after the if/else (also when
+ * the store is written in each branch: gcc merges the two, and with "ret = 0" in each
+ * branch too the loop's entry test comes back). Everything else is retail's instruction for
+ * instruction. */
+/* @0x15b48 tcp_open: the socket call Open (tcp_ops[1], sceInetOpen). Only a block in state
+ * 0 or 1 can be opened (-507). Listening (flag 1): state LISTEN. Active: the interface by
+ * route to faddr (none: -514), a broadcast faddr is refused (-506), laddr = the interface's
+ * address, ISS = snd_una = snd_nxt from tcp_iss_incr, state SYN-SENT, flag 0x80 (ACK)
+ * cleared, 0x2002 set (SYN to send) and tcp_send sends the SYN at once. Then the call waits
+ * (time-out ms) until ESTABLISHED or CLOSE-WAIT or an error; an abort (-501) seen in
+ * SYN-RECEIVED sends a RST (seq snd_nxt) and closes the block. Returns 0 or the error.
+ * Shapes the bytes decided: the parameter is copied to a local (gives retail's registers);
+ * the state test is a switch (slti + bltz, not one unsigned test); the wait loop is "while
+ * (ret == 0)" with the state test inside (its entry test vanishes, as in retail). */
+int tcp_open(struct tcb *cid, int ms)
+{
+    int ret = -507;
+    struct tcb *tp = cid;
+
+    switch (tp->state) {
+    case 0:
+    case 1:
+        if (tp->flags & 1) {
+            tp->state = 1;
+        } else {
+            tp->ifp = route_ifp(tp->faddr);
+            if (tp->ifp == 0)
+                return -514;
+            if (is_broadcast(tp->ifp, tp->faddr))
+                return -506;
+            tp->laddr = tp->ifp != 0 ? tp->ifp->ip_addr : 0;
+            tp->snd_una = tp->snd_nxt = tp->iss = tcp_iss_incr();
+            tp->state = 2;
+            tp->flags = (tp->flags & ~0x80) | 0x2002;
+            tcp_send(tp);
+        }
+        tp->error = 0;
+        ret = 0;
+        while (ret == 0) {
+            if (tp->state == 4 || tp->state == 7)
+                break;
+            ret = wchan_wait(tp->wchan, &ms);
+            if (ret < 0)
+                return ret;
+            ret = tp->error;
+        }
+        if (tp->state == 3 && tp->error == -501) {
+            tcp_output(tp, 4, tp->snd_nxt, 0, 0);
+            tp->state = 0;
+        }
+        break;
+    }
+    return ret;
+}
+
+/* @0x15ccc tcp_sendfin: sceInetControl SEND_FIN (code 16) and the first step of Close. No
+ * block, or a closed one: -508 (the error word is cleared first). LISTEN or SYN-SENT: the
+ * block is closed at once (state 0, error -509, the socket woken). SYN-RECEIVED,
+ * ESTABLISHED, CLOSE-WAIT: waits (time-out *ms) until everything queued has been sent and
+ * acknowledged (snd.head empty) or an error comes, then sets 0x2010 (FIN to send), goes to
+ * FIN-WAIT-1 (LAST-ACK from CLOSE-WAIT), sends (tcp_send) and sets flag 0x400000. Other
+ * states (FIN already sent): -509. Returns the block's error word (0) or the wait's error.
+ * Shapes the bytes decided: the wait loop is "while (tp->error == 0)" with the send-queue
+ * test inside; the new state is an if/else (a ?: puts the value in another register). */
+int tcp_sendfin(struct tcb *tp, int *ms)
+{
+    int r;
+
+    if (tp == 0 || (tp->error = 0, tp->state == 0))
+        return -508;
+    switch (tp->state) {
+    case 1:
+    case 2:
+        tp->error = -509;
+        tp->state = 0;
+        wchan_wakeup(tp->wchan);
+        sock_poll();
+        break;
+    case 3:
+    case 4:
+    case 7:
+        while (tp->error == 0) {
+            if (tp->snd.head == 0)
+                break;
+            r = wchan_wait(tp->wchan, ms);
+            if (r < 0)
+                return r;
+        }
+        if (tp->error != 0)
+            return tp->error;
+        if (tp->snd.head != 0)
+            break;
+        tp->flags |= 0x2010;
+        if (tp->state == 7)
+            tp->state = 9;
+        else
+            tp->state = 5;
+        tcp_send(tp);
+        tp->flags |= 0x400000;
+        break;
+    default:
+        return -509;
+    }
+    return tp->error;
+}
+
+/* @0x15e0c tcp_close: the socket call Close (tcp_ops[2], sceInetClose). Sends the FIN
+ * (tcp_sendfin; its -509 "nothing to send a FIN for" is not an error here), throws away
+ * whatever was received and not read (later data get a reset, flag 0x200000, fact 41a),
+ * then waits (time-out ms) until TIME-WAIT or closed or an error. On a time-out (-500) the
+ * connection is aborted (tcp_drop -501: a RST). Except after an abort (-501), a closed block
+ * is freed (tcb_free) and an open one has its buffers emptied (tcp_flush). Returns the error
+ * or 0. The parameter is kept apart from the local copy (retail has both in registers:
+ * tcp_drop gets the parameter). */
+int tcp_close(struct tcb *cid, int ms)
+{
+    struct tcb *tp = cid;
+    int ret;
+
+    ret = tcp_sendfin(tp, &ms);
+    if (ret >= 0 || ret == -509) {
+        tp->rcv.cc = 0;
+        tp->rcv.head = tp->rcv.tail = (struct pkt *)pkt_free(tp->rcv.head);
+        tp->flags |= 0x200000;
+        if (tp->error == 0) {
+            while (tp->state != 10) {
+                if (tp->state == 0)
+                    break;
+                ret = wchan_wait(tp->wchan, &ms);
+                if (ret < 0)
+                    goto out;
+                if (tp->error != 0)
+                    break;
+            }
+        }
+        ret = tp->error;
+    }
+out:
+    if (ret == -500)
+        tcp_drop(cid, -501);
+    else if (ret == -501)
+        return ret;
+    if (tp != 0) {
+        if (tp->state == 0)
+            tcb_free(tp);
+        else
+            tcp_flush(tp);
+    }
+    return ret;
+}
+
 /* NOT MATCHED: 7 words differ: retail's prologue saves s1 (len) first, and the second
  * SET_FLAGS test reloads *ptr through the incoming a2 rather than s2. */
 /* @0x16b0c tcp_control: sceInetControl for TCP sockets (codes as in Sony's inet.h). 2
@@ -3383,11 +3539,25 @@ struct ip_mopt {
     int loop;                   /* 0x08: loop back own multicasts, 1 at first */
     int x0c;                    /* 0x0c */
     void *groups;               /* 0x10: joined groups */
+    struct ip_memb *memb;       /* 0x14: memberships, read by udp_rcv (set elsewhere) */
 };
 
+/* A multicast membership of a socket (list ip_mopt.memb), as udp_rcv reads it. */
+struct ip_memb {
+    struct ip_memb *next;       /* 0x00 */
+    int x04;
+    u32 addr;                   /* 0x08: the group */
+    u32 ifaddr;                 /* 0x0c: the interface's address, 0 = by route */
+};
+
+/* A received datagram waiting in a UDP socket's queue (udp_recv_one), 0x18 bytes. */
 struct udpq {
     struct udpq *next;          /* 0x00 */
-    char pad04[0x14 - 0x04];
+    struct udpq *prev;          /* 0x04 */
+    u32 src;                    /* 0x08 */
+    u32 dst;                    /* 0x0c */
+    u16 sport;                  /* 0x10 */
+    u16 dport;                  /* 0x12 */
     struct pkt *pkt;            /* 0x14 */
 };
 
@@ -3401,14 +3571,14 @@ struct udp_sock {
     u32 laddr;                  /* 0x18 */
     u16 fport;                  /* 0x1c */
     u16 lport;                  /* 0x1e */
-    int x20;                    /* 0x20: 0x800000 at creation (not read) */
-    int pad24;
+    int rcv_hiwat;              /* 0x20: receive limit in bytes, 0x800000 (8 MB) at creation */
+    int rcv_cc;                 /* 0x24: bytes queued */
     struct udpq *queue;         /* 0x28: received datagrams */
-    int pad2c;
+    struct udpq *queue_tail;    /* 0x2c */
     int timer;                  /* 0x30 */
     int wchan[2];               /* 0x34 */
     struct ip_mopt mopt;        /* 0x3c */
-    char pad50[0x58 - 0x50];
+    char pad54[0x58 - 0x54];
 };
 
 extern int udp_ops[];                                       /* @0x1ac90 udp_ops */
@@ -3445,7 +3615,7 @@ struct udp_sock *udp_new(u32 laddr, u16 lport, u32 faddr, u16 fport)
     u->laddr = laddr;
     u->lport = lport;
     u->state = 0;
-    u->x20 = 0x800000;
+    u->rcv_hiwat = 0x800000;
     mopt_init(&u->mopt);
     u->prev = udp_tail;
     if (udp_tail != 0)
@@ -3474,6 +3644,25 @@ void udp_free(struct udp_sock *u)
     u->ops = 0;
     mopt_free(&u->mopt);
     inet_free(u);
+}
+
+/* @0x17950 udp_lookup: the socket for a datagram from (faddr, fport) to (laddr, lport): the
+ * first socket of the list whose local address, local port, foreign address and foreign port
+ * each equal the datagram's or are 0 (any); a foreign address that is a broadcast address of
+ * the receiving interface also matches. None: a new socket (udp_new, state 0) for exactly
+ * these four values; 0 without memory. */
+struct udp_sock *udp_lookup(struct netif *ifp, u32 laddr, u16 lport, u32 faddr, u16 fport)
+{
+    struct udp_sock *u;
+
+    for (u = udp_head; u != 0; u = u->next) {
+        if ((laddr == u->laddr || u->laddr == 0)
+            && (lport == u->lport || u->lport == 0)
+            && (faddr == u->faddr || u->faddr == 0 || (ifp != 0 && is_broadcast(ifp, u->faddr)))
+            && (fport == u->fport || u->fport == 0))
+            return u;
+    }
+    return udp_new(laddr, lport, faddr, fport);
 }
 
 /* @0x185f0 udp_init */
@@ -3550,6 +3739,305 @@ int udp_close(struct udp_sock *u)
         return -508;
     udp_free(u);
     return 0;
+}
+
+/* ---- UDP input and sendto (eighth pass; names are readings). ---- */
+
+static const char udp_err_fmt[] = "# ERR # %s:%d: %s\n";     /* @0x1a950 udp_err_fmt */
+#undef ERR_FMT
+#define ERR_FMT udp_err_fmt
+#undef ERR
+#define ERR(line, msg) ERR_F("udp.c", line, msg)
+
+struct udphdr {
+    u16 sport;                  /* 0x00 */
+    u16 dport;                  /* 0x02 */
+    u16 len;                    /* 0x04 */
+    u16 sum;                    /* 0x06 */
+};
+
+struct netif *netif_by_addr(u32 addr);                        /* @0x088ac netif_by_addr */
+struct pkt *dhcp_udp_input(struct netif *ifp, int dport, int sport, struct pkt *p); /* @0x04b68 dhcp_udp_input */
+int udp_recv_one(struct netif *ifp, struct udp_sock *u, u32 src, u32 dst, int sport, int dport,
+                 struct pkt *p);
+
+#define PKT_LEN(p) ((p)->wp - (p)->rp)
+
+/* @0x18054 udp_rcv: UDP input (from ip_rcv; a non-zero return makes ip_rcv answer with ICMP
+ * port unreachable). Counted at if_inet udp_in; dropped (udp_in_drop) when INET's memory is
+ * at or below its reserve, shorter than 8 bytes, with a non-zero checksum that does not
+ * verify (checksum 0 = none, accepted), a UDP length larger than the data (a shorter one
+ * cuts the data), or source or destination port 0. Unicast and broadcast: one socket by
+ * udp_lookup (which makes one when none matches; no memory: dropped); an open socket (state
+ * 2) gets the datagram (udp_recv_one); otherwise a socket that udp_lookup has just made
+ * (state 0) is freed and the datagram goes to dhcp_udp_input (0x4b68), which takes it only
+ * when a DHCP client runs on the interface, the destination port is 68 and it has at least
+ * 244 bytes; otherwise it returns it and ip_rcv sends the port unreachable. Multicast: every socket whose
+ * bound addresses and ports match (0 = any) and which joined the group on this interface (the
+ * membership's interface by its address, else by route to the group) gets it: the datagram
+ * itself when exactly one socket matches, else a copy each (pkt_copy) and the original is
+ * freed; none: dropped. "udp.c" is first used here (before udp_recv_one in this file). */
+struct pkt *udp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p)
+{
+    struct udphdr *uh;
+    struct udp_sock *u;
+    struct ip_memb *m;
+    struct netif *i;
+    struct pkt *c;
+    int n, one;
+
+    ifp->inet->udp_in++;
+    if (mem_free <= mem_reserve) {
+        ERR(229, "udp_rcv - no space");
+        goto drop;
+    }
+    if (PKT_LEN(p) < sizeof(struct udphdr)) {
+        ERR(231, "udp_rcv - bad len");
+        goto drop;
+    }
+    uh = (struct udphdr *)p->rp;
+    if (uh->sum != 0 && (u16)cksum_pseudo(17, src, dst, p) != 0xffff) {
+        ERR(234, "udp_rcv - bad sum");
+        goto drop;
+    }
+    uh->sport = swap16(uh->sport);
+    uh->dport = swap16(uh->dport);
+    uh->len = swap16(uh->len);
+    if (PKT_LEN(p) < uh->len) {
+        ERR(237, "udp_rcv - bad len");
+        goto drop;
+    }
+    if (uh->len < PKT_LEN(p))
+        p->wp = p->rp + uh->len;
+    p->rp += 8;
+    if (uh->dport == 0 || uh->sport == 0) {
+        ERR(242, "udp_rcv - bad port");
+        goto drop;
+    }
+    if (is_multicast(ifp, dst) <= 0) {
+        u = udp_lookup(ifp, dst, uh->dport, src, uh->sport);
+        if (u == 0) {
+            ERR(247, "udp_rcv - no space");
+            goto drop;
+        }
+        if (u->state == 2)
+            return (struct pkt *)udp_recv_one(ifp, u, src, dst, uh->sport, uh->dport, p);
+        if (u->state == 0)
+            udp_free(u);
+        return dhcp_udp_input(ifp, uh->dport, uh->sport, p);
+    }
+    n = 0;
+    for (u = udp_head; u != 0; u = u->next) {
+        if ((u->laddr == 0 || u->laddr == dst) && (u->lport == 0 || u->lport == uh->dport)
+            && (u->faddr == 0 || u->faddr == src) && (u->fport == 0 || u->fport == uh->sport)) {
+            for (m = u->mopt.memb; m != 0; m = m->next) {
+                if (dst != m->addr)
+                    continue;
+                i = netif_by_addr(m->ifaddr);
+                if (i != 0 || (i = route_ifp(m->addr)) != 0) {
+                    if (ifp == i) {
+                        n++;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (n <= 0)
+        goto drop;
+    one = n < 2;
+    for (u = udp_head; u != 0; u = u->next) {
+        if ((u->laddr == 0 || u->laddr == dst) && (u->lport == 0 || u->lport == uh->dport)
+            && (u->faddr == 0 || u->faddr == src) && (u->fport == 0 || u->fport == uh->sport)) {
+            for (m = u->mopt.memb; m != 0; m = m->next) {
+                if (dst != m->addr)
+                    continue;
+                i = netif_by_addr(m->ifaddr);
+                if (i != 0 || (i = route_ifp(m->addr)) != 0) {
+                    if (ifp == i) {
+                        if (!one) {
+                            c = pkt_copy(p);
+                            if (c != 0)
+                                udp_recv_one(ifp, u, src, dst, uh->sport, uh->dport, c);
+                            break;
+                        }
+                        return (struct pkt *)udp_recv_one(ifp, u, src, dst, uh->sport,
+                                                          uh->dport, p);
+                    }
+                }
+            }
+        }
+    }
+out:
+    return (struct pkt *)pkt_free(p);
+drop:
+    ifp->inet->udp_in_drop++;
+    goto out;
+}
+
+/* @0x17e10 udp_recv_one: queues one datagram on a socket and wakes it. A datagram larger
+ * than the socket's limit (rcv_hiwat, 8 MB unless changed) is dropped. When it does not fit
+ * beside what is queued, queued datagrams are freed from the oldest on, but retail never
+ * lowers rcv_cc while doing so, so the loop empties the whole queue and then sets rcv_cc to
+ * 0 (retail slip: everything waiting is lost, not just enough to make room). No memory for
+ * the queue entry: dropped. The entry keeps source and destination address and port. */
+int udp_recv_one(struct netif *ifp, struct udp_sock *u, u32 src, u32 dst, int sport, int dport,
+                 struct pkt *p)
+{
+    struct udpq *q;
+
+    if (u->rcv_hiwat < PKT_LEN(p)) {
+        ERR(188, "udp_recv_one - too big");
+        goto drop;
+    }
+    while (u->rcv_hiwat < u->rcv_cc + PKT_LEN(p)) {
+        q = u->queue;
+        if (q == 0)
+            break;
+        if ((u->queue = q->next) != 0)
+            q->next->prev = 0;
+        else
+            u->queue_tail = 0;
+        pkt_free(q->pkt);
+        inet_free(q);
+    }
+    if (u->rcv_hiwat < u->rcv_cc + PKT_LEN(p) && u->queue == 0)
+        u->rcv_cc = 0;
+    q = inet_alloc(sizeof(struct udpq));
+    if (q == 0) {
+        ERR(199, "udp_recv_one - no space");
+        goto drop;
+    }
+    q->src = src;
+    q->dst = dst;
+    q->sport = sport;
+    q->dport = dport;
+    q->pkt = p;
+    if ((q->prev = u->queue_tail) != 0)
+        q->prev->next = q;
+    else
+        u->queue = q;
+    q->next = 0;
+    u->queue_tail = q;
+    u->rcv_cc += PKT_LEN(p);
+    wchan_wakeup(u->wchan);
+    sock_poll();
+    return 0;
+drop:
+    ifp->inet->udp_in_drop++;
+    return pkt_free(p);
+}
+
+/* NOT MATCHED: 242 words differ, register allocation: retail keeps the socket in s8 (fp)
+ * and spills ptr to its argument slot; here gcc keeps ptr in s8 and spills the socket (also
+ * with a local pointer to the multicast options and with a for loop). The logic was read
+ * instruction for instruction from retail. */
+/* @0x187cc udp_sendto: the socket call SendTo (udp_ops[7]). Errors: socket not open -508, no local port -505,
+ * foreign address or port 0 -506, no route -514 (multicast: the interface of the socket's
+ * multicast address, else the route; it must be multicast capable, flag 0x400), INET's
+ * memory at its reserve or no packet buffer -504. TTL 64, except multicast: the socket's
+ * multicast TTL (1 unless set) and loop-back flag (on unless set). 255.255.255.255: no
+ * interface, so udp_snd sends on every interface. The whole count goes into one datagram
+ * (the loop runs once): when it fits the MTU - 28 the buffer is made with room in front for
+ * the UDP, IP and link headers (28, 42 or 44 bytes; flags 0x2200 / 0x2600 / 0x2e00), else
+ * the data are copied into a buffer of their own and the headers chained in front (IP then
+ * fragments, fact 25). Multicast loop-back: only when the sending socket itself has joined
+ * the destination group, a complete UDP datagram (checksum included) is handed to udp_rcv
+ * as if received on that interface. Returns the bytes sent. pflags is not used. */
+int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, int fport)
+{
+    struct netif *ifp;
+    struct pkt *p, *c;
+    struct ip_memb *m;
+    u16 *uh;
+    u32 laddr;
+    int sent, loop, ttl, n, mtu, hdr, pf;
+
+    sent = 0;
+    loop = 0;
+    ttl = 64;
+    ifp = 0;
+    if (u->state != 2)
+        return -508;
+    if (u->lport == 0)
+        return -505;
+    if (faddr == 0 || fport == 0)
+        return -506;
+    if ((faddr & 0xf0000000) == 0xe0000000) {
+        ifp = netif_by_addr(u->mopt.ifaddr);
+        if (ifp == 0) {
+            ifp = route_ifp(faddr);
+            if (ifp == 0)
+                return -514;
+        }
+        if (!(ifp->flags & 0x400))
+            return -514;
+        ttl = u->mopt.ttl;
+        loop = u->mopt.loop;
+    } else if (faddr != 0xffffffff) {
+        ifp = route_ifp(faddr);
+        if (ifp == 0)
+            return -514;
+    }
+    laddr = ifp != 0 ? ifp->ip_addr : 0;
+    while (sent < count) {
+        if (!(mem_reserve < mem_free))
+            return -504;
+        n = count - sent;
+        mtu = ifp != 0 ? ifp->mtu : 0;
+        if (mtu <= 0)
+            mtu = 1500;
+        if (ifp != 0 && n <= mtu - 28) {
+            hdr = 28;
+            pf = 0x2200;
+            if (ifp->flags & 0x10) {
+                hdr = 42;
+                pf = 0x2600;
+                if (!(ifp->flags & 0x80)) {
+                    hdr = 44;
+                    pf = 0x2e00;
+                }
+            }
+            p = pkt_alloc(0, hdr + n);
+            if (p == 0)
+                return -504;
+            p->wp += hdr;
+            p->field0c |= pf;
+            p->rp += hdr;
+            inet_bcopy(ptr, p->wp, n);
+            p->wp += n;
+        } else {
+            p = pkt_alloc(ptr, n);
+            if (p == 0)
+                return -504;
+        }
+        if (loop != 0) {
+            for (m = u->mopt.memb; m != 0; m = m->next) {
+                if (faddr != m->addr)
+                    continue;
+                c = pkt_alloc(0, n + 8);
+                if (c == 0)
+                    continue;
+                uh = (u16 *)c->wp;
+                uh[0] = u->lport;
+                uh[1] = fport;
+                uh[2] = n + 8;
+                uh[3] = 0;
+                c->wp += 8;
+                inet_bcopy(ptr, c->wp, n);
+                c->wp += n;
+                uh[0] = swap16(uh[0]);
+                uh[1] = swap16(uh[1]);
+                uh[2] = swap16(uh[2]);
+                uh[3] = ~cksum_pseudo(17, laddr, faddr, c);
+                pkt_free(udp_rcv(ifp, laddr, faddr, ttl, c));
+            }
+        }
+        udp_snd(ifp, p, ttl, laddr, u->lport, faddr, fport);
+        sent += n;
+        ptr += n;
+    }
+    return sent;
 }
 
 /* @0x168c8 tcp_drop: ends a connection with error err for the user: timers off, both

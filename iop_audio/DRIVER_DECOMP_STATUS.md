@@ -1,6 +1,10 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-21, thirty-first pass (`variant_check.py` fixed for names only
+Last updated: 2026-12-21, thirty-second pass (five modules nobody had hand-written, all
+matched linked and in `verify_all.sh`: EESYNC 4/4 and its DNAS280 copy 4/4, ROMDRV
+15/15, STDIO 14/15, MSIFRPC 19/21, SYSMEM 17/20; RPC facts 70-77 new (MSIFRPC's
+handshake, bind / call / unbind, EESYNC's reboot handlers, SYSMEM, ROMDRV, STDIO); the
+twelve earlier counts unchanged; see "Thirty-second pass"). Thirty-first pass (`variant_check.py` fixed for names only
 the variant has, and given "name" lines and defines for every source file; DNAS280
 CDVDMAN 122 -> 131 of 150 and DNAS280 CDVDFSV 40 -> 44 of 50 matched linked: the GUID /
 model id / key functions and the three new RPC handlers; CDVDMAN 123 -> 124 of 142
@@ -404,8 +408,8 @@ hand-written source.
 | USBD | USB_driver | 120 | 111 (matched linked) | 9 | 0 | 0 |
 | USBKB | USB_Keyboard_Driver | 24 | 24 (matched linked) | 0 | 0 | 0 |
 | DEV9 | dev9 | 48 | 0 | 0 | 14 | 34 |
-| MSIFRPC | IOP_MSIF_rpc_interface | 21 | 0 | 0 | 5 | 16 |
-| SYSMEM | System_Memory_Manager | 20 | 0 | 0 | 8 | 12 |
+| MSIFRPC | IOP_MSIF_rpc_interface | 21 | 19 (matched linked) | 2 | see note | see note |
+| SYSMEM | System_Memory_Manager (IOPRP280 = DNAS280) | 20 | 17 (matched linked) | 3 | see note | see note |
 | LOADCORE | Module_Manager | 53 | 0 | 0 | 16 | 37 |
 | SIFCMD | IOP_SIF_rpc_interface | 48 | 0 | 0 | 19 | 29 |
 | SIFMAN | IOP_SIF_manager | 38 | 0 | 0 | 8 | 30 |
@@ -415,13 +419,13 @@ hand-written source.
 | FILEIO | FILEIO_service | 52 | 0 | 0 | 3 | 49 |
 | LOADFILE | LoadModuleByEE | 32 | 0 | 0 | 3 | 29 |
 | TIMEMANI | Timer_Manager | 31 | 0 | 0 | 3 | 28 |
-| ROMDRV | ROM_file_driver | 15 | 0 | 0 | 6 | 9 |
-| EESYNC | SyncEE | 4 | 0 | 0 | 2 | 2 |
+| ROMDRV | ROM_file_driver (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
+| EESYNC | SyncEE (IOPRP280) | 4 | 4 (matched linked) | 0 | see note | see note |
 | SYSCLIB | System_C_lib | 47 | 0 | 0 | 9 | 38 |
-| STDIO | Stdio | 15 | 0 | 0 | 4 | 11 |
+| STDIO | Stdio (IOPRP280 = DNAS280) | 15 | 14 (matched linked) | 1 | see note | see note |
 | DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 131 (matched linked, IOPRP280 source; see note) | 17 | see note | see note |
 | DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 44 (matched linked, IOPRP280 source; see note) | 4 | see note | see note |
-| DNAS_EESYNC | SyncEE (DNAS image) | 4 | 0 | 0 | 1 | 3 |
+| DNAS_EESYNC | SyncEE (DNAS image) | 4 | 4 (matched linked, EESYNC source; see note) | 0 | see note | see note |
 | SMAP | INET_SMAP_driver | 27 | 0 | 0 | 5 | 22 |
 | INET | INET_service | 328 | 0 | 0 | 40 | 288 |
 | INETCTL | INET_control | 53 | 0 | 0 | 5 | 48 |
@@ -435,6 +439,13 @@ hand-written source.
 | PPPOE | INET_PPPoE_driver | 41 | 0 | 0 | 2 | 39 |
 | **Total** | | **2376** | **417** | **31** | **324** | **1604** |
 
+- Note (thirty-second pass): rows MSIFRPC, SYSMEM, ROMDRV, EESYNC, STDIO and DNAS_EESYNC
+  are now hand-written (`msifrpc.c`, `sysmem.c`, `romdrv.c`, `eesync.c`, `stdio.c`);
+  their machine-text columns and the Total row were not recomputed. DNAS_EESYNC is
+  checked from `EESYNC/eesync.c` with `DNAS280` defined (`DNAS_EESYNC/variant.txt`,
+  `addresses.txt`). Of the kernel modules only CDVDMAN, CDVDFSV and EESYNC differ
+  between IOPRP280.IMG and DNAS280.IMG (file hashes compared this pass), so one check
+  covers both images for the others.
 - Note (thirty-first pass): rows CDVDMAN, CDVDFSV and the two DNAS_ rows updated. The
   CDVDFSV row had stayed at the twenty-first pass's 40 / 3 (CORRECTED: 41 matched since the
   twenty-fourth pass; 4 written and not matched, `func_04270` hand-written assembler and one
@@ -2318,6 +2329,67 @@ and constants named.
     cases 36 and 38 after 26; the N server's (`func_03938`, 0x3a3c) gains case 17 after
     14 and has only the IOPRP280 build's case-19 difference left (7 words).
 
+Kernel modules and MSIFRPC (thirty-second pass; all IOPRP280, the same bytes in DNAS280
+except EESYNC):
+
+70. **MSIFRPC, start-up** [matched, `sceSifMInitRpc`]: installs three SIF command
+    handlers with its state (0x25b0) as their data: 0x80000019 bind (`func_002E0`),
+    0x8000001a call (`func_005F8`), 0x8000001d unbind (`func_0047C`); then sends
+    0x80000001 (set SIF software register) with a 0x18-byte packet whose words 4 and 5
+    are 1 (register 1 = 1), and polls `sceSifGetSreg(1)` every 10 ms (`DelayThread(10000)`)
+    until the EE has set register 1 on the IOP. A second call only waits. Replies to
+    the EE are SIF command 0x80000018 with a 64-byte packet from a ring of 32 (or packet
+    number rid >> 16 of a second table of 32, when bit 2 of the request id is set).
+    Exports: only `sceSifMInitRpc` (4), `sceSifMTermRpc` (16), `sceSifMEntryLoop` (17);
+    the other 19 entries are one empty stub. The structures are those of Sony's
+    `msifrpc.h` (3.0.3), offsets byte-verified.
+71. **MSIFRPC, bind** [matched: `func_002E0`, `func_00C10`, `func_006D0`; the loop that
+    starts the thread, `sceSifMEntryLoop`, is unmatched by 9 register words]: bind packet
+    +0x14 packet address, +0x1c client, +0x20 command, +0x24 buffer size, +0x28 stack
+    size, +0x2c priority. No entry registered for the command: answered at once with
+    server 0 (if the SIF is busy, retried from an alarm every 0xf000 ticks). Else a
+    0x2c-byte message (`sceSifMServeMsg`) goes to the entry's message box; the entry's
+    loop creates a thread (attr 0x2000000, entry `func_00C10`, the EE's stack size and
+    priority), which allocates its server data (0x3c), queue (0x1c) and buffer (buffer
+    size), and answers: cid 0x80000019, +0x24 server data address, +0x28 buffer, +0x2c 0.
+72. **MSIFRPC, call** [matched: `func_005F8`, `func_009B4`, `func_00A1C`, `func_00BC8`]:
+    call packet +0x10 request id, +0x14 packet address, +0x1c client, +0x20 function
+    number, +0x24 size, +0x28 EE receive address, +0x2c receive size, +0x30 rmode, +0x34
+    server. The call is queued on the server's thread (woken if idle), which runs the
+    entry's function (number, buffer, size); if it returns non-null, receive-size bytes
+    from the returned address go to the EE: with rmode set through sceSifSendCmd(0x80000018,
+    reply, 0x40, data, receive, size), retried until accepted; else by one SIF DMA of
+    the data and the reply packet (to the packet address; rpc_id and rec_id 0), retried
+    after a busy loop. Reply cid 0x8000001a. The thread sleeps when its queue is empty.
+73. **MSIFRPC, unbind and end** [handler `func_0047C` unmatched, prologue only; the
+    loop part unmatched as in 71; `sceSifMTermRpc` matched]: unbind packet +0x20 command,
+    +0x24 server. Results (reply +0x24, cid 0x8000001d): 3 when the server is not the
+    command's, 4 when its thread is not asleep, else the loop ends and deletes the thread:
+    1 when done (queue, buffer and server data freed), 2 when DeleteThread says the
+    thread is not dormant (-414), any other DeleteThread error as is. `sceSifMTermRpc`
+    takes the entry out of the list, deletes its message box (the loop then prints
+    "msifrpc: quit", restores its priority and returns) and waits 100 ms; returns 0.
+74. **EESYNC** [matched, both images]: at start (unless boot mode 3 bits 0-1 say not to
+    stay) registers its exports and installs a reboot handler at priority 2. IOPRP280's
+    handler only sets SIF status flag 0x40000; DNAS280's (the copy the game runs) first
+    clears EE memory 0x84000-0xfffff with one SIF DMA of 0x7c000 zero bytes. Both reserve
+    0x1900 bytes of IOP memory if rom0:SECRMAN is 0x2731 bytes long, else 0x100 (never
+    used). For the PC port: the EE sees flag 0x40000 when the IOP reboots.
+75. **SYSMEM** [matched except the allocator core `func_00580`, the start
+    `func_00060` (registers only) and `func_00AF8`]: memory in 256-byte units; at most
+    0x7fff00 bytes; AllocSysMemory mode 0 lowest fit, 1 highest fit, 2 at an address
+    (256-aligned), other modes 0; FreeSysMemory -1 for a descriptor table or no block;
+    QueryBlockTopAddress / QueryBlockSize add 0x80000000 for a free block, -1 for none;
+    Kprintf goes through the function given to KprintfSet (0 without one).
+76. **ROMDRV** [matched]: device "rom" (type 0x10), units 0-3 (unit 0 = boot ROM, its
+    directory searched in the first 256 KB); open only read-only (mode 1, else -13), at
+    most 8 files (-12), -2 name not found, -6 bad unit; write -5; lseek clamps to the
+    file end; `romAddDevice` -160 bad or busy unit, -162 no directory in the first
+    32 KB; `romDelDevice` -161.
+77. **STDIO** [matched except `fdgets`, 1 word]: printf/fdprintf buffer 64 bytes per
+    write, "\n" goes out as "\r\n"; fdputc expands tabs to the next multiple of 8;
+    fdputs writes "<NULL>" for a null string; gets reads from fd 0 and echoes to fd 1.
+
 ### Where the twentieth pass stopped
 
 Final `verify_all.sh` rerun: `build/iop_audio/scratch/verify24.log` (counts in the "Next
@@ -3294,6 +3366,106 @@ unmatched.
   `st*.txt` (the edits applied), `v_orig.c`/`d_orig.c`/`f_orig.c` (variant copies the
   scripts restore). The scratch copy `scratch31/c/` was removed at the end.
 
+## Thirty-second pass (21 December, evening)
+
+State found at the start (`verify_all.sh`, `scratch/verify51.log`, before any change):
+exactly the handed-over twelve counts. Snapshot before the first edit:
+`drivers-20261221-1635.zip`. Work order item 1 (the kernel modules nobody had
+hand-written, smallest first, and MSIFRPC): five modules written, all checked linked and
+added to `verify_all.sh`. Final rerun: `scratch/verify52.log` (counts in "Next step").
+
+| Module (folder) | Source | Matched linked | Not matched |
+|---|---|---|---|
+| EESYNC, IOPRP280 (`EESYNC`) | `eesync.c` | 4 of 4 | - |
+| EESYNC, DNAS280 (`DNAS_EESYNC`, from `eesync.c` with `DNAS280`) | `variant.txt`, `addresses.txt` | 4 of 4 | - |
+| ROMDRV (`ROMDRV`) | `romdrv.c` | 15 of 15 | - |
+| STDIO (`STDIO`) | `stdio.c` | 14 of 15 | `fdgets` (1 word) |
+| MSIFRPC (`MSIFRPC`, the game's own copy, not in the IOPRP images) | `msifrpc.c` | 19 of 21 | `func_0047C` (3 words, prologue), `sceSifMEntryLoop` (9 words, registers) |
+| SYSMEM (`SYSMEM`) | `sysmem.c` | 17 of 20 | `func_00060` (10 words, v0/v1), `func_00580` (1088 against 1020 bytes), `func_00AF8` (16 words) |
+
+- **Toolchain**: all six as the other Sony drivers: IOP GCC 2.8.1 `cc1 -O2 -G0`, no
+  `-msoft-float`, `iop-as -g` (the defaults of `try_match.py` / `link_module.py`). No
+  module needed other flags; `TRY_MATCH_FLOAT=-msoft-float` / `-mhard-float` changed
+  nothing on ROMDRV.
+- **Sony's 3.0.3 builds** were not used as code. Only the 3.0.3 `msifrpc.h` header was
+  read, for the structure names; its offsets agree with the matched code.
+- **What decided matches** (IOP GCC 2.8.1), in the order found:
+  - EESYNC: one variable as loop counter and file handle, one as file size and block
+    size (retail keeps each pair in one saved register).
+  - ROMDRV: the name key as `u32 key[3]` with the last two bytes read through a cast
+    pointer (`*(s16 *)&key[2]`): then that half word is loaded once in front of the loop
+    and the words in every pass, as retail does (as a structure, or `(s16)key[2]`, all
+    three are loaded in every pass); a step written as one value
+    (`(u8 *)field + (length + 4)`); lseek's `position = offset + base` after a switch
+    that sets `base`; for romAddDevice and read the test that leads to the early return
+    written as the if.
+  - STDIO: `va_start` through `__builtin_next_arg` (taking `&format + 1` stores the
+    argument once more); one `return c` after a switch with breaks (with a return in
+    each case the tab case uses other registers); `n = ++b->count` into a local;
+    `while ((c = *s++) != 0)` with a `char c`; `buffer == p` rather than `p == buffer`.
+  - MSIFRPC: in every reply, the two fields copied from the request first, then the
+    constants (the scheduler keeps that order), and the alarm time's high word before
+    its low word; `prev = 0` before `CpuSuspendIntr` (retail keeps it in a saved
+    register); a `u32` counter for `while (i-- != 0)` (with `s32` the loop copies and
+    tests the old value; with `u32` it compares the new value with -1, as retail), the
+    busy wait counting from 0x10000; the walk to the end of the entry list as a goto
+    loop (for, while and for(;;) loops get their test copied to the bottom); store order
+    `sentry->func`, `func_buff`, `sentry->cfunc`; `server->sentry` set first in
+    `func_00C10`; nested ifs for the unbind tests.
+  - SYSMEM: a descriptor cleared field by field (`addr`, `size`, `used`, `spare` = 0):
+    the compiler folds the four bit-field stores into one `sw zero` but keeps the four
+    masks it had hoisted in front of the loop, which is the sign retail shows; `MemTable`
+    is 0xfc bytes (`sizeof`); in the free routine the address parameter itself shifted to
+    units, `if (n == 0) return 0;` before `while (n-- != 0)` with `u32 n`, and the
+    block and previous-block variables reused for the closing walk (retail keeps them
+    in the same registers); `if (sysmem.table == 0) return 0; return sysmem.size;`;
+    AllocSysMemory's body inside `if (table != 0 && mode < 3)`; Kprintf's `va_start`
+    inside the if.
+- **SYSMEM `func_00580`** (the allocator core, NOT MATCHED): the retail layout has one
+  copy of the descriptor-moving loop for modes 0 and 1 and a second for mode 2, and
+  mode 0's own whole-block test; written with labels for those shared tails it is 1024
+  bytes in another block order (tried, not kept: no goto without a match). Details in
+  its comment.
+
+### Facts established (see "RPC facts for the port", 70-77)
+
+MSIFRPC's start-up handshake, its three SIF commands and reply packets, bind / call /
+unbind flows and results; EESYNC's reboot handlers (DNAS280 clears EE memory
+0x84000-0xfffff); SYSMEM, ROMDRV and STDIO behaviour visible to callers. Each tagged
+matched / unmatched there.
+
+### Corrections
+
+- Within the pass: SYSMEM `func_00AF8` frees the last descriptor table when the 28th
+  descriptor of the table *before* it is unused (first reading: of the last table).
+- The table's note "IOPRP280.IMG and DNAS280.IMG hold the same kernel modules; only
+  CDVDMAN, CDVDFSV and EESYNC differ": confirmed by comparing file hashes (no change).
+
+### Not started this pass
+
+LOADCORE, THREADMAN, SIFMAN, SIFCMD, IOMAN, MODLOAD, FILEIO, LOADFILE, TIMEMANI, SYSCLIB
+(work order item 1, larger modules); items 2 and 3 (CDVDMAN `func_0AA38`, `sceCdInit`,
+`func_01E98`, DNAS280 `sceCdReadDiskID`; 989NOMID's 27, USBD's 9, LIBSD without
+`-msoft-float`).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed (the five
+  modules use `try_match.py`, `link_module.py` and `variant_check.py` as they were).
+  `build/iop_audio/scratch/verify_all.sh` gained six lines (EESYNC, DNAS280 EESYNC,
+  ROMDRV, STDIO, MSIFRPC, SYSMEM) after the DNAS280 CDVDFSV line; the twelve earlier
+  counts are unchanged in `verify52.log`.
+- Snapshots: `drivers-20261221-1635.zip` (before the first edit), `-1737`, `-1814`
+  and a final one.
+- Scratch `build/iop_drivers/scratch32/`: `t.sh MODULE SOURCE SPEC [-d NAME]` (copy
+  the source to `tmp/t32/`, apply an `ed.py` spec, unlinked check with the module's
+  function list), `bg.sh NAME CMD` (run a command detached, output in `NAME.log`;
+  this PC was heavily loaded, so every check ran this way), the specs tried (`r*`,
+  `s*`, `m*`, `a*`, `b*`, `c*`, `e*`, `g*`, `x*`, `y*`, `z*`, `n*`, `st*`), the job logs
+  `j*.log`, and the listings `msif.txt`, `sysmem.txt`, `d580.txt`.
+- Load: other projects ran heavy jobs on this PC all evening (load average 10-19); a
+  module's unlinked check took 40-90 s.
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -3342,6 +3514,24 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-second pass (`scratch/verify52.log`): 989NOMID 494/521, DBCMAN
+74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD
+111/120, CDVDFSV 41/47, CDVDMAN 124/142, DNAS280 CDVDMAN 131/150, DNAS280 CDVDFSV 44/50,
+and new: EESYNC **4/4**, DNAS280 EESYNC **4/4**, ROMDRV **15/15**, STDIO **14/15**,
+MSIFRPC **19/21**, SYSMEM **17/20**. Next, in order:
+1. The rest of work order item 1, smallest first: TIMEMANI (31), LOADFILE (32), SIFMAN
+   (38), IOMAN (45), SYSCLIB (47), SIFCMD (48, EE-visible: the SIF command and RPC
+   layer), FILEIO (52, EE-visible: the file RPC server), LOADCORE (53; FlushIcache /
+   FlushDcache / SetCacheCtrl are assembler), MODLOAD (69), THREADMAN (139). Expect
+   IOP GCC 2.8.1 `-O2 -G0` with `iop-as -g`, as all six kernel and Sony modules so far.
+2. Bounded tries on this pass's near-misses: STDIO `fdgets` (1 word), MSIFRPC
+   `func_0047C` (prologue) and `sceSifMEntryLoop` (registers), SYSMEM `func_00060`
+   (registers), `func_00AF8`, then `func_00580` with the shared-tail layout described
+   in its comment.
+3. Work order items 2 and 3 as before (CDVDMAN `func_0AA38`, `sceCdInit`,
+   `func_01E98`, DNAS280 `sceCdReadDiskID`; 989NOMID's 27, USBD's 9, LIBSD without
+   `-msoft-float`).
 
 Counts after the thirty-first pass (`scratch/verify50.log`): 989NOMID 494/521, DBCMAN
 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120,

@@ -1,0 +1,1 @@
+linked check IOPRP280/SYSMEM: 17 of 20 functions (2068 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 1564 bytes of retail filler; strings 0 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad

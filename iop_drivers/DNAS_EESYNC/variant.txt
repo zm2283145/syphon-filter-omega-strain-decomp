@@ -1,0 +1,4 @@
+# variant_check.py: DNAS280's EESYNC checked against the IOPRP280 source (thirty-second pass)
+module DNAS280/EESYNC
+source ../EESYNC/eesync.c
+define DNAS280

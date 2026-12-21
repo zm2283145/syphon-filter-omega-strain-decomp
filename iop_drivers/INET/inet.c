@@ -589,9 +589,10 @@ struct if_inet {
     int ip_out;                 /* 0x20: IP datagrams to send */
     int ip_in_drop;             /* 0x24: received datagrams dropped (ip_rcv errors, not for us) */
     int ip_discard;             /* 0x28: not sent (errors) */
-    int pad2c;
+    int tcp_in;                 /* 0x2c: TCP segments received */
     int tcp_out;                /* 0x30: TCP segments sent */
-    int pad34;
+    int tcp_in_err;             /* 0x34: TCP segments dropped by tcp_rcv (bad address,
+                                 * length or checksum, no memory) */
     int tcp_nospace;            /* 0x38: TCP segments not sent (no memory) */
     int udp_in;                 /* 0x3c */
     int udp_out;                /* 0x40 */
@@ -1724,7 +1725,7 @@ struct sockbuf {
     struct pkt *head;           /* +0x08 */
     struct pkt *tail;           /* +0x0c */
     int extra;                  /* +0x10: send: bytes sent, not acknowledged; receive: bytes
-                                 * in the out-of-order queue */
+                                 * of urgent data held in urgq (tcb.urgq) */
 };
 
 /* Per-destination cache entry (list tcp_route_head), 0x24 bytes: path MTU discovery. */
@@ -1782,14 +1783,14 @@ struct tcb {
     int mss;                    /* 0x74: our MSS (advertised in the SYN) */
     struct sockbuf snd;         /* 0x78 */
     struct sockbuf rcv;         /* 0x8c */
-    struct pkt *reasq;          /* 0xa0: out-of-order segments */
-    struct pkt *reasq_tail;     /* 0xa4 */
+    struct pkt *urgq;           /* 0xa0: copies of received urgent data (tcp_reass) */
+    struct pkt *urgq_tail;      /* 0xa4 */
     int rtt_start;              /* 0xa8: inet_time() when the timed segment was sent */
     int t_rexmt;                /* 0xac: ms until retransmission ("rexmit") */
     int t_persist;              /* 0xb0: ms until the window probe ("persist") */
     int t_2msl;                 /* 0xb4: ms until the time-wait ends ("timewait") */
     int t_user;                 /* 0xb8: ms until the user's time-out ("user") */
-    int xbc;                    /* 0xbc */
+    void (*urg_fn)(void *);     /* 0xbc: called (by a 1 ms timer) when urgent data arrive */
     int delack;                 /* 0xc0: delayed-ACK timer id */
     int wchan[2];               /* 0xc4: what the socket calls sleep on */
     int hdr_reserve;            /* 0xcc: bytes kept free in front of a segment (link header) */
@@ -1868,9 +1869,9 @@ int inet_time(void);                                        /* @0x16f60 inet_tim
 void wchan_signal(void *wc, int n);                         /* @0x0d408 wchan_signal */
 void wchan_wakeup(void *wc);                                /* @0x0d7cc wchan_wakeup */
 void sock_poll(void);                                       /* @0x0fef0 sock_poll */
-struct pkt *sb_get(struct tcb *tp, u32 off, int len, u8 *flags);    /* @0x12f0c sb_get */
+struct pkt *sb_get(struct tcb *tp, int off, int len, int *flags);   /* @0x12f0c sb_get */
 int sb_copy(struct pkt **q, u32 off, u8 *dst, int len, void *flags); /* @0x09f40 sb_copy */
-void tcp_drop(struct tcb *tp, int err);                     /* @0x168c8 tcp_drop */
+int tcp_drop(struct tcb *tp, int err);                      /* @0x168c8 tcp_drop */
 int tcp_output(struct tcb *tp, int flags, u32 seq, u32 ack, int len);
 void tcp_rexmt(struct tcb *tp);
 void tcp_persist(struct tcb *tp);
@@ -1948,7 +1949,7 @@ struct tcb *tcb_new(int x, u32 laddr, u16 lport, u32 faddr, u16 fport)
     tp->maxseg = 536;
     tp->rto = 1000;
     tp->ssthresh = 0xffff;
-    tp->xbc = 0;
+    tp->urg_fn = 0;
     tp->prev = tcb_tail;
     if (tcb_tail != 0)
         tcb_tail->next = tp;
@@ -1976,7 +1977,7 @@ void tcp_flush(struct tcb *tp)
                                                                  * them last to first */
     tp->snd.head = tp->snd.tail = (struct pkt *)pkt_free(tp->snd.head);
     tp->rcv.head = tp->rcv.tail = (struct pkt *)pkt_free(tp->rcv.head);
-    tp->reasq = tp->reasq_tail = (struct pkt *)pkt_free(tp->reasq);
+    tp->urgq = tp->urgq_tail = (struct pkt *)pkt_free(tp->urgq);
 }
 
 /* @0x12a50 tcb_free: wakes the socket's sleepers, unlinks and frees the block. */
@@ -1988,6 +1989,34 @@ void tcb_free(struct tcb *tp)
     tcp_flush(tp);
     tp->ops = 0;
     inet_free(tp);
+}
+
+/* @0x12ad8 tcb_attach: the control block for a segment from faddr:fport to laddr:lport. The
+ * first block in the list whose four fields each equal the segment's or are 0 (wildcard; a
+ * 0 in the segment matches too) is taken and given the segment's addresses and ports (so a
+ * listening block becomes the connection). Without one a new block is made (tcb_new); its
+ * flag 0x10000 (no reset when it stays closed) is set when a block with flag 1 (a listening
+ * socket) in a state between 1 and 9 has the same local port. */
+struct tcb *tcb_attach(u32 laddr, u16 lport, u32 faddr, u16 fport)
+{
+    struct tcb *tp;
+    int x = 0;
+
+    for (tp = tcb_head; tp != 0; tp = tp->next) {
+        if ((laddr == tp->laddr || tp->laddr == 0 || laddr == 0)
+            && (lport == tp->lport || tp->lport == 0 || lport == 0)
+            && (faddr == tp->faddr || tp->faddr == 0 || faddr == 0)
+            && (fport == tp->fport || tp->fport == 0 || fport == 0)) {
+            tp->laddr = laddr;
+            tp->lport = lport;
+            tp->faddr = faddr;
+            tp->fport = fport;
+            return tp;
+        }
+        if ((tp->flags & 1) && tp->state > 0 && tp->state < 10 && tp->lport == lport)
+            x = 1;
+    }
+    return tcb_new(x, laddr, lport, faddr, fport);
 }
 
 /* @0x12c10 tcp_route_free */
@@ -2090,6 +2119,46 @@ void tcp_timewait(struct tcb *tp)
     tp->t_2msl = 120000;
 }
 
+/* @0x12f0c sb_get: lends the send-buffer block that starts off bytes into the buffer, so a
+ * full-sized segment (len == maxseg) can be sent without copying: a new packet header that
+ * points at that block's data, when the block holds at least len bytes and has the
+ * connection's packet flags. The block is marked lent (0x1000). *flags gets the block's
+ * urgent bit (0x20), plus PSH (8) when it is the last block. 0 otherwise. retail stores
+ * *flags as a word (sw): the caller's variable (tcp_output's u8 sbflags) is reached through
+ * an int pointer here. */
+struct pkt *sb_get(struct tcb *tp, int off, int len, int *flags)
+{
+    struct pkt *b, *p;
+    int n;
+
+    if (len != tp->maxseg)
+        return 0;
+    b = tp->snd.head;
+    while (off > 0) {
+        if (b == 0)
+            return 0;
+        n = b->wp - b->rp;
+        if (off < n)
+            break;
+        off -= n;
+        b = b->next;
+    }
+    if (b == 0 || off != 0 || b->wp - b->rp < len || tp->pkt_flags != b->field0c)
+        return 0;
+    p = pkt_alloc(0, 0);
+    if (p == 0)
+        return 0;
+    p->field08 = b->field08;
+    p->field0c = b->field0c;
+    p->rp = b->rp;
+    p->wp = b->wp;
+    b->field0c |= 0x1000;
+    *flags = b->field0c & 0x20;
+    if (len > 0 && b->next == 0)
+        *flags |= 8;
+    return p;
+}
+
 /* @0x13054 tcp_output: sends one segment: flags, sequence, acknowledgement and len bytes of
  * the send buffer from seq (seq - snd_una into the buffer). Header 20 bytes, 24 with SYN:
  * the only option is MSS (kind 2, length 4) on SYN segments, value = interface MTU - 40
@@ -2138,7 +2207,7 @@ int tcp_output(struct tcb *tp, int flags, u32 seq, u32 ack, int len)
     }
     t->sum = 0;
     if (!(flags & 2)) {
-        p = sb_get(tp, seq - tp->snd_una, len, &sbflags);
+        p = sb_get(tp, seq - tp->snd_una, len, (int *)&sbflags);   /* see sb_get */
         if (p != 0) {
             p->rp -= 20;
             inet_bcopy(t, p->rp, 20);
@@ -2517,7 +2586,132 @@ done:
         tp->t_persist = 0;
 }
 
-struct pkt *tcp_reass(struct tcb *tp, struct tcphdr *th, struct pkt *p);  /* @0x14204 tcp_reass */
+/* NOT MATCHED: 155 words differ. Register allocation: retail keeps tp in s3 and th in s4,
+ * here they are swapped throughout; at the front trim retail makes two copies of seq (one for
+ * rcv_nxt - seq, one for the new field08), here one; the final merge uses other s registers
+ * for the two buffers. Tried: n from p->field08 (worse), field08 = seq + n (worse). The logic
+ * is retail's instruction for instruction otherwise (checked in the listing). */
+/* @0x14204 tcp_reass: puts a received segment's data (p, IP and TCP headers removed; th in
+ * host order) into the receive buffer and returns what the caller is to free. A SYN takes
+ * one sequence number (rcv_nxt + 1, immediate ACK requested). Bytes before rcv_nxt are cut
+ * off. Urgent data (URG): the part after the urgent pointer is split off and handled as a
+ * segment of its own; the urgent part is also copied to urgq (when it fits: urgent bytes held
+ * + these < the buffer size; else nothing is kept) and urg_fn is called by a 1 ms timer.
+ * Other segments: bytes beyond rcv_adv (the advertised window) are cut off, and the FIN with
+ * them. The rest is inserted in sequence order into the receive buffer (pkt_insert: data
+ * already held wins; a fully duplicate segment is returned to be freed); out-of-order
+ * segments wait there, with no limit other than the window. When the segment is at rcv_nxt,
+ * rcv_nxt moves over every buffer now in order (urgent bytes are not counted as readable);
+ * a FIN takes one sequence number and sets 0x1100 (FIN received, ACK now); a FIN-only buffer
+ * is taken out. Then the delayed-ACK rule (tcp_delack: every second segment, flags 0x9000).
+ * Last, the two newest buffers are merged into one when together smaller than our MSS and
+ * contiguous (the old pair is returned to be freed). */
+struct pkt *tcp_reass(struct tcb *tp, struct tcphdr *th, struct pkt *p)
+{
+    u32 seq = get_addr(th->seq);
+    int n, len;
+    struct pkt *q, *r;
+
+    if (th->flags & 2) {
+        seq++;
+        tp->rcv_nxt++;
+        put_addr(th->seq, seq);
+        tp->flags |= 0x1000;
+    }
+    p->field08 = seq;
+    p->field0c = th->flags;
+    n = tp->rcv_nxt - seq;
+    if (n > 0) {
+        p->field08 += n;
+        p->rp += n;
+    }
+    len = p->wp - p->rp;
+    if (len < 0)
+        return p;
+    if (p->field0c & 0x20) {
+        th->flags &= ~0x20;
+        len = p->wp - p->rp;
+        n = len - th->urp;
+        if (tp->flags & 0x80000)
+            n--;
+        if (n > 0) {
+            seq += len - n;
+            put_addr(th->seq, seq);
+            q = pkt_alloc(p->wp - n, n);
+            if (q != 0)
+                pkt_free(tcp_reass(tp, th, q));
+            p->wp -= n;
+        }
+        n = p->wp - p->rp;
+        if (n > 0) {
+            if (tp->rcv.extra + n >= tp->rcv.hiwat)
+                return p;
+            q = pkt_alloc(p->rp, n);
+            if (q != 0) {
+                if (pkt_insert(&tp->urgq, q) != 0)
+                    pkt_free(p);        /* sic: retail frees p, not the duplicate q */
+                tp->rcv.extra += n;
+                if (tp->urg_fn != 0)
+                    timer_start(tp->urg_fn, 0, 1);
+            }
+        }
+    } else {
+        n = p->field08 + len - tp->rcv_adv;
+        if (n > 0) {
+            p->wp -= n;
+            p->field0c &= ~1;
+        }
+    }
+    if ((p->wp - p->rp) + (p->field0c & 1) <= 0 || pkt_insert(&tp->rcv.head, p) != 0)
+        return p;
+    if (p->field08 != tp->rcv_nxt)
+        return 0;
+    do {
+        tp->rcv_nxt += p->wp - p->rp;
+        if (!(p->field0c & 0x20))
+            tp->rcv.cc += p->wp - p->rp;
+        if (p->field0c & 1) {
+            tp->rcv_nxt++;
+            tp->flags |= 0x1100;
+            if (p->wp - p->rp <= 0) {
+                tp->rcv.tail = p->prev;
+                if (p->prev != 0)
+                    p->prev->next = 0;
+                else
+                    tp->rcv.head = 0;
+                pkt_free(p);
+                break;
+            }
+        }
+        p = p->next;
+    } while (p != 0 && p->field08 == tp->rcv_nxt);
+    if (tcp_delack(tp))
+        tp->flags |= 0x9000;
+    q = tp->rcv.tail;
+    if (q == 0 || (r = q->prev) == 0)
+        return 0;
+    len = r->wp - r->rp;
+    n = (q->wp - q->rp) + len;
+    if (n >= tp->mss || r->field08 + len != q->field08)
+        return 0;
+    p = pkt_alloc(0, n);
+    if (p == 0)
+        return 0;
+    p->field08 = r->field08;
+    p->field0c = r->field0c | q->field0c;
+    inet_bcopy(r->rp, p->wp, r->wp - r->rp);
+    p->wp += r->wp - r->rp;
+    inet_bcopy(q->rp, p->wp, q->wp - q->rp);
+    p->wp += q->wp - q->rp;
+    p->prev = r->prev;
+    if (r->prev != 0)
+        r->prev->next = p;
+    else
+        tp->rcv.head = p;
+    tp->rcv.tail = p;
+    return r;
+}
+
 
 /* @0x14698 tcp_rst_drop: answers with a reset and drops the connection (error -510). */
 struct pkt *tcp_rst_drop(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
@@ -2566,6 +2760,366 @@ struct pkt *tcp_in_listen(struct tcb *tp, struct tcphdr *th, int seglen, struct 
         p = tcp_reass(tp, th, p);
     }
     return p;
+}
+
+/* @0x14824 tcp_in_synsent: input in SYN-SENT (state 2, active open). An ACK must cover our
+ * SYN and not go beyond snd_nxt (iss < ack <= snd_nxt), else a reset in answer and nothing
+ * more. A reset: state 0, error -510, timers off (the ACK is not required for this). A SYN:
+ * rcv_nxt = its sequence, ACK on (0x80), rcv_adv = rcv_nxt + the receive buffer; the ACK
+ * field (tcp_ack: our SYN acknowledged, the first RTT sample, cwnd += maxseg) and the data
+ * (tcp_reass, which counts the SYN). Our SYN acknowledged (flag 8): ESTABLISHED (state 4),
+ * the peer's window taken (snd_wl1/2 = seq/ack), flag 0x100000; CLOSE-WAIT (7) at once when a
+ * FIN came too. Not acknowledged (simultaneous open): SYN-RECEIVED (3). */
+struct pkt *tcp_in_synsent(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    u32 seq = get_addr(th->seq);
+    u32 ack = get_addr(th->ack);
+
+    if ((th->flags & 0x10) && ((int)(ack - tp->iss) <= 0 || (int)(tp->snd_nxt - ack) < 0)) {
+        tcp_respond_rst(tp, th, seglen);
+        return p;
+    }
+    if (th->flags & 4) {
+        tp->state = 0;
+        tp->error = -510;
+        tcp_canceltimers(tp);
+    }
+    if (th->flags & 2) {
+        tp->rcv_nxt = seq;
+        tp->flags |= 0x80;
+        tp->rcv_adv = seq + tp->rcv.hiwat;
+        tcp_ack(tp, th, seglen);
+        p = tcp_reass(tp, th, p);
+        if (tp->flags & 8) {
+            tp->snd_wnd = th->win;
+            tp->state = 4;
+            tp->snd_wl1 = seq;
+            tp->snd_wl2 = ack;
+            tp->flags |= 0x100000;
+            if (tp->flags & 0x100)
+                tp->state = 7;
+        } else
+            tp->state = 3;
+    }
+    return p;
+}
+
+/* @0x149b4 tcp_in_synrcvd: input in SYN-RECEIVED (state 3). A reset: a block that came from
+ * a listening socket (flag 1) goes back to LISTEN (state 1; flags other than 0xa0001
+ * cleared, timers off), any other is dropped (-511). A SYN: reset and drop (-510). An
+ * acceptable ACK (tcp_ack >= 0): ESTABLISHED (4) with the peer's window (snd_wl1/2), flag
+ * 0x100000, the data to tcp_reass, CLOSE-WAIT (7) when a FIN came. */
+struct pkt *tcp_in_synrcvd(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4) {
+        if (tp->flags & 1) {
+            tp->flags &= 0xa0001;
+            tp->state = 1;
+            TCP_RELISTEN(tp);
+            tcp_canceltimers(tp);
+        } else
+            tcp_drop(tp, -511);
+        return p;
+    }
+    if (th->flags & 2)
+        return tcp_rst_drop(tp, th, seglen, p);
+    if (tcp_ack(tp, th, seglen) >= 0) {
+        tp->snd_wnd = th->win;
+        tp->snd_wl1 = get_addr(th->seq);
+        tp->snd_wl2 = get_addr(th->ack);
+        tp->state = 4;
+        tp->flags |= 0x100000;
+        p = tcp_reass(tp, th, p);
+        if (tp->flags & 0x100)
+            tp->state = 7;
+    }
+    return p;
+}
+
+/* @0x14b04 tcp_in_estab: input in ESTABLISHED (state 4). A reset: dropped (-510); a SYN:
+ * reset and drop; else the ACK, the data, the window; a FIN: CLOSE-WAIT (7). */
+struct pkt *tcp_in_estab(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4) {
+        tcp_drop(tp, -510);
+        return p;
+    }
+    if (th->flags & 2)
+        return tcp_rst_drop(tp, th, seglen, p);
+    if (tcp_ack(tp, th, seglen) >= 0) {
+        p = tcp_reass(tp, th, p);
+        tcp_update_wnd(tp, th);
+        if (tp->flags & 0x100)
+            tp->state = 7;
+    }
+    return p;
+}
+
+/* @0x14bc4 tcp_in_finwait1: input in FIN-WAIT-1 (state 5). A reset: dropped; a SYN: reset
+ * and drop. Data after the user closed the socket (flag 0x200000 and data in the receive
+ * buffer): reset and drop. FIN received: TIME-WAIT when our FIN is acknowledged (0x40), else
+ * CLOSING (8); our FIN acknowledged without a FIN: FIN-WAIT-2 (6). */
+struct pkt *tcp_in_finwait1(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    int fl;
+
+    if (th->flags & 4)
+        tcp_drop(tp, -510);
+    else if (th->flags & 2) {
+        tcp_respond_rst(tp, th, seglen);
+        tcp_drop(tp, -510);
+    } else if (tcp_ack(tp, th, seglen) >= 0) {
+        p = tcp_reass(tp, th, p);
+        if ((tp->flags & 0x200000) && tp->rcv.head != 0)
+            return tcp_rst_drop(tp, th, seglen, p);
+        tcp_update_wnd(tp, th);
+        fl = tp->flags;
+        if (fl & 0x100) {
+            if (fl & 0x40) {
+                tcp_timewait(tp);
+                return p;
+            }
+            tp->state = 8;
+        } else if (fl & 0x40)
+            tp->state = 6;
+    }
+    return p;
+}
+
+/* @0x14ce4 tcp_in_finwait2: input in FIN-WAIT-2 (state 6). A reset: dropped (the tests
+ * below still run); a SYN, or data after the user closed: reset and drop; else the ACK and
+ * the data (no window update); a FIN: TIME-WAIT. */
+struct pkt *tcp_in_finwait2(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4)
+        tcp_drop(tp, -510);
+    else if (th->flags & 2)
+        goto rst;
+    else if (tcp_ack(tp, th, seglen) >= 0)
+        p = tcp_reass(tp, th, p);
+    if ((tp->flags & 0x200000) && tp->rcv.head != 0) {
+rst:
+        return tcp_rst_drop(tp, th, seglen, p);
+    }
+    if (tp->flags & 0x100)
+        tcp_timewait(tp);
+    return p;
+}
+
+/* @0x14dd4 tcp_in_closewait: input in CLOSE-WAIT (state 7). A reset: dropped; a SYN: reset
+ * and drop; else the ACK and the window (data are not taken). */
+struct pkt *tcp_in_closewait(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4)
+        tcp_drop(tp, -510);
+    else if (th->flags & 2)
+        return tcp_rst_drop(tp, th, seglen, p);
+    else {
+        tcp_ack(tp, th, seglen);
+        tcp_update_wnd(tp, th);
+    }
+    return p;
+}
+
+/* @0x14e64 tcp_in_closing: input in CLOSING (state 8). A reset: state 0; a SYN: a reset in
+ * answer, state 0; else the ACK, and TIME-WAIT when the SEGMENT has no FIN (sic: retail tests
+ * the segment's FIN bit, not whether our FIN was acknowledged). */
+struct pkt *tcp_in_closing(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4) {
+        tp->state = 0;
+        return p;
+    }
+    if (th->flags & 2) {
+        tcp_respond_rst(tp, th, seglen);
+        tp->state = 0;
+        return p;
+    }
+    tcp_ack(tp, th, seglen);
+    if (!(th->flags & 1))
+        tcp_timewait(tp);
+    return p;
+}
+
+/* @0x14ef8 tcp_in_lastack: input in LAST-ACK (state 9). A reset: dropped; a SYN: reset and
+ * drop; else the ACK; our FIN acknowledged (0x40): state 0. */
+struct pkt *tcp_in_lastack(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4) {
+        tcp_drop(tp, -510);
+        return p;
+    }
+    if (th->flags & 2)
+        return tcp_rst_drop(tp, th, seglen, p);
+    tcp_ack(tp, th, seglen);
+    if (tp->flags & 0x40)
+        tp->state = 0;
+    return p;
+}
+
+/* @0x14f80 tcp_in_timewait: input in TIME-WAIT (state 10). A reset: state 0; a SYN: a reset
+ * in answer, state 0; else the ACK, the data, and the 120 s restart. */
+struct pkt *tcp_in_timewait(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4)
+        tp->state = 0;
+    else if (th->flags & 2) {
+        tcp_respond_rst(tp, th, seglen);
+        tp->state = 0;
+    } else {
+        tcp_ack(tp, th, seglen);
+        p = tcp_reass(tp, th, p);
+        tcp_timewait(tp);
+    }
+    return p;
+}
+
+#define SEQ_LT(a, b) ((int)((a) - (b)) < 0)
+#define SEQ_LEQ(a, b) ((int)((a) - (b)) <= 0)
+#define SEQ_GEQ(a, b) ((int)((a) - (b)) >= 0)
+
+/* The input handler of each state (0 closed .. 10 time-wait). */
+struct pkt *(*tcp_input[11])(struct tcb *, struct tcphdr *, int, struct pkt *) = {
+    tcp_in_closed, tcp_in_listen, tcp_in_synsent, tcp_in_synrcvd, tcp_in_estab,
+    tcp_in_finwait1, tcp_in_finwait2, tcp_in_closewait, tcp_in_closing, tcp_in_lastack,
+    tcp_in_timewait,
+};                              /* @0x1ac60 tcp_input */
+
+/* NOT MATCHED: 27 words differ: retail tests the second half of each "&&" with a branch
+ * (1 set in the delay slot) to a shared "return 0"; here gcc computes it as a sign-bit value
+ * (srl). Tried: plain if/return chains, "(a && b) || (c && d)", separate RST/state tests. */
+/* @0x15014 tcp_seq_ok: the acceptance test for a segment (RFC 793): a reset is always
+ * accepted (no sequence check), and so is everything in states below 3; a segment with URG
+ * when seq + urgent pointer >= rcv_nxt; an empty segment when the window is 0 and seq ==
+ * rcv_nxt, or rcv_nxt <= seq < rcv_adv; else (window open) when its first or last byte lies in
+ * rcv_nxt .. rcv_adv - 1. The fourth argument is not used. */
+int tcp_seq_ok(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    u32 seq = get_addr(th->seq);
+
+    if ((th->flags & 4) || tp->state < 3)
+        return 1;
+    if (th->flags & 0x20)
+        return SEQ_GEQ(seq + th->urp, tp->rcv_nxt);
+    if (seglen == 0) {
+        if ((int)(tp->rcv_adv - tp->rcv_nxt) <= 0) {
+            if (seq == tp->rcv_nxt)
+                return 1;
+        } else
+            return SEQ_LEQ(tp->rcv_nxt, seq) && SEQ_LT(seq, tp->rcv_adv);
+    } else if ((int)(tp->rcv_adv - tp->rcv_nxt) > 0) {
+        if (SEQ_LEQ(tp->rcv_nxt, seq) && SEQ_LT(seq, tp->rcv_adv))
+            return 1;
+        return SEQ_LEQ(tp->rcv_nxt, seq + seglen - 1) && SEQ_LT(seq + seglen - 1, tp->rcv_adv);
+    }
+    return 0;
+}
+
+static const char tcp_err_fmt[] = "# ERR # %s:%d: %s\n";     /* @0x1a7e4 tcp_err_fmt */
+#undef ERR
+#undef ERR_FMT
+#define ERR_FMT tcp_err_fmt
+#define ERR(line, msg) ERR_F("tcp.c", line, msg)
+
+/* NOT MATCHED: 126 words differ, all from one statement: retail computes seglen as
+ * "SYN ? len + (FIN + 1) : len + FIN" with the add in both branches (two words longer), so
+ * everything after it is shifted. Tried: "+ (SYN ? 1 : 0)", "SYN ? (FIN + 1) : FIN" added to
+ * the length, "!= 0", the ?: on a length variable. The rest is instruction for instruction
+ * (hlen is unsigned in retail: its tests against 20 are sltiu, the length test signed). */
+/* @0x15120 tcp_rcv: TCP input from ip_rcv (p without the IP header). Counted at
+ * if_inet+0x2c. Dropped (counted at if_inet+0x34): from or to a broadcast address; header
+ * length < 20 or longer than the data, or a bad checksum (these also at 0x1b134). The header
+ * is converted to host order; seglen = data + 1 for SYN + 1 for FIN. A segment with port 0
+ * on either side gets a temporary block (tcb_new), else tcb_attach finds or makes one; no
+ * memory: dropped. A segment that fails tcp_seq_ok is answered by a bare ACK (tcp_ack_now:
+ * not for a reset). Else the MSS option is read when the header has options (from any
+ * segment, not only SYNs: kind 2 length 4 sets maxseg; kind 0 ends the list, kind 1 is
+ * skipped, other kinds by their length; a bad length ends the list), the state's handler
+ * runs, and when something is to be sent (flags 0xf000) and no window probe is running or the
+ * window is open, tcp_send. A block left in state 0 without a socket (flag 0x20000) is freed;
+ * otherwise the socket is woken (sock_poll). The packet is always freed here. */
+struct pkt *tcp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p)
+{
+    struct tcphdr *th = (struct tcphdr *)p->rp;
+    u32 hlen;
+    struct tcb *tp;
+    int seglen;
+    u8 *o, *end;
+
+    hlen = (th->off >> 4) << 2;
+    ifp->inet->tcp_in++;
+    if (is_broadcast(ifp, src) || is_broadcast(ifp, dst)) {
+        ERR(0x441, "tcp_rcv - invalid adr");
+        goto drop;
+    }
+    if (hlen < 20 || p->wp - p->rp < (int)hlen) {
+        ether_rx_bad++;
+        ERR(0x444, "tcp_rcv - bad len");
+        goto drop;
+    }
+    if ((u16)cksum_pseudo(6, src, dst, p) != 0xffff) {
+        ether_rx_bad++;
+        ERR(0x448, "tcp_rcv - bad sum");
+        goto drop;
+    }
+    tcp_in_count++;
+    th->sport = swap16(th->sport);
+    th->dport = swap16(th->dport);
+    put32(th->seq, swap32(get32(th->seq)));
+    put32(th->ack, swap32(get32(th->ack)));
+    th->win = swap16(th->win);
+    th->urp = swap16(th->urp);
+    p->rp += hlen;
+    if (th->dport == 0 || th->sport == 0) {
+        tp = tcb_new(0, dst, th->dport, src, th->sport);
+        if (tp == 0) {
+            ERR(0x44f, "tcp_rcv - no space");
+            goto drop;
+        }
+    } else {
+        tp = tcb_attach(dst, th->dport, src, th->sport);
+        if (tp == 0) {
+            ERR(0x451, "tcp_rcv - no space");
+            goto drop;
+        }
+    }
+    tp->ifp = ifp;
+    seglen = p->wp - p->rp + (th->flags & 1);
+    if (th->flags & 2)
+        seglen++;
+    if (tcp_seq_ok(tp, th, seglen, p)) {
+        if (hlen > 20) {
+            end = (u8 *)th + (th->off >> 4) * 4;
+            for (o = th->opt; o < end; o++) {
+                if (*o == 0)
+                    break;
+                if (*o == 1)
+                    continue;
+                if (*o == 2) {
+                    if (o[1] != 4)
+                        break;
+                    tp->maxseg = (o[2] << 8) | o[3];
+                }
+                if (o + 1 >= end || o[1] < 2)
+                    break;
+                o += o[1] - 1;
+            }
+        }
+        p = tcp_input[tp->state](tp, th, seglen, p);
+        if ((tp->flags & 0xf000) && (tp->persist == 0 || tp->snd_wnd > 0))
+            tcp_send(tp);
+    } else
+        tcp_ack_now(tp, th);
+    if (tp->state == 0 && !(tp->flags & 0x20000))
+        tcb_free(tp);
+    else {
+        wchan_wakeup(tp->wchan);
+        sock_poll();
+    }
+    return (struct pkt *)pkt_free(p);
+drop:
+    ifp->inet->tcp_in_err++;
+    return (struct pkt *)pkt_free(p);
 }
 
 /* @0x156a8 tcp_slowtimo: every 500 ms: ISS + 64,000, the ephemeral port base + 125 (and the
@@ -2650,6 +3204,402 @@ again:
         }
     }
     return tcp_next_port++;
+}
+
+/* ---- TCP socket calls (seventh pass; names are readings). The socket descriptor (cid) the
+ * user gets is the control block's address; its first word points at tcp_ops ("Inet", then
+ * open, close, recv, send, abort, recvfrom (none), sendto (none), control, poll). ---- */
+
+int tcp_sendfin(struct tcb *tp, int *ms);                   /* @0x15ccc tcp_sendfin */
+int tcp_info(struct tcb *tp, int *info);                    /* @0x169c4 tcp_info */
+
+/* NOT MATCHED: 53 words differ: the foreign-port test. Retail tests fport <= 0 and then
+ * fport > 0xffff (signed) for an active socket and (u32)fport > 0xffff for a listening one,
+ * the two joining at one branch; here gcc folds the active test into one unsigned range
+ * check (also with three separate ifs and with one ?: condition). */
+/* @0x159b0 tcp_create: makes the block of a new TCP socket (sceInetCreate, types CONNECT and
+ * LISTEN). lport -1 = an ephemeral port (tcp_newport), else 1..65535 (-505). An active socket
+ * needs a foreign address (-506) and a foreign port 1..65535 (-506); a listening one may give
+ * address and port 0 (wildcards). Active: tcb_attach; listening: a new block (tcb_new), which
+ * keeps its bound addresses for going back to LISTEN (flag 1). No memory: -504; a block in
+ * use: -507. Flag 0x20000 marks a block owned by a socket. Returns the block's address. */
+int tcp_create(int listen, int lport, u32 faddr, int fport)
+{
+    struct tcb *tp;
+
+    if (lport == -1)
+        lport = tcp_newport();
+    else if ((u32)(lport - 1) > 0xfffe)
+        return -505;
+    if (listen == 0) {
+        if (faddr == 0)
+            return -506;
+        if (fport <= 0 || fport > 0xffff)
+            return -506;
+    } else if ((u32)fport > 0xffff)
+        return -506;
+    if (listen != 0)
+        tp = tcb_new(0, 0, lport, faddr, fport);
+    else
+        tp = tcb_attach(0, lport, faddr, fport);
+    if (tp == 0)
+        return -504;
+    if (tp->state != 0)
+        return -507;
+    if (listen != 0) {
+        tp->listen_lport = lport;
+        tp->listen_faddr = faddr;
+        tp->listen_fport = fport;
+        tp->flags |= 1;
+    }
+    tp->flags |= 0x20000;
+    return (int)tp;
+}
+
+/* NOT MATCHED: 4 words differ: retail ORs 0x800 into the register that already holds
+ * pkt_flags | 0x400; here gcc ORs 0xc00 into the loaded value (also with a local and with
+ * "x = x | 0x800"). */
+/* @0x15ae0 tcp_hdr_init: the room kept in front of each segment and the segments' packet
+ * flags for the interface: 40 bytes (IP + TCP) and 0x300; on Ethernet (flag 0x10) 14 more and
+ * 0x400, and without flag 0x80 another 2 and 0x800 (alignment padding). */
+void tcp_hdr_init(struct tcb *tp, struct netif *ifp)
+{
+    tp->hdr_reserve = 40;
+    tp->pkt_flags = 0x300;
+    if (ifp->flags & 0x10) {
+        tp->hdr_reserve += 14;
+        tp->pkt_flags |= 0x400;
+        if (!(ifp->flags & 0x80)) {
+            tp->pkt_flags |= 0x800;
+            tp->hdr_reserve += 2;
+        }
+    }
+}
+
+/* NOT MATCHED: 7 words differ: retail's prologue saves s1 (len) first, and the second
+ * SET_FLAGS test reloads *ptr through the incoming a2 rather than s2. */
+/* @0x16b0c tcp_control: sceInetControl for TCP sockets (codes as in Sony's inet.h). 2
+ * GET_FLAGS: only the no-delay bit (sic: URPRFC is not reported); 3 SET_FLAGS: bit 0
+ * (sceINETC_FLAGS_NODELAY) = flag 0x40000 (Nagle off), bit 1 (URPRFC) = flag 0x80000 (the
+ * urgent pointer points at the last urgent byte); 12/13 get/set the send buffer size, 14/15
+ * the receive buffer size (set: only before the connection exists, state 0, else -513; at most
+ * 0xffff, else -512); 16 SEND_FIN (tcp_sendfin, the word is its time-out); 1 GET_INFO: the
+ * 0x4c-byte sceInetInfo of this socket, or with no socket of every block in turn (the count
+ * returned). Every word argument must be 4 bytes long; anything else -512. */
+int tcp_control(struct tcb *tp, int code, int *ptr, int len)
+{
+    int n;
+
+    if (code == 2) {
+        if (len != 4)
+            return -512;
+        *ptr = ((u32)tp->flags >> 18) & 1;
+        return 0;
+    }
+    if (code == 3) {
+        if (len != 4)
+            return -512;
+        if (*ptr & 1)
+            tp->flags |= 0x40000;
+        else
+            tp->flags &= ~0x40000;
+        if (*ptr & 2)
+            tp->flags |= 0x80000;
+        else
+            tp->flags &= ~0x80000;
+        return 0;
+    }
+    if (code == 12) {
+        if (len != 4)
+            return -512;
+        *ptr = tp->snd.hiwat;
+        return 0;
+    }
+    if (code == 13) {
+        if (len != 4)
+            return -512;
+        if (tp->state != 0)
+            return -513;
+        n = *ptr;
+        if ((u32)n > 0xffff)
+            return -512;
+        tp->snd.hiwat = n;
+        return 0;
+    }
+    if (code == 14) {
+        if (len != 4)
+            return -512;
+        *ptr = tp->rcv.hiwat;
+        return 0;
+    }
+    if (code == 15) {
+        if (len != 4)
+            return -512;
+        if (tp->state != 0)
+            return -513;
+        n = *ptr;
+        if ((u32)n > 0xffff)
+            return -512;
+        tp->rcv.hiwat = n;
+        return 0;
+    }
+    if (code == 16) {
+        if (len != 4)
+            return -512;
+        n = *ptr;
+        return tcp_sendfin(tp, &n);
+    }
+    if (code != 1)
+        return -512;
+    if (tp != 0) {
+        if ((u32)len < 0x4c)
+            return -512;
+        return tcp_info(tp, ptr);
+    }
+    n = 0;
+    for (tp = tcb_head; tp != 0; tp = tp->next) {
+        int r;
+
+        if (len <= 0)
+            return -512;
+        r = tcp_info(tp, ptr);
+        if (r < 0)
+            return r;
+        ptr += 0x4c / 4;
+        len -= 0x4c;
+        n++;
+    }
+    return n;
+}
+
+/* ---- UDP sockets (seventh pass; names are readings). A UDP socket is 0x58 bytes; its first
+ * word points at udp_ops ("Inet", open, close, recv, send, abort, recvfrom, sendto, control,
+ * poll). ---- */
+
+/* IP multicast options of a socket (ip.c). */
+struct ip_mopt {
+    u32 ifaddr;                 /* 0x00: interface for sending (SET_MULTICAST_IF), 0 = route */
+    int ttl;                    /* 0x04: multicast TTL, 1 at first */
+    int loop;                   /* 0x08: loop back own multicasts, 1 at first */
+    int x0c;                    /* 0x0c */
+    void *groups;               /* 0x10: joined groups */
+};
+
+struct udpq {
+    struct udpq *next;          /* 0x00 */
+    char pad04[0x14 - 0x04];
+    struct pkt *pkt;            /* 0x14 */
+};
+
+struct udp_sock {
+    int *ops;                   /* 0x00: udp_ops */
+    struct udp_sock *next;      /* 0x04: list udp_head .. udp_tail */
+    struct udp_sock *prev;      /* 0x08 */
+    int state;                  /* 0x0c: 0 new, 1 created, 2 open */
+    int pad10;
+    u32 faddr;                  /* 0x14 */
+    u32 laddr;                  /* 0x18 */
+    u16 fport;                  /* 0x1c */
+    u16 lport;                  /* 0x1e */
+    int x20;                    /* 0x20: 0x800000 at creation (not read) */
+    int pad24;
+    struct udpq *queue;         /* 0x28: received datagrams */
+    int pad2c;
+    int timer;                  /* 0x30 */
+    int wchan[2];               /* 0x34 */
+    struct ip_mopt mopt;        /* 0x3c */
+    char pad50[0x58 - 0x50];
+};
+
+extern int udp_ops[];                                       /* @0x1ac90 udp_ops */
+void mopt_free(struct ip_mopt *m);                          /* @0x08cc0 mopt_free */
+struct udp_sock *udp_lookup(struct netif *ifp, u32 laddr, u16 lport, u32 faddr, u16 fport); /* @0x17950 udp_lookup */
+
+struct udp_sock *udp_head;      /* @0x1b298 udp_head */
+struct udp_sock *udp_tail;      /* @0x1b29c udp_tail */
+u16 udp_next_port;              /* @0x1b2a0 udp_next_port */
+
+/* @0x08ca8 mopt_init: multicast TTL 1, loopback on, no interface, no groups (Sony's
+ * sceINET_DEFAULT_MULTICAST_TTL / _LOOP). */
+void mopt_init(struct ip_mopt *m)
+{
+    m->ttl = 1;
+    m->loop = 1;
+    m->groups = 0;
+    m->x0c = 0;
+}
+
+/* @0x177c0 udp_new: a new UDP socket for (laddr, lport, faddr, fport), state 0, appended to
+ * the list. */
+struct udp_sock *udp_new(u32 laddr, u16 lport, u32 faddr, u16 fport)
+{
+    struct udp_sock *u;
+
+    u = inet_alloc(0x58);
+    if (u == 0)
+        return 0;
+    inet_bzero(u, 0x58);
+    u->ops = udp_ops;
+    u->faddr = faddr;
+    u->fport = fport;
+    u->laddr = laddr;
+    u->lport = lport;
+    u->state = 0;
+    u->x20 = 0x800000;
+    mopt_init(&u->mopt);
+    u->prev = udp_tail;
+    if (udp_tail != 0)
+        udp_tail->next = u;
+    else
+        udp_head = u;
+    u->next = 0;
+    udp_tail = u;
+    return u;
+}
+
+/* @0x17888 udp_free: wakes the sleepers, stops the timer, frees the queued datagrams,
+ * unlinks and frees the socket. */
+void udp_free(struct udp_sock *u)
+{
+    struct udpq *q, *next;
+
+    wchan_signal(u->wchan, 0);
+    u->timer = timer_stop(u->timer);
+    for (q = u->queue; q != 0; q = next) {
+        next = q->next;
+        pkt_free(q->pkt);
+        inet_free(q);
+    }
+    UNLINK(u, udp_head, udp_tail);
+    u->ops = 0;
+    mopt_free(&u->mopt);
+    inet_free(u);
+}
+
+/* @0x185f0 udp_init */
+void udp_init(void)
+{
+    udp_head = udp_tail = 0;
+    udp_next_port = 0;
+}
+
+/* @0x18604 udp_wakeup_all */
+void udp_wakeup_all(void)
+{
+    struct udp_sock *u;
+
+    for (u = udp_head; u != 0; u = u->next)
+        wchan_signal(u->wchan, 1);
+}
+
+/* @0x18648 udp_newport: the next ephemeral UDP port: never below 5000, ports in use skipped,
+ * otherwise simply the next number (no randomisation, unlike TCP): the first automatic port
+ * after INET starts is 5000. */
+u16 udp_newport(void)
+{
+    struct udp_sock *u;
+
+again:
+    if (udp_next_port < 5000)
+        udp_next_port = 5000;
+    for (u = udp_head; u != 0; u = u->next) {
+        if (udp_next_port == u->lport) {
+            udp_next_port++;
+            goto again;
+        }
+    }
+    return udp_next_port++;
+}
+
+/* @0x186b8 udp_create: sceInetCreate for DGRAM: lport -1 = ephemeral (udp_newport), else
+ * 1..65535 (-505); fport at most 65535 (-506); the socket for (any address, lport, faddr,
+ * fport) from udp_lookup (made when missing; -504 without memory); one already created:
+ * -507. The first argument is not used. */
+int udp_create(int unused, int lport, u32 faddr, u32 fport)
+{
+    struct udp_sock *u;
+
+    if (lport == -1)
+        lport = udp_newport();
+    else if ((u32)(lport - 1) > 0xfffe)
+        return -505;
+    if (fport > 0xffff)
+        return -506;
+    u = udp_lookup(0, 0, lport, faddr, fport);
+    if (u == 0)
+        return -504;
+    if (u->state != 0)
+        return -507;
+    u->state = 1;
+    return (int)u;
+}
+
+/* @0x18774 udp_open */
+int udp_open(struct udp_sock *u)
+{
+    if (u->state != 1)
+        return -507;
+    u->state = 2;
+    return 0;
+}
+
+/* @0x18798 udp_close */
+int udp_close(struct udp_sock *u)
+{
+    if (u->state != 2)
+        return -508;
+    udp_free(u);
+    return 0;
+}
+
+/* @0x168c8 tcp_drop: ends a connection with error err for the user: timers off, both
+ * buffers emptied, state 0, the socket woken. A user abort (-501, tcp_abort) of a connection
+ * in states 3 to 7 sends a reset (seq snd_nxt) first; in states 1 to 7 any other error is
+ * reported as -510 (connection reset); in states 8 to 10 err is kept. No block: -508; a
+ * block already closed (state 0): -508, nothing else changed but the timers and buffers. */
+int tcp_drop(struct tcb *tp, int err)
+{
+    int ret = 0;
+
+    if (tp != 0) {              /* one if/else with the -508 at the end: decided by the bytes
+                                 * (an early return puts err and ret in other registers) */
+        tcp_canceltimers(tp);
+        tcp_flush(tp);
+        tp->error = err;
+        switch (tp->state) {
+        case 0:
+            ret = -508;
+            break;
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            if (err == -501)
+                tcp_output(tp, 4, tp->snd_nxt, 0, 0);
+            /* fall through */
+        case 1:
+        case 2:
+            if (err != -501)
+                tp->error = -510;
+            /* fall through */
+        case 8:
+        case 9:
+        case 10:
+            tp->state = 0;
+            break;
+        }
+        wchan_wakeup(tp->wchan);
+        sock_poll();
+    } else
+        ret = -508;
+    return ret;
+}
+
+/* @0x169a4 tcp_abort: the socket call Abort (tcp_ops[5]): tcp_drop with -501. */
+int tcp_abort(struct tcb *tp)
+{
+    return tcp_drop(tp, -501);
 }
 
 /* @0x16f60 inet_time: the system time in ms (rounded). */

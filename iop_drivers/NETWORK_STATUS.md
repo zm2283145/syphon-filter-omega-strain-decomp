@@ -1,6 +1,8 @@
 # Network IOP modules: decompilation status
 
-Local work only, like the rest of `iop_drivers/`: not for the GitHub repo, not committed.
+Tracked in git on the decomp repo's `main` with the rest of `iop_drivers/` since 21 December
+(CORRECTED in the seventh pass from "local work only, not committed"); the orchestrating
+session commits, this agent runs no git command that changes anything.
 This file covers the network stack only: DEV9, SMAP, INET, INETCTL, INETLOG, LIBNETB, NETCNF,
 NETCNFIF, EZNETCNF, EZNETCTL, PPP, PPPOE. Everything else is in
 `iop_audio/DRIVER_DECOMP_STATUS.md` (read that first for the general toolchain findings).
@@ -9,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-21 at the end of the sixth network pass)
+## Counts (verify_net.sh, rerun 2026-12-21 at the end of the seventh network pass)
 
 | Module | Name, version (game) | Functions | Matched linked | Written, not matched | Not written |
 |---|---|---|---|---|---|
@@ -22,10 +24,10 @@ whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 | EZNETCTL | eznetctl_inet 0x110 | 25 | 0 | 0 | 25 |
 | EZNETCNF | eznetcnf 0x110 | 21 | 0 | 0 | 21 |
 | NETCNF | NET_configuration 0x114 | 131 | 0 | 0 | 131 |
-| INET | INET_service 0x201 | 328 | 58 (15,540 bytes) | 13 (+1 assembler routine) | 257 |
+| INET | INET_service 0x201 | 328 | 80 (19,364 bytes) | 19 (+1 assembler routine) | 229 |
 | PPP | INET_PPP 0x201 | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 0x201 | 41 | 0 | 0 | 41 |
-| **Total** | | **927** | **128** | **35** | **764** (+1 assembler routine) |
+| **Total** | | **927** | **150** | **41** | **736** (+1 assembler routine) |
 
 Before any source was written, `verify_net.sh` reported 0 matched for all twelve modules with
 `.text` identical (pure retail filler), which confirmed the pipeline (including the $gp
@@ -391,8 +393,9 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
 28. [matched] UDP output (`udp_snd`, 0x17b90): header sport, dport, length = 8 + data, checksum
    over the pseudo header and the whole datagram, stored inverted as computed: **a sum that
    inverts to 0 is sent as 0x0000** (RFC 768 asks for 0xffff; a receiver then treats it as "no
-   checksum"; about 1 datagram in 65536). DF never set; TTL as given by the caller (the socket
-   layer, not read yet). The header goes in front of the data when there is room (flag
+   checksum"; about 1 datagram in 65536). DF never set; TTL as given by the caller: **64 for
+   unicast and broadcast, the socket's multicast TTL (1 unless set) for a multicast
+   destination** (seventh pass, fact 43). The header goes in front of the data when there is room (flag
    0x2000), else into its own buffer; in that case retail stores `p->prev = p` (not the header
    buffer; no effect on the wire). Interface missing and destination 255.255.255.255: sent on
    every interface (0x17a6c). Counted at if_inet+0x40.
@@ -464,8 +467,13 @@ TCP (sixth pass). Wire-relevant first. Function and field names are readings.
    **tcb+0x58 = the retransmission time-out in ms, 1,000 at first** (settled: `tcp_rexmt`
    doubles it, `tcp_ack` recomputes it), **tcb+0x4c = ssthresh, 0xffff at first** (settled:
    CORRECTED from "probably the congestion window"; cwnd is tcb+0x48, which `tcb_new` leaves
-   at 0; where it is first set was not read: probably the SYN-SENT/SYN-RECEIVED handlers).
-   The first argument sets flag 0x10000 (then a closed connection sends no reset, `tcp_in_closed`).
+   at 0. **CORRECTED (seventh pass, matched): no handler sets cwnd; it stays 0 until the first
+   RTT-timed ACK (`tcp_ack` adds maxseg: the ACK of our SYN in SYN-SENT or SYN-RECEIVED) or a
+   time-out (`tcp_rexmt` sets it to maxseg). So the first data window after the handshake is
+   one segment, growing by one segment per timed ACK (slow start).**
+   The first argument sets flag 0x10000 (then a closed connection sends no reset,
+   `tcp_in_closed`); `tcb_attach` gives it when a listening socket (flag 1, state 1-9) has the
+   same local port.
 34. [matched, sixth pass; was disassembly only] TCP timers, ISN and ports: one 500 ms timer
    (`tcp_slowtimo` 0x156a8) counts each connection's four timers down by 500 ms: retransmission
    (tcb+0xac, `tcp_rexmt`), window probe (+0xb0, `tcp_persist`), time-wait end (+0xb4: the
@@ -492,7 +500,8 @@ TCP (sixth pass). Wire-relevant first. Function and field names are readings.
    segments of min(peer MSS, path MSS) bytes within min(cwnd, snd_wnd) - bytes in flight;
    **no new data while a retransmission is pending (rxtshift > 0)**. **Nagle: a segment
    smaller than a full one waits while sent data is unacknowledged, unless flag 0x40000 is
-   set (most likely the no-delay socket option; not traced) or the next byte is urgent.** A
+   set or the next byte is urgent.** **Settled (seventh pass): flag 0x40000 is
+   sceINETC_FLAGS_NODELAY (sceInetControl code 3, bit 0; `tcp_control`, fact 44).** A
    pure window update is sent only when the window would open by at least half the receive
    buffer (16,060 bytes). SYN and FIN go out with the first segment that can carry them; ACK
    on every segment once flag 0x80 is set. The retransmission timer starts with the first
@@ -542,22 +551,133 @@ TCP (sixth pass). Wire-relevant first. Function and field names are readings.
    latter after a reset in answer); a SYN gives SYN-RECEIVED (state 3) with rcv_adv = its
    seq + 32,120 and the ISS of fact 34; state CLOSED (`tcp_in_closed` 0x146d8) answers with a
    reset unless flag 0x10000.
-41. [disassembly only] TCP input (`tcp_rcv` 0x15120): segments from or to a broadcast address
-   are dropped; header length < 20 or longer than the data, or a bad checksum: dropped
-   (counted at 0x1b134, if_inet+0x34). A segment with source or destination port 0 gets a
-   temporary block; otherwise the connection is looked up with wildcards (0x12ad8) or made.
-   **The MSS option is read from any segment that has options, not only from SYNs** (kind 2
-   length 4 sets the peer MSS, kind 0 ends, kind 1 skipped, others skipped by length). Then
-   the handler of the connection's state (table 0x1ac60: 11 states, 0 closed .. 10 time-wait;
-   3 is SYN-RECEIVED, 4 ESTABLISHED). Received data (`tcp_reass` 0x14204, not written):
-   out-of-order segments are queued only while they fit the receive buffer; a FIN in order
-   advances rcv_nxt and asks for an immediate ACK; then the delayed-ACK rule of fact 37.
+41. [unmatched, seventh pass; logic as retail, one statement differs (seglen); was disassembly
+   only] TCP input (`tcp_rcv` 0x15120): counted at if_inet+0x2c; segments from or to a
+   broadcast address are dropped; header length < 20 or longer than the data, or a bad
+   checksum: dropped (counted at 0x1b134 too); every drop is counted at if_inet+0x34. The
+   header is converted to host order; seglen = data + 1 for SYN + 1 for FIN. A segment with
+   source or destination port 0 gets a temporary block (and, staying closed, a reset); otherwise
+   `tcb_attach` [matched, 0x12ad8] takes the first block whose local address, local port,
+   foreign address and foreign port each equal the segment's or are 0 (a listening block
+   becomes the connection: its four fields are overwritten), else makes a new one. A segment
+   that fails the acceptance test (fact 41b) is answered with a bare ACK. **The MSS option is
+   read from any accepted segment that has options, not only from SYNs** (kind 2 length 4 sets
+   maxseg; kind 0 ends; kind 1 skipped; others by their length; a bad length ends the list).
+   Then the state's handler (table `tcp_input` 0x1ac60); then `tcp_send` when something is to
+   be sent (flags 0xf000) and no window probe runs or the window is open. A block left in
+   state 0 that no socket owns (flag 0x20000) is freed; else the socket is woken.
+41a. [matched, seventh pass] State handlers (all take tp, header, seglen, packet):
+   - SYN-SENT (`tcp_in_synsent` 0x14824): an ACK must satisfy iss < ack <= snd_nxt, else a
+     reset in answer (the segment is otherwise ignored). **A reset is accepted without the
+     ACK check**: state 0, error -510. A SYN: rcv_nxt = its seq, rcv_adv = rcv_nxt + 32,120,
+     ACK on, `tcp_ack` (our SYN acknowledged: first RTT sample, cwnd = maxseg), data to
+     `tcp_reass`; our SYN acknowledged: ESTABLISHED (CLOSE-WAIT at once if a FIN came), the
+     peer's window taken; not acknowledged: SYN-RECEIVED (simultaneous open).
+   - SYN-RECEIVED (`tcp_in_synrcvd` 0x149b4): a reset sends a block that came from a
+     listening socket back to LISTEN (flags other than 0xa0001 cleared), else the connection is
+     dropped with -511 (refused); a SYN: reset + drop (-510); an acceptable ACK: ESTABLISHED.
+   - ESTABLISHED (`tcp_in_estab` 0x14b04): **a reset drops the connection (-510) with no
+     sequence check (fact 41b: resets are always "acceptable")**; a SYN: reset + drop; else
+     ACK, data, window; a FIN: CLOSE-WAIT.
+   - FIN-WAIT-1 (0x14bc4) / FIN-WAIT-2 (0x14ce4): reset: drop; SYN: reset + drop; **data
+     arriving after the user closed the socket (flag 0x200000) are answered with reset + drop**
+     (RFC 1122 style); FIN-WAIT-1 goes to TIME-WAIT (FIN and our FIN acked), CLOSING (FIN
+     only) or FIN-WAIT-2 (our FIN acked); FIN-WAIT-2 to TIME-WAIT on a FIN (no window
+     update in FIN-WAIT-2).
+   - CLOSE-WAIT (0x14dd4): reset: drop; SYN: reset + drop; else ACK and window, data ignored.
+   - CLOSING (0x14e64): reset: state 0; SYN: a reset, state 0; else ACK, and **TIME-WAIT when
+     the segment has no FIN** (retail tests the segment's FIN bit, not whether our FIN was
+     acknowledged).
+   - LAST-ACK (0x14ef8): reset: drop; SYN: reset + drop; our FIN acknowledged: state 0.
+   - TIME-WAIT (0x14f80): reset: state 0; SYN: a reset, state 0; else ACK, data, and the 120 s
+     timer restarts.
+   [matched] `tcp_drop` (0x168c8): timers off, buffers emptied, state 0, socket woken; a user
+   abort (-501, `tcp_abort` 0x169a4 = sceInetAbort) in states 3-7 sends a RST (seq snd_nxt)
+   first; in states 1-7 any other error is reported as -510.
+41b. [unmatched, 27 words: branch form only] Acceptance test (`tcp_seq_ok` 0x15014): a reset
+   is always accepted, as is everything in states 0-2; URG: seq + urgent pointer >= rcv_nxt;
+   otherwise RFC 793's table with window = rcv_adv - rcv_nxt (empty segment and zero window:
+   seq == rcv_nxt; empty: rcv_nxt <= seq < rcv_adv; data and zero window: never; data: first or
+   last byte in rcv_nxt .. rcv_adv - 1).
+41c. [unmatched, register allocation; logic read instruction for instruction] Received data
+   (`tcp_reass` 0x14204). **CORRECTED: out-of-order segments are not limited by the buffer
+   space but only by the advertised window**: bytes beyond rcv_adv are cut off (and a FIN
+   with them); the rest goes into the receive buffer sorted by sequence (`pkt_insert`: data
+   already held wins, a full duplicate is freed). In-order data advance rcv_nxt over every
+   buffer that is now contiguous; a FIN takes one sequence number and asks for an immediate
+   ACK (0x1100); then the delayed-ACK rule of fact 37 (every second segment at once). The two
+   newest buffers are merged when together smaller than our MSS. A SYN takes one sequence
+   number. Urgent data (URG): the part after the urgent pointer is handled as a segment of its
+   own; the urgent bytes are also copied to the urgent queue (tcb+0xa0, count tcb+0x9c, only
+   while that count stays below the buffer size) and the urgent call-back (tcb+0xbc) runs from
+   a 1 ms timer; urgent bytes are not counted as readable. Retail slip: when the urgent copy is
+   a full duplicate, the segment itself is freed instead of the copy (then still used).
+41d. [matched, seventh pass] Send-buffer lending (`sb_get` 0x12f0c): only a full-sized
+   segment (len == maxseg) that is exactly one buffer of the send queue is sent without
+   copying; PSH is set when it is the last buffer.
 
 DHCP (0x3780-0x5d28: DISCOVER, REQUEST, renewal at T1/T2, DECLINE, RELEASE, ARP check of the
 offered address) and the DNS resolver (resolv.c, 0xc344-0xd1c0) are present; their strings
 are listed in `build/iop_drivers/net/INET.s`; nothing of them was read for this pass.
 
-INETCTL, LIBNETB, NETCNF and the EZ modules: nothing known from matched code yet. Their machine
+Socket layer (seventh pass). Names are readings; codes and error numbers as in Sony's 3.0.3
+`iop/include/inet/inet.h` (`sceINETC_CODE_*`, `sceINETE_*`), which matches what the code does.
+
+42. [unmatched / disassembly only, as marked; `tcp_abort` matched] TCP sockets (`tcp_ops` 0x1ac00: open 0x15b48, close
+   0x15e0c, recv 0x16598, send 0x15f50, abort 0x169a4, control 0x16b0c, poll 0x16d6c). The
+   socket id (cid) the caller gets is the control block's address (checked by sceInetControl
+   against the heap bounds 0x1abc0/0x1abc4 and the "Inet" word). Create (`tcp_create` 0x159b0,
+   unmatched, 53 words: the port test): lport -1 = ephemeral (fact 34), else 1..65535 (-505);
+   an active socket needs a foreign address and a port 1..65535 (-506), a listening one may
+   leave both 0; in use: -507; no memory: -504. [disassembly only] Open (0x15b48): listening:
+   state 1; active: the interface by route to faddr (none: -514), a broadcast faddr is refused
+   (-506), laddr = the interface's address, **ISS from the same global as passive opens
+   (`tcp_iss_incr`, fact 34)**, state 2 and the SYN sent at once, then the call waits for
+   ESTABLISHED or CLOSE-WAIT (or the error/time-out). Close (0x15e0c, with SEND_FIN
+   0x15ccc): waits until the send buffer is empty, sends FIN (FIN-WAIT-1, or LAST-ACK from
+   CLOSE-WAIT), sets 0x400000/0x200000 (receive buffer discarded: later data get a reset,
+   fact 41a), waits for TIME-WAIT/closed; **on time-out the connection is aborted with a RST
+   (`tcp_drop` -501)**. [unmatched, 4 words] Per-interface segment room (`tcp_hdr_init`
+   0x15ae0): 40 bytes + 14 on Ethernet (+2 alignment).
+43. [disassembly only, except the helpers marked] UDP sockets (`udp_ops` 0x1ac90). **TTL: 64
+   for unicast and broadcast datagrams; a multicast destination uses the socket's multicast
+   TTL, default 1, and its loop-back flag, default on** (`mopt_init` 0x8ca8 [matched]; sendto
+   0x187cc). DF never set. A datagram larger than the MTU - 28 is not split by the socket
+   layer: IP fragments it (fact 25). sendto errors: socket not open -508, no local port
+   -505, foreign address or port 0 -506, no route -514 (multicast: the socket's interface or
+   the route; it must be multicast capable), no memory -504. **Ephemeral UDP ports
+   (`udp_newport` 0x18648 [matched]) are sequential: 5000 for the first automatic port after
+   INET starts, then 5001, ... (ports in use skipped; no randomisation, unlike TCP).** Create
+   (`udp_create` 0x186b8 [matched]): lport -1 = ephemeral, else 1..65535 (-505), fport <= 65535
+   (-506), one socket per (lport, faddr, fport) (-507 when it exists); states 0 new, 1 created,
+   2 open (`udp_open`/`udp_close` [matched]); a socket is 0x58 bytes (`udp_new` [matched]).
+   Input (refines fact 29, disassembly only): the lookup (0x17950) makes a socket when none
+   matches; a datagram whose socket is not open (state 0: just made) frees it and goes to
+   0x4b68 (DHCP / port unreachable path); state 2 receives it.
+44. [unmatched, 7 words: prologue order] sceInetControl for TCP (`tcp_control` 0x16b0c):
+   **SET_FLAGS (3): bit 0 sceINETC_FLAGS_NODELAY = flag 0x40000 (Nagle off, fact 36); bit 1
+   URPRFC = flag 0x80000 (the urgent pointer points at the last urgent byte, facts 32 and
+   41c)**; GET_FLAGS (2) reports only the NODELAY bit (slip); 12-15 get/set the send/receive
+   buffer sizes (set only before the connection exists, state 0, else -513; at most 65535,
+   else -512; default 32,120); 16 SEND_FIN; 1 GET_INFO (0x4c-byte sceInetInfo; cid 0 lists
+   every block); other codes and word arguments not 4 bytes long: -512. The caller
+   (sceInetControl 0xfdb4) runs it with INET's lock and $gp.
+45. [disassembly only] LIBNETB ("libnetb version 1.10", SCEA's scert_150 build of 8 Sep 2003;
+   not Sony's libnet) is the EE's socket path: an MSIFRPC server (`sceSifMInitRpc`/
+   `sceSifMEntryLoop`, needs MSIFRPC.IRX) with id **0x80001201**, dispatch 0x3f8, result in
+   word 0 of the buffer: 1 Create, 2 Open, 3 Close, 4 Recv, 5 Send, 6 Name2Address, 7
+   Address2String, 8 GetInterfaceList, 9 InterfaceControl, 10 GetRoutingTable, 11
+   GetNameServers, 12 ChangeThreadPriority, 13 RecvFrom, 14 SendTo, 15 Abort, 16 AbortLog, 17
+   GetLog, 18 Address2Name, 19 Control, 20 Poll (the sceInet* calls of fact 42-44, data
+   inside the RPC buffer); 30-35 and 50-53 INETCTL calls (inetctl exports 4-10: interface
+   up/down and events); 100 / 101 prepare an asynchronous receive / send thread
+   ("libnet_asyncread" / "libnet_asyncsend", data moved to the EE by SIF DMA), 102 closes it,
+   103 (not read); others "UNHANDLED CASE". [EE source] The game's EE library
+   (`src/lib/libnet`, `sceBInet*`) calls 0x64, 0x65 and 0x66 with 0x50/0x10-byte buffers: the
+   game's own traffic goes through the asynchronous threads. The per-call argument layouts are
+   in the listing (not copied here; regenerate with `inet_irx2asm.py LIBNETB.IRX out 0xdc60`).
+
+INETCTL, NETCNF and the EZ modules: nothing known from matched code yet. Their machine
 drafts (`*.m2c.c`) are unverified.
 
 ## First network pass (2026-12-20, evening)
@@ -855,24 +975,95 @@ drafts (`*.m2c.c`) are unverified.
   fourth pass said "advanced by 125 every 500 ms"; precisely: the next port goes back to the
   base, the base advances by 125). The ISS is also taken (and advanced) per new connection.
 
+## Seventh network pass (2026-12-21, evening)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (DEV9 33/48, SMAP
+  22/27, INETLOG 5/5, NETCNFIF 10/31, INET 58/328, all others 0; `v8.log`). The shared
+  `try_match.py` / `link_module.py` had not changed since the sixth pass regenerated the net
+  copies (only `variant_check.py` changed, which the net tools do not use), so the copies were
+  kept. Snapshots: `net-20261221-1700.zip` (before the first edit), `-1727` (before
+  installing the new `inet.c`) and a final one.
+- **INET: 58 -> 80 of 328 matched linked** (whole `.text` identical, the new
+  jump table of `tcp_drop` ok). Newly matched: `tcb_attach`, `sb_get`, the state handlers
+  `tcp_in_synsent`, `tcp_in_synrcvd`, `tcp_in_estab`, `tcp_in_finwait1`, `tcp_in_finwait2`,
+  `tcp_in_closewait`, `tcp_in_closing`, `tcp_in_lastack`, `tcp_in_timewait` (the table
+  `tcp_input` 0x1ac60 is defined in the source), `tcp_drop`, `tcp_abort`, and on the UDP
+  socket side `mopt_init`, `udp_new`, `udp_free`, `udp_init`, `udp_wakeup_all`,
+  `udp_newport`, `udp_create`, `udp_open`, `udp_close`.
+- Written, NOT MATCHED (6 new, causes in the source): `tcp_reass` (155 words: tp/th registers
+  swapped, two seq copies), `tcp_seq_ok` (27: branch form of the "&&" halves), `tcp_rcv`
+  (126, all from the seglen statement shifting the rest), `tcp_create` (53: the port test
+  folded into a range check), `tcp_hdr_init` (4), `tcp_control` (7). Bounded tries on
+  `tcp_rexmt` (two more spellings of the last min(): 47-48 words, unchanged) gave nothing;
+  `tcp_ack`, `tcp_route_get` and `igmp_rcv` were not retried.
+- **Facts for the port changed** (tags flagged): 33 CORRECTED (where cwnd is first set: no
+  handler sets it, the first timed ACK does), 36 (flag 0x40000 settled = NODELAY), 28 (UDP TTL
+  source settled), 41 raised from disassembly only to unmatched with new 41a-41d (41a and 41d
+  matched), 41c CORRECTED (out-of-order data limited by the window, not the buffer space);
+  new 42-45 (TCP/UDP sockets, sceInetControl, LIBNETB's RPC server).
+- Shapes the bytes decided (noted in the source):
+  - the state handlers: an else-if chain with one `return p` at the end where retail has one
+    shared exit (`tcp_in_closewait` with `return tcp_rst_drop(...)` inside the chain,
+    `tcp_in_timewait`, `tcp_in_finwait1` with the drop written twice and merged by gcc);
+    statement order decided `tcp_in_synsent` (window first) and `tcp_in_synrcvd` (wl2 before
+    the state);
+  - `tcp_drop`: the whole body in `if (tp != 0) { ... } else ret = -508;` (an early return
+    gives other registers); its switch falls through 3-7 -> 1-2 -> 8-10;
+  - `sb_get` stores the flags as a word (the caller's variable is a byte; `int *` here);
+  - `udp_open`: the error test first; `udp_newport`: a `goto again` loop and `return
+    udp_next_port++`; `tcp_control` GET_FLAGS shifts an unsigned value.
+- Struct changes (readings): `tcb` 0xa0/0xa4 `urgq` (urgent-data copies; was `reasq`), 0xbc
+  `urg_fn`, `rcv.extra` = urgent bytes held; `if_inet` 0x2c `tcp_in`, 0x34 `tcp_in_err`. New:
+  `struct udp_sock` (0x58 bytes), `struct ip_mopt`, data `udp_head`/`udp_tail`/`udp_next_port`
+  (0x1b298-0x1b2a0), `udp_ops` 0x1ac90 (extern), `tcp_err_fmt` 0x1a7e4 (tcp.c's own "# ERR #"
+  format), "tcp.c" in .sdata (first used by `tcp_rcv`, unmatched: no matched function after it
+  uses it, so the linked check is not affected).
+- Read for facts, not written: the TCP socket calls (open 0x15b48, send-FIN 0x15ccc, close
+  0x15e0c), UDP sendto 0x187cc, UDP input's use of the lookup, sceInetControl 0xfdb4, and
+  LIBNETB's RPC dispatch (listing made in the cloud workspace from LIBNETB.IRX, not copied to
+  D:). DHCP and DNS were not read.
+- Not reached: NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP
+  `smap_init`, PPP, PPPOE; the small INET leftovers of the sixth pass's step 3.
+
+### Corrections to earlier notes
+
+- Fact 33: "cwnd probably first set by the SYN-SENT/SYN-RECEIVED handlers": neither sets it;
+  the first RTT-timed ACK (`tcp_ack`) or a time-out (`tcp_rexmt`) does.
+- Fact 41: "out-of-order segments are queued only while they fit the receive buffer": they are
+  limited by the advertised window (rcv_adv), not by the free buffer space; the buffer-space
+  test applies to the urgent-data copies.
+- File header: the folders are tracked in git (was "local work only, not committed").
+- Fact 29: the UDP lookup (0x17950) makes a socket when none matches; a datagram for a port
+  without an open socket frees that new socket and goes to 0x4b68.
+- The tcb fields 0xa0/0xa4 are the urgent-data queue, not an out-of-order queue (out-of-order
+  data wait in the receive buffer itself).
+
 ## Next step
 
-1. INET TCP, the rest of the input side: `tcp_rcv` (0x15120), `tcp_reass` (0x14204), the
-   state handlers in table 0x1ac60 (SYN-SENT 0x14824 and SYN-RECEIVED 0x149b4 first: where
-   cwnd is first set, the ISS of an active open, the SYN-ACK), `tcb_attach` 0x12ad8 (port
-   wildcards, the 0x10000 flag), `tcp_drop` 0x168c8, `sb_get`/`sb_copy`/`sb_drop`; then the
-   three near misses (`tcp_ack` 5 words, `tcp_route_get` 3, `tcp_rexmt` 47 from one copy).
-   Use `imin`/`imax`/`umin` and `UNLINK` wherever retail shows the argument-copy or
-   both-links-first pattern.
-2. The socket layer and RPC API from 0x11f9c (UDP's TTL, which socket option sets flag
-   0x40000), then DHCP (0x3780-0x5d28) and DNS.
-3. Small INET leftovers, bounded: `arp_rcv` (1), `arp_update` (2), `icmp_snd` (10),
-   `in_cksum_part` (8), `ether_rcv`, `ip_reasm`, `arp_snd`, `arp_snd_request`,
-   `arp_gratuitous`, `igmp_rcv` (first-block scheduling only).
-4. NETCNFIF `rpc_dispatch`, LIBNETB, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP
+1. INET, near misses where one shape is still missing: `tcp_rcv` (only the seglen
+   statement), `tcp_hdr_init` (4), `tcp_control` (7), `tcp_seq_ok` (27, branch form), then
+   `tcp_reass` and `tcp_create`; the older ones (`tcp_ack` 5, `tcp_route_get` 3, `tcp_rexmt` 47
+   from one copy, `arp_rcv` 1, `arp_update` 2, `icmp_snd` 10, `in_cksum_part` 8).
+2. The rest of the socket layer: TCP open/close/send/recv/poll/info (0x15b48-0x16eb4), UDP
+   sendto/recvfrom/control/poll (0x187cc-0x1904c), the sceInet* exports (0xf030-0x10170), the
+   wait/wake helpers (0xd408, 0xd558, 0xd7cc); then DHCP (0x3780-0x5d28) and DNS.
+3. LIBNETB (MSIFRPC server 0x80001201, fact 45; the async threads 100-103 are the game's
+   path), NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP
    `smap_init`, PPP, PPPOE.
 
 ## Housekeeping
+
+Seventh pass: snapshots `net-20261221-1700.zip` (before the first edit), `net-20261221-1727.zip`
+(before installing the new `inet.c`) and a final one (the newest `net-*.zip`); the oldest
+were removed to keep five. Files changed: `iop_drivers/INET/inet.c` and this file (written in
+the cloud workspace and copied with the device commit tool, LF). Scratch added in
+`build/iop_drivers/net/`: `t7.sh` (unlinked check of `t/w.c`), `t7d.sh` (the same with
+listings into `t/`), `vr7.sh` (unlinked check of `t/v1.c`..), `lk7.sh` (linked check of
+`t/w.c`), log `v8.log` (first rerun) and the final run's log; `t/` emptied at the end. Staged to
+the cloud workspace: `inet.c`, `INET.functions.txt`, the existing `INET.s`, this file,
+LIBNETB.IRX and NETCNFIF.IRX (for listings made there with the existing capstone; nothing
+installed), `inet_irx2asm.py`, `irx.py`, `LIBNETB.functions.txt`. Nothing downloaded or
+installed on the PC; no git.
 
 Sixth pass: snapshots `net-20261221-1535.zip` (before the first edit), `net-20261221-1616.zip`
 and a final one (the newest `net-*.zip`); the oldest were removed to keep five. Files changed:

@@ -1,0 +1,1 @@
+linked check SIO2D: 25 of 26 functions (6304 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 496 bytes of retail filler; strings 3 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad

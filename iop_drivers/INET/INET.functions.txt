@@ -1,0 +1,328 @@
+0x00000   196 func_00000
+0x000c4   156 func_000C4
+0x00160   216 func_00160
+0x00238   100 func_00238
+0x0029c   168 func_0029C
+0x00344   568 func_00344
+0x0057c   860 func_0057C
+0x008d8   188 func_008D8
+0x00994   792 func_00994
+0x00cac    28 func_00CAC
+0x00cc8   828 func_00CC8
+0x01004   260 func_01004
+0x01108   980 func_01108
+0x014dc    84 func_014DC
+0x01530    68 func_01530
+0x01574    76 func_01574
+0x015c0   300 func_015C0
+0x016ec   348 func_016EC
+0x01848     8 func_01848
+0x01850   356 func_01850
+0x019b4    68 func_019B4
+0x019f8   156 func_019F8
+0x01a94   788 func_01A94
+0x01da8   480 func_01DA8
+0x01f88   876 func_01F88
+0x022f4   308 func_022F4
+0x02428   944 func_02428
+0x027d8   544 func_027D8
+0x029f8   400 func_029F8
+0x02b88   564 func_02B88
+0x02dbc   212 func_02DBC
+0x02e90   756 func_02E90
+0x03184   256 func_03184
+0x03284   120 func_03284
+0x032fc  1152 func_032FC
+0x03780   292 func_03780
+0x038a4  1456 func_038A4
+0x03e54   184 func_03E54
+0x03f0c   364 func_03F0C
+0x04078   184 func_04078
+0x04130   352 func_04130
+0x04290   280 func_04290
+0x043a8   308 func_043A8
+0x044dc   200 func_044DC
+0x045a4   204 func_045A4
+0x04670   228 func_04670
+0x04754   424 func_04754
+0x048fc   228 func_048FC
+0x049e0   180 func_049E0
+0x04a94   212 func_04A94
+0x04b68  4372 func_04B68
+0x05c7c   172 func_05C7C
+0x05d28   124 func_05D28
+0x05da4   160 func_05DA4
+0x05e44   260 func_05E44
+0x05f48   236 func_05F48
+0x06040   104 func_06040
+0x060a8   344 func_060A8
+0x06200   212 func_06200
+0x062e0   408 func_062E0
+0x06478   440 func_06478
+0x06630   404 func_06630
+0x067c4   844 func_067C4
+0x06b10   192 func_06B10
+0x06bd0    92 func_06BD0
+0x06c2c   164 func_06C2C
+0x06cd0    68 func_06CD0
+0x06d14    72 func_06D14
+0x06d5c    60 func_06D5C
+0x06d98   212 func_06D98
+0x06e70    56 func_06E70
+0x06ea8   248 func_06EA8
+0x06fa0   252 func_06FA0
+0x0709c  2132 func_0709C
+0x078f0   176 func_078F0
+0x079a0   144 func_079A0
+0x07a30    32 func_07A30
+0x07a50   144 func_07A50
+0x07ae0   780 func_07AE0
+0x07dec  2208 func_07DEC
+0x0868c   468 func_0868C
+0x08860    40 func_08860
+0x08888    36 func_08888
+0x088ac    72 func_088AC
+0x088f4   348 func_088F4
+0x08a50   300 func_08A50
+0x08b7c   300 func_08B7C
+0x08ca8    24 func_08CA8
+0x08cc0   104 func_08CC0
+0x08d28   868 func_08D28
+0x0908c    88 func_0908C
+0x090f0   128 func_090F0
+0x09170   344 func_09170
+0x092c8    68 func_092C8
+0x0930c    76 func_0930C
+0x09358   328 func_09358
+0x094a0   156 func_094A0
+0x0953c   272 func_0953C
+0x0964c   236 func_0964C
+0x09738  1728 func_09738
+0x09df8    48 func_09DF8
+0x09e30   140 func_09E30
+0x09ebc    60 func_09EBC
+0x09ef8    72 func_09EF8
+0x09f40   404 func_09F40
+0x0a0d4   408 func_0A0D4
+0x0a26c   124 func_0A26C
+0x0a2e8   380 func_0A2E8
+0x0a464   180 func_0A464
+0x0a520    40 func_0A520
+0x0a548    40 func_0A548
+0x0a570    40 func_0A570
+0x0a598    68 func_0A598
+0x0a5dc   468 func_0A5DC
+0x0a7b0   480 func_0A7B0
+0x0a990  1124 func_0A990
+0x0adf4   240 func_0ADF4
+0x0aef0   128 func_0AEF0
+0x0af70   268 func_0AF70
+0x0b07c    76 func_0B07C
+0x0b0d0   152 func_0B0D0
+0x0b168   136 func_0B168
+0x0b1f0   676 func_0B1F0
+0x0b494    16 func_0B494
+0x0b4a4    68 func_0B4A4
+0x0b4e8    84 func_0B4E8
+0x0b53c    36 func_0B53C
+0x0b560    52 func_0B560
+0x0b594   572 func_0B594
+0x0b7d0   324 func_0B7D0
+0x0b914    88 func_0B914
+0x0b96c    32 func_0B96C
+0x0b98c   196 func_0B98C
+0x0ba50   288 func_0BA50
+0x0bb70    40 func_0BB70
+0x0bb98     8 func_0BB98
+0x0bba0   144 func_0BBA0
+0x0bc30   128 func_0BC30
+0x0bcb0   560 func_0BCB0
+0x0bee0   508 func_0BEE0
+0x0c0dc   220 func_0C0DC
+0x0c1b8    48 func_0C1B8
+0x0c1e8    84 func_0C1E8
+0x0c23c   156 func_0C23C
+0x0c2d8   108 func_0C2D8
+0x0c344  1800 func_0C344
+0x0ca4c   648 func_0CA4C
+0x0ccd4  1088 func_0CCD4
+0x0d114   168 func_0D114
+0x0d1c0    92 func_0D1C0
+0x0d21c   116 func_0D21C
+0x0d290    36 func_0D290
+0x0d2b4    32 func_0D2B4
+0x0d2d4    72 func_0D2D4
+0x0d31c    72 func_0D31C
+0x0d364   164 func_0D364
+0x0d408   216 func_0D408
+0x0d4e0    80 func_0D4E0
+0x0d530    40 func_0D530
+0x0d558   628 func_0D558
+0x0d7cc   112 func_0D7CC
+0x0d83c   112 func_0D83C
+0x0d8ac   112 func_0D8AC
+0x0d91c    40 func_0D91C
+0x0d944   100 func_0D944
+0x0d9a8   132 func_0D9A8
+0x0da2c   460 func_0DA2C
+0x0dbf8   536 func_0DBF8
+0x0de10   568 func_0DE10
+0x0e048    56 func_0E048
+0x0e080    72 func_0E080
+0x0e0c8   608 func_0E0C8
+0x0e328   192 func_0E328
+0x0e3e8   160 func_0E3E8
+0x0e488    12 func_0E488
+0x0e494   152 func_0E494
+0x0e52c   128 func_0E52C
+0x0e5ac   196 func_0E5AC
+0x0e670   216 func_0E670
+0x0e748    40 func_0E748
+0x0e770   584 func_0E770
+0x0e9b8   296 func_0E9B8
+0x0eae0    96 func_0EAE0
+0x0eb40    36 func_0EB40
+0x0eb64  1228 func_0EB64
+0x0f030   336 inet_export4  ; inet export 4
+0x0f180   132 inet_export5  ; inet export 5
+0x0f204   264 inet_export14  ; inet export 14
+0x0f30c   364 inet_export6  ; inet export 6
+0x0f478   232 inet_export7  ; inet export 7
+0x0f560   232 inet_export8  ; inet export 8
+0x0f648   300 inet_export9  ; inet export 9
+0x0f774   392 inet_export12  ; inet export 12
+0x0f8fc   324 inet_export10  ; inet export 10
+0x0fa40   416 inet_export13  ; inet export 13
+0x0fbe0   252 inet_export11  ; inet export 11
+0x0fcdc   216 func_0FCDC
+0x0fdb4   316 inet_export15  ; inet export 15
+0x0fef0    36 func_0FEF0
+0x0ff14   312 func_0FF14
+0x1004c   196 inet_export16  ; inet export 16
+0x10110    24 inet_export17  ; inet export 17, inet export 18
+0x10128    40 inet_export19  ; inet export 19, inet export 20
+0x10150    16 inet_export21  ; inet export 21
+0x10160    16 inet_export22  ; inet export 22
+0x10170   212 inet_export24  ; inet export 24
+0x10244  1976 func_10244
+0x109fc   112 func_109FC
+0x10a6c   128 func_10A6C
+0x10aec   276 inet_export25  ; inet export 25
+0x10c00   300 inet_export27  ; inet export 27
+0x10d2c   236 inet_export28  ; inet export 28
+0x10e18    96 inet_export29  ; inet export 29
+0x10e78   216 inet_export30  ; inet export 30
+0x10f50    96 inet_export31  ; inet export 31
+0x10fb0    96 inet_export32  ; inet export 32
+0x11010   204 inet_export36  ; inet export 36
+0x110dc   100 inet_export39  ; inet export 39
+0x11140    92 inet_export40  ; inet export 40
+0x1119c   156 inet_export38  ; inet export 38
+0x11238    92 inet_export41  ; inet export 41
+0x11294   116 func_11294
+0x11308   696 sceInetRegisterNetDevice  ; netdev export 4
+0x115c0   652 sceInetUnregisterNetDevice  ; netdev export 5
+0x1184c   156 sceInetAllocMem  ; netdev export 6
+0x118e8    76 sceInetFreeMem  ; netdev export 7
+0x11934   156 sceInetAllocPkt  ; netdev export 12
+0x119d0    80 sceInetFreePkt  ; netdev export 13
+0x11a20   140 sceInetPktEnQ  ; netdev export 8
+0x11aac   160 sceInetPktDeQ  ; netdev export 9
+0x11b4c   112 sceInetRand  ; netdev export 10
+0x11bbc   156 sceInetPrintf  ; netdev export 11
+0x11c58    48 func_11C58
+0x11c88   200 sceInetRegisterPPPoE  ; netdev export 14
+0x11d50    28 sceInetUnregisterPPPoE  ; netdev export 15
+0x11d6c     8 inet_export23  ; inet export 23, inet export 26, inet export 33, inet export 34, inet export 35, inet export 37, inet export 42, inet export 43, inet export 44, inet export 45, inet export 46, netdev export 16, netdev export 17, netdev export 18, netdev export 19, netdev export 20, netdev export 21, netdev export 22, netdev export 23
+0x11d74   104 func_11D74
+0x11ddc     8 func_11DDC  ; inet export 2
+0x11de4   384 func_11DE4
+0x11f64    56 func_11F64
+0x11f9c  2312 func_11F9C  ; inet export 0, netdev export 0
+0x128a4    24 func_128A4
+0x128bc   248 func_128BC
+0x129b4    60 func_129B4
+0x129f0    96 func_129F0
+0x12a50   136 func_12A50
+0x12ad8   312 func_12AD8
+0x12c10   144 func_12C10
+0x12ca0   328 func_12CA0
+0x12de8   116 func_12DE8
+0x12e5c    96 func_12E5C
+0x12ebc    80 func_12EBC
+0x12f0c   328 func_12F0C
+0x13054  1248 func_13054
+0x13534   132 func_13534
+0x135b8    68 func_135B8
+0x135fc   812 func_135FC
+0x13928  1064 func_13928
+0x13d50    92 func_13D50
+0x13dac   756 func_13DAC
+0x140a0   104 func_140A0
+0x14108    80 func_14108
+0x14158   172 func_14158
+0x14204  1172 func_14204
+0x14698    64 func_14698
+0x146d8    76 func_146D8
+0x14724   256 func_14724
+0x14824   400 func_14824
+0x149b4   336 func_149B4
+0x14b04   192 func_14B04
+0x14bc4   288 func_14BC4
+0x14ce4   240 func_14CE4
+0x14dd4   144 func_14DD4
+0x14e64   148 func_14E64
+0x14ef8   136 func_14EF8
+0x14f80   148 func_14F80
+0x15014   268 func_15014
+0x15120  1416 func_15120
+0x156a8   436 func_156A8
+0x1585c   160 func_1585C
+0x158fc    68 func_158FC
+0x15940   112 func_15940
+0x159b0   304 func_159B0
+0x15ae0   104 func_15AE0
+0x15b48   388 func_15B48
+0x15ccc   320 func_15CCC
+0x15e0c   324 func_15E0C
+0x15f50  1608 func_15F50
+0x16598   816 func_16598
+0x168c8   220 func_168C8
+0x169a4    32 func_169A4
+0x169c4   328 func_169C4
+0x16b0c   608 func_16B0C
+0x16d6c   328 func_16D6C
+0x16eb4   172 func_16EB4
+0x16f60   108 func_16F60
+0x16fcc    32 func_16FCC
+0x16fec  1024 func_16FEC
+0x173ec   268 func_173EC
+0x174f8   284 func_174F8
+0x17614   284 func_17614
+0x17730    40 func_17730
+0x17758    96 func_17758
+0x177c0   200 func_177C0
+0x17888   200 func_17888
+0x17950   284 func_17950
+0x17a6c   292 func_17A6C
+0x17b90   640 func_17B90
+0x17e10   580 func_17E10
+0x18054  1436 func_18054
+0x185f0    20 func_185F0
+0x18604    68 func_18604
+0x18648   112 func_18648
+0x186b8   188 func_186B8
+0x18774    36 func_18774
+0x18798    52 func_18798
+0x187cc  1004 func_187CC
+0x18bb8    52 func_18BB8
+0x18bec   412 func_18BEC
+0x18d88    44 func_18D88
+0x18db4    88 func_18DB4
+0x18e0c    32 func_18E0C
+0x18e2c   220 func_18E2C
+0x18f08   324 func_18F08
+0x1904c    40 func_1904C
+0x19074     8 func_19074
+0x19154     8 func_19154  ; inet export 1, inet export 3
+0x191d8     8 func_191D8  ; netdev export 1, netdev export 2, netdev export 3

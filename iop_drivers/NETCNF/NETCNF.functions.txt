@@ -1,0 +1,131 @@
+0x00000    16 func_00000
+0x00010    88 func_00010
+0x00068   564 func_00068
+0x0029c   152 func_0029C
+0x00334    52 func_00334
+0x00368   120 sceNetCnfGetCount  ; netcnf export 4
+0x003e0   132 sceNetCnfGetList  ; netcnf export 5
+0x00464   148 sceNetCnfLoadEntry  ; netcnf export 6
+0x004f8   184 sceNetCnfAddEntry  ; netcnf export 7
+0x005b0   200 sceNetCnfEditEntry  ; netcnf export 17
+0x00678   164 sceNetCnfDeleteEntry  ; netcnf export 8
+0x0071c   132 sceNetCnfSetLatestEntry  ; netcnf export 9
+0x007a0    52 sceNetCnfAllocMem  ; netcnf export 10
+0x007d4    84 sceNetCnfInitIFC  ; netcnf export 11
+0x00828    52 sceNetCnfLoadConf  ; netcnf export 12
+0x0085c    52 sceNetCnfLoadDial  ; netcnf export 13
+0x00890    52 sceNetCnfMergeConf  ; netcnf export 14
+0x008c4   128 sceNetCnfName2Address  ; netcnf export 15
+0x00944   160 sceNetCnfAddress2String  ; netcnf export 16
+0x009e4   100 sceNetCnfDeleteAll  ; netcnf export 18
+0x00a48   100 sceNetCnfCheckCapacity  ; netcnf export 19
+0x00aac   120 sceNetCnfConvA2S  ; netcnf export 20
+0x00b24   120 sceNetCnfConvS2A  ; netcnf export 21
+0x00b9c   148 sceNetCnfCheckSpecialProvider  ; netcnf export 22
+0x00c30    96 sceNetCnfSetCallback  ; netcnf export 23
+0x00d08     8 func_00D08  ; netcnf export 0, netcnf export 1, netcnf export 2, netcnf export 3
+0x00d10   152 func_00D10
+0x00da8   572 func_00DA8
+0x00fe4   436 func_00FE4
+0x01198   236 func_01198
+0x01284   120 func_01284
+0x012fc    40 func_012FC
+0x01324    40 func_01324
+0x0134c    40 func_0134C
+0x01374    40 func_01374
+0x013a0   124 func_013A0
+0x0141c   144 func_0141C
+0x014ac   180 func_014AC
+0x01560   160 func_01560
+0x01600   232 func_01600
+0x016e8   104 func_016E8
+0x01750   352 func_01750
+0x018b0   220 func_018B0
+0x0198c   156 func_0198C
+0x01a28   184 func_01A28
+0x01ae0   200 func_01AE0
+0x01ba8    76 func_01BA8
+0x01bf4   232 func_01BF4
+0x01cdc   884 func_01CDC
+0x02050    96 func_02050
+0x020b0    68 func_020B0
+0x020f4   300 func_020F4
+0x02220    96 func_02220
+0x02280   352 func_02280
+0x023e0   416 func_023E0
+0x02580   288 func_02580
+0x026a0   324 func_026A0
+0x027e4  2172 func_027E4
+0x03060   604 func_03060
+0x032bc  1008 func_032BC
+0x036ac   732 func_036AC
+0x03988   708 func_03988
+0x03c4c   844 func_03C4C
+0x03f98   436 func_03F98
+0x04150   120 func_04150
+0x041c8   912 func_041C8
+0x04558   100 func_04558
+0x045bc    64 func_045BC
+0x045fc   300 func_045FC
+0x04728   148 func_04728
+0x047bc   448 func_047BC
+0x0497c   236 func_0497C
+0x04a68   244 func_04A68
+0x04b5c   628 func_04B5C
+0x04dd0   148 func_04DD0
+0x04e64   332 func_04E64
+0x04fb0  1948 func_04FB0
+0x0574c   388 func_0574C
+0x058d0   552 func_058D0
+0x05af8   284 func_05AF8
+0x05c14   612 func_05C14
+0x05e78   108 func_05E78
+0x05ee4    72 func_05EE4
+0x05f2c   832 func_05F2C
+0x0626c   128 func_0626C
+0x062ec   100 func_062EC
+0x06350   620 func_06350
+0x065bc   388 func_065BC
+0x06740   420 func_06740
+0x068e4   120 func_068E4
+0x06960  1440 func_06960
+0x06f00    44 func_06F00
+0x06f2c  1836 func_06F2C
+0x07658   580 func_07658
+0x0789c   116 func_0789C
+0x07910   100 func_07910
+0x07974   460 func_07974
+0x07b40   348 func_07B40
+0x07c9c   104 func_07C9C
+0x07d10   144 func_07D10
+0x07da0   128 func_07DA0
+0x07e20   560 func_07E20
+0x08050   428 func_08050
+0x081fc   620 func_081FC
+0x08470   116 func_08470
+0x084e4   304 func_084E4
+0x08614   664 func_08614
+0x088ac   136 func_088AC
+0x08940   420 func_08940
+0x08af0   124 func_08AF0
+0x08b6c    72 func_08B6C
+0x08bb4    72 func_08BB4
+0x08bfc   108 func_08BFC
+0x08c68    96 func_08C68
+0x08cc8   116 func_08CC8
+0x08d3c   160 func_08D3C
+0x08ddc   332 func_08DDC
+0x08f28   256 func_08F28
+0x09028   128 func_09028
+0x090a8    72 func_090A8
+0x090f0    72 func_090F0
+0x09138    72 func_09138
+0x09180    72 func_09180
+0x091c8   188 func_091C8
+0x09284    72 func_09284
+0x092cc   100 func_092CC
+0x09330    72 func_09330
+0x09378   108 func_09378
+0x093e4   128 func_093E4
+0x09470    72 func_09470
+0x094b8    64 func_094B8

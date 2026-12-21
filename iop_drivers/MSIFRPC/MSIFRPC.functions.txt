@@ -1,0 +1,21 @@
+0x00000    56 func_00000
+0x00038   388 sceSifMInitRpc  ; msifrpc export 4
+0x001bc    80 func_001BC
+0x0020c    76 func_0020C
+0x00258    64 func_00258
+0x00298    72 func_00298
+0x002e0   340 func_002E0
+0x00434    72 func_00434
+0x0047c   380 func_0047C
+0x005f8   216 func_005F8
+0x006d0   168 func_006D0
+0x00778   244 func_00778
+0x0086c   180 func_0086C
+0x00920   148 func_00920
+0x009b4   104 func_009B4
+0x00a1c   428 func_00A1C
+0x00bc8    72 func_00BC8
+0x00c10   428 func_00C10
+0x00dbc   888 sceSifMEntryLoop  ; msifrpc export 17
+0x01134   200 sceSifMTermRpc  ; msifrpc export 16
+0x01270     8 func_01270  ; msifrpc export 0, msifrpc export 1, msifrpc export 2, msifrpc export 3, msifrpc export 5, msifrpc export 6, msifrpc export 7, msifrpc export 8, msifrpc export 9, msifrpc export 10, msifrpc export 11, msifrpc export 12, msifrpc export 13, msifrpc export 14, msifrpc export 15, msifrpc export 18, msifrpc export 19, msifrpc export 20, msifrpc export 21

@@ -1,0 +1,150 @@
+0x00000   160 func_00000  ; cdvdman export 0
+0x000a0    16 sceGetFsvRbuf  ; cdvdman export 47
+0x000b0   412 func_000B0
+0x0024c   284 func_0024C  ; cdvdman export 2
+0x00368   136 func_00368
+0x003f0   180 func_003F0
+0x004a4    72 func_004A4
+0x004ec   304 func_004EC
+0x0061c   544 func_0061C
+0x0083c   124 func_0083C
+0x008b8   112 func_008B8
+0x00928   452 func_00928
+0x00aec   292 func_00AEC
+0x00c10  1216 func_00C10
+0x010d0   268 func_010D0
+0x011dc   120 func_011DC
+0x01254   704 func_01254
+0x01514   748 func_01514
+0x01800   248 func_01800
+0x018f8   112 func_018F8
+0x01968   976 func_01968
+0x01d38   352 func_01D38
+0x01e98  1692 func_01E98
+0x02534   232 func_02534
+0x0261c   516 func_0261C
+0x02820    92 func_02820
+0x0287c   472 func_0287C
+0x02a54  1704 func_02A54
+0x030fc   440 func_030FC
+0x032b4    40 func_032B4
+0x032dc    44 func_032DC
+0x03310    68 func_03310
+0x03354   132 sceCdSetTimeout  ; cdvdman export 81
+0x033d8  1084 sceCdSync  ; cdvdman export 11
+0x03814    72 func_03814
+0x0385c   216 sceCdLayerSearchFile  ; cdvdman export 84
+0x03934    32 sceCdSearchFile  ; cdvdman export 10
+0x03954    32 sceCdGetToc  ; cdvdman export 9
+0x03974   420 sceCdDiskReady  ; cdvdman export 13
+0x03b18    20 sceCdGetDiskType  ; cdvdman export 12
+0x03b2c   176 sceCdStatus  ; cdvdman export 28
+0x03bdc   260 sceCdIntToPos  ; cdvdman export 17
+0x03ce0   128 sceCdPosToInt  ; cdvdman export 16
+0x03d60   260 func_03D60
+0x03e64    64 func_03E64
+0x03ea4    32 func_03EA4
+0x03ec4   336 func_03EC4
+0x04014    36 sceCdReadGUID  ; cdvdman export 80
+0x04038    36 sceCdReadModelID  ; cdvdman export 82
+0x0405c   148 sceCdStInit  ; cdvdman export 56
+0x040f0   152 sceCdStStart  ; cdvdman export 59
+0x04188   116 sceCdStSeekF  ; cdvdman export 77
+0x041fc   112 sceCdStSeek  ; cdvdman export 58
+0x0426c   104 sceCdStStop  ; cdvdman export 61
+0x042d4   148 sceCdStRead  ; cdvdman export 57
+0x04368   104 sceCdStPause  ; cdvdman export 67
+0x043d0   104 sceCdStResume  ; cdvdman export 68
+0x04438   104 sceCdStStat  ; cdvdman export 60
+0x044a0  1000 func_044A0
+0x04888   108 func_04888
+0x048f4   376 func_048F4
+0x04a6c    32 func_04A6C
+0x04a8c  1276 func_04A8C
+0x04f88   164 func_04F88
+0x0502c  1052 func_0502C
+0x05448  1356 func_05448
+0x05994   744 func_05994
+0x05c80  1024 func_05C80
+0x06300     8 func_06300  ; cdvdman export 1, cdvdman export 3
+0x06308     8 cdvdman_export18  ; cdvdman export 18, cdvdman export 19, cdvdman export 20, cdvdman export 23, cdvdman export 25, cdvdman export 26, cdvdman export 27, cdvdman export 30, cdvdman export 31, cdvdman export 32, cdvdman export 33, cdvdman export 34, cdvdman export 35, cdvdman export 36, cdvdman export 41, cdvdman export 42, cdvdman export 43, cdvdman export 52, cdvdman export 53, cdvdman export 55, cdvdman export 65, cdvdman export 69, cdvdman export 70, cdvdman export 71, cdvdman export 72, cdvdman export 73, cdvdman export 76, cdvdman export 85, cdvdman export 86, cdvdman export 87, cdvdman export 88, cdvdman export 89, cdvdman export 90, cdvdman export 91, cdvdman export 92, cdvdman export 93, cdvdman export 94, cdvdman export 95, cdvdman export 96, cdvdman export 97, cdvdman export 98, cdvdman export 99, cdvdman export 100, cdvdman export 101, cdvdman export 102, cdvdman export 103, cdvdman export 104, cdvdman export 105, cdvdman export 106, cdvdman export 107, cdvdman export 108, cdvdman export 109, cdvdman export 110, cdvdman export 111, cdvdman export 113, cdvdman export 115, cdvdman export 116, cdvdman export 117, cdvdman export 118, cdvdman export 119, cdvdman export 120, cdvdman export 121, cdvdman export 122, cdvdman export 123, cdvdman export 124, cdvdman export 125, cdvdman export 126, cdvdman export 127, cdvdman export 128, cdvdman export 129, cdvdman export 130, cdvdman export 131, cdvdman export 132, cdvdman export 133, cdvdman export 134, cdvdman export 135, cdvdman export 136, cdvdman export 137, cdvdman export 138, cdvdman export 139, cdvdman export 140, cdvdman export 141, cdvdman export 142, cdvdman export 143, cdvdman export 144, cdvdman export 145, cdvdman export 146, cdvdman export 147, cdvdman export 148, cdvdman export 149, cdvdman export 150, cdvdman export 151, cdvdman export 152, cdvdman export 153
+0x06310   164 func_06310
+0x063b4   528 func_063B4
+0x065c4   100 func_065C4
+0x06628    80 func_06628
+0x06678    68 func_06678
+0x066bc    80 func_066BC
+0x0670c    80 func_0670C
+0x0675c    80 func_0675C
+0x067ac    92 func_067AC
+0x06808    84 func_06808
+0x0685c   128 sceCdCallback  ; cdvdman export 37
+0x068dc   100 sceCdPOffCallback  ; cdvdman export 78
+0x06940    16 sceCdstm0Cb  ; cdvdman export 48
+0x06950    16 sceCdstm1Cb  ; cdvdman export 49
+0x06960  1908 func_06960
+0x070d4   472 func_070D4
+0x072ac    44 func_072AC
+0x072d8   352 func_072D8
+0x07438  1048 func_07438
+0x07850   648 sceCdReadDvdDualInfo  ; cdvdman export 83
+0x07ad8   864 sceCdSC  ; cdvdman export 50
+0x07e38     8 func_07E38
+0x07e40   420 func_07E40
+0x07fe4   588 sceCdInit  ; cdvdman export 4
+0x08230   652 func_08230
+0x084bc   804 func_084BC
+0x087e0   832 func_087E0
+0x08b20   196 sceCdApplySCmd  ; cdvdman export 29
+0x08be4   180 sceCdApplySCmd2  ; cdvdman export 112
+0x08c98   196 func_08C98
+0x08d5c   552 sceCdBreak  ; cdvdman export 39
+0x08f84    76 func_08F84
+0x08fd0   364 func_08FD0
+0x0913c   320 func_0913C
+0x0927c   964 func_0927C
+0x09640   160 sceCdApplyNCmd  ; cdvdman export 54
+0x096e0    20 sceCdCheckCmd  ; cdvdman export 21
+0x096f4   360 func_096F4
+0x0985c   100 sceCdGetError  ; cdvdman export 8
+0x098c0    20 func_098C0
+0x098d4    60 sceCdNop  ; cdvdman export 46
+0x09910    60 func_09910
+0x0994c   236 sceCdStandby  ; cdvdman export 5
+0x09a38    60 sceCdStop  ; cdvdman export 15
+0x09a74    60 sceCdPause  ; cdvdman export 38
+0x09ab0    68 func_09AB0
+0x09af4   328 func_09AF4
+0x09c3c    36 func_09C3C
+0x09c60   204 sceCdGetReadPos  ; cdvdman export 44
+0x09d2c   344 func_09D2C
+0x09e84   136 func_09E84
+0x09f0c   500 func_09F0C
+0x0a100   768 sceCdRead0  ; cdvdman export 62
+0x0a400   840 func_0A400
+0x0a748   852 func_0A748
+0x0aa9c    36 sceCdRE  ; cdvdman export 114
+0x0aac0   212 sceCdRead  ; cdvdman export 6
+0x0ab94    76 func_0AB94
+0x0abe0     8 func_0ABE0
+0x0abe8  1180 func_0ABE8
+0x0b084     8 sceCdReadChain  ; cdvdman export 66
+0x0b08c   432 func_0B08C
+0x0b23c    32 sceCdReadCDDA  ; cdvdman export 40
+0x0b25c   564 sceCdRV  ; cdvdman export 63
+0x0b490   112 sceCdSeek  ; cdvdman export 7
+0x0b500   124 sceCdRI  ; cdvdman export 22
+0x0b57c   492 sceCdRM  ; cdvdman export 64
+0x0b768   188 func_0B768
+0x0b824   120 func_0B824
+0x0b89c    16 sceCdMmode  ; cdvdman export 75
+0x0b8ac    76 func_0B8AC
+0x0b8f8    12 func_0B8F8
+0x0b904   248 sceCdPowerOff  ; cdvdman export 74
+0x0b9fc   120 sceCdCtrlADout  ; cdvdman export 45
+0x0ba74   284 sceCdReadClock  ; cdvdman export 24
+0x0bb90    60 sceCdRC  ; cdvdman export 51
+0x0bbcc   184 sceCdTrayReq  ; cdvdman export 14
+0x0bc84   428 sceCdReadDiskID  ; cdvdman export 79
+0x0be30   132 func_0BE30
+0x0beb4    64 func_0BEB4

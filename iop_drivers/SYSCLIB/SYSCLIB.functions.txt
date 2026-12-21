@@ -1,0 +1,47 @@
+0x00000    32 func_00000  ; sysclib export 0
+0x00020    92 func_00020  ; sysclib export 1
+0x00158     8 func_00158  ; sysclib export 2, sysclib export 3, sysclib export 39
+0x00160     8 sysclib_export44  ; sysclib export 44, sysclib export 45, sysclib export 46, sysclib export 47
+0x001c4     8 func_001C4  ; stdio export 2, stdio export 3
+0x001d0  1792 prnt  ; sysclib export 18
+0x008d0    80 _toupper  ; sysclib export 6
+0x00920    80 _tolower  ; sysclib export 7
+0x00970    20 look_ctype_table  ; sysclib export 8
+0x00984    16 get_ctype_table  ; sysclib export 9
+0x009a0    56 memchr  ; sysclib export 10
+0x009d8    72 memcmp  ; sysclib export 11
+0x00a20   104 memcpy  ; sysclib export 12
+0x00a88   116 memmove  ; sysclib export 13
+0x00afc    96 memset  ; sysclib export 14
+0x00b5c    32 bcmp  ; sysclib export 15
+0x00b7c    40 bcopy  ; sysclib export 16
+0x00ba4    36 bzero  ; sysclib export 17
+0x00bd0   108 func_00BD0
+0x00c3c   168 strcat  ; sysclib export 20
+0x00ce4    52 strchr  ; sysclib export 21
+0x00d18   100 strcmp  ; sysclib export 22
+0x00d7c    80 strcpy  ; sysclib export 23
+0x00dcc   116 strcspn  ; sysclib export 24
+0x00e40    52 index  ; sysclib export 25
+0x00e74    80 rindex  ; sysclib export 26
+0x00ec4    44 strlen  ; sysclib export 27
+0x00ef0   116 strncat  ; sysclib export 28
+0x00f64   136 strncmp  ; sysclib export 29
+0x00fec   116 strncpy  ; sysclib export 30
+0x01060   100 strpbrk  ; sysclib export 31
+0x010c4    80 strrchr  ; sysclib export 32
+0x01114   116 strspn  ; sysclib export 33
+0x01188   112 strstr  ; sysclib export 34
+0x011f8    40 strtok  ; sysclib export 35
+0x01220   256 strtok_r  ; sysclib export 43
+0x01320   396 strtol  ; sysclib export 36
+0x014ac    52 atob  ; sysclib export 37
+0x014e0   328 strtoul  ; sysclib export 38
+0x01630    60 setjmp  ; sysclib export 4
+0x0166c    60 longjmp  ; sysclib export 5
+0x016b0    48 func_016B0
+0x016e0    64 sprintf  ; sysclib export 19
+0x01720    56 vsprintf  ; sysclib export 42
+0x01760   124 _wmemcopy  ; sysclib export 40
+0x017dc    96 _wmemset  ; sysclib export 41
+0x01840     8 func_01840  ; stdio export 0, stdio export 1, stdio export 4, stdio export 5, stdio export 6, stdio export 7, stdio export 8, stdio export 9, stdio export 10, stdio export 11, stdio export 12, stdio export 13, stdio export 14

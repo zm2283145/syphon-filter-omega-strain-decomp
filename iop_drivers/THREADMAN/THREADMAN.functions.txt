@@ -1,0 +1,139 @@
+0x00000    16 GetThreadmanData  ; thbase export 3
+0x00010   984 func_00010  ; thbase export 0
+0x003e8    48 func_003E8
+0x00418    84 func_00418
+0x0046c     8 func_0046C
+0x00474    40 func_00474
+0x0049c   100 func_0049C
+0x00500   104 func_00500
+0x00568   112 func_00568
+0x005d8   160 func_005D8
+0x00678   100 func_00678
+0x006dc   496 func_006DC
+0x008cc   148 func_008CC
+0x00960   736 func_00960
+0x00c40    52 func_00C40
+0x00c74   120 func_00C74
+0x00cec   436 CreateThread  ; thbase export 4
+0x00ea0   340 DeleteThread  ; thbase export 5
+0x00ff4   220 func_00FF4
+0x010d0   240 StartThread  ; thbase export 6
+0x011c0   292 StartThreadArgs  ; thbase export 7
+0x012e4   148 ExitThread  ; thbase export 8
+0x01378   148 ExitDeleteThread  ; thbase export 9
+0x0140c   220 func_0140C
+0x014e8   376 TerminateThread  ; thbase export 10
+0x01660   320 iTerminateThread  ; thbase export 11
+0x017a0     8 DisableDispatchThread  ; thbase export 12
+0x017a8     8 EnableDispatchThread  ; thbase export 13
+0x017b0   464 ChangeThreadPriority  ; thbase export 14
+0x01980   316 iChangeThreadPriority  ; thbase export 15
+0x01abc   256 RotateThreadReadyQueue  ; thbase export 16
+0x01bbc   248 iRotateThreadReadyQueue  ; thbase export 17
+0x01cb4   320 ReleaseWaitThread  ; thbase export 18
+0x01df4   252 iReleaseWaitThread  ; thbase export 19
+0x01ef0    84 GetThreadId  ; thbase export 20
+0x01f44    56 GetThreadCurrentPriority  ; thbase export 42
+0x01f7c   124 func_01F7C
+0x01ff8    48 CheckThreadStack  ; thbase export 21
+0x02028   312 func_02028
+0x02160   224 func_02160
+0x02240    92 func_02240
+0x0229c   176 GetThreadStackFreeSize  ; thbase export 46
+0x0234c   132 ReferThreadStatus  ; thbase export 22
+0x023d0    96 iReferThreadStatus  ; thbase export 23
+0x02430   188 ReferThreadRunStatus  ; thbase export 45
+0x024ec    16 GetSystemStatusFlag  ; thbase export 41
+0x024fc   228 ReferSystemStatus  ; thbase export 44
+0x025e0   516 GetThreadmanIdList  ; thbase export 47
+0x027e4   228 SleepThread  ; thbase export 24
+0x028c8   288 WakeupThread  ; thbase export 25
+0x029e8   216 iWakeupThread  ; thbase export 26
+0x02ac0   156 CancelWakeupThread  ; thbase export 27
+0x02b5c   108 iCancelWakeupThread  ; thbase export 28
+0x02bc8     8 SuspendThread  ; thbase export 29
+0x02bd0     8 iSuspendThread  ; thbase export 30
+0x02bd8     8 ResumeThread  ; thbase export 31
+0x02be0     8 iResumeThread  ; thbase export 32
+0x02be8    64 func_02BE8
+0x02c28   284 DelayThread  ; thbase export 33
+0x02d50   256 CreateEventFlag  ; thevent export 4
+0x02e50   296 DeleteEventFlag  ; thevent export 5
+0x02f78   472 SetEventFlag  ; thevent export 6
+0x03150   348 iSetEventFlag  ; thevent export 7
+0x032ac   152 ClearEventFlag  ; thevent export 8
+0x03344   124 iClearEventFlag  ; thevent export 9
+0x033c0   480 WaitEventFlag  ; thevent export 10
+0x035a0   352 PollEventFlag  ; thevent export 11
+0x03700    60 func_03700
+0x0373c   152 ReferEventFlagStatus  ; thevent export 13
+0x037d4   120 iReferEventFlagStatus  ; thevent export 14
+0x03850   260 CreateSema  ; thsemap export 4
+0x03954   296 DeleteSema  ; thsemap export 5
+0x03a7c   232 SignalSema  ; thsemap export 6
+0x03b64   208 iSignalSema  ; thsemap export 7
+0x03c34   368 WaitSema  ; thsemap export 8
+0x03da4   168 PollSema  ; thsemap export 9
+0x03e4c    72 func_03E4C
+0x03e94   152 ReferSemaStatus  ; thsemap export 11
+0x03f2c   120 iReferSemaStatus  ; thsemap export 12
+0x03fb0   232 CreateMbx  ; thmsgbx export 4
+0x04098   296 DeleteMbx  ; thmsgbx export 5
+0x041c0   180 func_041C0
+0x04274   236 SendMbx  ; thmsgbx export 6
+0x04360   208 iSendMbx  ; thmsgbx export 7
+0x04430   420 ReceiveMbx  ; thmsgbx export 8
+0x045d4   228 PollMbx  ; thmsgbx export 9
+0x046b8    68 func_046B8
+0x046fc   152 ReferMbxStatus  ; thmsgbx export 11
+0x04794   120 iReferMbxStatus  ; thmsgbx export 12
+0x04810   260 CreateVpl  ; thvpool export 4
+0x04914   308 DeleteVpl  ; thvpool export 5
+0x04a48   436 AllocateVpl  ; thvpool export 6
+0x04bfc   236 pAllocateVpl  ; thvpool export 7
+0x04ce8   136 ipAllocateVpl  ; thvpool export 8
+0x04d70   304 FreeVpl  ; thvpool export 9
+0x04ea0   104 func_04EA0
+0x04f08   152 ReferVplStatus  ; thvpool export 11
+0x04fa0   120 iReferVplStatus  ; thvpool export 12
+0x05020   424 CreateFpl  ; thfpool export 4
+0x051c8   308 DeleteFpl  ; thfpool export 5
+0x052fc   368 AllocateFpl  ; thfpool export 6
+0x0546c   176 pAllocateFpl  ; thfpool export 7
+0x0551c   120 ipAllocateFpl  ; thfpool export 8
+0x05594   280 FreeFpl  ; thfpool export 9
+0x056ac    72 func_056AC
+0x056f4   152 ReferFplStatus  ; thfpool export 11
+0x0578c   120 iReferFplStatus  ; thfpool export 12
+0x05804    56 func_05804
+0x0583c    88 func_0583C
+0x058a0   492 func_058A0
+0x05a8c   524 func_05A8C
+0x05c98   268 func_05C98
+0x05da4   124 USec2SysClock  ; thbase export 39
+0x05e20   168 SysClock2USec  ; thbase export 40
+0x05ec8   124 func_05EC8
+0x05f44    44 GetSystemTime  ; thbase export 34
+0x05f70    40 GetSystemTimeLow  ; thbase export 43
+0x05f98   432 SetAlarm  ; thbase export 35
+0x06148   372 iSetAlarm  ; thbase export 36
+0x062bc   124 func_062BC
+0x06338   220 CancelAlarm  ; thbase export 37
+0x06414   196 iCancelAlarm  ; thbase export 38
+0x064d8    60 func_064D8
+0x06514   152 func_06514
+0x065ac   108 func_065AC
+0x06618    80 func_06618
+0x06668    36 func_06668
+0x0668c    12 func_0668C
+0x066a0    12 func_066A0
+0x066ac    20 func_066AC
+0x066c0    32 func_066C0
+0x066e0    24 func_066E0
+0x066f8    32 func_066F8
+0x06720    96 func_06720
+0x06780    48 func_06780
+0x06898     8 thbase_export48  ; thbase export 48, thbase export 49, thbase export 50, thbase export 51
+0x06a24     8 func_06A24  ; thbase export 1, thbase export 2, thevent export 0, thevent export 1, thevent export 2, thevent export 3, thevent export 12, thsemap export 0, thsemap export 1, thsemap export 2, thsemap export 3, thsemap export 10, thmsgbx export 0, thmsgbx export 1, thmsgbx export 2, thmsgbx export 3, thmsgbx export 10, thfpool export 0, thfpool export 1, thfpool export 2, thfpool export 3, thfpool export 10, thvpool export 0, thvpool export 1, thvpool export 2, thvpool export 3, thvpool export 10
+0x06a30    56 func_06A30
+0x06a98     8 func_06A98  ; thrdman export 0, thrdman export 1, thrdman export 2, thrdman export 3

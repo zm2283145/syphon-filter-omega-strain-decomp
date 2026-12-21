@@ -1,0 +1,4 @@
+0x00000   128 func_00000  ; eesync export 0
+0x00080   136 func_00080
+0x00108   240 func_00108
+0x00230     8 func_00230  ; eesync export 1, eesync export 2, eesync export 3, eesync export 4, eesync export 5

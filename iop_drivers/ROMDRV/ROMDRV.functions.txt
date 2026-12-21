@@ -1,0 +1,15 @@
+0x00000   100 func_00000
+0x00064     8 func_00064
+0x0006c     8 func_0006C
+0x00074   112 func_00074  ; romdrv export 0
+0x000e4   192 romAddDevice  ; romdrv export 4
+0x001a4   132 romDelDevice  ; romdrv export 5
+0x00228   352 func_00228
+0x00388    96 func_00388
+0x003e8   172 func_003E8
+0x00494     8 func_00494
+0x0049c   164 func_0049C
+0x00540   168 func_00540
+0x005e8   272 func_005E8
+0x006f8   100 func_006F8
+0x00790     8 func_00790  ; romdrv export 1, romdrv export 2, romdrv export 3

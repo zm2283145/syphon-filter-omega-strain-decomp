@@ -1,0 +1,120 @@
+0x00064     8 func_00064  ; usbd export 1, usbd export 3
+0x00070    76 func_00070
+0x000bc    24 func_000BC
+0x000d4    44 func_000D4
+0x00100    76 func_00100
+0x0014c   136 func_0014C
+0x001d4    32 func_001D4
+0x001f4   464 func_001F4
+0x003c4    48 func_003C4
+0x003f4   100 func_003F4
+0x00458   184 func_00458
+0x00510   224 func_00510
+0x005f0   368 func_005F0
+0x00760   180 func_00760
+0x00814   220 func_00814
+0x008f0    88 func_008F0
+0x00948    48 func_00948
+0x00978   132 func_00978
+0x009fc   460 func_009FC
+0x00bc8    64 func_00BC8
+0x00c08    88 func_00C08
+0x00c60   248 func_00C60
+0x00d58    56 func_00D58
+0x00d90   100 func_00D90
+0x00df4    92 func_00DF4
+0x00e50    24 func_00E50
+0x00e68   192 func_00E68
+0x00f28   128 func_00F28
+0x00fa8   104 func_00FA8
+0x01010   200 func_01010
+0x010d8   168 func_010D8
+0x01180   312 func_01180
+0x012b8    52 func_012B8
+0x012ec    96 func_012EC
+0x0134c    52 func_0134C
+0x01380    96 func_01380
+0x013e0   268 func_013E0
+0x014ec   124 func_014EC
+0x01568   212 func_01568
+0x0163c    56 func_0163C
+0x01674    88 func_01674
+0x016cc   396 func_016CC
+0x01858   112 func_01858
+0x018c8   556 func_018C8
+0x01af4   692 func_01AF4
+0x01da8   168 func_01DA8
+0x01e50  1032 func_01E50
+0x02258  1028 func_02258
+0x0265c   752 func_0265C
+0x0294c    88 func_0294C
+0x029a4    44 func_029A4
+0x029d0   156 func_029D0
+0x02a6c   152 func_02A6C
+0x02b04    64 func_02B04
+0x02b44    32 func_02B44
+0x02b64   348 func_02B64
+0x02cc0   116 func_02CC0
+0x02d34   644 func_02D34
+0x02fb8   116 func_02FB8
+0x0302c   672 func_0302C
+0x032cc   708 func_032CC
+0x03590    60 func_03590
+0x035cc   172 func_035CC
+0x03678  1464 func_03678
+0x03c30   156 func_03C30
+0x03cd0    72 func_03CD0
+0x03d18    64 func_03D18
+0x03d58    40 func_03D58
+0x03d80    40 func_03D80
+0x03da8   104 sceUsbdRegisterLdd  ; usbd export 4
+0x03e10   104 sceUsbdRegisterAutoloader  ; usbd export 14
+0x03e78   104 sceUsbdUnregisterLdd  ; usbd export 5
+0x03ee0    88 sceUsbdUnregisterAutoloader  ; usbd export 15
+0x03f38   176 sceUsbdScanStaticDescriptor  ; usbd export 6
+0x03fe8   164 sceUsbdGetDeviceLocation  ; usbd export 13
+0x0408c   140 sceUsbdSetPrivateData  ; usbd export 7
+0x04118   112 sceUsbdGetPrivateData  ; usbd export 8
+0x04188   156 sceUsbdOpenPipe  ; usbd export 9
+0x04224   156 sceUsbdOpenPipeAligned  ; usbd export 12
+0x042c0   124 sceUsbdClosePipe  ; usbd export 10
+0x0433c   116 func_0433C
+0x043b0   928 func_043B0
+0x04750   100 sceUsbdTransferPipe  ; usbd export 11
+0x047b4    84 sceUsbdMultiIsochronousTransfer  ; usbd export 18
+0x04808   164 sceUsbdChangeThreadPriority  ; usbd export 16
+0x048ac   276 sceUsbdGetReportDescriptor  ; usbd export 17
+0x049c0    36 func_049C0
+0x049e4    80 func_049E4
+0x04a34   312 func_04A34
+0x04b6c    64 func_04B6C  ; usbd export 2
+0x04bac   280 func_04BAC
+0x04cc4   760 func_04CC4  ; usbd export 0
+0x04fbc   180 func_04FBC
+0x05070   472 func_05070
+0x05248   112 func_05248
+0x052b8   192 func_052B8
+0x05378   220 func_05378
+0x05454   184 func_05454
+0x0550c   168 func_0550C
+0x055b4   172 func_055B4
+0x05660    16 func_05660
+0x05670   184 func_05670
+0x05728   184 func_05728
+0x057e0    68 func_057E0
+0x05824    60 func_05824
+0x05860   132 func_05860
+0x058e4   108 func_058E4
+0x05950   184 func_05950
+0x05a08    92 func_05A08
+0x05a64   112 func_05A64
+0x05ad4    52 func_05AD4
+0x05b08   404 func_05B08
+0x05c9c   156 func_05C9C
+0x05d38   100 func_05D38
+0x05d9c    64 func_05D9C
+0x05ddc   172 func_05DDC
+0x05e88    76 func_05E88
+0x05ed4    60 func_05ED4
+0x05f10   392 func_05F10
+0x06098   112 func_06098

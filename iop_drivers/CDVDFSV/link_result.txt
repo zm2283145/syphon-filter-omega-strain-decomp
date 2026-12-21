@@ -1,0 +1,1 @@
+linked check IOPRP280/CDVDFSV: 41 of 47 functions (13084 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 5940 bytes of retail filler; strings 35 ok / 0 bad / 0 not referenced by code; jump tables 1 ok / 0 bad

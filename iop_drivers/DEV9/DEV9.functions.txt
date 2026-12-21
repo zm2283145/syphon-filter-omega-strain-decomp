@@ -1,0 +1,48 @@
+0x00000    44 func_00000
+0x0002c    80 func_0002C
+0x0007c    76 func_0007C
+0x000c8    80 func_000C8
+0x00118    80 func_00118
+0x00168   156 Dev9CardStop  ; dev9 export 6
+0x00204    76 func_00204
+0x00250    16 func_00250
+0x00260    40 Dev9RegisterPowerOffHandler  ; dev9 export 11
+0x00288    80 func_00288
+0x002d8     8 func_002D8
+0x002e0     8 func_002E0  ; dev9 export 2
+0x002e8    48 func_002E8
+0x00318   484 func_00318  ; dev9 export 0
+0x00550     8 func_00550  ; dev9 export 1, dev9 export 3
+0x00560    24 SpdRegisterIntrHandler  ; dev9 export 4
+0x00578    24 dev9RegisterPreDmaCb  ; dev9 export 12
+0x00590    24 dev9RegisterPostDmaCb  ; dev9 export 13
+0x005a8   284 func_005A8
+0x006c4    72 SpdIntrEnable  ; dev9 export 7
+0x0070c    76 SpdIntrDisable  ; dev9 export 8
+0x00758   400 SpdDmaTransfer  ; dev9 export 5
+0x008e8   568 func_008E8
+0x00b20   100 SpdGetEthernetID  ; dev9 export 9
+0x00b84    24 SpdSetLED  ; dev9 export 10
+0x00b9c   256 func_00B9C
+0x00c9c   428 func_00C9C
+0x00e50    68 func_00E50
+0x00e94   112 func_00E94
+0x00f04   164 func_00F04
+0x00fa8    24 func_00FA8
+0x00fc0   140 func_00FC0
+0x0104c   280 func_0104C
+0x01164   220 func_01164
+0x01240   192 func_01240
+0x01300    32 func_01300
+0x01320   312 func_01320
+0x01458   324 func_01458
+0x0159c   564 func_0159C
+0x017d0    24 func_017D0
+0x017e8    40 func_017E8
+0x01810   136 func_01810
+0x01898    92 func_01898
+0x018f4    68 func_018F4
+0x01938   300 func_01938
+0x01a70   172 func_01A70
+0x01b1c   320 func_01B1C
+0x01c5c  1260 func_01C5C

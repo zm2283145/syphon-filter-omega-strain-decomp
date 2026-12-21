@@ -1,0 +1,31 @@
+0x00000   128 func_00000  ; timrman export 0
+0x00080    16 GetTimersTable  ; timrman export 3
+0x00090   404 AllocHardTimer  ; timrman export 4
+0x00224   332 ReferHardTimer  ; timrman export 5
+0x00370    64 GetHardTimerIntrCode  ; timrman export 16
+0x003b0   248 FreeHardTimer  ; timrman export 6
+0x004a8    64 SetTimerMode  ; timrman export 7
+0x004e8    64 GetTimerMode  ; timrman export 17
+0x00528    16 GetTimerStatus  ; timrman export 8
+0x00538    40 SetTimerCounter  ; timrman export 9
+0x00560    40 GetTimerCounter  ; timrman export 10
+0x00588    40 SetTimerCompare  ; timrman export 11
+0x005b0    40 GetTimerCompare  ; timrman export 12
+0x005d8    56 SetHoldMode  ; timrman export 13
+0x00610    28 GetHoldMode  ; timrman export 14
+0x0062c    28 GetHoldReg  ; timrman export 15
+0x00648    20 func_00648
+0x0065c    20 func_0065C
+0x00670    20 func_00670
+0x00684    20 func_00684
+0x00698    20 func_00698
+0x006ac    20 func_006AC
+0x006c0    48 GetTimerReadFunc  ; timrman export 18
+0x006f0   204 SetTimerHandler  ; timrman export 20
+0x007bc   188 SetOverflowHandler  ; timrman export 21
+0x00878   280 func_00878
+0x00990   540 SetupHardTimer  ; timrman export 22
+0x00bac   312 StartHardTimer  ; timrman export 23
+0x00ce4   176 StopHardTimer  ; timrman export 24
+0x00e28     8 func_00E28  ; timrman export 1, timrman export 2
+0x00e30     8 timrman_export19  ; timrman export 19, timrman export 25, timrman export 26, timrman export 27

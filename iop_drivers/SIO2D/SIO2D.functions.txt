@@ -1,0 +1,26 @@
+0x00000   112 sio2d_export8  ; sio2d export 8
+0x00070   220 sio2d_export9  ; sio2d export 9
+0x0014c    76 sio2d_export10  ; sio2d export 10
+0x00198   532 func_00198
+0x003ac   780 sio2d_export6  ; sio2d export 6
+0x006b8   180 sio2d_export7  ; sio2d export 7
+0x0076c   128 func_0076C
+0x007ec   200 func_007EC
+0x008b4   124 func_008B4
+0x00930   132 sio2d_export11  ; sio2d export 11
+0x009b4   200 func_009B4
+0x00a7c   836 func_00A7C
+0x00dc0   104 func_00DC0  ; sio2d export 0
+0x00e28   476 sio2d_export4  ; sio2d export 4
+0x01004    72 sio2d_export5  ; sio2d export 5
+0x0104c    36 func_0104C  ; sio2d export 3
+0x01070   120 sio2d_export12  ; sio2d export 12
+0x010f0   276 func_010F0
+0x01204   204 func_01204
+0x012d0   392 func_012D0
+0x01458    52 func_01458
+0x0148c   260 func_0148C
+0x01590   476 func_01590
+0x0176c   136 func_0176C
+0x017f4   180 func_017F4
+0x018fc     8 func_018FC  ; sio2d export 1, sio2d export 2

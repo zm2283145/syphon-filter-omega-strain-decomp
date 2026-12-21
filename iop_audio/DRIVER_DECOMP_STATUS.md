@@ -1,0 +1,3294 @@
+# IOP driver decompilation status
+
+Last updated: 2026-12-20, thirtieth pass (cut short by the owner's stop: no new matches,
+all twelve counts unchanged; DNAS280 CDVDMAN's own functions written under `#ifdef
+DNAS280` in `cdvdman.c`, NOT MATCHED; RPC fact 69 extended from the disassembly; see
+"Thirtieth pass"). Twenty-ninth pass (CDVDMAN 119 -> 123 of 142 matched linked:
+`func_0AF84`, `func_06E6C`, `func_07B48`, `func_07FEC`; `sceCdReadDvdDualInfo` (2 words) and
+`func_07360` (3 words) written, not matched; the module is now two source files,
+`cdrom_dev.c` (the cdrom0: device, 0x00000-0x0326c) and `cdvdman.c`, with `cdvdman.h`, so the
+device's duplicate strings are real literals again (102 -> 108 strings compared); the DNAS280
+copies are checked from the IOPRP280 source through an address table
+(`iop_drivers/tools/variant_check.py`): DNAS280 CDVDMAN 122 of 150 and CDVDFSV 40 of 50 matched
+linked, and that build's link order shows retail's object-file boundaries; RPC facts 65-69
+new; all other counts unchanged; see "Twenty-ninth pass"). Twenty-eighth pass (CDVDMAN 91 -> 119 of 142 matched linked: the
+cdrom0: device (open, close, read through the cache file and through cdrom_stm0:, dopen,
+dread, getstat, lseek, ioctl), module start and stop, the mechanism-version flags, the
+alarm wrappers, func_05BF8, func_07AF4; 6 new written CDVDMAN functions not matched
+(func_000B0, func_00C10, func_01254, func_01E98, func_0287C, the devctl func_02A54); RPC
+facts 61-64 new; all other counts unchanged; see "Twenty-eighth pass"). Twenty-seventh pass (CDVDMAN 51 -> 91 of 142 matched linked: the
+S-command path, sceCdRead, sceCdStatus, sceCdTrayReq, sceCdRI, the clock, power-off, the
+stream wrappers and start-up; 10 written CDVDMAN functions not matched, among them
+sceCdInit, func_076A8 and sceCdRV; RPC facts 54-60 new, fact 50's sceCdInit and
+func_076A8 lines moved from disassembly only to unmatched C, content unchanged; all other
+counts unchanged; see "Twenty-seventh pass"). Twenty-sixth pass (CDVDMAN 19 -> 51 of 142 matched linked; the
+error byte after `sceCdBreak` answered in RPC fact 50, CORRECTED within the pass: the next
+accepted N command clears it (`func_061DC`, matched); new RPC facts 51-53; all other counts
+unchanged; see "Twenty-sixth pass"). Twenty-fifth pass (no new matches; all counts unchanged; new RPC facts 40-49 for LIBSD, SDRDRV and 989NOMID's start-up, all from matched code; the causes of DBCMAN `func_013EC`/`func_0153C` and MC2_S1 `func_02AB0` found in the compiler's RTL dumps but not overcome; see "Twenty-fifth pass"). Twenty-fourth pass (CDVDFSV 41 of 47 matched linked: `func_00D54`, the middle part of a read, now matched, which byte-verifies RPC fact 8 and CORRECTS two details of it (progress word, recovery); `func_02A10` (N 2, CD-DA) written, not matched; CDVDMAN 19 of 142: `func_0420C` matched; new RPC facts 34-39 for N 2, DBCMAN and DS2U_S1; see "Twenty-fourth pass"). Twenty-third pass (CDVDMAN 21 of 142 written, 18 matched linked: the interrupt handler `func_04034`, the command end `func_038C0`, `sceCdBreak`, `sceCdSync`, `sceCdRead0`, `func_04238`; the event-flag masks of RPC facts 24-26 are now byte-verified; CORRECTION: the driver state object is declared volatile, not some of its members; see "Twenty-third pass"). Twenty-second pass (CDVDMAN 15 of 142 written, 12 matched linked: the directory cache `func_0A61C`, `sceCdSC`, the file-search entry points, `sceCdGetError`, the call-back setters; CORRECTION: CDVDFSV's EE call-back 0x80000012 is sent on the power-off interrupt, not at every command end; see "Twenty-second pass"). Twenty-first pass (CDVDFSV 43 of 47 written, 40 matched linked; CDVDMAN begun, 3 written, 2 matched linked; see "Twenty-first pass"). Twentieth pass: CDVDFSV 34 of 47 written, 23 matched linked; RPC facts for the port in "RPC facts for the port"; see "Twentieth pass" below). State after the nineteenth pass: 989NOMID 494 of 521; CDVDFSV begun: 21 of 47 written, 14 matched linked. State after the eighteenth pass: USBD all 120 functions written, 111 matched linked; 989NOMID 492 of 521. State after the seventeenth pass: 989NOMID 492 of 521, USBD 36 of 120. State after the fifteenth pass: USBD just begun (9 of 120), MC2_S1 all 76 hand-written and 73 matched linked, USBKB 24 of 24, DBCMAN 74 of 76, DS2U_S1 47 of 47, SIO2MAN 49/49, SIO2D 25/26; Sony's modules are compiled without `-msoft-float`.
+This work is local only. It is not meant for the GitHub repo: do not add, commit or push it.
+`iop_audio/` and `iop_drivers/` are untracked but not in `.gitignore` (Zach: leave them untracked for now).
+
+Two levels of result are used below:
+
+- **Matched**: the function's bytes are identical to retail in `match.py`'s check.
+- **Matched linked** (989NOMID): the function is exact in the unlinked check below and, in
+  `iop_audio/nomid989/link989.py`, still equal to retail word for word after the module is linked
+  at its addresses with every symbol resolved (see "989NOMID linked check").
+- **Matched unlinked**: used for `iop_drivers/`, and the first stage of the 989NOMID check. The function compiles to retail's bytes in
+  `iop_drivers/tools/try_match.py`: same size, same instruction words once relocated fields are
+  masked, same relocation types at the same offsets, and the same target for every relocation
+  whose target can be resolved. The object is not linked, and tables and strings are not rebuilt.
+- **Hand-written**: readable C written from the disassembly and checked against it by reading,
+  not byte-matched.
+- **Machine draft**: C produced by the m2c decompiler from the retail disassembly, with the
+  original address and size on every function. It is not byte-matched, not compiled, and has
+  not been read through by hand except where a module section below says so.
+
+## Audio modules
+
+A machine draft is not counted as decompiled anywhere in this file.
+
+> **Warning.** Functions marked [not matched] are unverified readings of the disassembly. Only byte-matched functions are checked. Do not rely on unmatched functions for behaviour.
+
+> **Toolchain finding (20 December): 989NOMID.IRX was built with SN Systems ProDG for PS2 2.0.**
+> Compiler `cc12952.exe` (IOP GCC 2.95.2) with `-O2 -G0 -msplit-addresses`; assembler SN's own
+> `Ps2IopAs.exe` (1.8.19.139). Both are kept in `.tools/iopgcc-prodg/2.0/`. Sony's own modules
+> (LIBSD, SDRDRV, SIO2MAN, ...) use Sony's IOP GCC 2.8.1 and `iop-as` instead.
+
+> **Toolchain finding (20 December, fourteenth stretch): Sony's modules were compiled WITHOUT
+> `-msoft-float`.** No driver uses floating point, so the option changes no instruction by
+> itself. But it changes how many registers the compiler counts as free, and two thresholds of
+> its loop optimiser depend on that count: which constants are loaded once in front of a loop,
+> and which addresses become pointers that are stepped through the loop. With `-msoft-float`
+> (what every check here passed until now) a loop that takes the address of a table entry
+> (`f(i, &table[i].member)`) forms the address at the call; without it the compiler steps a
+> pointer, as retail does. Found on DBCMAN `func_00F38` and MC2_S1 `func_001E0`, which match
+> only without the option; nothing that matched before was lost in DBCMAN, SIO2MAN, SIO2D,
+> DS2U_S1 or MC2_S1. `iop_drivers/tools/try_match.py` and `link_module.py` now pass no
+> floating-point option to the IOP GCC 2.8.1 `cc1` (`float_flags()` in `try_match.py`; the
+> ProDG compiler for 989NOMID keeps `-msoft-float`; the environment variable
+> `TRY_MATCH_FLOAT` overrides both). Tested the same day: 989NOMID gives the same 457
+> matches with and without the option (`TRY_MATCH_FLOAT= bash cmp.sh`), and LGAUD the same
+> 30 of 94 in `lg_try.py` (`--flags "-mhard-float"`), so LGAUD's problem is something else.
+> NOT yet applied or tested: `iop_audio/match.py` (LIBSD, SDRDRV; some of Copilot's
+> workarounds there may come from this) and the machine-draft pass (`auto_match.py`,
+> `auto_errors.py`), which still pass `-msoft-float` and should gain matches in functions
+> with loops when rerun without it.
+
+| Module | Functions | Byte-matched | Hand-written, not matched | Machine draft only |
+|---|---|---|---|---|
+| LIBSD.IRX | 59 (+1 empty stub at 0xa0) | 59, whole file rebuilds byte-identical | 0 | 0 |
+| SDRDRV.IRX | 12 (+1 empty stub at 0x10b0) | 12, whole file rebuilds byte-identical | 0 | 0 |
+| LGAUD.IRX (Logitech USB headset) | 129 | 59 (linked) | 70 (`lg_device.c`) | 0 |
+| 989NOMID.IRX (989snd sound engine) | 521 | 494 (84,544 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 27 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
+
+Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 December): 146 exact functions, 29,492 bytes, no lost matches; unchanged from the eleventh pass. Output kept in `build/iop_audio/scratch/run_match_last.txt` (`rm.sh` reruns it).
+
+- `shared_get` (989NOMID) is verified again. It matches with EE-GCC 2.9-991111, unpacked from the
+  local archive `D:\Claude\compiler_downloads\ee-gcc2.9-991111.tar.xz` into
+  `.tools/eegcc/ee-gcc2.9-991111` (13 MB). The 990721, 991111a and 991111-01 builds match it too.
+- `lg_scale` (LGAUD) is still not reproduced: one word differs (retail `j`, built `b`). Copilot matched
+  it earlier with a compiler that is no longer on the PC and that I could not identify. Its source
+  is a register-pinning workaround, not natural C, so the match was never a clean one.
+- EE-GCC 2.96 was downloaded with Zach's approval from
+  `https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz`
+  (2.75 MB download, 17.9 MB installed at `.tools/eegcc/ee-gcc2.96`, the place
+  `tools/setup_tools.py` uses). It turned out not to be the missing compiler: its `cc1` rejects the
+  flags `match.py` passes (`-G0`, and `-mips1` with its default FPU setting). It is not used by the
+  audio check; it can stay for the main decomp or be deleted.
+
+### LGAUD
+
+- `match.py` now declares every LGAUD symbol a leaf mentions with `.extern name,4` before assembling
+  it. Reason: retail has the last instruction of stores to globals in `jal` delay slots, and `iop-as`
+  only does that when it already knows the symbol's size. Tested with small assembler inputs and with
+  the full check: no existing match was lost.
+- Short list tried on 20 December, none matched, all left as decompiled-not-matched:
+  - `lg_remove_device`: 3 words off (was 7). Retail keeps `ori` where this compiler reuses the
+    flag register, and saves ra before copying the argument. 14 source shapes tried.
+  - `lg_export11` to `lg_export15`, and `lg_alloc`: 2 words off each. Retail restores ra before
+    copying the result to v0. 7 source shapes and 25 compiler flag sets tried; none changes the order.
+  - `lg_command_one`/`two`, `lg_rpc_thread`: not worked beyond the flag sweep (3 words off each).
+- Reading of the evidence: natural C gives the wrong instruction order in a consistent way, and
+  Copilot needed register pinning for several "matches". LGAUD was probably built with a slightly
+  different compiler build than the IOP GCC 2.8.1 in `build/iop_audio/iop281` (which reproduces
+  Sony's LIBSD and SDRDRV exactly). The ProDG 2.0 installer was later unpacked: its IOP GCC 2.95.2 is
+  989NOMID's compiler but does not reproduce LGAUD either (see the 989NOMID notes).
+
+### 989NOMID
+
+**989NOMID linked check** (`iop_audio/nomid989/link989.py`, new on 20 December; `todo.sh` runs it):
+
+    wsl -e bash -c 'cd /mnt/d/Claude/syphon-filter-omega-strain-decomp && PYTHONPATH=build/iop_audio/pydeps python3 -B iop_audio/nomid989/link989.py'
+
+- It compiles `snd989.c`, takes the functions the unlinked check finds exact, and writes one
+  assembly file that follows retail's `.text` from 0 to its end (0x1bb54): each exact function is
+  the compiler's output at its retail address; everything else (functions not matched yet, the
+  module header, import and export tables, padding) is retail's own words as filler.
+- The file is assembled with SN's `Ps2IopAs.exe` and linked at address 0 with `mips-linux-gnu-ld`
+  (the linker the LIBSD/SDRDRV check uses; SN's own linker is not on this PC). Data symbols get
+  the address in their name or `@0x` note, import stubs their stub address, and each string or
+  jump table the address retail's code uses at the same place.
+- Then the linked `.text` is compared with retail's word for word, with no masking. The result of
+  the last run is in `nomid989/link989_result.txt`. A function is "matched linked" only when all
+  its words are equal; filler is identical by construction and is reported separately, never as
+  rebuilt code. The strings that exact functions use are compared with retail's bytes too.
+- What it does not cover: `.data` (tables and variables are only declared in `snd989.c`), the
+  strings and the one jump table used only by unmatched functions, and the module's relocation
+  and header sections. So this is a check of the code, not a rebuild of the IRX file.
+- First result: all 413 functions that were exact unlinked are also exact linked (44,536 bytes),
+  the whole `.text` equals retail with 68,956 bytes of filler, and 38 strings are equal.
+
+Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 494 matched linked (`nomid989/link989.py`) (84,544 bytes), 27 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
+- **Every one of the 521 functions is now written by hand** in `iop_audio/nomid989/snd989.c`
+  (about 13,000 lines): the RPC side, the tick, block sounds and their grains, LFOs, glides, the
+  loader and bank handling, the SPU memory allocator, voices, duckers, reverb, movie audio and the
+  whole streaming system (reader, transfer and completion threads). Parts 1-4 are in the order
+  they were written; Part 5 is the rest, smallest function first. Every function carries its
+  retail address.
+- The functions that do not match carry a `[not matched: ...]` line with the size or
+  word difference (`nomid989/mark_unmatched.py` keeps those lines current; `todo.sh` runs it).
+  They are unverified: see the warning at the top of this file. The matching pass over them,
+  smallest first, is the next step.
+- Where retail repeats a block of code several times in one function (stream voice setup, the
+  edge-byte save and restore, the two-core transfer start, the header parsers inside the
+  completion thread), the hand-written source uses a `static` helper and says so in the
+  comment. Those functions cannot match until the helper is written back in place.
+- Things learned from the code itself: SPU switch 0x1500 is key-on and 0x1600 key-off, so the
+  pending masks are `keyon_pending` (0x1e554) and `keyoff_pending` (0x1e55c); 0x1800/0x1a00 are
+  the dry-mix switches and 0x1900/0x1b00 (driven by D_1E54C) the effect sends; 0x1400 is noise.
+  Stream files are "VAGp" (mono, or a stereo pair of files) or "VPK " (interleaved).
+- Unmatched functions are not machine-checked: while writing `grain34_TEST_REGISTER` two
+  comparisons were the wrong way round and only the match check showed it.
+- What helps matching (ProDG 2.95.2): early return on the failure case; plain counting-up
+  loops; `if (p->x != 0) { v = p->x; do { ... } while (v != 0); }` for list walks; a callee's
+  declared return type changes the caller's registers even when the result is unused; narrow
+  parameters that the caller does not narrow must be `s32` in the prototype and narrowed in a
+  local (see `snd989_export122`).
+- **Matching pass, twelfth stretch (20 December, later).** Working loop: put one or more whole
+  functions in `build/iop_audio/scratch/new.c`, then
+  `wsl -e bash build/iop_audio/scratch/pv.sh "NAME|NAME" 0 3` (replaces them in `snd989.c` with
+  `fn.py put`, compiles with `-D V=0..3` and prints each one's result; write alternatives as
+  `#if V == 1 ... #elif V == 2 ... #else ... #endif` inside the function body and keep one with
+  `python3 build/iop_audio/scratch/pick.py N NAME`). `pd.sh NAME...` lists the differing words
+  (`SIDE=1` for the side-by-side lines), `left.sh [N]` lists what is unmatched, smallest first.
+  What turned out to decide a match, in the order found:
+  - A function called before its definition is implicitly `int`; if it is really `void` the
+    caller's register choice changes. Twenty such functions now have an early `extern void`.
+    The opposite also occurs: `func_0D4EC` must stay undeclared (implicit int) for
+    `snd989_export101` and `snd_SetReverbDepth` to match.
+  - libsd is now declared as Sony's `libsd.h` declares it (void returns, `u16`/`s16` parameters).
+    With the prototypes the explicit `& 0xFFFF` on arguments is no longer needed.
+  - Volatile accesses keep delay slots empty and force reloads: `tick_timer` is volatile;
+    `func_07738` and `func_0786C` need volatile accesses that other functions must not have
+    (qualifier put on the access there).
+  - "Address taken before the call" (`lui s0` before `jal`, store after) means the right side
+    is a converted call result: `D_1D968 = (u32)io_lseek(...)`.
+  - A divide by a constant done with a real `div` and the constant in a register means the
+    constant was a variable or an inlined function's parameter (`func_06C28`, `pan_scale`).
+  - `(mask & (1 << n))` tested directly is compiled as `(mask >> n) & 1`; retail's `sllv`/`and`
+    form needs the bit or the result in a variable first (`bit = 1 << n; if (mask & bit)`).
+  - A list walk that starts by testing the head: `if (head == x) {...} else { walk = head; ...}`.
+  - `while (a || b || c)` gives the jump-to-the-test loop layout; a one-condition loop is
+    rotated instead.
+  - `p[i]` and `(T *)(i * size + (u32)p)` give the two operand orders of the final `addu`.
+  - A value used twice in a row in one register is one variable reused
+    (`value = f() % value + x`, `scaled = scaled * scaled / n`, `root` in `func_0ED70`).
+  - Expression temporaries that retail does not fold (`last = grain[0] - 1`) need a variable.
+  - Counting-up loops again: `for (i = 0; i < n; i++)` gives retail's count-down `bnez` loop.
+- `iop_drivers/tools/try_match.py` now follows a `move` of a register that holds a HI16 when it
+  pairs LO16 relocations (retail `func_09B8C` keeps the high half in `s3`); before that the
+  function was reported as one word different although it was identical.
+- **Readings corrected by the twelfth pass** (each was wrong or incomplete in the hand-written
+  source and only showed when the function was made to match):
+  - `snd989_export26`: the field at +0x12 of a MIDI sound is a signed byte, not a 16-bit word.
+  - `func_0DF4C` takes four arguments and passes the last three on to `snd_StopHandler`.
+  - `func_0D750` / `func_17538`: the old generation count is read as the low 16 bits of the handle.
+  - `SoundHandler.handle` is unsigned and the group byte at +0x17 is signed.
+  - `func_06214` and the grain handlers: `cycle_on` (+0x50) is one byte.
+  - `func_09FA4`: the block version at +4 is 16 bits wide.
+  - `func_1377C`: the size is compared with what is left as unsigned numbers.
+  - `snd_LockMasterTick`: the trap is `break 0,1`.
+  - `tick_timer` is volatile; `func_07738` and `func_0786C` read and write their globals as volatile.
+  - `D_1E35C` is an array of two pointers; `func_11AC4` compares them with the ADDRESSES of the
+    two parts of each buffer (+0x10 and +0x3c), not with values stored there.
+  - `func_06C28`, `func_1AE88`, `func_06CBC`, `func_181C4`, `func_1A070`: the narrow parameters
+    are plain `s32` (callers do not narrow); `func_1A070` writes two `s32` results.
+  - `func_02B24`: the wave function gets two arguments (LFO, old phase >> 16), not three.
+  - `func_00250`, `func_0018C`, `snd_UnloadBank`, `snd_FindHandler` and eight more calls:
+    `func_020E8` always gets five arguments.
+  - `snd_loader_rpc_dispatch`: command 0x59 loads three arguments for `snd989_export113`.
+  - `snd989_export109`: for each LFO in use with target 1 retail calls `func_02A48` with the
+    address of the handler's FIRST LFO, not of the LFO just tested.
+  - `func_19FD0` returns an int already cut to 16 bits; its callers cut it again.
+  - `snd_StopHandler` was briefly wrong during the pass (its two sign tests on the handle became
+    always-true when the handle turned unsigned); fixed with `(s32)` casts. It is unmatched.
+- **Matching pass, thirteenth stretch (20 December, evening).** <!-- pass13 -->
+  New helper scripts in `build/iop_audio/scratch/`: `x.sh "NAME|NAME" FIRST LAST` (put `new.c`,
+  try `-D V=FIRST..LAST`; `D=n` prints n side-by-side differing lines), `cmp.sh` (one check run,
+  lists functions gained or lost against the last `todo.sh` run), `ra.sh NAME...` (source and
+  retail disassembly of a function; run in the Linux VM or WSL), `rtl.sh NAME LETTER [V]`
+  (compiler RTL dump of one function, e.g. `L` for the loop pass, `r` for the first RTL).
+  What decided matches in this stretch, in the order found:
+  - **Core and voice number are variables**: `core = voice / 24; number = voice % 24;` and then
+    `x[core] |= 1 << number`, `sceSdSetParam(core | (number << 1) | 0x100, ...)`. Writing the
+    divisions inside the expression gives other registers. This one idiom matched about ten
+    functions.
+  - **No `& 0xFFFF` on arguments of prototyped libsd calls.** The mask becomes an `and` with
+    the constant -1 in 16-bit mode; the compiler then shares that -1 with a later `!= -1` test
+    and hoists it out of the loop or in front of a call (seen with `rtl.sh ... L`). Without the
+    mask the `-1` stays next to its branch as in retail.
+  - **The programmers re-read fields instead of keeping locals**: `D_2535C[voice].x` written
+    out at every use (no record pointer), `handler->x38` read again for every use,
+    `channel->voice / 24` repeated for every call. Where retail reloads a field after a call,
+    the source has the field expression again, not a variable.
+  - A mask test whose result is needed as `sllv`/`and`: put the AND result in a variable
+    (`hit = word & (1 << number); if (hit != 0)`), or the word's address in a pointer
+    (`word = &pending[core]; bit = 1 << number; if (*word & bit)`), or the inverted mask in a
+    variable (`mask = ~(1 << number)`).
+  - `voice = -1; while ((voice = func_0E6A8(handler, voice + 1)) != -1)` is the voice walk
+    (not a separate `next` variable).
+  - Two volumes sent to the SPU are a `u16 vol[2]` array on the stack where retail stores and
+    reloads them through sp.
+  - An array element that is a record (`table[i].field`) or a volatile element shifts the index
+    before the table's address is formed; a plain pointer array forms the address first.
+  - `if (a[i].handle == handle) return &a[i];` (no pointer variable) for table lookups.
+  - Retail's `move v0,zero` in front of the epilogue's register loads means two `return 0;`
+    statements, one in each branch.
+  - `x - x / 4 * 4` and `x % 4` are different code; so are `(u32)f() % 360` and `f() % 360`.
+  - A value read through a pointer set after a call (`words = (s32 *)header;`) gives the
+    `addiu v0,sp,N; lw a0,8(v0)` form.
+  - Declaration order decides the order of spill slots on the stack (`locked` before `sound`
+    in `func_06358`).
+  - Where retail keeps a value in a saved register although no call follows its last use in
+    the source, the source has a second use that the compiler merged (`volume / 1024` written
+    twice in `snd_SetMasterVolume`).
+  - A guarded `do { } while` (`if (a) { do { if (f()) break; } while (a); }`) gives the
+    pre-test plus bottom-test loop; `while (a) { if (f()) break; }` does not.
+  - `irx2asm.py` prints a LO16 that it could not pair as `%lo(SYMBOL + addend)` with a wrong
+    symbol. When an operand in `build/iop_drivers/asm/*.s` reads like `D_1D988 + 0xda4`, work
+    the address out from the instruction (it was `D_1E71C + 0x10` in `func_0A330`).
+- **Readings corrected by the thirteenth stretch** (each showed only when the function matched):
+  - `func_06C28` is called with THREE arguments in `func_06358` and `grain01_TONE` (the third
+    is the sound header); its definition uses two.
+  - `VoiceRecord` has a signed byte at +0x2c (tone volume) and a 16-bit word at +0x2e (tone
+    pan); they were an anonymous byte array.
+  - `func_0F884` (the master tick) returns 0, it is not void; its owner-list loop counter is
+    16 bits; it tests `sceSdGetParam` as a signed 16-bit value of an int result.
+  - `func_0685C`, `func_18D60`: note and fine tune from `func_1A070` are 32-bit locals. In
+    `func_0685C` the result of `func_19FD0` is used as an unsigned 16-bit value without a mask
+    (elsewhere callers mask it), so that part of the source declared it differently.
+  - `snd989_export54`: the pan argument is passed on as a whole word, not narrowed to 16 bits;
+    every use re-reads `channel->voice` and `handler->x38`.
+  - `grain05_STARTCHILDSOUND`: the child index is passed to `func_03FA8` unnarrowed; the
+    random pan is an unsigned remainder.
+  - `grain01_TONE`: volume, pan, level and angle are written straight into the handler and the
+    voice record and read back (no locals); the priority is passed unnarrowed to
+    `func_1886C` / `func_18A58`; fine tune is stored before the priority.
+  - `func_0B3D4`, `snd989_export112`: `func_1AE88` gets `D_1D9D0` as a whole word (no 8-bit cast).
+  - `func_17DB0`: the walk that marks the channels uses the same stack variable that
+    `func_17EDC` writes (`last`), not a second pointer.
+  - `func_0786C`: `spu_dma_in_use` is a volatile array there (and must not be in
+    `snd989_export88/89`); `func_15B98`: the transfer table matches as an array of one-member
+    records. Both are written with a second name for the same address (`..._v`), which is a
+    device of this one-file source.
+  - `snd_FindHandler`: the block-sound handlers at 0x1ef6c are an array of 64 records of
+    0x124 bytes, indexed directly.
+  - `snd_SetMasterVolume`: `volume / 1024` is written twice (once per call).
+  - `grain04_LFO_SETTINGS`: the tests read back what was just stored (`lfo->target`,
+    `lfo->type`), not the settings record.
+  - `func_0A330`: the second block sent to the EE is the 16 bytes at `D_1E71C + 0x10` (the
+    second status word), not the address word `D_1D988` itself. The earlier reading was wrong.
+  - `func_13DF8`: the receive record for `sceSifGetOtherData` is 8 words, and the call is
+    written twice (once per branch of the interleave test).
+  - `func_0D82C`: the volume argument is a whole word, not 16 bits.
+  - `snd_SetMasterVolumeDucker`: the duckers at 0x25ddc are an array of 4 records indexed
+    directly; the settings are copied with one structure assignment.
+  - `func_0D0E4`: the effect work area's end address is start + (size - 1).
+  - `func_03E1C`: the glide step is read from the record at every use.
+  - `func_09180`: the header words are read through a pointer set after the read.
+  - `snd989_export87` (still unmatched): the grain number is a whole word, and the sound's
+    volume byte is read unsigned and sign-extended.
+  - `func_15D3C` (still unmatched): for an interleaved stream the end offset of the tail copy
+    comes from the matching buffer of the FIRST channel in the chain, and the line count from
+    the buffer passed in; the old helper took both from elsewhere.
+  - `func_0CB0C` (still unmatched): the bank checks come before the walk over all banks.
+- **Functions written back in place this stretch** (they had a `static` helper): `func_0A330`
+  (matched) and `func_15D3C` (not matched, 32 bytes short). Still with a helper:
+  `func_14440`, `func_16460`, `func_13964`, `func_15838`, `func_11B54`, `func_10D7C`,
+  `func_0254C`, `snd_StartMovieSoundEx`, `snd_InitMovieSoundEx` and others that call
+  `restore_edges`, `save_edges`, `start_core_transfer`, `release_stream_voice`,
+  `setup_stream_voice`, `align_loop_point`, `stream_header_read`, `stream_data_read`,
+  `free_movie_voices`. The block copies in them are `memcpy` with a constant size, which
+  the compiler expands in line as `lwl`/`lwr` moves.
+- **Tried and left this stretch** (notes in the source): `grain40_ADD_REGISTER`,
+  `snd989_export58`, `snd989_export5`, `cmd077`, `func_0A0C0`, `func_0EE48`, `func_182CC`,
+  `func_142D0` (the last two not worked beyond reading the difference).
+- `snd989_matched_draft.c` is gone: every function it held has been rewritten by hand into `snd989.c`.
+- Copilot's 13 small 989NOMID matches (`leaves.c` / `iop281.c`, linked check) are all functions that
+  `snd989.c` now also contains, so they are not counted a second time. `shared_get` (0x45c0), which
+  Copilot could only match with an EE compiler, matches with the ProDG IOP compiler as
+  `snd_GetSharedRegister`: the "mix of compilers" was one compiler all along.
+- What helped while matching (worth knowing before writing more):
+  - This programmer returns early on the failure case (`if (x == 0) return 0;`), then does the work.
+  - Loops were written as plain counting-up index loops; the compiler turns them into the
+    counting-down pointer loops seen in retail. Writing the pointer loop by hand does not match.
+  - A callee's declared return type changes register choice in the caller even when the result is
+    unused (`snd989_export54` must be `void`).
+  - Small integer parameters that retail does not sign-extend are `s32` in the source.
+- **Machine-draft match pass** (`auto_match_2026-12-20.log`, one line per function in address order):
+  each m2c function was compiled on its own and compared. 197 of 521 are exact as m2c wrote them,
+  35 do not compile, 289 differ (34 of those by 3 words or fewer at the same size). The per-function
+  compile units were scratch and have been deleted; `iop_drivers/tools/make_auto.py` regenerates them
+  (it needs m2c, which is not installed on this PC).
+- **Compiler: found on 20 December.** 989NOMID was built with the IOP GCC 2.95.2 that ships in
+  SN Systems ProDG for PS2 2.0 (`cc12952.exe`), with `-O2 -G0 -msplit-addresses`. With it 105 of the
+  106 command wrappers match (5,376 bytes); the same source gives 48 of 95 with Sony's
+  IOP GCC 2.8.1 and 0 with the EE compilers.
+  - Where it came from: `D:\Claude\ps2_compilers\SN Systems ProDG_for_PS2_2.0.zip`, unpacked with
+    `unshield` 1.5.1 (from the Ubuntu repository, kept unpacked in WSL at `~/sfos-iop/unshield`,
+    180 KB, not installed system-wide). Kept: `.tools/iopgcc-prodg/2.0/` (`cc12952.exe`, `cc1.exe`
+    (their 2.8.1), `Ps2IopAs.exe`, `iop-as.exe`, `specs`; 4 MB). The rest of the unpacked tree was
+    deleted. ProDG 3.01 contains no IOP tools.
+  - It is a Windows program; `iop_drivers/tools/prodg_cc1.sh` runs it from WSL.
+  - Check: `wsl -e bash build/iop_audio/scratch/ns.sh` (wraps
+    `try_match.py 989NOMID iop_audio/nomid989/snd989.c --cc1 iop_drivers/tools/prodg_cc1.sh --flags "-msplit-addresses"`).
+  - **Assembler: SN Systems' own `Ps2IopAs.exe`** (version 1.8.19.139, also in ProDG 2.0), not a GNU
+    assembler. Evidence: retail writes every divide-by-zero trap as `break 0,7` (word 0x000001cd, 43
+    places). Sony's `iop-as` and ProDG's GNU `iop-as.exe` both write 0x0007000d; `Ps2IopAs.exe`
+    writes 0x000001cd. `iop_drivers/tools/prodg_as.sh` runs it (`SN_AS=1`), and `try_match.py` has a
+    new `--as PATH` option. `ns.sh` uses both.
+  - LGAUD was tested with this compiler too: no better (23 of 94 against 30 with 2.8.1, and
+    `lg_export11` is still 2 words off), but `lg_device.c` is full of workarounds written for 2.8.1,
+    so that test is not conclusive.
+- `iop_audio/nomid989/989NOMID.m2c.c`: machine draft of all 521 functions (about 19,700 lines).
+- `iop_audio/nomid989/TABLES.md`: the 106-entry RPC command table, the 45-entry grain handler table and
+  the export table, read from the module. 34 commands carry their real name, taken from the EE-side
+  library in `src/Libs/989snd/ee` (which sends those command numbers); the rest are unnamed.
+- `iop_audio/nomid989/names.json`: the 182 names applied to the draft so far.
+- `iop_audio/nomid989/989NOMID.functions.txt`: address, size and name of every function.
+- Copilot's small matched functions are in `leaves.c` / `iop281.c`; behavioural models of some grain
+  handlers are in `recovered.c` (Copilot's work, unchanged).
+
+## Other drivers (`iop_drivers/<MODULE>/`)
+
+Files per module: `<MODULE>.m2c.c` (machine draft), `<MODULE>.functions.txt` (function list),
+`auto_match_2026-12-20.log` (result of the machine-draft match pass, one line per function),
+`<module>_matched_draft.c` (the machine text of the functions that matched in that pass) and,
+where it exists, the hand-written source in lower case (`sio2man.c`, `sio2d.c`, `dbcman.c`, `dongle.c`).
+
+Matches in this table are **matched unlinked** (see the definitions at the top) unless the
+cell says "matched linked": DBCMAN, SIO2MAN and SIO2D also pass the linked whole-module check
+`iop_drivers/tools/link_module.py` (see "Linked check for the Sony-built drivers" below). The
+four result columns never overlap and add up to the function count; only the first two are
+hand-written source.
+
+| Module | Internal name | Functions | Hand-written, byte-matched | Hand-written, not matched | Machine text only, byte-matched | Machine draft only, not matched |
+|---|---|---|---|---|---|---|
+| DBCMAN | Dbc_Manager | 76 | 74 (matched linked) | 2 | 0 | 0 |
+| DS2U_S1 | ds2u_s1 | 47 | 47 (matched linked) | 0 | 0 | 0 |
+| MC2_S1 | mc2_s1 | 76 | 73 (matched linked) | 3 | 0 | 0 |
+| SIO2D | sio2d | 26 | 25 (matched linked) | 1 | 0 | 0 |
+| SIO2MAN | sio2man | 49 | 49 (matched linked) | 0 | 0 | 0 |
+| DONGLE | (no name) | 9 | 0 | 9 | 0 | 0 |
+| CDVDMAN | cdvd_driver | 142 | 123 (matched linked) | 17 | see note | see note |
+| CDVDFSV | cdvd_ee_driver | 47 | 40 (matched linked) | 3 | see note | see note |
+| USBD | USB_driver | 120 | 111 (matched linked) | 9 | 0 | 0 |
+| USBKB | USB_Keyboard_Driver | 24 | 24 (matched linked) | 0 | 0 | 0 |
+| DEV9 | dev9 | 48 | 0 | 0 | 14 | 34 |
+| MSIFRPC | IOP_MSIF_rpc_interface | 21 | 0 | 0 | 5 | 16 |
+| SYSMEM | System_Memory_Manager | 20 | 0 | 0 | 8 | 12 |
+| LOADCORE | Module_Manager | 53 | 0 | 0 | 16 | 37 |
+| SIFCMD | IOP_SIF_rpc_interface | 48 | 0 | 0 | 19 | 29 |
+| SIFMAN | IOP_SIF_manager | 38 | 0 | 0 | 8 | 30 |
+| THREADMAN | Multi_Thread_Manager | 139 | 0 | 0 | 16 | 123 |
+| IOMAN | IO/File_Manager | 45 | 0 | 0 | 14 | 31 |
+| MODLOAD | Moldule_File_loader | 69 | 0 | 0 | 18 | 51 |
+| FILEIO | FILEIO_service | 52 | 0 | 0 | 3 | 49 |
+| LOADFILE | LoadModuleByEE | 32 | 0 | 0 | 3 | 29 |
+| TIMEMANI | Timer_Manager | 31 | 0 | 0 | 3 | 28 |
+| ROMDRV | ROM_file_driver | 15 | 0 | 0 | 6 | 9 |
+| EESYNC | SyncEE | 4 | 0 | 0 | 2 | 2 |
+| SYSCLIB | System_C_lib | 47 | 0 | 0 | 9 | 38 |
+| STDIO | Stdio | 15 | 0 | 0 | 4 | 11 |
+| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 122 (matched linked, IOPRP280 source; see note) | 17 | see note | see note |
+| DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 40 (matched linked, IOPRP280 source; see note) | 6 | see note | see note |
+| DNAS_EESYNC | SyncEE (DNAS image) | 4 | 0 | 0 | 1 | 3 |
+| SMAP | INET_SMAP_driver | 27 | 0 | 0 | 5 | 22 |
+| INET | INET_service | 328 | 0 | 0 | 40 | 288 |
+| INETCTL | INET_control | 53 | 0 | 0 | 5 | 48 |
+| INETLOG | INET_log | 5 | 0 | 0 | 0 | 5 |
+| LIBNETB | Libnet | 46 | 0 | 0 | 3 | 43 |
+| NETCNF | NET_configuration | 131 | 0 | 0 | 9 | 122 |
+| NETCNFIF | Netcnf_Interface | 31 | 0 | 0 | 9 | 22 |
+| EZNETCNF | eznetcnf | 21 | 0 | 0 | 5 | 16 |
+| EZNETCTL | eznetctl_inet | 25 | 0 | 0 | 3 | 22 |
+| PPP | INET_PPP | 171 | 0 | 0 | 26 | 145 |
+| PPPOE | INET_PPPoE_driver | 41 | 0 | 0 | 2 | 39 |
+| **Total** | | **2376** | **417** | **31** | **324** | **1604** |
+
+- Note (twenty-ninth pass): the DNAS_ rows are checked with `iop_drivers/tools/variant_check.py`
+  from the IOPRP280 source (no source of their own yet). DNAS_CDVDMAN's 28 not matched are
+  the 17 functions not matched in IOPRP280 either (its devctl `func_02A54` also differs
+  between the builds), `func_0B270` (assembler) and `cdvdman_export18` (stub), and 9
+  functions only DNAS280 has (not written). DNAS_CDVDFSV's 10: the 6 not matched in
+  IOPRP280, `func_03D14` (matched in IOPRP280; DNAS280's differs) and 3 DNAS280-only
+  functions (not written). The machine-text columns of these rows were not recounted.
+- Note (twenty-second pass): the CDVDMAN and CDVDFSV rows give the hand-written counts of
+  the twentieth to twenty-second passes; the machine-text columns for them (before: CDVDMAN
+  29 / 113, CDVDFSV 3 / 23) were not recounted after functions were hand-written, and the
+  Total row was not recomputed. CDVDMAN: 121 not hand-written (twenty-third pass; was
+  127); CDVDFSV: 4 not hand-written.
+- The machine-draft match pass compiled every m2c function on its own (IOP GCC 2.8.1 `-O2 -G0`,
+  SIO2D `-O0`; `iop-as -g` first, then without). 401 of 2,367 functions matched as m2c wrote them
+  (24,800 bytes); 758 did not compile (all 139 of THREADMAN and 172 of INET among them, which
+  points at a fault in the generated declarations rather than in the functions) and the rest differ.
+  A function matched this way is proven equivalent to retail, but it is still unnamed machine text.
+- **Why THREADMAN and INET did not compile, and what is fixed (20 December, later):**
+  - THREADMAN: one prototype in the declarations every unit gets returns `u64`, and the header
+    `make_auto.py` writes had no `u64`. So all 139 units failed. `make_auto.py` now defines
+    `u64`, `s64` and `f64`.
+  - INET: 83 units use `saved_reg_gp`. INET is the one module that reads data through `$gp`;
+    `irx2asm.py` prints those accesses as plain offsets from `$gp`, so m2c cannot name the data.
+    That needs a change in `irx2asm.py` (print `%gp_rel(symbol)($gp)` with the module's gp value)
+    and a compile with the matching `-G` value. Not done: it needs m2c to regenerate.
+  - m2c is not on this PC and was not downloaded. `make_auto.py` therefore has a second mode
+    that builds the units from the stored draft: `python iop_drivers/tools/make_auto.py
+    iop_drivers/MODULE/MODULE.m2c.c OUT_DIR` (the unknown type `?` is read as `M2C_UNK`). The
+    stored drafts were made without `--valid-syntax`, so a function that reaches into an
+    unknown structure (`x->unk8` on a `?` pointer) still does not compile in this mode:
+    24 of THREADMAN's 139 and 56 of INET's 328 units compile.
+    `python3 iop_drivers/tools/auto_errors.py DIR` counts the compile errors of a unit folder.
+  - Rerun for the two modules (`build/iop_audio/scratch/auto2.sh`, then
+    `python3 iop_drivers/tools/auto_merge.py MODULE`): THREADMAN gains 16 functions matched as
+    machine text (`threadman_matched_draft.c`); INET gains none (its 56 compiling units are ones
+    that compiled before).
+  - Still open: a full rerun of the 758 failures needs m2c (PyPI package `m2c`, pure Python,
+    about 1 MB with its dependency pycparser) in a workspace that has it, run with
+    `--valid-syntax` on `build/iop_drivers/asm/MODULE.s`. Nothing was downloaded for this.
+- **Linked check for the Sony-built drivers** (`iop_drivers/tools/link_module.py`, new in the
+  fourteenth stretch; `build/iop_audio/scratch/lk.sh` wraps it):
+
+      wsl -e bash build/iop_audio/scratch/lk.sh DBCMAN iop_drivers/DBCMAN/dbcman.c --as-flags "-O2"
+      wsl -e bash build/iop_audio/scratch/lk.sh SIO2MAN iop_drivers/SIO2MAN/sio2man.c
+      wsl -e bash build/iop_audio/scratch/lk.sh SIO2D iop_drivers/SIO2D/sio2d.c --flags "-O0" --as-flags "-O2"
+
+  It is `link989.py` made general for IOP GCC 2.8.1 and `iop-as`: the functions that are exact
+  unlinked are put at their retail addresses in one assembly file, everything else in `.text`
+  is retail's words as filler, the file is linked at address 0 with every symbol at its retail
+  address, and the linked `.text` is compared with retail's word for word without masking. The
+  strings and jump tables the exact functions use are compared with retail's bytes too. Not
+  covered: `.data`, `.bss`, relocation and header sections. Each run writes its last line to
+  `link_result.txt` beside the source. Results on 20 December:
+  - DBCMAN: 74 of 76 functions (7,812 bytes) matched linked; `.text` identical with 908 bytes
+    of filler (412 bytes are the 2 unmatched functions); 19 strings and 1 jump table identical.
+  - DS2U_S1: 47 of 47 (7,404 bytes) matched linked; 1 jump table identical.
+  - MC2_S1: 72 of 76 (9,108 bytes) matched linked; `.text` identical with 4,268 bytes of
+    filler (3,740 bytes are 4 functions: 3 written but unmatched and `func_01F30`, which is not
+    written); 2 strings identical. The check caught a wrong string in the first version of the
+    source: retail prints "mc2man: Invald Port No.[%d]" (sic).
+  - SIO2MAN: 49 of 49 (3,176 bytes) matched linked; 3 strings identical.
+  - SIO2D: 25 of 26 (6,304 bytes) matched linked; 3 strings identical.
+  - One thing the tool has to reproduce: `iop-as` expands a load or store of a symbol in a
+    different way when it already knows the symbol (then the last instruction can move into a
+    delay slot). The tool therefore declares each named object and string with `.extern name,4`
+    at the place where the compiler's output defined it, and leaves `.comm` objects undeclared.
+- DBCMAN (`dbcman.c`): all 76 functions are written by hand; 74 match, unlinked
+  (`build/iop_audio/scratch/dm.sh`; expected last line
+  `74/76 functions exact, 7812 bytes; 66 relocation targets unchecked`) and linked (above).
+  - Not matched (2): `func_013EC` and `func_0153C` (8 words each, same size: retail loads the
+    returned 1 after the two stores, this compiler copies the compared 1 before them). The
+    shapes tried are listed in the source. `func_00F38` matched once `-msoft-float` was
+    dropped (see the toolchain finding at the top).
+  - Matched in the fourteenth stretch: the 22 functions from 0x17c8 to 0x1f44 (21 at the first
+    attempt; `func_01F44` needed its last test written as `if (id != 0) { start; return 1; }
+    return 0;`), and `func_000A4`, `dbcman_export8`, `dbcman_export9`, `func_008F4`.
+  - **What decided those four (IOP GCC 2.8.1): how an object is declared decides how its
+    address is formed.** A member of a structure at a fixed address has its address put in a
+    register first (and kept there if it is used twice); a plain variable is reached through
+    the assembler's absolute form (`lui at` / `sw x,%lo(sym)(at)`) every time.
+    - `func_008F4` reads the version twice through one register: the version is a member of
+      the module's name and version record at 0x2660 (`module_info.version`), not a variable
+      of its own at 0x2664.
+    - `dbcman_export8/9` store the four words of a SIF DMA record through four absolute
+      addresses and then form the record's address again. That only comes out when the four
+      words are separate variables. They are declared that way and the source says that this
+      declaration was chosen because it matches.
+    - `func_000A4` fills its record on the stack through a pointer (or `dma[n]` with n = 0 in a
+      variable; both match, `dma[0].x` does not).
+  - **Names.** The module's own print (`func_01330`) labels the pair table "dep_num"
+    (table at 0x2990) and "socket_num" (table at 0x2710). The source now uses those words
+    everywhere: `sockets[]` / `DbcSocket` (0x2710, what a driver registers through exports
+    4 to 7), `deps[]` / `DbcDep` (0x2990, what the EE opens), `dep_status[]` (0x26c8), and
+    `link_table[]` with members `dep` and `socket`. Before this stretch the export wrappers
+    had the two words the other way round.
+  - What the module is: a driver registers a socket (three words, the third a table of
+    functions), then connects it to a port, slot and 16-byte name. The EE opens a dep with a
+    request (mask bits 1, 2, 4, 8 choose which of id, port and slot, second id and name must
+    agree) and two buffer words. Whenever one side appears the other side is searched and the
+    pair recorded. Three SIF RPC servers, each on its own thread (priority 0x14, stack 0x1000):
+    0x80001300 (a switch over twelve function numbers 0x80001301-04, 0x80001315-1a, 0x8000131d
+    and 0x80001363), 0x8000131b and 0x8000131c (both call `func_007CC` with a larger data
+    area: 0x1080 and 0x2080 bytes).
+  - **Readings corrected in DBCMAN** (each showed when the function matched or was written):
+    - The third and fifth arguments of the transfer functions (`func_0073C`, `func_007CC`,
+      `func_0084C`, `func_017C8`, `func_01838`, `func_018BC`) are ADDRESSES of words in the RPC
+      buffer, not values; the prototypes said `s32`.
+    - `func_00714` (status, "not support") is called with one argument.
+    - The version is read from the module record (see above); `module_version` as a separate
+      variable was wrong.
+    - `dbcman_export8/9` return 1 at once when the socket has no dep (early return), they do
+      not wrap the rest in an if block.
+    - Observation, not a correction: the request buffer of server 0x80001300 is 0x280 bytes up
+      to the next buffer, yet `func_01A9C` (function 0x80001318) writes its result at +0x410.
+  - Idioms that matched here (IOP GCC 2.8.1): `if (bad) return 0; store; return 1;` rather
+    than an if block; one `return result;` at the end when retail has a jump to the common
+    exit; a structure member array (`info->name[i]`) for base-plus-index order.
+- DS2U_S1 (`iop_drivers/DS2U_S1/ds2u_s1.c`, new in the fourteenth stretch): the controller
+  driver. All 47 functions are written by hand and all 47 match, unlinked
+  (`wsl -e bash build/iop_audio/scratch/m.sh DS2U_S1 iop_drivers/DS2U_S1/ds2u_s1.c`, expected
+  `47/47 functions exact, 7404 bytes; 40 relocation targets unchecked`) and linked
+  (`lk.sh DS2U_S1 iop_drivers/DS2U_S1/ds2u_s1.c`: `.text` identical, 436 bytes of filler that
+  is the header, the import tables and padding; 1 jump table identical).
+  - Toolchain: `cc1 -O2 -G0` and `iop-as -g` (the defaults of `try_match.py`), as SIO2MAN.
+  - What it is: one pad. SIO2D calls back when a device with id 0x41, 0x73 or 0x79 appears
+    (`func_018F4`, `func_01980`); a thread then runs once per vertical blank: a setup of 14
+    steps (`func_0027C`, commands 0x43, 0x45, 0x44, 0x46, 0x47, 0x4c, 0x4d, 0x41, 0x4f, 0x40,
+    0x42), then one poll per frame (`func_01018`, command 0x42), and after each poll an
+    0x80-byte report goes to the EE through DBCMAN export 8 (`func_01170`), to offset 0 or 1
+    by turns. DBCMAN calls six functions of the driver; three of them carry out command words
+    (`func_01BFC`). The module has no symbols, so every name in the source is descriptive.
+  - What decided matches: one `Pad` structure at 0x1f70 with every member read as
+    `pad.x` / `pad->x` (the compiler then picks its odd base addresses by itself); the SIO2
+    command word written with bit fields; the port control word filled through a pointer;
+    `s32 old` (not `u8`) in `func_0064C`; `if (ok == 0) return 0; ...; return 1;` against a
+    `result` variable where retail jumps to a common exit with the value in a delay slot;
+    the order of independent statements (the compiler's scheduler keeps ties in source
+    order, so two functions were settled by trying the orders: `func_0138C` b0, b1, b2, b3
+    and `func_01170` size, transfer_ok, x03, length, data_length).
+  - Readings that the match settled (each was first written differently):
+    - The "value" answered by `func_0166C` is read from memory: the three objects at 0x1eac,
+      0x1eb4 and 0x1ebc are 4-byte arrays, not single constants.
+    - `func_01A90` returns DBCMAN's own negative result on failure and 1 otherwise.
+    - `func_01BFC`: the group number is an 8-bit value compared as signed int.
+    - `func_0027C` case 0 passes two null pointers to `func_01894`, which stores through
+      them. That is what the code does; noted in the source.
+- MC2_S1 (`iop_drivers/MC2_S1/mc2_s1.c`, new in the fourteenth stretch): the memory card
+  driver. 75 of 76 functions are written by hand; 72 match, unlinked
+  (`wsl -e bash build/iop_audio/scratch/m.sh MC2_S1 iop_drivers/MC2_S1/mc2_s1.c --as-flags "-O2"`,
+  expected `72/75 functions exact, 9108 bytes; 36 relocation targets unchecked`) and linked
+  (`lk.sh MC2_S1 iop_drivers/MC2_S1/mc2_s1.c --as-flags "-O2"`).
+  - Toolchain: `cc1 -O2 -G0` and `iop-as` WITHOUT `-g` (as DBCMAN; DS2U_S1 is with `-g`). The
+    sign: retail has `lui a0` / `jal Kprintf` / `addiu a0` (the assembler moved the last
+    instruction of the address load into the delay slot).
+  - **Not written: `func_01F30`** (0x1f30, 2,944 bytes, the command switch with its jump
+    table at 0x34a0). It is still machine draft only and is the one function of MC2_S1 that
+    nobody has read. It calls most of the others, so their argument meanings in the source
+    come from their own code only.
+  - Not matched (3), notes in the source: `func_00764` (13 words: two registers exchanged
+    throughout), `func_02AB0` (4 words: the registers of the two line accumulators exchanged),
+    `func_02B4C` (91 words; not worked beyond the first reading, unverified).
+  - What it is: one card port (the loops run over a count of 1). SIO2D calls back when a
+    device appears on port 2 (`func_01A28`, `func_01AC4`); the card is set up
+    (`func_006A0`), DBCMAN is told, and a thread asks the card every 30 vertical blanks
+    whether it is still there (`func_00408`). Every card command is a two-byte code after
+    0x81, put into a slot of 0x90 bytes of a DMA buffer (`func_00764`); several commands go
+    out in one SIO2 transfer and the answers are checked for 0x55 and exclusive-or bytes.
+    `func_00D0C` reads a page, `func_0105C` writes one, `func_00AF8` is the 0x21/0x82/0x12
+    sequence on a page (an erase, by its use in the block copy), `func_02AB0` / `func_02B4C`
+    compute and check three parity bytes per 0x80 data bytes with the 256-byte table at
+    0x3524, and `func_02CE4` to `func_02FFC` replace a block through a spare block. SECRMAN
+    is given two call-backs (`func_01888`, `func_018C0`).
+  - What decided matches: `n++` written inside the call (`func_00F88(port, slot, length,
+    n++)`); `i < n - 1` in the loop test instead of a variable for n - 1 (retail spills the
+    hoisted value); `u32 size` with `while (size-- != 0)` in the checksum; the first port
+    control word as a 32-bit bit-field record (word copies instead of unaligned ones); a
+    `result` variable where retail jumps to the common exit; a table that the code indexes
+    must be DEFINED in the file before its use (with `extern` the assembler adds a `nop`
+    before the indexed load), so the parity table is in the source with retail's bytes.
+  - Readings the match settled: `func_01980` reads the attached flag back from what it just
+    stored; `func_018D0` clears the device record through a pointer; `func_01A90`-style
+    returns (`if (result < 0) return result; return 1;`) in `func_01CDC`.
+- LOADCORE: `FlushIcache`, `FlushDcache` and `SetCacheCtrl` are hand-written assembly that jumps
+  into KSEG1; m2c cannot express them. They need writing by hand.
+- IOPRP280.IMG and DNAS280.IMG hold the same kernel modules; only CDVDMAN, CDVDFSV and EESYNC
+  differ, so those three have a second `DNAS_` copy.
+- DONGLE.IRX is the game's own USB copy-protection key reader (vendor 0x064F, product 0x0BD8, SIF RPC
+  id 0xF111). Its section and symbol names are blanked. `dongle.c` is a complete hand-written version;
+  its code is unoptimised and the compiler is not identified, so no match was attempted.
+- SIO2MAN.IRX: all 49 functions matched on 20 December (3,176 bytes of code).
+- SIO2D.IRX: 25 of 26 functions matched on 20 December (6,304 bytes of code). It is the only module
+  compiled without optimisation, and it was assembled without `-g`:
+  `m.sh SIO2D iop_drivers/SIO2D/sio2d.c --flags "-O0" --as-flags "-O2"`. The one function left is the
+  empty stub at 0x18fc, which is two instructions in retail (so built differently) and written as
+  an empty function.
+- Matched so far in `iop_drivers/`: 417 functions (SIO2MAN 49, SIO2D 25, DBCMAN 74, DS2U_S1 47, MC2_S1 73, USBKB 24, USBD 111, CDVDFSV 14), 65,580 bytes, all eight modules matched linked.
+- Function boundaries were checked against the two fully matched modules: the tool finds exactly
+  Copilot's 59 LIBSD and 12 SDRDRV functions, plus one empty stub in each.
+
+## Fifteenth pass (20 December, night)
+
+State found at the start (all checks rerun before any change): the counts of the fourteenth
+pass, exactly. `build/iop_audio/scratch/verify_all.sh` reruns every linked check in turn.
+The session was interrupted once by a server restart; the state was re-established from disk
+(same counts, no half-applied edit, nothing left running) before work went on.
+
+### MC2_S1: `func_01F30` written and matched (73 of 76 matched linked, 12,052 bytes)
+
+- `func_01F30` (0x1f30, 2,944 bytes) is written by hand and matches unlinked and linked; its
+  jump table at 0x34a0 is identical too. All 76 functions of MC2_S1 are now hand-written.
+  Check: `lk.sh MC2_S1 iop_drivers/MC2_S1/mc2_s1.c --as-flags "-O2"` ->
+  `73 of 76 functions (12052 bytes) matched linked`, 1,324 bytes of filler.
+- What it does (all from matched code): it is what DBCMAN functions 4 and 5 run for an EE
+  request. Arguments: the DBCMAN socket, a command 1 to 12, a word that receives 0x2080, and
+  the request (a `McCardInfo` followed by page data at +0x28). The answer is an 0x80-byte
+  record at 0x43f8 (`reply`: a counter, the socket, the result at 0x4400, 0x74 data bytes)
+  sent through DBCMAN export 8. Commands: 1 read pages with check and repair; 8 read one page
+  raw with its check bytes; 2 write pages, saving each touched block to the spare block and
+  recording it in the info block first; 11 write pages without that protection; 3
+  `func_01398`; 4 finish an interrupted replacement and clear the "changed" flag; 6 the same
+  without the flag; 5 `func_02CE4`; 7 block copy; 9 `func_00A88` on a block; 10 the CD/DVD
+  drive's clock (`sceCdReadClock`); 12 `func_00640`. The source comment lists them.
+- Shapes chosen only because they match (said in the source): a pointer `r = &reply` for two
+  stores, the `fail:` label inside the switch between cases 10 and 12, the clock copied as
+  two words.
+- **Readings corrected by matching `func_01F30`:**
+  - Its third argument is a pointer that receives 0x2080; the fourth is the request
+    (`McCardInfo *`). The prototype had four anonymous pointers.
+  - The word at 0x43f8 that `func_01BA0` clears is not a variable of its own: it is the first
+    word (a request counter) of the 0x80-byte reply record.
+  - `func_00534` is called with port and slot (two arguments).
+  - `McCardInfo` is followed by the page data at +0x28 (`data[]`); +0x1c and +0x20 are block
+    numbers used by commands 7 and 9.
+  - Observations, not corrections: command 11 writes every page from the same data (no
+    offset is added); command 1 stores a failed page's result but goes on with the next
+    page; a card that reports "changed" makes every command except 4 answer 2.
+- Not matched (3): `func_00764` (13 words, two registers exchanged; nothing new tried),
+  `func_02AB0` (4 words; chained assignments and a do-while tried this pass: 8 words, so the
+  source is unchanged), `func_02B4C` (404 bytes against 408, 88 words: retail keeps the two
+  shifts of its closing loops, this compiler removes them as dead code; the exact remaining
+  differences are in the source note). One reading was settled there: the saved check bytes
+  are copied with `memcpy(saved, data + size, check_size)` before the two byte pointers are set.
+
+### USBKB: 24 of 24 hand-written and matched linked (`iop_drivers/USBKB/usbkb.c`)
+
+- Check: `wsl -e bash build/iop_audio/scratch/m.sh USBKB iop_drivers/USBKB/usbkb.c --as-flags "-O2"`
+  -> `24/24 functions exact, 6824 bytes; 150 relocation targets unchecked`, and
+  `lk.sh USBKB iop_drivers/USBKB/usbkb.c --as-flags "-O2"` -> `24 of 24 functions (6824 bytes)
+  matched linked`, `.text` identical with 424 bytes of filler (header, import tables,
+  padding), 41 strings and 1 jump table identical.
+- Toolchain: `cc1 -O2 -G0`, no `-msoft-float`, `iop-as` WITHOUT `-g` (as DBCMAN and MC2_S1).
+- Reference used: Sony's own sample keyboard driver in the SDK on this PC
+  (`D:\usr\local\sce\iop\sample\usb\usbkeybd\usbkeybd.c`, 3.0.3, read-only). The retail
+  module is a relative of that sample, not a build of it: it has RPC functions 4, 5 and 6,
+  the `keybd=` and `debug=` arguments, port locations, a larger report size and a different
+  full-buffer rule. Names of functions (in comments), structure members and the `err` macro
+  follow the sample where retail does the same thing; the header of `usbkb.c` says so. All 24
+  functions were read from the retail disassembly; 22 matched at the first compile.
+- Two shapes needed a second try: `func_00CF4` returns the mode through a local
+  (`mode = p[1]; unit->led_mode = mode; p[1] = mode;`), and `func_00000` matches only when
+  the stop function `func_00690` is called WITH argc (argv too or not: both match).
+- One reading the match corrected against the sample: retail's attach returns 0 (not -1)
+  when the interface descriptor is missing or is not a boot keyboard.
+
+#### USBKB findings for the port (all from matched code)
+
+1. **Depth of the key-report queue: 3 reports per keyboard, not 32.** Each keyboard record
+   has a ring buffer of 3 entries of 0x42 bytes (LED pattern, report length, up to 0x40
+   report bytes) at +0x30, with read index +0x24, write index +0x28 and count +0x2c.
+   - Writer: `func_016AC` (0x16ac, data_transfer_done; ring code at 0x1900-0x19b8). Every
+     report that arrives without a transfer error is stored. When 3 are already waiting the
+     OLDEST is dropped: the write goes ahead and the read index is moved on instead of the
+     count being raised. (Sony's sample drops the new report instead; retail does not.)
+   - Reader: `func_008C4` (0x8c4, RPC function 2) takes one entry per call.
+   - Number of keyboards: 2 unless the module is loaded with `keybd=N` (1 to 127)
+     (`func_00000`, 0x60-0x190).
+2. **LED mode 1 and the lock keys.** The mode is one byte per keyboard at +0x22: 1 after
+   attach (`func_01244`, 0x1400), set by RPC function 5 (`func_00CF4`, 0xcf4). In
+   `func_016AC` (0x1788-0x18f8), for every report:
+   - the key codes (bytes 2 and up) give a set of bits: 0x53 Num Lock -> bit 0, 0x39 Caps
+     Lock -> bit 1, 0x47 Scroll Lock -> bit 2, 0xe3 -> bit 3, 0x90 -> bit 4. Caps Lock counts
+     always in mode 1; in mode 2 only while a Shift key is down (report byte 0 & 0x22); in
+     any other mode never;
+   - if that set differs from the previous report's set (+0x21) AND the mode is not 0: the
+     set is remembered, the LED pattern (+0x20) is exclusive-ored with it, and the pattern
+     is sent to the keyboard (SET_REPORT, 1 byte);
+   - so in mode 1 (and 2) a lock key's bit toggles when the key goes down, yes. Precisely,
+     the toggle happens whenever the set of held lock keys changes, with the NEW set: a
+     release toggles nothing unless another lock key is still held (then that one toggles
+     again), and pressing a second lock key while the first is held toggles both;
+   - in mode 0 nothing toggles and the remembered set is not updated; the LED pattern then
+     changes only through RPC function 4;
+   - the LED pattern stored with a report in the queue is the pattern AFTER this update.
+3. **RPC service 0x80000211** (`func_0076C`, 0x76c; one 0x90-byte buffer at 0x20f8, answered
+   in place; `func_006F8` registers it on a thread of priority 50):
+   - **1** (`func_00844`): takes nothing. Returns byte 0 = number of keyboard slots, byte 1 =
+     keyboards connected, then one byte per slot (1 connected, 0 not).
+   - **2** (`func_008C4`): takes byte 0 = keyboard number. Returns byte 0 = LED pattern, byte
+     1 = report length, then `payload` (the endpoint's packet size, usually 8) report bytes:
+     the oldest waiting report, removed from the queue. Nothing waiting: byte 0 = current LED
+     pattern, byte 1 = 0, `payload` zero bytes. Bad number or no keyboard: only byte 1 is
+     written, 0xff. (The range test is `number > slots`, so number == slots is not caught.)
+   - **3** (`func_00A50`): takes byte 0 = keyboard number; returns 7 port-location bytes, or
+     8 zero bytes on failure. (Not asked for; listed for completeness.)
+   - **4** (`func_00B8C`): takes byte 0 = keyboard number, byte 1 = LED pattern. Stores it as
+     the keyboard's pattern and sends it (SET_REPORT). Returns byte 1 = the pattern; on a bad
+     number, no keyboard or a transfer that cannot start, byte 1 = the complement of the
+     byte sent in.
+   - **5** (`func_00CF4`): takes byte 0 = keyboard number, byte 1 = LED mode. Stores the
+     mode. Returns the block unchanged; byte 1 complemented on a bad number or no keyboard.
+   - **6** (`func_00D88`): takes byte 0 = keyboard number. Empties that keyboard's queue.
+     Returns the block unchanged (errors are only printed).
+   - Any other number prints "usbkeybd.irx : Illegal function No.%d from EE".
+   What the EE library sends in the remaining bytes, and how it names these calls, is not in
+   this module.
+
+### USBD: begun, 9 of 120 hand-written and matched linked (`iop_drivers/USBD/usbd.c`)
+
+- Check: `m.sh USBD iop_drivers/USBD/usbd.c` -> `9/9 functions exact, 908 bytes` and
+  `lk.sh USBD iop_drivers/USBD/usbd.c` -> `9 of 120 functions (908 bytes) matched linked`
+  (24,388 bytes of filler: the 111 functions not written, tables and padding).
+- Toolchain: `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g` (the defaults; retail has
+  `lui a0 / addiu a0 / jal printf / nop`).
+- Written: 0x64 to 0x3c4, the first functions of the built-in hub driver (hub record pool,
+  `hub_control_transfer`, the status-change request, the `clear_port_feature` completion).
+  The structures `Hub`, `IoReq`, `Device` and `Pipe` in the source hold only the members
+  these functions use; the rest is `xNN` and will change as the module is read.
+- The other 111 functions are NOT written (22 of them match as machine text, 89 are machine
+  draft only). There is no Sony source for USBD on this PC (only `usbd.h`), so names will be
+  descriptive, with the module's own strings ("hub_port_reset", "scan_change_bitmap",
+  "set_port_power", "get_hub_status", "set_configuration_done", "hub_attach") for the hub part.
+- What decided these matches: a local for the first argument loaded before the test
+  (`Pipe *pipe = hub->d_pipe; if (busy == 0) f(pipe, ...)`); a `switch` on the device state
+  where retail has two `beq` in a row; `func_000D4` matches only with a loop entered by a
+  `goto` to its test (said in the source: shape chosen because it matches).
+- `build/iop_audio/scratch/p15/cz.sh MODULE FROM TO` prints a compact retail listing
+  between two addresses (run in the Linux VM or WSL).
+
+### Where the fifteenth pass stopped
+
+Done in order: step 1 (MC2_S1 `func_01F30`, and an attempt at its three unmatched
+functions), the USBKB half of step 2, and a start on USBD. NOT started: the 64 unmatched
+989NOMID functions (nothing in `snd989.c` was changed in this pass), the reruns without
+`-msoft-float` (`match.py`, machine-draft pass), DBCMAN's two functions, CDVDMAN, CDVDFSV and
+the INET `irx2asm.py` fixes. m2c was not installed anywhere.
+
+## Sixteenth pass (20 December, later): 989NOMID matching, 457 -> 488 of 521
+
+State found at the start: all counts of the fifteenth pass confirmed with `verify_all.sh`
+and `todo.sh` before any change (989NOMID 457 of 521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24; USBD rerun at the end of the pass: 9/9
+exact unlinked, 9 of 120 matched linked, unchanged).
+
+Result (`todo.sh`, unlinked and linked): **488 of 521 functions matched linked (80,852 of
+111,708 code bytes), 33 not matched**; the whole `.text` equals retail with the rest as
+filler; the strings the matched functions use are identical (exact figures in
+`nomid989/link989_result.txt`). Only `iop_audio/nomid989/snd989.c`, this file and scratch
+scripts were changed. Nothing in `iop_drivers/` was touched in this pass.
+
+Newly matched (31): `func_07D60`, `func_0EF68`, `snd_GetSoundUserData`, `func_0CB0C`,
+`func_02EF0`, `func_03970`, `func_0376C`, `func_0A510`, `func_0EB3C`, `func_10350`,
+`func_1886C`, `func_18A58`, `snd_StopHandler`, `func_1106C`, `grain08_BRANCH`, `func_155AC`,
+`snd_StopAllStreams`, `func_082A4`, `func_080FC`, `snd989_export42`, `snd989_export43`,
+`snd989_export41`, `func_1B148`, `func_097E0`, `func_0DA80`, `func_134AC`, `snd_AutoVol`,
+`snd989_export98`, `func_12B18`, `snd989_export87`, `func_142D0`.
+
+Tried and left, each with a precise `NOT MATCHED:` note in the source (6):
+`snd_PlaySoundByNameVolPanPMPB` (20 bytes short), `snd989_export122` (8 short), `func_0F0D8`
+(8 long), `_start` (12 long), `func_1ABD4` (same size), `func_0EE48` (28 words, registers
+only, as before). Not looked at in this pass (27): six small ones the thirteenth stretch
+already tried (`grain40_ADD_REGISTER`, `snd989_export58`, `snd989_export5`, `cmd077`,
+`func_0A0C0`, `func_182CC`) and everything from 752 bytes up except those matched above
+(`bash build/iop_audio/scratch/left.sh 70`).
+
+### What decided matches in this pass (ProDG 2.95.2), in the order found
+
+- **Re-read, do not keep.** The largest single gain again. `owner->pan` written out at every
+  use instead of a local (`func_02EF0`); `D_1E68C[core][which].x`, `D_2535C[voice].x`,
+  `D_25DDC_d[i].x`, `raw->table20[i].x` at every use with no record pointer (`func_03970`,
+  `func_0376C`, `func_18A58`, `func_1B148`, `func_097E0`). `func_097E0` matched at the first
+  compile once every local pointer was removed.
+- **`EARLY(f)` / `EARLY_VOID(f)`** (new macros at the top of `snd989.c`). This source is not
+  in address order. Where retail's caller stands in front of the callee, the call has no
+  prototype (implicit int, arguments not narrowed); where the definition stands above the
+  caller in this file the caller must cast the prototype away to get the same call.
+  `EARLY_VOID` is for a caller that saw a `void f();` declaration (different register
+  choice after the call). Used for `func_0D4EC` and `func_18A58`. Parameters that retail
+  does not narrow at entry are `s32` in the definition (`func_1886C`, `func_18A58`).
+- **A receive record for `sceSifGetOtherData` is 8 words** (frame size shows it):
+  `func_07D60`, `func_1106C`.
+- **Declaration order is stack order** (`record[16]` before `receive[8]` in `func_1106C`).
+- **One variable, two jobs.** Where retail keeps two values in one register that never
+  overlap, the source has one variable: `available -= header->offset` (`func_080FC`),
+  `i` for both the recursive result and the entry index (`func_0CB0C`), `offset` reused as
+  the sector count (`snd989_export98`), `channel` reused after the loop (`func_155AC`),
+  `bank = 0` at the top with one `return bank` at the end (`func_082A4`).
+- **A value read into a local before a run of stores** when retail loads early and stores
+  last (`delay = grains->delay; ...; handler->delay = delay` in `grain08_BRANCH`;
+  `data = READING->data; sector = READING->stream->sector;` in `func_142D0`).
+- **`x = (a / b < 0) ? -(a / b) : a / b;`** is the absolute value where retail has
+  `bgez v0 / move s0,v0 / negu s0,s0`; `x = a / b; if (x < 0) x = -x;` is other code. This
+  one line (three times per function) matched `snd989_export41/42/43`, `snd_AutoVol`,
+  `func_0376C`.
+- **`is_new = 1;` after the null test**, not before it, in the glide starters.
+- **`up = size + 0x40; size = up - (size & 0x3F);`** for a round-up where retail adds
+  first; `D_1E308 = D_1E304 - 1; D_1E308 += D_1E318;` where retail subtracts 1 first.
+- **`switch` with the cases in retail's test order and an explicit `case 8:` beside
+  `default:`** (`func_0A510`).
+- **A member that is an array** changes how its address is formed: the "protected" word of
+  a voice record matches as `unk28.w[0]`, not as a plain `s32` member (`func_18A58`).
+- **Bit fields**: `func_0EB3C` reads the handle's type and index as bytes (`lbu 3 & 0x1f`,
+  `lbu 2`): `HandleBits` / `HANDLE_BITS(h)`. Other functions shift the whole word.
+- **Mask tests** again: `bit = 1 << g; if (targets & bit)` for one site and
+  `hit = playing & (1 << n); if (hit != 0)` for the other in the same function
+  (`func_1B148`); `bit = playing & bit` gives the operands the other way round.
+- **Volatile**: a store that retail leaves outside a delay slot, or reaches through its own
+  `lui`, is a volatile access. `*(volatile s32 *)&D_1E314 = 0` in `func_134AC`; in
+  `func_12B18` every access to the busy flag at 0x1e358 is volatile and needs the second
+  name `D_1E358_v` (a plain cast gives 2 words difference: the store then shares the
+  hoisted address).
+- **`while`, not `do ... while`**, for a loop whose first test the compiler can prove:
+  `while (D_1E354 == 0 && D_1E344 != 0)` inside `if (D_1E344 != 0)` gives retail's
+  body-first loop; so does `while (clear == 0 && waits < 480)`. A jump from the end of an
+  outer loop into the middle of an inner wait loop is the compiler threading the jump, not a
+  `goto` (`func_12B18`).
+- **The order of independent statements** still has to be found by trying where the
+  scheduler moves loads (`func_1106C`: `0xAC = 0x800` before `0x10 = 0x10`; `waits++`
+  after `WaitSema` in `snd_StopAllStreams`; `distance = target - current` after the
+  `time == 0` block in `snd_AutoVol`).
+- **Exit blocks.** The compiler merges identical "clean up and return" code, and which copy
+  survives decides the layout. What worked: the failure code written out at the FIRST and
+  the LAST site and `goto failed;` from the middle one (`snd989_export98`); `goto out;` to
+  the final `return 0;` (`func_080FC`); a missing second null test that makes two error
+  blocks identical (`func_0DA80`). Each such `goto` is marked in its comment as a shape
+  chosen because it matches. What did NOT work is written in the notes of `_start`,
+  `snd989_export122` and `func_0F0D8`: retail keeps the shared block at a later site than
+  this compiler does. In `_start` the `-dJ` dump showed why this source differs: this
+  compiler moves the last `return 1` block to the end of the function and joins the others
+  to it; retail's stays after the second error call. One finding there settles all three.
+  Tested and ruled out: `-g`, `-O3`, `-Os`, `-fno-gcse`, `-fno-schedule-insns` (the last
+  three lose 70 to 270 matches, so the flags in use are right).
+
+### Readings corrected by this pass (each showed only when the function matched)
+
+- `snd_StopHandler` returns nothing (no value is loaded on any path); it was written as
+  returning 0. Its callers were already matched with an implicit int.
+- `func_18A58` and `func_1886C` take whole words for group and priority (no narrowing);
+  `func_10350` passes its group unnarrowed. `func_18A58` is one `if` with four conditions
+  around the take-over and a single `return -1` at the end, not four early returns.
+- `func_0CB0C`: the sound index in a name entry is a signed 16-bit value (`lh`), not a word.
+- `snd_GetSoundUserData`: the user data is an array of four-word records (`UserData`), read
+  through the bank pointer again for every word; the bank is copied to a local first.
+- `func_0EB3C`: "Num Streams" prints the whole word at +0x34 and "Queued Stream" the word
+  at +0x4c; the sound index is an UNSIGNED division by 12; the block id is unsigned
+  (`Bank.unk0c` is now `u32`).
+- `func_155AC`: the stream count at +0x34 of a stream handler is a whole word there (the
+  earlier source read one signed byte).
+- `func_134AC`: the second error report (error 0x3d, when D_1E330 is set) passes `D_1E300`
+  as its fourth argument, not `D_1E318`. `D_1E314` is cleared with a volatile store.
+- `func_0DA80`: the walk to the end of the parent's child list also stops on a null
+  pointer and reports error 0x74, exactly like the first walk; the source had no check.
+- `func_07D60`: after the unaligned head the remaining count is `size - head`, taken from
+  the argument, and the head length has its own variable.
+- `func_1106C`: with flag 0x10000 the three words are copied 0x98, 0x9c, 0xa0 and +0xa4 is
+  cleared last; the start sector is taken from the record's second word before the copy.
+- `snd989_export98`: a three-byte CD mode record (100, 0, 0) is filled on the stack and
+  never used; the first test is on the remaining count (`left < 0x800`).
+- `snd_StopAllStreams`: the wait loop is `while (clear == 0 && waits < 480)`; the round
+  counter is raised after the wait loop, the wait counter after `WaitSema`.
+- `func_080FC`: the allocator's result is tested before it is offset; the buffer keeps the
+  unshifted pointer only in the test.
+- `func_082A4`: an unknown file type falls to the end and returns 0 through the bank
+  variable; it is not an early return.
+- `func_0376C` / `func_03970`: the reverb glides at 0x1e68c are `ListRecord D_1E68C[2][2]`
+  (core, side), not a 0x48-byte record per core. `Record48` is gone.
+- `func_03970` calls `func_0D4EC` after a `void` declaration, `func_0376C` without one.
+- `snd989_export87`: the current volume (+0x10) is stored before the 0x400 at +0x3a, and
+  the group byte right after the pan at +0x12; the handle is returned through a variable.
+- `func_142D0`: the buffer address and the start sector are read once, before the globals
+  are written, and those values go to the stores and to `sceCdRead`.
+- `snd989_export122`, `snd_PlaySoundByNameVolPanPMPB`, `func_1ABD4`,
+  `_start`, `func_0F0D8` (all still unmatched): the points settled are in their notes
+  (whole-word volume and pan in export 122; 16-bit sound index with flag 2 in
+  PlaySoundByName; `char *` fill pointer and local thread id in `_start`).
+
+### Helper scripts added (`build/iop_audio/scratch/`)
+
+- `y.sh NAME V [W]`: full side-by-side listing of one function for one variant
+  (`| ` marks differing lines); the raw output stays in `last_y.txt`.
+- `ra2.sh HEXADDR...`: retail listing by address. `ra.sh NAME` finds a function only under
+  the name the disassembly file uses (`snd_StopHandler` is `func_0E3E4` there).
+- `note.py NAME FILE`: replace the `/* @0x... */` comment above a function (`fn.py put`
+  keeps the old comment when declarations stand between comment and function).
+- Reminders: `fn.py put` replaces only the function text, so variant macros must stand
+  INSIDE the body; `pick.py` resolves only lines of the exact form `#if V == n`.
+
+### Where the sixteenth pass stopped
+
+Only step 1 of the order of work was done, and not to the end: 33 functions of 989NOMID
+are still unmatched. NOT started: USBD (still 9 of 120; `verify_all.sh` now runs its
+linked check too),
+the `match.py` and machine-draft reruns without `-msoft-float`, CDVDMAN, CDVDFSV, DBCMAN's
+two functions, MC2_S1's three, and the INET `irx2asm.py` fixes. m2c was not installed.
+
+## Seventeenth pass (20 December, late morning): review of a cut-off pass, then 989NOMID
+
+**This pass began by reviewing the edits of an agent that was cut off by a usage limit
+without a report.** That agent (also called the seventeenth pass in its own comments) last
+wrote `snd989.c` at 11:47 and recorded nothing here. What it left, as found on disk:
+
+- Its last check run (`todo.sh`, 11:47, kept in `scratch/todo17.log` and `last_run.txt`)
+  had finished: `491/521 functions exact, 82380 bytes`, and `link989.py` reported 491
+  functions (82,380 bytes) matched linked, `.text` identical, 69 strings identical. The
+  counts line in this file had been updated by `update_status.py` (491), the prose had not.
+- The three functions it matched are exactly the three of the open exit-block question:
+  `_start`, `snd989_export122` and `func_0F0D8`. No function that matched before was lost:
+  the 30 still unmatched are a subset of the sixteenth pass's 33.
+- `snd989.c` compiles; no function was half-edited. Its "rewrite the two comments" had
+  been done: the comments above all three functions describe what decided the match. One
+  leftover was removed in this review: a stray bare `[not matched]` line above
+  `func_1ABD4` (next to the correct `[not matched: 111 words differ]` marker).
+- `verify_all.sh` rerun by this review (`scratch/verify18.log`), all from the current
+  sources: 989NOMID 491 of 521 matched linked (82,380 bytes); DBCMAN 74/76; DS2U_S1 47/47;
+  MC2_S1 73/76; SIO2MAN 49/49; SIO2D 25/26; USBKB 24/24; USBD 9 of 120. Every function of
+  the expected baseline matches; the cut-off agent's three new matches are kept.
+- Scratch it created and left: `x17.sh` (x.sh with differing lines that differ only in an
+  unresolved relocation hidden), `pick2.py`, `sk.py`, `verify17.log`, `todo17.log`.
+
+What decided the three matches (from its comments, checked against the code):
+
+- **The exit-block question is answered by block structure, not by `goto`.** The compiler
+  joins identical "clean up and return" blocks to the copy that survives last in its own
+  layout. In `_start` the RPC set-up is the body of `if (do_rpc != 0) { ... }` with one
+  `return 0;` after it; the early `if (do_rpc == 0) return 0;` made the compiler move the
+  final `return 1` to the end and join the others there. In `snd989_export122` the first
+  three reasons to give up are ONE `||` condition with one unlock-and-return, and the
+  multi-track and normal paths are the two branches of an if/else that both run on to the
+  unlock at the end. In `func_0F0D8` the error 0x22 and the new-record code are
+  `if (after < 0) ... else if (after > 0) ...` with a single `return address` behind them.
+- `sceSifInitRpc` is declared `void` (as in Sony's header): after an ignored int result
+  the compiler still treats v0 as taken.
+- `func_0F0D8`: the old size is re-read from the record (`record->size -= size`) and
+  `after = record->size` stands after the back-end test.
+
+Readings corrected by these matches:
+
+- `func_0F0D8`: an earlier version used the macros `F380`/`F2C8` after their definitions
+  had been lost in an edit, so it called two functions that do not exist. The unlinked
+  check cannot see that (it does not resolve unknown call targets); the matched version
+  calls `func_0F380` and `func_0F2C8` as the void functions they are.
+- `_start`: the two thread ids are two variables, the stack buffer is assigned in one
+  statement (`D_1C634 = stack = AllocSysMemory(...)`), and the RPC set-up is conditional
+  on `do_rpc` rather than skipped by an early return (same behaviour, different reading).
+- `snd989_export122`: the give-up tests are one condition; the multi-track test on stream
+  flag 0x100 and the per-channel updates are alternatives of one if/else.
+
+### Work after the review (second agent of the seventeenth pass)
+
+989NOMID: **492 of 521 matched linked (82,744 bytes)**, 29 not matched (`todo.sh`,
+`scratch/todo18.log`). Newly matched: `func_182CC`.
+
+- `func_182CC` (voice system reset): each pair of per-core masks is cleared with ONE chained
+  assignment, `a[0] = a[1] = 0`. GCC forms the address of [0] first, stores [1], then [0],
+  which is retail's order; separate statements in either order give other code. New idiom
+  for this compiler; worth trying wherever retail forms an array's base address and then
+  stores [1] before [0].
+- Tried and left with a sharper note (bounded effort): `cmd077` (58 -> 35 words: the
+  rounding is `up = size + 4; size = up - size % 4;` in two statements, which stops the
+  compiler folding it, and the entry pointer is moved on after the call); `snd989_export58`
+  (25 -> 19 words: the length is read once into a local before the -1 test, the remainder
+  is `samples -= whole * length`); `func_0A0C0` (3 more loop shapes, unchanged);
+  `snd989_export5` (5 more endings, unchanged; `func_07998` is void, so a result variable
+  from it does not compile); `grain40_ADD_REGISTER` looked at, not changed.
+- Readings corrected: none in behaviour. `cmd077` and `snd989_export58` were rewritten into
+  equivalent shapes (same behaviour, closer to retail's code).
+
+USBD (`iop_drivers/USBD/usbd.c`): **36 of 120 matched linked (4,844 bytes)**, 38 written
+(0x64 to 0x14ec), 2 written but not matched (`func_00814` 9 words, `func_01180` 5 words,
+notes in the source). Check: `m.sh USBD iop_drivers/USBD/usbd.c` ->
+`36/38 functions exact, 4844 bytes`; `lk.sh USBD iop_drivers/USBD/usbd.c` -> `36 of 120
+functions (4844 bytes) matched linked`, `.text` identical with 20,452 bytes of filler, 9
+strings identical.
+
+- Written this pass: the rest of the hub driver (`func_003F4` hub_port_reset, `func_00458`,
+  `func_00510` clear_hub_feature, `func_005F0` scan_change_bitmap, `func_00760`
+  set_port_power, `func_00814`, `func_008F0` get_hub_status, `func_00948`, `func_00978`
+  set_configuration_done, `func_009FC` hub_attach, `func_00BC8` detach, `func_00C08` probe,
+  `func_00C60` set-up and registration, `func_00D58`), the record lookups and pools
+  (`func_00D90` device by id, `func_00DF4` pipe by id, `func_00E50`, `func_00E68` /
+  `func_00F28` device records, `func_00FA8` / `func_01010` transfer requests, `func_010D8` /
+  `func_01180` pipes, `func_012B8` / `func_012EC` / `func_0134C` / `func_01380` the two
+  simple pools) and the timer queue (`func_013E0` add, `func_014EC` remove).
+- Structures learned (all from matched code): device record 0xc4 bytes (free-list links,
+  first/last pipe, parent, port, driver data, a timer at +0x34); pipe record 0x50 bytes
+  (device list links at +8/+0xc, an "active" list at +0x10/+0x14 with its flag at +4);
+  transfer request 0x5c bytes; hub record 0x134 bytes with the hub descriptor at +0xd8;
+  the controller state `hc` (0x64e0) with the record tables, free lists, the active pipe
+  list (+0x50/+0x54) and the timer queue (+0x100/+0x104); the module options: dev= 0x65b0,
+  ed= 0x65b4, gtd= 0x65b8, itd= 0x65bc, ioreq= 0x65c0, conf= 0x65c4, hub= 0x65c8,
+  port= 0x65cc, thpri= 0x65d4/0x65d8, reportd= 0x65dc (table at 0x6524).
+- What decided matches (IOP GCC 2.8.1): unlinking from a doubly linked list reads both
+  links into locals, twice (once per half), and the order of the declarations decides the
+  registers; in `func_00FA8` and `func_014EC` only block-scoped locals give retail's
+  registers (`prev` before `next` in `func_00FA8`); the controller pointer `hc` is a global
+  read at every use (retail reloads it after stores). `func_00978`: the test is `!= 0x29`
+  with the request first. `func_009FC`: each failure test is its own `if`, and the copy
+  length is a variable clamped with an `if`. `func_00D90` / `func_00DF4`: early returns.
+  `func_013E0`: the OHCI interrupt-enable register is `volatile`.
+- One shape that needs explaining: `func_00C60` reads `$gp` with
+  `asm volatile("move %0,$gp" ...)` to pass the module's own gp to the registration
+  function. C cannot name the register; a register variable bound to `$28` gives the same
+  instruction but the compiler moves it into the call's delay slot, retail does not. This
+  is the operation the code performs, not padding; the source says so.
+- Observation, not a correction: `func_014EC` takes a timer out of the queue without adding
+  its relative delay to the next entry, so that entry fires earlier.
+- Housekeeping incident: a faulty scripted edit of mine emptied `usbd.c` once in this pass.
+  It was rebuilt in full from the session record (the original nine functions and every
+  change since) and re-checked: the same 36 of 38 exact before and after, and the linked
+  check above was run on the rebuilt file.
+
+### Where the seventeenth pass stopped
+
+Done: the review; a bounded attempt at the small 989NOMID functions with notes (one new
+match); USBD from 9 to 36 matched linked. NOT started: the larger 989NOMID functions (those
+with `static` helpers and the not-yet-looked-at ones listed under "Next step"), USBD from
+0x1568 on (82 functions), the `match.py` / machine-draft reruns without `-msoft-float`,
+CDVDMAN, CDVDFSV, DBCMAN's two, MC2_S1's three, the INET `irx2asm.py` fixes.
+
+## Eighteenth pass (20 December, afternoon): USBD written in full, 36 -> 111 of 120
+
+State found at the start (`verify_all.sh`, `scratch/verify19.log`, before any change):
+989NOMID 492/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26,
+USBKB 24/24, USBD 36 of 120: exactly the handed-over counts.
+
+### USBD (`iop_drivers/USBD/usbd.c`)
+
+- **All 120 functions are now written by hand.** `m.sh USBD iop_drivers/USBD/usbd.c` ->
+  `111/120 functions exact, 20124 bytes`; `lk.sh USBD iop_drivers/USBD/usbd.c` -> `111 of
+  120 functions (20124 bytes) matched linked`, `.text` identical with 5,172 bytes of retail
+  filler (the 9 unmatched functions plus header, tables, padding), 11 strings identical.
+- Not matched (9), each with a `NOT MATCHED:` note giving the difference: `func_00814`
+  (9 words) and `func_01180` (5) from the last pass; new: `func_018C8` (3 words: the
+  order in which the endpoint number and direction are ORed into the descriptor word),
+  `func_02258` (11, scheduling and registers), `func_04A34` (2, the done function copied
+  to a3), `func_05070` (56, registers around the descriptor switch), `func_05728` (14,
+  registers only), `func_05ED4` (5, registers only), `func_03678` (the controller set-up,
+  1,508 bytes against 1,464: a first reading, not worked on).
+- Source order: address order up to 0x14ec as before; the rest in the order written (each
+  comment gives the address). Data placed with `@0x` notes: `ids` (0x6508, the module's
+  semaphore, two threads and two event flags), `done_list` (0x651c), `ldd_list` (0x65e4,
+  with the autoloader at +8), `usbd_options` (0x65b0, all options as one record),
+  `conf_options` (0x65c4), `usbd_memory` (0x6600), `usbd_version` (0x65f0), `options`
+  (0x6524, the option name table), `usbd_exports` (0x0, the export table) and `_gp`
+  (0xe5e0). `usbd_options` and `conf_options` are second views of `max_devices`,
+  `hub_config` and `thread_priority`; the source says so where they are declared.
+- What the module does (from matched code): an OHCI host driver. Requests are queued per
+  pipe (`func_05860`) and turned into transfer descriptors by kind (`func_0294C`:
+  control `func_01E50` SETUP/DATA/STATUS, bulk and interrupt `func_0265C`, isochronous
+  `func_02258`); pipes that find no free descriptor wait in an "active" list (value 1
+  general, 2 isochronous) and are restarted when descriptors come back
+  (`func_02CC0`/`func_02FB8`). The interrupt handler only wakes a thread (`func_049C0`
+  -> `func_049E4`), which handles the done queue (`func_032CC` -> `func_02D34` /
+  `func_0302C`, reversing the controller's list), start of frame (the timer queue,
+  `func_01568`) and root hub changes (`func_02B64`). Drivers' done functions run on a
+  second thread with the driver's own `$gp` (`func_0433C` -> `func_04A34`). Interrupt
+  transfers book bandwidth in 32 frame slots (`func_016CC`/`func_01858`); the 63 static
+  endpoint descriptors form the interrupt tree (`func_03678`). Enumeration: port reset
+  (`func_029D0`, one at a time), SET_ADDRESS with doubling retry delay up to 0x500
+  (`func_05ED4`, `func_05E88`, `func_05DDC`), device descriptor 8 then 18 bytes
+  (`func_05D38`, `func_05C9C`), configuration descriptors 4 then wTotalLength bytes each
+  (`func_05B08`), HID report descriptors when "reportd=" is set (`func_05070`,
+  `func_05A64`, `func_05A08`), then drivers are offered the device (`func_05950`).
+  The exported functions (`sceUsbd*`) take the module semaphore; errors 0x101 unknown
+  device, 0x102 unknown pipe, 0x103 bad length/buffer, 0x104 bad driver record, 0x105
+  semaphore, 0x106 alignment, 0x107 too deep, 0x112 no request record, 0x113 no SETUP
+  packet, 0x121 busy/already registered, 0x132 no report descriptor.
+- Observations (what the code does; not corrections): `func_04BAC` accepts the digits
+  0 to 8 only (`c - '0' < 9`), so an option value containing '9' is ignored from there;
+  `func_05378` refuses a driver only when it is the FIRST in the list (no walk);
+  `func_05070` does not check its allocation; `func_0550C` closes a driver's pipes but
+  does not call its detach function; `func_03678` writes `&usbd_options` into the word
+  before the first isochronous descriptor; `func_014EC` (seventeenth pass) does not hand
+  a removed timer's delay to the next entry.
+
+What decided matches in USBD (IOP GCC 2.8.1, `iop-as -g`), in the order found:
+
+- **Inline functions.** `func_03CD0` (alloc with interrupts off) and `func_03D18` (free)
+  are `inline`: callers before them in the file call them, `func_05070` and
+  `func_05F10` after them have the code in line. The two descriptor-table lookups in the
+  completion functions are a `static inline` helper (`gtd_take_req`, `itd_take_req`):
+  retail copies the helper's result into the caller's variable (`move s1,v0`), which
+  only an inlined return value gives.
+- **The exported functions' `$gp` switch** is `GP_ENTER`/`GP_LEAVE` (asm `move %0,$gp;
+  la $gp,_gp` and `move $gp,%0`), and the driver call-backs switch `$gp` the same way
+  (`func_05248`, `func_04A34`). C cannot name the register; the instructions are
+  retail's. Assignments retail makes after the switch (`result = 0x101`) must stand after
+  `GP_ENTER` (the asm is a barrier).
+- **A bus wait** `lw $0,0xbfc00000` (`ROM_WAIT()`, asm): the compiler never loads into
+  `$zero`, so this was an asm statement in the original too.
+- **List macros as code.** Unlinking from a doubly linked list matches with block-scoped
+  `p`/`n` locals; which is declared first decides the registers, and it differs per
+  site (`p, n` then `n, p` where retail loads next before prev in the first half).
+  Appending reads the old tail once into a local (`last = list.last`).
+- **Variable reuse is register sharing.** Where retail keeps two values in one saved
+  register, the source reuses one variable: the parameter `td`/`itd` as the walker
+  over a halted queue, one `following` for two loops, `req` for every request
+  (`func_02D34`, `func_0302C`), the parameter `type` as the result
+  (`sceUsbdScanStaticDescriptor`), two separate `start` pointers where retail has two
+  registers (`func_04BAC`).
+- **Hardware registers are volatile** where retail reloads or keeps order: OHCI
+  `control`, `command_status`, `interrupt_status`, `port_status[]` (a plain store to
+  `port_status` also changes `func_029A4`'s reloads).
+- **Objects at fixed addresses**: a struct member's address is formed once and kept;
+  `ids` (0x6508) is a struct (`func_04CC4`, `func_04FBC` use one base register), but
+  `done_list` must stay a separate object or `func_0433C` changes.
+- **Branch orientation**: `if (lock() == 0) {work} else result = 0x105;`; `!(x & 0x80) ?
+  OUT : IN` for the direction words in `func_01E50`; `if (packets != 0) {copy} else
+  {frame}`; `ops == device->driver` operand order (`func_0550C`).
+- **Jump tables need five cases**: `func_05070`'s switch over descriptor types is a
+  table in retail; with three cases the compiler compares, with empty `case 1:` and
+  `case 5:` it builds the table (types 1, 2, 4, 5, 0x21).
+- **`goto` where retail jumps out of a loop or past a test** (`func_05950`,
+  `sceUsbdChangeThreadPriority`), and failure sites written in place (`result = X; goto
+  out;`) so the compiler keeps retail's copies of the shared blocks (`func_043B0`).
+- **Post-increment in a test**: `if (start < arg++)` gives retail's copy of the old
+  pointer (`func_04BAC`).
+- Readings corrected while matching: `func_029D0` returns a value (was `void`);
+  `func_03D18`, `func_05378`, `func_055B4`, `func_05860`, `func_058E4`, `func_05ED4`,
+  `func_05F10` return `s32`; `func_05670`'s type is a `u8` parameter; `func_018C8`
+  returns the pipe and takes the endpoint descriptor and the "aligned" flag (was
+  `(Device *, s32, s32)` returning `s32`); `Hc.x108` is the root hub's device record
+  (`func_00E50` returns it); IoReq +0x30 is a whole word (start frame); IoReq +0x24 is the
+  done function, +0x2c the bytes moved (unsigned), +0x38/+0x3c the driver's call-back and
+  `$gp`; Device +0x4c is a request record, +0xac/+0xb0 the descriptor buffer, +0xb8/+0xbc
+  /+0xc0 the report descriptor records.
+
+### 989NOMID
+
+- 492 of 521, unchanged. One change kept: the nine `static` helpers that hold repeated
+  code (`restore_edges`, `save_edges`, `start_core_transfer`, `release_stream_voice`,
+  `setup_stream_voice`, `align_loop_point`, `stream_header_read`, `stream_data_read`,
+  `free_movie_voices`) are now `static __inline__`. No match was gained or lost
+  (`scratch/cmp18a.log`), but the functions that use them come out much closer to
+  retail's size: `func_14440` 4,320 bytes (retail 4,460; was 1,136), `func_16460`
+  1,728 (1,848; was 1,040), `func_13964` 1,000 (1,172; was 428), `func_11B54` 920 (936;
+  was 416), `func_15838` 872 (864; was 400), `snd_InitMovieSoundEx` 808 (828; was 676).
+  Retail probably had these as inline functions or macros, so writing them back by hand
+  may not be needed. `func_10D7C` and `func_0254C` did not change size (their repeated
+  code is not one of these helpers). The copy before the change is
+  `build/iop_audio/scratch/snd989_before18.c`.
+- Nothing else in 989NOMID was attempted in this pass.
+
+### `match.py` without `-msoft-float` (step 3, tested, not adopted)
+
+- `match.py` has a new opt-in switch: `MATCH_FLOAT=none` drops `-msoft-float` for every
+  compile; the default is unchanged. Run with it (`scratch/rm18_nofloat.log`), the
+  whole-file rebuild of LIBSD no longer matches (`LIBSD: linked .text content mismatch`)
+  and the run stops there; with the default it gives the known 146 exact functions
+  (`scratch/rm18_soft.log`). So LIBSD as written needs `-msoft-float` (or Copilot's
+  source compensates for it); which functions change was not narrowed down. The
+  machine-draft pass was not rerun.
+
+### Helper scripts added (`build/iop_drivers/scratch18/`)
+
+(This section was cut short by an earlier edit; the text that follows it, from "Byte-match
+check for the audio modules", is the general check reference.) `ed.py FILE EDITS` is the
+guarded edit helper: EDITS holds blocks of OLD text, NEW text and an end marker; each OLD
+must occur exactly once, nothing is written unless every block applies, and the written size
+is checked. `ud.sh NAME...` prints USBD's differing lines. The other files there are
+scratch of the eighteenth pass and are not documented.
+
+
+Byte-match check for the audio modules, inside WSL (about 90 seconds):
+
+    wsl -e bash /mnt/d/Claude/syphon-filter-omega-strain-decomp/iop_audio/run_match.sh
+
+It needs `build/iop_audio/iop281/` (IOP GCC 2.8.1 `cc1` and `iop-as`), `.tools/eegcc/ee-gcc2.9-991111`,
+`cpp` / `mips-linux-gnu-ld` / `mips-linux-gnu-objdump` from the WSL distro, and pyelftools in
+`build/iop_audio/pydeps`. `iop_ld.sh` and `fix_symtab.py` repair the symbol table that `iop-as`
+writes so the WSL linker accepts it. The run ends with `Lost exact matches` only if something
+required stopped matching; `lg_scale` is reported as `different` but is not in the required list.
+
+989NOMID hand-written source (needs `.tools/iopgcc-prodg/2.0/cc12952.exe`):
+
+    wsl -e bash build/iop_audio/scratch/ns.sh [-d NAME]
+    wsl -e bash build/iop_audio/scratch/nq.sh            (the same, printing only what is not exact)
+    wsl -e bash build/iop_audio/scratch/todo.sh          (full refresh: check, [not matched] markers, linked check, counts in this file)
+    wsl -e bash build/iop_audio/scratch/pv.sh "NAME|NAME" 0 3   (put scratch/new.c into snd989.c, try -D V=0..3)
+    wsl -e bash build/iop_audio/scratch/pd.sh NAME...    (differing words of the named functions; SIDE=1 for side by side)
+    bash build/iop_audio/scratch/left.sh 40              (what is unmatched, smallest first, from the last todo.sh run)
+    wsl -e bash build/iop_audio/scratch/nv.sh FILE 0 5   (tries -D V=0..5 variants of a one-function test file)
+
+Expected last line of `ns.sh` after the seventeenth pass: `492/521 functions exact, 82744 bytes` (then the count of unchecked relocation targets). After adding functions run `python3 fix_externs.py snd989.c` in `nomid989/` first.
+
+With `-d NAME`, `try_match.py` also lists each differing word and why (opcode, relocation type or
+target address).
+
+Fast loop for single LGAUD functions (about 8 seconds):
+
+    wsl -e bash build/iop_audio/scratch/t.sh --known -d NAME     (wraps iop_audio/lg_try.py)
+    wsl -e bash build/iop_audio/scratch/d.sh NAME                (wraps iop_audio/lg_diff.py)
+
+Match check for a hand-written driver source, inside WSL (a few seconds):
+
+    wsl -e bash build/iop_audio/scratch/m.sh SIO2MAN iop_drivers/SIO2MAN/sio2man.c [-d NAME]
+    wsl -e bash build/iop_audio/scratch/m.sh SIO2D iop_drivers/SIO2D/sio2d.c --flags "-O0" --as-flags "-O2"
+    wsl -e bash build/iop_audio/scratch/m.sh DBCMAN iop_drivers/DBCMAN/dbcman.c --as-flags "-O2"
+    wsl -e bash build/iop_audio/scratch/m.sh DS2U_S1 iop_drivers/DS2U_S1/ds2u_s1.c
+    wsl -e bash build/iop_audio/scratch/m.sh MC2_S1 iop_drivers/MC2_S1/mc2_s1.c --as-flags "-O2"
+    wsl -e bash build/iop_audio/scratch/m.sh USBKB iop_drivers/USBKB/usbkb.c --as-flags "-O2"
+    wsl -e bash build/iop_audio/scratch/lk.sh MODULE SOURCE [same options]     (linked whole-module check)
+
+Helper scripts for these modules, all in `build/iop_audio/scratch/` (run with `wsl -e bash`):
+`dm.sh` (DBCMAN, only what is not exact), `dd.sh NAME` / `ds.sh NAME...` / `mc.sh NAME...`
+(side-by-side differing lines of a function in DBCMAN / DS2U_S1 / MC2_S1; `N=` lines, `X=`
+extra options), `sv.sh MODULE "NAME|NAME" FIRST LAST [MACRO]` (compile with `-D W=FIRST..LAST`
+and print each function's result: write alternatives as `#if W == 1 ... #else ... #endif` and
+remove them afterwards), `da.sh MODULE NAME...` (retail disassembly of a function), and
+`bgrun.sh LOG CMD...` for jobs longer than a tool call (start it hidden with
+`Start-Process -WindowStyle Hidden wsl -ArgumentList '-e bash .../bgrun.sh LOG CMD'`).
+
+which runs `iop_drivers/tools/try_match.py`. The function addresses come from
+`<MODULE>.functions.txt`; `/* @0xADDR name */` notes in the source place data objects.
+
+Machine drafts:
+
+    python iop_drivers/extract_irx.py          extract the modules to build/iop_drivers/irx
+    python iop_drivers/tools/run_all.py [MODULE ...]
+
+`run_all.py` needs capstone, pyelftools and m2c; they are not installed on this PC (the drafts
+were generated in the agent's cloud workspace with the same scripts). A `names.json` beside a
+module's `.c` file renames functions and data on the next run. The annotated disassembly goes to
+`build/iop_drivers/asm/<MODULE>.s` (ignored by git). `tools/imports.json` holds the import names by
+library and ordinal, taken from the open-source ps2sdk headers.
+
+`check.ps1` is Copilot's older behavioural check (MSVC build of `recovered.c` plus `verify.py`).
+It was not rerun on 20 December.
+
+## Nineteenth pass (20 December, afternoon)
+
+State found at the start (`verify_all.sh`, `scratch/verify21.log`, before any change):
+989NOMID 492/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26,
+USBKB 24/24, USBD 111/120: exactly the handed-over counts. Final rerun:
+`scratch/verify22.log` (same eight counts except 989NOMID 494 of 521, plus CDVDFSV 14 of 47).
+`verify_all.sh` now also runs the CDVDFSV linked check.
+
+### 989NOMID: 492 -> 494 of 521 matched linked (84,544 bytes)
+
+- **`func_15838` matched** (the SPU transfer thread). The per-core block is written out twice
+  with the core number as a constant; the `start_core_transfer` inline helper is gone. An
+  inline function gives other code: retail addresses `TRANSFERS[1]` and
+  `spu_dma_in_use[1]` as fixed addresses (`%lo(D_1E360)`), and both blocks share one
+  `state` on the stack.
+- **`func_11B54` matched** (stream tear-down). The voice release is written out at its three
+  sites (the `release_stream_voice` helper is gone). What decided it: the SPU voice number
+  `sd = core | (number << 1)` is a block-local variable at each site while `voice`, `core`
+  and `number` are the function's own; the second channel walk is
+  `if (HANDLER_NEXT_UP(h) != 0) { channel = HANDLER_NEXT_UP(h); do { ... } while (channel); }`
+  (the two loads merge; retail's `lw a1 / move s2,a1` comes from that).
+- **Corrections found by these matches:**
+  - `func_15838`: when a core's queue yields nothing, retail only clears that core's busy
+    flag; it does NOT install the transfer-done handler or call `func_15B98`. The old helper
+    did both unconditionally.
+  - `func_17170` is called with two arguments: the list and bit 12 of the stream's flags
+    (read unsigned). The second is unused; the definition now takes it.
+  - `func_11B54`: the voice word is tested against -1 once and the SPU switches get the
+    value computed from it; the earlier reading recomputed `*voice / 24` from memory.
+- Tried and left with notes:
+  - `snd_InitMovieSoundEx` (836 against 828 bytes, 100 words): the busy wait now matches
+    retail (it counts in `movie_dma_channel` itself, from the -1 it holds, compared signed;
+    a `waited` flag is set on the first wait); `func_18A58` gets the group unnarrowed.
+    Left: retail forms the address of `D_1D9C0` once before the `spu_size` test. Readings
+    corrected: the wait loop leaves 1000 (not 999) in `movie_dma_channel`; the group is
+    not cast to a byte.
+  - `func_13964` (1136 against 1172 bytes): rewritten with the edge save in place (the
+    `save_edges` helper is gone), the stream's 0x400 test before the buffer's 0x100 test,
+    and the buffer number as an index 0/1. Left: register choice and how `channel + 0x14`
+    is formed (note in the source).
+- Helpers left in `snd989.c`: `restore_edges`, `setup_stream_voice`, `align_loop_point`,
+  `stream_header_read`, `stream_data_read`, `free_movie_voices` (all `static __inline__`).
+  The lesson of this pass: where retail repeats code, write it out in place; an inline
+  function keeps its locals separate and keeps array indices as register arithmetic.
+
+### USBD
+
+- No change (111 of 120). `func_04A34`: two more spellings of the done-function call tried
+  (the field read at the call in either branch); still 2 words. Reverted.
+
+### CDVDFSV begun (`iop_drivers/CDVDFSV/cdvdfsv.c`): 14 of 47 matched linked
+
+- Module name for the tools is `IOPRP280/CDVDFSV` (the IRX is
+  `build/iop_drivers/irx/IOPRP280/CDVDFSV`):
+  `m.sh IOPRP280/CDVDFSV iop_drivers/CDVDFSV/cdvdfsv.c` -> `14/21 functions exact, 1884
+  bytes`; `lk.sh IOPRP280/CDVDFSV iop_drivers/CDVDFSV/cdvdfsv.c` -> `14 of 47 functions
+  (1884 bytes) matched linked`, `.text` identical with 17,140 bytes of filler, 1 jump table
+  identical. `sv.sh` cannot be used for it (it builds the IRX path from the folder name):
+  run `MOD=IOPRP280/CDVDFSV SRC=iop_drivers/CDVDFSV/cdvdfsv.c AF=-g bash build/iop_audio/scratch/dv.sh "NAME" FIRST LAST`.
+- Toolchain: `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g` (the defaults).
+- Matched: the S-command handlers `func_03408`, `func_03430`, `func_03528`, `func_03570`,
+  `func_036D8`, `func_03790`, `func_0382C`, `func_03860`, `func_03750` (an N handler), the S
+  dispatcher `func_03D14`, the call-back thread `func_03FA0` and the three RPC threads
+  `func_04070`, `func_04148`, `func_041C0`. `func_036D8` matched once its result and reply
+  were byte arrays (retail copies them with unaligned moves).
+- Not matched (7), notes in the source: the six retry handlers `func_03458`, `func_034C0`
+  (7 words, the two saved registers exchanged), `func_0359C`, `func_03600`, `func_03674`,
+  `func_037B8` (4 words, prologue order only), and the N dispatcher `func_03938` (7 words,
+  all in case 19: how the constant 1 is compared).
+- Not written: 26 functions, among them the read paths `func_01BE8`, `func_02760`,
+  `func_02A10`, `func_032A8`, `func_00D54`, `func_018FC`, the init function and the
+  servers `func_0063C`, `func_00754`, `func_030D8`. CDVDMAN not started.
+
+#### CDVDFSV RPC facts for the port
+
+From matched code (`func_04070`, `func_04148`, `func_041C0`, `func_03D14`, the handlers):
+
+- Servers and their functions: thread A: **0x80000592** (`func_0063C`, buffer 0x6278),
+  **0x8000059A** (`func_030D8`, buffer 0x63b8), **0x80000593** (S commands, `func_03D14`,
+  buffer 0x5a68); thread B: **0x8000059C** (also `func_030D8`, same buffer 0x63b8);
+  thread C: **0x80000597** (`func_00754`, buffer 0x6288), **0x80000595** (N commands,
+  `func_03938`, buffer 0x5e78). No cancel functions. (Buffer sizes are not known from
+  this; the gaps between the buffers are 0x410, 0x400, 0x10, 0x130.)
+- **S commands (0x80000593)**: the reply is always the 0x40-byte record at 0x5660; word 0 is
+  the result. Every handler gets (request data, request size, reply). By number:
+  1 `sceCdReadClock` (clock at reply +4), 3 `sceCdGetDiskType`, 4 `sceCdGetError`,
+  5 `sceCdTrayReq(request word 0)` (status word at +4), 6 `sceCdRI` (+4 status word, +8 the
+  8 id bytes), 11 `sceCdApplySCmd(byte 0 = command, request +4 = input, halfword 2 =
+  input length)` (the reply is the 16 output bytes, no result word), 12 `sceCdStatus`,
+  21 `sceCdCtrlADout(word 0)` (+4 status), 22 `func_00708` (not written), 26 `sceCdRM`
+  (as 6), 33 `sceCdPowerOff` (+4 status), 34 `sceCdMmode(word 0)` - only when the request
+  is exactly 4 bytes or its byte 4 is 0, otherwise the reply is left as it was, 35
+  `sceCdChangeThreadPriority(word 0)`, 37 `sceCdSetTimeout(word 0, word 1)`, 39
+  `sceCdReadDvdDualInfo` (+4 on-dual flag, +8 layer-1 start). Any other number: result 0.
+  Handlers 1, 5, 6, 21, 26, 33 first wait on CDVDMAN's event flag (bit 1) and retry while
+  the result is 0, at most four calls in all. A flag at 0x5150 is 1 while an S command runs.
+- **N commands (0x80000595)**, from `func_03938` (read, NOT MATCHED by 7 words in case 19
+  only, so the rest is as good as matched but not counted): reply at 0x5620, word 0 the
+  result. The function number is passed to CDVDMAN with `sceCdSC(-10, &fno)` for the
+  duration and set back to 0 after. 1 and 19 read (`func_01BE8`), 2 `func_02A10`, 4
+  `func_032A8`, 5 seek to request word 0 then `sceCdSync(6)`, 6 standby and 7 stop (each
+  then `sceCdSync(4)`), 8 pause then `sceCdSync(6)`, 9 / 10 devctl 0x4396 / 0x4398 on
+  "cdrom_stm0:" with the request as argument (4-byte reply; 0 on error), 12
+  `sceCdApplyNCmd` then `sceCdSync(2)`, 13 `func_0091C`, 14 drive-ready test `func_03890`,
+  15 `func_02760`; others: result 0.
+- **Call-back to the EE** (`func_03FA0`): [CORRECTED in the twenty-second pass: the
+  mask 4 it waits for is set by CDVDMAN only on the power-off interrupt, not at command
+  end; see RPC fact 26] after every CDVDMAN command end (event bit 4)
+  the module sends SIF command **0x80000012** with a 16-byte packet (contents not filled
+  in by this function) unless call-backs are disabled (flag 0x5144); it retries every 500
+  us while the SIF command queue is full and waits for the DMA to finish.
+
+### Housekeeping
+
+- Snapshots taken: `drivers-20261220-1345.zip` (before the first edit) and
+  `drivers-20261220-1410.zip`, plus a final one at the end of the pass.
+- Scratch of this pass: `build/iop_drivers/scratch19/` (edit specs and `cut.py FILE START
+  END`, a guarded cut: both markers must occur once; deletes from START up to END).
+
+## Twentieth pass (20 December, afternoon): CDVDFSV read paths and servers, CDVDMAN directory cache read
+
+State found at the start (`verify_all.sh`, `scratch/verify23.log`, before any change):
+989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26,
+USBKB 24/24, USBD 111/120, CDVDFSV 14 of 47: exactly the handed-over counts. Final rerun:
+`scratch/verify24.log` (see "Where the twentieth pass stopped").
+
+### CDVDFSV (`iop_drivers/CDVDFSV/cdvdfsv.c`): 14 -> 23 of 47 matched linked (4208 bytes)
+
+- Newly written and matched (linked check, `lk.sh IOPRP280/CDVDFSV ...`):
+  `func_0063C` (server 0x80000592, sceCdInit), `func_00708` (S command 22, sceCdBreak),
+  `func_00754` (server 0x80000597, file search), `func_008C8` (read time-out alarm),
+  `func_00AB4` (byte unscrambler), `func_00B00` (interrupt handler), `func_00B28` (sector-ID
+  check), `func_018FC` (short read into the IOP buffer), `func_03890` (N command 14, drive
+  ready test).
+- Newly written, NOT MATCHED (each carries a `NOT MATCHED:` note with the exact difference):
+  - `func_01BE8` (N commands 1 and 19, the read to EE memory): 5 words, prologue order only
+    (retail stores the two zero-initialised locals before the two raw-sector-size words).
+  - `func_030D8` (servers 0x8000059A/0x8000059C, drive ready): 460 bytes against 464; one
+    lui: retail's case 8 loads the status-register address itself instead of sharing the
+    lui held in the branch delay slot.
+  - `func_0091C` (N command 13, sceCdRE): 404 against 408; retail keeps a second copy of
+    the request pointer (`move s0,s1`) that this compiler folds away.
+  - `func_032A8` (N command 4, sceCdGetToc): 340 against 352; only the order of the
+    compare tree of the disc-type switch.
+- Total now: 34 of 47 written, 23 matched, 11 not matched (the 7 from the nineteenth pass
+  are unchanged). Not written: `func_00000`, `func_00100` (export 0), `func_00268`,
+  `func_0033C`, `cdvdfsv_export4`, `func_004D0`, `sceCdChangeThreadPriority`,
+  `func_00D54` (the streamed middle part of a read; read in full, see the RPC facts, not
+  written), `func_02568`, `func_02760` (N 15), `func_02A10` (N 2), `func_04270`,
+  `func_046A0`.
+- What decided matches (IOP GCC 2.8.1, `iop-as -g`):
+  - A value read from a byte register and kept in a variable: retail's `lbu` + `andi`
+    comes from an `int` variable (`s32 type = *(volatile u8 *)...`); a `u8` variable loads
+    straight into the saved register. The opposite in `func_030D8`'s case 8: there the
+    result must be a `u8` (an `int` adds an `andi`).
+  - The unscrambler's right shift is unsigned in retail: `(u32)value >> (8 - shift)`.
+  - A module variable that the code stores into at an offset (`read_mode+1`) must be
+    DEFINED with an initialiser in this file (`CdRMode read_mode = { 0 };`). Declared
+    `extern`, `static` or as a plain (common) definition, `iop-as -g` puts a `nop` after a
+    load whose register the store uses; with a defined symbol it does not (checked with a
+    three-line assembler test).
+  - Stack slots of spilled variables follow their declaration order; addressable locals
+    come first in declaration order.
+  - Loop pointers and counters that retail steps in their own registers come from writing
+    the sector as `lsn + i` and the bytes as `buffer[i * size + n]` (the compiler makes the
+    stepped copies).
+  - Fields of the CDVDMAN record at `D_05358` that retail reads twice, or keeps out of a
+    delay slot, need volatile accesses (`func_00B28`, `func_018FC`).
+  - Identical failure exits written out at each site (the compiler shares them by
+    cross-jumping), not one `goto fail` label.
+- `build/iop_drivers/scratch20/`: edit specs (`eN.txt`, for `scratch18/ed.py`),
+  `pickw.py FILE N` (keeps the `W == N` branch of each `#if W == k` block; only plain
+  `#if W == k` / `#elif W == k` / `#else` forms), `cs.sh SOURCE FUNC [-D...]` (cc1's
+  assembly of one function), disassembly dumps `d1be8.s`, `d0d54.s`, `d9a90.s`.
+
+### Corrections to earlier readings
+
+- The nineteenth pass declared the CDVDFSV debug print as `printf` only; the module calls
+  both `printf` (stdio) and `Kprintf` (sysmem): `func_030D8`, `func_008C8`, `func_018FC`
+  and the first two prints of `func_01BE8` use `Kprintf`.
+- The extern prototypes the nineteenth pass gave `func_01BE8`, `func_0091C`, `func_032A8`,
+  `func_0063C`, `func_00754` and `func_030D8` were guesses; they are replaced by the
+  definitions (`func_01BE8` takes request, size, reply, is_dvd, arg4, arg5, as the N
+  dispatcher passes them; `func_0091C` and `func_032A8` take request, size, reply).
+- 0x5340 (`callback_event`) is CDVDMAN's event flag; `func_030D8` also fetches it with
+  `sceCdSC(-11)` and waits on its bit 0.
+## RPC facts for the port
+
+Each fact says where it comes from: **[matched]** = code that is byte-identical in the linked
+check; **[unmatched]** = hand-written code that does not match yet (the difference is small and
+noted in the source, but it is still an unverified reading); **[disassembly]** = read from the
+retail disassembly only, no C written. The nineteenth pass's list ("CDVDFSV RPC facts for the
+port", above) stays valid; these add to it.
+
+CDVDFSV:
+
+1. **0x80000592, sceCdInit** [matched, `func_0063C`]: `sceCdInit(request word 0)`, the
+   spindle override (0x5140) set to -1; reply 12 bytes at 0x5360: word 0 = 1, word 1 =
+   0x223 (module version halfword), word 2 = what `sceCdSC(-9)` returns.
+2. **0x80000597, file search** [matched, `func_00754`]: the request starts with the 0x24-byte
+   file record (sceCdlFILE: lsn, size, name[16], date[8], flag word), then the path. By
+   request size:
+   - 0x12c: path at +0x24, EE address of the caller's record at +0x124, layer at +0x128;
+     `sceCdLayerSearchFile(record, path, layer)`.
+   - 0x128: path at +0x24, EE address at +0x124; prints a warning (always) and calls
+     `sceCdSearchFile(record, path)`.
+   - other sizes: path at +0x20, EE address at +0x120; another warning; `sceCdSearchFile`;
+     only 0x20 bytes go back.
+   - Then the first 0x24 (or 0x20) bytes **of the request buffer itself** go to the EE
+     address by one SIF DMA (retried every 500 us until queued; not waited for). So the EE
+     gets whatever CDVDMAN wrote into the record; when nothing is found the record is not
+     written and the EE gets back the bytes it sent. Reply 4 bytes at 0x55f8: word 0 = the
+     search result (1 found, 0 not). Function number 0xff is passed to CDVDMAN with
+     `sceCdSC(-10)` for the duration, then 0.
+3. **0x8000059A / 0x8000059C, drive ready** [matched, `func_030D8`, twenty-first pass;
+   unchanged]: request word 0 the mode; reply 4 bytes at 0x5610:
+   - mode 0: blocks until ready, then 2. Ready = status register 0xBF402005 & 0xC0 == 0x40,
+     `sceCdSC(-3)` returns 0 and the disc-type register 0xBF40200F is not 1..4. Between
+     tries `DelayThread(2000)` and a wait on bit 0 of CDVDMAN's event flag.
+   - mode 8: the raw status byte 0xBF402005.
+   - other modes: 2 if ready by the first two tests (no disc-type test), else 6.
+4. **N 14** [matched, `func_03890`]: as "other modes" plus `sceCdSC(-12)` non-zero and the
+   disc type not 1..4: 2 ready, else 6.
+5. **S 22** [matched, `func_00708`]: `sceCdBreak()`; reply word 0 = 1 always.
+6. **N 1 and N 19, read to EE memory** [matched, `func_01BE8`, twenty-first pass;
+   unchanged]. Request words: 0 lsn, 1 sector count, 2 EE buffer, 3 the mode
+   (try count, spindle, data pattern, pad), 4 EE address of a 0x90-byte status block,
+   5 EE address of a 4-byte progress word, 6 passed down when the dispatcher's last
+   argument is set (N 19).
+   - CD: the drive always reads 2340-byte raw sectors (the mode's pattern byte is set to
+     2); bytes delivered per sector: 2048 (pattern 0 or above 2), 2328 (1) or 2340 (2); for
+     2048 and 2328 the 12 header bytes of each raw sector are skipped.
+   - DVD: `sceCdSC(-0x16)` must be non-zero, else error 0xfe (`sceCdSC(-2)`) and nothing
+     is read; the lsn becomes `sceCdSC(-0x17, &lsn)` and is **written back to request
+     word 0**; pattern 0, 2048 bytes per sector.
+   - The spindle override (0x5140), when not -1, replaces the mode's spindle byte (again
+     before each middle chunk); set back to -1 at the end.
+   - The EE buffer is split into head (bytes up to the first 64-byte boundary), an aligned
+     middle, and tail. Head and tail are read into the IOP buffer (at most 2 sectors each)
+     and copied into the status block; **the module never writes head or tail bytes into
+     EE memory itself**.
+   - The middle goes straight to the EE buffer by SIF DMA in chunks (see 8): at most 64
+     sectors; a chunk that would exceed 64 sectors is cut at the next 16-sector boundary
+     when the start is not 16-aligned (and the sector size is a multiple of 16); one more
+     sector is read when the chunk starts inside a sector; never past lsn + count.
+   - After each middle chunk the bytes done so far go to the progress word (SIF DMA, 4
+     bytes from 0x5608).
+   - At the end: the status block (0x90 bytes from 0x5370) to request word 4's address and
+     the progress word again; the module waits for the transfer. Block: word 0 head bytes,
+     word 1 tail bytes, word 2 EE address of the head (the buffer), word 3 EE address of
+     the tail (buffer + head + middle), 0x10..0x4f head data, 0x50..0x8f tail data. The
+     EE library copies these into place.
+   - Reply: word 0 = bytes done.
+   - Failures: a failed head read zeroes the head, tail and middle sizes; a failed middle
+     or tail read zeroes only the middle size (head and tail sizes still reported). In the
+     DVD error case the bytes-done variable is never set: the progress word and the reply
+     carry stale stack contents (retail behaviour).
+7. **Short reads into the IOP buffer** [matched, `func_018FC`, `func_00B28`, `func_008C8`]:
+   `sceCdRead0` (CD) or `sceCdRV` (DVD), a time-out alarm of (ms from `sceCdSC(-15)`) ×
+   36864 ticks (on expiry: print, ms to `sceCdSC(-0x12)`, `sceCdBreak`), `sceCdSync(5)`.
+   Sector IDs are checked (CD: header position bytes via `sceCdPosToInt`; DVD: ID bytes
+   1..3 minus 0x30000, layer-1 sectors offset by the layer-1 start). On a mismatch, when
+   checking was asked for, re-reads at lsn moved 48, 32, 16 sectors (forward below lsn
+   0x30, else back), at most five rounds. Drive error or refused command: returns 0 (error
+   0xfd set when the drive reported none).
+8. **Middle part of a read** [CHANGED to matched in the twenty-fourth pass, `func_00D54`;
+   was disassembly only; two details CORRECTED, marked below]: the read is started once
+   for the whole chunk (`sceCdRead0` / `sceCdRV` with a block size of min(16, count)
+   sectors and `func_00B00` as the per-block interrupt handler); CDVDMAN's state +0xc0 is
+   1 for the duration. 16-sector blocks land by DMA on IOP channel 3 in the IOP buffer at
+   +0x1248 (MADR there, also stored at state +0xa8; BCR = (count × the halfword at
+   +0xa6) << 16 | the halfword at +0xa4; CHCR 0x41000200); `func_00B00` sets event bit
+   0x20 for each block. Each block is checked (sector IDs, `func_00B28`) and sent on,
+   then waited for: CD 2340-byte reads as one SIF DMA (with an offset, first compacted in
+   the IOP buffer at +0x924, the block's last raw sector kept at +0 for the next block);
+   cut-out sectors (2048/2328) from a sector boundary as a chain of one SIF DMA descriptor
+   per sector (source = raw sector + 12, destination = EE address + sector × size;
+   descriptors at 0x51d0, up to 16); cut-out sectors from inside a sector compacted with
+   `func_04270` and sent as one transfer. Then, for every block but the last, the DMA for
+   the next block is set up and **(CORRECTED) the progress word gets sector size × the
+   NEXT block's sector count** and is sent (not waited for); on the last block interrupt
+   line 0x23 is disabled instead. So the progress word runs one block ahead of the data.
+   **(CORRECTED) Recovery**: a failed ID check (when checking is asked for) or CDVDMAN's
+   abort halfword (+0xc2; it also sets the mode's spindle byte to 0x10 and treats the
+   drive error as 0 for this round: CDVDFSV's local copy, NOT CDVDMAN's error byte, see
+   fact 50) restarts the whole chunk after three 16-sector reads at lsn + 0x60 + 48,
+   32, 16 (below lsn 0x60) or lsn - 48, 32, 16; a counter of rounds stops at 5: the
+   pass after the fifth round start returns 0 (error 0xfd) even when it succeeded. A
+   drive error or a refused command returns 0. `func_04270` is a hand-written assembler
+   copy routine (memcpy that returns the size; see the twenty-fourth pass).
+9. **N 13, sceCdRE** [matched, `func_0091C`, twenty-first pass; unchanged]: request words 0 lsn, 1 count,
+   2 buffer address, mode at +0xc, word 5 EE address of the progress word. While
+   `sceCdSync(1)` says busy, `sceCdGetReadPos()` is sent to the progress word every 8 ms.
+   **The reply is not written** (the N reply buffer keeps its earlier contents).
+10. **N 4, TOC** [matched, `func_032A8`, twenty-first pass; unchanged]: `sceCdGetToc`
+    into the IOP buffer, then **0x810 bytes** of it to the EE address in request word 0
+    (waited for). Reply word 0 = sceCdGetToc's result, word 1 = 1 when the disc-type
+    register is 0x14, 0xfc or 0xfe, else 0.
+
+More CDVDFSV facts (twenty-first pass):
+
+16. **N 15, chain read** [unmatched, `func_02760`; `func_02568` unmatched by 2 words]: up to
+    0x40 entries of 12 bytes (lsn, count, buffer) from the request start, ended by any word
+    -1; mode at +0x30c, EE address of a progress word at +0x310. Buffer bit 0 set = IOP
+    memory (`sceCdRE` into buffer & ~1, then `sceCdSync(0)`, success when `sceCdGetError()`
+    is 0); else EE memory, read by `func_02568` straight to the buffer in chunks of at most
+    16 sectors with no head/tail split (so no alignment fix-up). After each entry the progress
+    word (from 0) gets count x sector size (by the mode's pattern: 2048/2328/2340) and is
+    sent and waited for. The first failure stops the chain. No reply is written.
+17. **Module start, threads** [matched, `func_00100`, `func_00268`, `func_0033C`,
+    `func_004D0`, `sceCdChangeThreadPriority`]: priority from the "thpri=N" argument
+    (default 0x51; outside 9..0x7b -> 0x51 with a warning; 9 -> 10). The start thread runs
+    at priority - 1 with 0x800 bytes of stack and becomes the call-back thread; RPC thread
+    A (0x80000592/59A/593) and C (0x80000597/595) have 0x1900 bytes of stack, B (0x8000059C)
+    0x800, all at the priority. With boot mode 3 bit 1 set the module prints "No cdvd
+    driver" and does not start. Export 5 (`sceCdChangeThreadPriority`, also S command 35):
+    -403 outside 9..0x7b, else the caller to 8, call-back thread to p - 1, RPC threads to p,
+    result 0. Export 4 returns the address of the debug level when called with 0x80.
+    Unload is refused while an N or S command runs.
+
+CDVDMAN, how a file-search record is built [all of 11-15 matched since the twenty-second
+pass: `sceCdLayerSearchFile`, `sceCdSearchFile`, `func_0A578`, `func_0A61C`, `func_0A05C`;
+the path walk `func_09A90` and the path-table load `func_0A07C` matched in the
+twenty-sixth pass (fact 12 extended, fact 51 new)]:
+
+11. [matched] `sceCdSearchFile(file, path)` is `sceCdLayerSearchFile(file, path, 0)`. It
+    returns 0 at once when another search runs (bit 0 of event flag 0xd27c is taken with
+    PollEventFlag in clear mode; -421 = not set; set again at the end); the path is copied
+    (at most 0x3ff characters) to a module buffer; **spindle_mode (0xd12c) is set to 1 for
+    the search's reads** (new); the search is `func_09A90(file, copy, layer)`.
+12. The path must start with `\`; each directory component is looked up in the path table
+    (at most 0x80 entries of 0x2c bytes; parent number and exact `strcmp` of the name), at
+    most 8 levels. [lookup matched, `func_0A578`: an entry with parent 0 ends the table;
+    the result is the ISO directory number, index + 1, or -1; record: +0 parent, +4 lsn,
+    +8 name]
+    [path walk matched, `func_09A90`, twenty-sixth pass; adds:] the walk starts at
+    directory 1 and the leading backslash yields an empty first component, which is looked
+    up under directory 1 (the root's own path-table record, whose name is empty); so the
+    root counts as one of the 8 levels: a file can be at most 6 directories below the root (\A\B\C\D\E\F\FILE; one more level gives the level error).
+    Everything after the last backslash is the file name (any characters, ";1" kept). A
+    directory not found prints "dir was not found" and returns 0; 7 directories (8 look-ups) print
+    "path level (8) error" and return 0. The path table is reloaded (`func_0A07C`) when
+    the layer differs from the loaded table's (0xd260), when none is loaded (0xd264 0) or
+    when `func_06654(0)` reports a tray/media change; otherwise the loaded table is used
+    ("cache dir data used"). Then the directory is put in the cache (fact 13) and its
+    entries compared (fact 15); the first match is copied whole into the record, and for
+    a non-zero layer the layer-1 start is added to its lsn.
+13. [matched, `func_0A61C`, twenty-second pass; was unmatched C] **The directory cache
+    reads exactly one 0x800-byte sector**: the directory's first
+    sector (the path-table lsn, plus the layer-1 start when layer is non-zero), read by one
+    1-sector call (`func_0AA38(1, lsn, buffer, layer)`: the layer is passed on as a fourth
+    argument, which the earlier reading missed). Later sectors of a directory larger than
+    one sector are not followed. At most 0x40 records are cached; parsing stops at a
+    record-length byte of 0 or the end of the sector. The cache is reused when the same
+    directory number is asked for again (the layer is not part of the cache key).
+14. [matched, `func_0A61C`] Each cached entry is 0x24 bytes (sceCdlFILE layout):
+    - +0x00 lsn: the record's little-endian extent (record +2); +0x04 size: its
+      little-endian data length (record +0xa);
+    - +0x08 name: entry 0 is ".", entry 1 "..", others the identifier copied with its full
+      length (record +0x20), **including the ";1" version**, then a 0 byte. The length is not
+      limited to the 16-byte field (a longer identifier runs into the date and flag
+      fields). Bytes after the 0 keep what the entry held before.
+    - +0x18: **never written** (stays as before; 0 in a fresh cache).
+    - +0x19 second, +0x1a minute, +0x1b hour, +0x1c day, +0x1d month (record bytes 0x17,
+      0x16, 0x15, 0x14, 0x13); +0x1e/+0x1f the year (record byte 0x12 + 1900) as a
+      little-endian halfword.
+    - +0x20 flag: the record's file-flags byte (record +0x19) as a 32-bit word.
+    - After the last entry (when fewer than 0x40) the next entry's first name byte is 0.
+15. [compare matched, `func_0A05C`] The file is found by comparing **only the first 12 characters** (`strncmp(..., 12)`) of
+    the cached name with the wanted name (which keeps any ";1" the caller wrote). The
+    whole 0x24-byte entry is copied into the caller's record; when layer is non-zero the
+    layer-1 start is added to the record's lsn. Result 1; 0 when not found.
+
+CDVDMAN, more facts (twenty-second pass; numbering continues after CDVDFSV's 16-17):
+
+18. **`sceCdSC` (export 50)** [matched], by code:
+    - -9: returns 0x223 (the halfword at 0xd024). So the third word of CDVDFSV's init reply
+      (fact 1) is **0x223**.
+    - -10: `*param` non-zero: **waits for bit 0 of event flag 0xd284 and clears it** (only
+      one EE N command at a time: a second caller blocks until the first passes 0);
+      `*param` 0: sets the bit again. The value is stored (0xd1d8) and returned; printed
+      as "EE_ncmd_working code=" at debug level 2.
+    - -0x16: returns `func_04238()` (DVD dual-layer information read; disassembly only:
+      it returns 1 at once in interrupt context, and stores the layer-1 start). CDVDFSV
+      refuses DVD reads when this is 0 (fact 6).
+    - -0x17: returns `func_04398(*param)` (the lsn moved for layer 1; not written).
+    - -3: returns the driver state's word at +0x10 (0x1a5b0) - the "not ready" word that
+      `sceCdDiskReady` tests.
+    - -2: sets the error byte (0x1a5a1) to `*param`'s low byte and returns it.
+    - -15: returns the read time-out in ms (default 15000); -0x12: stores `*param` in the
+      state's word at +0x80 (CDVDFSV writes the time-out there on expiry); -17 returns
+      another value (default 5000).
+    - -12: disc type 0x14 counts as media 2, 0x10..0x13 and 0xfd as media 1, any other
+      type returns 0; returns 1 when the media the boot mode allows (0xd1dc) is that one or
+      0xff, else 0. -13 sets that word from boot mode 4's first byte (0..2 -> 0xff, 3 ->
+      0) and returns 1. (CDVDFSV's N 14 uses -12, fact 4.)
+    - -11: returns CDVDMAN's event flag (0xd288). -14 / -16: `*param` = address of the
+      driver state (0x1a5a0) / of the debug level, return 0xff. -8: stores `*param` at
+      0xd130, returns 1. -4, -25, -26: return words 0xd1d4, 0xd274, 0xd294 (-26 also
+      writes 0xd2a8, the power-off call-back, to `*param`).
+    - any other code: `*param` = the error byte; unless the code is -1 it is stored at
+      state +0x0c; returns state +0x0c.
+19. **`sceCdGetError`** [matched]: returns the error byte at 0x1a5a1 (`sceCdSC(-2)` sets
+    it). **`sceCdGetDiskType`** [matched]: returns the byte register 0xbf40200f.
+20. **`sceCdDiskReady`** [unmatched, 16 bytes longer than retail, behaviour read line by
+    line]: as CDVDFSV's drive-ready (fact 3), which it is: ready = 0xbf402005 & 0xc0 ==
+    0x40 and state +0x10 == 0 (+0x10 is `read2_flg`, named so by sceCdBreak's own print,
+    twenty-third pass: non-zero while a Read2/stream read runs; was called "not ready"); mode 0 also waits for the disc type not 1..4 (2000 us
+    delay and a wait on mask 1 of 0xd288 between tries), returns 2; mode 8 returns the raw
+    status byte; other modes 2 or 6.
+21. **`sceCdCallback(func)`** [matched]: returns 0 and changes nothing while an N command
+    runs (`sceCdSync(1)` non-zero) or an S command holds bit 0 of 0xd280; else stores the
+    function (0xd290) and returns the previous one. **`sceCdPOffCallback(func, arg)`**
+    [matched]: stores function and argument (0xd2a8, 0xd294) with interrupts off, returns
+    the previous function.
+22. **`func_0AA38(nsec, lsn, buffer, layer)`**, the search's sector read [unmatched, same
+    size, 30 words]: read mode 16 tries, data pattern 0, spindle from 0xd12c (0, 2, 3, 4
+    as they are, else 1; forced to 0 when `func_004A4(layer)` is non-zero); `sceCdRE` +
+    `sceCdSync(3)`; returns nsec, or 0 on refusal or `sceCdGetError()` non-zero. An
+    optional cache of these sectors in a host/pfs file ("Path table Cache", on when 0xf8f0
+    is set) is consulted first (key lsn, nsec, layer); the port does not need it.
+23. **Layer-1 start for DVDs** [CHANGED to matched in the twenty-fourth pass,
+    `func_0420C` and its caller `func_04238`; the content is unchanged]: the 24-bit
+    big-endian number at bytes 0x15..0x17 of the dual-layer information, minus 0x30000,
+    plus 1.
+24. **Event flag 0xd288 (`sceCdSC(-11)`), who sets which mask** [CHANGED to matched in
+    the twenty-third pass: `func_04034`, `func_038C0`, `sceCdBreak`, `sceCdSync`; the
+    content is unchanged from the disassembly reading]:
+    - command end (`func_038C0`, and `sceCdBreak`): **0x29** (masks 1, 8, 0x20);
+    - the CDVD interrupt handler `func_04034`, on bit 2 of the interrupt register
+      0xbf402008 (written back as 4 to acknowledge): **mask 4 and then 0x10**, then the
+      `sceCdPOffCallback` function is called with its argument;
+    - 0x20 also at 0x5fcc (not read further) and 0x9058 (`sceCdSync(32)`, matched: set
+      when the error byte is non-zero, see fact 30).
+    No other code sets mask 4 on this flag (every SetEventFlag / iSetEventFlag call and
+    every call of the wrapper `func_0361C` was checked; the wrapper's variable-mask calls
+    are on other flags, 0xd274 and 0xd280).
+25. `func_038C0` (command end, [matched] since the twenty-third pass) calls the
+    `sceCdCallback` function with the function number (0xd2b0; 0xe and 9 are passed as
+    1) when one is set, a command was running, `read2_flg` is 0 and the dual-layer
+    information is not being read (`dl_reading`, fact 32); the number is cleared before
+    the call, and also when no call-back is set.
+26. **CHANGED: CDVDFSV's call-back thread (`func_03FA0`, matched) waits for mask 4 of
+    0xd288, so SIF command 0x80000012 goes to the EE on the power-off interrupt only**
+    (fact 24), not after every command end as the nineteenth to twenty-first passes said.
+    The port's reading of "bit 4" (mask 4) as power-off is right. [both sides matched
+    since the twenty-third pass; before, the meaning of mask 4 was disassembly only]
+
+CDVDMAN, more facts (twenty-third pass; all [matched] unless marked):
+
+27. **Interrupt handler `func_04034`**: on each CDVD interrupt the error register
+    0xbf402006 is copied to the error byte unless that byte is 1. Interrupt register
+    0xbf402008 bit 0 (command end): result = -1 when bit 0 of status 0xbf402005 is set,
+    else 1. Bit 2 (power-off): masks 4 then 0x10, then the power-off call-back; when bit
+    0 was not also set the handler stops there (no command end). Bit 2 clear: result 1,
+    and the byte +0x03 goes up by 2 (retail adds 1 twice). Then the command end
+    (`func_038C0`) runs unless mask 0x20 is clear and the error byte is 0, in which case
+    only +0xbc = 1 is set.
+28. **Command end `func_038C0`**: +0x04 = the result; masks 0x29; interrupt line 0x23 is
+    disabled (not re-enabled there); error 0x32 becomes 0. Read recovery (error 0x30, or
+    1 after a time-out): "dec mode 0x00" plans 0x20 / nsec + 1 reads starting 0x30
+    sectors after the end (lsn < 0x61) or 0x50 before the start, at spindle 0x10; "dec
+    mode 0x01" retries the read at spindle (bits 0-3 of 0xbf402013) + 0xd; step 2
+    re-issues the original `sceCdRead0`. While recovery reads run the call-back is not
+    called (the function returns early). Not needed by the port beyond "a read can be
+    retried inside the driver before it reports the end".
+29. **`sceCdBreak`**: refused (0) while an S command holds bit 0 of 0xd280; else error
+    byte = 1, masks 0x29 set (waiters wake as at a command end), the read time-out alarm
+    is cancelled, and, when the command has not ended, 1 is written to the break register
+    0xbf402007 (if the drive is ready the command counts as ended at once). Returns 1. So
+    after a break **`sceCdGetError()` is 1**; CDVDFSV's S 22 returns 1 regardless (fact 5).
+30. **`sceCdSync(mode)`**: done = `sceCdCheckCmd()` non-zero and `read2_flg` 0. Mode 1 is
+    the non-blocking test (0 done, 1 busy); mode 17 the same with "no EE N command" and
+    +0x0c 0 added; modes 3 and 6 wait with a time-out alarm of read_timeout ms (default
+    15000, `sceCdSC(-15)`), mode 4 with a fixed 0x41eb0000 ticks; mode 5 waits for
+    `sceCdCheckCmd()` only; mode 16 also waits for the EE N command to finish; mode 32
+    waits for mask 0x21 (OR); every other mode (0, 2, 7-15, 18-31, above 32) waits like 0.
+    The waiting modes return 0.
+31. **`sceCdRead0(lsn, nsec, buf, mode, chunk, arg5)`**: starts the read and returns 1
+    without waiting (0 when an S command runs, the disc type is not 0x10-0x14, or the
+    boot mode does not allow that media). Bytes per sector by the mode's pattern: 1 ->
+    2328, 2 -> 2340, others 2048. The spindle byte sent is `func_06C8C(spindle, dvd, lsn
+    + nsec)` (not read). Drive command 6, parameters lsn, nsec, try count, spindle,
+    pattern. The request is kept in the state (+0x34 DVD flag, +0x38 lsn, +0x3c buffer,
+    +0x40 count, +0x44 mode, +0x50 arg5, +0x54 chunk) for recovery (fact 28).
+32. **`func_04238` (behind `sceCdSC(-0x16)`)**: returns 1 at once in an interrupt
+    handler, or when `func_06654(4)` is 0 and the information was read before (+0x8d not
+    0xff); else reads the dual-layer information (`func_06B9C`) with `dl_reading` (+0x8c)
+    set, returns 0 on failure (+0x8d = 0xff). On success: layer-1 start (+0x88) from
+    `func_0420C` (fact 23), +0x8d = 0 one layer (byte 0xe & 0x60 clear), 2 when byte 0xe
+    bit 0x10 is set (opposite track path), else 1; returns 1. A forced mode (+0x8f, start
+    at +0x90, "DualEmuON") replaces the start and sets +0x8d to 0.
+33. **`func_04398` (behind `sceCdSC(-0x17)`, the lsn CDVDFSV uses for DVD reads)**
+    [CHANGED to matched in the twenty-sixth pass; the reading below was right; the match
+    adds: the disc exchange is skipped (lsn returned unchanged) in an interrupt handler,
+    and a disc is accepted only when byte 0x83 is 2 and bit 1 of byte 0x84 is set besides
+    the id; the id is a 20-byte string the pointer at 0xd204 points to; the emulated
+    disc's layer number is kept at state +0x8e]: returns the lsn unchanged when `func_06DE4()` is 0
+    (disc type not 0x14, 0xfc or 0xfe; disassembly only) or `func_04238()` fails. Without
+    the forced mode (+0x8f 0): **lsn - 0x10 when +0x8d is non-zero and lsn >= the layer-1
+    start, else lsn**. With the forced mode it emulates a dual-layer disc with two discs:
+    it may ask for the tray (`sceCdTrayReq`) and re-read sector 0xe until the disc with the
+    wanted number (byte 0x85, after a 20-byte id compare at 0x68) is in, then returns lsn
+    minus the start at +0x90 for the second disc. The port only needs the first case.
+
+More CDVDFSV facts (twenty-fourth pass):
+
+34. **N 2, CD-DA read to EE memory** [unmatched, `func_02A10`: same size, 47 words, only
+    register choice and the order of the first loads]: request as N 1 (words 0 lsn, 1
+    count, 2 EE buffer, 3 mode, 4 EE address of the 0x90-byte status block); no progress
+    word. `sceCdReadCDDA`; 2368 bytes per sector when the mode's pattern is 1, else 2352.
+    Head / aligned middle / tail split as N 1; head and tail (at most 2 sectors) go into
+    the status block; the middle in chunks of at most 8 sectors (one more when it starts
+    inside a sector) through the IOP buffer, moved down by the in-sector offset, one SIF
+    DMA per chunk. Drive errors 0x32 and 0x38 do not stop the read; the last such error
+    is set with `sceCdSC(-2)` after the status block is sent. Other errors (or a refused
+    command, which also sets 0xfe) stop it: head -> head size 0, end; middle -> end
+    with the sizes as they are; tail -> tail size 0. Reply word 0 = bytes done.
+
+DBCMAN and DS2U_S1, for libpad2 over DBCMAN (twenty-fourth pass; all from code matched
+since the fourteenth/fifteenth passes unless marked):
+
+35. **DBCMAN's servers** [matched, `func_01F44`, `func_01D7C`, `func_01E14`, `func_01EAC`]:
+    three threads (attr 0x02000000, priority 0x14, stack 0x1000), one server each, no
+    cancel functions: **0x80001300** (buffer 0x2df8; 0x280 bytes up to the next buffer),
+    **0x8000131B** (buffer 0x3078, 0x1100 bytes), **0x8000131C** (buffer 0x4178, 0x2108
+    bytes). Every handler works on the request buffer in place and returns it as the
+    reply. An unknown function number on 0x80001300 returns the buffer unchanged.
+36. **0x80001300 by function number** [matched, `func_01C70` and the handlers]:
+    - **0x80001301 open**: +0x00 the request (mask, id1, port, slot, id2, name[16]; mask
+      bits 1 id1, 2 port and slot, 4 id2, 8 name must agree), +0x28 / +0x2c the two EE
+      buffer addresses; result at +0x24 = the dep number (0..15) or -21 (no free entry).
+      If a fitting connected socket exists it is linked at once [the link step,
+      `func_0153C`, is unmatched by 8 words at its end], dep_status[dep] = 1 and the
+      status table is sent.
+    - **0x80001302 close** (word 0 the dep): result (+4) 1, or -22.
+    - 0x80001303 (word 0): the dep's socket number, or -12.
+    - 0x80001315 / 0x80001316 (word 0): calls the socket's function 0 / 1; result 1, -22
+      (dep not linked) or -23 (no socket).
+    - 0x80001317: "status function is not support", result 0.
+    - **0x80001318**: word 0 dep, word 1 command, then the socket's function 4 gets
+      (command, &word +8, +0x10 (0x200 bytes), &word +0xc, +0x210 (0x200 bytes));
+      result at **+0x410** (past the 0x280-byte buffer; retail behaviour).
+    - **0x80001319**: socket function 5 with (command, &word +8, +0xc data); result at
+      +0x20c. **0x8000131A**: socket function 3, same layout. Servers **0x8000131B /
+      0x8000131C** do what 0x80001319 does with data areas of 0x1080 / 0x2080 bytes
+      (result at +0x108c / +0x208c), refused with a print when the request is longer
+      than 0x1090 / 0x2090 bytes (buffer then returned unchanged).
+    - 0x8000131D search: +8 the request; result (+4) the dep linked to the first
+      connected socket that fits, -12 (no socket) or -22 (socket not linked).
+    - **0x80001304**: +4 the EE address of the dep status table (16 words, 0x80 bytes);
+      stored and the table sent at once (waited for); result (+0) 1. The table is sent
+      again after every change: dep_status[dep] = 1 when an open links at once, the
+      connect result (1) on export 6, 0 on close and on export 7.
+    - **0x80001363**: result (+0) = the module version **0x0301**.
+37. **The pad-data path** [matched in both modules]: DS2U_S1 registers one socket at load
+    (export 4: id1 = 1, id2 = 0, a table of six functions). When its setup of the pad is
+    complete it reports a connection (export 6) at **port 0, slot 0, empty name**; DBCMAN
+    links it to a waiting dep whose request fits [link step unmatched by 8 words, see 36].
+    Then once per vertical blank, while polling, DS2U_S1 sends its 0x80-byte report with
+    export 8 at offset frame % 2: DBCMAN sends it by SIF DMA (interrupt completion, a
+    semaphore serialises; not waited for by the caller) to **the dep's buffer word
+    [offset]**, so the two EE buffers given at open are written alternately. Sizes must
+    be multiples of 0x80 (else 0, nothing sent). With no dep linked nothing is sent and
+    export 8 returns 1. When the pad goes away DS2U_S1 calls export 7 (DBCMAN sets
+    dep_status to 0 and sends the table).
+38. **DS2U_S1's report** [matched, `func_01170`]: +0x00 state (1 while polling), +0x01
+    data length + 4, +0x02 data length ((mode & 15) × 2), +0x03 4, +0x04 transfer_ok
+    (word), +0x1c the data: the pad's answer bytes from byte 3 (mode 0x41: its two button
+    bytes repacked into two bytes), then the 4 mask bytes of the mode; +0x7c a frame
+    counter (word). Sent only in the polling phase; the frame counter goes up by one per
+    report.
+39. **DS2U_S1's socket functions** [matched, `func_01B30`-`func_01BFC`]: 0 and 1 empty
+    (so 0x80001315 / 0x80001316 do nothing for this pad), 2 shuts the pad thread down;
+    3, 4 and 5 run a command word (top byte 1, then group, then number in the low 14
+    bits; -1 bad top byte, -2 bad group, -3 bad number). Answers take (size word, value
+    bytes), which are the third and fourth socket-call arguments: so **through 0x8000131A
+    and 0x80001318** the size goes to +8 / +0xc and the value to +0xc / +0x210. Group 1
+    number 2: size 4, the mode word found by the setup; group 1 number 12: size 1, the
+    state byte; group 2 number 2: size 4, the mode's 4 mask bytes; group 3 number 2: size
+    1, one byte by mode. Group 3 number 11 sets the actuator bytes from (first, second)
+    socket-call arguments: through **0x80001319 / 0x8000131B / 0x8000131C** that is the
+    data at +0xc, whose word +4 is the index of a kind byte (1: actuator 0 = data byte 0
+    bit 0; 2: actuator 1 = data byte 0; 3: both from data bytes 0 and 1); -1 when the pad
+    has no actuators. Function 5 with an answer command would write through null
+    pointers (retail; not used by a correct caller).
+
+LIBSD, SDRDRV and 989NOMID, for the sound start-up (twenty-fifth pass). Tags: **[matched,
+whole file]** = LIBSD.IRX / SDRDRV.IRX, which `iop_audio/run_match.sh` rebuilds byte-identical
+as whole files (rerun this pass: `build/iop_audio/scratch/rm25.log`, LIBSD.IRX 28,605 bytes and
+SDRDRV.IRX 9,161 bytes exact); **[matched]** for 989NOMID = matched linked in `link989.py`;
+**[EE source]** = read from the game's EE source in `src/` (not part of this check). Source
+names in LIBSD/SDRDRV are Copilot's descriptive names; the Sony names given by export number
+follow the usual libsd ordinals and were not checked against Sony's headers.
+
+The game's start-up [EE source, `src/Libs/SFOLib/Source/libinit.c`,
+`Iop_LoadPadSoundModules`]: DS2U_S1 (no arguments), `sceDbcInit()`, LIBSD and SDRDRV (no
+arguments), 989NOMID with 0x23 bytes of arguments, "stream_priority=19", "rpc_priority=17"
+(two strings, each ended by 0), then `snd_StartSoundSystemEx(1)`. The EE side of that call
+(`src/Libs/989snd/ee/989snd_7.c`) binds 0x123456 and 0x123457 (retrying until bound), clears
+its 32-byte status area and sends command 0 with 8 bytes: (EE address of the status area,
+flags). It is the only 989snd command sent from this function; bank loads and the rest come
+later from game code.
+
+40. **LIBSD module entry** [matched, whole file; `sd_entry`, `sd_setup_bus`,
+    `sd_reset_state`]: registers the export library "libsd" version 0x105 with interrupts
+    suspended; returns 1 (not resident) if that fails. Then sets the sound bus up: 0xbf801404 =
+    0xbf900000, 0xbf80140c = 0xbf900800, 0xbf8010f0 |= 0x80000, 0xbf801570 |= 8 (interrupts
+    off), 0xbf801014 and 0xbf801414 = 0x200b31e1; clears the init flag and the two event-flag
+    ids; returns 0 (resident). No thread, no SIF service: nothing the EE sees directly.
+    Exports by number: 4 init, 5/6 set/get param, 7/8 switch, 9/10 address, 11/12 core
+    attribute, 13/14 note/pitch, 15/16 batch, 17/18 voice/block transfer, 19/20 their status,
+    21/22 the two call-back setters, 23/24 effect attribute, 25 clear effect area, 26 transfer
+    handler, 27 SPU interrupt handler, 28/29 their arguments, 30 stop transfer, 31 clean
+    effect area, 32/33 effect mode and parameters (1 and 3 are an empty stub, 2 quit).
+41. **`sceSdInit(mode)`** [matched, whole file; `sd_init` and its callees]: output setup
+    (SPU 0xbf9007c6 = 0x900, 0x7c8 = 0x200, 0x7ca = 8); with `mode & 15` = 0 a hardware reset
+    (core control off and on, volumes 0, all voices keyed off, at most 0xf00 status polls);
+    transfer state and all handlers cleared (with mode 0 also the effect state, effect area
+    ends 0x1dfff0 / 0x1ffff0); one event flag per DMA channel created (set again if it
+    exists); 16 bytes of silence written by PIO to SPU address 0x2800 (halfword units, byte
+    0x5000) and every voice set to volume 0, pitch 0x3fff, envelope 0, start and loop address
+    0x2800; the cores' attributes (0xc000/0xc001, or 0xc080/0xc081 for a non-zero mode), all
+    voices routed to the dry and wet mixes, the mix words 0xff0/0xffc, master volumes 0 (mode 0
+    only); interrupts 36 and 40 (SPU DMA end, core 0 and 1) and 9 (SPU interrupt) enabled and
+    their handlers registered. Returns 0, or -301 when an event flag cannot be made.
+    989NOMID's SPU heap starts just after the silent block (fact 49).
+42. **SDRDRV module entry** [matched, whole file; `sdr_entry`, `sdr_start`, `sdr_stop`]:
+    a negative argc unloads. Start: registers the export library "sdrdrv" version 0x101
+    (export 4 = change the two thread priorities, 9..123 else -403; export 5 = install a
+    handler for function numbers 0x9000-0x90f0, -1 outside, returns the previous one);
+    returns 1 when it is registered already; prints "SDR driver version 4.0.1"; argument
+    "thpri=M[,C]" (main and call-back thread priority, default 24 and 24; a value outside
+    9..123 becomes 24 with a message; C is raised to M when M is the larger number); makes and
+    starts the main thread (attr 0x02000000, 0x800 bytes of stack, priority M); returns 2
+    (removable resident), 1 if the thread cannot be made. The game passes no arguments
+    [EE source], so both priorities are 24.
+43. **SDRDRV's SIF service 0x80000701** [matched, whole file; `sdr_rpc_start`, `dispatch`]:
+    registered by the main thread (own queue, no cancel function); the 16 user handlers are
+    cleared first. The handler switches on `function & 0xfff0`; request words p[1].. are the
+    arguments; the reply is the word `reply` (set to 0 first) except 0x8140 (effect attribute
+    block) and 0x81c0/0x81d0 (batch block: word 0 the result, results from word 1).
+    0x8000 init(p1); 0x8010/30/50/70 set param/switch/address/core attribute (p1, p2), no
+    result; 0x8020/40/60/80 the four getters (p1); 0x8090 note to pitch (p1-p4); 0x80a0 pitch
+    to note (p1-p3); 0x80b0/0x80c0 batch with EE-given pointers (p1, p2, p3[, p4]); 0x81c0/0x81d0
+    batch with the items in the request from word 2 (count = p0 >> 16, 0x81d0 mask p1);
+    0x80d0/0x80e0 voice/block transfer (p1-p5); 0x80f0/0x8100 their status (p1, p2); 0x8180
+    stop transfer (p1); 0x8160 transfer-end notification on/off (p1 the channel, p2 non-zero =
+    on); 0x8170 SPU interrupt notification on/off (p1); 0x8130/0x8140/0x81a0/0x81b0 effect
+    attribute set/get, mode, parameters (core = function & 15, data = the request); 0x8150 /
+    0x8190 clear / clean effect area (p1-p3); 0x8f10 thread priorities (p1, p2); 0x9000-0x90f0
+    the user handler for (function >> 4) & 15 if installed (gets function and request);
+    0xe620 / 0xe630 make / delete the call-back thread (fact 44); anything else prints an
+    error and returns 0. Whether the game's EE code uses this service was not checked.
+44. **SDRDRV's call-back to the EE** [matched, whole file; `callback_start`,
+    `callback_loop`, `sdr_notify*`]: the call-back thread (attr 0x02000000, 0x800 bytes of
+    stack, the call-back priority) binds **EE server 0x80000704** (a busy-wait between tries;
+    on a bind error it prints "error" and hangs). Notifications set bits in a 64-byte block
+    and wake it: 0x100 core 0 transfer end, 0x200 core 1 transfer end, 0x400 SPU interrupt
+    with word 1 = the cores that raised it (bit 0 core 0, bit 1 core 1). The thread copies the
+    block with interrupts off and calls EE function 0 of 0x80000704, blocking, 64 bytes sent
+    (flags, argument, 14 words that nothing writes, so 0), no reply; it repeats while new bits
+    arrived meanwhile, then clears the flags and sleeps.
+45. **989NOMID module entry** [matched; `_start`, `func_06E9C`, `snd_print_banner`]:
+    reads the arguments (fact 46), registers the export library once (a failure is
+    ignored), prints the banner, calls `sceSifInit()` if SIF is not up, `sceSifInitRpc(0)`.
+    Unless do_rpc is 0: with interrupts suspended, a 4 KB command buffer (filled with 0xab)
+    and a 0x420-byte result buffer from AllocSysMemory (on failure error 5 or 6 and return 1,
+    **leaving interrupts suspended**: retail behaviour), two semaphores, the command thread
+    (attr 0x02000000, 0x1000 bytes of stack, priority rpc_priority) and the loader thread
+    (0x800 bytes, rpc_priority + 1). Returns 0 (resident), 1 when a thread cannot be made.
+46. **989NOMID arguments** [matched; `snd_parse_argument`, `func_01EB4`]: each argument
+    from argv[1] is matched by prefix: "tick_priority" (default 9), "rpc_priority" (58),
+    "stream_priority" (60), "do_rpc" (1; set to 1 only when the value is exactly 1, else 0),
+    "limit_2meg" (a flag, no value). The value is the first decimal number after the name
+    (skips to the first digit or '-', then `strtol(.., 10)`; 0 when there is none). Anything
+    else is error 7. With the game's block: command thread 17, loader thread 18, tick thread
+    9, stream threads 19-22 (made later by `snd_InitVAGStreamingEx`, which is unmatched; its
+    order stream, +2, +1, +3 is an unverified reading).
+47. **SIF service 0x123456** [matched; `func_01974`, `snd_rpc_dispatch`]: the command
+    thread sets result word 0 to -1, registers 0x123456 with the 4 KB command buffer as
+    receive buffer (own queue, no cancel function) and loops. The function number indexes
+    the 106-entry command table directly (no range check); before the call the result
+    pointer is set to word 1 of the 0x420-byte result buffer, the command writes its result
+    there (if it has one), then the word after the pointer is set to -1, and the result
+    buffer is the reply. So the reply is word 0 = -1 (no matched code writes it again),
+    word 1 = the result, word 2 = -1. The EE asks for 12 bytes and reads word 1 [EE source,
+    `snd_SendIOPCommandAndWait`]. Command 77 (`cmd077`, the batch, unmatched) writes one
+    result per entry from word 1 and the -1 after the last. The loader thread registers
+    0x123457 the same way with its own buffer (0x1e57c).
+48. **Command 0, start** [matched; `cmd000_StartSoundSystemEx`]: request word 0 = the EE
+    address of a 32-byte status area (kept at 0x1d988; `func_0A330`, matched, later sends
+    two 16-byte blocks there by SIF DMA, the second to +0x10, and sends nothing while it is
+    0), word 1 = the flags for `snd_StartSoundSystemEx`. **The command writes no result**:
+    reply word 1 keeps what was there before (on the first command, whatever AllocSysMemory
+    returned), and the function's -1 for "already started" does not reach the EE. The EE
+    function returns nothing [EE source].
+49. **`snd_StartSoundSystemEx(flags)`** [matched, with every function it calls]: -1 at once
+    if already started. Flag 1 turns the "not found" messages off, flag 2 sets quiet. Then:
+    the SPU heap from 0x5040 (`func_0EF68(0x5040, 0x1fafbf)`; the second number's meaning
+    was not read), the loader semaphore, 48 voices reset, 64 block-sound handlers, the
+    duckers. Unless flag 4: `sceSdInit(0)` (fact 41), then set-param codes 0x800 = 0xf00,
+    0x801 = 0xf0c, 0x980 and 0xa80 = 0x3fff, 0xb80, 0xc80, 0xb81, 0xc81 = 0, 0xd81 and 0xe81 =
+    0x7fff (codes are register << 8 | core; by the usual libsd numbering 8 = mix switches, 9/10
+    master volume L/R, 11/12 effect volume L/R, 13/14 input volume L/R: an unchecked naming),
+    core attribute 10 (digital output, `sd_set_digital`) = 0x80 | (flag 8 ? 0x800 : 0), the
+    0x80 left out when flag 0x10 is set, core attributes 2 and 3 = 0. Then the tick
+    (`snd989_export7`): 240 ticks a second (`func_076FC` returns 0xf0), a tick thread (attr
+    0x02000000, 0x1000 bytes, priority tick_priority) and hardware timer
+    (`AllocHardTimer(1, 32, 1)`, period = `USec2SysClock(1 s)` / 240) whose handler wakes it;
+    0x1d8fc = 100000000 / (240 × 999 / 10) = 4170. Playback mode 0; volume groups 0-14 and 16
+    set to 0x400 (group 16 is the output: core 1 master volume parameters 0x981/0xa81 =
+    0x3fff). Returns 0. For the game's flags 1: messages off, not quiet, SPU set up, digital
+    output attribute 0x80. **Nothing is sent to the EE during start-up.**
+
+CDVDMAN, the error byte after a break (twenty-sixth pass, asked for by the port):
+
+50. **What clears the error byte (0x1a5a1, `sceCdGetError`) after `sceCdBreak`: the next N
+    command, at its start.** (CORRECTED later in the twenty-sixth pass: the first version
+    of this fact said "nothing on the path of the next drive command"; the store trace
+    that gave it lost register values at branch targets and missed the two stores below
+    in `func_061DC` and `func_076A8`. The trace was redone without that fault.)
+    Every store to the byte in CDVDMAN, and every store through CDVDMAN's state pointer in
+    CDVDFSV, is in this list:
+    - **`func_061DC`, the N-command sender** [matched, twenty-sixth pass]: `cdvd.error = 0`. Every N command goes through it:
+      `sceCdRead0` (CD reads, so also `sceCdRE`/`sceCdRead` and the file search's
+      `func_0AA38`), `sceCdRV` (DVD reads), `sceCdSeek`, `sceCdApplyNCmd`, `sceCdNop`,
+      `sceCdStandby`, `sceCdStop`, `sceCdPause`, the TOC read (`func_06A54`), the CD-DA
+      read (`func_07FEC`), `func_06870`, `func_06A10` and the read recovery
+      (`func_06E6C`). Order inside it: (1) with its last argument 1, bit 0 of 0xd280 is
+      taken (refused: -1); (2) **refused (-1, "set_cd_commnad Error") unless the drive is
+      ready (0xbf402005 & 0xc0 == 0x40) AND the previous command has ended (state +0x04
+      non-zero)**, and not while a Read2/stream read (+0x10 = 1 or 2) runs, except
+      commands 8 resp. 6; (3) 0xd13c = 0, an optional hook, the command number to
+      0xd2b0; (4) for some commands after command 6 a wait of up to about 0x6978000
+      ticks for register 0xbf40200a to read 0xa; (5) last command byte (0xd208), a pending
+      +0x9c job, then **+0x80 = 0, +0x00 = command, +0x01 (the error byte) = 0, +0x04 = 0,
+      +0x08 = thread id**, mask 1 of 0xd288 cleared; (6) the parameter bytes to 0xbf402005
+      and the command byte to 0xbf402004; (7) 0xd280 given back; returns 0. So the byte
+      is cleared after the readiness test and before the command reaches the drive.
+    - `sceCdBreak` [matched]: 1, unconditionally once 0xd280's bit is taken (also when no
+      command is running).
+    - Interrupt handler `func_04034` [matched]: copies the drive's error register
+      0xbf402006 into the byte **only when the byte is not 1** (fact 27).
+    - Command end `func_038C0` [matched]: 0x32 becomes 0; the read-recovery forms write 0
+      (success) or 0x30 (failure).
+    - `sceCdSC(-2, &v)` [matched]: v's low byte. CDVDFSV calls it only with non-zero codes
+      (0xfe, 0xfd, or a drive error it kept).
+    - `func_076A8` (behind `sceCdRE`/`sceCdRead`, DVD and Read2 path) [CHANGED in the
+      twenty-seventh pass from disassembly only to unmatched C (848 of 852 bytes, the
+      difference is registers); content UNCHANGED]: 0xfe when `sceCdRead0`/`sceCdRV`
+      refuse the stream read (fact 57 has the whole function).
+    - `sceCdInit(mode)` [CHANGED in the twenty-seventh pass from disassembly only to
+      unmatched C (584 of 588 bytes; one address form and the order of two loads); the
+      store is in both; content UNCHANGED]: 0, for every mode (fact 54). Module start
+      `func_000B0` [disassembly only]: 0. Stream interrupt `func_07B48` [disassembly
+      only]: 0x13 on two stream failures, 0xfd when the byte was 0.
+    CDVDFSV never writes the byte itself (its abort handling clears only a local
+    variable; fact 8 now says so).
+    **Consequence on the console:** after a break `sceCdGetError()` is 1 until the next N
+    command is accepted. A file search right after a break that needs a sector read
+    issues it through `func_0AA38` -> `sceCdRE` -> `sceCdRead0` -> `func_061DC`, which
+    clears the byte before the read, so **the search succeeds if the drive is ready and
+    the broken command has ended when the read is issued**. If the drive is still busy
+    (status not 0x40, or +0x04 still 0 because the aborted command's end interrupt has not
+    come), `func_061DC` refuses, `sceCdRead0` returns 0, `func_0AA38` returns 0 at once
+    without waiting or retrying, and the search returns 0. `sceCdBreak` itself sets +0x04
+    = 1 at once when it finds the drive ready ("NonInter END"); otherwise the end comes
+    with the drive's interrupt. A search that needs no sector read (path table loaded for
+    that layer, no tray/media change, the file's directory already in the directory
+    cache; `func_09A90` and `func_0A61C` [matched]) does not touch the drive and succeeds
+    whatever the error byte holds. For the port: model the error byte as cleared at the
+    start of each accepted N command; a search issued right after a break may fail only
+    if the drive has not yet finished the aborted command.
+    **EE side, for the port's reading of the game:** the EE `sceCdBreak` is S 22. The
+    game's `FileHalPS2.c` calls `snd_StreamSafeCdBreak`, which (EE source) uses S 22 only
+    when the sound IOP is not up and otherwise sends 989NOMID command 0x37; on the IOP
+    `cmd055_StreamSafeCdBreak` -> `snd_StreamSafeCdBreak` [both matched in `snd989.c`]
+    calls CDVDMAN's `sceCdBreak` only when 989NOMID's stream flag D_1E340 is 0; while it is
+    set the break is queued for the stream thread (D_1E320 -> `func_157C0`, a stream stop,
+    not a CDVDMAN break) or ignored (D_1E314 0). Which branch the game takes at
+    LoadStrings is not traced here.
+51. **Path-table load `func_0A07C(layer)`** [matched, twenty-sixth pass]: accepted disc
+    types 0x10-0x14, 0xfc, 0xfe, 0xff (others: 0). For a DVD (0x14) the dual-layer
+    information is read first (failure: 0); the layer-1 start (0xd268) is set for layer 1
+    only, 0 otherwise. The volume descriptor is sector layer-1 start + 0x10 and must hold
+    "CD001" at byte 1. The path table's sector is **0x101 for DVD types (0x14, 0xfc, 0xfe),
+    not read from the descriptor**, and the type-L table location (descriptor bytes
+    0x8c-0x8f) for CD types; type 0xff uses an uninitialised value (retail). **Only one
+    sector (0x800 bytes) of the path table is read**, at most 0x80 records; each record
+    keeps number index + 1, the extent, the name with a 0 after it and **only the LOW BYTE
+    of the parent number** (record byte 6). A disc with more than 255 directories, or a
+    path table longer than one sector, is not fully searchable by this driver. Loading
+    invalidates the directory cache (0xd25c = 0) and the path-table cache file's entries,
+    and records the layer (0xd260). Every read goes through `func_0AA38` (`sceCdRE`, so
+    the N command clears the error byte first; fact 50).
+52. **Small exports** [matched, twenty-sixth pass]: `sceCdCheckCmd` returns state +0x04
+    (0 while a command runs, 1 or -1 once it has ended); `sceCdGetToc(buf)` is
+    `func_06A54(buf, 0, 3)` (through `func_06B9C`, which `func_04238` also uses for the
+    DVD dual-layer information); `sceCdRE(lsn, nsec, buf, mode)` is
+    `func_076A8(lsn, nsec, buf, mode, 0, 0)`; `sceCdReadCDDA(...)` is
+    `func_07FEC(lsn, nsec, buf, mode, 0)`; **`sceCdReadChain` always returns 0** (not
+    supported in this build); `sceCdstm0Cb` / `sceCdstm1Cb` set the two call-backs the
+    command end calls for +0x0c = 1 / 2 (fact 25) and return 0; `sceGetFsvRbuf` returns
+    0x10110 (CDVDFSV's read buffer). Export 18 and ninety other unused export slots are a
+    hand-written stub returning 0 (`addi v0, zero, 0`; not counted).
+53. **N-command wrappers and the spindle byte** [matched, twenty-sixth pass, unless
+    marked]: each returns 1 when `func_061DC` accepts the command, 0 when it refuses (no
+    retry): `sceCdNop` N 0; `func_06870` N 1; `sceCdStop` N 3 (command number 6);
+    `sceCdPause` N 4 (7); `func_06A10` N 0xb with parameter 1; `sceCdSeek(lsn)` N 5 (4)
+    with the 4-byte lsn, translated by `func_04398` on a DVD (0 when the dual-layer
+    information cannot be read). `sceCdApplyNCmd(cmd, param, size)` retries every 2 ms
+    until accepted, waits with `sceCdSync(4)`, returns 1. `sceCdMmode(media)` sets the
+    media the driver accepts (0xd1dc) and returns 1. `func_06DE4` (is it a DVD): 1 for disc
+    types 0x14, 0xfc, 0xfe. TOC read `func_06A54`: N 9, one parameter byte, DMA 0x20 x 8
+    words (CD types and 0xfd) or 4 x 0x81 (DVD types), other types 0; then sync, and a
+    pause when 0xd1e4 is set. Spindle byte `func_06C8C(spindle, dvd, end lsn)`: 0 -> 4 /
+    2 (CD / DVD), 1 -> 0x85 / 0x83 (DVD: 0x82 when 0xd1e4 is 0 and the end lsn, made
+    layer-relative on a two-layer disc, is at or past 0x197000 (two layers) or 0x1c9000
+    (one)), 2 and 14 -> 1, 3 -> 2, 4 -> 0x83 / 2, 5 -> 4 / 3, 10 -> 0x40, 12 -> 2 / 4, 15 ->
+    0x82, 16 -> 0x83 / 0x82, 17 -> 0x84 / 0x82, 20 -> 5 / 3, others 0x85 / 0x83. [unmatched:
+    `sceCdStandby`: on a CD a one-sector read of sector 16 (N 6), else N 2;
+    `sceCdGetReadPos`: 0 during recovery steps 1-2, Read2 sectors done x 2048/2328/2340,
+    or the DMA channel 3 address minus the sceCdRead0 buffer, else 0.]
+
+CDVDMAN, more facts (twenty-seventh pass). Every fact says matched / unmatched /
+disassembly only. Matched means the C is byte-identical in the linked check, which is a
+second, independent reading of the same disassembly; where a fact rests on unmatched C it
+was read from the disassembly and then written as C, and the two agree on the statements
+and constants named.
+
+54. **`sceCdInit(mode)`** [unmatched, see fact 50's line]: mode 5 waits for the command
+    (`sceCdSync(0)`) and releases interrupt lines 2 and 0x23 ("Cdvdman Exit"). Every
+    other mode: read2_flg = 0, the +0x9c job cleared, then `func_04DA0` [matched], which
+    clears the user and power-off call-backs, installs the CDVD interrupt (line 2) and
+    the DMA channel 3 handler `func_05F30` (line 0x23), sets boot_media from boot mode 4,
+    acknowledges pending interrupt bits 4 and 1, reads the clock once (fact 58), sets up
+    the cdrom0: device (`func_03314`, disassembly only) and tries S command 0x1b up to
+    61 times 16 ms apart. Mode 0 then waits (10 ms polls) until status & 0xc0 == 0x40.
+    For EVERY mode at the end: end_result = 1 (so `sceCdCheckCmd` and `func_061DC` see
+    "no command running"), +0x58 = 1, error byte 0, +0x80 = 0, spindle override -1,
+    cdvd_ef masks 0x29, and bit 0 of the S-command, unk_d274 and search flags set.
+    Returns 1. CDVDFSV's N 0x80000592 (fact 1) passes the EE's mode straight here.
+55. **S commands** [matched: `func_05190`, `func_0541C`, `func_05740`,
+    `sceCdApplySCmd`, `sceCdApplySCmd2`]: `func_05190(cmd, param, n, result, m, lock)`
+    takes bit 0 of unk_d274 when lock is 1 (taken: returns 0), stores the command in the
+    state (+0x59 command, +0x5a/+0x5b sizes, +0x5c parameters) and carries it out at
+    once when no N command runs; while an N command runs, a thread leaves it for the
+    command end (`func_038C0` runs `func_0541C` when +0x58 is 0) and an interrupt handler
+    waits for DMA channel 3. It then waits for +0x58 in steps of 1, 2, 4, 8, 16 ms, at
+    most 500 ms (time-out: 0). `func_0541C`: fails when S status bit 0x80 (busy) is set;
+    drains the result FIFO (0xbf402018 until status bit 0x40), writes the parameters
+    (0xbf402017) and the command (0xbf402016), waits for bit 0x80 to clear (thread: 100
+    us steps, at most 50,000; interrupt: 12,500,000 polls), reads result bytes while bit
+    0x40 is clear; too many or too few bytes (unless 16 are expected) is a failure; on
+    success the 16 result bytes are cleared and the bytes read stored; +0x59 becomes 1
+    (success) or 0, which `func_05190` returns. `sceCdApplySCmd` (export 29) tries
+    `func_05190(cmd, ..., 16, 1)` every 2 ms up to 2502 times, "CDVD: set_prev_command
+    TIMEOUT 5(SEC)" and 0 on failure, 1 (after 2 ms more) on success. `sceCdApplySCmd2`
+    (export 112) does the same with `func_05740`, which sends directly (no state, no
+    deferral to the command end, NO time-out on the busy bit) and on a size error reads
+    the FIFO until status bit 0x20 and 16 - m more bytes.
+56. **S-command exports** [matched]: `sceCdRI(id, result)` S 0x12, 9 bytes: *result =
+    byte 0, id = bytes 1-8. `sceCdTrayReq(mode, traycnt)`: mode 2 returns 1 with
+    *traycnt = the media-change flag `func_06654(1)`; other modes S 6 with the mode, 1
+    result byte; 0 on failure or a non-zero result, else 1 after 11 ms. `sceCdStatus()`:
+    register 0xbf40200a; when the disc-type register is 0 and S 3 (0x30, 2) succeeds
+    with result 0, bit 0 is replaced by bit 3 of its value; bit 0 cleared while the
+    dual-layer information is read; -1 while +0x84 is set (after a power-off).
+    `sceCdReadClock(clock)` S 8, 8 bytes; byte 4 cleared, bit 7 of byte 6 masked; on
+    failure or a non-zero status byte the last good reading is returned, else a fixed
+    date (second 7, minute 6, hour 5, day 4, month 3, year 0); returns `func_05190`'s
+    value. `sceCdRC` the raw S 8. `sceCdCtrlADout(arg, status)` S 0x14 with arg's low
+    byte after 2 ms. `sceCdPowerOff(status)` closes an open tray first (tray-close and
+    250 ms, repeated), then S 0xf; accepted: +0x84 = 1 for about 5 s (alarm of
+    0xafc8000 ticks). `sceCdSetTimeout(param, ms)` 0 while a command or a Read2 read
+    runs; param 1 the read time-out (sceCdSC(-15)), 2 the other; else 0.
+    `func_090F4` ("sceCdSpinCtrlIOP") sets the spindle override, returns 1.
+    `func_06654(id)` (media change, id 0..3; the file search uses 0) [matched]: when bit 0
+    of 0xbf40200b changed, every OTHER id's flag is set and 1 returned; else id's own flag
+    is returned and cleared; S 5 is repeated every 4 ms until it succeeds with 0 when bit
+    0 of 0xbf40200a differs. `func_04238` calls it with id 4, which indexes the word after
+    the four flags (retail; not a port concern).
+    [unmatched, 18 words of register choice only] `sceCdRM(name, status)`: the mechanism
+    version from S 3 (0); below 0x10500 or on failure name = "M_NAME_UNKNOWN", *status
+    |= 0x40, returns 1; else two S 0x17 (0 and 8) give the 16-byte name.
+57. **`sceCdRead` and the Read2 path** [`sceCdRead` matched; `func_076A8` and `sceCdRV`
+    unmatched, registers only]: `sceCdRead` (export 6) returns 0 at once while bit 0 of
+    ncmd_ef is clear, i.e. while CDVDFSV runs an EE N command (`sceCdSC(-10)`); else it
+    takes that bit for the call of `func_076A8(lsn, nsec, buf, mode, 0, 0)` (what
+    `sceCdRE` calls without the test). `func_076A8`: DVD lsn translated (`func_04398`; 0
+    when the dual-layer information cannot be read). A plain `sceCdRead0` read is used
+    on a CD with pattern 1, and for every disc when unk_d1d4 is set and no +0x9c job is
+    pending (spindle 1 in the CALLER'S mode is then changed to 0). Otherwise the Read2
+    read, interrupts off: refused (0, "Double Booking") unless the drive is ready and no
+    Read2 read runs; it keeps lsn, nsec, buffer, the try count and spindle in the state,
+    reads in chunks of at most 0x40 sectors (the first up to a 16-sector boundary) into
+    the dual_info buffer, sets the read time-out alarm and starts: CD read2_flg 3,
+    2340-byte raw sectors, `sceCdRead0` with the state's mode copy; DVD read2_flg 1,
+    `sceCdRV` with the caller's mode; refused: error byte 0xfe, state reset, alarm
+    cancelled, 0. `sceCdRV` (export 63): DVD only (disc type 0x14, boot media 2 or 0xff,
+    no S command), drive command 8 (number 0xe), pattern byte 0, spindle
+    `func_06C8C(spindle, 1, lsn + nsec)`, 2064-byte DMA sectors (12 words x 43), no lsn
+    translation of its own; 1 started, 0 refused.
+58. **Read time-out alarms** [matched]: `func_03768` (the read alarm, sceCdSC(-15) ms x
+    36864 ticks) prints "Read Time Out", passes the ms to `sceCdSC(-0x12)` (+0x80, which
+    the command end treats as a time-out) and calls `sceCdBreak`; `func_08BF0` the same
+    without +0x80; `func_05EE4` (func_061DC's wait) clears the clock's low word.
+59. **DMA channel 3** [`func_05F30` matched; `func_0609C` unmatched, 15 words of
+    scheduling]: `func_0609C` stops a running transfer through the break register,
+    keeps the DmaParams at +0xa4 (+0xb8 = 0), writes the mode byte to 0xbf402006, MADR =
+    buffer, BCR = blocks (x chunk) << 16 | block words, CHCR 0x41000200; chunked
+    transfers clear mask 0x20 and enable line 0x23. `func_05F30` (line 0x23): per chunk
+    the sectors left go down, the chunk handler (sceCdRead0's sixth argument; CDVDFSV's
+    `func_00B00`, fact 8) is called with the state, the next chunk (min(left, +0x54)) is
+    started at the same buffer, mask 0x20 is cleared; after the last, line 0x23 is
+    disabled and mask 0x20 set; a command end that came first (+0xbc) runs now.
+60. **Stream and CD-DA** [stream wrappers matched; `func_07FEC` unmatched, 9 words at
+    the call]: `sceCdStInit`, `sceCdStStart`, `sceCdStSeekF`, `sceCdStSeek`,
+    `sceCdStStop`, `sceCdStRead`, `sceCdStPause`, `sceCdStResume`, `sceCdStStat` only
+    fill a 0x18-byte request (lsn, nsec, buffer, command 5 init / 1 start or read / 9
+    seekF / 4 seek / 3 stop / 7 pause / 8 resume / 6 stat, mode bytes, error word) and
+    call devctl("cdrom_stm0:", 0x4393, or 0x4394 for read); the stream logic is in the
+    cdrom_stm0: device (not written). `sceCdStRead` copies the request's error word to
+    *error. CD-DA (`sceCdReadCDDA` -> `func_07FEC(..., 0)`): disc types 0x11, 0x13, 0xfd
+    only, boot media 1 or 0xff; N command 7 (number 2); 2352 bytes a sector (patterns 0
+    and above 2), 2368 (pattern 1), 2448 (pattern 2); one DMA transfer; 1 accepted, 0
+    refused; it does not wait. (CDVDFSV's N 2, fact 34, uses this.)
+    Also [matched]: `sceCdIntToPos`/`sceCdPosToInt` are the BCD minute:second:frame
+    conversions with the 150-frame offset; `func_09E78` (directory search, returns the
+    cached directory number or -2) and `func_09EE4` (entry n of a directory, 1 / 0 past
+    the end / -2) use the same path table and cache as the file search (facts 12-15).
+
+61. **cdrom0: device open and files** [matched: `func_01968`, `func_0061C`,
+    `func_01D38`, `func_00928`, `func_00AEC`, `func_003F0`, `func_004EC`]: 16 open files
+    (-24 EMFILE beyond, and while a stream file is open); unit = layer (0, 1; else -2);
+    names get ";1" when they have no version; open flag bit 30 opens a stream on
+    cdrom_stm0: (devctl 0x4393, command 1 at the file's lsn), bit 28 without bit 30 asks
+    for a cache file (-19 when the path-table cache file is not open). Every operation
+    first waits up to 100 x 10 ms for the drive, no Read2 read and no EE N command (-16),
+    and -5 at once when bit 0 of 0xbf40200a is set. getstat returns 1, the mode 0x2124
+    (file) or 0x116d (directory) and the entry's date in all three times.
+62. **cdrom0: read** [matched: `func_0261C`, `func_02534`, `func_01800`, `func_018F8`,
+    `func_01514`, `func_010D0`; unmatched: `func_01254` (2 words), `func_01E98` (380
+    words, a reading only)]: a stream file reads whole sectors (size / 2048) through
+    cdrom_stm0: and returns sectors * 2048; a cached file reads through its cache file
+    (clusters of 16 sectors filled on demand, map bit per cluster); everything else (and
+    a cached read that fails) reads from the disc in steps of up to 0x4000 bytes, word-
+    aligned whole steps straight into the buffer, others through unk_d278 (at least 8
+    sectors, kept for the next step). A media change clears every cache map first.
+    Negative sizes give -22.
+63. **cdrom0: lseek, ioctl, ioctl2** [lseek and ioctl matched; ioctl2 unmatched, 33
+    words]: lseek whence 2 is size - offset (not size + offset), other whence values
+    leave the position and return -1, and the position is clamped to the size. ioctl
+    0x10000 sets the spindle (func_090F4), anything else -5. ioctl2 0x630d/0x630e/0x630f
+    send stream commands 7/8/6.
+64. **cdrom0: devctl** [unmatched, `func_02A54`, 4 bytes / about 14 instructions
+    different; the case list and results checked against the jump table at 0xc0a8]: the
+    codes and what they call are listed in the function's comment; 0x4328 (break) does
+    not take ncmd_ef; 0x430c and 0x4323 retry up to 4 times; unsupported codes print
+    "Un-support devctl" and return -5.
+65. **Read2 reads, per chunk** (twenty-ninth pass) [`func_07B48` matched; `func_07360`
+    unmatched, 3 words of scheduling]: after each chunk the handler `func_07360` checks
+    every sector's id (decoded with the stream key +0x9c/+0x94/+0x98 through
+    `func_07AF4`): CD raw sectors (0x924 apart) by their minute:second:sector bytes, DVD
+    sectors (0x810 apart) by bytes 3..1 minus 0x30000, plus the layer-1 start on a
+    dl_type 1 disc once past it. A wrong id stops the check, the chunk is not copied and
+    +0x7c counts it; else the chunk goes to the caller's buffer (kind 2: 2340 bytes a
+    sector as one block; kinds 1 and 0: 2328 / 2048 bytes from 12 bytes into each
+    sector) and `unk_d5c0` = sectors delivered. At the command end `func_07B48`: an error
+    byte, or 5 chunks re-read, ends the read with error 0xfd (if none was set); a chunk
+    with bad ids is read again at 16 * (phase - 1) sectors after (lsn < 0x30) or before
+    its start, phases 3, 2, 1; a refused re-read or next chunk ends the read with error
+    0x13; a good chunk moves buffer and read2_csec on, the next chunk is at most 0x40
+    sectors, and the read ends (read2_flg 0, the +0x9c key cleared) when all are in. The
+    read time-out alarm is set again for every chunk started.
+66. **Recovery read** [matched, `func_06E6C`]: what func_038C0 (fact 50) re-sends: drive
+    command 6 with the sector size of the mode's pattern, or command 8 (DVD, 2064-byte
+    DMA sectors, function number 0xe); no boot-media or S-command checks; 1 accepted.
+67. **sceCdReadDvdDualInfo** (export 83) [unmatched, 2 words at one branch; the rest
+    agrees]: both results 0 first and DualEmu off; drives without mechanism-version bit
+    (`mv_bit` 0) use the dual-layer information (fact 33's `func_04238`): on_dual =
+    two layers, layer1_start = its start. Otherwise on a DVD (boot media 2 or 0xff, else
+    0) sector 0xe is read: a "PlayStation Master Disc" with byte 0x83 = 2 and bit 1 of
+    0x84 switches DualEmu on (disc number byte 0x85, layer-1 start = word at 0x86 + 1),
+    other discs fall back to the dual-layer information. Returns 1 (0 on a read error or
+    when the information cannot be read).
+68. **Path-table cache file** [matched, `func_0AF84`]: "<path>Cache_Path" made with
+    nsec 2048-byte sectors of dir_sector (pfs: size given by ioctl2 0x7001 first) and a
+    table of nsec entries; the cache is on only after every write succeeded. Closing
+    (open 0) removes the file; retail then tests and removes a name it never filled in
+    (uninitialised stack buffer), kept as it is.
+69. **DNAS280 against IOPRP280** (byte comparison of the two builds; DNAS280-only code is
+    disassembly only): CDVDMAN's code is the same in both except the devctl `func_02A54`
+    (1704 bytes in DNAS280, it also reaches `sceCdReadDiskID`) and the function behind
+    the +0x9c key (`func_08BE4(on, key, shift)`): in IOPRP280 it is `return 1` and does
+    nothing; in DNAS280 (`func_0BEB4`) it stores key | shift at 0xd834 and writes
+    (shift & 7) << 4 | (on ? 2 : 0) | (key ? 1 : 0) to register 0xbf40203a, so the drive
+    itself is told the key. DNAS280 adds `sceCdReadDiskID` (calls `func_0BE30`, an N
+    command 0xc with 7 parameter bytes), `sceCdReadGUID` and `sceCdReadModelID` (both
+    `func_03EC4`, which tests boot mode 6 through `func_03E64`/`func_03EA4` and uses
+    `func_03D60` or `sceCdRI`). CDVDFSV: the same except `func_03938` and `func_03D14`
+    (40 and 43 words differ) and three DNAS280-only functions (0x3528, 0x358c, 0x37a0),
+    not read yet. Since the game runs the DNAS280 copies after its IOP reboot, a port
+    that copies CDVDMAN's behaviour should take the DNAS280 key handling into account.
+    Thirtieth pass (still disassembly only; C written under `#ifdef DNAS280`, NOT
+    MATCHED): the key function's stored word is the one `sceCdSC(-4)` returns
+    (`unk_d1d4`). `sceCdReadDiskID(id)`: id[0..4] = 0; only disc types 0x12-0x14 (else
+    0); reads sector 0x4b (spindle 0x10), sends N 0xc with (0, 0, 0x4b); 0 if refused or
+    the error byte is set; then, holding the N-command lock (unk_d274 bit 0), if bit 2
+    of 0xbf402038 is set, id[i] = register 0xbf402030+i XOR register 0xbf402039 and the
+    result is 1, else 0. N 0xc's 7 parameter bytes: arg1, arg2 != 0, (arg2 >> 8) != 0,
+    the 4 bytes of the third argument (0 when arg1 is non-zero). `sceCdReadGUID` and
+    `sceCdReadModelID` (`func_03EC4(0 / 1, out)`): with boot mode 6 whose first
+    halfword & 0xfffc is 0x60, a checksum-verified 64 KB block at 0xbfbf0000 gives the
+    values (GUID: its words 2, 3; model id: word 11, -1 replaced by 0x1a0002; a bad
+    checksum returns 0); with no boot mode 6, sceCdRI's 8 bytes (0 on failure); else a
+    GetSystemTime value saved the first time. GUID out[0] = byte 0 | 0x08004600, out[1]
+    = second word; model id = first word >> 8. For the PC port: a fixed GUID/model id
+    is enough.
+
+### Where the twentieth pass stopped
+
+Final `verify_all.sh` rerun: `build/iop_audio/scratch/verify24.log` (counts in the "Next
+step" section). Not started this pass: CDVDMAN C (only read: the search path and the
+directory cache), 989NOMID's 27, USBD's 9, DBCMAN's 2, MC2_S1's 3, LIBSD without
+`-msoft-float`, INET `irx2asm.py` fixes.
+## Twenty-first pass (20 December, afternoon): CDVDFSV 23 -> 40 of 47, CDVDMAN begun
+
+State found at the start (`verify_all.sh`, `scratch/verify25.log`, before any change):
+989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26,
+USBKB 24/24, USBD 111/120, CDVDFSV 23/47: exactly the handed-over counts. Final rerun:
+`scratch/verify26.log`: the same eight counts, CDVDFSV **40 of 47** (10,100 bytes), and the
+new line CDVDMAN **2 of 142** (196 bytes). `verify_all.sh` now also runs the CDVDMAN linked
+check (`lk.sh IOPRP280/CDVDMAN iop_drivers/CDVDMAN/cdvdman.c`).
+
+### CDVDFSV (`iop_drivers/CDVDFSV/cdvdfsv.c`): 23 -> 40 of 47 matched linked
+
+- The four nearly-matched functions now match:
+  - `func_01BE8` (N 1/19 read): `dma_id` and `extra` declared without initialisers and
+    cleared by statements, and `raw_size` (with its initialiser) declared in an inner block
+    after those statements. The array is still the first stack object (lowest slot) and the
+    spill slots of dma_id/extra do not move. (The array filled by statements is hoisted into
+    the register saves by the scheduler.)
+  - `func_030D8` (drive ready): case 8 writes `drive_reply[0]` and returns by itself.
+  - `func_0091C` (N 13): `u32 *req = data;` initialised at its declaration (assigned later by
+    a statement, the copy is folded away).
+  - `func_032A8` (TOC): the disc-type switch needs case labels below 0x14 whose code equals
+    the default's (written as cases 0x10-0x13, the CD types); their tests are deleted as
+    useless and the compare tree then starts at 0x14 as in retail. The bytes do not say which
+    values the source listed (0x12-0x13 alone, or 0x10 and 0x12, give the same code).
+- The six retry handlers (`func_03458`, `func_034C0`, `func_0359C`, `func_03600`,
+  `func_03674`, `func_037B8`) match with a local copy of the reply pointer declared after
+  the try counter (`s32 *reply = out;`).
+- Newly written and matched: `func_00000` (module stop: RPC servers, queues, threads),
+  `func_00100` (export 0, module entry, load and unload), `func_00268` (start-up: boot mode,
+  CDVDMAN record and event flag, start thread), `func_0033C` (start thread: SIF, three RPC
+  threads, then the call-back loop), `cdvdfsv_export4`, `func_004D0` ("thpri=" argument),
+  `sceCdChangeThreadPriority` (export 5), `func_046A0` (exports 1-3, empty).
+  What decided them: the thread parameter record filled attr, thread, stacksize, option,
+  priority; `if (id > 0) { start; return 0; } return 1;`; one variable per created thread in
+  `func_0033C` (one shared variable gives other registers); `if (key == 0x80) return &x;
+  return 0;`; the read buffer through a local (`buf = sceGetFsvRbuf(); rbuf_info[0] = buf;
+  ...`).
+- Newly written, NOT MATCHED: `func_02568` (EE read without head/tail split, used by N 15):
+  2 words, the switch's constant 1 is in t0 in retail; `func_02760` (N 15, chain read):
+  692 against 688 bytes, 66 words, a second loop pointer this compiler makes (notes in the
+  source).
+- Still not written: `func_00D54` (middle of a read, 2984 bytes), `func_02A10` (N 2,
+  1736 bytes), `func_04270` (copy routine, 1024 bytes). Still not matched: `func_03938` (the
+  N dispatcher, 7 words in case 19; tried this pass: `1 > x`, `x ? 0 : 1`, volatile and
+  signed reads of the field).
+
+### CDVDMAN begun (`iop_drivers/CDVDMAN/cdvdman.c`): 2 of 142 matched linked
+
+- Module name `IOPRP280/CDVDMAN`; same toolchain as CDVDFSV (`cc1 -O2 -G0`, `iop-as -g`).
+  `m.sh IOPRP280/CDVDMAN iop_drivers/CDVDMAN/cdvdman.c` -> `2/3 functions exact`.
+- Matched: `func_0A05C` (the 12-character name compare: `strncmp(a, b, 12) == 0`) and
+  `func_0A578` (path-table lookup by parent number and name).
+- Written, NOT MATCHED: `func_0A61C` (the directory cache), 1080 against 1052 bytes; the
+  path-table indexing form differs (retail indexes `table[dir]` with the lsn at the
+  element's start; the source uses `path_table[dir - 1].lsn`, same address) and the
+  i == 0 / i == 1 branch order. Its behaviour was checked against the disassembly line by
+  line (see RPC facts 13-14).
+- Not started: `func_0AA38` (sector read the cache uses), `func_0A07C` (path table load),
+  `func_09A90` / `sceCdLayerSearchFile`, read completion and call-back, `sceCdSC`,
+  `sceCdDiskReady`, disc type.
+
+### Corrections to earlier readings
+
+- `func_02760` and `func_02A10` were declared with `void *data`; `func_02760` now takes
+  `u32 *data` (its definition).
+- The path table record (CDVDMAN) is: +0 parent number, +4 directory lsn, +8 name (0x2c
+  bytes), and directory numbers count from 1 (directory n is entry n - 1;
+  `func_0A578` returns index + 1). The twentieth pass described the lookup but not the
+  layout or the numbering. (The original source may have used a base 0x2c lower with the
+  fields in another order; the addresses are the same.)
+- None of the RPC facts read from CDVDFSV changed when their functions matched.
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1446.zip` (before the first edit), `-1459`, `-1503`, and a
+  final one; kept the 1230 snapshot and the newest five of the rest.
+- Scratch: `build/iop_drivers/scratch21/` (edit specs `eN.txt` for `scratch18/ed.py`;
+  `resolve.py FILE "FUNCTION HEADER" N` keeps the branches of `#if <expr in W>` blocks true
+  for W = N inside one function; the other `.py` files are one-off guarded edits).
+
+## Twenty-second pass (20 December, afternoon): CDVDMAN 2 -> 12 of 142, call-back corrected
+
+State found at the start (`verify_all.sh`, `scratch/verify27.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 40/47, CDVDMAN
+2/142). Final rerun: `scratch/verify28.log` (counts in "Next step").
+
+### CDVDMAN (`iop_drivers/CDVDMAN/cdvdman.c`): 2 -> 12 of 142 matched linked
+
+- Newly matched (10): `func_0A61C` (directory cache; it byte-verifies RPC facts 13-14),
+  `sceCdSC`, `sceCdLayerSearchFile`, `sceCdSearchFile`, `sceCdGetError`,
+  `sceCdGetDiskType`, `sceCdCallback`, `sceCdPOffCallback`, `func_0361C` (set event flag
+  from thread or interrupt), `func_0370C` (DelayThread only from a thread with interrupts
+  on). Linked check: 12 of 142 (2,880 bytes), 8 strings identical.
+- Written, NOT MATCHED (3): `func_0AA38` (search sector read, same size, 30 words:
+  registers kept across the replacement search), `sceCdDiskReady` (436 vs 420 bytes: retail's
+  loop test is duplicated without hoisting), `func_0420C` (3 words: two constant adds that
+  the compiler folds). Each has the difference and the shapes tried in its comment.
+- What decided the matches (IOP GCC 2.8.1, `iop-as -g`):
+  - `func_0A61C`: the layer is a fourth argument of `func_0AA38` (it stays in a3 from
+    entry); the path-table entry is addressed as `path_table + dir - 1` (the compiler does
+    not fold `path_table[dir - 1]` into the base); `layer1_start` is the left operand of
+    the add; the sector buffer is passed directly and the walk pointer set after the read;
+    the name is chosen by a `switch` with constant indices for "." and "..".
+  - A volatile structure member gets its address formed in a register (`lui`/`addiu`,
+    then offset 0): `cdvd.error`. `sceCdSC` additionally reads `not_ready` through a
+    volatile cast (while `sceCdDiskReady` reads it plainly), goes through a pointer to
+    state +0x0c in its last part, and stores the code there twice (retail does).
+  - Separate `case` bodies with constants instead of one body for several labels: the
+    compiler then reuses the constant's register and does not build a range test
+    (`func_0AA38`'s spindle switch); tests repeated inside each case get their tails
+    merged (`sceCdSC(-12)`).
+- Path-table record corrected (see below). New data names: `spindle_mode` (0xd12c),
+  `ptbl_cache*` (0xd244-0xd258, 0xf8f0), `search_ef` (0xd27c), `scmd_ef` (0xd280),
+  `ncmd_ef` (0xd284), `cdvd_ef` (0xd288), `user_callback` (0xd290), `poff_callback` /
+  `poff_arg` (0xd2a8 / 0xd294), `boot_media` (0xd1dc), `cdvd` (driver state, 0x1a5a0).
+
+### CDVDFSV
+
+- `func_02568` (2 words): tried four more spellings of the pattern switch (no case 0, the
+  default first, an if chain, a preset value): all worse; left as it was. No other
+  CDVDFSV function was attempted; `func_00D54`, `func_02A10`, `func_04270` are still not
+  written. Only a comment changed in `cdvdfsv.c` (`func_03FA0`, see below).
+
+### Corrections to earlier readings
+
+- **Call-back (changes an RPC fact):** CDVDFSV's call-back thread waits for mask 4 of
+  CDVDMAN's event flag; that mask is set only on the power-off interrupt (RPC facts
+  24-26). The nineteenth pass's "after every CDVDMAN command end (event bit 4)" and the
+  matching comment in `cdvdfsv.c` were wrong; the comment is corrected, the nineteenth
+  pass's bullet is marked.
+- Path table (CDVDMAN): the record is +0 the directory's own number (index + 1), +4
+  parent, +8 lsn, +0xc name (0x20 bytes); the table starts at 0xe2f0, not 0xe2f4. The
+  twenty-first pass had it as +0 parent, +4 lsn, +8 name from 0xe2f4 (same addresses for
+  the fields it used).
+- `func_0AA38` takes four arguments (nsec, lsn, buffer, layer), not three.
+- Fact 11: the search flag's bit is taken and given back (a mutex), and spindle_mode is
+  set to 1 for the search.
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1516.zip` (before the first edit), `-1532`, `-1534`, and
+  a final one; kept the 1230 snapshot and the newest five of the rest.
+- Scratch: `build/iop_drivers/scratch22/` (`eN.txt` source edit specs and `sN.txt` status
+  edit specs for `scratch18/ed.py`). `scratch21/resolve.py` cannot evaluate `!` in an
+  `#if`; write `(W & 4) == 0`.
+- The CDVDMAN loop: `MOD=IOPRP280/CDVDMAN SRC=iop_drivers/CDVDMAN/cdvdman.c AF=-g bash
+  build/iop_audio/scratch/dv.sh "NAME|NAME" FIRST LAST` (variants as `#if W == n`), and
+  `bash build/iop_audio/scratch/m.sh IOPRP280/CDVDMAN iop_drivers/CDVDMAN/cdvdman.c
+  --as-flags -g -d NAME` for the differing lines.
+
+## Twenty-third pass (20 December, afternoon): CDVDMAN 12 -> 18 of 142
+
+State found at the start (`verify_all.sh`, `scratch/verify29.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 40/47, CDVDMAN
+12/142). Final rerun: `scratch/verify30.log`: the same nine counts and CDVDMAN **18 of
+142** (8,016 bytes, 23 strings and 1 jump table identical).
+
+### CDVDMAN (`iop_drivers/CDVDMAN/cdvdman.c`): 12 -> 18 of 142 matched linked
+
+- Newly written and matched (6): `func_04034` (CDVD interrupt handler), `func_038C0`
+  (command end, 1908 bytes), `sceCdBreak`, `sceCdSync` (jump table identical),
+  `sceCdRead0`, `func_04238` (DVD dual-layer information). They byte-verify RPC facts
+  24-26 and add facts 27-32. `func_04398` was read (fact 33) but not written.
+- Still written but NOT MATCHED (3, unchanged in substance): `func_0AA38` (30 words),
+  `sceCdDiskReady` (436 vs 420), `func_0420C` (9 words; see the correction below). Not
+  attempted this pass.
+- **How the driver state is declared (CORRECTION to the twenty-second pass's model).**
+  The twenty-second pass made some members of `CdvdState` volatile (error, +0x0c, +0x80).
+  The new functions show three access forms of the same object at 0x1a5a0:
+  1. through a pointer (the interrupt handler's argument): plain, no rereads;
+  2. by name with the member's address formed in a register first (lui/addiu, then
+     offset 0; volatile chains like `a = b = 0` reread): what a volatile OBJECT gives;
+  3. by name in the plain absolute form (lui / lw %lo(sym+off)), even in the same
+     function as form 2 (`sceCdSync`).
+  The source now has plain members, `extern volatile CdvdState cdvd;` for form 2, and a
+  second name for the same address, `extern CdvdState cdvd_plain; /* @0x1a5a0 */`, for
+  form 3 (a cast of `&cdvd` keeps the address in a register and does not give form 3).
+  The bytes cannot show how Sony spelled this. Everything that matched before still
+  matches. Two spots need a qualifier cast: `func_04034` writes the error byte once
+  plain and once volatile (`*(volatile u8 *)&s->error = err`), and `sceCdRead0` copies
+  the read mode through `*(CdRMode *)&cdvd.read_mode` (lwl/lwr from the formed address).
+- What decided matches (IOP GCC 2.8.1, `iop-as -g`):
+  - `func_04034`: the state reached as the argument, a copy, and pointers to two members
+    taken at the start; retail writes +0xc4 twice and adds to +0x03 twice through those
+    names (so the counter goes up by 2); the bit-0 result as an if/else; the handler
+    returns `func_038C0(arg)`'s value.
+  - `func_038C0`: a volatile local that retail stores values into and never reads; the
+    error byte read once into a `u8` local; the divisor as a conditional expression;
+    `lsn >= 0x61 ? lsn - 0x50 : ...` (the `<` form and an if give other code); the
+    call-back in a local; two `goto`s where retail jumps into shared code; a failing
+    case written fail-first (the compiler's tail merging then gives retail's layout).
+  - `sceCdBreak`: `unk_d1e0` (0xd1e0) is volatile (store order).
+  - `sceCdSync`: `for (;;) { if (done) break; wait; }` loops, identical code for cases
+    0, 3/6 and default kept separate (retail does not merge them).
+  - `sceCdRead0`: a `case 0:` label beside `default:` gives retail's `< 2` compare; the
+    chunk test as nested if/else with `nsec >= chunk`.
+- New names (from the module's own prints where quoted): `read2_flg` (+0x10, was
+  `not_ready`), `read2_lsn`/`read2_nsec`/`read2_csec` (+0x14/+0x1c/+0x20), `thread_id`
+  (+0x08), `recover` (+0x30, "Recover_Stat"), `read_lsn`/`read_buf`/`read_nsec`/
+  `read_mode` (+0x38..+0x44), `retry_left`/`retry_lsn` (+0x48/+0x4c), `dl_layer1_start`
+  (+0x88), `dl_reading` (+0x8c), `dl_type` (+0x8d, "opo_or_para"), `dl_fixed`/
+  `dl_fixed_start` (+0x8f/+0x90, "DualEmu"), `intr_count` (+0x03), `end_result` (+0x04),
+  `drive_request` (+0xbc), `intr_result` (+0xc4); globals `cur_func` (0xd2b0, volatile),
+  `func0_callback`/`func1_callback` (0xd298/0xd2ac), `read0_buf` (0xd5d8), `read_alarm`
+  (0xd5c8), `dual_info` (0xd270).
+
+### Corrections to earlier readings
+
+- The CdvdState volatile model (above).
+- State +0x10 is `read2_flg`, not a "not ready" word; `sceCdSC(-3)` returns it (fact 20).
+- `func_0420C` differs by 9 words, not 3 (the 1540 snapshot's source gives 9 too).
+- `func_038C0` returns a value (`func_04034` returns it); it was declared void.
+- `sceCdRead0`'s fifth argument is the chunk size (u32), its sixth is passed through.
+
+### CDVDFSV, 989NOMID, USBD, DBCMAN, MC2_S1, LIBSD, INET
+
+Not started this pass.
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1540.zip` (before the first edit), `-1554`, `-1604`, and a
+  final one; kept the 1230 snapshot and the newest five of the rest.
+- Scratch: `build/iop_drivers/scratch23/` (`eN.txt` / `sN.txt` edit specs for
+  `scratch18/ed.py`; `cc.sh FILE [defines]` prints the compiler's assembly for a small
+  test file with the CDVDMAN flags; `str.py ADDR...` prints CDVDMAN's strings; `rNNN.s`
+  retail disassembly extracts; `old/` is an unpacked copy of the 1540 snapshot, used once
+  to recheck `func_0420C`, and can be deleted).
+
+## Twenty-fourth pass (20 December, afternoon): CDVDFSV 40 -> 41, CDVDMAN 18 -> 19
+
+State found at the start (`verify_all.sh`, `scratch/verify31.log`, before any change):
+exactly the handed-over counts. Final rerun: `scratch/verify32.log`: 989NOMID 494/521,
+DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD
+111/120 (all unchanged), CDVDFSV **41 of 47** (13,084 bytes), CDVDMAN **19 of 142**
+(8,060 bytes).
+
+### CDVDFSV (`iop_drivers/CDVDFSV/cdvdfsv.c`)
+
+- **`func_00D54` matched** (2984 bytes; the middle part of an N 1/19 read). It
+  byte-verifies RPC fact 8 and corrects it (see below). What decided it (IOP GCC 2.8.1,
+  `iop-as -g`):
+  - CDVDMAN's state reached as a structure (`CdvdmanState`, through the macro
+    `CDVDMAN` = `((CdvdmanState *)D_05358)`): after `error = sceCdGetError()` retail
+    tests the abort halfword before storing `error` (which lives on the stack because its
+    address is taken). The compiler only moves that load above the store when the load
+    is a structure member: a scalar at a fixed frame address and a structure member
+    reached through a pointer are assumed not to overlap (GCC 2.8's MEM_IN_STRUCT_P
+    rule). With `*(u16 *)(D_05358 + 0xC2)` the store stays first. The older functions
+    still use byte offsets from `D_05358` and still match; the bytes cannot show which
+    spelling Sony used there.
+  - Volatile stores where retail leaves a delay slot empty (the two clears before
+    `sceCdSC(-2)`, the clears before `sceCdGetError`, the DMA address at +0xa8).
+  - `block_dma` (0x51c0) defined with an initialiser (as `read_mode` in the twentieth
+    pass: otherwise `iop-as -g` puts a nop between a load and the store to the symbol).
+  - Each descriptor's `data` assigned before its `addr`; `&buf[x + 12]` forms.
+  - Two variables that serve two uses each: `j` is the length of the first piece and
+    then the counter of the copy loops; `k` is the counter of the descriptor loop and,
+    in the other branch, the length of the last piece. One variable per use gives other
+    saved registers (most of 93 words). This is noted in the source.
+- **`func_04270` is a hand-written assembler routine** (explicit `$at` with
+  assembler-expanded `div` by 12, 12-register unrolled moves, four alignment paths, no
+  frame; returns the size, like memcpy). C cannot give these bytes, so it is left
+  unwritten and not counted; its behaviour is documented in RPC fact 8.
+- **`func_02A10` written, NOT MATCHED** (N 2, CD-DA read; RPC fact 34): same size, 47
+  words, in two places (the order of the first loads, and two saved registers exchanged);
+  what was tried is in the source. Computing the offset before the sector in the middle
+  loop brought it to the right size.
+- Not attempted this pass: `func_02568`, `func_02760`, `func_03938` (unchanged).
+
+### CDVDMAN (`iop_drivers/CDVDMAN/cdvdman.c`)
+
+- **`func_0420C` matched**: the subtraction of 0x30000 and the increment are two
+  statements on a variable; as one expression the compiler folds them into one constant.
+  RPC fact 23 is now byte-verified.
+- `sceCdDiskReady`: `while (type = ..., not ready)` and `for (;;) { if (ready) break; }`
+  give 384 bytes; `-msoft-float` gives 428 for the do-while (and keeps every other
+  CDVDMAN match), against retail's 420. Not matched; noted in the source.
+- Not attempted this pass: `func_04398`, `func_09A90`, `func_0A07C`, `func_0AA38`,
+  `func_061DC`, `func_06C8C`, `sceCdCheckCmd`.
+
+### RPC facts established or changed (see "RPC facts for the port")
+
+- Fact 8 (CDVDFSV middle read) CHANGED from disassembly only to matched, with two
+  CORRECTIONS: the progress word grows by sector size times the NEXT block's sector
+  count after each block but the last (it runs one block ahead; the old text said "the
+  block's"), and recovery restarts the whole chunk after three reads at 48/32/16 sectors
+  from the start, with the round counter making the pass after the fifth round return 0
+  even on success; an abort also clears the drive error and counts as a recovery round.
+- Fact 23 (layer-1 start) CHANGED from unmatched to matched; content unchanged.
+- New: 34 (N 2, unmatched), 35-39 (DBCMAN servers and functions, the pad-data path,
+  DS2U_S1's report and socket functions; matched, except the dep/socket link step of
+  DBCMAN, `func_013EC`/`func_0153C`, which is unmatched by 8 words at its end).
+
+### Corrections to earlier readings
+
+- RPC fact 8, as above.
+- `func_0420C`'s note said 3 words in the twenty-second pass and 9 in the twenty-third;
+  it is matched now.
+- `func_02A10`'s prototype takes `u8 *reply` (the reply is copied with unaligned moves),
+  not `s32 *reply`.
+
+### 989NOMID, USBD, DBCMAN's 2, MC2_S1's 3, LIBSD, INET
+
+Not started this pass (only DBCMAN's and DS2U_S1's matched code was read for facts 35-39).
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1612.zip` (before the first edit), `-1629`, and a final
+  one; kept the 1230 snapshot and the newest five of the rest.
+- Scratch: `build/iop_drivers/scratch24/`: `eN.txt` / `sN.txt` edit specs for
+  `scratch18/ed.py`; `rep.py FILE START END NEWFILE` (guarded replace of a block between
+  two unique markers); `fv.sh NAME [options]` (CDVDFSV side-by-side diff to `sd.txt`;
+  `MOD=`/`SRC=` for another module); `da.sh ASMNAME NAME...` (retail disassembly from
+  `build/iop_drivers/asm/ASMNAME.s`, which has CRLF lines; the older `da.sh` finds
+  nothing in it); `str.py MODULE ADDR...` (strings of any IRX); `nw.py` (functions
+  without a definition; its pattern misses one-line definitions); `cdvdfsv_w46.c`
+  (copy taken before the clean rewrite of `func_00D54`; can be deleted).
+- The Windows file tool writes CRLF: edit specs and scripts written with it need
+  `sed -i "s/\r$//"` before use (`ed.py` itself keeps the source LF).
+
+## Twenty-fifth pass (20 December, late afternoon): RPC facts for the sound start-up
+
+State found at the start (`verify_all.sh`, `scratch/verify33.log`, before any change):
+exactly the handed-over counts. Final rerun `scratch/verify34.log`: 989NOMID 494/521,
+DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD
+111/120, CDVDFSV 41/47, CDVDMAN 19/142 (all unchanged). `run_match.sh` rerun
+(`scratch/rm25.log`): 146 exact functions, LIBSD.IRX and SDRDRV.IRX whole files exact.
+**Nothing new was matched this pass.**
+
+### RPC facts (see "RPC facts for the port", facts 40-49)
+
+- New: 40-41 LIBSD (module entry, export numbers, `sceSdInit`), 42-44 SDRDRV (module entry
+  and "thpri=" argument, SIF service 0x80000701 by function number, the call-back thread
+  that calls EE server 0x80000704), 45-49 989NOMID (module entry, argument parsing with
+  the game's block, SIF service 0x123456 and its 12-byte reply, command 0, everything
+  `snd_StartSoundSystemEx(1)` does). All [matched]; the game's side of the start-up is
+  from the EE source in `src/` and is marked so.
+- Worth knowing for the port: command 0 writes no result (reply word 1 is stale, and
+  `snd_StartSoundSystemEx`'s -1 for "already started" never reaches the EE); start-up
+  sends nothing to the EE; reply word 0 is -1 and word 2 is -1; a failed allocation in
+  989NOMID's entry returns with interrupts still suspended (retail).
+- No earlier fact changed.
+
+### DBCMAN `func_013EC` / `func_0153C` (not matched, cause found)
+
+The RTL dumps (`build/iop_drivers/scratch25/rtl.sh SOURCE -DW=n`, all of IOP GCC 2.8.1's
+dumps into `scratch25/rtl/`; `fx.py DUMP NAME` prints one function) show the return value
+is still the constant 1 after both cse passes. The first scheduling pass (bottom-up) puts
+the two `sh` stores below the `v0 = 1` set, because stores win its "potential hazard"
+tie-break; then v1 still holds the compared 1 and reload's cse turns `li v0,1` into `move
+v0,v1`. Retail keeps the set below the stores. Eighteen more source shapes tried (listed
+in the source); none changes the scheduler's choice. In `func_01260` of the same module a
+single `sw` store does NOT win that tie-break, so the difference may lie in the HImode
+stores; not followed further.
+
+### MC2_S1 `func_02AB0` (not matched, cause found)
+
+Global allocation gives t0 to the accumulator with the higher priority (references / live
+length); the ~i accumulator dies one store earlier and wins. Retail gives t0 to the i
+accumulator. Six more shapes tried (listed in the source), none changes it.
+
+### CDVDFSV `func_02568`
+
+Three more switch shapes tried (listed in the source); still 2 words (the constant 1 in
+v0, retail t0).
+
+### Not started this pass
+
+MC2_S1 `func_00764` and `func_02B4C`; 989NOMID's 27 (none of them is on the start-up path:
+every function `_start`, command 0 and `snd_StartSoundSystemEx` reach is matched;
+`snd_InitVAGStreamingEx` and `cmd077`, the batch, are the nearest unmatched ones); USBD's 9;
+CDVDFSV `func_02A10`, `func_02760`, `func_03938`; all CDVDMAN leftovers; LIBSD without
+`-msoft-float`; the INET `irx2asm.py` fixes.
+
+### Corrections to earlier readings
+
+None.
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1638.zip` (before the first edit), `-1653`, `-1700` and a
+  final one; kept the 1230 snapshot and the newest five of the rest.
+- Removed `scratch24/cdvdfsv_w46.c`.
+- Scratch `build/iop_drivers/scratch25/`: `rtl.sh`, `fx.py` (above), `um.py` (989NOMID's
+  `[not matched]` list), edit specs `eN.txt` / `sN.txt`, the variant files `f13ec.c` /
+  `f2ab0.c`. The RTL dumps (`rtl/`, 8.6 MB) and the two copies taken before the variant
+  edits were deleted at the end of the pass; `rtl.sh` makes the dumps again.
+
+## Twenty-sixth pass (20 December, evening)
+
+State found at the start (`verify_all.sh`, `scratch/verify35.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN
+19/142). Snapshot before the first edit: `drivers-20261220-1705.zip`.
+
+### Answer for the port: what clears CDVDMAN's error byte after a break (CORRECTED)
+
+(Asked by the coordinator; full text in RPC fact 50.) **The next accepted N command clears
+it, at its start.** `func_061DC`, the N-command sender that `sceCdRead0`, `sceCdRV`,
+`sceCdSeek` and the other N commands use, sets the error byte to 0 after its readiness
+test (drive status & 0xc0 == 0x40 and the previous command ended, state +0x04 non-zero)
+and before the parameters and command byte go to the drive. The file search's sector read
+(`func_0AA38` -> `sceCdRE` -> `sceCdRead0` -> `func_061DC`) therefore clears the 1 that
+`sceCdBreak` left, and **a search right after a break succeeds on the console when the
+drive has finished the aborted command by then**; if it has not, `func_061DC` refuses,
+the read is not retried and the search returns 0. A search that needs no sector read
+(path table loaded, directory cached) succeeds regardless. Tags: `sceCdBreak`, the
+interrupt handler, the command end, `sceCdSC`, `sceCdRead0`, `func_09A90`, `func_0A61C`
+matched; `func_061DC` (the clear) matched later in this pass, so the whole answer rests
+on matched code except the EE-side notes and the 989NOMID branch choice.
+
+**CORRECTION within this pass:** the first version of this answer (written earlier in the
+pass) said nothing on the next command's path clears the byte, so a search after a break
+would fail whenever it reads. That was wrong: the store trace (`scratch26/st.py`) forgot
+register values at every branch target and so missed the clear in `func_061DC` (and the
+0xfe store in `func_076A8`). Found while writing `func_061DC`; the trace was rerun with
+the fault fixed (`NORESET` mode now works) and gives the list in fact 50. Also recorded:
+RPC fact 8's "an abort ... clears the drive error" meant CDVDFSV's local error value,
+not the byte.
+
+### CDVDMAN (`iop_drivers/CDVDMAN/cdvdman.c`): 19 -> 51 of 142 matched linked
+
+Final rerun (`verify_all.sh`, `scratch/verify36.log`): 989NOMID 494/521, DBCMAN 74/76,
+DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120,
+CDVDFSV 41/47 (all unchanged), CDVDMAN **51 of 142** (14,112 bytes; 57 strings and 2 jump
+tables identical). 55 CDVDMAN functions are written; 4 of them are not matched.
+
+- Matched in the second half of the pass (12 more, after the 20 listed below):
+  `func_061DC` (the N-command sender; it byte-verifies RPC fact 50), `func_06C8C`
+  (spindle byte; RPC fact 31's spindle part now matched, table in RPC fact 53),
+  `func_06DE4` (DVD disc types), `func_06A54` (TOC read), `sceCdApplyNCmd`, `sceCdNop`,
+  `func_06870`, `sceCdStop`, `sceCdPause`, `func_06A10`, `sceCdSeek`, `sceCdMmode`.
+- Written, NOT MATCHED (2 new, labelled in the source): `sceCdStandby` (224 vs 236
+  bytes: retail sets up ONE call of `func_061DC` from both branches), `sceCdGetReadPos`
+  (same size, 45 words: where the state address and the size table's address are
+  formed). Three shapes tried for each.
+- What decided the second half: `func_061DC` takes the command as `u8` (masked at each
+  compare; the callers still match with the prototype changed); `func_06C8C` needs its
+  cases in retail's layout order and one result variable; `func_06A10` a 16-byte
+  parameter array (retail's frame); the "accepted" result of the wrappers is
+  `func_061DC(...) >= 0`.
+- Renamed: state +0x24..+0x2f split, +0x28 is `read2_kind`. New: `last_ncmd` (0xd208),
+  `ncmd_clock` (0xd5d0), `unk_d13c`, `unk_d1e4`.
+
+- Newly written and matched (20): `func_04398` (lsn translation, fact 33 now matched),
+  `func_09A90` (path walk, fact 12), `func_0A07C` (path-table load, fact 51),
+  `sceCdCheckCmd`, `sceGetFsvRbuf`, `func_03218` / `func_03240` (the cdrom0: device's
+  "nulldev0" operations; the second returns the 64-bit -5), `sceCdstm0Cb`, `sceCdstm1Cb`,
+  `func_04D98` (empty), `func_06820` (state byte +0), `func_06B9C`, `sceCdRE`,
+  `func_07B40`, `sceCdReadChain`, `sceCdReadCDDA`, `func_08858`, `func_08BE4`,
+  `sceCdGetToc`, `func_0B8F0` (empty, exports 1 and 3).
+- `cdvdman_export18` (export 18 and ninety other slots) is `jr ra; addi v0, zero, 0`:
+  IOP GCC 2.8.1 never emits `addi` for `return 0`, so it is a hand-written stub; documented
+  in the source, not written in C and not counted.
+- What decided matches (IOP GCC 2.8.1, `iop-as -g`):
+  - `func_09A90`: one counter (`level`) for both the path loop and the entry loop, and
+    the entry copied through a pointer (`CdlFILE *f = &dir_files[level]; *file = *f;`).
+  - `func_0A07C`: `layer1_start` DEFINED in the file with an initialiser (declared
+    extern, `iop-as -g` puts a nop between a load and the store to it; the same finding
+    as CDVDFSV's `block_dma`); the 0x80-record limit as a `break` at the loop's bottom;
+    the disc type unsigned; the parent stored before the number.
+  - `func_04398`: results written from `lsn` (`lsn - start`), the disc loop a do-while
+    with the not-ready wait in an `else`; `?:` and if/else give the same bytes.
+- Renamed: state +0x8e `unk8e` -> `dl_emu_disc`. New data names: `fsv_rbuf` (0x10110),
+  `ptbl_layer` (0xd260), `ptbl_loaded` (0xd264), `dual_emu_id` (0xd204).
+- Not matched and not attempted this pass: `func_0AA38`, `sceCdDiskReady`.
+
+### Not started this pass
+
+CDVDMAN's other 87 unwritten functions (the cdrom0: device functions, `sceCdRead`,
+`sceCdRV`, `sceCdRM`, `sceCdRI`, `sceCdStatus`, `sceCdTrayReq`, the stream `sceCdSt*`
+functions, `sceCdInit`, the S-command path, `func_0AF84`/`func_0B270` (path-table cache
+file) and the rest; `cdvdman_export18` is a hand-written stub and stays unwritten);
+989NOMID's 27; USBD's 9; CDVDFSV `func_02A10`, `func_02760`, `func_03938`; MC2_S1
+`func_00764`, `func_02B4C`; DBCMAN's 2 and MC2_S1 `func_02AB0` (no attempt this pass);
+LIBSD without `-msoft-float`; INET `irx2asm.py` fixes.
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1705.zip` (before the first edit), `-1712`, `-1732` and a
+  final one; kept the 1230 snapshot and the newest five of the rest.
+- Scratch `build/iop_drivers/scratch26/`: `st.py ASM ADDR [NORESET]` lists every store
+  that may write the byte at ADDR (register tracking per function; used for fact 50);
+  `sN.txt` / `eN.txt` edit specs for `scratch18/ed.py`.
+
+## Twenty-seventh pass (20 December, evening): CDVDMAN 51 -> 91 of 142
+
+State found at the start (`verify_all.sh`, `scratch/verify37.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN
+51/142). Snapshot before the first edit: `drivers-20261220-1743.zip`. Final rerun
+(`scratch/verify38.log`): the same nine counts and CDVDMAN **91 of 142** (22,336 bytes;
+73 strings and 2 jump tables identical; 25,776 bytes of retail filler).
+
+### CDVDMAN (`iop_drivers/CDVDMAN/cdvdman.c`)
+
+- Newly written and matched (40): `sceCdRead`; the S-command path `func_05190`,
+  `func_0541C`, `func_05740`, `sceCdApplySCmd`, `sceCdApplySCmd2`; `sceCdRI`,
+  `sceCdTrayReq`, `sceCdStatus`, `sceCdReadClock`, `sceCdRC`, `sceCdCtrlADout`,
+  `sceCdPowerOff`, `sceCdSetTimeout`, `func_086C8` (mechanism version), `func_08784`,
+  `func_0880C`, `func_090F4`; the nine stream wrappers `sceCdStInit` ... `sceCdStStat`;
+  `sceCdIntToPos`, `sceCdPosToInt`; start-up `func_04DA0`; DMA `func_05F30`; media
+  change `func_06654`; alarms `func_03768`, `func_08BF0`, `func_05EE4`; event wrappers
+  `func_035D8`, `func_0366C`, `func_036BC`; directory reads `func_09E78`, `func_09EE4`.
+- Written, NOT MATCHED (6 new, each with the difference and what was tried in its
+  comment): `sceCdInit` (584/588 bytes: one address form, two loads' order),
+  `func_076A8` (848/852: registers), `sceCdRV` (548/564: one more saved register in
+  retail), `sceCdRM` (18 words, two registers exchanged), `func_0609C` (15 words,
+  scheduling), `func_07FEC` (9 words at the call). Not attempted again: `sceCdStandby`,
+  `sceCdGetReadPos`, `sceCdDiskReady`, `func_0AA38`.
+- What decided matches (IOP GCC 2.8.1, `iop-as -g`):
+  - Locals whose address is taken are laid out in declaration order, packed by
+    alignment: `sceCdRM` needs an 8-byte parameter buffer before the flag word.
+  - Loop shapes: a drain loop that reads first is a do-while (`func_0541C`); a retry
+    count compared before its increment comes from `for (i = 0;; i++) { ...; if (i >=
+    2501) break; }` with the success path after the loop (`sceCdApplySCmd`); separate
+    counters where retail uses a short-lived register (`func_05740`).
+  - `func_04DA0`: one variable for the clock's validity and the retry counter (both
+    s0 in retail; noted in the source).
+  - `sceCdIntToPos`: remainders written as subtractions; `sceCdStStart`: statement
+    order pattern, spindle, try count, command, lsn.
+  - `func_0609C`: a structure copy into the volatile state becomes a `memcpy` call;
+    retail copies inline, so it goes through `cdvd_plain`.
+  - `func_07FEC`: the boot-mode test inside the disc-type case (47 -> 9 words).
+- State members named: +0x18 `read2_buf`, +0x24 `read2_chunk`, +0x2c `read2_mode`,
+  +0x58..+0x7b S command (`unk58`, `scmd`, sizes, `scmd_param`, `scmd_result`), +0x84
+  `unk84` (power-off), +0xa0 `unka0`, +0xa4 `dma` (DmaParams, moved in front of the
+  state) and +0xb8 `dma_done`. New data names: `media_flag` (0xd20c), `media_changed`
+  (0xd210), `clock_valid` (0xd1d0), `last_clock` (0xd2a0), `poff_clock` (0xd5e0),
+  `rm_unknown` (0xc9f0), `unk_d1ec`. `func_0541C` and `func_04DA0` are void.
+
+### RPC facts established or changed
+
+- Fact 50: the `sceCdInit` and `func_076A8` lines CHANGED from disassembly only to
+  unmatched C; what they say did not change (sceCdInit writes 0 for every mode;
+  func_076A8 writes 0xfe when the Read2 read is refused). Checked a second way: the
+  stores are in the written C and the compiled bytes around them agree with retail.
+- Facts 54-60 new (sceCdInit, S commands, the S-command exports, sceCdRead / Read2 /
+  sceCdRV, alarms, DMA channel 3, stream and CD-DA). Fact "3." under the twenty-sixth
+  pass's heading renumbered 53 (a typo; its content is unchanged).
+
+### Corrections to earlier readings
+
+- `func_0541C` and `func_04DA0` were declared returning s32; they return nothing.
+- The state's bytes +0x18, +0x24, +0x2c, +0x59..+0x7b, +0x84, +0xa0..+0xbb had no
+  members; named above. No earlier fact changed in substance.
+
+### Not started this pass
+
+CDVDMAN's other 41 unwritten functions (the cdrom0: device functions 0x0b0-0x3218,
+`func_03314`, `func_03524`/`func_03588` (alarm set/cancel), `func_05BF8`,
+`func_06E6C` (recovery read), `func_07360`, `func_07AF4`, `func_07B48` (stream
+interrupt), `sceCdReadDvdDualInfo`, `func_0AF84`/`func_0B270`, `func_00000`); 989NOMID's
+27; USBD's 9; CDVDFSV `func_02A10`, `func_02760`, `func_03938`; MC2_S1 `func_00764`,
+`func_02B4C`; DBCMAN's 2 and MC2_S1 `func_02AB0`; LIBSD without `-msoft-float`. INET is
+no longer this file's work (the network agent has it; `iop_drivers/NETWORK_STATUS.md`).
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1743.zip` (before the first edit), `-1754`, `-1813` and
+  a final one; kept the 1230 snapshot and the newest five of the rest.
+- Scratch `build/iop_drivers/scratch27/`: `eN.txt` / `sN.txt` edit specs for
+  `scratch18/ed.py`; `mm.sh [NAME]` (CDVDMAN unlinked check to `mm.txt`, with `-d NAME`);
+  `dvm.sh NAMES FIRST LAST` (dv.sh for CDVDMAN; run it through `bgrun.sh`, a
+  four-variant run takes longer than one tool call); `r*.s` retail extracts.
+
+## Twenty-eighth pass (20 December, evening): CDVDMAN 91 -> 119 of 142
+
+Context: the owner decided this evening that the PC port replaces PS2 hardware at the Sony
+library call level, so this decomp is a reference and archive, not on the port's path.
+
+State found at the start (`verify_all.sh`, `scratch/verify39.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN
+91/142). Snapshot before the first edit: `drivers-20261220-1823.zip`. Final rerun
+(`scratch/verify40.log`): the same nine counts and CDVDMAN **119 of 142** (30,244 bytes;
+100 strings and 3 jump tables identical; whole `.text` identical with 17,868 bytes of
+retail filler).
+
+### CDVDMAN (`iop_drivers/CDVDMAN/cdvdman.c`)
+
+- Newly written and matched (28): module start `func_00000`, stop `func_0024C` (export
+  2), the cdrom0: device's deinit `func_00368`, `func_003F0` (drive-ready wait), `func_004A4`,
+  `func_004EC` (the device's read mode), dopen `func_0061C`, `func_0083C` (stat from an
+  entry), `func_008B8` (";1"), getstat `func_00928`, dread `func_00AEC`, `func_010D0`
+  (cache map clear), `func_011DC`, `func_01514` (cache fill), `func_01800` (read from
+  the cache file), `func_018F8`, open `func_01968`, close `func_01D38`, `func_02534`
+  (stream read), read `func_0261C`, ioctl `func_02820`, lseek `func_03060`,
+  `func_03270` (hex dump), `func_03314` (mechanism-version flags), the alarm wrappers
+  `func_03524`/`func_03588`, `func_05BF8` (S command with retries), `func_07AF4`.
+- Written, NOT MATCHED (6, each with the difference and what was tried in its comment):
+  `func_000B0` (device init; 17 words, the state's base address: retail forms cdvd+0x10,
+  the same problem as sceCdInit), `func_00C10` (cache file make/remove; 1 word, blez/beqz),
+  `func_01254` (cluster check; 2 words, one delay slot), `func_01E98` (direct read;
+  1664/1692 bytes, retail's stack-slot allocation; first attempt only), `func_0287C`
+  (ioctl2; 33 words, which copy of a shared tail is kept), `func_02A54` (devctl;
+  1552/1548 bytes: a result computed through v0, and a delay slot).
+- Not written: `sceCdReadDvdDualInfo`, `func_06E6C`, `func_07360`, `func_07B48`,
+  `func_0AF84`. `func_0B270` (0xb270, 1024 bytes) is a hand-written assembler block copy
+  (word, unaligned lwl/lwr and byte paths, 12-word unrolled loops, `div` by 12 through
+  `$at`): IOP GCC 2.8.1 does not produce it, so it is documented here, not written in C
+  and not counted. `cdvdman_export18` stays a hand-written stub.
+- **Two copies of two strings.** Retail has "." at 0xbcb4 and 0xcee8 and "cdrom_stm0:"
+  at 0xbf00 and 0xcbb8: the cdrom0: device was a source file of its own. In the one-file
+  source a literal was merged with the other copy and 10 matched functions (the sceCdSt*
+  wrappers, `func_0A61C`) went wrong after linking. The device's copies are now extern
+  names with their addresses (`dev_dot`, `dev_stm0`); the code bytes are the same.
+- What decided matches (IOP GCC 2.8.1, `iop-as -g`):
+  - `while (1)` and `for (;;)` are not the same loop to this compiler: in `func_003F0`
+    only `while (1)` keeps the loop invariants in saved registers as retail does.
+  - Struct stores: where retail stores a member early, the source stores it early and
+    the scheduler moves it (`func_0061C` layer, `func_01968` size, `func_02534` error).
+  - A result used across returns as a separate variable (`func_0061C` `dir`), a byte-
+    shifted value built with `|=` statements (`func_03314`), a result variable set in
+    both branches instead of two returns (`func_03524`).
+  - A three-value result test written as a `switch` (`func_0261C`): the compiler's
+    decision tree is what retail has.
+  - The devctl's cases follow the order of their code in retail.
+  - Plain state reads (`cdvd_plain`) where retail loads a member once (`func_004A4`).
+- New names: `CdFile` (16 entries at 0xd2c0, with the cache-file fields; `flags` bit 0
+  open, bit 2 cache file, bit 3 stream), `IopFile`, `IoxStat`, `IoxDirent`, `StmDevctl`,
+  `EventFlagParam`; data `cd_files`, `dev_spindle` (0xd134), `dev_trycount` (0xd138),
+  `cache_path` (0xd028, "host0:"), `cache_nsec` (0xd128), `cache_lsn`/`cache_count`
+  (0xd140/0xd144), `unk_d148`, `unk_d278`, `mv_*` (0xd1f0-0xd200), `cdvdman_exports`
+  (0xb670), `cdrom_dev` (0xd1b8). CdFile's `used` became `flags`; `func_0083C`'s first
+  parameter is the name, not the file.
+
+### RPC facts established or changed
+
+- Facts 61-64 new (the cdrom0: device; see "RPC facts for the port"). No earlier fact
+  changed.
+
+### Corrections to earlier readings
+
+- `func_03314` was declared `void`; it returns 1 (0 when the version read fails). The
+  caller `func_04DA0` is unchanged byte for byte.
+- `CdFile.used` (written this pass) is a flag word, not a boolean.
+
+### Not started this pass
+
+CDVDMAN's 5 unwritten functions (above) and a bounded attempt on the 16 unmatched;
+989NOMID's 27; USBD's 9; CDVDFSV `func_02A10`, `func_02760`, `func_03938`; MC2_S1
+`func_00764`, `func_02B4C`; the DNAS280 variants (`DNAS_CDVDMAN`, `DNAS_CDVDFSV`); LIBSD
+without `-msoft-float`; DBCMAN's 2 and MC2_S1 `func_02AB0`.
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1823.zip` (before the first edit), `-1845`, `-1856`,
+  `-1911`, `-1916` and a final one (`-1917`); kept the 1230 snapshot and the newest five of
+  the rest, so `-1823` itself was removed (corrected in the twenty-ninth pass: this line
+  listed it as kept).
+- Scratch `build/iop_drivers/scratch28/`: `ex.ps1 NAME...` (retail disassembly of a
+  function), `str.py IRX ADDR...` (string or words at a module address), `jt.py` (a jump
+  table grouped by target), `md.sh NAME [W]` (CDVDMAN unlinked check with -D W, prints the
+  function's differing lines), `fput.py SRC FILE` (replace whole functions by name),
+  `rb.py` (replace between two lines), `reord.py` (reorder a switch's cases), `eN.txt`
+  edit specs for `scratch18/ed.py`.
+- The session's server restarted once in the middle; the source was checked (no `W`
+  variants left, LF, the unlinked check as before) before going on.
+
+## Twenty-ninth pass (20 December, evening): CDVDMAN 119 -> 123 of 142, DNAS280 checked
+
+State found at the start (`verify_all.sh`, `scratch/verify41.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN
+119/142). Snapshot before the first edit: `drivers-20261220-1922.zip`. Final rerun
+(`scratch/verify44.log`): the same nine counts, CDVDMAN **123 of 142** (33,100 bytes; 108
+strings and 3 jump tables identical; whole `.text` identical with 15,012 bytes of retail
+filler), and the two new lines DNAS280 CDVDMAN **122 of 150** (33,092 bytes, whole `.text`
+identical) and DNAS280 CDVDFSV **40 of 50** (12,432 bytes, whole `.text` identical).
+
+### More than one source file per module (tools)
+
+- `try_match.py` and `link_module.py` now take a module made of several files: a line
+  `/* @unit other.c */` in the main source names a further file in the same folder. Each
+  file is compiled and assembled on its own, so its string literals are its own as in a
+  real build; `link_module.py` renumbers each file's `$LC`/`$L` labels so they stay apart
+  in its one assembly file. "@0x" notes are read from every file and from the headers
+  they include (`note_files()`).
+- `link_module.py` now emits, in front of each function, every `.extern` declaration of
+  its own file that comes before it in that file (once), not only the ones directly in
+  front of it. Needed when the function list is not in source order (DNAS280); for every
+  module checked so far the output is unchanged (all ten counts identical before and
+  after, `verify43.log`).
+
+### CDVDMAN (`iop_drivers/CDVDMAN/`): now `cdrom_dev.c`, `cdvdman.c`, `cdvdman.h`
+
+- **The duplicate-string workaround is gone.** The cdrom0: device is its own file,
+  `cdrom_dev.c` (module start and stop, the device's operations, the nulldev functions;
+  retail 0x00000-0x0326c), compiled on its own; `cdvdman.c` names it with `@unit`, and the
+  declarations both need moved to `cdvdman.h`. The device's "." and "cdrom_stm0:" are
+  literals again (`dev_dot`/`dev_stm0` removed) and are compared: 102 strings at first,
+  108 with this pass's new functions. "pfs" and "host" also have two copies in retail
+  (0xbd70/0xbda0 for the device, 0xcfe8/0xcfec for `func_0AF84`), which the split makes
+  possible to write without a workaround.
+- **Where the files end** (CORRECTED within the pass): the split first put the hex dump
+  `func_03270` and `func_03314` in the device file, because the strings cannot tell. The
+  DNAS280 build settles it: it links the same objects in another order, and there the
+  code from `func_03270` on comes after other code, so the device file ends with
+  `func_03240`; both functions are back in `cdvdman.c`. The same comparison shows two
+  more objects in `cdvdman.c`: 0x03270-0x08bec and 0x08bf0 to the end (DNAS280: device,
+  then 0x08bf0.., then 0x03270..). No string occurs in both of those, so one file gives
+  the same bytes; splitting them is optional.
+- Newly written and matched (4): `func_0AF84` (path-table cache file; the clearing loop
+  runs to `ptbl_cache_size`, just stored), `func_06E6C` (recovery read; if / else if /
+  else with one `return 1`), `func_07B48` (Read2 chunk end; the mode pointer in a local
+  before the +0x7c test, sizes as conditional expressions, declared void, its caller
+  still matches), and `func_07FEC` (was 9 words: the command number as a variable set
+  just before the call).
+- Written, NOT MATCHED (2 new): `sceCdReadDvdDualInfo` (640 against 648 bytes: one
+  branch of the boot_media test; seven spellings tried, listed in its comment),
+  `func_07360` (3 words: where one loop variable is set; 102 words at first, see its
+  comment for what closed the gap).
+- Bounded tries without a change: `func_00C10` (three more spellings of the count),
+  `func_01254` (retail's empty delay slot; not a source difference found),
+  `func_0609C` (scheduling of `a1 = 0`; looked at only).
+- Not written: `func_0B270` (assembler) and `cdvdman_export18` (stub), as before. So
+  CDVDMAN is 140 written, 123 matched, 17 not matched.
+
+### DNAS280 variants (`iop_drivers/DNAS_CDVDMAN`, `iop_drivers/DNAS_CDVDFSV`)
+
+- Compared function by function with the IOPRP280 builds (`variant_addresses.py` pairs
+  functions whose instructions are the same once addresses are masked): CDVDMAN 140 of
+  DNAS280's 150 functions have the same code as an IOPRP280 function, the devctl
+  `func_02A54` differs (1704 against 1548 bytes) and 9 are DNAS280's own; CDVDFSV 45 of
+  50 the same, `func_03938` and `func_03D14` differ, 3 are its own. Details and what
+  the differing code does: RPC fact 69.
+- `iop_drivers/tools/variant_check.py VARIANT_DIR` checks such a build from the first
+  build's source: `VARIANT_DIR/variant.txt` names the module and the source,
+  `addresses.txt` (made by `variant_addresses.py`) gives every address the two builds
+  use at the same place; the tool copies the source with the notes moved to the
+  variant's addresses into `build/iop_drivers/tmp/variant_<dir>/` and runs
+  `link_module.py`. Result: DNAS280 CDVDMAN 122 of 150 and CDVDFSV 40 of 50 matched
+  linked, whole `.text` identical. Every IOPRP280 match carries over except
+  `func_08BE4` (a different function in DNAS280) and CDVDFSV `func_03D14`.
+- The shared source gets `DNAS280` defined for the variant (`#ifdef DNAS280` is
+  available for the differing functions); nothing uses it yet. The 9 + 3 DNAS280-only
+  functions and the two differing ones are not written.
+
+### RPC facts established or changed
+
+- Facts 65-69 new (Read2 per-chunk handling, recovery read, `sceCdReadDvdDualInfo`,
+  path-table cache file, DNAS280 differences). Fact 69 adds to facts 50 and 57: the
+  +0x9c key's function is `return 1` in IOPRP280 but programs the drive (register
+  0xbf40203a) in DNAS280, the copy the game runs.
+
+### Corrections to earlier readings
+
+- `func_07B48` was declared returning s32; it returns nothing (retail leaves v0 unset).
+- `func_07360` was declared `u32 func_07360(void *arg)` as an extern; it returns 1 and
+  its argument is the driver state.
+- The twenty-eighth pass's housekeeping line listed `drivers-20261220-1823.zip` as kept;
+  it had been removed when only the newest five were kept (line corrected).
+- Within this pass: the device file's end (see above).
+
+### Not started this pass
+
+989NOMID's 27; USBD's 9; CDVDFSV `func_02A10`, `func_02760`, `func_03938` case 19;
+MC2_S1 `func_00764`, `func_02B4C`; LIBSD without `-msoft-float`; DBCMAN
+`func_013EC`/`func_0153C` and MC2_S1 `func_02AB0`; the DNAS280-only functions; CDVDMAN's
+larger unmatched (`sceCdRM`, `func_0AA38`, `func_000B0`/`sceCdInit`, `func_0287C`,
+`func_02A54`, `func_01E98`, `sceCdRV`, `func_076A8`, `sceCdStandby`, `sceCdGetReadPos`,
+`sceCdDiskReady`).
+
+### Housekeeping
+
+- Snapshots: `drivers-20261220-1922.zip` (before the first edit), `-1926` (before the
+  split), `-1939`, `-1949`, `-1953` and a final one; kept the 1230 snapshot, `-1922` and
+  the newest five.
+- `verify_all.sh` runs the two variant checks too.
+- Scratch `build/iop_drivers/scratch29/`: `md.sh NAME [W]` (CDVDMAN unlinked check with
+  -D W; `MOD=`/`SRC=` for another module or source), `refs.py` (data addresses per
+  function), `dups.py` (strings that occur twice), `split.py`/`move2.py` (the split, kept
+  for the record), `cmpmod.py`/`cmpmap.py` (pair the functions of two builds),
+  `wcmp.py`/`symshift.py` (find where a linked module shifts), `eN.txt`/`sN.txt` edit
+  specs for `scratch18/ed.py`; `split/` is the first split's output.
+
+## Thirtieth pass (20 December, evening; stopped early at the owner's request)
+
+State found at the start (`verify_all.sh`, `scratch/verify45.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN
+123/142, DNAS280 CDVDMAN 122/150, DNAS280 CDVDFSV 40/50). Snapshot before the first
+edit: `drivers-20261220-1959.zip`. Final rerun (`scratch/verify46.log`): the same twelve
+counts. No function was newly matched.
+
+### DNAS280 CDVDMAN's own functions (written, NOT MATCHED)
+
+- In `iop_drivers/CDVDMAN/cdvdman.c` under `#ifdef DNAS280` (the IOPRP280 build does not
+  see them, so its count is unchanged):
+  - in place of `func_08BE4` (where DNAS280 links three functions after `sceCdTrayReq`):
+    `sceCdReadDiskID`, `func_0BE30` (N command 0xc, the key command) and the DNAS280
+    `func_08BE4` (DNAS280 0x0beb4); the IOPRP280 `return 1` version is the `#else`.
+  - after `sceCdPosToInt` (where DNAS280 has them, 0x03d60-0x0405c): `func_03D60`,
+    `func_03E64`, `func_03EA4`, `func_03EC4`, `sceCdReadGUID`, `sceCdReadModelID`, and
+    `guid_clock` (`@0xd238`, which the address table moves to DNAS280's 0xd7f8).
+- `iop_drivers/DNAS_CDVDMAN/addresses.txt` has one hand-added line at the end,
+  `F 08be4 0beb4 func_08BE4 func_0BEB4`, so the variant check names DNAS280 0x0beb4
+  `func_08BE4` (without it the tool moved the name to 0x0bc84, `sceCdReadDiskID`).
+- Results (`build/iop_drivers/scratch30/vd.sh NAME`, the unlinked check of the variant
+  copy): `func_08BE4` 60 bytes against 64, 11 words (retail keeps the plain shifted value
+  in its own register; one more spelling was written but its result was not read before
+  the stop); `sceCdReadDiskID` 416 against 428 bytes, 93 words.
+- **Tool problem found, not fixed**: `variant_check.py` reads every `func_XXXXX` name in
+  the shared source as an IOPRP280 address and adds a note moving it ("names added").
+  The functions named by their DNAS280 address (`func_03D60`, `func_03E64`,
+  `func_03EA4`, `func_03EC4`, `func_0BE30`) are therefore placed at the wrong addresses
+  (`func_03D60` at 0x06e00) and compared against other code; `sceCdReadGUID` and
+  `sceCdReadModelID` differ by one word each (their call). The fix: skip names that the
+  variant's own function list has and the first build's list does not, or rename the
+  functions. Until then their differences say nothing.
+
+### RPC facts established or changed
+
+- Fact 69 extended (disassembly only): what `sceCdReadDiskID`, `sceCdReadGUID` and
+  `sceCdReadModelID` do, and that the DNAS280 key function stores into the same word
+  that IOPRP280 calls `unk_d1d4` (`sceCdSC(-4)`; the address table pairs 0xd1d4 with
+  DNAS280's 0xd834).
+
+### Corrections to earlier readings
+
+- None.
+
+### Not started this pass
+
+The DNAS280 devctl `func_02A54`; DNAS280 CDVDFSV (0x3528, 0x358c, 0x37a0, `func_03938`,
+`func_03D14`); 989NOMID's 27; USBD's 9; CDVDFSV `func_02A10`, `func_02760`, `func_03938`
+case 19; MC2_S1 `func_00764`, `func_02B4C`; CDVDMAN's unmatched; LIBSD without
+`-msoft-float`; DBCMAN `func_013EC`/`func_0153C`; MC2_S1 `func_02AB0`.
+
+### Housekeeping
+
+- Shared tools: not changed.
+- Snapshots: `drivers-20261220-1959.zip` (before the first edit) and a final one; kept the
+  1230 snapshot, `-1922`, `-1959` and the newest five.
+- Scratch `build/iop_drivers/scratch30/`: `vd.sh NAME...` (unlinked check of the DNAS280
+  variant copy; run `variant_check.py` first), `e1.txt`-`e3.txt` (edit specs), `v1.txt`
+  and `vd.txt` (last outputs). `build/iop_drivers/tmp/variant_*` removed at the end
+  (each run of `variant_check.py` makes it again).
+
+## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
+
+- Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
+  `build/iop_audio/iop281/` that every check here already uses. So it adds no new compiler.
+- `iop/modules` holds Sony's 3.0.3 builds of 16 modules the game also ships (dbcman, dev9, inet,
+  inetctl, libsd, msifrpc, netcnf, netcnfif, ppp, pppoe, sdrdrv, sio2d, sio2man, smap, usbd, usbkb).
+  None is identical to the game's 2.8-era copy; most differ in size by a few hundred bytes
+  (sdrdrv and usbkb have the same size but different bytes; sio2man is 5,217 against 6,641 bytes,
+  netcnfif 15,333 against 20,029).
+- `iop/src/module` has Sony's own source for **sdrdrv**, **libnet** and **netcnfif** (3.0.3). Not
+  used yet; it is the reference for real names and structure in SDRDRV, LIBNETB and NETCNFIF.
+- Their Makefiles confirm the build recipe: sdrdrv uses `-Wall -G 0 -O2`; libnet and netcnfif use
+  `-Wall -g -O2`, and `-g` is what stops the assembler filling delay slots (next section).
+- `iop/lib` (import libraries) and `iop/include` have not been used for names yet.
+
+## Finding: Sony's modules were assembled with `-g`
+
+Retail SIO2MAN never has the instruction before a branch moved into the delay slot by the
+assembler: a slot the compiler could not fill stays a `nop`. `iop-as` behaves that way when it is
+given `-g` (it then stops swapping instructions into delay slots). With `cc1 -O2 -G0` and
+`iop-as -g`, straightforward C matched 46 of SIO2MAN's 49 functions at the first attempt and all
+49 after three small source changes. Two more rules seen there:
+
+- plain hardware registers must be `volatile` (the address is then loaded into a register);
+  indexed registers and the byte FIFO must not be (the assembler's absolute-address form appears);
+- a function that returns a variable set on two paths needs one `return` at the end;
+- a string or table the code prints must be defined in the same file before its use (then the
+  assembler may move the last instruction of the address load into the delay slot, as in SIO2D);
+- per module: SIO2MAN is `-O2` with `iop-as -g`; SIO2D is `-O0` with plain `iop-as`. Only SIO2D
+  (and five functions of INETLOG) use a frame pointer, so the other modules are optimised builds.
+
+Per module, as found by matching (all with IOP GCC 2.8.1 `cc1 -O2 -G0` and no `-msoft-float`,
+except SIO2D which is `-O0`):
+
+| Module | `iop-as` | How it shows |
+|---|---|---|
+| SIO2MAN | with `-g` | slots the compiler left empty stay `nop` |
+| DS2U_S1 | with `-g` | the same (`lbu` / `jal` / `nop`) |
+| SIO2D | without `-g` | |
+| DBCMAN | without `-g` | |
+| MC2_S1 | without `-g` | `lui a0` / `jal Kprintf` / `addiu a0` |
+
+`match.py` (LIBSD, SDRDRV, LGAUD) does not pass `-g` to `iop-as`. Copilot's LIBSD and SDRDRV
+sources contain register pinning, empty `asm` statements and extra volatile variables; many of
+those are probably workarounds for this and could be removed by assembling with `-g`. Not tried
+yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
+
+## Next step
+
+Counts after the thirtieth pass (`scratch/verify46.log`): unchanged from the
+twenty-ninth (below). Next, in order:
+1. Fix `variant_check.py`'s "names added" step for names that only the variant has (see
+   "Thirtieth pass"), with a before/after `verify_all.sh`; then read the differences of
+   the DNAS280 CDVDMAN functions already written under `#ifdef DNAS280`
+   (`func_08BE4` first: 11 words), then the devctl `func_02A54` and DNAS280 CDVDFSV.
+2. The rest of the twenty-ninth pass's list (989NOMID's 27, USBD's 9, CDVDFSV, MC2_S1,
+   CDVDMAN's unmatched, LIBSD, DBCMAN's 2, MC2_S1 `func_02AB0`).
+
+Counts after the twenty-ninth pass (`verify_all.sh`, `scratch/verify44.log`):
+989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26,
+USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN **123/142** (140 written, 17 not
+matched), DNAS280 CDVDMAN **122/150** and CDVDFSV **40/50** (from the IOPRP280 source).
+Next, in order:
+1. DNAS280: write its own functions as a unit (`unit dnas_only.c` in `variant.txt`) and
+   the two differing ones with `#ifdef DNAS280` in the shared source: CDVDMAN
+   `func_0BEB4` (64 bytes, the key register), `func_03E64`, `func_03EA4`,
+   `sceCdReadGUID`, `sceCdReadModelID`, `func_0BE30`, `func_03EC4`, `func_03D60`,
+   `sceCdReadDiskID`; CDVDFSV 0x3528, 0x358c, 0x37a0 and its `func_03D14`.
+2. 989NOMID's 27 (`snd_InitVAGStreamingEx`, `cmd077` first); USBD's 9; CDVDFSV
+   `func_02A10`, `func_02760`, `func_03938`; MC2_S1 `func_00764`, `func_02B4C`.
+3. CDVDMAN's unmatched, smallest first (`func_00C10` 1 word, `func_01254` 2,
+   `sceCdReadDvdDualInfo` 2, `func_07360` 3, `func_0609C` 15, `sceCdRM` 18, `func_0AA38`
+   30, `func_000B0`/`sceCdInit`); optionally split `cdvdman.c` at 0x08bf0 as retail did.
+4. LIBSD without `-msoft-float`; bounded tries on DBCMAN `func_013EC`/`func_0153C`,
+   MC2_S1 `func_02AB0`.
+
+Counts after the twenty-eighth pass (`verify_all.sh`, `scratch/verify40.log`):
+989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26,
+USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN **119/142** (135 written, 16 not
+matched; `func_0B270` hand-written assembler and `cdvdman_export18` a stub, neither
+counted). Next, in order:
+1. CDVDMAN: `func_0AF84` (path-table cache file, 744 bytes), `sceCdReadDvdDualInfo`,
+   `func_06E6C`, `func_07360`/`func_07B48`; then the unmatched, smallest first:
+   `func_00C10` (1 word), `func_01254` (2), `func_07FEC` (9), `func_0609C` (15),
+   `func_000B0` and `sceCdInit` together (one cause: the state's base address).
+2. 989NOMID's 27 (`snd_InitVAGStreamingEx`, `cmd077` first); USBD's 9; CDVDFSV
+   `func_02A10`, `func_02760`, `func_03938`; MC2_S1 `func_00764`, `func_02B4C`.
+3. The DNAS280 variants (`DNAS_CDVDMAN`, `DNAS_CDVDFSV`): the copies running in-game;
+   compare with the IOPRP280 source and reuse matched C where bytes agree.
+4. LIBSD without `-msoft-float`; bounded tries on DBCMAN `func_013EC`/`func_0153C`,
+   MC2_S1 `func_02AB0`.
+
+Counts after the twenty-seventh pass (`verify_all.sh`, `scratch/verify38.log`):
+989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26,
+USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN **91/142** (101 written, 10 not
+matched; `cdvdman_export18` is a hand-written stub). Next, in order:
+1. CDVDMAN: the cdrom0: device functions (0x0b0-0x3218 and `func_03314`, used by IOP
+   module loads), `func_03524`/`func_03588`, `sceCdReadDvdDualInfo`, `func_06E6C`,
+   `func_07360`/`func_07B48` (Read2 / stream interrupt path, behind fact 57),
+   `func_0AF84`/`func_0B270`; then the ten unmatched ones (smallest first: `func_07FEC`
+   9 words, `func_0609C` 15, `sceCdRM` 18, `func_0AA38` 30, `sceCdInit`).
+2. 989NOMID's 27 (`snd_InitVAGStreamingEx`, `cmd077` first); USBD's 9; CDVDFSV
+   `func_02A10`, `func_02760`, `func_03938`; MC2_S1 `func_00764`, `func_02B4C`.
+3. LIBSD without `-msoft-float`; bounded tries on DBCMAN `func_013EC`/`func_0153C`, MC2_S1
+   `func_02AB0`.
+
+Counts after the twenty-sixth pass (`verify_all.sh`, `scratch/verify36.log`): 989NOMID
+494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB
+24/24, USBD 111/120, CDVDFSV (IOPRP280) 41/47 (all but `func_04270` written; that one is
+hand-written assembler and is not expected to come from C), CDVDMAN (IOPRP280) **51/142**
+(55 written; `cdvdman_export18` is a hand-written stub).
+
+Twenty-sixth pass: the file search is now matched end to end on the IOP (path walk,
+path-table load, directory cache, compare; only the sector read `func_0AA38` is
+unmatched), and so are the N-command sender and the DVD lsn translation. Next, in order:
+1. CDVDMAN, rest of the EE-observable exports: `sceCdRead` (0x7a20), `sceCdRV`,
+   `func_076A8` (behind `sceCdRE`), `sceCdStatus`, `sceCdTrayReq`, `sceCdRI`, `sceCdRM`,
+   `sceCdReadClock`, `sceCdPowerOff`, `sceCdSetTimeout`, `sceCdInit`, the S-command path
+   (`sceCdApplySCmd`, `func_05740`), then the cdrom0: device functions (0x0b0-0x3218,
+   used by IOP module loads), the stream functions (`sceCdSt*`, `func_07B48`), the
+   path-table cache file (`func_0AF84`, `func_0B270`). Then `func_0AA38` (30 words),
+   `sceCdDiskReady`, `sceCdStandby`, `sceCdGetReadPos`. A useful aid: retail often sets
+   up one call from two branches (seen in `sceCdStandby`); write the call once.
+2. CDVDFSV: `func_02A10`, `func_02760`, `func_02568`, `func_03938` (as before).
+
+Twenty-fifth pass: the RPC facts the PC port needs for the pad and sound start-up are
+written (facts 35-49); every function on that path is matched except DBCMAN's link step
+(`func_013EC`/`func_0153C`). For those two and MC2_S1 `func_02AB0`, the compiler pass that
+decides the difference is now known (see "Twenty-fifth pass"); a next try should aim at
+that pass (the scheduler's tie-break for the stores, the allocator's priority for the
+accumulators) rather than at more statement orders. The order below still holds.
+
+1. CDVDFSV: `func_02A10` (47 words: first loads and two registers; RPC fact 34), then
+   `func_02760` (66 words, loop pointer), `func_02568` (2 words), `func_03938` (7 words,
+   case 19). Try the twenty-fourth pass's findings on them: CDVDMAN's state as a
+   structure (`CDVDMAN->...`) where retail moves a load above a store to a stack
+   variable, variables that serve two uses where saved registers are exchanged, defined
+   (initialised) DMA records.
+2. CDVDMAN, EE-observable paths: `func_04398` (lsn translation behind `sceCdSC(-0x17)`,
+   1048 bytes, fact 33), `func_09A90` (path walk), `func_0A07C` (path-table load),
+   `func_0AA38` (30 words), `sceCdDiskReady` (436 vs 420; see its note), then
+   `func_061DC`, `func_06C8C`, `sceCdCheckCmd`.
+3. DBCMAN `func_013EC` / `func_0153C` (the dep/socket link step behind RPC facts 36-37,
+   8 words each), MC2_S1's 3.
+4. 989NOMID's 27, USBD's 9, `match.py` without `-msoft-float` for LIBSD, INET
+   `irx2asm.py` fixes. LGAUD stays parked.
+
+## Decisions taken (for reference)
+
+- `.tools/eegcc/ee-gcc2.96` stays (approved download; not used by the IOP checks).
+- `unshield` was approved and fetched from the Ubuntu repository only; nothing else was downloaded.
+- `iop_audio/` and `iop_drivers/` stay untracked; `.gitignore` is not edited; nothing is committed.
+- archive.org was not searched: the compiler 989NOMID needs was already on the PC.
+
+## Open questions for Zach
+
+- None blocking. If LGAUD matters, the next thing to look for is the toolchain Logitech used;
+  nothing on this PC reproduces it yet.

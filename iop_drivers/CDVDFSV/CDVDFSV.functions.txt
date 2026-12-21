@@ -1,0 +1,47 @@
+0x00000   256 func_00000
+0x00100   360 func_00100  ; cdvdfsv export 0
+0x00268   212 func_00268
+0x0033c   320 func_0033C
+0x0047c    84 cdvdfsv_export4  ; cdvdfsv export 4
+0x004d0   208 func_004D0
+0x005a0   156 sceCdChangeThreadPriority  ; cdvdfsv export 5
+0x0063c   204 func_0063C
+0x00708    76 func_00708
+0x00754   372 func_00754
+0x008c8    84 func_008C8
+0x0091c   408 func_0091C
+0x00ab4    76 func_00AB4
+0x00b00    40 func_00B00
+0x00b28   556 func_00B28
+0x00d54  2984 func_00D54
+0x018fc   748 func_018FC
+0x01be8  2432 func_01BE8
+0x02568   504 func_02568
+0x02760   688 func_02760
+0x02a10  1736 func_02A10
+0x030d8   464 func_030D8
+0x032a8   352 func_032A8
+0x03408    40 func_03408
+0x03430    40 func_03430
+0x03458   104 func_03458
+0x034c0   104 func_034C0
+0x03528    72 func_03528
+0x03570    44 func_03570
+0x0359c   100 func_0359C
+0x03600   116 func_03600
+0x03674   100 func_03674
+0x036d8   120 func_036D8
+0x03750    64 func_03750
+0x03790    40 func_03790
+0x037b8   116 func_037B8
+0x0382c    52 func_0382C
+0x03860    48 func_03860
+0x03890   168 func_03890
+0x03938   988 func_03938
+0x03d14   652 func_03D14
+0x03fa0   208 func_03FA0
+0x04070   216 func_04070
+0x04148   120 func_04148
+0x041c0   168 func_041C0
+0x04270  1024 func_04270
+0x046a0     8 func_046A0  ; cdvdfsv export 1, cdvdfsv export 2, cdvdfsv export 3

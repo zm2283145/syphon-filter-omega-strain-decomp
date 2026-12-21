@@ -1,0 +1,38 @@
+0x00000   140 func_00000  ; sifman export 0
+0x0008c    52 func_0008C
+0x000c0    52 func_000C0
+0x000f4    84 sceSifDma2Init  ; sifman export 4
+0x00148   260 sceSifInit  ; sifman export 5
+0x0024c   112 func_0024C  ; sifman export 2
+0x002bc    16 sceSifCheckInit  ; sifman export 29
+0x002cc    84 sceSifSetDChain  ; sifman export 6
+0x00320    20 sceSifSetDmaIntrHandler  ; sifman export 30
+0x00334    20 sceSifResetDmaIntrHandler  ; sifman export 31
+0x00348   376 func_00348
+0x004c0   132 func_004C0
+0x00544   204 func_00544
+0x00610   592 func_00610
+0x00860    36 sceSifSetDma  ; sifman export 7
+0x00884    32 sceSifSetDmaIntr  ; sifman export 32
+0x008a4   108 sceSifDmaStat  ; sifman export 8
+0x00910   252 sceSifSetOneDma  ; sifman export 9
+0x00a0c    64 sceSifSendSync  ; sifman export 10
+0x00a4c    24 sceSifIsSending  ; sifman export 11
+0x00a64   188 sceSifDma0Transfer  ; sifman export 12
+0x00b20    64 sceSifDma0Sync  ; sifman export 13
+0x00b60    24 sceSifDma0Sending  ; sifman export 14
+0x00b78   216 sceSifDma1Transfer  ; sifman export 15
+0x00c50    64 sceSifDma1Sync  ; sifman export 16
+0x00c90    24 sceSifDma1Sending  ; sifman export 17
+0x00ca8   260 sceSifDma2Transfer  ; sifman export 18
+0x00dac    64 sceSifDma2Sync  ; sifman export 19
+0x00dec    24 sceSifDma2Sending  ; sifman export 20
+0x00e04    32 sceSifGetMSFlag  ; sifman export 21
+0x00e24    44 sceSifSetMSFlag  ; sifman export 22
+0x00e50    32 sceSifGetSMFlag  ; sifman export 23
+0x00e70    44 sceSifSetSMFlag  ; sifman export 24
+0x00e9c    16 sceSifGetMainAddr  ; sifman export 25
+0x00eac    20 sceSifGetSubAddr  ; sifman export 26
+0x00ec0    24 sceSifSetSubAddr  ; sifman export 27
+0x00ed8    60 sceSifIntrMain  ; sifman export 28
+0x00fc8     8 func_00FC8  ; sifman export 1, sifman export 3, sifman export 33, sifman export 34, sifman export 35

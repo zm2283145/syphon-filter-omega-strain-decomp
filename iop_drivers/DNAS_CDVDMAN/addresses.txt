@@ -1,0 +1,471 @@
+00368 00368
+003f0 003f0
+004a4 004a4
+004ec 004ec
+0083c 0083c
+008b8 008b8
+00c10 00c10
+010d0 010d0
+011dc 011dc
+01254 01254
+01514 01514
+01800 01800
+018f8 018f8
+01e98 01e98
+02534 02534
+03314 063b4
+03524 065c4
+03588 06628
+0361c 066bc
+0366c 0670c
+036bc 0675c
+0370c 067ac
+03768 06808
+038c0 06960
+04034 070d4
+0420c 072ac
+04238 072d8
+04398 07438
+04da0 07e40
+05190 08230
+0541c 084bc
+05740 087e0
+05ee4 08f84
+05f30 08fd0
+0609c 0913c
+061dc 0927c
+06654 096f4
+06a54 09af4
+06b9c 09c3c
+06c8c 09d2c
+06de4 09e84
+06e6c 09f0c
+07360 0a400
+076a8 0a748
+07af4 0ab94
+07b48 0abe8
+07fec 0b08c
+086c8 0b768
+08784 0b824
+0880c 0b8ac
+08858 0b8f8
+08be4 0beb4
+08bf0 03310
+090f4 03814
+09a90 044a0
+09e78 04888
+09ee4 048f4
+0a05c 04a6c
+0a07c 04a8c
+0a578 04f88
+0a61c 0502c
+0aa38 05448
+0b270 05c80
+0b670 06080
+0bc08 0c218
+0bc10 0c220
+0bc20 0c230
+0bc40 0c250
+0bc94 0c2a4
+0bcb4 0c2c4
+0bcb8 0c2c8
+0bcba 0c2ca
+0bcbc 0c2cc
+0bcd0 0c2e0
+0bce8 0c2f8
+0bcec 0c2fc
+0bd10 0c320
+0bd14 0c324
+0bd24 0c334
+0bd38 0c348
+0bd58 0c368
+0bd70 0c380
+0bd74 0c384
+0bd88 0c398
+0bda0 0c3b0
+0bda8 0c3b8
+0bdc4 0c3d4
+0bde4 0c3f4
+0be04 0c414
+0be38 0c448
+0be58 0c468
+0be80 0c490
+0beb0 0c4c0
+0bec4 0c4d4
+0bed4 0c4e4
+0bf00 0c510
+0bf0c 0c51c
+0bf1c 0c52c
+0bf34 0c544
+0bf5c 0c56c
+0bf7c 0c58c
+0bfa4 0c5b4
+0bfb8 0c5c8
+0bfdc 0c5ec
+0bff0 0c600
+0c008 0c618
+0c028 0c638
+0c050 0c660
+0c080 0c690
+0c2d8 0c8e8
+0c2e8 0c8f8
+0c304 0cec4
+0c318 0ced8
+0c31c 0cedc
+0c324 0cee4
+0c334 0cef4
+0c34c 0cf0c
+0c364 0cf24
+0c394 0cf54
+0c3a4 0cf64
+0c3b8 0cf78
+0c3c8 0cf88
+0c3e0 0cfa0
+0c3f8 0cfb8
+0c410 0cfd0
+0c448 0d008
+0c458 0d018
+0c4a4 0d064
+0c4d4 0d094
+0c508 0d0c8
+0c530 0d0f0
+0c54c 0d10c
+0c56c 0d12c
+0c598 0d158
+0c5cc 0d18c
+0c5e8 0d1a8
+0c604 0d1c4
+0c614 0d1d4
+0c624 0d1e4
+0c644 0d204
+0c660 0d220
+0c67c 0d23c
+0c698 0d258
+0c6b4 0d274
+0c6e0 0d2a0
+0c708 0d2c8
+0c748 0d308
+0c75c 0d31c
+0c774 0d334
+0c78c 0d34c
+0c7ac 0d36c
+0c7cc 0d38c
+0c7f0 0d3b0
+0c810 0d3d0
+0c828 0d3e8
+0c834 0d3f4
+0c850 0d410
+0c8a4 0d464
+0c8dc 0d49c
+0c920 0d4e0
+0c934 0d4f4
+0c96c 0d52c
+0c9a0 0d560
+0c9b8 0d578
+0c9f0 0d5b0
+0ca00 0d5c0
+0ca20 0d5e0
+0ca34 0d5f4
+0ca58 0d618
+0ca74 0c914
+0ca8c 0c92c
+0caac 0c94c
+0cad0 0c970
+0cb54 0c9f4
+0cb70 0ca10
+0cb8c 0ca2c
+0cba4 0ca44
+0cbb8 0ca70
+0cbd0 0ca80
+0cbf8 0caa8
+0cc10 0cac0
+0cc34 0cae4
+0cc50 0cb00
+0cc68 0cb18
+0cc84 0cb34
+0cca4 0cb54
+0ccb0 0cb60
+0ccbc 0cb6c
+0cccc 0cb7c
+0ccf4 0cba4
+0cd24 0cbd4
+0cd40 0cbf0
+0cd6c 0cc1c
+0cd94 0cc44
+0cdc0 0cc70
+0cdc8 0cc78
+0cdf8 0cca8
+0ce14 0ccc4
+0ce30 0cce0
+0ce54 0cd04
+0ce74 0cd24
+0ce88 0cd38
+0ceac 0cd5c
+0cecc 0cd7c
+0cee8 0cd98
+0ceec 0cd9c
+0ceee 0cd9e
+0cef0 0cda0
+0cf20 0cdd0
+0cf40 0cdf0
+0cf54 0ce04
+0cf90 0ce40
+0cfa8 0ce58
+0cfc0 0ce70
+0cfd8 0ce88
+0cfe8 0ce98
+0cfec 0ce9c
+0cff4 0cea4
+0d024 0d644
+0d028 0d648
+0d128 0d748
+0d12c 0d74c
+0d130 0d750
+0d134 0d754
+0d138 0d758
+0d13c 0d75c
+0d140 0d760
+0d144 0d764
+0d148 0d768
+0d1b8 0d7d8
+0d1d0 0d830
+0d1d4 0d834
+0d1d8 0d838
+0d1dc 0d83c
+0d1e0 0d840
+0d1e4 0d844
+0d1e8 0d848
+0d1ec 0d84c
+0d1f0 0d850
+0d1f4 0d854
+0d1f8 0d858
+0d1fc 0d85c
+0d200 0d860
+0d204 0d864
+0d208 0d868
+0d20c 0d86c
+0d210 0d870
+0d220 0d880
+0d224 0d884
+0d230 0d7f0
+0d234 0d7f4
+0d240 0d800
+0d244 0d804
+0d248 0d808
+0d24c 0d80c
+0d250 0d810
+0d254 0d814
+0d258 0d818
+0d25c 0d81c
+0d260 0d820
+0d264 0d824
+0d268 0d828
+0d270 0d890
+0d274 0d894
+0d278 0d898
+0d27c 0d89c
+0d280 0d8a0
+0d284 0d8a4
+0d288 0d8a8
+0d290 0d8b0
+0d294 0d8b4
+0d298 0d8b8
+0d2a0 0d8c0
+0d2a8 0d8c8
+0d2ac 0d8cc
+0d2b0 0d8d0
+0d2c0 0d8e0
+0d2d0 0d8f0
+0d5c0 10700
+0d5c8 10708
+0d5cc 1070c
+0d5d0 10710
+0d5d4 10714
+0d5d8 10718
+0d5e4 10724
+0d5f0 0dbe0
+0d9f0 0dfe0
+0d9f4 0dfe4
+0d9f8 0dfe8
+0da0e 0dffe
+0da0f 0dfff
+0da10 0e000
+0e2cc 0e8bc
+0e2f0 0e8e0
+0e2f4 0e8e4
+0e2f8 0e8e8
+0e2fc 0e8ec
+0f8f0 0fee0
+0f8f8 0fee8
+0f8f9 0fee9
+0f984 0ff74
+100f8 106e8
+10110 10730
+10a34 11054
+1a5a0 1abc0
+1a5a1 1abc1
+1a5a4 1abc4
+1a5ac 1abcc
+1a5b0 1abd0
+1a5b4 1abd4
+1a5b8 1abd8
+1a5c4 1abe4
+1a5d0 1abf0
+1a5d4 1abf4
+1a5dc 1abfc
+1a5f8 1ac18
+1a5f9 1ac19
+1a5fc 1ac1c
+1a60c 1ac2c
+1a61c 1ac3c
+1a620 1ac40
+1a624 1ac44
+1a628 1ac48
+1a62c 1ac4c
+1a62d 1ac4d
+1a62e 1ac4e
+1a62f 1ac4f
+1a63c 1ac5c
+1a644 1ac64
+1a65c 1ac7c
+F 00000 00000 func_00000 func_00000
+F 000a0 000a0 sceGetFsvRbuf sceGetFsvRbuf
+F 000b0 000b0 func_000B0 func_000B0
+F 0024c 0024c func_0024C func_0024C
+F 00368 00368 func_00368 func_00368
+F 003f0 003f0 func_003F0 func_003F0
+F 004a4 004a4 func_004A4 func_004A4
+F 004ec 004ec func_004EC func_004EC
+F 0061c 0061c func_0061C func_0061C
+F 0083c 0083c func_0083C func_0083C
+F 008b8 008b8 func_008B8 func_008B8
+F 00928 00928 func_00928 func_00928
+F 00aec 00aec func_00AEC func_00AEC
+F 00c10 00c10 func_00C10 func_00C10
+F 010d0 010d0 func_010D0 func_010D0
+F 011dc 011dc func_011DC func_011DC
+F 01254 01254 func_01254 func_01254
+F 01514 01514 func_01514 func_01514
+F 01800 01800 func_01800 func_01800
+F 018f8 018f8 func_018F8 func_018F8
+F 01968 01968 func_01968 func_01968
+F 01d38 01d38 func_01D38 func_01D38
+F 01e98 01e98 func_01E98 func_01E98
+F 02534 02534 func_02534 func_02534
+F 0261c 0261c func_0261C func_0261C
+F 02820 02820 func_02820 func_02820
+F 0287c 0287c func_0287C func_0287C
+F 03060 030fc func_03060 func_030FC
+F 03218 032b4 func_03218 func_032B4
+F 03240 032dc func_03240 func_032DC
+F 08bf0 03310 func_08BF0 func_03310
+F 08c34 03354 sceCdSetTimeout sceCdSetTimeout
+F 08cb8 033d8 sceCdSync sceCdSync
+F 090f4 03814 func_090F4 func_03814
+F 0913c 0385c sceCdLayerSearchFile sceCdLayerSearchFile
+F 09214 03934 sceCdSearchFile sceCdSearchFile
+F 09234 03954 sceCdGetToc sceCdGetToc
+F 09254 03974 sceCdDiskReady sceCdDiskReady
+F 093f8 03b18 sceCdGetDiskType sceCdGetDiskType
+F 0940c 03b2c sceCdStatus sceCdStatus
+F 094bc 03bdc sceCdIntToPos sceCdIntToPos
+F 095c0 03ce0 sceCdPosToInt sceCdPosToInt
+F 09640 0405c sceCdStInit sceCdStInit
+F 096d4 040f0 sceCdStStart sceCdStStart
+F 0976c 04188 sceCdStSeekF sceCdStSeekF
+F 097e0 041fc sceCdStSeek sceCdStSeek
+F 09850 0426c sceCdStStop sceCdStStop
+F 098b8 042d4 sceCdStRead sceCdStRead
+F 0994c 04368 sceCdStPause sceCdStPause
+F 099b4 043d0 sceCdStResume sceCdStResume
+F 09a1c 04438 sceCdStStat sceCdStStat
+F 09a90 044a0 func_09A90 func_044A0
+F 09e78 04888 func_09E78 func_04888
+F 09ee4 048f4 func_09EE4 func_048F4
+F 0a05c 04a6c func_0A05C func_04A6C
+F 0a07c 04a8c func_0A07C func_04A8C
+F 0a578 04f88 func_0A578 func_04F88
+F 0a61c 0502c func_0A61C func_0502C
+F 0aa38 05448 func_0AA38 func_05448
+F 0af84 05994 func_0AF84 func_05994
+F 0b270 05c80 func_0B270 func_05C80
+F 0b8f0 06300 func_0B8F0 func_06300
+F 0b8f8 06308 cdvdman_export18 cdvdman_export18
+F 03270 06310 func_03270 func_06310
+F 03314 063b4 func_03314 func_063B4
+F 03524 065c4 func_03524 func_065C4
+F 03588 06628 func_03588 func_06628
+F 035d8 06678 func_035D8 func_06678
+F 0361c 066bc func_0361C func_066BC
+F 0366c 0670c func_0366C func_0670C
+F 036bc 0675c func_036BC func_0675C
+F 0370c 067ac func_0370C func_067AC
+F 03768 06808 func_03768 func_06808
+F 037bc 0685c sceCdCallback sceCdCallback
+F 0383c 068dc sceCdPOffCallback sceCdPOffCallback
+F 038a0 06940 sceCdstm0Cb sceCdstm0Cb
+F 038b0 06950 sceCdstm1Cb sceCdstm1Cb
+F 038c0 06960 func_038C0 func_06960
+F 04034 070d4 func_04034 func_070D4
+F 0420c 072ac func_0420C func_072AC
+F 04238 072d8 func_04238 func_072D8
+F 04398 07438 func_04398 func_07438
+F 047b0 07850 sceCdReadDvdDualInfo sceCdReadDvdDualInfo
+F 04a38 07ad8 sceCdSC sceCdSC
+F 04d98 07e38 func_04D98 func_07E38
+F 04da0 07e40 func_04DA0 func_07E40
+F 04f44 07fe4 sceCdInit sceCdInit
+F 05190 08230 func_05190 func_08230
+F 0541c 084bc func_0541C func_084BC
+F 05740 087e0 func_05740 func_087E0
+F 05a80 08b20 sceCdApplySCmd sceCdApplySCmd
+F 05b44 08be4 sceCdApplySCmd2 sceCdApplySCmd2
+F 05bf8 08c98 func_05BF8 func_08C98
+F 05cbc 08d5c sceCdBreak sceCdBreak
+F 05ee4 08f84 func_05EE4 func_08F84
+F 05f30 08fd0 func_05F30 func_08FD0
+F 0609c 0913c func_0609C func_0913C
+F 061dc 0927c func_061DC func_0927C
+F 065a0 09640 sceCdApplyNCmd sceCdApplyNCmd
+F 06640 096e0 sceCdCheckCmd sceCdCheckCmd
+F 06654 096f4 func_06654 func_096F4
+F 067bc 0985c sceCdGetError sceCdGetError
+F 06820 098c0 func_06820 func_098C0
+F 06834 098d4 sceCdNop sceCdNop
+F 06870 09910 func_06870 func_09910
+F 068ac 0994c sceCdStandby sceCdStandby
+F 06998 09a38 sceCdStop sceCdStop
+F 069d4 09a74 sceCdPause sceCdPause
+F 06a10 09ab0 func_06A10 func_09AB0
+F 06a54 09af4 func_06A54 func_09AF4
+F 06b9c 09c3c func_06B9C func_09C3C
+F 06bc0 09c60 sceCdGetReadPos sceCdGetReadPos
+F 06c8c 09d2c func_06C8C func_09D2C
+F 06de4 09e84 func_06DE4 func_09E84
+F 06e6c 09f0c func_06E6C func_09F0C
+F 07060 0a100 sceCdRead0 sceCdRead0
+F 07360 0a400 func_07360 func_0A400
+F 076a8 0a748 func_076A8 func_0A748
+F 079fc 0aa9c sceCdRE sceCdRE
+F 07a20 0aac0 sceCdRead sceCdRead
+F 07af4 0ab94 func_07AF4 func_0AB94
+F 07b40 0abe0 func_07B40 func_0ABE0
+F 07b48 0abe8 func_07B48 func_0ABE8
+F 07fe4 0b084 sceCdReadChain sceCdReadChain
+F 07fec 0b08c func_07FEC func_0B08C
+F 0819c 0b23c sceCdReadCDDA sceCdReadCDDA
+F 081bc 0b25c sceCdRV sceCdRV
+F 083f0 0b490 sceCdSeek sceCdSeek
+F 08460 0b500 sceCdRI sceCdRI
+F 084dc 0b57c sceCdRM sceCdRM
+F 086c8 0b768 func_086C8 func_0B768
+F 08784 0b824 func_08784 func_0B824
+F 087fc 0b89c sceCdMmode sceCdMmode
+F 0880c 0b8ac func_0880C func_0B8AC
+F 08858 0b8f8 func_08858 func_0B8F8
+F 08864 0b904 sceCdPowerOff sceCdPowerOff
+F 0895c 0b9fc sceCdCtrlADout sceCdCtrlADout
+F 089d4 0ba74 sceCdReadClock sceCdReadClock
+F 08af0 0bb90 sceCdRC sceCdRC
+F 08b2c 0bbcc sceCdTrayReq sceCdTrayReq
+F 08be4 0beb4 func_08BE4 func_0BEB4

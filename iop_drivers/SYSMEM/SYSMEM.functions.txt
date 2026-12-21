@@ -1,0 +1,20 @@
+0x00058     8 func_00058  ; sysmem export 2, sysmem export 11, sysmem export 12, sysmem export 13
+0x00060   124 func_00060  ; sysmem export 0
+0x000dc   300 func_000DC  ; sysmem export 1
+0x00208    44 QueryMemSize  ; sysmem export 6
+0x00234   164 QueryMaxFreeMemSize  ; sysmem export 7
+0x002d8   152 QueryTotalFreeMemSize  ; sysmem export 8
+0x00370   136 AllocSysMemory  ; sysmem export 4
+0x003f8   128 FreeSysMemory  ; sysmem export 5
+0x00478   132 QueryBlockTopAddress  ; sysmem export 9
+0x004fc   116 QueryBlockSize  ; sysmem export 10
+0x00570    16 GetSysmemInternalData  ; sysmem export 3
+0x00580  1020 func_00580
+0x0097c   380 func_0097C
+0x00af8   320 func_00AF8
+0x00c38   100 func_00C38
+0x00c9c    72 func_00C9C
+0x00ce4    72 func_00CE4
+0x00d2c    72 func_00D2C
+0x00d80    76 Kprintf  ; sysmem export 14
+0x00dcc   100 KprintfSet  ; sysmem export 15

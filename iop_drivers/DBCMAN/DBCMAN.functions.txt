@@ -1,0 +1,76 @@
+0x00000   156 func_00000  ; dbcman export 0
+0x0009c     8 func_0009C  ; dbcman export 2
+0x000a4   180 func_000A4
+0x00158    48 dbcman_export4  ; dbcman export 4
+0x00188    52 dbcman_export5  ; dbcman export 5
+0x001bc   192 dbcman_export6  ; dbcman export 6
+0x0027c   116 dbcman_export7  ; dbcman export 7
+0x002f0    40 func_002F0
+0x00318   268 dbcman_export8  ; dbcman export 8
+0x00424   292 dbcman_export9  ; dbcman export 9
+0x00548    88 func_00548
+0x005a0    80 func_005A0
+0x005f0    48 func_005F0
+0x00620    76 func_00620
+0x0066c    84 func_0066C
+0x006c0    84 func_006C0
+0x00714    40 func_00714
+0x0073c   144 func_0073C
+0x007cc   128 func_007CC
+0x0084c   128 func_0084C
+0x008cc    40 func_008CC
+0x008f4    56 func_008F4
+0x0092c    20 func_0092C
+0x00940    40 func_00940
+0x00968   164 func_00968
+0x00a0c   104 func_00A0C
+0x00a74   228 func_00A74
+0x00b58   152 func_00B58
+0x00bf0   292 func_00BF0
+0x00d14   292 func_00D14
+0x00e38    64 func_00E38
+0x00e78    68 func_00E78
+0x00ebc    80 func_00EBC
+0x00f10    40 func_00F10
+0x00f38   312 func_00F38
+0x01070    96 func_01070
+0x010d0   104 func_010D0
+0x01138   296 func_01138
+0x01260    64 func_01260
+0x012a0    68 func_012A0
+0x012e4    48 func_012E4
+0x01314    20 func_01314
+0x01330   128 func_01330
+0x013b0    60 func_013B0
+0x013ec   208 func_013EC
+0x014bc   128 func_014BC
+0x0153c   204 func_0153C
+0x01608   128 func_01608
+0x01688    72 func_01688
+0x016d0    72 func_016D0
+0x01720    56 func_01720
+0x01758    56 func_01758
+0x01790    56 func_01790
+0x017c8   112 func_017C8
+0x01838   132 func_01838
+0x018bc   112 func_018BC
+0x01930    56 func_01930
+0x01968    52 func_01968
+0x0199c    52 func_0199C
+0x019d0    52 func_019D0
+0x01a04    52 func_01A04
+0x01a38    52 func_01A38
+0x01a6c    48 func_01A6C
+0x01a9c    76 func_01A9C
+0x01ae8    60 func_01AE8
+0x01b24    60 func_01B24
+0x01b60    88 func_01B60
+0x01bb8    88 func_01BB8
+0x01c10    52 func_01C10
+0x01c44    44 func_01C44
+0x01c70   268 func_01C70
+0x01d7c   152 func_01D7C
+0x01e14   152 func_01E14
+0x01eac   152 func_01EAC
+0x01f44   236 func_01F44
+0x02070     8 func_02070  ; dbcman export 1, dbcman export 3

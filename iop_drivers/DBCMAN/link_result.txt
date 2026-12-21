@@ -1,0 +1,1 @@
+linked check DBCMAN: 74 of 76 functions (7812 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 908 bytes of retail filler; strings 19 ok / 0 bad / 1 not referenced by code; jump tables 1 ok / 0 bad

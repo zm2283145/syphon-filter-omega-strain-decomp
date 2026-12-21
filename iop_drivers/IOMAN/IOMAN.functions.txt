@@ -1,0 +1,45 @@
+0x00000   184 func_00000  ; ioman export 0
+0x000b8   108 func_000B8  ; ioman export 2
+0x00124   208 ioman_export23  ; ioman export 23
+0x001f4    84 func_001F4
+0x00248   248 io_open  ; ioman export 4
+0x00340   208 io_lseek  ; ioman export 8
+0x00410   300 ioman_export30  ; ioman export 30
+0x0053c   160 io_read  ; ioman export 6
+0x005dc   160 io_write  ; ioman export 7
+0x0067c   192 io_close  ; ioman export 5, ioman export 14
+0x0073c   140 io_ioctl  ; ioman export 9
+0x007c8   212 ioman_export34  ; ioman export 34
+0x0089c   200 io_dopen  ; ioman export 13
+0x00964   144 io_dread  ; ioman export 15
+0x009f4   200 io_remove  ; ioman export 10
+0x00abc    44 io_mkdir  ; ioman export 11
+0x00ae8    40 io_rmdir  ; ioman export 12
+0x00b10   300 func_00B10
+0x00c3c    48 io_getstat  ; ioman export 16
+0x00c6c    52 io_chstat  ; ioman export 17
+0x00ca0   244 io_format  ; ioman export 18
+0x00d94   408 func_00D94
+0x00f2c    44 ioman_export25  ; ioman export 25
+0x00f58    44 ioman_export32  ; ioman export 32
+0x00f84    40 ioman_export26  ; ioman export 26
+0x00fac   396 func_00FAC
+0x01138    44 ioman_export27  ; ioman export 27
+0x01164   292 ioman_export28  ; ioman export 28
+0x01288   240 ioman_export29  ; ioman export 29
+0x01378   296 ioman_export31  ; ioman export 31
+0x014a0   264 ioman_export33  ; ioman export 33
+0x015a8    48 func_015A8
+0x015d8   160 func_015D8
+0x01678    68 func_01678
+0x016bc   196 func_016BC
+0x01780   288 func_01780
+0x018a0    64 func_018A0
+0x018e0     8 func_018E0
+0x018e8   296 io_AddDrv  ; ioman export 20
+0x01a10   308 io_DelDrv  ; ioman export 21
+0x01b44    76 ioman_export22  ; ioman export 22
+0x01b90   148 func_01B90
+0x01c24    56 func_01C24
+0x01c5c    56 func_01C5C
+0x01d44     8 func_01D44  ; ioman export 1, ioman export 3, ioman export 19, ioman export 24

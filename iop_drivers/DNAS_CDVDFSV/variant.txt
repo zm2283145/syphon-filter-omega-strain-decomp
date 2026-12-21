@@ -1,0 +1,4 @@
+# variant_check.py: DNAS280's CDVDFSV checked against the IOPRP280 source (twenty-ninth pass)
+module DNAS280/CDVDFSV
+source ../CDVDFSV/cdvdfsv.c
+define DNAS280

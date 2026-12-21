@@ -1,0 +1,53 @@
+0x00000  1660 func_00000  ; loadcore export 0
+0x0067c     8 func_0067C  ; loadcore export 1
+0x00684    92 RegisterBootMode  ; loadcore export 13
+0x006e0    92 QueryBootMode  ; loadcore export 12
+0x0073c   164 AddRebootNotifyHandler  ; loadcore export 20
+0x007e0   124 RegisterModule  ; loadcore export 16
+0x0085c   108 ReleaseModule  ; loadcore export 17
+0x008c8   112 SearchModuleCBByAddr  ; loadcore export 24
+0x00938   488 RegisterLibraryEntries  ; loadcore export 6
+0x00b20    96 RegisterNonAutoLinkEntries  ; loadcore export 10
+0x00b80   192 ReleaseLibraryEntries  ; loadcore export 7
+0x00c40   108 QueryLibraryEntryTable  ; loadcore export 11
+0x00cac   188 LinkLibraryEntries  ; loadcore export 8
+0x00d68   332 UnLinkLibraryEntries  ; loadcore export 9
+0x00eb4    16 GetLibraryEntryTable  ; loadcore export 3
+0x00ec4    20 LockLibraryClient  ; loadcore export 14
+0x00ed8    20 UnLockLibraryClient  ; loadcore export 15
+0x00eec   196 SetRebootTimeLibraryHandlingMode  ; loadcore export 27
+0x00fb0    48 func_00FB0
+0x00fe0    24 func_00FE0
+0x00ff8    16 func_00FF8
+0x01008    48 func_01008
+0x01038    24 func_01038
+0x01050    80 func_01050
+0x010a0   152 func_010A0
+0x01138   160 func_01138
+0x011d8   200 func_011D8
+0x012a0   108 func_012A0
+0x0130c    28 func_0130C
+0x01328    44 func_01328
+0x01354   116 func_01354
+0x013c8    72 func_013C8
+0x01410    72 func_01410
+0x01458    72 func_01458
+0x014a0   508 ProbeExecutableObject  ; loadcore export 22
+0x0169c   152 LoadExecutableObject  ; loadcore export 23
+0x01734   144 CopyModInfo  ; loadcore export 26
+0x017c4   128 func_017C4
+0x01844   100 func_01844
+0x018a8   348 func_018A8
+0x01a04   404 ApplyElfRelSection  ; loadcore export 25
+0x01b98    56 func_01B98
+0x01bd0    32 func_01BD0
+0x01bf0    28 FlushIcache  ; loadcore export 4
+0x01c0c     4 func_01C0C
+0x01c18   220 func_01C18
+0x01cf4    28 FlushDcache  ; loadcore export 5
+0x01d10     4 func_01D10
+0x01d1c   220 func_01D1C
+0x01df8    28 SetCacheCtrl  ; loadcore export 21
+0x01e14     4 func_01E14
+0x01e1c    36 func_01E1C
+0x01ec8     8 func_01EC8  ; loadcore export 2, loadcore export 18, loadcore export 19

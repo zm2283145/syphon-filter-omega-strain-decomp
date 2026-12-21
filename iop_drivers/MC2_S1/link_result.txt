@@ -1,0 +1,1 @@
+linked check MC2_S1: 73 of 76 functions (12052 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 1324 bytes of retail filler; strings 2 ok / 0 bad / 2 not referenced by code; jump tables 1 ok / 0 bad

@@ -1,0 +1,521 @@
+0x00000   160 snd989_export93  ; snd989 export 93
+0x000a0   168 snd989_export94  ; snd989 export 94
+0x00148    68 snd989_export95  ; snd989 export 95
+0x0018c   196 func_0018C
+0x00250   192 func_00250
+0x00310    44 cmd000_StartSoundSystemEx
+0x0033c    32 cmd001
+0x0035c    56 cmd002
+0x00394    56 cmd003
+0x003cc    48 cmd087
+0x003fc    48 cmd089
+0x0042c    44 cmd004
+0x00458    52 cmd005
+0x0048c    44 cmd006_UnloadBank
+0x004b8    36 cmd007
+0x004dc    32 cmd008_ResolveBankXREFS
+0x004fc    44 cmd009_SetMasterVolume
+0x00528    44 cmd010_GetMasterVolume
+0x00554    36 cmd011_SetPlaybackMode
+0x00578    40 cmd012
+0x005a0    44 cmd013
+0x005cc    36 cmd100
+0x005f0    48 cmd078
+0x00620    44 cmd014_SetReverbType
+0x0064c    48 cmd015_SetReverbDepth
+0x0067c    52 cmd016
+0x006b0    72 cmd017
+0x006f8    64 cmd018
+0x00738    40 cmd092_PlaySoundByNameVolPanPMPB
+0x00760    36 cmd019
+0x00784    36 cmd020
+0x007a8    36 cmd021_StopSound
+0x007cc    36 cmd022_PauseAllSoundsInGroup
+0x007f0    36 cmd023_ContinueAllSoundsInGroup
+0x00814    32 cmd024_StopAllSounds
+0x00834    36 cmd097_StopAllSoundsInGroup
+0x00858    44 cmd025
+0x00884    52 cmd026
+0x008b8    48 cmd027
+0x008e8    52 cmd028
+0x0091c    44 cmd029
+0x00948    44 cmd030
+0x00974    44 cmd031
+0x009a0    44 cmd032
+0x009cc    72 cmd033_SetSoundParams
+0x00a14    52 cmd034_AutoVol
+0x00a48    56 cmd035
+0x00a80    52 cmd036
+0x00ab4    52 cmd037
+0x00ae8    40 cmd038
+0x00b10    36 cmd039
+0x00b34    16 cmd040
+0x00b44     8 cmd041
+0x00b4c    64 cmd042_InitVAGStreamingEx
+0x00b8c    48 cmd098_SetVAGStreamChannelRange
+0x00bbc    52 cmd099
+0x00bf0    56 cmd043
+0x00c28   116 cmd044_PlayVAGStreamByLocEx
+0x00c9c    36 cmd045
+0x00cc0    36 cmd046
+0x00ce4    36 cmd047
+0x00d08    44 cmd048
+0x00d34    44 cmd049
+0x00d60    44 cmd050
+0x00d8c    44 cmd051
+0x00db8    44 cmd079
+0x00de4    32 cmd052_StopAllStreams
+0x00e04    32 cmd053_CloseVAGStreaming
+0x00e24    44 cmd054
+0x00e50    40 cmd055_StreamSafeCdBreak
+0x00e78    48 cmd056_StreamSafeCdRead
+0x00ea8   228 cmd105_StreamSafeCdSearchFile
+0x00f8c    56 cmd057
+0x00fc4    44 cmd058
+0x00ff0    72 cmd059_InitMovieSoundEx
+0x01038    32 cmd060_CloseMovieSound
+0x01058    32 cmd061_ResetMovieSound
+0x01078    56 cmd062_StartMovieSoundEx
+0x010b0    40 cmd063_PauseMovieSound
+0x010d8    44 cmd088
+0x01104    44 cmd090_UpdateMovieADPCM
+0x01130    40 cmd091_GetMovieNAX
+0x01158    40 cmd064_GetTransStatus
+0x01180    40 cmd065
+0x011a8   136 cmd066
+0x01230    48 cmd067
+0x01260    52 cmd068
+0x01294    36 cmd069
+0x012b8    32 cmd070
+0x012d8    88 cmd071
+0x01330    92 cmd072
+0x0138c    84 cmd073
+0x013e0    72 cmd074
+0x01428    72 cmd075
+0x01470    80 cmd076
+0x014c0    56 cmd104
+0x014f8    56 cmd080
+0x01530    44 cmd081
+0x0155c    40 cmd082
+0x01584    36 cmd083
+0x015a8    16 cmd084
+0x015b8     8 cmd085
+0x015c0   268 cmd086_GetSoundUserData
+0x016cc    52 cmd093
+0x01700    48 cmd094
+0x01730    44 cmd102
+0x0175c    44 cmd103
+0x01788    40 cmd095
+0x017b0    56 cmd096_SetMasterVolumeDucker
+0x017e8    40 cmd101
+0x01810   252 cmd077
+0x0190c   104 snd_rpc_dispatch
+0x01974   132 func_01974
+0x019f8   276 snd_loader_rpc_dispatch
+0x01b0c   116 func_01B0C
+0x01b80   544 _start
+0x01da0   276 func_01DA0
+0x01eb4   144 func_01EB4
+0x01f44   408 func_01F44
+0x020dc    12 snd989_export100  ; snd989 export 100
+0x020e8   136 func_020E8
+0x02170    36 func_02170
+0x02194    12 snd989_export107  ; snd989 export 107
+0x021a0     8 func_021A0
+0x021a8    28 func_021A8
+0x021c4    32 func_021C4
+0x021e4   124 func_021E4
+0x02260    88 func_02260
+0x022b8   152 func_022B8
+0x02350   152 func_02350
+0x023e8    64 func_023E8
+0x02428   136 func_02428
+0x024b0   156 func_024B0
+0x0254c  1120 func_0254C
+0x029ac   156 func_029AC
+0x02a48   220 func_02A48
+0x02b24   152 func_02B24
+0x02bbc   820 snd989_export41  ; snd989 export 41
+0x02ef0   428 func_02EF0
+0x0309c   600 snd989_export43  ; snd989 export 43
+0x032f4   224 func_032F4
+0x033d4   588 snd989_export42  ; snd989 export 42
+0x03620   220 func_03620
+0x036fc   112 snd989_export23  ; snd989 export 23
+0x0376c   476 func_0376C
+0x03948    40 func_03948
+0x03970   428 func_03970
+0x03b1c   768 snd_AutoVol  ; snd989 export 40
+0x03e1c   340 func_03E1C
+0x03f70    56 func_03F70
+0x03fa8   984 func_03FA8
+0x04380    76 func_04380
+0x043cc   396 snd989_export87  ; snd989 export 87
+0x04558   104 snd989_export128  ; snd989 export 128
+0x045c0    44 snd_GetSharedRegister  ; snd989 export 124
+0x045ec    44 snd_SetSharedRegister  ; snd989 export 125
+0x04618   108 func_04618
+0x04684   116 func_04684
+0x046f8   124 func_046F8
+0x04774   196 func_04774
+0x04838   344 func_04838
+0x04990   112 func_04990
+0x04a00     8 grain00_NULL
+0x04a08  1272 grain01_TONE
+0x04f00     8 grain02_XREF_ID
+0x04f08     8 grain03_XREF_NUM
+0x04f10   296 grain04_LFO_SETTINGS
+0x05038     8 grain20_CONTROL_NULL
+0x05040     8 grain21_LOOP_START
+0x05048   144 grain22_LOOP_END
+0x050d8   156 grain23_LOOP_CONTINUE
+0x05174     8 grain24_STOP
+0x0517c    68 func_0517C
+0x051c0   272 grain25_RAND_PLAY
+0x052d0    76 grain26_RAND_DELAY
+0x0531c   200 grain27_RAND_PB
+0x053e4   120 grain28_PB
+0x0545c   132 grain29_ADD_PB
+0x054e0    60 grain30_SET_REGISTER
+0x0551c   148 grain31_SET_REGISTER_RAND
+0x055b0   112 grain32_INC_REGISTER
+0x05620   112 grain33_DEC_REGISTER
+0x05690   196 grain34_TEST_REGISTER
+0x05754     8 grain35_MARKER
+0x0575c   168 grain36_GOTO_MARKER
+0x05804   252 grain37_GOTO_RANDOM_MARKER
+0x05900    60 grain38_WAIT_FOR_ALL_VOICES
+0x0593c   204 grain39_PLAY_CYCLE
+0x05a08   100 grain40_ADD_REGISTER
+0x05a6c    56 grain41_KEY_OFF_VOICES
+0x05aa4    56 grain42_KILL_VOICES
+0x05adc    32 grain43_ON_STOP_MARKER
+0x05afc   100 grain44_COPY_REGISTER
+0x05b60    88 grain07_PLUGIN_MESSAGE
+0x05bb8   504 grain08_BRANCH
+0x05db0   784 grain05_STARTCHILDSOUND
+0x060c0   292 grain06_STOPCHILDSOUND
+0x061e4    48 grain10_UNKNOWN
+0x06214   324 func_06214
+0x06358   948 func_06358
+0x0670c    88 func_0670C
+0x06764   124 func_06764
+0x067e0   124 func_067E0
+0x0685c   600 func_0685C
+0x06ab4    32 func_06AB4
+0x06ad4   340 func_06AD4
+0x06c28   148 func_06C28
+0x06cbc   204 func_06CBC
+0x06d88   276 snd989_export109  ; snd989 export 109
+0x06e9c    80 func_06E9C  ; snd989 export 0
+0x06eec    52 func_06EEC
+0x06f20    36 func_06F20
+0x06f44     8 snd989_export44  ; snd989 export 44
+0x06f4c     8 snd989_export45  ; snd989 export 45
+0x06f54    32 snd989_export46  ; snd989 export 46
+0x06f74    32 snd989_export47  ; snd989 export 47
+0x06f94    84 snd989_export75  ; snd989 export 75
+0x06fe8   100 snd989_export76  ; snd989 export 76
+0x0704c    96 snd989_export77  ; snd989 export 77
+0x070ac    56 snd989_export80  ; snd989 export 80
+0x070e4     8 snd989_export81  ; snd989 export 81
+0x070ec     8 snd989_export82  ; snd989 export 82
+0x070f4     8 snd989_export83  ; snd989 export 83
+0x070fc    36 snd989_export84  ; snd989 export 84
+0x07120     8 snd989_export85  ; snd989 export 85
+0x07128     8 snd989_export86  ; snd989 export 86
+0x07130    76 snd989_export78  ; snd989 export 78
+0x0717c    76 snd989_export79  ; snd989 export 79
+0x071c8    24 snd989_export6  ; snd989 export 6
+0x071e0   564 snd_StartSoundSystemEx  ; snd989 export 4
+0x07414   352 snd989_export7  ; snd989 export 7
+0x07574   156 snd989_export8  ; snd989 export 8
+0x07610   236 snd989_export5  ; snd989 export 5
+0x076fc     8 func_076FC
+0x07704    52 func_07704
+0x07738    92 func_07738
+0x07794   120 func_07794
+0x0780c    96 func_0780C
+0x0786c   136 func_0786C
+0x078f4   164 func_078F4
+0x07998    52 func_07998
+0x079cc    68 snd989_export97  ; snd989 export 97
+0x07a10    88 func_07A10
+0x07a68    64 func_07A68
+0x07aa8    44 func_07AA8
+0x07ad4   144 func_07AD4
+0x07b64   340 func_07B64
+0x07cb8   152 func_07CB8
+0x07d50    16 snd989_export103  ; snd989 export 103
+0x07d60   340 func_07D60
+0x07eb4   308 func_07EB4
+0x07fe8   152 snd989_export9  ; snd989 export 9
+0x08080   124 snd989_export110  ; snd989 export 110
+0x080fc   424 func_080FC
+0x082a4   588 func_082A4
+0x084f0  1256 func_084F0
+0x089d8   692 snd989_export98  ; snd989 export 98
+0x08c8c   140 snd989_export10  ; snd989 export 10
+0x08d18   140 snd989_export111  ; snd989 export 111
+0x08da4    44 snd989_export118  ; snd989 export 118
+0x08dd0    96 snd989_export113  ; snd989 export 113
+0x08e30   252 snd_UnloadBank  ; snd989 export 11
+0x08f2c    80 func_08F2C
+0x08f7c   144 func_08F7C
+0x0900c    80 func_0900C
+0x0905c    68 snd989_export12  ; snd989 export 12
+0x090a0   224 func_090A0
+0x09180   280 func_09180
+0x09298    68 snd989_export13  ; snd989 export 13
+0x092dc    56 snd989_export14  ; snd989 export 14
+0x09314   152 func_09314
+0x093ac   960 func_093AC
+0x0976c    64 func_0976C
+0x097ac    52 func_097AC
+0x097e0   680 func_097E0
+0x09a88   260 func_09A88
+0x09b8c   224 func_09B8C
+0x09c6c   128 func_09C6C
+0x09cec   284 snd_ResolveBankXREFS  ; snd989 export 15
+0x09e08    76 func_09E08
+0x09e54   116 func_09E54
+0x09ec8    68 func_09EC8
+0x09f0c    84 func_09F0C
+0x09f60    68 func_09F60
+0x09fa4   284 func_09FA4
+0x0a0c0   264 func_0A0C0
+0x0a1c8    56 func_0A1C8
+0x0a200    80 func_0A200
+0x0a250   224 func_0A250
+0x0a330   480 func_0A330
+0x0a510   468 func_0A510
+0x0a6e4    80 func_0A6E4
+0x0a734   188 snd989_export88  ; snd989 export 88
+0x0a7f0    72 snd989_export89  ; snd989 export 89
+0x0a838   128 func_0A838
+0x0a8b8   828 snd_InitMovieSoundEx
+0x0abf4    80 snd_UpdateMovieADPCM
+0x0ac44   104 snd_GetMovieNAX
+0x0acac   124 func_0ACAC
+0x0ad28   228 snd_CloseMovieSound
+0x0ae0c   328 snd_ResetMovieSound
+0x0af54  1152 snd_StartMovieSoundEx
+0x0b3d4   524 func_0B3D4
+0x0b5e0   560 snd989_export112  ; snd989 export 112
+0x0b810    40 snd_GetTransStatus
+0x0b838   296 snd_PauseMovieSound
+0x0b960   276 func_0B960
+0x0ba74   104 func_0BA74
+0x0badc    44 func_0BADC
+0x0bb08    16 func_0BB08
+0x0bb18    12 snd989_export92  ; snd989 export 92
+0x0bb24    96 func_0BB24
+0x0bb84   408 snd_GetSoundUserData  ; snd989 export 106
+0x0bd1c   312 snd989_export105  ; snd989 export 105
+0x0be54   432 snd_PlaySoundByNameVolPanPMPB  ; snd989 export 114
+0x0c004    92 snd989_export24  ; snd989 export 24
+0x0c060    80 snd_StopSound  ; snd989 export 29
+0x0c0b0    76 snd989_export25  ; snd989 export 25
+0x0c0fc   216 snd989_export26  ; snd989 export 26
+0x0c1d4   148 snd989_export32  ; snd989 export 32
+0x0c268   264 snd_SetSoundParams  ; snd989 export 126
+0x0c370   156 snd989_export34  ; snd989 export 34
+0x0c40c   132 snd989_export35  ; snd989 export 35
+0x0c490   144 snd989_export37  ; snd989 export 37
+0x0c520    96 snd989_export33  ; snd989 export 33
+0x0c580   100 snd989_export36  ; snd989 export 36
+0x0c5e4   128 snd989_export38  ; snd989 export 38
+0x0c664   116 snd989_export115  ; snd989 export 115
+0x0c6d8   116 snd989_export116  ; snd989 export 116
+0x0c74c    96 snd989_export117  ; snd989 export 117
+0x0c7ac   140 snd989_export39  ; snd989 export 39
+0x0c838   160 snd989_export27  ; snd989 export 27
+0x0c8d8   160 snd989_export28  ; snd989 export 28
+0x0c978   236 snd989_export30  ; snd989 export 30
+0x0ca64    36 func_0CA64
+0x0ca88    16 func_0CA88
+0x0ca98   116 func_0CA98
+0x0cb0c   408 func_0CB0C
+0x0cca4    68 func_0CCA4
+0x0cce8   192 func_0CCE8
+0x0cda8    88 snd989_export123  ; snd989 export 123
+0x0ce00    80 snd989_export102  ; snd989 export 102
+0x0ce50   400 func_0CE50
+0x0cfe0   164 snd989_export101  ; snd989 export 101
+0x0d084    96 snd_SetReverbType  ; snd989 export 21
+0x0d0e4   908 func_0D0E4
+0x0d470   124 snd_SetReverbDepth  ; snd989 export 22
+0x0d4ec   172 func_0D4EC
+0x0d598   272 func_0D598
+0x0d6a8    76 func_0D6A8
+0x0d6f4    92 func_0D6F4
+0x0d750   220 func_0D750
+0x0d82c   316 func_0D82C
+0x0d968   116 func_0D968
+0x0d9dc   164 func_0D9DC
+0x0da80   708 func_0DA80
+0x0dd44   232 func_0DD44
+0x0de2c   288 func_0DE2C
+0x0df4c   132 func_0DF4C
+0x0dfd0   108 func_0DFD0
+0x0e03c   108 func_0E03C
+0x0e0a8   204 snd_PauseAllSoundsInGroup  ; snd989 export 67
+0x0e174   160 snd_StopAllSoundsInGroup
+0x0e214   204 snd_ContinueAllSoundsInGroup  ; snd989 export 68
+0x0e2e0   260 snd_StopAllSounds  ; snd989 export 31
+0x0e3e4   496 func_0E3E4
+0x0e5d4   124 func_0E5D4
+0x0e650    88 func_0E650
+0x0e6a8   120 func_0E6A8
+0x0e720   176 func_0E720
+0x0e7d0   224 func_0E7D0
+0x0e8b0   164 func_0E8B0
+0x0e954    60 func_0E954
+0x0e990    52 func_0E990
+0x0e9c4    56 func_0E9C4
+0x0e9fc    72 func_0E9FC
+0x0ea44    72 func_0EA44
+0x0ea8c   176 func_0EA8C
+0x0eb3c   484 func_0EB3C
+0x0ed20    80 func_0ED20
+0x0ed70   216 func_0ED70
+0x0ee48   288 func_0EE48
+0x0ef68   368 func_0EF68
+0x0f0d8   496 func_0F0D8
+0x0f2c8   184 func_0F2C8
+0x0f380   148 func_0F380
+0x0f414    56 func_0F414
+0x0f44c    64 func_0F44C
+0x0f48c    76 func_0F48C
+0x0f4d8   104 snd989_export104  ; snd989 export 104
+0x0f540    92 snd989_export108  ; snd989 export 108
+0x0f59c   360 func_0F59C
+0x0f704   224 func_0F704
+0x0f7e4   160 func_0F7E4
+0x0f884   968 func_0F884
+0x0fc4c    16 snd989_export70  ; snd989 export 70
+0x0fc5c    12 func_0FC5C
+0x0fc68  1724 snd_InitVAGStreamingEx  ; snd989 export 48
+0x10324    44 snd_SetVAGStreamChannelRange  ; snd989 export 121
+0x10350   468 func_10350
+0x10524    48 snd989_export120  ; snd989 export 120
+0x10554  1904 snd_PlayVAGStreamByLocEx  ; snd989 export 49
+0x10cc4   184 snd989_export53  ; snd989 export 53
+0x10d7c   752 func_10D7C
+0x1106c   500 func_1106C
+0x11260   520 snd_StopAllStreams  ; snd989 export 57
+0x11468   456 snd989_export50  ; snd989 export 50
+0x11630   140 snd989_export51  ; snd989 export 51
+0x116bc   824 snd989_export52  ; snd989 export 52
+0x119f4   116 snd989_export55  ; snd989 export 55
+0x11a68    92 func_11A68
+0x11ac4   144 func_11AC4
+0x11b54   936 func_11B54
+0x11efc   968 func_11EFC
+0x122c4  1308 func_122C4
+0x127e0   228 func_127E0
+0x128c4   220 snd989_export58  ; snd989 export 58
+0x129a0   132 snd989_export59  ; snd989 export 59
+0x12a24   180 snd989_export60  ; snd989 export 60
+0x12ad8    64 snd989_export99  ; snd989 export 99
+0x12b18   800 func_12B18
+0x12e38   368 snd989_export62  ; snd989 export 62
+0x12fa8    88 snd_StreamSafeCdBreak  ; snd989 export 65
+0x13000   328 snd_StreamSafeCdSearchFile  ; snd989 export 127
+0x13148   544 snd_StreamSafeCdRead  ; snd989 export 63
+0x13368   264 snd989_export64  ; snd989 export 64
+0x13470    60 snd989_export66  ; snd989 export 66
+0x134ac   720 func_134AC
+0x1377c   488 func_1377C
+0x13964  1172 func_13964
+0x13df8   308 func_13DF8
+0x13f2c   932 func_13F2C
+0x142d0   368 func_142D0
+0x14440  4460 func_14440
+0x155ac   532 func_155AC
+0x157c0   120 func_157C0
+0x15838   864 func_15838
+0x15b98   204 func_15B98
+0x15c64   216 func_15C64
+0x15d3c   812 func_15D3C
+0x16068  1016 func_16068
+0x16460  1848 func_16460
+0x16b98   228 func_16B98
+0x16c7c   300 func_16C7C
+0x16da8   156 func_16DA8
+0x16e44   200 func_16E44
+0x16f0c   172 func_16F0C
+0x16fb8   172 func_16FB8
+0x17064   124 func_17064
+0x170e0   144 func_170E0
+0x17170    36 func_17170
+0x17194    80 func_17194
+0x171e4    60 func_171E4
+0x17220   436 func_17220
+0x173d4   164 snd_CloseVAGStreaming  ; snd989 export 56
+0x17478   192 snd989_export61  ; snd989 export 61
+0x17538   232 func_17538
+0x17620   148 func_17620
+0x176b4   148 func_176B4
+0x17748    32 func_17748
+0x17768    68 func_17768
+0x177ac    80 func_177AC
+0x177fc   488 snd989_export122  ; snd989 export 122
+0x179e4   972 snd989_export54  ; snd989 export 54
+0x17db0   300 func_17DB0
+0x17edc   152 func_17EDC
+0x17f74   180 func_17F74
+0x18028   412 func_18028
+0x181c4   264 func_181C4
+0x182cc   364 func_182CC
+0x18438    52 func_18438
+0x1846c   152 snd989_export20  ; snd989 export 20
+0x18504    52 snd989_export96  ; snd989 export 96
+0x18538   148 snd989_export71  ; snd989 export 71
+0x185cc    16 func_185CC
+0x185dc    48 func_185DC
+0x1860c    52 snd989_export74  ; snd989 export 74
+0x18640   164 snd989_export72  ; snd989 export 72
+0x186e4   124 snd989_export73  ; snd989 export 73
+0x18760   268 func_18760
+0x1886c   492 func_1886C
+0x18a58   776 func_18A58
+0x18d60  1016 func_18D60
+0x19158   268 func_19158
+0x19264   280 func_19264
+0x1937c   216 func_1937C
+0x19454    28 func_19454
+0x19470    28 func_19470
+0x1948c   232 func_1948C
+0x19574   100 func_19574
+0x195d8    36 snd989_export69  ; snd989 export 69
+0x195fc    36 func_195FC
+0x19620   288 func_19620
+0x19740   440 func_19740
+0x198f8   412 func_198F8
+0x19a94   236 func_19A94
+0x19b80   300 func_19B80
+0x19cac   364 func_19CAC
+0x19e18   412 func_19E18
+0x19fb4    28 func_19FB4
+0x19fd0   160 func_19FD0
+0x1a070   156 func_1A070
+0x1a10c   188 func_1A10C
+0x1a1c8   228 func_1A1C8
+0x1a2ac    32 func_1A2AC
+0x1a2cc   104 snd989_export90  ; snd989 export 90
+0x1a334   132 snd989_export91  ; snd989 export 91
+0x1a3b8    80 func_1A3B8
+0x1a408   288 snd_SetMasterVolume  ; snd989 export 16
+0x1a528    28 snd_GetMasterVolume  ; snd989 export 17
+0x1a544    12 snd_SetPlaybackMode  ; snd989 export 18
+0x1a550    16 snd989_export19  ; snd989 export 19
+0x1a560   804 func_1A560
+0x1a884   848 func_1A884
+0x1abd4   692 func_1ABD4
+0x1ae88   200 func_1AE88
+0x1af50   376 func_1AF50
+0x1b0c8   128 func_1B0C8
+0x1b148   624 func_1B148
+0x1b3b8   324 snd_SetMasterVolumeDucker  ; snd989 export 119
+0x1b718     8 func_1B718  ; snd989 export 1, snd989 export 2, snd989 export 3

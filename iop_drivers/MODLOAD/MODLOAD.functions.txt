@@ -1,0 +1,69 @@
+0x00000   352 func_00000  ; modload export 0
+0x00160   100 AllocLoadMemory  ; modload export 28
+0x001c4   144 FreeLoadMemory  ; modload export 29
+0x00254   188 SetModuleFlags  ; modload export 30
+0x00310   172 LoadModuleWithOption  ; modload export 19
+0x003bc    96 LoadModuleAddress  ; modload export 5
+0x0041c    36 LoadModule  ; modload export 6
+0x00440    76 LoadModuleBufferAddress  ; modload export 9
+0x0048c    36 LoadModuleBuffer  ; modload export 10
+0x004b0    96 LoadStartModule  ; modload export 7
+0x00510    64 StartModule  ; modload export 8
+0x00550   180 StopModule  ; modload export 20
+0x00604    60 UnloadModule  ; modload export 21
+0x00640   168 SelfStopModule  ; modload export 26
+0x006e8   372 SelfUnloadModule  ; modload export 27
+0x0085c   168 SearchModuleByName  ; modload export 22
+0x00904    92 SearchModuleByAddress  ; modload export 23
+0x00960     8 LoadStartKelfModule  ; modload export 11
+0x00968   224 GetModuleIdListByName  ; modload export 18
+0x00a48    52 GetModuleIdList  ; modload export 16
+0x00a7c   280 ReferModuleStatus  ; modload export 17
+0x00b94   704 func_00B94
+0x00e54   204 func_00E54
+0x00f20    84 func_00F20
+0x00f74    96 func_00F74
+0x00fd4    64 func_00FD4
+0x01014   372 func_01014
+0x01188   700 func_01188
+0x01444   760 func_01444
+0x0173c   232 func_0173C
+0x01824   224 IsIllegalBootDevice  ; modload export 15
+0x01904   272 func_01904
+0x01a14  1728 func_01A14
+0x020d4   376 func_020D4
+0x0224c   136 func_0224C
+0x022d4   280 func_022D4
+0x023ec   188 func_023EC
+0x024a8   240 func_024A8
+0x02598    80 func_02598
+0x025e8   264 func_025E8
+0x026f0   412 func_026F0
+0x0288c    60 func_0288C
+0x028c8   132 func_028C8
+0x0294c     8 func_0294C
+0x02954     8 func_02954
+0x0295c    32 func_0295C
+0x0297c     8 func_0297C
+0x02984     8 func_02984
+0x0298c    40 func_0298C
+0x029b4    40 func_029B4
+0x029dc    84 func_029DC
+0x02a30    56 func_02A30
+0x02a68   100 func_02A68
+0x02acc   172 func_02ACC
+0x02b78    24 SetSecrmanCallbacks  ; modload export 12
+0x02b90    16 SetCheckKelfPathCallback  ; modload export 13
+0x02ba0    32 GetLoadfileCallbacks  ; modload export 14
+0x02bc0    32 func_02BC0
+0x02be0   252 func_02BE0
+0x02cdc   388 func_02CDC
+0x02e60    16 func_02E60
+0x02e70    96 ReBootStart  ; modload export 4
+0x02f68     8 func_02F68  ; modload export 1, modload export 2, modload export 3, modload export 24, modload export 25, modload export 31
+0x02f70   248 func_02F70
+0x03070    12 func_03070
+0x0307c    20 func_0307C
+0x03090    32 func_03090
+0x030b0    24 func_030B0
+0x030c8    32 func_030C8

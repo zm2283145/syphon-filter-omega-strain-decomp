@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## rt_xmlparse parts joined (claude-merge-7)
+
+lib/rt_xmlparse: 6 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## NetPlayer parts joined (claude-merge-7)
 
 SFOGame/Source/NetPlayer: 2 source files changed by merge_units (--permute-locals 120); see the commit body.

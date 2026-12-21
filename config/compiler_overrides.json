@@ -384,8 +384,6 @@
   "main/sinit/StaticInit_GuiMapScreenFactory": "cwps2-3.0b38",
   "main/sinit/StaticInit_gameCanvas": "cwps2-3.0b38",
   "main/sinit/StaticInit_RegisterActivateBodyToss": "cwps2-3.0b38",
-  "lib/rt_xmlparse/func_00312910": "ee-gcc2.96",
-  "lib/rt_xmlparse/func_00313150": "ee-gcc2.96",
   "lib/libc/libc_126358": "ee-gcc2.96-G0",
   "lib/libc/libc_126918": "ee-gcc2.96-G0",
   "lib/libc/libc_128878": "ee-gcc2.96-G0",
@@ -629,8 +627,6 @@
   "lib/libgcc/libgcc_4": "ee-gcc2.96-G0",
   "lib/usbkb/usbkb_3": "ee-gcc2.9-991111",
   "lib/rt_xmlparse/rt_xmlparse_2": "ee-gcc2.96",
-  "lib/rt_xmlparse/rt_xmlparse_3": "ee-gcc2.96",
-  "lib/rt_xmlparse/rt_xmlparse_5": "ee-gcc2.96",
   "lib/func_0030C780": "ee-gcc2.96-G0",
   "lib/func_003191F8": "ee-gcc2.96",
   "lib/func_003085D8": "ee-gcc2.96",
@@ -834,7 +830,6 @@
   "SFOGame/Source/game_4": "cwps2-3.0b38",
   "SFOGame/Source/gamelight": "cwps2-3.0b38",
   "lib/usbkb/usbkb_5": "ee-gcc2.9-991111",
-  "lib/rt_xmlparse/rt_xmlparse_6": "ee-gcc2.96",
   "lib/lgaud/lgaud_2": "ee-gcc2.96-G0",
   "lib/lgaud/lgaud_5": "ee-gcc2.96-G0",
   "lib/lgaud/lgaud_6": "ee-gcc2.96-G0",
@@ -1477,5 +1472,7 @@
   "Libs/SFOLib/Source/man": "cwps2-3.0b38",
   "SFOGame/Source/Env_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiMapScreen_2": "cwps2-3.0b38",
-  "SFOGame/Source/NetPlayer_2": "cwps2-3.0b38"
+  "SFOGame/Source/NetPlayer_2": "cwps2-3.0b38",
+  "lib/rt_xmlparse/rt_xmlparse_3": "ee-gcc2.96",
+  "lib/rt_xmlparse/rt_xmlparse_4": "ee-gcc2.96"
 }

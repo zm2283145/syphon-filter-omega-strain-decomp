@@ -110,6 +110,7 @@
 | SFOGame_Source_Generator | 268 | 202 | 66 | 517 | 249 |
 | SFOGame_Source_GuiMapScreen | 268 | 202 | 66 | 517 | 249 |
 | SFOGame_Source_NetPlayer | 268 | 202 | 66 | 517 | 249 |
+| lib_rt_xmlparse | 268 | 202 | 66 | 517 | 249 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 

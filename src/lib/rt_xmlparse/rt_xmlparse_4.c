@@ -1,8 +1,30 @@
 /*
- * lib/rt_xmlparse: 3 files, 00313200-003133C0
+ * lib/rt_xmlparse: 4 files, 00313150-00313200
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_00313150 */
+typedef struct Elem313150 { int a; void *name; int pad; void *attr[64]; void *text; } Elem313150;
+/* same-unit callee stub: weak, in a section the link discards; restores retail delay-slot choices */
+void __attribute__((weak, section(".dtors_drop"))) RtXml_Free(void *c, void *pp) { }
+int RtXml_FreeNode(void *c, Elem313150 *e)
+{
+    unsigned int i;
+    if (e) {
+        if (e->name)
+            RtXml_Free(c, &e->name);
+        for (i = 0; i < 64; i++) {
+            if (e->attr[i])
+                RtXml_Free(c, &e->attr[i]);
+        }
+        if (e->text)
+            RtXml_Free(c, &e->text);
+        RtXml_Free(c, &e);
+    }
+    return 0;
+}
+/* merge_units: end func_00313150 */
 
 /* merge_units: begin RtXml_StoreText */
 extern char D_004B0DE0[];
@@ -12,7 +34,12 @@ extern int printf(const char *, ...);
 extern void *memcpy(void *, const void *, unsigned int);
 typedef struct Ctx313200 { char pad[0x8414]; char buf[0x800]; int len; } Ctx313200;
 typedef struct Node313200 { int type; char *str; int len; } Node313200;
+#if 0 /* merge_units */
 extern int RtXml_Alloc(Ctx313200 *c, char **pstr, int size);
+#endif /* merge_units */
+int RtXml_Alloc(void*, char**, int); /* merge_units */
+#define RtXml_Alloc(a0, a1, a2) (RtXml_Alloc((void *)(a0), (a1), (a2))) /* merge_units */
+
 int RtXml_StoreText(Ctx313200 *c, Node313200 *n)
 {
     int r = RtXml_Alloc(c, &n->str, c->len + 1);
@@ -27,9 +54,11 @@ int RtXml_StoreText(Ctx313200 *c, Node313200 *n)
     c->len = 0;
     return 0;
 }
+#undef RtXml_Alloc /* merge_units */
 /* merge_units: end RtXml_StoreText */
 
 /* merge_units: begin RtXml_StoreElementName */
+#define RtXml_Alloc(a0, a1, a2) (RtXml_Alloc((void *)(a0), (a1), (a2))) /* merge_units */
 int RtXml_StoreElementName(Ctx313200 *c, Node313200 *n)
 {
     int r = RtXml_Alloc(c, &n->str, c->len + 1);
@@ -44,6 +73,7 @@ int RtXml_StoreElementName(Ctx313200 *c, Node313200 *n)
     c->len = 0;
     return 0;
 }
+#undef RtXml_Alloc /* merge_units */
 /* merge_units: end RtXml_StoreElementName */
 
 /* merge_units: begin RtXml_StoreAttribute */
@@ -56,7 +86,8 @@ typedef struct Node3133C0 { int type; char *str; int len; char *attr[64]; } Node
 #if 0 /* merge_units */
 extern int RtXml_Alloc(Ctx3133C0 *c, char **pstr, int size);
 #endif /* merge_units */
-#define RtXml_Alloc(a0, a1, a2) (RtXml_Alloc((Ctx313200 *)(a0), (a1), (a2))) /* merge_units */
+#define RtXml_Alloc(a0, a1, a2) (RtXml_Alloc((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 static inline int IsWs(char ch) { return ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n'; }
 int RtXml_StoreAttribute(Ctx3133C0 *c, Node3133C0 *n)

@@ -1661,6 +1661,9 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
            f" * (docs/merge_units.md); each `merge_units: begin` block is one original file.\n */\n"]
     types = {}       # type name -> normalized defining text (in scope)
     decl_seen = set()  # normalized declarations / type definitions emitted
+    # declaration -> True while every emitted copy sits inside a preprocessor conditional
+    # (#if REGION_KOR ...): a later unconditional copy is kept, or the other builds lose it
+    decl_cond_only = {}
     macros = {}      # macro -> normalized definition
     includes = set()
     statics = {}     # static name -> normalized text
@@ -1966,9 +1969,14 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         block_obj = {}
         block_alias = set()
         prev_named = set(mac_named)
+        cond = 0  # depth of #if/#ifdef/#ifndef around the item in this block
         for it in items:
             lead = it.lead
             keep = True
+            if it.pp and it.kind in ("if", "ifdef", "ifndef"):
+                cond += 1
+            elif it.pp and it.kind == "endif":
+                cond = max(cond - 1, 0)
             if it.kind == "linkage":
                 in_c += 1 if it.text.rstrip().endswith("{") else -1
             if it.pp:
@@ -2118,7 +2126,10 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     continue
                 if ak:
                     first_key.setdefault(ak[0], ak[1])
-                if nt in decl_seen:
+                if nt in decl_seen and cond == 0 and decl_cond_only.get(nt):
+                    # the earlier copies are only compiled for some regions: keep this one
+                    pass
+                elif nt in decl_seen:
                     keep = False
                     if p:
                         block_plain.add(p[0])
@@ -2288,6 +2299,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 if not p and len(it.names) == 1:
                     objdecls.setdefault(it.names[0], nt)
                 decl_seen.add(nt)
+                decl_cond_only[nt] = decl_cond_only.get(nt, True) and cond > 0
                 if p:
                     if p[0] not in protos:
                         proto_cxx[p[0]] = bool(cxx)
@@ -2996,8 +3008,17 @@ class Checker:
             with open(obj, "rb") as fh:
                 e = ELFFile(fh)
                 syms = list(e.get_section_by_name(".symtab").iter_symbols())
-                forced_aliases = self.cm.discarded_function_aliases(
-                    syms, [section.name for section in e.iter_sections()], self.explicit_aliases)
+                names = [section.name for section in e.iter_sections()]
+                forced_aliases = self.cm.discarded_function_aliases(syms, names, self.explicit_aliases)
+                # a weak stub in .dtors_drop still defines its name in this object, so the
+                # `"name" = address;` lines for undefined names never apply to it: once its
+                # real definition is in another unit, point it at that retail address too
+                for s in syms:
+                    if (s.name and s.name not in forced_aliases and s["st_info"]["type"] == "STT_FUNC"
+                            and s["st_info"]["bind"] == "STB_WEAK" and isinstance(s["st_shndx"], int)
+                            and names[s["st_shndx"]] == ".dtors_drop"
+                            and (a := self.addr_of(s.name)) is not None):
+                        forced_aliases[s.name] = a
                 undef = sorted({s.name for s in syms if s["st_shndx"] == "SHN_UNDEF" and s.name})
                 common = [s.name for s in syms if s["st_shndx"] == "SHN_COMMON"]
                 # like the build's link script: .text* .data* .rodata* .sdata* are linked, the rest

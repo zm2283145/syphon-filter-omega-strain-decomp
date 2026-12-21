@@ -2,3 +2,7 @@
 module DNAS280/CDVDFSV
 source ../CDVDFSV/cdvdfsv.c
 define DNAS280
+# DNAS280-only functions named in the shared source (thirty-first pass)
+name 03528 scmd_read_guid
+name 0358c scmd_read_model_id
+name 037a0 ncmd_read_disk_id

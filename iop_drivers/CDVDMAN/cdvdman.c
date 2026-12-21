@@ -2137,14 +2137,16 @@ extern s32 sceCdPosToInt(u8 *pos);
    kind 1 (2328) and kind 0 (2048) sector by sector from 12 bytes into each sector (past
    the sync header); then unk_d5c0 = read2_csec + dma_done (the sectors delivered, see
    sceCdGetReadPos). Returns 1.
-   NOT MATCHED (twenty-ninth pass): 3 words. Retail sets the copy loop's source offset
-   (li s1,12) after the loop's entry test, this before it; everything else agrees. What
-   brought it from 102 words to 3: the parameter as `void *` with the state pointer a
-   local assigned after the two zero initialisations (retail keeps the state in s0, the
-   id in s1), the error path counting +0x7c and falling through to one `return 1`, and
-   the kind test as `!= 2` around the per-sector loop. Tried for the last 3 words:
-   `dual_info + i * step + 0xc`, an offset from 0 with `+ 0xc` at the use (both 48-53
-   words), a `?:` for the size (65). */
+   Matched linked (thirty-first pass). What brought it from 102 words to 3 (twenty-ninth
+   pass): the parameter as `void *` with the state pointer a local assigned after the
+   two zero initialisations (retail keeps the state in s0, the id in s1), the error path
+   counting +0x7c and falling through to one `return 1`, and the kind test as `!= 2`
+   around the per-sector loop. The last 3 words (retail sets the source offset, li s1,12,
+   after the loop's entry test): the source address is written per sector as
+   &dual_info[i * step + 0xc] and the compiler makes the running offset itself;
+   `dual_info + (i * step + 0xc)`, `offset = i * step + 0xc` in the loop and a guarded
+   do-while give the same bytes, `dual_info + i * step + 0xc` (no brackets) and an
+   offset variable kept by hand do not. */
 s32 func_07360(void *arg)
 {
     u8 pos[3];
@@ -2153,7 +2155,6 @@ s32 func_07360(void *arg)
     s32 step;
     s32 i;
     u32 size;
-    u32 offset;
     CdvdState *s;
 
     layer = 0;
@@ -2191,11 +2192,9 @@ s32 func_07360(void *arg)
             size = 0x918;
             if (s->read2_kind == 0)
                 size = 0x800;
-            offset = 0xc;
-            for (i = 0; i < s->dma.chunk; i++) {
-                func_0B270((u8 *)s->read2_buf + (s->dma_done + i) * size, dual_info + offset, size);
-                offset += step;
-            }
+            for (i = 0; i < s->dma.chunk; i++)
+                func_0B270((u8 *)s->read2_buf + (s->dma_done + i) * size,
+                           &dual_info[i * step + 0xc], size);
         } else
             func_0B270((u8 *)s->read2_buf + s->dma_done * 2340, dual_info, i * 2340);
         unk_d5c0 = s->read2_csec + s->dma_done;
@@ -2942,12 +2941,9 @@ s32 func_08858(u32 *record)
 
 #ifdef DNAS280
 /* The DNAS280 build has three functions here in place of 0x08be4 (thirtieth pass).
-   NOT MATCHED (all three; first readings, written in the last minutes of the thirtieth
-   pass): sceCdReadDiskID 416 bytes against 428, 93 words differ; func_08BE4 (DNAS280
-   0x0beb4) 60 bytes against 64: retail keeps "value = shift" in a separate register
-   (move v1,a2 in the delay slot, then ori v1,a2,2); the if/else spelling below was not
-   checked before the pass stopped. func_0BE30: not compared at its own address (see
-   the note at func_03D60). */
+   func_0BE30 and func_08BE4 (DNAS280 0x0beb4) matched linked in the thirty-first pass
+   (func_0BE30 as written in the thirtieth; func_08BE4 once its value is a u8, see
+   there). sceCdReadDiskID: see its own note. */
 
 #define CDVD_KEY_STATUS (*(volatile u8 *)0xbf402038)
 #define CDVD_KEY0 (*(volatile u8 *)0xbf402030)
@@ -2967,19 +2963,30 @@ void func_0361C(s32 ef, u32 bits);
    0x10), then the key command func_0BE30(0, 0, 0x4b); 0 when it is refused or leaves an
    error. With the N-command lock (unk_d274 bit 0) taken, when bit 2 of register
    0xbf402038 is set the five id bytes are registers 0xbf402030-34, each exclusive-or'd
-   with register 0xbf402039, and the result is 1 (0 when the bit is clear). */
+   with register 0xbf402039, and the result is 1 (0 when the bit is clear).
+   NOT MATCHED (thirty-first pass): same size as retail (428 bytes) since the disc-type
+   test is a switch (retail tests < 0x15, then < 0x12; the range test gave addiu/sltiu,
+   12 bytes shorter); about 20 words still differ, all register choice in the five
+   key-byte reads: retail keeps register 0xbf402039's address in v1, the byte read from
+   it in a1 and the next key register's address in a0; this source gives a0, v1 and a1.
+   Tried without a change: "id[i] = id[i] ^ X", "X ^ id[i]" (worse), the 0xbf402039
+   address in a local pointer (worse). */
 s32 sceCdReadDiskID(u8 *id)
 {
     CdRMode mode;
     u8 buffer[0x800];
     u32 bits;
-    s32 type;
     s32 result;
 
     id[0] = id[1] = id[2] = id[3] = id[4] = 0;
-    type = sceCdGetDiskType();
-    if (type < 0x12 || type > 0x14)
+    switch (sceCdGetDiskType()) {
+    case 0x12:
+    case 0x13:
+    case 0x14:
+        break;
+    default:
         return 0;
+    }
     mode.spindlctrl = 0x10;
     mode.datapattern = 0;
     mode.trycount = 0;
@@ -3032,10 +3039,13 @@ s32 func_0BE30(s32 arg1, u32 arg2, u32 command)
 
 /* DNAS280 0x0beb4 (the DNAS280 func_08BE4; see RPC fact 69): unk_d1d4 (sceCdSC(-4)) =
    key | shift; register 0xbf40203a = (shift & 7) << 4, | 2 when on, | 1 when key.
-   Returns 1. */
+   Returns 1. Matched linked (thirty-first pass): value is a u8 (it goes to a byte
+   register); as a u32 the compiler builds it in shift's own register (60 bytes against
+   64), as a u8 in a copy (retail's move v1,a2 / ori v1,a2,2). The if-statements and a
+   conditional expression give the same bytes as each other with a u32. */
 s32 func_08BE4(s32 on, s32 key, s32 shift)
 {
-    u32 value;
+    u8 value;
 
     unk_d1d4 = key | shift;
     value = (shift & 7) << 4;
@@ -3352,14 +3362,12 @@ s32 sceCdPosToInt(u8 *pos)
 }
 
 #ifdef DNAS280
-/* DNAS280 only (0x03d60-0x0405c there; thirtieth pass): the GUID and model id.
-   NOT MATCHED, none of these is verified yet. variant_check.py reads a func_XXXXX name
-   in the shared source as an IOPRP280 address and moves it ("names added"), so the
-   functions named here by their DNAS280 address (func_03D60, func_03E64, func_03EA4,
-   func_03EC4, func_0BE30) are compared against the wrong retail code (e.g. func_03D60 at
-   0x06e00); sceCdReadGUID / sceCdReadModelID differ by 1 word each, the jal to
-   func_03EC4, for that reason. Fix the tool (skip names the variant's own list has) or
-   rename them before reading the differences. */
+/* DNAS280 only (0x03d60-0x0405c there; written in the thirtieth pass): the GUID and
+   model id. All six matched linked in the DNAS280 check (thirty-first pass), after
+   variant_check.py was fixed to leave names that only DNAS280's function list has at
+   their DNAS280 address: func_03E64, func_03EA4, sceCdReadGUID and sceCdReadModelID as
+   written in the thirtieth pass; func_03D60 and func_03EC4 with the changes noted at
+   each. */
 
 extern SysClock guid_clock;                /* @0xd238 guid_clock: DNAS280 only (0xd7f8 there) */
 extern s32 GetSystemTime(SysClock *clock);
@@ -3367,7 +3375,11 @@ extern s32 GetSystemTime(SysClock *clock);
 /* DNAS280 0x03d60: adds up the 0x4000 words at 0xbfbf0000 (64 KB), keeping the first
    0x80 bytes; a sum other than 0 prints "# checksum error" and returns 0. Else which 0:
    result[0..1] = words 2 and 3 of the block; which non-zero: result[0] = word 11.
-   Returns 1. */
+   Returns 1. Matched linked (thirty-first pass). Two things decided it: the first loop
+   stores the head byte before the word byte (*w++ = *h++ = *rom++; the other order
+   stored the word first), and the byte count is raised at the top of each inner loop
+   (retail's addiu v1,v1,1 comes before the load; with j++ in the for-statement it came
+   after). Odd, but it is what matches. */
 s32 func_03D60(s32 which, u32 *result)
 {
     u8 *rom;
@@ -3384,15 +3396,18 @@ s32 func_03D60(s32 which, u32 *result)
     sum = 0;
     for (i = 0; i < 0x20; i++) {
         w = (u8 *)&word;
-        for (j = 0; j < 4; j++) {
-            *h++ = *w++ = *rom++;
+        for (j = 0; j < 4;) {
+            j++;
+            *w++ = *h++ = *rom++;
         }
         sum += word;
     }
     for (; i < 0x4000; i++) {
         w = (u8 *)&word;
-        for (j = 0; j < 4; j++)
+        for (j = 0; j < 4;) {
+            j++;
             *w++ = *rom++;
+        }
         sum += word;
     }
     if (sum != 0) {
@@ -3430,7 +3445,9 @@ s32 func_03EA4(void)
    Without boot mode 6 the 8 bytes come from sceCdRI (0 when it fails or its result is
    not 0); otherwise from guid_clock, set from GetSystemTime the first time it is asked.
    GUID: out[0] = byte 0 | 0x08004600, out[1] = word 1; model id: out[0] = word 0 >> 8.
-   Returns 1. */
+   Returns 1. Matched linked (thirty-first pass) once guid_clock is copied word by word
+   both ways: a structure assignment is an 8-byte move through a register pair (a2/a3,
+   with %lo loads), retail has two word moves through guid_clock's address. */
 s32 func_03EC4(s32 which, u32 *out)
 {
     SysClock id;
@@ -3453,9 +3470,11 @@ s32 func_03EC4(s32 which, u32 *out)
     } else {
         if (guid_clock.low == 0 && guid_clock.high == 0) {
             GetSystemTime(&now);
-            guid_clock = now;
+            guid_clock.low = now.low;
+            guid_clock.high = now.high;
         }
-        id = guid_clock;
+        id.low = guid_clock.low;
+        id.high = guid_clock.high;
     }
     if (which == 0) {
         out[0] = *(u8 *)&id | 0x08004600;

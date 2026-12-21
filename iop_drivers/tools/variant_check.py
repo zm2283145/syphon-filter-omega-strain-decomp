@@ -14,6 +14,10 @@ VARIANT_DIR holds:
                   "IOPRP DNAS" (hex) for every address the two builds name at the same
                   instruction of a function whose code is the same in both, and lines
                   "F IOPRP DNAS NAME_IOPRP NAME_DNAS" for those function pairs.
+                  "name ADDR NAME" (optional, any number; thirty-first pass): the variant's own
+                  function at ADDR (hex) is called NAME in the shared source, in place of its
+                  machine name (needed when the machine name is also a first-build name,
+                  e.g. DNAS280 CDVDFSV 0x3528 against IOPRP280's func_03528).
   <MODULE>.functions.txt  the variant's function list (machine names).
 
 What it does: copies the first build's source files (the main source, its "@unit" files and
@@ -105,18 +109,39 @@ def main(argv=None):
             return f"@{b:#x} {m[2]}"
         return re.sub(r"@(0x[0-9a-fA-F]+)\s+(\w+)", one, text)
 
+    # "define" lines go in front of the main source (below) and of every further .c file
+    # ("@unit"), so each file can test the macro (thirty-first pass; before, only the
+    # main source saw it).
+    unit_head = "".join(f"#define {d} 1\n" for d in conf.get("define", []))
     for f in files:
         text = f.read_text()
         source_names.update(re.findall(r"\b((?:func|D|jtbl)_[0-9A-Fa-f]{5})\b", text))
-        (work / f.name).write_text(rewrite(text))
+        text = rewrite(text)
+        if f.suffix == ".c" and f.resolve() != main_source:
+            text = unit_head + text
+        (work / f.name).write_text(text)
     extra_units = conf.get("unit", [])
     for u in extra_units:
         shutil.copy(vdir / u, work / Path(u).name)
     paired = {fa_name: b for a, b, fa_name, fb_name in funcs}
+    # Names that only the variant has: a machine name of the variant's own function list
+    # (func_XXXXX at the variant's address) that the first build's function list does not
+    # have. Such a function is written in the shared source under the variant's address
+    # (e.g. DNAS280 func_03D60) and is placed by the variant's list as it stands; it must not
+    # be read as a first-build address and moved (thirty-first pass).
+    def list_names(path):
+        names = set()
+        for line in path.read_text().splitlines():
+            p = line.split()
+            if len(p) >= 3 and p[0].startswith("0x"):
+                names.add(p[2])
+        return names
+    first_list = list_names(sorted(main_source.parent.glob("*.functions.txt"))[0])
+    variant_only = list_names(sorted(vdir.glob("*.functions.txt"))[0]) - first_list
     # names of the first build that the variant has under another address (or not at all)
     notes = []
     for name in sorted(source_names):
-        if name in paired or name in notes_seen:
+        if name in paired or name in notes_seen or name in variant_only:
             continue
         a = int(name.split("_")[1], 16)
         b = move(a)
@@ -140,6 +165,10 @@ def main(argv=None):
             first_names.add(p[2])
     first_names |= source_names
     taken_names = set(mapping.values())
+    renames = {}
+    for r in conf.get("name", []):
+        a, n = r.split()
+        renames[int(a, 16)] = n
     flist = sorted(vdir.glob("*.functions.txt"))[0]
     out = []
     for line in flist.read_text().splitlines():
@@ -147,7 +176,9 @@ def main(argv=None):
         if len(p) >= 3 and p[0].startswith("0x"):
             b = int(p[0], 16)
             name = mapping.get(b, p[2])
-            if b not in mapping and name in taken_names:
+            if b in renames:
+                name = renames[b]
+            elif b not in mapping and name in taken_names:
                 name = "variant_" + name    # the variant's own function, named like another of the first build
             out.append(f"{p[0]} {p[1]:>5} {name}")
     (work / ("variant.functions.txt")).write_text("\n".join(out) + "\n")

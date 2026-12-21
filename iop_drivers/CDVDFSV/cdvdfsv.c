@@ -1854,6 +1854,43 @@ void func_034C0(void *in, s32 size, s32 *out)
     } while (reply[0] == 0 && tries++ < 3);
 }
 
+#ifdef DNAS280
+/* DNAS280 only (thirty-first pass): S commands 36 and 38 and N command 17, CDVDMAN's
+   DNAS280 exports sceCdReadGUID, sceCdReadModelID and sceCdReadDiskID (RPC fact 69).
+   Named here, not by address: DNAS280 0x3528 has the machine name of IOPRP280's
+   func_03528 (variant.txt "name" lines). */
+extern s32 sceCdReadGUID(u32 *guid);
+extern s32 sceCdReadModelID(u32 *id);
+extern s32 sceCdReadDiskID(u8 *id);
+
+/* DNAS280 0x03528, S command 36: reply word 1.. the GUID (2 words), up to 4 tries as
+   S command 33. */
+void scmd_read_guid(void *in, s32 size, s32 *out)
+{
+    u32 bits;
+    s32 tries = 0;
+    s32 *reply = out;
+
+    do {
+        WaitEventFlag(scmd_event, 1, 0, &bits);
+        reply[0] = sceCdReadGUID((u32 *)(reply + 1));
+    } while (reply[0] == 0 && tries++ < 3);
+}
+
+/* DNAS280 0x0358c, S command 38: reply word 1 the model id, up to 4 tries. */
+void scmd_read_model_id(void *in, s32 size, s32 *out)
+{
+    u32 bits;
+    s32 tries = 0;
+    s32 *reply = out;
+
+    do {
+        WaitEventFlag(scmd_event, 1, 0, &bits);
+        reply[0] = sceCdReadModelID((u32 *)(reply + 1));
+    } while (reply[0] == 0 && tries++ < 3);
+}
+#endif
+
 /* 0x03528, S command 34: the media mode (request word 0) is set only when the request is 4
    bytes long or its byte 4 is 0. */
 void func_03528(s32 *in, s32 size, s32 *out)
@@ -1915,6 +1952,21 @@ void func_03674(void *in, s32 size, s32 *out)
         reply[0] = sceCdReadClock(reply + 1);
     } while (reply[0] == 0 && tries++ < 3);
 }
+
+#ifdef DNAS280
+/* DNAS280 0x037a0, N command 17: reply word 0 the result, bytes 4-9 six bytes of the
+   buffer sceCdReadDiskID fills: the 5 disc id bytes and one byte the call does not
+   write (left from the stack). Matched linked (thirty-first pass): the copy is a 6-byte
+   memcpy (retail's lw + lh); the buffer's size is not shown by the bytes, only that the
+   frame has room for 9 to 16 bytes (16 written here; 8 gives a smaller frame). */
+void ncmd_read_disk_id(void *in, s32 size, s32 *out)
+{
+    u8 id[16];
+
+    out[0] = sceCdReadDiskID(id);
+    memcpy(out + 1, id, 6);
+}
+#endif
 
 /* 0x036d8, S command 11: request byte 0 the command, halfword 2 the input length, bytes
    4.. the input. The 16 result bytes are the whole reply (no result word). */
@@ -2092,6 +2144,11 @@ s32 *func_03938(s32 fno, void *data, s32 size)
     case 14:
         ncmd_reply[0] = func_03890();
         break;
+#ifdef DNAS280
+    case 17:
+        ncmd_read_disk_id(data, size, ncmd_reply);
+        break;
+#endif
     default:
         if (cdvd_debug > 0)
             printf("sce_cdvd no block IO :unrecognized code %x\n", fno);
@@ -2133,6 +2190,14 @@ s32 *func_03D14(s32 fno, void *data, s32 size)
     case 26:
         func_034C0(data, size, scmd_reply);
         break;
+#ifdef DNAS280
+    case 36:
+        scmd_read_guid(data, size, scmd_reply);
+        break;
+    case 38:
+        scmd_read_model_id(data, size, scmd_reply);
+        break;
+#endif
     case 11:
         func_036D8(data, size, (u8 *)scmd_reply);
         break;

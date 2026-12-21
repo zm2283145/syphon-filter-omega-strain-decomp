@@ -1,6 +1,12 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-20, thirtieth pass (cut short by the owner's stop: no new matches,
+Last updated: 2026-12-21, thirty-first pass (`variant_check.py` fixed for names only
+the variant has, and given "name" lines and defines for every source file; DNAS280
+CDVDMAN 122 -> 131 of 150 and DNAS280 CDVDFSV 40 -> 44 of 50 matched linked: the GUID /
+model id / key functions and the three new RPC handlers; CDVDMAN 123 -> 124 of 142
+(`func_07360`); the devctl's second difference (the `result = 0` before a call) found and
+removed, in both builds; RPC fact 69 now mostly from matched code; all other counts
+unchanged; see "Thirty-first pass"). Thirtieth pass (cut short by the owner's stop: no new matches,
 all twelve counts unchanged; DNAS280 CDVDMAN's own functions written under `#ifdef
 DNAS280` in `cdvdman.c`, NOT MATCHED; RPC fact 69 extended from the disassembly; see
 "Thirtieth pass"). Twenty-ninth pass (CDVDMAN 119 -> 123 of 142 matched linked:
@@ -25,8 +31,10 @@ counts unchanged; see "Twenty-seventh pass"). Twenty-sixth pass (CDVDMAN 19 -> 5
 error byte after `sceCdBreak` answered in RPC fact 50, CORRECTED within the pass: the next
 accepted N command clears it (`func_061DC`, matched); new RPC facts 51-53; all other counts
 unchanged; see "Twenty-sixth pass"). Twenty-fifth pass (no new matches; all counts unchanged; new RPC facts 40-49 for LIBSD, SDRDRV and 989NOMID's start-up, all from matched code; the causes of DBCMAN `func_013EC`/`func_0153C` and MC2_S1 `func_02AB0` found in the compiler's RTL dumps but not overcome; see "Twenty-fifth pass"). Twenty-fourth pass (CDVDFSV 41 of 47 matched linked: `func_00D54`, the middle part of a read, now matched, which byte-verifies RPC fact 8 and CORRECTS two details of it (progress word, recovery); `func_02A10` (N 2, CD-DA) written, not matched; CDVDMAN 19 of 142: `func_0420C` matched; new RPC facts 34-39 for N 2, DBCMAN and DS2U_S1; see "Twenty-fourth pass"). Twenty-third pass (CDVDMAN 21 of 142 written, 18 matched linked: the interrupt handler `func_04034`, the command end `func_038C0`, `sceCdBreak`, `sceCdSync`, `sceCdRead0`, `func_04238`; the event-flag masks of RPC facts 24-26 are now byte-verified; CORRECTION: the driver state object is declared volatile, not some of its members; see "Twenty-third pass"). Twenty-second pass (CDVDMAN 15 of 142 written, 12 matched linked: the directory cache `func_0A61C`, `sceCdSC`, the file-search entry points, `sceCdGetError`, the call-back setters; CORRECTION: CDVDFSV's EE call-back 0x80000012 is sent on the power-off interrupt, not at every command end; see "Twenty-second pass"). Twenty-first pass (CDVDFSV 43 of 47 written, 40 matched linked; CDVDMAN begun, 3 written, 2 matched linked; see "Twenty-first pass"). Twentieth pass: CDVDFSV 34 of 47 written, 23 matched linked; RPC facts for the port in "RPC facts for the port"; see "Twentieth pass" below). State after the nineteenth pass: 989NOMID 494 of 521; CDVDFSV begun: 21 of 47 written, 14 matched linked. State after the eighteenth pass: USBD all 120 functions written, 111 matched linked; 989NOMID 492 of 521. State after the seventeenth pass: 989NOMID 492 of 521, USBD 36 of 120. State after the fifteenth pass: USBD just begun (9 of 120), MC2_S1 all 76 hand-written and 73 matched linked, USBKB 24 of 24, DBCMAN 74 of 76, DS2U_S1 47 of 47, SIO2MAN 49/49, SIO2D 25/26; Sony's modules are compiled without `-msoft-float`.
-This work is local only. It is not meant for the GitHub repo: do not add, commit or push it.
-`iop_audio/` and `iop_drivers/` are untracked but not in `.gitignore` (Zach: leave them untracked for now).
+Since 21 December `iop_audio/` and `iop_drivers/` are tracked in git on the decomp repo's
+`main` (commit 987745b85, at Zach's request; CORRECTED from "untracked, local only"). The
+orchestrating session commits; the driver agents do not run git commands that change
+anything.
 
 Two levels of result are used below:
 
@@ -391,8 +399,8 @@ hand-written source.
 | SIO2D | sio2d | 26 | 25 (matched linked) | 1 | 0 | 0 |
 | SIO2MAN | sio2man | 49 | 49 (matched linked) | 0 | 0 | 0 |
 | DONGLE | (no name) | 9 | 0 | 9 | 0 | 0 |
-| CDVDMAN | cdvd_driver | 142 | 123 (matched linked) | 17 | see note | see note |
-| CDVDFSV | cdvd_ee_driver | 47 | 40 (matched linked) | 3 | see note | see note |
+| CDVDMAN | cdvd_driver | 142 | 124 (matched linked) | 16 | see note | see note |
+| CDVDFSV | cdvd_ee_driver | 47 | 41 (matched linked) | 4 | see note | see note |
 | USBD | USB_driver | 120 | 111 (matched linked) | 9 | 0 | 0 |
 | USBKB | USB_Keyboard_Driver | 24 | 24 (matched linked) | 0 | 0 | 0 |
 | DEV9 | dev9 | 48 | 0 | 0 | 14 | 34 |
@@ -411,8 +419,8 @@ hand-written source.
 | EESYNC | SyncEE | 4 | 0 | 0 | 2 | 2 |
 | SYSCLIB | System_C_lib | 47 | 0 | 0 | 9 | 38 |
 | STDIO | Stdio | 15 | 0 | 0 | 4 | 11 |
-| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 122 (matched linked, IOPRP280 source; see note) | 17 | see note | see note |
-| DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 40 (matched linked, IOPRP280 source; see note) | 6 | see note | see note |
+| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 131 (matched linked, IOPRP280 source; see note) | 17 | see note | see note |
+| DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 44 (matched linked, IOPRP280 source; see note) | 4 | see note | see note |
 | DNAS_EESYNC | SyncEE (DNAS image) | 4 | 0 | 0 | 1 | 3 |
 | SMAP | INET_SMAP_driver | 27 | 0 | 0 | 5 | 22 |
 | INET | INET_service | 328 | 0 | 0 | 40 | 288 |
@@ -427,6 +435,13 @@ hand-written source.
 | PPPOE | INET_PPPoE_driver | 41 | 0 | 0 | 2 | 39 |
 | **Total** | | **2376** | **417** | **31** | **324** | **1604** |
 
+- Note (thirty-first pass): rows CDVDMAN, CDVDFSV and the two DNAS_ rows updated. The
+  CDVDFSV row had stayed at the twenty-first pass's 40 / 3 (CORRECTED: 41 matched since the
+  twenty-fourth pass; 4 written and not matched, `func_04270` hand-written assembler and one
+  more not written). DNAS_CDVDMAN's 19 not matched: the 16 of IOPRP280 (the devctl
+  `func_02A54` written with DNAS280's three extra numbers), `sceCdReadDiskID`,
+  `func_0B270` (assembler) and `cdvdman_export18` (stub). DNAS_CDVDFSV's 6: the same 6 as
+  IOPRP280; its 9 + 3 DNAS280-only functions are all written now (`#ifdef DNAS280`).
 - Note (twenty-ninth pass): the DNAS_ rows are checked with `iop_drivers/tools/variant_check.py`
   from the IOPRP280 source (no source of their own yet). DNAS_CDVDMAN's 28 not matched are
   the 17 functions not matched in IOPRP280 either (its devctl `func_02A54` also differs
@@ -2285,6 +2300,23 @@ and constants named.
     GetSystemTime value saved the first time. GUID out[0] = byte 0 | 0x08004600, out[1]
     = second word; model id = first word >> 8. For the PC port: a fixed GUID/model id
     is enough.
+    Thirty-first pass: now **[matched]** in the DNAS280 linked checks, unless said:
+    the key function (DNAS280 `func_08BE4` at 0x0beb4), N 0xc (`func_0BE30`), the
+    checksum block (`func_03D60`), the boot-mode tests (`func_03E64`, `func_03EA4`),
+    `func_03EC4`, `sceCdReadGUID`, `sceCdReadModelID`: everything above about them is
+    byte-verified. `sceCdReadDiskID` stays **[unmatched]** (same size, register choice
+    in the five key-byte reads only; its disc-type test is a switch on 0x12-0x14). The
+    DNAS280 devctl (`func_02A54`) has three more numbers **[unmatched, like the rest of
+    that function: one difference left, 0x4327]**: 0x431d `sceCdReadGUID` and 0x4326
+    `sceCdReadModelID` (each up to 4 tries with the N-command lock waited for first, as
+    0x430c; 0 or -5), 0x431e `sceCdReadDiskID` (0, or -5 when it does not return 1).
+    DNAS280 CDVDFSV **[matched]**: S command 36 (0x3528) = `sceCdReadGUID`, reply word 0
+    the result, words 1-2 the GUID; S command 38 (0x358c) = `sceCdReadModelID`, reply word
+    1 the id (both up to 4 tries, as S 33); N command 17 (0x37a0) = `sceCdReadDiskID`,
+    reply word 0 the result, bytes 4-9 six bytes of its buffer (the 5 id bytes and one
+    unwritten stack byte); the S server's switch (`func_03D14`, 0x3e34) matched with
+    cases 36 and 38 after 26; the N server's (`func_03938`, 0x3a3c) gains case 17 after
+    14 and has only the IOPRP280 build's case-19 difference left (7 words).
 
 ### Where the twentieth pass stopped
 
@@ -3134,6 +3166,134 @@ case 19; MC2_S1 `func_00764`, `func_02B4C`; CDVDMAN's unmatched; LIBSD without
   and `vd.txt` (last outputs). `build/iop_drivers/tmp/variant_*` removed at the end
   (each run of `variant_check.py` makes it again).
 
+## Thirty-first pass (21 December)
+
+State found at the start (`verify_all.sh`, `scratch/verify47.log`, before any change):
+exactly the handed-over counts (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1
+73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN
+123/142, DNAS280 CDVDMAN 122/150, DNAS280 CDVDFSV 40/50). Snapshot before the first
+edit: `drivers-20261221-1535.zip`. Final rerun (`scratch/verify50.log`): CDVDMAN **124 of
+142**, DNAS280 CDVDMAN **131 of 150**, DNAS280 CDVDFSV **44 of 50**; the other nine counts
+unchanged.
+
+### `variant_check.py` (shared tool, changed three times; network agent: regenerate copies)
+
+1. **Names only the variant has** are no longer read as first-build addresses: a
+   `func_XXXXX` name that the variant's function list has and the first build's list
+   does not is left at its own (variant) address; before, it got a "names added" note
+   that moved it (DNAS280 `func_03D60` was compared at 0x06e00). Proof that nothing
+   else changed: `verify48.log` (after this fix alone) against `verify47.log` (before):
+   every count identical except DNAS280 CDVDMAN 122 -> 127, and the unlinked list shows
+   all 122 earlier matches still exact; the 5 new ones are DNAS280-only functions
+   written in the thirtieth pass (`func_03E64`, `func_03EA4`, `func_0BE30`,
+   `sceCdReadGUID`, `sceCdReadModelID`), which had never been compared at their place.
+2. **"define" lines reach every source file**: they were put in front of the main source
+   only, so an `@unit` file (`cdrom_dev.c`) could not test `DNAS280`; now each further
+   `.c` file gets them too.
+3. **"name ADDR NAME" lines in `variant.txt`**: the variant's own function at ADDR is
+   called NAME in the shared source. Needed because DNAS280 CDVDFSV 0x3528 has the
+   machine name of IOPRP280's `func_03528` (another function); `DNAS_CDVDFSV/variant.txt`
+   now names 0x3528, 0x358c and 0x37a0.
+   After 2 and 3 the IOPRP280 counts and every other count are unchanged (`verify49.log`).
+
+### DNAS280 CDVDMAN (`cdvdman.c`, `cdrom_dev.c`, under `#ifdef DNAS280`): 122 -> 131 of 150
+
+- Matched as written in the thirtieth pass, once compared at their place (see 1 above):
+  `func_03E64`, `func_03EA4`, `func_0BE30`, `sceCdReadGUID`, `sceCdReadModelID`.
+- Newly matched by source changes:
+  - `func_08BE4` (DNAS280 0x0beb4, the key function): the register value is a `u8`
+    (with a u32 the compiler builds it in `shift`'s register, 60 bytes against 64).
+  - `func_03D60` (checksum block): the head byte is stored before the word byte
+    (`*w++ = *h++ = *rom++`), and the byte count is raised at the top of each inner loop
+    (`for (j = 0; j < 4;) { j++; ... }`; odd, but it is what places retail's `addiu`).
+  - `func_03EC4`: `guid_clock` copied word by word both ways (a structure assignment is
+    an 8-byte register-pair move with %lo loads).
+  - `func_07360` (shared with IOPRP280, see below) carries over.
+- Written, NOT MATCHED: `sceCdReadDiskID` (now the same size, 428 bytes: the disc-type
+  test is a switch; about 20 words of register choice in the key-byte reads remain;
+  three more spellings tried, listed in its comment); the devctl `func_02A54` gains the
+  three DNAS280 numbers 0x431d, 0x4326, 0x431e (1708 bytes against 1704: only the
+  0x4327 difference that the IOPRP280 build has too).
+
+### DNAS280 CDVDFSV (`cdvdfsv.c`, under `#ifdef DNAS280`): 40 -> 44 of 50
+
+- Written and matched: `scmd_read_guid` (0x3528, S 36), `scmd_read_model_id` (0x358c,
+  S 38), `ncmd_read_disk_id` (0x37a0, N 17: a 6-byte `memcpy` from a 16-byte buffer; the
+  bytes show only that the buffer is 9 to 16 bytes); the S server `func_03D14` (DNAS280
+  0x3e34) matched with the two new cases. The N server `func_03938` (0x3a3c) with case 17
+  is down to the 7 words of case 19 that IOPRP280 has too.
+
+### CDVDMAN (IOPRP280): 123 -> 124 of 142
+
+- `func_07360` matched: the copy's source address is written per sector
+  (`&dual_info[i * step + 0xc]`); the compiler then makes the running offset after the
+  loop's entry test as retail does. `dual_info + (i * step + 0xc)` and a guarded
+  do-while give the same bytes; `dual_info + i * step + 0xc` without the brackets does
+  not (the twenty-ninth pass tried that one, 48-53 words).
+- The devctl `func_02A54` (`cdrom_dev.c`): the second difference noted in the
+  twenty-eighth pass is gone. For sceCdTrayReq, sceCdSetTimeout and sceCdApplySCmd the
+  result is `if (call != 1) result = -5; else result = 0;` (with `result = 0` first it
+  was scheduled before the argument loads). Still 1552 against 1548 bytes: the 0x4327
+  result (retail computes it in v0 and shares the tail with func_0AF84's result); a
+  local for it (new or the existing `type`, set before or after the call) goes to s0 or
+  v1 and is 12 or 36 bytes longer.
+- Bounded tries without a change: `sceCdReadDvdDualInfo` (a local for boot_media,
+  `return ok`, nested ifs: still 640 against 648), `sceCdRM` (the version expression in
+  the condition, in two statements, regrouped: 18-23 words), `func_00C10` and
+  `func_0609C` (read again; nothing new to try that earlier passes had not).
+
+### 989NOMID, USBD, CDVDFSV, MC2_S1 (bounded, no change)
+
+- `cmd077`: the data pointer copied before the call and moved on (three spellings, one
+  with a char pointer), and the pointer moved before the call with `entry - size` as
+  the argument: 53-60 words, all worse than the 35 words of the current source, which
+  is unchanged (`snd989.c` checked byte-identical with the snapshot afterwards).
+- `snd_InitVAGStreamingEx` (382 words, 1724 against 1696 bytes): read, not worked on.
+- USBD's 9, CDVDFSV `func_02568`/`func_02760`/`func_02A10`, MC2_S1 `func_00764`/
+  `func_02B4C`: the notes in the sources read again; nothing new tried.
+
+### RPC facts established or changed
+
+- Fact 69: the DNAS280 key function, N 0xc, GUID / model id and their helpers are now
+  **matched**; `sceCdReadDiskID` unmatched (registers only); new from this pass: the
+  DNAS280 devctl numbers 0x431d / 0x4326 / 0x431e (unmatched function) and DNAS280
+  CDVDFSV's S 36, S 38 and N 17 (matched).
+
+### Corrections to earlier readings
+
+- `func_08BE4` (DNAS280): its register value is a byte (u8), not a u32 (behaviour the same).
+- `func_03EC4`: `guid_clock` is copied word by word, not as one structure (same behaviour).
+- `func_07360`: the twenty-ninth pass's `offset` variable is gone (same behaviour).
+- `sceCdReadDiskID`: the disc-type test is a switch (same behaviour).
+- The status file's line "`iop_audio/` and `iop_drivers/` are untracked ... local only"
+  and the matching "Decisions taken" line: no longer true (tracked on `main` since 21
+  December).
+
+### Not started this pass
+
+LIBSD without `-msoft-float`; DBCMAN `func_013EC`/`func_0153C`; MC2_S1 `func_02AB0`;
+989NOMID's other 25 beyond reading; CDVDFSV `func_03938` case 19 (the DNAS280 copy has
+the same 7 words); CDVDMAN `func_0AA38`, `func_000B0`/`sceCdInit` and the larger
+unmatched.
+
+### Housekeeping
+
+- Shared tools changed: `iop_drivers/tools/variant_check.py` (three changes above).
+  Nothing else under `iop_drivers/tools/` or `iop_audio/` changed.
+- Snapshots: `drivers-20261221-1535.zip` (before the first edit), `-1543` (before the
+  first scripted source edit), `-1614`, and a final one; kept the 1230 snapshot, `-1535`
+  and the newest five (`drivers-20261220-1922/-1949/-1953/-1955/-1959` removed).
+- Final rerun `verify50.log`: the twelve counts in "Next step".
+- Not mine, seen in `git status` (left alone): `iop_drivers/INET/inet.c` and
+  `INET/link_result.txt` modified (network agent), and untracked
+  `*/auto_match_2026-12-20.log` files from 20 December.
+- Scratch `build/iop_drivers/scratch31/`: `vd.sh` (as scratch30's), `t.sh SPEC NAME`
+  (DNAS280 CDVDMAN: restore the variant copy, apply an edit spec, unlinked diff),
+  `td.sh` (the same for its `cdrom_dev.c`), `tf.sh` (the same for DNAS280 CDVDFSV),
+  `x*.txt`/`y*.txt`/`g*.txt`/`w*.txt` (tried spellings), `s*.txt`/`f*.txt`/`t*.txt`/
+  `st*.txt` (the edits applied), `v_orig.c`/`d_orig.c`/`f_orig.c` (variant copies the
+  scripts restore). The scratch copy `scratch31/c/` was removed at the end.
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -3182,6 +3342,21 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-first pass (`scratch/verify50.log`): 989NOMID 494/521, DBCMAN
+74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120,
+CDVDFSV 41/47, CDVDMAN **124/142**, DNAS280 CDVDMAN **131/150**, DNAS280 CDVDFSV
+**44/50**. Next, in order:
+1. The devctl's last difference (0x4327, in both builds; `func_0287C` has the same
+   shared-tail shape and is unmatched too: solve them together), then DNAS280
+   `sceCdReadDiskID` (registers only) and CDVDFSV `func_03938` case 19 (both builds).
+2. 989NOMID's 27 (`cmd077`: the tries of this pass are listed above;
+   `snd_InitVAGStreamingEx`), USBD's 9; CDVDFSV `func_02A10`, `func_02760`, `func_02568`;
+   MC2_S1 `func_00764`, `func_02B4C`.
+3. CDVDMAN's remaining unmatched, smallest first (`func_00C10` 1 word, `func_01254` 2,
+   `sceCdReadDvdDualInfo` 2, `func_0609C` 15, `sceCdRM` 18, `func_0AA38` 30, ...).
+4. LIBSD without `-msoft-float`; bounded tries on DBCMAN `func_013EC`/`func_0153C`,
+   MC2_S1 `func_02AB0`.
 
 Counts after the thirtieth pass (`scratch/verify46.log`): unchanged from the
 twenty-ninth (below). Next, in order:
@@ -3285,7 +3460,9 @@ accumulators) rather than at more statement orders. The order below still holds.
 
 - `.tools/eegcc/ee-gcc2.96` stays (approved download; not used by the IOP checks).
 - `unshield` was approved and fetched from the Ubuntu repository only; nothing else was downloaded.
-- `iop_audio/` and `iop_drivers/` stay untracked; `.gitignore` is not edited; nothing is committed.
+- `iop_audio/` and `iop_drivers/` were untracked until 21 December; they are now tracked on
+  `main` (commit 987745b85, at Zach's request). `.gitignore` is not edited; the driver agents
+  commit nothing themselves (the orchestrating session does).
 - archive.org was not searched: the compiler 989NOMID needs was already on the PC.
 
 ## Open questions for Zach

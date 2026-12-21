@@ -1353,14 +1353,28 @@ s32 func_0287C(IopFile *f, s32 cmd)
    -22 for a malformed argument), 0x4397 closes it (func_0AF84(0, 0, 0); -16 while a file
    has a cache file). Others print "Un-support devctl" and return -5.
    The cases are written in retail's layout order (that is what the case blocks follow).
-   NOT MATCHED (twenty-eighth pass): 1552 bytes against 1548. What still differs: (1) for
-   0x4327 retail computes the -5 / 0 result in v0 and shares the `result = v0' tail with
-   func_0AF84's result (as in func_0287C); this compiles it straight into the result
-   register (an inline helper for the stream command did not change that); (2) the
-   `result = 0' before sceCdTrayReq, sceCdSetTimeout and sceCdApplySCmd is scheduled into
-   the call's delay slot in retail and in front of the argument loads here. Notes from
+   NOT MATCHED (twenty-eighth pass; thirty-first pass): 1552 bytes against 1548. What
+   still differs: for 0x4327 retail computes the -5 / 0 result in v0 and shares the
+   `result = v0' tail with func_0AF84's result (as in func_0287C); this compiles it
+   straight into the result register. Tried without success: an inline helper for the
+   stream command (twenty-eighth pass); a local for the result, set before or after the
+   call, a new one or the existing `type' (thirty-first pass: it goes to s0 or v1 and the
+   function grows by 12 or 36 bytes). The second difference of the twenty-eighth pass is
+   gone (thirty-first pass): for sceCdTrayReq, sceCdSetTimeout, sceCdApplySCmd (and
+   DNAS280's sceCdReadDiskID) the result is an if / else (-5, else 0); with
+   `result = 0' first it was scheduled in front of the argument loads. Notes from
    reading it: 0x4395 passes the text from the FIRST comma on to strtol for cache_nsec
-   (the comma included), and the disc-type test of 0x4387 compares with 0x10 twice. */
+   (the comma included), and the disc-type test of 0x4387 compares with 0x10 twice.
+   DNAS280 (thirty-first pass, under #ifdef DNAS280; disassembly read, NOT MATCHED like
+   the rest of this function): three more numbers, laid out after 0x4388: 0x431d
+   sceCdReadGUID and 0x4326 sceCdReadModelID (each up to 4 tries with unk_d274 waited
+   for first, as 0x430c; -5 when it fails), 0x431e sceCdReadDiskID (-5 when it does not
+   return 1). */
+#ifdef DNAS280
+s32 sceCdReadGUID(u32 *guid);
+s32 sceCdReadModelID(u32 *id);
+s32 sceCdReadDiskID(u8 *id);
+#endif
 s32 func_02A54(IopFile *f, const char *name, s32 cmd, void *arg, u32 arglen, u32 *buf)
 {
     StmDevctl stm;
@@ -1434,9 +1448,10 @@ s32 func_02A54(IopFile *f, const char *name, s32 cmd, void *arg, u32 arglen, u32
             *buf = unk_d148;
         break;
     case 0x4321:
-        result = 0;
         if (sceCdTrayReq(*(s32 *)arg, buf) != 1)
             result = -5;
+        else
+            result = 0;
         break;
     case 0x4322:
         *buf = sceCdStatus();
@@ -1465,10 +1480,33 @@ s32 func_02A54(IopFile *f, const char *name, s32 cmd, void *arg, u32 arglen, u32
             result = -5;
         break;
     case 0x4388:
-        result = 0;
         if (sceCdSetTimeout(1, *(s32 *)arg) != 1)
             result = -5;
+        else
+            result = 0;
         break;
+#ifdef DNAS280
+    case 0x431d:
+        do {
+            WaitEventFlag(unk_d274, 1, 0, &bits);
+            result = sceCdReadGUID(buf);
+        } while (result == 0 && i++ < 3);
+        result = result == 1 ? 0 : -5;
+        break;
+    case 0x4326:
+        do {
+            WaitEventFlag(unk_d274, 1, 0, &bits);
+            result = sceCdReadModelID(buf);
+        } while (result == 0 && i++ < 3);
+        result = result == 1 ? 0 : -5;
+        break;
+    case 0x431e:
+        if (sceCdReadDiskID((u8 *)buf) != 1)
+            result = -5;
+        else
+            result = 0;
+        break;
+#endif
     case 0x438c:
         dev_spindle = 2;
         break;
@@ -1488,9 +1526,10 @@ s32 func_02A54(IopFile *f, const char *name, s32 cmd, void *arg, u32 arglen, u32
         *buf = sceCdSC(-11, &sc);
         break;
     case 0x4392:
-        result = 0;
         if (sceCdApplySCmd(*(u8 *)arg, (u8 *)arg + 4, arglen - 4, buf) != 1)
             result = -5;
+        else
+            result = 0;
         break;
     case 0x4327:
         memset(&stm, 0, sizeof(stm));

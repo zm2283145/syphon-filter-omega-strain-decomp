@@ -178,13 +178,10 @@ struct ether_header {
 u16 cksum_chain(u32 sum, struct pkt *p);
 void arp_timeout(void *arg);
 
-/* NOT MATCHED: 5 words differ (the two list pointers of the first unlink step get v0/v1
- * swapped; the rest is identical). */
 /* @0x00000 arp_delete: stops the entry's timer, frees its waiting packets and the entry. */
 void arp_delete(struct arp_entry *e)
 {
     struct pktq *q, *qnext;
-    struct arp_entry *next, *prev;
 
     if (e == 0)
         return;
@@ -194,18 +191,8 @@ void arp_delete(struct arp_entry *e)
         pkt_free(q->pkt);
         inet_free(q);
     }
-    next = e->next;
-    prev = e->prev;
-    if (next != 0)
-        next->prev = prev;
-    else
-        arp_tail = prev;
-    next = e->next;
-    prev = e->prev;
-    if (prev != 0)
-        prev->next = next;
-    else
-        arp_head = next;
+    (e->next != 0 ? e->next->prev : arp_tail) = e->prev;    /* GNU C conditional lvalue */
+    (e->prev != 0 ? e->prev->next : arp_head) = e->next;
     inet_free(e);
     arp_count--;
 }
@@ -253,24 +240,11 @@ struct arp_entry *arp_add(struct netif *ifp, u32 addr)
     return e;
 }
 
-/* NOT MATCHED: 5 words differ (same register swap as arp_delete). */
 /* @0x00238 arp_to_front: moves an entry to the head of the list. */
 void arp_to_front(struct arp_entry *e)
 {
-    struct arp_entry *next, *prev;
-
-    next = e->next;
-    prev = e->prev;
-    if (next != 0)
-        next->prev = prev;
-    else
-        arp_tail = prev;
-    next = e->next;
-    prev = e->prev;
-    if (prev != 0)
-        prev->next = next;
-    else
-        arp_head = next;
+    (e->next != 0 ? e->next->prev : arp_tail) = e->prev;    /* GNU C conditional lvalue */
+    (e->prev != 0 ? e->prev->next : arp_head) = e->next;
     e->next = arp_head;
     if (arp_head != 0)
         arp_head->prev = e;
@@ -509,6 +483,52 @@ void arp_init(void)
     ether_tx_count = 0;
 }
 
+/* Data of icmp.c: its own copy of the "# ERR #" format (see ERR_FMT). */
+static const char icmp_err_fmt[] = "# ERR # %s:%d: %s\n";   /* @0x19e40 icmp_err_fmt */
+#undef ERR
+#undef ERR_FMT
+#define ERR_FMT icmp_err_fmt
+#define ERR(line, msg) ERR_F("icmp.c", line, msg)
+
+int is_broadcast(struct netif *ifp, u32 addr);
+u16 in_cksum_part(u32 sum, u16 *p, int len);
+int is_multicast(struct netif *ifp, u32 addr);
+void ip_icmp_unreach(u32 code, u32 w1, u32 w2, struct pkt *p);    /* @0x0868c ip_icmp_unreach */
+
+void icmp_snd(struct netif *ifp, u32 unused, u32 dst, int ttl, u16 type, u16 code,
+              u16 id, u16 seq, struct pkt *data);
+/* icmp_rcv comes first in this file: the "icmp.c" literal then belongs to it, which the
+ * linked check needs while icmp_snd is not matched (retail order: icmp_snd, icmp_rcv). */
+/* @0x06478 icmp_rcv: ICMP input (p->rp = the ICMP header). Shorter than 8 bytes or a bad
+ * checksum: dropped (messages only). The id/seq words are converted in place. Type 3
+ * (destination unreachable) goes to ip_icmp_unreach (code, the two words, the quoted
+ * datagram). Type 8 (echo request) from a source that is not a broadcast address is answered
+ * with type 0, the request's code, id, seq and data, sent from this interface's address to the
+ * source with the TTL the request arrived with (ttl = the received IP header's TTL field).
+ * Every other type is dropped. */
+struct pkt *icmp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p)
+{
+    u8 *ih = p->rp;
+    u32 len = p->wp - ih;
+
+    if (len < 8) {
+        ERR(47, "icmp_rcv - bad len");
+    } else if (in_cksum_part(0, (u16 *)ih, len) != 0xffff) {
+        ERR(49, "icmp_rcv - bad sum");
+    } else {
+        ((u16 *)ih)[2] = swap16(((u16 *)ih)[2]);
+        ((u16 *)ih)[3] = swap16(((u16 *)ih)[3]);
+        p->rp += 8;
+        if (ih[0] == 3)
+            ip_icmp_unreach(ih[1], ((u16 *)ih)[2], ((u16 *)ih)[3], p);
+        else if (ih[0] == 8 && !is_broadcast(ifp, src)) {
+            icmp_snd(ifp, dst, src, ttl, 0, ih[1], ((u16 *)ih)[2], ((u16 *)ih)[3], p);
+            return 0;
+        }
+    }
+    return (struct pkt *)pkt_free(p);
+}
+
 /* NOT MATCHED: 10 words differ, register allocation only: retail puts type, code and id in s3,
  * s4, s5; here id, type, code. */
 /* @0x062e0 icmp_snd: an ICMP message from this interface's address to dst: type, code, the
@@ -528,7 +548,7 @@ void icmp_snd(struct netif *ifp, u32 unused, u32 dst, int ttl, u16 type, u16 cod
     if (ip != 0) {
         h = pkt_alloc(0, 8);
         if (h == 0 || data->next != 0) {
-            ERR_F("icmp.c", 27, "icmp_snd - no space for header");
+            ERR(27, "icmp_snd - no space for header");
         } else {
             ih = h->wp;
             ((u16 *)ih)[2] = id;
@@ -564,12 +584,15 @@ struct if_inet {
     struct igmp_group *groups;  /* 0x0c: joined multicast groups */
     char pad10[0x14 - 0x10];
     int v1_router;              /* 0x14: 1 = an IGMPv1 querier was heard */
-    char pad18[0x1c - 0x18];
+    int v1_age;                 /* 0x18: seconds since the IGMPv1 querier was heard */
     int ip_in;                  /* 0x1c: IP datagrams received */
     int ip_out;                 /* 0x20: IP datagrams to send */
     int ip_in_drop;             /* 0x24: received datagrams dropped (ip_rcv errors, not for us) */
     int ip_discard;             /* 0x28: not sent (errors) */
-    char pad2c[0x3c - 0x2c];
+    int pad2c;
+    int tcp_out;                /* 0x30: TCP segments sent */
+    int pad34;
+    int tcp_nospace;            /* 0x38: TCP segments not sent (no memory) */
     int udp_in;                 /* 0x3c */
     int udp_out;                /* 0x40 */
     int pad44;
@@ -584,8 +607,150 @@ void udp_snd_all(struct pkt *p, int ttl, u32 src, u16 sport, u32 dst, u16 dport)
 void netif_foreach(void (*fn)(struct netif *));
 
 /* Small data of igmp.c (.sdata). */
+int igmp_slow_timer = 0;        /* @0x1afd0 igmp_slow_timer: the 1 s timer */
 int igmp_timer_id = 0;          /* @0x1afd4 igmp_timer_id */
 int igmp_pending = 0;           /* @0x1afd8 igmp_pending: some group has a report delay running */
+struct pkt *igmp_ra_opt = 0;    /* @0x1afdc igmp_ra_opt: the IP option sent with every report */
+
+static const char igmp_err_fmt[] = "# ERR # %s:%d: %s\n";   /* @0x19ea0 igmp_err_fmt */
+#undef ERR
+#undef ERR_FMT
+#define ERR_FMT igmp_err_fmt
+#define ERR(line, msg) ERR_F("igmp.c", line, msg)
+
+u32 inet_rand(void);                                        /* @0x0b07c inet_rand */
+void igmp_timeout(void *arg);
+
+/* @0x06630 igmp_snd: an IGMP message (8 bytes: type, max response time 0, checksum, group)
+ * from this interface's address, nothing while it has none. A leave (0x17) goes to
+ * 224.0.0.2 (all routers), a report to the group itself. TTL 1, DF clear, with the 4-byte
+ * Router Alert option (igmp_ra_opt, 94 04 00 00). */
+void igmp_snd(struct netif *ifp, int type, struct igmp_group *g)
+{
+    u32 src = 0;
+    struct pkt *h;
+    u8 *ih;
+
+    if (ifp != 0)
+        src = ifp->ip_addr;
+    if (src == 0)
+        return;
+    h = pkt_alloc(0, 8);
+    if (h == 0) {
+        ERR(40, "igmp_snd - no space for header");
+        return;
+    }
+    ih = h->wp;
+    ih[0] = type;
+    ih[1] = 0;
+    *(u32 *)(ih + 4) = g->addr;
+    put32(ih + 4, swap32(get32(ih + 4)));
+    h->wp += 8;
+    ((u16 *)ih)[1] = 0;
+    ((u16 *)ih)[1] = ~cksum_chain(0, h);
+    ip_snd(ifp, src, type == 0x17 ? 0xe0000002 : g->addr, 2, 1, 0, h, igmp_ra_opt);
+}
+
+/* NOT MATCHED: 206 words differ, all from the first block: retail schedules the copy of src
+ * (s5) into the first branch's delay slot and computes head before the length subtraction;
+ * here head goes into the slot and a load-delay nop follows the wp load, so everything after
+ * is one word later. The rest of the function is instruction for instruction retail's (cc1
+ * output compared). Tried: declaration and statement orders, int len, other spellings of the
+ * own-address test, a copy of src, an if_inet pointer. */
+/* @0x067c4 igmp_rcv: IGMP input. Shorter than 8 bytes or a bad checksum: dropped. Query
+ * (0x11): max response time 0 means an IGMPv1 query: the interface is marked as having an
+ * IGMPv1 querier (v1_router = 1, age 0), the delay limit is 10 s (100 ticks), and the query
+ * counts only when sent to 224.0.0.1 with group 0. An IGMPv2 query uses its max response time
+ * (0 taken as 1; 100 ms units) and, for a group-specific query, needs is_multicast(group).
+ * Every joined group except 224.0.0.1 that matches (group 0 = all) gets a random delay
+ * 1..limit ticks unless its running delay is already shorter or equal. Report (0x12 or 0x16)
+ * from another host (source not our address) for a multicast group: matching groups stop
+ * their delay and are marked as reported by someone else (2: no leave is sent for them).
+ * Anything else is dropped. The packet is always freed. */
+struct pkt *igmp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p)
+{
+    struct igmp_group **head = &ifp->inet->groups;
+    struct igmp_group *g;
+    u8 *ih = p->rp;
+    u32 len = p->wp - ih;
+    int limit;
+    u32 group;
+
+    if (len < 8) {
+        ERR(64, "igmp_rcv - bad len");
+    } else if (in_cksum_part(0, (u16 *)ih, len) != 0xffff) {
+        ERR(66, "igmp_rcv - bad sum");
+    } else {
+        put32(ih + 4, swap32(get32(ih + 4)));
+        limit = ih[1];
+        group = ((u16 *)ih)[2] | (((u16 *)ih)[3] << 16);
+        if (limit == 0)
+            limit = 1;
+        switch (ih[0]) {
+        case 0x11:
+            if (ih[1] == 0) {
+                limit = 100;
+                ifp->inet->v1_router = 1;
+                ifp->inet->v1_age = 0;
+                if (dst != 0xe0000001 || group != 0)
+                    break;
+            } else if (group != 0 && is_multicast(ifp, group) <= 0)
+                break;
+            for (g = *head; g != 0; g = g->next) {
+                if (g->addr == 0xe0000001)
+                    continue;
+                if (group != 0 && group != g->addr)
+                    continue;
+                if (g->timer == 0 || limit < g->timer) {
+                    g->timer = (inet_rand() & 0x7fffffff) % limit + 1;
+                    igmp_pending = 1;
+                }
+            }
+            break;
+        case 0x12:
+        case 0x16:
+            if (src == (ifp != 0 ? ifp->ip_addr : 0))
+                break;
+            if (is_multicast(ifp, group) <= 0)
+                break;
+            for (g = *head; g != 0; g = g->next) {
+                if (g->addr == 0xe0000001)
+                    continue;
+                if (group != 0 && group != g->addr)
+                    continue;
+                g->timer = 0;
+                g->reported = 2;
+            }
+            break;
+        }
+    }
+    return (struct pkt *)pkt_free(p);
+}
+
+/* @0x06b10 igmp_join: a group was joined. 224.0.0.1 is never reported (marked 2, no delay).
+ * Otherwise a report is sent at once (IGMPv1 type 0x12 when a v1 querier is present, else
+ * 0x16) and repeated after a random 1..100 ticks (0.1-10 s). */
+void igmp_join(struct netif *ifp, struct igmp_group *g)
+{
+    if (g->addr == 0xe0000001) {
+        g->timer = 0;
+        g->reported = 2;
+    } else {
+        igmp_snd(ifp, ifp->inet->v1_router == 1 ? 0x12 : 0x16, g);
+        g->timer = (inet_rand() & 0x7fffffff) % 100 + 1;
+        g->reported = 1;
+        igmp_pending = 1;
+    }
+}
+
+/* @0x06bd0 igmp_leave: a group was left: a leave message (0x17) is sent only when this host
+ * sent the last report (reported == 1), the group is not 224.0.0.1 and no IGMPv1 querier is
+ * present. */
+void igmp_leave(struct netif *ifp, struct igmp_group *g)
+{
+    if (g->reported == 1 && g->addr != 0xe0000001 && ifp->inet->v1_router != 1)
+        igmp_snd(ifp, 0x17, g);
+}
 
 /* @0x06c2c igmp_tick: one 100 ms step for the groups of one interface. A group whose delay
  * reaches 0 gets its membership report: type 0x12 (IGMPv1 report) when an IGMPv1 querier was
@@ -612,6 +777,39 @@ void igmp_timeout(void *arg)
         igmp_pending = 0;
         netif_foreach(igmp_tick);
     }
+    igmp_timer_id = timer_start(igmp_timeout, 0, 100);
+}
+
+/* @0x06d14 igmp_v1_age: once a second per interface: 400 s after the last IGMPv1 query the
+ * interface goes back to IGMPv2 (v1_router = 2). */
+void igmp_v1_age(struct netif *ifp)
+{
+    if (ifp->inet->v1_router == 1 && ++ifp->inet->v1_age >= 400)
+        ifp->inet->v1_router = 2;
+}
+
+/* @0x06d5c igmp_slowtimo: runs every second (re-arms itself). */
+void igmp_slowtimo(void *arg)
+{
+    netif_foreach(igmp_v1_age);
+    igmp_slow_timer = timer_start(igmp_slowtimo, 0, 1000);
+}
+
+/* @0x06d98 igmp_init: builds the Router Alert option (RFC 2113: 0x94, length 4, value 0)
+ * and starts the 1 s and 100 ms timers. */
+void igmp_init(void)
+{
+    igmp_ra_opt = pkt_alloc(0, 4);
+    if (igmp_ra_opt == 0) {
+        sceInetPrintf("igmp_init: no space for router_alert\n");
+        return;
+    }
+    *igmp_ra_opt->wp++ = 0x94;
+    *igmp_ra_opt->wp++ = 4;
+    *igmp_ra_opt->wp++ = 0;
+    *igmp_ra_opt->wp++ = 0;
+    igmp_pending = 0;
+    igmp_slow_timer = timer_start(igmp_slowtimo, 0, 1000);
     igmp_timer_id = timer_start(igmp_timeout, 0, 100);
 }
 
@@ -879,28 +1077,15 @@ static inline u32 get_addr(u8 *a)
     return ((u16 *)a)[0] | (((u16 *)a)[1] << 16);
 }
 
-/* NOT MATCHED: 5 words differ, the same v0/v1 swap in the first unlink step as arp_delete
- * (written without the locals: 43 words). */
 /* @0x078f0 reasm_free: unlinks a record, stops its timer, frees its fragments. */
 void reasm_free(struct reasm *r)
 {
     struct pkt *q;
-    struct reasm *next, *prev;
 
     if (r == 0)
         return;
-    prev = r->prev;
-    next = r->next;
-    if (prev != 0)
-        prev->next = next;
-    else
-        reasm_head = next;
-    next = r->next;
-    prev = r->prev;
-    if (next != 0)
-        next->prev = prev;
-    else
-        reasm_tail = prev;
+    (r->prev != 0 ? r->prev->next : reasm_head) = r->next;  /* GNU C conditional lvalue */
+    (r->next != 0 ? r->next->prev : reasm_tail) = r->prev;
     timer_stop(r->timer);
     for (q = r->frags; q != 0; q = q->next)
         ip_reasm_mem -= q->wp - q->rp;
@@ -1526,4 +1711,954 @@ void udp_snd(struct netif *ifp, struct pkt *p, int ttl, u32 src, u16 sport, u32 
         uh[3] = ~cksum_pseudo(17, src, dst, h);
         ip_snd(ifp, src, dst, 17, ttl, 0, h, 0);
     }
+}
+
+/* ---- TCP (sixth pass). Function and field names are readings from what the code does and
+ * from the debug strings ("una", "rexmit", "persist", "timewait", "user"); offsets from the
+ * code. Sequence numbers are host order in the control block. ---- */
+
+/* A send or receive buffer of a connection: a chain of packet buffers. */
+struct sockbuf {
+    int hiwat;                  /* +0x00: size (32,120) */
+    int cc;                     /* +0x04: send: bytes not sent yet; receive: bytes held */
+    struct pkt *head;           /* +0x08 */
+    struct pkt *tail;           /* +0x0c */
+    int extra;                  /* +0x10: send: bytes sent, not acknowledged; receive: bytes
+                                 * in the out-of-order queue */
+};
+
+/* Per-destination cache entry (list tcp_route_head), 0x24 bytes: path MTU discovery. */
+struct tcp_route {
+    struct tcp_route *next;     /* 0x00 */
+    struct tcp_route *prev;     /* 0x04 */
+    u32 laddr;                  /* 0x08 */
+    u32 faddr;                  /* 0x0c */
+    u8 tos;                     /* 0x10: always 0 from TCP */
+    int mtu0;                   /* 0x14: the interface MTU when the entry was made */
+    int mtu;                    /* 0x18: current path MTU; > 0 = send with DF; 0 = unknown */
+    int timer;                  /* 0x1c: ms until the 10-minute check */
+    int used;                   /* 0x20: a connection used the entry in the last 500 ms */
+};
+
+/* TCP control block, 0xd8 bytes (tcb_new). */
+struct tcb {
+    int *ops;                   /* 0x00: tcp_ops ("Inet" and the socket operations) */
+    struct tcb *next;           /* 0x04: list tcb_head .. tcb_tail */
+    struct tcb *prev;           /* 0x08 */
+    struct netif *ifp;          /* 0x0c */
+    u32 faddr;                  /* 0x10: foreign address */
+    u32 laddr;                  /* 0x14: local address */
+    u16 fport;                  /* 0x18 */
+    u16 lport;                  /* 0x1a */
+    u16 listen_lport;           /* 0x1c: what a listening socket was bound to (restored
+                                 * when a connection attempt fails) */
+    u16 pad1e;
+    u32 listen_faddr;           /* 0x20 */
+    u16 listen_fport;           /* 0x24 */
+    u16 pad26;
+    int state;                  /* 0x28: 0 closed ... 4 established ... 10 time-wait */
+    int flags;                  /* 0x2c: 4 SYN to send, 0x20 FIN to send, 0x80 ACK on,
+                                 * 0x800 delayed ACK pending, 0x10000 (tcb_new's first
+                                 * argument), 0x80000 urgent pointer minus one */
+    int error;                  /* 0x30: error code for the user (-500 timed out) */
+    u32 snd_una;                /* 0x34: oldest unacknowledged sequence */
+    u32 snd_nxt;                /* 0x38: next sequence to send = highest sent (no separate
+                                 * snd_max: retransmission resends from snd_una without
+                                 * moving it) */
+    int snd_wnd;                /* 0x3c: the peer's window */
+    u32 snd_wl1;                /* 0x40: sequence of the last window update */
+    u32 snd_wl2;                /* 0x44: acknowledgement of the last window update */
+    int cwnd;                   /* 0x48: congestion window */
+    int ssthresh;               /* 0x4c: slow-start threshold, 0xffff at first */
+    int maxseg;                 /* 0x50: the peer's MSS, 536 until its SYN says otherwise */
+    u32 iss;                    /* 0x54: initial send sequence */
+    int rto;                    /* 0x58: retransmission timeout in ms, 1000 at first */
+    int srtt;                   /* 0x5c: smoothed RTT in ms, times 8 */
+    int rttvar;                 /* 0x60: RTT deviation in ms, times 4 */
+    int rxtshift;               /* 0x64: retransmissions of the current segment */
+    int persist;                /* 0x68: window-probe interval in ms */
+    u32 rcv_nxt;                /* 0x6c */
+    u32 rcv_adv;                /* 0x70: highest sequence advertised */
+    int mss;                    /* 0x74: our MSS (advertised in the SYN) */
+    struct sockbuf snd;         /* 0x78 */
+    struct sockbuf rcv;         /* 0x8c */
+    struct pkt *reasq;          /* 0xa0: out-of-order segments */
+    struct pkt *reasq_tail;     /* 0xa4 */
+    int rtt_start;              /* 0xa8: inet_time() when the timed segment was sent */
+    int t_rexmt;                /* 0xac: ms until retransmission ("rexmit") */
+    int t_persist;              /* 0xb0: ms until the window probe ("persist") */
+    int t_2msl;                 /* 0xb4: ms until the time-wait ends ("timewait") */
+    int t_user;                 /* 0xb8: ms until the user's time-out ("user") */
+    int xbc;                    /* 0xbc */
+    int delack;                 /* 0xc0: delayed-ACK timer id */
+    int wchan[2];               /* 0xc4: what the socket calls sleep on */
+    int hdr_reserve;            /* 0xcc: bytes kept free in front of a segment (link header) */
+    int pkt_flags;              /* 0xd0: field0c of the segments */
+    struct tcp_route *route;    /* 0xd4 */
+};
+
+/* TCP header as built on the stack (host order until just before the checksum). */
+struct tcphdr {
+    u16 sport;                  /* 0x00 */
+    u16 dport;                  /* 0x02 */
+    u8 seq[4];                  /* 0x04: reached as halfwords and bytes */
+    u8 ack[4];                  /* 0x08 */
+    u8 off;                     /* 0x0c: header length in bytes << 2 */
+    u8 flags;                   /* 0x0d: 1 FIN, 2 SYN, 4 RST, 8 PSH, 0x10 ACK, 0x20 URG */
+    u16 win;                    /* 0x0e */
+    u16 sum;                    /* 0x10 */
+    u16 urp;                    /* 0x12 */
+    u8 opt[4];                  /* 0x14: the MSS option, SYN only */
+};
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
+/* Retail's min/max are inline functions: the arguments are copied into registers and the
+ * copies compared (decided by the bytes of tcp_output; a macro compares the originals). */
+static inline int imax(int a, int b)
+{
+    return a < b ? b : a;
+}
+
+static inline int imin(int a, int b)
+{
+    return a < b ? a : b;
+}
+
+static inline u32 umin(u32 a, u32 b)
+{
+    return a < b ? a : b;
+}
+
+/* Stores a 16-bit value most significant byte first (the MSS option). */
+static inline void put16_be(u8 *p, u16 v)
+{
+    p[0] = v >> 8;
+    p[1] = v;
+}
+#define IF_MTU(ifp) ((ifp) != 0 ? (ifp)->mtu : 0)
+/* Takes e out of a doubly linked list (head/tail globals). Written with GNU C's conditional
+ * lvalue: retail loads both link fields before the test, which this gives (decided by the
+ * bytes of tcb_free; the if/else form loads them in each branch). */
+#define UNLINK(e, head, tail) \
+    ((e)->next != 0 ? (e)->next->prev : (tail)) = (e)->prev; \
+    ((e)->prev != 0 ? (e)->prev->next : (head)) = (e)->next
+
+extern int tcp_ops[];                                       /* @0x1ac00 tcp_ops */
+int pmtu_table[] = { 65535, 65280, 32000, 17914, 9180, 8166, 4352, 2002, 1492, 1006, 508,
+                     296, 128, 0 };                         /* @0x1ac28 pmtu_table: RFC 1191 plateaus */
+
+u32 tcp_iss;                    /* @0x1b1c0 tcp_iss: next initial send sequence */
+int clock_seed;                 /* @0x1b138 clock_seed: minute * 60 + second of the RTC at start */
+struct tcb *tcb_head;           /* @0x1b280 tcb_head */
+struct tcb *tcb_tail;           /* @0x1b284 tcb_tail */
+int tcp_timer_id;               /* @0x1b288 tcp_timer_id: the 500 ms timer */
+u16 tcp_next_port;              /* @0x1b28c tcp_next_port */
+u16 tcp_port_base;              /* @0x1b28e tcp_port_base */
+struct tcp_route *tcp_route_head;   /* @0x1b290 tcp_route_head */
+struct tcp_route *tcp_route_tail;   /* @0x1b294 tcp_route_tail */
+int tcp_rex_count;              /* @0x1b2c8 tcp_rex_count: "rex" */
+int tcp_in_count;               /* @0x1b2cc tcp_in_count: "inp" */
+int tcp_out_count;              /* @0x1b2d0 tcp_out_count: "out" */
+
+int sceCdReadClock(u8 *clock);
+int GetSystemTime(u32 *clock);
+void SysClock2USec(u32 *clock, int *sec, int *usec);
+int inet_time(void);                                        /* @0x16f60 inet_time */
+void wchan_signal(void *wc, int n);                         /* @0x0d408 wchan_signal */
+void wchan_wakeup(void *wc);                                /* @0x0d7cc wchan_wakeup */
+void sock_poll(void);                                       /* @0x0fef0 sock_poll */
+struct pkt *sb_get(struct tcb *tp, u32 off, int len, u8 *flags);    /* @0x12f0c sb_get */
+int sb_copy(struct pkt **q, u32 off, u8 *dst, int len, void *flags); /* @0x09f40 sb_copy */
+void tcp_drop(struct tcb *tp, int err);                     /* @0x168c8 tcp_drop */
+int tcp_output(struct tcb *tp, int flags, u32 seq, u32 ack, int len);
+void tcp_rexmt(struct tcb *tp);
+void tcp_persist(struct tcb *tp);
+struct tcp_route *tcp_route_get(u32 laddr, u32 faddr, u8 tos, int mtu);
+
+/* The MSS for sending to tp's destination: path MTU - 40 when known, 536 when the entry has
+ * no MTU, interface MTU - 40 without an entry; 1460 when that is 0 or less. Makes the entry
+ * when missing. Inline in retail (tcp_rexmt, tcp_send); the 40 is a variable there (kept in
+ * a saved register across the call, which a constant would not be). */
+static inline int tcp_path_mss(struct tcb *tp)
+{
+    struct tcp_route *r;
+    int hlen = 40;
+    int mss;
+
+    if ((r = tp->route) == 0)
+        r = tp->route = tcp_route_get(tp->laddr, tp->faddr, 0, IF_MTU(tp->ifp));
+    if (r != 0)
+        mss = r->mtu != 0 ? r->mtu - hlen : 536;
+    else
+        mss = IF_MTU(tp->ifp) - hlen;
+    if (mss <= 0)
+        mss = 1460;
+    return mss;
+}
+void tcb_free(struct tcb *tp);
+void tcp_flush(struct tcb *tp);
+void tcp_slowtimo(void *arg);
+
+#define BCD(x) (((x) >> 4) * 10 + ((x) & 0xf))
+
+/* @0x11d74 clock_seed_init: seed = minute * 60 + second from the CD/DVD real-time clock
+ * (BCD), 0..3599; it picks the first ephemeral TCP port (tcp_init) and is added to the
+ * random seed. */
+void clock_seed_init(void)
+{
+    u8 clk[8];
+
+    sceCdReadClock(clk);
+    clock_seed = BCD(clk[2]) * 60 + BCD(clk[1]);
+}
+
+/* @0x128a4 tcp_iss_incr: returns the current initial send sequence and moves it on by
+ * 64,000 (called every 500 ms, at each time-wait, and for a new connection: the SYN-RECEIVED
+ * step of a listening socket takes its ISS from the return value). */
+u32 tcp_iss_incr(void)
+{
+    u32 iss = tcp_iss;
+
+    tcp_iss = iss + 64000;
+    return iss;
+}
+
+/* @0x128bc tcb_new: a new control block, appended to the list: buffers of 32,120 bytes each
+ * way, peer MSS 536, RTO 1000 ms, ssthresh 0xffff. */
+struct tcb *tcb_new(int x, u32 laddr, u16 lport, u32 faddr, u16 fport)
+{
+    struct tcb *tp;
+
+    tp = inet_alloc(0xd8);
+    if (tp == 0)
+        return 0;
+    inet_bzero(tp, 0xd8);
+    tp->ops = tcp_ops;
+    tp->faddr = faddr;
+    tp->laddr = laddr;
+    tp->fport = fport;
+    tp->lport = lport;
+    tp->state = 0;
+    tp->flags = 0;
+    if (x != 0)
+        tp->flags = 0x10000;
+    tp->snd.hiwat = 32120;
+    tp->rcv.hiwat = 32120;
+    tp->maxseg = 536;
+    tp->rto = 1000;
+    tp->ssthresh = 0xffff;
+    tp->xbc = 0;
+    tp->prev = tcb_tail;
+    if (tcb_tail != 0)
+        tcb_tail->next = tp;
+    else
+        tcb_head = tp;
+    tp->next = 0;
+    tcb_tail = tp;
+    return tp;
+}
+
+/* @0x129b4 tcp_canceltimers */
+void tcp_canceltimers(struct tcb *tp)
+{
+    tp->t_rexmt = 0;
+    tp->t_persist = 0;
+    tp->t_2msl = 0;
+    tp->t_user = 0;
+    tp->delack = timer_stop(tp->delack);
+}
+
+/* @0x129f0 tcp_flush: empties both buffers and the out-of-order queue. */
+void tcp_flush(struct tcb *tp)
+{
+    tp->snd.cc = tp->snd.extra = tp->rcv.cc = tp->rcv.extra = 0;     /* one chain: retail stores
+                                                                 * them last to first */
+    tp->snd.head = tp->snd.tail = (struct pkt *)pkt_free(tp->snd.head);
+    tp->rcv.head = tp->rcv.tail = (struct pkt *)pkt_free(tp->rcv.head);
+    tp->reasq = tp->reasq_tail = (struct pkt *)pkt_free(tp->reasq);
+}
+
+/* @0x12a50 tcb_free: wakes the socket's sleepers, unlinks and frees the block. */
+void tcb_free(struct tcb *tp)
+{
+    wchan_signal(tp->wchan, 0);
+    UNLINK(tp, tcb_head, tcb_tail);
+    tp->delack = timer_stop(tp->delack);
+    tcp_flush(tp);
+    tp->ops = 0;
+    inet_free(tp);
+}
+
+/* @0x12c10 tcp_route_free */
+void tcp_route_free(struct tcp_route *r)
+{
+    struct tcb *tp;
+
+    if (r != 0) {
+        for (tp = tcb_head; tp != 0; tp = tp->next)
+            if (r == tp->route)
+                tp->route = 0;
+        UNLINK(r, tcp_route_head, tcp_route_tail);
+        inet_free(r);
+    }
+}
+
+/* Puts r at the front of the list (inline in retail: the stores use a copy of r, the
+ * return value is moved last). */
+static inline void tcp_route_link(struct tcp_route *e)
+{
+    e->next = tcp_route_head;
+    if (tcp_route_head != 0)
+        tcp_route_head->prev = e;
+    else
+        tcp_route_tail = e;
+    e->prev = 0;
+    tcp_route_head = e;
+}
+
+/* NOT MATCHED: 3 words differ, register use at the end: retail stores through v1 and moves
+ * the result to v0 last; here v0 is copied first and used for the two stores (also with the
+ * link step written inline, and with "return tcp_route_head"). */
+/* @0x12ca0 tcp_route_get: the entry for (laddr, faddr, tos), moved to the front; made when
+ * missing and mtu > 0 (mtu0 = mtu = the given MTU, 10-minute timer); 0 otherwise. */
+struct tcp_route *tcp_route_get(u32 laddr, u32 faddr, u8 tos, int mtu)
+{
+    struct tcp_route *r;
+
+    for (r = tcp_route_head; r != 0; r = r->next) {
+        if (r->laddr == laddr && r->faddr == faddr && r->tos == tos) {
+            if (r == tcp_route_head)
+                return r;
+            UNLINK(r, tcp_route_head, tcp_route_tail);
+            goto front;
+        }
+    }
+    if (mtu <= 0)
+        return r;
+    r = inet_alloc(0x24);
+    if (r == 0)
+        return 0;
+    r->laddr = laddr;
+    r->faddr = faddr;
+    r->tos = tos;
+    r->mtu0 = mtu;
+    r->mtu = mtu;
+    r->timer = 600000;
+front:
+    tcp_route_link(r);
+    return r;
+}
+
+/* @0x12de8 pmtu_next: the new path MTU after an ICMP "fragmentation needed": the next-hop
+ * MTU from the message, or when it is 0 the first plateau below the old MTU; never below
+ * 68. */
+int pmtu_next(int mtu, int nexthop)
+{
+    int i;
+
+    if (nexthop == 0) {
+        for (i = 0; pmtu_table[i] != 0; i++)
+            if (pmtu_table[i] < mtu)
+                break;
+        nexthop = pmtu_table[i];
+    }
+    return nexthop < 68 ? 68 : nexthop;
+}
+
+/* @0x12e5c tcp_icmp_mtu: ICMP destination unreachable code 4 (fragmentation needed and DF
+ * set) for a datagram from laddr to faddr lowers that destination's path MTU. */
+void tcp_icmp_mtu(int code, u32 unused, int nexthop, u32 laddr, u32 faddr, u8 tos)
+{
+    struct tcp_route *r;
+
+    if (code == 4) {
+        r = tcp_route_get(laddr, faddr, tos, 0);
+        if (r != 0)
+            r->mtu = pmtu_next(r->mtu, nexthop);
+    }
+}
+
+/* @0x12ebc tcp_timewait: enters TIME-WAIT (state 10) for 120 s. The global initial send
+ * sequence becomes this connection's snd_nxt + 64,000. */
+void tcp_timewait(struct tcb *tp)
+{
+    tcp_iss = tp->snd_nxt;
+    tcp_iss_incr();
+    tp->state = 10;
+    tcp_canceltimers(tp);
+    tp->t_2msl = 120000;
+}
+
+/* @0x13054 tcp_output: sends one segment: flags, sequence, acknowledgement and len bytes of
+ * the send buffer from seq (seq - snd_una into the buffer). Header 20 bytes, 24 with SYN:
+ * the only option is MSS (kind 2, length 4) on SYN segments, value = interface MTU - 40
+ * (1460 when that is 0 or less), which also becomes tp->mss. Window: 0 on RST; otherwise the
+ * free receive space (not below 0); from state 4 on it is 0 when below a quarter of the
+ * buffer OR below tp->mss, never less than what was already advertised (rcv_adv - rcv_nxt),
+ * and rcv_adv moves to rcv_nxt + window. PSH and URG come from the send buffer; urgent
+ * pointer = len (len - 1 with flag 0x80000). Checksum with the pseudo header; TTL 64; DF when
+ * the destination's path MTU is known (tp->route->mtu > 0). Clears the delayed-ACK flag and
+ * timer. Returns the data bytes sent, -1 without memory. */
+int tcp_output(struct tcb *tp, int flags, u32 seq, u32 ack, int len)
+{
+    struct tcphdr th;
+    struct tcphdr *t;
+    u8 sbflags;
+    int hlen = 20;
+    struct pkt *p;
+    int df;
+
+    if (flags & 2)
+        hlen = 24;
+    th.sport = tp->lport;
+    t = &th;
+    t->dport = tp->fport;
+    put_addr(t->seq, seq);
+    put_addr(t->ack, ack);
+    t->flags = flags;
+    t->off = hlen << 2;
+    if (flags & 2) {
+        tp->mss = IF_MTU(tp->ifp) - 40;
+        if (tp->mss <= 0)
+            tp->mss = 1460;
+        t->opt[0] = 2;
+        t->opt[1] = 4;
+        put16_be(&t->opt[2], tp->mss);
+    }
+    t->win = 0;
+    if (!(flags & 4)) {
+        t->win = imax(t->win, tp->rcv.hiwat - tp->rcv.cc);
+        if (tp->state >= 4) {
+            if (t->win * 4 < tp->rcv.hiwat || t->win < tp->mss)
+                t->win = 0;
+            t->win = imax(t->win, tp->rcv_adv - tp->rcv_nxt);
+            tp->rcv_adv = tp->rcv_nxt + t->win;
+        }
+    }
+    t->sum = 0;
+    if (!(flags & 2)) {
+        p = sb_get(tp, seq - tp->snd_una, len, &sbflags);
+        if (p != 0) {
+            p->rp -= 20;
+            inet_bcopy(t, p->rp, 20);
+            t = (struct tcphdr *)p->rp;
+            goto data;
+        }
+    }
+    p = pkt_alloc(0, tp->hdr_reserve + hlen + len);
+    if (p == 0) {
+        tp->ifp->inet->tcp_nospace++;
+        return -1;
+    }
+    p->rp += tp->hdr_reserve;
+    p->wp += tp->hdr_reserve;
+    p->field0c = tp->pkt_flags;
+    inet_bcopy(t, p->wp, hlen);
+    t = (struct tcphdr *)p->wp;
+    p->wp += hlen;
+    if (len > 0) {
+        len = sb_copy(&tp->snd.head, seq - tp->snd_una, p->wp, len, &sbflags);
+        p->wp += len;
+data:
+        t->flags |= sbflags & 0x28;
+    }
+    if (t->flags & 0x20) {
+        t->urp = len;
+        if (tp->flags & 0x80000)
+            t->urp = len - 1;
+    } else
+        t->urp = 0;
+    t->sport = swap16(t->sport);
+    t->dport = swap16(t->dport);
+    put32(t->seq, swap32(get32(t->seq)));
+    put32(t->ack, swap32(get32(t->ack)));
+    t->win = swap16(t->win);
+    t->urp = swap16(t->urp);
+    t->sum = ~cksum_pseudo(6, tp->laddr, tp->faddr, p);
+    tp->flags &= ~0x800;
+    tp->delack = timer_stop(tp->delack);
+    tp->ifp->inet->tcp_out++;
+    tcp_out_count++;
+    df = 0;
+    if (tp->route != 0)
+        df = tp->route->mtu > 0;
+    ip_snd(tp->ifp, tp->laddr, tp->faddr, 6, 64, df, p, 0);
+    return len;
+}
+
+/* @0x13534 tcp_respond_rst: answers a segment (header th in host order, seglen = its
+ * sequence length) with a reset, unless it is a reset itself: with ACK set, RST from its
+ * acknowledgement number; without, RST+ACK with sequence 0 and ack = its seq + seglen. */
+void tcp_respond_rst(struct tcb *tp, struct tcphdr *th, int seglen)
+{
+    u32 ack = 0, seq = 0;       /* this order: decided by the bytes */
+    int flags = 0;
+    u32 tseq = get_addr(th->seq);
+    u32 tack = get_addr(th->ack);
+
+    if (!(th->flags & 4)) {
+        if (!(th->flags & 0x10)) {
+            ack = tseq + seglen;
+            flags = 0x10;
+        } else
+            seq = tack;
+        tcp_output(tp, flags | 4, seq, ack, 0);
+    }
+}
+
+/* @0x135b8 tcp_ack_now: a bare ACK (snd_nxt, rcv_nxt), unless th is a reset. */
+void tcp_ack_now(struct tcb *tp, struct tcphdr *th)
+{
+    if (th == 0 || !(th->flags & 4))
+        tcp_output(tp, 0x10, tp->snd_nxt, tp->rcv_nxt, 0);
+}
+
+/* NOT MATCHED: 47 words differ, one instruction: retail computes the usable window into v0
+ * and copies it to v1 before the last min() (the inline function's argument copy); here it is
+ * computed straight into v1, so everything after is one word earlier. Tried: casts, a
+ * variable, nesting the window min(), imin against umin. */
+/* @0x135fc tcp_rexmt: retransmission time-out. After the 12th: buffers flushed, a RST sent
+ * (seq snd_nxt), state 0, the connection dropped with -500. Otherwise RTO doubles (at most
+ * 64,000 ms); on the first time-out ssthresh = min(snd_wnd, cwnd); from the third the
+ * destination's path MTU is forgotten (no DF, MSS 536 from then on); ssthresh = max(ssthresh
+ * / 2, 2 * maxseg), cwnd = maxseg. Then everything from snd_una to snd_nxt is sent again at
+ * once (go-back-N), in segments of at most min(maxseg, MSS of the path) within
+ * min(cwnd, snd_wnd), SYN/FIN again where they were; each segment restarts the timer (RTO)
+ * and the RTT measurement. */
+void tcp_rexmt(struct tcb *tp)
+{
+    u32 seq;
+    int flags, n, len, mss, wnd;
+
+    if (++tp->rxtshift >= 12) {
+        tcp_flush(tp);
+        tcp_output(tp, 4, tp->snd_nxt, 0, 0);
+        tp->state = 0;
+        tcp_drop(tp, -500);
+        return;
+    }
+    tp->rto = imin(tp->rto * 2, 64000);
+    if (tp->rxtshift == 1)
+        tp->ssthresh = imin(tp->snd_wnd, tp->cwnd);
+    else if (tp->rxtshift >= 3 && tp->route != 0)
+        tp->route->mtu = 0;
+    tp->ssthresh = imax(tp->ssthresh >> 1, tp->maxseg * 2);
+    tp->cwnd = tp->maxseg;
+    mss = tcp_path_mss(tp);
+    seq = tp->snd_una;
+    for (;;) {
+        flags = 0;
+        n = 0;
+        len = tp->snd_nxt - seq;
+        if ((tp->flags & 4) && len > 0 && seq == tp->iss) {
+            flags = 2;
+            n = 1;
+        }
+        if ((tp->flags & 0x20) && len > 0 && seq + len == tp->snd_nxt) {
+            flags |= 1;
+            n++;
+        }
+        len = imin(len - n, tp->maxseg);
+        len = imin(len, mss);
+        wnd = imin(tp->snd_wnd, tp->cwnd);
+        len = umin(len, wnd - (int)(seq - tp->snd_una - n));
+        if (len < 0)
+            len = 0;
+        if (len + n <= 0)
+            return;
+        if (tp->flags & 0x80)
+            flags |= 0x10;
+        tp->rtt_start = inet_time();
+        tp->t_rexmt = tp->rto;
+        tcp_rex_count++;
+        len = tcp_output(tp, flags, seq, tp->rcv_nxt, len);
+        if (len < 0)
+            return;
+        seq += len + n;
+    }
+}
+
+/* @0x13d50 tcp_persist: window probe: the interval doubles (at most 64,000 ms) and one byte
+ * at snd_nxt is sent (ACK set when flag 0x80). */
+void tcp_persist(struct tcb *tp)
+{
+    int t = 64000;              /* the limit as a variable, tested "x < t": decided by the bytes */
+
+    if (tp->persist * 2 < t)
+        t = tp->persist * 2;
+    tp->persist = t;
+    tp->t_persist = tp->persist;
+    tcp_output(tp, (tp->flags & 0x80) ? 0x10 : 0, tp->snd_nxt, tp->rcv_nxt, 1);
+}
+
+void sb_drop(struct pkt **q, u32 off, int len, u8 *dst, int x);  /* @0x0a0d4 sb_drop */
+void tcp_send(struct tcb *tp);
+
+/* NOT MATCHED: 5 words differ, register allocation only: retail keeps the RTT sample in a0
+ * and the error in a1; here both are a1 (with a separate error variable it goes to v1 and
+ * 20 words differ). Tried: declaration orders, other spellings of the update. */
+/* @0x13dac tcp_ack: the ACK field of a segment (th in host order; seglen passed on to the
+ * reset). No ACK flag: -1. An ACK at or below snd_una changes nothing (no duplicate-ACK
+ * counting, no fast retransmit). An ACK beyond snd_nxt: a reset in SYN-RECEIVED (state 3),
+ * else a bare ACK unless a window probe is running. Otherwise: when nothing was retransmitted
+ * (Karn) and the timer runs, the RTT m (ms) updates srtt (x8; the first sample sets it to
+ * m * 8) and rttvar (x4) as Jacobson's, RTO = (srtt*8 / 2 + rttvar*4) / 2 = 2 * (srtt +
+ * rttvar) ms, at most 64,000 and at least 1,000; then cwnd grows by maxseg (slow start, while
+ * cwnd <= ssthresh) or by maxseg^2 / cwnd + maxseg / 8. snd_una = ack; an acknowledged SYN
+ * (flag 4 -> 8) or FIN (0x20 -> 0x40) takes one sequence number; the acknowledged bytes leave
+ * the send buffer. All acknowledged: the timer stops. After a retransmission an ACK of at
+ * least maxseg bytes retransmits the rest at once (tcp_rexmt); else the timer restarts. */
+int tcp_ack(struct tcb *tp, struct tcphdr *th, int seglen)
+{
+    u32 ack = get_addr(th->ack);
+    int acked, m, t;
+
+    if (!(th->flags & 0x10))
+        return -1;
+    acked = ack - tp->snd_una;
+    if (acked <= 0)
+        return 0;
+    if ((int)(tp->snd_nxt - ack) < 0) {
+        if (tp->state == 3)
+            tcp_respond_rst(tp, th, seglen);
+        else if (tp->persist == 0)
+            tcp_ack_now(tp, th);
+        return 0;
+    }
+    if (tp->rxtshift == 0 && tp->t_rexmt > 0) {
+        m = inet_time() - tp->rtt_start;
+        if (m < 0)
+            m = 0;
+        if (tp->srtt == 0)
+            tp->srtt = m << 3;
+        m -= tp->srtt >> 3;     /* m is now the error */
+        tp->srtt += m;
+        if (m < 0)
+            m = -m;
+        tp->rttvar += m - (tp->rttvar >> 2);
+        tp->rto = ((tp->srtt >> 1) + tp->rttvar) >> 1;
+        tp->rto = imin(tp->rto, 64000);
+        tp->rto = tp->rto > 1000 ? tp->rto : 1000;
+        t = tp->maxseg;
+        if (tp->ssthresh < tp->cwnd)
+            t = t * t / tp->cwnd + (t >> 3);
+        tp->cwnd += t;
+    }
+    tp->snd_una = ack;
+    if (tp->flags & 4) {
+        acked--;
+        tp->flags = (tp->flags & ~4) | 8;
+    }
+    if (acked > 0 && (tp->flags & 0x20) && ack == tp->snd_nxt) {
+        acked--;
+        tp->flags = (tp->flags & ~0x20) | 0x40;
+    }
+    if (acked > 0) {
+        sb_drop(&tp->snd.head, 0, acked, 0, 1);
+        tp->snd.extra -= acked;
+        if (tp->snd.extra < 0)
+            tp->snd.extra = 0;
+    }
+    tp->rtt_start = inet_time();
+    if (tp->snd.extra <= 0) {
+        tp->rxtshift = 0;
+        tp->t_rexmt = 0;
+    } else if (tp->rxtshift > 0) {
+        tp->rxtshift = 0;
+        tp->t_rexmt = tp->rto;
+        if (acked >= tp->maxseg) {
+            tcp_rexmt(tp);
+            return 0;
+        }
+    } else if (acked > 0) {
+        tp->rxtshift = 0;
+        tp->rtt_start = inet_time();
+        tp->t_rexmt = tp->rto;
+    }
+    return 0;
+}
+
+/* @0x140a0 tcp_update_wnd: takes the segment's window when it is newer (RFC 793: seq after
+ * snd_wl1, or the same seq and ack not before snd_wl2). No window scaling. */
+void tcp_update_wnd(struct tcb *tp, struct tcphdr *th)
+{
+    u32 seq = get_addr(th->seq);
+    u32 ack = get_addr(th->ack);
+
+    if ((int)(tp->snd_wl1 - seq) < 0
+        || (tp->snd_wl1 == seq && (int)(tp->snd_wl2 - ack) <= 0)) {
+        tp->snd_wnd = th->win;
+        tp->snd_wl1 = seq;
+        tp->snd_wl2 = ack;
+    }
+}
+
+/* @0x14108 tcp_delack_timeout: the delayed ACK is due: ACK and window update requested. */
+void tcp_delack_timeout(void *arg)
+{
+    struct tcb *tp = arg;
+
+    tp->flags |= 0x9000;
+    tp->delack = 0;
+    if (tp->persist == 0 || tp->snd_wnd > 0)
+        tcp_send(tp);
+}
+
+/* @0x14158 tcp_delack: called for received data. Returns 1 when an ACK must go now: a
+ * delayed ACK was already pending (so every second segment is acknowledged at once).
+ * Otherwise the ACK is delayed by the smoothed RTT (srtt / 8, in ms; 10 ms while there is no
+ * estimate), at most 200 ms. Nothing when an immediate ACK is already requested (0x1000). */
+int tcp_delack(struct tcb *tp)
+{
+    int ms;
+
+    if (tp->flags & 0x1000)
+        return 0;
+    tp->delack = timer_stop(tp->delack);
+    if (tp->flags & 0x800) {
+        tp->flags &= ~0x800;
+        return 1;
+    }
+    ms = tp->srtt >> 3;
+    if (ms <= 0)
+        ms = 10;
+    ms = imin(200, ms);
+    tp->flags |= 0x800;
+    tp->delack = timer_start(tcp_delack_timeout, tp, ms);
+    return 0;
+}
+
+/* @0x13928 tcp_send: sends what can be sent now (flags 0xf000: 0x1000 ACK now, 0x2000 data
+ * waiting, 0x8000 window update). A window update alone is sent only when the window would
+ * open by at least half the receive buffer. Segments: min(maxseg, path MSS), within
+ * min(cwnd, snd_wnd) - bytes in flight; nothing new while retransmitting. Nagle: a segment
+ * smaller than a full one waits while sent data is unacknowledged, unless flag 0x40000 (the
+ * no-delay option) or the data is urgent. SYN (flag 2 -> 4) and FIN (0x10 -> 0x20) go out
+ * with the first segment that can carry them; ACK when flag 0x80. The timer starts with the
+ * first segment in flight. Data left over: flag 0x2000; with a zero window and no timer
+ * running the window probe starts (interval = RTO). */
+void tcp_send(struct tcb *tp)
+{
+    int mss, seg, len, n, flags, wnd;
+    u32 win, seq;
+    int fl;
+
+    if (tp->state == 0)
+        return;
+    if ((tp->flags & 0xf000) == 0x8000) {
+        win = imax(0, tp->rcv.hiwat - tp->rcv.cc);
+        if (win * 4 < tp->rcv.hiwat || win < tp->mss)
+            win = 0;
+        win = imax(win, tp->rcv_adv - tp->rcv_nxt);
+        if (tp->rcv_nxt + win - tp->rcv_adv < (tp->rcv.hiwat >> 1))
+            tp->flags &= ~0x8000;
+    }
+    if (!(tp->flags & 0xf000))
+        return;
+    mss = tcp_path_mss(tp);
+    flags = 0;
+    for (;;) {
+        n = flags;              /* 0: retail copies the register (decided by the bytes) */
+        seq = tp->snd_nxt;
+        seg = imin(tp->maxseg, mss);
+        len = imin(tp->snd.cc, seg);
+        if (len > 0) {
+            sb_copy(&tp->snd.head, seq - tp->snd_una, 0, 1, &fl);
+            if (!(fl & 0x20)) {
+                if (tp->rxtshift > 0)
+                    return;
+                wnd = imin(tp->snd_wnd, tp->cwnd);
+                len = imin(len, wnd - (tp->snd_nxt - tp->snd_una));
+                if (len < 0)
+                    len = 0;
+                if (len > 0 && len < seg && tp->snd.extra > 0 && !(tp->flags & 0x40000))
+                    goto done;
+            }
+        } else if (tp->rxtshift > 0)
+            return;
+        if (tp->flags & 2) {
+            flags |= 2;
+            tp->flags |= 4;
+            n++;
+        }
+        if (tp->flags & 0x10) {
+            flags |= 1;
+            tp->flags |= 0x20;
+            n++;
+        }
+        tp->flags &= ~0x12;
+        if (tp->flags & 0x80)
+            flags |= 0x10;
+        if (len + n > 0) {
+            tp->snd.cc -= len;
+            tp->snd.extra += len;
+            tp->snd_nxt += len + n;
+            if (tp->t_rexmt <= 0) {
+                tp->rtt_start = inet_time();
+                tp->t_rexmt = tp->rto;
+            }
+        } else if (!(tp->flags & 0x9000) || (tp->flags & 0xf000) == 0x2000)
+            goto done;
+        if (tp->state == 10)
+            tcp_timewait(tp);
+        tp->flags &= ~0xf000;
+        if (tcp_output(tp, flags, seq, tp->rcv_nxt, len) < 0)
+            break;
+        flags = 0;
+    }
+done:
+    if (tp->snd.cc > 0) {
+        tp->flags |= 0x2000;
+        if (tp->snd_wnd == 0 && tp->t_rexmt <= 0)
+            tp->t_persist = tp->persist = tp->rto;
+    }
+    if (tp->snd_wnd > 0)
+        tp->t_persist = 0;
+}
+
+struct pkt *tcp_reass(struct tcb *tp, struct tcphdr *th, struct pkt *p);  /* @0x14204 tcp_reass */
+
+/* @0x14698 tcp_rst_drop: answers with a reset and drops the connection (error -510). */
+struct pkt *tcp_rst_drop(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    tcp_respond_rst(tp, th, seglen);
+    tcp_drop(tp, -510);
+    return p;
+}
+
+/* @0x146d8 tcp_in_closed: input in state 0: a reset in answer (unless flag 0x10000), and the
+ * block stays closed. */
+struct pkt *tcp_in_closed(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (!(tp->flags & 0x10000))
+        tcp_respond_rst(tp, th, seglen);
+    tp->state = 0;
+    return p;
+}
+
+/* Back to listening on the bound address (written twice in retail: no shared code). */
+#define TCP_RELISTEN(tp) \
+    ((tp)->laddr = 0, (tp)->lport = (tp)->listen_lport, (tp)->faddr = (tp)->listen_faddr, \
+     (tp)->fport = (tp)->listen_fport)
+
+/* @0x14724 tcp_in_listen: input in LISTEN (state 1). A reset: back to listening. Anything
+ * but a SYN without ACK: a reset in answer, back to listening. A SYN: SYN-RECEIVED (state 3),
+ * rcv_nxt = its sequence (the SYN itself is counted by tcp_reass), rcv_adv = rcv_nxt + the
+ * receive buffer (32,120), ISS = snd_una = snd_nxt = the global ISS (which then moves on by
+ * 64,000), flags 0xa082 (SYN and ACK to send, window update, data flag); the segment's data
+ * go to tcp_reass. */
+struct pkt *tcp_in_listen(struct tcb *tp, struct tcphdr *th, int seglen, struct pkt *p)
+{
+    if (th->flags & 4) {
+        TCP_RELISTEN(tp);
+        return p;
+    }
+    if ((th->flags & 0x12) != 2) {
+        tcp_respond_rst(tp, th, seglen);
+        TCP_RELISTEN(tp);
+    } else {
+        tp->state = 3;
+        tp->rcv_nxt = get_addr(th->seq);
+        tp->rcv_adv = tp->rcv_nxt + tp->rcv.hiwat;
+        tp->snd_una = tp->snd_nxt = tp->iss = tcp_iss_incr();
+        tp->flags |= 0xa082;
+        p = tcp_reass(tp, th, p);
+    }
+    return p;
+}
+
+/* @0x156a8 tcp_slowtimo: every 500 ms: ISS + 64,000, the ephemeral port base + 125 (and the
+ * next port back to the base); each connection's four timers count down by 500 ms
+ * (retransmission, window probe, time-wait end: the block is freed, user time-out: error
+ * -500 and the socket is woken); destinations still in use are marked; an entry's 10-minute
+ * timer, when it runs out, resets the path MTU to the interface's (in use) or frees it. */
+void tcp_slowtimo(void *arg)
+{
+    struct tcb *tp, *next;
+    struct tcp_route *r, *rnext;
+
+    tcp_iss_incr();
+    tcp_next_port = tcp_port_base += 125;
+    for (r = tcp_route_head; r != 0; r = r->next)
+        r->used = 0;
+    for (tp = tcb_head; tp != 0; tp = next) {
+        next = tp->next;
+        if (tp->t_rexmt > 0 && (tp->t_rexmt -= 500) <= 0)
+            tcp_rexmt(tp);
+        if (tp->t_persist > 0 && (tp->t_persist -= 500) <= 0)
+            tcp_persist(tp);
+        if (tp->t_2msl > 0 && (tp->t_2msl -= 500) <= 0) {
+            tcb_free(tp);
+            continue;
+        }
+        if (tp->t_user > 0 && (tp->t_user -= 500) <= 0) {
+            if (tp->error == 0)
+                tp->error = -500;
+            wchan_wakeup(tp->wchan);
+            sock_poll();
+        }
+        if (tp->route != 0)
+            tp->route->used = 1;
+    }
+    for (r = tcp_route_head; r != 0; r = rnext) {
+        rnext = r->next;
+        if ((r->timer -= 500) <= 0) {
+            if (r->used) {
+                r->timer = 600000;
+                r->mtu = r->mtu0;
+            } else
+                tcp_route_free(r);
+        }
+    }
+    tcp_timer_id = timer_start(tcp_slowtimo, 0, 500);
+}
+
+/* @0x1585c tcp_init: ISS from the random generator; first ephemeral port 5000 +
+ * (clock_seed % 240) * 250; starts the 500 ms timer once; clears the counters. */
+void tcp_init(void)
+{
+    tcp_iss = inet_rand();
+    tcp_port_base = tcp_next_port = clock_seed % 240 * 250 + 5000;
+    if (tcp_timer_id == 0)
+        tcp_timer_id = timer_start(tcp_slowtimo, 0, 500);
+    tcp_out_count = tcp_rex_count = tcp_in_count = 0;
+}
+
+/* @0x158fc tcp_wakeup_all */
+void tcp_wakeup_all(void)
+{
+    struct tcb *tp;
+
+    for (tp = tcb_head; tp != 0; tp = tp->next)
+        wchan_signal(tp->wchan, 1);
+}
+
+/* @0x15940 tcp_newport: the next ephemeral port: never below 5000, skipping ports any
+ * connection has as local port (wraps from 65535 to 5000). */
+u16 tcp_newport(void)
+{
+    struct tcb *tp;
+
+again:
+    if (tcp_next_port < 5000)
+        tcp_next_port = 5000;
+    for (tp = tcb_head; tp != 0; tp = tp->next) {
+        if (tcp_next_port == tp->lport) {
+            tcp_next_port++;
+            goto again;
+        }
+    }
+    return tcp_next_port++;
+}
+
+/* @0x16f60 inet_time: the system time in ms (rounded). */
+int inet_time(void)
+{
+    u32 clk[2];
+    int sec, usec;
+
+    GetSystemTime(clk);
+    SysClock2USec(clk, &sec, &usec);
+    return sec * 1000 + (usec + 500) / 1000;
 }

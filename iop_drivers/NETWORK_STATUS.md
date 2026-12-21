@@ -9,7 +9,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-20 at the end of the fifth network pass)
+## Counts (verify_net.sh, rerun 2026-12-21 at the end of the sixth network pass)
 
 | Module | Name, version (game) | Functions | Matched linked | Written, not matched | Not written |
 |---|---|---|---|---|---|
@@ -22,10 +22,10 @@ whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 | EZNETCTL | eznetctl_inet 0x110 | 25 | 0 | 0 | 25 |
 | EZNETCNF | eznetcnf 0x110 | 21 | 0 | 0 | 21 |
 | NETCNF | NET_configuration 0x114 | 131 | 0 | 0 | 131 |
-| INET | INET_service 0x201 | 328 | 22 (8,252 bytes) | 12 (+1 assembler routine) | 293 |
+| INET | INET_service 0x201 | 328 | 58 (15,540 bytes) | 13 (+1 assembler routine) | 257 |
 | PPP | INET_PPP 0x201 | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 0x201 | 41 | 0 | 0 | 41 |
-| **Total** | | **927** | **92** | **34** | **800** (+1 assembler routine) |
+| **Total** | | **927** | **128** | **35** | **764** (+1 assembler routine) |
 
 Before any source was written, `verify_net.sh` reported 0 matched for all twelve modules with
 `.text` identical (pure retail filler), which confirmed the pipeline (including the $gp
@@ -258,8 +258,8 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    its network address (ip & mask), and the all-ones/all-zeros host part of the address's
    class A/B/C network (old-style classful broadcast as well as the subnet one).
 20. [matched] ARP cache timing (`arp_timeout` 0xc4, `arp_init` 0xcac, `arp_add` 0x160,
-   `arp_lookup` 0x29c); [unmatched, register order only] `arp_delete` 0x0, `arp_to_front`
-   0x238; [unmatched, 2 words: one load's position] `arp_update` 0x344: at most 256 entries
+   `arp_lookup` 0x29c; sixth pass: `arp_delete` 0x0, `arp_to_front` 0x238, tag changed from
+   unmatched); [unmatched, 2 words: one load's position] `arp_update` 0x344: at most 256 entries
    (the least recently used is dropped; the count is raised even when the allocation then
    fails); entries are kept most recently used first. `arp_lookup` gives no entry for a
    broadcast address (is_broadcast) or without an interface, else the cached entry or a new
@@ -376,9 +376,9 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    destination is freed silently. Port unreachable: `icmp_snd` from the interface address to
    the source, TTL 64, type 3 code 3, quoting the header copy, only when the destination is not
    multicast and neither source nor destination is a broadcast address.
-   Reassembly (`reasm_find` 0x7a50, `reasm_new` 0x79a0, `reasm_timeout` 0x7a30 [matched];
-   `ip_reasm` 0x7ae0 and `reasm_free` 0x78f0 [unmatched, logic read from the disassembly and
-   written as C]; `pkt_insert` 0xa2e8 [disassembly only]): records keyed by protocol, id, source
+   Reassembly (`reasm_find` 0x7a50, `reasm_new` 0x79a0, `reasm_timeout` 0x7a30, and since the
+   sixth pass `reasm_free` 0x78f0 [matched]; `ip_reasm` 0x7ae0 [unmatched, logic read from the
+   disassembly and written as C]; `pkt_insert` 0xa2e8 [disassembly only]): records keyed by protocol, id, source
    and destination, newest first; fragments kept sorted by offset; an overlapping new fragment
    is trimmed at the front by the previous fragment and at the back by the next one (**data
    already held wins**). The total length is known when the fragment without MF arrives. Every
@@ -406,32 +406,152 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
 30. [unmatched, register allocation only] ICMP output (`icmp_snd`, 0x62e0): from the
    interface's address (nothing while it has none), type, code, two 16-bit words (id/seq, or
    the "unused" word of an error), data (a chained data packet is refused), checksum over all,
-   DF clear, TTL as given (64 for port unreachable).
+   DF clear, TTL as given (64 for port unreachable). Sixth pass: its "# ERR #" format is now
+   icmp.c's own named copy (`icmp_err_fmt`, 0x19e40); still 10 words (registers).
+30a. [matched, sixth pass] ICMP input (`icmp_rcv`, 0x6478): shorter than 8 bytes or a bad
+   checksum: dropped. **Only two types are handled: 3 (destination unreachable) goes to
+   0x868c (`ip_icmp_unreach`, not written: it passes the quoted datagram on, e.g. to TCP's
+   path-MTU code, fact 39) and 8 (echo request).** An echo request whose source is not a
+   broadcast address (`is_broadcast` on the receiving interface) is answered with type 0, the
+   request's code, id, seq and data, from the interface's address to the source, **with the
+   TTL the request arrived with** (the received IP header's TTL field, not 64), DF clear. An
+   echo request sent to a broadcast address from a unicast source is answered too (only the
+   source is tested). Every other type (echo reply, time exceeded, redirect, ...) is dropped
+   silently.
 31. [matched] IGMP report timing (`igmp_timeout` 0x6cd0, `igmp_tick` 0x6c2c): a 100 ms timer;
    a group's report delay counts down in 100 ms steps and at 0 the report is sent: type 0x12
    (IGMPv1 report) when an IGMPv1 querier was heard on the interface, else 0x16 (IGMPv2).
-32. [disassembly only] TCP output (0x13054): 20-byte header (24 with SYN); **MSS option (kind 2,
-   length 4) only on SYN segments, value = interface MTU - 40 (1460 when the MTU is unknown)**,
-   no other options (no window scale, no SACK, no timestamps). Window: 0 on RST; otherwise the
-   free receive-buffer space, set to 0 in ESTABLISHED and later states when it is below a
-   quarter of the buffer and below the MSS (silly-window avoidance), and never less than what
-   was already advertised (BSD-style). PSH/URG come from the send buffer. Checksum with the
-   pseudo header. **TTL 64**; DF when the connection's route entry (tcb+0xd4, field 0x18 > 0)
-   says so. Sending clears the delayed-ACK flag (0x800) and stops the delayed-ACK timer.
-33. [disassembly only] TCP connection defaults (0x128bc, 0xd8-byte control block): send and
-   receive buffers 32,120 bytes (0x7d78; so the first advertised window is at most 32,120),
-   MSS 536 until a SYN says otherwise, a 1,000 at +0x58 (probably the initial retransmission
-   time in ms) and 0xffff at +0x4c (probably the congestion window); not checked further.
-34. [disassembly only] TCP timers, ISN and ports: a 500 ms slow timer (0x156a8). The initial
-   send sequence comes from a global (0x1b1c0) seeded from a clock value at start-up (0x1585c,
-   via 0xb07c), **raised by 64,000 every 500 ms** and set to (a sequence field of the closing
-   connection, tcb+0x38) + 64,000 when a connection enters TIME_WAIT (state 10), which lasts
-   120,000 ms. Window probes (0x13d50): the interval doubles each time up to 64,000 ms; the
-   probe is a 1-byte segment. **Ephemeral TCP ports** (0x15940): first 5000 + (seed % 240) *
-   250 (seed 0x1b138, origin not read), advanced by 125 every 500 ms, the next free port is
-   taken (ports in use skipped), never below 5000.
+31a. [matched, sixth pass] IGMP output and membership (`igmp_snd` 0x6630, `igmp_join` 0x6b10,
+   `igmp_leave` 0x6bd0, `igmp_init` 0x6d98, `igmp_slowtimo` 0x6d5c, `igmp_v1_age` 0x6d14): an
+   IGMP message is 8 bytes (type, max response time 0, checksum, group), from the interface's
+   address (nothing while it has none), **TTL 1, DF clear, with the IP Router Alert option
+   (94 04 00 00, so the IP header is 24 bytes)**; reports go to the group, a leave (0x17) to
+   224.0.0.2. Joining a group (not 224.0.0.1, which is never reported) sends a report at once
+   and again after a random 1-100 ticks (0.1-10 s). Leaving sends a leave only when this host
+   sent the last report, the group is not 224.0.0.1 and no IGMPv1 querier is present. An
+   IGMPv1 querier mark expires 400 s after the last v1 query (1 s timer).
+   [unmatched, scheduling of the first block only; the rest instruction for instruction]
+   IGMP input (`igmp_rcv` 0x67c4): bad length or checksum dropped. A v1 query (max response
+   0) marks the interface v1, limit 10 s, and counts only when sent to 224.0.0.1 with group 0;
+   a v2 query uses its max response time (0 taken as 1) and, for one group, needs
+   `is_multicast(group)`; every matching joined group (not 224.0.0.1) gets a random delay
+   1..limit ticks unless its running one is already shorter or equal. A report from another
+   host for a group stops our delay and marks the group "reported by someone else" (so no
+   leave is sent for it).
+
+TCP (sixth pass). Wire-relevant first. Function and field names are readings.
+
+32. [matched, sixth pass; was disassembly only; **one correction**] TCP output (`tcp_output`,
+   0x13054; arguments: control block, flags, seq, ack, data length): header 20 bytes, 24 with
+   SYN; **the only option is MSS (kind 2, length 4), on SYN segments only, value = interface
+   MTU - 40 (1460 when that is 0 or less)**; the value also becomes the connection's own MSS
+   (tcb+0x74). No window scale, SACK or timestamps. Window: 0 on RST; otherwise the free
+   receive space (never below 0); from state 4 (ESTABLISHED) on, **CORRECTED: it is 0 when
+   below a quarter of the 32,120-byte buffer OR below our MSS** (the fourth pass read "and";
+   the matched code has `||`), never less than what was already advertised (rcv_adv -
+   rcv_nxt), and rcv_adv moves to rcv_nxt + window. In states below 4 the window is the free
+   space without those rules and rcv_adv is not moved. PSH and URG come from the send buffer;
+   urgent pointer = data length (minus one with flag 0x80000). Checksum with the pseudo
+   header. **TTL 64. DF when the destination's path-MTU entry has an MTU > 0 (fact 39: on
+   Ethernet that is the normal case, so TCP segments go out with DF set).** The segment is
+   built in front of the send-buffer data when the buffer can lend it (`sb_get` 0x12f0c),
+   else copied into a new packet with tcb+0xcc bytes reserved in front. Sending clears the
+   delayed-ACK flag (0x800) and stops the delayed-ACK timer. Counters: if_inet+0x30 and the
+   global "out" (0x1b2d0); no memory: if_inet+0x38, returns -1.
+33. [matched, sixth pass; was disassembly only] TCP connection defaults (`tcb_new` 0x128bc,
+   0xd8-byte control block, appended to the list 0x1b280/0x1b284): send and receive buffers
+   32,120 bytes each, peer MSS (tcb+0x50) 536 until a segment's MSS option says otherwise,
+   **tcb+0x58 = the retransmission time-out in ms, 1,000 at first** (settled: `tcp_rexmt`
+   doubles it, `tcp_ack` recomputes it), **tcb+0x4c = ssthresh, 0xffff at first** (settled:
+   CORRECTED from "probably the congestion window"; cwnd is tcb+0x48, which `tcb_new` leaves
+   at 0; where it is first set was not read: probably the SYN-SENT/SYN-RECEIVED handlers).
+   The first argument sets flag 0x10000 (then a closed connection sends no reset, `tcp_in_closed`).
+34. [matched, sixth pass; was disassembly only] TCP timers, ISN and ports: one 500 ms timer
+   (`tcp_slowtimo` 0x156a8) counts each connection's four timers down by 500 ms: retransmission
+   (tcb+0xac, `tcp_rexmt`), window probe (+0xb0, `tcp_persist`), time-wait end (+0xb4: the
+   block is freed, `tcb_free`), user time-out (+0xb8: error -500 and the socket is woken).
+   **ISN**: the global 0x1b1c0 starts from the random generator at TCP start (`tcp_init`
+   0x1585c; the generator is seeded from the system time plus the clock seed below), moves on
+   by 64,000 every 500 ms and every time it is taken: `tcp_iss_incr` (0x128a4) returns the
+   current value and adds 64,000; a listening socket's new connection takes its ISS from it
+   (`tcp_in_listen`, matched). Entering TIME-WAIT (state 10, 120,000 ms; `tcp_timewait`
+   0x12ebc) sets the global to **that connection's snd_nxt (tcb+0x38) + 64,000**.
+   **tcb+0x38 settled: it is snd_nxt, and there is no separate snd_max**: `tcp_send` sends new
+   data from it and advances it; `tcp_rexmt` resends from snd_una up to it without moving it;
+   a reset after 12 time-outs uses it as its sequence. Window probes (`tcp_persist` 0x13d50):
+   the interval (tcb+0x68, started at the RTO) doubles each time up to 64,000 ms; the probe is
+   one byte at snd_nxt. **Ephemeral TCP ports** (`tcp_newport` 0x15940): never below 5000;
+   ports any connection uses as local port are skipped; after 65535 it wraps to 5000. The next
+   port goes back to a base every 500 ms, and the base moves on by 125 each time (16-bit,
+   wrapping). **Seed settled: the first base is 5000 + (clock_seed % 240) * 250, clock_seed
+   (0x1b138, `clock_seed_init` 0x11d74) = minute * 60 + second of the CD/DVD real-time clock
+   at INET start** (BCD converted, 0..3599).
 35. [matched] `netif_foreach` (0xd944) and `route_lookup` (0xe494) take INET's lock (0xd1c0 /
    0xd21c) around the walk.
+36. [matched, sixth pass] TCP send policy (`tcp_send` 0x13928): what can be sent goes out in
+   segments of min(peer MSS, path MSS) bytes within min(cwnd, snd_wnd) - bytes in flight;
+   **no new data while a retransmission is pending (rxtshift > 0)**. **Nagle: a segment
+   smaller than a full one waits while sent data is unacknowledged, unless flag 0x40000 is
+   set (most likely the no-delay socket option; not traced) or the next byte is urgent.** A
+   pure window update is sent only when the window would open by at least half the receive
+   buffer (16,060 bytes). SYN and FIN go out with the first segment that can carry them; ACK
+   on every segment once flag 0x80 is set. The retransmission timer starts with the first
+   segment in flight (RTO) and the RTT is timed from then. Data left with a zero window and no
+   timer running starts the window probe (interval = RTO). Path MSS (inline in `tcp_send` and
+   `tcp_rexmt`): path MTU - 40 when the destination entry has one, 536 when the entry's MTU
+   was cleared, interface MTU - 40 without an entry; 1460 when 0 or less.
+37. [matched, sixth pass] Delayed ACK (`tcp_delack` 0x14158, `tcp_delack_timeout` 0x14108):
+   for received data, **every second segment is acknowledged at once**; otherwise the ACK
+   waits the smoothed RTT (srtt / 8 in ms; 10 ms while there is no estimate), at most
+   200 ms. Nothing is delayed when an immediate ACK is already requested (flag 0x1000).
+   Window updates (`tcp_update_wnd` 0x140a0, matched): the peer's window is taken when the
+   segment is newer by RFC 793's rule (seq after snd_wl1, or same seq and ack not before
+   snd_wl2); 16-bit, no scaling.
+38. [unmatched, 5 words, register allocation only] ACK processing and RTT (`tcp_ack` 0x13dac):
+   **duplicate ACKs (ack <= snd_una) are ignored: no fast retransmit or fast recovery.** An
+   ACK beyond snd_nxt: a reset in SYN-RECEIVED (state 3), else a bare ACK unless a window probe
+   is running. RTT only when nothing was retransmitted (Karn) and the timer runs: srtt
+   (tcb+0x5c, ms x 8; the first sample sets it to m x 8), rttvar (tcb+0x60, x 4), Jacobson's
+   updates; **RTO = (srtt x 8 / 2 + rttvar x 4) / 2 = 2 x (srtt + rttvar) ms, at most
+   64,000, at least 1,000**. cwnd grows (only on such a timed ACK) by maxseg while cwnd <=
+   ssthresh, else by maxseg^2 / cwnd + maxseg / 8; no upper limit in this code. SYN and FIN
+   take one sequence number when acknowledged. All data acknowledged: timer off. After a
+   retransmission, an ACK of at least maxseg bytes retransmits everything still outstanding at
+   once (`tcp_rexmt`, which also doubles the RTO again).
+   [unmatched, 47 words: one argument copy, logic as matched code] Retransmission time-out
+   (`tcp_rexmt` 0x135fc): **after the 12th the buffers are flushed, a RST is sent (seq
+   snd_nxt), the connection is dropped with -500**. Otherwise RTO x 2 (at most 64 s); on the
+   first time-out ssthresh = min(snd_wnd, cwnd); **from the third the destination's path MTU
+   is forgotten (no DF, MSS 536 from then on)**; ssthresh = max(ssthresh / 2, 2 x maxseg),
+   cwnd = maxseg; then **everything from snd_una to snd_nxt is sent again at once (go-back-N)**
+   in path-MSS segments within min(cwnd, snd_wnd), SYN/FIN again where they were.
+39. [matched, sixth pass, except `tcp_route_get` 3 words, registers only] Path MTU discovery
+   (RFC 1191): a per-destination entry (list 0x1b290; 0x24 bytes: laddr, faddr, tos (0 from
+   TCP), MTU at creation, current path MTU, 10-minute timer, used flag) is made on first need
+   with the interface MTU when that is > 0. ICMP "fragmentation needed" (type 3 code 4,
+   `tcp_icmp_mtu` 0x12e5c) lowers it to the next-hop MTU from the message, or when that is 0
+   to the next plateau below the old MTU (65535, 65280, 32000, 17914, 9180, 8166, 4352, 2002,
+   1492, 1006, 508, 296, 128; `pmtu_table` 0x1ac28), never below 68 (`pmtu_next` 0x12de8).
+   Every 10 minutes an entry still in use goes back to the interface MTU; an unused one is
+   freed.
+40. [matched, sixth pass] Resets and small input steps: a reset in answer to a segment
+   (`tcp_respond_rst` 0x13534) is RST with seq = its ack when it had ACK, else RST+ACK with
+   seq 0 and ack = its seq + its length (SYN/FIN counted); never to a reset. A bare ACK
+   (`tcp_ack_now` 0x135b8) carries snd_nxt / rcv_nxt. LISTEN (`tcp_in_listen` 0x14724): a
+   reset or anything but a SYN without ACK puts the block back to its bound addresses (the
+   latter after a reset in answer); a SYN gives SYN-RECEIVED (state 3) with rcv_adv = its
+   seq + 32,120 and the ISS of fact 34; state CLOSED (`tcp_in_closed` 0x146d8) answers with a
+   reset unless flag 0x10000.
+41. [disassembly only] TCP input (`tcp_rcv` 0x15120): segments from or to a broadcast address
+   are dropped; header length < 20 or longer than the data, or a bad checksum: dropped
+   (counted at 0x1b134, if_inet+0x34). A segment with source or destination port 0 gets a
+   temporary block; otherwise the connection is looked up with wildcards (0x12ad8) or made.
+   **The MSS option is read from any segment that has options, not only from SYNs** (kind 2
+   length 4 sets the peer MSS, kind 0 ends, kind 1 skipped, others skipped by length). Then
+   the handler of the connection's state (table 0x1ac60: 11 states, 0 closed .. 10 time-wait;
+   3 is SYN-RECEIVED, 4 ESTABLISHED). Received data (`tcp_reass` 0x14204, not written):
+   out-of-order segments are queued only while they fit the receive buffer; a FIN in order
+   advances rcv_nxt and asks for an immediate ACK; then the delayed-ACK rule of fact 37.
 
 DHCP (0x3780-0x5d28: DISCOVER, REQUEST, renewal at T1/T2, DECLINE, RELEASE, ARP check of the
 offered address) and the DNS resolver (resolv.c, 0xc344-0xd1c0) are present; their strings
@@ -656,24 +776,116 @@ drafts (`*.m2c.c`) are unverified.
   scratch copy). The linked tool needs the module's `.functions.txt` next to the source it
   checks.
 
+## Sixth network pass (2026-12-21, afternoon)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (DEV9 33/48, SMAP
+  22/27, INETLOG 5/5, NETCNFIF 10/31, INET 22/328, all others 0; `v4.log`). The shared
+  `try_match.py` / `link_module.py` had changed since the net copies were made (the other
+  agent's twenty-ninth pass: `@unit` files, `.extern` emission). The copies were regenerated
+  with `mk_tools.py` (every replacement still applies once; the old copies were kept in `t/`
+  during the check) and the rerun (`v5.log`) is byte-for-byte the same output as `v4.log`.
+  Snapshot before the first edit: `build/driver_snapshots/net-20261221-1535.zip`; another at
+  16:16 and a final one.
+- **INET: 22 -> 58 of 328 matched linked** (whole `.text` identical; bytes in the counts
+  table). Newly matched (36): `arp_delete`, `arp_to_front`, `reasm_free` (the conditional
+  lvalue below fixed the old v0/v1 swap in all three), and `icmp_rcv`, `igmp_snd`, `igmp_join`, `igmp_leave`,
+  `igmp_v1_age`, `igmp_slowtimo`, `igmp_init`, `clock_seed_init`, `tcp_iss_incr`, `tcb_new`,
+  `tcp_canceltimers`, `tcp_flush`, `tcb_free`, `tcp_route_free`, `pmtu_next`, `tcp_icmp_mtu`,
+  `tcp_timewait`, `tcp_output`, `tcp_respond_rst`, `tcp_ack_now`, `tcp_send`, `tcp_persist`,
+  `tcp_update_wnd`, `tcp_delack_timeout`, `tcp_delack`, `tcp_rst_drop`, `tcp_in_closed`,
+  `tcp_in_listen`, `tcp_slowtimo`, `tcp_init`, `tcp_wakeup_all`, `tcp_newport`, `inet_time`.
+  Facts 30a, 31a, 32-34, 36, 37, 39, 40 are new or raised to [matched]; 38 is [unmatched]
+  (two functions within a few words), 41 [disassembly only]; the ARP-cache and reassembly
+  helpers in facts 20 and 27 changed from [unmatched] to [matched].
+- Written, NOT matched (4 new, causes in the source): `igmp_rcv` (206 words: only the first
+  block's scheduling; the rest is retail's instruction for instruction), `tcp_route_get`
+  (3, registers at the end), `tcp_rexmt` (47: one argument copy, everything after is one word
+  earlier), `tcp_ack` (5, registers).
+- **Shapes the bytes decided** (each noted in the source):
+  - **min/max are inline functions** (`imin`, `imax`, `umin`, as in BSD's libkern): the
+    arguments are copied into registers and the copies compared, so a limit like 64,000 ends
+    up in a register and "x < limit" is tested; a macro gives other code. `imax` must be
+    written `a < b ? b : a` (`a > b ? a : b` folds into a MAX_EXPR and branches on the sign).
+    In `tcp_ack` the lower RTO bound is `rto > 1000 ? rto : 1000` (slti), not `imax`.
+  - list removal is a GNU C conditional lvalue, `(e->next ? e->next->prev : tail) = e->prev`
+    (macro `UNLINK`): retail loads both links before the test; the if/else form loads them in
+    each branch (`tcb_free`, `tcp_route_free`). The same form fixed the old v0/v1 swap in
+    `arp_delete`, `arp_to_front` and `reasm_free` (all three now matched; `reasm_free`
+    unlinks prev first, as retail).
+  - the path MSS computation is an inline function with the 40 as a variable (kept in a
+    saved register across the call in `tcp_rexmt` and `tcp_send`; `tcp_output` uses a
+    literal and folds it).
+  - the MSS option bytes come from an inline `put16_be(p, u16)` (one halfword load).
+  - chained stores are stored last to first: `snd.cc = snd.extra = rcv.cc = rcv.extra = 0`,
+    `snd_una = snd_nxt = iss = tcp_iss_incr()`, `t_persist = persist = rto`.
+  - `tcp_iss_incr` returns the value before the increment (the listen step uses it).
+  - `tcp_send`'s loop keeps the flags in a register that the loop resets at its end
+    (`n = flags` at the top; the assembler's delay-slot filling moves the reset into the
+    back-branch's slot).
+  - statement order decided `tcp_update_wnd` (window first) and `tcp_in_listen` (if/else
+    with one `return p`, the two "back to listening" copies not merged).
+- **Linked-check finding (tools): a string literal belongs to the chunk of the first function
+  that uses it.** When that function is not matched, its chunk is filler and the literal gets
+  no `.extern ...,4` declaration, so a later matched function reaching it through `$gp` is
+  assembled as a 2-word absolute load and every function after it moves. This happened with
+  "icmp.c" (first used by the unmatched `icmp_snd`): `icmp_rcv` is now placed before
+  `icmp_snd` in the source (noted there). Unlinked "exact" counts can therefore hide a linked
+  failure; always run the linked check.
+- Function and field names given this pass are readings (`tcb` fields from use: snd_una
+  0x34, snd_nxt 0x38, snd_wnd 0x3c, snd_wl1/wl2 0x40/0x44, cwnd 0x48, ssthresh 0x4c, maxseg
+  0x50, iss 0x54, rto 0x58, srtt 0x5c, rttvar 0x60, rxtshift 0x64, persist 0x68, rcv_nxt
+  0x6c, rcv_adv 0x70, mss 0x74, buffers 0x78/0x8c, timers 0xac-0xb8, delack 0xc0, route
+  0xd4; flags bits as in the source). Data with `@0x` notes: `tcp_iss` 0x1b1c0, `clock_seed`
+  0x1b138, `tcb_head`/`tcb_tail`, `tcp_timer_id`, `tcp_next_port`/`tcp_port_base`
+  (0x1b28c/0x1b28e), route list 0x1b290/0x1b294, counters 0x1b2c8-0x1b2d0, `pmtu_table`
+  0x1ac28, `tcp_ops` 0x1ac00 (extern), IGMP data 0x1afd0-0x1afdc, `icmp_err_fmt` 0x19e40,
+  `igmp_err_fmt` 0x19ea0.
+- Not reached this pass: the TCP state handlers other than CLOSED/LISTEN (table 0x1ac60),
+  `tcp_rcv`, `tcp_reass`, `tcb_attach` 0x12ad8, the socket/RPC layer (0x11f9c on, so UDP's
+  TTL source is still open), DHCP, DNS, the small INET leftovers, NETCNFIF `rpc_dispatch`,
+  LIBNETB, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP `smap_init`, PPP, PPPOE.
+
+### Corrections to earlier notes
+
+- Fact 32: the window is set to 0 when below a quarter of the buffer **or** below our MSS
+  (fourth pass: "and").
+- Fact 33: tcb+0x4c is ssthresh, not the congestion window (that is +0x48); +0x58 is the RTO
+  in ms (was "probably").
+- Fact 34: the ephemeral-port base is reset to and advanced from a base every 500 ms (the
+  fourth pass said "advanced by 125 every 500 ms"; precisely: the next port goes back to the
+  base, the base advances by 125). The ISS is also taken (and advanced) per new connection.
+
 ## Next step
 
-1. INET wire first: ICMP input (`icmp_rcv` 0x6478: echo reply and what else is answered) and
-   IGMP input (0x67c4); then TCP: `tcp_rcv` (0x15120) and the state machine (0x135fc, 0x13928,
-   0x13dac, 0x14204 and neighbours), output 0x13054 (MSS option, window, silly-window
-   avoidance), retransmission/RTT (tcb+0xac), delayed ACK (tcb+0xc0), timers 0x156a8, ISN
-   0x1b1c0 and ephemeral ports 0x15940 (seed 0x1b138); settle tcb+0x38 / +0x4c / +0x58.
-2. The socket layer and RPC API from 0x11f9c (UDP's TTL), DHCP (0x3780-0x5d28), DNS.
-3. Small INET leftovers: `ip_reasm` (39 words), `reasm_free`/`arp_delete`/`arp_to_front` (the
-   same v0/v1 swap: one fix probably solves all three), `arp_rcv` (1), `arp_update` (2),
-   `icmp_snd`, `arp_snd`, `arp_snd_request`, `arp_gratuitous`, `ether_rcv`. `icmp_snd`'s
-   "# ERR #" format must become `icmp.c`'s own named copy (see the fifth pass) before it can
-   match linked.
-4. Bounded revisits: SMAP `smap_init`, INET `in_cksum_part`, NETCNFIF `send_to_ee`/`bind_ee`;
-   then NETCNFIF `rpc_dispatch`, LIBNETB, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, PPP,
-   PPPOE.
+1. INET TCP, the rest of the input side: `tcp_rcv` (0x15120), `tcp_reass` (0x14204), the
+   state handlers in table 0x1ac60 (SYN-SENT 0x14824 and SYN-RECEIVED 0x149b4 first: where
+   cwnd is first set, the ISS of an active open, the SYN-ACK), `tcb_attach` 0x12ad8 (port
+   wildcards, the 0x10000 flag), `tcp_drop` 0x168c8, `sb_get`/`sb_copy`/`sb_drop`; then the
+   three near misses (`tcp_ack` 5 words, `tcp_route_get` 3, `tcp_rexmt` 47 from one copy).
+   Use `imin`/`imax`/`umin` and `UNLINK` wherever retail shows the argument-copy or
+   both-links-first pattern.
+2. The socket layer and RPC API from 0x11f9c (UDP's TTL, which socket option sets flag
+   0x40000), then DHCP (0x3780-0x5d28) and DNS.
+3. Small INET leftovers, bounded: `arp_rcv` (1), `arp_update` (2), `icmp_snd` (10),
+   `in_cksum_part` (8), `ether_rcv`, `ip_reasm`, `arp_snd`, `arp_snd_request`,
+   `arp_gratuitous`, `igmp_rcv` (first-block scheduling only).
+4. NETCNFIF `rpc_dispatch`, LIBNETB, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP
+   `smap_init`, PPP, PPPOE.
 
 ## Housekeeping
+
+Sixth pass: snapshots `net-20261221-1535.zip` (before the first edit), `net-20261221-1616.zip`
+and a final one (the newest `net-*.zip`); the oldest were removed to keep five. Files changed:
+`iop_drivers/INET/inet.c` and this file (written in the cloud workspace and copied with the
+device commit tool, LF). Scratch in `build/iop_drivers/net/`: `net_try_match.py` and
+`net_link_module.py` regenerated with `mk_tools.py` (from the shared tools of the twenty-ninth
+pass; output proved unchanged, `v4.log` = `v5.log`; regenerated again at the end after the
+other agent's thirty-first pass, see the final run); logs `v4.log`-`v7.log` kept; `t/`
+emptied at the end. One temporary link folder that `--keep` left in `build/iop_drivers/tmp/`
+was removed. The `auto_match_2026-12-20.log` files in the network folders predate this
+agent's work (machine-draft pass, 20 December morning) and were left alone. Only `inet.c`,
+`INET.functions.txt`, the existing `INET.s` listing, this file and INET.IRX were staged to the
+cloud workspace; no capstone run, nothing downloaded or installed, no git.
 
 Fifth pass: snapshots `net-20261220-1948.zip` (before the first edit) and a final one (the
 newest `net-*.zip`); the oldest were removed to keep five. Files changed:

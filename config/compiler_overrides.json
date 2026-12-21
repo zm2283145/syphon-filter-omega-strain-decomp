@@ -571,7 +571,6 @@
   "lib/func_00357150": "ee-gcc2.9-991111",
   "lib/func_002D9C10": "ee-gcc2.96",
   "lib/func_002FD718": "ee-gcc2.96",
-  "SFOGame/Source/Env/func_00178AA0": "cwps2-3.0b38",
   "lib/func_003181D0": "ee-gcc2.96",
   "lib/func_002B5EA8": "ee-gcc2.96-G0",
   "lib/func_00300068": "ee-gcc2.96",
@@ -1477,5 +1476,6 @@
   "lib/libkernl/libkernl_2": "ee-gcc2.9-991111",
   "lib/libgraph/libgraph_3": "ee-gcc2.9-991111",
   "lib/sprintf/sprintf": "ee-gcc2.96-G0",
-  "Libs/SFOLib/Source/man": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/man": "cwps2-3.0b38",
+  "SFOGame/Source/Env_2": "cwps2-3.0b38"
 }

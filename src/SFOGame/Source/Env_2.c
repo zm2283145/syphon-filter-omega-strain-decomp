@@ -1,3 +1,11 @@
+/*
+ * SFOGame/Source/Env: 1 file, 00178AA0
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin func_00178AA0 */
+#pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
 struct V4c { float x, y, z, w; };
@@ -63,3 +71,6 @@ extern "C" DirLight* cLightSrc_ctor_eLightSrcTypes_tRGBAR(DirLight* l, unsigned 
     l->f18 = one / LenSqP(&v);
     return l;
 }
+static inline void merge_flush_func_00178AA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00178AA0 */

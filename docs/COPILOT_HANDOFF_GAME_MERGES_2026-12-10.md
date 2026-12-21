@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## Env parts joined (claude-merge-7)
+
+SFOGame/Source/Env: 2 source files changed by merge_units (--permute-locals 120); see the commit body.
+
 ## Loose units placed by prototype DWARF (claude-merge-7)
 
 Eleven top-level src/main/func_*.c units whose functions the prototype

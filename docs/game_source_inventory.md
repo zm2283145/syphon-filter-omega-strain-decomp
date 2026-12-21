@@ -106,6 +106,7 @@
 | lib_sprintf | 268 | 204 | 64 | 507 | 239 |
 | Libs_SFOLib_Source_man | 268 | 204 | 64 | 506 | 238 |
 | Loose main/func_ units placed by DWARF | 268 | 202 | 66 | 517 | 249 |
+| SFOGame_Source_Env | 268 | 202 | 66 | 517 | 249 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -608,7 +609,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 ### SFOGame/Source/Env
 
 - `src/SFOGame/Source/Env.c`
-- `src/SFOGame/Source/Env/func_00178AA0.c`
+- `src/SFOGame/Source/Env_2.c`
 
 ### SFOGame/Source/game
 

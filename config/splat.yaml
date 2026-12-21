@@ -338,7 +338,7 @@ segments:
       - [0x076EF0, c, SFOGame/Source/player_5]
       - [0x077F60, c, SFOGame/Source/player_2]
       - [0x0780A0, c, SFOGame/Source/envSettings]
-      - [0x078AA0, c, SFOGame/Source/Env/func_00178AA0]
+      - [0x078AA0, c, SFOGame/Source/Env_2]
       - [0x078B80, c, SFOGame/Source/population]
       - [0x078EF0, c, SFOGame/Source/gamelight]
       - [0x079E20, c, SFOGame/Source/gameCollision]

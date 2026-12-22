@@ -2605,8 +2605,8 @@
    "carry_status": "absent"
   },
   {
-   "name": "func_002C7CB0",
-   "symbol": "func_002C7CB0",
+   "name": "FrontEnd_UpdateLoadingScreen_2C7CB0",
+   "symbol": "FrontEnd_UpdateLoadingScreen_2C7CB0",
    "unit": "SFOGame/Source/gameFrontEnd_3",
    "region_address": "0x002A5790",
    "us_address": "0x002C7CB0",
@@ -10649,7 +10649,7 @@
    "region_address": "0x004ABB60",
    "size": 11,
    "unit": "SFOGame/Source/human_14",
-   "owner": "func_001B4C70",
+   "owner": "IkBuffer_dtor_1B4C70",
    "align": 8
   },
   {

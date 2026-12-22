@@ -289,13 +289,13 @@ namespace mu_func_0027D620 { extern "C" int ModifyCameraTrackingPoint_ForHuman(i
 #define ModifyCameraTrackingPoint_ForHuman mu_func_0027D620::ModifyCameraTrackingPoint_ForHuman /* merge_units */
 
 #if 0 /* merge_units */
-int func_00280470(int, int, int, int);    /* extern */
+int cPlayerCamera_UpdateTrackingOffset_280470(int, int, int, int);    /* extern */
 #endif /* merge_units */
 struct Obj_00280470; /* merge_units */
 struct Ctx; /* merge_units */
-int func_00280470(Obj_00280470* self, Ctx* ctx); /* merge_units */
-namespace mu_func_0027D620 { extern "C" int func_00280470(int, int, int, int);    /* extern */; } /* merge_units */
-#define func_00280470 mu_func_0027D620::func_00280470 /* merge_units */
+int cPlayerCamera_UpdateTrackingOffset_280470(Obj_00280470* self, Ctx* ctx); /* merge_units */
+namespace mu_func_0027D620 { extern "C" int cPlayerCamera_UpdateTrackingOffset_280470(int, int, int, int);    /* extern */; } /* merge_units */
+#define cPlayerCamera_UpdateTrackingOffset_280470 mu_func_0027D620::cPlayerCamera_UpdateTrackingOffset_280470 /* merge_units */
 
 #if 0 /* merge_units */
 int cEulerAngle_T_1_2_ctor_cMatrixR_2(int, int);                        /* extern */
@@ -1088,7 +1088,7 @@ void cPlayerCamera_UpdateCameraTrackingPoint(int arg0, int arg1) {
             int g = *(volatile int*)pg;
             if ((*(volatile int*)((char*)(var_v1_2) + 0x4C)) == g) {
                 var_s5 = WRGet(arg0 + 0xCFC);
-                func_00280470(arg0, var_s5, ((int)pg), ((int)p530));
+                cPlayerCamera_UpdateTrackingOffset_280470(arg0, var_s5, ((int)pg), ((int)p530));
                 temp_v1_3 = (*(int*)((char*)(arg0) + 0xCF4));
                 if ((temp_v1_3 >> 3) & 1) {
                     float up = 0.25f;
@@ -1467,7 +1467,7 @@ block_290:
 #undef cSafePtr_cGOBJ_GetPtr_void_2 /* merge_units */
 #undef cPlayerCamera_GetTargetLockAngle /* merge_units */
 #undef ModifyCameraTrackingPoint_ForHuman /* merge_units */
-#undef func_00280470 /* merge_units */
+#undef cPlayerCamera_UpdateTrackingOffset_280470 /* merge_units */
 #undef cEulerAngle_T_1_2_ctor_cMatrixR_2 /* merge_units */
 #undef g_HumanActorClassKey /* merge_units */
 #undef D_004A9338 /* merge_units */
@@ -2160,7 +2160,7 @@ static inline V& Zero()
     return D_004E1D90;
 }
 static inline void* RWr(void* c, const Key& k) { return cSkaAnimAnchorList_Find(c, (void*)&k); }
-extern "C" int func_00280470(Obj_00280470* self, Ctx* ctx)
+extern "C" int cPlayerCamera_UpdateTrackingOffset_280470(Obj_00280470* self, Ctx* ctx)
 {
     int f = self->flags;
     if (((f >> 9) & 1) || ((f >> 6) & 1) || ((f >> 4) & 1)) {

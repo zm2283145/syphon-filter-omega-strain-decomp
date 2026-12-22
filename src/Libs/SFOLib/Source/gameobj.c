@@ -1670,9 +1670,9 @@ static const float dat_00493470[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 #endif
 extern void cSkaCrossFadeDuration_ctor_void(void*);
 #if 0 /* merge_units */
-extern void func_00393CE0(void*);
+extern void cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(void*);
 #endif /* merge_units */
-Quad4Ext * func_00393CE0(); /* merge_units */
+Quad4Ext * cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(); /* merge_units */
 
 extern void std_list_deleter_voidPtr_ctor_void(void*);
 #if 0 /* merge_units */
@@ -1687,9 +1687,9 @@ Rel * std_vector_cSkaSwitchValue_ctor(); /* merge_units */
 
 extern void cSkaAnimAnchorList_ctor_void(void*);
 #if 0 /* merge_units */
-extern void func_00393C60(void*, void*);
+extern void Int_Set_393C60(void*, void*);
 #endif /* merge_units */
-void func_00393C60(); /* merge_units */
+void Int_Set_393C60(); /* merge_units */
 
 #if 0 /* merge_units */
 extern void* cSkaAnimationSet_AnimAnchorNameList(void*);
@@ -1746,8 +1746,8 @@ RgObj* cSkaParams_ctor(RgObj* o, int arg, void* model)
     o->b28 = 0;
     o->b29 = 0;
     cSkaCrossFadeDuration_ctor_void(sub->a);
-    func_00393CE0(sub->b);
-    func_00393CE0(sub->c);
+    cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(sub->b);
+    cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(sub->c);
     std_list_deleter_voidPtr_ctor_void(o->col6c);
     cArray_cSkaSliderValue_ctor(o->col78);
     fl = (RgFlag*)o->p88;
@@ -1755,7 +1755,7 @@ RgObj* cSkaParams_ctor(RgObj* o, int arg, void* model)
     fl->on = 1;
     cSkaAnimAnchorList_ctor_void(o->rootA0);
     if (model) {
-        func_00393C60(&o->model, model);
+        Int_Set_393C60(&o->model, model);
         cSkaAnimAnchorList_Reset(o->rootA0, cSkaAnimationSet_AnimAnchorNameList(model));
         {
             RgT1 t1;
@@ -1858,7 +1858,7 @@ void* cSkaAnimationSet_AnimAnchorNameList(char* self) {
     return self + 4;
 }
 
-void func_00393C60(int* self, int value) {
+void Int_Set_393C60(int* self, int value) {
     *self = value;
 }
 
@@ -1892,7 +1892,7 @@ Rel* std_vector_imp_cSkaSliderValue_ctor(Rel* r) {
     return r;
 }
 
-Quad4Ext* func_00393CE0(Quad4Ext* q) {
+Quad4Ext* cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(Quad4Ext* q) {
     std_deque_cSkaSystem_Request_ctor(q);
     return q;
 }

@@ -17,7 +17,7 @@ long long cTimer_GetMillisecondTime(unsigned char on); /* merge_units */
 
 
 /* Returns whether D_0051EF98 + (*(int*)D_0048C368) is below cTimer_GetMillisecondTime(). */
-int func_002C7C00(void) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */
+int FrontEnd_TimeoutElapsed_2C7C00(void) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */
     unsigned long long limit = cTimer_GetMillisecondTime();
     return (unsigned long long)(D_0051EF98 + (*(int*)D_0048C368)) < limit;
 }
@@ -95,7 +95,7 @@ extern "C" void FrontEnd_SetLoadingScreen(struct Self7D90*, int, char*, char*);
 #pragma pop
 #endif
 
-int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */
+int FrontEnd_UpdateLoadingScreen_2C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */
     float f;
     long long t;
     int h;

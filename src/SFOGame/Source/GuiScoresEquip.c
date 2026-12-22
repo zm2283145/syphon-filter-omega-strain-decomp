@@ -1473,7 +1473,7 @@ void cSkaAnimEndedMessage_ctor_void(Ev_D430* e);
 int cSkaRequestStream_AnimationPacket_GetInstruction(Req_D430* r);
 int cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(Req_D430* r);
 float cSkaRequestStream_AnimationPacket_GetDuration(Req_D430* r);
-float func_0018A2C0(Req_D430* r);
+float GetFloat9C_18A2C0(Req_D430* r);
 void cSkaRequestStream_AddRequest(Anim_D430* a, int sel, int b, Rate_D430* r, Word_D430* w, Ev_D430* e0, Ev_D430* e1, int c, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(Ev_D430* e, int f);
 void cMan_SetGunOffsets(Man_D430* m);
@@ -1519,7 +1519,7 @@ static inline void Install_D430(Anim_D430* an, int* selp, Req_D430* rq, Word_D43
                 an->b5 = 0;
                 cSkaAnimEndedMessage_ctor_void(&e0);
                 cSkaAnimEndedMessage_ctor_void(&e1);
-                cSkaRequestStream_AddRequest(an, *selp, cSkaRequestStream_AnimationPacket_GetInstruction(rq), &rate, wp, &e0, &e1, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(rq), cSkaRequestStream_AnimationPacket_GetDuration(rq), func_0018A2C0(rq));
+                cSkaRequestStream_AddRequest(an, *selp, cSkaRequestStream_AnimationPacket_GetInstruction(rq), &rate, wp, &e0, &e1, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(rq), cSkaRequestStream_AnimationPacket_GetDuration(rq), GetFloat9C_18A2C0(rq));
                 cSkaAnimEndedMessage_dtor(&e1, -1);
                 cSkaAnimEndedMessage_dtor(&e0, -1);
 }
@@ -1738,7 +1738,7 @@ static inline void merge_flush_func_0035D430(void) {} /* merge_units */
 #include "vector_array_member_dtor.h"
 
 /* Destructor: vector and array members, optionally delete. */
-DEFINE_VECTOR_ARRAY_MEMBER_DTOR(func_0035DE90)
+DEFINE_VECTOR_ARRAY_MEMBER_DTOR(GuiScoresEquip_VectorDtor_35DE90)
 static inline void merge_flush_func_0035DE90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035DE90 */

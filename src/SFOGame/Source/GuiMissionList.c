@@ -583,7 +583,7 @@ namespace mu_func_002ABD50 { extern "C" L2AB* cDME_GetLobby(void); } /* merge_un
 
 
 
-extern int func_0044FA40(L2AB*);
+extern int SFOLobby_List_Check_44FA40(L2AB*);
 }
 extern "C" void GuiMissionList_Wake(W2AB* w) {
     char buf[0x50];
@@ -617,7 +617,7 @@ extern "C" void GuiMissionList_Wake(W2AB* w) {
             x->b58 = 1;
         }
     }
-    w->bbc = l != 0 && func_0044FA40(l) != 0;
+    w->bbc = l != 0 && SFOLobby_List_Check_44FA40(l) != 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cTextArea_SetText /* merge_units */

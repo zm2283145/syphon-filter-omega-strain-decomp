@@ -16,7 +16,7 @@ typedef struct GuiEquipmentSetup {
     int unkDC;                      /* 0xDC */
 } GuiEquipmentSetup;
 
-/* Item whose byte flag at +0x32 is set by func_002A5440. */
+/* Item whose byte flag at +0x32 is set by EquipSetupState_SetSlotValue_2A5440. */
 typedef struct EquipSlot {
     char pad00[0x32];
     unsigned char unk32;            /* 0x32 */

@@ -401,7 +401,7 @@ LobbyRecord1C* SFOLobbyList_ctor(LobbyRecord1C* self) {
 }
 
 /* True when D_00585FA8 is set and the object's flag at +0x17C is clear. */
-int func_0044FA40(Lobby17C* self) {
+int SFOLobby_List_Check_44FA40(Lobby17C* self) {
     int ret;
 
     ret = 0 < (unsigned int)D_00585FA8;

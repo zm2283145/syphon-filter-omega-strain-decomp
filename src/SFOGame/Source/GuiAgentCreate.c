@@ -1460,7 +1460,7 @@ static inline void merge_flush_func_0028D580(void) {} /* merge_units */
 
 #include "GuiAgentCreate_types.h"
 
-AgentCreateEntry* func_0028D5D0(AgentCreateEntryVec* v, int i) {
+AgentCreateEntry* AgentCreateEntryVec_At_28D5D0(AgentCreateEntryVec* v, int i) {
     return v->data + i;
 }
 

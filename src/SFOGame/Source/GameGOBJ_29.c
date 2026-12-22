@@ -380,7 +380,7 @@ void std_vector_int_ctor_void(void* v);
 void std_vector_cHotboxPtr_ctor(void* v);
 void cFileMan_ctor_void(void* m);
 void cElevatorGOBJ_CreateElevatorInfo(Lift_215700* self);
-int func_00211DA0(void);
+int GameGOBJ_GetNetGlobal_211DA0(void);
 void NetFreeObject(int a);
 void* cMemMan_Allocate(int heap, int size, char* file, int line);
 void cSndFx_SetSndFx(void* act, int kind, char* name, void* owner, int b);
@@ -483,7 +483,7 @@ extern "C" Lift_215700* cElevatorGOBJ_ctor(Lift_215700* self, int a, Reader_2157
                     State_215700* q = self->prev;
                     if (q) {
                         if (q->bC) {
-                            NetFreeObject(func_00211DA0());
+                            NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
                         } else {
                             AllocGuard g;
                             cMemMan_Deallocate(0, q, D_004A4550, REGION_KSEL(REGION_SEL(0xB83, 0xB87), 0xB87));

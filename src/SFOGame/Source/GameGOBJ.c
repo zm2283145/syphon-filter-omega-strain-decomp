@@ -317,7 +317,7 @@ extern char g_Game []; /* merge_units */
 
 
 
-extern char func_001C6700;
+extern char gameSound_MultiplayerFlag_1C6700;
 
 #pragma opt_common_subs off
 int Script_cSoundGOBJ_Trigger(void **arg0) {
@@ -330,7 +330,7 @@ int Script_cSoundGOBJ_Trigger(void **arg0) {
     if (F_(temp_v1, 0x1F0, unsigned char) == 0) {
         F_(temp_v1, 0x1F0, unsigned char) = 1U;
         cPlaySoundMsg_ctor_cSndFxR(sl.f10, temp_v1 + 0x60, var_a2);
-        if (&func_001C6700 == NULL) {
+        if (&gameSound_MultiplayerFlag_1C6700 == NULL) {
             sl.f30[0] = 1;
         }
         QueueMessage_cMessageR_cSystemP_int(sl.f10, &g_Game, 1);

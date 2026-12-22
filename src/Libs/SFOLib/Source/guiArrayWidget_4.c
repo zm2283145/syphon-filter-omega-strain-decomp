@@ -54,7 +54,7 @@ static inline void merge_flush_func_00424E60(void) {} /* merge_units */
 #include "owned_buffer8_dtor.h"
 
 /* Free the owned buffer, optionally delete. */
-DEFINE_OWNED_BUFFER8_DTOR(func_00424E80, D_0049AF00)
+DEFINE_OWNED_BUFFER8_DTOR(guiArrayWidget_OwnedBufferDtor_424E80, D_0049AF00)
 static inline void merge_flush_func_00424E80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00424E80 */

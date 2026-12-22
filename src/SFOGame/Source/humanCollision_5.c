@@ -201,7 +201,7 @@ int* std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_begin(PtrVec* v) 
     return v->data;
 }
 
-float func_001E5260(AnimScalar* self) {
+float AnimScalar_GetValue_1E5260(AnimScalar* self) {
     return self->unk0C;
 }
 

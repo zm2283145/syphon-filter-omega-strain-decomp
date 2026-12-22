@@ -252,7 +252,7 @@ typedef struct L60 {
     char sessionKey[0x11];
 } L60;
 
-extern "C" void func_00450060(L60 *self)
+extern "C" void SFOLobby_Lobby_UpdateGames_450060(L60 *self)
 {
     int now;
     int count;
@@ -617,9 +617,9 @@ static inline void merge_flush_func_00450A90(void) {}
 extern int D_004977A0;              /* refresh interval */
 extern char SFOLobby_Callback_GetGames[];
 #if 0 /* merge_units */
-extern void func_00450060(SFOLobby*);
+extern void SFOLobby_Lobby_UpdateGames_450060(SFOLobby*);
 #endif /* merge_units */
-#define func_00450060(a0) (func_00450060((void *)(a0))) /* merge_units */
+#define SFOLobby_Lobby_UpdateGames_450060(a0) (SFOLobby_Lobby_UpdateGames_450060((void *)(a0))) /* merge_units */
 
 extern int KM_GetSoftwareID(void);
 extern int MediusGetGames(void*, void*);
@@ -635,7 +635,7 @@ void SFOLobby_LobbyUpdateGameList(SFOLobby* s)
     struct { char messageId[0x15]; char sessionKey[0x13]; int f28; short f2C; short f2E; } req;
     int dt;
     if (Off450B30(s)) {
-        func_00450060(s);
+        SFOLobby_Lobby_UpdateGames_450060(s);
         return;
     }
     dt = SFOLobby_GetMillisecs() - s->listA8Time;
@@ -655,7 +655,7 @@ void SFOLobby_LobbyUpdateGameList(SFOLobby* s)
     if (*(unsigned char*)&s->listA8.dirty && s->listA8.count > 0)
         SFOLobbyList_SetUpdateFlag(&s->listA8, 1);
 }
-#undef func_00450060 /* merge_units */
+#undef SFOLobby_Lobby_UpdateGames_450060 /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00450B30(void) {}
 #pragma pop /* merge_units */

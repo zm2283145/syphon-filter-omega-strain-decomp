@@ -796,11 +796,11 @@ namespace mu_func_00232F10 { extern "C" void std_list_cElementPtr_begin_void(It1
 
 void std_list_deleter_voidPtr_end_void(It10* out, void* list);
 #if 0 /* merge_units */
-void func_00234070(It10* dst, It10* src);
+void Word_opAssign_234070(It10* dst, It10* src);
 #endif /* merge_units */
-Word* func_00234070(Word* dst, Word* src); /* merge_units */
-namespace mu_func_00232F10 { extern "C" void func_00234070(It10* dst, It10* src); } /* merge_units */
-#define func_00234070 mu_func_00232F10::func_00234070 /* merge_units */
+Word* Word_opAssign_234070(Word* dst, Word* src); /* merge_units */
+namespace mu_func_00232F10 { extern "C" void Word_opAssign_234070(It10* dst, It10* src); } /* merge_units */
+#define Word_opAssign_234070 mu_func_00232F10::Word_opAssign_234070 /* merge_units */
 
 void std_list_deleter_voidPtr_begin_void_2(ONode10** out, void* list);
 #if 0 /* merge_units */
@@ -894,7 +894,7 @@ static inline void OEndI_(OIt10* out, void* l) { OIt10 e; std_list_cHotboxPtr_en
 static inline void OEndI(OIt10* out, void* l) { OEndI_(out, l); }
 static inline void OEndW(OIt10* out, void* l) { OEndI(out, l); }
 static inline bool ONotEnd(OIt10* it, void* l) { OIt10 e2; OEndW(&e2, l); return it->n != e2.n; }
-static inline void EndBI_(It10* out, void* l) { It10 t; std_list_deleter_voidPtr_end_void(&t, l); func_00234070(out, &t); }
+static inline void EndBI_(It10* out, void* l) { It10 t; std_list_deleter_voidPtr_end_void(&t, l); Word_opAssign_234070(out, &t); }
 static inline void EndBI(It10* out, void* l) { EndBI_(out, l); }
 static inline void EndB0(It10* out, void* l) { It10 t2; EndBI(&t2, l); *out = t2; }
 static inline void EndB(It10* out, void* l) { EndB0(out, l); }
@@ -1086,7 +1086,7 @@ extern "C" void SnowField_Update(Self10* self, float dt)
 #undef std_list_cElementPtr_end_void /* merge_units */
 #undef cLListIterator_cElementPtr_ctor_listR /* merge_units */
 #undef std_list_cElementPtr_begin_void /* merge_units */
-#undef func_00234070 /* merge_units */
+#undef Word_opAssign_234070 /* merge_units */
 #undef std_list_cHotboxPtr_generic_iterator_1_ctor /* merge_units */
 #undef std_list_cHotboxPtr_end_void_2 /* merge_units */
 #undef cConstLListIterator_cHotboxPtr_ctor /* merge_units */
@@ -1108,7 +1108,7 @@ static inline void merge_flush_func_00232F10(void) {} /* merge_units */
  */
 
 
-Word* func_00234070(Word* dst, Word* src) {
+Word* Word_opAssign_234070(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }

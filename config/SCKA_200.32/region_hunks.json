@@ -18371,7 +18371,7 @@
    "",
    "",
    "",
-   "extern int func_003E4830(void);",
+   "extern int cObjectId_Invalid_3E4830(void);",
    "#if 0 /* merge_units */",
    "extern void cObjectId_ctor_uint(Handle* h, int id);",
    "#endif /* merge_units */",
@@ -18474,7 +18474,7 @@
    "            cVector_ctor_cVectorR(&g, cDestinationParams_GetDestinationPos(&m->sub));",
    "            cPlane_ctor_cPlaneR(&h, &e);",
    "            id = p->q.i.obj;",
-   "            if (id != func_003E4830()) {",
+   "            if (id != cObjectId_Invalid_3E4830()) {",
    "                Handle hd;",
    "                void* o;",
    "                cObjectId_ctor_uint(&hd, id);",
@@ -18641,7 +18641,7 @@
    "",
    "/* merge_units: begin func_003E4830 */",
    "#pragma push /* merge_units */",
-   "int func_003E4830(void) {",
+   "int cObjectId_Invalid_3E4830(void) {",
    "    return -1;",
    "}",
    "",
@@ -21129,7 +21129,7 @@
    "Vec4 * cPlane_ctor_cPlaneR(); /* merge_units */",
    "",
    "",
-   "extern int func_003E4830(void);",
+   "extern int cObjectId_Invalid_3E4830(void);",
    "extern void cObjectId_ctor_uint(Handle* h, int id);",
    "extern void* nGobjManager_LookupGOBJ_cObjectIdR(Handle* h);",
    "extern void* cGOBJ_GetXform_void(void* o);",
@@ -21215,7 +21215,7 @@
    "            cVector_ctor_cVectorR(&g, cDestinationParams_GetDestinationPos(&m->sub));",
    "            cPlane_ctor_cPlaneR(&h, &e);",
    "            id = p->q.i.obj;",
-   "            if (id != func_003E4830()) {",
+   "            if (id != cObjectId_Invalid_3E4830()) {",
    "                Handle hd;",
    "                void* o;",
    "                cObjectId_ctor_uint(&hd, id);",
@@ -21639,7 +21639,7 @@
    "",
    "/* merge_units: begin func_003E4830 */",
    "#pragma push /* merge_units */",
-   "int func_003E4830(void) {",
+   "int cObjectId_Invalid_3E4830(void) {",
    "    return -1;",
    "}",
    "",
@@ -26580,11 +26580,11 @@
    "",
    "",
    "#if 0 /* merge_units */",
-   "void func_003C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v);",
+   "void QTable_Set_3C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v);",
    "#endif /* merge_units */",
-   "void func_003C01B0(Q* table, int index, Q* value); /* merge_units */",
-   "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" void func_003C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v); } /* merge_units */",
-   "#define func_003C01B0 mu_ColFaceList_ClipFaceAgainstPlane::func_003C01B0 /* merge_units */",
+   "void QTable_Set_3C01B0(Q* table, int index, Q* value); /* merge_units */",
+   "namespace mu_ColFaceList_ClipFaceAgainstPlane { extern \"C\" void QTable_Set_3C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v); } /* merge_units */",
+   "#define QTable_Set_3C01B0 mu_ColFaceList_ClipFaceAgainstPlane::QTable_Set_3C01B0 /* merge_units */",
    "",
    "",
    "",
@@ -26653,15 +26653,15 @@
    "        *cVector_X_void_2(&out[i]) *= inv;",
    "        *cVector_Z_void_2(&out[i]) *= inv;",
    "    }",
-   "    func_003C01B0(q, 0, &out[0]);",
-   "    func_003C01B0(q, 1, &out[1]);",
-   "    func_003C01B0(q, 2, &out[2]);",
+   "    QTable_Set_3C01B0(q, 0, &out[0]);",
+   "    QTable_Set_3C01B0(q, 1, &out[1]);",
+   "    QTable_Set_3C01B0(q, 2, &out[2]);",
    "    cCollisionFace_UpdateUnitNormal(q);",
    "    {",
    "        CTri t(*q);",
-   "        func_003C01B0(&t, 0, &out[0]);",
-   "        func_003C01B0(&t, 1, &out[2]);",
-   "        func_003C01B0(&t, 2, &out[3]);",
+   "        QTable_Set_3C01B0(&t, 0, &out[0]);",
+   "        QTable_Set_3C01B0(&t, 1, &out[2]);",
+   "        QTable_Set_3C01B0(&t, 2, &out[3]);",
    "        cCollisionFace_UpdateUnitNormal(&t);",
    "        std_vector_cCollisionFace_push_back(mesh, &t);",
    "        cCollisionFace_dtor(&t, -1);",
@@ -26676,7 +26676,7 @@
    "            float inv = 1.0f / *cVector_Y_void_2(&out[i]);",
    "            *cVector_X_void_2(&out[i]) *= inv;",
    "            *cVector_Z_void_2(&out[i]) *= inv;",
-   "            func_003C01B0(q, i, &out[i]);",
+   "            QTable_Set_3C01B0(q, i, &out[i]);",
    "        }",
    "        cCollisionFace_UpdateUnitNormal(q);",
    "    } else if (n == 4) {",
@@ -26720,7 +26720,7 @@
    "#undef cVector_opAdd /* merge_units */",
    "#undef cVector_opAssign /* merge_units */",
    "#undef std_vector_cCollisionFace_pop_back /* merge_units */",
-   "#undef func_003C01B0 /* merge_units */",
+   "#undef QTable_Set_3C01B0 /* merge_units */",
    "#undef cCollisionFace_UpdateUnitNormal /* merge_units */",
    "#undef std_vector_cCollisionFace_push_back /* merge_units */",
    "static inline void merge_flush_ColFaceList_ClipFaceAgainstPlane(void) {} /* merge_units */",
@@ -27272,7 +27272,7 @@
    "/* merge_units: begin func_003C01B0 */",
    "#pragma push /* merge_units */",
    "/* table[index] = *value (128-bit copy). */",
-   "void func_003C01B0(Q* table, int index, Q* value) {",
+   "void QTable_Set_3C01B0(Q* table, int index, Q* value) {",
    "    Q tmp;",
    "",
    "    tmp = *value;",
@@ -27299,7 +27299,7 @@
   "file": "src/Libs/SFOLib/Source/collision.c",
   "line": 2403,
   "before": [
-   "void func_003C01B0(Q* table, int index, Q* value) {",
+   "void QTable_Set_3C01B0(Q* table, int index, Q* value) {",
    "    Q tmp;",
    "",
    "    tmp = *value;",
@@ -33732,9 +33732,9 @@
    "#endif",
    "extern void cSkaCrossFadeDuration_ctor_void(void*);",
    "#if 0 /* merge_units */",
-   "extern void func_00393CE0(void*);",
+   "extern void cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(void*);",
    "#endif /* merge_units */",
-   "Quad4Ext * func_00393CE0(); /* merge_units */",
+   "Quad4Ext * cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(); /* merge_units */",
    "",
    "extern void std_list_deleter_voidPtr_ctor_void(void*);"
   ],
@@ -33759,9 +33759,9 @@
   "file": "src/Libs/SFOLib/Source/gameobj.c",
   "line": 1679,
   "before": [
-   "extern void func_00393CE0(void*);",
+   "extern void cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(void*);",
    "#endif /* merge_units */",
-   "Quad4Ext * func_00393CE0(); /* merge_units */",
+   "Quad4Ext * cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(); /* merge_units */",
    "",
    "extern void std_list_deleter_voidPtr_ctor_void(void*);",
    "#if 0 /* merge_units */"
@@ -33793,7 +33793,7 @@
   "file": "src/Libs/SFOLib/Source/gameobj.c",
   "line": 1681,
   "before": [
-   "Quad4Ext * func_00393CE0(); /* merge_units */",
+   "Quad4Ext * cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(); /* merge_units */",
    "",
    "extern void std_list_deleter_voidPtr_ctor_void(void*);",
    "#if 0 /* merge_units */",
@@ -33919,7 +33919,7 @@
    "",
    "extern void cSkaAnimAnchorList_ctor_void(void*);",
    "#if 0 /* merge_units */",
-   "extern void func_00393C60(void*, void*);"
+   "extern void Int_Set_393C60(void*, void*);"
   ]
  },
  {
@@ -33949,9 +33949,9 @@
    "",
    "extern void cSkaAnimAnchorList_ctor_void(void*);",
    "#if 0 /* merge_units */",
-   "extern void func_00393C60(void*, void*);",
+   "extern void Int_Set_393C60(void*, void*);",
    "#endif /* merge_units */",
-   "void func_00393C60(); /* merge_units */"
+   "void Int_Set_393C60(); /* merge_units */"
   ]
  },
  {
@@ -34002,9 +34002,9 @@
   ],
   "after_new": [
    "#if 0 /* merge_units */",
-   "extern void func_00393C60(void*, void*);",
+   "extern void Int_Set_393C60(void*, void*);",
    "#endif /* merge_units */",
-   "void func_00393C60(); /* merge_units */",
+   "void Int_Set_393C60(); /* merge_units */",
    "",
    "#if 0 /* merge_units */"
   ]
@@ -34024,7 +34024,7 @@
    "extern void cSkaParams_dtor(void* p, int f);"
   ],
   "new": [
-   "extern void func_00393C60(void*, void*);"
+   "extern void Int_Set_393C60(void*, void*);"
   ],
   "after": [
    "#endif /* merge_units */",
@@ -34036,7 +34036,7 @@
   ],
   "after_new": [
    "#endif /* merge_units */",
-   "void func_00393C60(); /* merge_units */",
+   "void Int_Set_393C60(); /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "extern void* cSkaAnimationSet_AnimAnchorNameList(void*);",
@@ -34051,7 +34051,7 @@
    "",
    "extern void cSkaAnimAnchorList_ctor_void(void*);",
    "#if 0 /* merge_units */",
-   "extern void func_00393C60(void*, void*);",
+   "extern void Int_Set_393C60(void*, void*);",
    "#endif /* merge_units */"
   ],
   "old": [
@@ -34059,7 +34059,7 @@
    "#define cSkaParams_dtor(a0, a1) ((void)cSkaParams_dtor((char *)(a0), (long long)(a1))) /* merge_units */"
   ],
   "new": [
-   "void func_00393C60(); /* merge_units */"
+   "void Int_Set_393C60(); /* merge_units */"
   ],
   "after": [
    "",
@@ -34084,9 +34084,9 @@
   "before": [
    "extern void cSkaAnimAnchorList_ctor_void(void*);",
    "#if 0 /* merge_units */",
-   "extern void func_00393C60(void*, void*);",
+   "extern void Int_Set_393C60(void*, void*);",
    "#endif /* merge_units */",
-   "void func_00393C60(); /* merge_units */",
+   "void Int_Set_393C60(); /* merge_units */",
    ""
   ],
   "old": [
@@ -34118,9 +34118,9 @@
   "line": 1695,
   "before": [
    "#if 0 /* merge_units */",
-   "extern void func_00393C60(void*, void*);",
+   "extern void Int_Set_393C60(void*, void*);",
    "#endif /* merge_units */",
-   "void func_00393C60(); /* merge_units */",
+   "void Int_Set_393C60(); /* merge_units */",
    "",
    "#if 0 /* merge_units */"
   ],
@@ -34152,7 +34152,7 @@
   "line": 1697,
   "before": [
    "#endif /* merge_units */",
-   "void func_00393C60(); /* merge_units */",
+   "void Int_Set_393C60(); /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "extern void* cSkaAnimationSet_AnimAnchorNameList(void*);",
@@ -34260,8 +34260,8 @@
    "    o->b28 = 0;",
    "    o->b29 = 0;",
    "    cSkaCrossFadeDuration_ctor_void(sub->a);",
-   "    func_00393CE0(sub->b);",
-   "    func_00393CE0(sub->c);",
+   "    cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(sub->b);",
+   "    cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(sub->c);",
    "    std_list_deleter_voidPtr_ctor_void(o->col6c);",
    "    cArray_cSkaSliderValue_ctor(o->col78);",
    "    fl = (RgFlag*)o->p88;",
@@ -34269,7 +34269,7 @@
    "    fl->on = 1;",
    "    cSkaAnimAnchorList_ctor_void(o->rootA0);",
    "    if (model) {",
-   "        func_00393C60(&o->model, model);",
+   "        Int_Set_393C60(&o->model, model);",
    "        cSkaAnimAnchorList_Reset(o->rootA0, cSkaAnimationSet_AnimAnchorNameList(model));",
    "        {",
    "            RgT1 t1;",
@@ -34788,7 +34788,7 @@
    "    return self + 4;",
    "}",
    "",
-   "void func_00393C60(int* self, int value) {",
+   "void Int_Set_393C60(int* self, int value) {",
    "    *self = value;",
    "}",
    "",
@@ -34822,7 +34822,7 @@
    "    return r;",
    "}",
    "",
-   "Quad4Ext* func_00393CE0(Quad4Ext* q) {",
+   "Quad4Ext* cLList_cLosRequest_cCollisionModelList_GamePtr_ctor(Quad4Ext* q) {",
    "    std_deque_cSkaSystem_Request_ctor(q);",
    "    return q;",
    "}",
@@ -35426,7 +35426,7 @@
    "   }",
    "   insert__Q23std33__vector_impTFP1UiRC1((insert__Q23std33__vector_impTFP1UiRC1_V*)self,",
    "       &self->entries[self->count], 1, (const E_003FE800*)key);",
-   "   func_003FE640((LocEntry*)D_0055CA70);",
+   "   LocEntry_GetField0_3FE640((LocEntry*)D_0055CA70);",
    "   std_vector_charPtr_push_back_charPR_2(D_0055CA70, &str);",
    "  }"
   ],
@@ -35434,7 +35434,7 @@
    "   }",
    "   insert__Q23std33__vector_impTFP1UiRC1((insert__Q23std33__vector_impTFP1UiRC1_V*)self,",
    "       &self->entries[self->count], 1, (const E_003FE800*)key);",
-   "   func_003FE640((LocEntry*)D_0055CA70);",
+   "   LocEntry_GetField0_3FE640((LocEntry*)D_0055CA70);",
    "   std_vector_charPtr_push_back_charPR_2(D_0055CA70, &str);",
    "  }"
   ]
@@ -39270,7 +39270,7 @@
    "#include \"buf_holder_dtor.h\"",
    "",
    "/* Destroy a buffer holder: free its buffer, optionally delete. */",
-   "DEFINE_BUF_HOLDER_DTOR(func_004233D0)",
+   "DEFINE_BUF_HOLDER_DTOR(guiArrayWidget_BufHolderDtor_4233D0)",
    "static inline void merge_flush_func_004233D0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_004233D0 */",
@@ -44513,7 +44513,7 @@
    "#pragma cplusplus on",
    "",
    "/* Destroy a buffer holder: free its buffer, optionally delete. */",
-   "DEFINE_BUF_HOLDER_DTOR(func_00426F10)",
+   "DEFINE_BUF_HOLDER_DTOR(guiTextArrayWidget_BufHolderDtor_426F10)",
    "static inline void merge_flush_func_00426F10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00426F10 */",
@@ -44543,7 +44543,7 @@
    "#include \"owned_buffer8_dtor.h\"",
    "",
    "/* Free the owned buffer, optionally delete. */",
-   "DEFINE_OWNED_BUFFER8_DTOR(func_00427020, D_0049AF00)",
+   "DEFINE_OWNED_BUFFER8_DTOR(guiTextArrayWidget_OwnedBufferDtor_427020, D_0049AF00)",
    "static inline void merge_flush_func_00427020(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00427020 */",
@@ -101772,7 +101772,7 @@
   "file": "src/Libs/SFOLobby/SFOLobby/SFO_MGCL.c",
   "line": 85,
   "before": [
-   "int func_00453F30(int);",
+   "int SFOLobby_Headset_PortStatus2_453F30(int);",
    "void MediusSendPlayerReport(Msg46A9*);",
    "void MediusSendWorldReport(char*);",
    "void* memcpy(void*, const void*, unsigned int);",
@@ -101826,7 +101826,7 @@
    "            SFOLobby_Intel(D_00585E60);",
    "        }",
    "        KOR_00542800 = now + D_00497928;",
-   "    } else if ((unsigned char)func_00453F30(2) == 0 || KOR_00542800 <= now) {",
+   "    } else if ((unsigned char)SFOLobby_Headset_PortStatus2_453F30(2) == 0 || KOR_00542800 <= now) {",
    "        D_005723B8 = 1;",
    "    }",
    "#else"
@@ -101855,7 +101855,7 @@
    "        if (!update) {",
    "            SFOLobby_Intel(D_00585E60);",
    "        }",
-   "    } else if (func_00453F30(2) == 0) {",
+   "    } else if (SFOLobby_Headset_PortStatus2_453F30(2) == 0) {",
    "        D_005723B8 = 1;",
    "    }"
   ],
@@ -106154,7 +106154,7 @@
    "#define g_Game (*(char*)&g_Game) /* merge_units */",
    "",
    "",
-   "extern char func_001C6700;",
+   "extern char gameSound_MultiplayerFlag_1C6700;",
    "",
    "#pragma opt_common_subs off"
   ],
@@ -106162,7 +106162,7 @@
    "#define g_Game (*(char*)&g_Game) /* merge_units */",
    "",
    "",
-   "extern char func_001C6700;",
+   "extern char gameSound_MultiplayerFlag_1C6700;",
    "",
    "#pragma opt_common_subs off"
   ]
@@ -107120,7 +107120,7 @@
    "    Shm_00211980* p = self->pD0;",
    "    if (p) {",
    "        if (p->bC) {",
-   "            NetFreeObject(func_00211DA0());",
+   "            NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());",
    "        } else {",
    "            AllocGuard g;"
   ],
@@ -107222,7 +107222,7 @@
    "    Shm_00211DE0* p = self->pD0;",
    "    if (p) {",
    "        if (p->bC) {",
-   "            NetFreeObject(func_00211DA0());",
+   "            NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());",
    "        } else {",
    "            AllocGuard g;"
   ],
@@ -107608,7 +107608,7 @@
    "        if (g_IsMultiplayer) {",
    "            d = self->pD0;",
    "            if (d) {",
-   "                if (d->c) NetFreeObject(func_00211DA0());"
+   "                if (d->c) NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());"
   ],
   "old": [
    "                else Free_00219470(d, REGION_SEL(0xB83, 0xb87));"
@@ -108726,7 +108726,7 @@
   "file": "src/SFOGame/Source/GameGOBJ_29.c",
   "line": 389,
   "before": [
-   "int func_00211DA0(void);",
+   "int GameGOBJ_GetNetGlobal_211DA0(void);",
    "void NetFreeObject(int a);",
    "void* cMemMan_Allocate(int heap, int size, char* file, int line);",
    "void cSndFx_SetSndFx(void* act, int kind, char* name, void* owner, int b);",
@@ -108763,7 +108763,7 @@
    "                    State_215700* q = self->prev;",
    "                    if (q) {",
    "                        if (q->bC) {",
-   "                            NetFreeObject(func_00211DA0());",
+   "                            NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());",
    "                        } else {",
    "                            AllocGuard g;"
   ],
@@ -108933,7 +108933,7 @@
    "        p = self->pD0;",
    "        if (p) {",
    "            if (p->bC) {",
-   "                NetFreeObject(func_00211DA0());",
+   "                NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());",
    "            } else {",
    "                AllocGuard g;"
   ],
@@ -108964,7 +108964,7 @@
   "file": "src/SFOGame/Source/GameGOBJ_3.c",
   "line": 279,
   "before": [
-   "                        NetFreeObject(func_00211DA0());",
+   "                        NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());",
    "                    } else {",
    "                        if (g_ProfileLockEnabled != 0) {",
    "                            Alloc_Lock(9);",
@@ -111269,7 +111269,7 @@
    "",
    "void cGameGOBJ_dtor(void* p, int flag);",
    "void std_vector_deleter_cVector_dtor(void* p, short flag);",
-   "int func_00211DA0(void);",
+   "int GameGOBJ_GetNetGlobal_211DA0(void);",
    "#if 0 /* merge_units */",
    "void std_vector_float_dtor(void* p, int flag);",
    "#endif /* merge_units */",
@@ -111306,7 +111306,7 @@
    "        if (g_IsMultiplayer) {",
    "            d = self->pD0;",
    "            if (d) {",
-   "                if (d->c) NetFreeObject(func_00211DA0());",
+   "                if (d->c) NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());",
    "                else Free_00219470(d, REGION_KSEL(REGION_SEL(0xB83, 0xb87), 0xb87));",
    "                self->pD0 = 0;",
    "            }",
@@ -117542,7 +117542,7 @@
    "",
    "#include \"GuiAgentCreate_types.h\"",
    "",
-   "AgentCreateEntry* func_0028D5D0(AgentCreateEntryVec* v, int i) {",
+   "AgentCreateEntry* AgentCreateEntryVec_At_28D5D0(AgentCreateEntryVec* v, int i) {",
    "    return v->data + i;",
    "}",
    "",
@@ -120971,7 +120971,7 @@
    "",
    "/* merge_units: begin func_003646A0 */",
    "#pragma push /* merge_units */",
-   "void func_003646A0(char* self) {"
+   "void GuiAgentInfo_ClearFlag50_3646A0(char* self) {"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -120979,7 +120979,7 @@
    "",
    "/* merge_units: begin func_003646A0 */",
    "#pragma push /* merge_units */",
-   "void func_003646A0(char* self) {"
+   "void GuiAgentInfo_ClearFlag50_3646A0(char* self) {"
   ]
  },
  {
@@ -193416,7 +193416,7 @@
    "/* merge_units: begin func_001C6700 */",
    "#pragma push /* merge_units */",
    "extern unsigned char D_005721C0;",
-   "unsigned char func_001C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }",
+   "unsigned char gameSound_MultiplayerFlag_1C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }",
    "/* merge_units: generate this block's code under its own pragmas */"
   ],
   "old": [
@@ -194165,7 +194165,7 @@
    "void* cFileMan_dtor(void*, short);",
    "extern char D_004DADF0[];",
    "extern char g_Game[];",
-   "extern unsigned char func_001C6700(void);",
+   "extern unsigned char gameSound_MultiplayerFlag_1C6700(void);",
    "typedef struct A2C4 { int w[43]; } A2C4; typedef struct A228 { int w[39]; } A228; typedef struct A1E0 { int w[18]; } A1E0; typedef struct A124 { int w[47]; } A124; typedef struct A88 { int w[39]; } A88; typedef struct A10 { void* vt; int w[29]; } A10;",
    "/* stop all quips: broadcast a stop sound event; the message objects share one",
    " * stack block (4-byte aligned layout) */",
@@ -194173,7 +194173,7 @@
    "#pragma opt_common_subs off",
    "void nGameSound_StopAllQuips(int unused) {",
    "    struct { A10 sp10; A88 sp88; A124 sp124; A1E0 sp1E0; A228 sp228; A2C4 sp2C4; } L;",
-   "    if (&func_001C6700 != 0) {",
+   "    if (&gameSound_MultiplayerFlag_1C6700 != 0) {",
    "        cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&L.sp1E0, 4, \"\", 0, 0);",
    "        cStopSoundMsg_ctor_cSndFxR_bool(&L.sp10, &L.sp1E0, 0);",
    "        QueueMessage_cMessageR_cSystemP_int(&L.sp10, g_Game, 0);",
@@ -194194,7 +194194,7 @@
    "/* merge_units: begin func_001C6700 */",
    "#pragma push /* merge_units */",
    "extern unsigned char D_005721C0;",
-   "unsigned char func_001C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }",
+   "unsigned char gameSound_MultiplayerFlag_1C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }",
    "/* merge_units: generate this block's code under its own pragmas */",
    "static inline void merge_flush_func_001C6700(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -259143,15 +259143,15 @@
    "#if 0 /* merge_units */"
   ],
   "old": [
-   "float func_0018A2C0(Sel_L* s);",
+   "float GetFloat9C_18A2C0(Sel_L* s);",
    "void cSkaRequestStream_AddRequest(void* ctl, void* id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);"
   ],
   "new": [
-   "float func_0018A2C0(const Sel_L* s);",
+   "float GetFloat9C_18A2C0(const Sel_L* s);",
    "#endif /* merge_units */",
-   "float func_0018A2C0(void*); /* merge_units */",
-   "namespace mu_func_0018A950 { extern \"C\" float func_0018A2C0(const Sel_L* s); } /* merge_units */",
-   "#define func_0018A2C0 mu_func_0018A950::func_0018A2C0 /* merge_units */",
+   "float GetFloat9C_18A2C0(void*); /* merge_units */",
+   "namespace mu_func_0018A950 { extern \"C\" float GetFloat9C_18A2C0(const Sel_L* s); } /* merge_units */",
+   "#define GetFloat9C_18A2C0 mu_func_0018A950::GetFloat9C_18A2C0 /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "void cSkaRequestStream_AddRequest(void* ctl, void* id, SkaInstruction_L mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);"
@@ -259487,7 +259487,7 @@
    "        an->b5 = 0;",
    "        cSkaAnimEndedMessage_ctor_void(&e1);",
    "        cSkaAnimEndedMessage_ctor_void(&e2);",
-   "        cSkaRequestStream_AddRequest(an, (void*)out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), func_0018A2C0(sel));",
+   "        cSkaRequestStream_AddRequest(an, (void*)out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), GetFloat9C_18A2C0(sel));",
    "        cSkaAnimEndedMessage_dtor(&e2, -1);",
    "        cSkaAnimEndedMessage_dtor(&e1, -1);",
    "    }",
@@ -260946,7 +260946,7 @@
    "    if (out) {",
    "        cSkaCrossFadeDuration vec(this->b5 ? this->v : cSkaCrossFadeDuration(cSkaAnimationSet_DefaultCrossFadeDuration(this->model)));",
    "        this->b5 = 0;",
-   "        NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), func_0018A2C0(&packet));"
+   "        NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), GetFloat9C_18A2C0(&packet));"
   ],
   "after": [
    "    }",
@@ -260973,7 +260973,7 @@
    "    if (out) {",
    "        cSkaCrossFadeDuration vec(this->b5 ? this->v : cSkaCrossFadeDuration(cSkaAnimationSet_DefaultCrossFadeDuration(this->model)));",
    "        this->b5 = 0;",
-   "        NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), func_0018A2C0(&packet));",
+   "        NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), GetFloat9C_18A2C0(&packet));",
    "    }"
   ],
   "old": [
@@ -261029,7 +261029,7 @@
    "    if (out) {",
    "        cSkaCrossFadeDuration vec(this->b5 ? this->v : cSkaCrossFadeDuration(cSkaAnimationSet_DefaultCrossFadeDuration(this->model)));",
    "        this->b5 = 0;",
-   "        NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), func_0018A2C0(&packet));",
+   "        NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), GetFloat9C_18A2C0(&packet));",
    "    }",
    "}"
   ],
@@ -262623,7 +262623,7 @@
    "#undef cSkaAnimEndedMessage_ctor_void /* merge_units */",
    "#undef cSkaRequestStream_AnimationPacket_GetAnimCheckpoints /* merge_units */",
    "#undef cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */",
-   "#undef func_0018A2C0 /* merge_units */",
+   "#undef GetFloat9C_18A2C0 /* merge_units */",
    "#undef cSkaRequestStream_AddRequest /* merge_units */",
    "#undef cSkaAnimEvent_dtor /* merge_units */",
    "#undef cSkaAnimCheckpoints_ScheduleEvent /* merge_units */",
@@ -264087,11 +264087,11 @@
    "#define cSkaRequestStream_AnimationPacket_GetDuration mu_func_001930A0::cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */",
    "",
    "#if 0 /* merge_units */",
-   "float func_0018A2C0(Sel_L* s);",
+   "float GetFloat9C_18A2C0(Sel_L* s);",
    "#endif /* merge_units */",
-   "float func_0018A2C0(void*); /* merge_units */",
-   "namespace mu_func_001930A0 { extern \"C\" float func_0018A2C0(Sel_L* s); } /* merge_units */",
-   "#define func_0018A2C0 mu_func_001930A0::func_0018A2C0 /* merge_units */",
+   "float GetFloat9C_18A2C0(void*); /* merge_units */",
+   "namespace mu_func_001930A0 { extern \"C\" float GetFloat9C_18A2C0(Sel_L* s); } /* merge_units */",
+   "#define GetFloat9C_18A2C0 mu_func_001930A0::GetFloat9C_18A2C0 /* merge_units */",
    "",
    "void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);",
    "void cSkaAnimEndedMessage_dtor(void* p, int f);",
@@ -264311,7 +264311,7 @@
    "        an->b5 = 0;",
    "        cSkaAnimEndedMessage_ctor_void(&e1);",
    "        cSkaAnimEndedMessage_ctor_void(&e2);",
-   "        cSkaRequestStream_AddRequest(an, out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), func_0018A2C0(sel));",
+   "        cSkaRequestStream_AddRequest(an, out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), GetFloat9C_18A2C0(sel));",
    "        cSkaAnimEndedMessage_dtor(&e2, -1);",
    "        cSkaAnimEndedMessage_dtor(&e1, -1);",
    "    }",
@@ -264671,7 +264671,7 @@
    "#undef cSkaRequestStream_AnimationPacket_GetInstruction /* merge_units */",
    "#undef cSkaRequestStream_AnimationPacket_GetAnimCheckpoints /* merge_units */",
    "#undef cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */",
-   "#undef func_0018A2C0 /* merge_units */",
+   "#undef GetFloat9C_18A2C0 /* merge_units */",
    "#undef cSkaAnimEvent_ctor_char_cSystemR /* merge_units */",
    "#undef cArray_cTimedEvent_PushBackActual /* merge_units */",
    "#undef cSkaSystem_GetRequestStream /* merge_units */",
@@ -265502,10 +265502,10 @@
    "#define cSkaRequestStream_AnimationPacket_GetDuration mu_func_00196480::cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */",
    "",
    "#if 0 /* merge_units */",
-   "float func_0018A2C0(Sel_L_00196480* s);",
+   "float GetFloat9C_18A2C0(Sel_L_00196480* s);",
    "#endif /* merge_units */",
-   "namespace mu_func_00196480 { extern \"C\" float func_0018A2C0(Sel_L_00196480* s); } /* merge_units */",
-   "#define func_0018A2C0 mu_func_00196480::func_0018A2C0 /* merge_units */",
+   "namespace mu_func_00196480 { extern \"C\" float GetFloat9C_18A2C0(Sel_L_00196480* s); } /* merge_units */",
+   "#define GetFloat9C_18A2C0 mu_func_00196480::GetFloat9C_18A2C0 /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "void cSkaRequestStream_AddRequest(void* ctl, void* id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);",
@@ -265628,7 +265628,7 @@
    "        an->b5 = 0;",
    "        cSkaAnimEndedMessage_ctor_void(&e1);",
    "        cSkaAnimEndedMessage_ctor_void(&e2);",
-   "        cSkaRequestStream_AddRequest(an, (void*)out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), func_0018A2C0(sel));",
+   "        cSkaRequestStream_AddRequest(an, (void*)out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), GetFloat9C_18A2C0(sel));",
    "        cSkaAnimEndedMessage_dtor(&e2, -1);",
    "        cSkaAnimEndedMessage_dtor(&e1, -1);",
    "    }",
@@ -266441,7 +266441,7 @@
    "#undef cSkaRequestStream_AnimationPacket_GetInstruction /* merge_units */",
    "#undef cSkaRequestStream_AnimationPacket_GetAnimCheckpoints /* merge_units */",
    "#undef cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */",
-   "#undef func_0018A2C0 /* merge_units */",
+   "#undef GetFloat9C_18A2C0 /* merge_units */",
    "#undef cSkaRequestStream_AddRequest /* merge_units */",
    "#undef cSkaSystem_GetRequestStream /* merge_units */",
    "#undef nSka_GetPlaybackGroupId /* merge_units */",
@@ -277283,7 +277283,7 @@
    "int cSkaRequestStream_AnimationPacket_GetInstruction(void* s);",
    "void* cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(void* s);",
    "float cSkaRequestStream_AnimationPacket_GetDuration(void* s);",
-   "float func_0018A2C0(void* s);",
+   "float GetFloat9C_18A2C0(void* s);",
    "void cSkaPlaybackGroupId_ctor_int(void* p, int v);",
    "void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(void* d, void* s);",
    "void cString16N_3_ctor_void(void* p);",
@@ -277562,11 +277562,11 @@
    "",
    "void LosProvider_SeedRegion(int s, int v);",
    "#if 0 /* merge_units */",
-   "int func_001AE360(char* s);",
+   "int LosProvider_Get_1AE360(char* s);",
    "#endif /* merge_units */",
-   "int func_001AE360(void); /* merge_units */",
-   "namespace mu_func_001A92A0 { extern \"C\" int func_001AE360(char* s); } /* merge_units */",
-   "#define func_001AE360 mu_func_001A92A0::func_001AE360 /* merge_units */",
+   "int LosProvider_Get_1AE360(void); /* merge_units */",
+   "namespace mu_func_001A92A0 { extern \"C\" int LosProvider_Get_1AE360(char* s); } /* merge_units */",
+   "#define LosProvider_Get_1AE360 mu_func_001A92A0::LosProvider_Get_1AE360 /* merge_units */",
    "",
    "#if 0 /* merge_units */",
    "void cLosRequestMessage_MakeSureWValuesAreCorrect(void* e);",
@@ -277784,7 +277784,7 @@
    "        md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);",
    "        pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);",
    "        g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);",
-   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));",
+   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));",
    "        cSkaAnimEndedMessage_dtor(&e2, -1);",
    "        cSkaAnimEndedMessage_dtor(&e1, -1);",
    "    }",
@@ -277813,7 +277813,7 @@
    "        md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);",
    "        pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);",
    "        g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);",
-   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));",
+   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));",
    "        cSkaAnimEndedMessage_dtor(&e2, -1);",
    "        cSkaAnimEndedMessage_dtor(&e1, -1);",
    "    }",
@@ -278182,7 +278182,7 @@
    "        md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);",
    "        pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);",
    "        g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);",
-   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));",
+   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));",
    "        cSkaAnimEndedMessage_dtor(&e2, -1);",
    "        cSkaAnimEndedMessage_dtor(&e1, -1);",
    "    }",
@@ -278214,7 +278214,7 @@
    "        md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);",
    "        pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);",
    "        g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);",
-   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));",
+   "        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));",
    "        cSkaAnimEndedMessage_dtor(&e2, -1);",
    "        cSkaAnimEndedMessage_dtor(&e1, -1);",
    "    }",
@@ -278356,7 +278356,7 @@
    "                                }",
    "                                svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);",
    "                                v = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(a)));",
-   "                                if (v) LosProvider_SeedRegion(func_001AE360(svc), v);",
+   "                                if (v) LosProvider_SeedRegion(LosProvider_Get_1AE360(svc), v);",
    "                                VO_(svc)->f01(&ev1);",
    "                                VO_(svc)->f01(&ev2);",
    "                                if ((*(unsigned char*)h1.c || *(unsigned char*)h2.c) && IsLoc(a)) {",
@@ -279090,7 +279090,7 @@
    "#undef HumanAnimSlot_GetPlaybackGroupId /* merge_units */",
    "#undef HumanAnimSlot_GetNodeId /* merge_units */",
    "#undef MEMCLEAR16 /* merge_units */",
-   "#undef func_001AE360 /* merge_units */",
+   "#undef LosProvider_Get_1AE360 /* merge_units */",
    "#undef cLosRequestMessage_MakeSureWValuesAreCorrect /* merge_units */",
    "static inline void merge_flush_func_001A92A0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -280062,7 +280062,7 @@
    "void* Actor_GetRegionTrackedRef(Act* a);",
    "void* Word_GetValue(void* a);",
    "void* TrackedRef_GetIfValid(void* a);",
-   "void* func_001AE360(void* a);",
+   "void* LosProvider_Get_1AE360(void* a);",
    "void LosProvider_SeedRegion(void* p, void* r);",
    "int cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(void* mgr, Hit* a, Query* b, const V& c, const V& d, void* e1, void* e2, int g, unsigned char h, unsigned char i, int j, unsigned char k);",
    "void cMessage_ctor_cMessageNameR(void* m, void* type);",
@@ -280164,7 +280164,7 @@
    "                if (!((F3034(self) >> 1) & 1)) {",
    "                    void* los = cSystemContainer_GetSystem(g_Game, g_LosCheckService);",
    "                    void* reg = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(self)));",
-   "                    if (reg) LosProvider_SeedRegion(func_001AE360(los), reg);",
+   "                    if (reg) LosProvider_SeedRegion(LosProvider_Get_1AE360(los), reg);",
    "                    Hit hit;",
    "                    Query q;",
    "                    ok = (unsigned char)cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(los, &hit, &q, self->GetPos2(), V(0.0f, 0.0f, -100.0f, 0.0f), self, 0, 0, 0x40, 0x80, 0, 0);",
@@ -293511,7 +293511,7 @@
   "old": [],
   "new": [
    "#if REGION_KOR /* Korean: wait for the loading screen (memory-card check) before the front end starts */",
-   "            while (!func_002C7CB0(g_Game.mFrontEnd)) ;",
+   "            while (!FrontEnd_UpdateLoadingScreen_2C7CB0(g_Game.mFrontEnd)) ;",
    "#endif"
   ],
   "after": [
@@ -345253,7 +345253,7 @@
    "int cPlayerCamera_GetTargetLockAngle(int, void*, int);            /* extern */",
    "s32 cPlayerCamera_GetAngleToTarget(int, void*, int, int, int, int);        /* extern */",
    "int ModifyCameraTrackingPoint_ForHuman(int, int, s8, int);          /* extern */",
-   "int func_00280470(int, int, int, int);    /* extern */",
+   "int cPlayerCamera_UpdateTrackingOffset_280470(int, int, int, int);    /* extern */",
    "namespace mu_func_0027D620 { extern \"C\" int cSafePtr_cGOBJ_GetPtr_void_2(int);          /* extern */; } /* merge_units */"
   ],
   "after_new": [
@@ -345364,7 +345364,7 @@
   "after": [
    "#undef cPlayerCamera_GetTargetLockAngle /* merge_units */",
    "#undef ModifyCameraTrackingPoint_ForHuman /* merge_units */",
-   "#undef func_00280470 /* merge_units */",
+   "#undef cPlayerCamera_UpdateTrackingOffset_280470 /* merge_units */",
    "#undef cEulerAngle_T_1_2_ctor_cMatrixR_2 /* merge_units */",
    "#undef g_HumanActorClassKey /* merge_units */",
    "#undef D_004A9338 /* merge_units */"
@@ -345372,7 +345372,7 @@
   "after_new": [
    "#undef cPlayerCamera_GetTargetLockAngle /* merge_units */",
    "#undef ModifyCameraTrackingPoint_ForHuman /* merge_units */",
-   "#undef func_00280470 /* merge_units */",
+   "#undef cPlayerCamera_UpdateTrackingOffset_280470 /* merge_units */",
    "#undef cEulerAngle_T_1_2_ctor_cMatrixR_2 /* merge_units */",
    "#undef g_HumanActorClassKey /* merge_units */",
    "#undef D_004A9338 /* merge_units */"
@@ -355873,7 +355873,7 @@
   "after_new": [
    "",
    "/* Deleting destructor with nothing to destroy. */",
-   "DEFINE_TRIVIAL_DTOR(func_00286900)",
+   "DEFINE_TRIVIAL_DTOR(tank_TrivialDtor_286900)",
    "static inline void merge_flush_func_00286900(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00286900 */"
@@ -355898,7 +355898,7 @@
   ],
   "new": [
    "/* Deleting destructor with nothing to destroy. */",
-   "DEFINE_TRIVIAL_DTOR(func_00286900)",
+   "DEFINE_TRIVIAL_DTOR(tank_TrivialDtor_286900)",
    "static inline void merge_flush_func_00286900(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00286900 */",
@@ -356750,7 +356750,7 @@
    "    out->p = v->data;",
    "}",
    "",
-   "void* func_00287940(char* self) {",
+   "void* PtrAdd4_287940(char* self) {",
    "    return self + 4;",
    "}",
    "static inline void merge_flush_func_00287910(void) {} /* merge_units */",
@@ -406442,7 +406442,7 @@
    ""
   ],
   "after": [
-   "int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
+   "int FrontEnd_UpdateLoadingScreen_2C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
    "    float f;",
    "    long long t;",
    "    int h;",
@@ -406450,7 +406450,7 @@
    "    if (*(unsigned char*)(self + 0x2D) == 0) {"
   ],
   "after_new": [
-   "int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
+   "int FrontEnd_UpdateLoadingScreen_2C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
    "    float f;",
    "    long long t;",
    "    int h;",
@@ -406464,7 +406464,7 @@
   "before": [
    "#endif",
    "",
-   "int func_002C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
+   "int FrontEnd_UpdateLoadingScreen_2C7CB0(char* self) { extern unsigned long long cTimer_GetMillisecondTime(void); /* merge_units */",
    "    float f;",
    "    long long t;",
    "    int h;"

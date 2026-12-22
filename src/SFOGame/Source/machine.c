@@ -2010,7 +2010,7 @@ void App_BindIopRpc(cMachine*);
 void FrontEnd_CreateCanvas(FrontEnd*, int);
 void FrontEnd_SetLoadingScreen(FrontEnd*, int, void*, int);
 void cGameFrontEnd_DisplayLocalizedImage(char*, int);
-int func_002C7CB0(FrontEnd*);
+int FrontEnd_UpdateLoadingScreen_2C7CB0(FrontEnd*);
 void cGameSystem_InitFrontEnd(void*);
 void cGameSystem_UpdateFrontEnd(void*);
 int cGameSystem_FrontEndRunning(void*);
@@ -2223,7 +2223,7 @@ unsigned char cMachine::NextFrame()
             FrontEnd_CreateCanvas(g_Game.mFrontEnd, 0);
             FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 1, 0, 0);
 #if REGION_KOR /* Korean: wait for the loading screen (memory-card check) before the front end starts */
-            while (!func_002C7CB0(g_Game.mFrontEnd)) ;
+            while (!FrontEnd_UpdateLoadingScreen_2C7CB0(g_Game.mFrontEnd)) ;
 #endif
         } else {
             cGameFrontEnd_DisplayLocalizedImage(D_0049C458, 3000);
@@ -2272,7 +2272,7 @@ unsigned char cMachine::NextFrame()
         if (STATE == 9 || STATE == 10 || STATE == 11 || STATE == 12 || STATE == 8 || STATE == 7) {
             u32 movieXInitFlags;
             if (STATE == 9) {
-                while (!func_002C7CB0(g_Game.mFrontEnd)) ;
+                while (!FrontEnd_UpdateLoadingScreen_2C7CB0(g_Game.mFrontEnd)) ;
                 FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 0, 0, 0);
             }
             movieXInitFlags = this->mVideoMode | 8;

@@ -15,7 +15,7 @@ typedef __int128 Q128;
 int NetGetNetUpdateErrors(int *);                             
 
 /* Returns whether net update error slot arg0 (0-3) is in state 2. */
-int func_00453F30(int arg0) {
+int SFOLobby_Headset_PortStatus2_453F30(int arg0) {
     struct { int size; int st[4]; int pad[3]; } s;
     if ((arg0 < 0) || (arg0 >= 4)) {
         return 0;

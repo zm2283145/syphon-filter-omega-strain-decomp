@@ -2148,11 +2148,11 @@ namespace mu_ColFaceList_ClipFaceAgainstPlane { extern "C" void std_vector_cColl
 
 
 #if 0 /* merge_units */
-void func_003C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v);
+void QTable_Set_3C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v);
 #endif /* merge_units */
-void func_003C01B0(Q* table, int index, Q* value); /* merge_units */
-namespace mu_ColFaceList_ClipFaceAgainstPlane { extern "C" void func_003C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v); } /* merge_units */
-#define func_003C01B0 mu_ColFaceList_ClipFaceAgainstPlane::func_003C01B0 /* merge_units */
+void QTable_Set_3C01B0(Q* table, int index, Q* value); /* merge_units */
+namespace mu_ColFaceList_ClipFaceAgainstPlane { extern "C" void QTable_Set_3C01B0(CTri* t, int i, V4_ceList_ClipFaceAgainstPlane* v); } /* merge_units */
+#define QTable_Set_3C01B0 mu_ColFaceList_ClipFaceAgainstPlane::QTable_Set_3C01B0 /* merge_units */
 
 
 
@@ -2221,15 +2221,15 @@ static inline void EmitQuad(CTri* q, CMesh* mesh, V4_ceList_ClipFaceAgainstPlane
         *cVector_X_void_2(&out[i]) *= inv;
         *cVector_Z_void_2(&out[i]) *= inv;
     }
-    func_003C01B0(q, 0, &out[0]);
-    func_003C01B0(q, 1, &out[1]);
-    func_003C01B0(q, 2, &out[2]);
+    QTable_Set_3C01B0(q, 0, &out[0]);
+    QTable_Set_3C01B0(q, 1, &out[1]);
+    QTable_Set_3C01B0(q, 2, &out[2]);
     cCollisionFace_UpdateUnitNormal(q);
     {
         CTri t(*q);
-        func_003C01B0(&t, 0, &out[0]);
-        func_003C01B0(&t, 1, &out[2]);
-        func_003C01B0(&t, 2, &out[3]);
+        QTable_Set_3C01B0(&t, 0, &out[0]);
+        QTable_Set_3C01B0(&t, 1, &out[2]);
+        QTable_Set_3C01B0(&t, 2, &out[3]);
         cCollisionFace_UpdateUnitNormal(&t);
         std_vector_cCollisionFace_push_back(mesh, &t);
         cCollisionFace_dtor(&t, -1);
@@ -2244,7 +2244,7 @@ static inline void Finish(CTri* q, CMesh* mesh, V4_ceList_ClipFaceAgainstPlane* 
             float inv = 1.0f / *cVector_Y_void_2(&out[i]);
             *cVector_X_void_2(&out[i]) *= inv;
             *cVector_Z_void_2(&out[i]) *= inv;
-            func_003C01B0(q, i, &out[i]);
+            QTable_Set_3C01B0(q, i, &out[i]);
         }
         cCollisionFace_UpdateUnitNormal(q);
     } else if (n == 4) {
@@ -2288,7 +2288,7 @@ void ColFaceList_ClipFaceAgainstPlane(CTri* q, CMesh* mesh, int idx, V4_ceList_C
 #undef cVector_opAdd /* merge_units */
 #undef cVector_opAssign /* merge_units */
 #undef std_vector_cCollisionFace_pop_back /* merge_units */
-#undef func_003C01B0 /* merge_units */
+#undef QTable_Set_3C01B0 /* merge_units */
 #undef cCollisionFace_UpdateUnitNormal /* merge_units */
 #undef std_vector_cCollisionFace_push_back /* merge_units */
 static inline void merge_flush_ColFaceList_ClipFaceAgainstPlane(void) {} /* merge_units */
@@ -2394,7 +2394,7 @@ static inline void merge_flush_FloatSign_3C0180(void) {} /* merge_units */
 /* merge_units: begin func_003C01B0 */
 #pragma push /* merge_units */
 /* table[index] = *value (128-bit copy). */
-void func_003C01B0(Q* table, int index, Q* value) {
+void QTable_Set_3C01B0(Q* table, int index, Q* value) {
     Q tmp;
 
     tmp = *value;

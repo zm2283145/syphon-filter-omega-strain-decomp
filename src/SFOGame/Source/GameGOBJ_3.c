@@ -37,7 +37,7 @@ int NetGetObject(...); /* merge_units */
 #define NetGetObject(a0, a1) (NetGetObject((Seg_00212220 * *)(a0), (int)(a1))) /* merge_units */
 
 
-int func_00211DA0(void);
+int GameGOBJ_GetNetGlobal_211DA0(void);
 #if 0 /* merge_units */
 void NetFreeObject(int a);
 #endif /* merge_units */
@@ -79,7 +79,7 @@ extern "C" void cPathedGOBJ_CreatePathedGobjInfo(Self_00212220* self)
         p = self->pD0;
         if (p) {
             if (p->bC) {
-                NetFreeObject(func_00211DA0());
+                NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
             } else {
                 AllocGuard g;
                 cMemMan_Deallocate(0, p, D_004A4550, REGION_KSEL(REGION_SEL(0xB83, 0xb87), 0xb87));
@@ -223,9 +223,9 @@ int EnableIntc(int);
 int cMemMan_Deallocate(int, char * , char *, int);                      
 char * nGobjManager_LookupGOBJ_cObjectIdR(int *);                     
 #if 0 /* merge_units */
-int func_00211DA0();
+int GameGOBJ_GetNetGlobal_211DA0();
 #endif /* merge_units */
-#define func_00211DA0() (func_00211DA0()) /* merge_units */
+#define GameGOBJ_GetNetGlobal_211DA0() (GameGOBJ_GetNetGlobal_211DA0()) /* merge_units */
 
                                 
 #if 0 /* merge_units */
@@ -270,7 +270,7 @@ void cPathedGOBJ_PathedGobjCreationCallback(int d0, int arg1) {
                 temp_s3 = (char *)(F_(temp_v0, 0xD0, int));
                 if (temp_s3 != NULL) {
                     if (F_(temp_s3, 0xC, unsigned char) != 0) {
-                        NetFreeObject(func_00211DA0());
+                        NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
                     } else {
                         if (g_ProfileLockEnabled != 0) {
                             Alloc_Lock(9);
@@ -297,7 +297,7 @@ void cPathedGOBJ_PathedGobjCreationCallback(int d0, int arg1) {
 #pragma pop
 #undef Alloc_Lock /* merge_units */
 #undef EnableIntc /* merge_units */
-#undef func_00211DA0 /* merge_units */
+#undef GameGOBJ_GetNetGlobal_211DA0 /* merge_units */
 #undef NetGetObject /* merge_units */
 #undef D_004A4550 /* merge_units */
 static inline void merge_flush_func_00212700(void) {} /* merge_units */
@@ -547,7 +547,7 @@ extern char g_Game []; /* merge_units */
 
 
 
-void func_001C6700(); /* gsynth: address taken */
+void gameSound_MultiplayerFlag_1C6700(); /* gsynth: address taken */
 
 #pragma opt_common_subs off
 void cSoundGOBJ_Activate(char * arg0, int arg1) {
@@ -562,7 +562,7 @@ void cSoundGOBJ_Activate(char * arg0, int arg1) {
         if (F_(arg0, 0x1F0, unsigned char) == 0) {
             F_(arg0, 0x1F0, unsigned char) = 1U;
             cPlaySoundMsg_ctor_cSndFxR(sl.f30, arg0 + 0x60, var_a2);
-            if (&func_001C6700 == NULL) {
+            if (&gameSound_MultiplayerFlag_1C6700 == NULL) {
                 sl.f50[0] = 1;
             }
             QueueMessage_cMessageR_cSystemP_int(sl.f30, &g_Game, 1);
@@ -633,7 +633,7 @@ extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_00212C80* e, void* preset, vo
 
 
 
-extern void func_001C6700();
+extern void gameSound_MultiplayerFlag_1C6700();
 extern int cGOBJ_HandleMessage(SndObj_00212C80* self, void* ev);
 static inline SndObj_00212C80* Owner_00212C80(SndObj_00212C80* o) { return o->local ? o : 0; }
 static inline void Play_00212C80(SndObj_00212C80* self, Snd_00212C80* s)
@@ -642,7 +642,7 @@ static inline void Play_00212C80(SndObj_00212C80* self, Snd_00212C80* s)
     if (!self->playing) {
         self->playing = 1;
         cPlaySoundMsg_ctor_cSndFxR(s, self->preset, owner);
-        if (!func_001C6700)
+        if (!gameSound_MultiplayerFlag_1C6700)
             s->flag = 1;
         QueueMessage_cMessageR_cSystemP_int(s, g_Game, 1);
         s->vt = D_004DAE30;

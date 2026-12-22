@@ -4,7 +4,7 @@
 /* Number of selectable languages (tables are null-terminated after this). */
 #define LANGUAGE_COUNT 7
 
-/* Object whose first word is returned by func_003FE640 (size unknown). */
+/* Object whose first word is returned by LocEntry_GetField0_3FE640 (size unknown). */
 typedef struct LocEntry {
     int unk00;
 } LocEntry;

@@ -352,7 +352,7 @@ static inline void merge_flush_func_002D2110(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Obj2210 { char pad[0x24]; int id; } Obj2210;
 /* Returns whether the local player owns the net object. */
-unsigned char func_002D2210(Obj2210* o)
+unsigned char NetHuman_IsLocal_2D2210(Obj2210* o)
 {
     return NetOwner_IsMine(o->id);
 }

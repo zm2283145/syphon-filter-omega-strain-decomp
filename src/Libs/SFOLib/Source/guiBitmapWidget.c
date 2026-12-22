@@ -186,7 +186,7 @@ static inline void merge_flush_func_0043C0F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /* Returns 2048.0f. */
-float func_0043C6A0(void)
+float Const2048f_43C6A0(void)
 {
     return 2048.0f;
 }

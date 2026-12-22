@@ -203,7 +203,7 @@ extern char D_0055A300[];
 extern unsigned char D_005723F8;
 extern unsigned char D_00572400;
 extern char g_Game[];
-void func_002A3A10(S_002A2170* self);
+void GuiEquipmentSetup_UpdateReadyState_2A3A10(S_002A2170* self);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 void cJoystick_Poll(void* p);
 void cDME_SendPlayGame(void);
@@ -233,7 +233,7 @@ int GuiWidget_onMessage(S_002A2170* self, W_002A2170* w, int msg, int sub, char*
 extern "C" int GuiEquipmentSetup_onMessage(S_002A2170* self, W_002A2170* w, int msg, int sub, char* text)
 {
     unsigned short m;
-    func_002A3A10(self);
+    GuiEquipmentSetup_UpdateReadyState_2A3A10(self);
     m = msg;
     if (m == 2) {
         char* n = std_basic_string_char_char_traits_char_c_str(w->name);
@@ -807,10 +807,10 @@ extern unsigned char D_00582B88;
 extern int D_00582CF0;
 int HeadsetSemaphore_GetOwner(int a);
 #if 0 /* merge_units */
-void func_002A3A10(S_2A2F00* self);
+void GuiEquipmentSetup_UpdateReadyState_2A3A10(S_2A2F00* self);
 #endif /* merge_units */
-namespace mu_func_002A2F00 { extern "C" void func_002A3A10(S_2A2F00* self); } /* merge_units */
-#define func_002A3A10 mu_func_002A2F00::func_002A3A10 /* merge_units */
+namespace mu_func_002A2F00 { extern "C" void GuiEquipmentSetup_UpdateReadyState_2A3A10(S_2A2F00* self); } /* merge_units */
+#define GuiEquipmentSetup_UpdateReadyState_2A3A10 mu_func_002A2F00::GuiEquipmentSetup_UpdateReadyState_2A3A10 /* merge_units */
 
 
 
@@ -875,7 +875,7 @@ extern "C" void GuiEquipmentSetup_onAdvanceTime(S_2A2F00* self, float dt)
 
     D_00506578++;
     me = HeadsetSemaphore_GetOwner(D_00582CF0);
-    func_002A3A10(self);
+    GuiEquipmentSetup_UpdateReadyState_2A3A10(self);
     for (i = 0; i < 4; i++) {
         W_2A2F00* wName;
         W_2A2F00* wRank;
@@ -1055,7 +1055,7 @@ extern "C" void GuiEquipmentSetup_onAdvanceTime(S_2A2F00* self, float dt)
     }
     GuiWidget_onAdvanceTime(self, dt);
 }
-#undef func_002A3A10 /* merge_units */
+#undef GuiEquipmentSetup_UpdateReadyState_2A3A10 /* merge_units */
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_002A2F00(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1109,7 +1109,7 @@ static inline int HostCount_3A10(void)
 }
 
 namespace mu_func_002A3A10 { extern "C" /* merge_units */
-void func_002A3A10(O_3A10* o) {
+void GuiEquipmentSetup_UpdateReadyState_2A3A10(O_3A10* o) {
     int i;
     o->xC0 = 2;
     if (!g_IsMultiplayer) return;
@@ -1128,12 +1128,12 @@ void func_002A3A10(O_3A10* o) {
     }
 }
 } /* merge_units */
-#define func_002A3A10 mu_func_002A3A10::func_002A3A10 /* merge_units */
+#define GuiEquipmentSetup_UpdateReadyState_2A3A10 mu_func_002A3A10::GuiEquipmentSetup_UpdateReadyState_2A3A10 /* merge_units */
 
 
 /* merge_units: generate this block's code under its own pragmas */
 #undef cNetObj_GetPlayer /* merge_units */
-#undef func_002A3A10 /* merge_units */
+#undef GuiEquipmentSetup_UpdateReadyState_2A3A10 /* merge_units */
 static inline void merge_flush_func_002A3A10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A3A10 */
@@ -1143,7 +1143,7 @@ static inline void merge_flush_func_002A3A10(void) {} /* merge_units */
 typedef struct Sub002A3B80 { char pad[0x32]; unsigned char unk32; } Sub002A3B80;
 typedef struct Obj002A3B80 { char pad[0x3584]; Sub002A3B80* sub; } Obj002A3B80;
 /* Return byte 0x32 of the sub-object, or 0 if none. */
-int func_002A3B80(Obj002A3B80* obj)
+int cGameFrontEnd_IsMessageBoxAwake_void(Obj002A3B80* obj)
 {
     Sub002A3B80* sub = obj->sub;
     if (sub) {
@@ -1640,7 +1640,7 @@ void cSkaAnimEndedMessage_ctor_void(EvT* e);
 int cSkaRequestStream_AnimationPacket_GetInstruction(ReqT* r);
 int cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(ReqT* r);
 float cSkaRequestStream_AnimationPacket_GetDuration(ReqT* r);
-float func_0018A2C0(ReqT* r);
+float GetFloat9C_18A2C0(ReqT* r);
 void cSkaRequestStream_AddRequest(AnimT* a, int sel, int b, RateT* r, Wd* w, EvT* e0, EvT* e1, int c, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(EvT* e, int f);
 void cMan_SetGunOffsets(ManT* m);
@@ -1686,7 +1686,7 @@ static inline void Install(AnimT* an, int* selp, ReqT* rq, Wd* wp)
                 an->b5 = 0;
                 cSkaAnimEndedMessage_ctor_void(&e0);
                 cSkaAnimEndedMessage_ctor_void(&e1);
-                cSkaRequestStream_AddRequest(an, *selp, cSkaRequestStream_AnimationPacket_GetInstruction(rq), &rate, wp, &e0, &e1, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(rq), cSkaRequestStream_AnimationPacket_GetDuration(rq), func_0018A2C0(rq));
+                cSkaRequestStream_AddRequest(an, *selp, cSkaRequestStream_AnimationPacket_GetInstruction(rq), &rate, wp, &e0, &e1, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(rq), cSkaRequestStream_AnimationPacket_GetDuration(rq), GetFloat9C_18A2C0(rq));
                 cSkaAnimEndedMessage_dtor(&e1, -1);
                 cSkaAnimEndedMessage_dtor(&e0, -1);
 }
@@ -1935,7 +1935,7 @@ static inline void merge_flush_func_002A47E0(void) {} /* merge_units */
 #define __destroy_array(a0, a1, a2, a3) (__destroy_array((a0), (a1), (int)(a2), (int)(a3))) /* merge_units */
 
 /* Destructor: vector and array members, optionally delete. */
-DEFINE_VECTOR_ARRAY_MEMBER_DTOR(func_002A53A0)
+DEFINE_VECTOR_ARRAY_MEMBER_DTOR(GuiEquipmentSetup_VectorDtor_2A53A0)
 #undef __destroy_array /* merge_units */
 static inline void merge_flush_func_002A53A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1948,7 +1948,7 @@ extern int GuiEquipmentSetup_ManRender(void* p);
 #endif /* merge_units */
 
 
-void func_002A5440(EquipSetupState* self, int value) {
+void EquipSetupState_SetSlotValue_2A5440(EquipSetupState* self, int value) {
     EquipSlot* slot = self->slot;
 
     if (slot != 0) {

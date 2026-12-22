@@ -252,7 +252,7 @@ typedef struct SFOLobby {
     char pad016D[0x174 - 0x16D];
     int rangeStart;                         /* 0x174 nonnegative lower bound */
     int rangeEnd;                           /* 0x178 at least rangeStart */
-    unsigned char unk17C;                   /* 0x17C while clear (and D_00585FA8 set) list refreshes are skipped (func_0044FA40) */
+    unsigned char unk17C;                   /* 0x17C while clear (and D_00585FA8 set) list refreshes are skipped (SFOLobby_List_Check_44FA40) */
     char pad017D[0x180 - 0x17D];
     int connHandle;                         /* 0x180 connection handle from the connect callback SFOLobby_Callback_MediusConnect; -1 = none */
     int gotConnect;                         /* 0x184 set when SFOLobby_Callback_MediusConnect fires */

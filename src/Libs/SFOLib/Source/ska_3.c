@@ -524,30 +524,30 @@ static inline void merge_flush_func_003AE5E0(void) {} /* merge_units */
 #pragma bool off
 
 #if 0 /* merge_units */
-extern "C" C6Ent_3AE5E0** func_003AE740(C6Coll_3AE5E0*);
+extern "C" C6Ent_3AE5E0** PtrAdd8_3AE740(C6Coll_3AE5E0*);
 #endif /* merge_units */
-extern "C" void* func_003AE740(char* self); /* merge_units */
-namespace mu_func_003AE690 { extern "C" C6Ent_3AE5E0** func_003AE740(C6Coll_3AE5E0*); } /* merge_units */
-#define func_003AE740 mu_func_003AE690::func_003AE740 /* merge_units */
+extern "C" void* PtrAdd8_3AE740(char* self); /* merge_units */
+namespace mu_func_003AE690 { extern "C" C6Ent_3AE5E0** PtrAdd8_3AE740(C6Coll_3AE5E0*); } /* merge_units */
+#define PtrAdd8_3AE740 mu_func_003AE690::PtrAdd8_3AE740 /* merge_units */
 
 
 extern "C" void* cSkaAnimAnchorList_Find(C6Coll_3AE5E0* self, int* key) {
-    C6Ent_3AE5E0* it = *func_003AE740(self);
-    C6Ent_3AE5E0* end = *func_003AE740(self) + self->count;
+    C6Ent_3AE5E0* it = *PtrAdd8_3AE740(self);
+    C6Ent_3AE5E0* end = *PtrAdd8_3AE740(self) + self->count;
     for (; C6Eq(it, end) ^ 1; it++) {
         if (it->key == *key) return it->value;
     }
     return D_005429F0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef func_003AE740 /* merge_units */
+#undef PtrAdd8_3AE740 /* merge_units */
 static inline void merge_flush_func_003AE690(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AE690 */
 
 /* merge_units: begin func_003AE740 */
 #pragma push /* merge_units */
-void* func_003AE740(char* self) {
+void* PtrAdd8_3AE740(char* self) {
     return self + 8;
 }
 static inline void merge_flush_func_003AE740(void) {} /* merge_units */

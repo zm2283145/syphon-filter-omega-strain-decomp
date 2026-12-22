@@ -181,7 +181,7 @@ extern char* nGobjManager_LookupGOBJ_cObjectIdR(unsigned short* id);
 
 extern void cHuman_CreateGobjController(A2D29C0* a, int n, B2D29C0* b, int c);
 extern void cNPC_Restore_cNetworkTransferNpcR(M2D29C0* m, void* p);
-void func_002D29C0(S2D29C0* s, X2D29C0* x)
+void cNetNPC_v37(S2D29C0* s, X2D29C0* x)
 {
     A2D29C0* a;
     void* p = x->x30;

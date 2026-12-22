@@ -76,7 +76,7 @@ void NetGetTime(int*);
 int NetGetValidClientCount(int*, int);
 int SFOLibInit_AllowPlayer_Thunk(void);
 void SFOLobby_Intel(Mgr6E0*);
-int func_00453F30(int);
+int SFOLobby_Headset_PortStatus2_453F30(int);
 void MediusSendPlayerReport(Msg46A9*);
 void MediusSendWorldReport(char*);
 void* memcpy(void*, const void*, unsigned int);
@@ -150,7 +150,7 @@ int SFOMGCL_Update(int update)
             SFOLobby_Intel(D_00585E60);
         }
         KOR_00542800 = now + D_00497928;
-    } else if ((unsigned char)func_00453F30(2) == 0 || KOR_00542800 <= now) {
+    } else if ((unsigned char)SFOLobby_Headset_PortStatus2_453F30(2) == 0 || KOR_00542800 <= now) {
         D_005723B8 = 1;
     }
 #else
@@ -163,7 +163,7 @@ int SFOMGCL_Update(int update)
             SFOLobby_Intel(D_00585E60);
         }
         *(int*)(D_00584220 + 0x20) = now + D_00497928;
-    } else if ((unsigned char)func_00453F30(2) == 0 || *(int*)(D_00584220 + 0x20) <= now) {
+    } else if ((unsigned char)SFOLobby_Headset_PortStatus2_453F30(2) == 0 || *(int*)(D_00584220 + 0x20) <= now) {
         D_005723B8 = 1;
     }
 #else
@@ -171,7 +171,7 @@ int SFOMGCL_Update(int update)
         if (!update) {
             SFOLobby_Intel(D_00585E60);
         }
-    } else if (func_00453F30(2) == 0) {
+    } else if (SFOLobby_Headset_PortStatus2_453F30(2) == 0) {
         D_005723B8 = 1;
     }
 #endif

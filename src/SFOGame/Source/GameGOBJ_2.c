@@ -191,7 +191,7 @@ namespace mu_func_00211980 { extern "C" int NetGetObject(Seg_00211980** o, int h
 
 
 
-int func_00211DA0(void);
+int GameGOBJ_GetNetGlobal_211DA0(void);
 void NetFreeObject(int a);
 int cNetObj_GetNetID(void);
 void cNetObj_AddSystem(int a, int b, void* c);
@@ -210,7 +210,7 @@ static inline void ReleaseD0_00211980(Self_00211980* self)
     Shm_00211980* p = self->pD0;
     if (p) {
         if (p->bC) {
-            NetFreeObject(func_00211DA0());
+            NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
         } else {
             AllocGuard g;
             cMemMan_Deallocate(0, p, "GameGOBJ.cc", REGION_KSEL(REGION_SEL(0xB83, 0xB87), 0xB87));
@@ -282,7 +282,7 @@ static inline void merge_flush_func_00211980(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int D_004F5480;
 
-int func_00211DA0(void) {
+int GameGOBJ_GetNetGlobal_211DA0(void) {
     return D_004F5480;
 }
 static inline void merge_flush_func_00211DA0(void) {} /* merge_units */
@@ -372,7 +372,7 @@ static inline void ReleaseD0_00211DE0(Self_00211DE0* self)
     Shm_00211DE0* p = self->pD0;
     if (p) {
         if (p->bC) {
-            NetFreeObject(func_00211DA0());
+            NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
         } else {
             AllocGuard g;
             cMemMan_Deallocate(0, p, D_004A4550, REGION_KSEL(REGION_SEL(0xB83, 0xB87), 0xB87));

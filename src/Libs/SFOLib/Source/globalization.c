@@ -933,7 +933,7 @@ char Libc_Tolower(char);
 struct insert__Q23std33__vector_impTFP1UiRC1_V;
 struct E_003FE800;
 void insert__Q23std33__vector_impTFP1UiRC1(insert__Q23std33__vector_impTFP1UiRC1_V*, E_003FE800*, unsigned int, const E_003FE800*);
-int func_003FE640(LocEntry*);
+int LocEntry_GetField0_3FE640(LocEntry*);
 void std_vector_charPtr_push_back_charPR_2(void*, char**);
 }
 struct Stream {
@@ -993,7 +993,7 @@ extern "C" bool LoadStrings(void* obj, char* name) {
    }
    insert__Q23std33__vector_impTFP1UiRC1((insert__Q23std33__vector_impTFP1UiRC1_V*)self,
        &self->entries[self->count], 1, (const E_003FE800*)key);
-   func_003FE640((LocEntry*)D_0055CA70);
+   LocEntry_GetField0_3FE640((LocEntry*)D_0055CA70);
    std_vector_charPtr_push_back_charPR_2(D_0055CA70, &str);
   }
   ok = true;
@@ -1018,7 +1018,7 @@ static inline void merge_flush_func_003FE1F0(void) {}
 #include "globalization_types.h"
 
 /* Getter for the first word. */
-int func_003FE640(LocEntry* self) {
+int LocEntry_GetField0_3FE640(LocEntry* self) {
     return self->unk00;
 }
 static inline void merge_flush_func_003FE640(void) {} /* merge_units */

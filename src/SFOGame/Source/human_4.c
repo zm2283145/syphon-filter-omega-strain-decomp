@@ -676,11 +676,11 @@ namespace mu_func_001930A0 { extern "C" float cSkaRequestStream_AnimationPacket_
 #define cSkaRequestStream_AnimationPacket_GetDuration mu_func_001930A0::cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */
 
 #if 0 /* merge_units */
-float func_0018A2C0(Sel_L* s);
+float GetFloat9C_18A2C0(Sel_L* s);
 #endif /* merge_units */
-float func_0018A2C0(void*); /* merge_units */
-namespace mu_func_001930A0 { extern "C" float func_0018A2C0(Sel_L* s); } /* merge_units */
-#define func_0018A2C0 mu_func_001930A0::func_0018A2C0 /* merge_units */
+float GetFloat9C_18A2C0(void*); /* merge_units */
+namespace mu_func_001930A0 { extern "C" float GetFloat9C_18A2C0(Sel_L* s); } /* merge_units */
+#define GetFloat9C_18A2C0 mu_func_001930A0::GetFloat9C_18A2C0 /* merge_units */
 
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
@@ -900,7 +900,7 @@ static inline void Install_L(Act_L* a, Sel_L* sel, Rate_L* r)
         an->b5 = 0;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        cSkaRequestStream_AddRequest(an, out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), func_0018A2C0(sel));
+        cSkaRequestStream_AddRequest(an, out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), GetFloat9C_18A2C0(sel));
         cSkaAnimEndedMessage_dtor(&e2, -1);
         cSkaAnimEndedMessage_dtor(&e1, -1);
     }
@@ -1260,7 +1260,7 @@ extern "C" void Actor_HandleLedgeAction(Act_L* actor, Msg_L* msg)
 #undef cSkaRequestStream_AnimationPacket_GetInstruction /* merge_units */
 #undef cSkaRequestStream_AnimationPacket_GetAnimCheckpoints /* merge_units */
 #undef cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */
-#undef func_0018A2C0 /* merge_units */
+#undef GetFloat9C_18A2C0 /* merge_units */
 #undef cSkaAnimEvent_ctor_char_cSystemR /* merge_units */
 #undef cArray_cTimedEvent_PushBackActual /* merge_units */
 #undef cSkaSystem_GetRequestStream /* merge_units */
@@ -2091,10 +2091,10 @@ namespace mu_func_00196480 { extern "C" float cSkaRequestStream_AnimationPacket_
 #define cSkaRequestStream_AnimationPacket_GetDuration mu_func_00196480::cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */
 
 #if 0 /* merge_units */
-float func_0018A2C0(Sel_L_00196480* s);
+float GetFloat9C_18A2C0(Sel_L_00196480* s);
 #endif /* merge_units */
-namespace mu_func_00196480 { extern "C" float func_0018A2C0(Sel_L_00196480* s); } /* merge_units */
-#define func_0018A2C0 mu_func_00196480::func_0018A2C0 /* merge_units */
+namespace mu_func_00196480 { extern "C" float GetFloat9C_18A2C0(Sel_L_00196480* s); } /* merge_units */
+#define GetFloat9C_18A2C0 mu_func_00196480::GetFloat9C_18A2C0 /* merge_units */
 
 #if 0 /* merge_units */
 void cSkaRequestStream_AddRequest(void* ctl, void* id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
@@ -2217,7 +2217,7 @@ static inline void Install_L_00196480(Act_L_00196480* a, Sel_L_00196480* sel, Ra
         an->b5 = 0;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        cSkaRequestStream_AddRequest(an, (void*)out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), func_0018A2C0(sel));
+        cSkaRequestStream_AddRequest(an, (void*)out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), GetFloat9C_18A2C0(sel));
         cSkaAnimEndedMessage_dtor(&e2, -1);
         cSkaAnimEndedMessage_dtor(&e1, -1);
     }
@@ -3030,7 +3030,7 @@ extern "C" void Melee_StartAttack(MA_L* a, MA_L* t, int flag)
 #undef cSkaRequestStream_AnimationPacket_GetInstruction /* merge_units */
 #undef cSkaRequestStream_AnimationPacket_GetAnimCheckpoints /* merge_units */
 #undef cSkaRequestStream_AnimationPacket_GetDuration /* merge_units */
-#undef func_0018A2C0 /* merge_units */
+#undef GetFloat9C_18A2C0 /* merge_units */
 #undef cSkaRequestStream_AddRequest /* merge_units */
 #undef cSkaSystem_GetRequestStream /* merge_units */
 #undef nSka_GetPlaybackGroupId /* merge_units */

@@ -131,7 +131,7 @@ typedef struct GuiWidget45F340 {
 typedef LobbyArray LobbyRecord1C;
 
 
-/* Object with a byte flag at +0x17C (func_0044FA40). */
+/* Object with a byte flag at +0x17C (SFOLobby_List_Check_44FA40). */
 typedef struct Lobby17C {
     char pad000[0x17C];
     unsigned char unk17C;           /* 0x17C */

@@ -518,7 +518,7 @@ static inline void merge_flush_Vector_Clear_3542E0(void) {} /* merge_units */
 #include "clear_buffer_dtor.h"
 
 /* Clear and free a vector, optionally delete. */
-DEFINE_CLEAR_BUFFER_DTOR(func_003542F0, D_004AA5B8)
+DEFINE_CLEAR_BUFFER_DTOR(GuiAchievementScreen_ClearBufferDtor_3542F0, D_004AA5B8)
 static inline void merge_flush_func_003542F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003542F0 */

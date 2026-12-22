@@ -773,7 +773,7 @@ static inline void merge_flush_Vector_Clear_34E270(void) {} /* merge_units */
 #include "clear_buffer_dtor.h"
 
 /* Clear and free a vector, optionally delete. */
-DEFINE_CLEAR_BUFFER_DTOR(func_0034E280, D_004AA5B8)
+DEFINE_CLEAR_BUFFER_DTOR(GuiRatings_ClearBufferDtor_34E280, D_004AA5B8)
 static inline void merge_flush_func_0034E280(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E280 */

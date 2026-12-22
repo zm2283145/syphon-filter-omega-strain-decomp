@@ -2267,7 +2267,7 @@ namespace mu_func_00219470 { extern "C" void cMemMan_Deallocate(int heap, void* 
 
 void cGameGOBJ_dtor(void* p, int flag);
 void std_vector_deleter_cVector_dtor(void* p, short flag);
-int func_00211DA0(void);
+int GameGOBJ_GetNetGlobal_211DA0(void);
 #if 0 /* merge_units */
 void std_vector_float_dtor(void* p, int flag);
 #endif /* merge_units */
@@ -2304,7 +2304,7 @@ extern "C" S_00219470* cPathedGOBJ_dtor(S_00219470* self, short flag)
         if (g_IsMultiplayer) {
             d = self->pD0;
             if (d) {
-                if (d->c) NetFreeObject(func_00211DA0());
+                if (d->c) NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
                 else Free_00219470(d, REGION_KSEL(REGION_SEL(0xB83, 0xb87), 0xb87));
                 self->pD0 = 0;
             }

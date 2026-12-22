@@ -395,7 +395,7 @@ static inline void merge_flush_func_002C8840(void) {} /* merge_units */
 /* merge_units: begin func_002C8E80 */
 #pragma push /* merge_units */
 /* Returns 2048.0f. */
-float func_002C8E80(void) { return 2048.0f; }
+float Const2048f_2C8E80(void) { return 2048.0f; }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002C8E80(void) {} /* merge_units */
 #pragma pop /* merge_units */

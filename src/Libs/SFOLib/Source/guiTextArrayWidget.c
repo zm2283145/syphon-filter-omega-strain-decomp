@@ -1000,7 +1000,7 @@ static inline void merge_flush_func_00426E90(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_00426F10)
+DEFINE_BUF_HOLDER_DTOR(guiTextArrayWidget_BufHolderDtor_426F10)
 static inline void merge_flush_func_00426F10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00426F10 */
@@ -1030,7 +1030,7 @@ static inline void merge_flush_func_00427000(void) {} /* merge_units */
 #include "owned_buffer8_dtor.h"
 
 /* Free the owned buffer, optionally delete. */
-DEFINE_OWNED_BUFFER8_DTOR(func_00427020, D_0049AF00)
+DEFINE_OWNED_BUFFER8_DTOR(guiTextArrayWidget_OwnedBufferDtor_427020, D_0049AF00)
 static inline void merge_flush_func_00427020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00427020 */

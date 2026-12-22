@@ -243,7 +243,7 @@ static inline void merge_flush_func_00423350(void) {} /* merge_units */
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_004233D0)
+DEFINE_BUF_HOLDER_DTOR(guiArrayWidget_BufHolderDtor_4233D0)
 static inline void merge_flush_func_004233D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004233D0 */

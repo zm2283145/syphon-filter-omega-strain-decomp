@@ -1561,7 +1561,7 @@ typedef struct QPair { Q a; Q b; } QPair;
 
 #pragma peephole off
 /* Copies a pair of quadwords and returns the destination (unit built with the peephole pass off). */
-QPair* func_003629B0(QPair* dst, QPair* src)
+QPair* QPair_opAssign_3629B0(QPair* dst, QPair* src)
 {
     dst->a = src->a;
     dst->b = src->b;
@@ -1655,7 +1655,7 @@ static inline void merge_flush_func_003629D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00362AE0 */
 #pragma push /* merge_units */
-void* func_00362AE0(void* self) {
+void* Identity_362AE0(void* self) {
     return self;
 }
 static inline void merge_flush_func_00362AE0(void) {} /* merge_units */
@@ -1864,7 +1864,7 @@ static inline void merge_flush_func_00362CE0(void) {}
 typedef struct Obj40 { char pad[0x40]; Q v; } Obj40;
 
 /* Copies a quadword into the object's field at +0x40. */
-void func_00362CF0(Obj40* obj, Q* v)
+void Obj40_SetQuad40_362CF0(Obj40* obj, Q* v)
 {
     obj->v = *v;
 }
@@ -2414,14 +2414,14 @@ static inline void merge_flush_cIkRoutine_dtor_void_2(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_003637B0)
+DEFINE_TRIVIAL_DTOR(GuiAgentInfo_TrivialDtor_3637B0)
 static inline void merge_flush_func_003637B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003637B0 */
 
 /* merge_units: begin func_00363800 */
 #pragma push /* merge_units */
-ValuePair* func_00363800(ValuePair* self, int value) {
+ValuePair* ValuePair_ctor_363800(ValuePair* self, int value) {
     self->value = value;
     self->unk04 = 0;
     return self;
@@ -2461,7 +2461,7 @@ static inline void merge_flush_func_00363810(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_00363890)
+DEFINE_TRIVIAL_DTOR(GuiAgentInfo_TrivialDtor_363890)
 static inline void merge_flush_func_00363890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00363890 */
@@ -2471,7 +2471,7 @@ static inline void merge_flush_func_00363890(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_003638E0)
+DEFINE_TRIVIAL_DTOR(GuiAgentInfo_TrivialDtor_3638E0)
 static inline void merge_flush_func_003638E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003638E0 */
@@ -2743,7 +2743,7 @@ int std_vector_imp_cSkeletonBBoxContributionPtr_1_begin_2(char* self) {
     return *(int*)(self + 8);
 }
 
-void* func_00363DF0(char* self) {
+void* PtrAdd8_363DF0(char* self) {
     return self + 8;
 }
 
@@ -2759,7 +2759,7 @@ static inline void merge_flush_std_vector_imp_cSkeletonBBoxContributionPtr_1_end
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_00363E10)
+DEFINE_TRIVIAL_DTOR(GuiAgentInfo_TrivialDtor_363E10)
 static inline void merge_flush_func_00363E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00363E10 */
@@ -2875,7 +2875,7 @@ static inline void merge_flush_std_vector_imp_cSkeletonBBoxContributionPtr_1_cto
 #include "owned_buffer8_dtor.h"
 
 /* Free the owned buffer, optionally delete. */
-DEFINE_OWNED_BUFFER8_DTOR(func_00364070, D_0049AF00)
+DEFINE_OWNED_BUFFER8_DTOR(GuiAgentInfo_OwnedBufferDtor_364070, D_0049AF00)
 static inline void merge_flush_func_00364070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00364070 */
@@ -3046,7 +3046,7 @@ static inline void merge_flush_func_003643A0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_00364540)
+DEFINE_TRIVIAL_DTOR(GuiAgentInfo_TrivialDtor_364540)
 static inline void merge_flush_func_00364540(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00364540 */
@@ -3123,7 +3123,7 @@ static inline void merge_flush_cCAMERA_GOBJ_NextFrame_7(void) {} /* merge_units 
 
 /* merge_units: begin func_003646A0 */
 #pragma push /* merge_units */
-void func_003646A0(char* self) {
+void GuiAgentInfo_ClearFlag50_3646A0(char* self) {
     self[80] = 0;
 }
 
@@ -3327,7 +3327,7 @@ static inline void merge_flush_func_003648C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00364910 */
 #pragma push /* merge_units */
-void func_00364910(void) {
+void GuiAgentInfo_Empty_364910(void) {
 }
 static inline void merge_flush_func_00364910(void) {} /* merge_units */
 #pragma pop /* merge_units */

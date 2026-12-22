@@ -153,7 +153,7 @@ extern void cSystem_NetEnable();
 extern void cSystem_ScriptGetRealObj();
 extern void cSystem_SendCreated();
 extern void cGobjController_UpdateMotion();
-extern void func_002D29C0();
+extern void cNetNPC_v37();
 extern void cNetNPC_GetNextNode();
 extern void cNetNPC_SetDesiredDistance();
 extern void cNetNPC_CheckHotbox();
@@ -196,7 +196,7 @@ void *D_004DE2A0[140] = {
     &cGameGobjController_UpdateToHitProbability, &cNetNPC_GetBulletDir, &cNetNPC_Team, &cGameGobjController_Enemy_int,
     &cGameGobjController_Enemy_cGOBJP, &cGameGobjController_GetVelocity, &cNetNPC_NoticeDamage, &cNetNPC_NoticeDeath,
     &cGobjController_CleanUpAfterTeleportationOfGobj, &cNetNPC_DetermineDeathType, &cNetNPC_GetControllerType, &cGameGobjController_SetGobj,
-    &cNPC_GetCopyMsg, &cNetNPC_IsNodeInActiveTerrain, &cNPC_v24, &func_002D29C0,
+    &cNPC_GetCopyMsg, &cNetNPC_IsNodeInActiveTerrain, &cNPC_v24, &cNetNPC_v37,
     &cNetNPC_SetTeam, &cNetNPC_GetMoveMode, &cNetNPC_UseCurrentLookAt, &cNetNPC_TargetPositionValid,
     &cNetNPC_TargetPositionLastSeen, &cNetNPC_IsTargetVisible, &cNetNPC_GetTargetGobj, &cNPC_SetAimMode_eAimMode_int,
     &cNPC_DeactivateGlobal, &cNPC_DeactivateLocal, &cNPC_Activate_int, &cNPC_WeaponFired,

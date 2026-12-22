@@ -2479,7 +2479,7 @@ static inline void merge_flush_func_00286690(void) {} /* merge_units */
 #include "trivial_dtor.h"
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_00286900)
+DEFINE_TRIVIAL_DTOR(tank_TrivialDtor_286900)
 static inline void merge_flush_func_00286900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00286900 */
@@ -2996,7 +2996,7 @@ void PtrVec_GetBeginIter(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 
-void* func_00287940(char* self) {
+void* PtrAdd4_287940(char* self) {
     return self + 4;
 }
 static inline void merge_flush_func_00287910(void) {} /* merge_units */

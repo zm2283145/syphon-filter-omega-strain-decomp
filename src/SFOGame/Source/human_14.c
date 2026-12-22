@@ -113,12 +113,12 @@ namespace mu_func_001B4B10 { extern "C" void cIkTargetWithSplinedTransition_dtor
 
 void cSkaAnimDataIterator_dtor(void); 
 #if 0 /* merge_units */
-void func_001B4C70(void);
+void IkBuffer_dtor_1B4C70(void);
 #endif /* merge_units */
 struct O_1B4C70; /* merge_units */
-void* func_001B4C70(O_1B4C70* self, short deleteFlag); /* merge_units */
-namespace mu_func_001B4B10 { extern "C" void func_001B4C70(void); } /* merge_units */
-#define func_001B4C70 mu_func_001B4B10::func_001B4C70 /* merge_units */
+void* IkBuffer_dtor_1B4C70(O_1B4C70* self, short deleteFlag); /* merge_units */
+namespace mu_func_001B4B10 { extern "C" void IkBuffer_dtor_1B4C70(void); } /* merge_units */
+#define IkBuffer_dtor_1B4C70 mu_func_001B4B10::IkBuffer_dtor_1B4C70 /* merge_units */
 
 
 
@@ -146,7 +146,7 @@ extern "C" void* cHumanIkRoutine_dtor(O_1B4B10* self, short deleteFlag)
         D2_1B4B10(&self->m230);
         D2_1B4B10(&self->m160);
         __destroy_array(self->aE0, (void*)cSkaAnimDataIterator_dtor, 0x30, 2);
-        if (self->a14) Arr_1B4B10(self->a14, (void*)func_001B4C70, 8, 0x19);
+        if (self->a14) Arr_1B4B10(self->a14, (void*)IkBuffer_dtor_1B4C70, 8, 0x19);
         if (self) self->vt.vt = ((char*)D_004DA830);
         if (deleteFlag > 0) operator_delete(self);
     }
@@ -154,7 +154,7 @@ extern "C" void* cHumanIkRoutine_dtor(O_1B4B10* self, short deleteFlag)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cIkTargetWithSplinedTransition_dtor /* merge_units */
-#undef func_001B4C70 /* merge_units */
+#undef IkBuffer_dtor_1B4C70 /* merge_units */
 static inline void merge_flush_func_001B4B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B4B10 */
@@ -171,7 +171,7 @@ static inline void merge_flush_func_001B4B10(void) {} /* merge_units */
 extern "C" {
 }
 struct O_1B4C70 { int vt; void* buf; };
-extern "C" void* func_001B4C70(O_1B4C70* self, short deleteFlag)
+extern "C" void* IkBuffer_dtor_1B4C70(O_1B4C70* self, short deleteFlag)
 {
     if (self) {
         void* b = self->buf;

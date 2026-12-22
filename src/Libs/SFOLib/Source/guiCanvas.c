@@ -1111,7 +1111,7 @@ static inline void merge_flush_func_00415F00(void) {} /* merge_units */
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00415FC0, cLList_voidPtr_dtor)
+DEFINE_BASE_DTOR_CHAIN(guiCanvas_BaseDtor_415FC0, cLList_voidPtr_dtor)
 static inline void merge_flush_func_00415FC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00415FC0 */
@@ -1238,7 +1238,7 @@ void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_
     return self + 4;
 }
 
-List* func_00416750(List* l) {
+List* List_Init_416750(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
     return l;

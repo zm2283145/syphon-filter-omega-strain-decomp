@@ -97,7 +97,7 @@ static inline void merge_flush_func_0026A000(void) {} /* merge_units */
  */
 
 
-void* func_0026A0E0(char* self) {
+void* PtrAdd4_26A0E0(char* self) {
     return self + 4;
 }
 

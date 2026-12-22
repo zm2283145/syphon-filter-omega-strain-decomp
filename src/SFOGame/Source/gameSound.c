@@ -235,7 +235,7 @@ void* cMessage_dtor(void*, short);
 void* cFileMan_dtor(void*, short);
 extern char D_004DADF0[];
 extern char g_Game[];
-extern unsigned char func_001C6700(void);
+extern unsigned char gameSound_MultiplayerFlag_1C6700(void);
 typedef struct A2C4 { int w[43]; } A2C4; typedef struct A228 { int w[39]; } A228; typedef struct A1E0 { int w[18]; } A1E0; typedef struct A124 { int w[47]; } A124; typedef struct A88 { int w[39]; } A88; typedef struct A10 { void* vt; int w[29]; } A10;
 /* stop all quips: broadcast a stop sound event; the message objects share one
  * stack block (4-byte aligned layout) */
@@ -243,7 +243,7 @@ typedef struct A2C4 { int w[43]; } A2C4; typedef struct A228 { int w[39]; } A228
 #pragma opt_common_subs off
 void nGameSound_StopAllQuips(int unused) {
     struct { A10 sp10; A88 sp88; A124 sp124; A1E0 sp1E0; A228 sp228; A2C4 sp2C4; } L;
-    if (&func_001C6700 != 0) {
+    if (&gameSound_MultiplayerFlag_1C6700 != 0) {
         cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&L.sp1E0, 4, "", 0, 0);
         cStopSoundMsg_ctor_cSndFxR_bool(&L.sp10, &L.sp1E0, 0);
         QueueMessage_cMessageR_cSystemP_int(&L.sp10, g_Game, 0);
@@ -264,7 +264,7 @@ static inline void merge_flush_func_001C6650(void) {} /* merge_units */
 /* merge_units: begin func_001C6700 */
 #pragma push /* merge_units */
 extern unsigned char D_005721C0;
-unsigned char func_001C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }
+unsigned char gameSound_MultiplayerFlag_1C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001C6700(void) {} /* merge_units */
 #pragma pop /* merge_units */

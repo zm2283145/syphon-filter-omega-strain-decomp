@@ -1819,7 +1819,7 @@ void cSkaAnimEndedMessage_dtor(void* p, int f);
 int cSkaRequestStream_AnimationPacket_GetInstruction(void* s);
 void* cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(void* s);
 float cSkaRequestStream_AnimationPacket_GetDuration(void* s);
-float func_0018A2C0(void* s);
+float GetFloat9C_18A2C0(void* s);
 void cSkaPlaybackGroupId_ctor_int(void* p, int v);
 void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(void* d, void* s);
 void cString16N_3_ctor_void(void* p);
@@ -2098,11 +2098,11 @@ namespace mu_func_001A92A0 { extern "C" void MEMCLEAR16(void* k, int n); } /* me
 
 void LosProvider_SeedRegion(int s, int v);
 #if 0 /* merge_units */
-int func_001AE360(char* s);
+int LosProvider_Get_1AE360(char* s);
 #endif /* merge_units */
-int func_001AE360(void); /* merge_units */
-namespace mu_func_001A92A0 { extern "C" int func_001AE360(char* s); } /* merge_units */
-#define func_001AE360 mu_func_001A92A0::func_001AE360 /* merge_units */
+int LosProvider_Get_1AE360(void); /* merge_units */
+namespace mu_func_001A92A0 { extern "C" int LosProvider_Get_1AE360(char* s); } /* merge_units */
+#define LosProvider_Get_1AE360 mu_func_001A92A0::LosProvider_Get_1AE360 /* merge_units */
 
 #if 0 /* merge_units */
 void cLosRequestMessage_MakeSureWValuesAreCorrect(void* e);
@@ -2320,7 +2320,7 @@ inline void CtlS::Sel(Buf_A0* selp, V4* rtp)
         md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);
         pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);
         g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);
-        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));
+        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));
         cSkaAnimEndedMessage_dtor(&e2, -1);
         cSkaAnimEndedMessage_dtor(&e1, -1);
     }
@@ -2349,7 +2349,7 @@ inline void CtlS::Sel2(Buf_A0* rsel, Buf_A0* selp, V4* rtp)
         md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);
         pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);
         g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);
-        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));
+        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));
         cSkaAnimEndedMessage_dtor(&e2, -1);
         cSkaAnimEndedMessage_dtor(&e1, -1);
     }
@@ -2718,7 +2718,7 @@ inline void CtlT::SelX(const RTU& rtr, const ST& sr)
         md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);
         pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);
         g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);
-        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));
+        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));
         cSkaAnimEndedMessage_dtor(&e2, -1);
         cSkaAnimEndedMessage_dtor(&e1, -1);
     }
@@ -2750,7 +2750,7 @@ inline void CtlT::SelX2(const RTU& rtr, const ST& sr)
         md = cSkaRequestStream_AnimationPacket_GetInstruction(selp);
         pp = cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(selp);
         g0 = cSkaRequestStream_AnimationPacket_GetDuration(selp);
-        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, func_0018A2C0(selp));
+        cSkaRequestStream_AddRequest(s, out, md, &rr, &y, &e1, &e2, pp, g0, GetFloat9C_18A2C0(selp));
         cSkaAnimEndedMessage_dtor(&e2, -1);
         cSkaAnimEndedMessage_dtor(&e1, -1);
     }
@@ -2892,7 +2892,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                                 }
                                 svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
                                 v = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(a)));
-                                if (v) LosProvider_SeedRegion(func_001AE360(svc), v);
+                                if (v) LosProvider_SeedRegion(LosProvider_Get_1AE360(svc), v);
                                 VO_(svc)->f01(&ev1);
                                 VO_(svc)->f01(&ev2);
                                 if ((*(unsigned char*)h1.c || *(unsigned char*)h2.c) && IsLoc(a)) {
@@ -3626,7 +3626,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
 #undef HumanAnimSlot_GetPlaybackGroupId /* merge_units */
 #undef HumanAnimSlot_GetNodeId /* merge_units */
 #undef MEMCLEAR16 /* merge_units */
-#undef func_001AE360 /* merge_units */
+#undef LosProvider_Get_1AE360 /* merge_units */
 #undef cLosRequestMessage_MakeSureWValuesAreCorrect /* merge_units */
 static inline void merge_flush_func_001A92A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -4496,7 +4496,7 @@ static inline void merge_flush_func_001AE320(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int D_004EA0B8;
 
-int func_001AE360(void) {
+int LosProvider_Get_1AE360(void) {
     return D_004EA0B8;
 }
 

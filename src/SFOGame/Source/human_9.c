@@ -263,7 +263,7 @@ void cSkaAnimEndedMessage_ctor_void(Ev_L* e);
 signed char cSkaRequestStream_AnimationPacket_GetInstruction(Sel_L* s);
 void* cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(Sel_L* s);
 float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
-float func_0018A2C0(Sel_L* s);
+float GetFloat9C_18A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
 void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
@@ -430,7 +430,7 @@ static inline void Install_L(Npc* a, Sel_L* sel)
         an->b5 = 0;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        cSkaRequestStream_AddRequest(an, out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), func_0018A2C0(sel));
+        cSkaRequestStream_AddRequest(an, out, cSkaRequestStream_AnimationPacket_GetInstruction(sel), &vec, &y, &e1, &e2, cSkaRequestStream_AnimationPacket_GetAnimCheckpoints(sel), cSkaRequestStream_AnimationPacket_GetDuration(sel), GetFloat9C_18A2C0(sel));
         cSkaAnimEndedMessage_dtor(&e2, -1);
         cSkaAnimEndedMessage_dtor(&e1, -1);
     }

@@ -425,7 +425,7 @@ Vec4 * cPlane_ctor_cPlaneR(); /* merge_units */
 
 
 
-extern int func_003E4830(void);
+extern int cObjectId_Invalid_3E4830(void);
 #if 0 /* merge_units */
 extern void cObjectId_ctor_uint(Handle* h, int id);
 #endif /* merge_units */
@@ -528,7 +528,7 @@ int cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(int x, in
             cVector_ctor_cVectorR(&g, cDestinationParams_GetDestinationPos(&m->sub));
             cPlane_ctor_cPlaneR(&h, &e);
             id = p->q.i.obj;
-            if (id != func_003E4830()) {
+            if (id != cObjectId_Invalid_3E4830()) {
                 Handle hd;
                 void* o;
                 cObjectId_ctor_uint(&hd, id);
@@ -695,7 +695,7 @@ static inline void merge_flush_cPlane_Transform_cMatrixR(void) {} /* merge_units
 
 /* merge_units: begin func_003E4830 */
 #pragma push /* merge_units */
-int func_003E4830(void) {
+int cObjectId_Invalid_3E4830(void) {
     return -1;
 }
 

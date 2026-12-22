@@ -2659,7 +2659,7 @@ namespace mu_func_001E2180 { extern "C" float* cVector_W(V4_001E2180*); } /* mer
 #define cVector_W mu_func_001E2180::cVector_W /* merge_units */
 
 void cVector_Translate(V4_001E2180*, V4_001E2180*);
-float func_001E5260(VV*);
+float AnimScalar_GetValue_1E5260(VV*);
 #if 0 /* merge_units */
 void cVector_opAssign(void*, void*);
 #endif /* merge_units */
@@ -2853,7 +2853,7 @@ static inline VV& TeleR_L(Root_L* r0, V4_001E2180* e0, V4_001E2180* e90, const V
     } else {
         VV l200 = cVector_opMul(AV(*e0), *cVector_W((V4_001E2180*)&v));
         cVector_Translate((V4_001E2180*)&v, (V4_001E2180*)&l200);
-        float s = func_001E5260(&l200);
+        float s = AnimScalar_GetValue_1E5260(&l200);
         *cVector_W((V4_001E2180*)&v) = s;
     }
     return (VV&)v;

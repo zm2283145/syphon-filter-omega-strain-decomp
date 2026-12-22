@@ -1329,7 +1329,7 @@ IntPair* HumanIkSlot_ZeroCtor(IntPair* p); /* merge_units */
 
 
 
-void func_001B4C70(void);
+void IkBuffer_dtor_1B4C70(void);
 #if 0 /* merge_units */
 void cSkaAnimDataIterator_ctor_void(void);
 #endif /* merge_units */
@@ -1436,7 +1436,7 @@ static inline void SlotCtor(SlotArr* a)
 {
     int i;
     SlotR* e = a->e;
-    __construct_array(e, (void*)HumanIkSlot_ZeroCtor, (void*)func_001B4C70, 8, 25);
+    __construct_array(e, (void*)HumanIkSlot_ZeroCtor, (void*)IkBuffer_dtor_1B4C70, 8, 25);
     for (i = 0; i < 25; i++) {
         if ((unsigned int)i >= 25)
             break;

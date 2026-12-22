@@ -978,7 +978,7 @@ void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_
     return self + 4;
 }
 
-List* func_0043ED90(List* l) {
+List* List_Init_43ED90(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
     return l;

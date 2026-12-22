@@ -216,7 +216,7 @@ static inline void merge_flush_func_0018A260(void) {} /* merge_units */
 extern char D_00542B60[];   /* AnimEvent message type */
 extern Message* cMessage_ctor_cMessageNameR(Message*, void*);
 
-float func_0018A2C0(char* self) {
+float GetFloat9C_18A2C0(char* self) {
     return *(float*)(self + 156);
 }
 

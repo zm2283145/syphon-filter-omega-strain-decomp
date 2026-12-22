@@ -8065,7 +8065,7 @@
    "            SFOLobby_Intel(D_00585E60);",
    "        }",
    "        *(int*)(D_00584220 + 0x20) = now + D_00497928;",
-   "    } else if ((unsigned char)func_00453F30(2) == 0 || *(int*)(D_00584220 + 0x20) <= now) {",
+   "    } else if ((unsigned char)SFOLobby_Headset_PortStatus2_453F30(2) == 0 || *(int*)(D_00584220 + 0x20) <= now) {",
    "        D_005723B8 = 1;",
    "    }",
    "#else"
@@ -8075,7 +8075,7 @@
    "        if (!update) {",
    "            SFOLobby_Intel(D_00585E60);",
    "        }",
-   "    } else if (func_00453F30(2) == 0) {",
+   "    } else if (SFOLobby_Headset_PortStatus2_453F30(2) == 0) {",
    "        D_005723B8 = 1;"
   ],
   "after_new": [
@@ -8083,7 +8083,7 @@
    "        if (!update) {",
    "            SFOLobby_Intel(D_00585E60);",
    "        }",
-   "    } else if (func_00453F30(2) == 0) {",
+   "    } else if (SFOLobby_Headset_PortStatus2_453F30(2) == 0) {",
    "        D_005723B8 = 1;"
   ]
  },
@@ -8094,7 +8094,7 @@
    "        if (!update) {",
    "            SFOLobby_Intel(D_00585E60);",
    "        }",
-   "    } else if (func_00453F30(2) == 0) {",
+   "    } else if (SFOLobby_Headset_PortStatus2_453F30(2) == 0) {",
    "        D_005723B8 = 1;",
    "    }"
   ],
@@ -8895,7 +8895,7 @@
   "file": "src/SFOGame/Source/GameGOBJ_29.c",
   "line": 363,
   "before": [
-   "int func_00211DA0(void);",
+   "int GameGOBJ_GetNetGlobal_211DA0(void);",
    "void NetFreeObject(int a);",
    "void* cMemMan_Allocate(int heap, int size, char* file, int line);",
    "void cSndFx_SetSndFx(void* act, int kind, char* name, void* owner, int b);",
@@ -8933,7 +8933,7 @@
    "                    State_215700* q = self->prev;",
    "                    if (q) {",
    "                        if (q->bC) {",
-   "                            NetFreeObject(func_00211DA0());",
+   "                            NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());",
    "                        } else {",
    "                            AllocGuard g;"
   ],

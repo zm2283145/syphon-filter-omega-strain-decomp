@@ -237,7 +237,7 @@ void cMemMan_Deallocate(int, void*, char*, int);
 void cWeapon_dtor(void*, int);
 void cGOBJ_DeleteController(Npc*);
 void cHuman_SetParticleEffect(Npc*, unsigned char, int, float);
-int func_002D2210(Net*);
+int NetHuman_IsLocal_2D2210(Net*);
 void NetFreeObject(int);
 void cAssocArray_int_netSystemField_End(Iter*, char*);
 void cAssocArray_int_netSystemField_Find(Iter*, char*, int*);
@@ -367,7 +367,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
         if (g_IsMultiplayer) {
             Net* n = a->p3584;
             if (n) {
-                if (func_002D2210(n)) NetFreeObject(n->w24);
+                if (NetHuman_IsLocal_2D2210(n)) NetFreeObject(n->w24);
                 a->p3584 = 0;
             }
             Unreg(a->w10);

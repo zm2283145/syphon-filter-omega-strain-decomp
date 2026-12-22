@@ -77,7 +77,7 @@ void* cSystemContainer_GetSystem(void* a, void* b);
 void* Actor_GetRegionTrackedRef(Act* a);
 void* Word_GetValue(void* a);
 void* TrackedRef_GetIfValid(void* a);
-void* func_001AE360(void* a);
+void* LosProvider_Get_1AE360(void* a);
 void LosProvider_SeedRegion(void* p, void* r);
 int cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(void* mgr, Hit* a, Query* b, const V& c, const V& d, void* e1, void* e2, int g, unsigned char h, unsigned char i, int j, unsigned char k);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
@@ -145,7 +145,7 @@ void NpcAi_GroundActor(Act* self, int snap, int above, float z)
                 if (!((F3034(self) >> 1) & 1)) {
                     void* los = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
                     void* reg = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(self)));
-                    if (reg) LosProvider_SeedRegion(func_001AE360(los), reg);
+                    if (reg) LosProvider_SeedRegion(LosProvider_Get_1AE360(los), reg);
                     Hit hit;
                     Query q;
                     ok = (unsigned char)cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(los, &hit, &q, self->GetPos2(), V(0.0f, 0.0f, -100.0f, 0.0f), self, 0, 0, 0x40, 0x80, 0, 0);

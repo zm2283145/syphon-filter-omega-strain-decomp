@@ -264,8 +264,6 @@ segments:
       - [0x039920, c, SFOGame/Source/game_4]
       - [0x039BA0, c, SFOGame/Source/game_5]
       - [0x03A040, c, SFOGame/Source/game_6]
-      - [0x03A7F0, c, SFOGame/Source/game_10]
-      - [0x03A870, c, SFOGame/Source/game_12]
       - [0x03A8D0, c, lib/func_0013A8D0]
       - [0x03A8F0, c, main/func_0013A8F0]
       - [0x03A940, c, main/func_0013A940]

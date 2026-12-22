@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/game: 8 files, 0013A040-0013A480
+ * SFOGame/Source/game: 10 files, 0013A040-0013A870
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -129,6 +129,7 @@ extern int std_tree_pair_cString_value_compare_destroy_nodeP(Map* m, int root);
 #endif /* merge_units */
 
 
+
 /* Map clear: destroy all nodes and reset to empty. */
 void std_tree_pair_cString_value_compare_clear(Map* m) { extern int std_tree_pair_cString_value_compare_destroy_nodeP(Map* m, int root); /* merge_units */
     int root;
@@ -208,14 +209,46 @@ void QueueMessage_cMessageR_cSystemP_int(Ev_13A* e, int target, int f);
 void cLosResultReadyMessage_dtor(Ev_13A* e, int f);
 void cArray_cLosRequest_cCollisionModelList_Game_Begin(It_13A* out, void* v);
 void cArray_cLosRequest_cCollisionModelList_Game_End(It_13A* out, void* v);
+#if 0 /* merge_units */
 int cArray_cLosRequest_cCollisionModelList_Game_Iterator_opNe(It_13A* a, It_13A* b);
+#endif /* merge_units */
+int cArray_cLosRequest_cCollisionModelList_Game_Iterator_opNe(Iter* a, Iter* b); /* merge_units */
+namespace mu_func_0013A480 { extern "C" int cArray_cLosRequest_cCollisionModelList_Game_Iterator_opNe(It_13A* a, It_13A* b); } /* merge_units */
+#define cArray_cLosRequest_cCollisionModelList_Game_Iterator_opNe mu_func_0013A480::cArray_cLosRequest_cCollisionModelList_Game_Iterator_opNe /* merge_units */
+
 Rec_13A* cArray_cLosRequest_cCollisionModelList_Game_Iterator_opArrow(It_13A* it);
 unsigned char cLosRequest_cCollisionModelList_Game_IsInUse(Rec_13A* r);
 int cLosManager_cCollisionModelList_Game_GetNewHandle(Self_13A* s);
+#if 0 /* merge_units */
 void cLosRequest_cCollisionModelList_Game_Reset(Rec_13A* r, V4_13A* a, V4_13A* b, int id, void* buf, int d0, int d4, int d8, int dc);
+#endif /* merge_units */
+struct S_A870; /* merge_units */
+struct Q_A870; /* merge_units */
+void cLosRequest_cCollisionModelList_Game_Reset(S_A870* self, Q_A870* a, Q_A870* b, int id, void* buf, int d0, int d4, int d8, int dc); /* merge_units */
+namespace mu_func_0013A480 { extern "C" void cLosRequest_cCollisionModelList_Game_Reset(Rec_13A* r, V4_13A* a, V4_13A* b, int id, void* buf, int d0, int d4, int d8, int dc); } /* merge_units */
+#define cLosRequest_cCollisionModelList_Game_Reset mu_func_0013A480::cLosRequest_cCollisionModelList_Game_Reset /* merge_units */
+
+#if 0 /* merge_units */
 Rec_13A* cArray_cLosRequest_cCollisionModelList_Game_Iterator_opMul(It_13A* it);
+#endif /* merge_units */
+ElemE0* cArray_cLosRequest_cCollisionModelList_Game_Iterator_opMul(ElemE0Iter* it); /* merge_units */
+namespace mu_func_0013A480 { extern "C" Rec_13A* cArray_cLosRequest_cCollisionModelList_Game_Iterator_opMul(It_13A* it); } /* merge_units */
+#define cArray_cLosRequest_cCollisionModelList_Game_Iterator_opMul mu_func_0013A480::cArray_cLosRequest_cCollisionModelList_Game_Iterator_opMul /* merge_units */
+
+#if 0 /* merge_units */
 void cArray_cLosRequest_cCollisionModelList_Game_Iterator_opInc(It_13A* it);
+#endif /* merge_units */
+ElemE0Iter* cArray_cLosRequest_cCollisionModelList_Game_Iterator_opInc(ElemE0Iter* it); /* merge_units */
+namespace mu_func_0013A480 { extern "C" void cArray_cLosRequest_cCollisionModelList_Game_Iterator_opInc(It_13A* it); } /* merge_units */
+#define cArray_cLosRequest_cCollisionModelList_Game_Iterator_opInc mu_func_0013A480::cArray_cLosRequest_cCollisionModelList_Game_Iterator_opInc /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_cLosRequest_cCollisionModelList_GamePtr_push_back(void* list, Rec_13A** v);
+#endif /* merge_units */
+ListPos* std_list_cLosRequest_cCollisionModelList_GamePtr_push_back(void* list, int value); /* merge_units */
+namespace mu_func_0013A480 { extern "C" void std_list_cLosRequest_cCollisionModelList_GamePtr_push_back(void* list, Rec_13A** v); } /* merge_units */
+#define std_list_cLosRequest_cCollisionModelList_GamePtr_push_back mu_func_0013A480::std_list_cLosRequest_cCollisionModelList_GamePtr_push_back /* merge_units */
+
 }
 
 /* inline LosResult storage; its (inlined, otherwise empty) dtor leaves only the this-null check */
@@ -311,6 +344,75 @@ extern "C" int cLosManager_cCollisionModelList_Game_HandleRequest(Self_13A* self
     }
     return 1;
 }
+#undef cArray_cLosRequest_cCollisionModelList_Game_Iterator_opNe /* merge_units */
+#undef cLosRequest_cCollisionModelList_Game_Reset /* merge_units */
+#undef cArray_cLosRequest_cCollisionModelList_Game_Iterator_opMul /* merge_units */
+#undef cArray_cLosRequest_cCollisionModelList_Game_Iterator_opInc /* merge_units */
+#undef std_list_cLosRequest_cCollisionModelList_GamePtr_push_back /* merge_units */
 static inline void merge_flush_func_0013A480(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0013A480 */
+
+/* merge_units: begin func_0013A7F0 */
+#pragma push /* merge_units */
+extern ListPos* std_list_deleter_voidPtr_insert(ListPos* result, void* list, ListPos* pos, int value);
+
+/* push_back on a list whose sentinel node is at +4. */
+ListPos* std_list_cLosRequest_cCollisionModelList_GamePtr_push_back(void* list, int value) {
+    ListPos result;
+    ListPos end;
+
+    end.node = (char*)list + 4;
+    return std_list_deleter_voidPtr_insert(&result, list, &end, value);
+}
+
+int cArray_cLosRequest_cCollisionModelList_Game_Iterator_opNe(Iter* a, Iter* b) {
+    return !(a->p == b->p);
+}
+
+/* Advance an iterator over 0xE0-byte records. */
+ElemE0Iter* cArray_cLosRequest_cCollisionModelList_Game_Iterator_opInc(ElemE0Iter* it) {
+    it->p = it->p + 1;
+    return it;
+}
+
+ElemE0* cArray_cLosRequest_cCollisionModelList_Game_Iterator_opMul(ElemE0Iter* it) {
+    return it->p;
+}
+static inline void merge_flush_func_0013A7F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013A7F0 */
+
+/* merge_units: begin func_0013A870 */
+#pragma push /* merge_units */
+typedef struct Q_A870 { __int128 q; } Q_A870;
+typedef struct S_A870 {
+    Q_A870 a;
+    Q_A870 b;
+    unsigned char on;
+    int id;
+    void* buf;
+    char inl[0xD0 - 0x2C];
+    int d0;
+    int d4;
+    int d8;
+    int dc;
+} S_A870;
+#pragma peephole off
+void cLosRequest_cCollisionModelList_Game_Reset(S_A870* self, Q_A870* a, Q_A870* b, int id, void* buf, int d0, int d4, int d8, int dc)
+{
+    self->a = *a;
+    self->b = *b;
+    self->on = 1;
+    self->id = id;
+    if (buf) asm { .set reorder } /* barrier: keep the empty then-block (b; nop) */ else buf = self->inl + 4;
+    self->buf = buf;
+    self->d0 = d0;
+    self->d4 = d4;
+    self->d8 = d8;
+    self->dc = dc;
+}
+#pragma peephole reset
+static inline void merge_flush_func_0013A870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013A870 */

@@ -1262,8 +1262,6 @@
   "Libs/SFOLib/Source/collision_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetAgencyCell_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineOptions_2": "cwps2-3.0b38",
-  "SFOGame/Source/game_6": "cwps2-3.0b38",
-  "SFOGame/Source/game_12": "cwps2-3.0b38",
   "SFOGame/Source/human_16": "cwps2-3.0b38",
   "SFOGame/Source/human_20": "cwps2-3.0b50",
   "SFOGame/Source/gameConsole": "cwps2-3.0b38",
@@ -1441,5 +1439,6 @@
   "SFOGame/Source/gameCamera_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
-  "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38"
+  "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38",
+  "SFOGame/Source/game_6": "cwps2-3.0b38"
 }

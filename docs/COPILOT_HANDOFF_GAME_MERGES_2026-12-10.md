@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## game parts joined (claude-merge-7)
+
+SFOGame/Source/game: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## GuiSlideShow in fewer files after declaration fixes (claude-merge-7)
 
 GuiSlideShow_NextSlide calls GuiSlideShow_UpdateCurrentSlide with one argument in the

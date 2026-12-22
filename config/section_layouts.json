@@ -4370,14 +4370,6 @@
       "D_004AB8B8"
     ]
   },
-  "SFOGame/Source/game_6": {
-    "merge_data/d_0049ADF0": [
-      "@153"
-    ],
-    "merge_data/d_0049AE00": [
-      "D_0049AE00"
-    ]
-  },
   "SFOGame/Source/human_16": {
     "merge_data/d_0049E960": [
       "D_0049E960"
@@ -4737,6 +4729,14 @@
     "merge_data/d_004B8910": [
       "D_004B8910",
       "@14"
+    ]
+  },
+  "SFOGame/Source/game_6": {
+    "merge_data/d_0049ADF0": [
+      "@153"
+    ],
+    "merge_data/d_0049AE00": [
+      "D_0049AE00"
     ]
   }
 }

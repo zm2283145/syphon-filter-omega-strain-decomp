@@ -1,8 +1,8 @@
 /*
  * USBD.IRX ("USB_driver" 2.4, prints "USB Driver (Version 1.1.0)") - Sony's USB host driver
  * (OHCI) with its built-in hub driver. Hand-written from the disassembly, in address order.
- * All 120 functions are here (eighteenth pass). 111 match linked; the 9 that do not
- * carry a NOT MATCHED note. The source is in address order up to 0x14ec and from there
+ * All 120 functions are here (eighteenth pass). 114 match linked (fifty-sixth pass); the
+ * 6 that do not carry a NOT MATCHED note. The source is in address order up to 0x14ec and from there
  * in the order the functions were written (each comment gives its address).
  * Compiler: Sony's IOP GCC 2.8.1, cc1 -O2 -G0 and no -msoft-float; assembler iop-as -g
  * (retail keeps `lui a0 / addiu a0 / jal printf / nop`).
@@ -2696,9 +2696,11 @@ extern int CpuResumeIntr(int oldstat);
 extern void *AllocSysMemory(int type, unsigned long size, void *addr);
 extern int FreeSysMemory(void *area);
 
-/* 0x03cd0: AllocSysMemory with interrupts off. Declared `inline`: func_05070, the one
-   caller after it in the file, has this code in line (the callers before it call it). */
-inline void *func_03CD0(s32 size)
+/* 0x03cd0: AllocSysMemory with interrupts off. (Until the fifty-sixth pass this was
+   declared `inline` so that func_05070 got the same code in line; func_05070 matches with
+   the three calls written out instead, so the keyword was dropped. The bytes of this
+   function are the same either way.) */
+void *func_03CD0(s32 size)
 {
     int state;
     void *memory;
@@ -3432,12 +3434,15 @@ s32 func_04FBC(void)
    interface number seen last. Only the header is filled here. A descriptor shorter than
    2 bytes or running past `end` ends the walk. Returns 0. Observation: the allocation
    is not checked for failure.
-   NOT MATCHED: 56 words, same size. The empty `case 1:` and `case 5:` are there because
-   retail's switch is a jump table (0x6400: types 1 to 0x21, every other entry going to
-   the loop's end); with three cases the compiler uses compares. Left: retail copies the
-   length into v1 before the table jump and the two size tests subtract 9 from that copy
-   (`addiu v1,v1,-9`), and it keeps the report size in s0 and the record in s1 (here
-   the other way round). Tried: `length >= 9`, a cast on the subtraction. */
+   The empty `case 1:` and `case 5:` are there because retail's switch is a jump table
+   (0x6400: types 1 to 0x21, every other entry going to the loop's end); with three cases
+   the compiler uses compares. Matched in the fifty-sixth pass with three things that
+   each show in the bytes: `rest`, a copy of the length taken before the switch and
+   decreased in place by the two size tests (retail's `move v1,s6` before the table jump
+   and `addiu v1,v1,-9`); the configuration value stored first (retail loads it from its
+   stack slot before the other two stores); and AllocSysMemory's three calls written out
+   here rather than through an inline func_03CD0 (with the inline the size and the record
+   swap s0 / s1). `rest` is a name chosen here. */
 s32 func_05070(Device *device, u8 *desc, u8 *end)
 {
     s32 config = 0;
@@ -3447,6 +3452,7 @@ s32 func_05070(Device *device, u8 *desc, u8 *end)
     s32 i;
     s32 size;
     ReportDesc *report;
+    s32 rest;
 
     device->reports = 0;
     device->reports_last = 0;
@@ -3456,17 +3462,18 @@ s32 func_05070(Device *device, u8 *desc, u8 *end)
             break;
         if (end - desc < length)
             break;
+        rest = length;
         switch (desc[1]) {
         case 1:
             break;
         case 5:
             break;
         case 2:
-            if (length - 9 >= 0)
+            if ((rest -= 9) >= 0)
                 config = desc[5];
             break;
         case 4:
-            if (length - 9 >= 0)
+            if ((rest -= 9) >= 0)
                 interface = desc[2];
             break;
         case 0x21:
@@ -3475,11 +3482,15 @@ s32 func_05070(Device *device, u8 *desc, u8 *end)
                 u8 *d = hid + 6 + i * 3;
 
                 if (d[0] == 0x22) {
+                    int state;
+
                     size = d[1] + (d[2] << 8);
-                    report = func_03CD0(size + 0x14);
+                    CpuSuspendIntr(&state);
+                    report = AllocSysMemory(0, size + 0x14, 0);
+                    CpuResumeIntr(state);
+                    report->config = config;
                     report->interface = interface;
                     report->length = size;
-                    report->config = config;
                     {
                         ReportDesc *last = device->reports_last;
                         report->prev = last;

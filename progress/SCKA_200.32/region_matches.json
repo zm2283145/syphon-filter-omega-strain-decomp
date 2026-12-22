@@ -5991,7 +5991,7 @@
   {
    "name": "cMemCard_GetFilenames",
    "symbol": "cMemCard_GetFilenames",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00433160",
    "us_address": "0x0040D600",
    "size": 140,
@@ -6000,7 +6000,7 @@
   {
    "name": "cMemCard_MakeGameDir",
    "symbol": "cMemCard_MakeGameDir",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00433270",
    "us_address": "0x0040D740",
    "size": 1200,
@@ -6009,7 +6009,7 @@
   {
    "name": "cMemCard_Format",
    "symbol": "cMemCard_Format",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00433720",
    "us_address": "0x0040DB10",
    "size": 156,
@@ -6018,7 +6018,7 @@
   {
    "name": "cMemCard_GetFileSize",
    "symbol": "cMemCard_GetFileSize",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x004337C0",
    "us_address": "0x0040DBB0",
    "size": 208,
@@ -6027,7 +6027,7 @@
   {
    "name": "cMemCard_DeleteFile",
    "symbol": "cMemCard_DeleteFile",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00433890",
    "us_address": "0x0040DC80",
    "size": 312,
@@ -6036,7 +6036,7 @@
   {
    "name": "cMemCard_RenameFile",
    "symbol": "cMemCard_RenameFile",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x004339D0",
    "us_address": "0x0040DDC0",
    "size": 316,
@@ -6045,7 +6045,7 @@
   {
    "name": "cMemCard_LoadFile",
    "symbol": "cMemCard_LoadFile",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00433B10",
    "us_address": "0x0040DF00",
    "size": 408,
@@ -6054,7 +6054,7 @@
   {
    "name": "cMemCard_SaveFile",
    "symbol": "cMemCard_SaveFile",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00433CB0",
    "us_address": "0x0040E090",
    "size": 656,
@@ -6063,7 +6063,7 @@
   {
    "name": "cMemCard_Init",
    "symbol": "cMemCard_Init",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x004340E0",
    "us_address": "0x0040E4C0",
    "size": 292,
@@ -6072,7 +6072,7 @@
   {
    "name": "MemCard_MemCardMain",
    "symbol": "MemCard_MemCardMain",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00434210",
    "us_address": "0x0040E5D0",
    "size": 952,
@@ -6081,7 +6081,7 @@
   {
    "name": "MemCard_MemCardUpdateMan",
    "symbol": "MemCard_MemCardUpdateMan",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x004345D0",
    "us_address": "0x0040E980",
    "size": 352,
@@ -6090,7 +6090,7 @@
   {
    "name": "MemCard_MemCardRenameMan",
    "symbol": "MemCard_MemCardRenameMan",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00434730",
    "us_address": "0x0040EAE0",
    "size": 416,
@@ -6099,7 +6099,7 @@
   {
    "name": "MemCard_MemCardWriteMan",
    "symbol": "MemCard_MemCardWriteMan",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x004348D0",
    "us_address": "0x0040EC80",
    "size": 592,
@@ -6108,7 +6108,7 @@
   {
    "name": "MemCard_MemCardMakeSFO",
    "symbol": "MemCard_MemCardMakeSFO",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00434B20",
    "us_address": "0x0040EED0",
    "size": 200,
@@ -6117,7 +6117,7 @@
   {
    "name": "MemCard_MemCardIdle",
    "symbol": "MemCard_MemCardIdle",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00434BF0",
    "us_address": "0x0040EFA0",
    "size": 504,
@@ -6126,7 +6126,7 @@
   {
    "name": "MemCard_ctor",
    "symbol": "MemCard_ctor",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00434DF0",
    "us_address": "0x0040F190",
    "size": 248,
@@ -6931,12 +6931,6 @@
    "unit": "Libs/SFOLib/Source/MemCard",
    "region_address": "0x00432DD0",
    "size": 160
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/MemCard_3",
-   "region_address": "0x0012F7A0",
-   "size": 120
   },
   {
    "symbol": "__dt__10AllocGuardFv",
@@ -15706,42 +15700,42 @@
   {
    "region_address": "0x004CE510",
    "size": 7,
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "owner": "MemCard_MemCardMain",
    "align": 8
   },
   {
    "region_address": "0x004CE520",
    "size": 40,
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "owner": "MemCard_MemCardMain",
    "align": 16
   },
   {
    "region_address": "0x004CE548",
    "size": 4,
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "owner": "MemCard_MemCardMakeSFO",
    "align": 4
   },
   {
    "region_address": "0x004CE550",
    "size": 2,
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "owner": "MemCard_MemCardIdle",
    "align": 4
   },
   {
    "region_address": "0x004CE558",
    "size": 5,
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "owner": "MemCard_ctor",
    "align": 8
   },
   {
    "region_address": "0x004CE560",
    "size": 31,
-   "unit": "Libs/SFOLib/Source/MemCard_3",
+   "unit": "Libs/SFOLib/Source/MemCard",
    "owner": "MemCard_ctor",
    "align": 16
   },

@@ -1353,14 +1353,17 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard.c",
-  "line": 119,
+  "line": 129,
   "before": [
    "    return o;",
    "}",
    "#undef std_tree_pair_cObjectId_value_compare_dtor /* merge_units */",
+   "static inline void merge_flush_func_0040D360(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0040D360 */",
-   ""
+   "",
+   "/* merge_units: begin func_0040D3C0 */",
+   "#pragma push /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -1371,7 +1374,6 @@
    "typedef struct OIcon { PIcon* p; } OIcon;",
    "extern char D_004BED48[];",
    "int WildcardCompare(char* pat, char* str);",
-   "",
    "static inline int icon_find(PIcon* p, char* key) {",
    "    int i;",
    "    for (i = 0; i < p->count; i++) {",
@@ -1394,20 +1396,15 @@
    "    return ok;",
    "}",
    "#pragma pop",
-   "#endif",
-   ""
+   "#endif"
   ],
   "after": [
-   "/* merge_units: begin func_0040D3C0 */",
-   "#pragma push /* merge_units */",
    "#pragma cplusplus on",
    "",
    "struct Ctx_D3C0 {",
    "    char pad0[0x5A0];"
   ],
   "after_new": [
-   "/* merge_units: begin func_0040D3C0 */",
-   "#pragma push /* merge_units */",
    "#pragma cplusplus on",
    "",
    "struct Ctx_D3C0 {",
@@ -1416,7 +1413,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard.c",
-  "line": 204,
+  "line": 219,
   "before": [
    "#pragma push /* merge_units */",
    "typedef struct CD580 { char pad[0x59F]; unsigned char flag; } CD580;",
@@ -1454,7 +1451,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard.c",
-  "line": 215,
+  "line": 230,
   "before": [
    "        n = 0;",
    "#else",
@@ -1470,19 +1467,23 @@
   "after": [
    "    return n;",
    "}",
+   "static inline void merge_flush_func_0040D580(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0040D580 */"
+   "/* merge_units: end func_0040D580 */",
+   ""
   ],
   "after_new": [
    "    return n;",
    "}",
+   "static inline void merge_flush_func_0040D580(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0040D580 */"
+   "/* merge_units: end func_0040D580 */",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 79,
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 325,
   "before": [
    "extern int g_ProfileLockDepth;",
    "extern int g_TimerAccum;",
@@ -1516,8 +1517,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 178,
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 436,
   "before": [
    "",
    "#pragma push",
@@ -1617,8 +1618,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 322,
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 580,
   "before": [
    "            }",
    "        }",
@@ -1634,23 +1635,23 @@
   "after": [
    "#pragma pop",
    "#undef D_00493C40 /* merge_units */",
+   "#undef MemCard_MemCardMain /* merge_units */",
    "#undef Libc_Strcpy /* merge_units */",
-   "#undef cMemCard_SaveFile /* merge_units */",
-   "static inline void merge_flush_func_0040D740(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef cMemMan_Allocate /* merge_units */",
+   "#undef cMemMan_Deallocate /* merge_units */"
   ],
   "after_new": [
    "#pragma pop",
    "#undef D_00493C40 /* merge_units */",
+   "#undef MemCard_MemCardMain /* merge_units */",
    "#undef Libc_Strcpy /* merge_units */",
-   "#undef cMemCard_SaveFile /* merge_units */",
-   "static inline void merge_flush_func_0040D740(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef cMemMan_Allocate /* merge_units */",
+   "#undef cMemMan_Deallocate /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 1196,
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 1484,
   "before": [
    "        s->sub = 1;",
    "        break;",

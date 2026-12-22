@@ -3861,21 +3861,6 @@
       "D_004E08B8"
     ]
   },
-  "Libs/SFOLib/Source/MemCard_3": {
-    "merge_data/d_00494020": [
-      "D_00494020"
-    ],
-    "merge_data/d_004BED60": [
-      "@642",
-      "@647",
-      "@783"
-    ],
-    "merge_data/d_004BEDA0": [
-      "@822",
-      "@831",
-      "@832"
-    ]
-  },
   "SFOGame/Source/weapon": {
     "merge_data/d_00489C10": [
       "D_00489C10"
@@ -4737,6 +4722,25 @@
     ],
     "merge_data/d_0049AE00": [
       "D_0049AE00"
+    ]
+  },
+  "Libs/SFOLib/Source/MemCard": {
+    "merge_data/d_00494020": [
+      "D_00494020"
+    ],
+    "merge_data/d_004BECC0": [
+      "D_004BECC0",
+      "D_004BECE0"
+    ],
+    "merge_data/d_004BED60": [
+      "@899",
+      "@904",
+      "@1040"
+    ],
+    "merge_data/d_004BEDA0": [
+      "@1079",
+      "@1088",
+      "@1089"
     ]
   }
 }

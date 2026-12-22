@@ -637,7 +637,6 @@
   "Libs/SFOLib/Source/mp_audiodec": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NetObj_5": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/MemCard": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_manager": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget_6": "cwps2-3.0b38",
@@ -1208,7 +1207,6 @@
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
   "SFOGame/Source/weapon": "cwps2-3.0b38",
   "SFOGame/Source/humanLadder": "cwps2-3.0b38",
   "Libs/SFOLib/Source/GobjMan": "cwps2-3.0b38",
@@ -1439,5 +1437,6 @@
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38",
   "SFOGame/Source/game_6": "cwps2-3.0b38",
-  "lib/LargeInt/LargeInt": "ee-gcc2.96-G0"
+  "lib/LargeInt/LargeInt": "ee-gcc2.96-G0",
+  "Libs/SFOLib/Source/MemCard": "cwps2-3.0b38"
 }

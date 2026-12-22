@@ -1,5 +1,13 @@
 # Game source consolidation handoff · December 10, 2026
 
+## MemCard in fewer files after declaration fixes (claude-merge-7)
+
+cMemCard_WaitUntilNotBusy (MemCard_2.c) was matched under the default compiler
+(mwcps2-3.0.3), while the rest of MemCard is built with mw38 (3.0b38). Under mw38 the
+two-element local array made the compiler keep &loc[1] in a saved register across the
+loop; two scalar locals, as in the SDK's sceMc2CheckAsync(int *cmd, int *result),
+give the retail code under mw38 too. merge_units then joined the parts under mw38.
+
 ## LargeInt parts joined (claude-merge-7)
 
 lib/LargeInt: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

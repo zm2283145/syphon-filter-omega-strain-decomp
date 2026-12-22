@@ -13688,7 +13688,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
   "line": 2,
   "before": [
    "/*"
@@ -13697,14 +13697,14 @@
    " * Libs/SFOLib/Source/NetObjectMgr: 1 file, 0042D360"
   ],
   "new": [
-   " * Libs/SFOLib/Source/NetObjectMgr: 15 files, 0042D360-0042EAF0"
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0042D360 */",
+   "/* merge_units: begin func_0042CF30 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -13712,19 +13712,19 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_0042D360 */",
+   "/* merge_units: begin func_0042CF30 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
-  "line": 20,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 290,
   "before": [
-   "extern \"C\" {",
-   "extern RbTree D_005826E0;",
+   "extern char D_005826E0 []; /* merge_units */",
+   "#define D_005826E0 (*(RbTree*)&D_005826E0) /* merge_units */",
+   "",
    "extern unsigned char g_IsMultiplayer;",
    "extern unsigned char D_005721C0;",
-   "cGOBJ* nGobjManager_LookupGOBJ_cObjectIdR(const GobjId* id);",
    "void std_tree_pair_int_value_compare_find_uintR(PendingTransferIterator* result, RbTree* tree, const GobjId* id);"
   ],
   "old": [],
@@ -13734,27 +13734,27 @@
   "after": [
    "PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree);",
    "void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source);",
-   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
-   "int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* message, int flags, short peer);",
    "void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);",
-   "void cNetObjectMgr_TerrainActivation(cGOBJ* object);"
+   "void cNetObjectMgr_TerrainActivation(cGOBJ* object);",
+   "#define std_map_int_cMessagePtr_end mu_func_0042D360::std_map_int_cMessagePtr_end /* merge_units */",
+   ""
   ],
   "after_new": [
    "PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree);",
    "#endif /* merge_units */",
-   "struct Iter; /* merge_units */",
-   "struct Tree; /* merge_units */",
    "void std_map_int_cMessagePtr_end(Iter* out, Tree* t); /* merge_units */",
-   "namespace mu_func_0042D360 { extern \"C\" PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree); } /* merge_units */"
+   "namespace mu_func_0042D360 { extern \"C\" PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree); } /* merge_units */",
+   "#define std_map_int_cMessagePtr_end mu_func_0042D360::std_map_int_cMessagePtr_end /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
-  "line": 22,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 292,
   "before": [
+   "",
    "extern unsigned char g_IsMultiplayer;",
    "extern unsigned char D_005721C0;",
-   "cGOBJ* nGobjManager_LookupGOBJ_cObjectIdR(const GobjId* id);",
    "void std_tree_pair_int_value_compare_find_uintR(PendingTransferIterator* result, RbTree* tree, const GobjId* id);",
    "#if 0 /* merge_units */",
    "PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree);"
@@ -13762,38 +13762,37 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "struct Iter; /* merge_units */",
-   "struct Tree; /* merge_units */",
    "void std_map_int_cMessagePtr_end(Iter* out, Tree* t); /* merge_units */",
    "namespace mu_func_0042D360 { extern \"C\" PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree); } /* merge_units */",
    "#define std_map_int_cMessagePtr_end mu_func_0042D360::std_map_int_cMessagePtr_end /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */"
   ],
   "after": [
    "void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source);",
-   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
-   "int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* message, int flags, short peer);",
-   "void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);",
-   "void cNetObjectMgr_TerrainActivation(cGOBJ* object);",
-   "void cNPCInfoObject_ctor(int* shared);"
+   "#endif /* merge_units */",
+   "Word* cAssocArray_int_cMessagePtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */",
+   "namespace mu_func_0042D360 { extern \"C\" void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source); } /* merge_units */",
+   "#define cAssocArray_int_cMessagePtr_Iterator_ctor mu_func_0042D360::cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
+   ""
   ],
   "after_new": [
    "void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source);",
    "#endif /* merge_units */",
-   "struct Word; /* merge_units */",
    "Word* cAssocArray_int_cMessagePtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */",
    "namespace mu_func_0042D360 { extern \"C\" void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source); } /* merge_units */",
-   "#define cAssocArray_int_cMessagePtr_Iterator_ctor mu_func_0042D360::cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */"
+   "#define cAssocArray_int_cMessagePtr_Iterator_ctor mu_func_0042D360::cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
-  "line": 31,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 300,
   "before": [
-   "void std_map_int_cMessagePtr_end(Iter* out, Tree* t); /* merge_units */",
    "namespace mu_func_0042D360 { extern \"C\" PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree); } /* merge_units */",
    "#define std_map_int_cMessagePtr_end mu_func_0042D360::std_map_int_cMessagePtr_end /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source);"
@@ -13801,39 +13800,40 @@
   "old": [],
   "new": [
    "#endif /* merge_units */",
-   "struct Word; /* merge_units */",
-   "Word* cAssocArray_int_cMessagePtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */",
-   "namespace mu_func_0042D360 { extern \"C\" void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source); } /* merge_units */",
-   "#define cAssocArray_int_cMessagePtr_Iterator_ctor mu_func_0042D360::cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
-   ""
-  ],
-  "after": [
-   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
-   "int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* message, int flags, short peer);",
-   "void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);",
-   "void cNetObjectMgr_TerrainActivation(cGOBJ* object);",
-   "void cNPCInfoObject_ctor(int* shared);",
-   "void* cNPCInfoObject_dtor(void* shared, short flags);"
-  ],
-  "after_new": [
-   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
-   "#if 0 /* merge_units */",
-   "int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* message, int flags, short peer);",
-   "#endif /* merge_units */",
-   "int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, const void* notice, int flags, int peer); /* merge_units */",
-   "namespace mu_func_0042D360 { extern \"C\" int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* message, int flags, short peer); } /* merge_units */"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
-  "line": 38,
-  "before": [
-   "struct Word; /* merge_units */",
    "Word* cAssocArray_int_cMessagePtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */",
    "namespace mu_func_0042D360 { extern \"C\" void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source); } /* merge_units */",
    "#define cAssocArray_int_cMessagePtr_Iterator_ctor mu_func_0042D360::cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
    "",
-   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);"
+   "",
+   "#if 0 /* merge_units */"
+  ],
+  "after": [
+   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
+   "#endif /* merge_units */",
+   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, PendingTransferIterator* position); /* merge_units */",
+   "namespace mu_func_0042D360 { extern \"C\" void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position); } /* merge_units */",
+   "#define std_tree_pair_int_value_compare_erase_tree_6 mu_func_0042D360::std_tree_pair_int_value_compare_erase_tree_6 /* merge_units */",
+   ""
+  ],
+  "after_new": [
+   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
+   "#endif /* merge_units */",
+   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, PendingTransferIterator* position); /* merge_units */",
+   "namespace mu_func_0042D360 { extern \"C\" void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position); } /* merge_units */",
+   "#define std_tree_pair_int_value_compare_erase_tree_6 mu_func_0042D360::std_tree_pair_int_value_compare_erase_tree_6 /* merge_units */",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 313,
+  "before": [
+   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
+   "#endif /* merge_units */",
+   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, PendingTransferIterator* position); /* merge_units */",
+   "namespace mu_func_0042D360 { extern \"C\" void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position); } /* merge_units */",
+   "#define std_tree_pair_int_value_compare_erase_tree_6 mu_func_0042D360::std_tree_pair_int_value_compare_erase_tree_6 /* merge_units */",
+   ""
   ],
   "old": [],
   "new": [
@@ -13857,13 +13857,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
-  "line": 40,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 315,
   "before": [
-   "namespace mu_func_0042D360 { extern \"C\" void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source); } /* merge_units */",
-   "#define cAssocArray_int_cMessagePtr_Iterator_ctor mu_func_0042D360::cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
+   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, PendingTransferIterator* position); /* merge_units */",
+   "namespace mu_func_0042D360 { extern \"C\" void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position); } /* merge_units */",
+   "#define std_tree_pair_int_value_compare_erase_tree_6 mu_func_0042D360::std_tree_pair_int_value_compare_erase_tree_6 /* merge_units */",
    "",
-   "void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);",
    "#if 0 /* merge_units */",
    "int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* message, int flags, short peer);"
   ],
@@ -13876,25 +13876,25 @@
    ""
   ],
   "after": [
+   "",
    "void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);",
    "void cNetObjectMgr_TerrainActivation(cGOBJ* object);",
-   "void cNPCInfoObject_ctor(int* shared);",
-   "void* cNPCInfoObject_dtor(void* shared, short flags);",
    "}",
-   ""
+   "",
+   "static inline PendingTransferController* controller(cGOBJ* object)"
   ],
   "after_new": [
+   "",
    "void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);",
    "void cNetObjectMgr_TerrainActivation(cGOBJ* object);",
-   "void cNPCInfoObject_ctor(int* shared);",
-   "void* cNPCInfoObject_dtor(void* shared, short flags);",
    "}",
-   ""
+   "",
+   "static inline PendingTransferController* controller(cGOBJ* object)"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
-  "line": 143,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 417,
   "before": [
    "                release_message(message, 0x22F);",
    "            }",
@@ -13905,14 +13905,19 @@
   ],
   "old": [],
   "new": [
+   "#undef D_005826E0 /* merge_units */",
    "#undef std_map_int_cMessagePtr_end /* merge_units */",
    "#undef cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
+   "#undef std_tree_pair_int_value_compare_erase_tree_6 /* merge_units */",
    "#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */"
   ],
   "after": [
    "static inline void merge_flush_func_0042D360(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0042D360 */"
+   "/* merge_units: end func_0042D360 */",
+   "",
+   "/* merge_units: begin func_0042D770 */",
+   "#pragma push /* merge_units */"
   ],
   "after_new": [
    "static inline void merge_flush_func_0042D360(void) {} /* merge_units */",
@@ -13924,11 +13929,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_2.c",
-  "line": 149,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 425,
   "before": [
-   "#undef std_map_int_cMessagePtr_end /* merge_units */",
    "#undef cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
+   "#undef std_tree_pair_int_value_compare_erase_tree_6 /* merge_units */",
    "#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */",
    "static inline void merge_flush_func_0042D360(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -13939,14 +13944,6 @@
    "",
    "/* merge_units: begin func_0042D770 */",
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */",
-   "",
-   "#include \"types.h\"",
-   "",
    "/* Iterator copy-assignment. */",
    "Word* cAssocArray_int_cMessagePtr_Iterator_ctor(Word* dst, Word* src) {",
    "    dst->value = src->value;",
@@ -13965,8 +13962,6 @@
    "#pragma push /* merge_units */",
    "#pragma cplusplus on",
    "",
-   "#include \"net_transfer_types.h\"",
-   "",
    "extern \"C\" {",
    "extern RbTree D_00582700;",
    "extern char D_00582730[];",
@@ -13982,12 +13977,14 @@
    "namespace mu_func_0042D790 { extern \"C\" void cMessage_ctor_cMessageNameR(TransferNotice* event, const void* descriptor); } /* merge_units */",
    "#define cMessage_ctor_cMessageNameR mu_func_0042D790::cMessage_ctor_cMessageNameR /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(TransferNotice* event, cGOBJ* object, int flags);",
    "#endif /* merge_units */",
    "void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */",
    "namespace mu_func_0042D790 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(TransferNotice* event, cGOBJ* object, int flags); } /* merge_units */",
    "#define QueueMessage_cMessageR_cSystemP_int mu_func_0042D790::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "",
    "",
    "void* cMessage_dtor(void* event, short flags);",
    "void std_tree_pair_int_value_compare_find_uintR_2(TransferReferenceIterator* result, RbTree* tree, const GobjId* id);",
@@ -13998,12 +13995,14 @@
    "namespace mu_func_0042D790 { extern \"C\" TransferReferenceIterator std_map_int_tNetActivateTerrainObjectPtr_end(RbTree* tree); } /* merge_units */",
    "#define std_map_int_tNetActivateTerrainObjectPtr_end mu_func_0042D790::std_map_int_tNetActivateTerrainObjectPtr_end /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source);",
    "#endif /* merge_units */",
    "Word* cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */",
    "namespace mu_func_0042D790 { extern \"C\" void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source); } /* merge_units */",
    "#define cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor mu_func_0042D790::cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor /* merge_units */",
+   "",
    "",
    "void std_tree_pair_int_value_compare_erase_tree_4(RbTree* tree, TransferReferenceIterator* position);",
    "}",
@@ -14125,18 +14124,18 @@
    "#define std_map_int_tNetObjectPtr_end mu_func_0042DA30::std_map_int_tNetObjectPtr_end /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "TransferObjectIterator* cAssocArray_int_tNetObjectPtr_Iterator_ctor(TransferObjectIterator* result,",
    "                                    const TransferObjectIterator* source);",
    "#endif /* merge_units */",
    "Word* cAssocArray_int_tNetObjectPtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */",
-   "namespace mu_func_0042DA30 { extern \"C\" TransferObjectIterator* cAssocArray_int_tNetObjectPtr_Iterator_ctor(TransferObjectIterator* result,",
-   "                                    const TransferObjectIterator* source); } /* merge_units */",
+   "namespace mu_func_0042DA30 { extern \"C\" TransferObjectIterator* cAssocArray_int_tNetObjectPtr_Iterator_ctor(TransferObjectIterator* result, const TransferObjectIterator* source); } /* merge_units */",
    "#define cAssocArray_int_tNetObjectPtr_Iterator_ctor mu_func_0042DA30::cAssocArray_int_tNetObjectPtr_Iterator_ctor /* merge_units */",
+   "",
    "",
    "int cNPCInfoObject_GetOwner_cObjectIdR(int* shared, const GobjId* id);",
    "int cNPCInfoObject_GetPrevOwner(int* shared, const GobjId* id);",
-   "void cNPCInfoObject_SetOwner_cObjectIdR_int(int* shared, const GobjId* id, int peer);",
    "int NetGetMyClientIndex(int* id, int session);",
    "int cNetObj_GetPlayer(int peer);",
    "void cMessage_ctor_cMessageNameR(void* notice, void* descriptor);",
@@ -14291,11 +14290,13 @@
    "namespace mu_func_0042DF20 { extern \"C\" TransferObjectIterator std_map_int_tNetObjectPtr_end(RbTree* tree); } /* merge_units */",
    "#define std_map_int_tNetObjectPtr_end mu_func_0042DF20::std_map_int_tNetObjectPtr_end /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAssocArray_int_tNetObjectPtr_Iterator_ctor(TransferObjectIterator* result, const TransferObjectIterator& source);",
    "#endif /* merge_units */",
    "namespace mu_func_0042DF20 { extern \"C\" void cAssocArray_int_tNetObjectPtr_Iterator_ctor(TransferObjectIterator* result, const TransferObjectIterator& source); } /* merge_units */",
    "#define cAssocArray_int_tNetObjectPtr_Iterator_ctor mu_func_0042DF20::cAssocArray_int_tNetObjectPtr_Iterator_ctor /* merge_units */",
+   "",
    "",
    "void std_tree_pair_int_value_compare_erase_tree_3(RbTree* tree, TransferObjectIterator* position);",
    "#if 0 /* merge_units */",
@@ -14304,11 +14305,13 @@
    "namespace mu_func_0042DF20 { extern \"C\" TransferReferenceIterator std_map_int_tNetActivateTerrainObjectPtr_end(RbTree* tree); } /* merge_units */",
    "#define std_map_int_tNetActivateTerrainObjectPtr_end mu_func_0042DF20::std_map_int_tNetActivateTerrainObjectPtr_end /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source);",
    "#endif /* merge_units */",
    "namespace mu_func_0042DF20 { extern \"C\" void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source); } /* merge_units */",
    "#define cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor mu_func_0042DF20::cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor /* merge_units */",
+   "",
    "",
    "}",
    "",
@@ -14466,6 +14469,7 @@
    "namespace mu_func_0042E180 { extern \"C\" void std_tree_pair_int_value_compare_insert_one_pairR_2(TransferReferenceInsertResult* result, RbTree* tree, const TransferReferenceValue* value); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_insert_one_pairR_2 mu_func_0042E180::std_tree_pair_int_value_compare_insert_one_pairR_2 /* merge_units */",
    "",
+   "",
    "void cNetObj_SetOwner(int id, int peer);",
    "int cNetObj_GetOwner(int id);",
    "#if 0 /* merge_units */",
@@ -14473,6 +14477,7 @@
    "#endif /* merge_units */",
    "namespace mu_func_0042E180 { extern \"C\" void QueueMessage_cMessageR_cSystemP_int(void* notice, cGOBJ* object, int flags); } /* merge_units */",
    "#define QueueMessage_cMessageR_cSystemP_int mu_func_0042E180::QueueMessage_cMessageR_cSystemP_int /* merge_units */",
+   "",
    "",
    "}",
    "",
@@ -14608,16 +14613,6 @@
    "#pragma push /* merge_units */",
    "#pragma push /* merge_units */",
    "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_0042E6D0 { extern \"C\" TransferObjectIterator std_map_int_tNetObjectPtr_end(RbTree* tree); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define std_map_int_tNetObjectPtr_end mu_func_0042E6D0::std_map_int_tNetObjectPtr_end /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
-   "namespace mu_func_0042E6D0 { extern \"C\" void cAssocArray_int_tNetObjectPtr_Iterator_ctor(TransferObjectIterator* result, const TransferObjectIterator& source); } /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "#define cAssocArray_int_tNetObjectPtr_Iterator_ctor mu_func_0042E6D0::cAssocArray_int_tNetObjectPtr_Iterator_ctor /* merge_units */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on /* merge_units */",
    "namespace mu_func_0042E6D0 { extern \"C\" TransferReferenceIterator std_map_int_tNetActivateTerrainObjectPtr_end(RbTree* tree); } /* merge_units */",
    "#pragma pop /* merge_units */",
    "#define std_map_int_tNetActivateTerrainObjectPtr_end mu_func_0042E6D0::std_map_int_tNetActivateTerrainObjectPtr_end /* merge_units */",
@@ -14626,17 +14621,28 @@
    "namespace mu_func_0042E6D0 { extern \"C\" void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source); } /* merge_units */",
    "#pragma pop /* merge_units */",
    "#define cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor mu_func_0042E6D0::cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_0042E6D0 { extern \"C\" TransferObjectIterator std_map_int_tNetObjectPtr_end(RbTree* tree); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define std_map_int_tNetObjectPtr_end mu_func_0042E6D0::std_map_int_tNetObjectPtr_end /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_0042E6D0 { extern \"C\" void cAssocArray_int_tNetObjectPtr_Iterator_ctor(TransferObjectIterator* result, const TransferObjectIterator& source); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cAssocArray_int_tNetObjectPtr_Iterator_ctor mu_func_0042E6D0::cAssocArray_int_tNetObjectPtr_Iterator_ctor /* merge_units */",
+   "#define D_005826E0 (*(RbTree*)&D_005826E0) /* merge_units */",
    "#pragma cplusplus on",
    "",
    "extern \"C\" {",
    "extern RbTree D_005826C0;",
-   "extern RbTree D_00582720;",
    "#if 0 /* merge_units */",
    "void std_tree_pair_int_value_compare_begin_void_4(TransferObjectIterator* result, RbTree* tree);",
    "#endif /* merge_units */",
    "void std_tree_pair_int_value_compare_begin_void_4(Iter* out, Tree* t); /* merge_units */",
    "namespace mu_func_0042E6D0 { extern \"C\" void std_tree_pair_int_value_compare_begin_void_4(TransferObjectIterator* result, RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_begin_void_4 mu_func_0042E6D0::std_tree_pair_int_value_compare_begin_void_4 /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "PendingTransferIterator std_map_int_cMessagePtr_begin(RbTree* tree);",
@@ -14645,11 +14651,13 @@
    "namespace mu_func_0042E6D0 { extern \"C\" PendingTransferIterator std_map_int_cMessagePtr_begin(RbTree* tree); } /* merge_units */",
    "#define std_map_int_cMessagePtr_begin mu_func_0042E6D0::std_map_int_cMessagePtr_begin /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree);",
    "#endif /* merge_units */",
    "namespace mu_func_0042E6D0 { extern \"C\" PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree); } /* merge_units */",
    "#define std_map_int_cMessagePtr_end mu_func_0042E6D0::std_map_int_cMessagePtr_end /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source);",
@@ -14657,12 +14665,14 @@
    "namespace mu_func_0042E6D0 { extern \"C\" void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source); } /* merge_units */",
    "#define cAssocArray_int_cMessagePtr_Iterator_ctor mu_func_0042E6D0::cAssocArray_int_cMessagePtr_Iterator_ctor /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void std_tree_pair_int_value_compare_begin_void_3(TransferReferenceIterator* result, RbTree* tree);",
    "#endif /* merge_units */",
    "void std_tree_pair_int_value_compare_begin_void_3(Iter* out, Tree* t); /* merge_units */",
    "namespace mu_func_0042E6D0 { extern \"C\" void std_tree_pair_int_value_compare_begin_void_3(TransferReferenceIterator* result, RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_begin_void_3 mu_func_0042E6D0::std_tree_pair_int_value_compare_begin_void_3 /* merge_units */",
+   "",
    "",
    "void std_red_black_tree_1_increment(void* iterator);",
    "void std_tree_pair_int_value_compare_clear_void_2(RbTree* tree);",
@@ -14729,10 +14739,11 @@
    "    std_tree_pair_int_value_compare_clear_void_6(&D_00582700);",
    "    std_tree_pair_int_value_compare_clear_void_5(&D_00582720);",
    "}",
-   "#undef std_map_int_tNetObjectPtr_end /* merge_units */",
-   "#undef cAssocArray_int_tNetObjectPtr_Iterator_ctor /* merge_units */",
    "#undef std_map_int_tNetActivateTerrainObjectPtr_end /* merge_units */",
    "#undef cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor /* merge_units */",
+   "#undef std_map_int_tNetObjectPtr_end /* merge_units */",
+   "#undef cAssocArray_int_tNetObjectPtr_Iterator_ctor /* merge_units */",
+   "#undef D_005826E0 /* merge_units */",
    "#undef std_tree_pair_int_value_compare_begin_void_4 /* merge_units */",
    "#undef std_map_int_cMessagePtr_begin /* merge_units */",
    "#undef std_map_int_cMessagePtr_end /* merge_units */",
@@ -14804,11 +14815,13 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "TransferReferenceIterator std_map_int_tNetActivateTerrainObjectPtr_end(RbTree* tree);",
    "#endif /* merge_units */",
    "namespace mu_func_0042EB20 { extern \"C\" TransferReferenceIterator std_map_int_tNetActivateTerrainObjectPtr_end(RbTree* tree); } /* merge_units */",
    "#define std_map_int_tNetActivateTerrainObjectPtr_end mu_func_0042EB20::std_map_int_tNetActivateTerrainObjectPtr_end /* merge_units */",
+   "",
    "",
    "#if 0 /* merge_units */",
    "void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source);",
@@ -14816,11 +14829,13 @@
    "namespace mu_func_0042EB20 { extern \"C\" void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source); } /* merge_units */",
    "#define cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor mu_func_0042EB20::cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void std_red_black_tree_1_increment(TransferReferenceIterator* position);",
    "#endif /* merge_units */",
    "namespace mu_func_0042EB20 { extern \"C\" void std_red_black_tree_1_increment(TransferReferenceIterator* position); } /* merge_units */",
    "#define std_red_black_tree_1_increment mu_func_0042EB20::std_red_black_tree_1_increment /* merge_units */",
+   "",
    "",
    "void cNetObjectMgr_ProcessTransferTimers(void);",
    "}",
@@ -14971,10 +14986,18 @@
    "#pragma push /* merge_units */",
    "#include \"NetObjectMgr_types.h\"",
    "",
+   "#if 0 /* merge_units */",
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_5(RbTree* tree, void* node);",
+   "#endif /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "struct TransferTreeNode; /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "void std_tree_pair_int_value_compare_destroy_nodeP_5(RbTree* tree, struct TransferTreeNode* node); /* merge_units */",
+   "",
    "",
    "/* Clears the tree: erases all nodes from the root down, then resets the header. */",
-   "void std_tree_pair_int_value_compare_clear_void_2(RbTree* tree) {",
+   "void std_tree_pair_int_value_compare_clear_void_2(RbTree* tree) { extern void std_tree_pair_int_value_compare_destroy_nodeP_5(RbTree* tree, void* node); /* merge_units */",
    "    if (tree->root != 0) {",
    "        std_tree_pair_int_value_compare_destroy_nodeP_5(tree, tree->root);",
    "        tree->count = 0;",
@@ -15026,8 +15049,16 @@
    "",
    "/* merge_units: begin func_0042F240 */",
    "#pragma push /* merge_units */",
+   "#if 0 /* merge_units */",
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_4(RbTree* tree, void* node);",
+   "#endif /* merge_units */",
+   "void std_tree_pair_int_value_compare_destroy_nodeP_4(RbTree* tree, struct TransferTreeNode* node); /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
    "extern void std_tree_pair_short_value_compare_destroy(RbTree* tree, void* node);",
+   "#endif /* merge_units */",
+   "void std_tree_pair_short_value_compare_destroy(); /* merge_units */",
+   "",
    "",
    "/* Clears the tree: erases all nodes from the root down, then resets the header. */",
    "void std_tree_pair_short_value_compare_clear(RbTree* tree) {",
@@ -15040,7 +15071,7 @@
    "}",
    "",
    "/* Clears the tree: erases all nodes from the root down, then resets the header. */",
-   "void std_tree_pair_int_value_compare_clear_void_3(RbTree* tree) {",
+   "void std_tree_pair_int_value_compare_clear_void_3(RbTree* tree) { extern void std_tree_pair_int_value_compare_destroy_nodeP_4(RbTree* tree, void* node); /* merge_units */",
    "    if (tree->root != 0) {",
    "        std_tree_pair_int_value_compare_destroy_nodeP_4(tree, tree->root);",
    "        tree->count = 0;",
@@ -15052,8 +15083,22 @@
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0042F240 */"
   ],
-  "after": [],
-  "after_new": []
+  "after": [
+   "",
+   "/* merge_units: begin std_tree_pair_int_value_compare_erase_tree_6 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "#pragma inline_depth(8)",
+   "#pragma peephole off"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin std_tree_pair_int_value_compare_erase_tree_6 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "#pragma inline_depth(8)",
+   "#pragma peephole off"
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
@@ -390597,10 +390642,10 @@
    "/*"
   ],
   "old": [
-   " * main/NetObjectMgr: 2 files, 0042D0E0-0042D110"
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0"
   ],
   "new": [
-   " * Libs/SFOLib/Source/NetObjectMgr: 5 files, 0042CF30-0042D300"
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -390624,7 +390669,7 @@
   "line": 7,
   "before": [
    "/*",
-   " * Libs/SFOLib/Source/NetObjectMgr: 5 files, 0042CF30-0042D300",
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
@@ -390652,12 +390697,14 @@
    "#define std_map_cString_cConsCommandPtr_begin mu_func_0042CF30::std_map_cString_cConsCommandPtr_begin /* merge_units */",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "TransferTimerIterator std_map_cString_cConsCommandPtr_end_void_2(RbTree* tree);",
    "#endif /* merge_units */",
    "void std_map_cString_cConsCommandPtr_end_void_2(Iter* out, Tree* t); /* merge_units */",
    "namespace mu_func_0042CF30 { extern \"C\" TransferTimerIterator std_map_cString_cConsCommandPtr_end_void_2(RbTree* tree); } /* merge_units */",
    "#define std_map_cString_cConsCommandPtr_end_void_2 mu_func_0042CF30::std_map_cString_cConsCommandPtr_end_void_2 /* merge_units */",
+   "",
    "",
    "",
    "#if 0 /* merge_units */",
@@ -390668,7 +390715,14 @@
    "#define cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor mu_func_0042CF30::cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor /* merge_units */",
    "",
    "",
+   "",
+   "#if 0 /* merge_units */",
    "void std_red_black_tree_1_increment(TransferTimerIterator* position);",
+   "#endif /* merge_units */",
+   "void std_red_black_tree_1_increment(void* iterator); /* merge_units */",
+   "namespace mu_func_0042CF30 { extern \"C\" void std_red_black_tree_1_increment(TransferTimerIterator* position); } /* merge_units */",
+   "#define std_red_black_tree_1_increment mu_func_0042CF30::std_red_black_tree_1_increment /* merge_units */",
+   "",
    "void cNPCInfoObject_ctor(int* shared);",
    "void* cNPCInfoObject_dtor(void* shared, short flags);",
    "cGOBJ* nGobjManager_LookupGOBJ_cObjectIdR(const GobjId* id);",
@@ -390715,6 +390769,7 @@
    "#undef std_map_cString_cConsCommandPtr_begin /* merge_units */",
    "#undef std_map_cString_cConsCommandPtr_end_void_2 /* merge_units */",
    "#undef cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor /* merge_units */",
+   "#undef std_red_black_tree_1_increment /* merge_units */",
    "static inline void merge_flush_func_0042CF30(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0042CF30 */",
@@ -390739,7 +390794,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
-  "line": 119,
+  "line": 129,
   "before": [
    "}",
    "",
@@ -390771,7 +390826,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
-  "line": 127,
+  "line": 137,
   "before": [
    "/* merge_units: end cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor */",
    "",
@@ -390805,7 +390860,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
-  "line": 128,
+  "line": 138,
   "before": [
    "",
    "/* merge_units: begin func_0042D110 */",
@@ -390837,7 +390892,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
-  "line": 132,
+  "line": 142,
   "before": [
    "",
    "extern \"C\" {",
@@ -390857,23 +390912,23 @@
   "after": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(TransferTimerIterator* result, const TransferTimerIterator* source);",
-   "#endif /* merge_units */",
-   "#define cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(a0, a1) ((void)cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */"
+   "#endif /* merge_units */"
   ],
   "after_new": [
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(TransferTimerIterator* result, const TransferTimerIterator* source);",
-   "#endif /* merge_units */",
-   "namespace mu_func_0042D110 { extern \"C\" void cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(TransferTimerIterator* result, const TransferTimerIterator* source); } /* merge_units */"
+   "#endif /* merge_units */"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
-  "line": 140,
+  "line": 151,
   "before": [
    "",
    "",
@@ -390892,28 +390947,28 @@
   "after": [
    "",
    "",
+   "",
    "void std_tree_pair_int_value_compare_erase_tree_5(RbTree* tree, TransferTimerIterator* position);",
    "void std_tree_pair_int_value_compare_insert_one_pairR_4(TransferInsertResult* result, RbTree* tree, const TransferTimerValue* value);",
-   "void printf(char* format, ...);",
-   "}"
+   "void printf(char* format, ...);"
   ],
   "after_new": [
    "",
    "",
+   "",
    "void std_tree_pair_int_value_compare_insert_one_pairR_4(TransferInsertResult* result, RbTree* tree, const TransferTimerValue* value);",
    "void printf(char* format, ...);",
-   "}",
-   ""
+   "}"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
-  "line": 144,
+  "line": 156,
   "before": [
-   "void cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(TransferTimerIterator* result, const TransferTimerIterator* source);",
    "#endif /* merge_units */",
    "namespace mu_func_0042D110 { extern \"C\" void cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(TransferTimerIterator* result, const TransferTimerIterator* source); } /* merge_units */",
    "#define cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor mu_func_0042D110::cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -390940,7 +390995,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
-  "line": 193,
+  "line": 205,
   "before": [
    "    } else {",
    "        node->deadline = retry_threshold() + 45000;",
@@ -390963,23 +391018,23 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/NetObjectMgr: 2 files, 0042F2C0-0042F4D0"
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0"
   ],
   "new": [
-   " * main/NetObjectMgr: 25 files, 0042F2C0-004304F0"
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin std_tree_pair_int_value_compare_erase_tree_6 */",
+   "/* merge_units: begin func_0042CF30 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -390987,13 +391042,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin std_tree_pair_int_value_compare_erase_tree_6 */",
+   "/* merge_units: begin func_0042CF30 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 41,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1599,
   "before": [
    "extern \"C\" void std_tree_pair_int_value_compare_insert_one_pairR_5(PendingTransferInsertResult* result, RbTree* tree,",
    "                             const PendingTransferValue* value)",
@@ -391014,7 +391069,7 @@
    "",
    "/* merge_units: begin std_tree_pair_int_value_compare_clear_void_6 */",
    "#pragma push /* merge_units */",
-   "/*"
+   "#if 0 /* merge_units */"
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
@@ -391022,19 +391077,19 @@
    "",
    "/* merge_units: begin std_tree_pair_int_value_compare_clear_void_6 */",
    "#pragma push /* merge_units */",
-   "/*"
+   "#if 0 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 56,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1605,
   "before": [
-   " * until real names are known.",
-   " */",
+   "static inline void merge_flush_std_tree_pair_int_value_compare_erase_tree_6(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end std_tree_pair_int_value_compare_erase_tree_6 */",
    "",
-   "#include \"types.h\"",
-   "#include \"NetObjectMgr_types.h\"",
-   ""
+   "/* merge_units: begin std_tree_pair_int_value_compare_clear_void_6 */",
+   "#pragma push /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -391045,8 +391100,8 @@
    "",
    "/* Clears the tree: erases all nodes from the root down, then resets the header. */",
    "",
-   "    if (tree->root != 0) {",
-   "        std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);"
+   "",
+   "    if (tree->root != 0) {"
   ],
   "after_new": [
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, void* node);",
@@ -391058,13 +391113,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 58,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1607,
   "before": [
+   "/* merge_units: end std_tree_pair_int_value_compare_erase_tree_6 */",
    "",
-   "#include \"types.h\"",
-   "#include \"NetObjectMgr_types.h\"",
-   "",
+   "/* merge_units: begin std_tree_pair_int_value_compare_clear_void_6 */",
+   "#pragma push /* merge_units */",
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, void* node);"
   ],
@@ -391077,24 +391132,24 @@
   ],
   "after": [
    "",
-   "/* Clears the tree: erases all nodes from the root down, then resets the header. */",
-   "void std_tree_pair_int_value_compare_clear_void_6(RbTree* tree) { extern void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, void* node); /* merge_units */",
-   "    if (tree->root != 0) {",
-   "        std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);",
-   "        tree->count = 0;"
-  ],
-  "after_new": [
    "",
    "/* Clears the tree: erases all nodes from the root down, then resets the header. */",
    "void std_tree_pair_int_value_compare_clear_void_6(RbTree* tree) { extern void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, void* node); /* merge_units */",
    "    if (tree->root != 0) {",
-   "        std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);",
-   "        tree->count = 0;"
+   "        std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);"
+  ],
+  "after_new": [
+   "",
+   "",
+   "/* Clears the tree: erases all nodes from the root down, then resets the header. */",
+   "void std_tree_pair_int_value_compare_clear_void_6(RbTree* tree) { extern void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, void* node); /* merge_units */",
+   "    if (tree->root != 0) {",
+   "        std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 72,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1622,
   "before": [
    "        std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);",
    "        tree->count = 0;",
@@ -391127,8 +391182,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 75,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1625,
   "before": [
    "        tree->leftmost = &tree->root;",
    "    }",
@@ -391182,6 +391237,7 @@
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_7(RbTree* tree, void* node);",
    "#endif /* merge_units */",
    "void std_tree_pair_int_value_compare_destroy_nodeP_7(RbTree* tree, struct TransferTreeNode* node); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -391261,6 +391317,7 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_int_value_compare_alloc_void_4(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_alloc_void_4 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_int_value_compare_alloc_void_4 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAllocator_pair_int_destroy_pairP_6(void* allocator, GobjId* value);",
    "#endif /* merge_units */",
@@ -391268,12 +391325,14 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void cAllocator_pair_int_destroy_pairP_6(void* allocator, GobjId* value); } /* merge_units */",
    "#define cAllocator_pair_int_destroy_pairP_6 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::cAllocator_pair_int_destroy_pairP_6 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void* std_tree_pair_int_value_compare_node_alloc_void_4(RbTree* tree);",
    "#endif /* merge_units */",
    "void* std_tree_pair_int_value_compare_node_alloc_void_4(char* self); /* merge_units */",
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_int_value_compare_node_alloc_void_4(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_node_alloc_void_4 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_int_value_compare_node_alloc_void_4 /* merge_units */",
+   "",
    "",
    "void cAllocator_node_deallocate_nodeP_uint_16(void* allocator, TransferTreeNode* node, int count);",
    "void opDelete_nodeP_int_bool_charP_etc_16(TransferTreeNode* node, int pool, int flags, char* file, int line);",
@@ -391286,6 +391345,7 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_int_value_compare_alloc_void_3(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_alloc_void_3 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_int_value_compare_alloc_void_3 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAllocator_pair_int_destroy_pairP_5(void* allocator, GobjId* value);",
    "#endif /* merge_units */",
@@ -391293,12 +391353,14 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void cAllocator_pair_int_destroy_pairP_5(void* allocator, GobjId* value); } /* merge_units */",
    "#define cAllocator_pair_int_destroy_pairP_5 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::cAllocator_pair_int_destroy_pairP_5 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void* std_tree_pair_int_value_compare_node_alloc_void_3(RbTree* tree);",
    "#endif /* merge_units */",
    "void* std_tree_pair_int_value_compare_node_alloc_void_3(char* self); /* merge_units */",
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_int_value_compare_node_alloc_void_3(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_node_alloc_void_3 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_int_value_compare_node_alloc_void_3 /* merge_units */",
+   "",
    "",
    "void cAllocator_node_deallocate_nodeP_uint_15(void* allocator, TransferTreeNode* node, int count);",
    "void opDelete_nodeP_int_bool_charP_etc_15(TransferTreeNode* node, int pool, int flags, char* file, int line);",
@@ -391311,6 +391373,7 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_short_value_compare_alloc(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_short_value_compare_alloc mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_short_value_compare_alloc /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void std_allocator_pair_short_destroy(void* allocator, GobjId* value);",
    "#endif /* merge_units */",
@@ -391318,12 +391381,14 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void std_allocator_pair_short_destroy(void* allocator, GobjId* value); } /* merge_units */",
    "#define std_allocator_pair_short_destroy mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_allocator_pair_short_destroy /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void* std_tree_pair_short_value_compare_node_alloc(RbTree* tree);",
    "#endif /* merge_units */",
    "void* std_tree_pair_short_value_compare_node_alloc(char* self); /* merge_units */",
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_short_value_compare_node_alloc(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_short_value_compare_node_alloc mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_short_value_compare_node_alloc /* merge_units */",
+   "",
    "",
    "void cAllocator_node_deallocate_nodeP_uint_20(void* allocator, TransferTreeNode* node, int count);",
    "void opDelete_nodeP_int_bool_charP_etc_14(TransferTreeNode* node, int pool, int flags, char* file, int line);",
@@ -391336,6 +391401,7 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_int_value_compare_alloc_void_2(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_alloc_void_2 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_int_value_compare_alloc_void_2 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void cAllocator_pair_int_destroy_pairP_4(void* allocator, GobjId* value);",
    "#endif /* merge_units */",
@@ -391343,12 +391409,14 @@
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void cAllocator_pair_int_destroy_pairP_4(void* allocator, GobjId* value); } /* merge_units */",
    "#define cAllocator_pair_int_destroy_pairP_4 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::cAllocator_pair_int_destroy_pairP_4 /* merge_units */",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void* std_tree_pair_int_value_compare_node_alloc_void_2(RbTree* tree);",
    "#endif /* merge_units */",
    "void* std_tree_pair_int_value_compare_node_alloc_void_2(char* self); /* merge_units */",
    "namespace mu_std_tree_pair_int_value_compare_destroy_nodeP_7 { extern \"C\" void* std_tree_pair_int_value_compare_node_alloc_void_2(RbTree* tree); } /* merge_units */",
    "#define std_tree_pair_int_value_compare_node_alloc_void_2 mu_std_tree_pair_int_value_compare_destroy_nodeP_7::std_tree_pair_int_value_compare_node_alloc_void_2 /* merge_units */",
+   "",
    "",
    "void cAllocator_node_deallocate_nodeP_uint_14(void* allocator, TransferTreeNode* node, int count);",
    "void opDelete_nodeP_int_bool_charP_etc_13(TransferTreeNode* node, int pool, int flags, char* file, int line);",
@@ -391416,23 +391484,23 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
   "line": 2,
   "before": [
    "/*"
   ],
   "old": [
-   " * main/NetObjectMgr: 25 files, 0042F2C0-004304F0"
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0"
   ],
   "new": [
-   " * main/NetObjectMgr: 25 files, 0042F2C0-004304F0"
+   " * Libs/SFOLib/Source/NetObjectMgr: 45 files, 0042CF30-0042F2C0"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin std_tree_pair_int_value_compare_erase_tree_6 */",
+   "/* merge_units: begin func_0042CF30 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -391440,13 +391508,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin std_tree_pair_int_value_compare_erase_tree_6 */",
+   "/* merge_units: begin func_0042CF30 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 334,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1897,
   "before": [
    "#undef std_tree_pair_int_value_compare_alloc_void_2 /* merge_units */",
    "#undef cAllocator_pair_int_destroy_pairP_4 /* merge_units */",
@@ -391479,8 +391547,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 338,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1901,
   "before": [
    "/* merge_units: end std_tree_pair_int_value_compare_destroy_nodeP_7 */",
    "",
@@ -391513,8 +391581,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 339,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1902,
   "before": [
    "",
    "/* merge_units: begin func_004304F0 */",
@@ -391547,8 +391615,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 342,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1905,
   "before": [
    "#pragma cplusplus on",
    "#pragma inline_depth(8)",
@@ -391573,21 +391641,21 @@
    "typedef TransferTreeAllocator<TransferObjectEntry*, D_004BFB78, D_004BFBB8> ObjectAllocator;",
    "",
    "/* Allocate and link an owned-object map node. */",
-   "extern \"C\" ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(",
-   "    RbTree* tree, ObjectAllocator::Node* parent, int left, int first,"
+   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */",
+   "ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3("
   ],
   "after_new": [
    "",
    "typedef TransferTreeAllocator<TransferObjectEntry*, D_004BFB78, D_004BFBB8> ObjectAllocator;",
    "",
    "/* Allocate and link an owned-object map node. */",
-   "extern \"C\" ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(",
-   "    RbTree* tree, ObjectAllocator::Node* parent, int left, int first,"
+   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */",
+   "ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3("
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 345,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1908,
   "before": [
    "#include \"transfer_tree_allocator.h\"",
    "",
@@ -391604,34 +391672,35 @@
    "typedef TransferTreeAllocator<TransferObjectEntry*, D_004BFB78, D_004BFBB8> ObjectAllocator;",
    "",
    "/* Allocate and link an owned-object map node. */",
-   "extern \"C\" ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(",
+   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */",
+   "ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(",
    "    RbTree* tree, ObjectAllocator::Node* parent, int left, int first,",
    "    const ObjectAllocator::Value* value)"
   ],
   "after": [
    "{",
-   "    transfer_tree_erase<D_004BFB98>(tree, &position->node);",
+   "    return ObjectAllocator::insert(tree, parent, left, first, value);",
    "}",
-   "",
-   "#pragma optimization_level 4",
-   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */"
+   "} /* merge_units */",
+   "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 mu_func_004304F0::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
+   ""
   ],
   "after_new": [
    "{",
    "    return ObjectAllocator::insert(tree, parent, left, first, value);",
    "}",
-   "",
-   "/* Release an owned-object node through the caller's allocator context. */",
-   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */"
+   "} /* merge_units */",
+   "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 mu_func_004304F0::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
+   ""
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 352,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1916,
   "before": [
-   "",
    "/* Allocate and link an owned-object map node. */",
-   "extern \"C\" ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(",
+   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */",
+   "ObjectAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3(",
    "    RbTree* tree, ObjectAllocator::Node* parent, int left, int first,",
    "    const ObjectAllocator::Value* value)",
    "{"
@@ -391644,30 +391713,30 @@
   ],
   "after": [
    "}",
+   "} /* merge_units */",
+   "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 mu_func_004304F0::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
    "",
-   "#pragma optimization_level 4",
-   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */",
-   "void opDelete_nodeP_int_bool_charP_etc_13(",
-   ""
+   "",
+   "#pragma optimization_level 4"
   ],
   "after_new": [
    "}",
+   "} /* merge_units */",
+   "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 mu_func_004304F0::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
    "",
-   "/* Release an owned-object node through the caller's allocator context. */",
-   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */",
-   "void opDelete_nodeP_int_bool_charP_etc_13(",
-   "    ObjectAllocator::Node* node, int pool, int flags, char* file, int line)"
+   "",
+   "/* Release an owned-object node through the caller's allocator context. */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 355,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1922,
   "before": [
-   "    RbTree* tree, ObjectAllocator::Node* parent, int left, int first,",
-   "    const ObjectAllocator::Value* value)",
-   "{",
    "    return ObjectAllocator::insert(tree, parent, left, first, value);",
    "}",
+   "} /* merge_units */",
+   "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 mu_func_004304F0::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
+   "",
    ""
   ],
   "old": [
@@ -391688,26 +391757,26 @@
    "#define opDelete_nodeP_int_bool_charP_etc_13 mu_func_004304F0::opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
    "",
    "",
-   "/* Release one owned-object node using the map's allocation metadata. */",
-   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */"
+   "",
+   "/* Release one owned-object node using the map's allocation metadata. */"
   ],
   "after_new": [
    "} /* merge_units */",
    "#define opDelete_nodeP_int_bool_charP_etc_13 mu_func_004304F0::opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
    "",
    "",
-   "/* Release one owned-object node using the map's allocation metadata. */",
-   "namespace mu_func_004304F0 { extern \"C\" /* merge_units */"
+   "",
+   "/* Release one owned-object node using the map's allocation metadata. */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 366,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1934,
   "before": [
-   "    ObjectAllocator::release(node, pool, flags, file, line);",
    "}",
    "} /* merge_units */",
    "#define opDelete_nodeP_int_bool_charP_etc_13 mu_func_004304F0::opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -391738,8 +391807,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 370,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1938,
   "before": [
    "",
    "",
@@ -391759,27 +391828,27 @@
    "}",
    "} /* merge_units */",
    "#define cAllocator_node_deallocate_nodeP_uint_14 mu_func_004304F0::cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
+   "#undef std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
    "#undef opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
-   "#undef cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
-   "static inline void merge_flush_func_0042F510(void) {} /* merge_units */"
+   "#undef cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */"
   ],
   "after_new": [
    "}",
    "} /* merge_units */",
    "#define cAllocator_node_deallocate_nodeP_uint_14 mu_func_004304F0::cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
+   "#undef std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
    "#undef opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
-   "#undef cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
-   "static inline void merge_flush_func_004304F0(void) {} /* merge_units */"
+   "#undef cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 376,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1945,
   "before": [
-   "    ObjectAllocator::deallocate(allocator, node, count);",
    "}",
    "} /* merge_units */",
    "#define cAllocator_node_deallocate_nodeP_uint_14 mu_func_004304F0::cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
+   "#undef std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
    "#undef opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
    "#undef cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */"
   ],
@@ -391807,11 +391876,11 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 378,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1947,
   "before": [
-   "} /* merge_units */",
    "#define cAllocator_node_deallocate_nodeP_uint_14 mu_func_004304F0::cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
+   "#undef std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_3 /* merge_units */",
    "#undef opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
    "#undef cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
    "static inline void merge_flush_func_004304F0(void) {} /* merge_units */",
@@ -391841,8 +391910,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 380,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1949,
   "before": [
    "#undef opDelete_nodeP_int_bool_charP_etc_13 /* merge_units */",
    "#undef cAllocator_node_deallocate_nodeP_uint_14 /* merge_units */",
@@ -391875,8 +391944,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 389,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1958,
   "before": [
    "    return self + 4;",
    "}",
@@ -391907,8 +391976,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 382,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 1951,
   "before": [
    "static inline void merge_flush_func_004304F0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -391951,10 +392020,12 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void* std_tree_pair_short_value_compare_node_alloc_2(void* t);",
    "#endif /* merge_units */",
    "void * std_tree_pair_short_value_compare_node_alloc_2(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -391965,10 +392036,12 @@
    "",
    "",
    "",
+   "",
    "#if 0 /* merge_units */",
    "void std_allocator_node_deallocate(void* a, Node_7E0* n, int count);",
    "#endif /* merge_units */",
    "void std_allocator_node_deallocate(); /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -392066,6 +392139,7 @@
    "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6 mu_std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6 /* merge_units */",
    "",
    "",
+   "",
    "/* Release a pending-message node through the caller's allocator context. */",
    "namespace mu_std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6 { extern \"C\" /* merge_units */",
    "void opDelete_nodeP_int_bool_charP_etc_14(",
@@ -392075,6 +392149,7 @@
    "}",
    "} /* merge_units */",
    "#define opDelete_nodeP_int_bool_charP_etc_14 mu_std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6::opDelete_nodeP_int_bool_charP_etc_14 /* merge_units */",
+   "",
    "",
    "",
    "/* Release one pending-message node using the map's allocation metadata. */",
@@ -392131,6 +392206,7 @@
    "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_4 mu_func_00430D40::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_4 /* merge_units */",
    "",
    "",
+   "",
    "/* Release a reference node through the caller's allocator context. */",
    "namespace mu_func_00430D40 { extern \"C\" /* merge_units */",
    "void opDelete_nodeP_int_bool_charP_etc_15(",
@@ -392140,6 +392216,7 @@
    "}",
    "} /* merge_units */",
    "#define opDelete_nodeP_int_bool_charP_etc_15 mu_func_00430D40::opDelete_nodeP_int_bool_charP_etc_15 /* merge_units */",
+   "",
    "",
    "",
    "/* Release one reference node using the map's allocation metadata. */",
@@ -392196,6 +392273,7 @@
    "#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_5 mu_func_00431030::std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_5 /* merge_units */",
    "",
    "",
+   "",
    "/* Release a timer node through the caller's allocator context. */",
    "namespace mu_func_00431030 { extern \"C\" /* merge_units */",
    "void opDelete_nodeP_int_bool_charP_etc_16(",
@@ -392205,6 +392283,7 @@
    "}",
    "} /* merge_units */",
    "#define opDelete_nodeP_int_bool_charP_etc_16 mu_func_00431030::opDelete_nodeP_int_bool_charP_etc_16 /* merge_units */",
+   "",
    "",
    "",
    "/* Release one timer node using the map's allocation metadata. */",
@@ -392285,6 +392364,7 @@
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_7(R1Tree_313C0* t, void* n);",
    "#endif /* merge_units */",
    "",
+   "",
    "R1Tree_313C0* std_tree_pair_int_value_compare_dtor_void_2(R1Tree_313C0* t, short del)",
    "{ extern void std_tree_pair_int_value_compare_destroy_nodeP_7(R1Tree_313C0* t, void* n); /* merge_units */",
    "    if (t) {",
@@ -392307,6 +392387,7 @@
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_3(R1Tree_00431420* t, void* n);",
    "#endif /* merge_units */",
    "",
+   "",
    "R1Tree_00431420* std_tree_pair_int_value_compare_dtor_void_3(R1Tree_00431420* t, short del)",
    "{ extern void std_tree_pair_int_value_compare_destroy_nodeP_3(R1Tree_00431420* t, void* n); /* merge_units */",
    "    if (t) {",
@@ -392328,6 +392409,7 @@
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_4(R1Tree_00431480* t, void* n);",
    "#endif /* merge_units */",
+   "",
    "",
    "R1Tree_00431480* std_tree_pair_int_value_compare_dtor_void_4(R1Tree_00431480* t, short del)",
    "{ extern void std_tree_pair_int_value_compare_destroy_nodeP_4(R1Tree_00431480* t, void* n); /* merge_units */",
@@ -392362,8 +392444,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 805,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 2387,
   "before": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
@@ -392389,6 +392471,7 @@
    "extern void std_tree_pair_int_value_compare_destroy_nodeP_5(R1Tree_004314E0* t, void* n);",
    "#endif /* merge_units */",
    "",
+   "",
    "R1Tree_004314E0* std_tree_pair_int_value_compare_dtor_void_5(R1Tree_004314E0* t, short del)",
    "{ extern void std_tree_pair_int_value_compare_destroy_nodeP_5(R1Tree_004314E0* t, void* n); /* merge_units */",
    "    if (t) {",
@@ -392411,6 +392494,7 @@
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_int_value_compare_dtor_void_2(R1Tree_00431540* t, short del);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -392444,6 +392528,7 @@
    "",
    "",
    "",
+   "",
    "R1Own_004315A0* cAssocArray_int_tNetActivateTerrainObjectPtr_dtor(R1Own_004315A0* o, short del)",
    "{ extern void std_tree_pair_int_value_compare_dtor_void_3(R1Tree_004315A0* t, short del); /* merge_units */",
    "    if (o) {",
@@ -392467,6 +392552,7 @@
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_int_value_compare_dtor_void_4(R1Tree_00431600* t, short del);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "",
@@ -392496,6 +392582,7 @@
    "#if 0 /* merge_units */",
    "extern void std_tree_pair_short_value_compare_destroy(R1Tree_31660* t, void* n);",
    "#endif /* merge_units */",
+   "",
    "",
    "",
    "static inline void R1TreeDtor_31660(R1Tree_31660* t)",
@@ -392530,8 +392617,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 935,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 2522,
   "before": [
    "        R1Tree_31660* t = &o->tree;",
    "        if (t)",
@@ -392562,8 +392649,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 937,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 2524,
   "before": [
    "            R1TreeDtor_31660(t);",
    "        if (del > 0)",
@@ -392591,8 +392678,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/NetObjectMgr_3.c",
-  "line": 940,
+  "file": "src/Libs/SFOLib/Source/NetObjectMgr.c",
+  "line": 2527,
   "before": [
    "    }",
    "    return o;",

@@ -113,6 +113,7 @@
 | lib_rt_xmlparse | 268 | 202 | 66 | 517 | 249 |
 | SFOGame_Source_ai | 268 | 202 | 66 | 513 | 245 |
 | lib_libc | 268 | 202 | 66 | 513 | 245 |
+| Libs_SFOLib_Source_NetObjectMgr (2) | 268 | 203 | 65 | 511 | 243 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -120,14 +121,14 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 ## Newly in one source file
 
-`fstream`, `gameobj`, `GenInfoObject`, `globalization`, `guiCanvas`, `guiInterfaceDecorator`, `guiTextListWidget`, `joystick`, `lights`, `mem`, `scriptBase`, `shadows`, `specfx`, `vu0man`, `xdrawprim`, `SFOLobby_Lobby`, `SFOLobby_Main`, `GuiMissionStatList`, `AgentData`, `backpack`, `bullet`, `frontCharacter`, `gameCanvas`, `gameSound`, `Generator`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentCreate`, `GuiAgentInfo`, `GuiAgentLoad`, `GuiAgentModify`, `GuiCommandCenter`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiEquipmentModify`, `GuiEquipmentSetup`, `GuiGameOptions`, `GuiKeyboard`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionList`, `GuiMissionLobbyScreen`, `GuiMissionSetup`, `GuiMissionStatistics`, `GuiNetAgencyCell`, `GuiNetContacts`, `GuiNetJoinMission`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineConnect`, `GuiOnlineOfflineSelect`, `GuiOnlineOptions`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `GuiSubTitleDisplay`, `GuiTitleScreen`, `GuiWeaponDisplay`, `hud`, `hud_netlobby`, `hud_weapon`, `inventory`, `Loader`, `machine`, `map`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `NetNPC`, `pickup_menu`, `playerCamera`, `tank`, `targetManager`, `taser`, `message`, `GuiSaveAgentWidget`, `GuiEndGameStatistics`, `guiMLTextWidget`, `humanLadder`, `gameCanvas`, `NetMsgThrottle`, `WeaponVisChangeMsg`, `playerControls`, `guiManager`, `DME`, `materialProperties`, `gameConsole`, `mp_vobuf`, `NetLabelMsg`, `GuiEndGameStatistics`, `SFOLobby_Mission`, `SFOLobby_Account`.
+`fstream`, `gameobj`, `GenInfoObject`, `globalization`, `guiCanvas`, `guiInterfaceDecorator`, `guiTextListWidget`, `joystick`, `lights`, `mem`, `scriptBase`, `shadows`, `specfx`, `vu0man`, `xdrawprim`, `SFOLobby_Lobby`, `SFOLobby_Main`, `GuiMissionStatList`, `AgentData`, `backpack`, `bullet`, `frontCharacter`, `gameCanvas`, `gameSound`, `Generator`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentCreate`, `GuiAgentInfo`, `GuiAgentLoad`, `GuiAgentModify`, `GuiCommandCenter`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiEquipmentModify`, `GuiEquipmentSetup`, `GuiGameOptions`, `GuiKeyboard`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionList`, `GuiMissionLobbyScreen`, `GuiMissionSetup`, `GuiMissionStatistics`, `GuiNetAgencyCell`, `GuiNetContacts`, `GuiNetJoinMission`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineConnect`, `GuiOnlineOfflineSelect`, `GuiOnlineOptions`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `GuiSubTitleDisplay`, `GuiTitleScreen`, `GuiWeaponDisplay`, `hud`, `hud_netlobby`, `hud_weapon`, `inventory`, `Loader`, `machine`, `map`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `NetNPC`, `pickup_menu`, `playerCamera`, `tank`, `targetManager`, `taser`, `message`, `GuiSaveAgentWidget`, `GuiEndGameStatistics`, `guiMLTextWidget`, `humanLadder`, `gameCanvas`, `NetMsgThrottle`, `WeaponVisChangeMsg`, `playerControls`, `guiManager`, `DME`, `materialProperties`, `gameConsole`, `mp_vobuf`, `NetLabelMsg`, `GuiEndGameStatistics`, `SFOLobby_Mission`, `SFOLobby_Account`, `NetObjectMgr`.
 
 ## By source area
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 113 | 39 | 333 |
-| SFOLib | 75 | 25 | 161 |
+| SFOLib | 76 | 24 | 159 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -135,9 +136,9 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 202 |
+| 1 | 203 |
 | 2 | 23 |
-| 3 | 16 |
+| 3 | 15 |
 | 4–5 | 13 |
 | 6–9 | 7 |
 | 10 or more | 7 |
@@ -180,7 +181,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/MemCard` | 4 | 3 |
 | `Libs/SFOLib/Source/mp_videodec` | 3 | 3 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 3 |
-| `Libs/SFOLib/Source/NetObjectMgr` | 4 | 3 |
 | `Libs/SFOLib/Source/particle` | 9 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
 | `Libs/SFOLib/Source/text` | 4 | 3 |
@@ -271,6 +271,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/mp_vibuf` | 1 | `src/Libs/SFOLib/Source/mp_vibuf.c` |
 | `Libs/SFOLib/Source/mp_vobuf` | 1 | `src/Libs/SFOLib/Source/mp_vobuf.c` |
 | `Libs/SFOLib/Source/nellymoser_wrapper` | 1 | `src/Libs/SFOLib/Source/nellymoser_wrapper.c` |
+| `Libs/SFOLib/Source/NetObjectMgr` | 4 | `src/Libs/SFOLib/Source/NetObjectMgr.c` |
 | `Libs/SFOLib/Source/NetPlayGameMsg` | 1 | `src/Libs/SFOLib/Source/NetPlayGameMsg.c` |
 | `Libs/SFOLib/Source/NetSetGobjMsg` | 1 | `src/Libs/SFOLib/Source/NetSetGobjMsg.c` |
 | `Libs/SFOLib/Source/NetTerrainActivation` | 1 | `src/Libs/SFOLib/Source/NetTerrainActivation.c` |
@@ -524,12 +525,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/Libs/SFOLib/Source/NetObj.c`
 - `src/Libs/SFOLib/Source/NetObj_5.c`
 - `src/Libs/SFOLib/Source/NetObj_2.c`
-
-### Libs/SFOLib/Source/NetObjectMgr
-
-- `src/Libs/SFOLib/Source/NetObjectMgr.c`
-- `src/Libs/SFOLib/Source/NetObjectMgr_2.c`
-- `src/Libs/SFOLib/Source/NetObjectMgr_3.c`
 
 ### Libs/SFOLib/Source/NPCInfoObject
 

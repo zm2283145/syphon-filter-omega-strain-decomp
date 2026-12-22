@@ -1021,7 +1021,6 @@
   "SFOGame/Source/gameSound_msg": "cwps2-3.0b38",
   "SFOGame/Source/game_5": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b50",
-  "Libs/SFOLib/Source/NetObjectMgr_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiZeusShell": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiSliderWidget": "cwps2-3.0b38",
   "Libs/SFOLib/Source/system": "cwps2-3.0b38",
@@ -1039,7 +1038,6 @@
   "SFOGame/Source/WaterFx_2": "cwps2-3.0b38",
   "lib/medius/medius_112": "ee-gcc2.96",
   "Libs/SFOLib/Source/animtexman": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObjectMgr_2": "cwps2-3.0b38",
   "SFOGame/Source/game_9": "cwps2-3.0b38",
   "SFOGame/Source/path_3": "cwps2-3.0b38",
   "SFOGame/Source/human_8": "cwps2-3.0b38",
@@ -1278,7 +1276,6 @@
   "SFOGame/Source/GuiStartMenu_3": "cwps2-3.0b38",
   "SFOGame/Source/WaterFx": "cwps2-3.0b38",
   "Libs/SFOLib/Source/interface_model_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38",
   "SFOGame/Source/hudTargets": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_2": "cwps2-3.0b38",
@@ -1469,5 +1466,6 @@
   "SFOGame/Source/ai_6": "cwps2-3.0b38",
   "lib/libc/libc_7": "ee-gcc2.96-G0",
   "lib/libc/libc_8": "ee-gcc2.96-G0",
-  "lib/libc/libc_13": "ee-gcc2.96-G0"
+  "lib/libc/libc_13": "ee-gcc2.96-G0",
+  "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38"
 }

@@ -59,7 +59,7 @@ extern char ee_client[0x24];            /* @0x6420 ee_client */
 extern void *ee_client_server;          /* @0x6444 ee_client_server: the client's server field */
 extern u32 ee_buffer[0x402];            /* @0x6448 ee_buffer */
 
-void *rpc_dispatch(int fno, void *buf, int size);  /* @0x3c0 rpc_dispatch (not written yet) */
+void *rpc_dispatch(int fno, void *buf, int size);
 void netcnfif_cleanup(void);
 
 /* @0x00000 usage */
@@ -170,6 +170,249 @@ int _start(int argc, char **argv)
 /* @0x003b8 netcnfif_nop: all four exports of the "netcnfif" library */
 void netcnfif_nop(void)
 {
+}
+
+/* NETCNF's types (names as Sony's netcnf.h; only the fields this module uses). */
+typedef struct sceNetCnfList { int type; int stat; char sys_name[256]; char usr_name[256]; } sceNetCnfList_t;
+typedef struct sceNetCnfInterface {
+    int type;
+    u8 *vendor, *product, *location;
+    u8 dhcp;
+    u8 *dhcp_host_name;
+    u8 dhcp_host_name_null_terminated, dhcp_release_on_stop;
+    u8 *address, *netmask, *chat_additional;
+    int redial_count, redial_interval;
+    u8 *outside_number, *outside_delay;
+    u8 *phone_numbers[10];
+    u8 pad1[0x12e - 0x60];
+    u8 pppoe;                           /* 0x12e */
+} sceNetCnfInterface_t;
+typedef struct sceNetCnfPair {
+    struct sceNetCnfPair *forw, *back;
+    u8 *display_name, *attach_ifc, *attach_dev;
+    sceNetCnfInterface_t *ifc, *dev;
+} sceNetCnfPair_t;
+typedef struct sceNetCnfRoot { sceNetCnfPair_t *pair_head, *pair_tail; } sceNetCnfRoot_t;
+typedef struct sceNetCnfEnv {
+    char *dir_name, *arg_fname;
+    void *mem_base, *mem_ptr, *mem_last;
+    int req;
+    sceNetCnfRoot_t *root;
+} sceNetCnfEnv_t;
+typedef struct sceNetCnfCallback {
+    int type;
+    int (*open)(const char *, const char *, int, int, int *);
+    int (*read)(int, const char *, const char *, void *, int, int);
+    int (*close)(int);
+} sceNetCnfCallback_t;
+
+/* The RPC argument block (Sony's sceNetcnfifArg). */
+typedef struct sceNetcnfifArg {
+    int data, f_no_decode, type, addr;
+    char fname[256], usr_name[256], new_usr_name[256];
+} sceNetcnfifArg_t;
+typedef struct sceNetcnfifList { int type; int stat; char sys_name[256]; char usr_name[256]; int padding[14]; } sceNetcnfifList_t;
+
+extern void *AllocSysMemory(int, int, void *);
+extern int sceNetCnfGetCount(char *, int);
+extern int sceNetCnfGetList(char *, int, sceNetCnfList_t *);
+extern int sceNetCnfLoadEntry(char *, int, char *, sceNetCnfEnv_t *);
+extern int sceNetCnfAddEntry(char *, int, char *, sceNetCnfEnv_t *);
+extern int sceNetCnfEditEntry(char *, int, char *, char *, sceNetCnfEnv_t *);
+extern int sceNetCnfDeleteEntry(char *, int, char *);
+extern int sceNetCnfSetLatestEntry(char *, int, char *);
+extern int sceNetCnfDeleteAll(char *);
+extern int sceNetCnfCheckCapacity(char *);
+extern int sceNetCnfConvA2S(char *, char *, int);
+extern int sceNetCnfCheckSpecialProvider(char *, int, char *, sceNetCnfEnv_t *);
+extern void sceNetCnfSetCallback(sceNetCnfCallback_t *);
+
+extern sceNetCnfEnv_t env;              /* @0x3450 env */
+extern char ifdata[0x1340];             /* @0x3cc0 ifdata: the sceNetcnfifData exchanged with the EE */
+extern char at_buf[0x100];              /* @0x5000 at_buf */
+
+void env_init(sceNetCnfEnv_t *e, void *mem, int size, int f_no_decode);  /* @0x00e60 env_init */
+void data_init(void *data);             /* @0x00b70 data_init */
+int env_to_data(void *data, sceNetCnfEnv_t *e, int type);   /* @0x016c8 env_to_data */
+int data_to_env(sceNetCnfEnv_t *e, void *data, int type);   /* @0x02284 data_to_env */
+int ee_callback_open(const char *, const char *, int, int, int *);      /* @0x02464 ee_callback_open */
+int ee_callback_read(int, const char *, const char *, void *, int, int); /* @0x02558 ee_callback_read */
+u32 send_to_ee(void *src, void *dest, int size);
+int dma_busy(u32 id);
+void bind_ee(void);
+u32 ee_callback_close(u32 fd);
+
+/* NOT MATCHED (thirteenth network pass): 2 words differ, both assembler output in case 101
+ * (ALLOC_WORKAREA), everything else (jump table, register use, block order) is retail's:
+ * retail has no load-delay nop between `lw v0,0(s2)` and the `heap_size` store, and retail's
+ * assembler moved the store half (`sw v0,%lo(heap_mem)(at)`) into CpuResumeIntr's delay slot.
+ * iop-as here inserts the nop and never fills a delay slot with half of a $at macro (tried with
+ * -G0/-G8, -O0..-O2, data defined or extern). Same family as send_to_ee below. With those two
+ * words removed every later word lines up. An unverified reading until it matches. */
+/* RPC server 0x80001101 (SCE_NETCNFIF_INTERFACE): fno as Sony's netcnfif.h; the buffer is a
+ * sceNetcnfifArg, the result goes back in its first word. Names of the helpers are readings. */
+/* @0x003c0 rpc_dispatch */
+void *rpc_dispatch(int fno, void *buf, int size)
+{
+    sceNetcnfifArg_t *a = buf;
+    sceNetCnfCallback_t cb;
+    sceNetCnfList_t *list;
+    sceNetcnfifList_t *out;
+    sceNetCnfInterface_t *ifc;
+    int r = 0;
+    int s, i, n;
+    u32 id;
+
+    switch (fno) {
+    case 0:     /* SCE_NETCNFIF_GET_COUNT */
+        r = sceNetCnfGetCount(a->fname, a->type);
+        break;
+    case 1:     /* SCE_NETCNFIF_GET_LIST */
+        r = sceNetCnfGetCount(a->fname, a->type);
+        if (r < 0)
+            break;
+        CpuSuspendIntr(&s);
+        list = AllocSysMemory(0, r * sizeof(sceNetCnfList_t), 0);
+        if (list == 0) {
+            CpuResumeIntr(s);
+            r = -2;
+            break;
+        }
+        out = AllocSysMemory(0, a->data * sizeof(sceNetcnfifList_t), 0);
+        if (out == 0) {
+            FreeSysMemory(list);
+            CpuResumeIntr(s);
+            r = -2;
+            break;
+        }
+        CpuResumeIntr(s);
+        r = sceNetCnfGetList(a->fname, a->type, list);
+        if (r < 0) {
+            /* the clean-up written out twice: gcc merges the tails, and only this copy keeps
+             * &s in a register (s5), as retail does */
+            CpuSuspendIntr(&s);
+            FreeSysMemory(list);
+            FreeSysMemory(out);
+            CpuResumeIntr(s);
+            break;
+        }
+        for (i = 0; i < a->data; i++) {
+            if (i >= r)
+                break;
+            *(sceNetCnfList_t *)&out[i] = list[i];
+        }
+        id = send_to_ee(out, (void *)a->addr, a->data * sizeof(sceNetcnfifList_t));
+        while (dma_busy(id))
+            ;
+        CpuSuspendIntr(&s);
+        FreeSysMemory(list);
+        FreeSysMemory(out);
+        CpuResumeIntr(s);
+        break;
+    case 2:     /* SCE_NETCNFIF_LOAD_ENTRY */
+        env_init(&env, heap_mem, heap_size, a->f_no_decode);
+        r = sceNetCnfLoadEntry(a->fname, a->type, a->usr_name, &env);
+        if (r < 0)
+            break;
+        data_init(ifdata);
+        r = env_to_data(ifdata, &env, a->type);
+        if (r < 0)
+            break;
+        id = send_to_ee(ifdata, (void *)a->addr, 0x1340);
+        while (dma_busy(id))
+            ;
+        break;
+    case 3:     /* SCE_NETCNFIF_ADD_ENTRY */
+        env_init(&env, heap_mem, heap_size, a->f_no_decode);
+        r = data_to_env(&env, ifdata, a->type);
+        if (r < 0)
+            break;
+        r = sceNetCnfAddEntry(a->fname, a->type, a->usr_name, &env);
+        break;
+    case 4:     /* SCE_NETCNFIF_EDIT_ENTRY */
+        env_init(&env, heap_mem, heap_size, a->f_no_decode);
+        r = sceNetCnfLoadEntry(a->fname, a->type, a->usr_name, &env);
+        if (r < 0)
+            break;
+        env.mem_base = env.mem_ptr = (void *)(((int)env.mem_ptr + 3) & ~3);
+        r = data_to_env(&env, ifdata, a->type);
+        if (r < 0)
+            break;
+        r = sceNetCnfEditEntry(a->fname, a->type, a->usr_name, a->new_usr_name, &env);
+        break;
+    case 5:     /* SCE_NETCNFIF_DELETE_ENTRY */
+        r = sceNetCnfDeleteEntry(a->fname, a->type, a->usr_name);
+        break;
+    case 6:     /* SCE_NETCNFIF_SET_LATEST_ENTRY */
+        r = sceNetCnfSetLatestEntry(a->fname, a->type, a->usr_name);
+        break;
+    case 7:     /* SCE_NETCNFIF_DELETE_ALL */
+        r = sceNetCnfDeleteAll(a->fname);
+        break;
+    case 8:     /* SCE_NETCNFIF_CHECK_CAPACITY */
+        r = sceNetCnfCheckCapacity(a->fname);
+        break;
+    case 9:     /* SCE_NETCNFIF_CHECK_ADDITIONAL_AT */
+        r = sceNetCnfConvA2S(a->fname, at_buf, 0x100);
+        break;
+    case 10:    /* SCE_NETCNFIF_CHECK_SPECIAL_PROVIDER */
+        env_init(&env, heap_mem, heap_size, a->f_no_decode);
+        r = sceNetCnfCheckSpecialProvider(a->fname, a->type, a->usr_name, &env);
+        break;
+    case 100:   /* SCE_NETCNFIF_GET_ADDR */
+        a->addr = (int)ifdata;
+        break;
+    case 11:    /* SCE_NETCNFIF_CALLBACK */
+        cb.type = a->type;
+        cb.open = ee_callback_open;
+        cb.read = ee_callback_read;
+        cb.close = (int (*)(int))ee_callback_close;
+        bind_ee();
+        sceNetCnfSetCallback(&cb);
+        break;
+    case 15:    /* SCE_NETCNFIF_CALLBACK_END */
+        sceNetCnfSetCallback(0);
+        break;
+    case 101:   /* SCE_NETCNFIF_ALLOC_WORKAREA */
+        if (heap_mem != 0)
+            break;
+        heap_size = a->data;
+        CpuSuspendIntr(&s);
+        heap_mem = AllocSysMemory(0, heap_size, 0);
+        CpuResumeIntr(s);
+        if (heap_mem == 0)
+            r = -2;
+        break;
+    case 102:   /* SCE_NETCNFIF_FREE_WORKAREA */
+        if (heap_mem != 0) {
+            CpuSuspendIntr(&s);
+            FreeSysMemory(heap_mem);
+            CpuResumeIntr(s);
+        }
+        heap_size = 0;
+        heap_mem = 0;
+        break;
+    case 103:   /* SCE_NETCNFIF_SET_ENV */
+        env_init(&env, heap_mem, heap_size, a->f_no_decode);
+        r = data_to_env(&env, ifdata, a->type);
+        if (r < 0)
+            break;
+        if (env.root != 0 && env.root->pair_head != 0 && (ifc = env.root->pair_head->ifc) != 0) {
+            n = 0;
+            /* redial_count = (phone numbers set among the first three) - 1; the redundant
+             * `i >= 0` is in retail (bltz) */
+            for (i = 0; i < 10; i++)
+                if (ifc->phone_numbers[i] != 0 && i < 3 && i >= 0)
+                    n++;
+            env.root->pair_head->ifc->redial_count = n - 1;
+            if (env.root->pair_head->ifc->pppoe != 1 && env.root->pair_head->ifc->type != 2)
+                env.root->pair_head->ifc->type = env.root->pair_head->dev->type;
+        }
+        a->addr = (int)&env;
+        break;
+    }
+    a->data = r;
+    return buf;
 }
 
 /* @0x00af4 netcnfif_cleanup: frees the work memory and removes the RPC server */

@@ -256,20 +256,30 @@ SysmemData *GetSysmemInternalData(void)
    for is split: the rest goes into a new descriptor right after it, and the descriptors
    that follow move one place down the chain to make room, until a free descriptor (size
    0) has been overwritten.
-   NOT MATCHED (1088 bytes against 1020, thirty-second pass). What the retail layout
-   shows: there is only one copy of that move loop for modes 1 and 0 (mode 1 jumps into
-   it after "b = b->next", the walk pointer being b itself), mode 0 makes its own
-   whole-block test and jumps into the shared "take all" and "take the bottom" code, and
-   mode 2 has a second copy of the loop. Written with labels for those shared tails
-   (tried, not kept) it is 1024 bytes with the blocks in another order; this plain
-   version is kept until a spelling matches. */
+   NOT MATCHED: retail's size (1020 bytes) and block layout (fifty-second pass; was 1088
+   bytes). What gives retail's layout: one copy of the move loop shared by modes 0 and 1
+   and the bottom split, entered at its test (mode 1 and mode 0 jump there after their
+   own "b = b->next", label `shift`; the walk pointer is b itself), mode 0 and mode 1
+   with their own whole-block test and take-all code (which the compiler merges with
+   the common one), and mode 2's body inside `if (!(address & 0xff))` with its
+   `return 0` after it. Left (unlinked listing): (1) mode 1's "b = b->next" is merged
+   into the bottom split's copy here, so mode 1 jumps one instruction earlier (retail:
+   its own `lw t0,0(t0)`, then `j` to the loop test with `sll a2` in the slot); (2) the
+   mode 2 return-0 paths: retail branches straight to the epilogue with `move v0,zero`
+   in each delay slot, here the walk's `unit < b->addr` test and the alignment test
+   reach a `j` / `move v0,zero` block of their own (2 words) and the walk test's slot
+   holds the next instruction. Tried without the label (each mode its own loop: 1088,
+   1116 bytes), the loop as a `for` at the label (no change), mode 0 jumping to a
+   `take_bottom` label (1024 bytes: the bottom code then reloads the block word), a
+   `take_all` label (reloads), the alignment test after `unit = ...`, the mode 2 returns
+   as `goto fail` with `fail: return 0;` at the end (1024 bytes), `default:` before
+   `case 2:` (no change). */
 static void *func_00580(s32 mode, u32 size, void *address)
 {
     MemBlock rest;
     MemBlock moved;
     MemBlock *b;
     MemBlock *found;
-    MemBlock *p;
     MemBlock *next;
     u32 units;
     u32 unit;
@@ -288,7 +298,18 @@ static void *func_00580(s32 mode, u32 size, void *address)
         }
         if (b == 0)
             return 0;
-        break;
+        if (b->size == units) {
+            b->used = 1;
+            return (void *)(b->addr << 8);
+        }
+        result = (void *)(b->addr << 8);
+        rest = *b;
+        b->used = 1;
+        b->size = units;
+        rest.addr += units;
+        rest.size -= units;
+        b = b->next;
+        goto shift;
     case 1:
         found = 0;
         for (b = &sysmem.table->block[0]; b != 0; b = b->next) {
@@ -308,44 +329,40 @@ static void *func_00580(s32 mode, u32 size, void *address)
         rest.size = units;
         rest.used = 1;
         result = (void *)(rest.addr << 8);
-        for (p = b->next; rest.size > 0; p = p->next) {
-            moved = *p;
-            *p = rest;
-            p->next = moved.next;
-            rest = moved;
-        }
-        return result;
+        b = b->next;
+        goto shift;
     case 2:
-        if ((u32)address & 0xff)
-            return 0;
-        unit = (u32)address >> 8;
-        end = unit + units;
-        for (b = &sysmem.table->block[0]; ; b = b->next) {
-            if (b == 0)
-                return 0;
-            if (unit < b->addr)
-                return 0;
-            if (!b->used && b->addr + b->size >= end)
-                break;
-        }
-        if (b->addr < unit) {
-            /* cut the block at `address`; the part from there on gets a descriptor */
-            extra = b->addr + b->size - unit;
-            b->size -= extra;
-            rest.addr = b->addr + b->size;
-            rest.size = extra;
-            rest.used = 0;
-            rest.spare = 0;
-            next = b->next;
-            for (p = next; rest.size > 0; p = p->next) {
-                moved = *p;
-                *p = rest;
-                p->next = moved.next;
-                rest = moved;
+        if (!((u32)address & 0xff)) {
+            unit = (u32)address >> 8;
+            end = unit + units;
+            for (b = &sysmem.table->block[0]; ; b = b->next) {
+                if (b == 0)
+                    return 0;
+                if (unit < b->addr)
+                    return 0;
+                if (!b->used && b->addr + b->size >= end)
+                    break;
             }
-            b = next;
+            if (b->addr < unit) {
+                /* cut the block at `address`; the part from there on gets a descriptor */
+                extra = b->addr + b->size - unit;
+                b->size -= extra;
+                rest.addr = b->addr + b->size;
+                rest.size = extra;
+                rest.used = 0;
+                rest.spare = 0;
+                next = b->next;
+                for (b = next; rest.size > 0; b = b->next) {
+                    moved = *b;
+                    *b = rest;
+                    b->next = moved.next;
+                    rest = moved;
+                }
+                b = next;
+            }
+            break;
         }
-        break;
+        return 0;
     default:
         return 0;
     }
@@ -360,11 +377,14 @@ static void *func_00580(s32 mode, u32 size, void *address)
     b->size = units;
     rest.addr += units;
     rest.size -= units;
-    for (p = b->next; rest.size > 0; p = p->next) {
-        moved = *p;
-        *p = rest;
-        p->next = moved.next;
+    b = b->next;
+shift:
+    while (rest.size > 0) {
+        moved = *b;
+        *b = rest;
+        b->next = moved.next;
         rest = moved;
+        b = b->next;
     }
     return result;
 }

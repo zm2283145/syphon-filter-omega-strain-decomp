@@ -261,12 +261,22 @@ void func_01BD0(u32 *p, s32 n);
    with the low four bits 1 gives the load address (>> 2) of the next image. A resident
    module is registered; its result's upper bits name a reboot-notify handler (phase 2).
    Last, runs the handlers phase by phase 0-3 and never returns.
-   NOT MATCHED (1608 against 1612 bytes, 224 words): the first 0x12c bytes are retail's; after
-   that the saved registers are allocated differently throughout (retail: p in s2, the
-   constants 1 / 2 / 3 in s5 / s7 / s6; here other s registers), retail forms the
-   lc.reboot_notify store with its own address where this keeps &lc.let_prev in s2 from the
-   SYSMEM record onward, and in the module loop the two allocation cases compute their
-   arguments in other registers. Tried and kept: the eight words copied one by one (a
+   NOT MATCHED: retail's size (1612 bytes), 90 words differ (fifty-second pass; was 1608
+   bytes, 224 words). One cause is left: from the SYSMEM record on this keeps
+   &lc.image_info in s2 and reaches lc.reboot_notify through it (`sw s4,12(s2)`), where
+   retail forms that address on its own (`lui at` / `sw s4,0x1f6c(at)`); the extra saved
+   register moves the others (p, the line buffer, the stack address, the boot-mode
+   pointer, the module walk, the call result, r and its r + 1 copy each one s register
+   off). Kept from this pass: the SYSMEM record written `lc.image_info = sysmem = ...`
+   (retail forms &lc.image_info first and reaches let_prev at -12 from it), the address
+   of case 1 / 3 in a block-local `start` with the size as `mem_size + text_start -
+   start` (that block is now retail's), and the phase loop's two calls written out, one
+   for phase 3 with r + 1 and one with the table (retail's r + 1 copy in its own
+   register, gp read through it, the phase reloaded before the function word). Tried for
+   the s2 base: the image_info store before the let_prev read (base then lc+16, still
+   kept), lc.reboot_notify stored after the fill loop (243 words). Tried for the call:
+   the argument in a block-local variable before the call, r + 1 in its own variable
+   (1608 bytes each). Tried and kept earlier: the eight words copied one by one (a
    structure assignment is a block move), lc.hooks first (retail bases the stores on
    &lc.hooks), the cmdline buffer as "alloca + 8", one halt loop at the end reached by goto
    (separate loops put the halt address in a saved register), the "used" bit as size >> 31,
@@ -316,8 +326,7 @@ void func_00030(BootInfo *boot)
     i = (b.boot_mode & 0xffff) | 0x40000;
     RegisterBootMode((u32 *)&i);
 
-    sysmem = (Module *)((u8 *)lc.let_prev - 0x30);
-    lc.image_info = sysmem;
+    lc.image_info = sysmem = (Module *)((u8 *)lc.let_prev - 0x30);
     sysmem->id = 1;
     sysmem->newflags = 3;
     sysmem->next = SELF;
@@ -380,9 +389,11 @@ void func_00030(BootInfo *boot)
         switch (ProbeExecutableObject((void *)*p, &fi)) {
         case 1:
         case 3:
-            addr = ((fi.text_start - 0x30) >> 8 << 8) & 0x1fffffff;
-            if (AllocSysMemory(2, fi.text_start + fi.mem_size - addr, (void *)addr) == 0)
+        {
+            u32 start = ((fi.text_start - 0x30) >> 8 << 8) & 0x1fffffff;
+            if (AllocSysMemory(2, fi.mem_size + fi.text_start - start, (void *)start) == 0)
                 goto halt;
+        }
             break;
         case 2:
         case 4:
@@ -432,7 +443,10 @@ void func_00030(BootInfo *boot)
         for (r = notify; r->func != 0; r++) {
             if ((r->func & 3) == i) {
                 asm volatile("move $gp, %0" : : "r"(r->gp) : "memory");
-                ((s32 (*)(void *, s32))(r->func & ~3))(i == 3 ? (void *)(r + 1) : (void *)notify, 1);
+                if (i == 3)
+                    ((s32 (*)(void *, s32))(r->func & ~3))(r + 1, 1);
+                else
+                    ((s32 (*)(void *, s32))(r->func & ~3))(notify, 1);
             }
         }
         if (i == 2) {

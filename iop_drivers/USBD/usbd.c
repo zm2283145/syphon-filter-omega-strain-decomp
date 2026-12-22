@@ -202,15 +202,15 @@ typedef struct OhciRegs {
     volatile u32 interrupt_status;      /* +0x0c HcInterruptStatus */
     volatile u32 interrupt_enable;      /* +0x10 HcInterruptEnable (4 = start of frame) */
     volatile u32 interrupt_disable;     /* +0x14 HcInterruptDisable */
-    void *hcca;                         /* +0x18 HcHCCA */
+    void *volatile hcca;                /* +0x18 HcHCCA */
     u32 x1c;
-    struct Ed *control_head;            /* +0x20 HcControlHeadED */
+    struct Ed *volatile control_head;   /* +0x20 HcControlHeadED */
     u32 x24;
-    struct Ed *bulk_head;               /* +0x28 HcBulkHeadED */
+    struct Ed *volatile bulk_head;      /* +0x28 HcBulkHeadED */
     u32 x2c[2];
-    u32 fm_interval;                    /* +0x34 HcFmInterval */
+    volatile u32 fm_interval;           /* +0x34 HcFmInterval */
     u32 x38[2];
-    u32 periodic_start;                 /* +0x40 HcPeriodicStart */
+    volatile u32 periodic_start;        /* +0x40 HcPeriodicStart */
     u32 x44[4];
     volatile u32 port_status[2];        /* +0x54 HcRhPortStatus of the two root ports */
 } OhciRegs;
@@ -2490,6 +2490,207 @@ void func_03C30(void)
     func_03D18(usbd_memory);
 }
 
+/* The module options from "conf=" on, seen as one record (0x65c4; a second view of
+   hub_config and thread_priority, which lie inside it). */
+typedef struct ConfOptions {
+    s32 config_size;                    /* +0x00 "conf=": room for a device's descriptors */
+    HubConfig hub;                      /* +0x04 */
+    s32 thread_priority[2];             /* +0x10 */
+    s32 report_descriptors;             /* +0x18 "reportd=": read HID report descriptors */
+} ConfOptions;
+extern ConfOptions conf_options;        /* @0x65c4 conf_options */
+
+/* All module options as one record (0x65b0; a second view of max_devices ... and
+   conf_options, which lie inside it). */
+typedef struct UsbdOptions {
+    s32 devices;                        /* +0x00 "dev=" */
+    s32 pipes;                          /* +0x04 "ed=" */
+    s32 gtds;                           /* +0x08 "gtd=" */
+    s32 itds;                           /* +0x0c "itd=" */
+    s32 ioreqs;                         /* +0x10 "ioreq=" */
+    ConfOptions conf;                   /* +0x14 */
+    Hc *hc;                             /* +0x30 a second copy of hc */
+} UsbdOptions;
+extern UsbdOptions usbd_options;        /* @0x65b0 usbd_options */
+
+/* 0x03678: set up the controller. Reset it (func_035CC), switch the USB block on
+   (0xbf801570 bit 27, 0xbf801680 = 1), and allocate one block for everything, sized
+   from the options: the HCCA (256-byte aligned: the block must start on a 256-byte
+   boundary), the isochronous and general transfer descriptors, the endpoint
+   descriptors (63 for the interrupt tree, then control, bulk and isochronous list
+   heads), the controller state `hc`, the pipe, device and request records, the two
+   descriptor-to-request tables and each device's descriptor buffer. Then the free
+   lists are built, the root hub device and its two ports created, the interrupt tree
+   linked (leaf i - 31 goes into HCCA slot bit-reverse(i - 31)), the list heads and
+   frame timing written to the controller and its interrupts enabled. Returns 0, or -1
+   when the reset or the allocation fails.
+   NOT MATCHED: retail's size (1464 bytes), 17 words differ (fifty-second pass; was 1508
+   bytes, 348 words). Left: (1) the pipe and device pointers are in t2 / t3 where retail
+   has t3 / t2 (16 words); (2) in the interrupt-tree loop retail sets up &ed->next from
+   the loop pointer (`addiu a1,t1,12`), here from eds (`addiu a1,s6,12`), 1 word.
+   What brought it to retail's size and layout:
+   - this function stands before func_03CD0 / func_03D18 in the file: those are declared
+     `inline`, and retail calls them here;
+   - `memory` is reused as the walker for the two request tables and the descriptor
+     buffers, and the HCCA is a variable of its own (retail keeps it in a stack slot);
+   - the buffer start is computed with the two tables, before the stores to hc;
+   - each constant of the size sum written before the term it belongs to;
+   - `pipe->ed = ed++`, and the loop steps with the pointer before the index;
+   - hc->hcca stored right after hc->regs;
+   - HcHCCA, the list heads, HcFmInterval and HcPeriodicStart volatile (OhciRegs), so the
+     closing register writes keep their order.
+   Observation: the word before the first isochronous descriptor receives
+   &usbd_options. */
+s32 func_03678(void)
+{
+    OhciRegs *regs = OHCI_REGS;
+    u8 *memory;
+    Hcca *hcca;
+    s32 size;
+    Itd *itds;
+    Td *gtds;
+    Ed *eds;
+    Ed *ed;
+    Pipe *pipe;
+    Device *device;
+    IoReq *req;
+    IoReq **gtd_req;
+    IoReq **itd_req;
+    u8 *buffer;
+    s32 i;
+    s32 j;
+    s32 slot;
+
+    if (func_035CC(OHCI_REGS) < 0)
+        return -1;
+    *(volatile u32 *)0xbf801570 |= 0x8000000;
+    *(volatile u32 *)0xbf801680 = 1;
+    size = usbd_options.itds * 32 + 0x11c + usbd_options.gtds * 16 + usbd_options.pipes * 16
+           + 0x52c + usbd_options.pipes * 0x50 + usbd_options.devices * 0xc4
+           + usbd_options.ioreqs * 0x5c + usbd_options.itds * 4 + usbd_options.gtds * 4
+           + usbd_options.conf.config_size * usbd_options.devices;
+    memory = func_03CD0(size);
+    if (memory == 0)
+        return -1;
+    if ((u32)memory & 0xff) {
+        func_03D18(memory);
+        return -1;
+    }
+    usbd_memory = memory;
+    bzero(memory, size);
+    hcca = (Hcca *)memory;
+    itds = (Itd *)((u32)(memory + 0x11b) & ~0x1f);
+    gtds = (Td *)(itds + usbd_options.itds);
+    ed = (Ed *)(gtds + usbd_options.gtds);
+    eds = ed + usbd_options.pipes;
+    hc = (Hc *)((u8 *)eds + 0x420);
+    pipe = (Pipe *)((u8 *)eds + 0x52c);
+    device = (Device *)(pipe + usbd_options.pipes);
+    usbd_options.hc = hc;
+    req = (IoReq *)(device + usbd_options.devices);
+    memory = (u8 *)(req + usbd_options.ioreqs);
+    itd_req = (IoReq **)memory;
+    memory += usbd_options.itds * 4;
+    gtd_req = (IoReq **)memory;
+    buffer = memory + usbd_options.gtds * 4;
+    usbd_options.conf.hub.memory += size;
+    ((UsbdOptions **)itds)[-1] = &usbd_options;
+    hc->regs = regs;
+    hc->hcca = (Hcca *)(((u32)hcca & 0x1fffffff) | 0xa0000000);
+    hc->ed_table = eds;
+    hc->itd_req = itd_req;
+    hc->gtd_req = gtd_req;
+    hc->pipes = pipe;
+    for (i = 0; i < usbd_options.pipes; pipe++, i++) {
+        pipe->id = i;
+        pipe->ed = ed++;
+        {
+            Pipe *last = hc->pipe_last;
+            pipe->prev = last;
+            if (last != 0)
+                last->next = pipe;
+            else
+                hc->pipe_first = pipe;
+        }
+        pipe->next = 0;
+        hc->pipe_last = pipe;
+    }
+    hc->active_last = 0;
+    hc->active_first = 0;
+    hc->devices = device;
+    for (i = 0; i < usbd_options.devices; device++, i++) {
+        device->address = i;
+        device->id = i & 0xff;
+        device->descriptors = buffer;
+        buffer += usbd_options.conf.config_size;
+        {
+            Device *last = hc->free_last;
+            device->prev = last;
+            if (last != 0)
+                last->next = device;
+            else
+                hc->free_first = device;
+        }
+        device->next = 0;
+        hc->free_last = device;
+    }
+    hc->root_hub = func_00E68(0, 0);
+    hc->root_hub->x1c = 2;
+    func_00E68(hc->root_hub, 1);
+    func_00E68(hc->root_hub, 2);
+    hc->ioreqs = req;
+    for (i = 0; i < usbd_options.ioreqs; req++, i++) {
+        req->x00 = i;
+        {
+            IoReq *last = hc->ioreq_last;
+            req->prev = last;
+            if (last != 0)
+                last->next = req;
+            else
+                hc->ioreq_first = req;
+        }
+        req->next = 0;
+        hc->ioreq_last = req;
+    }
+    hc->td_free = gtds;
+    hc->gtds = gtds;
+    hc->gtds_end = gtds + usbd_options.gtds;
+    for (i = 0; i < usbd_options.gtds - 1; i++) {
+        gtds->next = gtds + 1;
+        gtds++;
+    }
+    hc->td2_free = &itds->td;
+    hc->itds = itds;
+    hc->itds_end = itds + usbd_options.itds;
+    for (i = 0; i < usbd_options.itds - 1; i++) {
+        itds->td.next = &(itds + 1)->td;
+        itds++;
+    }
+    for (ed = eds, i = 0; i < 63; ed++, i++) {
+        ed->control = 0x4000;
+        ed->next = (i > 0) ? &eds[(i - 1) >> 1] : 0;
+        j = i - 31;
+        if (j >= 0) {
+            slot = ((j & 1) << 4) + ((j & 2) << 2) + (j & 4) + ((j & 8) >> 2) + ((j & 0x10) >> 4);
+            hcca->interrupt_table[slot] = (u32)ed;
+        }
+    }
+    ed->control = 0x4000;
+    regs->control_head = ed;
+    ed++;
+    ed->control = 0x4000;
+    regs->bulk_head = ed;
+    ed++;
+    ed->control = 0x4000;
+    eds->next = ed;
+    regs->hcca = hcca;
+    regs->fm_interval = 0x27782edf;
+    regs->periodic_start = 0x2a2f;
+    regs->interrupt_enable = 0x80000073;
+    regs->control |= 0xbf;
+    return 0;
+}
+
 extern int CpuSuspendIntr(int *oldstat);
 extern int CpuResumeIntr(int oldstat);
 extern void *AllocSysMemory(int type, unsigned long size, void *addr);
@@ -3634,16 +3835,6 @@ void func_05AD4(Device *device, Pipe *pipe)
     func_029D0(device);
 }
 
-/* The module options from "conf=" on, seen as one record (0x65c4; a second view of
-   hub_config and thread_priority, which lie inside it). */
-typedef struct ConfOptions {
-    s32 config_size;                    /* +0x00 "conf=": room for a device's descriptors */
-    HubConfig hub;                      /* +0x04 */
-    s32 thread_priority[2];             /* +0x10 */
-    s32 report_descriptors;             /* +0x18 "reportd=": read HID report descriptors */
-} ConfOptions;
-extern ConfOptions conf_options;        /* @0x65c4 conf_options */
-
 /* 0x05b08: read the configuration descriptors one after another into the device's
    descriptor buffer, each in two steps: its first 4 bytes, then all wTotalLength bytes
    (done by this function again). After the last one the HID report descriptors are
@@ -4010,179 +4201,3 @@ out:
     return result;
 }
 
-/* All module options as one record (0x65b0; a second view of max_devices ... and
-   conf_options, which lie inside it). */
-typedef struct UsbdOptions {
-    s32 devices;                        /* +0x00 "dev=" */
-    s32 pipes;                          /* +0x04 "ed=" */
-    s32 gtds;                           /* +0x08 "gtd=" */
-    s32 itds;                           /* +0x0c "itd=" */
-    s32 ioreqs;                         /* +0x10 "ioreq=" */
-    ConfOptions conf;                   /* +0x14 */
-    Hc *hc;                             /* +0x30 a second copy of hc */
-} UsbdOptions;
-extern UsbdOptions usbd_options;        /* @0x65b0 usbd_options */
-
-/* 0x03678: set up the controller. Reset it (func_035CC), switch the USB block on
-   (0xbf801570 bit 27, 0xbf801680 = 1), and allocate one block for everything, sized
-   from the options: the HCCA (256-byte aligned: the block must start on a 256-byte
-   boundary), the isochronous and general transfer descriptors, the endpoint
-   descriptors (63 for the interrupt tree, then control, bulk and isochronous list
-   heads), the controller state `hc`, the pipe, device and request records, the two
-   descriptor-to-request tables and each device's descriptor buffer. Then the free
-   lists are built, the root hub device and its two ports created, the interrupt tree
-   linked (leaf i - 31 goes into HCCA slot bit-reverse(i - 31)), the list heads and
-   frame timing written to the controller and its interrupts enabled. Returns 0, or -1
-   when the reset or the allocation fails.
-   NOT MATCHED: 1508 bytes against retail's 1464 (348 words differ); a first reading,
-   written from the disassembly and compiled, not worked on further. Retail reaches the
-   option words through one base register (&usbd_options.itds) and keeps the HCCA
-   address on the stack; the order of the size terms, the pointer layout and the five
-   loops (pipes, devices, requests, the two descriptor pools, the 63-entry interrupt
-   tree) are as retail's, the register use and scheduling are not. Observation: the
-   word before the first isochronous descriptor receives &usbd_options. */
-s32 func_03678(void)
-{
-    OhciRegs *regs = OHCI_REGS;
-    u8 *memory;
-    s32 size;
-    Itd *itds;
-    Td *gtds;
-    Ed *eds;
-    Ed *ed;
-    Pipe *pipe;
-    Device *device;
-    IoReq *req;
-    IoReq **gtd_req;
-    IoReq **itd_req;
-    u8 *buffer;
-    s32 i;
-    s32 j;
-    s32 slot;
-
-    if (func_035CC(OHCI_REGS) < 0)
-        return -1;
-    *(volatile u32 *)0xbf801570 |= 0x8000000;
-    *(volatile u32 *)0xbf801680 = 1;
-    size = usbd_options.itds * 32 + usbd_options.gtds * 16 + 0x11c + usbd_options.pipes * 16
-           + usbd_options.pipes * 0x50 + 0x52c + usbd_options.devices * 0xc4
-           + usbd_options.ioreqs * 0x5c + usbd_options.itds * 4 + usbd_options.gtds * 4
-           + usbd_options.conf.config_size * usbd_options.devices;
-    memory = func_03CD0(size);
-    if (memory == 0)
-        return -1;
-    if ((u32)memory & 0xff) {
-        func_03D18(memory);
-        return -1;
-    }
-    usbd_memory = memory;
-    bzero(memory, size);
-    itds = (Itd *)((u32)(memory + 0x11b) & ~0x1f);
-    gtds = (Td *)(itds + usbd_options.itds);
-    ed = (Ed *)(gtds + usbd_options.gtds);
-    eds = ed + usbd_options.pipes;
-    hc = (Hc *)((u8 *)eds + 0x420);
-    pipe = (Pipe *)((u8 *)eds + 0x52c);
-    device = (Device *)(pipe + usbd_options.pipes);
-    usbd_options.hc = hc;
-    req = (IoReq *)(device + usbd_options.devices);
-    itd_req = (IoReq **)(req + usbd_options.ioreqs);
-    gtd_req = itd_req + usbd_options.itds;
-    usbd_options.conf.hub.memory += size;
-    ((UsbdOptions **)itds)[-1] = &usbd_options;
-    hc->regs = regs;
-    hc->ed_table = eds;
-    hc->itd_req = itd_req;
-    hc->gtd_req = gtd_req;
-    hc->pipes = pipe;
-    hc->hcca = (Hcca *)(((u32)memory & 0x1fffffff) | 0xa0000000);
-    buffer = (u8 *)(gtd_req + usbd_options.gtds);
-    for (i = 0; i < usbd_options.pipes; i++, pipe++, ed++) {
-        pipe->id = i;
-        pipe->ed = ed;
-        {
-            Pipe *last = hc->pipe_last;
-            pipe->prev = last;
-            if (last != 0)
-                last->next = pipe;
-            else
-                hc->pipe_first = pipe;
-        }
-        pipe->next = 0;
-        hc->pipe_last = pipe;
-    }
-    hc->active_last = 0;
-    hc->active_first = 0;
-    hc->devices = device;
-    for (i = 0; i < usbd_options.devices; i++, device++) {
-        device->address = i;
-        device->id = i & 0xff;
-        device->descriptors = buffer;
-        buffer += usbd_options.conf.config_size;
-        {
-            Device *last = hc->free_last;
-            device->prev = last;
-            if (last != 0)
-                last->next = device;
-            else
-                hc->free_first = device;
-        }
-        device->next = 0;
-        hc->free_last = device;
-    }
-    hc->root_hub = func_00E68(0, 0);
-    hc->root_hub->x1c = 2;
-    func_00E68(hc->root_hub, 1);
-    func_00E68(hc->root_hub, 2);
-    hc->ioreqs = req;
-    for (i = 0; i < usbd_options.ioreqs; i++, req++) {
-        req->x00 = i;
-        {
-            IoReq *last = hc->ioreq_last;
-            req->prev = last;
-            if (last != 0)
-                last->next = req;
-            else
-                hc->ioreq_first = req;
-        }
-        req->next = 0;
-        hc->ioreq_last = req;
-    }
-    hc->td_free = gtds;
-    hc->gtds = gtds;
-    hc->gtds_end = gtds + usbd_options.gtds;
-    for (i = 0; i < usbd_options.gtds - 1; i++) {
-        gtds->next = gtds + 1;
-        gtds++;
-    }
-    hc->td2_free = &itds->td;
-    hc->itds = itds;
-    hc->itds_end = itds + usbd_options.itds;
-    for (i = 0; i < usbd_options.itds - 1; i++) {
-        itds->td.next = &(itds + 1)->td;
-        itds++;
-    }
-    for (i = 0, ed = eds; i < 63; i++, ed++) {
-        ed->control = 0x4000;
-        ed->next = (i > 0) ? &eds[(i - 1) >> 1] : 0;
-        j = i - 31;
-        if (j >= 0) {
-            slot = ((j & 1) << 4) + ((j & 2) << 2) + (j & 4) + ((j & 8) >> 2) + ((j & 0x10) >> 4);
-            ((Hcca *)memory)->interrupt_table[slot] = (u32)ed;
-        }
-    }
-    ed->control = 0x4000;
-    regs->control_head = ed;
-    ed++;
-    ed->control = 0x4000;
-    regs->bulk_head = ed;
-    ed++;
-    ed->control = 0x4000;
-    eds->next = ed;
-    regs->hcca = memory;
-    regs->fm_interval = 0x27782edf;
-    regs->periodic_start = 0x2a2f;
-    regs->interrupt_enable = 0x80000073;
-    regs->control |= 0xbf;
-    return 0;
-}

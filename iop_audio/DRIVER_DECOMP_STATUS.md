@@ -1,6 +1,6 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, fifty-first pass (THREADMAN 131 -> 132 of 139 matched linked: the
+Last updated: 2026-12-22, fifty-second pass PAUSED (no count changed; see "Fifty-second pass"). Before that: fifty-first pass (THREADMAN 131 -> 132 of 139 matched linked: the
 system timer's interrupt handler `func_05A8C`, from four new causes found together (two
 neighbouring field writes both volatile; a block-local copy of a pointer passed to a call;
 the loop step as the `for` statement's third part; a clamp inside the add); THREADMAN
@@ -6687,6 +6687,41 @@ USBD `func_03678`; LOADCORE `func_00030`; SYSMEM `func_00580` (read only); 989NO
   before this pass); `st51.py` with `head51.md`, `sec51a.md`-`sec51c.md`, `next51.md` (this
   edit); `v0.log`, `n0.log`, `verify.log` and the per-run logs. The working copies in
   `build/iop_drivers/tmp/t51/` were deleted.
+## Fifty-second pass (22 December, after 10.20 a.m.; PAUSED at the owner's request, WSL shut down)
+
+State found at the start (`build/iop_drivers/scratch52/v0.log`): all twenty-nine handed-over
+counts confirmed. Snapshot before the first edit: `drivers-20261222-1026.zip`; hourly
+`drivers-20261222-1120.zip`. No count changed so far (each install below was checked
+linked on the exact file: USBD 113, SYSMEM 18, LOADCORE 40, as before). Paused before the
+final `verify_all.sh` rerun.
+
+Installed (closer NOT MATCHED readings, notes in the sources):
+- USBD `func_03678`: 1508 -> retail's 1464 bytes, 348 -> 17 words. Causes: the function
+  must stand before the `inline` func_03CD0 / func_03D18 (retail calls them; it is now
+  placed before them in `usbd.c`, with the ConfOptions / UsbdOptions types); `memory`
+  reused as the walker for the request tables and buffers with the HCCA in its own
+  variable (retail's stack slot); the buffer start computed with the tables; each
+  constant of the size sum before its term; `pipe->ed = ed++`; loop steps pointer before
+  index (`pipe++, i++`); hc->hcca stored after hc->regs; OhciRegs' HcHCCA, list heads,
+  HcFmInterval, HcPeriodicStart now volatile (used only here). Left: pipe / device in
+  t2 / t3 swapped (16 words), &ed->next set up from eds not from ed (1 word).
+- SYSMEM `func_00580`: 1088 -> retail's 1020 bytes, block layout retail's (shared move
+  loop entered at its test via label `shift`, mode 0 / 1 own take-all copies merged by
+  cross-jumping, mode 2 body inside `if (!(address & 0xff))`). Left: mode 1's
+  `b = b->next` merged one insn too far; mode 2's return-0 paths through a 2-word block.
+- LOADCORE `func_00030`: 1608 -> retail's 1612 bytes, 224 -> 90 words
+  (`lc.image_info = sysmem = ...`; case 1/3 address in a block-local `start`, size
+  `mem_size + text_start - start`; the phase call written as two calls). Left: one
+  cause, &lc.image_info kept in s2 to the lc.reboot_notify store (shifts the s registers).
+
+Not installed: THREADMAN `SetEventFlag` (spec `scratch52/se7`: a block-local
+`&t->queue` or copy of t before `n++`, three orders; all 476 bytes, t still in a0);
+SIFMAN `sceSifDmaStat` was being tried (hi set at its declaration, compares reversed;
+spec not yet run). Not reached: 989NOMID's 17, func_1ABD4, CDVDMAN, CDVDFSV, MC2_S1,
+DBCMAN, USBD's others, other kernel near misses.
+
+Next on resume: rerun `verify_all.sh` detached and confirm the counts; then
+`sceSifDmaStat`, then Item 3.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and

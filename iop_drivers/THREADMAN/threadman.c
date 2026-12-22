@@ -2753,10 +2753,12 @@ s32 pAllocateVpl(s32 vplid, s32 size)
     return -400;
 }
 
-/* 0x04ce8, thvpool export 8: no size check. */
-/* NOT MATCHED (144 against 136 bytes): retail copies the allocation result to v1 for the
-   test and returns v0, with every error branch going straight to the epilogue. Tried early
-   returns, "block = -400" after the test, and one nested condition with a preset result. */
+/* 0x04ce8, thvpool export 8: no size check.
+   The last test is written with the block's return first and -400 after it (fiftieth
+   pass): retail then copies the result to v1 for the test, returns v0, and every error
+   branch goes straight to the epilogue. Written `if (block == 0) return -400; return
+   block;` it is 144 against 136 bytes; as a conditional expression or with a result
+   variable 132 bytes; with a goto to a shared return 144. */
 s32 ipAllocateVpl(s32 vplid, u32 size)
 {
     Vpl *v;
@@ -2769,9 +2771,10 @@ s32 ipAllocateVpl(s32 vplid, u32 size)
         return -411;
     if ((v->h.tag & 0x3f) != ((vplid >> 1) & 0x3f))
         return -411;
-    if ((block = (s32)AllocHeapMemory(v->heap, size)) == 0)
-        return -400;
-    return block;
+    block = (s32)AllocHeapMemory(v->heap, size);
+    if (block != 0)
+        return block;
+    return -400;
 }
 
 /* 0x04d70, thvpool export 9: a bad id gives -412 (the FPL id error, as retail); after

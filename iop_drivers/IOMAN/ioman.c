@@ -288,9 +288,13 @@ s32 io_open(const char *name, s32 flags, ...)
 }
 
 /* 0x00340, export 8: whence 0-2, else EINVAL with a message on fd 1.
-   NOT MATCHED (1 word): retail fills the delay slot of the "r >= 0" branch with the move
-   of the result, this C leaves a nop. The nested ifs are what matches the two separate
-   tests of whence (written with &&, the compiler merges them into one unsigned test). */
+   The nested ifs are what matches the two separate tests of whence (written with &&, the
+   compiler merges them into one unsigned test). The result path jumps to one `return r`
+   placed after the EINVAL return (fiftieth pass): that shared return block is what fills
+   the delay slot of the "r >= 0" branch with the move of the result; with `return r` in
+   place (twice, or once after the if) a nop is left or the block order changes. The goto
+   is what matches; `if (r >= 0) goto done; io_errno = -r; goto done;` gives the same
+   bytes. */
 s32 io_lseek(s32 fd, s32 offset, s32 whence)
 {
     iop_file_t *f;
@@ -304,21 +308,24 @@ s32 io_lseek(s32 fd, s32 offset, s32 whence)
     if (whence < 3) {
         if (whence >= 0) {
             r = f->device->ops->lseek(f, offset, whence);
-            if (r >= 0)
-                return r;
-            io_errno = -r;
-            return r;
+            if (r < 0)
+                io_errno = -r;
+            goto done;
         }
     }
     io_write(1, lseek_msg, strlen(lseek_msg));
     io_errno = EINVAL;
     return -EINVAL;
+done:
+    return r;
 }
 
 /* 0x00410, export 30: lseek64, extended devices only (else EUNSUP).
-   NOT MATCHED (292 against 300 bytes): retail ends with the move of the result's high
-   word as its own block after the EINVAL path, reached by jumps from both result paths;
-   tried as in io_lseek, and with an if / else around the call (merges the whence tests). */
+   Retail ends with the move of the result's high word as its own block after the EINVAL
+   path, reached by jumps from both result paths: written, as in io_lseek, with the result
+   path jumping to one `return r` placed after the EINVAL return (fiftieth pass; with the
+   return in place it is 292 against 300 bytes, with an if / else around the call the
+   whence tests merge). The goto is what matches. */
 s64 io_lseek64(s32 fd, s64 offset, s32 whence)
 {
     iop_file_t *f;
@@ -340,12 +347,14 @@ s64 io_lseek64(s32 fd, s64 offset, s32 whence)
             r = dev->ops->lseek64(f, offset, whence);
             if (r < 0)
                 io_errno = -r;
-            return r;
+            goto done;
         }
     }
     io_write(1, lseek_msg, strlen(lseek_msg));
     io_errno = EINVAL;
     return -EINVAL;
+done:
+    return r;
 }
 
 /* 0x0053c, export 6: EBADF unless opened with flag 1 (read). */

@@ -7844,7 +7844,8 @@ void func_03970(void)
    Tried for those: bend as s32, pitch and bend as s32, bend declared first, bend as an
    if / else or a conditional expression too (440 bytes, 14 words), a bank copy for both
    calls (63 words).
-   [not matched: 6 words differ] */
+   Fiftieth pass: matched, with bend written as an if / else whose test is negated (the zero
+   arm first); written the other way round it is 14 words off (440 bytes). */
 typedef struct {
     Bank *bank;                    /* 0x00: or the bank's name */
     s32 unk04;
@@ -7894,8 +7895,12 @@ u32 snd_PlaySoundByNameVolPanPMPB(PlayByName *params)
     volume = (params->flags & 4) ? params->volume : 0x400;
     pan = (params->flags & 8) ? params->pan : -1;
     pitch = (params->flags & 0x10) ? params->pitch : 0;
-    bend = 0;
-    if (params->flags & 0x20)
+    /* bend written as an if / else with the zero arm first (the test negated): with a
+       default set before the test, or the arms the other way round, bend and the bank
+       copy take other registers (fiftieth pass) */
+    if (!(params->flags & 0x20))
+        bend = 0;
+    else
         bend = params->bend;
     return snd989_export24(bank, index, volume, pan, pitch, bend);
 }

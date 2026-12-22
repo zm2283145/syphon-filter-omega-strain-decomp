@@ -244,7 +244,7 @@ u8 rdata_table[0x800];                          /* @0x1db0 rdata_table */
 MRpcData rpc_data;                              /* @0x25b0 rpc_data */
 
 static void func_002E0(BindPacket *packet, MRpcData *data);
-static void func_0047C(UnbindPacket *packet, MRpcData *data);
+static void func_0047C(void *arg, MRpcData *data);
 static void func_005F8(CallPacket *packet, MRpcData *data);
 
 /* 0x00000: module start. */
@@ -380,13 +380,16 @@ static u32 func_00434(void *packet)
 /* 0x0047c: handler of command 0x8000001d (unbind). The server must belong to the
    command's entry (else result 3) and its thread must be asleep (else 4); then the
    entry's loop ends the thread and answers.
-   NOT MATCHED (3 words, thirty-second pass): only the prologue differs; retail saves s4
-   (data) before s3 (packet), this source after the copy of packet into s3. The body is
-   equal word for word. The first test written as one condition with a comma, as
-   "server = packet->server" before it, or as one if with an assignment inside, is
-   further off (81-86 words). */
-static void func_0047C(UnbindPacket *packet, MRpcData *data)
+   The packet is received untyped, as the command handler type passes it, and copied to a
+   typed local (fiftieth pass; the forty-ninth pass's cause in SIFCMD): that is what puts
+   retail's save of s4 (data) before the save and copy of s3 (packet). Typed in the
+   parameter list the prologue is 3 words off; with the second argument untyped as well
+   it is 3 words off too, with only the second untyped 11. The first test is written
+   with a comma: as "server = packet->server" before it, or as one if with an assignment
+   inside, it is further off (81-86 words, thirty-second pass). */
+static void func_0047C(void *arg, MRpcData *data)
 {
+    UnbindPacket *packet = arg;
     sceSifMServeEntry *entry;
     sceSifMServeData *server;
     ReplyPacket *reply;

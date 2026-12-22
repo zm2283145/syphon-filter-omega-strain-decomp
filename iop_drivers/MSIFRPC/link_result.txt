@@ -1,1 +1,1 @@
-linked check MSIFRPC: 19 of 21 functions (3344 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 1840 bytes of retail filler; strings 3 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad
+linked check MSIFRPC: 20 of 21 functions (3724 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 1460 bytes of retail filler; strings 3 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad

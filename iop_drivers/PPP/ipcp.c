@@ -6,8 +6,7 @@
 
 void ipcp_timer_start(struct ppp *ppp);
 
-/* NOT MATCHED: 22 words differ, the same two places as lcp_snd (the scheduling of len + 4 /
- * len + 8 in codes 2-4 and 7).
+/* Matched since the twenty-seventh pass (PUT16's parameter a u16, as lcp_snd).
  * @0x03bf0 ipcp_snd: builds and sends one IPCP packet (codes 1-7, as lcp_snd) */
 void ipcp_snd(struct ppp *ppp, u8 *data, int code, int id, int len, int rcode)
 {

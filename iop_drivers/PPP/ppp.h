@@ -19,6 +19,7 @@ struct frame {
 struct frame_queue { struct frame *head, *tail; };
 
 struct ppp;
+struct chat_abort;
 /* An 8 KB byte ring between the frame code and the modem device (ser.c, 0x1c bytes) */
 struct ring {
     int wr;                     /* 0x00: write index */
@@ -272,11 +273,18 @@ struct ppp {
     char notify;                /* 0x2a5: a result is waiting for the caller */
     char plugout;               /* 0x2a6: the device was unplugged (ppp_thread, event bit 1) */
     char go_on;                 /* 0x2a7: no wait after the login phase; LCP / IPCP not closed */
-    u8 pad2a8[0x4b4 - 0x2a8];
-    int f4b4;                   /* 0x4b4: cleared when the link is dead */
-    u8 pad4b8[0x4c4 - 0x4b8];
-    int tid4c4;                 /* 0x4c4: a timer stopped with the others */
-    u8 pad4c8[0x4cc - 0x4c8];
+    int chat_phase;             /* 0x2a8: the phase the running chat script finishes (chat.c) */
+    char *chat_p;               /* 0x2ac: where the script goes on */
+    char chat_tok[0x100];       /* 0x2b0: the current token */
+    char chat_rx[0x100];        /* 0x3b0: what came from the modem while expecting */
+    char *chat_rxp;             /* 0x4b0: its write pointer */
+    int chat_state;             /* 0x4b4: -4 sending, -3 expecting; when ended 0 ok, -1 time-out,
+                                 * -2 abort (cleared when the link is dead) */
+    int chat_flags;             /* 0x4b8: CF_* in chat.c */
+    int chat_timeout;           /* 0x4bc: the expect time-out (100 ms ticks) */
+    int chat_timed;             /* 0x4c0: the chat timer is the expect's time-out (not a wait) */
+    int chat_tid;               /* 0x4c4: the chat timer (stopped with the others) */
+    struct chat_abort *chat_aborts;     /* 0x4c8: the ABORT strings */
     struct ipcp ipcp;           /* 0x4cc */
     int ipcp_state;             /* 0x528 */
     int ipcp_restart;           /* 0x52c */
@@ -298,14 +306,19 @@ struct ppp {
     struct pap pap;             /* 0x5c0 */
     struct chap chap;           /* 0x5ec */
     int dll_flags;              /* 0x66c: bit 0 the frame layer is started (dll.c) */
-    u8 pad670[0x674 - 0x670];
+    u8 protrej_id;              /* 0x670: identifier of our last Protocol-Reject (dll_rcv) */
+    u8 pad671[0x674 - 0x671];
     struct frame_queue txq;     /* 0x674: frames waiting for the device (dll_snd; PPPoE: dll_output_over_ether) */
     int f67c;                   /* 0x67c: cleared by dll_start */
     int rx_flags;               /* 0x680: flag bytes seen (0: still looking for the first) */
     int rx_esc;                 /* 0x684: the last byte was the escape 0x7d */
     int rx_state;               /* 0x688: 0x7e after a flag, 0xff after the address, 3 after the control byte, 0 in the frame */
     struct pkt *rxp;            /* 0x68c: the frame being received */
-    u8 pad690[0x183c - 0x690];
+    u8 pad690[0x182c - 0x690];
+    int vj_tx_comp;             /* 0x182c: VJ-compressed TCP packets sent (protocol 0x2d) */
+    int vj_tx_uncomp;           /* 0x1830: VJ-uncompressed TCP packets sent (0x2f) */
+    int vj_rx_comp;             /* 0x1834: received 0x2d packets */
+    int vj_rx_uncomp;           /* 0x1838: received 0x2f packets */
     struct ring rx;             /* 0x183c: bytes from the modem device (ser.c) */
     struct ring tx;             /* 0x1858: bytes for the modem device */
     int rx_bytes;               /* 0x1874: control code 0x80010002 */
@@ -379,8 +392,11 @@ void lcp_close(struct ppp *ppp);
 #define GET32(cp)       ((cp)[0] << 24 | (cp)[1] << 16 | (cp)[2] << 8 | (cp)[3])
 /* PUT16 and PUT32 are inline functions (as PPPOE's PUT16): the parameter is a copy of the
  * value, formed before the stores (retail's extra register and early shifts). Twenty-fifth pass:
- * this took lcp_snd from 242 to 22 differing words and ipcp_snd from 177 to 22. */
-static __inline__ void PUT16(struct pkt *p, u32 v)
+ * this took lcp_snd from 242 to 22 differing words and ipcp_snd from 177 to 22. Twenty-seventh
+ * pass: PUT16's parameter is a u16 (was u32): lcp_snd, ipcp_snd, pap_snd, dll_snd and dll_rcv
+ * exact (dll_rcv's Protocol-Reject length is then computed from the low halves of the two
+ * pointers, retail's lhu), chap_snd 19 -> 2 words. */
+static __inline__ void PUT16(struct pkt *p, u16 v)
 {
     u8 *q = p->wp;
 

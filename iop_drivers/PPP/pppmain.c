@@ -117,7 +117,7 @@ int ppp_stop(struct ppp *ppp)
     ppp_lock(&state);
     ppp->phase = PH_NONE;
     ppp->idle_tid = untimeout(ppp->idle_tid, "pppmain.c", 121);
-    ppp->tid4c4 = untimeout(ppp->tid4c4, "pppmain.c", 122);
+    ppp->chat_tid = untimeout(ppp->chat_tid, "pppmain.c", 122);
     ppp->conn_tid = untimeout(ppp->conn_tid, "pppmain.c", 123);
     dev_detach(ppp);
     ppp_unlock(state);
@@ -290,8 +290,8 @@ int ppp_phase(struct ppp *ppp, int phase, int err)
     case PH_TERMINATE:
     dead:
         ppp->conn_tid = untimeout(ppp->conn_tid, "pppmain.c", 301);
-        ppp->tid4c4 = untimeout(ppp->tid4c4, "pppmain.c", 302);
-        ppp->f4b4 = 0;
+        ppp->chat_tid = untimeout(ppp->chat_tid, "pppmain.c", 302);
+        ppp->chat_state = 0;
         ppp->wait_tid = untimeout(ppp->wait_tid, "pppmain.c", 304);
         ppp->pap.tid[0] = untimeout(ppp->pap.tid[0], "pppmain.c", 305);
         ppp->pap.tid[1] = untimeout(ppp->pap.tid[1], "pppmain.c", 306);

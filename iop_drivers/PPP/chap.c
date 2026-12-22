@@ -24,9 +24,11 @@ void sha1(const void *data, int len, u8 *digest);               /* @0x09f80 sha1
 void chap_client_timeout(void *arg);
 void chap_server_timeout(void *arg);
 
-/* NOT MATCHED: 19 words differ, as pap_snd: register choice (retail keeps the value length in s4
- * and the name length in s3) and the copy of the length into v1 for PUT16; three spellings of
- * the length were tried (twenty-fifth pass), the kept one gives retail's vlen + (nlen + 5).
+/* NOT MATCHED: 2 words differ (19 before PUT16's parameter became a u16, twenty-seventh pass):
+ * the two additions of the length: retail adds 5 to the name length (s3) and then the value
+ * length (s4); here 5 goes to the value length's register. Nine spellings were tried (three in
+ * the twenty-fifth pass, six in the twenty-seventh: the sum in other orders, an if / else, a
+ * default then an if).
  * @0x00000 chap_snd: sends one CHAP packet: code, id, then (when value is given) a length byte
  * and the value, then the name (not counted by a length byte). -1 when no packet memory. */
 int chap_snd(struct ppp *ppp, int code, int id, u8 *value, int vlen, char *name, int nlen)

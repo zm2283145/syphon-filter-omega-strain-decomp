@@ -12,10 +12,8 @@ int ppp_bcmp(const void *a, const void *b, int len);            /* @0x0b6d0 ppp_
 void pap_client_timeout(void *arg);
 void pap_server_timeout(void *arg);
 
-/* NOT MATCHED: 18 words differ, register choice only: retail keeps the first string's length
- * in s1 and the packet length in s2 (here the other way round) and copies the length into v1 for
- * PUT16 before the header stores. Three spellings of the length and three declaration orders
- * were tried (twenty-fifth pass).
+/* Matched since the twenty-seventh pass (PUT16's parameter a u16, see ppp.h: the copy into v1
+ * and the register choice read in the twenty-fifth pass came from it).
  * @0x08690 pap_snd: sends one PAP packet: code, id, then each non-empty string as a length
  * byte and its bytes (the Peer-ID and Password of a request, the message of an Ack / Nak).
  * An empty string is left out with its length byte. -1 when no packet memory. */

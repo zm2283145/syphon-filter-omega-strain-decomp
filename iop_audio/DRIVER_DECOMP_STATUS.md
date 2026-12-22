@@ -1,6 +1,10 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-21, thirty-fourth pass (SIFMAN and IOMAN hand-written, both
+Last updated: 2026-12-21, thirty-fifth pass (SYSCLIB and SIFCMD hand-written, both
+checked linked and added to `verify_all.sh`: SYSCLIB 41 of 47, SIFCMD 43 of 48; RPC facts
+83-85 new (SIFCMD's command layer and packets, SIFCMD's RPC layer, SYSCLIB); the
+twenty-two earlier counts unchanged; FILEIO, LOADCORE, MODLOAD, THREADMAN not started
+(listings made); see "Thirty-fifth pass"). Thirty-fourth pass (SIFMAN and IOMAN hand-written, both
 checked linked and added to `verify_all.sh`: SIFMAN 32 of 38, IOMAN 42 of 45; RPC fact 80
 rewritten from the matched code, facts 81 (SIFMAN's DMA transfer calls) and 82 (IOMAN)
 new; the twenty earlier counts unchanged; see "Thirty-fourth pass"). Thirty-third pass (two more kernel modules hand-written and
@@ -418,7 +422,7 @@ hand-written source.
 | MSIFRPC | IOP_MSIF_rpc_interface | 21 | 19 (matched linked) | 2 | see note | see note |
 | SYSMEM | System_Memory_Manager (IOPRP280 = DNAS280) | 20 | 17 (matched linked) | 3 | see note | see note |
 | LOADCORE | Module_Manager | 53 | 0 | 0 | 16 | 37 |
-| SIFCMD | IOP_SIF_rpc_interface | 48 | 0 | 0 | 19 | 29 |
+| SIFCMD | IOP_SIF_rpc_interface (IOPRP280 = DNAS280) | 48 | 43 (matched linked) | 5 | see note | see note |
 | SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 32 (matched linked) | 6 | see note | see note |
 | THREADMAN | Multi_Thread_Manager | 139 | 0 | 0 | 16 | 123 |
 | IOMAN | IO/File_Manager (IOPRP280 = DNAS280) | 45 | 42 (matched linked) | 3 | see note | see note |
@@ -428,7 +432,7 @@ hand-written source.
 | TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 29 (matched linked) | 2 | see note | see note |
 | ROMDRV | ROM_file_driver (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
 | EESYNC | SyncEE (IOPRP280) | 4 | 4 (matched linked) | 0 | see note | see note |
-| SYSCLIB | System_C_lib | 47 | 0 | 0 | 9 | 38 |
+| SYSCLIB | System_C_lib (IOPRP280 = DNAS280) | 47 | 41 (matched linked) | 1 | see note | see note |
 | STDIO | Stdio (IOPRP280 = DNAS280) | 15 | 14 (matched linked) | 1 | see note | see note |
 | DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 131 (matched linked, IOPRP280 source; see note) | 17 | see note | see note |
 | DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 44 (matched linked, IOPRP280 source; see note) | 4 | see note | see note |
@@ -446,6 +450,11 @@ hand-written source.
 | PPPOE | INET_PPPoE_driver | 41 | 0 | 0 | 2 | 39 |
 | **Total** | | **2376** | **417** | **31** | **324** | **1604** |
 
+- Note (thirty-fifth pass): rows SYSCLIB and SIFCMD are now hand-written (`sysclib.c`,
+  `sifcmd.c`). SYSCLIB's 47: 41 matched, `prnt` written and not matched, and five
+  hand-written assembler routines documented in the source and not counted (the -1 stub
+  0x160, `setjmp`, `longjmp`, `_wmemcopy`, `_wmemset`). SIFCMD's 5 not matched are written.
+  The machine-text columns and the Total row were not recomputed.
 - Note (thirty-second pass): rows MSIFRPC, SYSMEM, ROMDRV, EESYNC, STDIO and DNAS_EESYNC
   are now hand-written (`msifrpc.c`, `sysmem.c`, `romdrv.c`, `eesync.c`, `stdio.c`);
   their machine-text columns and the Total row were not recomputed. DNAS_EESYNC is
@@ -2512,6 +2521,113 @@ except EESYNC):
     and opens fd 0 (flags 3) and fd 1 (flags 2) on it, at thread priority 4 (export 23,
     mode 1: dummytty:); tty: and dummytty: are "CONSOLE" devices whose 17 calls all
     return 0. Nothing is skipped when boot mode 3 has bit 2 set except that stdio set-up.
+83. **SIFCMD, the command layer** [thirty-fifth pass; matched except module start (2
+    words, a loop's registers) and the receive interrupt `func_006E8` (unmatched C: the
+    reading below is from it and from the disassembly)]. The same module in IOPRP280 and
+    DNAS280.
+    - Every command packet starts with a 16-byte header: word 0 = psize (bits 0-7, packet
+      size) | dsize << 8 (size of extra data sent with it), +4 dest (where the extra data
+      went), +8 cid, +0xc opt. psize must be 16-112, else the send returns 0 and sends
+      nothing.
+    - IOP to EE (`func_00420` behind `sceSifSendCmd` / `isceSifSendCmd` / the two
+      `...Intr` calls): one `sceSifSetDma` batch: first the extra data (only when size >
+      0: src to dest, attribute 0; then dsize and dest are set in the header, else both 0),
+      then the packet itself to the EE's command buffer address with attribute 4 (fact
+      80). Returns the DMA id, 0 when SIFMAN refused. The plain calls suspend interrupts
+      around the queueing; the i... calls are for interrupt handlers; the ...Intr calls
+      pass a completion function and argument to `sceSifSetDmaIntr`.
+    - The EE's command buffer address is set by EE command 0x80000000 (word +0x10) or by
+      the init command 0x80000002 with opt 0 (word +0x10); until then it is 0.
+    - EE to IOP: the EE sends by SIF DMA into IOP 0x1d10 (128 bytes; `sceSifSetSubAddr` is
+      given that address at start) and the IOP takes interrupt 43. The handler calls the
+      function set by `sceSifSetSif1CB` first (if any); a packet size byte of 0 means
+      nothing arrived and only the receive is re-armed (`sceSifSetDChain`); else the
+      packet is copied to the stack, its size byte in the buffer cleared, the receive
+      re-armed, and the handler for cid called with (copy, data). cid with bit 31 set:
+      system table (32 entries, index cid & 0x7fffffff), else the user table given by
+      `sceSifSetCmdBuffer` (none at start); an id beyond its table is ignored.
+    - System commands handled by SIFCMD itself: 0x80000000 (new EE buffer address);
+      0x80000001 set software register: +0x10 index, +0x14 value (32 registers, no range
+      check; `sceSifGetSreg` reads them, `sceSifSetSreg` writes and returns the value);
+      0x80000002 init: opt 0 sets event bit 0x100 on the system status event flag, SIF
+      flag 0x20000 (`sceSifSetMSFlag`) and the EE buffer address; opt not 0 sets bit 0x800
+      (the RPC init).
+    - `sceSifInitCmd` sets SIF flag 0x20000 with `sceSifSetSMFlag` and waits for bit
+      0x100. Module start refuses (1) with " No SIF service(sifcmd)" when boot mode 3 has
+      bit 0 set, " No SIFCMD/RPC service" for bit 1; else `sceSifInit` if SIFMAN is not
+      yet set up, the exports, the three system handlers, interrupt 43 (EnableIntr 0x22b).
+      Export 2 (module stop) releases interrupt 43 and calls SIFMAN's export 2.
+    - `sceSifAddCmdHandler(cid, func, data)` / `sceSifRemoveCmdHandler` have no range
+      check; `sceSifSetCmdBuffer` / `sceSifSetSysCmdBuffer(table, count)` (12 bytes an
+      entry: func, data, unused) return the previous table.
+    - Exports (library "sifcmd" 1.1): 0 start, 2 stop, 4 sceSifInitCmd, 5 sceSifExitCmd,
+      6 sceSifGetSreg, 7 sceSifSetSreg, 8 sceSifSetCmdBuffer, 9 sceSifSetSysCmdBuffer,
+      10 sceSifAddCmdHandler, 11 sceSifRemoveCmdHandler, 12 sceSifSendCmd, 13
+      isceSifSendCmd, 14 sceSifInitRpc, 15 sceSifBindRpc, 16 sceSifCallRpc, 17
+      sceSifRegisterRpc, 18 sceSifCheckStatRpc, 19 sceSifSetRpcQueue, 20
+      sceSifGetNextRequest, 21 sceSifExecRequest, 22 sceSifRpcLoop, 23 sceSifGetOtherData,
+      24 sceSifRemoveRpc, 25 sceSifRemoveRpcQueue, 26 sceSifSetSif1CB, 27
+      sceSifClearSif1CB, 28 sceSifSendCmdIntr, 29 isceSifSendCmdIntr; 1, 3, 30, 31 return
+      at once. (Names: ps2sdk's, readings by position; the offsets agree with the code.)
+84. **SIFCMD, the RPC layer** [thirty-fifth pass; matched except `func_00A74` (packet
+    allocation), `func_00BF0` (the answer handler) and `func_00D18` (the other-data
+    request handler), which are unmatched C; their lines below are readings].
+    - `sceSifInitRpc` (once): three tables of 32 packets of 64 bytes (requests 0x2000,
+      answers 0x2800, answers into a client slot 0x3000), handlers 0x80000008 (answer),
+      0x80000009 (bind), 0x8000000a (call), 0x8000000c (get other data), an event flag
+      (attr 2) whose bits (up to 32) are given to waiting callers; then it sends
+      0x80000001 (24 bytes: index 0, value 1), which sets the EE's software register 0 to
+      1. Every call, first or not, then waits for system status bit 0x800 (the EE's init
+      0x80000002 with opt not 0).
+    - RPC packet header after the command header: +0x10 rec_id (bit 1: packet in use;
+      bit 2: answer into client-table slot rec_id >> 16), +0x14 pkt_addr (the sender's own
+      address of the packet: answers go back to it), +0x18 rpc_id. An IOP request gets
+      rec_id = slot << 16 | 6 and the next rpc_id (when the counter wraps to 1 it moves
+      on to 2, the packet still getting 1) [unmatched].
+    - Bind request 0x80000009: +0x1c client, +0x20 server id. Call request 0x8000000a:
+      +0x1c client, +0x20 function number, +0x24 send size, +0x28 receive address, +0x2c
+      receive size, +0x30 rmode, +0x34 server (the send data travel as the command's
+      extra data into the server's buffer). Get-other-data request 0x8000000c: +0x1c the
+      requester's receive record, +0x20 src, +0x24 dest, +0x28 size. Answer 0x80000008:
+      +0x1c client, +0x20 the cid it answers, +0x24 server (bind) / src, +0x28 server
+      buffer (bind) / dest, +0x2c size.
+    - The IOP as server: a bind is answered with the server's address and buffer (0 and 0
+      when no server has that id); a get-other-data request is answered with the IOP
+      memory as extra data (src to dest, size) [unmatched]; both answers go by
+      `isceSifSendCmd` and, while the SIF refuses, again from an alarm every 0xf000 ticks.
+      A call is queued on the server's queue and the queue's thread woken when its id is
+      not negative and it is idle. `sceSifExecRequest` runs func(fno, buffer, send size);
+      a non-null result is answered with receive-size bytes: rmode set: one
+      `sceSifSendCmd(0x80000008)` with the data as extra data to the receive address,
+      repeated at once until accepted; rmode 0: one SIF DMA batch of the data (to the
+      receive address) and the answer packet (rpc_id and rec_id 0) straight to the
+      requester's packet address, no command, repeated after a busy wait of 0x10000 loops.
+      Answer cid 0x8000000a. `sceSifRpcLoop` sleeps (SleepThread) when the queue is empty.
+    - The IOP as client (`sceSifBindRpc`, `sceSifCallRpc`, `sceSifGetOtherData`): 0, -1
+      (no free request packet), -2 (SIF refused; packet freed), -4 (no free event bit).
+      Mode bit 0: do not wait (sema -1); then a call asks for an answer (rmode 1) only when
+      an end function is given. Waiting callers sleep on their event bit, set by the
+      answer handler, which first calls the end function (call) or stores server and
+      buffer in the client record (bind), then frees the request packet [unmatched].
+      `sceSifCheckStatRpc`: 1 while the request packet is in use with the same rpc_id.
+    - `sceSifRemoveRpc` returns sd when it was first in the queue's list, else its
+      predecessor, 0 when absent; `sceSifRemoveRpcQueue` the same for queues.
+85. **SYSCLIB** [thirty-fifth pass; matched except `prnt` (registers only) and the five
+    assembler routines]: IOP-side only. Exports "sysclib" 1.4 and a stand-in "stdio" table
+    whose version is lowered to 1.2 at start, so that STDIO (1.3) replaces it; its calls
+    return at once. ctype bits: 1 upper, 2 lower, 4 digit, 8 space, 0x10 punctuation (and
+    ' '), 0x20 control, 0x40 hex letter (`look_ctype_table` covers -1 to 255). NULL
+    arguments: most string calls return 0; `strcmp` / `strncmp` order NULL first;
+    `memset` returns its NULL argument. `memcpy` uses word copies when dest, src and size
+    are all multiples of 4, `memset` word stores only for value 0. `strcat` returns 0 when
+    both strings end at the same address; `strncat` copies n + 1 characters and replaces
+    the last by the terminator. `strtol`: leading space, any number of '-' (each one flips
+    the sign, no '+'), base 2-36 or 0 = 10, and a "0x"/"0X" (16), "0b"/"0B" (2) or "o"/"O"
+    (8) prefix wins over the base given; no overflow check; `strtoul` the same without
+    sign. `prnt` (printf, sprintf, vsprintf): c d i D o O u U x X p s n %; flags # - + ' '
+    0, width, precision, '*'; h l L accepted (h only matters for %n); no floating point;
+    %p is plain lower-case hex without "0x"; "(null)" for a NULL %s [unmatched C, a
+    reading]. `sprintf` stores the terminator on prnt's end call.
 
 ### Where the twentieth pass stopped
 
@@ -3771,6 +3887,106 @@ work order items 2 and 3 (no bounded tries this pass).
   `verify2.log`. The variant copies in `build/iop_drivers/tmp/t34/` were deleted.
 
 
+## Thirty-fifth pass (21 December, evening)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch35/v0.log`, before any
+change): exactly the twenty-two handed-over counts. Snapshot before the first edit:
+`drivers-20261221-1934.zip`. Work order item 1, smallest first: SYSCLIB and SIFCMD written,
+both checked linked and added to `verify_all.sh`. Final rerun:
+`build/iop_drivers/scratch35/verify.log` (counts in "Next step"). The pass stopped there
+because the session had grown long; FILEIO, LOADCORE, MODLOAD and THREADMAN were not
+started beyond their listings.
+
+| Module (folder) | Source | Matched linked | Not matched |
+|---|---|---|---|
+| SYSCLIB (`SYSCLIB`) | `sysclib.c` | 41 of 47 | `prnt` (78 words: two pairs of saved registers exchanged, nothing else); hand-written assembler, documented and not counted: the -1 stub at 0x160 (`addi`), `setjmp`, `longjmp`, `_wmemcopy`, `_wmemset` |
+| SIFCMD (`SIFCMD`) | `sifcmd.c` | 43 of 48 | `func_000D0` (module start, 2 words: the sregs loop), `func_006E8` (receive interrupt, 58 words), `func_00A74` (packet allocation, 27), `func_00BF0` (answer handler, 33), `func_00D18` (other-data request handler, 53) |
+
+- **Toolchain**: both as the other Sony kernel modules: IOP GCC 2.8.1 `cc1 -O2 -G0`, no
+  `-msoft-float`, `iop-as -g` (the defaults). IOPRP280 and DNAS280 carry the same SYSCLIB
+  and SIFCMD (the thirty-second pass compared the hashes), so the IOPRP280 checks cover
+  both.
+- **SYSCLIB's word routines are assembler**: `_wmemcopy` / `_wmemset` run size / 4 mod 4
+  single words, then groups of four with four loads into t1-t4 before four stores, and
+  leave branch delay slots empty where IOP GCC fills them. Neither a plain loop nor
+  `-funroll-loops` (tried on the unlinked check only) gives that layout.
+- **What decided SYSCLIB's matches** (IOP GCC 2.8.1), in the order found:
+  - `char _toupper(char c)` / `_tolower` (no sign extension at entry), but
+    `func_00BD0(char c)` with a result variable and `else if` chain;
+  - the string calls that return their first argument move that argument and keep a
+    copy (`ret = dest; ... *dest++ ...; return ret;`), and `rindex` / `strrchr` walk `s`
+    itself with a saved `start`;
+  - in `strcspn`, `strspn`, `strpbrk` the inner loop tests `*r != 0` and copies `*r` into
+    a `char c` before the compare (retail loads the byte twice, signed and unsigned);
+  - `memchr`: `if (p != 0 && n > 0) do ... while (--n > 0)`; `memcmp`: `u32` copies of
+    both bytes; `memset`: everything inside `if (s != 0)`, returning s; `strcat`: the copy
+    inside `if (end1 != end2)`; `strncpy`: `i = 0` after the NULL tests;
+  - `strtol` / `strtoul`: `value *= base; value += d;` as two statements;
+  - module start: `if (Reg(a) == 0 && Reg(b) == 0) return 0; return 1;`;
+  - `prnt` (not matched, but every instruction except registers equal): the output part
+    inside the switch, reached by goto from 'c' and 's', so that `case '\0'` and
+    `default` follow it (4.4BSD vfprintf's layout); fmt a local copy of the parameter
+    made after the NULL test; digits summed as `n * 10 + (c - '0')`.
+- **What decided SIFCMD's matches**:
+  - in `func_00420` the packet as a second variable assigned after the size test (the
+    header stores of the extra-data block through the parameter);
+  - in `sceSifBindRpc` and `sceSifGetOtherData` the waiting path written first
+    (`if (!(mode & 1)) { ... }`, then the no-wait path); in `sceSifCallRpc` the other way
+    round, with its waiting path as `if (send != 0) { wait; return 0; } free; return -2;`;
+  - `sceSifInitRpc`: `pid = 1` stored last, after the tables;
+  - store order: `rend->client` before `rend->cid` (bind answer, other-data answer,
+    `sceSifExecRequest`), `rid` unsigned (the `>> 16` is `srl`), the DMA record filled as
+    `dma[n]` with n still 0 and `n++` after, the busy wait counting from 0x10000 (as
+    MSIFRPC);
+  - `func_00B54`: `rpc->idx %= len; return table + rpc->idx++ * 64;` (retail keeps both
+    stores); `sceSifCheckStatRpc` as one `||` test returning 0, then `return 1`.
+- **Readings that are choices**: SIFCMD's structure and field names are ps2sdk's
+  (`sifcmd.h` / `sifrpc.h`, from memory of that public header; nothing was downloaded),
+  the offsets are checked by the matched code. The empty `case 0x8000000c` in
+  `func_00BF0` is inferred from retail's branch shape (unmatched). SYSCLIB export names
+  are ps2sdk's.
+
+### Facts established (see "RPC facts for the port", 83-85)
+
+Fact 83: SIFCMD's command packet header, how the IOP sends (one DMA batch: extra data,
+then the packet), how it receives (0x1d10, interrupt 43, system and user tables), the three
+built-in system commands, the init handshake (flags 0x20000, event bits 0x100 / 0x800), the
+export list. Fact 84: the RPC packets (bind, call, get-other-data, answer) with every field
+offset, how the IOP serves and how it calls, results. Fact 85: SYSCLIB behaviour visible to
+callers. Each tagged matched / unmatched there.
+
+### Corrections
+
+- No correction to an earlier pass's reading. Fact 70's note that MSIFRPC's start "sends
+  0x80000001 (set SIF software register) ... words 4 and 5 are 1 (register 1 = 1)" agrees
+  with SIFCMD's handler (index at +0x10, value at +0x14); SIFCMD's own RPC start sets
+  register 0.
+- Within the pass: SYSCLIB `_wmemcopy` / `_wmemset` were first written as C loops; they
+  are assembler (see above), and the C was replaced by a comment.
+
+### Not started this pass
+
+FILEIO, LOADCORE, MODLOAD, THREADMAN (listings `scratch35/fileio.d`, `loadcore.d`,
+`modload.d`, `threadman.d` made; FILEIO's first 0x744 bytes read: module start creates two
+threads, entry 0x1f1c (priority 0x60, stack 0x1000) and 0x24ac (stack 0x800), attr
+0x2000000; its strings show three services in one module: the file service, "iop heap
+service (99/11/03)" and "iop infomation service (00/02/29)" (sic), and it has an 8-byte
+`.sbss`). Work order items 2 and 3 (no bounded tries this pass).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed.
+  `build/iop_audio/scratch/verify_all.sh` gained two lines (SYSCLIB, SIFCMD) after the
+  IOMAN line; the twenty-two earlier counts are unchanged in the final rerun.
+- Snapshots: `drivers-20261221-1934.zip` (before the first edit), `-2009`, and a final
+  one.
+- Scratch `build/iop_drivers/scratch35/`: `bg.sh`, `t.sh`, `r.sh` (the thirty-fourth
+  pass's, pointed at scratch35 / `tmp/t35`), `v.sh MODULE FILE "V values"` (unlinked
+  check of a file in `tmp/t35/` for each `-D V=n`, summary lines only), the edit specs
+  (`e1`-`e3` SYSCLIB, `s1`-`s7` SIFCMD, `st1` this status update), the listings
+  (`*.d`, `sc.txt`, `fc.txt` with relocation lines removed), `prnt.diff`, `v0.log` and
+  the final `verify.log`. The variant copies in `build/iop_drivers/tmp/t35/` were deleted.
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -3819,6 +4035,22 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-fifth pass (`build/iop_drivers/scratch35/verify.log`): 989NOMID
+494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB
+24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN 124/142, DNAS280 CDVDMAN 131/150, DNAS280
+CDVDFSV 44/50, EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 14/15, MSIFRPC 19/21,
+SYSMEM 17/20, TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 32/38, IOMAN 42/45, and new: SYSCLIB
+**41/47**, SIFCMD **43/48**. Next, in order:
+1. The rest of work order item 1: FILEIO (52, EE-visible: the file RPC server over IOMAN
+   (fact 82), plus the iop heap and iop information services; listing
+   `scratch35/fileio.d`, its `.sbss` may need the network agent's small-`.comm` link fix
+   or `@0x` notes as IOMAN), LOADCORE (53), MODLOAD (69), THREADMAN (139).
+2. Bounded tries: SIFCMD `func_000D0` (2 words: a strength-reduced loop), `func_00A74`
+   (one `li v1,1` and the loop step order), `func_006E8` (the size byte's `andi`, the
+   cid read three times); SYSCLIB `prnt` (register priorities: fmt / fieldsz and ap / cp);
+   then the thirty-fourth pass's list below (IOMAN `io_lseek`, SIFMAN's word count, ...).
+3. Work order item 3 as before.
 
 Counts after the thirty-fourth pass (`build/iop_drivers/scratch34/verify2.log`): 989NOMID
 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB

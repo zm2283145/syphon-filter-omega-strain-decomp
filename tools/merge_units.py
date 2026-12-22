@@ -382,7 +382,10 @@ def split_items(text):
                     depth += 1
                 elif v in ")}]":
                     depth -= 1
-                if depth == 0 and (v == ";" or (v == "}" and func)):
+                # a namespace definition (`namespace X { ... }`, no semicolon) ends at its brace too:
+                # otherwise the item runs on to the next `;` and swallows the directives and
+                # declarations after it (path func_00164330)
+                if depth == 0 and (v == ";" or (v == "}" and (func or [x for _, x in sig(buf)][:1] == ["namespace"]))):
                     it = Item(lead, buf, False)
                     items.append(it); lead = ""; buf = None; trail = it
                 prev = v
@@ -2395,8 +2398,10 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if n not in c.disabled:
                 local_carried.pop(n, None)
         carried.update(block_mac)
-        local_carried.update({n: d for n, d in block_local.items() if n not in c.disabled})
-        local_c.update(n for n in block_local if n not in c.disabled)
+        # the same for a C block's block-scope redeclarations (path func_0015FA70 lost
+        # cPathSystem_RequestPath's local declaration)
+        local_carried.update(block_local)
+        local_c.update(block_local)
         # a C++ block's namespace view stays in scope for the later blocks even when an earlier
         # merge disabled the block's own declaration: that merge disabled it only to replace it
         # with the view, and the later blocks were merged relying on it (re-merging a merged

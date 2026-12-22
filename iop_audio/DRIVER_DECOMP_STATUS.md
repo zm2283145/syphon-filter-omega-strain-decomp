@@ -1,6 +1,10 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-21, thirty-seventh pass (LOADCORE written in full, MODLOAD and
+Last updated: 2026-12-21, thirty-ninth pass (THREADMAN written in full: 127 of 139
+matched linked (was 26), 9 written NOT MATCHED, 3 hand-written assembler; RPC fact 89
+new (scheduling, waits, alarms); the twenty-seven other counts unchanged; no shared tool
+changed; see "Thirty-ninth pass"). Thirty-eighth pass (MODLOAD 18 -> 59 of 69; fact 88).
+Thirty-seventh pass (LOADCORE written in full, MODLOAD and
 THREADMAN begun; all three checked linked and added to `verify_all.sh`: LOADCORE 39 of
 54, MODLOAD 18 of 69, THREADMAN 26 of 139; LOADCORE's first list entry split into the
 assembler entry and the C start (denominator 54); RPC fact 87 new; "Kernel modules
@@ -2839,6 +2843,68 @@ except EESYNC):
     - Default file functions [matched]: open, read, lseek and close are IOMAN's io_*
       calls; the size is found by seeking to the end and back to 0.
 
+89. **THREADMAN scheduling, waits and alarms** [thirty-ninth pass; from the C in
+    `iop_drivers/THREADMAN/threadman.c`; every line is matched code unless tagged
+    otherwise]. Only what the EE or the IOP drivers the game loads can observe:
+    - Scheduling [matched]: priorities 1-126 for threads (127 is the idle thread; a lower
+      number runs first); one FIFO ready queue per priority. A thread made ready
+      (StartThread, a wake-up, a signal) goes to the end of its queue and runs at once
+      only if its priority number is lower than the running thread's (equal priority does
+      not preempt); the preempted thread goes to the FRONT of its queue (func_00500), so
+      it runs again before the other threads of its priority. A thread that yields
+      (ChangeThreadPriority of itself to a number not below the best ready one,
+      RotateThreadReadyQueue of its own priority) goes to the END. ChangeThreadPriority of
+      a waiting thread re-sorts it only in priority-ordered wait queues.
+    - Start-up [matched]: the module start makes the idle thread (priority 127, 512-byte
+      stack, an empty loop) and a record for the running boot code (priority 1, initial
+      priority 8, its stack the current memory block); GetSystemStatusFlag returns the id
+      of an event flag (attribute 2) made at start with bit 1 << (boot mode 4's value & 3)
+      set; the default debug flags are 8: a wait call made with interrupts already off
+      (CpuSuspendIntr gives -102) prints "WARNING: <call> KE_CAN_NOT_WAIT" and still waits.
+    - Thread calls [matched]: CreateThread: -401 attr bits outside 0xe3300008, -403
+      priority outside 1-126, -402 entry not word-aligned, -404 stack below 0x130 bytes;
+      the stack is rounded up to 256 bytes and filled with 0xff (unless attr 0x100000)
+      except its top 0x30 bytes; -400 out of memory. Delete: -407 for the idle thread,
+      -414 if not dormant, attr 0x200000 clears the stack first. StartThreadArgs copies the
+      arguments to the top of the stack (a0 = size, a1 = the copy). Terminate / Wakeup /
+      ReleaseWait refuse the calling thread (-406); a released thread's wait returns -418;
+      WakeupThread of a thread not sleeping counts up its wake-up count (CancelWakeupThread
+      returns and clears it). ExitDeleteThread's thread is freed at the next switch.
+      ReferThreadRunStatus needs a 0x2c-byte record (-432). ReferSystemStatus needs 0x1c
+      bytes but writes the word at 0x1c (thread switch count) too.
+    - Semaphores [matched]: SignalSema wakes the first waiter if any (the count is not
+      changed), else counts up; -420 at the maximum. Waiters queue in arrival order, or
+      with attribute 1 by priority (a new waiter goes after the waiters of equal or better
+      priority). PollSema -419 at zero. DeleteSema wakes every waiter with -425.
+    - Event flags [matched, except SetEventFlag and iSetEventFlag: written, NOT MATCHED,
+      registers only]: Wait / Poll: -405 for mode bits outside 0x11, -423 for no bits,
+      -422 if another thread waits and the flag lacks attribute 2; mode 1 = any bit,
+      else all; mode 0x10 clears the flag when satisfied; Poll gives -421. SetEventFlag
+      ORs the bits in, then wakes, in queue order, every waiter whose condition holds,
+      stopping when the flag becomes 0 (a clearing waiter hides the bits from the later
+      ones); one woken thread may run at once, more ask for a new choice. ClearEventFlag
+      ANDs with its argument.
+    - Message boxes [matched]: a waiting receiver gets a sent message at once (first
+      waiter); otherwise messages queue in arrival order, or with attribute 4 by the
+      message's priority byte (lower first, equal in arrival order). ReceiveMbx takes the
+      oldest; PollMbx -424 when empty. ReferMbxStatus reads the first message through the
+      box's last-message pointer even when the box is empty (from address 0).
+    - Pools [matched, except ipAllocateVpl: NOT MATCHED, registers]: VPL: -427 for size 0
+      or above the pool's size (not checked by ipAllocateVpl); FreeVpl gives -412 (the FPL
+      id error) for a bad id, -1 if the heap refuses the block, and then tries only the
+      FIRST waiter. FPL: blocks of the size rounded up to words, attribute 0x200 takes the
+      memory from the top; free blocks are reused oldest first; FreeFpl -426 for an address
+      outside the pool and gives the block straight to the first waiter.
+    - Alarms and time [matched, except the timer interrupt handler func_05A8C and the
+      clock divide func_06514 and multiply func_064D8: written, NOT MATCHED]: 36.864 clocks
+      per microsecond (4608 / 125; 25 / 1 when boot mode 7 has the value 200); a 32-bit
+      hardware timer with an overflow count gives the 64-bit system time. SetAlarm: one
+      alarm per (handler, argument) pair (-104 if it exists), a time below 100 us is
+      raised to 100 us IN THE CALLER'S RECORD; CancelAlarm / iCancelAlarm -105 if none.
+      Due alarms run in time order from the timer interrupt; a handler's return value is
+      the next interval (at least 100 us), 0 ends the alarm; alarms due within 200 us of
+      the first are taken in the same interrupt.
+
 ### Where the twentieth pass stopped
 
 Final `verify_all.sh` rerun: `build/iop_audio/scratch/verify24.log` (counts in the "Next
@@ -4479,12 +4545,121 @@ THREADMAN `func_0668C` (item 3), the other kernel near misses (item 4), and MODL
   and the final `verify.log`. The working copies in `build/iop_drivers/tmp/t38/` were
   deleted.
 
+## Thirty-ninth pass (21 December, late evening)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch39/v0.log`, before any
+change): exactly the twenty-eight handed-over counts. Snapshot before the first edit:
+`drivers-20261221-2255.zip`. Work order item 1 (THREADMAN) done: every function is now
+written; item 2 (MODLOAD `func_01A14`) and item 3 (bounded tries on the other near misses)
+were not started, except THREADMAN `func_0668C`, which now matches. The pass stopped there
+because the session had grown long. Final rerun: `build/iop_drivers/scratch39/verify.log`.
+
+| Module (folder) | Source | Matched linked | Not matched / not written |
+|---|---|---|---|
+| THREADMAN (`THREADMAN`) | `threadman.c` | **127 of 139** (was 26) | 9 written, NOT MATCHED (below); 3 hand-written assembler (`func_00474` the switch syscall, `func_06A30` the bit search, `thbase_export48`); none unwritten |
+
+- **Newly matched (101)**: the module start `func_00010`, the scheduler (`func_00500`,
+  `func_00568`, `func_005D8`, `func_00678`, `func_006DC`, `func_008CC`, the switch
+  call-back `func_00960`, `func_00C40`, `func_00C74`), every thread call (CreateThread,
+  DeleteThread, `func_00FF4`, StartThread, StartThreadArgs, ExitThread, ExitDeleteThread,
+  `func_0140C`, TerminateThread, iTerminateThread, ChangeThreadPriority,
+  iChangeThreadPriority, RotateThreadReadyQueue, iRotateThreadReadyQueue,
+  ReleaseWaitThread, iReleaseWaitThread, `func_01F7C`, `func_02028`, `func_02160`,
+  `func_02240`, ReferThreadStatus, iReferThreadStatus, ReferThreadRunStatus,
+  ReferSystemStatus, GetThreadmanIdList, SleepThread, WakeupThread, iWakeupThread,
+  CancelWakeupThread, iCancelWakeupThread, `func_02BE8`, DelayThread), all event flag calls
+  but Set / iSet (Create, Delete, Clear, iClear, Wait, Poll, `func_03700`, Refer, iRefer),
+  all semaphore, message box and FPL calls (`func_041C0`, `func_046B8`, `func_03E4C`,
+  `func_056AC`, `func_05804`), all VPL calls but ipAllocateVpl (`func_04EA0`), the clock
+  functions (`func_05C98`, USec2SysClock, SysClock2USec, `func_05EC8`, SetAlarm, iSetAlarm,
+  `func_062BC`, CancelAlarm, iCancelAlarm, `func_065AC`, `func_06618`, `func_06668`) and
+  `func_0668C` (the thirty-seventh pass's near miss).
+- **Written, NOT MATCHED** (each with its difference and the variants tried in
+  `threadman.c`): `func_058A0` (timer set-up; 6 words, scheduling of the loop counter),
+  SetEventFlag and iSetEventFlag (registers), GetThreadStackFreeSize (10 words, two saved
+  registers swapped), ipAllocateVpl (8 bytes: retail copies the result to v1 for the
+  test), `func_0583C` (5 words: retail loads f->last twice), `func_05A8C` (the timer
+  interrupt, 8 bytes short), `func_064D8` (retail uses multu for the high product),
+  `func_06514` (IOP GCC reverses the byte loop).
+- **asm statements** (each commented): `$gp` read with `move %0, $gp` (volatile, with a
+  "memory" clobber in CreateThread and the module start: without the clobber the value
+  lands in a3 and the store moves); `$ra` read in SleepThread and DelayThread (volatile);
+  `mfhi` / `mflo` / `mthi` / `mtlo` around USec2SysClock and SysClock2USec (retail saves
+  HI and LO there); `break 1` in `func_008CC`, ExitThread and ExitDeleteThread.
+- **What decided matches** (IOP GCC 2.8.1), in the order found:
+  - a function whose last statement is `return f(...)` after an `if` that returns: IOP GCC
+    puts the `if`'s block after the rest, so retail's layout comes from the opposite test
+    (PollSema, pAllocateVpl, pAllocateFpl, FreeFpl, AllocateFpl), from one result variable
+    returned at the end (StartThread, SleepThread, DelayThread, the five Delete calls), or
+    from a `goto` to the yield at the end (RotateThreadReadyQueue: no `if` / `else` gives
+    retail's order; commented);
+  - the state through a local pointer (`ThreadmanState *s = &th`) where retail keeps its
+    address in a saved register (func_005D8, func_00C40, GetThreadmanIdList, the wait
+    calls), `th.` directly where retail derives the ready queue from `&th + 0x1c`
+    (func_006DC); the current thread cached in a local where retail loads it once
+    (func_005D8, SleepThread, the wait calls);
+  - one variable for the current and the moved thread in the rotate calls; two variables
+    for the idle and the boot thread in the module start; the event flag's wait bits in
+    the `bits` argument's variable (SetEventFlag: retail's extra saved register; not yet
+    a match);
+  - `n = total = 0` and the list head read before it (GetThreadmanIdList); `s->init =
+    s->count = initial` (CreateSema); attr, option, status in that order (CreateThread);
+    the event flag record's attr, bits, option order (module start);
+  - the event flag condition as `if (mode & 1) ok = ...; else ok = ... == bits;` in Wait /
+    Poll; nested `if`s for the wait-type range test (2 <= type < 8: a single `&&` is
+    folded into one unsigned compare);
+  - a union (`Clock64`, low word first) for the 64-bit clock: `func_0668C` becomes
+    retail's two moves and `func_06668` its inline add (`((s64)hi << 32) | lo` gives
+    shifts); a `do` / `while` loop in `func_05C98` with the first alarm's time read once.
+- **Readings that are choices**: the thread, object, alarm and state field names, the
+  record layouts (`iop_thread_t`, `iop_sema_t`, `iop_event_t`, `iop_mbx_t`, the pool
+  parameters follow ps2sdk's names from memory), `Clock64`, `MAKE_ID` / `ID_PTR`. The
+  error numbers are written as numbers (ps2sdk's kerr.h names in the facts). Offsets are
+  the matched code's.
+
+### Facts established (see "RPC facts for the port", 89)
+
+Fact 89 new: THREADMAN's scheduling order, start-up threads and system status flag, the
+thread, semaphore, event flag, message box and pool rules, wake-up orders, error values,
+alarms and the system clock rate; each tagged matched / unmatched.
+
+### Corrections
+
+- THREADMAN `threadman.c` (thirty-seventh pass): the thread's +0x0c is a byte (the status,
+  read with lb), not an s16; +0x08 is the heap type tag; the state's +0x4b8
+  ("system_status_flag") holds an event flag id; the state's +0x420-+0x4b0 region is
+  named field by field (the timer read function, overflow count, alarm lists, object
+  lists and counters); `func_0668C` (NOT MATCHED in the thirty-seventh pass) matches.
+- Fact 87's THREADMAN line stands; fact 89 adds to it.
+- No change to any function list.
+
+### Not started this pass
+
+MODLOAD `func_01A14` (work order item 2); the bounded tries of item 3 (MODLOAD's eight,
+LOADCORE's five, the other kernel near misses); more tries on THREADMAN's nine.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed;
+  `verify_all.sh` unchanged.
+- Snapshots: `drivers-20261221-2255.zip` (before the first edit), `-2338`, and the final
+  one; older ones pruned to the rule (the 1230 one, this pass's first, the newest five).
+- Scratch `build/iop_drivers/scratch39/`: `bg.sh`, `t.sh`, `r.sh`, `v.sh`, `d.sh`,
+  `cmp.py`, `ed.py`, `dat.py` (the thirty-eighth pass's, pointed at scratch39), `fd.py`
+  (filters a side-by-side listing to the lines that differ after masking relocated
+  fields), `unv.py` (now resolves `#if` conditions with `==`, `!=`, `||`, `&&` on V),
+  `asm.py` / `asm2.py` (joined the parts `p0.c`, `p1_head.c`, `p2_thread.c`, `p3a.c`,
+  `p3b.c`, `p4.c`, `types2.c` into the working copy), `tr1.py`, `nm.py` (scripted edits),
+  the edit specs `e1`-`e11`, the working-copy stages `wc1_thread.c`-`wc9.c`,
+  `threadman.orig.c` (the installed source before this pass), the job logs, `v0.log` and
+  the final `verify.log`. The working copies in `build/iop_drivers/tmp/t39/` were deleted.
+
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch38/verify.log`.
+Counts are matched linked from `scratch39/verify.log`.
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -4494,7 +4669,7 @@ Counts are matched linked from `scratch38/verify.log`.
 | SYSCLIB | 41 / 47 | 85 | `prnt` (registers); 5 assembler routines |
 | SIFMAN | 32 / 38 | 80, 81 (DMA queue, flags, transfer calls) | `func_00544`, `sceSifSetOneDma` (tag read-back), `sceSifDmaStat`, the three channel transfers (word-count registers) |
 | SIFCMD | 43 / 48 | 83, 84 (commands, RPC packets) | module start (2 words), `func_006E8`, `func_00A74`, `func_00BF0`, `func_00D18` |
-| THREADMAN | 26 / 139 | 87 (thread id, unsupported calls) | `func_0668C` (64-bit return); 3 assembler; 109 not written |
+| THREADMAN | 127 / 139 | 87, 89 (thread id, unsupported calls, scheduling, waits, alarms) | 9 written NOT MATCHED: `func_058A0` (6 words), SetEventFlag / iSetEventFlag (registers), GetThreadStackFreeSize (10 words), ipAllocateVpl, `func_0583C` (5 words), `func_05A8C`, `func_064D8`, `func_06514`; 3 assembler |
 | TIMEMANI | 29 / 31 | 79 | `AllocHardTimer` (1 register); the -1 stub (assembler) |
 | MODLOAD | 59 / 69 | 87, 88 (requests, load / start / stop / unload, reboot) | 8 written NOT MATCHED (`func_01188`, `func_01444`, `func_0173C`, `func_01904`, `func_025E8`, `func_026F0`, `func_02BE0`, `func_02CDC`); `func_01A14` not written; `func_02E60` assembler |
 | IOMAN | 42 / 45 | 82 | module start, `io_lseek` (1 word), `io_lseek64` |
@@ -4556,6 +4731,14 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-ninth pass (`build/iop_drivers/scratch39/verify.log`): the
+twenty-seven others unchanged and THREADMAN **127/139** (was 26/139). Next, in order:
+1. MODLOAD `func_01A14` (the loader for access modes 2 and 4, 1728 bytes: reads the header,
+   checks the thread stack, reads the image in parts; m2c draft in `MODLOAD.m2c.c`).
+2. Bounded tries: THREADMAN's nine (each says its difference and what was tried; the
+   smallest are `func_0583C` 5 words, `func_058A0` 6, GetThreadStackFreeSize 10), MODLOAD's
+   eight, LOADCORE's five, then the other kernel near misses in the summary table.
 
 Counts after the thirty-eighth pass (`build/iop_drivers/scratch38/verify.log`): the
 twenty-seven others unchanged and MODLOAD **59/69** (was 18/69). Next, in order:

@@ -231,14 +231,18 @@ static inline u32 vj_swap32(u32 x)
         } \
     } while (0)
 
-/* NOT MATCHED (thirty-fourth network pass; first written from retail's bytes): 1,868 bytes
- * against retail's 1,864, the logic and block order read as retail's. Differences: retail keeps
- * the TCP header pointer in s0 and cp in s1 (here exchanged: declaration orders change nothing);
- * the TCP checksum's swap: retail computes (cp[1] << 8) | ((cp[1] >> 8 | cp[0]) & 0xff), every
- * spelling tried here combines the two bytes first (a masked macro, the inline swap, casts to
- * u16 / u32 / int, + for |, the operands swapped: 10 forms); in the 0x2f path retail reads the
- * slot id a second time before clearing the toss state (here after; six orders tried, this one
- * is closest). Shapes the bytes decided: the swaps of sums as inline functions of a u16 / u32
+/* NOT MATCHED (thirty-fifth network pass: 338 words differ, same size as retail, 1,864 bytes;
+ * thirty-fourth: 1,868 bytes, first written from retail's bytes). The logic and block order
+ * read as retail's. Differences: retail keeps the TCP header pointer in s0 and cp in s1 (here
+ * exchanged, in both paths: declaration orders change nothing; block-local header variables in
+ * the 0x2f path 343 words, all four of them block-local 1,860 bytes); the TCP checksum's swap:
+ * the bytes combined in a short local and swapped with both halves masked gives retail's
+ * (cp[1] << 8) | ((cp[1] >> 8 | cp[0]) & 0xff) except retail's andi 0xff (gcc here knows the
+ * value fits a byte and drops it; a u16 local 339 words; int / u32 locals, (u8) casts, the
+ * unmasked or the SWAP16 forms and the whole expression without a local 1,856-1,872 bytes;
+ * thirty-fourth pass: 10 spellings that combine the bytes first); in the 0x2f path retail reads
+ * the slot id a second time before clearing the toss state (here after; six orders tried, this
+ * one is closest). Shapes the bytes decided: the swaps of sums as inline functions of a u16 / u32
  * (single evaluation, the sum truncated: retail's srl / andi 0xff), the field reads with the
  * SWAP16 / SWAP32 macros (no truncation), the headers used through s->ip / s->tcp after the
  * allocation (ip and th are not kept across calls in retail), the update of each delta in both
@@ -291,7 +295,11 @@ struct pkt *vj_uncompress(struct ppp *ppp, struct pkt *p, u16 proto)
     }
     s = &ppp->vj_rx[ppp->vj_last_recv];
     th = s->tcp;
-    H16(th, 16) = vj_swap16(cp[0] << 8 | cp[1]);
+    {
+        short x = cp[0] << 8 | cp[1];       /* the TCP checksum (thirty-fifth pass) */
+
+        H16(th, 16) = (x & 0xff) << 8 | (x >> 8 & 0xff);
+    }
     cp += 2;
     ip = s->ip;
     hlen = (ip[0] & 0xf) << 2;

@@ -7,8 +7,12 @@
  * Toolchain: as netcnfif.c (IOP GCC 2.8.1 cc1 -O2 -G0, iop-as). */
 #include "netcnfif.h"
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 13 words differ (scheduling of the constant 4 and
- * the allow.auth store); an unverified reading. */
+/* NOT MATCHED (thirty-fifth network pass: 7 words differ; was 13); an unverified reading.
+ * allow.auth's store written between mtu's and phy_config's gives retail's early load of the
+ * constant 4 and its store after f_auth's; left: retail has 4 in v1 and -1 in v0, here the two
+ * are exchanged. Forms of this pass: auth before f_auth or first of the group (13), after
+ * phy_config (7), mtu first (11), mtu before f_auth (8), auth after outside_delay (12), at the
+ * end (22), after type (25). */
 /* @0x01740 ifc_init: the "not set" values of a new interface record */
 void ifc_init(sceNetCnfInterface_t *ifc)
 {
@@ -33,8 +37,8 @@ void ifc_init(sceNetCnfInterface_t *ifc)
     ifc->auth_key = 0;
     ifc->peer_name = 0;
     ifc->allow.f_auth = 0;
-    ifc->allow.auth = 4;
     ifc->mtu = -1;
+    ifc->allow.auth = 4;
     ifc->phy_config = -1;
     ifc->vendor = 0;
     ifc->product = 0;
@@ -96,7 +100,12 @@ int add_route(sceNetCnfEnv_t *e, char *gw)
 /* NOT MATCHED (verify_net.sh, 2026-12-22): 10 words differ; an unverified reading. Retail
  * keeps the constant 1 of the first test in v1 and copies the conversion's result to v1
  * before returning it; here v0 both times. Tried: an if / else-if chain (40), a default case
- * setting ns to 0 (43). */
+ * setting ns to 0 (43). Thirty-fifth pass: the orchestrator allowed the file's check idiom
+ * ("if ((r = sceNetCnfName2Address(...)) < 0) return r; return r;", as in add_route) if it
+ * matched; it gives retail's move to v1 (4 words left: the constant 1 of the first test, v1 in
+ * retail, v0 here) but not a match, so it is not used. Tried with it: r declared first, ns set
+ * to 0 by a statement, a default case that breaks, "int r = 0", an unsigned which (4 each), an
+ * if / else-if chain (41), two ifs (53), the code store in each case and a default (37). */
 /* @0x01958 add_ns: appends name server 1 or 2. Retail has no default case: any other number
  * stores the command code through a null pointer (offset 8) and goes on. */
 int add_ns(sceNetCnfEnv_t *e, char *addr, int which)

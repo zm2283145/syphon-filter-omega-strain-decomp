@@ -624,19 +624,23 @@ void pcic_set_mode(int mode)
     DEV9_1460 = mode & 3;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 34 words differ (every word after the first
- * branch: one instruction short); an unverified reading. Retail computes mask & 1 into v1
- * first and copies it into the result register in the first branch's delay slot; here the
- * and goes into that slot directly. Tried without change (twenty-ninth pass): v as u8, u16,
- * u32, a separate statement, "v = 0; v |= mask & 1", an else branch, a ternary, a copy of
- * mask, "!= 0" in the test, a (u8) cast at the store. */
+/* NOT MATCHED (thirty-fifth network pass: 3 words differ; was 34); an unverified reading.
+ * Bit 0 in a variable of its own (m) and the result chosen from it by a ternary gives retail's
+ * and into v1 before the first test and the copy to the result register; left: retail tests
+ * with beqz (the copy in the delay slot, then li 1), here bnez, and the u8 m adds an andi 0xff
+ * (with an int m, 4 words: gcc then shares the constant 1 with the and). Forms of this pass:
+ * the clamp in place and copied after the test (9 words, the and after the branch), the copy
+ * before the test (34), if / else (34 with an int m, 3 with a u8 m), "!(mask & 0x10) ? m : 1",
+ * "== 0", "!= 0" (4 with int, 3 with u8), u32 m (4), u8 v (4). Twenty-ninth pass: v as u8,
+ * u16, u32, a separate statement, "v = 0; v |= mask & 1", an else branch, a ternary, a copy of
+ * mask, "!= 0" in the test, a (u8) cast at the store (34 each). */
 /* @0x00fc0 pcic_set_intr: translates the dev9 interrupt mask to the PCIC's bits */
 void pcic_set_intr(int mask)
 {
-    int v = mask & 1;
+    int v;
+    u8 m = mask & 1;
 
-    if (mask & 0x10)
-        v = 1;
+    v = (mask & 0x10) ? 1 : m;
     if (mask & 2)
         v |= 2;
     if (mask & 0x20)

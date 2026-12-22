@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the thirty-fourth network pass, `v68.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the thirty-fifth network pass, `v70.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,21 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 113 (23,712 bytes) | 15 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 246 (64,504 bytes) | 50 | 33 (the assembler routine and the 2 export-table stubs among them) |
+| INET | INET_service 2.01 (0x201) | 329 | 247 (64,764 bytes) | 49 | 33 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 143 (42,340 bytes) | 15 | 13 (the debug printers' 11, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 36 (7,440 bytes) | 5 | 0 |
-| **Total** | | **930** | **772** | **109** | **49** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **930** | **773** | **108** | **49** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Thirty-fifth pass: INET 246 -> 247 (**773 of 930**, `v70.log`; every module's `.text` identical).
+Matched: INET `ether_rcv`, with the orchestrator's allowed empty third case (`case 0x8035:
+break;`, RARP) and moved into the arp.c part of `inet.c`: **CORRECTED: `ether_rcv` belongs to
+arp.c's object file** (its message passes retail's arp.c copies of the file name and format;
+the source had it among the ip.c code passing "ip.c", which the linked check showed once the
+function was exact). NETCNFIF `add_ns` with the allowed check idiom: 4 words, not a match, so
+not installed. Near misses improved (installed, not matched): DEV9 `pcic_set_intr` 34 -> 3 words
+(bit 0 in a variable of its own, the result chosen by a ternary), NETCNFIF `ifc_init` 13 -> 7
+(allow.auth's store after mtu's), PPP `vj_uncompress` now retail's size (1,864 bytes, 338 words;
+the checksum swap through a short local). See the pass section.
 
 Thirty-fourth pass: INET 241 -> 246, LIBNETB 37 -> 38 (**772 of 930**, `v68.log`; every module's
 `.text` identical). Matched: INET `res_mkquery`, `icmp_snd`, `inet_alloc`, `sb_copy`, `sb_drop`;
@@ -552,8 +563,8 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    ff:ff:ff:ff:ff:ff / 0.0.0.0 for our own address answered by `arp_snd_reply`: an op-2 frame
    to ff:ff:ff:ff:ff:ff with sha/spa = ours, tha = ff:ff:ff:ff:ff:ff, tpa = 0.0.0.0 (as the
    third pass read it; now also written as C).
-23. [unmatched, 13 words (thirty-fourth pass; was 37): the switch's decision tree only] Ethernet input (`ether_rcv`,
-   0x1004): frames shorter than 14 bytes are counted (0x1b134) and returned to the driver; the
+23. [matched; thirty-fifth pass, tag changed from unmatched] Ethernet input (`ether_rcv`,
+   0x1004, in retail's arp.c object file): frames shorter than 14 bytes are counted (0x1b134) and returned to the driver; the
    type is converted to host order in place; 0x0806 -> ARP input, 0x0800 -> IP input (0x7dec);
    anything else is dropped. Frames-received counter at 0x1b2a8. [matched; thirty-third pass,
    tag changed from unmatched] ARP input (`arp_rcv`, 0xcc8): shorter than 28 bytes: counted (0x1b134) and
@@ -3456,6 +3467,70 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Thirty-fifth network pass (2026-12-22, late afternoon)
+
+- Start: the coordinator's pause / continue messages had been settled before this agent started;
+  nothing was paused during the pass. Rerun of `verify_net.sh` before any change gave the
+  handed-over counts (`v69.log` = `v68.log`, 772 of 930). The shared `try_match.py` (20 December)
+  and `link_module.py` (21 December, 20:45) are older than this agent's copies (21 December,
+  22:37); DRIVER_DECOMP_STATUS.md (through the other agent's fifty-fifth pass) notes no shared
+  tool change: no regeneration. Final rerun `v70.log` (all twelve): INET 246 -> 247, every other
+  count unchanged (**773 of 930**), every module's `.text` identical.
+- Work order item 1 (the orchestrator's decisions on the thirty-fourth pass's two questions):
+  - **INET `ether_rcv` matched** with an empty third case, `case 0x8035: break;` after the two
+    real cases. 0x8035 is RARP, chosen as the Ethernet type an IP stack with ARP most plausibly
+    listed and ignored; any value above 0x806 gives the same code, and the bytes cannot show
+    whether Sony's source had such a case or which type it named (the source comment says so).
+    The first linked check of that form was **not** clean (244 linked, `.text` not identical, one
+    string bad): with the function exact, its ERR message's file name was checked for the first
+    time, and retail's `ether_rcv` passes **"arp.c"** (0x1acd8, through `$gp`) and arp.c's copy of
+    the format (0x19440), not ip.c's. **CORRECTED: `ether_rcv` belongs to retail's arp.c object
+    file** (0x1004 lies between `arp_rcv` 0xcc8 and `arp_snd` 0x1108); the source had it among the
+    ip.c code. It is now in the arp.c part of `inet.c` (after `arp_init`), its ERR there arp.c's;
+    linked check 247, `.text` identical, strings 157 ok / 0 bad. (`arp_snd` also stands among the
+    ip.c code; it is not matched, so its strings are not checked yet; see "Next step".)
+  - **NETCNFIF `add_ns`**: the allowed check idiom (`if ((r = sceNetCnfName2Address(...)) < 0)
+    return r; return r;`) gives retail's `move v1,v0` after the call, 10 -> 4 words, but not a
+    match: the constant 1 of the first case test is in v1 in retail, v0 here. With the idiom:
+    r declared first, `ns = 0` as a statement, a default case that breaks, `int r = 0`, an
+    unsigned `which` (4 each), if / else-if (41), two ifs (53), the code store in each case and a
+    default (37). The decision allowed the idiom only if it matched, so it is **not installed**;
+    the forms are in the source's note.
+- Work order item 2: **PPP `vj_uncompress`** (installed, not matched): now retail's size (1,864
+  bytes; was 1,868) and 338 words. The TCP checksum's swap: `short x = cp[0] << 8 | cp[1];` and
+  `(x & 0xff) << 8 | (x >> 8 & 0xff)` gives retail's (cp[1] << 8) | ((cp[1] >> 8 | cp[0]) & 0xff)
+  except the final `andi 0xff` (gcc here knows the value fits a byte). Other forms: a u16 local
+  339 words; int / u32 locals, (u8) casts, unmasked or SWAP16 forms, the expression without a
+  local 1,856-1,872 bytes. The s0 / s1 exchange (TCP header pointer / cp) is unchanged:
+  block-local header variables in the 0x2f path 343 words, all four block-local 1,860 bytes.
+  `vj_compress`'s register residue not started.
+- Work order item 3:
+  - **DEV9 `pcic_set_intr`** 34 -> 3 words (installed, not matched): bit 0 in a variable of its
+    own and the result chosen by a ternary (`u8 m = mask & 1; v = (mask & 0x10) ? 1 : m;`). This
+    is the thirty-fourth pass's "value in its own variable, then copied" cause in another form:
+    retail computes mask & 1 before the first test and copies it to the result register. Left:
+    retail tests with beqz (the copy in the delay slot, then `li 1`), here bnez; the u8 adds an
+    `andi 0xff` (an int m: 4 words, gcc then shares the constant 1 with the and). The clamp in
+    place copied after the test 9, the copy before the test 34, if / else 34 (int) or 3 (u8),
+    the negated and compared ternaries 3-4, u32 m 4, u8 v 4.
+  - **NETCNFIF `ifc_init`** 13 -> 7 words (installed, not matched): allow.auth's store written
+    between mtu's and phy_config's gives retail's early load of the constant 4 and its store after
+    f_auth's (the order of independent stores cause); left: 4 in v1 and -1 in v0 in retail, here
+    exchanged. Other places for the store: 7-25 words (in the source's note).
+  - **SMAP `smap_attach`** (18, unchanged): event-flag stores first with each read before its own
+    bytes 88, the low read after the high bytes 88, a block-local emac3 pointer 18 (note only).
+  - DEV9's `smap_init`, NETCNFIF `attach_pair`, the EE call-backs: not started.
+- Work order items 4 and 5 (the other near misses; NETCNF 0x6960 / 0x6f2c; the debug printers):
+  not started; the pass was stopped at this clean point for its length.
+- Facts: **23** (`ether_rcv`: matched, **tag changed** from unmatched; it is in retail's arp.c
+  object file). No wire fact's content changed; fact 70 (`vj_uncompress`) stays unmatched C.
+
+### Corrections to earlier notes
+
+- `ether_rcv` stood among the ip.c code of `inet.c` and passed "ip.c" to its error message; retail
+  passes arp.c's strings: it belongs to arp.c's object file and now stands in that part.
+- The NOT MATCHED notes of `pcic_set_intr`, `ifc_init`, `vj_uncompress` rewritten (new counts and
+  forms); `add_ns`'s and `smap_attach`'s extended with this pass's forms.
 ## Thirty-fourth network pass (2026-12-22, afternoon)
 
 - The coordinator's earlier pause / continue messages had been settled before this agent
@@ -4656,34 +4731,51 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. Decisions above (INET `ether_rcv`'s empty third case, NETCNFIF `add_ns`'s redundant check):
-   install either only if the orchestrator allows it.
-2. This pass's causes on the near misses not yet tried with them: a block-local variable for one
-   step's value and one variable per value (look for "two registers exchanged" notes: SMAP
-   `smap_attach`, NETCNFIF `ifc_init`, INET `raw_recv` (21), `udp_recvfrom` (35), `tcp_recv`
-   (31), NETCNF `netcnf_special` (67), PPP `cfg_get` (4), `dll_tx` (52)); the order of independent
-   stores (INET `dhcp_snd_*`, NETCNFIF `ifc_init`'s constant 4); the clamp in place then copied
-   (any "min" of a length: PPP `ser_fill`, `dll_input`, INET `udp_recvfrom`, `tcp_recv`); a
-   counter's increment before a field read; a backward goto where retail hoists nothing out of a
-   loop (LIBNETB `block_send` / `block_recv`, INET `dhcp_retransmit`). Then the thirty-third
-   pass's causes (an int copy of a halfword for a signed test; the first element of a copy
-   through `*` or a const pointer; a field address as base + offset + constant; a compare
-   without the previous step's variable) and the earlier ones.
-3. PPP: `vj_uncompress` (the cp / th registers, the checksum's swap, the 0x2f read order), then
+1. INET `arp_snd` (0x1108, 63 words, registers) stands among the ip.c code of `inet.c` but is in
+   retail's arp.c object file (between `ether_rcv` and `arp_ifdown`); before it can match, move it
+   to the arp.c part (its ERR then passes "arp.c", as retail); check any other function whose
+   address lies in arp.c's range (0x0000-0x14dc and on) for the same.
+2. This pass's and the last passes' causes on the near misses not yet tried with them: a
+   block-local variable for one step's value and one variable per value (INET `raw_recv` (21),
+   `udp_recvfrom` (35), `tcp_recv` (31), NETCNF `netcnf_special` (67), PPP `cfg_get` (4), `dll_tx`
+   (52)); a value in its own variable and then copied (any "the and / the value goes into the
+   delay slot directly" note); the order of independent stores (INET `dhcp_snd_*`); the clamp in
+   place then copied (PPP `ser_fill`, `dll_input`, INET `udp_recvfrom`, `tcp_recv`); a backward goto
+   where retail hoists nothing out of a loop (LIBNETB `block_send` / `block_recv`, INET
+   `dhcp_retransmit`); the other agent's u16 / u8 local of a field's own width. Then the
+   thirty-third pass's causes and the earlier ones.
+3. PPP: `vj_uncompress` (the cp / th registers, the checksum's andi, the 0x2f read order), then
    `vj_compress` (430 words; start with what keeps p out of a register), PPP's other near misses
    (`dll_input`, `sha1_block` / `des_block`, `cfg_get`, `ser_flush`, `cfg_set`, `ser_fill`, `dll_tx`,
    `ppp_bcopy`, `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`).
-4. Left in the modules of the last passes: SMAP `smap_attach` (18); DEV9 `pcic_set_intr` (34)
-   and its `smap_init` (260: a loop whose test gcc does not copy is needed); NETCNFIF `ifc_init`
-   (13), `add_ns` (10), `attach_pair` (62), the two call-backs, `rpc_dispatch` / `send_to_ee` /
-   `bind_ee` (assembler output); LIBNETB `ip_cksum` (2), `slot_init` (17),
+4. Left in the modules of the last passes: DEV9 `pcic_set_intr` (3: the branch polarity / the u8's
+   andi) and its `smap_init` (260: a loop whose test gcc does not copy is needed); NETCNFIF
+   `ifc_init` (7: 4 / -1 registers), `add_ns` (10; 4 with the check idiom, not installed),
+   `attach_pair` (62), the two call-backs, `rpc_dispatch` / `send_to_ee` / `bind_ee` (assembler
+   output); SMAP `smap_attach` (18); LIBNETB `ip_cksum` (2), `slot_init` (17),
    `async_send_block_thread` (13); NETCNF `delete_all` (1), `merge_ifc` (7), `check_free` (14),
    `add_entry` (11); INET `sceInetHtons` / `sceInetHtonl` (3 / 2), `tcp_route_get` (3),
-   `netif_by_ipaddr` (13), `tcp_ack` (5), `timer_stop` (25).
+   `netif_by_ipaddr` (13), `tcp_ack` (5), `timer_stop` (25); PPPOE's.
 5. NETCNF: the formatter 0x6960 and keyword writer 0x6f2c; INET's and PPP's debug printers last.
    INETCTL's and EZNETCTL's `$at` cases and the gcc-merged returns (NETCNF `delete_all`,
    PPPOE / PPP `start`, `sceInetHtons`) stay last.
 ## Housekeeping
+
+Thirty-fifth pass: snapshots `net-20261222-1632.zip` (before the first edit),
+`net-20261222-1700.zip` (before this file's scripted edit) and a final one (the newest `net-*.zip`
+by time); the oldest removed to keep five. Files changed: `iop_drivers/INET/inet.c`,
+`iop_drivers/PPP/vj.c`, `iop_drivers/DEV9/dev9.c`, `iop_drivers/NETCNFIF/netcnfif_write.c`,
+`iop_drivers/SMAP/smap.c` (a note only), this file; none created. Every source was
+linked-checked as the same file in `build/iop_drivers/net/t/p35/` (INET 244 before the move, then
+247 twice; NETCNFIF 23 twice; PPP 143; DEV9 46; SMAP 26) and installed through a temporary name,
+SHA-256 compared; the variants were made by `j.sh` / `mv.py` / `st.py` (guarded replacements
+with `ed.py`, LF) in that folder. Scratch: logs `v69.log` (first rerun) and `v70.log` (final); the
+working folder `t/p35/` removed at the end; `lkl.sh` runs rewrote `t/lk_INET.txt`,
+`t/lk_NETCNFIF.txt`, `t/lk_PPP.txt`, `t/lk_DEV9.txt`, `t/lk_SMAP.txt` (scratch); no temporary link
+folder was made. `verify_net.sh` rewrote the `link_result.txt` of every network module (tool
+output). Nothing staged to the cloud workspace; listings read on the PC. Read on the PC:
+`iop_audio/DRIVER_DECOMP_STATUS.md` (read only). Sony's SDK not opened. Nothing downloaded or
+installed on the PC; no git command.
 
 Thirty-fourth pass: snapshots `net-20261222-1523.zip` (before the first edit),
 `net-20261222-1604.zip` (hourly) and a final one (the newest `net-*.zip` by time); the oldest

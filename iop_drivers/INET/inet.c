@@ -509,6 +509,54 @@ struct pkt *arp_rcv(struct netif *ifp, struct pkt *p)
     return p;
 }
 
+/* Matched (thirty-fifth network pass). ether_rcv belongs to arp.c's object file: its message
+ * passes retail's arp.c copies of the file name ("arp.c", 0x1acd8) and of the format (0x19440),
+ * so it stands here in the arp.c part of this file (CORRECTED: it stood among the ip.c code and
+ * passed "ip.c", which only showed once the function was exact and its strings were checked).
+ * Shapes the bytes decided: ether_rx_count counted before eh is read (retail reloads p->rp after
+ * the length test and copies ifp to a2), the swap stored first and the switch on eh->type
+ * (retail's andi), case 0x800 written first (retail's block order), and a third case value
+ * (below) for retail's decision tree (beq 0x806 / slti 0x807 / bne 0x800, which gcc builds for
+ * three case values; with two it tests 0x800 first). Forms of earlier passes: the early return
+ * 15-35 words, the count after p->rp's update 23-38, case order, the constant 14, a signed
+ * length test. */
+/* @0x01004 ether_rcv: a frame from a network driver. Shorter than 14 bytes: counted and handed
+ * back to the caller. Otherwise the type is converted to host order in place and the frame
+ * goes to arp_rcv (0x0806) or ip_rcv (0x0800); anything else is freed. */
+struct pkt *ether_rcv(struct netif *ifp, struct pkt *p)
+{
+    struct ether_header *eh;
+
+    if ((u32)(p->wp - p->rp) < sizeof(struct ether_header)) {
+        ether_rx_bad++;
+        ERR(299, "ether_rcv - bad len");
+    } else {
+        ether_rx_count++;
+        eh = (struct ether_header *)p->rp;
+        p->rp += sizeof(struct ether_header);
+        eh->type = swap16(eh->type);
+        switch (eh->type) {
+        case 0x800:
+            p = ip_rcv(ifp, p, 1);
+            break;
+        case 0x806:
+            p = arp_rcv(ifp, p);
+            break;
+        case 0x8035:
+            /* RARP (0x8035): an empty case (thirty-fifth pass, the orchestrator's decision).
+             * Retail's decision tree (beq 0x806, slti 0x807, bne 0x800) is the one gcc builds
+             * for three case values; this case adds no instruction of its own (its target is
+             * the switch's end). The bytes cannot show whether Sony's source had this case or
+             * which type it named: any value above 0x806 gives the same code. RARP is chosen
+             * as the Ethernet type an IP stack with ARP most plausibly listed and ignored. */
+            break;
+        }
+        p = (struct pkt *)pkt_free(p);
+    }
+    return p;
+}
+
+
 /* @0x00cac arp_init */
 void arp_init(void)
 {
@@ -4739,47 +4787,6 @@ void netif_thread(void *arg)
 
 
 
-/* NOT MATCHED: 13 words differ (thirty-fourth network pass; was 37): only the switch's decision
- * tree. ether_rx_count counted before eh is read gives retail's reload of p->rp after the length
- * test and ifp's copy in a2 (probably because the counter's store, between the test's read and
- * eh's, is taken as one that may change p->rp); the swap stored first with the switch on eh->type gives
- * retail's andi; case 0x800 written first gives retail's block order (ip_rcv's call right after
- * the tests, arp_rcv's after it). Left: retail tests beq 0x806 / slti 0x807 / bne 0x800, the
- * tree gcc builds for three case values (0x806 the root); with two it tests 0x800 first.
- * A third case above 0x806 that only breaks (`case 0x8035: break;` after the two) makes the
- * function exact unlinked (gcc drops that test, its target being the end), but such a case does
- * nothing, so it is NOT used here (no dead code); whether Sony's source had a case whose body
- * compiled to nothing the bytes cannot show. Decision for the orchestrator. Other forms of this
- * pass: the early return form 15-35, the count after p->rp's update 23-38. Thirty-third pass:
- * the third case with the count after the update, either case order, 37-38. Earlier: case
- * order, the constant 14, a signed length test. */
-/* @0x01004 ether_rcv: a frame from a network driver. Shorter than 14 bytes: counted and handed
- * back to the caller. Otherwise the type is converted to host order in place and the frame
- * goes to arp_rcv (0x0806) or ip_rcv (0x0800); anything else is freed. */
-struct pkt *ether_rcv(struct netif *ifp, struct pkt *p)
-{
-    struct ether_header *eh;
-
-    if ((u32)(p->wp - p->rp) < sizeof(struct ether_header)) {
-        ether_rx_bad++;
-        ERR(299, "ether_rcv - bad len");
-    } else {
-        ether_rx_count++;
-        eh = (struct ether_header *)p->rp;
-        p->rp += sizeof(struct ether_header);
-        eh->type = swap16(eh->type);
-        switch (eh->type) {
-        case 0x800:
-            p = ip_rcv(ifp, p, 1);
-            break;
-        case 0x806:
-            p = arp_rcv(ifp, p);
-            break;
-        }
-        p = (struct pkt *)pkt_free(p);
-    }
-    return p;
-}
 
 void udp_snd(struct netif *ifp, struct pkt *p, int ttl, u32 src, u16 sport, u32 dst,
              u16 dport);

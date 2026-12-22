@@ -114,6 +114,7 @@
 | SFOGame_Source_ai | 268 | 202 | 66 | 513 | 245 |
 | lib_libc | 268 | 202 | 66 | 513 | 245 |
 | Libs_SFOLib_Source_NetObjectMgr (2) | 268 | 203 | 65 | 511 | 243 |
+| SFOGame_Source_ai (2) | 268 | 203 | 65 | 510 | 242 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -127,7 +128,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 113 | 39 | 333 |
+| SFOGame | 113 | 39 | 332 |
 | SFOLib | 76 | 24 | 159 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -139,8 +140,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | 1 | 203 |
 | 2 | 23 |
 | 3 | 15 |
-| 4–5 | 13 |
-| 6–9 | 7 |
+| 4–5 | 14 |
+| 6–9 | 6 |
 | 10 or more | 7 |
 
 ## Still split
@@ -159,12 +160,12 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/scriptUtils` | 12 | 8 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 7 |
-| `SFOGame/Source/ai` | 5 | 6 |
 | `SFOGame/Source/gameCameraCollision` | 1 | 6 |
 | `Libs/SFOLib/Source/collision` | 10 | 5 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiTextEditWidget` | 6 | 5 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
+| `SFOGame/Source/ai` | 5 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
 | `Libs/SFOLib/Source/character` | 6 | 4 |
 | `Libs/SFOLib/Source/xlib` | 7 | 4 |
@@ -601,7 +602,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/ai.c`
 - `src/SFOGame/Source/ai_5.c`
 - `src/SFOGame/Source/ai_2.c`
-- `src/SFOGame/Source/ai_3.c`
 
 ### SFOGame/Source/Env
 

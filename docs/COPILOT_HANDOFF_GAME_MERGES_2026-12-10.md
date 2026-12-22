@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## ai parts joined (claude-merge-7)
+
+SFOGame/Source/ai: 2 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## NetObjectMgr parts joined (claude-merge-7)
 
 Libs/SFOLib/Source/NetObjectMgr: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

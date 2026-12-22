@@ -1098,7 +1098,6 @@
   "Libs/SFOLib/Source/ska_6": "cwps2-3.0b38",
   "SFOGame/Source/player_2": "cwps2-3.0b38",
   "SFOGame/Source/game_8": "cwps2-3.0b38",
-  "SFOGame/Source/ai_3": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_6": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_9": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib": "cwps2-3.0b38",
@@ -1212,7 +1211,6 @@
   "SFOGame/Source/targetManager": "cwps2-3.0b50",
   "SFOGame/Source/hud": "cwps2-3.0b38",
   "SFOGame/Source/Loader": "cwps2-3.0b38",
-  "SFOGame/Source/ai_2": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision_3": "cwps2-3.0b38",
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/human_2": "cwps2-3.0b38",
@@ -1467,5 +1465,6 @@
   "lib/libc/libc_7": "ee-gcc2.96-G0",
   "lib/libc/libc_8": "ee-gcc2.96-G0",
   "lib/libc/libc_13": "ee-gcc2.96-G0",
-  "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38",
+  "SFOGame/Source/ai_2": "cwps2-3.0b38"
 }

@@ -10,23 +10,32 @@
  * file here; this file is the first (module start and stop, the exports, 0x0000-0x0c90).
  * Shared declarations: netcnf.h.
  */
+/* @unit netcnf_crypt.c */
+/* @unit netcnf_db.c */
 /* @unit netcnf_load.c */
+/* @unit netcnf_save.c */
+/* @unit netcnf_conv.c */
+/* @unit netcnf_special.c */
+/* @unit netcnf_path.c */
+/* @unit netcnf_file.c */
+/* @unit netcnf_mem.c */
 #include "netcnf.h"
 
 /* the other object files' functions this one calls (names are the function list's) */
-extern int func_02280(char *fname, int type, void *list);
-extern int func_023E0(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e);
-extern int func_027E4(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e, char *icon, char *iconsys, int no_check);
-extern int func_036AC(char *fname, int type, char *usr_name, char *icon, char *iconsys, int no_check);
-extern int func_03988(char *fname, int type, char *usr_name);
-extern int func_03C4C(char *fname);
-extern int func_016E8(char *fname);
-extern int func_03F98(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e);
-extern int func_07E20(u32 *addr, char *s);
-extern void func_07DA0(char *buf, u32 addr);
-extern int func_08050(char *src, char *dst, int len);
-extern int func_081FC(char *src, char *dst, int len);
-extern void func_093E4(void *callback);
+extern int get_list(char *fname, int type, void *list);
+extern int load_entry(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e);
+extern int add_entry(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e, char *icon, char *iconsys, int no_check);
+extern int edit_entry(char *fname, int type, char *usr_name, char *new_usr_name, sceNetCnfEnv_t *e, char *icon, char *iconsys, int no_check);
+extern int delete_entry(char *fname, int type, char *usr_name, char *icon, char *iconsys, int no_check);
+extern int set_latest(char *fname, int type, char *usr_name);
+extern int delete_all(char *fname);
+extern int check_capacity(char *fname);
+extern int check_special(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e);
+extern int parse_address(u32 *addr, char *s);
+extern char *addr_to_string(char *buf, u32 addr);
+extern int conv_a2s(char *src, char *dst, int len);
+extern int conv_s2a(char *src, char *dst, int len);
+extern void set_callback(void *callback);
 extern void *netcnf_alloc(sceNetCnfEnv_t *e, unsigned int size, int align);    /* netcnf_load.c */
 extern void init_ifc(sceNetCnfInterface_t *ifc);
 extern int netcnf_load(sceNetCnfEnv_t *e);
@@ -160,7 +169,7 @@ int sceNetCnfGetCount(char *fname, int type)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_02280(fname, type, 0);
+    r = get_list(fname, type, 0);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -172,7 +181,7 @@ int sceNetCnfGetList(char *fname, int type, void *list)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_02280(fname, type, list);
+    r = get_list(fname, type, list);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -184,7 +193,7 @@ int sceNetCnfLoadEntry(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_023E0(fname, type, usr_name, e);
+    r = load_entry(fname, type, usr_name, e);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -196,7 +205,19 @@ int sceNetCnfAddEntry(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_027E4(fname, type, usr_name, e, icon_path, iconsys_path, no_check_capacity);
+    r = add_entry(fname, type, usr_name, e, icon_path, iconsys_path, no_check_capacity);
+    SignalSema(netcnf_sema);
+    GP_LEAVE(gp);
+    return r;
+}
+
+int sceNetCnfEditEntry(char *fname, int type, char *usr_name, char *new_usr_name, sceNetCnfEnv_t *e)
+{
+    int r, gp;
+
+    GP_ENTER(gp);
+    WaitSema(netcnf_sema);
+    r = edit_entry(fname, type, usr_name, new_usr_name, e, icon_path, iconsys_path, no_check_capacity);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -208,7 +229,7 @@ int sceNetCnfDeleteEntry(char *fname, int type, char *usr_name)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_036AC(fname, type, usr_name, icon_path, iconsys_path, no_check_capacity);
+    r = delete_entry(fname, type, usr_name, icon_path, iconsys_path, no_check_capacity);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -220,7 +241,7 @@ int sceNetCnfSetLatestEntry(char *fname, int type, char *usr_name)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_03988(fname, type, usr_name);
+    r = set_latest(fname, type, usr_name);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -289,7 +310,7 @@ int sceNetCnfName2Address(sceNetCnfAddress_t *a, char *s)
     GP_ENTER(gp);
     r = -1;
     addr = 0;
-    if (s == 0 || func_07E20(&addr, s) != 0) {
+    if (s == 0 || parse_address(&addr, s) != 0) {
         bzero(a, sizeof(sceNetCnfAddress_t));
         bcopy(&addr, a->data, 4);
         r = 0;
@@ -308,7 +329,7 @@ int sceNetCnfAddress2String(char *buf, int len, sceNetCnfAddress_t *a)
     r = -1;
     if (a->reserved == 0) {
         bcopy(a->data, &addr, 4);
-        func_07DA0(str, addr);
+        addr_to_string(str, addr);
         n = strlen(str) + 1;
         if (len >= n) {
             bcopy(str, buf, n);
@@ -325,7 +346,7 @@ int sceNetCnfDeleteAll(char *fname)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_03C4C(fname);
+    r = delete_all(fname);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -337,7 +358,7 @@ int sceNetCnfCheckCapacity(char *fname)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_016E8(fname);
+    r = check_capacity(fname);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -347,7 +368,7 @@ int sceNetCnfConvA2S(char *src, char *dst, int len)
 {
     int r;
 
-    if ((r = func_08050(src, dst, len)) == 0) {
+    if ((r = conv_a2s(src, dst, len)) == 0) {
         if (len < strlen(src) + 1)
             return -19;
         strcpy(dst, src);
@@ -359,7 +380,7 @@ int sceNetCnfConvS2A(char *src, char *dst, int len)
 {
     int r;
 
-    if ((r = func_081FC(src, dst, len)) == 0) {
+    if ((r = conv_s2a(src, dst, len)) == 0) {
         if (len < strlen(src) + 1)
             return -19;
         strcpy(dst, src);
@@ -373,7 +394,7 @@ int sceNetCnfCheckSpecialProvider(char *fname, int type, char *usr_name, sceNetC
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    r = func_03F98(fname, type, usr_name, e);
+    r = check_special(fname, type, usr_name, e);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
     return r;
@@ -385,7 +406,7 @@ void sceNetCnfSetCallback(void *callback)
 
     GP_ENTER(gp);
     WaitSema(netcnf_sema);
-    func_093E4(callback);
+    set_callback(callback);
     SignalSema(netcnf_sema);
     GP_LEAVE(gp);
 }

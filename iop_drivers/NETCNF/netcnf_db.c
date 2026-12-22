@@ -603,7 +603,10 @@ void mark_attached(char *dir, int kind, char *line, sceNetCnfEnv_t *e)
  * an if on 0 <= type < 3 the compiler folds the range into one unsigned compare. With the length
  * in the number loop's index and the count in the last loop's: 19 words. Thirty-third network
  * pass: a block-local length for the line 225 (2180 bytes), a block-local index for the last
- * loop 13, both 225, i declared before n 11. */
+ * loop 13, both 225, i declared before n 11. Thirty-fourth pass: the two type counts in i
+ * (n only for the line length) 14; with the last loop's index in n as well 239 (2180 bytes); a
+ * count variable of its own 225; a block-local index for the last loop with the counts in i
+ * 239. */
 int add_entry(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e, char *icon, char *iconsys, int no_check)
 {
     char tmp[256];

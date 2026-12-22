@@ -1508,8 +1508,10 @@ struct pkt *icmp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p
     return (struct pkt *)pkt_free(p);
 }
 
-/* NOT MATCHED: 10 words differ, register allocation only: retail puts type, code and id in s3,
- * s4, s5; here id, type, code. */
+/* Matched (thirty-fourth network pass): the type and code bytes stored before the id and seq
+ * words. In the other order (stores of id / seq first) gcc gave id the first saved register
+ * (s3) and retail's s3 / s4 / s5 for type / code / id came out permuted (10 words); the store
+ * order in the object code is the same either way. `*ih = type` is also exact. */
 /* @0x062e0 icmp_snd: an ICMP message from this interface's address to dst: type, code, the
  * 16-bit words id and seq (bytes 4-7; for an error message the "unused" word), then the data
  * (one buffer: a chained data packet is refused), checksum over header and data; sent with
@@ -1530,12 +1532,12 @@ void icmp_snd(struct netif *ifp, u32 unused, u32 dst, int ttl, u16 type, u16 cod
             ERR(27, "icmp_snd - no space for header");
         } else {
             ih = h->wp;
+            ih[0] = type;
+            ih[1] = code;
             ((u16 *)ih)[2] = id;
             ((u16 *)ih)[3] = seq;
             ((u16 *)ih)[2] = swap16(((u16 *)ih)[2]);
             ((u16 *)ih)[3] = swap16(((u16 *)ih)[3]);
-            ih[0] = type;
-            ih[1] = code;
             h->wp += 8;
             h->next = data;
             data->prev = h;
@@ -3172,16 +3174,12 @@ static inline void dns_hton(struct dns_header *hp)
     hp->arcount = swap16(hp->arcount);
 }
 
-/* NOT MATCHED: 3 words differ (thirty-third network pass; was 8): the question type is built in
- * v0 in retail, in a1 here. The header written through casts of buf, then cp, then hp set (the
- * copy kept for the final swaps) gave retail's s2 / a2 use (8 -> 3; with hp set first 8, with
- * hp before the bzero 126, cp after hp 5). Thirty-third pass, all 3 or worse for the type: if /
- * else 3, n as a conditional 3, c (the u8) as the type 25 (26 with hp set before cp), the type's
- * store before cp[0] 25, cp[0] stored before the type is chosen 26. Earlier: hp set before / after the
- * bzero, the stores through a cast of buf, a separate type variable, (hp + 1) for cp.
- * Thirty-second network pass: if / else for the type 8; the header through casts of buf with a
- * block-local header pointer (or hp set) at the end 113, a block-local pointer at the end alone
- * 113; the type as a conditional in the store 76 (83 with the casts). */
+/* Matched (thirty-fourth network pass): a label's length in a block-local variable of the loop
+ * (len), not in n: with one n for the label length, the type and the result, n lived across
+ * the loop and the type was built in a1; retail builds it in v0. Also exact: the type and
+ * the result separate as well (block-local type, `return cp - buf`). The header written through
+ * casts of buf, then cp, then hp set (the copy kept for the final swaps) gives retail's s2 /
+ * a2 use (thirty-third pass). */
 /* @0x0bee0 res_mkquery: a standard query (opcode 0, RD) with one question for name (labels
  * split at dots; a backslash takes the next character literally; labels of 1-63 bytes), type
  * PTR (12) when ptr > 0 else A (1), class IN. Returns its length, -1 when it does not fit
@@ -3218,14 +3216,16 @@ int res_mkquery(u8 *buf, int buflen, char *name, int id, int ptr)
             if ((c = *name++) == 0)
                 break;
         }
-        n = cp - lp - 1;
-        if (n == 0 && c == 0) {     /* a trailing dot */
-            cp--;
-            break;
+        {
+            int len = cp - lp - 1;
+            if (len == 0 && c == 0) {     /* a trailing dot */
+                cp--;
+                break;
+            }
+            if (len < 1 || len > 63)
+                return -1;
+            *lp = len;
         }
-        if (n < 1 || n > 63)
-            return -1;
-        *lp = n;
     }
     if (cp - buf >= buflen)
         return -1;
@@ -4739,14 +4739,20 @@ void netif_thread(void *arg)
 
 
 
-/* NOT MATCHED: 37 words differ. Retail reloads p->rp after the length test (here it is kept
- * from the test) and its switch tests 0x806 first (beq, slti 0x807, bne 0x800); here 0x800
- * is tested first. Tried: case order, the constant 14, a signed length test. Thirty-third
- * pass: a third case above 0x806 that only breaks (e.g. 0x8035) gives retail's decision tree
- * (beq 0x806, slti 0x807, then 0x800; gcc drops the third test, its target being the end), and
- * the swap stored first with a switch on eh->type gives retail's andi; still 37-38 words with
- * either case order: retail reloads p->rp after the length test, places ip_rcv's call right
- * after the tests (bne 0x800 to the end) and arp_rcv's after it. Not installed. */
+/* NOT MATCHED: 13 words differ (thirty-fourth network pass; was 37): only the switch's decision
+ * tree. ether_rx_count counted before eh is read gives retail's reload of p->rp after the length
+ * test and ifp's copy in a2 (probably because the counter's store, between the test's read and
+ * eh's, is taken as one that may change p->rp); the swap stored first with the switch on eh->type gives
+ * retail's andi; case 0x800 written first gives retail's block order (ip_rcv's call right after
+ * the tests, arp_rcv's after it). Left: retail tests beq 0x806 / slti 0x807 / bne 0x800, the
+ * tree gcc builds for three case values (0x806 the root); with two it tests 0x800 first.
+ * A third case above 0x806 that only breaks (`case 0x8035: break;` after the two) makes the
+ * function exact unlinked (gcc drops that test, its target being the end), but such a case does
+ * nothing, so it is NOT used here (no dead code); whether Sony's source had a case whose body
+ * compiled to nothing the bytes cannot show. Decision for the orchestrator. Other forms of this
+ * pass: the early return form 15-35, the count after p->rp's update 23-38. Thirty-third pass:
+ * the third case with the count after the update, either case order, 37-38. Earlier: case
+ * order, the constant 14, a signed length test. */
 /* @0x01004 ether_rcv: a frame from a network driver. Shorter than 14 bytes: counted and handed
  * back to the caller. Otherwise the type is converted to host order in place and the frame
  * goes to arp_rcv (0x0806) or ip_rcv (0x0800); anything else is freed. */
@@ -4758,15 +4764,16 @@ struct pkt *ether_rcv(struct netif *ifp, struct pkt *p)
         ether_rx_bad++;
         ERR(299, "ether_rcv - bad len");
     } else {
+        ether_rx_count++;
         eh = (struct ether_header *)p->rp;
         p->rp += sizeof(struct ether_header);
-        ether_rx_count++;
-        switch (eh->type = swap16(eh->type)) {
-        case 0x806:
-            p = arp_rcv(ifp, p);
-            break;
+        eh->type = swap16(eh->type);
+        switch (eh->type) {
         case 0x800:
             p = ip_rcv(ifp, p, 1);
+            break;
+        case 0x806:
+            p = arp_rcv(ifp, p);
             break;
         }
         p = (struct pkt *)pkt_free(p);
@@ -5189,7 +5196,10 @@ static inline void tcp_route_link(struct tcp_route *e)
  * the result to v0 last; here v0 is copied first and used for the two stores (also with the
  * link step written inline, and with "return tcp_route_head"; thirty-third pass: the link
  * step returning e and its result returned 3, the head read once into a local 3, a
- * block-local copy of r passed to it 4). */
+ * block-local copy of r passed to it 4; thirty-fourth pass: "return 0" when mtu <= 0 5,
+ * "return tcp_route_head" 3, the link written inline with the head stored before prev 3, a
+ * block-local result copied before the link 16, the next store as *(struct tcp_route **)e 21,
+ * r read back from the head after the link 3). */
 /* @0x12ca0 tcp_route_get: the entry for (laddr, faddr, tos), moved to the front; made when
  * missing and mtu > 0 (mtu0 = mtu = the given MTU, 10-minute timer); 0 otherwise. */
 struct tcp_route *tcp_route_get(u32 laddr, u32 faddr, u8 tos, int mtu)
@@ -5511,7 +5521,9 @@ void tcp_send(struct tcb *tp);
 
 /* NOT MATCHED: 5 words differ, register allocation only: retail keeps the RTT sample in a0
  * and the error in a1; here both are a1 (with a separate error variable it goes to v1 and
- * 20 words differ). Tried: declaration orders, other spellings of the update. */
+ * 20 words differ). Tried: declaration orders, other spellings of the update. Thirty-fourth
+ * pass: the sample as a block-local variable 17, the error as a block-local variable 17, both
+ * block-local 17, "m = m - ..." 5. */
 /* @0x13dac tcp_ack: the ACK field of a segment (th in host order; seglen passed on to the
  * reset). No ACK flag: -1. An ACK at or below snd_una changes nothing (no duplicate-ACK
  * counting, no fast retransmit). An ACK beyond snd_nxt: a reset in SYN-RECEIVED (state 3),
@@ -7183,7 +7195,9 @@ int timer_start(void (*fn)(void *), void *arg, int ms)
 /* NOT MATCHED: 25 words differ, two temporaries only: retail holds the timer in t0 and
  * the next one in a3, gcc here the other way round (logic and block order are retail's).
  * Tried (nineteenth pass, 5 forms): next and prev as locals or reloaded, the timer
- * assigned in its declaration or after, declaration orders. */
+ * assigned in its declaration or after, declaration orders. Thirty-fourth pass: "p == t" 25,
+ * the new-list unlink through p 69 (either compare order), the search loop with a break and
+ * the unlink after it 65. */
 /* @0x17614 timer_stop: a new timer is just taken off its list; an active one gives its
  * time to the one after it and the thread is woken. Returns 0 (the caller's new id). */
 int timer_stop(int id)
@@ -10557,12 +10571,13 @@ void mem_init(void *pool, int size)
     mem_reserve = size >> 3;
 }
 
-/* NOT MATCHED: 8 words, two registers exchanged: retail keeps the rounded size in v1 and the
- * rest in a2, this compile the other way round (logic and every other instruction as retail).
- * Shapes the bytes decided: the rounded size in its own variable, the rest computed in two
- * steps and "mem_free -= 12 + size" (gcc's folding otherwise reorders the constant). Tried for
- * the registers: three declaration orders, the rest in one expression (87 words), in three
- * steps, b = p before it (89).
+/* Matched (thirty-fourth network pass): the block's usable size (size - header) in a
+ * block-local variable and the rest computed from it; with rest computed in two steps of its
+ * own (rest = size - 12; rest -= n) the rounded size and the rest had each other's registers
+ * (8 words). Shapes the bytes decided earlier: the rounded size in its own variable and
+ * "mem_free -= 12 + size" (gcc's folding otherwise reorders the constant). Tried before: three
+ * declaration orders, the rest in one expression (87 words), in three steps, b = p before it
+ * (89); this pass also the loop test as n <= p->size or !(p->size < n) 8, rest = rest - n 8.
  * @0x0a5dc inet_alloc: first fit on the free list (size rounded up to 4); a block with more
  * than a header's worth left over is split, the rest staying free in its place. The block
  * goes on the used list before the used block that follows it in memory (or at the end).
@@ -10582,8 +10597,10 @@ void *inet_alloc(int size)
         intr_restore(s);
         return 0;
     }
-    rest = p->size - MEM_HDR;
-    rest -= n;
+    {
+        int avail = p->size - MEM_HDR;
+        rest = avail - n;
+    }
     b = p;
     if (rest > 0) {
         p = (struct mem_blk *)((char *)b + (n + MEM_HDR));
@@ -10932,11 +10949,14 @@ u32 inet_rand(void)
  * A buffer chain is a pkt list (head, tail); word 0x0c of a buffer holds its flags, 0x20 =
  * urgent data. ---- */
 
-/* NOT MATCHED: 5 words: retail chooses the copy length into a scratch register and then
- * copies it to n's saved register; this compile writes n directly (the test of the
- * unclamped length is shared as in retail). Tried: MIN() (26 words: the test is computed
- * twice), n preset to m (26), the flag tests before the clamp (72), the test in a variable
- * (65). sb_drop has the same difference (8 words).
+/* Matched (thirty-fourth network pass): the clamp done on m in place and then copied to n
+ * (m = whole; if (left < m) m = left; n = m;), the buffer's remaining length in a block-local
+ * variable for the flag test. Retail chooses the copy length in a scratch register and copies
+ * it to n's saved register; with "if (left < m) n = left; else n = m;" gcc wrote n directly (5
+ * words). Tried before: MIN() (26 words: the test is computed twice), n preset to m (26), the
+ * flag tests before the clamp (72), the test in a variable (65); this pass: the clamp in
+ * place with the flag test recomputing the length 56, block-local clamped values 62,
+ * "left >= m" 5. sb_drop matched with the same clamp.
  * @0x09f40 sb_copy: copies up to len bytes starting off bytes into the chain to dst (when
  * given; else only counts), without taking them off. *flags (a word store) gets 0x20 when a
  * copied buffer is urgent, 8 when the copy reaches the end of the chain (the last buffer
@@ -10957,15 +10977,17 @@ int sb_copy(struct pkt **q, int off, u8 *dst, int len, void *flags)
     if (off > 0 && p == 0)
         return 0;
     for (left = len; p != 0 && left > 0; p = p->next) {
-        m = p->wp - p->rp - off;
-        if (left < m)
-            n = left;
-        else
+        {
+            int whole = p->wp - p->rp - off;
+            m = whole;
+            if (left < m)
+                m = left;
             n = m;
-        if (p->field0c & 0x20)
-            f |= 0x20;
-        else if (!(left < m) && p->next == 0)
-            f |= 8;
+            if (p->field0c & 0x20)
+                f |= 0x20;
+            else if (!(left < whole) && p->next == 0)
+                f |= 8;
+        }
         if (n > 0 && dst != 0) {
             inet_bcopy(p->rp + off, dst, n);
             dst += n;
@@ -10983,7 +11005,9 @@ int sb_copy(struct pkt **q, int off, u8 *dst, int len, void *flags)
     return len - left;
 }
 
-/* NOT MATCHED: 8 words, the same scratch-register difference as sb_copy.
+/* Matched (thirty-fourth network pass): the clamp done on m in place and copied to n, as in
+ * sb_copy (with "if (left < m) n = left; else n = m;" 8 words; n = min as a conditional 59, n
+ * clamped in place without m 59, a block-local clamped value 61).
  * @0x0a0d4 sb_drop: takes up to len bytes off the front of the chain (head, tail), copying
  * them to dst when given; emptied buffers are freed. An urgent buffer (0x20) is dropped whole
  * without being copied unless keep_urg is set. *flags gets the urgent bit of every buffer
@@ -11007,9 +11031,8 @@ int sb_drop(struct pkt **q, u8 *dst, int len, int *flags, int keep_urg)
         }
         m = p->wp - p->rp;
         if (left < m)
-            n = left;
-        else
-            n = m;
+            m = left;
+        n = m;
         if (n > 0 && dst != 0) {
             inet_bcopy(p->rp, dst, n);
             dst += n;

@@ -253,7 +253,7 @@ struct chap {
 struct vj_slot {
     struct vj_slot *next, *prev;    /* 0x00 */
     u16 id;                         /* 0x08: the slot (connection) number */
-    u16 pad0a;
+    u16 hlen;                       /* 0x0a: the saved IP + TCP header length (vj_uncompress) */
     u8 ip[0x40];                    /* 0x0c */
     u8 tcp[0x40];                   /* 0x4c */
 };

@@ -693,7 +693,8 @@ int modem_stop(void *priv, int flags)
 
 /* NOT MATCHED: 12 words differ, register allocation only: retail has the packet in s1 and
  * the length in s0, here the other way round (declaration order and both placements of n = 0
- * tried).
+ * tried; thirty-fourth pass: a block-local length clamped in place and copied to n 30, len
+ * clamped in place 36, "n > len" 12, n preset to len 13).
  * @0x018d8 modem_recv: one queued session payload (the rest of a longer one is lost) */
 int modem_recv(void *priv, void *buf, int len)
 {

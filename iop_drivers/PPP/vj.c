@@ -1,7 +1,7 @@
 /* PPP: Van Jacobson TCP/IP header compression (RFC 1144), retail 0x0a1e0-0x0b18c (no strings,
  * no .sdata; it starts on the 16-byte boundary after SHA-1's end at 0x0a1d4). Written from
  * retail's bytes; names are readings. vj_init matched; vj_compress 0x0a1e0 written (thirty-first
- * pass, not matched); vj_uncompress 0x0a914 is read in NETWORK_STATUS.md (fact 70), not written.
+ * pass, not matched); vj_uncompress 0x0a914 written (thirty-fourth pass).
  * Hand-written, matched against the game's PPP.IRX; see ppp.c. */
 #include "ppp.h"
 
@@ -196,6 +196,174 @@ uncompressed:
     ppp_bcopy(th, s->tcp, thlen);
     ppp->vj_last_xmit = ip[9] = s->id;
     return 0x2f;
+}
+
+/* Byte swaps as functions of a u16 / u32 (inline): an argument with a side effect such as *cp++
+ * is evaluated once, and a sum is truncated to 16 bits before the swap (retail's srl / andi 0xff).
+ * vj_uncompress uses these; the macros above are vj_compress's form. */
+static inline u16 vj_swap16(u16 x)
+{
+    return x << 8 | x >> 8;
+}
+
+static inline u32 vj_swap32(u32 x)
+{
+    return x << 24 | (x & 0xff00) << 8 | (x >> 8 & 0xff00) | x >> 24;
+}
+
+/* A received delta: one byte 1..255, or 0 and then 16 bits high byte first. */
+#define DELTA16(f) \
+    do { \
+        if (*cp != 0) \
+            (f) = vj_swap16(SWAP16(f) + *cp++); \
+        else { \
+            cp += 3; \
+            (f) = vj_swap16(SWAP16(f) + (cp[-2] << 8 | cp[-1])); \
+        } \
+    } while (0)
+#define DELTA32(f) \
+    do { \
+        if (*cp != 0) \
+            (f) = vj_swap32(SWAP32(f) + *cp++); \
+        else { \
+            cp += 3; \
+            (f) = vj_swap32(SWAP32(f) + (cp[-2] << 8 | cp[-1])); \
+        } \
+    } while (0)
+
+/* NOT MATCHED (thirty-fourth network pass; first written from retail's bytes): 1,868 bytes
+ * against retail's 1,864, the logic and block order read as retail's. Differences: retail keeps
+ * the TCP header pointer in s0 and cp in s1 (here exchanged: declaration orders change nothing);
+ * the TCP checksum's swap: retail computes (cp[1] << 8) | ((cp[1] >> 8 | cp[0]) & 0xff), every
+ * spelling tried here combines the two bytes first (a masked macro, the inline swap, casts to
+ * u16 / u32 / int, + for |, the operands swapped: 10 forms); in the 0x2f path retail reads the
+ * slot id a second time before clearing the toss state (here after; six orders tried, this one
+ * is closest). Shapes the bytes decided: the swaps of sums as inline functions of a u16 / u32
+ * (single evaluation, the sum truncated: retail's srl / andi 0xff), the field reads with the
+ * SWAP16 / SWAP32 macros (no truncation), the headers used through s->ip / s->tcp after the
+ * allocation (ip and th are not kept across calls in retail), the update of each delta in both
+ * branches (the compiler shares the tails), "len -= cp - p->rp" from the length taken first. */
+/* @0x0a914 vj_uncompress: a received VJ packet. proto 0x2f (uncompressed TCP): the slot id in
+ * the IP protocol byte (16 or more: refused and the toss state set), the byte set back to 6,
+ * the toss state cleared and both headers saved in the slot; p is returned. proto 0x2d
+ * (compressed): the change byte, the slot id when C (0x40) is set (16 or more refused; without
+ * C a set toss state drops the packet), the TCP checksum, then the deltas; the rebuilt headers
+ * and the rest of p go into a new packet (IP length and header checksum recomputed), p is
+ * freed and the new packet returned. 0: dropped (p freed). Any other proto: p returned. */
+struct pkt *vj_uncompress(struct ppp *ppp, struct pkt *p, u16 proto)
+{
+    u8 *th, *cp, *ip;
+    struct vj_slot *s;
+    struct pkt *q;
+    u16 *bp;
+    u32 sum;
+    int len, hlen, thlen, changes;
+
+    len = p->wp - p->rp;
+    if (proto == 0x2f) {
+        ip = p->rp;
+        if (ip[9] >= 16)
+            goto bad;
+        ppp->vj_flags = 0;
+        s = &ppp->vj_rx[ppp->vj_last_recv = ip[9]];
+        ip[9] = 6;
+        hlen = (ip[0] & 0xf) << 2;
+        th = p->rp + hlen;
+        thlen = (th[12] >> 4) << 2;
+        ppp_bcopy(ip, s->ip, hlen);
+        ppp_bcopy(th, s->tcp, thlen);
+        s->hlen = hlen + thlen;
+        return p;
+    }
+    if (proto != 0x2d)
+        return p;
+    cp = p->rp;
+    changes = *cp++;
+    if (changes & 0x40) {
+        if (*cp >= 16)
+            goto bad;
+        ppp->vj_last_recv = *cp++;
+    } else {
+        if (ppp->vj_flags != 0)
+            goto toss;
+        if (ppp->vj_last_recv >= 16)
+            goto bad;
+    }
+    s = &ppp->vj_rx[ppp->vj_last_recv];
+    th = s->tcp;
+    H16(th, 16) = vj_swap16(cp[0] << 8 | cp[1]);
+    cp += 2;
+    ip = s->ip;
+    hlen = (ip[0] & 0xf) << 2;
+    thlen = (th[12] >> 4) << 2;
+    th[13] &= ~8;
+    if (changes & 0x10)
+        th[13] |= 8;
+    switch (changes & 0xf) {
+    case 0xb: {
+        int d = SWAP16(H16(ip, 2)) - s->hlen;     /* the last data length */
+
+        H32(th, 8) = vj_swap32(SWAP32(H32(th, 8)) + d);
+        H32(th, 4) = vj_swap32(SWAP32(H32(th, 4)) + d);
+        break;
+    }
+    case 0xf:
+        H32(th, 4) = vj_swap32(SWAP32(H32(th, 4)) + SWAP16(H16(ip, 2)) - s->hlen);
+        break;
+    default:
+        th[13] &= ~0x20;
+        if (changes & 1) {
+            th[13] |= 0x20;
+            if (*cp != 0)
+                H16(th, 18) = vj_swap16(*cp++);
+            else {
+                cp += 3;
+                H16(th, 18) = vj_swap16(cp[-2] << 8 | cp[-1]);
+            }
+        }
+        if (changes & 2)
+            DELTA16(H16(th, 14));
+        if (changes & 4)
+            DELTA32(H32(th, 8));
+        if (changes & 8)
+            DELTA32(H32(th, 4));
+        break;
+    }
+    if (changes & 0x20)
+        DELTA16(H16(ip, 4));
+    else
+        H16(ip, 4) = vj_swap16(SWAP16(s->id) + 1);     /* retail: the slot's id field, not the
+                                                     * saved IP id (fact 70) */
+    len -= cp - p->rp;
+    if (len < 0)
+        goto bad;
+    q = pkt_alloc(&ppp->dev, s->hlen + len);
+    if (q == NULL)
+        goto bad;
+    H16(s->ip, 2) = vj_swap16(s->hlen + len);
+    ppp_bcopy(s->ip, q->wp, hlen);
+    q->wp += hlen;
+    ppp_bcopy(s->tcp, q->wp, thlen);
+    q->wp += thlen;
+    sum = 0;
+    bp = (u16 *)q->rp;
+    bp[5] = 0;
+    for (; hlen > 0; hlen -= 2)
+        sum += *bp++;
+    sum = (sum >> 16) + (sum & 0xffff);
+    sum = (sum >> 16) + (sum & 0xffff);
+    H16(q->rp, 10) = ~sum;
+    if (len > 0) {
+        ppp_bcopy(cp, q->wp, len);
+        q->wp += len;
+    }
+    pkt_free(&ppp->dev, p);
+    return q;
+bad:
+    ppp->vj_flags = 1;
+toss:
+    pkt_free(&ppp->dev, p);
+    return NULL;
 }
 
 /* @0x0b05c vj_init: both slot lists cleared and rebuilt in slot order maxslot..0 (send side,

@@ -598,7 +598,9 @@ int async_send_tcp_thread(sceaInetSimpleAsyncInfo *a)
  * constant 1 in s1 (outer loop) and s2 (inner loop); gcc here uses s2, s3 and s1. Thirty-second
  * network pass, all 13: kind = BLOCK_NONE as a statement after or before pending = 0, kind
  * declared first, the sending part in an if (pending != 0) block, a trailing continue; the inner
- * loop as a do-while in an if 96. */
+ * loop as a do-while in an if 96. Thirty-fourth pass (ring_alloc's goto cause does not apply:
+ * retail does keep 1 in a register in each loop): the outer loop as while (1) 13, the inner
+ * as for (; pending == 1;) 13, the inner as a backward goto 73. */
 /* @0x0194c async_send_block_thread: "libnet_asyncsend" for UDP and RAW records: every
  * g_send_delay us it checks the current slot; ready slots are sent one after another, 1 ms
  * apart. */
@@ -1485,9 +1487,12 @@ int free_run(struct slot *s, u32 remain, u32 *total)
     return 0;
 }
 
-/* NOT MATCHED: 136 words differ, register allocation: retail has no register for the constant
- * 1 and keeps need, size and got in s5, s6 and s4; gcc here keeps 1 in s4, which moves the
- * others up one register (frame 64 bytes instead of 56). */
+/* Matched (thirty-fourth network pass): the retry is a backward goto, not a for (;;) loop with
+ * continue. gcc 2.8's loop optimizer only sees loops written with for / while / do; with
+ * for (;;) it hoisted the constant 1 of the skip-slot stores into a saved register (s4), which
+ * moved need, size and got up one register and grew the frame from 56 to 64 bytes (136 words);
+ * `while (1)` is the same 136. With the goto there is no loop for it to hoist out of, as in
+ * retail. */
 /* @0x0362c ring_alloc: makes the current slot exactly need + 64 bytes rounded up to 64 (the
  * rest of the free run becomes an empty slot); when the run to the end of the ring is too
  * short, the end is marked as a skip slot and the ring starts again at 0. *got = 0: no room. */
@@ -1500,39 +1505,39 @@ int ring_alloc(sceaInetSimpleAsyncInfo *a, u32 need, u32 *size, u8 *got)
     u32 remain;
     int ret;
 
-    for (;;) {
-        total = 0;
-        if (a == NULL || size == NULL || got == NULL)
-            return 2;
-        sz = need + 64;
-        if (sz & 63)
-            sz += 64 - (sz & 63);
-        *size = sz;
-        if (a->write_loc >= (int)a->buffer_size)
-            return 1;
-        s = (struct slot *)(a->buffer_start + a->write_loc);
-        if (s->ready != 0 || s->ready2 != 0) {
-            *got = 0;
-            return 0;
-        }
-        remain = a->buffer_size - a->write_loc;
-        ret = free_run(s, remain, &total);
+again:
+    total = 0;
+    if (a == NULL || size == NULL || got == NULL)
+        return 2;
+    sz = need + 64;
+    if (sz & 63)
+        sz += 64 - (sz & 63);
+    *size = sz;
+    if (a->write_loc >= (int)a->buffer_size)
+        return 1;
+    s = (struct slot *)(a->buffer_start + a->write_loc);
+    if (s->ready != 0 || s->ready2 != 0) {
+        *got = 0;
+        return 0;
+    }
+    remain = a->buffer_size - a->write_loc;
+    ret = free_run(s, remain, &total);
+    if (ret != 0)
+        return ret;
+    if (total < sz && remain - total < 64 && s != (struct slot *)a->buffer_start) {
+        s->ready = 1;
+        s->skip = 1;
+        s->capacity = remain - 64;
+        s->length = remain - 64;
+        s->ee_addr = s;
+        s->ready2 = 1;
+        ret = dma_to_ee(s, a->other_write_loc + a->write_loc, 64);
         if (ret != 0)
             return ret;
-        if (total < sz && remain - total < 64 && s != (struct slot *)a->buffer_start) {
-            s->ready = 1;
-            s->skip = 1;
-            s->capacity = remain - 64;
-            s->length = remain - 64;
-            s->ee_addr = s;
-            s->ready2 = 1;
-            ret = dma_to_ee(s, a->other_write_loc + a->write_loc, 64);
-            if (ret != 0)
-                return ret;
-            a->write_loc = 0;
-            continue;
-        }
-        if (total >= sz) {
+        a->write_loc = 0;
+        goto again;
+    }
+    if (total >= sz) {
         if (sz < total) {
             n = (struct slot *)(a->buffer_start + a->write_loc + sz);
             n->ready = 0;
@@ -1554,10 +1559,9 @@ int ring_alloc(sceaInetSimpleAsyncInfo *a, u32 need, u32 *size, u8 *got)
         if (ret != 0)
             return ret;
         *got = 1;
-        } else
-            *got = 0;
-        return 0;
-    }
+    } else
+        *got = 0;
+    return 0;
 }
 
 /* @0x03868 ring_next_ready: from the current slot, skip slots passed over; the first other

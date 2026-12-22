@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-first network pass, `v40.log` / `v41.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-second network pass, `v44.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -26,11 +26,18 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
-| NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
+| NETCNF | NET_configuration 1.20 (0x114) | 131 | 43 (8,096 bytes) | 7 | 81 |
 | INET | INET_service 2.01 (0x201) | 329 | 232 (58,636 bytes) | 64 | 33 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **930** | **468** | **109** | **353** (INET's assembler routine and 2 stubs among them) |
+| **Total** | | **930** | **511** | **116** | **303** (INET's assembler routine and 2 stubs among them) |
+
+Twenty-second pass: NETCNF 0 -> 43 of 131 (its first object file: module start / stop and 19 of
+its 20 exports; its fourth: the configuration-file reader, keyword handler, record initialiser and
+merge; see the pass section). Seven more written, not matched (`unquote` 0x41c8, `do_keyword`
+0x4fb0, `ifc_line` 0x58d0, `split_line` 0x5c14, `read_file` 0x5e78, `merge_ifc` 0x6350,
+`netcnf_load` 0x6740). **CORRECTED: `NETCNF.functions.txt` names: 50 entries renamed from
+`func_XXXXX` to the source's names (readings, except the sceNetCnf* exports).**
 
 Twenty-first pass: INET 211 -> 232 of 329 (ICMP unreachable, the multicast group code and
 `mopt_control`, module start and the TCP dump, the packet-list helpers, the memory pool's
@@ -141,7 +148,7 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
 | PPP | ? | 8 (gp 0x1ba40) | without `-g`? | guess |
 | PPPOE | `-O2` | 8 (gp 0xb230) | without `-g` | **settled** by matching (35 functions in two files, seventeenth pass; the assembler fills `jal` delay slots with the `%lo` half of `la` and the second half of the `$gp` switch, as in INET) |
-| NETCNF | ? | 0 (switches `$gp` to 0x12fd0 around call-backs) | `-g`? | guess |
+| NETCNF | `-O2` | 0 (the exports switch `$gp` to 0x12fd0) | `-g` | **settled** by matching (43 functions in two files, twenty-second pass; the first guess was right) |
 | NETCNFIF | `-O2` (`-g` changes nothing so far) | 0 | without `-g` | **settled** by matching (9 functions); `usage` differs with `iop-as -g`. Thirteenth pass: retail's assembler output differs from this `iop-as` at two kinds of places only (`rpc_dispatch`, `send_to_ee`): no load-delay `nop` before a `$at` store macro, and the `%lo` half of a macro moved into a `jal` delay slot; not reproduced with any flag tried (see `rpc_dispatch`) |
 | EZNETCNF | `-O2` | 0 | without `-g` | **settled** by matching (20 functions, fifteenth pass) |
 | EZNETCTL | `-O2` | 0 | without `-g` | **settled** by matching (24 functions, fifteenth pass); its 2 misses are the NETCNFIF assembler difference (a `$at` store macro's second half in a branch / `j` delay slot) |
@@ -1313,7 +1320,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    - So on that path (facts 45i, 45k): DHCP on (code 0x10004); no static address; **no code
      0x10e, so DHCP option 12 (host name) is never sent**; no `dhcp_release_on_stop`, so 0x11001
      (by fact 45k's rule); link mode code 0x81020000 with 0xcf (auto-negotiation, the SMAP
-     default). **[disassembly only, fifteenth pass; was open] No code 0x10c either**: NETCNF's
+     default). **[matched, twenty-second pass; was disassembly only] No code 0x10c either**: NETCNF's
      `sceNetCnfInitIFC` (export 11, 0x7d4, through 0x4dd0) clears the record and sets every
      integer keyword of its keyword table (`mtu` is one, type '4', offset 0x13c) to -1 and every
      boolean one to 0xff; a file without an `mtu` line leaves -1, and INETCTL's helper sends
@@ -1322,7 +1329,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    - Also on the disc, referenced by nothing in `src/`: NET003.CNF ("IFC003.CNF + DEV003.CNF",
      `type eth`, i.e. a USB Ethernet adaptor) with a `dhcp` line and static address, route and
      name-server lines that start with `-`. **[disassembly only, fifteenth pass; was a reading]
-     A leading `-` means "not set"**: NETCNF's keyword handler (0x4fb0) skips the `-`, finds the
+     A leading `-` means "not set"** ([unmatched, twenty-second pass: `do_keyword` written, logic
+     read instruction for instruction; was disassembly only]): NETCNF's keyword handler (0x4fb0) skips the `-`, finds the
      keyword and, instead of parsing a value, stores the keyword's unset value; read for three
      kinds: NULL for a string keyword (type 'p': `-address`, `-netmask`), -1 for type '4'
      (`mtu`) and type 'L', 0xff for type '1'; how `-` works on the route and name-server
@@ -1397,7 +1405,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      nothing is dropped (-100, not an error for the combination). Strings are not copied: the
      configuration points into the record. `dhcp_host_name_null_terminated` and
      `dhcp_release_on_stop` are not in the record: they keep what NETCNF's `sceNetCnfInitIFC`
-     gives them. **Settled in the sixteenth pass [disassembly only, NETCNF; INETCTL side
+     gives them. **Settled in the sixteenth pass [NETCNF side: initialiser and merge_conf matched,
+     the field merge 0x6350 unmatched (7 words, registers), twenty-second pass; INETCTL side
      matched]: both are 0xff.** NETCNF's keyword table (0xabd4: type, offset, name) gives `dhcp`
      (0x10), `dhcp_host_name_null_terminated` (0x18) and `dhcp_release_on_stop` (0x19) type 'b';
      the IFC initialiser 0x4dd0 (called by sceNetCnfInitIFC and by sceNetCnfMergeConf for the
@@ -1866,6 +1875,55 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       when the copy reaches the end of the send buffer or stops before a buffer whose urgent
       bit differs**; that is where TCP's PSH comes from (fact 32). `sb_drop` drops an urgent
       buffer whole without copying unless asked to keep it.
+
+55. [matched unless marked, twenty-second pass, **new**; `iop_drivers/NETCNF/netcnf_load.c`,
+   `netcnf.c`] **How NETCNF reads a configuration** (what sceNetCnfLoadEntry / LoadConf /
+   MergeConf hand INETCTL and EZNETCNF; wire-relevant only through the values, facts 45k / 45o).
+   Names other than the sceNetCnf* exports are readings.
+   - Files: **a NET_CNF file is always read as plain text; an ATTACH_CNF (interface or device)
+     file is decoded unless `f_no_decode`** (`load_file` matched; `read_file` [unmatched, 2
+     registers] calls the decoding reader 0xda8 only when the handler is the ATTACH one). Unless
+     `f_no_check_magic`, a file must start with "# <Sony Computer Entertainment Inc.>" (36 bytes),
+     else -15 after printing the first 36 bytes. '\n' ends a line, a line ending in a backslash goes
+     on, '\r' is dropped, at most 1023 characters are kept; a missing final '\n' still ends the
+     last line. Lines are split into at most 10 words, '#' starts a comment, quotes and a backslash keep
+     spaces in a word ([unmatched `split_line`, registers]); the result of a load is the sum of
+     the line handlers' results.
+   - Values: numbers are decimal, octal with a leading 0, or hexadecimal with 0x and **lower-case
+     digits only** (a bad digit is a syntax error, -1). Quoted words take C escapes, octal (3),
+     \x (2 hex digits) and Shift-JIS pairs ([unmatched `unquote`, 1 word of entry test]).
+     sceNetCnfName2Address(NULL) gives 0.0.0.0 (reserved word 0; the dotted-string parser 0x7e20 is
+     not read); sceNetCnfAddress2String refuses a non-zero reserved word (-1).
+   - Interface files: `nameserver add|del ADDR`; `route add|del [-net|-host] DEST|default [gw G]
+     [netmask M]` (flags: host 2, gateway 4; destination, gateway and mask start as 0.0.0.0);
+     **a route line without a destination is dropped silently** (0 returned, nothing added);
+     `phone_number` / `phone_number0`-`9` ([unmatched `ifc_line`, registers]); `zero_prefix` and
+     `dial_cnf` are obsolete (a warning, counted as a syntax error, the load goes on); every
+     other word goes through the keyword table (0xabd4) and an unknown keyword is kept as text
+     (`add_unknown`). `log_flags` words: phase 1, cp 2, auth 4, chat 8, private 0x10, dll 0x20,
+     dump 0x40, timer 0x10000, event 0x20000; **a number there is parsed but not added** (retail).
+   - Keyword types (from the handler, [unmatched `do_keyword`, logic read]): `type` any / eth /
+     ppp / nic = 0-3; `auth` any / pap / chap / pap/chap / chap/pap = 0-4; `force_chap_type` no 0,
+     md5 5, ms and ms-v1 0x80, ms-v2 0x81; `phy_config` auto 1, 10 2, 10_fd 3, 10_fd_pause 4, tx 5,
+     tx_fd 6, tx_fd_pause 7; `dialing_type` tone / pulse / any = 0-2; anything else must be a
+     number. **Retail slip**: for want.mru / want.accm / want.auth the "want or allow" test compares
+     the keyword with its leading `-`, so `-want.mru` clears `allow.f_mru` and leaves
+     `want.f_mru` set. The game's own files (fact 45m) use none of these.
+   - **sceNetCnfMergeConf** (`merge_conf` matched): for each pair a working record starts from
+     sceNetCnfInitIFC's defaults, gets the NET_CNF file's chat_additional, redial count / interval,
+     outside number / delay and dialing type, then the interface file, then the device file
+     **with the device file's `type` ignored** (set to -1 for the merge and put back), so the
+     interface's type comes from the interface file. A field is copied when it is set: numbers
+     unless -1, strings unless NULL, flags unless 0xff, want / allow mru, accm and auth only with
+     their f_ flag, each phone number that is set ([unmatched `merge_ifc`, 7 words, registers]).
+   - sceNetCnfLoadConf (`netcnf_load` [unmatched, 30 words: two registers exchanged]): req 1 loads
+     the NET_CNF file and each pair's interface and device files (a NET_CNF path with ':' becomes
+     the directory for the others); -15 or -14 from a part stops at once; another error of a part
+     is reported as -21, **but a later successful part sets the result back to 0** (retail slip);
+     no pair -14. req 2 loads one ATTACH_CNF file; other req -1.
+   - Module (`netcnf.c`, matched): `icon=` and `iconsys=` are required (else the usage text and
+     start fails); `-no_check_capacity`, `-no_check_provider`; every export but ConvA2S / ConvS2A
+     switches `$gp`, and the file exports run under one semaphore.
 
 ## First network pass (2026-12-20, evening)
 
@@ -2808,6 +2866,71 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Twenty-second network pass (2026-12-22, early morning)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v42.log` = `v40.log`,
+  468 of 930). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (21 December, 22:37); DRIVER_DECOMP_STATUS.md's
+  forty-third pass changed no shared tool, so no regeneration. The session's server restarted
+  once before the first edit; the files were checked (no change since the snapshot) and work went
+  on. Final rerun: `v44.log` (all twelve): NETCNF 43/131 (whole `.text` identical, 46 strings and
+  1 jump table at retail's addresses), every other count unchanged (511 of 930).
+- **NETCNF toolchain settled**: IOP GCC 2.8.1 `cc1 -O2 -G0`, `iop-as -g` (verify_net.sh's line was
+  already that; the guess was right). **Retail was linked from about ten object files**: 16-byte
+  `.text` gaps at 0x0c90 (the export table follows), 0x139c, 0x414c, 0x695c, 0x7d04, 0x8468,
+  0x8934, 0x8ae4, 0x9464, and several literals exist twice in `.rodata` ("\n" 0x9a7c / 0xa700,
+  "want.mru" 0x9e70 / 0xa60c, "NULL", "mc", the magic line three times). Each object file is one
+  source file: `netcnf.c` (0x0000-0x0c90, with the `@unit` line) and `netcnf_load.c`
+  (0x4150-0x695c) are written, with the shared `netcnf.h` (Sony's public netcnf.h layout, which
+  this build uses: interface record 0x160 bytes; names and layout only, nothing copied).
+- **NETCNF: 0 -> 43 of 131 matched linked.** `netcnf.c` (24 written, all matched): `provider_check` 0x0,
+  `usage`, `netcnf_init` 0x68 (module start), `netcnf_stop` 0x29c, `start` 0x334, and the
+  exports GetCount, GetList, LoadEntry, AddEntry, DeleteEntry, SetLatestEntry, AllocMem,
+  InitIFC, LoadConf, LoadDial, MergeConf, Name2Address, Address2String, DeleteAll,
+  CheckCapacity, ConvA2S, ConvS2A, CheckSpecialProvider, SetCallback; **sceNetCnfEditEntry
+  (0x5b0) not written**. `netcnf_load.c` (19 of 26 written): `netcnf_alloc` (AllocMem's body),
+  `dup_string`, `get_string`, `get_number`, `get_address`, `get_flags`, `add_pair`,
+  `add_nameserver`, `add_route`, `init_ifc` 0x4dd0 (InitIFC's body), `add_unknown`, `root_line`,
+  `dial_line`, `make_path`, `load_file`, `load_net`, `load_attach`, `merge_conf` 0x65bc,
+  `load_dial`. Written, NOT MATCHED (each with its difference in the source): `unquote` (908 of
+  912 bytes: the loop entry), `do_keyword` (1940 of 1948: retail computes `!neg` into two
+  registers before the want / allow test; four forms tried, see below), `ifc_line` (registers),
+  `split_line` (retail holds the constant 10 in s7 and the handler on the stack), `read_file`
+  (2 registers), `merge_ifc` (7 words, the phone-number loop's registers), `netcnf_load` (30
+  words, r and p exchanged).
+- Shapes the bytes decided (noted in the source where not obvious): `add_unknown` / `add_pair` /
+  the command lists append with `if ((x->back = list->tail) != 0) x->back->forw = x;` (reading the
+  tail twice is 3 words off); `get_number` with the error block inside the empty-string test and
+  the octal default set before the `x` test; `unquote` with the Shift-JIS case first (`c !=
+  '\\'`) and both digit loops as `for (;;)` with breaks (retail's loops are not rotated);
+  `split_line` reuses its end-pointer parameter as the scan pointer; `load_file` prints the file
+  kind with one printf per branch (cross-jumped into one call; a conditional expression or a kind
+  variable is 150 words off) and the magic dump through `p[i]`; `root_line` / `dial_line` /
+  ConvA2S / ConvS2A with one common `return` at the end; `start` with the result in a variable.
+  `do_keyword` forms tried: plain if / else (kept, the readable one), a flag variable, two flag
+  variables, a pointer to the flag, GNU's conditional lvalue (closest, 410 words, not kept).
+- **Check note (no tool change)**: the linked check's link script defines `_gp` only for `-G`
+  modules; NETCNF's exports load `_gp` with `la`, so `netcnf.c` names it with an `@0x12fd0 _gp`
+  note (the `.iopmod` header's value); without it 17 exports linked 2 words off.
+- Work order item 1: NETCNF's parser, keyword handler, record initialiser and merge used on the
+  lobby path are written (initialiser and merge_conf matched, the keyword handler and field
+  merge not: facts 45m / 45o updated). The rest of NETCNF (81 functions: the entry list and
+  memory-card file code 0xd10-0x414c that EZNETCNF's loads go through, the writer 0x6960-0x7d04,
+  the decoder / encoder 0x7d10-0x8468, the special-provider check, the path helper, the
+  call-back code) is not written. Items 2-5 (PPP, PPPoE hook words, the bounded register tries,
+  DEV9, SMAP) not started.
+- Facts for the port changed (tags flagged): **45m** (no code 0x10c: [disassembly only ->
+  matched]; the leading `-`: [disassembly only -> unmatched, written]), **45o** (the initialiser
+  and merge: NETCNF side [disassembly only -> matched, field merge unmatched]), **new 55** (how
+  NETCNF reads a configuration).
+
+### Corrections to earlier notes
+
+- `iop_drivers/NETCNF/NETCNF.functions.txt`: 50 entries renamed from `func_XXXXX` to the
+  sources' names (addresses and sizes unchanged); `netcnf_matched_draft.c` (machine draft, 9
+  functions) is superseded by the hand-written sources and left as it was.
+- The toolchain table had NETCNF as a guess; settled (same values).
+
 ## Twenty-first network pass (2026-12-22, night)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v39.log` = `v38.log`,
@@ -3045,22 +3168,42 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. INET, the rest (33 not written, the assembler routine and the 2 export-table stubs among
-   them): `log_vprintf` 0x9738 and its `%<TAG>` printers 0x90f0-0x94a0 (debug only; define their
-   small strings as named objects where arp.c has the same text), the ARP / ether debug printers
-   0x14dc-0x3780. Then INET's unmatched list (`inet_alloc`, `inet_free`, `sb_copy` / `sb_drop`,
-   `log_write` / `log_read`, `inet_unload` and the older ones) under item 4's budget rules.
-2. NETCNF (131, none written): the parser, keyword table 0xabd4, the IFC initialiser 0x4dd0 and
-   the merge 0x6350 / 0x65bc used on the lobby path (facts 45m / 45o).
-3. PPP (171), then PPPOE's facts against the PPP record, and PPPOE's hook words 2 / 3 against
+1. NETCNF, the rest (81 not written): sceNetCnfEditEntry 0x5b0; the entry-list and memory-card
+   code 0xd10-0x414c (what EZNETCNF's LoadEntry / GetList reach, file names `%snet%03d%s`,
+   `net.db`, the icon files), then the writer 0x6960-0x7d04, the decoder / encoder and
+   special-provider code 0x7d10-0x9464, the memory helpers 0x9470 / 0x94b8 (the machine draft
+   already matches those two). One source file per retail object file (gaps listed in the pass
+   section). Then the 7 unmatched under item 4's budget.
+2. PPP (171), then PPPOE's facts against the PPP record, and PPPOE's hook words 2 / 3 against
    INET's use (facts 49, 50).
-4. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
+3. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
    `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's three, PPPOE's
-   six, `res_mkquery`, `res_getanswer`; the twentieth pass's two (`inet_loop`,
-   sceInetRegisterNetDevice) and the nineteenth pass's four already have 3-12 forms each.
-5. DEV9's 15, SMAP `smap_init`.
+   six, `res_mkquery`, `res_getanswer`, sceInetAddress2Name, `wchan_wait`, `ip_loopback`,
+   `timer_stop`, `inet_loop`, sceInetRegisterNetDevice, `inet_unload`, `inet_alloc`, `inet_free`,
+   `sb_copy`, `sb_drop`, `log_write`, `log_read`; with the other agent's shared causes first.
+4. DEV9's 15, SMAP `smap_init`.
+5. INET's debug printers (33 not written, the assembler routine and the 2 export-table stubs
+   among them): `log_vprintf` 0x9738 and its `%<TAG>` printers, the ARP / ether debug printers.
 
 ## Housekeeping
+
+Twenty-second pass: snapshots `net-20261222-0359.zip` (before the first edit),
+`net-20261222-0424.zip` (before installing the first NETCNF sources), `net-20261222-0430.zip`
+(before the second install) and a final one (the newest `net-*.zip` by time); the oldest removed
+to keep five. Files created: `iop_drivers/NETCNF/netcnf.h`, `iop_drivers/NETCNF/netcnf_load.c`;
+changed: `iop_drivers/NETCNF/netcnf.c` (was a header comment), `iop_drivers/NETCNF/NETCNF.functions.txt`
+(names), this file. Every source was written in the cloud workspace, copied with the device
+commit tool (LF), linked-checked as the same files in `build/iop_drivers/net/t/nc/inst/`
+(19, then 43 of 131) and installed through a temporary name, size and SHA-256 compared. Scratch in
+`build/iop_drivers/net/`: logs `v42.log` (first rerun), `v43.log` (NETCNF after the first install),
+`v44.log` (final); the working folder `t/nc/` (variant sources, `r.sh` / `rv.sh` / `d.sh` /
+`r2.sh` / `d2.sh` / `lk.sh`, results) removed at the end; no temporary link folder was made.
+Staged to the cloud workspace (read only): `NETCNF.s`, `NETCNF.functions.txt`, `NETCNF.m2c.c`,
+`netcnf_matched_draft.c`, `NETCNF.IRX` (strings, jump tables and `.data` read with a small
+reader), `eznetctl.c`, `netcnfif.c`, `inetctl.c`, this file. Read on the PC: Sony's SDK `netcnf.h`
+(layout and names only, nothing copied), `iop_audio/DRIVER_DECOMP_STATUS.md` (read only), INET's
+`GP_ENTER` idiom. One read-only `git status` was run by mistake early in the pass (it changes no
+tracked file). Nothing downloaded or installed on the PC.
 
 Twenty-first pass: snapshots `net-20261222-0303.zip` (before the first edit),
 `net-20261222-0340.zip` (about an hour in) and a final one (the newest `net-*.zip` by time); the

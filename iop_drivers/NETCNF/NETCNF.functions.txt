@@ -1,8 +1,8 @@
-0x00000    16 func_00000
-0x00010    88 func_00010
-0x00068   564 func_00068
-0x0029c   152 func_0029C
-0x00334    52 func_00334
+0x00000    16 provider_check
+0x00010    88 usage
+0x00068   564 netcnf_init
+0x0029c   152 netcnf_stop
+0x00334    52 start
 0x00368   120 sceNetCnfGetCount  ; netcnf export 4
 0x003e0   132 sceNetCnfGetList  ; netcnf export 5
 0x00464   148 sceNetCnfLoadEntry  ; netcnf export 6
@@ -25,9 +25,9 @@
 0x00c30    96 sceNetCnfSetCallback  ; netcnf export 23
 0x00d08     8 func_00D08  ; netcnf export 0, netcnf export 1, netcnf export 2, netcnf export 3
 0x00d10   152 func_00D10
-0x00da8   572 func_00DA8
+0x00da8   572 read_decoded
 0x00fe4   436 func_00FE4
-0x01198   236 func_01198
+0x01198   236 read_plain
 0x01284   120 func_01284
 0x012fc    40 func_012FC
 0x01324    40 func_01324
@@ -62,32 +62,32 @@
 0x03988   708 func_03988
 0x03c4c   844 func_03C4C
 0x03f98   436 func_03F98
-0x04150   120 func_04150
-0x041c8   912 func_041C8
-0x04558   100 func_04558
-0x045bc    64 func_045BC
-0x045fc   300 func_045FC
-0x04728   148 func_04728
-0x047bc   448 func_047BC
-0x0497c   236 func_0497C
-0x04a68   244 func_04A68
-0x04b5c   628 func_04B5C
-0x04dd0   148 func_04DD0
-0x04e64   332 func_04E64
-0x04fb0  1948 func_04FB0
-0x0574c   388 func_0574C
-0x058d0   552 func_058D0
-0x05af8   284 func_05AF8
-0x05c14   612 func_05C14
-0x05e78   108 func_05E78
-0x05ee4    72 func_05EE4
-0x05f2c   832 func_05F2C
-0x0626c   128 func_0626C
-0x062ec   100 func_062EC
-0x06350   620 func_06350
-0x065bc   388 func_065BC
-0x06740   420 func_06740
-0x068e4   120 func_068E4
+0x04150   120 netcnf_alloc
+0x041c8   912 unquote
+0x04558   100 dup_string
+0x045bc    64 get_string
+0x045fc   300 get_number
+0x04728   148 get_address
+0x047bc   448 get_flags
+0x0497c   236 add_pair
+0x04a68   244 add_nameserver
+0x04b5c   628 add_route
+0x04dd0   148 init_ifc
+0x04e64   332 add_unknown
+0x04fb0  1948 do_keyword
+0x0574c   388 root_line
+0x058d0   552 ifc_line
+0x05af8   284 dial_line
+0x05c14   612 split_line
+0x05e78   108 read_file
+0x05ee4    72 make_path
+0x05f2c   832 load_file
+0x0626c   128 load_net
+0x062ec   100 load_attach
+0x06350   620 merge_ifc
+0x065bc   388 merge_conf
+0x06740   420 netcnf_load
+0x068e4   120 load_dial
 0x06960  1440 func_06960
 0x06f00    44 func_06F00
 0x06f2c  1836 func_06F2C
@@ -106,7 +106,7 @@
 0x084e4   304 func_084E4
 0x08614   664 func_08614
 0x088ac   136 func_088AC
-0x08940   420 func_08940
+0x08940   420 make_pathname
 0x08af0   124 func_08AF0
 0x08b6c    72 func_08B6C
 0x08bb4    72 func_08BB4
@@ -128,4 +128,4 @@
 0x09378   108 func_09378
 0x093e4   128 func_093E4
 0x09470    72 func_09470
-0x094b8    64 func_094B8
+0x094b8    64 free_mem

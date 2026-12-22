@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-21 at the end of the fifteenth network pass, `v27.log`)
+## Counts (verify_net.sh, rerun 2026-12-21 at the end of the sixteenth network pass, `v29.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -23,14 +23,16 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 22 (4,676 bytes) | 5 | 0 |
 | NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 10 (1,380 bytes) | 3 | 18 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 37 (9,608 bytes) | 9 | 0 |
-| INETCTL | INET_control 2.01 (0x201) | 53 | 0 | 0 | 53 |
+| INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
 | INET | INET_service 2.01 (0x201) | 328 | 146 (32,760 bytes) | 49 (+1 assembler routine) | 133 |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 0 | 0 | 41 |
-| **Total** | | **929** | **297** | **85** | **547** (+1 assembler routine) |
+| **Total** | | **929** | **347** | **88** | **494** (+1 assembler routine) |
+
+Sixteenth pass: INETCTL written in full (`iop_drivers/INETCTL/inetctl.c`), 0 -> 50 of 53.
 
 Fifteenth pass: EZNETCTL's and EZNETCNF's first list entry (0xc4, 280 bytes) held two
 functions, `module_stop` (0xc4) and the RPC thread (0x164); both lists are split there
@@ -107,7 +109,7 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | DEV9 | `-O2` | 0 | `-g` | **settled** by matching (31 functions); `cc1 -g` gives the same 31 |
 | SMAP | `-O2` (no `-g`) | 8 (gp 0xb1b0) | without `-g` | **settled** by matching (22 functions); `smap_pre_dma_cb` differs with `cc1 -g` and with `iop-as -g` |
 | INET | `-O2` | 8 (gp 0x22cb0) | without `-g` | **settled** by matching (16 functions): `igmp_timeout` (0x6cd0) is exact only without `iop-as -g` (13 words differ with it: the assembler fills a `jal` delay slot with the `%lo` half of `la a0`) |
-| INETCTL | ? | 8 (gp 0xc560) | without `-g`? | guess |
+| INETCTL | `-O2` | 8 (gp 0xc560) | without `-g` | **settled** by matching (50 functions, sixteenth pass) |
 | LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
 | PPP | ? | 8 (gp 0x1ba40) | without `-g`? | guess |
 | PPPOE | ? | 8 (gp 0xb230) | without `-g`? | guess |
@@ -1136,7 +1138,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      aborted). sceInetAddress2String (export 5, 0xf180) only formats; sceInetAddress2Name
      (export 14, 0xf204) is the PTR lookup above (NoDNS gives -512).
 
-45k. [disassembly only, thirteenth pass, **new**; listing `build/iop_drivers/net/INETCTL.s`]
+45k. [**matched since the sixteenth pass** (was disassembly only; nothing in it changed);
+   `iop_drivers/INETCTL/inetctl.c`: `configure` 0x1688, `eth_setup` 0x15c0, `ifctl` 0x18c and
+   its helpers matched; the PPP part `ppp_setup` 0xa4c is unmatched C (registers only)]
    **How INETCTL configures an interface** (INET_control 2.01; "Version 2.1.0" in its
    strings). Options (usage text): `-no_check_magic`, `-no_decode`, `-no_auto` (no automatic
    configuration), `-verbose`, `thpri=`, `thstack=`, `pool=`, `-help`, then a file name; the
@@ -1288,8 +1292,17 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      nothing is dropped (-100, not an error for the combination). Strings are not copied: the
      configuration points into the record. `dhcp_host_name_null_terminated` and
      `dhcp_release_on_stop` are not in the record: they keep what NETCNF's `sceNetCnfInitIFC`
-     gives them (which value that is for these two was not read), so whether option 12 carries a
-     trailing NUL on this path is not settled.
+     gives them. **Settled in the sixteenth pass [disassembly only, NETCNF; INETCTL side
+     matched]: both are 0xff.** NETCNF's keyword table (0xabd4: type, offset, name) gives `dhcp`
+     (0x10), `dhcp_host_name_null_terminated` (0x18) and `dhcp_release_on_stop` (0x19) type 'b';
+     the IFC initialiser 0x4dd0 (called by sceNetCnfInitIFC and by sceNetCnfMergeConf for the
+     merged record, 0x65bc) stores 0xff for types '1', 'b' and 'c' and -1 for '4', 'D', 'L', 'P',
+     'T'; the merge (0x6350) copies a 'b' field only when it is not 0xff. EZNETCTL never sets the
+     two, so the merged record INETCTL uses has 0xff in both. INETCTL's `configure` [matched]
+     adds 1 to the host name length when the byte is non-zero and sends 0x11000 only when the
+     other byte is 1: **on the lobby path a DHCP host name from the memory card goes out in
+     option 12 with a trailing NUL (strlen + 1 bytes), and the release-on-stop bit is cleared
+     (0x11001)**. On the NET005.CNF path no host name is set (fact 45m), so no option 12.
    - **Routes and name servers from the record**: a route only when dhcp == 0: 0.0.0.0 / 0
      through the gateway when the gateway string has a digit other than 0 (flag 4), else the
      same route with gateway 0 and flags 0; name server 1 when dns1_address has such a digit, name
@@ -1341,9 +1354,63 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      error ends the list with that error (nothing DMAed).
    - SIF DMA sizes are rounded up to 16 bytes (a warning is printed when that pads); the call
      waits for the transfer.
-   [EE source, reading] The lobby calls ezNetCnfGetProperties and then ezNetCtlSetProperties
-   (fact 45m); that the EE passes EZNETCNF's record to EZNETCTL unchanged was not checked in the
-   EE code.
+   [EE source, sixteenth pass; was not checked] **The lobby hands EZNETCNF's record to EZNETCTL
+   unchanged**: `SFOLobby_ConfigGetList` (`SFOLobby_Config.c`) has ezNetCnfGetProperties DMA
+   the record into the work buffer D_005849C0 and copies its 0x1340 bytes into the list entry
+   (`info.prop`); `SFOLobby_StartNetwork` copies the chosen entry's 0x1340 bytes back
+   (`QuadCopy`, 16 bytes at a time) and `SFOLobby_NetUp` passes that buffer to
+   ezNetCtlSetProperties, which DMAs EZNET_RPC_BUF_SIZE = 0x1340 bytes (`include/ezNet.h`) to
+   the address EZNETCTL's function 0 gives. No code in `src/` writes the entry or the buffer in
+   between (searched for D_005849C0 and the entry's `cfg` / `prop` fields; a reading of the
+   recovered EE source, NTSC build; PAL and Korean use the same calls).
+
+45q. [matched unless marked, sixteenth pass, **new**; `iop_drivers/INETCTL/inetctl.c`] **INETCTL's
+   interface manager** (the parts fact 45k does not cover). Names are readings except the
+   exports. Wire-relevant first.
+   - **sceInetCtlSetConfiguration** (export 4): merges the configuration (sceNetCnfMergeConf),
+     unbinds every pair, then **deletes every name server and every route INET has** (it loops
+     sceInetGetNameServers / sceInetGetRoutingTable with 1 entry and deletes each), turns PPPoE
+     off (code 0x20001, then a 1 s wait) on interfaces with flag 0x200 whose device no PPPoE pair
+     of the new configuration names, forgets every interface record, wakes the thread
+     (sceInetSignalInterfaceEvent) and waits until it has gone through the interface list once
+     (event flag bit 1). Result: -1 when the signal call fails or the merge fails, else 0; NULL
+     means "no configuration" (0). Retail slip: those two early returns leave the caller's
+     `$gp` switched (and the merge error leaves the mutex taken).
+   - **Which pair an interface gets** (`try_pair` 0x1c6c, `find_pair` 0x1da4): the first pair in
+     file order whose merged record fits: type 0 fits anything, else Ethernet interfaces (flag
+     0x10) need `nic` (3) with flag 0x80 and `eth` (1) without it, PPP interfaces (flag 0x40)
+     need `ppp` (2); vendor and product, when set, must equal the interface's strings (codes 2,
+     3); a location, when set, must equal the bus location written out (`location_differs`
+     0x59c: "Unknown", "USB-" with up to 7 numbers joined by ",", "1394", "PCMCIA", "PSEUDO",
+     "NIC", else "0x%02x"). Then a second pair made by `make_auto_pair` (0x2428) when the
+     configuration is exactly one PPPoE pair (type 2, `pppoe` set) over an `eth` / `nic` device:
+     it binds the device itself ("<auto-eth>" / "<auto-nic>"). Binding an Ethernet interface
+     turns PPPoE on (code 0x20000) when a PPPoE pair names the same device (`pppoe_on` 0x1b80).
+   - **States and events** (`if_event` 0x203c; numbers as Sony's inetctl.h): a new interface
+     (attach) is bound; no pair: event 7, state stopped (5); pair found: event 6, and unless
+     `-no_auto` / sceInetCtlSetAutoMode(0) it is configured (fact 45k) and goes to starting (1),
+     else stopped. INET flag 2 set: started (3), the address printed; flag 2 cleared: stopped.
+     Error (flag 0x100 newly set) while starting: **a redial only for PPP** when the modem's
+     abort string ("ABORT " + text, device code 0x90008038) equals the dial file's
+     `redial_string` and `redial_count` is not used up: next phone number, the interface downed
+     (0x10001), state retrying (2) for `redial_interval` s (default 10, at least 3); then up
+     again (0x10000); no redial: stopped, without a down call. Any other event while
+     starting downs the interface (0x10001) and gives stopped. User up (8,
+     sceInetCtlUpInterface) in stopped: configured again; user down (9) in started: 0x10001,
+     stopping (4); in retrying: stopped. Detach: unbound, detached (0). Every event goes to the
+     registered handlers (export 8), each called with the `$gp` it registered with.
+   - The thread (`ctl_thread` 0x271c, priority `thpri=` default 48, stack `thstack=` default
+     4 KB) waits on INET's interface event with the nearest redial time-out; up to 256
+     interfaces; Up / DownInterface (id 0 = all, 100 ms apart, down in reverse order) run at
+     priority thpri. `pool=` (default 4 KB) is the memory for the file given at start.
+   - PPP / PPPoE settings [unmatched `ppp_setup` 0xa4c, registers only]: for flag 0x40
+     interfaces, the record's PPP fields go to the PPP device as codes 0x9000xxxx (timeouts in
+     s sent as ms; "not set" values -1 / 0xff are skipped); the MTU also as 0x9000403a and as
+     the 2-byte MRU of both directions (0x90004012, 0x9000401e); for a PPPoE pair (`pppoe` 1) the
+     service name (0xd0000001) and AC name (0xd0000002) **without their NUL** and the host-uniq
+     flag (0xd0000004), and nothing else; modem pairs get a chat script and dial strings built
+     from a dial file (sceInetCtlSetDialingData, export 12, or loaded from the name the device
+     reports with 0xc0000200).
 
 
 ## First network pass (2026-12-20, evening)
@@ -2135,24 +2202,98 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - `sceNetCnfInterface` in this NETCNF build has 10 phone-number slots (EZNETCNF reads all 10);
   EZNETCTL's source declared 3 (no code change; corrected, relinked: still 24 of 26).
 
+## Sixteenth network pass (2026-12-21, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v28.log` = `v27.log`:
+  DEV9 33/48, SMAP 22/27, INETLOG 5/5, NETCNFIF 10/31, LIBNETB 37/46, INET 146/328, EZNETCTL
+  24/26, EZNETCNF 20/22, the rest 0; 297 of 929). The shared tools are unchanged since the
+  twelfth pass's regeneration (`link_module.py` last written before this agent's 22:37 copy,
+  `try_match.py` 20 December; DRIVER_DECOMP_STATUS.md notes no newer change), so no
+  regeneration. Final rerun `v29.log`: INETCTL 50/53 (whole `.text` identical, 70 strings and 5
+  jump tables at retail's addresses), every other count unchanged.
+- **INETCTL: 0 -> 50 of 53 matched linked** (`iop_drivers/INETCTL/inetctl.c`, all 53 written,
+  11,424 bytes; toolchain `-O2 -G8`, `iop-as` without `-g`, as `verify_net.sh` already had it).
+  NOT MATCHED, register allocation only (causes in the source): `ppp_setup` 0xa4c (39 words:
+  env pointer / work memory swap v0 <-> v1, and the shared `r += ...; return r` tail),
+  `load_conf` 0x2540 (24 words: retail keeps the call results in a1, the printf argument; a
+  `register asm("a1")` test came within 2 words, which confirms the cause, not used),
+  `sceInetCtlSetDialingData` 0x3318 (13 words: dial_ctl / env_ptr swap v0 <-> v1).
+- Shapes the bytes decided (noted in the sources where not obvious): the interface control
+  wrapper's busy retry is a `goto` loop (a `while` hoists the -502); the one-call helpers are
+  `return x == unset ? 0 : ifctl(...)` (an `if` gives the other branch order), the two with a
+  multiplication `if (v != unset) { v *= 1000; return ...; } return 0;`; the list unlinks are
+  GNU C conditional lvalues `(p->back ? p->back->forw : head) = p->forw;` (the value is loaded
+  before the test, as retail has it; if / else and temporaries were tried); `ifctl_addr`'s
+  error print first; `location_differs`' loop as `for (i = 0; i < 7 && loc[i] != 0; i++)`;
+  `release_pair` with one `ctl` variable; the release-on-stop call as if / else of two calls;
+  `start`'s bad options as separate `return usage()` (one label inside the loop stops gcc
+  hoisting the constant 1), and the file / no-auto test as two branches each with its own load
+  call; the thread's outer loop a `goto` loop with the wait error after it; the "no free
+  record" print as the else; `*d++ = ' '; *left -= n + 1;` in the chat builder; `work_buf` and
+  the chat pointer `unsigned char`; the dial strings through one `s` variable.
+- Small data defined in the source in retail's order (Module, thpri 48, thstack 4 KB, the four
+  option flags, env_ptr, pool, pool_size 4 KB, auto_pair; the ten `.sbss` words; the two dial
+  pointers between `if_event`'s and `start`'s strings, as retail's `.sdata` has them). Not
+  rebuilt (unreferenced, filler): the `.data` tag at 0x4560, the "Version 2.1.0" pointer at
+  0x4680 and its string at 0x4550 (padding before both suggests a second object file).
+- **Work order item 2 [settled]**: the two DHCP bytes are 0xff on the lobby path, so option 12
+  carries a trailing NUL there and release-on-stop is off (fact 45o); the EE passes EZNETCNF's
+  record to EZNETCTL unchanged (fact 45p, [EE source]).
+- **Work order item 3, the assembler question (bounded check, no new try)**: the repository's
+  `iop-as` is GNU assembler 2.9.1 and byte-identical (SHA-256) to the SDK 3.0.3's `iop-as` and
+  `iop-elf-as`, so no other assembler build is at hand. Its MIPS options are `-g`, `-O0`, `-O`
+  (delay-slot swapping on / off), `-G`, ISA / CPU, `--trap` / `--break`, PIC and ABI options;
+  none of them changes how a macro's expansion is placed, and 2.9.1 does not move part of a
+  macro (the `sw` of a `$at` store) into a delay slot. The thirteenth pass's flag tries stand;
+  the retail difference (NETCNFIF 2, EZNETCTL 2) most likely comes from another assembler
+  build, which cannot be checked here (not verified).
+- Facts for the port changed (tags flagged): **45k** [disassembly only -> matched; content
+  unchanged], **45o** (open point closed: both bytes 0xff, trailing NUL on the lobby path),
+  **45p** (EE check done, [EE source]), **new 45q** (INETCTL's interface manager: what a new
+  configuration deletes, pair matching, PPPoE on / off, states, redial).
+- Not reached this pass: the `$gp`-versus-argument swap, `tcp_usend`, `tcp_open`,
+  `udp_sendto`, LIBNETB's 7, `netif_control`'s tails (item 3's register tries); `dhcp_snd`,
+  `dhcp_udp_input`, the resolver (item 4); DEV9's 15, SMAP `smap_init`, NETCNF, PPP, PPPOE
+  (item 5).
+
+### Corrections to earlier notes
+
+- None found wrong. Precision added to fact 45m: the DHCP booleans are keyword type 'b' (also
+  0xff when unset), besides type '1'.
+
 ## Next step
 
-1. INETCTL as C (start with the small wrappers 0x0-0x530, 0x15c0 and 0x1688, which facts 45k /
-   45m rest on); the EE side check of fact 45p's last point (that the lobby passes EZNETCNF's
-   record to EZNETCTL unchanged); NETCNF's file parser and keyword table as C if the port needs
-   the file format (the keyword handler 0x4fb0 and `sceNetCnfInitIFC` are read, fact 45m).
-2. INET: `netif_control` (0x10244; the copy length must reuse the tested size's register: try a
-   size variable assigned per case before one shared test-and-copy), `netif_by_ipaddr`, the
-   route / name-server list code (0xe0c8, 0xe328, 0xe5ac, 0xe670), `netif_by_addr` (0x88ac),
-   `dhcp_snd` (0x38a4) and `dhcp_udp_input` (0x4b68) as C, the resolver's 0xbee0, 0xc344, 0xca4c,
-   0xccd4 and exports 4, 5, 14, the netdev exports (0x11308-0x11d50).
-3. The register near misses still untried: the `$gp`-versus-argument swap (Recv / Send / SendTo /
-   Control), `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7. The DHCP senders and the
-   prologue-order group need a new idea (forms tried: fourteenth pass). The assembler difference
-   (NETCNFIF's 2 functions, EZNETCTL's 2) needs another idea than assembler flags.
-4. DEV9's 15, SMAP `smap_init`, PPP, PPPOE.
+1. The register near misses still untried (fixed budget each): the `$gp`-versus-argument swap
+   (Recv / Send / SendTo / Control), `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7,
+   `netif_control` (0x10244; a size variable assigned per case before one shared
+   test-and-copy). INETCTL's three (results kept in a1 / a v0-v1 swap) look like the same kind
+   of allocation tie as these; one idea to try on all: the order in which gcc creates the
+   pseudos (declaration order, a temporary per call result).
+2. INET: `netif_by_ipaddr`, the route / name-server list code (0xe0c8, 0xe328, 0xe5ac, 0xe670),
+   `netif_by_addr` (0x88ac), `dhcp_snd` (0x38a4) and `dhcp_udp_input` (0x4b68) as C, the
+   resolver's 0xbee0, 0xc344, 0xca4c, 0xccd4 and exports 4, 5, 14, the netdev exports
+   (0x11308-0x11d50).
+3. NETCNF's file parser and keyword table as C (the IFC initialiser 0x4dd0 and the merge
+   0x6350 / 0x65bc are read, fact 45o), DEV9's 15, SMAP `smap_init`, then PPP and PPPOE.
 
 ## Housekeeping
+
+Sixteenth pass: snapshots `net-20261221-2303.zip` (before the first edit), `net-20261221-2338.zip`
+(before installing `inetctl.c`) and a final one (the newest `net-*.zip` by time; the names come
+from the PC's clock, so they do not sort with the fifteenth pass's); the oldest
+(`net-20261221-2214.zip`, `net-20261221-2222.zip`, then the next oldest) removed to keep five.
+Files changed: `iop_drivers/INETCTL/inetctl.c` (was a header comment; written in the cloud
+workspace, copied with the device commit tool, LF, size and SHA-256 checked, installed only
+after a linked check of the same file: 50 of 53) and this file (same way). Scratch in
+`build/iop_drivers/net/`: logs `v28.log` (first rerun) and `v29.log` (final); the working
+folder `t/ic/` (variant sources, scripts `d.sh` / `vv.sh`, diffs, a copy of the function list)
+removed at the end; no temporary link folder was made. Staged to the cloud workspace (read
+only): this file, `iop_audio/DRIVER_DECOMP_STATUS.md`, `INETCTL.s`, `INETCTL.m2c.c`,
+`INETCTL.functions.txt`, the old `inetctl.c`, `NETCNF.s`, `NETCNF.functions.txt`, `eznetctl.c`,
+`inet.c`, `smap.c` and the net scripts. EE sources read on the PC (`SFOLobby_Config.c`,
+`libezctl.c`, `include/ezNet.h`). Sony's SDK `inetctl.h` / `netcnf.h` read on the PC for layouts
+and names only (nothing copied); the SDK's assemblers only hashed. Nothing downloaded or
+installed on the PC; no git command.
 
 Fifteenth pass: snapshots `net-20261221-2222.zip` (before the first edit), `net-20261221-2250.zip`
 (before installing `eznetctl.c`), `net-20261221-2335.zip` (before installing `eznetcnf.c`) and a

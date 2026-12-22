@@ -1,1 +1,1 @@
-linked check LIBNETB: 10 of 46 functions (2880 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 12608 bytes of retail filler; strings 8 ok / 0 bad / 2 not referenced by code; jump tables 2 ok / 0 bad
+linked check LIBNETB: 37 of 46 functions (9608 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 5880 bytes of retail filler; strings 130 ok / 0 bad / 3 not referenced by code; jump tables 6 ok / 0 bad

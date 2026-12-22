@@ -2,7 +2,7 @@
  * "libnetb version: 1.10.0000", SCEA's libnetb (built 8 Sep 2003 in scert_150): the IOP
  * end of the EE's socket library. An MSIFRPC server (0x80001201) runs the sceInet* and
  * sceInetCtl* calls for the EE; ids 100 and up are SCEA's own asynchronous send/receive
- * threads (libnetb_ex.c, not written yet).
+ * threads (libnetb_ex.c, the module's second source file).
  * Retail is two source files: libnetb.c (0x0000-0x0b3c, this file) and libnetb_ex.c
  * (0x0b40 on; its rcsid strings name /projects/rtime/CVS/libnetb/src/iop/libnetb_ex.c v1.26
  * and libnetb_ex.h v1.6). libnetb.c is a fork of Sony's libnet.c: Sony's 3.0.3 libnet.c (a
@@ -11,6 +11,7 @@
  * linked check says so; see iop_drivers/NETWORK_STATUS.md.
  * Toolchain: IOP GCC 2.8.1 cc1 -O2 -G8 (gp 0xdc60), iop-as (see NETWORK_STATUS.md).
  */
+/* @unit libnetb_ex.c */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -103,7 +104,7 @@ extern void sceSifInitRpc(int);
 extern void sceSifMInitRpc(int);
 extern void sceSifMEntryLoop(sceSifMServeEntry *, int, void *(*)(u32, void *, int), int);
 
-/* libnetb_ex.c (not written yet; names are readings). */
+/* libnetb_ex.c (names are readings). */
 void *libnetb_ex_dispatch(u32 fno, void *buf, int size);      /* @0x00d08 libnetb_ex_dispatch */
 /* Options of libnetb_ex.c: the delay between sends of the asynchronous send thread in ms
  * (10 unless -send_delay= gives another; libnetb_ex_init keeps it within 1..10) and the

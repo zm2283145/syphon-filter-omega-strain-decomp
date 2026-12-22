@@ -11,23 +11,26 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-21 at the end of the eighth network pass, `v11.log`)
+## Counts (verify_net.sh, rerun 2026-12-21 at the end of the ninth network pass, `v13.log`)
+
+Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
+rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 
 | Module | Name, version (game) | Functions | Matched linked | Written, not matched | Not written |
 |---|---|---|---|---|---|
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
-| DEV9 | dev9 2.5 (0x205) | 48 | 33 (3,204 bytes) | 15 | 0 |
-| SMAP | INET_SMAP_driver 0x201 | 27 | 22 (4,676 bytes) | 5 | 0 |
-| NETCNFIF | Netcnf_Interface 0x115 | 31 | 10 (1,380 bytes) | 2 | 19 |
-| LIBNETB | Libnet 0x114 (libnetb 1.10) | 46 | 10 (2,880 bytes) | 0 | 36 |
-| INETCTL | INET_control 0x201 | 53 | 0 | 0 | 53 |
-| EZNETCTL | eznetctl_inet 0x110 | 25 | 0 | 0 | 25 |
-| EZNETCNF | eznetcnf 0x110 | 21 | 0 | 0 | 21 |
-| NETCNF | NET_configuration 0x114 | 131 | 0 | 0 | 131 |
-| INET | INET_service 0x201 | 328 | 85 (22,308 bytes) | 21 (+1 assembler routine) | 222 |
-| PPP | INET_PPP 0x201 | 171 | 0 | 0 | 171 |
-| PPPOE | INET_PPPoE_driver 0x201 | 41 | 0 | 0 | 41 |
-| **Total** | | **927** | **165** | **43** | **719** (+1 assembler routine) |
+| DEV9 | dev9 2.05 (0x205) | 48 | 33 (3,204 bytes) | 15 | 0 |
+| SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 22 (4,676 bytes) | 5 | 0 |
+| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 10 (1,380 bytes) | 2 | 19 |
+| LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 37 (9,608 bytes) | 9 | 0 |
+| INETCTL | INET_control 2.01 (0x201) | 53 | 0 | 0 | 53 |
+| EZNETCTL | eznetctl_inet 1.16 (0x110) | 25 | 0 | 0 | 25 |
+| EZNETCNF | eznetcnf 1.16 (0x110) | 21 | 0 | 0 | 21 |
+| NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
+| INET | INET_service 2.01 (0x201) | 328 | 85 (22,308 bytes) | 21 (+1 assembler routine) | 222 |
+| PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
+| PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 0 | 0 | 41 |
+| **Total** | | **927** | **192** | **52** | **683** (+1 assembler routine) |
 
 Before any source was written, `verify_net.sh` reported 0 matched for all twelve modules with
 `.text` identical (pure retail filler), which confirmed the pipeline (including the $gp
@@ -58,6 +61,14 @@ support below) on every module.
     crashes the tool.
   - Check of the check: INETLOG links with `.text` identical and 13 strings identical at the
     addresses retail's code reaches, 4 of them through `$gp`.
+  - Ninth pass, two more replacements in `mk_tools.py` (both only matter for a module with
+    several source files or with unmatched owners of small-data strings; every other module's
+    count was proved unchanged, `v13.log` = `v12.log` except LIBNETB): the small `.comm`
+    objects are collected from every `@unit` file, not only from the last one compiled (before,
+    libnetb.c's `.sbss` words lost their `$gp` addressing once libnetb_ex.c was added); and a
+    `$LC` string in `.sdata` whose owner (first user) is not matched is still declared
+    (`.extern XLNK_Sn,4`) where that owner stands, as the real assembler knows it at later uses
+    (before, a matched later user assembled it with lui/addiu and the rest of the module moved).
 - `nt.sh MODULE SOURCE G CFLAGS ASFLAGS [-d NAME] [-D W=n] [-q]`: unlinked check (fast loop).
 - `cs.sh SOURCE FUNC G CFLAGS [-Ddefines]`: cc1's assembly of one function.
 - `mark.py SOURCE` (stdin: an `nt.sh` result): rewrites the `NOT MATCHED` lines above the
@@ -81,7 +92,7 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | SMAP | `-O2` (no `-g`) | 8 (gp 0xb1b0) | without `-g` | **settled** by matching (22 functions); `smap_pre_dma_cb` differs with `cc1 -g` and with `iop-as -g` |
 | INET | `-O2` | 8 (gp 0x22cb0) | without `-g` | **settled** by matching (16 functions): `igmp_timeout` (0x6cd0) is exact only without `iop-as -g` (13 words differ with it: the assembler fills a `jal` delay slot with the `%lo` half of `la a0`) |
 | INETCTL | ? | 8 (gp 0xc560) | without `-g`? | guess |
-| LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (10 functions, eighth pass): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
+| LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
 | PPP | ? | 8 (gp 0x1ba40) | without `-g`? | guess |
 | PPPOE | ? | 8 (gp 0xb230) | without `-g`? | guess |
 | NETCNF | ? | 0 (switches `$gp` to 0x12fd0 around call-backs) | `-g`? | guess |
@@ -105,13 +116,16 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 
 ### The Sony SDK 3.0.3 copies are newer builds
 
-`D:\usr\local\sce\iop\modules` (read-only) has Sony's 3.0.3 builds of dev9 (2.8), smap,
-inet, inetctl, ppp, pppoe (2.19 each; the game's are 2.01), netcnf (2.30; game 1.14),
-netcnfif (2.30; game 1.15) and libnet (2.30, 0xe10 bytes of code; the game's LIBNETB is
-"Libnet" 0x114 with 0x3c80 bytes, a much larger module). **CORRECTED (eighth pass): Sony writes
-module versions as (major << 8) | minor with the minor in decimal (libnet.c: `(2 << 8) | 30`
-= "2.30"), so 0x114 is 1.20, not 1.14**; the other "game x.yy" numbers in this paragraph were
-read the same way and probably need the same reading (not rechecked). None is the game's version. The
+`D:\usr\local\sce\iop\modules` (read-only) has Sony's 3.0.3 builds of dev9 (2.08, 0x208),
+smap, inet, inetctl, ppp, pppoe (2.25 each, 0x219; the game's are 2.01, 0x201), netcnf (2.30,
+0x21e; game 1.20, 0x114), netcnfif (2.30; game 1.21, 0x115) and libnet (2.30, 0xe10 bytes of
+code; the game's LIBNETB is "Libnet" 1.20, 0x114, with 0x3c80 bytes, a much larger module).
+**CORRECTED (eighth pass): Sony writes module versions as (major << 8) | minor with the minor in
+decimal (libnet.c: `(2 << 8) | 30` = "2.30"), so 0x114 is 1.20, not 1.14.** **CORRECTED (ninth
+pass, every number rechecked from the `.iopmod` headers with `iopmod.py` / `iopmod_sdk.py`):
+the SDK's smap/inet/inetctl/ppp/pppoe are 2.25 (was "2.19"), its dev9 2.08 (was "2.8"), the
+game's dev9 2.05 (was "2.5"), netcnf 1.20 (was "1.14"), netcnfif 1.21 (was "1.15").** None is
+the game's version. The
 SDK source of netcnfif (`iop/src/module`) has not been used for C. **Its libnet.c is the
 ancestor of the game's libnetb.c** (eighth pass): the dispatch, the event ring and the thread
 start have the same shape, and its names and its way of writing each case (block-local
@@ -728,46 +742,97 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    - 100 and up: libnetb_ex.c (below); unknown ids print "UNHANDLED CASE" and give w0 = -541.
    [EE source] The game's EE library (`src/lib/libnet`, `sceBInet*`) calls 0x64, 0x65 and 0x66
    with 0x50/0x10-byte buffers: the game's own traffic goes through the asynchronous threads.
-45a. [disassembly only, eighth pass] LIBNETB's asynchronous calls (`libnetb_ex_dispatch`
-   0xd08, threads 0x12c4-0x1b8c, ring helpers 0x2804/0x34b0/0x357c). Names are readings.
-   - **100 start an asynchronous receiver, 101 an asynchronous sender**: the 64-byte request is
-     copied to the head of a new IOP record (AllocSysMemory of 64 + request w6 bytes; the buffer
-     follows the record). Request/record words: w3 (+0x0c) open request (2 = the send thread
-     connects first, see below), w4 cid, w5 flags, w6 buffer size, w7 the EE address of the
-     data buffer (receive), w8 the EE address of a 16-byte status block, w13 socket type (0 UDP,
-     3 RAW, anything else TCP). Reply: w8 = the record's IOP address (0 when out of memory or
-     the thread cannot be made: "Couldn't allocate Async Inet handler!" / "Couldn't create
-     Async Inet listener thread!"); for 101 also w11 = the IOP buffer address (the EE fills it
-     by SIF DMA) and w10 the thread id. Threads "libnet_asyncread" priority 66 and
-     "libnet_asyncsend" priority 65, 2 KB stack each. UDP/RAW records divide the buffer into
-     slots (64-byte header + data, set up by 0x357c); for them request w2 + 64 must not exceed
-     the buffer size, else 100/101 fail.
-   - **102 close**: cid w0, ms w1: waits up to ms ms (negative: forever; polled every 0.1 ms)
-     until the sender has nothing pending, stops both threads, w0 = sceInetClose(cid, ms). No
-     asynchronous record: a plain close. Retail slip: a receive record without a send record
-     returns at once with nothing closed and w0 unchanged.
-   - **103** prints LIBNETB's state (debug only).
-   - TCP receive thread: sceInetRecv(cid, buffer, size, flags, wait forever) in a loop; each
-     block is DMAed to the EE data address, then the 16-byte status (count, flags, ...) to the
-     EE status address; before each delivery it waits (polled every 0.5 ms) until the EE has
-     cleared status word 0. Flag 4 (FIN received) or an error (reported in the status) ends the
+45a. [matched unless marked; ninth pass, **raised from disassembly only**] LIBNETB's asynchronous
+   calls (`libnetb_ex.c`, retail's second source file; the record is retail's
+   `sceaInetSimpleAsyncInfo`, field names from retail's own debug dump; other names are readings).
+   Wire-relevant first.
+   - **What reaches the wire**: TCP: exactly the bytes the EE put in the buffer, in one
+     `sceInetSend` call per block (500 ms per call, the rest sent again until all is gone; a
+     negative return stops and the rest of that block is not sent). UDP: **each ready EE slot is
+     one `sceInetSendTo` of exactly `length` bytes to the slot's address and port** (fact 45b).
+     RAW: an ICMP echo request per slot (fact 45c). Nothing is padded, merged or split by LIBNETB;
+     it only sets the pacing.
+   - **Pacing [matched]**: `g_send_delay` = send_delay x 1000 us, send_delay from
+     "-send_delay=N" kept within 1..10 (`libnetb_ex_init`; the game passes no arguments, so 10 ms).
+     The TCP send thread looks at its buffer every send_delay; the UDP/RAW send thread looks at the
+     current slot every send_delay and then sends all ready slots one after another with
+     DelayThread(1000) (1 ms) between them.
+   - **Record** (100 receive, 101 send; AllocSysMemory(64 + word 6); [unmatched: the dispatch
+     `libnetb_ex_dispatch`, 152 words, logic read instruction for instruction]): the EE's 64-byte
+     request copied; words 0 data_waiting_size, 1 last_returned_flag, 2 largest datagram (UDP/RAW),
+     3 open state (2: the send thread connects first, 3: that failed), 4 cid, 5 inet_flag, 6
+     buffer_size, 7 buffer_start (in the request: the EE's data buffer), 8 the EE's 16-byte status
+     block (other_processors_info), 9 next, 10 thid, 11 other_write_loc (receive: the EE's buffer),
+     12 close, 13 type (sceINETT_DGRAM 0, CONNECT 1, LISTEN 2, RAW 3), 14 remote_port, 15 ring
+     offset. The status block sent to the EE is words 0-3 (16 bytes; 8 on a TCP receive error).
+     Reply to 100: w8 = record address (0 on failure); 101: also w11 = IOP buffer address, w10 =
+     thread id. **Retail slip: 101 does not clear `close` (word 12 is whatever the EE sent).**
+     Threads (`create_recv_thread` / `create_send_thread`, matched): "libnet_asyncread" priority
+     66 and "libnet_asyncsend" 65, stack 0x800 (2 KB), TH_C; UDP/RAW records need buffer_size >=
+     word 2 + 64 and a buffer of at least 128 bytes, else 100/101 fail.
+   - **102 close** [unmatched dispatch, read]: cid w0, ms w1; with both records: waits while a
+     send is pending (TCP: word 0 > 0; UDP/RAW: any ready slot, `ring_next_ready`) for at most ms
+     x 1000 us (negative: forever), polled every 100 us; sets close on both, w0 = sceInetClose(cid,
+     ms), then terminates and deletes both threads (`destroy_recv_thread` / `destroy_send_thread`,
+     matched) and frees the records. No receive record: a plain sceInetClose. **Retail slip: a
+     receive record without a send record returns at once with nothing closed and w0 unchanged.**
+   - **TCP receive thread** [matched]: waits (0.5 ms polls) while the open state is not 0 (the
+     send thread still connects), then sceInetRecv(cid, buffer, buffer_size, inet_flag, wait
+     forever) in a loop. n > 0: waits until the EE has cleared word 0, DMAs the n bytes to the
+     **start** of the EE's buffer, then words 0-1 = n and the flags and DMAs the 16-byte status
+     (one block at a time). 0: waits 2 ms. Flag 4 (FIN) or an error (8-byte status) ends the
      thread.
-   - TCP send thread: with open request 2 it first runs sceInetOpen(cid, 10,000 ms) (the
-     asynchronous connect; result in the status, DMAed to the EE). Then **every send_delay ms
-     (default 10; "-send_delay=N" on the module line, kept within 1..10; the game passes no
-     arguments)** it checks status word 0 (> 0 = bytes the EE put in the buffer) and sends all of
-     them (sceInetSend, 500 ms per call, repeated until all are sent), then status 0 (or the
-     error) is DMAed back.
-   - UDP/RAW send thread: every send_delay ms it checks the next slot; a slot is ready when its
-     header words 0 and 15 are both 1 (written by the EE); header: length +0x0c, address +0x10
-     (16 bytes), port +0x20, the EE's completion address +0x2c. Ready slots are sent one after
-     another 1 ms apart (sceInetSendTo, 500 ms; -504 "no memory" leaves the slot for the next
-     check), the result (+0x28) and flags (+0x24) are written into the slot header and the
-     header is DMAed back to the EE; an error or flags also go to the record status.
-   - Not read: the UDP/RAW receive thread's ring (0x1640, 0x2a40, 0x2d20, 0x3044). For the port:
-     none of this changes bytes on the wire (each EE slot is one datagram, each TCP buffer is
-     sent as given); it only sets the pacing on a PS2 (bursts at most every send_delay ms, UDP
-     datagrams of a burst about 1 ms apart).
+   - **TCP send thread** [matched]: open state 2: sceInetOpen(cid, 10,000 ms) (the **asynchronous
+     connect**): success: open 0 and word 0 = 0; failure: open 3 and word 0 = the error; the
+     status is DMAed. Then every send_delay: word 0 > 0 = bytes to send from the IOP buffer's
+     start; after sending, word 0 = 0 (or the error) and the status is DMAed. **Retail slip: once
+     anything was sent, the status (word 0 = 0) is DMAed to the EE again every send_delay while
+     nothing is queued** (the last send's result is never reset). A close makes the send threads
+     sleep until they are terminated.
+   [EE source] The game's EE library (`src/lib/libnet`, `sceBInet*`) calls 0x64, 0x65 and 0x66
+     with 0x50/0x10-byte buffers.
+45b. [unmatched: `block_send` 113 words, `block_recv` 90, `ring_alloc` 136, `slot_init` 17, all
+   register allocation or branch layout, logic read instruction for instruction; matched:
+   `free_run`, `ring_next_ready`, `check_pending`, the threads] The UDP/RAW slot ring, the same
+   layout in the IOP buffer and in the EE's copy. A slot is a 64-byte header and its data; header
+   words: 0 ready, 1 skip (unused space at the end of the ring), 2 capacity (a multiple of 64), 3
+   length, 4-7 the sceInetAddress, 8 port, 9 flags, 10 result, 11 completion address (send
+   slots: written by the EE; receive slots: the IOP's own slot address), 15 ready2. A slot is
+   ready when words 0 and 15 are both 1.
+   - Send: a skip slot is cleared and passed. UDP: `sceInetSendTo(cid, data, length, &flags (0),
+     &addr, port, 500 ms)`; -504 (no memory) leaves the slot ready for the next check, another
+     error is printed and stored. RAW: fact 45c, the slot's first 2 data bytes are the sequence
+     number (length < 2: refused); result 2 when sent, else the slot stays. After a send:
+     ready/ready2/skip cleared, result and flags in the header; the record's status takes the first
+     error and the first non-zero flags (DMAed when there is one); the offset moves by 64 +
+     capacity (0 at the end); the header is DMAed to the slot's completion address.
+   - Receive: `ring_alloc` cuts the current free slot to exactly word 2 + 64 bytes rounded up to 64
+     (the rest of the free run becomes an empty slot); when the free run up to the end of the ring
+     is too short and the slot is not at the start, the rest is marked skip and the ring starts
+     again at 0; a full ring waits 0.5 ms. UDP: sceInetRecvFrom(cid, data, word 2, wait forever);
+     RAW: the next echo reply, data and port = its 2-byte sequence number. Then length = n,
+     capacity = n rounded up to 64 (an error gives 0/0 and the slot is still marked ready), the
+     address, port and flags, ready = ready2 = 1; the unused rest becomes an empty slot; data (with
+     the new empty header) and then the header are DMAed to the EE's copy at the same offset.
+45c. [unmatched: `ping_send` 166 words, `ping_recv` 199, `ip_cksum` 11; logic read instruction
+   for instruction; INET's raw send disassembly only] **RAW records (type 3) are an ICMP echo
+   ("ping") facility.**
+   - Request (`ping_send`): a 28-byte packet (IP header + 8-byte ICMP header, **no payload**) sent
+     with sceInetSend on the RAW socket (500 ms): IP header TTL 64, protocol 1, source 0, the rest
+     0; ICMP type 8, code 0, **identifier 0xa5a5 (the same for every PS2), sequence number = the
+     slot's 16-bit value in network order**, the standard Internet checksum of the 8 bytes. INET's
+     raw send (0xb594, disassembly only): the socket must be open (-508), count >= 20 (-512); it
+     converts the given header from network order, finds the interface by route to its destination
+     (255.255.255.255: none; no route: -514) and sends the bytes after the header with `ip_snd`
+     (fact 25): **protocol and TTL from the given header, source = the interface address, DF clear,
+     ID from INET's counter, TOS 0**. On the wire: a standard echo request, TTL 64, 28 bytes of IP.
+   - Address byte order: LIBNETB byte-swaps the address word before INET, which converts it back
+     from network order, so **the EE's address word of a RAW slot (sceInetAddress data[0..3]) is
+     taken as a host-order integer, not as network-order bytes**; a reply's source comes back to
+     the EE the same way (not checked against the EE code).
+   - Reply (`ping_recv`): sceInetRecv of 28 bytes (wait forever; 2 ms pause after an empty
+     read); accepted when protocol 1, ICMP type 0 and identifier 0xa5a5 (sequence and source are
+     not checked); anything else is read and dropped.
 
 INETCTL, NETCNF and the EZ modules: nothing known from matched code yet. Their machine
 drafts (`*.m2c.c`) are unverified.
@@ -1191,23 +1256,87 @@ drafts (`*.m2c.c`) are unverified.
 - if_inet 0x44 is the UDP input drop counter (was `pad44`); the UDP socket's 0x20 is its
   receive limit and is read (was "not read").
 
+## Ninth network pass (2026-12-21, evening)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (DEV9 33/48, SMAP
+  22/27, INETLOG 5/5, NETCNFIF 10/31, INET 85/328, LIBNETB 10/46, all others 0; `v12.log`). The
+  shared `try_match.py` / `link_module.py` had not changed since the net copies were made (their
+  dates are older than the copies; the copies already had the `@unit` support of the
+  twenty-ninth pass). Snapshots: `net-20261221-1836.zip` (before the first edit), `-1905` (before
+  installing libnetb_ex.c) and a final one.
+- **LIBNETB: 10 -> 37 of 46 matched linked** (whole `.text` identical, 130 strings and 6 jump
+  tables at retail's addresses). New file `iop_drivers/LIBNETB/libnetb_ex.c` (all 36 functions of
+  retail's second source file, 0x0b40-0x396c), an `@unit` of `libnetb.c`. Newly matched (27):
+  `libnetb_ex_get_version`, `libnetb_ex_build_date`, `libnetb_ex_init`,
+  `libnetb_ex_default_options`, `libnetb_ex_print_delay`, `dma_to_ee`, the TCP receive and send
+  threads, the UDP/RAW receive thread, `create_recv_thread`, `create_send_thread`,
+  `destroy_recv_thread`, `destroy_send_thread`, the six list functions, `dump_list`,
+  `dump_connections`, `create_start_thread`, `print_inet_error`, `check_pending`, `free_run`,
+  `ring_next_ready`, `libnetb_ex_nop` (exports 1-3). Written, NOT MATCHED (9, causes in the
+  source): `libnetb_ex_dispatch` 152 words, `async_send_block_thread` 13, `block_send` 113,
+  `block_recv` 90, `ring_alloc` 136, `slot_init` 17, `ip_cksum` 11, `ping_send` 166, `ping_recv` 199.
+- Two tool fixes in the net copies (made by `mk_tools.py`, see "The check"); the other modules'
+  counts are unchanged (`v13.log`).
+- Facts for the port changed (tags flagged): 45a rewritten and raised from disassembly only to
+  matched (threads, pacing, the asynchronous connect, close; the dispatch itself unmatched),
+  new 45b (the slot ring, unmatched) and **new 45c (RAW records are ICMP echo requests with
+  identifier 0xa5a5; INET's raw send read from the disassembly)**.
+- Shapes the bytes decided (noted in the source where they look odd):
+  - `ring_next_ready` matched only with `off += sizeof(struct slot) + s->capacity` (an unsigned
+    constant: `off + 64 + capacity` gives another operand order); slot capacity is an `int`.
+  - `libnetb_ex_build_date`'s month table is a 38-byte array: retail copies 38 bytes, so the
+    literal ends in an explicit `\0`.
+  - `create_start_thread`: the success path first (`if (thid > 0) { ...; return thid; }`).
+  - the list removal reads the global again (`if (gASyncReadList == a) gASyncReadList =
+    gASyncReadList->next;`).
+  - `destroy_recv_thread` is written with one `goto` (a dormant thread is deleted without
+    TerminateThread) and matched as written, no other shape tried; `destroy_send_thread` is a
+    do-while whose last test branches back to the top, as retail's does.
+  - retail's helper results returned as they are (`TRY`, a block-local variable) in `block_recv`.
+- Not reached: work items 2-4 (INET's TCP recv/send/poll, UDP recv/control, the sceInet* exports,
+  the older near misses, DHCP/DNS, NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF,
+  DEV9's 15, SMAP `smap_init`, PPP, PPPOE). Read for a fact only: INET's raw send (0xb594).
+
+### Corrections to earlier notes
+
+- Module versions (SDK paragraph and the counts table): SDK smap/inet/inetctl/ppp/pppoe 2.25
+  (was "2.19"), SDK dev9 2.08 (was "2.8"), game dev9 2.05 (was "2.5"), netcnf 1.20 (was "1.14"),
+  netcnfif 1.21 (was "1.15").
+- Fact 45a: the send delay is stored in microseconds (send_delay x 1000; "every send_delay ms"
+  stays right); the close wait counts ms x 1000 us in 100 us steps; record word 2 is the largest
+  datagram (its "+ 64 must not exceed the buffer" rule stays) and word 3 the open state; the
+  UDP/RAW "flags +0x24 / result +0x28" are header words 9 and 10 of a slot; a ready slot needs
+  header words 0 and 15 both 1 (as read before).
+
 ## Next step
 
-1. LIBNETB's libnetb_ex.c (0x0b40 on, 36 functions) as a second source file (`@unit`): the
-   asynchronous dispatch (0xd08), the four threads, the list and ring helpers, then the UDP/RAW
-   receive ring (0x1640, 0x2a40, 0x2d20, 0x3044) not yet read; the debug dumps (0x2058, 0x24c4,
-   0x337c) last.
-2. INET near misses: `tcp_open` (45, one store), `tcp_hdr_init` (4), `tcp_control` (7),
-   `tcp_seq_ok` (27), `tcp_rcv` (126, one statement), `tcp_reass`, `tcp_create`, `udp_sendto`
-   (registers); the older ones (`tcp_ack` 5, `tcp_route_get` 3, `tcp_rexmt` 47, `arp_rcv` 1,
-   `arp_update` 2, `icmp_snd` 10, `in_cksum_part` 8, `igmp_rcv`).
-3. The rest of INET's socket layer: TCP recv/send/poll/info (0x15f50, 0x16598, 0x16d6c, 0x169c4),
-   UDP recv/recvfrom/control/poll (0x18bb8-0x1904c), the sceInet* exports (0xf030-0x10170), the
-   wait/wake helpers (0xd408, 0xd558, 0xd7cc); then DHCP (0x3780-0x5d28) and DNS.
+1. LIBNETB's 9 near misses (all register allocation or block layout; `ping_send`'s early memset
+   arguments and the `sllv` shifts are the open question there).
+2. INET's socket layer: TCP recv/send/poll/info (0x15f50, 0x16598, 0x16d6c, 0x169c4), UDP
+   recv/recvfrom/control/poll (0x18bb8-0x1904c), the raw socket (0xb07c-0xbee0, its send read for
+   fact 45c), the sceInet* exports (0xf030-0x10170), the wait/wake helpers; then DHCP
+   (0x3780-0x5d28) and DNS; bounded tries on `tcp_open` and `udp_sendto`.
+3. INET near misses: `tcp_open` (45, one store), `tcp_hdr_init` (4), `tcp_control` (7),
+   `tcp_seq_ok` (27), `tcp_rcv` (126), `tcp_reass`, `tcp_create`, `tcp_ack` 5, `tcp_route_get` 3,
+   `tcp_rexmt` 47, `arp_rcv` 1, `arp_update` 2, `icmp_snd` 10, `in_cksum_part` 8, `igmp_rcv`.
 4. NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP `smap_init`,
    PPP, PPPOE.
 
 ## Housekeeping
+
+Ninth pass: snapshots `net-20261221-1836.zip` (before the first edit), `net-20261221-1905.zip`
+(before installing libnetb_ex.c) and a final one (the newest `net-*.zip`); the oldest were
+removed to keep five. Files changed: `iop_drivers/LIBNETB/libnetb.c` (the `@unit` line and two
+comments), this file; created: `iop_drivers/LIBNETB/libnetb_ex.c` (LF; written in the cloud
+workspace, its strings generated from the retail listing so that every literal is retail's, and
+copied with the device commit tool). Scratch in `build/iop_drivers/net/`: `mk_tools.py` (two
+replacements added, see "The check"), `net_link_module.py` regenerated from it
+(`net_try_match.py` regenerated too, unchanged), logs `v12.log` (first rerun) and `v13.log`
+(final); `t/` emptied at the end (it held the variant sources, a copy of
+`LIBNETB.functions.txt`, small compiler tests and backups of the tools). Two temporary link
+folders that `--keep` left in `build/iop_drivers/tmp/` were removed. Staged to the cloud
+workspace: `LIBNETB.s`, `libnetb.c`, this file (the existing `INET.s` listing in the cloud
+workspace was read for INET's raw send). Nothing downloaded or installed on the PC; no git.
 
 Eighth pass: snapshots `net-20261221-1755.zip` (before the first edit), `net-20261221-1814.zip`
 (before installing the new `inet.c`) and a final one (the newest `net-*.zip`); the oldest were

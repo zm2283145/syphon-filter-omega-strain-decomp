@@ -2397,7 +2397,11 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         carried.update(block_mac)
         local_carried.update({n: d for n, d in block_local.items() if n not in c.disabled})
         local_c.update(n for n in block_local if n not in c.disabled)
-        local_carried.update({n: d for n, d in block_local_x.items() if n not in c.disabled})
+        # a C++ block's namespace view stays in scope for the later blocks even when an earlier
+        # merge disabled the block's own declaration: that merge disabled it only to replace it
+        # with the view, and the later blocks were merged relying on it (re-merging a merged
+        # file otherwise drops their views: path func_00160720)
+        local_carried.update(block_local_x)
         local_c.difference_update(n for n in block_local_x if n not in c.disabled)
         hdr_cast.update(block_hdr)
         for n in block_objs:

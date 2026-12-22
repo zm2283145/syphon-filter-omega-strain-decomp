@@ -1,0 +1,214 @@
+/* NETCNFIF, second source file: netcnfif_write.c (retail 0x01740-0x0233c): the
+ * sceNetcnfifData -> NETCNF environment side (sceNetcnfifWriteEnv in retail's message).
+ * It is a separate object file in retail: its "[%s] unknown type (%d)\n" is a second copy
+ * of the read side's (gcc would share one literal within a file). Where the file starts
+ * (0x1740 or 0x17dc) the bytes do not show; names are readings unless Sony's headers give
+ * them. Nothing here counts unless the linked check of NETCNFIF says so.
+ * Toolchain: as netcnfif.c (IOP GCC 2.8.1 cc1 -O2 -G0, iop-as). */
+#include "netcnfif.h"
+
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 13 words differ (scheduling of the constant 4 and
+ * the allow.auth store); an unverified reading. */
+/* @0x01740 ifc_init: the "not set" values of a new interface record */
+void ifc_init(sceNetCnfInterface_t *ifc)
+{
+    int i;
+
+    ifc->type = -1;
+    ifc->dhcp = 0xff;
+    ifc->dhcp_host_name = 0;
+    ifc->address = 0;
+    ifc->netmask = 0;
+    ifc->cmd_head = 0;
+    ifc->cmd_tail = 0;
+    for (i = 2; i >= 0; i--)
+        ifc->phone_numbers[i] = 0;
+    ifc->want.dns1_nego = 0xff;
+    ifc->want.dns2_nego = 0xff;
+    ifc->pppoe = 0xff;
+    ifc->want.prc_nego = 0xff;
+    ifc->want.acc_nego = 0xff;
+    ifc->want.accm_nego = 0xff;
+    ifc->auth_name = 0;
+    ifc->auth_key = 0;
+    ifc->peer_name = 0;
+    ifc->allow.f_auth = 0;
+    ifc->allow.auth = 4;
+    ifc->mtu = -1;
+    ifc->phy_config = -1;
+    ifc->vendor = 0;
+    ifc->product = 0;
+    ifc->chat_additional = 0;
+    ifc->outside_number = 0;
+    ifc->outside_delay = 0;
+    ifc->dialing_type = -1;
+    ifc->idle_timeout = -1;
+}
+
+/* @0x017dc is_nonzero_address: 1 when the string has a character other than '.' and '0'. */
+int is_nonzero_address(char *s)
+{
+    int r = 0;
+
+    for (; *s != 0; s++)
+        if (*s != '.' && *s != '0')
+            r = 1;
+    return r;
+}
+
+/* @0x0182c add_route: appends the one route record (a default route through gw, or an empty
+ * one when gw is 0) to the environment's interface */
+int add_route(sceNetCnfEnv_t *e, char *gw)
+{
+    sceNetCnfRoute_t *r = &route_cmd;
+    sceNetCnfRoutingEntry_t *re;
+    int n;
+
+    bzero(r, sizeof(*r));
+    r->cmd.code = 3;
+    if ((r->cmd.back = e->ifc->cmd_tail) != 0)
+        r->cmd.back->forw = &r->cmd;
+    else
+        e->ifc->cmd_head = &r->cmd;
+    r->cmd.forw = 0;
+    e->ifc->cmd_tail = &r->cmd;
+    re = &r->re;
+    if (gw == 0) {
+        if ((n = sceNetCnfName2Address(&r->re.dstaddr, 0)) < 0)
+            return n;
+        if ((n = sceNetCnfName2Address(&r->re.gateway, 0)) < 0)
+            return n;
+        if ((n = sceNetCnfName2Address(&r->re.genmask, 0)) < 0)
+            return n;
+        re->flags = 0;
+    } else {
+        if ((n = sceNetCnfName2Address(&r->re.dstaddr, 0)) < 0)
+            return n;
+        if ((n = sceNetCnfName2Address(&r->re.gateway, gw)) < 0)
+            return n;
+        if ((n = sceNetCnfName2Address(&r->re.genmask, 0)) < 0)
+            return n;
+        re->flags |= 4;
+    }
+    return n;
+}
+
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 10 words differ; an unverified reading. Retail
+ * keeps the constant 1 of the first test in v1 and copies the conversion's result to v1
+ * before returning it; here v0 both times. Tried: an if / else-if chain (40), a default case
+ * setting ns to 0 (43). */
+/* @0x01958 add_ns: appends name server 1 or 2. Retail has no default case: any other number
+ * stores the command code through a null pointer (offset 8) and goes on. */
+int add_ns(sceNetCnfEnv_t *e, char *addr, int which)
+{
+    sceNetCnfNameServer_t *ns = 0;
+    int r;
+
+    switch (which) {
+    case 1:
+        ns = &ns1_cmd;
+        bzero(ns, sizeof(*ns));
+        break;
+    case 2:
+        ns = &ns2_cmd;
+        bzero(ns, sizeof(*ns));
+        break;
+    }
+    ns->cmd.code = 1;
+    if ((ns->cmd.back = e->ifc->cmd_tail) != 0)
+        ns->cmd.back->forw = &ns->cmd;
+    else
+        e->ifc->cmd_head = &ns->cmd;
+    ns->cmd.forw = 0;
+    e->ifc->cmd_tail = &ns->cmd;
+    r = sceNetCnfName2Address(&ns->address, addr);
+    return r;
+}
+
+/* @0x01a20 dns_from_data: without DHCP a route (through the gateway when one is set); the
+ * name servers when set (the second only after the first) */
+int dns_from_data(sceNetCnfEnv_t *e, sceNetcnfifData_t *d)
+{
+    int r = 0;
+
+    if (d->dhcp == 0) {
+        if (d->gateway[0] != 0 && is_nonzero_address(d->gateway))
+            r = add_route(e, d->gateway);
+        else
+            r = add_route(e, 0);
+    }
+    if (d->dns1_address[0] != 0 && is_nonzero_address(d->dns1_address)) {
+        r = add_ns(e, d->dns1_address, 1);
+        if (d->dns2_address[0] != 0 && is_nonzero_address(d->dns2_address))
+            r = add_ns(e, d->dns2_address, 2);
+    }
+    return r;
+}
+
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 62 words differ; an unverified reading (the logic
+ * follows retail's branches; block order and registers differ: retail keeps e->ifc in a0 from
+ * the first test and jumps to one shared "return 0"). Tried: the root test inverted (72), a
+ * label for the shared return (62-75). */
+/* @0x01b0c attach_pair: hangs the environment's interface record (type 1) or device record
+ * (type 2) on the first pair, making the root and a pair when there are none */
+int attach_pair(sceNetCnfEnv_t *e, int type)
+{
+    sceNetCnfPair_t *p;
+
+    if (e->ifc == 0)
+        return 0;
+    if (e->root != 0) {
+        if ((p = e->root->pair_head) != 0) {
+            if (type == 1)
+                p->ifc = e->ifc;
+            if (type == 2)
+                e->root->pair_head->dev = e->ifc;
+            return 0;
+        }
+    } else {
+        if ((e->root = sceNetCnfAllocMem(e, sizeof(sceNetCnfRoot_t), 2)) == 0)
+            return -2;
+        e->root->version = 3;
+        e->root->redial_count = -1;
+        e->root->redial_interval = -1;
+        e->root->dialing_type = -1;
+    }
+    if ((p = sceNetCnfAllocMem(e, sizeof(sceNetCnfPair_t), 2)) == 0)
+        return -2;
+    if (type == 1)
+        p->ifc = e->ifc;
+    if (type == 2)
+        p->dev = e->ifc;
+    if ((p->back = e->root->pair_tail) != 0)
+        p->back->forw = p;
+    else
+        e->root->pair_head = p;
+    p->forw = 0;
+    e->root->pair_tail = p;
+    return 0;
+}
+
+/* @0x02284 data_to_env: type 0 the whole configuration, 1 / 2 an interface / device record
+ * attached to the first pair; the work pointer is then rounded up to 4 and made the base */
+int data_to_env(sceNetCnfEnv_t *e, void *data, int type)
+{
+    int r = 0;
+
+    switch (type) {
+    case 0:
+        r = root_from_data(e, data);
+        break;
+    case 1:
+    case 2:
+        r = ifc_from_data(e, data, type);
+        if (r >= 0)
+            r = attach_pair(e, type);
+        break;
+    default:
+        printf("[%s] unknown type (%d)\n", "sceNetcnfifWriteEnv", type);
+        break;
+    }
+    if (r >= 0)
+        e->mem_base = e->mem_ptr = (void *)(((int)e->mem_ptr + 3) & ~3);
+    return r;
+}

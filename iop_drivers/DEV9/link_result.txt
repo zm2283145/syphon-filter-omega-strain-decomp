@@ -1,1 +1,1 @@
-linked check DEV9: 33 of 48 functions (3204 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 5692 bytes of retail filler; strings 3 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad
+linked check DEV9: 38 of 48 functions (3896 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 5000 bytes of retail filler; strings 3 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad

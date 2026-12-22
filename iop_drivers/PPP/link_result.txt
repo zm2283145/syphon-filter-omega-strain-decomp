@@ -1,1 +1,1 @@
-linked check PPP: 142 of 171 functions (42040 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 30616 bytes of retail filler; strings 138 ok / 0 bad / 1 not referenced by code; jump tables 10 ok / 0 bad
+linked check PPP: 143 of 171 functions (42340 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 30316 bytes of retail filler; strings 138 ok / 0 bad / 1 not referenced by code; jump tables 10 ok / 0 bad

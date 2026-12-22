@@ -7,60 +7,9 @@
  * nothing here is taken from it unless it matched the game's bytes.
  * Functions not marked otherwise are unverified readings until verify_net.sh reports them.
  */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+/* @unit netcnfif_write.c */
+#include "netcnfif.h"
 
-struct ThreadParam { u32 attr; u32 option; void (*thread)(void *); int stacksize; int priority; };
-typedef struct { void *src; void *dest; int size; int attr; } SifDmaTransfer_t;
-
-extern int printf(const char *, ...);
-extern int look_ctype_table(char);
-extern int strcmp(const char *, const char *);
-extern int strncmp(const char *, const char *, unsigned int);
-extern char *strcpy(char *, const char *);
-extern long strtol(const char *, char **, int);
-extern void *memset(void *, int, unsigned int);
-extern int CpuSuspendIntr(int *);
-extern int CpuResumeIntr(int);
-extern int RegisterLibraryEntries(void *);
-extern int ReleaseLibraryEntries(void *);
-extern int CreateThread(struct ThreadParam *);
-extern int DeleteThread(int);
-extern int StartThread(int, void *);
-extern int TerminateThread(int);
-extern int GetThreadId(void);
-extern int FreeSysMemory(void *);
-extern void sceSifInitRpc(int);
-extern void sceSifSetRpcQueue(void *, int);
-extern void sceSifRegisterRpc(void *, int, void *(*)(int, void *, int), void *, void *, void *, void *);
-extern void sceSifRpcLoop(void *);
-extern void *sceSifRemoveRpc(void *, void *);
-extern void *sceSifRemoveRpcQueue(void *);
-extern int sceSifBindRpc(void *, int, int);
-extern int sceSifCheckStatRpc(void *);
-extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
-extern u32 sceSifSetDma(SifDmaTransfer_t *, int);
-extern int sceSifDmaStat(u32);
-
-#define isdigit(c) (look_ctype_table(c) & 4)
-
-/* Data, placed at the retail addresses by the linked check. */
-extern char netcnfif_library[];         /* @0x390 netcnfif_library */
-extern void *heap_mem;                  /* @0x3430 heap_mem */
-extern int heap_size;                   /* @0x3434 heap_size */
-extern int rpc_tid;                     /* @0x3440 rpc_tid */
-extern int intr_state;                  /* @0x3444 intr_state */
-extern char rpc_buffer[0x1000];         /* @0x5100 rpc_buffer */
-extern char rpc_server[0x48];           /* @0x6100 rpc_server */
-extern char rpc_queue[0x18];            /* @0x6148 rpc_queue */
-extern int dma_intr_state;              /* @0x6410 dma_intr_state */
-extern char ee_client[0x24];            /* @0x6420 ee_client */
-extern void *ee_client_server;          /* @0x6444 ee_client_server: the client's server field */
-extern u32 ee_buffer[0x402];            /* @0x6448 ee_buffer */
-
-void *rpc_dispatch(int fno, void *buf, int size);
-void netcnfif_cleanup(void);
 
 /* @0x00000 usage */
 void usage(void)
@@ -171,76 +120,6 @@ int _start(int argc, char **argv)
 void netcnfif_nop(void)
 {
 }
-
-/* NETCNF's types (names as Sony's netcnf.h; only the fields this module uses). */
-typedef struct sceNetCnfList { int type; int stat; char sys_name[256]; char usr_name[256]; } sceNetCnfList_t;
-typedef struct sceNetCnfInterface {
-    int type;
-    u8 *vendor, *product, *location;
-    u8 dhcp;
-    u8 *dhcp_host_name;
-    u8 dhcp_host_name_null_terminated, dhcp_release_on_stop;
-    u8 *address, *netmask, *chat_additional;
-    int redial_count, redial_interval;
-    u8 *outside_number, *outside_delay;
-    u8 *phone_numbers[10];
-    u8 pad1[0x12e - 0x60];
-    u8 pppoe;                           /* 0x12e */
-} sceNetCnfInterface_t;
-typedef struct sceNetCnfPair {
-    struct sceNetCnfPair *forw, *back;
-    u8 *display_name, *attach_ifc, *attach_dev;
-    sceNetCnfInterface_t *ifc, *dev;
-} sceNetCnfPair_t;
-typedef struct sceNetCnfRoot { sceNetCnfPair_t *pair_head, *pair_tail; } sceNetCnfRoot_t;
-typedef struct sceNetCnfEnv {
-    char *dir_name, *arg_fname;
-    void *mem_base, *mem_ptr, *mem_last;
-    int req;
-    sceNetCnfRoot_t *root;
-} sceNetCnfEnv_t;
-typedef struct sceNetCnfCallback {
-    int type;
-    int (*open)(const char *, const char *, int, int, int *);
-    int (*read)(int, const char *, const char *, void *, int, int);
-    int (*close)(int);
-} sceNetCnfCallback_t;
-
-/* The RPC argument block (Sony's sceNetcnfifArg). */
-typedef struct sceNetcnfifArg {
-    int data, f_no_decode, type, addr;
-    char fname[256], usr_name[256], new_usr_name[256];
-} sceNetcnfifArg_t;
-typedef struct sceNetcnfifList { int type; int stat; char sys_name[256]; char usr_name[256]; int padding[14]; } sceNetcnfifList_t;
-
-extern void *AllocSysMemory(int, int, void *);
-extern int sceNetCnfGetCount(char *, int);
-extern int sceNetCnfGetList(char *, int, sceNetCnfList_t *);
-extern int sceNetCnfLoadEntry(char *, int, char *, sceNetCnfEnv_t *);
-extern int sceNetCnfAddEntry(char *, int, char *, sceNetCnfEnv_t *);
-extern int sceNetCnfEditEntry(char *, int, char *, char *, sceNetCnfEnv_t *);
-extern int sceNetCnfDeleteEntry(char *, int, char *);
-extern int sceNetCnfSetLatestEntry(char *, int, char *);
-extern int sceNetCnfDeleteAll(char *);
-extern int sceNetCnfCheckCapacity(char *);
-extern int sceNetCnfConvA2S(char *, char *, int);
-extern int sceNetCnfCheckSpecialProvider(char *, int, char *, sceNetCnfEnv_t *);
-extern void sceNetCnfSetCallback(sceNetCnfCallback_t *);
-
-extern sceNetCnfEnv_t env;              /* @0x3450 env */
-extern char ifdata[0x1340];             /* @0x3cc0 ifdata: the sceNetcnfifData exchanged with the EE */
-extern char at_buf[0x100];              /* @0x5000 at_buf */
-
-void env_init(sceNetCnfEnv_t *e, void *mem, int size, int f_no_decode);  /* @0x00e60 env_init */
-void data_init(void *data);             /* @0x00b70 data_init */
-int env_to_data(void *data, sceNetCnfEnv_t *e, int type);   /* @0x016c8 env_to_data */
-int data_to_env(sceNetCnfEnv_t *e, void *data, int type);   /* @0x02284 data_to_env */
-int ee_callback_open(const char *, const char *, int, int, int *);      /* @0x02464 ee_callback_open */
-int ee_callback_read(int, const char *, const char *, void *, int, int); /* @0x02558 ee_callback_read */
-u32 send_to_ee(void *src, void *dest, int size);
-int dma_busy(u32 id);
-void bind_ee(void);
-u32 ee_callback_close(u32 fd);
 
 /* NOT MATCHED (thirteenth network pass): 2 words differ, both assembler output in case 101
  * (ALLOC_WORKAREA), everything else (jump table, register use, block order) is retail's:
@@ -431,14 +310,226 @@ void netcnfif_cleanup(void)
     sceSifRemoveRpcQueue(rpc_queue);
 }
 
-/* @0x017dc is_nonzero_address: 1 when the string has a character other than '.' and '0'. */
-int is_nonzero_address(char *s)
+/* @0x00b70 data_init: the "not set" values (-1 / 0xff) of a sceNetcnfifData */
+void data_init(void *data)
+{
+    sceNetcnfifData_t *d = data;
+
+    memset(d, 0, sizeof(*d));
+    d->ifc_type = -1;
+    d->mtu = -1;
+    d->ifc_idle_timeout = -1;
+    d->dev_type = -1;
+    d->phy_config = -1;
+    d->dialing_type = -1;
+    d->dev_idle_timeout = -1;
+    d->dhcp = 0xff;
+    d->dns1_nego = 0xff;
+    d->dns2_nego = 0xff;
+    d->f_auth = 0;
+    d->auth = 4;
+    d->pppoe = 0xff;
+    d->prc_nego = 0xff;
+    d->acc_nego = 0xff;
+    d->accm_nego = 0xff;
+}
+
+/* @0x00be8 print_data: debug print of a sceNetcnfifData (no caller in this module) */
+void print_data(sceNetcnfifData_t *d)
+{
+    printf("---\n");
+    printf("attach_ifc      :\"%s\"\n", d->attach_ifc);
+    printf("attach_dev      :\"%s\"\n", d->attach_dev);
+    printf("dhcp_host_name  :\"%s\"\n", d->dhcp_host_name);
+    printf("address         :\"%s\"\n", d->address);
+    printf("netmask         :\"%s\"\n", d->netmask);
+    printf("gateway         :\"%s\"\n", d->gateway);
+    printf("dns1_address    :\"%s\"\n", d->dns1_address);
+    printf("dns2_address    :\"%s\"\n", d->dns2_address);
+    printf("phone_numbers1  :\"%s\"\n", d->phone_numbers1);
+    printf("phone_numbers2  :\"%s\"\n", d->phone_numbers2);
+    printf("phone_numbers3  :\"%s\"\n", d->phone_numbers3);
+    printf("auth_name       :\"%s\"\n", d->auth_name);
+    printf("auth_key        :\"%s\"\n", d->auth_key);
+    printf("peer_name       :\"%s\"\n", d->peer_name);
+    printf("vendor          :\"%s\"\n", d->vendor);
+    printf("product         :\"%s\"\n", d->product);
+    printf("chat_additiona  :\"%s\"\n", d->chat_additional);
+    printf("outside_number  :\"%s\"\n", d->outside_number);
+    printf("outside_delay   :\"%s\"\n", d->outside_delay);
+    printf("ifc_type        :\"%d\"\n", d->ifc_type);
+    printf("mtu             :\"%d\"\n", d->mtu);
+    printf("ifc_idle_timeout:\"%d\"\n", d->ifc_idle_timeout);
+    printf("dev_type        :\"%d\"\n", d->dev_type);
+    printf("phy_config      :\"%d\"\n", d->phy_config);
+    printf("dialing_type    :\"%d\"\n", d->dialing_type);
+    printf("dev_idle_timeout:\"%d\"\n", d->dev_idle_timeout);
+    printf("dhcp            :\"%d\"\n", d->dhcp);
+    printf("dns1_nego       :\"%d\"\n", d->dns1_nego);
+    printf("dns2_nego       :\"%d\"\n", d->dns2_nego);
+    printf("f_auth          :\"%d\"\n", d->f_auth);
+    printf("auth            :\"%d\"\n", d->auth);
+    printf("pppoe           :\"%d\"\n", d->pppoe);
+    printf("prc_nego        :\"%d\"\n", d->prc_nego);
+    printf("acc_nego        :\"%d\"\n", d->acc_nego);
+    printf("accm_nego       :\"%d\"\n", d->accm_nego);
+    printf("---\n");
+}
+
+/* @0x00e60 env_init: NETCNF's environment over the work area (mem, size) */
+void env_init(sceNetCnfEnv_t *e, void *mem, int size, int f_no_decode)
+{
+    memset(e, 0, 0x870);
+    e->mem_base = e->mem_ptr = mem;
+    e->mem_last = (char *)mem + size;
+    e->f_no_decode = f_no_decode;
+}
+
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 3 words differ; an unverified reading. Retail
+ * reaches the shared address conversion from the *count == 1 test by a taken branch and falls
+ * through to the end; here the test is inverted (bne to the end). Tried: if / else-if chains,
+ * the test of 0 written first or inverted, a switch on *count (17-27 words). */
+/* @0x01280 cmd_to_data: a name server (code 1; the first two only) or a route's gateway
+ * (code 3) of an interface's command list as text in the sceNetcnfifData */
+int cmd_to_data(sceNetcnfifData_t *d, sceNetCnfCommand_t *c, int *count)
+{
+    char *p;
+    int r = 0;
+
+    switch (c->code) {
+    case 1:
+        if (*count != 0) {
+            if (*count != 1)
+                break;
+            p = d->dns2_address;
+        } else
+            p = d->dns1_address;
+        r = sceNetCnfAddress2String(p, 0x100, &((sceNetCnfNameServer_t *)c)->address);
+        (*count)++;
+        break;
+    case 3:
+        r = sceNetCnfAddress2String(d->gateway, 0x100, &((sceNetCnfRoute_t *)c)->re.gateway);
+        break;
+    }
+    return r;
+}
+
+/* @0x01320 ifc_to_data: an interface (type 1) or device (type 2) record into the
+ * sceNetcnfifData; the first error of a conversion is returned */
+int ifc_to_data(sceNetcnfifData_t *d, sceNetCnfInterface_t *ifc, int type)
+{
+    sceNetCnfCommand_t *c;
+    u8 *p;
+    int r = 0;
+    int i;
+
+    switch (type) {
+    case 1:
+        d->ifc_type = ifc->type;
+        d->dhcp = ifc->dhcp;
+        if (ifc->dhcp_host_name != 0)
+            strcpy(d->dhcp_host_name, ifc->dhcp_host_name);
+        if (ifc->address != 0)
+            strcpy(d->address, ifc->address);
+        if (ifc->netmask != 0)
+            strcpy(d->netmask, ifc->netmask);
+        ns_count = 0;
+        for (c = ifc->cmd_head; c != 0; c = c->forw) {
+            r = cmd_to_data(d, c, &ns_count);
+            if (r < 0)
+                return r;
+        }
+        for (i = 0; i < 10; i++) {
+            if ((p = ifc->phone_numbers[i]) == 0)
+                continue;
+            switch (i) {
+            case 0:
+                strcpy(d->phone_numbers1, p);
+                break;
+            case 1:
+                strcpy(d->phone_numbers2, p);
+                break;
+            case 2:
+                strcpy(d->phone_numbers3, p);
+                break;
+            }
+        }
+        if (ifc->auth_name != 0)
+            strcpy(d->auth_name, ifc->auth_name);
+        if (ifc->auth_key != 0)
+            strcpy(d->auth_key, ifc->auth_key);
+        if (ifc->peer_name != 0)
+            strcpy(d->peer_name, ifc->peer_name);
+        d->dns1_nego = ifc->want.dns1_nego;
+        d->dns2_nego = ifc->want.dns2_nego;
+        d->f_auth = ifc->allow.f_auth;
+        d->auth = ifc->allow.auth;
+        d->pppoe = ifc->pppoe;
+        d->prc_nego = ifc->want.prc_nego;
+        d->acc_nego = ifc->want.acc_nego;
+        d->accm_nego = ifc->want.accm_nego;
+        d->mtu = ifc->mtu;
+        d->ifc_idle_timeout = ifc->idle_timeout;
+        break;
+    case 2:
+        d->dev_type = ifc->type;
+        if (ifc->vendor != 0)
+            strcpy(d->vendor, ifc->vendor);
+        if (ifc->product != 0)
+            strcpy(d->product, ifc->product);
+        d->phy_config = ifc->phy_config;
+        if (ifc->chat_additional != 0) {
+            r = sceNetCnfConvS2A(ifc->chat_additional, d->chat_additional, 0x100);
+            if (r < 0)
+                return r;
+        }
+        if (ifc->outside_number != 0)
+            strcpy(d->outside_number, ifc->outside_number);
+        if (ifc->outside_delay != 0)
+            strcpy(d->outside_delay, ifc->outside_delay);
+        d->dialing_type = ifc->dialing_type;
+        d->dev_idle_timeout = ifc->idle_timeout;
+        break;
+    }
+    return r;
+}
+
+/* @0x0161c root_to_data: every pair of the list; the last pair's values are what stays in the
+ * sceNetcnfifData (it is cleared for each pair) */
+int root_to_data(sceNetcnfifData_t *d, sceNetCnfRoot_t *root)
+{
+    sceNetCnfPair_t *p;
+    int r = 0;
+
+    for (p = root->pair_head; p != 0; p = p->forw) {
+        data_init(d);
+        strcpy(d->attach_ifc, p->attach_ifc);
+        strcpy(d->attach_dev, p->attach_dev);
+        if (p->ifc != 0)
+            r = ifc_to_data(d, p->ifc, 1);
+        if (p->dev != 0)
+            r = ifc_to_data(d, p->dev, 2);
+    }
+    return r;
+}
+
+/* @0x016c8 env_to_data: type 0 the whole configuration, 1 / 2 the loaded interface / device */
+int env_to_data(void *data, sceNetCnfEnv_t *e, int type)
 {
     int r = 0;
 
-    for (; *s != 0; s++)
-        if (*s != '.' && *s != '0')
-            r = 1;
+    switch (type) {
+    case 0:
+        r = root_to_data(data, e->root);
+        break;
+    case 1:
+    case 2:
+        r = ifc_to_data(data, e->ifc, type);
+        break;
+    default:
+        printf("[%s] unknown type (%d)\n", "sceNetcnfifReadEnv", type);
+        break;
+    }
     return r;
 }
 
@@ -491,6 +582,55 @@ void bind_ee(void)
         while (i-- != 0)
             ;
     }
+}
+
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 46 words differ; an unverified reading (registers:
+ * retail keeps strlen(path) without the +1 in s0 and forms the size as s0 + dlen + 0x50, and
+ * the second copy's address as (dlen + buffer) + 0x10). Tried: the size as 0x10 + dlen +
+ * plen + 0x3f (61), the path length kept without +1 (63), a char pointer to the buffer (57). */
+/* @0x02464 ee_callback_open: NETCNF's open call-back, sent to the EE as RPC function 12
+ * (flags, mode, the two string lengths, then the device and path strings); the EE's reply:
+ * word 0 the result, word 1 the file size */
+int ee_callback_open(const char *device, const char *path, int flags, int mode, int *filesize)
+{
+    int dlen, plen;
+
+    ee_buffer[0] = flags;
+    ee_buffer[1] = mode;
+    dlen = strlen(device) + 1;
+    plen = strlen(path) + 1;
+    ee_buffer[2] = dlen;
+    ee_buffer[3] = plen;
+    memcpy(&ee_buffer[4], device, dlen);
+    memcpy((char *)ee_buffer + dlen + 0x10, path, plen);
+    if (sceSifCallRpc(ee_client, 12, 0, ee_buffer, (dlen + plen + 0x4f) & ~0x3f, ee_buffer, 0x40, 0, 0) < 0)
+        return -1;
+    *filesize = ee_buffer[1];
+    return ee_buffer[0];
+}
+
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 30 words differ; the same register difference as
+ * ee_callback_open; an unverified reading. */
+/* @0x02558 ee_callback_read: NETCNF's read call-back, RPC function 13 (fd, the two string
+ * lengths, offset, size, the strings); the EE returns the result in word 0 and the data from
+ * word 1 on */
+int ee_callback_read(int fd, const char *device, const char *path, void *buf, int offset, int size)
+{
+    int dlen, plen;
+
+    ee_buffer[0] = fd;
+    dlen = strlen(device) + 1;
+    plen = strlen(path) + 1;
+    ee_buffer[1] = dlen;
+    ee_buffer[2] = plen;
+    ee_buffer[3] = offset;
+    ee_buffer[4] = size;
+    memcpy(&ee_buffer[5], device, dlen);
+    memcpy((char *)ee_buffer + dlen + 0x14, path, plen);
+    if (sceSifCallRpc(ee_client, 13, 0, ee_buffer, (dlen + plen + 0x53) & ~0x3f, ee_buffer, (size + 0x43) & ~0x3f, 0, 0) < 0)
+        return -1;
+    memcpy(buf, &ee_buffer[1], size);
+    return ee_buffer[0];
 }
 
 /* @0x02684 ee_callback_close: NETCNF's close call-back, sent to the EE as RPC function 14

@@ -874,11 +874,17 @@ int smap_xmit(struct smap_softc *sc, int flags)
     return 0;
 }
 
-/* Differences left in smap_set_multicast: retail counts the outer loop down from n-1 and
- * masks the data byte with 0xff inside the bit loop; the crc step is "t = crc << 1; if (bit)
- * t ^= poly; crc = t" in retail. Note: an address without the multicast bit is skipped
- * WITHOUT advancing the list pointer (so the rest of the list is not used) - retail does this. */
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 56 words differ; an unverified reading. */
+/* Note: an address without the multicast bit is skipped WITHOUT advancing the list pointer
+ * (so the rest of the list is not used) - retail does this.
+ * Shapes the bytes decided (twenty-ninth pass, 56 -> 2 words): the crc step through t
+ * ("t = crc << 1; if (bit) t ^= poly; crc = t"; the if / else form differs by 61 words), the
+ * outer loop as "i = n; while (i-- > 0)" (retail counts down; the for loop 16, "while (n-- >
+ * 0)" 10, "while (--n >= 0)" 20 words), and the fill loop of the all-multicast case on j (on
+ * i 4, on k 4, on n 5 words). */
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 2 words differ; an unverified reading. Retail
+ * loads the constant 0xffff before the fill loop's counter 3 (the bnez delay slot holds
+ * "li v1,0xffff"); here the counter comes first. Tried without change: -1, ~0, (u16)-1, a
+ * do / while, "hash[j--]", "list != 0", other declaration orders, poly declared second. */
 /* @0x0165c smap_set_multicast: programs the EMAC3's 64-bit group-address hash from a list of
  * 6-byte addresses (len in bytes); len < 0 with no list accepts every multicast frame. */
 int smap_set_multicast(struct smap_softc *sc, u8 *list, int len)
@@ -894,24 +900,25 @@ int smap_set_multicast(struct smap_softc *sc, u8 *list, int len)
     if (len < 0) {
         if (list)
             return -0x200;
-        for (i = 3; i >= 0; i--)
-            hash[i] = 0xffff;
+        for (j = 3; j >= 0; j--)
+            hash[j] = 0xffff;
     } else {
         n = len / 6;
         if (len != n * 6)
             return -0x200;
         if (list) {
-            for (i = 0; i < n; i++) {
+            i = n;
+            while (i-- > 0) {
                 if (!(*list & 1))
                     continue;
                 crc = 0xffffffff;
                 for (j = 0; j < 6; j++) {
                     c = *list++;
                     for (k = 0; k < 8; k++) {
-                        if ((c ^ (crc >> 31)) & 1)
-                            crc = (crc << 1) ^ poly;
-                        else
-                            crc <<= 1;
+                        t = crc << 1;
+                        if (((crc >> 31) ^ c) & 1)
+                            t ^= poly;
+                        crc = t;
                         c >>= 1;
                     }
                 }
@@ -927,18 +934,26 @@ int smap_set_multicast(struct smap_softc *sc, u8 *list, int len)
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 156 words differ; an unverified reading. */
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 122 words differ, nearly all of them branch and
+ * jump targets after the nego-mode cases (this function is 6 words shorter than retail); an
+ * unverified reading. */
 /* @0x0181c smap_control: netdev control (sceInetNDCC_* codes, netdev.h).
- * The switch tree matches; the two nego-mode cases do not: retail keeps the value being built
- * in a register and stores it after every step (to v and to nego_conf) without reloading it,
- * which this C does not reproduce. */
+ * The switch tree matches. Twenty-ninth pass (156 -> 122 words): retail keeps the nego value
+ * being built in a register and stores it after every step without reloading it; written
+ * here as a u32 local t stored with each step ("v = t |= ..." / "nego_conf = t |= ..."),
+ * v unsigned (retail shifts it with srl), "(u32)nego_conf >> 5", and the link-status case
+ * before the nego-status case (retail's order of the case bodies). What is left: retail
+ * builds each first value in v0 and copies it to v1 (a "move" the C here does not give), and
+ * two branch delay slots that retail leaves as nop are filled here. Tried: "v = t" after
+ * each if (137-139 words), t as int (123), a ternary for the auto bit (137). */
 int smap_control(void *priv, int code, void *ptr, int len)
 {
     struct smap_softc *sc = priv;
     u32 old_gp;
     int *p;
     int r;
-    int v;
+    u32 v;
+    u32 t;
 
     GP_ENTER(old_gp);
     r = -0x200;
@@ -991,41 +1006,43 @@ int smap_control(void *priv, int code, void *ptr, int len)
     case 0x8001100c: p = &sc->tx_window_er; break;
     case 0x80020000:
         v = 0;
-        v = (auto_nego != 0) << 7;
+        t = (auto_nego != 0) << 7;
+        v = t;
         if (nego_conf & 0x400)
-            v |= 0x40;
+            v = t |= 0x40;
         if (nego_conf & 0x100)
-            v |= 8;
+            v = t |= 8;
         if (nego_conf & 0x80)
-            v |= 4;
+            v = t |= 4;
         if (nego_conf & 0x40)
-            v |= 2;
-        v |= (nego_conf >> 5) & 1;
+            v = t |= 2;
+        v = (((u32)nego_conf >> 5) & 1) | t;
         p = &v;
         break;
     case 0x81020000:
         if (ptr && len == 4) {
             bcopy(ptr, &v, 4);
             auto_nego = (v >> 7) & 1;
-            nego_conf = (v << 4) & 0x400;
+            t = (v << 4) & 0x400;
+            nego_conf = t;
             if (v & 8)
-                nego_conf |= 0x100;
+                nego_conf = t |= 0x100;
             if (v & 4)
-                nego_conf |= 0x80;
+                nego_conf = t |= 0x80;
             if (v & 2)
-                nego_conf |= 0x40;
+                nego_conf = t |= 0x40;
             if (v & 1)
-                nego_conf |= 0x20;
+                nego_conf = t |= 0x20;
             r = 0;
         }
+        break;
+    case 0x80030000:
+        r = sc->link;
         break;
     case 0x80020001:
         r = 0;
         if (sc->link > 0)
             r = sc->nego;
-        break;
-    case 0x80030000:
-        r = sc->link;
         break;
     case 0x81040000:
         r = smap_set_multicast(sc, ptr, len);

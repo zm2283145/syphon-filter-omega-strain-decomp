@@ -459,7 +459,12 @@ void SpdSetLED(int on)
     SPD_PIO_DATA = on == 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 9 words differ; an unverified reading. */
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 2 words differ; an unverified reading. Retail
+ * strength-reduces the handler-clearing loop (the offset starts at the constant 60 and steps
+ * by -4); here the offset is recomputed from i (sll) each time. The semaphore's attr stored
+ * first is what retail's order needs (twenty-ninth pass, 9 -> 2 words). Tried without change:
+ * do / while, "for (i = 16; --i >= 0; )", "while (--i >= 0)", "intr_handlers[i--]"; an
+ * upward loop with "15 - i" 38 words. */
 /* @0x00b9c speed_init */
 int speed_init(u32 *attr)
 {
@@ -468,10 +473,10 @@ int speed_init(u32 *attr)
     int state;
     int i;
 
+    sp.attr = *attr;
     sp.initCount = 1;
     sp.maxCount = 1;
     sp.option = 0;
-    sp.attr = *attr;
     dma_sema = CreateSema(&sp);
     if (dma_sema <= 0)
         return -1;
@@ -544,16 +549,16 @@ again:
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 8 words differ; an unverified reading. */
-/* @0x00e50 pcic_card_type: 0 none, 1 16-bit, 2 CardBus */
+/* @0x00e50 pcic_card_type: 0 none, 1 16-bit, 2 CardBus (matched in the twenty-ninth pass with
+ * the case 1 / 2 label first: with case 0 first gcc folds the switch into arithmetic) */
 int pcic_card_type(void)
 {
     switch (DEV9_1462 & 3) {
-    case 0:
-        return 1;
     case 1:
     case 2:
         return 2;
+    case 0:
+        return 1;
     }
     return 0;
 }
@@ -574,13 +579,14 @@ int pcic_card_vcc(void)
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 7 words differ; an unverified reading. */
-/* @0x00f04 pcic_set_power */
+/* @0x00f04 pcic_set_power (matched in the twenty-ninth pass: the power register cleared
+ * before v is computed) */
 int pcic_set_power(int vcc, int vpp)
 {
-    u16 v = (vcc == 1) << 2;
+    u16 v;
 
     DEV9_POWER = 0;
+    v = (vcc == 1) << 2;
     if (vcc == 2)
         v |= 8;
     if (vpp == 1)
@@ -602,7 +608,12 @@ void pcic_set_mode(int mode)
     DEV9_1460 = mode & 3;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 34 words differ; an unverified reading. */
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 34 words differ (every word after the first
+ * branch: one instruction short); an unverified reading. Retail computes mask & 1 into v1
+ * first and copies it into the result register in the first branch's delay slot; here the
+ * and goes into that slot directly. Tried without change (twenty-ninth pass): v as u8, u16,
+ * u32, a separate statement, "v = 0; v |= mask & 1", an else branch, a ternary, a copy of
+ * mask, "!= 0" in the test, a (u8) cast at the store. */
 /* @0x00fc0 pcic_set_intr: translates the dev9 interrupt mask to the PCIC's bits */
 void pcic_set_intr(int mask)
 {
@@ -869,29 +880,30 @@ int bay_power_on(void)
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 4 words differ; an unverified reading. */
-/* @0x01898 bay_power_off */
+/* @0x01898 bay_power_off (matched in the twenty-ninth pass: the chained assignment
+ * "DEV9_1460 = DEV9_1464 = 0" gives retail's order of the three addresses; gcc 2.8 reads the
+ * volatile 0x1464 back for the value, as retail does) */
 void bay_power_off(void)
 {
     DEV9_1466 = 1;
-    DEV9_1464 = 0;
-    DEV9_1460 = DEV9_1464;
+    DEV9_1460 = DEV9_1464 = 0;
     DEV9_POWER &= ~4;
     DEV9_POWER &= ~1;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 8 words differ; an unverified reading. */
-/* @0x018f4 bay_intr */
+/* @0x018f4 bay_intr (matched in the twenty-ninth pass: it returns 1, which shares the
+ * constant stored to 0x1466) */
 int bay_intr(void *arg)
 {
     if (pcic_callback != 0)
         pcic_callback(0);
     DEV9_1466 = 1;
     DEV9_1466 = 0;
+    return 1;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 3 words differ; an unverified reading. */
-/* @0x01938 expbay_init */
+/* @0x01938 expbay_init (matched in the twenty-ninth pass, the chained assignment as in
+ * bay_power_off) */
 int expbay_init(u32 *attr)
 {
     int state;
@@ -901,8 +913,7 @@ int expbay_init(u32 *attr)
     R32(0xBF80141C) = 0xef1a3043;
     if (!(DEV9_POWER & 4)) {
         DEV9_1466 = 1;
-        DEV9_1464 = 0;
-        DEV9_1460 = DEV9_1464;
+        DEV9_1460 = DEV9_1464 = 0;
         if (speed_device_init() != 0)
             return 1;
     }

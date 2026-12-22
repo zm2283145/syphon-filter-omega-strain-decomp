@@ -248,6 +248,16 @@ struct chap {
     int challenge_len;          /* 0x7c: 16-47 */
 };
 
+/* A VJ (RFC 1144) connection slot, 0x8c bytes: the saved IP and TCP headers of one TCP
+ * connection (each up to 64 bytes, options included). */
+struct vj_slot {
+    struct vj_slot *next, *prev;    /* 0x00 */
+    u16 id;                         /* 0x08: the slot (connection) number */
+    u16 pad0a;
+    u8 ip[0x40];                    /* 0x0c */
+    u8 tcp[0x40];                   /* 0x4c */
+};
+
 struct ppp {
     struct ppp *next;           /* 0x000: the list of records (ppp_module.c) */
     struct ppp *prev;           /* 0x004 */
@@ -314,7 +324,13 @@ struct ppp {
     int rx_esc;                 /* 0x684: the last byte was the escape 0x7d */
     int rx_state;               /* 0x688: 0x7e after a flag, 0xff after the address, 3 after the control byte, 0 in the frame */
     struct pkt *rxp;            /* 0x68c: the frame being received */
-    u8 pad690[0x182c - 0x690];
+    struct vj_slot *vj_tx_head, *vj_tx_tail;  /* 0x690: VJ send slots, most recently used first */
+    struct vj_slot vj_tx[16];                 /* 0x698 */
+    struct vj_slot *vj_rx_head, *vj_rx_tail;  /* 0xf58: VJ receive slots */
+    struct vj_slot vj_rx[16];                 /* 0xf60 */
+    int vj_last_xmit;           /* 0x1820: the slot id of the last compressed packet sent (0xff: none) */
+    int vj_last_recv;           /* 0x1824: the slot id of the last one received (0xff: none) */
+    int vj_flags;               /* 0x1828: cleared by vj_init (vj_uncompress's state) */
     int vj_tx_comp;             /* 0x182c: VJ-compressed TCP packets sent (protocol 0x2d) */
     int vj_tx_uncomp;           /* 0x1830: VJ-uncompressed TCP packets sent (0x2f) */
     int vj_rx_comp;             /* 0x1834: received 0x2d packets */

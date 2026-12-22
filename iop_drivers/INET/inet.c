@@ -16,17 +16,25 @@ extern int sceInetPrintf(const char *, ...);
 /* The network interface record (only the fields used so far; offsets from the code). */
 struct netif {
     struct netif *next;         /* 0x00: list of interfaces (netif_list) */
-    char pad04[0x48 - 0x04];
-    int flags;                  /* 0x48: 4 = broadcast capable, 0x400 = multicast capable */
-    char pad4c[0x70 - 0x4c];
+    char pad04[0x08 - 0x04];
+    char name[0x48 - 0x08];     /* 0x08: the interface's name (DHCP messages print it) */
+    int flags;                  /* 0x48: 4 = broadcast capable, 0x20 = DHCP, 0x400 = multicast capable */
+    int evf;                    /* 0x4c: event flag (DHCP sets 0x20000 when the lease is lost) */
+    char pad50[0x70 - 0x50];
     u32 ip_addr;                /* 0x70 */
     u32 netmask;                /* 0x74 */
     u32 broadcast;              /* 0x78 */
-    char pad7c[0x84 - 0x7c];
+    u32 gateway;                /* 0x7c */
+    u32 dns1;                   /* 0x80 */
     int mtu;                    /* 0x84: 0 or less = unknown (1500 used) */
     u16 hw_addr[3];             /* 0x88: the interface's MAC address */
-    char pad8e[0x1a0 - 0x8e];
+    char pad8e[0x98 - 0x8e];
+    char dhcp_hostname[0x100];  /* 0x98: sent as DHCP option 12 */
+    int dhcp_hostname_len;      /* 0x198 */
+    int pad19c;
     struct if_inet *inet;       /* 0x1a0 */
+    char pad1a4[0x1b0 - 0x1a4];
+    u32 dns2;                   /* 0x1b0 */
 };
 
 /* Packet buffer: a chain of these makes one packet. The data lies between rp and wp. */
@@ -481,6 +489,538 @@ void arp_init(void)
     arp_count = 0;
     ether_rx_count = 0;
     ether_tx_count = 0;
+}
+
+/* ---- dhcp.c (0x3780-0x6040): the DHCP client. Readings of names except the strings'. ---- */
+
+/* The address set DHCP (or BOOTP) gives an interface, 0x24 bytes, host order. */
+struct dhcp_info {
+    u32 yiaddr;                 /* 0x00: the address offered */
+    u32 netmask;                /* 0x04: option 1 */
+    u32 gateway;                /* 0x08: option 3 (first router) */
+    u32 dns1;                   /* 0x0c: option 6 (first two servers) */
+    u32 dns2;                   /* 0x10 */
+    u32 server;                 /* 0x14: option 54 */
+    u32 lease;                  /* 0x18: option 51, seconds */
+    u32 t1;                     /* 0x1c: option 58 */
+    u32 t2;                     /* 0x20: option 59 */
+};
+
+/* A message retransmitted by dhcp_retransmit: the sender and its arguments. */
+struct dhcp_rex {
+    void (*fn)();               /* 0x00 */
+    int count;                  /* 0x04: times sent */
+    u32 arg[4];                 /* 0x08 */
+};
+
+/* One DHCP client per interface, 0x84 bytes, in the list dhcp_head .. dhcp_tail. */
+struct dhcp {
+    struct dhcp *next;          /* 0x00 */
+    struct dhcp *prev;          /* 0x04 */
+    struct netif *ifp;          /* 0x08 */
+    int timer;                  /* 0x0c: DISCOVER / retransmission / lease timer */
+    int t1_timer;               /* 0x10 */
+    int t2_timer;               /* 0x14 */
+    int arp_timer;              /* 0x18: the address check after the ACK */
+    u32 state;                  /* 0x1c: 0 init, 1 selecting, 2 requesting, 3 bound,
+                                 * 4 renewing, 5 rebinding */
+    struct dhcp_info offer;     /* 0x20 */
+    u32 xid;                    /* 0x44 */
+    u32 server;                 /* 0x48: of the lease held */
+    u32 lease;                  /* 0x4c */
+    u32 t1;                     /* 0x50 */
+    u32 t2;                     /* 0x54 */
+    struct dhcp_rex rex;        /* 0x58: the message being retransmitted */
+    int renew_count;            /* 0x70 */
+    int rebind_count;           /* 0x74 */
+    int discover_ms;            /* 0x78: wait for an offer (30 s; control code 0x10f) */
+    int arp_ms;                 /* 0x7c: wait for an ARP reply (500 ms; control code 0x110) */
+    int fast;                   /* 0x80: DISCOVERs still to wait only 5 s for */
+};
+
+/* The fixed option strings (.data). */
+extern u8 dhcp_cookie[];        /* @0x1aa00 dhcp_cookie: 99.130.83.99 */
+extern u8 dhcp_opt_request[];   /* @0x1aa04 dhcp_opt_request: 53, 1, 3 */
+extern u8 dhcp_opt_decline[];   /* @0x1aa08 dhcp_opt_decline: 53, 1, 4 */
+extern u8 dhcp_opt_release[];   /* @0x1aa0c dhcp_opt_release: 53, 1, 7 */
+extern u8 dhcp_opt_end[];       /* @0x1aa10 dhcp_opt_end: 255 */
+extern u8 dhcp_opt_params[];    /* @0x1aa14 dhcp_opt_params: 55, 4, 1, 3, 15, 6 */
+extern char *dhcp_msg_name[];   /* @0x1aa1c dhcp_msg_name */
+extern u8 dhcp_discover_opts[]; /* @0x1aa3c dhcp_discover_opts: cookie, 53, 1, 1 */
+
+struct dhcp *dhcp_head = 0;     /* @0x1af60 dhcp_head */
+struct dhcp *dhcp_tail = 0;     /* @0x1af64 dhcp_tail */
+
+u32 inet_rand(void);
+int timer_start64(void (*fn)(void *), void *arg, unsigned long long ms);   /* @0x173ec timer_start64 */
+void inet_print_addr(u32 addr);                             /* @0x01530 inet_print_addr */
+void netif_addr_changed(struct netif *ifp);                 /* @0x0e048 netif_addr_changed */
+void arp_gratuitous(struct netif *ifp);
+int SetEventFlag(int ef, u32 bits);
+/* Not written: dhcp_snd (0x38a4, builds and sends the BOOTP message, see fact 45i) and
+ * dhcp_udp_input (0x4b68, the reply parser and state machine, 4372 bytes). */
+void dhcp_snd(struct dhcp *d, u32 src, u32 dst, u32 xid, u8 *opts, int len); /* @0x038a4 dhcp_snd */
+void dhcp_init(struct dhcp *d);
+void dhcp_snd_request(struct dhcp *d, u32 addr, u32 server, u32 xid);
+
+/* NOT MATCHED: 66 words differ, register allocation: retail keeps d a second time in s2 for
+ * the resend and &d->rex in s0 (frame 0x30, s0-s3); gcc here folds both into d (frame 0x28).
+ * An inlined helper for the resend part and an explicit second pointer were tried. */
+/* @0x03780 dhcp_retransmit: sends the REQUEST (first call from the reply handler) and arms
+ * the next try: 4 sends in all, 4, 8, 16 and 32 s apart (each +-1 s at random); when the last
+ * wait ends the client starts over (dhcp_init). */
+void dhcp_retransmit(struct dhcp *d)
+{
+    struct dhcp_rex *r = &d->rex;
+
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: dhcp_retransmit\n");
+    if (d->rex.fn == 0)
+        return;
+    if (r->count == 4) {
+        d->rex.fn = 0;
+        r->count = 0;
+        dhcp_init(d);
+        return;
+    }
+    d->rex.fn(d, r->arg[0], r->arg[1], r->arg[2], r->arg[3]);
+    d->timer = timer_start((void (*)(void *))dhcp_retransmit, d,
+                           inet_rand() % 2000 + ((4 << r->count++) * 1000 - 1000));
+}
+
+/* @0x03e54 dhcp_snd_discover: a DISCOVER (new xid) to 255.255.255.255; then waits 5 s while
+ * fast > 0, else discover_ms, and starts over (dhcp_init). */
+void dhcp_snd_discover(struct dhcp *d)
+{
+    u32 xid;
+    int ms;
+
+    d->timer = 0;
+    d->xid = xid = inet_rand();
+    d->state = 0;
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: Snd DHCPDISCOVER xid=0x%lx\n", xid);
+    dhcp_snd(d, 0, 0xffffffff, xid, dhcp_discover_opts, 7);
+    d->state = 1;
+    if (d->fast > 0) {
+        d->fast--;
+        ms = 5000;
+    } else
+        ms = d->discover_ms;
+    d->timer = timer_start((void (*)(void *))dhcp_init, d, ms);
+}
+
+/* NOT MATCHED: 67 words differ: retail loads the option buffer's address and the constant
+ * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
+ * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* @0x03f0c dhcp_snd_request: a REQUEST for addr from server (options 50, 54 and the
+ * parameter list) to 255.255.255.255 from 0.0.0.0. */
+void dhcp_snd_request(struct dhcp *d, u32 addr, u32 server, u32 xid)
+{
+    u8 opt[32];
+
+    inet_bcopy(dhcp_cookie, opt, 4);
+    inet_bcopy(dhcp_opt_request, opt + 4, 3);
+    opt[7] = 50;
+    opt[8] = 4;
+    put32(opt + 9, swap32(addr));
+    opt[13] = 54;
+    opt[14] = 4;
+    put32(opt + 15, swap32(server));
+    inet_bcopy(dhcp_opt_params, opt + 19, 6);
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: Snd DHCPREQUEST to=0x%lx xid=0x%lx\n", 0xffffffff, xid);
+    dhcp_snd(d, 0, 0xffffffff, xid, opt, 25);
+}
+
+/* NOT MATCHED: 39 words differ: retail loads the option buffer's address and the constant
+ * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
+ * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* @0x04078 dhcp_snd_renew: a REQUEST with the message type only, from ciaddr to dst (the
+ * server when renewing, 255.255.255.255 when rebinding). addr is not used. */
+void dhcp_snd_renew(struct dhcp *d, u32 addr, u32 dst, u32 xid, u32 ciaddr)
+{
+    u8 opt[32];
+
+    inet_bcopy(dhcp_cookie, opt, 4);
+    inet_bcopy(dhcp_opt_request, opt + 4, 3);
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: Snd DHCPREQUEST(lease) to=0x%lx xid=0x%lx\n", dst, xid);
+    dhcp_snd(d, ciaddr, dst, xid, opt, 7);
+}
+
+/* NOT MATCHED: 75 words differ: retail loads the option buffer's address and the constant
+ * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
+ * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* @0x04130 dhcp_snd_decline: a DECLINE for addr (options 50 and 54 = server) sent from
+ * 0.0.0.0 to the server value itself. */
+void dhcp_snd_decline(struct dhcp *d, u32 addr, u32 server, u32 xid)
+{
+    u8 opt[32];
+
+    inet_bcopy(dhcp_cookie, opt, 4);
+    inet_bcopy(dhcp_opt_decline, opt + 4, 3);
+    opt[7] = 50;
+    opt[8] = 4;
+    put32(opt + 9, swap32(addr));
+    opt[13] = 54;
+    opt[14] = 4;
+    put32(opt + 15, swap32(server));
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: Snd DHCPDECLINE to=0x%lx xid=0x%lx\n", server, xid);
+    dhcp_snd(d, 0, server, xid, opt, 19);
+}
+
+/* NOT MATCHED: 60 words differ: retail loads the option buffer's address and the constant
+ * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
+ * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* @0x04290 dhcp_snd_release: a RELEASE (option 54) from ciaddr to the server. */
+void dhcp_snd_release(struct dhcp *d, u32 server, u32 xid, u32 ciaddr)
+{
+    u8 opt[32];
+
+    inet_bcopy(dhcp_cookie, opt, 4);
+    inet_bcopy(dhcp_opt_release, opt + 4, 3);
+    opt[7] = 54;
+    opt[8] = 4;
+    put32(opt + 9, swap32(server));
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: Snd DHCPRELEASE to=0x%lx xid=0x%lx\n", server, xid);
+    dhcp_snd(d, ciaddr, server, xid, opt, 13);
+}
+
+/* @0x043a8 dhcp_init: (re)starts the client: a lost lease is reported (event flag bit
+ * 0x20000), the interface's addresses and the lease are cleared, the timers stopped (the
+ * main timer is only forgotten), and a DISCOVER follows after 600-1499 ms at random. */
+void dhcp_init(struct dhcp *d)
+{
+    struct netif *ifp = d->ifp;
+
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: dhcp_init\n");
+    if (ifp != 0 && (ifp->flags & 0x20)) {
+        if (d->state < 6)       /* two tests: written with && gcc makes one range test */
+        if (d->state >= 3) {
+            d->state = 0;
+            SetEventFlag(ifp->evf, 0x20000);
+        }
+        if (ifp != 0) {
+            ifp->ip_addr = 0;
+            ifp->netmask = 0;
+            ifp->gateway = 0;
+            ifp->dns1 = 0;
+            ifp->dns2 = 0;
+        }
+        d->server = 0;
+        d->t2 = 0;
+        d->t1 = 0;
+        d->lease = 0;
+        inet_bzero(&d->offer, sizeof(d->offer));
+        d->timer = 0;
+        d->t1_timer = timer_stop(d->t1_timer);
+        d->t2_timer = timer_stop(d->t2_timer);
+        d->arp_timer = timer_stop(d->arp_timer);
+        d->timer = timer_start((void (*)(void *))dhcp_snd_discover, d, inet_rand() % 900 + 600);
+    }
+}
+
+/* @0x044dc dhcp_t1_expire: renewing: a REQUEST to the server; once more half-way to T2. */
+void dhcp_t1_expire(struct dhcp *d)
+{
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: t1 expire\n");
+    d->t1_timer = 0;
+    d->state = 4;
+    if (d->server == 0)
+        return;
+    d->xid = inet_rand();
+    dhcp_snd_renew(d, 0, d->server, d->xid, d->offer.yiaddr);
+    if (++d->renew_count == 1 && d->t2 > d->t1)
+        d->t1_timer = timer_start((void (*)(void *))dhcp_t1_expire, d, (d->t2 - d->t1) * 500);
+}
+
+/* @0x045a4 dhcp_t2_expire: rebinding: a broadcast REQUEST; once more half-way to the end
+ * of the lease. */
+void dhcp_t2_expire(struct dhcp *d)
+{
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: t2 expire\n");
+    d->t1_timer = timer_stop(d->t1_timer);
+    d->t2_timer = 0;
+    d->state = 5;
+    d->xid = inet_rand();
+    dhcp_snd_renew(d, 0, 0xffffffff, d->xid, d->offer.yiaddr);
+    if (++d->rebind_count == 1 && d->lease > d->t2)
+        d->t2_timer = timer_start((void (*)(void *))dhcp_t2_expire, d, (d->lease - d->t2) * 500);
+}
+
+/* @0x04670 dhcp_set_timers: the lease, T1 and T2 timers (0xffffffff = infinite: none). */
+void dhcp_set_timers(struct dhcp *d)
+{
+    d->timer = timer_stop(d->timer);
+    d->t1_timer = timer_stop(d->t1_timer);
+    d->t2_timer = timer_stop(d->t2_timer);
+    if (~d->lease != 0)         /* 0xffffffff: infinite (retail tests ~x) */
+        d->timer = timer_start64((void (*)(void *))dhcp_init, d,
+                                 (unsigned long long)d->lease * 1000);
+    d->renew_count = 0;
+    d->rebind_count = 0;
+    if (~d->t1 != 0)
+        d->t1_timer = timer_start64((void (*)(void *))dhcp_t1_expire, d,
+                                    (unsigned long long)d->t1 * 1000);
+    if (~d->t2 != 0)
+        d->t2_timer = timer_start64((void (*)(void *))dhcp_t2_expire, d,
+                                    (unsigned long long)d->t2 * 1000);
+}
+
+/* @0x04754 dhcp_arp_timeout: no ARP reply for the address acknowledged: the client is
+ * bound; the interface gets the address set, the lease timers start, and the address is
+ * announced (arp_gratuitous). */
+void dhcp_arp_timeout(struct dhcp *d)
+{
+    struct netif *ifp = d->ifp;
+
+    if (inet_debug & 0x20)
+        sceInetPrintf("DHCP: arp timeout\n");
+    if (d->state != 2)
+        return;
+    d->state = 3;
+    d->arp_timer = 0;
+    if (ifp != 0) {
+        ifp->ip_addr = d->offer.yiaddr;
+        ifp->netmask = d->offer.netmask;
+        ifp->gateway = d->offer.gateway;
+        ifp->dns1 = d->offer.dns1;
+        ifp->dns2 = d->offer.dns2;
+    }
+    d->server = d->offer.server;
+    d->lease = d->offer.lease;
+    d->t1 = d->offer.t1;
+    d->t2 = d->offer.t2;
+    netif_addr_changed(ifp);
+    if (inet_debug & 0x20) {
+        sceInetPrintf("DHCP: the following addresses are updated for %s\n", ifp->name);
+        sceInetPrintf(" ipadr=");
+        inet_print_addr(ifp != 0 ? ifp->ip_addr : 0);
+        sceInetPrintf(" ipmsk=");
+        inet_print_addr(ifp != 0 ? ifp->netmask : 0);
+        sceInetPrintf(" gwadr=");
+        inet_print_addr(ifp != 0 ? ifp->gateway : 0);
+        sceInetPrintf(" nsadr1=");
+        inet_print_addr(ifp != 0 ? ifp->dns1 : 0);
+        sceInetPrintf(" nsadr2=");
+        inet_print_addr(ifp != 0 ? ifp->dns2 : 0);
+        sceInetPrintf("\n");
+    }
+    dhcp_set_timers(d);
+    arp_gratuitous(ifp);
+}
+
+/* @0x048fc dhcp_lease_check: the lease of a reply into out: T1 as given when below the
+ * lease (and not 0) or infinite, else lease / 2; T2 as given when between T1 and the lease
+ * or infinite, else 3/4 lease + T1 / 4 (7/8 with the default T1). -1 if any is 0. */
+int dhcp_lease_check(struct dhcp_info *in, struct dhcp_info *out)
+{
+    out->lease = in->lease;
+    if ((in->lease > in->t1 && in->t1 != 0) || ~in->t1 == 0)
+        out->t1 = in->t1;
+    else
+        out->t1 = out->lease >> 1;
+    if ((in->t2 > out->t1 && in->t2 < in->lease) || ~in->t2 == 0)
+        out->t2 = in->t2;
+    else
+        out->t2 = (out->lease >> 2) * 3 + (out->t1 >> 2);
+    if (out->lease == 0 || out->t1 == 0 || out->t2 == 0)
+        return -1;
+    return 0;
+}
+
+/* @0x049e0 dhcp_arp_reply: an ARP reply from addr while the interface has no address: if it
+ * is the address being checked, it is in use: DECLINE (to 255.255.255.255, option 54 =
+ * 255.255.255.255) and start over. The message is printed whatever the debug flags. */
+void dhcp_arp_reply(struct netif *ifp, u32 addr)
+{
+    struct dhcp *d;
+
+    if (addr == 0)
+        return;
+    for (d = dhcp_head; d != 0; d = d->next)
+        if (ifp == d->ifp && addr == d->offer.yiaddr)
+            break;
+    if (d == 0)
+        return;
+    sceInetPrintf("DHCP: arp reply (iadr=%<IADR> ip_addr=%<IADR>)\n", addr, d->offer.yiaddr);
+    d->arp_timer = timer_stop(d->arp_timer);
+    d->timer = timer_stop(d->timer);
+    dhcp_snd_decline(d, d->offer.yiaddr, 0xffffffff, d->xid);
+    d->state = 0;
+    dhcp_init(d);
+}
+
+/* The fixed part of a BOOTP/DHCP message (236 bytes; options follow at 0xec). */
+struct bootp {
+    u8 op;                      /* 0x00 */
+    u8 htype;                   /* 0x01 */
+    u8 hlen;                    /* 0x02 */
+    u8 hops;                    /* 0x03 */
+    u8 xid[4];                  /* 0x04 */
+    u16 secs;                   /* 0x08 */
+    u16 flags;                  /* 0x0a */
+    u8 ciaddr[4];               /* 0x0c */
+    u8 yiaddr[4];               /* 0x10 */
+    u8 siaddr[4];               /* 0x14 */
+    u8 giaddr[4];               /* 0x18 */
+    u16 chaddr[8];              /* 0x1c */
+    char sname[64];             /* 0x2c */
+    char file[128];             /* 0x6c */
+};
+
+/* @0x04a94 dhcp_reply_bad: 0 when a reply is for this client (xid, Ethernet hardware type
+ * and length, MAC address), else 1. */
+int dhcp_reply_bad(struct dhcp *d, struct bootp *bp)
+{
+    int bad = 0;
+
+    if (get32(bp->xid) != d->xid || bp->hlen != 6 || bp->htype != 1
+        || IF_HWADDR(d->ifp)[0] != bp->chaddr[0] || IF_HWADDR(d->ifp)[1] != bp->chaddr[1]
+        || IF_HWADDR(d->ifp)[2] != bp->chaddr[2])
+        bad = 1;
+    return bad;
+}
+
+/* @0x05c7c dhcp_get: the interface's client, made on first use (discover_ms 30 s, arp_ms
+ * 500 ms). */
+struct dhcp *dhcp_get(struct netif *ifp)
+{
+    struct dhcp *d;
+
+    for (d = dhcp_head; d != 0; d = d->next)
+        if (ifp == d->ifp)
+            return d;
+    d = inet_alloc(sizeof(struct dhcp));
+    if (d == 0)
+        return 0;
+    inet_bzero(d, sizeof(struct dhcp));
+    d->discover_ms = 30000;
+    d->ifp = ifp;
+    d->arp_ms = 500;
+    d->prev = dhcp_tail;
+    if (dhcp_tail != 0)
+        dhcp_tail->next = d;
+    else
+        dhcp_head = d;
+    d->next = 0;
+    dhcp_tail = d;
+    return d;
+}
+
+/* @0x05d28 dhcp_start: an interface with DHCP (flag 0x20) came up: addresses cleared, the
+ * first discover_ms / 5000 DISCOVERs wait 5 s each. */
+void dhcp_start(struct netif *ifp)
+{
+    struct dhcp *d;
+
+    if (ifp == 0 || !(ifp->flags & 0x20))
+        return;
+    ifp->ip_addr = 0;
+    ifp->netmask = 0;
+    ifp->gateway = 0;
+    ifp->dns1 = 0;
+    ifp->dns2 = 0;
+    d = dhcp_get(ifp);
+    if (d == 0)
+        return;
+    d->state = 0;
+    d->fast = d->discover_ms / 5000;
+    dhcp_init(d);
+}
+
+/* @0x05da4 dhcp_release: a bound client sends a RELEASE (returns 1); any other is set to
+ * state 3 (returns 0). */
+int dhcp_release(struct netif *ifp)
+{
+    struct dhcp *d;
+
+    if (ifp != 0 && (ifp->flags & 0x20)) {
+        for (d = dhcp_head; d != 0; d = d->next)
+            if (ifp == d->ifp)
+                break;
+        if (d != 0) {
+            if (d->state == 3) {
+                dhcp_snd_release(d, d->server, d->xid, d->offer.yiaddr);
+                return 1;
+            }
+            d->state = 3;
+        }
+    }
+    return 0;
+}
+
+/* @0x05e44 dhcp_stop: the client of an interface is removed (timers, addresses, record). */
+void dhcp_stop(struct netif *ifp)
+{
+    struct dhcp *d;
+
+    if (ifp == 0 || !(ifp->flags & 0x20))
+        return;
+    for (d = dhcp_head; d != 0; d = d->next)
+        if (ifp == d->ifp)
+            break;
+    if (d == 0)
+        return;
+    d->timer = timer_stop(d->timer);
+    d->t1_timer = timer_stop(d->t1_timer);
+    d->t2_timer = timer_stop(d->t2_timer);
+    d->arp_timer = timer_stop(d->arp_timer);
+    if (ifp != 0) {
+        ifp->ip_addr = 0;
+        ifp->netmask = 0;
+        ifp->gateway = 0;
+        ifp->dns1 = 0;
+        ifp->dns2 = 0;
+    }
+    (d->next != 0 ? d->next->prev : dhcp_tail) = d->prev;  /* GNU C conditional lvalue */
+    (d->prev != 0 ? d->prev->next : dhcp_head) = d->next;
+    inet_free(d);
+}
+
+/* NOT MATCHED: 17 words differ, branch layout only: retail returns -512 through one shared
+ * block from the ifp, client and value tests and directly from the others. */
+/* @0x05f48 dhcp_control: interface control codes 0x10f (discover_ms) and 0x110 (arp_ms),
+ * a 4-byte value >= 0; anything else -512. */
+int dhcp_control(struct netif *ifp, int code, void *ptr, int len)
+{
+    struct dhcp *d;
+    int v;
+
+    if (ifp != 0) {
+        if (!(ifp->flags & 0x20))
+            return -512;
+        d = dhcp_get(ifp);
+        if (d != 0) {
+            if (len != 4)
+                return -512;
+            switch (code) {
+            case 0x10f:
+                inet_bcopy(ptr, &v, 4);
+                if (v >= 0) {
+                    d->discover_ms = v;
+                    return 0;
+                }
+                break;
+            case 0x110:
+                inet_bcopy(ptr, &v, 4);
+                if (v >= 0) {
+                    d->arp_ms = v;
+                    return 0;
+                }
+                break;
+            default:
+                return -512;
+            }
+        }
+    }
+    return -512;
 }
 
 /* Data of icmp.c: its own copy of the "# ERR #" format (see ERR_FMT). */
@@ -1977,6 +2517,140 @@ int raw_poll(struct raw_sock *s, int events)
 /* @0x0bb98 raw_nop: an empty entry of raw_ops. */
 void raw_nop(void)
 {
+}
+
+/* The operations of a socket record (its first word points to them). */
+struct sock_ops {
+    int magic;                  /* 0x00: 0x496e6574 "Inet" (read as a word) */
+    int (*open)(void *s, int ms);                                       /* 0x04 */
+    int (*close)(void *s, int ms);                                      /* 0x08 */
+    int (*recv)(void *s, void *ptr, int count, int *pflags, int ms);    /* 0x0c */
+    int (*send)(void *s, void *ptr, int count, int *pflags, int ms);    /* 0x10 */
+    int (*abort)(void *s);                                              /* 0x14 */
+    int (*recvfrom)(void *s, void *ptr, int count, int *pflags, u32 *faddr, int *fport,
+                    int ms);                                            /* 0x18 */
+    int (*sendto)(void *s, void *ptr, int count, int *pflags, u32 faddr, int fport,
+                  int ms);                                              /* 0x1c */
+    int (*control)(void *s, int code, void *ptr, int len);              /* 0x20 */
+    int (*poll)(void *s, int events);                                   /* 0x24 */
+};
+/* ---- resolv.c (0xc0dc-0xd1c0): the DNS resolver. Names are readings except the strings'. ---- */
+
+/* One lookup in progress, 0x828 bytes, in the list res_head .. res_tail (for the abort). */
+struct res_ctx {
+    struct res_ctx *next;       /* 0x000 */
+    struct res_ctx *prev;       /* 0x004 */
+    u32 *servers;               /* 0x008: the name servers, 0-terminated (a copy) */
+    u8 query[0x200];            /* 0x00c */
+    u8 reply[0x200];            /* 0x20c */
+    char name[0x200];           /* 0x40c: the name an answer is for (CNAMEs followed) */
+    char qname[0x200];          /* 0x60c: the name asked for */
+    int query_len;              /* 0x80c */
+    int reply_len;              /* 0x810 */
+    int id;                     /* 0x814: the query id */
+    u32 *paddr;                 /* 0x818: the address (asked for or found) */
+    struct sock_ops **sock;     /* 0x81c: the UDP socket */
+    int ptr_len;                /* 0x820: > 0: a PTR lookup into a buffer this long; else A */
+    int abort_id;               /* 0x824 */
+};
+
+struct res_ctx *res_head;       /* @0x1b26c res_head */
+struct res_ctx *res_tail;       /* @0x1b270 res_tail */
+
+int look_ctype_table(char c);
+
+/* NOT MATCHED: 18 words differ (registers and the place of the copy loop's counter); the
+ * loop is not rotated in retail, which the for (;;) form gives. */
+/* @0x0c0dc res_expand: copies the (possibly compressed, RFC 1035 4.1.4) name at p in the
+ * message msg .. end to dst as dotted text; returns the byte after the name, 0 when it runs
+ * past the end. A pointer is followed by a recursive call (its result is not checked). */
+u8 *res_expand(char *dst, u8 *msg, u8 *p, u8 *end)
+{
+    int n;
+
+    for (;;) {
+        if (p >= end)
+            return 0;
+        n = *p++;
+        if (n == 0)
+            break;
+        if ((n & 0xc0) == 0xc0) {
+            if (p >= end)
+                return 0;
+            n = ((n & ~0xc0) << 8) | *p++;
+            res_expand(dst, msg, msg + n, end);
+            return p;
+        }
+        if (p + n >= end)
+            return 0;
+        while (n-- > 0)
+            *dst++ = *p++;
+        if (*p != 0)
+            *dst++ = '.';
+    }
+    *dst = 0;
+    return p;
+}
+
+/* NOT MATCHED: 2 words differ: the operands of the final or (and its register) swap. */
+/* @0x0c1b8 res_get16: a big-endian 16-bit field; returns the byte after it, 0 past the end. */
+u8 *res_get16(u16 *out, u8 *p, u8 *end)
+{
+    if (p + 2 >= end)
+        return 0;
+    *out = (p[0] << 8) | p[1];
+    return p + 2;
+}
+
+/* @0x0c1e8 res_tolower */
+char res_tolower(char c)
+{
+    if (look_ctype_table(c) & 1)
+        return c + 0x20;
+    return c;
+}
+
+/* NOT MATCHED: 11 words differ, register allocation: retail keeps a in s2 and b in s1, gcc
+ * here the other way (local copies give 9 words; for (;;) and do-while forms 23). */
+/* @0x0c23c res_strcasecmp: names are compared without regard to case. */
+int res_strcasecmp(char *a, char *b)
+{
+
+    while (res_tolower(*a) == res_tolower(*b++))
+        if (*a++ == 0)
+            return 0;
+    return (u8)res_tolower(*a) - (u8)res_tolower(b[-1]);
+}
+
+/* @0x0c2d8 res_unlabel: a name in label form (length bytes) to dotted text. */
+void res_unlabel(char *dst, char *src)
+{
+    int n;
+
+    for (n = *src++; n > 0; n = *src++) {
+        while (n-- > 0)
+            *dst++ = *src++;
+        if (*src != 0)
+            *dst++ = '.';
+    }
+    *dst = 0;
+}
+
+/* @0x0d114 resolver_abort: sceInetAbort with "RSLV": aborts (socket abort) every lookup whose
+ * abort id is id; returns how many. */
+int resolver_abort(int id)
+{
+    struct res_ctx *r;
+    int n = 0;
+
+    if (inet_debug & 4)
+        sceInetPrintf("%s: abort_id=0x%x\n", "abort_resolver", id);
+    for (r = res_head; r != 0; r = r->next)
+        if (id == r->abort_id) {
+            (*r->sock)->abort(r->sock);
+            n++;
+        }
+    return n;
 }
 
 /* @0x0d944 netif_foreach: calls fn for every interface, with the lock held. */
@@ -4719,20 +5393,6 @@ struct inet_param {
 };
 
 /* The calls a socket's ops table holds (udp_ops, tcp_ops, raw_ops), after a magic word. */
-struct sock_ops {
-    int magic;                  /* 0x00: 0x496e6574 "Inet" (read as a word) */
-    int (*open)(void *s, int ms);                                       /* 0x04 */
-    int (*close)(void *s, int ms);                                      /* 0x08 */
-    int (*recv)(void *s, void *ptr, int count, int *pflags, int ms);    /* 0x0c */
-    int (*send)(void *s, void *ptr, int count, int *pflags, int ms);    /* 0x10 */
-    int (*abort)(void *s);                                              /* 0x14 */
-    int (*recvfrom)(void *s, void *ptr, int count, int *pflags, u32 *faddr, int *fport,
-                    int ms);                                            /* 0x18 */
-    int (*sendto)(void *s, void *ptr, int count, int *pflags, u32 faddr, int fport,
-                  int ms);                                              /* 0x1c */
-    int (*control)(void *s, int code, void *ptr, int len);              /* 0x20 */
-    int (*poll)(void *s, int events);                                   /* 0x24 */
-};
 
 #define INET_MAGIC 0x496e6574
 
@@ -4746,7 +5406,7 @@ extern char *sock_mem[];        /* @0x1abc0 sock_mem */
 int api_enter(void);                                        /* @0x0d2d4 api_enter */
 void api_leave(void);                                       /* @0x0d31c api_leave */
 int addr_check(struct inet_address *a);                     /* @0x0e080 addr_check */
-int resolver_abort(int cid);                                /* @0x0d114 resolver_abort */
+int resolver_abort(int cid);
 int tcp_create(int listen, int lport, u32 faddr, int fport);
 int udp_create(int unused, int lport, u32 faddr, u32 fport);
 

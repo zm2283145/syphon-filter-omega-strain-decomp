@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-21 at the end of the eleventh network pass, `v17.log`)
+## Counts (verify_net.sh, rerun 2026-12-21 at the end of the twelfth network pass, `v20.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,10 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 25 | 0 | 0 | 25 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 21 | 0 | 0 | 21 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
-| INET | INET_service 2.01 (0x201) | 328 | 116 (27,328 bytes) | 38 (+1 assembler routine) | 174 |
+| INET | INET_service 2.01 (0x201) | 328 | 132 (30,572 bytes) | 47 (+1 assembler routine) | 149 |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 0 | 0 | 41 |
-| **Total** | | **927** | **223** | **69** | **635** (+1 assembler routine) |
+| **Total** | | **927** | **239** | **78** | **610** (+1 assembler routine) |
 
 Before any source was written, `verify_net.sh` reported 0 matched for all twelve modules with
 `.text` identical (pure retail filler), which confirmed the pipeline (including the $gp
@@ -69,6 +69,11 @@ support below) on every module.
     `$LC` string in `.sdata` whose owner (first user) is not matched is still declared
     (`.extern XLNK_Sn,4`) where that owner stands, as the real assembler knows it at later uses
     (before, a matched later user assembled it with lui/addiu and the rest of the module moved).
+- Twelfth pass: the shared `link_module.py` changed (the other agent's thirty-sixth pass: a
+  jump table whose address is loaded once into a register, hoisted out of a loop, is placed at
+  retail's address); `net_link_module.py` was regenerated with `mk_tools.py` (both net fixes
+  kept, every replacement asserted; `net_try_match.py` came out unchanged) and every count was
+  proved unchanged (`v19.log` = `v18.log`, before any source change).
 - `nt.sh MODULE SOURCE G CFLAGS ASFLAGS [-d NAME] [-D W=n] [-q]`: unlinked check (fast loop).
 - `cs.sh SOURCE FUNC G CFLAGS [-Ddefines]`: cc1's assembly of one function.
 - `mark.py SOURCE` (stdin: an `nt.sh` result): rewrites the `NOT MATCHED` lines above the
@@ -951,8 +956,13 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      words; len < 0 or ptr NULL: -512; the first error stops it); otherwise **ptr NULL is
      refused with -512 before the socket's control call** (ops 0x20; none: -513). So
      LIBNETB's Control (id 19) with len 0, which passes NULL (fact 45), always fails with
-     -512: a control code without data, e.g. SEND_FIN (16), does nothing through that path
-     (whether the game's EE code issues one was not checked).
+     -512: a control code without data does nothing through that path. **[EE source, twelfth
+     pass] The game never sends one**: every sceInetControl in `src/` (libinsck_5.c,
+     medius_48.c, func_002F6CC8.c) passes a buffer and a non-zero length (codes 1-11 and 16);
+     SEND_FIN (16) is sent only by `sceInsockSendFin` with a 4-byte value, and nothing in
+     `src/` calls that function; the game's shutdown (`sceNetGlueShutdown` ->
+     `sceInsockShutdown`) closes with sceInetClose instead. CANTRCVMORE (21, no data) is not
+     used.
    - **sceInetGetInterfaceList (export 24, 0x10170)**: ids NULL returns the number of
      interfaces (0x1b144) without taking the lock; else up to n interface ids (if_inet word
      1) in list order, returns how many.
@@ -984,6 +994,104 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      segment room, `tcp_hdr_init`) and CLOSE-WAIT send; FIN-WAIT and later -509, as is data
      after the user's FIN (flag 0x400000) when count > 0; count <= 0 returns 0 at once. No
      memory -504; an abort (-501) returns at once, flags unset.
+
+45i. [**twelfth pass, new**; matched where marked, else disassembly only] **The DHCP client**
+   (dhcp.c, 0x3780-0x6040; names are readings). Wire-relevant first.
+   - **Every message** (`dhcp_snd` 0x38a4, not written, read from the disassembly): UDP from
+     port 68 to port 67, IP TTL 64, DF off (TOS 0 and the ID counter as fact 25). BOOTP header:
+     op 1, htype 1, hlen 6, hops 0, xid in network order, **secs 0, flags 0 (the broadcast bit is
+     never set)**, ciaddr = the IP source address used (0.0.0.0 or ours), yiaddr / siaddr / giaddr
+     0, chaddr = the interface's MAC (rest 0), sname and file 0. Options at offset 236: the
+     caller's options (magic cookie 99.130.83.99 first, then option 53), then **option 61
+     (client id: type 1 + MAC, length 7)**, then **option 12 (host name) when the interface has
+     one** (netif 0x98, length at 0x198, set through interface control), then 255. The option
+     area is zero-padded to 64 bytes (a 300-byte BOOTP message, 308 bytes of UDP), a longer one
+     to a multiple of 4. UDP checksum always computed.
+   - **The messages** (option strings in `.data` at 0x1aa00-0x1aa44):
+     DISCOVER: 53 = 1 only (**no parameter request list, no requested address**), from 0.0.0.0
+     to 255.255.255.255, a new xid (`inet_rand`, 0xb07c) each time [matched:
+     `dhcp_snd_discover` 0x3e54]. REQUEST while selecting: 53 = 3, 50 (address offered), 54
+     (server), **55 = 1, 3, 15, 6** (mask, router, domain name, DNS), from 0.0.0.0 to
+     255.255.255.255, the DISCOVER's xid [unmatched `dhcp_snd_request` 0x3f0c, registers only].
+     REQUEST when renewing / rebinding: 53 = 3 only, ciaddr = our address, to the server
+     (renewing) or 255.255.255.255 (rebinding), a new xid [unmatched `dhcp_snd_renew` 0x4078].
+     DECLINE: 53 = 4, 50, 54, from 0.0.0.0; **the only caller passes 255.255.255.255 as the
+     server, so it goes to 255.255.255.255 with option 54 = 255.255.255.255** [unmatched
+     `dhcp_snd_decline` 0x4130; caller `dhcp_arp_reply` 0x49e0 matched]. RELEASE: 53 = 7, 54,
+     from our address to the server, the last xid; sent only by a bound client
+     (`dhcp_release` 0x5da4, matched; a client in any other state is set to state 3 instead).
+   - **Timing** [matched unless marked]: an interface with DHCP (flag 0x20) coming up
+     (`dhcp_start` 0x5d28) clears its addresses; `dhcp_init` (0x43a8) waits **600-1499 ms at
+     random**, then a DISCOVER. After a DISCOVER the client waits **5 s for the first
+     discover_ms / 5000 = 6 DISCOVERs, then discover_ms (30 s) each**, and starts over (new
+     random wait, new xid). The **first OFFER is taken** (later ones ignored) and the REQUEST is
+     sent at once; [unmatched `dhcp_retransmit` 0x3780, registers only] it is **sent 4 times in
+     all, 4, 8, 16 and 32 s apart (each +-1 s at random)**, and when the last wait ends the
+     client starts over. After the ACK an **ARP request for the offered address from 0.0.0.0**
+     (fact 22) and a wait of arp_ms (**500 ms**): an ARP reply from that address while the
+     interface has no address means DECLINE and start over; otherwise the client is bound
+     (`dhcp_arp_timeout` 0x4754): the interface gets address, mask, gateway and two DNS
+     servers, a **gratuitous ARP** (fact 22) goes out, the lease timers start.
+     Interface control codes **0x10f / 0x110** (4-byte value >= 0, else -512; reached from the
+     interface control worker at 0x10918) set discover_ms and arp_ms [unmatched
+     `dhcp_control` 0x5f48, branch layout only]. Whether INETCTL or the game sets them was not
+     checked.
+   - **Lease** [matched]: `dhcp_lease_check` (0x48fc): T1 as given when 0 < T1 < lease or
+     infinite (0xffffffff), else lease / 2; T2 as given when T1 < T2 < lease or infinite, else
+     3/4 lease + T1/4 (7/8 with the default T1); a lease, T1 or T2 of 0 refuses the ACK.
+     T1 (`dhcp_t1_expire` 0x44dc): renewing, one REQUEST to the server, **once more half-way to
+     T2**; T2 (`dhcp_t2_expire` 0x45a4): rebinding, one broadcast REQUEST, **once more half-way
+     to the end of the lease**; the end of the lease (`dhcp_set_timers` 0x4670, 64-bit ms;
+     infinite values set no timer) starts over, and the interface's event flag gets bit
+     0x20000 when a bound, renewing or rebinding client starts over (address lost).
+   - **Which replies count** (`dhcp_udp_input` 0x4b68, not written, read from the disassembly;
+     `dhcp_reply_bad` 0x4a94 matched): only datagrams to port 68 of at least 244 bytes; xid,
+     htype 1, hlen 6 and chaddr must match (**op is not checked**). Options are read only
+     after the magic cookie: 1 (length 4), 3 (first router, length >= 4), 6 (first two
+     servers), 51, 53 (length 1), 54, 58, 59 (length 4); **all others are skipped, option 15
+     too although it is requested**; no option overload. Selecting: OFFER only. Requesting:
+     an ACK needs option 54 and a good lease; **the OFFER's values win** (the ACK only fills
+     gaps; the ACK's yiaddr is not used), the mask defaults to the class mask (A/B/C) when
+     neither gave one, the server becomes the ACK's option 54; a NAK counts when its option
+     54 (or, without one, siaddr) is the server, and the client starts over. Renewing /
+     rebinding: an ACK gives a new lease (rebinding: it must carry option 54, which becomes
+     the server); a NAK as above. A reply without option 53 is a BOOTP reply, taken while
+     selecting or bound: it fills the interface's addresses not yet set; no lease timers.
+   - Quirk read from the disassembly (not run): `dhcp_init` forgets the main timer without
+     stopping it, so after a NAK the REQUEST retransmission timer still runs and can send the
+     old REQUEST once more and later start the client over again.
+45j. [**twelfth pass, new**; disassembly only unless marked] **The DNS resolver** (resolv.c,
+   0xc0dc-0xd1c0; helpers matched: `res_tolower` 0xc1e8, `res_unlabel` 0xc2d8,
+   `resolver_abort` 0xd114; unmatched `res_expand` 0xc0dc, `res_get16` 0xc1b8,
+   `res_strcasecmp` 0xc23c). Wire-relevant first.
+   - **Query** (0xbee0): id = **one global counter starting at 1, +1 per lookup** (0x1b100; the
+     same id for every retry and every server), **flags 0x0100 (RD only)**, QDCOUNT 1, the other
+     counts 0; the name as labels split at dots (a backslash takes the next character
+     literally; labels 1-63 bytes; at most 512 bytes in all), **QTYPE A (1)**, or PTR (12) for
+     sceInetAddress2Name with the name "d.c.b.a.in-addr.arpa"; QCLASS IN. No EDNS, no TCP.
+   - **Transport** (0xca4c, one try): a UDP socket from an ephemeral port (fact 43) to port 53
+     of one server, the query sent, **one datagram of up to 512 bytes received** with a time-out
+     of ms, the socket closed.
+   - **Servers, retries, time-outs** (0xccd4): the name-server list (0x1b154, count 0x1b15c)
+     copied at the start, in its order (none: -517 NO_RECOVERY); **ms 6000 and nretry 4 when the caller gives
+     0 or less**. For each of nretry rounds every server is tried in turn; only TRY_AGAIN (-516)
+     moves on to the next server, any other result ends the lookup. Worst case nretry x
+     servers x ms (48 s with two servers and the defaults).
+   - **Reply checks** (0xc344): shorter than 12 bytes -517; **an id that does not match gives
+     -516, so the resolver moves on rather than waiting for another datagram**; QR must be set,
+     opcode 0, TC clear (a truncated reply is -516, not retried over TCP); rcode 0 goes on,
+     **3 (NXDOMAIN) -515 HOST_NOT_FOUND and the lookup stops**, any other rcode -516 (next
+     server); QDCOUNT must be 1 and the question must name what was asked (case ignored) with
+     the right type and class IN; then the answers in order: names compared case-insensitively,
+     class IN, a CNAME replaces the name looked for, an A record with 4 bytes of data (or a PTR,
+     for Address2Name) answers; none -518 NO_DATA. Compression pointers are followed.
+   - **sceInetName2Address** (export 4, 0xf030): flags as Sony's inet.h: dotted numbers first
+     unless NoDot (1), "localhost" = 127.0.0.1 unless NoHosts (2), NoDNS (4) gives -512 when
+     the name was neither; Detailed (0x40): without it **every failure except an abort becomes
+     -500 (TIMEOUT)**; Abort (0x80): an abort id follows the arguments, for sceInetAbort with
+     "RSLV" (`resolver_abort` 0xd114 [matched]: the socket of every lookup with that id is
+     aborted). sceInetAddress2String (export 5, 0xf180) only formats; sceInetAddress2Name
+     (export 14, 0xf204) is the PTR lookup above (NoDNS gives -512).
 
 INETCTL, NETCNF and the EZ modules: nothing known from matched code yet. Their machine
 drafts (`*.m2c.c`) are unverified.
@@ -1569,22 +1677,81 @@ drafts (`*.m2c.c`) are unverified.
 - The tenth pass's cause for Open / Close / RecvFrom / Abort ("register allocation in the
   connection-id check", four shapes tried) is replaced: the early-return shape matches.
 
+## Twelfth network pass (2026-12-21, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (DEV9 33/48, SMAP
+  22/27, INETLOG 5/5, NETCNFIF 10/31, LIBNETB 37/46, INET 116/328, all others 0; `v18.log`).
+  The orchestrator reported a change to the shared `link_module.py`; the net copies were
+  regenerated and the counts proved unchanged (`v19.log`, see "The check").
+- **INET: 116 -> 132 of 328 matched linked** (whole `.text` identical, 46 strings and 3 jump
+  tables at retail's addresses; `v20.log`). Newly matched (16):
+  - DHCP (13): `dhcp_snd_discover` 0x3e54, `dhcp_init` 0x43a8, `dhcp_t1_expire` 0x44dc,
+    `dhcp_t2_expire` 0x45a4, `dhcp_set_timers` 0x4670, `dhcp_arp_timeout` 0x4754,
+    `dhcp_lease_check` 0x48fc, `dhcp_arp_reply` 0x49e0, `dhcp_reply_bad` 0x4a94, `dhcp_get`
+    0x5c7c, `dhcp_start` 0x5d28, `dhcp_release` 0x5da4, `dhcp_stop` 0x5e44.
+  - DNS helpers (3): `res_tolower` 0xc1e8, `res_unlabel` 0xc2d8, `resolver_abort` 0xd114.
+  All names are readings (the DHCP strings name only the messages).
+- Written, NOT MATCHED (9, causes in the source): `dhcp_retransmit` 66 words (retail keeps the
+  client pointer twice), the four option senders `dhcp_snd_request` 67, `dhcp_snd_renew` 39,
+  `dhcp_snd_decline` 75, `dhcp_snd_release` 60 (retail keeps the buffer address and the
+  constant length in s0/s1 across the debug print; three forms tried), `dhcp_control` 17
+  (branch layout), `res_expand` 18, `res_get16` 2, `res_strcasecmp` 11 (registers).
+- Shapes the bytes decided (noted in the source): `d->xid = xid = inet_rand()` (other orders
+  swap s0/s1); `if (x < 6) if (x >= 3)` as two tests with an unsigned state (one `&&` becomes
+  a range test); a comparison is written with the operand retail loads first on the left
+  (`d->t2 > d->t1`, `in->lease > in->t1`); "infinite" tested as `~x != 0` (retail's nor);
+  `dhcp_init`'s body inside `if (ifp != 0 && ...)`, which keeps retail's second `ifp != 0`
+  test; `dhcp_release` nested; the GNU conditional lvalue unlink (as `reasm_free`);
+  `res_expand` as `for (;;)` (retail's loop is not rotated).
+- Source changes outside the new code: `struct netif` gained the fields DHCP uses (name 0x08,
+  event flag 0x4c, gateway 0x7c, dns1 0x80, DHCP host name 0x98 / 0x198, dns2 0x1b0; offsets of
+  the existing fields unchanged); `struct sock_ops` moved up to before the resolver (no code
+  change); the duplicate `@0x0d114` prototype note removed (the definition carries it).
+- Read from the disassembly for the facts (not written as C): `dhcp_snd` 0x38a4,
+  `dhcp_udp_input` 0x4b68, the query builder 0xbee0, the one-try transport 0xca4c, the
+  resolver driver 0xccd4, the reply parser 0xc344, exports 4, 5 and 14.
+- Facts for the port changed (tags flagged): **new 45i** (DHCP client: messages, options,
+  timers, which replies count), **new 45j** (DNS resolver: query format, id, servers,
+  retries, time-outs, reply checks, Name2Address flags), **45g** (the EE check is done: the
+  game never issues a data-less control code; tag [EE source] for that part).
+- Not reached this pass: exports 23, 25-41 and the interface control worker 0x10244;
+  `dhcp_snd`, `dhcp_udp_input` and the resolver's big functions as C; work order items 2-4
+  (NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF; the bounded register tries;
+  DEV9, SMAP, PPP, PPPOE).
+
+### Corrections to earlier notes
+
+- None of the earlier facts was found wrong. Fact 45g's open point is closed (above).
+
 ## Next step
 
-1. INET: the exports still not written: Name2Address / Address2String / Address2Name (4, 5,
-   14, 0xf030-0xf30c) and 23, 25-41 (interface control, routing, name servers, log; 0x10244
-   is the 1976-byte interface control worker); then DHCP (0x3780-0x5d28) and DNS (resolv.c,
-   0xc0dc-0xd1c0: 0xc344 is the reply parser) for the wire facts (query id, flags, retries,
-   DHCP options and timing).
-2. The register near misses left in INET (`tcp_usend` 228, `udp_sendto` 241, the exports
-   Recv / Send / SendTo / Control: `$gp`'s register against ptr / count, see the eleventh
-   pass) and the prologue-order group (`raw_control`, `udp_control`, `tcp_control`,
-   `info_all`); `tcp_open`.
-3. LIBNETB's 7 untried near misses (bounded).
-4. NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP `smap_init`,
-   PPP, PPPOE.
+1. NETCNFIF `rpc_dispatch` and INETCTL (start-up configuration and interface control: what
+   reaches INET's interface control, including whether DHCP codes 0x10f / 0x110 and the DHCP
+   host name are set), then EZNETCTL, EZNETCNF, NETCNF; record what each exposes to the EE.
+2. INET: the interface control worker 0x10244 and exports 23, 25-41; `dhcp_snd` (0x38a4) and
+   `dhcp_udp_input` (0x4b68) as C; the resolver's 0xbee0, 0xc344, 0xca4c, 0xccd4 and exports
+   4, 5, 14.
+3. The register near misses (bounded): the DHCP senders' s0/s1 pattern (one cause for four
+   functions), `dhcp_retransmit`; `tcp_usend` 228, `udp_sendto` 241, the exports
+   Recv / Send / SendTo / Control (`$gp` against ptr / count), the prologue-order group
+   (`raw_control`, `udp_control`, `tcp_control`, `info_all`; K&R definitions still untried);
+   `tcp_open`; LIBNETB's 7 near misses.
+4. DEV9's 15, SMAP `smap_init`, PPP, PPPOE.
 
 ## Housekeeping
+
+Twelfth pass: snapshots `net-20261221-2032.zip` (before the first edit), `net-20261221-2102.zip`
+(before installing `inet.c`) and a final one (the newest `net-*.zip`); the oldest were removed
+to keep five. Files changed: `iop_drivers/INET/inet.c` (written in the cloud workspace and
+copied with the device commit tool, LF; every install followed a linked check of the same
+file) and this file (same way). Scratch in `build/iop_drivers/net/`: `net_link_module.py`
+regenerated with `mk_tools.py` (`net_try_match.py` regenerated, identical); `vd.sh` added
+(unlinked check of `t/v1.c`.. for names matching a pattern, into `t/vr.txt`); logs `v18.log`
+(first rerun), `v19.log` (after the tool change), `v20.log` (final); `t/` emptied at the end.
+Staged to the cloud workspace: `inet.c`, `INET.s`, `INET.functions.txt`, this file (read only);
+the INET.IRX already there was read with the repository's `irx.py` for strings and data.
+Nothing downloaded or installed on the PC; no git command that changes anything (read-only
+`git log` / `git status` only).
 
 Eleventh pass: snapshots `net-20261221-1959.zip` (before the first edit), `net-20261221-2023.zip`
 (before installing `inet.c`) and a final one (the newest `net-*.zip`); the oldest were removed

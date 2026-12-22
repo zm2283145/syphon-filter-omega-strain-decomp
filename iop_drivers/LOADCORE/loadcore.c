@@ -854,20 +854,17 @@ s32 func_01138(ImportTable *imp)
 
 /* 0x011d8: writes "j export" into every stub whose number the library has, "jr ra" into the
    others, and marks the table linked.
-   NOT MATCHED (9 words): registers only. Retail turns lib's own register a1 into the
-   exports pointer (addiu a1,a1,20) and keeps 0x03e00008 in t0; this C puts exports in t0 and
-   the constant in a1. Tried: exports as a variable or as lib->exports at each use (worse:
-   45 words), assigned in the for statement, a while loop, declaration orders. */
+   Matched in the fortieth pass with the exports counted by index (a walking pointer
+   gives the register difference noted in the thirty-seventh pass). */
 s32 func_011D8(ImportTable *imp, Library *lib)
 {
     u32 *s = imp->stubs;
-    u32 n = 0;
+    u32 n;
     void **exports = lib->exports;
-    void **e;
     u32 k;
 
-    for (e = exports; *e != 0; e++)
-        n++;
+    for (n = 0; exports[n] != 0; n++)
+        ;
     for (; s[0] != 0; s += 2) {
         if ((s[1] >> 26) != 9)
             break;

@@ -6,10 +6,10 @@
  * machine draft.
  *
  * Begun in the thirty-seventh pass; the thirty-eighth wrote everything else except
- * func_01A14 (the loader for access modes 2 and 4, 1728 bytes, retail's bytes in the
- * linked check) and func_02E60 (hand-written assembler: syscall 12). Eight functions are
+ * func_01A14 (the loader for access modes 2 and 4, written and matched in the fortieth)
+ * and func_02E60 (hand-written assembler: syscall 12). Seven functions are
  * written but NOT MATCHED (each says why): func_01188, func_01444, func_0173C,
- * func_01904, func_025E8, func_026F0, func_02BE0, func_02CDC.
+ * func_025E8, func_026F0, func_02BE0, func_02CDC (func_01904 was matched in the fortieth).
  *
  * Toolchain, found by matching (thirty-seventh pass): IOP GCC 2.8.1 cc1 -O2 -G0 (no
  * -msoft-float) and iop-as -g, as the other Sony kernel modules.
@@ -148,8 +148,12 @@ typedef struct {
     s32 (*begin)(void *opt, const char *path, s32 mode);       /* 0x00 before the open */
     s32 (*end)(void *opt, s32 fd);                             /* 0x04 after the open */
     s32 (*close)(void *opt, s32 fd);                           /* 0x08 */
-    s32 (*unk0c)(void *opt, s32 fd);                           /* 0x0c not called here */
-    s32 (*unk10)(void *opt, s32 fd);                           /* 0x10 not called here */
+    s32 (*unk0c)(void *opt, s32 fd, u32 size);                 /* 0x0c access mode 4: before
+                                                                  the relocations (the largest
+                                                                  section's size); 0 = go on */
+    s32 (*unk10)(void *opt, s32 fd, u32 size);                 /* 0x10 access mode 4: before
+                                                                  each relocation section; 0 =
+                                                                  go on */
     s32 (*read)(void *opt, s32 fd, void *buf, s32 size);       /* 0x14 */
     s32 (*lseek)(void *opt, s32 fd, s32 offset, s32 whence);   /* 0x18 */
     s32 (*size)(void *opt, s32 fd);                            /* 0x1c */
@@ -196,6 +200,46 @@ typedef struct {
     u16 extinfo_size;                /* 0x0a */
     u32 size;                        /* 0x0c */
 } RomDirEntry;
+
+/* The parts of an ELF file func_01A14 reads (as LOADCORE's ElfHeader, ElfPhdr, ElfShdr,
+   ElfRel). Field names ours (the ELF standard's without the prefixes). */
+typedef struct {
+    u8 ident[16];                    /* 0x00 */
+    u16 type;                        /* 0x10 */
+    u16 machine;                     /* 0x12 */
+    u32 version;                     /* 0x14 */
+    u32 entry;                       /* 0x18 */
+    u32 phoff;                       /* 0x1c */
+    u32 shoff;                       /* 0x20 */
+    u32 flags;                       /* 0x24 */
+    u16 ehsize;                      /* 0x28 */
+    u16 phentsize;                   /* 0x2a */
+    u16 phnum;                       /* 0x2c */
+    u16 shentsize;                   /* 0x2e */
+    u16 shnum;                       /* 0x30 */
+    u16 shstrndx;                    /* 0x32 */
+} ElfHeader;
+
+typedef struct {
+    u32 type, offset, vaddr, paddr, filesz, memsz, flags, align;
+} ElfPhdr;
+
+typedef struct {
+    u32 name, type, flags, addr, offset, size, link, info, addralign, entsize;
+} ElfShdr;
+
+typedef struct {
+    u32 offset;
+    u32 info;                        /* the type in the low byte */
+} ElfRel;
+
+/* The first 0x90 bytes of an IRX file, as func_01A14 reads them: the ELF header, the
+   IOPMOD program header and the program header of the loaded segment. */
+typedef struct {
+    ElfHeader eh;                    /* 0x00 */
+    ElfPhdr ph[2];                   /* 0x34 */
+    u8 rest[0x1c];                   /* 0x74 */
+} ElfHead;
 
 /* imports */
 extern s32 RegisterLibraryEntries(void *exports);
@@ -245,8 +289,12 @@ extern s32 io_close(s32 fd);
 extern s32 io_read(s32 fd, void *buf, s32 size);
 extern s32 io_lseek(s32 fd, s32 offset, s32 whence);
 
-/* not written yet (retail's bytes in the linked check) */
-extern Module *func_01A14(LoadRequest *r, s32 fd, FileInfo *fi, s32 *flags, s32 *err);
+extern s32 CheckThreadStack(void);
+extern void ApplyElfRelSection(u32 base, ElfRel *rel, s32 count, u32 target_addr, u32 target_size);
+extern void CopyModInfo(FileInfo *fi, Module *m);
+extern void *_wmemset(void *p, u32 c, u32 n);
+
+Module *func_01A14(LoadRequest *r, s32 fd, FileInfo *fi, s32 *flags, s32 *err);
 /* hand-written assembler (li v0, 12 / syscall / jr ra): runs func(a, b) through the
    kernel's syscall 12 */
 extern s32 func_02E60(void (*func)(const char *, u32), const char *a, u32 b);
@@ -1189,14 +1237,17 @@ void func_030C8(ListNode *l, ListNode *n)
    (at the other end of memory from where the module goes: last fit unless position is
    1), placed by func_026F0, copied by LoadExecutableObject, and the buffer freed.
    Returns the module record (text - 0x30) or 0. */
-/* NOT MATCHED (one word short, the argument set-up for func_022D4 scheduled
-   differently); the rest of the body is the same. */
+/* Matched in the fortieth pass: the file functions and their option through locals (as
+   func_01A14 has them); read straight from r in the call, the argument set-up is
+   scheduled one word differently. */
 Module *func_01904(LoadRequest *r, s32 fd, s32 size, FileInfo *fi, s32 *flags, s32 *err)
 {
+    FileFuncs *f = r->functable;
+    void *opt = r->funcopt;
     void *buf;
     s32 state;
 
-    buf = func_022D4(r->functable, r->funcopt, fd, err, size, r->position != 1);
+    buf = func_022D4(f, opt, fd, err, size, r->position != 1);
     if (buf == 0)
         return 0;
     CpuSuspendIntr(&state);
@@ -1211,6 +1262,155 @@ Module *func_01904(LoadRequest *r, s32 fd, s32 size, FileInfo *fi, s32 *flags, s
     FreeSysMemory(buf);
     CpuResumeIntr(state);
     return (Module *)(fi->text_start - 0x30);
+}
+
+/* 0x01a14: loads a module file for access modes 2 and 4: reads the first 0x90 bytes,
+   places the module (func_026F0), refuses a COFF file (-201), needs CheckThreadStack()
+   of at least the section headers' size + 0x300 (else -400), reads the loaded segment
+   straight to its place and the section headers onto the stack; an IRX (not an ELF
+   executable, type 3) then has its entry, gp and module-info address moved by the text
+   address and its relocation (SHT_REL) sections applied: access mode 2 reads each section
+   whole (into the bss, or into a block of the largest section's size when the bss is
+   smaller); mode 4 reads them one relocation at a time (two for types 5 and 250, the
+   HI16 pairs) after asking the file functions 0x0c and 0x10. Clears the bss, copies the
+   module information and returns the module record (text - 0x30); on an error frees the
+   block and the module's memory and returns 0. */
+Module *func_01A14(LoadRequest *r, s32 fd, FileInfo *fi, s32 *flags, s32 *err)
+{
+    ElfHead head;
+    ElfRel rel[4];                   /* only rel[0] and rel[1] are used; retail's frame has
+                                        16 more bytes here (state at fp + 0xd0), so the
+                                        array is written as 4 (an unused 16-byte local
+                                        would give the same bytes) */
+    s32 state;
+    FileFuncs *f;
+    void *opt;
+    void *buf;
+    u32 bss;
+    ElfShdr *sh;
+    ElfShdr *s;
+    Module *m;
+    s32 shsize;
+    u32 max;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    ElfRel *relbuf;
+
+    f = r->functable;
+    opt = r->funcopt;
+    buf = 0;
+    if (func_023EC(f, opt, fd, 0, &head, 0x90, err) != 0)
+        return 0;
+    CpuSuspendIntr(&state);
+    *flags = func_026F0(&head, fi, r->position, r->distaddr, r->distoffset, err);
+    CpuResumeIntr(state);
+    if (*flags == 0) {
+        f->close(opt, fd);
+        return 0;
+    }
+    bss = fi->text_start + fi->text_size + fi->data_size;   /* before m: the other order
+                                                                reloads fi between them */
+    m = (Module *)(fi->text_start - 0x30);
+    shsize = head.eh.shentsize * head.eh.shnum;
+    if (fi->type == 1) {
+        f->close(opt, fd);
+        *err = -201;
+        goto fail;
+    }
+    if (CheckThreadStack() < shsize + 0x300)
+        goto nomem;
+    sh = __builtin_alloca(shsize);
+    if (func_023EC(f, opt, fd, head.ph[1].offset, (void *)fi->text_start, head.ph[1].filesz, err) != 0)
+        goto fail;
+    if (func_023EC(f, opt, fd, head.eh.shoff, sh, shsize, err) != 0)
+        goto fail;
+    if (fi->type != 3) {
+        fi->entry += fi->text_start;
+        fi->gp += fi->text_start;
+        if ((s32)fi->mod_info + 1 != 0)
+            fi->mod_info = (u8 *)fi->mod_info + fi->text_start;
+        max = 0;
+        for (i = 1; i < head.eh.shnum; i++) {
+            if (sh[i].type == 9 || sh[i].type == 4) {
+                if (max < sh[i].size)
+                    max = sh[i].size;
+            }
+        }
+        switch (r->access) {
+        case 2:
+            if (fi->bss_size < max) {
+                relbuf = buf = AllocSysMemory(1, max, 0);
+                if (relbuf == 0) {
+nomem:
+                    f->close(opt, fd);
+                    *err = -400;
+                    goto fail;
+                }
+            } else {
+                relbuf = (ElfRel *)bss;
+            }
+            for (i = 1; i < head.eh.shnum; i++) {
+                if (sh[i].type == 9) {
+                    if (func_023EC(f, opt, fd, sh[i].offset, relbuf, sh[i].size, err) != 0)
+                        goto fail;
+                    ApplyElfRelSection(fi->text_start, relbuf, sh[i].size / sh[i].entsize,
+                                       sh[sh[i].info].addr, sh[sh[i].info].size);
+                }
+            }
+            f->close(opt, fd);
+            if (buf != 0) {
+                CpuSuspendIntr(&state);
+                FreeSysMemory(buf);
+                CpuResumeIntr(state);
+            }
+            goto done;
+        case 4:
+            if ((*err = f->unk0c(opt, fd, max)) != 0)
+                goto close_fail;
+            for (i = 1; i < head.eh.shnum; i++) {
+                if (sh[i].type == 9) {
+                    if (func_023EC(f, opt, fd, sh[i].offset, 0, 0, err) != 0)
+                        goto fail;
+                    if ((*err = f->unk10(opt, fd, sh[i].size)) != 0)
+                        goto close_fail;
+                    n = sh[i].size / sh[i].entsize;
+                    for (j = 0; j < n; j += k) {
+                        k = 1;
+                        if (func_023EC(f, opt, fd, -1, &rel[0], 8, err) != 0)
+                            goto fail;
+                        if ((u8)rel[0].info == 5 || (u8)rel[0].info == 250) {
+                            k = 2;
+                            if (func_023EC(f, opt, fd, -1, &rel[1], 8, err) != 0)
+                                goto fail;
+                        }
+                        ApplyElfRelSection(fi->text_start, rel, k, sh[sh[i].info].addr,
+                                           sh[sh[i].info].size);
+                    }
+                }
+            }
+            break;
+        default:
+            goto done;
+        }
+    }
+    f->close(opt, fd);
+done:
+    if (fi->bss_size != 0)
+        _wmemset((void *)bss, 0, fi->bss_size);
+    CopyModInfo(fi, m);
+    return m;
+close_fail:
+    f->close(opt, fd);
+fail:
+    CpuSuspendIntr(&state);
+    if (buf != 0)
+        FreeSysMemory(buf);
+    if (m != 0)
+        func_0288C(m, *flags);
+    CpuResumeIntr(state);
+    return 0;
 }
 
 /* 0x020d4: loads a module file (commands 0 and 3): *err -201 for no path or an illegal

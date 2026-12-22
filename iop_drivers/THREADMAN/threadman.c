@@ -6,9 +6,10 @@
  *
  * Begun in the thirty-seventh pass (the state accessors, the ready-queue insert, the list
  * helpers, the heap wrappers, the -1 stubs); the thirty-ninth pass wrote the rest: every
- * function except the three hand-written assembler routines below is C. Nine are written
- * but NOT MATCHED, each with its difference: func_058A0, SetEventFlag, iSetEventFlag,
- * GetThreadStackFreeSize, ipAllocateVpl, func_0583C, func_05A8C, func_064D8, func_06514.
+ * function except the three hand-written assembler routines below is C. Seven are written
+ * but NOT MATCHED, each with its difference: SetEventFlag, iSetEventFlag,
+ * GetThreadStackFreeSize, ipAllocateVpl, func_05A8C, func_064D8, func_06514 (func_058A0
+ * and func_0583C were matched in the fortieth pass).
  *
  * Toolchain, found by matching (thirty-seventh pass): IOP GCC 2.8.1 cc1 -O2 -G0 (no
  * -msoft-float) and iop-as -g, as the other Sony kernel modules.
@@ -3118,34 +3119,31 @@ void func_05804(Fpl *f, FplBlock *b)
 }
 
 /* 0x0583c: takes the oldest free block, 0 if none. */
-/* NOT MATCHED (5 words): retail loads f->last twice (once for the test with the result 0
-   preset in the delay slot, again for the body). Tried the test first with an early return
-   and the body inside "if (f->last != 0)". */
+/* Matched in the fortieth pass: the count is decremented before f->last is read for the
+   body (that order is what makes retail read f->last a second time). */
 FplBlock *func_0583C(Fpl *f)
 {
     FplBlock *last, *b;
 
-    if (f->last != 0) {
-        last = f->last;
-        f->free--;
-        b = last->next;
-        if (last == b)
-            last = 0;
-        else
-            last->next = b->next;
-        f->last = last;
-        return b;
-    }
-    return 0;
+    if (f->last == 0)
+        return 0;
+    f->free--;
+    last = f->last;
+    b = last->next;
+    if (last == b)
+        last = 0;
+    else
+        last->next = b->next;
+    f->last = last;
+    return b;
 }
 
 /* 0x058a0: the system time and alarms: the clock rates (boot mode 7 value 200: 25 / 1,
    else 4608 / 125, i.e. 36.864 clocks per microsecond), a 32-bit hardware timer with
    its interrupt, the first alarm (tag 1, 2 ms before the counter wraps) and 30 spare
    alarm blocks. */
-/* NOT MATCHED (6 words, all scheduling): retail loads i = 2 later (after the
-   AllocHardTimer arguments) and increments i after reading alarm_count; tried i = 2 before
-   and after the alarm_min stores, i++ before and after the tag store. */
+/* Matched in the fortieth pass as a plain for loop (the do / while form of the
+   thirty-ninth pass scheduled i = 2 and i++ differently). */
 void func_058A0(void)
 {
     u32 clk[2];
@@ -3164,7 +3162,6 @@ void func_058A0(void)
     USec2SysClock(100, clk);
     th.alarm_min = clk[0];
     th.alarm_min2 = clk[0] << 1;
-    i = 2;
     timer = AllocHardTimer(1, 32, 1);
     th.systime_timer = timer;
     th.read_timer = GetTimerReadFunc(timer);
@@ -3178,12 +3175,11 @@ void func_058A0(void)
     USec2SysClock(2000, clk);
     a->target = 0x100000000LL - clk[0];
     th.alarm_active = 1;
-    do {
+    for (i = 2; i < 32; i++) {
         a = func_06720(0, sizeof(Alarm));
         a->tag = ++th.alarm_count;
-        i++;
         func_06618(a);
-    } while (i < 32);
+    }
     SetTimerMode(timer, 0);
     SetTimerCompare(timer, clk[0]);
     SetTimerCounter(timer, 0);

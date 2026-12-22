@@ -10603,8 +10603,7 @@ void snd989_export52(u32 handle)
    is claimed (export 88, retried after a short busy loop for as long as it takes), volume,
    pan and group are stored and the buffer is cleared. Returns the buffer, or 0 with error
    0x70 (already set up), 0x1e (bad size), 0x1f (no memory), 0x68 (no voices) or 0x67 (no SPU
-   memory).
-   [not matched: size 836 (retail 828), 100 words differ] */
+   memory). Matched in the fifty-second pass. */
 extern s32 D_1D9C0;                /* SPU bytes per channel in mode 3 */
 
 static __inline__ void free_movie_voices(void)
@@ -10649,15 +10648,17 @@ s32 snd_InitMovieSoundEx(u32 buffer_size, s32 spu_size, s32 volume, s32 pan, s32
             free_movie_voices();       /* retail writes this out in place, twice */
             return 0;
         }
-        /* NOT MATCHED (nineteenth pass): 836 bytes against 828. Everything else is retail's
-           code; retail forms the address of D_1D9C0 once, before the test, and stores and
-           reads through it (this source forms it three times). The ternary
-           D_1D9C0 = spu_size == 0 ? buffer_size * 4 : spu_size gives that address form
-           but changes the registers of the second error block (812 bytes, 143 words). */
-        if (spu_size == 0)
-            D_1D9C0 = buffer_size * 4;
-        else
-            D_1D9C0 = spu_size;
+        /* Retail forms the address of D_1D9C0 once, before the test, and stores and reads
+           through it: a block-local pointer gives that (fifty-second pass). Bytes cannot
+           tell whether Sony's source had such a pointer. */
+        {
+            s32 *bytes = &D_1D9C0;
+
+            if (spu_size == 0)
+                *bytes = buffer_size * 4;
+            else
+                *bytes = spu_size;
+        }
         movie_spu_address = func_0ED70(D_1D9C0 * 2);
         if (movie_spu_address == 0) {
             func_020E8(0x67, D_1D9C0 * 2, 0, 0, 0);
@@ -10675,10 +10676,11 @@ s32 snd_InitMovieSoundEx(u32 buffer_size, s32 spu_size, s32 volume, s32 pan, s32
             ;
     }
     sceSdSetTransIntrHandler(movie_dma_channel, 0, 0);
+    /* D_1D9EC cleared after the group (the order of the three hoisted address loads) */
     D_1D9C8 = (volume * 127) >> 10;
-    D_1D9EC = 0;
     D_1D9CC = pan;
     D_1D9D0 = group;
+    D_1D9EC = 0;
     func_0ACAC();
     D_1D9DC = 0;
     D_1E53C[0] = 0;
@@ -11912,7 +11914,7 @@ s32 func_0254C(Lfo *lfo)
      D_1D9EC), dry output on, and its volume: one voice with both sides for mono, or left on
      the first voice and right on the second for stereo. Both are then keyed on (export 90).
    D_1D9DC becomes 1: movie audio is playing.
-   [not matched: size 1144 (retail 1152), 246 words differ] */
+   [not matched: size 1140 (retail 1152), 217 words differ] */
 extern s32 D_1D9E8;                /* sample rate of ADPCM movie audio */
 
 void snd_StartMovieSoundEx(s32 buffer, s32 size, s32 start, s32 rate, s32 channels)
@@ -11930,8 +11932,8 @@ void snd_StartMovieSoundEx(s32 buffer, s32 size, s32 start, s32 rate, s32 channe
     if (D_1D9E0 != 3) {
         sceSdBlockTrans(movie_dma_channel, 0x13, buffer, size, start);
         nested = CpuSuspendIntr(&state);
-        sceSdSetParam((u16)movie_dma_channel | 0xF80, func_1AE88(D_1E53C[0], (s8)D_1D9D0));
-        sceSdSetParam((u16)movie_dma_channel | 0x1080, func_1AE88(D_1E53C[1], (s8)D_1D9D0));
+        sceSdSetParam((u16)movie_dma_channel | 0xF80, func_1AE88(D_1E53C[0], D_1D9D0));
+        sceSdSetParam((u16)movie_dma_channel | 0x1080, func_1AE88(D_1E53C[1], D_1D9D0));
         sceSdSetParam((u16)movie_dma_channel | 0x800, sceSdGetParam((u16)movie_dma_channel | 0x800) | 0xC0);
         if (nested == 0)
             CpuResumeIntr(state);
@@ -11946,31 +11948,31 @@ void snd_StartMovieSoundEx(s32 buffer, s32 size, s32 start, s32 rate, s32 channe
     id = core | (number * 2);
     sceSdSetParam(id | 0x300, 0x000F);
     sceSdSetParam(id | 0x400, 0x1FC0);
-    sceSdSetParam(id | 0x200, (rate << 12) / 48000);
+    sceSdSetParam(id | 0x200, ((u32)rate << 12) / 48000);
     sceSdSetAddr(id | 0x2040, movie_spu_address + D_1D9EC);
     sw = (core | 0x1800) & 0xFFFF;
     sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
     sw = (core | 0x1A00) & 0xFFFF;
     sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
-    sceSdSetParam(id, (u16)func_1AE88(D_1E53C[0], (s8)D_1D9D0) >> 1);
+    sceSdSetParam(id, (u16)func_1AE88(D_1E53C[0], D_1D9D0) >> 1);
     if (channels >= 2)
         sceSdSetParam(id | 0x100, 0);
     else
-        sceSdSetParam(id | 0x100, (u16)func_1AE88(D_1E53C[1], (s8)D_1D9D0) >> 1);
+        sceSdSetParam(id | 0x100, (u16)func_1AE88(D_1E53C[1], D_1D9D0) >> 1);
     if (channels >= 2) {
         core = movie_voices[1] / 24;
         number = movie_voices[1] % 24;
         id = core | (number * 2);
         sceSdSetParam(id | 0x300, 0x000F);
         sceSdSetParam(id | 0x400, 0x1FC0);
-        sceSdSetParam(id | 0x200, (rate << 12) / 48000);
+        sceSdSetParam(id | 0x200, ((u32)rate << 12) / 48000);
         sceSdSetAddr(id | 0x2040, movie_spu_address + D_1D9C0 + D_1D9EC);
         sw = (core | 0x1800) & 0xFFFF;
         sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
         sw = (core | 0x1A00) & 0xFFFF;
         sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
         sceSdSetParam(id, 0);
-        sceSdSetParam(id | 0x100, (u16)func_1AE88(D_1E53C[1], (s8)D_1D9D0) >> 1);
+        sceSdSetParam(id | 0x100, (u16)func_1AE88(D_1E53C[1], D_1D9D0) >> 1);
         snd989_export90(core, number, 0);
     }
     snd989_export90(movie_voices[0] / 24, movie_voices[0] % 24, 0);

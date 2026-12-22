@@ -7,9 +7,10 @@
  *
  * Begun in the thirty-seventh pass; the thirty-eighth wrote everything else except
  * func_01A14 (the loader for access modes 2 and 4, written and matched in the fortieth)
- * and func_02E60 (hand-written assembler: syscall 12). Seven functions are
- * written but NOT MATCHED (each says why): func_01188, func_01444, func_0173C,
- * func_025E8, func_026F0, func_02BE0, func_02CDC (func_01904 was matched in the fortieth).
+ * and func_02E60 (hand-written assembler: syscall 12). Four functions are
+ * written but NOT MATCHED (each says why): func_01188, func_01444, func_025E8,
+ * func_02CDC (func_01904 was matched in the fortieth, func_026F0 in the fifty-fourth,
+ * func_0173C in the fifty-fifth).
  *
  * Toolchain, found by matching (thirty-seventh pass): IOP GCC 2.8.1 cc1 -O2 -G0 (no
  * -msoft-float) and iop-as -g, as the other Sony kernel modules.
@@ -1129,24 +1130,19 @@ s32 func_01444(Module *m, s32 command, s32 caller, s32 arglen, const char *args,
 
 /* 0x0173c: takes a module out (UnloadModule): -211 unless removable (0x10) or never started
    (state 1), -210 unless state 1, 6 or 7. */
-/* NOT MATCHED: retail tests the state as a switch would (copies it, range test 6-7, then
-   1: 58 words); the switch below gives a different decision tree (62 words) and the if
-   form (V == 1 in scratch38) is one copy short (57 words). */
+/* The state is kept in a u16 copy (newflags is a u16): that copy is retail's `move v1,v0`,
+   and the compiler folds the 6 / 7 pair into one range test. `(s >= 6 && s <= 7) || s == 1`
+   gives the same bytes. The positive condition around the body, with -210 after it, is
+   the guard shape of the fifty-fourth pass. */
 s32 func_0173C(Module *m)
 {
     s32 state;
-    s32 s;
+    u16 s;
 
     if ((m->newflags & 0x10) == 0 && (m->newflags & 0xf) != 1)
         return -211;
-    switch (m->newflags & 0xf) {
-    case 1:
-    case 6:
-    case 7:
-        break;
-    default:
-        return -210;
-    }
+    s = m->newflags & 0xf;
+    if (s == 6 || s == 7 || s == 1) {
     CpuSuspendIntr(&state);
     UnLinkLibraryEntries((void *)m->text_start, m->text_size);
     if (m->newflags & 0x40) {
@@ -1157,6 +1153,8 @@ s32 func_0173C(Module *m)
     func_0288C(m, m->newflags);
     CpuResumeIntr(state);
     return 0;
+    }
+    return -210;
 }
 
 /* 0x01824, export 15: 0 for a path (after leading blanks) on "rom", "host", "cdrom" or

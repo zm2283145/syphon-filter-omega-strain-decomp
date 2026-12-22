@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, fifty-fourth pass (CDVDMAN 129 -> 131 of 142, DNAS280 CDVDMAN 136 -> 138 of 150 and MODLOAD 62 -> 63 of 69 matched linked: `sceCdStandby`, `sceCdGetReadPos`, `func_026F0`, from three shared causes (a range test written as two nested ifs; a guard written as the positive condition around the body with one return after it; a failure written as one block with if / else for the error code and one return, success leaving for the shared return); USBD `func_05728` matches in scratch only with a dead loop after the walk (not installed: a decision); MODLOAD `func_0173C` 58 -> 6, CDVDMAN `func_0287C` 33 -> 31, FILEIO `func_00328` to retail's size (22 words) in scratch, not installed; the other twenty-six counts unchanged; no shared tool changed; see "Fifty-fourth pass").
+Last updated: 2026-12-22, fifty-fifth pass (MODLOAD 63 -> 64 of 69 matched linked: `func_0173C`, from a new shared cause (a u16 local copy of a u16 field, which gives retail's copy and lets the compiler fold the 6 / 7 pair into one range test); USBD `func_05728` recorded as matching unlinked only with a dead loop, not counted; no other function closer enough to install; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-fifth pass").
+Fifty-fourth pass (CDVDMAN 129 -> 131 of 142, DNAS280 CDVDMAN 136 -> 138 of 150 and MODLOAD 62 -> 63 of 69 matched linked: `sceCdStandby`, `sceCdGetReadPos`, `func_026F0`, from three shared causes (a range test written as two nested ifs; a guard written as the positive condition around the body with one return after it; a failure written as one block with if / else for the error code and one return, success leaving for the shared return); USBD `func_05728` matches in scratch only with a dead loop after the walk (not installed: a decision); MODLOAD `func_0173C` 58 -> 6, CDVDMAN `func_0287C` 33 -> 31, FILEIO `func_00328` to retail's size (22 words) in scratch, not installed; the other twenty-six counts unchanged; no shared tool changed; see "Fifty-fourth pass").
 Fifty-third pass (989NOMID 496 -> 497 of 521 matched linked: `snd_StartMovieSoundEx`, from a goto to the shared tail, a variable of its own for the second voice's id and core / number set again for the last call; 989NOMID `grain40_ADD_REGISTER` 15 -> 13 and `func_0EE48` 28 -> 27 words in scratch, not installed; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-third pass").
 Fifty-second pass (989NOMID 495 -> 496 of 521 matched linked: `snd_InitMovieSoundEx`; USBD `func_03678` (17 words), SYSMEM `func_00580` (retail's size and layout), LOADCORE `func_00030` (90 words) and 989NOMID `snd_StartMovieSoundEx` installed closer, NOT MATCHED; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-second pass").
 Fifty-first pass (THREADMAN 131 -> 132 of 139 matched linked: the
@@ -528,7 +529,7 @@ hand-written source.
 | SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 37 (matched linked) | 1 | see note | see note |
 | THREADMAN | Multi_Thread_Manager (IOPRP280 = DNAS280) | 139 | 132 (matched linked) | 4 | see note | see note |
 | IOMAN | IO/File_Manager (IOPRP280 = DNAS280) | 45 | 45 (matched linked) | 0 | see note | see note |
-| MODLOAD | Moldule_File_loader (IOPRP280 = DNAS280) | 69 | 63 (matched linked) | 5 | see note | see note |
+| MODLOAD | Moldule_File_loader (IOPRP280 = DNAS280) | 69 | 64 (matched linked) | 4 | see note | see note |
 | FILEIO | FILEIO_service (IOPRP280 = DNAS280) | 52 | 50 (matched linked) | 2 | see note | see note |
 | LOADFILE | LoadModuleByEE (IOPRP280 = DNAS280) | 32 | 32 (matched linked) | 0 | see note | see note |
 | TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 29 (matched linked) | 2 | see note | see note |
@@ -2942,7 +2943,7 @@ except EESYNC):
       for StopModule on the calling module itself; the entry is called with argc negative
       and argv[0] "other" (StopModule) or "self"; only a result with low bits 1 stops it
       (result 0), everything else leaves it running (-209).
-    - Unload [unmatched C: `func_0173C`; UnloadModule, SelfUnloadModule matched]: -211
+    - Unload [matched (fifty-fifth pass): `func_0173C`, UnloadModule, SelfUnloadModule]: -211
       unless removable or never started, -210 unless never started or stopped; flag 0x40
       (SetModuleFlags) fills the text with 'M' and data and bss with 0xff; the memory is
       freed. SelfUnloadModule stops and unloads the caller and deletes the calling thread;
@@ -7014,12 +7015,144 @@ USBD `func_05070`; SYSCLIB `prnt`; MSIFRPC `sceSifMEntryLoop`; SIFCMD `func_006E
   edit), the specs named above, logs. `tmp/t54/` deleted.
 - Snapshots: kept `drivers-20261220-1230`, `-1416` (before the first edit) and the newest
   five.
+## Fifty-fifth pass (22 December, after 3.15 p.m.)
+
+State found at the start (`build/iop_drivers/scratch55/v0.log`): all twenty-nine handed-over
+counts confirmed. Snapshot before the first edit: `drivers-20261222-1519.zip`; others at
+`-1602` and `-1611` (before the scripted status edit). Final rerun:
+`build/iop_drivers/scratch55/verify.log` (equal to `scratch54/verify.log` except the MODLOAD
+line).
+
+| Module | Matched linked | Change |
+|---|---|---|
+| MODLOAD | **64 of 69** (was 63) | `func_0173C` |
+
+**Shared cause found this pass**
+- **A u16 local copy of a u16 field.** MODLOAD `func_0173C` tests the state
+  (`m->newflags & 0xf`; newflags is a u16) through `u16 s`. That is retail's `andi v0 / move
+  v1,v0` (the copy) and lets the compiler fold the 6 / 7 pair into one `addiu -6 / sltiu 2`
+  test. With `s32 s`, or with no local at all, the copy is missing (6 words, or 228 bytes).
+  With a `u8 s` one word differs. Where a near miss shows retail copying a halfword or byte
+  value that this compiler does not copy, try a local of the field's own width.
+
+**Matched**
+- MODLOAD `func_0173C` (232 bytes; spec `scratch55/ml7` V20, installed `ml8`):
+  `u16 s = m->newflags & 0xf; if (s == 6 || s == 7 || s == 1) { body; return 0; } return
+  -210;`. `(s >= 6 && s <= 7) || s == 1` (V22) gives the same bytes; the bytes cannot tell
+  the two apart. The header comment's list of unmatched functions was also corrected (see
+  Corrections).
+
+**Matches unlinked only with a dead loop; not counted**
+- USBD `func_05728`: as decided by the orchestrator, the `if (0) for (;;);` form
+  (`scratch54/ub3` V7) is padding under this project's rules and was not installed. No new
+  cause for a plain form appeared this pass.
+
+**Tried, not installed (fixed budget; specs in `scratch55/`)**
+- MODLOAD `func_0173C` before the match (`ml6`): s set before the -211 test and used in
+  both tests (224 bytes); `u32 s` with `s - 6 < 2 || s == 1` (228 bytes); `u16 s` with
+  `s == 1 || s == 6 || s == 7` (6 words, as V3); `s == 1 || (s >= 6 && s <= 7)` and the
+  reverse (228 bytes); switches with the body inside the case, on the expression or on a
+  copy (248 bytes). `ml7`: `u8 s` (V21, V23: 1 word); s32 s with the range on the
+  expression (228); a GNU case range `case 6 ... 7:` (248).
+- FILEIO `func_00328` (`fi2`, `fi3`, from the 22-word form): `for (i = 0 ...)`, `u32 r`,
+  `s32 i`, `if (r)`, `if ((r = FreeSysMemory(buf)) != 0)` (22 words each); a goto to the
+  resume call (260 bytes); r as the loop index (`for (; r < buffer_max; r++)`: 272 bytes,
+  or 264 with the `if (r == 0)` block). Left: retail tests the loop entry against
+  FreeSysMemory's result register (`sltu v0,a1,v1`), so the compiler there did not use what
+  the branch on r tells it; here it does, whatever the form.
+- CDVDMAN `func_0287C` (`io3`): 0x630d / 0x630e's result as `if (...) result = -5; else
+  result = 0;` (33 words, as before) or `result = -5; if (ok) result = 0;` (480 bytes).
+  The `io2` V3 form (31 words) is still the closest.
+- USBD `func_05070` (`ub5`; it had been written in an earlier pass with a NOT MATCHED note,
+  56 words): `u8`, `u16` or `u32 length` (484, 476 and 448 bytes); `u32 size` (56 words, no
+  change). Left: retail copies the length into v1 before the jump table (`move v1,s6`) and
+  subtracts 9 from that copy; the record and the report size swap s0 / s1.
+- SYSCLIB `prnt` (`sl1`): fieldsz or cp declared first, last or both first (78 words, no
+  change). Declaration order does not decide the two exchanged pairs.
+- MSIFRPC `sceSifMEntryLoop` (`mr1`): the walk through a local `MRpcData *data =
+  &rpc_data`, through `sceSifMServeEntry **head = &rpc_data.entries`, or with `last =
+  rpc_data.entries` before the test (9 words each, no change).
+- SIFCMD `func_00A74` (`sc2`-`sc4`): `pid = 1` set again in the wrap case, the increment as
+  `(pid = ++rpc->pid) == 1`, `rpc->pid++; pid = rpc->pid`, the test on `rpc->pid`,
+  `rpc->pid = pid + 1`, `u32 pid` (27 words each); the packet store in each branch, with the
+  constant 1 in the wrap branch (26 words, same size); `++pid` on a copy with a store in
+  each branch (204 bytes). Left: retail sets the id register to 1 again (`li v1,1`) in the
+  wrap case, where it already holds 1. This compiler drops that.
+- SIFCMD `func_006E8` (`sc5`): the guard as the positive condition around the copy (59
+  words); `(size + 3) >> 2` (304 bytes); the copy loop counting down from n (304 bytes).
+- MODLOAD `func_01188` (2 words; `ml9`-`ml11`): the counting loop as a `for`, `&args[arglen]`,
+  `(u32)` compares (2 words each); `p - args < arglen` (688 bytes); `argc = 1` before
+  `p = args` (4); `p = args` before the -206 test or before the $gp read (704 bytes, 14
+  words); the guard as the positive condition around the whole body (704 bytes). Left:
+  retail forms the loop's end from p's register after `p = args`, this compiler from args.
+- CDVDMAN `func_01254` (2 words): no source tried. From retail's code at 0x13b4 it is now
+  clear that the branch into the bit loop has an empty delay slot in retail because the
+  compiler there did not fill it from the branch target (here it copies the loop's first
+  test `sltu v0,s2,a0` into the slot and branches to 0x14b0). That points to how the
+  compiler predicts the branch, not to the instructions.
+- CDVDMAN `func_0609C` (15 words): no new form tried. Retail sets `a1 = 0` for
+  `dmac_ch_set_chcr` in the call's delay slot after the record copy; here it is set before
+  the copy.
+- LOADCORE `UnLinkLibraryEntries` (`lc1`, `lc3`): the client test as two nested ifs, the
+  outer walk as a while loop, start / end assigned after their declarations (15 words each);
+  end computed first from `addr` (19). The start / end / next rotation of s2-s4 is unchanged.
+- 989NOMID `func_0A0C0` (`na1`): the walk with `next` read in the loop test, as an empty
+  `for`, or with a trailing `prev` (244-252 bytes, 20 words). The forty-ninth pass's form (6
+  words) is still the closest.
+- 989NOMID `grain40_ADD_REGISTER` (`na2`): `value = grain[0] + *reg` (15), `s16 value`
+  (112 bytes), value declared first (15); `value = *reg; value += grain[0];` 14 words (from
+  15; the base / sum registers are left). Not installed.
+- TIMEMANI `AllocHardTimer`: read only. Retail puts `t - timers` in a2, which held &timers;
+  that suggests the loop counter (a0) is still live there in retail. No source tried.
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed. MODLOAD's unload (`func_0173C`) is now byte-verified: -211
+unless removable (0x10) or never started (state 1), -210 unless state 1, 6 or 7. The
+fact's tag in "RPC facts for the port" changed from unmatched to matched.
+
+### Corrections
+
+- MODLOAD `func_0173C`: the reading "retail tests the state as a switch would" (thirty-eighth
+  pass; repeated in the fifty-fourth) is replaced. The state is a u16 local tested with
+  `==` (or as a range) inside a positive guard. The copy is the u16 local, not a switch's
+  index copy.
+- `modload.c`'s header listed seven unmatched functions, including `func_026F0` and
+  `func_02BE0`, which were matched in earlier passes. It now lists the four still unmatched.
+- The work order listed USBD `func_05070` as not started. It had been written earlier,
+  with a NOT MATCHED note (56 words). This pass tried types only.
+- The fifty-fourth pass's "Next step" item 2 called 989NOMID's `snd_PlaySoundByNameVolPanPMPB`
+  a 6-word residue (from the forty-ninth pass). It has been exact since the fiftieth pass.
+  989NOMID's 24 unmatched functions, by words: `func_0A0C0` 6, `snd989_export5` 7,
+  `grain40_ADD_REGISTER` 15, `snd989_export58` 19, `func_0EE48` 28, `cmd077` 35, then
+  `func_0254C` and the large stream functions (110 words or more).
+
+### Not started this pass
+
+MODLOAD `func_01444`, `func_025E8`, `func_02CDC` (diff read only); FILEIO `func_00744`;
+LOADCORE `func_00030`, `ProbeExecutableObject`, `ApplyElfRelSection`; CDVDMAN `sceCdInit`,
+`func_076A8`, `sceCdRV`, `sceCdDiskReady`, `func_02A54`; 989NOMID's other 21 (beyond
+`func_0A0C0`, `grain40_ADD_REGISTER` and the list above).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed. The 989NOMID
+  step of `verify_all.sh` rewrote the 989NOMID row of "Audio modules" (497, unchanged) and
+  `mark_unmatched.py` the unmatched notes.
+- Source installed (copied to `.new`, then renamed, after the linked check of that exact
+  file): `iop_drivers/MODLOAD/modload.c` (MD5 d75af56ed31a61b1d4c49d39e6ee278b).
+- Scratch `build/iop_drivers/scratch55/`: the 54th pass helpers pointed at scratch55 /
+  `tmp/t55`, the specs named above, `none` (an empty spec for a baseline diff), `st55.py`
+  (this status edit), logs. `tmp/t55/` deleted; the empty `tmp/t53/` removed.
+- No WSL launch hung this pass. Every job went through `bg.sh` called synchronously.
+- Snapshots: kept `drivers-20261220-1230`, `-1519` (before the first edit) and the newest
+  five.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch54/verify.log` (MODLOAD changed in the fifty-fourth pass).
+Counts are matched linked from `scratch55/verify.log` (MODLOAD changed in the fifty-fifth pass).
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -7031,7 +7164,7 @@ Counts are matched linked from `scratch54/verify.log` (MODLOAD changed in the fi
 | SIFCMD | 45 / 48 | 83, 84 (commands, RPC packets) | `func_006E8` (27 words, registers), `func_00A74` (8-word form: old / new value registers), `func_00D18` (registers) |
 | THREADMAN | 132 / 139 | 87, 89 (thread id, unsupported calls, scheduling, waits, alarms) | 4 written NOT MATCHED: SetEventFlag (56 words; retail's tail in `scratch51/se3` V2, left t's register), GetThreadStackFreeSize (10 words), `func_064D8`, `func_06514`; 3 assembler |
 | TIMEMANI | 29 / 31 | 79 | `AllocHardTimer` (1 register); the -1 stub (assembler) |
-| MODLOAD | 63 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 5 written NOT MATCHED (`func_01188`, `func_01444` (12 words, two registers), `func_0173C` (6 words in `scratch54/ml4` V3: the state's copy), `func_025E8`, `func_02CDC`); `func_02E60` assembler |
+| MODLOAD | 64 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 4 written NOT MATCHED (`func_01188` (2 words: the loop end's register), `func_01444` (12 words, two registers), `func_025E8`, `func_02CDC`); `func_02E60` assembler |
 | IOMAN | 45 / 45 | 82 | - |
 | ROMDRV | 15 / 15 | 76 | - |
 | STDIO | 15 / 15 | 77 | - |
@@ -7092,7 +7225,28 @@ yet. LGAUD is different: its delay slots do show assembler swaps, so it was not 
 
 ## Next step
 
-Counts after the fifty-fourth pass (`build/iop_drivers/scratch54/verify.log`): CDVDMAN
+Counts after the fifty-fifth pass (`build/iop_drivers/scratch55/verify.log`): MODLOAD
+**64/69**, the twenty-eight others unchanged (989NOMID 497/521, DBCMAN 74/76, DS2U_S1 47/47,
+MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB
+24/24, USBD 113/120, CDVDFSV 43/47, CDVDMAN 131/142, DNAS280 CDVDMAN 138/150, DNAS280 CDVDFSV
+46/50, EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 20/21, SYSMEM
+18/20, TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45, SYSCLIB 41/47, SIFCMD
+45/48, FILEIO 50/52, LOADCORE 40/54, THREADMAN 132/139, LGAUD 17/129 counted). Next:
+1. The fifty-fifth pass's cause (a local of the field's own width, u16 or u8, where retail
+   copies a halfword or byte value) on the near misses where retail has a `move` copy of a
+   loaded or masked value that this compiler does not make: USBD `func_05070` (the length
+   copy before the jump table: try a u8 / u16 copy beside an s32 length), 989NOMID
+   `grain40_ADD_REGISTER`, MC2_S1 `func_00764`, DBCMAN `func_0153C`.
+2. The two 2-word residues: MODLOAD `func_01188` (the loop end formed from p, not args) and
+   CDVDMAN `func_01254` (the empty delay slot: how the branch is predicted, so try the
+   condition's sense and the arms' order around the bit loop). Then TIMEMANI
+   `AllocHardTimer` (retail seems to keep the loop counter live into the found block).
+3. USBD `func_05728`: matches unlinked only with a dead loop, so it is not counted. Look for
+   a plain form only if a new cause appears.
+4. Not started: MODLOAD `func_01444` / `func_025E8` / `func_02CDC`, FILEIO `func_00744`,
+   LOADCORE's three large ones, CDVDMAN `sceCdInit` / `func_076A8` / `sceCdRV` /
+   `sceCdDiskReady` / `func_02A54`, 989NOMID's other 21 (smallest: `snd989_export5` 7,
+   `snd989_export58` 19, `func_0EE48` 28, `cmd077` 35 words).Counts after the fifty-fourth pass (`build/iop_drivers/scratch54/verify.log`): CDVDMAN
 **131/142**, DNAS280 CDVDMAN **138/150**, MODLOAD **63/69**, the twenty-six others unchanged
 (989NOMID 497/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in
 the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD 113/120, CDVDFSV 43/47, DNAS280

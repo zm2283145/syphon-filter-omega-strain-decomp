@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## ska parts joined (claude-merge-7)
+
+Libs/SFOLib/Source/ska: 4 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## gameCamera parts joined (claude-merge-7)
 
 SFOGame/Source/gameCamera: 6 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

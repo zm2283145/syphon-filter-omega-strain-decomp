@@ -120,6 +120,7 @@
 | SFOGame_Source_GuiNetContacts | 268 | 205 | 63 | 498 | 230 |
 | SFOGame_Source_GuiLobbyScreen | 268 | 206 | 62 | 495 | 227 |
 | SFOGame_Source_gameCamera (3) | 268 | 206 | 62 | 491 | 223 |
+| Libs_SFOLib_Source_ska | 268 | 206 | 62 | 488 | 220 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -134,7 +135,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 115 | 37 | 316 |
-| SFOLib | 77 | 23 | 156 |
+| SFOLib | 77 | 23 | 153 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -146,8 +147,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | 2 | 24 |
 | 3 | 14 |
 | 4–5 | 12 |
-| 6–9 | 6 |
-| 10 or more | 6 |
+| 6–9 | 7 |
+| 10 or more | 5 |
 
 ## Still split
 
@@ -157,8 +158,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/humanAnimData` | 7 | 23 |
 | `SFOGame/Source/npc` | 15 | 17 |
 | `SFOGame/Source/game` | 28 | 13 |
-| `Libs/SFOLib/Source/ska` | 18 | 11 |
 | `SFOGame/Source/GameGOBJ` | 17 | 10 |
+| `Libs/SFOLib/Source/ska` | 18 | 8 |
 | `SFOGame/Source/gameCamera` | 7 | 8 |
 | `SFOGame/Source/GuiSlideShow` | 2 | 8 |
 | `SFOGame/Source/scriptUtils` | 12 | 8 |
@@ -552,10 +553,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/Libs/SFOLib/Source/ska_2.c`
 - `src/Libs/SFOLib/Source/ska_3.c`
 - `src/Libs/SFOLib/Source/ska_37.c`
-- `src/Libs/SFOLib/Source/ska_18.c`
-- `src/Libs/SFOLib/Source/ska_10.c`
 - `src/Libs/SFOLib/Source/ska_5.c`
-- `src/Libs/SFOLib/Source/ska_6.c`
 - `src/Libs/SFOLib/Source/ska_7.c`
 - `src/Libs/SFOLib/Source/ska_8.c`
 

@@ -753,7 +753,6 @@
   "Libs/SFOLib/Source/collision_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/keyframe": "cwps2-3.0b38",
   "Libs/SFOLib/Source/nellymoser_wrapper": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/ska_18": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_7": "cwps2-3.0b38",
   "SFOGame/Source/human_19": "cwps2-3.0b38",
   "SFOGame/Source/human_26": "cwps2-3.0b38",
@@ -1032,7 +1031,6 @@
   "SFOGame/Source/human_8": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_4": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/ska_10": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiTextEditWidget_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiArrayWidget": "cwps2-3.0b38",
   "Libs/SFOLib/Source/gobj": "cwps2-3.0b38",
@@ -1083,7 +1081,6 @@
   "SFOGame/Source/GuiScoresEquip_2": "cwps2-3.0b38",
   "Libs/989snd/ee/989snd_2": "cwps2-3.0b38",
   "SFOGame/Source/game_7": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/ska_6": "cwps2-3.0b38",
   "SFOGame/Source/player_2": "cwps2-3.0b38",
   "SFOGame/Source/game_8": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_6": "cwps2-3.0b38",
@@ -1215,7 +1212,6 @@
   "Libs/SFOLib/Source/ska": "cwps2-3.0b50",
   "Libs/SFOLib/Source/ska_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_7": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
@@ -1451,5 +1447,6 @@
   "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
   "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_4": "cwps2-3.0b38"
+  "SFOGame/Source/gameCamera_4": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38"
 }

@@ -7173,6 +7173,24 @@
    "size": 120
   },
   {
+   "symbol": "__dt__16SkaClip_003B3B20Fv",
+   "unit": "Libs/SFOLib/Source/ska_5",
+   "region_address": "0x003D7AA0",
+   "size": 92
+  },
+  {
+   "symbol": "__dt__16SkaClip_003B43C0Fv",
+   "unit": "Libs/SFOLib/Source/ska_5",
+   "region_address": "0x003D7AA0",
+   "size": 92
+  },
+  {
+   "symbol": "__dt__17ClipBase_003B3B20Fv",
+   "unit": "Libs/SFOLib/Source/ska_5",
+   "region_address": "0x001F31F0",
+   "size": 76
+  },
+  {
    "symbol": "__dt__8Str_5580Fv",
    "unit": "Libs/SFOLib/Source/ska_5",
    "region_address": "0x00138810",
@@ -15154,10 +15172,38 @@
    "align": 8
   },
   {
+   "region_address": "0x004CC590",
+   "size": 29,
+   "unit": "Libs/SFOLib/Source/ska_5",
+   "owner": "std_vector_imp_cSkaAnimAnchorListEntry_do_assign",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC5B0",
+   "size": 21,
+   "unit": "Libs/SFOLib/Source/ska_5",
+   "owner": "std_vector_imp_cSkaSwitchItem_init",
+   "align": 16
+  },
+  {
+   "region_address": "0x004CC610",
+   "size": 30,
+   "unit": "Libs/SFOLib/Source/ska_5",
+   "owner": "std_vector_imp_cString4_reserve",
+   "align": 16
+  },
+  {
    "region_address": "0x004CC770",
    "size": 8,
    "unit": "Libs/SFOLib/Source/ska_3",
    "owner": "cSkaParams_StartTransPlayback",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CC790",
+   "size": 7,
+   "unit": "Libs/SFOLib/Source/ska_5",
+   "owner": "cSkaAnimEventMessage_Clone",
    "align": 8
   },
   {

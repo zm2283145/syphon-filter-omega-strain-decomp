@@ -3082,31 +3082,6 @@
       "D_004E1560"
     ]
   },
-  "SFOGame/Source/path_4": {
-    "merge_data/d_0048A000": [
-      "dat_0048A000"
-    ],
-    "merge_data/d_0049C220": [
-      "D_0049C220",
-      "D_0049C230"
-    ],
-    "merge_data/d_0049C240": [
-      "D_0049C240"
-    ],
-    "merge_data/d_0049C250": [
-      "@1132"
-    ],
-    "merge_data/d_004D9700": [
-      "D_004D9700",
-      "D_004D9710"
-    ],
-    "merge_data/d_004D9720": [
-      "D_004D9720",
-      "D_004D9730",
-      "D_004D9740",
-      "D_004D9750"
-    ]
-  },
   "SFOGame/Source/gameCamera": {
     "merge_data/d_0048A168": [
       "dat_0048A168"
@@ -4708,6 +4683,31 @@
     ],
     "merge_data/d_004BDE48": [
       "@2268"
+    ]
+  },
+  "SFOGame/Source/path_2": {
+    "merge_data/d_0048A000": [
+      "dat_0048A000"
+    ],
+    "merge_data/d_0049C220": [
+      "D_0049C220",
+      "D_0049C230"
+    ],
+    "merge_data/d_0049C240": [
+      "D_0049C240"
+    ],
+    "merge_data/d_0049C250": [
+      "@4136"
+    ],
+    "merge_data/d_004D9700": [
+      "D_004D9700",
+      "D_004D9710"
+    ],
+    "merge_data/d_004D9720": [
+      "D_004D9720",
+      "D_004D9730",
+      "D_004D9740",
+      "D_004D9750"
     ]
   }
 }

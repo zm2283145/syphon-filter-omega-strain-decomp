@@ -1037,7 +1037,6 @@
   "lib/medius/medius_112": "ee-gcc2.96",
   "Libs/SFOLib/Source/animtexman": "cwps2-3.0b38",
   "SFOGame/Source/game_9": "cwps2-3.0b38",
-  "SFOGame/Source/path_3": "cwps2-3.0b38",
   "SFOGame/Source/human_8": "cwps2-3.0b38",
   "SFOGame/Source/GameGOBJ_4": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_2": "cwps2-3.0b38",
@@ -1200,7 +1199,6 @@
   "SFOGame/Source/Node": "cwps2-3.0b38",
   "SFOGame/Source/scriptUtils_6": "cwps2-3.0b38",
   "SFOGame/Source/GuiSubTitleDisplay": "cwps2-3.0b38",
-  "SFOGame/Source/path_4": "cwps2-3.0b38",
   "SFOGame/Source/map": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent": "cwps2-3.0b38",
@@ -1463,5 +1461,6 @@
   "lib/libc/libc_13": "ee-gcc2.96-G0",
   "Libs/SFOLib/Source/NetObjectMgr": "cwps2-3.0b38",
   "SFOGame/Source/ai_2": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/character": "cwps2-3.0b50"
+  "Libs/SFOLib/Source/character": "cwps2-3.0b50",
+  "SFOGame/Source/path_2": "cwps2-3.0b38"
 }

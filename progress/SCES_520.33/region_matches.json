@@ -5326,7 +5326,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/path_4",
+   "unit": "SFOGame/Source/path_2",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7437,7 +7437,7 @@
   {
    "region_address": "0x004A3660",
    "size": 8,
-   "unit": "SFOGame/Source/path_4",
+   "unit": "SFOGame/Source/path_2",
    "owner": "cPathMessage_Clone",
    "align": 8
   },

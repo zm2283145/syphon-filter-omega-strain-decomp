@@ -1,6 +1,11 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-21, thirty-sixth pass (FILEIO hand-written, checked linked and added
+Last updated: 2026-12-21, thirty-seventh pass (LOADCORE written in full, MODLOAD and
+THREADMAN begun; all three checked linked and added to `verify_all.sh`: LOADCORE 39 of
+54, MODLOAD 18 of 69, THREADMAN 26 of 139; LOADCORE's first list entry split into the
+assembler entry and the C start (denominator 54); RPC fact 87 new; "Kernel modules
+summary" added; the twenty-five earlier counts unchanged; no shared tool changed; see
+"Thirty-seventh pass"). Thirty-sixth pass (FILEIO hand-written, checked linked and added
 to `verify_all.sh`: FILEIO 50 of 52; RPC fact 86 new (FILEIO's services, function numbers
 and packet layouts); `link_module.py` changed once (jump-table address loaded with `la`),
 the twenty-four earlier counts unchanged; LOADCORE, MODLOAD, THREADMAN not started; see
@@ -425,12 +430,12 @@ hand-written source.
 | DEV9 | dev9 | 48 | 0 | 0 | 14 | 34 |
 | MSIFRPC | IOP_MSIF_rpc_interface | 21 | 19 (matched linked) | 2 | see note | see note |
 | SYSMEM | System_Memory_Manager (IOPRP280 = DNAS280) | 20 | 17 (matched linked) | 3 | see note | see note |
-| LOADCORE | Module_Manager | 53 | 0 | 0 | 16 | 37 |
+| LOADCORE | Module_Manager (IOPRP280 = DNAS280) | 54 | 39 (matched linked) | 5 | see note | see note |
 | SIFCMD | IOP_SIF_rpc_interface (IOPRP280 = DNAS280) | 48 | 43 (matched linked) | 5 | see note | see note |
 | SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 32 (matched linked) | 6 | see note | see note |
-| THREADMAN | Multi_Thread_Manager | 139 | 0 | 0 | 16 | 123 |
+| THREADMAN | Multi_Thread_Manager (IOPRP280 = DNAS280) | 139 | 26 (matched linked) | 1 | see note | see note |
 | IOMAN | IO/File_Manager (IOPRP280 = DNAS280) | 45 | 42 (matched linked) | 3 | see note | see note |
-| MODLOAD | Moldule_File_loader | 69 | 0 | 0 | 18 | 51 |
+| MODLOAD | Moldule_File_loader (IOPRP280 = DNAS280) | 69 | 18 (matched linked) | 0 | see note | see note |
 | FILEIO | FILEIO_service (IOPRP280 = DNAS280) | 52 | 50 (matched linked) | 2 | see note | see note |
 | LOADFILE | LoadModuleByEE (IOPRP280 = DNAS280) | 32 | 32 (matched linked) | 0 | see note | see note |
 | TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 29 (matched linked) | 2 | see note | see note |
@@ -454,6 +459,12 @@ hand-written source.
 | PPPOE | INET_PPPoE_driver | 41 | 0 | 0 | 2 | 39 |
 | **Total** | | **2376** | **417** | **31** | **324** | **1604** |
 
+- Note (thirty-seventh pass): rows LOADCORE, MODLOAD and THREADMAN are now hand-written
+  (`loadcore.c` in full; `modload.c` and `threadman.c` begun). LOADCORE's list has 54
+  entries since its first entry was split (assembler entry at 0, C start at 0x30); 10
+  of them are hand-written assembler, documented and not counted. THREADMAN: 3
+  assembler, 109 not written; MODLOAD: 51 not written. The machine-text columns and
+  the Total row were not recomputed.
 - Note (thirty-fifth pass): rows SYSCLIB and SIFCMD are now hand-written (`sysclib.c`,
   `sifcmd.c`). SYSCLIB's 47: 41 matched, `prnt` written and not matched, and five
   hand-written assembler routines documented in the source and not counted (the -1 stub
@@ -656,7 +667,8 @@ hand-written source.
     stored; `func_018D0` clears the device record through a pointer; `func_01A90`-style
     returns (`if (result < 0) return result; return 1;`) in `func_01CDC`.
 - LOADCORE: `FlushIcache`, `FlushDcache` and `SetCacheCtrl` are hand-written assembly that jumps
-  into KSEG1; m2c cannot express them. They need writing by hand.
+  into KSEG1; m2c cannot express them. They are documented in `loadcore.c` and not counted
+  (thirty-seventh pass), as is the entry stub at 0.
 - IOPRP280.IMG and DNAS280.IMG hold the same kernel modules; only CDVDMAN, CDVDFSV and EESYNC
   differ, so those three have a second `DNAS_` copy.
 - DONGLE.IRX is the game's own USB copy-protection key reader (vendor 0x064F, product 0x0BD8, SIF RPC
@@ -2714,6 +2726,64 @@ except EESYNC):
       QueryBlockSize(+0); others print "sce_iopmem: unrecognized code %x" and answer what
       the last call left there.
 
+87. **LOADCORE, MODLOAD, THREADMAN** [thirty-seventh pass; each line tagged; the same
+    modules in IOPRP280 and DNAS280; field names ours or ps2sdk's, offsets from the code].
+    - LOADCORE export tables [matched]: word 0 is 0x41c00000 until registered;
+      RegisterLibraryEntries -214 for a null or unmarked table; a table with the same name
+      and major version already there: -212 unless the new minor version is higher, then
+      the old table's unlocked import tables move to the new one; every waiting import
+      table of that name and major version is linked; the table goes to the head of the
+      list. RegisterNonAutoLinkEntries: never linked by LinkLibraryEntries.
+      ReleaseLibraryEntries: -213 not registered, -215 while import tables are linked.
+      SetRebootTimeLibraryHandlingMode: bits 1-2 of the table's flags; -213 for a table
+      that is neither registered nor marked, -214 for null. QueryLibraryEntryTable returns
+      the export function array of the table an import table would link to.
+    - LOADCORE import tables [matched: validation `func_010A0`, `func_01138`, unlink
+      `func_01050`; unmatched C, registers only: the stub writer `func_011D8`,
+      `UnLinkLibraryEntries`]: magic 0x41e00000; stubs are "jr ra / addiu zero, zero, n";
+      linking writes "j export[n]" (or "jr ra" when the library has fewer exports);
+      flags bit 1 linked, bit 0 locked (LockLibraryClient). LinkLibraryEntries over a
+      memory range: if one table has no library, everything is unlinked again and the
+      result is -1. UnLinkLibraryEntries finds only the first client of each library in
+      the range (the walk ends at the unlinked one) - a retail quirk.
+    - LOADCORE modules [matched: RegisterModule, ReleaseModule, SearchModuleCBByAddr,
+      CopyModInfo, LoadExecutableObject; unmatched C: ProbeExecutableObject, the boot
+      `func_00030`]: the module record lies 0x30 bytes before its text; the list is sorted
+      by address; ids count from 3 (SYSMEM is 1, LOADCORE 2); an image is COFF (type 1),
+      ELF executable (3) or IRX (4, ELF type 0xff80/0xff81 with the IOPMOD program header
+      first); IRX relocations R_MIPS_16/32/26/HI16/LO16 and Sony's 250 (MHI16) are applied
+      [ApplyElfRelSection unmatched C].
+    - LOADCORE boot [unmatched C]: boot mode 4 = the low half of boot word 1; boot mode 5 =
+      the command line; the boot-mode list is at the words *(0x3f0) .. *(0x3f4) in low IOP
+      memory, at most 16 words (QueryBootMode / RegisterBootMode matched). Free memory is
+      filled with "break" words; the stack below 0xe00 under the boot's frame is kept. A
+      module whose start returns 1 is unlinked and freed; 2 makes it removable; the upper
+      bits of the result name a reboot-notify handler (phase 2). Any load failure writes
+      2 to the byte at 0x80000000 for ever (no return).
+    - LOADCORE AddRebootNotifyHandler [matched]: while booting the handler goes on the list
+      (result 1); afterwards it is called at once with (&1, 0) and its result stored
+      through the third argument (result 0).
+    - LOADCORE's interrupt hooks [matched in MODLOAD `func_00000`]: LOADCORE calls its
+      suspend / resume through a table at internals +0x20; MODLOAD's start installs its
+      own (MODLOAD 0x36f8) there for LOADCORE 2.5 and later, and into SYSMEM's internal data
+      (word 2) for SYSMEM 2.1 and later.
+    - MODLOAD [matched: start, exports 5-10, 19, 28-30; the worker `func_00E54` and the
+      load thread are NOT written]: every load / start builds a 0x38-byte request (command
+      0 load file, 1 start, 2 load from a buffer, 3 load and start; position 0 / 2 = at
+      the given address; access 1 for files, 0 for buffers; the default file-function table
+      at 0x3718) and passes it to `func_00E54`. LoadModuleWithOption: -218 for position
+      above 2, -219 for an access other than 1, 2 or 4. SetModuleFlags: -100 in an
+      interrupt, -220 for any flag but 0x40, -202 unknown id. FreeLoadMemory: -1 not a
+      block from AllocLoadMemory, -205 while modules are in it. The start creates the
+      load thread (priority 8, stack 0x1000), a semaphore and an event flag, and adds a
+      reboot-notify handler (phase 1) when boot mode 4's value is 2.
+    - THREADMAN [matched]: a thread id is (thread address << 5) | ((tag & 0x3f) << 1) | 1;
+      GetThreadId / GetThreadCurrentPriority -100 in an interrupt; DisableDispatchThread,
+      EnableDispatchThread, SuspendThread, iSuspendThread, ResumeThread, iResumeThread
+      always return -1 (not supported); CheckThreadStack returns 0 in an interrupt;
+      GetSystemTimeLow reads the system-time hardware timer; the ready queues are 128, one
+      per priority, with a 4-word bitmap.
+
 ### Where the twentieth pass stopped
 
 Final `verify_all.sh` rerun: `build/iop_audio/scratch/verify24.log` (counts in the "Next
@@ -4165,6 +4235,136 @@ LOADCORE, MODLOAD, THREADMAN (work order item 1; listings `scratch35/loadcore.d`
   update), `f1.log`, `lk1.log`, `v0.log`, `v1.log`, `verify.log`. The variant copies in
   `build/iop_drivers/tmp/t36/` were deleted.
 
+## Thirty-seventh pass (21 December, evening)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch37/v0.log`, before any
+change): exactly the twenty-five handed-over counts. Snapshot before the first edit:
+`drivers-20261221-2053.zip`. Work order item 1: LOADCORE, MODLOAD and THREADMAN begun, each
+checked linked and added to `verify_all.sh`, so all thirteen boot kernel modules are now in
+the check; LOADCORE is written in full, MODLOAD and THREADMAN only in part (see the table).
+The pass stopped there because the session had grown long. Final rerun:
+`build/iop_drivers/scratch37/verify.log`.
+
+| Module (folder) | Source | Matched linked | Not matched / not written |
+|---|---|---|---|
+| LOADCORE (`LOADCORE`) | `loadcore.c` | 39 of 54 | 5 written, NOT MATCHED: `func_00030` (the boot, 224 words: saved-register allocation), `ProbeExecutableObject` (registers, a duplicated failure block), `UnLinkLibraryEntries` (15 words, registers only), `func_011D8` (9 words, registers only), `ApplyElfRelSection` (loop invariants hoisted into more registers); 10 entries are hand-written assembler (the entry stub at 0, FlushIcache / FlushDcache / SetCacheCtrl and their KSEG1 parts) |
+| MODLOAD (`MODLOAD`) | `modload.c` | 18 of 69 | 51 not written (the load thread and loader `func_00B94` - `func_02F70`, Stop / Unload / Search / Refer / ReBootStart ...) |
+| THREADMAN (`THREADMAN`) | `threadman.c` | 26 of 139 | `func_0668C` written, NOT MATCHED (a 64-bit return); 3 hand-written assembler (`func_00474` syscall, `func_06A30`, `thbase_export48`); 109 not written |
+
+- **Toolchain**: all three as the other Sony kernel modules: IOP GCC 2.8.1 `cc1 -O2 -G0`,
+  no `-msoft-float`, `iop-as -g` (the defaults of `try_match.py` / `link_module.py`).
+  IOPRP280 and DNAS280 carry the same three (the thirty-second pass compared the hashes).
+- **LOADCORE's function list changed** (`LOADCORE.functions.txt`, module-owned; the old one
+  is `build/iop_drivers/scratch37/LOADCORE.functions.orig.txt`): the first entry
+  `0x00000 1660 func_00000` was two things: a 36-byte hand-written assembler entry (sets sp
+  from the boot record, gp, jumps to 0x30), three padding words, and the C start at 0x30.
+  It is now `0x00000 36 func_00000` (assembler, not counted) and `0x00030 1612 func_00030`.
+  LOADCORE's denominator is therefore 54, not 53 (no address or size of any other entry
+  changed).
+- **asm statements** (each commented): LOADCORE's AddRebootNotifyHandler reads `$gp`
+  (`move %0, $gp`, volatile: retail copies it first); the boot sets `$gp` before calling a
+  module entry and each reboot-notify handler (`move $gp, %0` with a "memory" clobber:
+  retail reloads memory after it).
+- **What decided matches** (IOP GCC 2.8.1), in the order found:
+  - LOADCORE: list walks over "the node whose next field is the head" written as
+    `for (p = (Library *)&lc.let_next; p->next != 0; p = p->next)` with the test on
+    `p->next` after the loop (Release / SetRebootTimeLibraryHandlingMode); in
+    RegisterLibraryEntries one variable `c` for the client walk and the waiting-list walk
+    (retail keeps it in s0 across both) and the unlocked case first; `if (id == p[2])`
+    operand order (QueryBootMode); `if (lib->clients == imp)` before `p = lib->clients`
+    (func_012A0); in ReleaseLibraryEntries the success path inside `if (lib->clients == 0)`
+    with `lib->clients = 0` first and the magic stored as a `u32` (a pointer store lets the
+    scheduler fill the call's delay slot); `if ((s32)fi->mod_info + 1 != 0)` (retail adds
+    1 and tests for 0; `!= -1` gives li / beq) in CopyModInfo and func_018A8;
+    `ph[1].memsz > ph[1].filesz` (load order); the relocation address
+    `s->offset + (u32)image` with `image` and `eh` as two variables (func_018A8); the
+    module start's boot record copied word by word, one halt loop reached by goto.
+  - MODLOAD: the thread parameter's `option` stored last; `if (m == 0) return 0;` early;
+    FreeLoadMemory with the "in use" test written as the early return (the compiler puts
+    the then-part of the other spelling last); `modid == m->id`; LoadModuleWithOption's
+    range tests on int copies of the two char fields (on the fields the compiler narrows
+    the first test to an unsigned byte load).
+  - THREADMAN: one state structure from 0x7080 to past 0x7538 (the ready queues, the
+    system-time timer at +0x41c, the heap at +0x4b4, the status flag at +0x4b8): as
+    separate variables the heap load moves above a store through a pointer in
+    func_06780, which the compiler only blocks between structure members.
+- **Readings that are choices**: LOADCORE's structure and field names follow ps2sdk's
+  `loadcore.h` from memory (lc_internals, FileInfo, ModuleInfo, iop_library_t, import
+  table); MODLOAD's LMWOoption is ps2sdk's; the request record, `ml`, `LoadMem`, THREADMAN's
+  state and thread fields are ours. Offsets are the matched code's.
+
+### Facts established (see "RPC facts for the port", 87)
+
+Fact 87 new: LOADCORE's library and import-table rules and error values, module ids, boot
+modes, reboot-notify handlers, the boot halt; MODLOAD's request entry points, their
+checks and error values, the interrupt hooks it gives LOADCORE; THREADMAN's thread id
+format and its unsupported calls. Each tagged matched / unmatched / disassembly only.
+
+### Corrections
+
+- LOADCORE `func_00000` in the function list was the entry stub and the C start together
+  (above).
+- Within the pass: LOADCORE's COFF check compares the first section header's physical
+  address (offset 8), not its virtual address; the COFF a.out header holds the module-info
+  address at +0x30 (the last cprmask word), not +0x38; the interrupt-hook table that
+  LOADCORE calls through is installed by MODLOAD (first reading: by nobody).
+- No correction to an earlier pass's reading.
+
+### Not started this pass
+
+MODLOAD's 51 and THREADMAN's 109 unwritten functions (work order item 1, rest); work order
+items 3 and 4 (no bounded tries on FILEIO, STDIO, MSIFRPC, SYSMEM, TIMEMANI, SIFMAN, IOMAN,
+SYSCLIB, SIFCMD near misses; CDVDMAN, DNAS280, 989NOMID, USBD, LIBSD).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed.
+  `build/iop_audio/scratch/verify_all.sh` gained three lines (LOADCORE, MODLOAD,
+  THREADMAN) after the FILEIO line (old copy `scratch37/verify_all.orig.sh`); the
+  twenty-five earlier counts are unchanged in `scratch37/verify.log`.
+- Module-owned list changed: `iop_drivers/LOADCORE/LOADCORE.functions.txt` (above).
+- Snapshots: `drivers-20261221-2053.zip` (before the first edit), `-2134`, `-2153` (before the
+  status update) and the final `-2154`; `-2013a`, `-2013f`, `-2019` and `-2045` removed (rule: the
+  1230 one, this pass's first, the newest five).
+- Scratch `build/iop_drivers/scratch37/`: `bg.sh`, `t.sh`, `r.sh`, `v.sh`, `cmp.py` (the
+  thirty-sixth pass's, pointed at scratch37 / `tmp/t37`), `ed.py` (guarded replacement
+  blocks), the compacted listings `loadcore.txt`, `modload.txt`, `threadman.txt`, the edit
+  specs (`e*` applied to `loadcore.c`, `a*` LOADCORE variants, `m*` MODLOAD, `t*`
+  THREADMAN, `fix1.py` / `tail1.c` the first LOADCORE rewrite, `st_*` this status update),
+  the job logs (`j*.log`, `m*.log`, `t*.log`), `v0.log` and the final `verify.log`. The
+  variant copies in `build/iop_drivers/tmp/t37/` were deleted.
+- Load: the PowerShell tool dropped twice on calls near 80-100 s; every check after that
+  ran detached (`bg.sh`) and was polled.
+
+### Kernel modules summary
+
+The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
+DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
+DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
+Counts are matched linked from `scratch37/verify.log`.
+
+| Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
+|---|---|---|---|
+| SYSMEM | 17 / 20 | 75 (allocation modes, results) | `func_00060` (10 words), `func_00AF8` (16), `func_00580` (allocator core, block order) |
+| LOADCORE | 39 / 54 | 87 | `func_00030`, `ProbeExecutableObject`, `UnLinkLibraryEntries`, `func_011D8`, `ApplyElfRelSection` (registers); 10 assembler entries |
+| EESYNC (+ DNAS280) | 4 / 4 (4 / 4) | 74 (reboot handlers; DNAS280 clears EE 0x84000-0xfffff) | - |
+| SYSCLIB | 41 / 47 | 85 | `prnt` (registers); 5 assembler routines |
+| SIFMAN | 32 / 38 | 80, 81 (DMA queue, flags, transfer calls) | `func_00544`, `sceSifSetOneDma` (tag read-back), `sceSifDmaStat`, the three channel transfers (word-count registers) |
+| SIFCMD | 43 / 48 | 83, 84 (commands, RPC packets) | module start (2 words), `func_006E8`, `func_00A74`, `func_00BF0`, `func_00D18` |
+| THREADMAN | 26 / 139 | 87 (thread id, unsupported calls) | `func_0668C` (64-bit return); 3 assembler; 109 not written |
+| TIMEMANI | 29 / 31 | 79 | `AllocHardTimer` (1 register); the -1 stub (assembler) |
+| MODLOAD | 18 / 69 | 87 (request entry points and errors) | 51 not written |
+| IOMAN | 42 / 45 | 82 | module start, `io_lseek` (1 word), `io_lseek64` |
+| ROMDRV | 15 / 15 | 76 | - |
+| STDIO | 14 / 15 | 77 | `fdgets` (1 word) |
+| LOADFILE | 32 / 32 | 78 (server 0x80000006) | - |
+| FILEIO | 50 / 52 | 86 (servers 0x80000001, 0x80000003) | `func_00328` (loop-entry test), `func_00744` (registers, stack slots) |
+
+The game's own MSIFRPC (19 / 21, facts 70-73) is not in the boot image. Of everything the EE
+talks to on the IOP's kernel side (SIFCMD's commands and RPC, FILEIO's and LOADFILE's
+servers), only SIFCMD's receive interrupt, packet allocation, answer and other-data handlers
+and FILEIO's buffer release and read are still unmatched C; their facts are tagged so.
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -4213,6 +4413,21 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-seventh pass (`build/iop_drivers/scratch37/verify.log`): the
+twenty-five of the thirty-sixth pass unchanged (989NOMID 494/521, DBCMAN 74/76, DS2U_S1
+47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47,
+CDVDMAN 124/142, DNAS280 CDVDMAN 131/150, DNAS280 CDVDFSV 44/50, EESYNC 4/4, DNAS280 EESYNC
+4/4, ROMDRV 15/15, STDIO 14/15, MSIFRPC 19/21, SYSMEM 17/20, TIMEMANI 29/31, LOADFILE 32/32,
+SIFMAN 32/38, IOMAN 42/45, SYSCLIB 41/47, SIFCMD 43/48, FILEIO 50/52) and new: LOADCORE
+**39/54**, MODLOAD **18/69**, THREADMAN **26/139**. Next, in order:
+1. MODLOAD's 51 (first `func_00E54`, the request hand-off behind every load call, and
+   the load thread `func_00B94`; then StopModule / UnloadModule / Self*, Search*,
+   ReferModuleStatus, GetModuleIdList*, ReBootStart; listing
+   `scratch37/modload.txt`), then THREADMAN's 109 (`scratch37/threadman.txt`; the state
+   structure in `threadman.c` is the start).
+2. Bounded tries on LOADCORE's five (`func_011D8` and `UnLinkLibraryEntries` are
+   registers only), THREADMAN `func_0668C`, then work order items 3-4 as below.
 
 Counts after the thirty-sixth pass (`build/iop_drivers/scratch36/verify.log`): the
 twenty-four of the thirty-fifth pass unchanged (below) and new: FILEIO **50/52**. Next, in

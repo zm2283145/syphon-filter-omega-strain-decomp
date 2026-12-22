@@ -16,7 +16,7 @@ extern int sceInetPrintf(const char *, ...);
 /* The network interface record (only the fields used so far; offsets from the code). */
 struct netif {
     struct netif *next;         /* 0x00: list of interfaces (netif_list) */
-    char pad04[0x08 - 0x04];
+    struct netif *prev;         /* 0x04 */
     char name[0x14 - 0x08];     /* 0x08: the interface's name, 9 bytes (DHCP messages print it) */
     char *module;               /* 0x14: the netdev record's module, vendor and device names */
     char *vendor;               /* 0x18 */
@@ -28,13 +28,14 @@ struct netif {
     void *priv;                 /* 0x44: the device's private pointer (control call-back) */
     int flags;                  /* 0x48: 4 = broadcast capable, 0x20 = DHCP, 0x400 = multicast capable */
     int evf;                    /* 0x4c: event flag (DHCP sets 0x20000 when the lease is lost) */
-    char pad50[0x58 - 0x50];
     struct sndq {
         struct pkt *head;
         struct pkt *tail;
-    } sndq;                     /* 0x58: the send queue (netif_enqueue) */
-    char pad60[0x68 - 0x60];
-    int (*start)(void *priv, int flags);                        /* 0x68: the driver's start call-back */
+    } rcvq;                     /* 0x50: received frames (the driver queues, netif_thread takes) */
+    struct sndq sndq;           /* 0x58: the send queue (netif_enqueue) */
+    int (*dev_start)(void *priv, int flags);                    /* 0x60: the driver's start call-back */
+    int (*dev_stop)(void *priv, int flags);                     /* 0x64: the driver's stop call-back */
+    int (*xmit)(void *priv, int flags);                         /* 0x68: the driver's send call-back */
     int (*control)(void *priv, int code, void *ptr, int len);   /* 0x6c: device control */
     u32 ip_addr;                /* 0x70 */
     u32 netmask;                /* 0x74 */
@@ -1549,7 +1550,7 @@ struct igmp_group {
 struct if_inet {
     int thid;                   /* 0x00: the interface's thread (sceInetChangeThreadPriority) */
     int id;                     /* 0x04: the interface id (sceInetGetInterfaceList) */
-    char pad08[0x0c - 0x08];
+    int unit;                   /* 0x08: the n of "eth<n>" / "ppp<n>" */
     struct igmp_group *groups;  /* 0x0c: joined multicast groups */
     char pad10[0x14 - 0x10];
     int v1_router;              /* 0x14: 1 = an IGMPv1 querier was heard */
@@ -2528,6 +2529,7 @@ struct route {
 
 /* Small data of the interface/route code (.sdata). */
 struct netif *netif_list = 0;   /* @0x1b13c netif_list */
+struct netif *netif_tail = 0;   /* @0x1b140 netif_tail */
 int netif_count = 0;            /* @0x1b144 netif_count: interfaces in netif_list */
 struct route *route_list = 0;   /* @0x1b148 route_list */
 struct route *route_tail = 0;   /* @0x1b14c route_tail */
@@ -3647,8 +3649,26 @@ int WaitEventFlag(int ef, u32 bits, int mode, u32 *res);
 int GetSystemTime(u32 *clock);
 void SysClock2USec(u32 *clock, int *sec, int *usec);
 
-/* The API lock's semaphore (declared without a size: retail reaches it with lui). */
-extern int api_sema[];          /* @0x1abc8 api_sema */
+/* sysdep.c's data, one object (a reading; module start and stop reach its members from one
+ * base register, which separate objects would not give). The wait channels: retail's
+ * assembler knew the size of what it addressed (it fills a jal delay slot with the %lo half
+ * of their address), so the object is defined here before its first use. */
+struct inet_wchans {
+    int if_event[2];            /* 0x1abe0: sceInetWaitInterfaceEvent */
+    int log[2];                 /* 0x1abe8: sceInetGetLog */
+};
+struct inet_sys {
+    char *sock_mem[2];          /* 0x1abc0: the pool (socket ids must lie in it) */
+    int api_sema;               /* 0x1abc8: the API lock */
+    int log_sema;               /* 0x1abcc: the log (sceInetPrintf) */
+    int thread;                 /* 0x1abd0: INET's own thread */
+    int up;                     /* 0x1abd4: INET started */
+    int mem_ready;              /* 0x1abd8: the pool is set up (sceInetAllocMem waits) */
+    int next_id;                /* 0x1abdc: the next interface id */
+    struct inet_wchans wchans;  /* 0x1abe0 */
+    u32 clock[2];               /* 0x1abf0: the start time (random seed) */
+} inet_sys = { { 0, 0 }, -1, -1, -1, 0, 0, 1, { { 0, 0 }, { 0, 0 } }, { 0, 0 } };
+                                /* @0x1abc0 inet_sys */
 
 /* @0x0d1c0 lock: INET's lock is a priority raise: the calling thread runs at priority 1;
  * returns the priority it had (or ReferThreadStatus's error, after a message). */
@@ -3704,7 +3724,7 @@ int api_enter(void)
 {
     int r;
 
-    r = WaitSema(api_sema[0]);
+    r = WaitSema(inet_sys.api_sema);
     if (r != 0)
         sceInetPrintf("inet: WaitSema (%d)\n", r);
     return r;
@@ -3715,7 +3735,7 @@ int api_leave(void)
 {
     int r;
 
-    r = SignalSema(api_sema[0]);
+    r = SignalSema(inet_sys.api_sema);
     if (r != 0)
         sceInetPrintf("inet: SignalSema (%d)\n", r);
     return r;
@@ -3984,7 +4004,7 @@ void netif_enqueue(struct netif *ifp, struct pkt *p)
     p->next = 0;
     q->tail = p;
     intr_restore(state);
-    ifp->start(ifp->priv, 0);
+    ifp->xmit(ifp->priv, 0);
 }
 
 /* NOT MATCHED: 49 words differ, registers and scheduling only: retail keeps the read
@@ -4345,6 +4365,8 @@ struct pppoe_hooks {
     void (*stop)(struct netif *ifp);    /* 0x04 */
     void (*up)(struct netif *ifp);      /* 0x08 */
     void (*down)(struct netif *ifp);    /* 0x0c */
+    void *(*input)(struct netif *ifp, void *p); /* 0x10: a received frame; 0 when PPPoE took it */
+    void (*output)(struct netif *ifp, void *p); /* 0x14: set by INET (pppoe_output) */
 };
 struct pppoe_hooks *pppoe_hooks = 0;    /* @0x1b160 pppoe_hooks */
 
@@ -4423,20 +4445,12 @@ int ns_del(u32 addr)
     return 0;
 }
 
-/* The wait channels of the interface events and of the log. One 16-byte object (a reading):
- * retail's assembler knew the size of what it addressed here (it fills a jal delay slot with
- * the %lo half of the address), so the object is defined in this file before its first use
- * (an extern of unknown size is not reordered by iop-as; one of 8 bytes would be reached
- * through $gp). Bytes cannot tell this from two objects larger than 8 bytes. */
-struct inet_wchans {
-    int if_event[2];            /* 0x1abe0: sceInetWaitInterfaceEvent */
-    int log[2];                 /* 0x1abe8: sceInetGetLog */
-} inet_wchans = { { 0, 0 }, { 0, 0 } };    /* @0x1abe0 inet_wchans */
+/* The wait channels of the interface events and of the log are inet_sys.wchans (above). */
 
 /* @0x0e748 if_event_signal: wakes sceInetWaitInterfaceEvent's callers. */
 void if_event_signal(void)
 {
-    wchan_wakeup(inet_wchans.if_event);
+    wchan_wakeup(inet_sys.wchans.if_event);
 }
 
 int ip_mcast_ifup(struct netif *ifp);                           /* @0x0908c ip_mcast_ifup */
@@ -4538,7 +4552,7 @@ void netif_down(struct netif *ifp)
         pppoe_hooks->down(ifp);
 }
 
-void *sceInetPktDeQ(void *queue);
+void *sceInetPktDeQ(struct sndq *q);
 void sceInetFreePkt(struct netif *ifp, void *pkt);
 
 /* @0x0eae0 netif_flush: frees every packet of the send queue (0x58), then of the receive
@@ -4547,9 +4561,9 @@ void netif_flush(struct netif *ifp)
 {
     void *p;
 
-    while ((p = sceInetPktDeQ((char *)ifp + 0x58)) != 0)
+    while ((p = sceInetPktDeQ(&ifp->sndq)) != 0)
         sceInetFreePkt(ifp, p);
-    while ((p = sceInetPktDeQ((char *)ifp + 0x50)) != 0)
+    while ((p = sceInetPktDeQ(&ifp->rcvq)) != 0)
         sceInetFreePkt(ifp, p);
 }
 
@@ -4558,6 +4572,138 @@ void netif_signal_80000(struct netif *ifp)
 {
     SetEventFlag(ifp->evf, 0x80000);
 }
+
+struct pkt *ether_rcv(struct netif *ifp, struct pkt *p);  /* @0x01004 ether_rcv */
+void ExitThread(void);
+void if_event_signal(void);
+void netif_flush(struct netif *ifp);
+
+/* @0x0eb64 netif_thread: each interface's own thread (started at registration; its id is
+ * if_inet word 0). It waits for any bit of the interface's event flag (cleared on wake-up)
+ * and handles, in this order: 0x10000 interface up (the driver's start call-back, unless
+ * already started; error flag 0x100 cleared first); 0x80000 / 0x20000 down, 0x10 / 0x20
+ * driver errors (these two set flag 0x100): a started interface first lets a bound DHCP
+ * client send its RELEASE and waits up to 2 s for it (a timer sets 0x80000), then goes
+ * down (netif_down, the driver's stop call-back, both queues freed); 0x40000 the address
+ * changed (netif_up); 1 StartDone: an Ethernet interface with a MAC of all zeros or all
+ * ones is refused ("invalid hw_addr"), else DHCP starts (flag 0x20) or the interface comes
+ * up; 2 detach: down and the thread ends; 4 received frames: each goes (PPPoE first, hook
+ * word 4, when the interface has flag 0x200) to ether_rcv on Ethernet interfaces, straight
+ * to ip_rcv on the others. The API lock is held except while waiting. Shapes the bytes
+ * decided: the argument copied to a local (ifp in s1 and the hook's result in s2, as retail;
+ * with a `struct netif *` parameter the two swap), the MAC test through a local pointer, and
+ * pkt_free() called on each path's result. */
+void netif_thread(void *arg)
+{
+    struct netif *ifp = arg;
+    int eth, started, timer, r, s;
+    u32 bits;
+    struct pkt *p, *q;
+    u16 *hw;
+
+    timer = started = 0;
+    eth = ifp->flags & 0x10;
+    api_enter();
+    for (;;) {
+        api_leave();
+        if (WaitEventFlag(ifp->evf, -1, 0x11, &bits) != 0)
+            break;
+        api_enter();
+        if ((bits & 0x10000) && !started) {
+            ifp->flags &= ~0x100;
+            r = ifp->dev_start(ifp->priv, 0);
+            if (r < 0) {
+                sceInetPrintf("%s_start -> %d\n", ifp->module, r);
+                continue;
+            }
+            started = 1;
+        }
+        if (bits & 0xa0030) {
+            if (bits & 0x30)
+                ifp->flags |= 0x100;
+            if (started) {
+                if (!(bits & 0x80000) && dhcp_release(ifp) != 0) {
+                    timer = timer_start((void (*)(void *))netif_signal_80000, ifp, 2000);
+                    continue;
+                }
+                if (timer != 0 && !(bits & 0x80000))
+                    continue;
+                timer = 0;
+                netif_down(ifp);
+                r = ifp->dev_stop(ifp->priv, timer);
+                if (r < 0)
+                    sceInetPrintf("%s_stop -> %d\n", ifp->module, r);
+                netif_flush(ifp);
+                started = 0;
+            } else
+                if_event_signal();
+        }
+        if (bits & 0x40000)
+            netif_up(ifp);
+        if (bits & 1) {
+            hw = ifp->hw_addr;
+            if (eth && (MAC_EQ(hw, arp_zero_addr) || MAC_EQ(hw, arp_bcast_addr)))
+                sceInetPrintf("%s,StartDone -> invalid hw_addr\n", ifp->module);
+            else if (ifp->flags & 0x20)
+                dhcp_start(ifp);
+            else
+                netif_up(ifp);
+        }
+        if (bits & 2) {
+            timer = timer_stop(timer);
+            netif_down(ifp);
+            r = ifp->dev_stop(ifp->priv, 0);
+            if (r < 0)
+                sceInetPrintf("xxx_stop -> %d\n", r);
+            netif_flush(ifp);
+            api_leave();
+            ExitThread();
+        }
+        if (bits & 4) {
+            for (;;) {
+                s = intr_disable();
+                p = ifp->rcvq.head;
+                if (p != 0) {
+                    if ((ifp->rcvq.head = p->next) != 0)
+                        p->next->prev = 0;
+                    else
+                        ifp->rcvq.tail = 0;
+                }
+                intr_restore(s);
+                if (p == 0)
+                    break;
+                q = p;
+                p->next = p->prev = 0;
+                p->field08 = p->field0c = 0;
+                if (eth) {
+                    if (inet_debug & 0x10) {
+                        sceInetPrintf("%s: ", ifp->name);
+                        inet_print_chain("R", p);
+                    }
+                    if (inet_debug & 0x80)
+                        inet_dump(0, p->rp, p->wp - p->rp);
+                    if ((ifp->flags & 0x200) && pppoe_hooks != 0) {
+                        q = pppoe_hooks->input(ifp, p);
+                        if (q == 0)
+                            continue;
+                    }
+                    pkt_free(ether_rcv(ifp, q));
+                } else {
+                    if (inet_debug & 0x10) {
+                        sceInetPrintf("%s: ", ifp->name);
+                        sceInetPrintf("%<TIME> R ");
+                        inet_print_pkt(0, p, 0, 0);
+                        sceInetPrintf(sysdep_nl);
+                    }
+                    if (inet_debug & 0x80)
+                        inet_dump(0, p->rp, p->wp - p->rp);
+                    pkt_free(ip_rcv(ifp, p, 1));
+                }
+            }
+        }
+    }
+}
+
 
 
 /* NOT MATCHED: 37 words differ. Retail reloads p->rp after the length test (here it is kept
@@ -6704,8 +6850,9 @@ struct ip_mopt {
     u32 ifaddr;                 /* 0x00: interface for sending (SET_MULTICAST_IF), 0 = route */
     int ttl;                    /* 0x04: multicast TTL, 1 at first */
     int loop;                   /* 0x08: loop back own multicasts, 1 at first */
-    int x0c;                    /* 0x0c */
-    void *groups;               /* 0x10: joined groups */
+    struct ip_memb *x0c;        /* 0x0c: a list mopt_free leaves and frees (no code read so far
+                                 * fills it; the memberships are at 0x14) */
+    void *groups;               /* 0x10: its tail */
     struct ip_memb *memb;       /* 0x14: memberships, read by udp_rcv (set elsewhere) */
 };
 
@@ -6766,9 +6913,25 @@ void mopt_init(struct ip_mopt *m)
     m->x0c = 0;
 }
 
+void ip_memb_leave(struct ip_memb *e);                      /* @0x08b7c ip_memb_leave */
+
+/* @0x08cc0 mopt_free: leaves and frees every record of the list at 0x0c. */
+void mopt_free(struct ip_mopt *m)
+{
+    struct ip_memb *e, *next;
+
+    for (e = m->x0c; e != 0; e = next) {
+        next = e->next;
+        ip_memb_leave(e);
+        inet_free(e);
+    }
+    m->groups = 0;
+    m->x0c = 0;
+}
+
 /* ---- Timers, retail 0x173ec-0x177b4 (nineteenth pass; names are readings, the messages
  * retail's). A timer is put on a list of new timers and INET's thread is woken; the thread
- * (0x16fec, not written) moves new timers into a list kept in time order, each holding the
+ * (inet_loop, 0x16fec) moves new timers into a list kept in time order, each holding the
  * time after the one before it (delta list), and runs them from an alarm. ---- */
 
 struct timer {
@@ -6831,6 +6994,127 @@ static __inline__ int timer_add(void (*fn)(void *), void *arg, unsigned long lon
     wchan_wakeup(m);
 out:
     return (int)t;
+}
+
+int SetAlarm(u32 *clock, unsigned int (*handler)(void *), void *arg);
+void USec2SysClock(u32 usec, u32 *clock);
+
+/* @0x16fcc timer_alarm: the alarm handler; wakes INET's thread. */
+unsigned int timer_alarm(void *arg)
+{
+    struct timer_mgr *m = arg;
+
+    m->alarm = 0;
+    wchan_iwakeup(m);
+    return 0;
+}
+
+/* NOT MATCHED: 13 words differ, block placement only: retail puts the SetAlarm failure
+ * print right after its test (beqz to the "alarm set, loop again" jump), gcc here inverts
+ * the test and moves the print to the end. Everything else is retail's instruction for
+ * instruction. The loop is a goto loop: as for (;;) gcc's loop optimiser keeps &now in a
+ * saved register for the whole loop (247 words differ). Tried (twentieth pass, 12 forms):
+ * for (;;) with break, block-local clock arrays, the print after the loop through a label,
+ * if / else both ways, the SetAlarm call inside the test, a second goto, `alarm = 1`. */
+/* @0x16fec inet_loop: INET's own thread does nothing but drive the timers. It sleeps on
+ * the timer channel (no time-out; woken by timer_start / timer_stop or by the alarm), takes
+ * the time passed since the alarm was set (in ms, rounded) off the active timers, runs every
+ * timer that is due, moves the new timers into the delta list and sets an alarm for the
+ * first one, at most 1000 ms ahead. A SetAlarm failure ends the loop (and the thread). */
+void inet_loop(void)
+{
+    struct timer_mgr *m = &timer_mgr;
+    struct timer *t, *p;
+    u32 start[2], now[2];
+    int ms, sec, usec, r, elapsed, armed;
+
+    armed = 0;
+    ms = -1;
+again:
+    {
+        r = wchan_wait(m, &ms);
+        if (r < 0)
+            sceInetPrintf("inet: sleep_wchans (%d)\n", r);
+        GetSystemTime(now);
+        if (m->alarm != 0) {
+            CancelAlarm(timer_alarm, m);
+            m->alarm = 0;
+        }
+        elapsed = 0;
+        if (armed) {
+            now[1] -= start[1];
+            if (now[0] < start[0])
+                now[1]--;
+            now[0] -= start[0];
+            SysClock2USec(now, &sec, &usec);
+            elapsed = sec * 1000 + (usec + 500) / 1000;
+            if (elapsed <= 0)
+                elapsed = 0;
+        }
+        /* RETAIL SLIP: the time passed is taken off every timer up to the first one that
+         * is not yet due, not only off that one, although the list holds deltas. */
+        if ((t = m->head) != 0) {
+            for (; t != 0 && elapsed > 0; t = t->next) {
+                if (t->ms > elapsed)
+                    t->ms -= elapsed;
+                else {
+                    elapsed -= t->ms;
+                    t->ms = 0;
+                }
+            }
+            while ((t = m->head) != 0 && t->ms <= 0) {
+                if ((m->head = t->next) != 0)
+                    t->next->prev = 0;
+                else
+                    m->tail = 0;
+                t->fn(t->arg);
+                t->next = m->free;
+                m->free = t;
+            }
+        }
+        while ((t = m->new_head) != 0) {
+            if ((m->new_head = t->next) != 0)
+                m->new_head->prev = 0;
+            else
+                m->new_tail = 0;
+            for (p = m->head; p != 0 && t->ms >= p->ms; p = p->next)
+                t->ms -= p->ms;
+            if (p != 0) {
+                if ((t->prev = p->prev) != 0)
+                    t->prev->next = t;
+                else
+                    m->head = t;
+                t->next = p;
+                p->prev = t;
+                p->ms -= t->ms;
+            } else {
+                if ((t->prev = m->tail) != 0)
+                    t->prev->next = t;
+                else
+                    m->head = t;
+                m->tail = t;
+                t->next = 0;
+            }
+        }
+        armed = 0;
+        if ((t = m->head) != 0) {
+            elapsed = t->ms;
+            if (elapsed > 1000)
+                elapsed = 1000;
+            USec2SysClock(elapsed * 1000, now);
+            GetSystemTime(start);
+            armed = 1;
+            r = SetAlarm(now, timer_alarm, m);
+            if (r != 0) {
+                sceInetPrintf("inet: SetAlarm (%d)\n", r);
+                goto out;
+            }
+            m->alarm = armed;
+        }
+        goto again;
+    }
+out:
+    ;
 }
 
 /* @0x173ec timer_start64 */
@@ -7425,9 +7709,7 @@ struct inet_param {
 #define GP_ENTER(save) __asm__ volatile ("move %0,$gp\n\tla $gp,_gp" : "=r" (save))
 #define GP_LEAVE(save) __asm__ volatile ("move $gp,%0" : : "r" (save))
 
-/* [0] start, [1] end of the memory the socket records lie in (declared without a size:
- * retail reaches it with lui, not through $gp). */
-extern char *sock_mem[];        /* @0x1abc0 sock_mem */
+/* inet_sys.sock_mem: [0] start, [1] end of the memory the socket records lie in. */
 
 int api_enter(void);                                        /* @0x0d2d4 api_enter */
 int api_leave(void);                                        /* @0x0d31c api_leave */
@@ -7442,7 +7724,7 @@ int udp_create(int unused, int lport, u32 faddr, u32 fport);
  * Close, RecvFrom and Abort; one result variable put the ops pointer in a0, retail v1). */
 static inline struct sock_ops *cid_ops(int cid)
 {
-    if ((cid & 3) != 0 || (char *)cid < sock_mem[0] || (char *)cid >= sock_mem[1])
+    if ((cid & 3) != 0 || (char *)cid < inet_sys.sock_mem[0] || (char *)cid >= inet_sys.sock_mem[1])
         return 0;
     if ((*(struct sock_ops **)cid)->magic != INET_MAGIC)
         return 0;
@@ -7456,7 +7738,7 @@ static inline struct sock_ops *cid_ops_poll(int cid)
 {
     struct sock_ops *ops = 0;
 
-    if ((cid & 3) == 0 && (char *)cid >= sock_mem[0] && (char *)cid < sock_mem[1]) {
+    if ((cid & 3) == 0 && (char *)cid >= inet_sys.sock_mem[0] && (char *)cid < inet_sys.sock_mem[1]) {
         ops = *(struct sock_ops **)cid;
         if (*(u32 *)ops != INET_MAGIC)
             ops = 0;
@@ -8067,10 +8349,7 @@ int wchan_abort(void *wc);                                  /* @0x0d8ac wchan_ab
 int ReferThreadStatus(int thid, void *info);
 int ChangeThreadPriority(int thid, int prio);
 
-/* Declared without a size: retail reaches these with lui, not through $gp. */
-extern int inet_thread[];       /* @0x1abd0 inet_thread: INET's own thread id */
 
-/* struct inet_wchans: defined with if_event_signal (0x0e748) above. */
 
 /* Sony's sceInetRoutingEntry_t (0x48 bytes). */
 struct inet_rtentry {
@@ -8387,6 +8666,38 @@ struct netif *netif_by_ipaddr(u32 addr)
     return ifp;
 }
 
+/* @0x08860 ip_up: IP on (ip_state bit 0); the datagram counters start from 0. */
+void ip_up(void)
+{
+    if (!(ip_state & 1)) {
+        ip_state |= 1;
+        ip_tx_count = 0;
+        ip_rx_count = 0;
+    }
+}
+
+/* @0x08888 ip_down */
+void ip_down(void)
+{
+    if (ip_state & 1)
+        ip_state &= ~1;
+}
+
+/* @0x088ac netif_by_addr: the interface a multicast option names: 0 none; a value below
+ * 2^24 is taken as an interface id (netif_by_id), anything else as an address. */
+struct netif *netif_by_addr(u32 addr)
+{
+    struct netif *ifp = 0;
+
+    if (addr != 0) {
+        if (addr & 0xff000000)
+            ifp = netif_by_ipaddr(addr);
+        else
+            ifp = netif_by_id(addr);
+    }
+    return ifp;
+}
+
 /* @0x10aec sceInetInterfaceControl (export 25): an interface's code < 0 goes to its device
  * (netdev control call-back with the device's private pointer), code >= 0 to INET's
  * interface control (netif_control 0x10244). Without an interface: 0x280 gives INET's free
@@ -8575,7 +8886,7 @@ int sceInetChangeThreadPriority(int prio)
     else {
         ReferThreadStatus(0, &info);
         ChangeThreadPriority(0, 1);
-        ChangeThreadPriority(inet_thread[0], prio);
+        ChangeThreadPriority(inet_sys.thread, prio);
         for (ifp = netif_list; ifp != 0; ifp = ifp->next)
             ChangeThreadPriority(ifp->inet->thid, prio);
         ChangeThreadPriority(0, info.cur_prio);
@@ -8592,7 +8903,7 @@ int sceInetWaitInterfaceEvent(int ms)
     GP_ENTER(gp);
     ret = api_enter();
     if (ret == 0) {
-        ret = wchan_wait(inet_wchans.if_event, &ms);
+        ret = wchan_wait(inet_sys.wchans.if_event, &ms);
         api_leave();
     }
     GP_LEAVE(gp);
@@ -8607,7 +8918,7 @@ int sceInetSignalInterfaceEvent(void)
     GP_ENTER(gp);
     ret = api_enter();
     if (ret == 0) {
-        ret = wchan_wakeup(inet_wchans.if_event);
+        ret = wchan_wakeup(inet_sys.wchans.if_event);
         api_leave();
     }
     GP_LEAVE(gp);
@@ -8627,7 +8938,7 @@ int sceInetGetLog(void *buf, int len, int ms)
             ret = log_read(buf, len);
             if (ret > 0)
                 break;
-            ret = wchan_wait(inet_wchans.log, &ms);
+            ret = wchan_wait(inet_sys.wchans.log, &ms);
             if (ret < 0)
                 break;
         }
@@ -8645,7 +8956,7 @@ int sceInetAbortLog(void)
     GP_ENTER(gp);
     ret = api_enter();
     if (ret == 0) {
-        ret = wchan_abort(inet_wchans.log);
+        ret = wchan_abort(inet_sys.wchans.log);
         api_leave();
     }
     GP_LEAVE(gp);
@@ -8673,6 +8984,381 @@ int id_alloc(u32 *map)
 found:      /* retail has this block after the loop's return */
     base += b;
     return base < 100 ? base : -1;
+}
+
+/* ---- The netdev library (exports of "netdev", Sony's netdev.ilb names; retail
+ * 0x11308-0x11d70, twentieth pass). What a network driver (SMAP, PPPOE) calls. Every export
+ * switches $gp as the inet exports do. Helper names are readings. ---- */
+
+extern u32 eth_ids[];           /* @0x1dc20 eth_ids: interface numbers in use, "eth<n>" */
+extern u32 ppp_ids[];           /* @0x1dc88 ppp_ids: the same for "ppp<n>" */
+void netif_thread(void *arg);                               /* @0x0eb64 netif_thread */
+int evf_create(void);                                       /* @0x0d4e0 evf_create */
+int log_vprintf(const char *fmt, void *ap);                 /* @0x09738 log_vprintf */
+int WaitSema(int sema);
+int SignalSema(int sema);
+int TerminateThread(int thid);
+void DelayThread(int usec);
+void netif_output(struct netif *ifp, void *pkt);
+
+/* NOT MATCHED: retail is 4 bytes longer: it sets ret = -512 again in the "neither Ethernet
+ * nor PPP" branch (a delay-slot li), which gcc here drops as redundant (cse follows the
+ * jumps and knows ret is still -512); every later word only moves by those 4 bytes.
+ * Tried (twentieth pass, 3 forms): ret = -504 before the allocation (81 words), the else
+ * without its own ret. */
+/* @0x11308 sceInetRegisterNetDevice (netdev 4): a driver's interface record. Refused (-502)
+ * before INET is up; -512 without the three names, the four call-backs (start, stop, xmit,
+ * control) or with a protocol version other than 2, or when the record is neither Ethernet
+ * (flag 0x10, named "eth<n>") nor PPP (flag 0x40, "ppp<n>"); n is the lowest free number of
+ * that kind (-502 when none). The record is appended to the interface list, gets an event
+ * flag, its thread (netif_thread) and the next interface id (1, 2, ..., wrapping below
+ * 2^24). Returns the event flag's id (the driver signals its events there). RETAIL SLIPS:
+ * when the event flag or the thread cannot be made the record stays in the list, and a
+ * failed thread start returns the (positive) event flag id. */
+int sceInetRegisterNetDevice(struct netif *ifp)
+{
+    int ret, gp, state, id, tid;
+    char *prefix;
+    u32 *ids;
+    char name[16];
+
+    GP_ENTER(gp);
+    ret = -502;
+    if (inet_sys.up == 0)
+        goto out;
+    ret = -512;
+    if (ifp == 0 || ifp->module == 0 || ifp->vendor == 0 || ifp->device == 0
+        || ifp->dev_start == 0 || ifp->dev_stop == 0 || ifp->xmit == 0 || ifp->control == 0
+        || ifp->prot_ver != 2)
+        goto out;
+    if ((ifp->inet = inet_alloc(0x4c)) == 0) {
+        ret = -504;
+        goto out;
+    }
+    inet_bzero(ifp->inet, 0x4c);
+    if (ifp->flags & 0x10) {
+        prefix = "eth";
+        ids = eth_ids;
+    } else if (ifp->flags & 0x40) {
+        prefix = "ppp";
+        ids = ppp_ids;
+    } else {
+        ret = -512;
+        goto out;
+    }
+    state = lock();
+    id = id_alloc(ids);
+    if (id < 0) {
+        unlock(state);
+        ret = -502;
+        goto out;
+    }
+    ids[id >> 5] |= 1 << (id & 0x1f);
+    unlock(state);
+    sprintf(name, "%s%d", prefix, id);
+    state = lock();
+    ifp->prev = netif_tail;
+    if (netif_tail != 0)
+        netif_tail->next = ifp;
+    else
+        netif_list = ifp;
+    ifp->next = 0;
+    netif_tail = ifp;
+    netif_count++;
+    unlock(state);
+    strcpy(ifp->name, name);
+    ret = evf_create();
+    ifp->evf = ret;
+    if (ret <= 0)
+        goto out;
+    tid = thread_start(netif_thread, ifp);
+    if (tid <= 0) {
+        DeleteEventFlag(ifp->evf);
+        goto out;
+    }
+    ifp->inet->thid = tid;
+    ifp->inet->id = inet_sys.next_id++;
+    if (inet_sys.next_id & 0xff000000)
+        inet_sys.next_id = 1;
+    ifp->inet->unit = id;
+    ifp->inet->v1_router = 2;
+    ifp->inet->v1_age = 0;
+    if_event_signal();
+out:
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x115c0 sceInetUnregisterNetDevice (netdev 5): ends the interface's thread, deletes its
+ * event flag, frees its queued frames, takes it off the list (-512 when it is not listed),
+ * frees its number, signals an interface event, detaches PPPoE (hook word 1) and frees its
+ * per-interface block. -502 before INET is up. */
+int sceInetUnregisterNetDevice(struct netif *ifp)
+{
+    int ret, gp, state, tid;
+    struct netif *n;
+    struct pkt *p;
+
+    GP_ENTER(gp);
+    ret = 0;
+    if (inet_sys.up == 0) {
+        ret = -502;
+        goto out;
+    }
+    tid = ifp->inet->thid;
+    TerminateThread(tid);
+    DeleteThread(tid);
+    DeleteEventFlag(ifp->evf);
+    state = lock();
+    for (n = netif_list; n != 0; n = n->next)
+        if (ifp == n)
+            break;
+    if (n == 0) {
+        unlock(state);
+        ret = -512;
+        goto out;
+    }
+    while ((p = ifp->rcvq.head) != 0) {
+        if ((ifp->rcvq.head = p->next) != 0)
+            p->next->prev = 0;
+        else
+            ifp->rcvq.tail = 0;
+        pkt_free(p);
+    }
+    while ((p = ifp->sndq.head) != 0) {
+        if ((ifp->sndq.head = p->next) != 0)
+            p->next->prev = 0;
+        else
+            ifp->sndq.tail = 0;
+        pkt_free(p);
+    }
+    (ifp->prev != 0 ? ifp->prev->next : netif_list) = ifp->next;
+    (ifp->next != 0 ? ifp->next->prev : netif_tail) = ifp->prev;
+    netif_count--;
+    if (ifp->flags & 0x10)
+        eth_ids[ifp->inet->unit >> 5] &= ~(1 << (ifp->inet->unit & 0x1f));
+    else if (ifp->flags & 0x40)
+        ppp_ids[ifp->inet->unit >> 5] &= ~(1 << (ifp->inet->unit & 0x1f));
+    if_event_signal();
+    if ((ifp->flags & 0x200) && pppoe_hooks != 0)
+        pppoe_hooks->stop(ifp);
+    unlock(state);
+    inet_free(ifp->inet);
+out:
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x1184c sceInetAllocMem (netdev 6): waits (100 ms steps) until INET's memory is set up,
+ * then size bytes of INET's pool, but only while the free memory is above the reserve
+ * (pool / 8); else 0. */
+void *sceInetAllocMem(struct netif *ifp, int size)
+{
+    void *p;
+    int gp;
+
+    GP_ENTER(gp);
+    p = 0;
+    while (inet_sys.mem_ready == 0)
+        DelayThread(100000);
+    if (mem_reserve < mem_free)
+        p = inet_alloc(size);
+    GP_LEAVE(gp);
+    return p;
+}
+
+/* @0x118e8 sceInetFreeMem (netdev 7) */
+void sceInetFreeMem(struct netif *ifp, void *p)
+{
+    int gp;
+
+    GP_ENTER(gp);
+    if (inet_sys.up != 0)
+        inet_free(p);
+    GP_LEAVE(gp);
+}
+
+/* @0x11934 sceInetAllocPkt (netdev 12): a packet of size bytes for a driver (a received
+ * frame), after INET's memory is set up; refused (0) only when the free memory is at or
+ * below the reserve minus 2 KB, so a driver may take 2 KB more of the reserve than
+ * sceInetAllocMem allows. */
+void *sceInetAllocPkt(struct netif *ifp, int size)
+{
+    void *p;
+    int gp;
+
+    GP_ENTER(gp);
+    p = 0;
+    while (inet_sys.mem_ready == 0)
+        DelayThread(100000);
+    if (mem_reserve - 0x800 < mem_free)
+        p = pkt_alloc(0, size);
+    GP_LEAVE(gp);
+    return p;
+}
+
+/* @0x119d0 sceInetFreePkt (netdev 13) */
+void sceInetFreePkt(struct netif *ifp, void *pkt)
+{
+    struct pkt *p = pkt;
+    int gp;
+
+    GP_ENTER(gp);
+    if (inet_sys.up != 0) {
+        p->next = p->prev = 0;
+        pkt_free(p);
+    }
+    GP_LEAVE(gp);
+}
+
+/* @0x11a20 sceInetPktEnQ (netdev 8): appends a packet to a queue, interrupts off. */
+void sceInetPktEnQ(void *queue, void *pkt)
+{
+    struct sndq *q = queue;
+    struct pkt *p = pkt;
+    int gp, state;
+
+    GP_ENTER(gp);
+    if (inet_sys.up != 0) {
+        state = intr_disable();
+        if ((p->prev = q->tail) != 0)
+            p->prev->next = p;
+        else
+            q->head = p;
+        p->next = 0;
+        q->tail = p;
+        intr_restore(state);
+    }
+    GP_LEAVE(gp);
+}
+
+/* @0x11aac sceInetPktDeQ (netdev 9): the first packet of a queue (0 when empty), interrupts
+ * off. */
+void *sceInetPktDeQ(struct sndq *q)
+{
+    struct pkt *p;
+    int gp, state;
+
+    GP_ENTER(gp);
+    p = 0;
+    if (inet_sys.up != 0) {
+        state = intr_disable();
+        p = q->head;
+        if (p != 0) {
+            if ((q->head = p->next) != 0)
+                p->next->prev = 0;
+            else
+                q->tail = 0;
+            p->next = p->prev = 0;
+        }
+        intr_restore(state);
+    }
+    GP_LEAVE(gp);
+    return p;
+}
+
+/* @0x11b4c sceInetRand (netdev 10): INET's random generator (inet_rand) under the lock. */
+u32 sceInetRand(void)
+{
+    u32 r;
+    int gp, state;
+
+    GP_ENTER(gp);
+    r = 0;
+    if (inet_sys.up != 0) {
+        state = lock();
+        r = inet_rand();
+        unlock(state);
+    }
+    GP_LEAVE(gp);
+    return r;
+}
+
+/* @0x11bbc sceInetPrintf (netdev 11): formats into INET's log (the one sceInetGetLog reads,
+ * fact 7) under the log semaphore and wakes its readers. Returns the formatter's result
+ * (or WaitSema's error). */
+int sceInetPrintf(const char *fmt, ...)
+{
+    int ret, gp;
+
+    GP_ENTER(gp);
+    ret = WaitSema(inet_sys.log_sema);
+    if (ret == 0) {
+        ret = log_vprintf(fmt, __builtin_next_arg(fmt));   /* va_start, as STDIO's */
+        SignalSema(inet_sys.log_sema);
+        wchan_wakeup(inet_sys.wchans.log);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x11c58 pppoe_output: the output hook INET gives the PPPoE layer (hook word 5): a frame
+ * straight to netif_output, with INET's $gp. */
+void pppoe_output(struct netif *ifp, void *pkt)
+{
+    int gp;
+
+    GP_ENTER(gp);
+    netif_output(ifp, pkt);
+    GP_LEAVE(gp);
+}
+
+/* @0x11c88 sceInetRegisterPPPoE (netdev 14): -502 when a PPPoE layer is registered already;
+ * else the hook table is kept, its word 5 set to pppoe_output, and for every interface with
+ * flag 0x200 the attach hook (word 0) is called once for each PPPoE start INET counted
+ * while no layer was registered (netif 0x1b4, then cleared). Returns 0. */
+int sceInetRegisterPPPoE(struct pppoe_hooks *h)
+{
+    struct netif *ifp;
+    int gp, n;
+
+    GP_ENTER(gp);
+    if (pppoe_hooks != 0) {
+        GP_LEAVE(gp);
+        return -502;
+    }
+    pppoe_hooks = h;
+    h->output = pppoe_output;
+    for (ifp = netif_list; ifp != 0; ifp = ifp->next)
+        if (ifp->flags & 0x200) {
+            n = ifp->pppoe_count;
+            ifp->pppoe_count = 0;
+            while (n-- > 0)
+                pppoe_hooks->start(ifp);
+        }
+    GP_LEAVE(gp);
+    return 0;
+}
+
+/* @0x11d50 sceInetUnregisterPPPoE (netdev 15) */
+int sceInetUnregisterPPPoE(void)
+{
+    int gp;
+
+    GP_ENTER(gp);
+    pppoe_hooks = 0;
+    GP_LEAVE(gp);
+    return 0;
+}
+
+/* @0x11d6c inet_nosys: the shared entry of the unused export slots (inet 23, 26, 33-35, 37,
+ * 42-46; netdev 16-23). */
+int inet_nosys(void)
+{
+    return -513;
+}
+
+int GetModuleIdList(int *list, int size, int *count);
+
+/* @0x11f64 modload_present: 1 when modload answers GetModuleIdList (the module can then be
+ * unloaded: start returns 2, "REMOVABLE" in the banner). */
+int modload_present(void)
+{
+    int id, n;
+
+    n = -1;
+    GetModuleIdList(&id, 1, &n);
+    return n >= 0;
 }
 
 /* ---- UDP socket calls after sendto (udp_ops), retail 0x18bb8-0x19074 (tenth pass; names

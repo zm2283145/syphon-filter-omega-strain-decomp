@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the nineteenth network pass, `v36.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twentieth network pass, `v38.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,17 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
-| INET | INET_service 2.01 (0x201) | 328 | 191 (47,828 bytes) | 55 (+1 assembler routine) | 82 |
+| INET | INET_service 2.01 (0x201) | 328 | 211 (51,368 bytes) | 57 | 60 (+1 assembler routine among them) |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **929** | **427** | **100** | **402** (+1 assembler routine) |
+| **Total** | | **929** | **447** | **102** | **380** (+1 assembler routine) |
+
+Twentieth pass: INET 191 -> 211 of 328 (INET's timer thread's alarm, the per-interface
+thread `netif_thread`, 13 of the 14 netdev exports with their helpers, `ip_up` / `ip_down`,
+`netif_by_addr`, `mopt_free`, `modload_present`). Two more written, not matched (`inet_loop`,
+the timer thread itself, 13 words; sceInetRegisterNetDevice, 4 bytes). CORRECTED: the INET row
+said 55 written / 82 not written with the assembler routine apart; the routine was counted in
+the 82 (191 + 55 + 82 = 328); it is now noted inside the "not written" count.
 
 Nineteenth pass: INET 150 -> 191 of 328 (exports 4 and 5 and the dotted-number helpers;
 sysdep.c: INET's lock, the API lock, threads, wait channels, the send queue, local delivery,
@@ -232,7 +239,9 @@ from the game's EE code in `src/`.
    good frame goes into a packet of its length rounded up to 4, with wp = rp + the
    descriptor's length (the Ethernet header included), and is queued on the device's receive
    queue; event bit 4 (sceInetDevEFP_Recv) is set on the device's event flag once per pass that
-   received anything. When INET has no packet memory the frame is dropped (rx_dropped).
+   received anything. When INET has no packet memory the frame is dropped (rx_dropped);
+   [matched, twentieth pass] "no packet memory" is sceInetAllocPkt's refusal at reserve - 2 KB
+   (fact 50).
 10. [matched] SMAP thread (`smap_thread`, 0x1270) and timing: start (event 1) enables SPEED
    interrupts 0x68, negotiates the link, sets EMAC3 mode 0 to 0x18000000 (transmit and receive
    on), waits 10 ms, sets the device's StartDone bit (1) and starts a one-second alarm. Stop
@@ -427,7 +436,8 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    delivered locally and not sent; a broadcast with a non-zero source is delivered locally too
    and also sent. Ethernet interfaces (flag 0x10) send through `arp_snd` (fact 21); others
    (PPP) get a copy queued on the device (`netif_enqueue` 0xd9a8, matched: interrupts off,
-   appended to the send queue at netif 0x58, then the driver's start call-back at netif 0x68
+   appended to the send queue at netif 0x58, then the driver's send (xmit) call-back at netif 0x68
+   (CORRECTED in the twentieth pass from "start call-back")
    with its private pointer). **Added by the match:** local delivery rewrites the copy's
    addresses: to 127/8 or our own address the copy goes up **from the original destination to
    our address** (so a socket sees 127.0.0.1 as the peer of a loop-back connection); a local
@@ -1613,10 +1623,44 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
     - **Timers** (`timer_start64` / `timer_start` / `timer_stop` / `timer_init` / `timer_exit`,
       matched except `timer_stop`, 25 words of two temporaries): a new timer goes on a list of
       new timers and INET's thread is woken; the thread keeps active timers in a time-ordered
-      delta list (each holds its time after the previous one) and runs them from an alarm
-      (handler 0x16fcc, loop 0x16fec: not written, so the timers' actual resolution is not read).
+      delta list (each holds its time after the previous one) and runs them from an alarm.
       Stopping an active timer gives its remaining time to the next one. A negative time is
       refused ("timeout: delta=%d", id 0); the id is the record's address, `timer_stop` returns 0.
+    - **[twentieth pass, new; `timer_alarm` 0x16fcc matched, `inet_loop` 0x16fec unmatched C,
+      13 words of block placement, logic instruction for instruction] How the timers are
+      driven, the real resolution.** INET's own thread (`inet_thread_main` -> `inet_loop`) does
+      nothing but drive the timers (all packet input runs on the interfaces' threads, fact 50).
+      It sleeps on the timer channel with no time-out; timer_start / timer_stop wake it, the
+      alarm handler (`timer_alarm`) wakes it. On each wake-up it cancels a pending alarm,
+      measures the time since it last set the alarm with GetSystemTime / SysClock2USec **in
+      milliseconds, rounded** ((usec + 500) / 1000), takes it off the active list, runs every
+      timer whose time is <= 0 (in list order, each call-back run on INET's thread with the API
+      lock held), moves the new timers into the delta list, and sets one alarm for the first
+      timer's time **capped at 1,000 ms** (a longer timer is re-armed each second). So timers
+      have 1 ms resolution, no periodic tick: the 100 ms IGMP timer, the 500 ms TCP timer
+      (fact 34) and the others are all one-shot timers re-armed by their own
+      call-backs. **RETAIL SLIP (timing, not wire format): the elapsed time is taken off every
+      active timer up to the first one not yet due, not only off that one, although the list
+      holds deltas; so every wake-up (every timer_start / timer_stop anywhere in INET) makes
+      the later timers fire early by the time since the last alarm was set.** With TCP, ARP
+      and DHCP timers being started and stopped all the time, later timers (TCP retransmission,
+      delayed ACK, ARP retries) can fire noticeably sooner than their nominal times. A port
+      that runs INET's own timer code inherits this; one that uses its own timers will be
+      "more correct" than the PS2 (only timing differs; packet contents do not).
+      A SetAlarm failure prints "inet: SetAlarm (%d)" and ends the thread (all timers stop).
+    - **[disassembly only, twentieth pass] Module start options (0x11f9c, not written as C) and
+      the thread defaults, settled**: `mem=<n>[KB|MB]` (pool size, default 0x20000 = 128 KB),
+      `thpri=<n>` (9..123, else the module does not load), `thstack=<n>[KB]`, `debug=<hex>`
+      (inet_debug); anything else prints "inet: invalid option (%s)" and returns 1 (not
+      loaded). **The game passes only "mem=100KB" (fact 1's section), so INET's pool is 102,400
+      bytes (reserve 12,800, fact 50) and every INET thread (its own and each interface's)
+      runs at priority 48 with an 8 KB stack.** Start order: the banner ("INET (%s)", " DEBUG",
+      " REMOVABLE" when modload answers), the CD/DVD clock seed, the random generator seeded
+      with the start time (both clock words) + the clock seed (`inet_srand` 0xaf70), INET's
+      thread, the API and log semaphores, the pool (AllocSysMemory), the "inet" and "netdev"
+      export tables, then timer / ARP / IP / UDP / TCP / raw / IGMP initialisation; returns 2
+      (removable) when modload answers, else 0. Unload (0x11de4, not written) releases both
+      export tables first and refuses (2) when either is still in use.
 49. [matched unless marked, nineteenth pass, **new**; 0x0e048-0x0eb60] **Routes, name servers
     and an interface coming up or going down.** Wire-relevant first.
     - **Interface up** (`netif_up` 0xe770): without an address only a PPPoE interface (flag
@@ -1657,6 +1701,78 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       interface control 0x20000 / 0x20001 (fact 45n), **word 2 when a PPPoE interface comes up
       and word 3 when it goes down**. The seventeenth pass's reading of PPPOE's table (fact 46,
       "busy", "down all") was not cross-checked against this.
+
+50. [matched unless marked, twentieth pass, **new**; `iop_drivers/INET/inet.c`, retail
+    0x0eb64 and 0x11308-0x11f9c] **The netdev library (what SMAP and PPPOE call) and each
+    interface's thread.** Wire-relevant first. Export names are Sony's netdev.ilb; the others
+    readings.
+    - **Received frames** (`netif_thread` 0xeb64, the interface's own thread, priority 48): the
+      driver queues frames on the interface's receive queue (netif 0x50) and sets event bit 4;
+      the thread takes them one at a time (interrupts off only for the unlink), clears the
+      buffer's link words and hands each to **`ether_rcv` on an Ethernet interface (flag 0x10),
+      first to the PPPoE layer's input hook (word 4) when the interface has flag 0x200 (a
+      non-zero result goes on to ether_rcv), and straight to `ip_rcv` (as from the wire) on a
+      PPP interface**. Debug bit 0x10 / 0x80 print or dump them.
+    - **Driver memory** (`sceInetAllocMem` netdev 6, `sceInetAllocPkt` 12): both wait (100 ms
+      steps) until INET's pool exists. AllocMem refuses (0) while free memory is at or below
+      the reserve (pool / 8); **AllocPkt only when free memory is at or below the reserve minus
+      2 KB**, so a driver's receive buffers may take 2 KB of the reserve that INET's own socket
+      calls (-504 at the reserve, fact 45e) do not get. With the game's 100 KB pool: frames are
+      dropped by SMAP (fact 9, "no packet memory") once fewer than 10,752 bytes are free.
+      FreeMem / FreePkt (7 / 13) do nothing before INET is up.
+    - **Interface events** handled by the thread, in this order per wake-up (event flag bits,
+      cleared on wake-up): 0x10000 up: the driver's start call-back (netif 0x60) unless already
+      started (an error prints "%s_start -> %d" and the rest of that wake-up is skipped);
+      0x80000 / 0x20000 down and 0x10 / 0x20 driver errors (these two also set flag 0x100):
+      **a started interface whose DHCP client is bound first sends the RELEASE (fact 45i) and
+      waits up to 2 s** (a timer sets 0x80000), then goes down (`netif_down`, the driver's stop
+      call-back 0x64, both queues freed); 0x40000 address changed: `netif_up`; 1 StartDone:
+      **an Ethernet interface whose MAC is 00:00:00:00:00:00 or ff:ff:ff:ff:ff:ff is refused**
+      ("invalid hw_addr", it never comes up), else DHCP starts (flag 0x20) or the interface
+      comes up; 2 detach: down and the thread exits; 4 frames, as above.
+    - **Registration** (`sceInetRegisterNetDevice` netdev 4, [unmatched, 4 bytes: one
+      redundant `ret = -512` retail keeps]): -502 before INET is up; -512 without module /
+      vendor / device names, without any of the start, stop, xmit (0x68) and control (0x6c)
+      call-backs, with a protocol version other than 2, or when neither Ethernet (flag 0x10)
+      nor PPP (flag 0x40); the name is "eth<n>" / "ppp<n>" with the lowest free n (0..99); the
+      record is appended to the interface list, gets an event flag, its thread and the next
+      interface id (1, 2, ...; this is the id sceInetGetInterfaceList reports); **it returns
+      the event flag id** (the driver sets its event bits there). RETAIL SLIPS: a failed event
+      flag or thread leaves the record in the list; a failed thread start returns the positive
+      event flag id. Unregister (5): thread ended, event flag deleted, queues freed, unlinked
+      (-512 when not listed), number freed, interface event, PPPoE detach (hook word 1).
+    - **Queues and the rest**: sceInetPktEnQ / DeQ (8 / 9) append / take with interrupts off
+      (DeQ clears the links); sceInetRand (10) is INET's generator under the lock (the same
+      sequence TCP's ISN and ports and DHCP's xids use, facts 34, 45i: **a driver's call moves
+      that sequence on**, e.g. PPPOE's retry jitter, fact 46); sceInetPrintf (11) writes INET's
+      log (what INETLOG reads, fact 7) and returns the formatter's result.
+    - **PPPoE hooks** (sceInetRegisterPPPoE 14 / Unregister 15): -502 when a layer is already
+      registered; INET sets **hook word 5 to its output entry (`pppoe_output` 0x11c58: the frame
+      straight to `netif_output`, fact 21, so PPPoE frames get INET's 60-byte padding too)**;
+      for every interface with flag 0x200 the attach hook (word 0) is called once per PPPoE
+      start counted while no layer was registered (netif 0x1b4, then cleared). **Cross-check
+      with fact 46 (PPPOE's reading): words 0 attach, 1 detach, 4 input and 5 output agree;
+      words 2 / 3 are called by INET when a PPPoE interface comes up / goes down (fact 49),
+      which PPPOE's reading names "busy" and "down all": still open (PPPOE not re-read).**
+    - Unused export slots (inet 23, 26, 33-35, 37, 42-46; netdev 16-23) share one entry that
+      returns -513 (`inet_nosys` 0x11d6c).
+51. [disassembly only, twentieth pass, **new**; `mopt_control` 0x8d28 not written; helpers
+    `netif_by_addr` 0x88ac and `mopt_free` 0x8cc0 matched] **Multicast socket options (UDP
+    sockets; sceInetControl codes as Sony's inet.h).** 4 / 5 SET / GET_MULTICAST_IF (16-byte
+    sceInetAddress, checked as fact 45e; the stored word picks the interface by
+    `netif_by_addr`: **a value below 2^24 is taken as an interface id, anything else as an
+    address**); 6 / 7 SET / GET_MULTICAST_TTL (4 bytes, **no range check**; default 1, fact
+    43); 8 / 9 SET / GET_MULTICAST_LOOP (4 bytes, default 1); 10 ADD_MEMBERSHIP (32 bytes:
+    group and interface addresses, both checked; the group must be multicast, else -512; an
+    existing membership -513; -504 without memory; the join (0x8a50, not read) is what sends
+    the IGMP report of fact 31a); 11 DROP_MEMBERSHIP (224.0.0.1 refused; not a member -513).
+    Wrong lengths -512. **Reading, not checked further: a UDP socket closed while still a
+    member does not leave the group**: the memberships are kept on the list at udp_sock 0x50
+    (what `mopt_control` and `udp_rcv` use) while `udp_free` -> `mopt_free` [matched] only
+    leaves and frees the list at 0x48, so the group would stay joined on the interface (no
+    IGMP leave, queries still answered) until INET stops. [EE source] The EE's insock layer
+    (`src/lib/libinsck/libinsck_5.c`) passes codes 4-11 through from its socket options;
+    whether game code sets them was not traced.
 
 ## First network pass (2026-12-20, evening)
 
@@ -2599,6 +2715,77 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Twentieth network pass (2026-12-22, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v37.log` = `v36.log`,
+  427 of 929). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (21 December, 22:37) and DRIVER_DECOMP_STATUS.md notes no
+  newer tool change, so no regeneration. The session's server restarted once early in the pass
+  (before any tracked file was changed); the files were checked against the 02:20 snapshot, no
+  process of this agent was left running and the interrupted variant run had written nothing.
+  Final rerun `v38.log`: INET 211/328 (whole `.text` identical, 109 strings and 5 jump tables at
+  retail's addresses), every other count unchanged (447 of 929).
+- **INET: 191 -> 211 of 328 matched linked** (22 functions written, 20 matched). In address order:
+  `ip_up` 0x8860, `ip_down` 0x8888, `netif_by_addr` 0x88ac, `mopt_free` 0x8cc0, `netif_thread`
+  0xeb64 (the per-interface thread, 1,228 bytes), the netdev exports sceInetUnregisterNetDevice,
+  sceInetAllocMem, sceInetFreeMem, sceInetAllocPkt, sceInetFreePkt, sceInetPktEnQ,
+  sceInetPktDeQ, sceInetRand, sceInetPrintf, sceInetRegisterPPPoE, sceInetUnregisterPPPoE,
+  `pppoe_output` 0x11c58, `inet_nosys` 0x11d6c, `modload_present` 0x11f64, `timer_alarm`
+  0x16fcc. Written, NOT MATCHED (causes and forms tried in the source): `inet_loop` 0x16fec (the
+  timer thread, 13 words of block placement; 12 forms), sceInetRegisterNetDevice 0x11308 (4
+  bytes: a redundant `ret = -512` retail keeps; 3 forms). Names other than the sceInet* exports
+  are readings.
+- Shapes the bytes decided (noted in the source where not obvious): `inet_loop` as a goto loop
+  (as `for (;;)` gcc keeps &now in a saved register for the whole loop: 247 words instead of 13),
+  the elapsed-time pass and the due-timer pass inside one `if (head)`, the alarm time in the same
+  variable as the elapsed time; `netif_thread` with its argument copied to a local (`ifp = arg`:
+  with a `struct netif *` parameter ifp and the PPPoE hook's result swap s1 / s2), the MAC test
+  through a local pointer, `pkt_free()` around each path's call; the netdev queue unlinks as
+  `if ((q->head = p->next) != 0) p->next->prev = 0;` (where retail reloads p->next) or through
+  the stored value (where it does not); sceInetPrintf returns the formatter's result, not
+  SignalSema's; sceInetPktDeQ takes `struct sndq *` directly (a `void *` parameter copied to a
+  local gave a second copy of the pointer); `netif_by_addr` with a result variable preset to 0
+  (the early-return form inverts its branch); `modload_present` declares the id before the count.
+- **Source changes outside the new code** (readings; every matched function unchanged, linked
+  check): sysdep.c's data 0x1abc0-0x1abf8 is now ONE defined object `inet_sys` (pool bounds, API
+  and log semaphores, INET's thread, the "up" and "pool ready" flags, the next interface id, the
+  two wait channels, the start time): module start and stop reach these from one base register,
+  which only one object gives; the old declarations `sock_mem`, `api_sema`, `inet_thread`
+  (externs) and `inet_wchans` (defined) are replaced by its members. `netif_tail` (0x1b140)
+  defined between `netif_list` and `netif_count`. `struct netif`: 0x04 `prev`, 0x50 receive queue,
+  0x60 / 0x64 the driver's start / stop call-backs, **0x68 renamed `xmit`** (was `start`, see the
+  corrections). `struct if_inet` 0x08 `unit`; `struct pppoe_hooks` words 4 (input) and 5
+  (output); `struct ip_mopt` 0x0c typed as the list `mopt_free` walks. New externs with `@0x`
+  notes: `eth_ids` 0x1dc20, `ppp_ids` 0x1dc88; new prototypes: `log_vprintf` 0x9738,
+  `ip_memb_leave` 0x8b7c (readings).
+- Work order item 1 [partly done]: the thread loop and alarm (fact 48: resolution and how timers
+  are driven, one retail slip), the event dispatcher 0xeb64 (fact 50), the netdev exports
+  0x11308-0x11f64 (fact 50) and module start read from the disassembly (fact 48: arguments
+  settled, the game's "mem=100KB" changes only the pool), the multicast options read from the
+  disassembly (fact 51). Not reached: module start / stop as C (they need `inet_sys`, now in
+  place), the rest of 0x868c-0x9358 (ICMP unreachable 0x868c, the join / leave 0x88f4-0x8b7c,
+  `mopt_control`, `ip_mcast_ifup` and its neighbours), `pkt_insert` 0xa2e8, the allocator
+  0xa26c-0xaf70, the ARP / ether debug code 0x14dc-0x3780, the stubs 0x19154 / 0x191d8 / 0x11ddc.
+- Items 2-5 (NETCNF, PPP, the bounded register tries, DEV9, SMAP `smap_init`): not started.
+- Facts for the port changed (tags flagged): **48** (timer driving and resolution
+  [matched / unmatched C], one retail slip with a timing effect; module start options and thread
+  defaults [disassembly only], open point closed), **9** (what "no packet memory" is [matched]),
+  **new 50** (netdev library and per-interface thread [matched]; the PPPoE hook words cross-checked
+  with fact 46 except words 2 / 3), **new 51** (multicast options [disassembly only], one reading
+  of a membership leak on close).
+
+### Corrections to earlier notes
+
+- `inet.c`'s `struct netif` called the word at 0x68 the driver's "start" call-back; it is the
+  send (xmit) call-back that `netif_enqueue` calls after queueing; start and stop are 0x60 / 0x64
+  (fact 26 corrected in place).
+- The counts table had INET's assembler routine beside the "written, not matched" count; it was
+  counted among the "not written" (191 + 55 + 82 = 328).
+- Fact 48 said the timers' actual resolution was not read and that INET's module-start option
+  parsing was not read; both are now read (fact 48).
+- The nineteenth pass's open point on PPPoE hook words: words 0, 1, 4, 5 now agree with PPPOE's
+  reading; 2 / 3 still open (fact 50).
+
 ## Nineteenth network pass (2026-12-22, night)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v35.log` = `v34.log`,
@@ -2671,23 +2858,36 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. INET, the rest in address order: the interface event dispatcher 0xeb64 (it decides what an
-   interface event does: up, down, input), the netdev exports 0x11308-0x11f9c and INET's start
-   0x11f9c (option parsing: does anything change the thread priority 48 / stack 8 KB, the pool?),
-   the thread loop 0x16fec and alarm 0x16fcc (timer resolution), the multicast options
-   0x868c-0x9358, `pkt_insert` 0xa2e8, the allocator 0xa26c-0xaf70, the ARP / ether debug code
-   0x14dc-0x3780, recording wire facts.
+1. INET, the rest (60 not written, the assembler routine among them): module start 0x11f9c and
+   unload 0x11de4 as C (through `inet_sys`), ICMP unreachable 0x868c and the multicast group code
+   0x88f4-0x9358 (`mopt_control` 0x8d28; settle fact 51's membership reading), `pkt_insert`
+   0xa2e8, the allocator 0xa26c-0xaf70 (with `log_vprintf` 0x9738, `inet_srand` 0xaf70), the
+   ARP / ether debug printers 0x14dc-0x3780, the small stubs.
 2. NETCNF (131, none written): the parser, keyword table 0xabd4, the IFC initialiser 0x4dd0 and
    the merge 0x6350 / 0x65bc used on the lobby path (facts 45m / 45o).
 3. PPP (171), then PPPOE's facts against the PPP record, and PPPOE's hook words 2 / 3 against
-   INET's use (fact 49).
+   INET's use (facts 49, 50).
 4. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
    `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's three, PPPOE's
-   six, `res_mkquery`, `res_getanswer`; this pass's four (`sceInetAddress2Name`, `wchan_wait`,
-   `ip_loopback`, `timer_stop`) already had 5-12 forms each.
+   six, `res_mkquery`, `res_getanswer`; this pass's two (`inet_loop`, sceInetRegisterNetDevice)
+   and the nineteenth pass's four already have 3-12 forms each.
 5. DEV9's 15, SMAP `smap_init`.
 
 ## Housekeeping
+
+Twentieth pass: snapshots `net-20261222-0220.zip` (before the first edit), `net-20261222-0246.zip`
+(before the first `inet.c` install) and a final one (the newest `net-*.zip` by time); the oldest
+removed to keep five. Files changed: `iop_drivers/INET/inet.c` (installed three times, each the
+file the linked check had just passed: 193, 207 and 211 of 328; size and SHA-256 compared, copied
+in place through a temporary name) and this file (written in the cloud workspace, copied with the
+device commit tool, LF). Scratch in `build/iop_drivers/net/`: logs `v37.log` (first rerun) and
+`v38.log` (final); the working folder `t/` (variant sources, listings, check results) emptied at
+the end; no temporary link folder was made. The `cc1_in_*.i` files in `build/iop_drivers/tmp/` are
+the other agent's (its ProDG compiler wrapper), left alone. Staged to the cloud workspace (read
+only): `inet.c`, `INET.functions.txt`, `INET.s`, `INET.IRX` (export tables read with a small ELF
+reader), this file and the net scripts. Read on the PC: Sony's SDK `netdev.ilb` and `inet.h`
+(names and codes only, nothing copied), the EE source `src/lib/libinsck/libinsck_5.c` (search
+only). Nothing downloaded or installed on the PC; no git command.
 
 Nineteenth pass: snapshots `net-20261222-0129.zip` (before the first edit), `net-20261222-0212.zip`
 (before installing `inet.c`) and a final one (the newest `net-*.zip` by time); the oldest removed

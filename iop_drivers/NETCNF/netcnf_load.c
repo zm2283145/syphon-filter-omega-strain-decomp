@@ -849,7 +849,9 @@ int load_attach(sceNetCnfEnv_t *e)
 
 /* @0x06350 merge_ifc: what src sets (not -1 / NULL / 0xff, or its f_ flag) over dst 
  * NOT MATCHED: 7 words: the phone-number loop's counter is a2 and its value v1 in retail, v1
- * and v0 here (declaration order, a local for the value, a do-while tried)
+ * and v0 here (declaration order, a local for the value, a do-while tried;
+ * thirty-second network pass, all 7: a while loop, a continue form, an unsigned counter, i <= 9,
+ * the test without != 0)
  */
 void merge_ifc(sceNetCnfInterface_t *dst, sceNetCnfInterface_t *src)
 {

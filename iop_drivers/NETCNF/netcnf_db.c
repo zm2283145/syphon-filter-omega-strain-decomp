@@ -106,12 +106,12 @@ int cat_checked(char *dst, unsigned int size, char *src, int line)
 }
 
 /* @0x014ac path_join: dir "/" name
- * NOT MATCHED: 8 words: retail keeps size in s0 and the length sum in s1 (here exchanged) and adds
- * the 1 to strlen(name) before the sum; written (strlen(name) + 1) the registers agree but the
- * order of the two adds is not retail's (31 words). */
+ * Matched (thirty-second network pass): the 1 for the "/" written between the two lengths,
+ * strlen(dir) + 1 + strlen(name) (the order of additions decides retail's registers; with the
+ * 1 last 8 words, (strlen(name) + 1) 31; two length variables a + (strlen(name) + 1) also exact). */
 int path_join(char *dst, unsigned int size, char *dir, char *name)
 {
-    if (strlen(dir) + strlen(name) + 1 < size) {
+    if (strlen(dir) + 1 + strlen(name) < size) {
         strcpy(dst, dir);
         strcat(dst, "/");
         strcat(dst, name);
@@ -136,7 +136,10 @@ int name_join(char *dst, unsigned int size, char *a, char *b)
 /* @0x01600 check_free: -16 when the device of path ("mc0:", "pfs0:" ...) has less than need KB
  * free (devctl 0x5001 zone size, 0x5002 free zones); 0 for a device name longer than 5
  * NOT MATCHED: 14 words: the walking pointer and the index exchange t0 / t1 (retail: pointer t1).
- * Also tried: the declarations in the other order (14), a separate pointer variable (12). */
+ * Also tried: the declarations in the other order (14), a separate pointer variable (12).
+ * Thirty-second network pass, all 14: *path then path++, a while loop with i++ in the store, a
+ * block-local copy of the pointer, the copy as the then-arm with continue, path++ in the for
+ * statement's third part. */
 int check_free(char *path, int need)
 {
     char dev[8];
@@ -1002,7 +1005,10 @@ done:
  * NOT MATCHED: 1 word: when the memory card's directory cannot be opened retail branches to the
  * "return 0" after the card's rmdir (here to the one at the end of the function). Also tried: the
  * early return (as here), the rmdir result as a conditional expression (126 words), a result
- * variable (186), the rmdir result kept (3). */
+ * variable (186), the rmdir result kept (3). Thirty-second network pass, eight more: a goto to a
+ * label before the card block's return 0, an explicit return 0 after the rmdir, dd assigned on its
+ * own line, an early return 0 for dd < 0, an else return 0, a goto from the rmdir's success: all
+ * 1; the rmdir test inverted 4; a goto to one shared -7 126. */
 int delete_all(char *fname)
 {
     struct dir_entry de;

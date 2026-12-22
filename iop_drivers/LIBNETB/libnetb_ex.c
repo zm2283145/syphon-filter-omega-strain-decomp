@@ -595,7 +595,10 @@ int async_send_tcp_thread(sceaInetSimpleAsyncInfo *a)
 }
 
 /* NOT MATCHED: 13 words differ, register allocation only: retail keeps kind in s3 and the
- * constant 1 in s1 (outer loop) and s2 (inner loop); gcc here uses s2, s3 and s1. */
+ * constant 1 in s1 (outer loop) and s2 (inner loop); gcc here uses s2, s3 and s1. Thirty-second
+ * network pass, all 13: kind = BLOCK_NONE as a statement after or before pending = 0, kind
+ * declared first, the sending part in an if (pending != 0) block, a trailing continue; the inner
+ * loop as a do-while in an if 96. */
 /* @0x0194c async_send_block_thread: "libnet_asyncsend" for UDP and RAW records: every
  * g_send_delay us it checks the current slot; ready slots are sent one after another, 1 ms
  * apart. */

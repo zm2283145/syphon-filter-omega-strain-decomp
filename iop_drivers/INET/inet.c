@@ -3167,7 +3167,10 @@ static inline void dns_hton(struct dns_header *hp)
 /* NOT MATCHED: 8 words differ: retail writes the header's id and flags through buf (s2) and
  * keeps hp as a second copy (a2) for the final swaps; here both go through a2; and the
  * question type is built in v0 where gcc here uses a1. Tried: hp set before / after the
- * bzero, the stores through a cast of buf, a separate type variable, (hp + 1) for cp. */
+ * bzero, the stores through a cast of buf, a separate type variable, (hp + 1) for cp.
+ * Thirty-second network pass: if / else for the type 8; the header through casts of buf with a
+ * block-local header pointer (or hp set) at the end 113, a block-local pointer at the end alone
+ * 113; the type as a conditional in the store 76 (83 with the casts). */
 /* @0x0bee0 res_mkquery: a standard query (opcode 0, RD) with one question for name (labels
  * split at dots; a backslash takes the next character literally; labels of 1-63 bytes), type
  * PTR (12) when ptr > 0 else A (1), class IN. Returns its length, -1 when it does not fit
@@ -3264,13 +3267,19 @@ u8 *res_expand(char *dst, u8 *msg, u8 *p, u8 *end)
     return p;
 }
 
-/* NOT MATCHED: 2 words differ: the operands of the final or (and its register) swap. */
+/* Matched (thirty-second network pass): the value built in two statements, the high byte first
+ * and the low byte or'ed in after (in one expression the or's operands swapped, 2 words; a
+ * block-local u16 for the high byte also exact). */
 /* @0x0c1b8 res_get16: a big-endian 16-bit field; returns the byte after it, 0 past the end. */
 u8 *res_get16(u16 *out, u8 *p, u8 *end)
 {
+    u32 v;
+
     if (p + 2 >= end)
         return 0;
-    *out = (p[0] << 8) | p[1];
+    v = p[0] << 8;
+    v |= p[1];
+    *out = v;
     return p + 2;
 }
 
@@ -6372,9 +6381,9 @@ int tcp_create(int listen, int lport, u32 faddr, int fport)
     return (int)tp;
 }
 
-/* NOT MATCHED: 4 words differ: retail ORs 0x800 into the register that already holds
- * pkt_flags | 0x400; here gcc ORs 0xc00 into the loaded value (also with a local and with
- * "x = x | 0x800"). */
+/* Matched (thirty-second network pass): in the inner block the 2 is added to hdr_reserve
+ * before the 0x800 is or'ed in (in the other order gcc or'ed 0xc00 into the loaded value, 4
+ * words; also 4: a local copy, "x = x | 0x800", an early return, "== 0" with a local). */
 /* @0x15ae0 tcp_hdr_init: the room kept in front of each segment and the segments' packet
  * flags for the interface: 40 bytes (IP + TCP) and 0x300; on Ethernet (flag 0x10) 14 more and
  * 0x400, and without flag 0x80 another 2 and 0x800 (alignment padding). */
@@ -6386,8 +6395,8 @@ void tcp_hdr_init(struct tcb *tp, struct netif *ifp)
         tp->hdr_reserve += 14;
         tp->pkt_flags |= 0x400;
         if (!(ifp->flags & 0x80)) {
-            tp->pkt_flags |= 0x800;
             tp->hdr_reserve += 2;
+            tp->pkt_flags |= 0x800;
         }
     }
 }
@@ -8293,7 +8302,9 @@ int sceInetPoll(struct inet_pollfd *fds, int nfds, int ms)
 }
 
 /* NOT MATCHED: 3 words differ: retail computes the low byte in v1, gcc here reuses a0 (an
- * inline helper tried). The same for sceInetHtonl (2 words). */
+ * inline helper tried). The same for sceInetHtonl (2 words). Thirty-second network pass: the
+ * result built in two statements (r = high; r |= low; with and without an initialiser) 3, a
+ * variable for the high half 3, the halves in the other order 5. */
 /* @0x10110 sceInetHtons (exports 17 and 18, sceInetNtohs: the same code). */
 u32 sceInetHtons(u32 x)
 {

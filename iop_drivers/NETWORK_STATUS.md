@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the thirty-first network pass, `v62.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the thirty-second network pass, `v64.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -25,12 +25,22 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 37 (9,608 bytes) | 9 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
-| EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 21 (4,120 bytes) | 1 | 0 |
-| NETCNF | NET_configuration 1.20 (0x114) | 131 | 112 (23,532 bytes) | 16 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 233 (58,980 bytes) | 63 | 33 (the assembler routine and the 2 export-table stubs among them) |
+| EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
+| NETCNF | NET_configuration 1.20 (0x114) | 131 | 113 (23,712 bytes) | 15 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
+| INET | INET_service 2.01 (0x201) | 329 | 235 (59,132 bytes) | 61 | 33 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 143 (42,340 bytes) | 14 | 14 (`vj_uncompress`, the debug printers' 11, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **930** | **755** | **124** | **51** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **930** | **759** | **120** | **51** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Thirty-second pass: EZNETCNF 21 -> 22 (complete), NETCNF 112 -> 113, INET 233 -> 235 (**759 of
+930**, `v64.log`; every module's `.text` identical). Matched: EZNETCNF `ifc_kind`, NETCNF
+`path_join`, INET `res_get16` and `tcp_hdr_init`. LIBNETB `ip_cksum` 11 -> 2 words (not matched).
+**Three new shared causes** (see the pass section): **zeros set by assignment statements, in
+retail's order, instead of initialisers** (`ifc_kind`), **a constant term written where retail
+adds it in a sum of calls** (`path_join`: strlen(dir) + 1 + strlen(name); the twenty-eighth
+pass's reassociation cause in another form), and **the order of two independent field updates
+in a block** (`tcp_hdr_init`: the add before the or). `res_get16` is the thirty-first pass's
+value built in two statements.
 
 Thirty-first pass: DEV9 45 -> 46, SMAP 25 -> 26, NETCNFIF 21 -> 23, EZNETCNF 20 -> 21 (**755 of
 930**, `v62.log`; every module's `.text` identical). Matched: DEV9 `read_cis`, SMAP `smap_init`
@@ -225,9 +235,9 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
 | PPP | `-O2` | 8 (gp 0x1ba40) | without `-g` | **settled** by matching (142 functions in seventeen files by the twenty-eighth pass; `lcp_timer_start` is exact only with its file-name string reached through `$gp`; jal delay slots hold the `%lo` half of `la`, so no `iop-as -g`) |
 | PPPOE | `-O2` | 8 (gp 0xb230) | without `-g` | **settled** by matching (35 functions in two files, seventeenth pass; the assembler fills `jal` delay slots with the `%lo` half of `la` and the second half of the `$gp` switch, as in INET) |
-| NETCNF | `-O2` | 0 (the exports switch `$gp` to 0x12fd0) | `-g` | **settled** by matching (112 functions in ten files, twenty-third pass; the first guess was right) |
+| NETCNF | `-O2` | 0 (the exports switch `$gp` to 0x12fd0) | `-g` | **settled** by matching (113 functions in ten files by the thirty-second pass; the first guess was right) |
 | NETCNFIF | `-O2` (`-g` changes nothing so far) | 0 | without `-g` | **settled** by matching (23 functions in two files by the thirty-first pass); `usage` differs with `iop-as -g`. Thirteenth pass: retail's assembler output differs from this `iop-as` at two kinds of places only (`rpc_dispatch`, `send_to_ee`): no load-delay `nop` before a `$at` store macro, and the `%lo` half of a macro moved into a `jal` delay slot; not reproduced with any flag tried (see `rpc_dispatch`) |
-| EZNETCNF | `-O2` | 0 | without `-g` | **settled** by matching (21 functions by the thirty-first pass) |
+| EZNETCNF | `-O2` | 0 | without `-g` | **settled** by matching (22 of 22, thirty-second pass) |
 | EZNETCTL | `-O2` | 0 | without `-g` | **settled** by matching (24 functions, fifteenth pass); its 2 misses are the NETCNFIF assembler difference (a `$at` store macro's second half in a branch / `j` delay slot) |
 
 - **New finding: `cc1 -g` (debug information) changes the code at `-O0`.** INETLOG matched
@@ -903,7 +913,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    (later data get a reset, fact 41a), then waits for TIME-WAIT or closed or an error; **on a
    time-out (-500) the connection is aborted with a RST (`tcp_drop` -501)**; except after an
    abort (-501) a closed block is freed and an open one has its buffers emptied. [unmatched, 4
-   words] Per-interface segment room (`tcp_hdr_init` 0x15ae0): 40 bytes + 14 on Ethernet (+2
+   words; `tcp_hdr_init` matched in the thirty-second pass, tag changed] Per-interface segment room (`tcp_hdr_init` 0x15ae0): 40 bytes + 14 on Ethernet (+2
    alignment). Receive, info, poll and interface down: fact 45f (tenth pass).
 43. [helpers matched; sendto unmatched, 242 words of register allocation, read instruction for
    instruction in the eighth pass] UDP sockets (`udp_ops` 0x1ac90). **TTL: 64 for unicast and
@@ -1300,7 +1310,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    0xbee0 (8 words) and the reply parser `res_getanswer` 0xc344 (registers and block placement)
    written as C, unmatched; two corrections flagged below**] **The DNS resolver** (resolv.c,
    0xc0dc-0xd1c0; helpers matched: `res_tolower` 0xc1e8, `res_unlabel` 0xc2d8,
-   `resolver_abort` 0xd114; unmatched `res_expand` 0xc0dc, `res_get16` 0xc1b8,
+   `resolver_abort` 0xd114, `res_get16` 0xc1b8 (matched in the thirty-second pass, tag changed);
+   unmatched `res_expand` 0xc0dc,
    `res_strcasecmp` 0xc23c). Wire-relevant first.
    - **Query** (`res_mkquery` 0xbee0, [unmatched C, 8 words]): id = **one global counter starting at 1, +1 per lookup** (0x1b100; the
      same id for every retry and every server), **flags 0x0100 (RD only)**, QDCOUNT 1, the other
@@ -1565,7 +1576,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      else 10**; also the call's result), the first entry's number, the numbers found, and 10
      entries of 0x68 bytes (status: -8 unused, 0 loaded, -1 NETCNF reported a file error, or the
      special-provider result; kind 0 none, 2 Ethernet (types 1 and 3), 3 PPP, 4 PPPoE
-     ([unmatched `ifc_kind`, 2 words, registers]); the combination's user name and those of its
+     ([matched `ifc_kind`, thirty-second pass; tag changed from unmatched]); the combination's user name and those of its
      interface and device files, 31 characters each). **An entry's slot is the first decimal
      number in its user name** (1-10; a name without one is skipped); only the first 10
      combinations are looked at. Errors: no combination: GetCount's result; no memory -2; a load
@@ -3401,23 +3412,64 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
-## Thirty-second network pass (2026-12-22, afternoon; IN PROGRESS, paused on the owner's request)
+## Thirty-second network pass (2026-12-22, afternoon; paused 12:56-13:56 on the owner's request)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v63.log` = `v62.log`,
-  755 of 930). Shared tools older than this agent's copies; no regeneration.
-- Installed so far (each after a linked check of the exact file in `build/iop_drivers/net/t/p32/`):
-  **EZNETCNF `ifc_kind` matched (EZNETCNF 22 of 22 in that check)**: the two zeros as plain
-  assignments, `kind = 0; ifc = 0;` in that order (initialisers in either declaration order: 2
-  words; `ifc = (void *)kind` also exact). LIBNETB `ip_cksum` 11 -> 2 words (not matched;
-  `sum = ~sum; return sum;`), LIBNETB 37 of 46 unchanged; forms in the sources' notes.
-- Tried, not installed: LIBNETB `slot_init` (17; ten forms, in its note), `async_send_block_thread`
-  (13; kind assigned as a statement in either order with pending, declared first, the sending
-  block in an if, a trailing continue: all 13; the inner loop as do-while 96).
-- Stopped in: NETCNF `delete_all` (1 word; five forms: a goto to a label before the mc block's
-  return 0, an explicit return 0 after the rmdir, dd assigned on its own line: all 1; the rmdir
-  test inverted 4; a goto to a shared -7: 126). Retail's dopen-failure branch goes to the mc
-  block's own `move v0,zero` return; here it goes to the function's last one.
-- Not yet rerun at the end; counts above are from the per-file linked checks.
+  755 of 930). The shared `try_match.py` (20 December) and `link_module.py` (21 December, 20:45)
+  are older than this agent's copies; DRIVER_DECOMP_STATUS.md (through the other agent's
+  fifty-second pass) notes no shared tool change: no regeneration. Final rerun `v64.log` (all
+  twelve): EZNETCNF 22/22, NETCNF 113/131, INET 235/329, every other count unchanged (**759 of
+  930**), every module's `.text` identical.
+- The pause: the orchestrator's pause message came after a check had finished; nothing was
+  running. The status file and a snapshot (`net-20261222-1256.zip`) were written then, and the
+  work so far was committed by the orchestrator. On resuming, the scratch copies and the
+  installed files were compared (SHA-256 of the installed sources equal to the checked copies).
+- Work order item 1 (fixed budget each, newest causes first):
+  - **EZNETCNF `ifc_kind`** (2 words) **matched. New shared cause: zeros set by assignment
+    statements in retail's order instead of initialisers.** `kind = 0; ifc = 0;` gives retail's
+    kind in a2 with ifc copied from it; with initialisers, in either declaration order, the two
+    registers were swapped. `ifc = (sceNetCnfInterface_t *)kind` is also exact (not used). Also
+    tried: root / pair locals in nested ifs (2), kind = 0 after the ifc block (36), the ifc
+    choice as if / else (38), a block-local copy of the type (2).
+  - **NETCNF `path_join`** (8) **matched. New shared cause: the constant term written where
+    retail adds it in a sum of call results**: `strlen(dir) + 1 + strlen(name) < size`
+    (strlen(name) + 1 in brackets 31; the 1 last 8; `size >` on the left 8; a copy of size 8;
+    `len +=` forms 31; two length variables a + (strlen(name) + 1) also exact).
+  - **INET `res_get16`** (2) **matched**: the value built in two statements (`v = p[0] << 8;
+    v |= p[1]; *out = v;`), the thirty-first pass's cause; in one expression the or's operands
+    swapped. A block-local u16 for the high byte is also exact; a block-local pointer copy 2.
+  - **INET `tcp_hdr_init`** (4) **matched. New shared cause: the order of two independent field
+    updates in a block**: in the inner block `hdr_reserve += 2` before `pkt_flags |= 0x800`; in
+    the other order gcc combined the two ors into 0xc00 (4). Also 4: a local copy of the flags,
+    "x = x | 0x800", an early return.
+  - **LIBNETB `ip_cksum`** 11 -> 2 words (installed, not matched): the inversion as a statement
+    of its own (`sum = ~sum; return sum;`). Left: retail inverts into v0 and masks v0, here into
+    v1. Seventeen forms in the source's note.
+  - Tried, not installed (forms in each source's note): LIBNETB `slot_init` (17; ten forms, 15
+    with the stores in an `if (size >= 64)` block, a different block order) and
+    `async_send_block_thread` (13; six forms); NETCNF `delete_all` (1; eight forms, none moves
+    retail's dopen-failure branch to the card block's own return 0), `check_free` (14; five
+    forms), `merge_ifc` (7; five forms); INET `res_mkquery` (8; six forms: the header through
+    casts of buf with a block-local or late hp 113, the type as a conditional 76, if / else 8),
+    `sceInetHtons` (3; five forms: two-statement builds 3, the halves swapped 5). INET `arp_rcv`
+    (1, slti) looked at only: retail swaps `op` in place before the test; not tried.
+  - Not reached in item 1: NETCNF's other near misses (`add_entry`, the crypt, save and special
+    files, the large load functions), the other INET near misses, PPPOE's six, PPP's others.
+- Work order items 2 (PPP `vj_uncompress`, `vj_compress`), 3 (SMAP `smap_attach`, DEV9
+  `pcic_set_intr` / `smap_init`, NETCNFIF) and 4 (NETCNF 0x6960 / 0x6f2c, the debug printers):
+  not started; the pass was stopped at this clean point for its length.
+- Tooling note: `lkl.sh` passes `--as-flags "-O2"`, so it is only right for modules assembled
+  without `-g`; a NETCNF linked check with it gave 87 of 131 (the wrong assembler flags, not a
+  regression). This pass's `t/p32/jk.sh` takes the flags; the NETCNF checks were rerun with `-g`.
+- Facts: **42** (`tcp_hdr_init`: matched, tag changed), **45j** (`res_get16`: matched, tag
+  changed), **45p** (`ifc_kind`: matched, tag changed). No wire fact changed.
+
+### Corrections to earlier notes
+
+- EZNETCNF `ifc_kind`'s note said separate assignments had been tried; the order kind then ifc
+  is what matches (the earlier attempt's order is not recorded).
+- INET `res_get16`'s note ("the operands of the final or swap") and `tcp_hdr_init`'s, NETCNF
+  `path_join`'s and `ifc_kind`'s NOT MATCHED notes replaced by notes of the matching shape.
 ## Thirty-first network pass (2026-12-22, midday; started after the owner's WSL pause)
 
 - The pause arrived before any command of this pass had run; nothing was in progress. Rerun of
@@ -4388,29 +4440,46 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. PPP: `vj_compress` (430 words; start with what keeps p out of a register, e.g. fewer
-   long-lived locals or the TCP buffer re-read from p->next) and `vj_uncompress` 0x0a914 (fact
-   70; not written), then PPP's near misses (`dll_input`, `sha1_block` / `des_block`, `cfg_get`,
-   `ser_flush`, `start`, `cfg_set`, `ser_fill`, `dll_tx`, `ppp_bcopy`, `ppp_bcmp`, `lcp_rcv`,
-   `ipcp_rcv`) and the debug printers 0x0ee20-0x11518 last.
-2. The new causes of the thirtieth and thirty-first passes (a count-up clearing loop; a
-   block-local non-volatile pointer for reads where the walk pointer is volatile; a value built in
-   two statements from a block-local copy; "i + 1" with "i++" after a call; goto-target blocks
-   after a break for a two-way choice) on the near misses not tried: INET's (`tcp_usend`,
-   `tcp_open`, `udp_sendto`, `netif_control`, `res_mkquery`, `res_getanswer`,
-   sceInetAddress2Name, `wchan_wait`, `ip_loopback`, `timer_stop`, `inet_loop`,
+1. PPP: `vj_uncompress` 0x0a914 (fact 70; not written) and `vj_compress` (430 words; start with
+   what keeps p out of a register), then PPP's near misses (`dll_input`, `sha1_block` /
+   `des_block`, `cfg_get`, `ser_flush`, `start`, `cfg_set`, `ser_fill`, `dll_tx`, `ppp_bcopy`,
+   `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`) and the debug printers 0x0ee20-0x11518 last.
+2. The causes of the last three passes (assignments in retail's order instead of initialisers; a
+   constant term placed where retail adds it; the order of two independent field updates; a
+   value built in two statements; a block-local non-volatile pointer; "i + 1" with "i++" after;
+   goto-target blocks after a break; a count-down clearing loop) on the near misses not yet
+   tried with them: INET's (`tcp_usend`, `tcp_open`, `udp_sendto`, `netif_control`,
+   `res_getanswer`, sceInetAddress2Name, `wchan_wait`, `ip_loopback`, `timer_stop`, `inet_loop`,
    sceInetRegisterNetDevice, `inet_unload`, `inet_alloc`, `inet_free`, `sb_copy`, `sb_drop`,
-   `log_write`, `log_read`), EZNETCNF's `ifc_kind`, LIBNETB's 9, NETCNF's 16, PPPOE's six, the
+   `log_write`, `log_read`, `arp_update`, `arp_rcv`), NETCNF's (`add_entry` and the others not
+   tried this pass), LIBNETB's block send / receive and ring functions, PPPOE's six, the
    `$gp`-versus-argument swap group; INETCTL's and EZNETCTL's `$at` cases stay last.
-3. Left in the modules of the last two passes: SMAP `smap_attach` (18); DEV9 `pcic_set_intr`
-   (34) and its `smap_init` (260: a loop whose test gcc does not copy is needed); NETCNFIF
-   `ifc_init` (13), `add_ns` (10), `attach_pair` (62), the two call-backs, `rpc_dispatch` /
-   `send_to_ee` / `bind_ee` (assembler output).
+3. Left in the modules of the last passes: SMAP `smap_attach` (18); DEV9 `pcic_set_intr` (34)
+   and its `smap_init` (260: a loop whose test gcc does not copy is needed); NETCNFIF `ifc_init`
+   (13), `add_ns` (10), `attach_pair` (62), the two call-backs, `rpc_dispatch` / `send_to_ee` /
+   `bind_ee` (assembler output); LIBNETB `ip_cksum` (2), `slot_init` (17),
+   `async_send_block_thread` (13); NETCNF `delete_all` (1), `merge_ifc` (7), `check_free` (14);
+   INET `res_mkquery` (8), `sceInetHtons` / `sceInetHtonl` (3 / 2).
 4. NETCNF: the formatter 0x6960 and keyword writer 0x6f2c; INET's debug printers (33 not
    written, the assembler routine and the 2 export-table stubs among them).
-
 ## Housekeeping
 
+Thirty-second pass: snapshots `net-20261222-1236.zip` (before the first edit),
+`net-20261222-1256.zip` (at the owner's pause), `net-20261222-1415.zip` (hourly) and a final one
+(the newest `net-*.zip` by time); the oldest (`net-20261222-1117.zip`, `-1124`, `-1154`, `-1229`)
+removed to keep five. Files changed: `iop_drivers/EZNETCNF/eznetcnf.c`,
+`iop_drivers/LIBNETB/libnetb_ex.c`, `iop_drivers/NETCNF/netcnf_db.c`,
+`iop_drivers/NETCNF/netcnf_load.c` (a note only), `iop_drivers/INET/inet.c`, this file; none
+created. Every source was linked-checked as the same file in `build/iop_drivers/net/t/p32/`
+(EZNETCNF 22, LIBNETB 37 twice, NETCNF 113 twice, INET 234 and 235) and installed through a
+temporary name, SHA-256 compared; the variants were made by scripts in that folder (guarded
+replacements, LF). `verify_net.sh` rewrote the `link_result.txt` of every network module (tool
+output); one `lkl.sh` run rewrote `build/iop_drivers/net/t/lk_NETCNF.txt` and
+`t/lk_EZNETCNF.txt` / `t/lk_LIBNETB.txt` (scratch). Scratch in `build/iop_drivers/net/`: logs
+`v63.log` (first rerun) and `v64.log` (final); the working folder `t/p32/` removed at the end;
+no temporary link folder was made. Nothing was staged to the cloud workspace; the listings were
+read on the PC. Read on the PC: `iop_audio/DRIVER_DECOMP_STATUS.md` (read only). Sony's SDK not
+opened. Nothing downloaded or installed on the PC; no git command.
 Thirty-first pass: snapshots `net-20261222-1154.zip` (before the first edit), `net-20261222-1229.zip`
 (before the `vj.c` install) and a final one (the newest `net-*.zip` by time); the oldest
 (`net-20261222-1006.zip`, `-1016`, then the next oldest) removed to keep five. Files changed:

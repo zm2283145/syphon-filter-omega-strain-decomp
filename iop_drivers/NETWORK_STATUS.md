@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the eighteenth network pass, `v34.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the nineteenth network pass, `v36.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,16 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
-| INET | INET_service 2.01 (0x201) | 328 | 150 (40,324 bytes) | 51 (+1 assembler routine) | 127 |
+| INET | INET_service 2.01 (0x201) | 328 | 191 (47,828 bytes) | 55 (+1 assembler routine) | 82 |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **929** | **386** | **96** | **447** (+1 assembler routine) |
+| **Total** | | **929** | **427** | **100** | **402** (+1 assembler routine) |
+
+Nineteenth pass: INET 150 -> 191 of 328 (exports 4 and 5 and the dotted-number helpers;
+sysdep.c: INET's lock, the API lock, threads, wait channels, the send queue, local delivery,
+`ip_output_if`, `netif_output`; routes, name servers, interface up / down; the timers;
+`udp_snd_all`). Four more written, not matched (export 14, `wchan_wait`, `ip_loopback`,
+`timer_stop`).
 
 Eighteenth pass: INET 146 -> 150 of 328 (the DHCP sender and reply handler, the resolver's
 transport and driver; two more resolver functions written, not matched).
@@ -357,8 +363,13 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    ARP cache. Resolved: sent at once. Unresolved: the frame is queued; only when the entry has
    sent no request yet (`retries == 0`) is the first request sent and the 1 s timer started.
    No cache entry (no memory) and not broadcast: dropped. Source = the interface MAC; type
-   0x0800 (stored pre-swapped as 0x0008). No padding by INET (SMAP's hardware pads to 60 bytes
-   and adds the FCS, fact 8). Frames-sent counter at 0x1b2a4.
+   0x0800 (stored pre-swapped as 0x0008). **CORRECTED (nineteenth pass, [matched]
+   `netif_output` 0xde10): INET itself zero-pads every Ethernet frame shorter than 60 bytes to
+   60** (the earlier "no padding by INET" was wrong; SMAP's hardware padding, fact 8, then has
+   nothing left to do), drops a frame longer than 1514 bytes ("dropped" message), and copies a
+   chained or unaligned frame into one buffer (2 bytes in, so the IP header is word aligned,
+   unless the interface has flag 0x80 or the first buffer flag 0x800). The bytes on the wire are
+   the same either way: header, data, zero padding to 60, FCS. Frames-sent counter at 0x1b2a4.
 22. [matched] ARP reply (`arp_snd_reply`, 0x57c): sent for every ARP packet with op 1 whose
    target IP equals the interface's (non-zero) address; the request's target MAC is not
    checked. 42-byte frame (60 on the wire) to the requester's MAC: htype 1, ptype 0x0800,
@@ -410,12 +421,20 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    IP header again and the last 20 data bytes would be lost; a larger-than-MTU broadcast frees
    the data but not a separately allocated header buffer. Whether any caller sends more than
    the MTU with flag 0x200 set was not checked (TCP stays within the MSS).
-26. [disassembly only] IP to interface (`ip_output_if`, 0xdbf8): destination 0.0.0.0 becomes 127.0.0.1; a
-   destination in 127/8 or equal to the interface's address is delivered locally (0xda2c:
-   copied, TCP/UDP checksums recomputed, into `ip_rcv`) and not sent; a broadcast with a
-   non-zero source is delivered locally too and also sent. Ethernet interfaces (flag 0x10) send
-   through `arp_snd` (fact 21); others (PPP) get the packet copied into one buffer and queued
-   on the device.
+26. [**matched, nineteenth pass**; was disassembly only; local delivery `ip_loopback` 0xda2c
+   unmatched C, 49 words of registers] IP to interface (`ip_output_if`, 0xdbf8): destination
+   0.0.0.0 becomes 127.0.0.1; a destination in 127/8 or equal to the interface's address is
+   delivered locally and not sent; a broadcast with a non-zero source is delivered locally too
+   and also sent. Ethernet interfaces (flag 0x10) send through `arp_snd` (fact 21); others
+   (PPP) get a copy queued on the device (`netif_enqueue` 0xd9a8, matched: interrupts off,
+   appended to the send queue at netif 0x58, then the driver's start call-back at netif 0x68
+   with its private pointer). **Added by the match:** local delivery rewrites the copy's
+   addresses: to 127/8 or our own address the copy goes up **from the original destination to
+   our address** (so a socket sees 127.0.0.1 as the peer of a loop-back connection); a local
+   copy of a broadcast goes up from our address to our address. The IP checksum and the TCP /
+   UDP checksums are recomputed, ICMP goes up unchanged, **every other protocol (IGMP too) is
+   not looped back**, a TCP or UDP datagram shorter than its header is dropped. Retail slip: on a
+   non-Ethernet interface, when the copy cannot be made the datagram is not freed.
 27. [matched, fifth pass; was disassembly only; two corrections flagged below] IP input
    (`ip_rcv`, 0x7dec): counted at if_inet+0x1c; IP down: dropped.
    The header (plus 8 bytes, kept for ICMP errors) is copied first; checksum must be right
@@ -470,7 +489,11 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    destination** (seventh pass, fact 43). The header goes in front of the data when there is room (flag
    0x2000), else into its own buffer; in that case retail stores `p->prev = p` (not the header
    buffer; no effect on the wire). Interface missing and destination 255.255.255.255: sent on
-   every interface (0x17a6c). Counted at if_inet+0x40.
+   every interface (`udp_snd_all` 0x17a6c, **[matched, nineteenth pass]**: only interfaces with
+   flags 2, 4 and 0x10 (running, broadcast, Ethernet), each copy **from that interface's own
+   address** (the caller's source is ignored); when a copy cannot be made, that interface's
+   if_inet+0x48 counts it and **the later interfaces get nothing**; counted at if_inet+0x40 there
+   and again in `udp_snd`). Counted at if_inet+0x40.
 29. [matched, eighth pass; was disassembly only; **two details added, one corrected**] UDP input
    (`udp_rcv` 0x18054, `udp_lookup` 0x17950, `udp_recv_one` 0x17e10): counted at if_inet+0x3c;
    dropped (counted at if_inet+0x44, `udp_in_drop`) when INET's free memory (0x1b2b4) is at or
@@ -1165,6 +1188,20 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      "RSLV" (`resolver_abort` 0xd114 [matched]: the socket of every lookup with that id is
      aborted). sceInetAddress2String (export 5, 0xf180) only formats; sceInetAddress2Name
      (export 14, 0xf204) is the PTR lookup above (NoDNS gives -512).
+   - **Nineteenth pass: sceInetName2Address and sceInetAddress2String [matched],
+     sceInetAddress2Name [unmatched C, 11 words of registers]**, with the dotted-number helpers
+     `inet_aton` 0xbcb0, `inet_ntoa_buf` 0xbc30 and `put_decimal` 0xbba0 [matched] (names are
+     readings). Added by the match: **the dotted parser is BSD's inet_aton**: 1 to 4 parts, each
+     decimal, octal with a leading 0 or hexadecimal with 0x / 0X; a, a.b (b 24 bits), a.b.c (c 16
+     bits), a.b.c.d; every part but the last at most 255; the text must end with a NUL or a
+     **space** (other trailing characters fail and the name goes on to the hosts and DNS steps).
+     "localhost" is compared case-sensitively (`strcmp`). On success the whole 16-byte
+     sceInetAddress is cleared and the host-order word stored (fact 45d); on failure it is left
+     as it was. **RETAIL SLIPS**: a NULL name returns 0 with the address set to 0.0.0.0; when the
+     API lock cannot be taken the result is -512, not the lock's error. sceInetAddress2String
+     writes "a.b.c.d" and its NUL only when the buffer holds them and **returns 0 either way**
+     (a short buffer gets nothing). sceInetAddress2Name: -512 for a bad address (fact 45e's
+     check), a NULL name, len <= 0 or NoDNS; then the PTR lookup with len as the buffer size.
 
 45k. [**matched since the sixteenth pass** (was disassembly only; nothing in it changed);
    `iop_drivers/INETCTL/inetctl.c`: `configure` 0x1688, `eth_setup` 0x15c0, `ifctl` 0x18c and
@@ -1290,7 +1327,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      bytes), sceInetAddRouting (28; destination and mask checked, the gateway only with flag 4;
      **flags 0x19 refused**, -512), sceInetDelRouting (29, by destination), sceInetGetNameServers
      (30; NULL gives the count; 16-byte addresses), sceInetAddNameServer / DelNameServer (31 /
-     32). The list code itself (0xe0c8, 0xe328, 0xe5ac, 0xe670) is not written.
+     32). The list code itself (0xe0c8, 0xe328, 0xe5ac, 0xe670): **matched in the nineteenth
+     pass**, fact 49.
    - sceInetChangeThreadPriority (36, matched): 9..123 else -403; sets INET's thread and every
      interface's thread (if_inet word 0), running at priority 1 meanwhile. sceInetWait /
      SignalInterfaceEvent (39 / 40, matched): one wait channel (0x1abe0). sceInetGetLog /
@@ -1551,6 +1589,74 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
     replaces the game while it runs; the game's own network stack is the `IRX/` set this file
     covers. For the port: the configuration program only writes the memory-card configuration
     that EZNETCNF later reads (fact 45p); nothing of it reaches another player.
+
+48. [matched unless marked, nineteenth pass, **new**; `iop_drivers/INET/inet.c`, sysdep.c
+    0x0d1c0-0x0e044 and the timers 0x173ec-0x177b4; names are readings, messages retail's]
+    **INET's locking, threads, wait channels and timers.** Not on the wire, but they set how
+    INET's timing behaves for a port that keeps Sony's library calls.
+    - **INET's "lock" (`lock` 0xd1c0 / `unlock` 0xd21c) is a priority raise, not a semaphore**:
+      the calling thread is set to priority 1 and gets its old priority back (only 1..126 is
+      restored). The **API lock** (`api_enter` / `api_leave`, fact 45e) is the binary semaphore
+      at 0x1abc8; INET's thread (`inet_thread_main` 0xd91c) takes it and runs its loop (0x16fec,
+      not written). Interrupts: CpuSuspendIntr / CpuResumeIntr wrappers.
+    - **Threads** (`thread_start` 0xd364): attribute TH_C, **priority 48 and an 8 KB stack by
+      default** (small data 0x1b128 / 0x1b12c, defined in the source; INET's module-start option
+      parsing is not written, so whether arguments change them was not read here).
+    - **Wait channels** (`wchan_wait` 0xd558 [unmatched C, registers and one block], wake-ups
+      0xd7cc / 0xd83c / 0xd8ac and close 0xd408 [matched]): every blocking socket call sleeps on
+      one with the API lock released. The time-out argument: **NULL or 0 returns -500 at once;
+      negative waits with no time-out**; positive arms a timer. Woken: the time slept is taken
+      off the caller's remaining time (rounded to ms), and **-500 when nothing is left** even if
+      the wake-up came in time; time-out -500; an abort (event bit 4) -501; closing a channel
+      wakes its sleepers with -501. When a channel has no free waiter record one is made and the
+      call returns 0 without sleeping (the callers loop and test again).
+    - **Timers** (`timer_start64` / `timer_start` / `timer_stop` / `timer_init` / `timer_exit`,
+      matched except `timer_stop`, 25 words of two temporaries): a new timer goes on a list of
+      new timers and INET's thread is woken; the thread keeps active timers in a time-ordered
+      delta list (each holds its time after the previous one) and runs them from an alarm
+      (handler 0x16fcc, loop 0x16fec: not written, so the timers' actual resolution is not read).
+      Stopping an active timer gives its remaining time to the next one. A negative time is
+      refused ("timeout: delta=%d", id 0); the id is the record's address, `timer_stop` returns 0.
+49. [matched unless marked, nineteenth pass, **new**; 0x0e048-0x0eb60] **Routes, name servers
+    and an interface coming up or going down.** Wire-relevant first.
+    - **Interface up** (`netif_up` 0xe770): without an address only a PPPoE interface (flag
+      0x200) goes on (PPPoE hook word 2), else "running without ip_addr" and nothing happens. No
+      mask: **the classful mask of the address** (A 255.0.0.0, B 255.255.0.0, C and D/E
+      255.255.255.0). **An address in 224.0.0.0/3 (class D or E) is refused** ("running with
+      invalid ip_addr"). An Ethernet interface (flag 0x10) without the broadcast flag gets
+      **broadcast = address | ~mask** and flag 4. Then flag 2 (running), **the subnet route
+      (address & mask, no gateway), a default route (0/0) through the gateway when there is one
+      (flag 4)**, every configured route naming the interface goes up, **DNS server 1 and, only
+      when the device's protocol version (netdev halfword 0x40) is 2 or more, DNS server 2**
+      are added, **a multicast-capable interface (0x400) joins 224.0.0.1** (`ip_mcast_ifup`
+      0x908c, not written; no IGMP report for that group, fact 31a), the interface event is
+      signalled, a PPPoE interface's hook word 2 runs.
+    - **Interface down** (`netif_down` 0xe9b8): flags 1, 2 and 4 cleared; its routes lose the
+      interface and flag 1 (they stay in the table); its DNS servers are removed; **TCP
+      connections on it get -503** (`tcp_ifdown`, fact 45f); UDP and raw sockets are not told
+      (empty calls); its ARP entries (`arp_ifdown` 0x14dc, not written) and DHCP client are
+      removed; event signalled; PPPoE hook word 3. `netif_flush` 0xeae0 frees the send (0x58)
+      and receive (0x50) queues.
+    - **Routes** (`route_add` 0xe0c8 = sceInetAddRouting's worker, `route_del` 0xe328,
+      `route_ifp` 0xe3e8, `route_lookup` fact 21): mask 0 means all ones with flag 2 (host
+      route) or the class mask of the destination (destination 0: mask 0, the default route);
+      the destination is masked; **a route with the same destination (whatever its mask)
+      is updated in place** (flag 0x10), else a new one is appended, **kept in front of a last
+      default route**; flags 2 and 4 are replaced by the caller's; it is up (flag 1) only when
+      the named interface exists with flags 1 and 2. Lookups take the first route that is up with
+      addr & mask == destination (list order, not longest prefix: the default route is last).
+      `route_del` removes by masked destination and returns 0 even when none matched; `route_ifp`
+      gives no interface for 255.255.255.255. -504 without memory.
+    - **Name servers** (`ns_add` 0xe5ac, `ns_del` 0xe670, `ns_copy` 0xe52c): kept in the order
+      added, no duplicates (0 is ignored); deleting one not listed gives -512; the resolver takes
+      a copy of the list at the start of each lookup (fact 45j).
+    - Small helpers: `addr_check` 0xe080 (fact 45e's sceInetAddress check), `netif_first`,
+      `if_event_signal` 0xe748 (sceInetWaitInterfaceEvent's channel), `netif_addr_changed` 0xe048
+      (a DHCP interface gets event bit 0x40000), 0xeb40 (event bit 0x80000).
+    - [matched] The PPPoE hook table (`pppoe_hooks` 0x1b160): INET calls word 0 / 1 on
+      interface control 0x20000 / 0x20001 (fact 45n), **word 2 when a PPPoE interface comes up
+      and word 3 when it goes down**. The seventeenth pass's reading of PPPOE's table (fact 46,
+      "busy", "down all") was not cross-checked against this.
 
 ## First network pass (2026-12-20, evening)
 
@@ -2493,20 +2599,109 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Nineteenth network pass (2026-12-22, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v35.log` = `v34.log`,
+  386 of 929). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (21 December, 22:37) and DRIVER_DECOMP_STATUS.md notes no
+  newer tool change, so no regeneration. Final rerun `v36.log`: INET 191/328 (whole `.text`
+  identical, 103 strings and 5 jump tables at retail's addresses), every other count unchanged
+  (427 of 929).
+- **INET: 150 -> 191 of 328 matched linked** (45 functions written, 41 matched). In address order:
+  - Dotted numbers (0xbba0-0xbedc): `put_decimal`, `inet_ntoa_buf`, `inet_aton` (BSD's parser).
+  - sysdep.c (0xd1c0-0xe044; its "# ERR #" format, "sysdep.c" and its own small-data "\n" are
+    named objects, as for the other files): `lock`, `unlock`, `intr_disable`, `intr_restore`,
+    `api_enter`, `api_leave`, `thread_start`, `wchan_signal`, `evf_create`, `wchan_timeout`,
+    `wchan_wakeup`, `wchan_iwakeup`, `wchan_abort`, `inet_thread_main`, `netif_enqueue`,
+    `ip_output_if`, `netif_output`. The module record `Module` (0x1b120), `inet_thpri` /
+    `inet_thstack` (0x1b128 / 0x1b12c) are defined in the source.
+  - Interfaces and lists (0xe048-0xeb60): `netif_addr_changed`, `addr_check`, `route_add`,
+    `route_del`, `route_ifp`, `netif_first`, `ns_copy`, `ns_add`, `ns_del`, `if_event_signal`,
+    `netif_up`, `netif_down`, `netif_flush`, `netif_signal_80000`; new small data `route_tail`
+    (0x1b14c) and `ns_tail` (0x1b158) defined in retail's place.
+  - Exports 4 and 5: `sceInetName2Address`, `sceInetAddress2String`.
+  - Timers: `timer_start64`, `timer_start`, `timer_init`, `timer_exit`; `udp_snd_all`.
+  - Written, NOT MATCHED (causes and forms tried in the source): `sceInetAddress2Name` 0xf204
+    (11 words, a three-register rotation; 12 forms), `wchan_wait` 0xd558 (105 words: two
+    registers swapped and one shared return block; 8 forms), `ip_loopback` 0xda2c (49 words,
+    registers and delay slots; 5 forms), `timer_stop` 0x17614 (25 words, two temporaries; 5
+    forms). All function names except the sceInet* exports are readings.
+- Shapes the bytes decided (noted in the sources where not obvious): `lock` as if / else with
+  one return; the list unlinks as GNU C conditional lvalues (as INETCTL); `route_add` with the
+  new-route block first and the old tail's back link read once; `netif_enqueue`'s tail read
+  once into a local; `ip_output_if` reads the source address before the destination;
+  `netif_output` uses one variable for the length walk and the copy loop's next pointer;
+  `netif_up`'s no-address case as if / else; `wchan_wait`'s new-waiter block last;
+  `sceInetName2Address` sets its result before the `$gp` switch and shifts the flags unsigned;
+  **`timer_start64` and `timer_start` are one `static __inline__` body (`timer_add`) expanded in
+  both** (retail's `timer_start` converts its 32-bit time into v0/v1 and copies it, which is an
+  inlined call; a non-static inline `timer_start64` matched unlinked but gcc 2.8 emitted it at
+  the end of the file and the link moved every later function, so the helper is static).
+  `sceInetAddress2String`'s buffer is 17-24 bytes in retail's frame (24 written; the bytes cannot
+  tell). `struct netif` got the send queue (0x58), the driver start call-back (0x68); `struct
+  route` its back link (0x04) and interface (0x2c); `struct pppoe_hooks` words 2 and 3;
+  `struct inet_address`, `struct nameserver`, `struct thread_info`, `struct pppoe_hooks` and
+  `inet_wchans` were moved up to their first user (no code change: all counts above).
+  `unlock`, `api_leave` and `wchan_signal` return int (their results; no caller uses them).
+- Work order item 1 [done for the parts read]: exports 4, 5, 14 and everything from 0xbba0 to
+  0xf030 except 0xeb64 (the interface event dispatcher, 1,228 bytes, not written), plus the timers
+  and `udp_snd_all`. Not reached: 0xeb64, the netdev exports 0x11308-0x11f9c, INET's start
+  0x11f9c, the thread loop 0x16fec / alarm 0x16fcc, ARP / ICMP / IGMP debug printers
+  (0x14dc-0x3780), the multicast option code 0x868c-0x9358, the allocator 0xa26c-0xaf70.
+  Items 2-5 (NETCNF, PPP, the bounded register tries, DEV9, SMAP) not started.
+- Facts for the port changed (tags flagged): **21** (CORRECTED: INET pads short Ethernet frames
+  to 60 bytes itself; [matched]), **26** (disassembly only -> matched; the local-delivery address
+  rewrite, IGMP not looped back, a leak slip), **28** (`udp_snd_all` matched: per-interface
+  source, stops at the first copy failure), **45j** (Name2Address / Address2String matched: BSD
+  inet_aton, case-sensitive "localhost", two slips), **45n** (list code matched), **new 48**
+  (lock, threads, wait channels, timers), **new 49** (interface up / down, routes, name servers,
+  PPPoE hook words 2 / 3).
+
+### Corrections to earlier notes
+
+- Fact 21 said "No padding by INET (SMAP's hardware pads to 60 bytes)". Wrong: every Ethernet
+  frame goes through `netif_output` (0xde10, now matched), which zero-pads it to 60 bytes, drops
+  frames above 1514 and merges chains into one buffer. The wire bytes do not change (zero padding
+  either way).
+- Fact 45n said the route / name-server list code was not written; it is now matched (fact 49).
+- `inet.c`'s declarations of `unlock`, `api_leave` and `wchan_signal` said `void`; retail returns
+  values from all three (int now; no caller code changes).
+- The PPPOE pass's names for hook words 2 and 3 ("busy", "down all", fact 46) do not obviously fit
+  INET's use (called on interface up and down); not re-read this pass (open point, PPPOE unchanged).
+
 ## Next step
 
-1. INET: exports 4, 5 and 14 (0xf030, 0xf180, 0xf204: varargs abort id, `GP_ENTER`, the API lock,
-   the dotted-number parser 0xbcb0 and formatter 0xbc30), then the remaining INET functions in
-   address order (0xbba0-0xbcb0, the name-server / route list code 0xe080-0xe670, the interface
-   output 0xdbf8 / local delivery 0xda2c, timers 0x173ec-0x17614), recording wire facts.
+1. INET, the rest in address order: the interface event dispatcher 0xeb64 (it decides what an
+   interface event does: up, down, input), the netdev exports 0x11308-0x11f9c and INET's start
+   0x11f9c (option parsing: does anything change the thread priority 48 / stack 8 KB, the pool?),
+   the thread loop 0x16fec and alarm 0x16fcc (timer resolution), the multicast options
+   0x868c-0x9358, `pkt_insert` 0xa2e8, the allocator 0xa26c-0xaf70, the ARP / ether debug code
+   0x14dc-0x3780, recording wire facts.
 2. NETCNF (131, none written): the parser, keyword table 0xabd4, the IFC initialiser 0x4dd0 and
    the merge 0x6350 / 0x65bc used on the lobby path (facts 45m / 45o).
-3. The bounded register tries (item 4 of this pass's order, none tried yet): the `$gp`-versus-
-   argument swap, `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's
-   three, PPPOE's six, and now `res_mkquery` (8 words) and `res_getanswer`.
-4. DEV9's 15, SMAP `smap_init`, then PPP (171).
+3. PPP (171), then PPPOE's facts against the PPP record, and PPPOE's hook words 2 / 3 against
+   INET's use (fact 49).
+4. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
+   `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's three, PPPOE's
+   six, `res_mkquery`, `res_getanswer`; this pass's four (`sceInetAddress2Name`, `wchan_wait`,
+   `ip_loopback`, `timer_stop`) already had 5-12 forms each.
+5. DEV9's 15, SMAP `smap_init`.
 
 ## Housekeeping
+
+Nineteenth pass: snapshots `net-20261222-0129.zip` (before the first edit), `net-20261222-0212.zip`
+(before installing `inet.c`) and a final one (the newest `net-*.zip` by time); the oldest removed
+to keep five. Files changed: `iop_drivers/INET/inet.c` (installed once, the linked-checked file:
+size 311,962 bytes and SHA-256 compared, copied in place through a temporary name) and this file
+(both written in the cloud workspace, copied with the device commit tool, LF). Scratch in
+`build/iop_drivers/net/`: logs `v35.log` (first rerun) and `v36.log` (final); the working folder
+`t/` (variant sources, spec files, `n1.sh` / `n2.sh` / `vrun.sh` / `both.sh` / `lk.sh`, results)
+emptied at the end; `lk7.sh` was used for the linked check of the scratch copy (it copies
+`INET.functions.txt` into `t/`); no temporary link folder was made. Staged to the cloud workspace
+(read only): `inet.c`, `INET.functions.txt`, `INET.s`, this file, DRIVER_DECOMP_STATUS.md (read
+only) and the check results; nothing installed. Read on the PC: `iop_drivers/STDIO/stdio.c` and
+`SYSCLIB/sysclib.c` (their varargs macros, read only). Nothing downloaded or installed on the PC;
+no git command.
 
 Eighteenth pass: snapshots `net-20261222-0046.zip` (before the first edit), `net-20261222-0108.zip`
 (before the first `inet.c` install), `net-20261222-0123.zip` (before the second) and a final one

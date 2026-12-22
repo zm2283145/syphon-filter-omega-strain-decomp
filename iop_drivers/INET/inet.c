@@ -28,7 +28,13 @@ struct netif {
     void *priv;                 /* 0x44: the device's private pointer (control call-back) */
     int flags;                  /* 0x48: 4 = broadcast capable, 0x20 = DHCP, 0x400 = multicast capable */
     int evf;                    /* 0x4c: event flag (DHCP sets 0x20000 when the lease is lost) */
-    char pad50[0x6c - 0x50];
+    char pad50[0x58 - 0x50];
+    struct sndq {
+        struct pkt *head;
+        struct pkt *tail;
+    } sndq;                     /* 0x58: the send queue (netif_enqueue) */
+    char pad60[0x68 - 0x60];
+    int (*start)(void *priv, int flags);                        /* 0x68: the driver's start call-back */
     int (*control)(void *priv, int code, void *ptr, int len);   /* 0x6c: device control */
     u32 ip_addr;                /* 0x70 */
     u32 netmask;                /* 0x74 */
@@ -108,7 +114,7 @@ int timer_stop(int id);                                     /* @0x17614 timer_st
 void netif_output(struct netif *ifp, void *pkt);            /* @0x0de10 netif_output */
 void dhcp_arp_reply(struct netif *ifp, u32 addr);           /* @0x049e0 dhcp_arp_reply */
 int lock(void);                                             /* @0x0d1c0 lock */
-void unlock(int state);                                     /* @0x0d21c unlock */
+int unlock(int state);                                      /* @0x0d21c unlock */
 
 void arp_delete(struct arp_entry *e);
 struct pkt *arp_rcv(struct netif *ifp, struct pkt *p);      /* @0x00cc8 arp_rcv */
@@ -2509,7 +2515,7 @@ int cksum_pseudo(u16 proto, u32 src, u32 dst, struct pkt *chain)
 /* Routing table entry (only the fields used so far). */
 struct route {
     struct route *next;         /* 0x00 */
-    int pad04;
+    struct route *prev;         /* 0x04 */
     u32 dest;                   /* 0x08 */
     u32 gateway;                /* 0x0c */
     u32 mask;                   /* 0x10 */
@@ -2517,14 +2523,17 @@ struct route {
     int mss;                    /* 0x18 */
     int window;                 /* 0x1c */
     char ifname[12];            /* 0x20: the interface's name (9 bytes used) */
+    struct netif *ifp;          /* 0x2c: set while the route is up */
 };
 
 /* Small data of the interface/route code (.sdata). */
 struct netif *netif_list = 0;   /* @0x1b13c netif_list */
 int netif_count = 0;            /* @0x1b144 netif_count: interfaces in netif_list */
 struct route *route_list = 0;   /* @0x1b148 route_list */
+struct route *route_tail = 0;   /* @0x1b14c route_tail */
 int route_count = 0;            /* @0x1b150 route_count: routes in route_list */
 struct nameserver *ns_list = 0; /* @0x1b154 ns_list: the name servers (fact 45j) */
+struct nameserver *ns_tail = 0; /* @0x1b158 ns_tail */
 int ns_count = 0;               /* @0x1b15c ns_count */
 
 /* @0x09e30 pkt_alloc: one buffer with room for size bytes; the data is copied in when given. */
@@ -2606,7 +2615,7 @@ struct inet_info {
     int reserved[4];            /* 0x3c */
 };
 
-void wchan_signal(void *wc, int n);
+int wchan_signal(void *wc, int n);
 int wchan_wakeup(void *wc);
 int wchan_wait(void *wc, int *ms);
 void sock_poll(void);
@@ -2962,6 +2971,119 @@ struct sock_ops {
     int (*control)(void *s, int code, void *ptr, int len);              /* 0x20 */
     int (*poll)(void *s, int events);                                   /* 0x24 */
 };
+/* ---- Dotted-number addresses, retail 0x0bba0-0x0bedc (nineteenth pass; names are
+ * readings). Addresses are host-order words (fact 45d): a.b.c.d is (a << 24) | ... | d. ---- */
+
+int look_ctype_table(char c);
+
+/* @0x0bba0 put_decimal: writes n in decimal at p (a '-' first when negative), returns the
+ * end (no NUL). */
+char *put_decimal(char *p, int n)
+{
+    char buf[16];
+    char *q = buf;
+
+    if (n < 0) {
+        *p++ = '-';
+        n = -n;
+    }
+    do {
+        *q++ = n % 10 + '0';
+        n /= 10;
+    } while (n > 0);
+    while (q > buf)
+        *p++ = *--q;
+    return p;
+}
+
+/* @0x0bc30 inet_ntoa_buf: "a.b.c.d" of a host-order address into buf, returns buf. */
+char *inet_ntoa_buf(char *buf, u32 a)
+{
+    char *p;
+
+    p = put_decimal(buf, a >> 24);
+    *p++ = '.';
+    p = put_decimal(p, (a >> 16) & 0xff);
+    *p++ = '.';
+    p = put_decimal(p, (a >> 8) & 0xff);
+    *p++ = '.';
+    p = put_decimal(p, a & 0xff);
+    *p = '\0';
+    return buf;
+}
+
+/* @0x0bcb0 inet_aton: BSD's dotted-number parser (1 to 4 parts, each decimal, 0 octal or
+ * 0x hexadecimal; a, a.b (b 24 bits), a.b.c (c 16 bits), a.b.c.d). The text must end with
+ * a NUL or a space. Returns 1 and the host-order address in *addr, else 0 (nothing
+ * stored). Every part but the last must be at most 255. */
+int inet_aton(u32 *addr, const char *cp)
+{
+    u32 parts[4];
+    u32 val, base, d;
+    int n = 0;
+    char c;
+
+    for (;;) {
+        base = 10;
+        if (*cp == '0') {
+            if (*++cp == 'x' || *cp == 'X') {
+                cp++;
+                base = 16;
+            } else
+                base = 8;
+        }
+        val = 0;
+        for (;;) {
+            c = *cp;
+            if ((look_ctype_table(c) & 0x44) == 0)
+                break;
+            if (look_ctype_table(c) & 4)
+                d = c - '0';
+            else if (look_ctype_table(c) & 1)
+                d = c - 'A' + 10;
+            else
+                d = c - 'a' + 10;
+            if (d >= base)
+                break;
+            cp++;
+            val = val * base + d;
+        }
+        if (n > 0 && parts[n - 1] > 255)
+            return 0;
+        parts[n++] = val;
+        if (*cp == '.' && n < 4) {
+            cp++;
+            continue;
+        }
+        break;
+    }
+    if (*cp != '\0' && *cp != ' ')
+        return 0;
+    switch (n) {
+    case 1:
+        break;
+    case 2:
+        if (val >> 24)
+            return 0;
+        val |= parts[0] << 24;
+        break;
+    case 3:
+        if (val >> 16)
+            return 0;
+        val |= (parts[0] << 24) | (parts[1] << 16);
+        break;
+    case 4:
+        if (val >> 8)
+            return 0;
+        val |= (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8);
+        break;
+    default:
+        return 0;
+    }
+    *addr = val;
+    return 1;
+}
+
 /* ---- resolv.c (0xc0dc-0xd1c0): the DNS resolver. Names are readings except the strings'. ---- */
 
 /* One lookup in progress, 0x828 bytes, in the list res_head .. res_tail (for the abort). */
@@ -3452,6 +3574,373 @@ int resolver_abort(int id)
 #define ERR(line, msg) ERR_F("ip.c", line, msg)
 
 
+/* ---- sysdep.c (0x0d1c0-0x0d940, nineteenth pass; names are readings, the messages are
+ * retail's): INET's lock, the API lock, interrupts, thread start and the wait channels
+ * every blocking call sleeps on. ---- */
+
+/* The module's name and version (the .iopmod header names the same). */
+struct irx_id {
+    const char *name;
+    u16 version;
+};
+struct irx_id Module = { "INET_service", 0x201 };          /* @0x1b120 Module */
+int inet_thpri = 48;            /* @0x1b128 inet_thpri: priority of INET's thread */
+int inet_thstack = 0x2000;      /* @0x1b12c inet_thstack: its stack size, 8 KB */
+
+/* IOP thread status record (ReferThreadStatus). */
+struct thread_info {
+    u32 attr, option;
+    int status;
+    void *entry, *stack;
+    int stack_size;
+    void *gp;
+    int init_prio, cur_prio;    /* 0x1c, 0x20 */
+    int wait_type, wait_id, wakeup_count;
+    long *regs;
+    u32 reserved[4];
+};
+
+/* CreateThread's parameters. */
+struct thread_param {
+    u32 attr;
+    u32 option;
+    void (*entry)(void *);
+    int stack_size;
+    int prio;
+};
+
+/* CreateEventFlag's parameters. */
+struct evf_param {
+    u32 attr;
+    u32 option;
+    u32 init;
+};
+
+/* A wait channel: the list of its waiters (each with an event flag of its own). */
+struct wchan {
+    struct waiter *head;        /* 0x00 */
+    struct waiter *tail;        /* 0x04 */
+};
+
+struct waiter {
+    struct waiter *next;        /* 0x00 */
+    struct waiter *prev;        /* 0x04 */
+    int busy;                   /* 0x08: a thread waits on it */
+    int evf;                    /* 0x0c */
+    int deleted;                /* 0x10: the channel was closed while waiting */
+    int timer;                  /* 0x14: the time-out timer */
+};
+
+int ReferThreadStatus(int thid, void *info);
+int ChangeThreadPriority(int thid, int prio);
+int CpuSuspendIntr(int *state);
+int CpuResumeIntr(int state);
+int WaitSema(int sema);
+int SignalSema(int sema);
+int CreateThread(struct thread_param *p);
+int StartThread(int thid, void *arg);
+int DeleteThread(int thid);
+int CreateEventFlag(struct evf_param *p);
+int DeleteEventFlag(int ef);
+int iSetEventFlag(int ef, u32 bits);
+int WaitEventFlag(int ef, u32 bits, int mode, u32 *res);
+int GetSystemTime(u32 *clock);
+void SysClock2USec(u32 *clock, int *sec, int *usec);
+
+/* The API lock's semaphore (declared without a size: retail reaches it with lui). */
+extern int api_sema[];          /* @0x1abc8 api_sema */
+
+/* @0x0d1c0 lock: INET's lock is a priority raise: the calling thread runs at priority 1;
+ * returns the priority it had (or ReferThreadStatus's error, after a message). */
+int lock(void)
+{
+    struct thread_info info;
+    int r;
+
+    r = ReferThreadStatus(0, &info);
+    if (r != 0)
+        sceInetPrintf("inet: ReferThreadStatus (%d)\n", r);
+    else {
+        r = info.cur_prio;
+        ChangeThreadPriority(0, 1);
+    }
+    return r;
+}
+
+/* @0x0d21c unlock: back to prio (only a priority 1..126 is set); returns the priority the
+ * thread had (1), or ReferThreadStatus's error. */
+int unlock(int prio)
+{
+    struct thread_info info;
+    int r;
+
+    r = ReferThreadStatus(0, &info);
+    if (r != 0)
+        sceInetPrintf("inet: ReferThreadStatus (%d)\n", r);
+    else
+        r = info.cur_prio;
+    if ((u32)(prio - 1) < 126)
+        ChangeThreadPriority(0, prio);
+    return r;
+}
+
+/* @0x0d290 intr_disable */
+int intr_disable(void)
+{
+    int state;
+
+    CpuSuspendIntr(&state);
+    return state;
+}
+
+/* @0x0d2b4 intr_restore */
+void intr_restore(int state)
+{
+    CpuResumeIntr(state);
+}
+
+/* @0x0d2d4 api_enter: takes the API lock (a binary semaphore). */
+int api_enter(void)
+{
+    int r;
+
+    r = WaitSema(api_sema[0]);
+    if (r != 0)
+        sceInetPrintf("inet: WaitSema (%d)\n", r);
+    return r;
+}
+
+/* @0x0d31c api_leave */
+int api_leave(void)
+{
+    int r;
+
+    r = SignalSema(api_sema[0]);
+    if (r != 0)
+        sceInetPrintf("inet: SignalSema (%d)\n", r);
+    return r;
+}
+
+/* @0x0d364 thread_start: a thread (attribute TH_C, priority inet_thpri, stack inet_thstack)
+ * started with arg; returns its id, or the error. */
+int thread_start(void (*entry)(void *), void *arg)
+{
+    struct thread_param p;
+    int thid, r;
+
+    p.attr = 0x2000000;
+    p.option = 0;
+    p.entry = entry;
+    p.prio = inet_thpri;
+    p.stack_size = inet_thstack;
+    thid = CreateThread(&p);
+    if (thid <= 0) {
+        sceInetPrintf("inet: CreateThread (%d)\n", thid);
+        return thid;
+    }
+    r = StartThread(thid, arg);
+    if (r != 0) {
+        sceInetPrintf("inet: StartThread (%d)\n", r);
+        DeleteThread(thid);
+        return r;
+    }
+    return thid;
+}
+
+/* @0x0d408 wchan_signal: closes a channel. With all == 0 a waiter that is waiting is told
+ * (deleted, event bit 4: its wait returns -501 and frees it); every other waiter is freed.
+ * Returns how many event flags could not be deleted. */
+int wchan_signal(void *wc, int all)
+{
+    struct waiter *w, *next;
+    int n = 0, r;
+
+    for (w = ((struct wchan *)wc)->head; w != 0; w = next) {
+        next = w->next;
+        if (all == 0 && w->busy != 0) {
+            w->deleted = 1;
+            SetEventFlag(w->evf, 4);
+        } else {
+            r = DeleteEventFlag(w->evf);
+            if (r != 0) {
+                sceInetPrintf("inet: DeleteEventFlag (%d)\n", r);
+                n++;
+            }
+            inet_free(w);
+        }
+    }
+    ((struct wchan *)wc)->tail = 0;
+    ((struct wchan *)wc)->head = 0;
+    return n;
+}
+
+/* @0x0d4e0 evf_create */
+int evf_create(void)
+{
+    struct evf_param p;
+    int r;
+
+    p.attr = 0;
+    p.init = 0;
+    p.option = 0;
+    r = CreateEventFlag(&p);
+    if (r <= 0)
+        sceInetPrintf("inet: CreateEventFlag (%d)\n", r);
+    return r;
+}
+
+/* @0x0d530 wchan_timeout: a waiter's time-out timer (event bit 2). */
+void wchan_timeout(void *p)
+{
+    struct waiter *w = p;
+
+    w->timer = 0;
+    SetEventFlag(w->evf, 2);
+}
+
+/* NOT MATCHED: 105 words differ: retail holds the channel in s3 and the WaitEventFlag
+ * result in s1 (here s1 and s3), and places one shared "return r" right after the r < 0
+ * test; block order otherwise retail's (the new-waiter block last). Tried (nineteenth
+ * pass, 8 forms): flat returns or one nested if, the found waiter first or last, the
+ * channel as a local or a cast (98 words, not kept: no clearer), declaration orders. */
+/* @0x0d558 wchan_wait: sleeps on a channel with the API lock released. *pms: the time left
+ * in ms (negative: no time-out); NULL or 0: -500 at once. When the channel has no free
+ * waiter one is made and 0 returned without sleeping (the callers test again and come
+ * back). Woken (bit 1): 0 and *pms lowered by the time slept (-500 when none is left);
+ * time-out (bit 2): -500; abort (bit 4) or the channel closed: -501. */
+int wchan_wait(void *wc, int *pms)
+{
+    struct wchan *c = wc;
+    struct waiter *w;
+    u32 t0[2], t1[2];
+    u32 bits;
+    int ms, r, sec, usec;
+
+    if (pms == 0)
+        return -500;
+    ms = *pms;
+    if (ms == 0)
+        return -500;
+    for (w = c->head; w != 0; w = w->next)
+        if (w->busy == 0)
+            break;
+    if (w != 0) {
+        w->busy = 1;
+        w->timer = 0;
+        if (ms > 0) {
+            GetSystemTime(t0);
+            w->timer = timer_start(wchan_timeout, w, ms);
+        }
+        api_leave();
+        r = WaitEventFlag(w->evf, 7, 0x11, &bits);
+        api_enter();
+        w->busy = 0;
+        if (w->timer != 0)
+            w->timer = timer_stop(w->timer);
+        if (w->deleted != 0) {
+            DeleteEventFlag(w->evf);
+            inet_free(w);
+            return -501;
+        }
+        if (r >= 0) {
+            if (bits & 2)
+                return -500;
+            if (bits & 4)
+                return -501;
+            if (ms > 0) {
+                GetSystemTime(t1);
+                t1[1] -= t0[1];
+                if (t1[0] < t0[0])
+                    t1[1]--;
+                t1[0] -= t0[0];
+                SysClock2USec(t1, &sec, &usec);
+                ms -= sec * 1000 + (usec + 500) / 1000;
+                if (ms <= 0)
+                    return -500;
+                *pms = ms;
+            }
+        }
+        return r;
+    }
+    w = inet_alloc(sizeof(struct waiter));
+    if (w == 0)
+        return -1;
+    r = evf_create();
+    if (r <= 0) {
+        inet_free(w);
+        return r;
+    }
+    w->busy = 0;
+    w->evf = r;
+    w->deleted = 0;
+    w->timer = 0;
+    w->prev = c->tail;
+    if (c->tail != 0)
+        c->tail->next = w;
+    else
+        c->head = w;
+    w->next = 0;
+    c->tail = w;
+    return 0;
+}
+
+/* @0x0d7cc wchan_wakeup: wakes every waiter (event bit 1); returns the failures. */
+int wchan_wakeup(void *wc)
+{
+    struct waiter *w;
+    int n = 0, r;
+
+    for (w = ((struct wchan *)wc)->head; w != 0; w = w->next) {
+        r = SetEventFlag(w->evf, 1);
+        if (r != 0) {
+            sceInetPrintf("inet: SetEventFlag (%d)\n", r);
+            n++;
+        }
+    }
+    return n;
+}
+
+/* @0x0d83c wchan_iwakeup: the same from an interrupt handler. */
+int wchan_iwakeup(void *wc)
+{
+    struct waiter *w;
+    int n = 0, r;
+
+    for (w = ((struct wchan *)wc)->head; w != 0; w = w->next) {
+        r = iSetEventFlag(w->evf, 1);
+        if (r != 0) {
+            sceInetPrintf("inet: iSetEventFlag (%d)\n", r);
+            n++;
+        }
+    }
+    return n;
+}
+
+/* @0x0d8ac wchan_abort: wakes every waiter with bit 4 (their wait returns -501). */
+int wchan_abort(void *wc)
+{
+    struct waiter *w;
+    int n = 0, r;
+
+    for (w = ((struct wchan *)wc)->head; w != 0; w = w->next) {
+        r = SetEventFlag(w->evf, 4);
+        if (r != 0) {
+            sceInetPrintf("inet: SetEventFlag (%d)\n", r);
+            n++;
+        }
+    }
+    return n;
+}
+
+void inet_loop(void);                                       /* @0x16fec inet_loop */
+
+/* @0x0d91c inet_thread_main: INET's thread holds the API lock except while it sleeps. */
+void inet_thread_main(void)
+{
+    api_enter();
+    inet_loop();
+}
+
 /* @0x0d944 netif_foreach: calls fn for every interface, with the lock held. */
 void netif_foreach(void (*fn)(struct netif *))
 {
@@ -3462,6 +3951,356 @@ void netif_foreach(void (*fn)(struct netif *))
     for (ifp = netif_list; ifp != 0; ifp = ifp->next)
         fn(ifp);
     unlock(state);
+}
+
+/* ---- sysdep.c continued (0x0d9a8-0x0e044, nineteenth pass): the interface send queue,
+ * local delivery and the hand-over of datagrams to an interface. Names are readings. ---- */
+
+static const char sysdep_err_fmt[] = "# ERR # %s:%d: %s\n";  /* @0x1a4d0 sysdep_err_fmt */
+/* sysdep.c's own "\n" (small data); in this single file gcc would share an earlier one. */
+static const char sysdep_nl[] = "\n";                       /* @0x1b16c sysdep_nl */
+
+void inet_print_pkt(int flags, struct pkt *p, int a, int b);    /* @0x02428 inet_print_pkt */
+void inet_print_chain(char *tag, struct pkt *p);                /* @0x029f8 inet_print_chain */
+void arp_snd(struct netif *ifp, struct pkt *p);
+
+/* @0x0d9a8 netif_enqueue: appends a packet to the interface's send queue (interrupts off)
+ * and calls the driver's start call-back. */
+void netif_enqueue(struct netif *ifp, struct pkt *p)
+{
+    struct sndq *q = &ifp->sndq;
+    struct pkt *t;
+    int state;
+
+    state = intr_disable();
+    p->field0c = 0;
+    p->field08 = 0;
+    t = q->tail;
+    p->prev = t;
+    if (t != 0)
+        t->next = p;
+    else
+        ifp->sndq.head = p;
+    p->next = 0;
+    q->tail = p;
+    intr_restore(state);
+    ifp->start(ifp->priv, 0);
+}
+
+/* NOT MATCHED: 49 words differ, registers and scheduling only: retail keeps the read
+ * pointer it compares in s0 and adds the header length to it in place, and puts the
+ * pkt_free argument of the drop path in the branch delay slots; logic and block order are
+ * retail's. Tried (nineteenth pass, 5 forms): the pointer read before or after the length
+ * test, q->rp += hlen, one or two variables, a shared or separate pkt_free. */
+/* @0x0da2c ip_loopback: delivers a copy of a datagram to ip_rcv as if received on ifp, with
+ * its source and destination replaced by src and dst (host order) and the IP, TCP and UDP
+ * checksums computed again; ICMP goes up unchanged, every other protocol (IGMP too) is
+ * dropped, as is a TCP or UDP datagram shorter than its header. */
+void ip_loopback(struct netif *ifp, struct pkt *p, u32 src, u32 dst)
+{
+    struct pkt *q;
+    struct iphdr *ih;
+    u8 *th;
+    int hlen;
+
+    q = pkt_copy(p);
+    if (q == 0)
+        return;
+    ih = (struct iphdr *)q->rp;
+    *(u32 *)ih->src = SWAP32(src);
+    *(u32 *)ih->dst = SWAP32(dst);
+    ih->sum = 0;
+    hlen = (ih->vhl & 0xf) << 2;
+    ih->sum = ~in_cksum_part(0, (u16 *)ih, hlen);
+    switch (ih->proto) {
+    case 6:
+        th = q->rp;
+        if ((u32)(q->wp - th) < hlen + 20)
+            goto drop;
+        th += hlen;
+        q->rp = th;
+        ((u16 *)th)[8] = 0;                     /* the TCP checksum */
+        ((u16 *)th)[8] = ~cksum_pseudo(6, src, dst, q);
+        q->rp -= hlen;
+        break;
+    case 17:
+        th = q->rp;
+        if ((u32)(q->wp - th) < hlen + 8)
+            goto drop;
+        th += hlen;
+        q->rp = th;
+        ((u16 *)th)[3] = 0;                     /* the UDP checksum */
+        ((u16 *)th)[3] = ~cksum_pseudo(17, src, dst, q);
+        q->rp -= hlen;
+        break;
+    case 1:
+        break;
+    default:
+        goto drop;
+    }
+    pkt_free(ip_rcv(ifp, q, 0));
+    return;
+drop:
+    pkt_free(q);
+}
+
+/* @0x0dbf8 ip_output_if: a finished datagram for ifp. Destination 0.0.0.0 becomes
+ * 127.0.0.1; to 127/8 or to the interface's own address it is delivered locally (source
+ * := the destination, destination := our address) and not sent. A broadcast with a
+ * non-zero source is also delivered locally (from and to our address) and sent. Ethernet
+ * interfaces (flag 0x10) send through arp_snd; others get a copy queued. RETAIL SLIP: when
+ * that copy cannot be made the datagram is not freed. */
+void ip_output_if(struct netif *ifp, struct pkt *p)
+{
+    struct iphdr *ih = (struct iphdr *)p->rp;
+    u32 dst, src, own;
+    struct pkt *q;
+
+    own = 0;
+    src = swap32(get32(ih->src));
+    dst = swap32(get32(ih->dst));
+    if (ifp != 0)
+        own = ifp->ip_addr;
+    if (dst == 0)
+        dst = 0x7f000001;
+    if ((dst & 0xff000000) == 0x7f000000 || dst == own) {
+        ip_loopback(ifp, p, dst, own);
+        goto done;
+    }
+    if (is_broadcast(ifp, dst) && src != 0)
+        ip_loopback(ifp, p, own, own);
+    if (ifp->flags & 0x10) {
+        arp_snd(ifp, p);
+        return;
+    }
+    q = pkt_copy(p);
+    if (q == 0)
+        return;
+    if (inet_debug & 0x10) {
+        sceInetPrintf("%s: ", ifp->name);
+        sceInetPrintf("%<TIME> S ");
+        inet_print_pkt(0, q, 0, 0);
+        sceInetPrintf(sysdep_nl);
+    }
+    if (inet_debug & 0x80)
+        inet_dump(0, q->rp, q->wp - q->rp);
+    netif_enqueue(ifp, q);
+done:
+    pkt_free(p);
+}
+
+/* @0x0de10 netif_output: an Ethernet frame (a chain of buffers) to the driver. Longer than
+ * 1514 bytes: dropped ("dropped" message). A frame shorter than 60 bytes is zero-padded to
+ * 60. Unless the interface has flag 0x80, the frame is put 2 bytes into a buffer (so the IP
+ * header is word aligned) unless its first buffer has flag 0x800. A single buffer that
+ * needs neither goes to the queue as it is; anything else is copied into one new buffer. */
+void netif_output(struct netif *ifp, void *pkt)
+{
+    struct pkt *p = pkt, *q, *b;
+    u32 len;
+    int pad, off;
+
+    if (inet_debug & 8) {
+        sceInetPrintf("%s: ", ifp->name);
+        inet_print_chain("S", p);
+    }
+    len = 0;
+    for (b = p; b != 0; b = b->next)
+        len += b->wp - b->rp;
+    if (len < 1515) {
+        pad = 60 - len;
+        off = ((ifp->flags & 0x80) == 0) * 2;
+        if (pad < 0)
+            pad = 0;
+        if ((off == 0 || (p->field0c & 0x800) != 0) && pad == 0 && p->next == 0) {
+            if (inet_debug & 0x80)
+                inet_dump(0, p->rp, p->wp - p->rp);
+            netif_enqueue(ifp, p);
+            return;
+        }
+        q = pkt_alloc(0, off + len + pad);
+        if (q != 0) {
+            q->rp += off;
+            q->wp += off;
+            while (p != 0) {
+                b = p->next;
+                p->next = 0;
+                inet_bcopy(p->rp, q->wp, p->wp - p->rp);
+                q->wp += p->wp - p->rp;
+                p->prev = 0;
+                p->next = 0;
+                pkt_free(p);
+                p = b;
+            }
+            if (pad > 0) {
+                inet_bzero(q->wp, pad);
+                q->wp += pad;
+            }
+            if (inet_debug & 0x80)
+                inet_dump(0, q->rp, q->wp - q->rp);
+            netif_enqueue(ifp, q);
+            return;
+        }
+    }
+    if (inet_debug & 1)
+        sceInetPrintf(sysdep_err_fmt, "sysdep.c", 513, "dropped");
+    pkt_free(p);
+}
+
+/* ---- Interface events, address checks and the routing table, retail 0x0e048-0x0e490
+ * (nineteenth pass; names are readings). ---- */
+
+int strcmp(const char *a, const char *b);
+
+/* @0x0e048 netif_addr_changed: an interface with DHCP (flag 0x20) gets event bit 0x40000. */
+void netif_addr_changed(struct netif *ifp)
+{
+    if (ifp->flags & 0x20)
+        SetEventFlag(ifp->evf, 0x40000);
+}
+
+/* Sony's sceInetAddress_t: a reserved word, then 12 bytes of which the first 4 are the
+ * address, read as one 32-bit word in INET's own (host, little-endian) order. */
+struct inet_address {
+    int reserved;               /* 0x00: must be 0 */
+    u32 addr;                   /* 0x04 */
+    int pad[2];                 /* 0x08: must be 0 */
+};
+
+/* @0x0e080 addr_check: -1 for a NULL address or one whose reserved words are not 0. */
+int addr_check(struct inet_address *a)
+{
+    if (a == 0 || a->reserved != 0 || a->pad[0] != 0 || a->pad[1] != 0)
+        return -1;
+    return 0;
+}
+
+/* @0x0e0c8 route_add (sceInetAddRouting): mask 0 means a host route (flag 2: all ones) or
+ * the class mask of dest (A, B, C; class D and E get the C mask); dest is masked. A route
+ * with the same dest is updated (flag 0x10 set), else a new one is appended, before a last
+ * default route (mask 0) when there is one. Flags 2 and 4 are replaced by the caller's; the
+ * route is up (flag 1, interface set) when the named interface exists and has flags 1 and 2.
+ * -504 without memory. */
+int route_add(u32 dest, u32 gateway, u32 mask, int flags, int mss, int window, char *ifname)
+{
+    struct route *r, *prev;
+    struct netif *ifp;
+    int state;
+
+    if (mask == 0) {
+        if (flags & 2)
+            mask = 0xffffffff;
+        else if (dest != 0) {
+            switch (dest >> 30) {
+            case 0:
+            case 1:
+                mask = 0xff000000;
+                break;
+            case 2:
+                mask = 0xffff0000;
+                break;
+            case 3:
+                mask = 0xffffff00;
+                break;
+            }
+        }
+    }
+    dest &= mask;
+    state = lock();
+    for (r = route_list; r != 0; r = r->next)
+        if (dest == r->dest)
+            break;
+    if (r == 0) {
+        unlock(state);
+        r = inet_alloc(sizeof(struct route));
+        if (r == 0)
+            return -504;
+        inet_bzero(r, sizeof(struct route));
+        r->dest = dest;
+        state = lock();
+        if (route_tail != 0 && route_tail->mask == 0) {
+            prev = route_tail->prev;
+            r->prev = prev;
+            if (prev != 0)
+                prev->next = r;
+            else
+                route_list = r;
+            r->next = route_tail;
+            route_tail->prev = r;
+        } else {
+            r->prev = route_tail;
+            if (route_tail != 0)
+                route_tail->next = r;
+            else
+                route_list = r;
+            r->next = 0;
+            route_tail = r;
+        }
+        route_count++;
+    } else
+        r->flags |= 0x10;
+    r->flags = (r->flags & ~6) | flags;
+    for (ifp = netif_list; ifp != 0; ifp = ifp->next)
+        if (strcmp(ifname, ifp->name) == 0) {
+            if ((ifp->flags & 3) == 3) {
+                r->ifp = ifp;
+                r->flags |= 1;
+            }
+            break;
+        }
+    r->gateway = gateway;
+    r->mask = mask;
+    r->mss = mss;
+    r->window = window;
+    inet_bcopy(ifname, r->ifname, 9);
+    unlock(state);
+    return 0;
+}
+
+/* @0x0e328 route_del (sceInetDelRouting): removes the route with that dest (masked dest,
+ * exact); returns 0 whether there was one or not. */
+int route_del(u32 dest)
+{
+    struct route *r;
+    int state;
+
+    state = lock();
+    for (r = route_list; r != 0; r = r->next)
+        if (dest == r->dest)
+            break;
+    if (r != 0) {
+        (r->prev != 0 ? r->prev->next : route_list) = r->next;
+        (r->next != 0 ? r->next->prev : route_tail) = r->prev;
+        route_count--;
+        inet_free(r);
+    }
+    unlock(state);
+    return 0;
+}
+
+/* @0x0e3e8 route_ifp: the interface of the first route that is up and whose dest equals
+ * addr & mask; none for 255.255.255.255 or when no route matches. */
+struct netif *route_ifp(u32 addr)
+{
+    struct route *r;
+    struct netif *ifp = 0;
+    int state;
+
+    state = lock();
+    if (addr != 0xffffffff)
+        for (r = route_list; r != 0; r = r->next)
+            if ((r->flags & 1) && (addr & r->mask) == r->dest) {
+                ifp = r->ifp;
+                break;
+            }
+    unlock(state);
+    return ifp;
+}
+
+/* @0x0e488 netif_first */
+struct netif *netif_first(void)
+{
+    return netif_list;
 }
 
 /* @0x0e494 route_lookup: the first route that is up and whose dest equals addr & mask:
@@ -3485,6 +4324,239 @@ u32 route_lookup(u32 addr)
     }
     unlock(state);
     return result;
+}
+
+/* ---- Name servers and interfaces going up or down, retail 0x0e52c-0x0eb60 (nineteenth
+ * pass; names are readings). ---- */
+
+/* A name server (list ns_list .. ns_tail). */
+struct nameserver {
+    struct nameserver *next;    /* 0x00 */
+    struct nameserver *prev;    /* 0x04 */
+    u32 addr;                   /* 0x08 */
+};
+
+/* The PPPoE layer's hooks (sceInetRegisterPPPoE, netdev export 14). INET calls words 0 / 1
+ * when an interface is told to start or stop PPPoE (interface control 0x20000 / 0x20001),
+ * word 2 when a PPPoE interface comes up and word 3 when it goes down (PPPOE's table has 8
+ * words, see the seventeenth pass). */
+struct pppoe_hooks {
+    int (*start)(struct netif *ifp);    /* 0x00 */
+    void (*stop)(struct netif *ifp);    /* 0x04 */
+    void (*up)(struct netif *ifp);      /* 0x08 */
+    void (*down)(struct netif *ifp);    /* 0x0c */
+};
+struct pppoe_hooks *pppoe_hooks = 0;    /* @0x1b160 pppoe_hooks */
+
+/* @0x0e52c ns_copy: the name servers' addresses, 0-terminated, in a new buffer (the
+ * resolver's copy); 0 without memory. */
+u32 *ns_copy(void)
+{
+    struct nameserver *ns;
+    u32 *buf, *p;
+    int n, i;
+
+    n = ns_count;
+    buf = inet_alloc((n + 1) * 4);
+    if (buf == 0)
+        return 0;
+    p = buf;
+    for (ns = ns_list, i = 0; ns != 0 && i < n; ns = ns->next, i++)
+        *p++ = ns->addr;
+    *p = 0;
+    return buf;
+}
+
+/* @0x0e5ac ns_add (sceInetAddNameServer): appends addr unless it is 0 or listed; -504
+ * without memory. */
+int ns_add(u32 addr)
+{
+    struct nameserver *ns;
+    int state;
+
+    if (addr == 0)
+        return 0;
+    state = lock();
+    for (ns = ns_list; ns != 0; ns = ns->next)
+        if (addr == ns->addr)
+            goto out;
+    unlock(state);
+    ns = inet_alloc(sizeof(struct nameserver));
+    if (ns == 0)
+        return -504;
+    ns->addr = addr;
+    state = lock();
+    ns->prev = ns_tail;
+    if (ns_tail != 0)
+        ns_tail->next = ns;
+    else
+        ns_list = ns;
+    ns->next = 0;
+    ns_tail = ns;
+    ns_count++;
+out:
+    unlock(state);
+    return 0;
+}
+
+/* @0x0e670 ns_del (sceInetDelNameServer): -512 when addr is not listed (0 is ignored). */
+int ns_del(u32 addr)
+{
+    struct nameserver *ns;
+    int state;
+
+    if (addr == 0)
+        return 0;
+    state = lock();
+    for (ns = ns_list; ns != 0; ns = ns->next)
+        if (addr == ns->addr)
+            break;
+    if (ns == 0) {
+        unlock(state);
+        return -512;
+    }
+    (ns->prev != 0 ? ns->prev->next : ns_list) = ns->next;
+    (ns->next != 0 ? ns->next->prev : ns_tail) = ns->prev;
+    ns_count--;
+    inet_free(ns);
+    unlock(state);
+    return 0;
+}
+
+/* The wait channels of the interface events and of the log. One 16-byte object (a reading):
+ * retail's assembler knew the size of what it addressed here (it fills a jal delay slot with
+ * the %lo half of the address), so the object is defined in this file before its first use
+ * (an extern of unknown size is not reordered by iop-as; one of 8 bytes would be reached
+ * through $gp). Bytes cannot tell this from two objects larger than 8 bytes. */
+struct inet_wchans {
+    int if_event[2];            /* 0x1abe0: sceInetWaitInterfaceEvent */
+    int log[2];                 /* 0x1abe8: sceInetGetLog */
+} inet_wchans = { { 0, 0 }, { 0, 0 } };    /* @0x1abe0 inet_wchans */
+
+/* @0x0e748 if_event_signal: wakes sceInetWaitInterfaceEvent's callers. */
+void if_event_signal(void)
+{
+    wchan_wakeup(inet_wchans.if_event);
+}
+
+int ip_mcast_ifup(struct netif *ifp);                           /* @0x0908c ip_mcast_ifup */
+void arp_ifdown(struct netif *ifp);                             /* @0x014dc arp_ifdown */
+void dhcp_stop(struct netif *ifp);
+void tcp_ifdown(struct netif *ifp);
+void udp_nop(void);
+void raw_nop(void);
+
+/* @0x0e770 netif_up: an interface with an address starts running. Without an address only
+ * a PPPoE interface (flag 0x200) goes on (hook word 2), else "running without ip_addr".
+ * No mask: the class mask (A, B, C; D and E get C's). A class D or E address (224/3) is
+ * refused ("running with invalid ip_addr"). An Ethernet interface (flag 0x10) without
+ * flag 4 gets the broadcast address ~mask | address and flag 4. Then flag 2 (running), the
+ * subnet route (address & mask, no gateway), a default route through the gateway (flag 4)
+ * when there is one, every route naming the interface goes up, the DNS servers (the second
+ * only from protocol version 2 on) are added, a multicast-capable interface (0x400) joins
+ * 224.0.0.1, the interface event is signalled, and a PPPoE interface's hook word 2 runs. */
+void netif_up(struct netif *ifp)
+{
+    struct route *r;
+
+    if (ifp->ip_addr == 0) {
+        if (ifp->flags & 0x200) {
+            if (pppoe_hooks != 0)
+                pppoe_hooks->up(ifp);
+        } else
+            sceInetPrintf("running without ip_addr\n");
+        return;
+    }
+    if (ifp->netmask == 0) {
+        switch (ifp->ip_addr >> 30) {
+        case 0:
+        case 1:
+            ifp->netmask = 0xff000000;
+            break;
+        case 2:
+            ifp->netmask = 0xffff0000;
+            break;
+        case 3:
+            ifp->netmask = 0xffffff00;
+            break;
+        }
+    }
+    if ((ifp->ip_addr & 0xe0000000) == 0xe0000000) {
+        sceInetPrintf("running with invalid ip_addr\n");
+        return;
+    }
+    if ((ifp->flags & 0x14) == 0x10) {
+        ifp->broadcast = ~ifp->netmask | ifp->ip_addr;
+        ifp->flags |= 4;
+    }
+    ifp->flags |= 2;
+    route_add(ifp->ip_addr, 0, ifp->netmask, 0, 0, 0, ifp->name);
+    if (ifp->gateway != 0)
+        route_add(0, ifp->gateway, 0, 4, 0, 0, ifp->name);
+    for (r = route_list; r != 0; r = r->next)
+        if (strcmp(ifp->name, r->ifname) == 0) {
+            r->ifp = ifp;
+            r->flags |= 1;
+        }
+    if (ifp->dns1 != 0)
+        ns_add(ifp->dns1);
+    if (ifp->prot_ver >= 2 && ifp->dns2 != 0)
+        ns_add(ifp->dns2);
+    if (ifp->flags & 0x400)
+        ip_mcast_ifup(ifp);
+    if_event_signal();
+    if ((ifp->flags & 0x200) && pppoe_hooks != 0)
+        pppoe_hooks->up(ifp);
+}
+
+/* @0x0e9b8 netif_down: flags 1, 2 and 4 cleared; every route naming the interface goes
+ * down (no interface); its DNS servers are removed; TCP connections on it get -503
+ * (tcp_ifdown), UDP and raw sockets nothing (empty calls), its ARP entries and its DHCP
+ * client are removed; the interface event is signalled and a PPPoE interface's hook word 3
+ * runs. */
+void netif_down(struct netif *ifp)
+{
+    struct route *r;
+
+    ifp->flags &= ~7;
+    for (r = route_list; r != 0; r = r->next)
+        if (strcmp(ifp->name, r->ifname) == 0) {
+            r->ifp = 0;
+            r->flags &= ~1;
+        }
+    if (ifp->dns1 != 0)
+        ns_del(ifp->dns1);
+    if (ifp->prot_ver >= 2 && ifp->dns2 != 0)
+        ns_del(ifp->dns2);
+    tcp_ifdown(ifp);
+    ((void (*)(struct netif *))udp_nop)(ifp);
+    ((void (*)(struct netif *))raw_nop)(ifp);
+    arp_ifdown(ifp);
+    dhcp_stop(ifp);
+    if_event_signal();
+    if ((ifp->flags & 0x200) && pppoe_hooks != 0)
+        pppoe_hooks->down(ifp);
+}
+
+void *sceInetPktDeQ(void *queue);
+void sceInetFreePkt(struct netif *ifp, void *pkt);
+
+/* @0x0eae0 netif_flush: frees every packet of the send queue (0x58), then of the receive
+ * queue (0x50). */
+void netif_flush(struct netif *ifp)
+{
+    void *p;
+
+    while ((p = sceInetPktDeQ((char *)ifp + 0x58)) != 0)
+        sceInetFreePkt(ifp, p);
+    while ((p = sceInetPktDeQ((char *)ifp + 0x50)) != 0)
+        sceInetFreePkt(ifp, p);
+}
+
+/* @0x0eb40 netif_signal_80000: sets bit 0x80000 of the interface's event flag. */
+void netif_signal_80000(struct netif *ifp)
+{
+    SetEventFlag(ifp->evf, 0x80000);
 }
 
 
@@ -3516,6 +4588,36 @@ struct pkt *ether_rcv(struct netif *ifp, struct pkt *p)
         p = (struct pkt *)pkt_free(p);
     }
     return p;
+}
+
+void udp_snd(struct netif *ifp, struct pkt *p, int ttl, u32 src, u16 sport, u32 dst,
+             u16 dport);
+
+/* @0x17a6c udp_snd_all: a UDP datagram to 255.255.255.255 without an interface: a copy
+ * goes out on every interface that has flags 2, 4 and 0x10 (running, broadcast, Ethernet),
+ * each from that interface's own address (src is not used), counted at its udp_out; when
+ * a copy cannot be made the interface's udp_nospace counts it and the later interfaces get
+ * nothing. The original is freed. (Nineteenth pass; the name is a reading.) */
+void udp_snd_all(struct pkt *p, int ttl, u32 src, u16 sport, u32 dst, u16 dport)
+{
+    struct netif *ifp;
+    struct pkt *c;
+    int state;
+
+    state = lock();
+    for (ifp = netif_first(); ifp != 0; ifp = ifp->next) {
+        if ((ifp->flags & 0x16) != 0x16)
+            continue;
+        c = pkt_copy(p);
+        if (c == 0) {
+            ifp->inet->udp_nospace++;
+            break;
+        }
+        ifp->inet->udp_out++;
+        udp_snd(ifp, c, ttl, ifp != 0 ? ifp->ip_addr : 0, sport, dst, dport);
+    }
+    unlock(state);
+    pkt_free(p);
 }
 
 /* @0x17b90 udp_snd: sends a UDP datagram: header sport, dport, length (8 + data), checksum
@@ -3719,7 +4821,7 @@ int sceCdReadClock(u8 *clock);
 int GetSystemTime(u32 *clock);
 void SysClock2USec(u32 *clock, int *sec, int *usec);
 int inet_time(void);                                        /* @0x16f60 inet_time */
-void wchan_signal(void *wc, int n);                         /* @0x0d408 wchan_signal */
+int wchan_signal(void *wc, int n);                          /* @0x0d408 wchan_signal */
 int wchan_wakeup(void *wc);                                 /* @0x0d7cc wchan_wakeup */
 void sock_poll(void);                                       /* @0x0fef0 sock_poll */
 struct pkt *sb_get(struct tcb *tp, int off, int len, int *flags);   /* @0x12f0c sb_get */
@@ -5664,6 +6766,138 @@ void mopt_init(struct ip_mopt *m)
     m->x0c = 0;
 }
 
+/* ---- Timers, retail 0x173ec-0x177b4 (nineteenth pass; names are readings, the messages
+ * retail's). A timer is put on a list of new timers and INET's thread is woken; the thread
+ * (0x16fec, not written) moves new timers into a list kept in time order, each holding the
+ * time after the one before it (delta list), and runs them from an alarm. ---- */
+
+struct timer {
+    struct timer *next;         /* 0x00 */
+    struct timer *prev;         /* 0x04 */
+    long long ms;               /* 0x08: time left, after the timer before it once active */
+    void (*fn)(void *);         /* 0x10 */
+    void *arg;                  /* 0x14 */
+};
+
+struct timer_mgr {
+    int wchan[2];               /* 0x00: INET's thread sleeps here */
+    int alarm;                  /* 0x08: an alarm is set */
+    struct timer *head;         /* 0x0c: the active timers (delta list) */
+    struct timer *tail;         /* 0x10 */
+    struct timer *free;         /* 0x14: free records */
+    struct timer *new_head;     /* 0x18: timers not yet taken by the thread */
+    struct timer *new_tail;     /* 0x1c */
+};
+extern struct timer_mgr timer_mgr;  /* @0x1dcf0 timer_mgr */
+
+int CancelAlarm(unsigned int (*handler)(void *), void *arg);
+unsigned int timer_alarm(void *arg);                        /* @0x16fcc timer_alarm */
+
+/* timer_add: the body of timer_start64 and timer_start: fn(arg) after ms milliseconds;
+ * returns the timer (its id), 0 for a negative time ("timeout: delta=%d") or without
+ * memory. An inline function: retail's timer_start is this body expanded in place (it
+ * converts ms into v0/v1 and copies it, the shape an inlined call gives); a non-static
+ * inline timer_start64 would be emitted at the end of the file by gcc 2.8. */
+static __inline__ int timer_add(void (*fn)(void *), void *arg, unsigned long long ms)
+{
+    struct timer_mgr *m = &timer_mgr;
+    struct timer *t, *last;
+
+    if ((long long)ms < 0) {
+        sceInetPrintf("timeout: delta=%d\n", ms);
+        return 0;
+    }
+    t = m->free;
+    if (t == 0) {
+        t = inet_alloc(sizeof(struct timer));
+        if (t == 0) {
+            if (inet_debug & 1)
+                sceInetPrintf("timeout: no space\n");
+            goto out;
+        }
+    } else
+        m->free = t->next;
+    t->ms = ms;
+    t->fn = fn;
+    t->arg = arg;
+    last = m->new_tail;
+    t->prev = last;
+    if (last != 0)
+        last->next = t;
+    else
+        m->new_head = t;
+    t->next = 0;
+    m->new_tail = t;
+    wchan_wakeup(m);
+out:
+    return (int)t;
+}
+
+/* @0x173ec timer_start64 */
+int timer_start64(void (*fn)(void *), void *arg, unsigned long long ms)
+{
+    return timer_add(fn, arg, ms);
+}
+
+/* @0x174f8 timer_start: the same with a 32-bit time. */
+int timer_start(void (*fn)(void *), void *arg, int ms)
+{
+    return timer_add(fn, arg, ms);
+}
+
+/* NOT MATCHED: 25 words differ, two temporaries only: retail holds the timer in t0 and
+ * the next one in a3, gcc here the other way round (logic and block order are retail's).
+ * Tried (nineteenth pass, 5 forms): next and prev as locals or reloaded, the timer
+ * assigned in its declaration or after, declaration orders. */
+/* @0x17614 timer_stop: a new timer is just taken off its list; an active one gives its
+ * time to the one after it and the thread is woken. Returns 0 (the caller's new id). */
+int timer_stop(int id)
+{
+    struct timer_mgr *m = &timer_mgr;
+    struct timer *t = (struct timer *)id, *p, *prev;
+
+    if (t == 0)
+        return 0;
+    for (p = m->new_head; p != 0; p = p->next)
+        if (t == p) {
+            (t->next != 0 ? t->next->prev : m->new_tail) = t->prev;
+            (t->prev != 0 ? t->prev->next : m->new_head) = t->next;
+            t->next = m->free;
+            m->free = t;
+            return 0;
+        }
+    prev = t->prev;
+    if (t->next != 0) {
+        t->next->ms += t->ms;
+        t->next->prev = prev;
+    } else
+        m->tail = prev;
+    (t->prev != 0 ? t->prev->next : m->head) = t->next;
+    t->next = m->free;
+    m->free = t;
+    wchan_wakeup(m);
+    return 0;
+}
+
+/* @0x17730 timer_init */
+void timer_init(void)
+{
+    inet_bzero(&timer_mgr, sizeof(struct timer_mgr));
+}
+
+/* @0x17758 timer_exit: cancels the alarm, closes the thread's channel, clears the lists. */
+void timer_exit(void)
+{
+    struct timer_mgr *m = &timer_mgr;
+
+    if (m->alarm != 0) {
+        CancelAlarm(timer_alarm, m);
+        m->alarm = 0;
+    }
+    wchan_signal(m, 1);
+    inet_bzero(m, sizeof(struct timer_mgr));
+}
+
 /* @0x177c0 udp_new: a new UDP socket for (laddr, lport, faddr, fport), state 0, appended to
  * the list. */
 struct udp_sock *udp_new(u32 laddr, u16 lport, u32 faddr, u16 fport)
@@ -6173,13 +7407,7 @@ int inet_time(void)
  * the way out; C cannot name $gp, so that is the one asm statement each (GP_ENTER /
  * GP_LEAVE). ---- */
 
-/* Sony's sceInetAddress_t: a reserved word, then 12 bytes of which the first 4 are the
- * address, read as one 32-bit word in INET's own (host, little-endian) order. */
-struct inet_address {
-    int reserved;               /* 0x00: must be 0 */
-    u32 addr;                   /* 0x04 */
-    int pad[2];                 /* 0x08: must be 0 */
-};
+/* struct inet_address: defined with addr_check (0x0e080) above. */
 
 /* Sony's sceInetParam_t (sceInetCreate). */
 struct inet_param {
@@ -6202,7 +7430,7 @@ struct inet_param {
 extern char *sock_mem[];        /* @0x1abc0 sock_mem */
 
 int api_enter(void);                                        /* @0x0d2d4 api_enter */
-void api_leave(void);                                       /* @0x0d31c api_leave */
+int api_leave(void);                                        /* @0x0d31c api_leave */
 int addr_check(struct inet_address *a);                     /* @0x0e080 addr_check */
 int resolver_abort(int cid);
 int tcp_create(int listen, int lport, u32 faddr, int fport);
@@ -6242,6 +7470,116 @@ static inline int any_nonzero(int *p, int *end)
         if (*p != 0)
             return 1;
     return 0;
+}
+
+/* ---- Name and address conversion (exports 4, 5 and 14), retail 0x0f030-0x0f308
+ * (nineteenth pass; names from Sony's inet.ilb). Varargs: the abort id follows nretry
+ * when flag 0x80 (sceINETF_ABORT) is set. ---- */
+
+typedef char *va_list;
+#define va_start(ap, last) (ap = (va_list)__builtin_next_arg(last))
+/* IOP GCC's own va_arg for types of one word (as SYSCLIB's source has it). */
+#define va_arg(ap, type) \
+    (((type *)(ap = (char *)((((int)(ap) + 3) & -4) + 4)))[-1])
+
+int strcmp(const char *a, const char *b);
+int res_lookup(u32 *paddr, char *name, int ms, int nretry, int ptr_len, int abort_id,
+               int detailed);
+
+/* @0x0f030 sceInetName2Address (export 4): flags 1 NoDot (no dotted numbers), 2 NoHosts
+ * (no "localhost" = 127.0.0.1), 4 NoDNS (-512 when neither gave an address), 0x40
+ * Detailed (res_lookup's errors as they are; else -500), 0x80 Abort (an abort id follows).
+ * On success the whole sceInetAddress is cleared and the word stored. RETAIL SLIP: a NULL
+ * name returns 0 with the address 0.0.0.0; a busy API lock gives -512. */
+int sceInetName2Address(int flags, struct inet_address *paddr, const char *name, int ms,
+                        int nretry, ...)
+{
+    int gp, ret, abort_id;
+    u32 a;
+    va_list ap;
+
+    ret = 0;
+    GP_ENTER(gp);
+    abort_id = 0;
+    a = 0;
+    if (name != 0) {
+        if (flags & 0x80) {
+            va_start(ap, nretry);
+            abort_id = va_arg(ap, int);
+        }
+        if ((flags & 1) == 0 && inet_aton(&a, name) != 0)
+            goto done;
+        if ((flags & 2) == 0 && strcmp("localhost", name) == 0) {
+            a = 0x7f000001;
+            goto done;
+        }
+        ret = -512;
+        if ((flags & 4) == 0 && api_enter() == 0) {
+            ret = res_lookup(&a, (char *)name, ms, nretry, -1, abort_id, ((u32)flags >> 6) & 1);
+            api_leave();
+        }
+    }
+done:
+    if (ret == 0) {
+        inet_bzero(paddr, 16);
+        inet_bcopy(&a, &paddr->addr, 4);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x0f180 sceInetAddress2String (export 5): "a.b.c.d" with its NUL into name when len
+ * is big enough; returns 0 either way (RETAIL SLIP: a short buffer gets nothing and no
+ * error). The buffer is 17-24 bytes in retail's frame (the bytes cannot tell; 24 here). */
+int sceInetAddress2String(char *name, int len, struct inet_address *paddr)
+{
+    int gp, n;
+    char buf[24];
+    u32 a;
+
+    GP_ENTER(gp);
+    inet_bcopy(&paddr->addr, &a, 4);
+    inet_ntoa_buf(buf, a);
+    n = strlen(buf) + 1;
+    if (len >= n)
+        inet_bcopy(buf, name, n);
+    GP_LEAVE(gp);
+    return 0;
+}
+
+/* NOT MATCHED: 11 words differ, register allocation only: retail gives name, len and the
+ * saved $gp s4, s5, s6, gcc here s5, s6, s4 (logic and block order are retail's). Tried
+ * (nineteenth pass, 12 forms): one && test, separate gotos, the test result in its own
+ * variable (this form, from 50 words to 11), GP_ENTER before or after the varargs read,
+ * declaration orders, abort id initialised in its declaration or by a ?:, nested ifs. */
+/* @0x0f204 sceInetAddress2Name (export 14): the PTR lookup of the address into name (at
+ * most len bytes); -512 for a bad address, NULL name, len <= 0 or NoDNS (4); flags 0x40 and
+ * 0x80 as in sceInetName2Address. */
+int sceInetAddress2Name(int flags, char *name, int len, struct inet_address *paddr, int ms,
+                        int nretry, ...)
+{
+    int gp, ret, abort_id, r;
+    u32 a;
+    va_list ap;
+
+    GP_ENTER(gp);
+    abort_id = 0;
+    if (flags & 0x80) {
+        va_start(ap, nretry);
+        abort_id = va_arg(ap, int);
+    }
+    r = addr_check(paddr);
+    ret = -512;
+    if (r == 0 && name != 0 && len > 0 && (flags & 4) == 0) {
+        ret = api_enter();
+        if (ret == 0) {
+            inet_bcopy(&paddr->addr, &a, 4);
+            ret = res_lookup(&a, name, ms, nretry, len, abort_id, ((u32)flags >> 6) & 1);
+            api_leave();
+        }
+    }
+    GP_LEAVE(gp);
+    return ret;
 }
 
 /* NOT MATCHED: 78 words differ, block order: retail places the -504 exit and the
@@ -6732,15 +8070,7 @@ int ChangeThreadPriority(int thid, int prio);
 /* Declared without a size: retail reaches these with lui, not through $gp. */
 extern int inet_thread[];       /* @0x1abd0 inet_thread: INET's own thread id */
 
-/* The wait channels of the interface events and of the log. One 16-byte object (a reading):
- * retail's assembler knew the size of what it addressed here (it fills a jal delay slot with
- * the %lo half of the address), so the object is defined in this file before its first use
- * (an extern of unknown size is not reordered by iop-as; one of 8 bytes would be reached
- * through $gp). Bytes cannot tell this from two objects larger than 8 bytes. */
-struct inet_wchans {
-    int if_event[2];            /* 0x1abe0: sceInetWaitInterfaceEvent */
-    int log[2];                 /* 0x1abe8: sceInetGetLog */
-} inet_wchans = { { 0, 0 }, { 0, 0 } };    /* @0x1abe0 inet_wchans */
+/* struct inet_wchans: defined with if_event_signal (0x0e748) above. */
 
 /* Sony's sceInetRoutingEntry_t (0x48 bytes). */
 struct inet_rtentry {
@@ -6753,33 +8083,11 @@ struct inet_rtentry {
     char ifname[12];            /* 0x3c: 9 bytes copied */
 };
 
-/* A name server (list ns_list). */
-struct nameserver {
-    struct nameserver *next;    /* 0x00 */
-    struct nameserver *prev;    /* 0x04 */
-    u32 addr;                   /* 0x08 */
-};
+/* struct nameserver: defined with ns_copy (0x0e52c) above. */
 
-/* IOP thread status record (ReferThreadStatus). */
-struct thread_info {
-    u32 attr, option;
-    int status;
-    void *entry, *stack;
-    int stack_size;
-    void *gp;
-    int init_prio, cur_prio;    /* 0x1c, 0x20 */
-    int wait_type, wait_id, wakeup_count;
-    long *regs;
-    u32 reserved[4];
-};
+/* struct thread_info: defined with sysdep.c's code above. */
 
-/* The PPPoE layer's hooks (sceInetRegisterPPPoE, netdev export 14): called when an interface
- * is told to start or stop PPPoE (interface control 0x20000 / 0x20001). */
-struct pppoe_hooks {
-    int (*start)(struct netif *ifp);    /* 0x00 */
-    void (*stop)(struct netif *ifp);    /* 0x04 */
-};
-struct pppoe_hooks *pppoe_hooks = 0;    /* @0x1b160 pppoe_hooks */
+/* struct pppoe_hooks and pppoe_hooks: defined with ns_copy (0x0e52c) above. */
 
 u32 strlen(const char *s);
 

@@ -516,7 +516,6 @@
   "main/sinit/StaticInit_manUtils": "cwps2-3.0b38",
   "lib/func_0027C410": "ee-gcc2.9-991111",
   "main/func_00101640": "cwps2-3.0b38",
-  "lib/LargeInt/func_002F14E8": "ee-gcc2.96-G0",
   "lib/medius/medius_2E2BB8": "ee-gcc2.96-G0",
   "lib/medius/medius_2FE7C0": "ee-gcc2.96-G0",
   "main/sinit/StaticInit_hotbox": "cwps2-3.0b38",
@@ -1002,7 +1001,6 @@
   "SFOGame/Source/hud_loading": "cwps2-3.0b38",
   "SFOGame/Source/hud_radar": "cwps2-3.0b38",
   "Libs/SFOLib/Source/mp_vibuf": "cwps2-3.0b38",
-  "lib/LargeInt/LargeInt": "ee-gcc2.96-G0",
   "SFOGame/Source/gameSound_msg": "cwps2-3.0b38",
   "SFOGame/Source/game_5": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_2": "cwps2-3.0b50",
@@ -1440,5 +1438,6 @@
   "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow": "cwps2-3.0b38",
-  "SFOGame/Source/game_6": "cwps2-3.0b38"
+  "SFOGame/Source/game_6": "cwps2-3.0b38",
+  "lib/LargeInt/LargeInt": "ee-gcc2.96-G0"
 }

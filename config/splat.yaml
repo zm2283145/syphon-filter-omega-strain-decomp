@@ -784,7 +784,6 @@ segments:
       - [0x1EFC00, c, lib/LargeInt/func_002EFC00]
       - [0x1EFCC0, c, main/LargeInt/func_002EFCC0]
       - [0x1EFCD0, c, lib/LargeInt/LargeInt]
-      - [0x1F14E8, c, lib/LargeInt/func_002F14E8]
       - [0x1F1C38, asm]
       - [0x1F2B38, c, lib/medius/medius_39]
       - [0x1F2F08, c, lib/medius/medius_2F2F08]

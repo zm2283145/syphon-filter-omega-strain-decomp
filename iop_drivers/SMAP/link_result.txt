@@ -1,1 +1,1 @@
-linked check SMAP: 25 of 27 functions (8496 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 2736 bytes of retail filler; strings 42 ok / 0 bad / 2 not referenced by code; jump tables 0 ok / 0 bad
+linked check SMAP: 26 of 27 functions (10096 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 1136 bytes of retail filler; strings 52 ok / 0 bad / 2 not referenced by code; jump tables 0 ok / 0 bad

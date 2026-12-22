@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the thirtieth network pass, `v60.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the thirty-first network pass, `v62.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -19,18 +19,29 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | Module | Name, version (game) | Functions | Matched linked | Written, not matched | Not written |
 |---|---|---|---|---|---|
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
-| DEV9 | dev9 2.05 (0x205) | 48 | 45 (6,696 bytes) | 3 | 0 |
-| SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 25 (8,496 bytes) | 2 | 0 |
-| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 21 (5,568 bytes) | 10 | 0 |
+| DEV9 | dev9 2.05 (0x205) | 48 | 46 (7,008 bytes) | 2 | 0 |
+| SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
+| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 23 (6,676 bytes) | 8 | 0 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 37 (9,608 bytes) | 9 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
-| EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
+| EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 21 (4,120 bytes) | 1 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 112 (23,532 bytes) | 16 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
 | INET | INET_service 2.01 (0x201) | 329 | 233 (58,980 bytes) | 63 | 33 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 171 | 143 (42,340 bytes) | 13 | 15 (`vj_compress` and `vj_uncompress`, the debug printers' 11, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
+| PPP | INET_PPP 2.01 (0x201) | 171 | 143 (42,340 bytes) | 14 | 14 (`vj_uncompress`, the debug printers' 11, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **930** | **750** | **128** | **52** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **930** | **755** | **124** | **51** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Thirty-first pass: DEV9 45 -> 46, SMAP 25 -> 26, NETCNFIF 21 -> 23, EZNETCNF 20 -> 21 (**755 of
+930**, `v62.log`; every module's `.text` identical). Matched: DEV9 `read_cis`, SMAP `smap_init`
+(the MAC address set-up, fact 11 now matched), NETCNFIF `print_env` and `cmd_to_data`, and
+EZNETCNF's `get_cmd` (the same code as `cmd_to_data`). PPP's `vj_compress` written from retail's
+bytes (not matched, 430 words: register allocation). **Three new shared causes** (see the pass
+section): **a byte group read through a block-local non-volatile pointer** where the walk
+pointer is volatile (`read_cis`), **a value split over two statements through a block-local
+copy** (`smap_init`'s ADDR_LO), **a printed counter as "i + 1" with "i++" after the call**
+(`print_env`); and **two goto-target blocks after a `break`** gave retail's branch polarity
+(`cmd_to_data`, `get_cmd`).
 
 Thirtieth pass: DEV9 38 -> 45, SMAP 22 -> 25, NETCNFIF 19 -> 21 (**750 of 930**, `v60.log`;
 every module's `.text` identical). SMAP: `smap_set_multicast`, `smap_control` and `smap_phy_init`
@@ -207,16 +218,16 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | Module | cc1 | -G | iop-as | Status of the finding |
 |---|---|---|---|---|
 | INETLOG | `-O0 -g` | 8 (gp 0x8b10) | `-g` | **settled** by matching (5/5) |
-| DEV9 | `-O2` | 0 | `-g` | **settled** by matching (45 functions by the thirtieth pass); `cc1 -g` gave the same 31 |
-| SMAP | `-O2` (no `-g`) | 8 (gp 0xb1b0) | without `-g` | **settled** by matching (25 functions by the thirtieth pass); `smap_pre_dma_cb` differs with `cc1 -g` and with `iop-as -g` |
+| DEV9 | `-O2` | 0 | `-g` | **settled** by matching (46 functions by the thirty-first pass); `cc1 -g` gave the same 31 |
+| SMAP | `-O2` (no `-g`) | 8 (gp 0xb1b0) | without `-g` | **settled** by matching (26 functions by the thirty-first pass); `smap_pre_dma_cb` differs with `cc1 -g` and with `iop-as -g` |
 | INET | `-O2` | 8 (gp 0x22cb0) | without `-g` | **settled** by matching (16 functions): `igmp_timeout` (0x6cd0) is exact only without `iop-as -g` (13 words differ with it: the assembler fills a `jal` delay slot with the `%lo` half of `la a0`) |
 | INETCTL | `-O2` | 8 (gp 0xc560) | without `-g` | **settled** by matching (50 functions, sixteenth pass) |
 | LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
 | PPP | `-O2` | 8 (gp 0x1ba40) | without `-g` | **settled** by matching (142 functions in seventeen files by the twenty-eighth pass; `lcp_timer_start` is exact only with its file-name string reached through `$gp`; jal delay slots hold the `%lo` half of `la`, so no `iop-as -g`) |
 | PPPOE | `-O2` | 8 (gp 0xb230) | without `-g` | **settled** by matching (35 functions in two files, seventeenth pass; the assembler fills `jal` delay slots with the `%lo` half of `la` and the second half of the `$gp` switch, as in INET) |
 | NETCNF | `-O2` | 0 (the exports switch `$gp` to 0x12fd0) | `-g` | **settled** by matching (112 functions in ten files, twenty-third pass; the first guess was right) |
-| NETCNFIF | `-O2` (`-g` changes nothing so far) | 0 | without `-g` | **settled** by matching (21 functions in two files by the thirtieth pass); `usage` differs with `iop-as -g`. Thirteenth pass: retail's assembler output differs from this `iop-as` at two kinds of places only (`rpc_dispatch`, `send_to_ee`): no load-delay `nop` before a `$at` store macro, and the `%lo` half of a macro moved into a `jal` delay slot; not reproduced with any flag tried (see `rpc_dispatch`) |
-| EZNETCNF | `-O2` | 0 | without `-g` | **settled** by matching (20 functions, fifteenth pass) |
+| NETCNFIF | `-O2` (`-g` changes nothing so far) | 0 | without `-g` | **settled** by matching (23 functions in two files by the thirty-first pass); `usage` differs with `iop-as -g`. Thirteenth pass: retail's assembler output differs from this `iop-as` at two kinds of places only (`rpc_dispatch`, `send_to_ee`): no load-delay `nop` before a `$at` store macro, and the `%lo` half of a macro moved into a `jal` delay slot; not reproduced with any flag tried (see `rpc_dispatch`) |
+| EZNETCNF | `-O2` | 0 | without `-g` | **settled** by matching (21 functions by the thirty-first pass) |
 | EZNETCTL | `-O2` | 0 | without `-g` | **settled** by matching (24 functions, fifteenth pass); its 2 misses are the NETCNFIF assembler difference (a `$at` store macro's second half in a branch / `j` delay slot) |
 
 - **New finding: `cc1 -g` (debug information) changes the code at `-O0`.** INETLOG matched
@@ -340,7 +351,7 @@ from the game's EE code in `src/`.
    again and every packet waiting to be sent is dropped (`smap_link_check`, matched). `xmit`
    with no link (`link == 0`) drops the whole send queue at once (`smap_xmit`, matched).
    Interrupt causes 2-6 go to `smap_intr` (matched), which masks them and wakes the thread.
-11. [unmatched, disassembly checked] SMAP MAC address (`smap_init`, 0x20b4): the 4 halfwords
+11. [**matched since the thirty-first pass**; was unmatched, disassembly checked] SMAP MAC address (`smap_init`, 0x20b4): the 4 halfwords
    from `SpdGetEthernetID` must have word 3 == (word 0 + word 1 + word 2) & 0xffff and not
    words 0-2 all zero, else the module does not load (-6). The address bytes are the EEPROM
    bytes in memory order; they go to EMAC3 ADDR_HI (0x1c) and ADDR_LO (0x20), and the netdev
@@ -349,7 +360,7 @@ from the game's EE code in `src/`.
    status/enable 0x1c0, pause timer 0xffff, group hash 0, inter-frame gap 4, transmit
    threshold 0x60000000, receive watermark 0x08004000. All 64 receive descriptors start empty
    (0x8000).
-12. [unmatched] SMAP netdev record (`smap_attach`; only two registers differ from retail):
+12. [unmatched] SMAP netdev record (`smap_attach`; only registers differ from retail, 18 words):
    module "smap", vendor "SCE", device "Ethernet (Network Adaptor)", bus type 5 (NIC),
    prot_ver 2, impl_ver 0, flags 0x490 (ARP, NIC, multicast), MTU 1500.
 13. [**matched since the thirtieth pass**; was unmatched] SMAP control codes (`smap_control`): interface type
@@ -1546,7 +1557,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      sceNetcnfifData that is DMAed (0x1340 bytes) to the EE address in w0. The conversion is the
      inverse of fact 45o's: strings copied, numbers and flags copied as they are (so "not set"
      stays -1 / 0xff), the first two name-server commands become dns1 / dns2 and a route's
-     gateway the gateway string ([unmatched `get_cmd`, 3 words: branch polarity]), only phone
+     gateway the gateway string ([**`get_cmd` matched since the thirty-first pass**; was unmatched]), only phone
      numbers 1-3, chat_additional through sceNetCnfConvS2A; with several pairs the last one wins.
      The conversion's result is not checked; w0 = the load's result (or -2 without memory).
    - Function 1 (list): the device or file at 0x10; w1 bit 0 asks for
@@ -2391,7 +2402,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    used by the VJ code (fact 70).
 
 70. [twenty-ninth pass, **new**; `iop_drivers/PPP/vj.c`; `vj_init` 0x0b05c matched, `vj_compress`
-   0x0a1e0 and `vj_uncompress` 0x0a914 **disassembly only**; names are readings] **PPP's VJ
+   0x0a1e0 **unmatched since the thirty-first pass** (written from the bytes, 430 words of register
+   allocation; was disassembly only), `vj_uncompress` 0x0a914 **disassembly only**; names are readings] **PPP's VJ
    TCP/IP header compression (RFC 1144)**, used only when IPCP negotiates it (fact 61). State in
    the PPP record: 16 send and 16 receive slots of 0x8c bytes (next, prev, slot id, the saved IP
    header at +0xc and TCP header at +0x4c, 64 bytes each), each side a list kept most recently
@@ -2410,7 +2422,18 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    an IP id step of 1 is not sent; the two special masks 0xb and 0xf of RFC 1144 are used.
    Decompression: 0x2f needs a slot id below 16 (else the packet is refused), clears the
    "toss" state and saves the headers; 0x2d with C reads the slot id (below 16), without C a set
-   toss state drops the packet. **A port must keep this byte-compatible only if it lets IPCP
+   toss state drops the packet. Details from writing `vj_compress` (thirty-first pass,
+   unmatched): the connection key is compared as three 32-bit words (source address,
+   destination address, the two ports) in that order; a found slot moves to the front of the
+   list, but when none is found the last slot is reused without being moved; the slot id byte
+   goes into the IP protocol byte of an 0x2f packet and becomes the "last slot sent"; the
+   compressed packet is the change byte (0x40 added with the slot id byte), the TCP checksum high
+   byte first, then the deltas in the order urgent, window, ack, sequence, IP id; the TCP
+   buffer's read pointer moves past the TCP header and the first buffer is rewritten from its
+   start. With no change bits and the IP length equal to the previous one (a retransmission)
+   the packet goes out as 0x2f; S alone equal to the previous data length becomes 0xf, S and A
+   equal and equal to it 0xb (the header bytes then dropped); a natural 0xb or 0xf goes as 0x2f.
+   **A port must keep this byte-compatible only if it lets IPCP
    negotiate VJ** (the game's PPPoE path; fact 62); declining VJ in IPCP avoids it entirely.
 71. [twenty-ninth pass, **new**; `iop_drivers/NETCNFIF/netcnfif.c`, `netcnfif_write.c`; matched
    unless marked; names are readings; not used by the game (fact 17)] **NETCNFIF's converters
@@ -2419,7 +2442,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    Read side (`env_to_data` 0x16c8): type 0 walks every pair (the
    last pair's values stay), types 1 / 2 one interface / device record; the first two name
    server commands become dns1 / dns2, a route command's gateway the gateway (`cmd_to_data`
-   [unmatched, 3 words]); phone numbers 1-3 only; the chat script through sceNetCnfConvS2A.
+   [**matched since the thirty-first pass**; was unmatched]); phone numbers 1-3 only; the chat script through sceNetCnfConvS2A.
    Write side: without DHCP one route command is added (default route through the gateway
    when it is set and not all '0' / '.', else an empty one; `add_route`), name servers 1 and 2
    (`add_ns` [unmatched, 10 words]; retail has no check of the server number), the record
@@ -2431,7 +2454,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    0x20bc (type 0): both attach_ifc and attach_dev must be set (else -100); the root gets
    version 3 and redial count / interval / dialing type -1; the first pair (made when there is
    none) is named "<attach_ifc> + <attach_dev>"; the interface (1) and the device (2) records
-   are built and attached, a -100 record is skipped. `print_env` 0x0ec4 [unmatched, 3 words]:
+   are built and attached, a -100 record is skipped. `print_env` 0x0ec4 [**matched since the thirty-first pass**; was unmatched]:
    a debug dump of an environment, no caller. EE call-backs: RPC 12 open [unmatched, 46 words] sends flags, mode, the
    two string lengths (with their 0 bytes) and the device and path strings, size rounded up to
    64; the reply is the result and the file size; RPC 13 read [unmatched, 30 words] sends fd,
@@ -3378,6 +3401,87 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Thirty-first network pass (2026-12-22, midday; started after the owner's WSL pause)
+
+- The pause arrived before any command of this pass had run; nothing was in progress. Rerun of
+  `verify_net.sh` before any change gave the handed-over counts (`v61.log` = `v60.log`, 750 of
+  930). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December) are
+  older than this agent's copies (21 December, 22:37), and DRIVER_DECOMP_STATUS.md (the other
+  agent's fifty-second pass) notes no shared tool change: no regeneration. Final rerun `v62.log`
+  (all twelve): DEV9 46/48, SMAP 26/27, NETCNFIF 23/31, EZNETCNF 21/22, every other count
+  unchanged (**755 of 930**), every module's `.text` identical.
+- Work order item 1 (the smallest near misses):
+  - **DEV9 `read_cis`** (1 word) matched. **New shared cause: bytes read through a block-local
+    pointer without the volatile qualifier.** The walk pointer is volatile; through it gcc put
+    the last byte first in the MANFID's last OR ("or a1,v1,v0" against retail's "or a1,v0,v1").
+    Read through `u8 *m = (u8 *)p` the operands come out in retail's order. Kept the same 1 word
+    (eighteen forms): temporaries for the four bytes (int, u8), the high bytes in their own
+    variable, "manfid = manfid | p[4]" (10), "id == manfid", the assignment in the test, u32
+    manfid / casts, "*(p + 4)", "p[4] & 0xff", other groupings (7) and orders (7, 31), code or
+    len as the target (10, 28), the whole walk without volatile (58), q / end non-volatile.
+    Whether Sony's code had such a pointer the bytes cannot show.
+  - **DEV9 `pcic_set_intr`** (34): twelve more forms (a copy of the parameter, a separate
+    temporary for "mask & 1", an else arm, "v = 0" then ORs, a comma expression, the 0x10 test
+    in a variable, u32 parameter and value, "!= 0", "|= 1", a conditional): all 34. The
+    thirtieth pass's 3-word form (a copy of the parameter) was not reproduced; the spelling it
+    used is not recorded.
+  - **NETCNFIF `print_env`** (3) matched: the name server's number printed as "i + 1" with
+    "i++" after the call (retail loads the format's address before the increment). "++i",
+    "i++" before the call or between the two calls, a block-local copy, "i++ + 1", "&buf[0]",
+    another declaration order: all 3 (6 with i++ before the address conversion).
+  - **NETCNFIF `cmd_to_data`** (3) and **EZNETCNF `get_cmd`** (3, the same code) matched: the
+    two name-server slots as goto targets after the break, in the order dns1 then dns2:
+    "if (*count == 0) goto first; if (*count == 1) goto second; break; first: p = dns1; goto
+    conv; second: p = dns2; conv: ...". Retail's beq to the call with dns2's offset in its delay
+    slot is the assembler pass taking dns2's block into that slot. dns2's block first: 3; a
+    switch on *count with case 0 or 1 first and a return default: 17-27; else-if chains with a
+    return or a goto: 19-24; the dns1 block inline with a goto into the dns2 arm: 24.
+  - **SMAP `smap_init`** (9) matched. **New shared cause: a value built in two statements from a
+    block-local copy**: ADDR_LO as "{ u32 t = id[1]; lo = (t >> 8 | t << 8) << 16; lo |= (u16)(...
+    id[2] ...); }". With id[1] copied into lo itself gcc gave the load another register and
+    scheduled it above the store to EMAC3 0x18 (9). t in one expression with the low half (u32 or
+    int t, an h variable): 25; lo reused in two statements: 10; "lo = swap(id[1]); lo = lo << 16 |
+    ...": 87.
+  - **SMAP `smap_attach`** (18, first tried here): eleven forms (the event-flag stores before
+    the reads 25, after the address bytes 18; the bytes through a block-local u8 pointer 85; a
+    block-local emac3; hi / lo int; lo declared first; (u8) casts; the low bytes in reverse
+    order 19; raw reads with the swaps as separate statements, before or between the byte
+    stores): never below 18 (retail's base register a0 and the second swap after the first byte
+    store).
+  - **NETCNFIF `ifc_init`** (13): six forms (allow.auth before f_auth, both at the end or the
+    start, auth alone moved, the phone loop counting up, the three name pointers reversed):
+    13-17. Retail loads the 4 early into its own register; here gcc loads it just before its
+    store.
+  - **DEV9's `smap_init`** (260): the EMAC3 reset wait as a goto loop (308: retail's loop shape
+    is right but its loop invariants, the stack copy's address in s3 and 0x20000000 in s4, are
+    then not hoisted), with the descriptor steps in the bodies (308), "for (;;)" with a break,
+    a while (1) with a break, a continue form, "(v = get()) & bit", v read in the body (all
+    260: gcc still copies the test to the bottom), and "while (get() & bit) { if (i-- <= 0)
+    return 3; ... }" (112, the test still copied; the count drops because the code after it
+    is closer in size). Not installed. Retail has a loop the loop optimizer ran on whose exit
+    test was not copied; no C form found that does that.
+- Work order item 2: **PPP `vj_compress`** (0x0a1e0) written in `vj.c` from retail's bytes
+  (1,820 bytes against retail's 1,844, 430 words differ; register allocation first: retail
+  keeps p in its argument slot and the lengths and the TCP buffer in the frame; here p gets s8).
+  Installed as an unverified reading (PPP stays 143 in the linked check). `vj_uncompress` not
+  written. Fact 70 has the details read while writing it.
+- Work order items 3 (EZNETCNF `ifc_kind`, LIBNETB's, NETCNF's 16, `res_mkquery`, INET's,
+  PPPOE's, PPP's others) and 4 (NETCNF 0x6960 / 0x6f2c, the debug printers) not started; the
+  session was stopped at this clean point for its length.
+- Facts: **11** (SMAP MAC address set-up: matched), **12** (difference restated), **45** (the
+  EE read side's `get_cmd`: matched), **70** (`vj_compress` written; details added), **71**
+  (`cmd_to_data`, `print_env`: matched).
+
+### Corrections to earlier notes
+
+- Fact 12 said only two registers of `smap_attach` differ; the check shows 18 words of register
+  allocation around the two EMAC3 address reads (the source note says the same).
+- The thirtieth pass recorded `pcic_set_intr`'s best form (a copy of the parameter) as 3 words;
+  the copy written as "int m = mask;" gives 34 here, so that figure is not confirmed.
+- The NOT MATCHED notes of `read_cis`, `print_env`, `cmd_to_data`, `get_cmd`, `smap_init`
+  (SMAP) replaced by notes of the matching shape; `smap_attach`'s note rewritten (date,
+  difference, forms); `vj.c`'s header updated.
+
 ## Thirtieth network pass (2026-12-22, late morning)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v59.log` = `v58.log`,
@@ -4267,29 +4371,42 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. PPP: `vj_compress` 0x0a1e0 and `vj_uncompress` 0x0a914 (fact 70; the record fields and `struct
-   vj_slot` are in `ppp.h`; both use byte-swap expressions inline, retail's 0x58-byte frame
-   spills temporaries; not started in the thirtieth pass), then PPP's near misses (`dll_input`,
-   `sha1_block` / `des_block`, `cfg_get`, `ser_flush`, `start`, `cfg_set`, `ser_fill`, `dll_tx`,
-   `ppp_bcopy`, `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`) and the debug printers 0x0ee20-0x11518 last.
-2. The thirtieth pass's new cause (a count-up clearing loop, reversed by gcc) and its other
-   forms (a block-local array with a string initializer; a block's value tested in v0 and
-   copied in the delay slot = the value taken in the other arm; one counter / one value
-   variable for several uses; "x = f(); x &= mask;" in two statements) on the near misses not
-   tried: INET's (`tcp_usend`, `tcp_open`, `udp_sendto`, `netif_control`, `res_mkquery`,
-   `res_getanswer`, sceInetAddress2Name, `wchan_wait`, `ip_loopback`, `timer_stop`, `inet_loop`,
+1. PPP: `vj_compress` (430 words; start with what keeps p out of a register, e.g. fewer
+   long-lived locals or the TCP buffer re-read from p->next) and `vj_uncompress` 0x0a914 (fact
+   70; not written), then PPP's near misses (`dll_input`, `sha1_block` / `des_block`, `cfg_get`,
+   `ser_flush`, `start`, `cfg_set`, `ser_fill`, `dll_tx`, `ppp_bcopy`, `ppp_bcmp`, `lcp_rcv`,
+   `ipcp_rcv`) and the debug printers 0x0ee20-0x11518 last.
+2. The new causes of the thirtieth and thirty-first passes (a count-up clearing loop; a
+   block-local non-volatile pointer for reads where the walk pointer is volatile; a value built in
+   two statements from a block-local copy; "i + 1" with "i++" after a call; goto-target blocks
+   after a break for a two-way choice) on the near misses not tried: INET's (`tcp_usend`,
+   `tcp_open`, `udp_sendto`, `netif_control`, `res_mkquery`, `res_getanswer`,
+   sceInetAddress2Name, `wchan_wait`, `ip_loopback`, `timer_stop`, `inet_loop`,
    sceInetRegisterNetDevice, `inet_unload`, `inet_alloc`, `inet_free`, `sb_copy`, `sb_drop`,
    `log_write`, `log_read`), EZNETCNF's `ifc_kind`, LIBNETB's 9, NETCNF's 16, PPPOE's six, the
    `$gp`-versus-argument swap group; INETCTL's and EZNETCTL's `$at` cases stay last.
-3. Left in this pass's modules: SMAP `smap_init` (9) and `smap_attach` (18); DEV9 `read_cis` (1,
-   the operands of one OR), `pcic_set_intr` (34; a copy of the parameter gives 3), DEV9's
-   `smap_init` (260); NETCNFIF `print_env` (3), `cmd_to_data` (3, with EZNETCNF's `get_cmd`),
+3. Left in the modules of the last two passes: SMAP `smap_attach` (18); DEV9 `pcic_set_intr`
+   (34) and its `smap_init` (260: a loop whose test gcc does not copy is needed); NETCNFIF
    `ifc_init` (13), `add_ns` (10), `attach_pair` (62), the two call-backs, `rpc_dispatch` /
    `send_to_ee` / `bind_ee` (assembler output).
 4. NETCNF: the formatter 0x6960 and keyword writer 0x6f2c; INET's debug printers (33 not
    written, the assembler routine and the 2 export-table stubs among them).
 
 ## Housekeeping
+
+Thirty-first pass: snapshots `net-20261222-1154.zip` (before the first edit), `net-20261222-1229.zip`
+(before the `vj.c` install) and a final one (the newest `net-*.zip` by time); the oldest
+(`net-20261222-1006.zip`, `-1016`, then the next oldest) removed to keep five. Files changed:
+`iop_drivers/DEV9/dev9.c`, `iop_drivers/SMAP/smap.c`, `iop_drivers/NETCNFIF/netcnfif.c`,
+`iop_drivers/EZNETCNF/eznetcnf.c`, `iop_drivers/PPP/vj.c`, this file; none created. Every source
+was linked-checked as the same file in `build/iop_drivers/net/t/p31/` (DEV9 46, NETCNFIF 23,
+EZNETCNF 21, SMAP 26, PPP 143) and installed through a temporary name, SHA-256 compared; the
+variants were made by scripts in that folder (guarded replacements, LF). `verify_net.sh` rewrote
+the `link_result.txt` of every network module (tool output). Scratch in `build/iop_drivers/net/`:
+logs `v61.log` (first rerun) and `v62.log` (final); the working folder `t/p31/` removed at the end;
+no temporary link folder was made. Staged to the cloud workspace (read only): this file and
+`iop_audio/DRIVER_DECOMP_STATUS.md`; the module listings were read on the PC. Sony's SDK not
+opened. Nothing downloaded or installed on the PC; no git command.
 
 Thirtieth pass: snapshots `net-20261222-1021.zip` (before the first edit), `net-20261222-1117.zip`
 (hourly) and a final one (the newest `net-*.zip` by time); the oldest removed to keep five.

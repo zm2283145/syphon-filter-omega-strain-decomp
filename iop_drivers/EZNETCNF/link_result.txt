@@ -1,1 +1,1 @@
-linked check EZNETCNF: 20 of 22 functions (3960 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 808 bytes of retail filler; strings 13 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad
+linked check EZNETCNF: 21 of 22 functions (4120 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 648 bytes of retail filler; strings 13 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad

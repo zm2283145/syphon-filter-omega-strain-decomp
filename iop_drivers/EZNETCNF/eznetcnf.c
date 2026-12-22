@@ -312,10 +312,11 @@ void init_data(sceNetcnfifData_t *d)
     d->accm_nego = 0xff;
 }
 
-/* NOT MATCHED: 3 words: the test of *count == 1 has the other polarity in retail (beq to the
- * call with dns2 in its delay slot, then j to the end; here bne to the end and a j to the call).
- * Tried (fifteenth pass): if / else-if with the call in each branch, if / else-if setting dst,
- * switch on *count with case 0 or case 1 first, default with return or goto end first or last.
+/* Matched in the thirty-first pass (NETCNFIF's cmd_to_data, the same code, matched the same
+ * way): the two name-server slots as goto targets after the break, dns1 first, each block
+ * setting dst. Tried before (3 words: the *count == 1 test's polarity): if / else-if with the
+ * call in each branch, if / else-if setting dst, a switch on *count with case 0 or case 1 first,
+ * default with return or goto end first or last.
  * @0x003e0 get_cmd: the first two name servers into dns1 / dns2, a route's gateway into
  * gateway (as dotted strings) */
 int get_cmd(sceNetcnfifData_t *d, sceNetCnfCommand_t *cmd, int *count)
@@ -325,16 +326,17 @@ int get_cmd(sceNetcnfifData_t *d, sceNetCnfCommand_t *cmd, int *count)
 
     switch (cmd->code) {
     case 1:
-        switch (*count) {
-        case 1:
-            dst = d->dns2_address;
-            break;
-        case 0:
-            dst = d->dns1_address;
-            break;
-        default:
-            goto end;
-        }
+        if (*count == 0)
+            goto first;
+        if (*count == 1)
+            goto second;
+        break;
+first:
+        dst = d->dns1_address;
+        goto conv;
+second:
+        dst = d->dns2_address;
+conv:
         r = sceNetCnfAddress2String(dst, 0x100, &((struct nameserver *)cmd)->address);
         (*count)++;
         break;
@@ -342,7 +344,6 @@ int get_cmd(sceNetcnfifData_t *d, sceNetCnfCommand_t *cmd, int *count)
         r = sceNetCnfAddress2String(d->gateway, 0x100, &((struct route *)cmd)->re.gateway);
         break;
     }
-end:
     return r;
 }
 

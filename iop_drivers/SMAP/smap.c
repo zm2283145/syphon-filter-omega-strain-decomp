@@ -1073,8 +1073,15 @@ int smap_control(void *priv, int code, void *ptr, int len)
     return r;
 }
 
-/* smap_attach: only the registers given to the two EMAC3 address reads and their swaps differ. */
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 18 words differ; an unverified reading. */
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 18 words differ; an unverified reading. Only the
+ * registers of the two EMAC3 address reads and their swaps differ: retail loads sc->emac3 into
+ * a0, swaps the high word into v0 and stores hw_addr[0] before swapping the low word into v1;
+ * here the base goes to v1 and both swaps come first. Tried without change (thirty-first
+ * pass): the event-flag stores before the reads or after the address bytes (25 / 18), the
+ * bytes through a block-local u8 pointer (85), a block-local emac3, hi / lo as int, declared
+ * lo first, (u8) casts, the low bytes stored last first (19), the raw reads with the swaps as
+ * separate statements before or between the byte stores; twenty-ninth pass: a local emac3,
+ * the reads raw with the swaps split, the stores moved, int / u32 types (all 18). */
 /* @0x01d44 smap_attach: fills in the netdev record (MAC address read back from the EMAC3),
  * creates the event flag and the thread and registers the device with INET. */
 int smap_attach(void)
@@ -1198,13 +1205,12 @@ bad:
     return -1;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 9 words differ; an unverified reading. Retail
- * loads id[1] into v0 after the store to EMAC3 0x18 and builds the ADDR_LO value in a1; here
- * the load goes to a0 and is scheduled above that store (register allocation only; the
- * instructions are otherwise the same). Shapes the bytes decided: the two FIFO reset waits
- * are goto loops (as for-loops gcc copies the test to the bottom), the descriptor loops step a
- * pointer with `bd++` after the stores, and ADDR_LO is built in `lo` from id[1] first (the
- * one-expression form gives 88 words). */
+/* smap_init (matched in the thirty-first pass): ADDR_LO built in two statements from id[1] in
+ * a block-local u32 t ("lo = (t >> 8 | t << 8) << 16; lo |= ..."); with id[1] copied into lo
+ * first gcc gave the load another register and scheduled it above the store to EMAC3 0x18 (9
+ * words; t in one expression with the low half: 25; lo reused in two statements: 10). Shapes
+ * the bytes decided earlier: the two FIFO reset waits are goto loops (as for-loops gcc copies
+ * the test to the bottom), the descriptor loops step a pointer with `bd++` after the stores. */
 /* @0x020b4 smap_init: options, then the SMAP/EMAC3 reset and set-up, the MAC address from the
  * EEPROM (SpdGetEthernetID), the interrupt and DMA call-backs, and smap_attach.
  * Returns 0, 2 (usage), or a negative code: -1 no SMAP in this SPEED, -7 SPEED revision below
@@ -1332,8 +1338,12 @@ loop2:
     emac3_write(emac3, 0x10, 0xc0580000);
     emac3_write(emac3, 0x14, 0x1c0);
     emac3_write(emac3, 0x18, 0x1c0);
-    lo = id[1];
-    lo = ((lo >> 8 | lo << 8) << 16) | (u16)((id[2] >> 8) | (id[2] << 8));
+    {
+        u32 t = id[1];
+
+        lo = (t >> 8 | t << 8) << 16;
+        lo |= (u16)((id[2] >> 8) | (id[2] << 8));
+    }
     emac3_write(emac3, 0x1c, (u16)((id[0] >> 8) | (id[0] << 8)));
     emac3_write(emac3, 0x20, lo);
     emac3_write(emac3, 0x2c, 0xffff);

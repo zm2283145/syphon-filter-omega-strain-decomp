@@ -385,13 +385,13 @@ void env_init(sceNetCnfEnv_t *e, void *mem, int size, int f_no_decode)
     e->f_no_decode = f_no_decode;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 3 words differ; an unverified reading. Retail
- * increments the name-server counter after loading the format's address ("lui / addiu a0"
- * first); here the increment comes first. Tried: "i++;" as a statement, "i += 1", "i = i +
- * 1" in the call. Written in the thirtieth pass from retail's bytes; what retail's registers
- * needed: the pair and the interface taken after their tests (retail copies them in the
- * branch delay slots), the device record in its own variable, and one counter (i) for the
- * name servers and the phone-number loop (with a separate counter: 40 words). */
+/* print_env (matched in the thirty-first pass): the name server's number printed as "i + 1"
+ * with "i++" after the call ("++i", "i += 1" or "i++" before the call put the increment
+ * before the format's address: 3 words). Written in the thirtieth pass from retail's bytes;
+ * what retail's registers needed: the pair and the interface taken after their tests (retail
+ * copies them in the branch delay slots), the device record in its own variable, and one
+ * counter (i) for the name servers and the phone-number loop (with a separate counter: 40
+ * words). */
 /* @0x00ec4 print_env: debug dump of an environment's first pair, its interface record (with
  * the name servers and the gateway of its commands, and the first three phone numbers) and
  * its device record. No caller in this module (like print_data); the name is a reading. */
@@ -435,7 +435,8 @@ void print_env(sceNetCnfEnv_t *e)
                 switch (c->code) {
                 case 1:
                     sceNetCnfAddress2String(buf, sizeof(buf), &((sceNetCnfNameServer_t *)c)->address);
-                    printf("dns%d_address     : \"%s\"\n", ++i, buf);
+                    printf("dns%d_address     : \"%s\"\n", i + 1, buf);
+                    i++;
                     break;
                 case 3:
                     sceNetCnfAddress2String(buf, sizeof(buf), &((sceNetCnfRoute_t *)c)->re.gateway);
@@ -474,10 +475,11 @@ void print_env(sceNetCnfEnv_t *e)
     printf("-----------------------\n");
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 3 words differ; an unverified reading. Retail
- * reaches the shared address conversion from the *count == 1 test by a taken branch and falls
- * through to the end; here the test is inverted (bne to the end). Tried: if / else-if chains,
- * the test of 0 written first or inverted, a switch on *count (17-27 words). */
+/* cmd_to_data (matched in the thirty-first pass): the two name-server slots as goto targets
+ * after the break, dns1 first, each block setting the destination (retail tests 0, then 1 with
+ * dns2's offset in the branch's delay slot, and breaks; the assembler pass took dns2's block
+ * into that slot). Tried before (3-27 words): if / else-if chains, the tests inverted, a
+ * switch on *count, dns2's block before dns1's (3). EZNETCNF's get_cmd is the same code. */
 /* @0x01280 cmd_to_data: a name server (code 1; the first two only) or a route's gateway
  * (code 3) of an interface's command list as text in the sceNetcnfifData */
 int cmd_to_data(sceNetcnfifData_t *d, sceNetCnfCommand_t *c, int *count)
@@ -487,12 +489,17 @@ int cmd_to_data(sceNetcnfifData_t *d, sceNetCnfCommand_t *c, int *count)
 
     switch (c->code) {
     case 1:
-        if (*count != 0) {
-            if (*count != 1)
-                break;
-            p = d->dns2_address;
-        } else
-            p = d->dns1_address;
+        if (*count == 0)
+            goto first;
+        if (*count == 1)
+            goto second;
+        break;
+first:
+        p = d->dns1_address;
+        goto conv;
+second:
+        p = d->dns2_address;
+conv:
         r = sceNetCnfAddress2String(p, 0x100, &((sceNetCnfNameServer_t *)c)->address);
         (*count)++;
         break;

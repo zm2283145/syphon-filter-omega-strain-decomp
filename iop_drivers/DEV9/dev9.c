@@ -734,16 +734,14 @@ void pcic_power_off(void)
     DEV9_1474 = 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 1 word differs; an unverified reading. Retail's
- * last OR of the MANFID takes the combined high bytes as its first operand ("or a1,v0,v1");
- * here gcc swaps the operands. Tried without change: "| (int)p[4]", "| (u8)p[4]", "| (p[4] <<
- * 0)", u32 casts, u32 manfid, "manfid |= ..." steps (24 words), p[4] first (31), other
- * groupings (8, 10). Thirtieth pass (66 -> 1 word): the walk as a do / while on "p < end"
- * (a null tuple goes to that test), start / end pointer locals (retail keeps both in registers
- * and prints p - start), the next-tuple pointer q computed once for the bound check and the
- * step, the invalid-tuple block inside the first bound test (retail's block order), p set
- * from start before end, the MANFID compare written "== id: return 0". */
-/* @0x01320 read_cis: walks the card's CIS tuples for the MANFID tuple (0x20). A null tuple
+/* @0x01320 read_cis (matched in the thirty-first pass). The MANFID bytes are read through a
+ * block-local pointer without the volatile qualifier: through the volatile walk pointer gcc put
+ * the last byte first in the last OR (1 word; "| (int)p[4]", u32 casts, temporaries for the
+ * four bytes, the high bytes in their own variable, other groupings and target variables all
+ * kept it). The thirtieth pass's shape (66 -> 1 word): the walk as a do / while on "p < end",
+ * start / end pointer locals (retail prints p - start), the next-tuple pointer q computed once
+ * for the bound check and the step, the invalid-tuple block inside the first bound test. */
+/* read_cis: walks the card's CIS tuples for the MANFID tuple (0x20). A null tuple
  * (code 0) is skipped; 0xff (end of chain) or a link byte 0xff ends the walk. */
 int read_cis(int id)
 {
@@ -778,7 +776,10 @@ invalid:
         if (code == 0x20) {
             if (p + 8 > end)
                 goto invalid;
-            manfid = (p[2] << 24) | (p[0] << 16) | (p[6] << 8) | p[4];
+            {
+                u8 *m = (u8 *)p;    /* not volatile: see above */
+                manfid = (m[2] << 24) | (m[0] << 16) | (m[6] << 8) | m[4];
+            }
             if (manfid == id)
                 return 0;
             printf("dev9: unexpected MANFID (0x%08x)\n", manfid);

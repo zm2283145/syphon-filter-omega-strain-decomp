@@ -1,6 +1,11 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, forty-fourth pass (SYSMEM 17 -> 18 of 20 matched linked:
+Last updated: 2026-12-22, forty-fifth pass (CDVDMAN 125 -> 127 of 142 and DNAS280 CDVDMAN
+132 -> 134 of 150 matched linked: `func_01E98` and `func_000B0`, from three new shared causes (an
+error block written at each use, which the jump optimiser moves out of line; `cache_lsn`
+defined in the file, which removes `iop-as`'s load-delay nop; the state written through the
+non-volatile `cdvd_plain`); the other twenty-seven counts unchanged; no shared tool changed;
+see "Forty-fifth pass"). Forty-fourth pass (SYSMEM 17 -> 18 of 20 matched linked:
 `func_00AF8`, from the forty-third pass's second cause (the table pointer set in the taken
 arm of its test, `else return`); no other count changed; closer but not matched: SIFCMD
 `func_006E8` (58 -> 27 words: the packet is read through a volatile pointer, a reading
@@ -469,7 +474,7 @@ hand-written source.
 | SIO2D | sio2d | 26 | 25 (matched linked) | 1 | 0 | 0 |
 | SIO2MAN | sio2man | 49 | 49 (matched linked) | 0 | 0 | 0 |
 | DONGLE | (no name) | 9 | 0 | 9 | 0 | 0 |
-| CDVDMAN | cdvd_driver | 142 | 124 (matched linked) | 16 | see note | see note |
+| CDVDMAN | cdvd_driver | 142 | 127 (matched linked) | 13 | see note | see note |
 | CDVDFSV | cdvd_ee_driver | 47 | 41 (matched linked) | 4 | see note | see note |
 | USBD | USB_driver | 120 | 111 (matched linked) | 9 | 0 | 0 |
 | USBKB | USB_Keyboard_Driver | 24 | 24 (matched linked) | 0 | 0 | 0 |
@@ -489,7 +494,7 @@ hand-written source.
 | EESYNC | SyncEE (IOPRP280) | 4 | 4 (matched linked) | 0 | see note | see note |
 | SYSCLIB | System_C_lib (IOPRP280 = DNAS280) | 47 | 41 (matched linked) | 1 | see note | see note |
 | STDIO | Stdio (IOPRP280 = DNAS280) | 15 | 14 (matched linked) | 1 | see note | see note |
-| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 131 (matched linked, IOPRP280 source; see note) | 17 | see note | see note |
+| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 134 (matched linked, IOPRP280 source; see note) | 14 | see note | see note |
 | DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 44 (matched linked, IOPRP280 source; see note) | 4 | see note | see note |
 | DNAS_EESYNC | SyncEE (DNAS image) | 4 | 4 (matched linked, EESYNC source; see note) | 0 | see note | see note |
 | SMAP | INET_SMAP_driver | 27 | 0 | 0 | 5 | 22 |
@@ -2134,7 +2139,8 @@ CDVDMAN, the error byte after a break (twenty-sixth pass, asked for by the port)
     - `sceCdInit(mode)` [CHANGED in the twenty-seventh pass from disassembly only to
       unmatched C (584 of 588 bytes; one address form and the order of two loads); the
       store is in both; content UNCHANGED]: 0, for every mode (fact 54). Module start
-      `func_000B0` [disassembly only]: 0. Stream interrupt `func_07B48` [disassembly
+      `func_000B0` [matched in the forty-fifth pass; was disassembly only]: 0. Stream
+      interrupt `func_07B48` [disassembly
       only]: 0x13 on two stream failures, 0xfd when the byte was 0.
     CDVDFSV never writes the byte itself (its abort handling clears only a local
     variable; fact 8 now says so).
@@ -2322,8 +2328,8 @@ and constants named.
     and -5 at once when bit 0 of 0xbf40200a is set. getstat returns 1, the mode 0x2124
     (file) or 0x116d (directory) and the entry's date in all three times.
 62. **cdrom0: read** [matched: `func_0261C`, `func_02534`, `func_01800`, `func_018F8`,
-    `func_01514`, `func_010D0`; unmatched: `func_01254` (2 words), `func_01E98` (380
-    words, a reading only)]: a stream file reads whole sectors (size / 2048) through
+    `func_01514`, `func_010D0`, `func_01E98` (forty-fifth pass; was 380 words, a reading
+    only); unmatched: `func_01254` (2 words)]: a stream file reads whole sectors (size / 2048) through
     cdrom_stm0: and returns sectors * 2048; a cached file reads through its cache file
     (clusters of 16 sectors filled on demand, map bit per cluster); everything else (and
     a cached read that fails) reads from the disc in steps of up to 0x4000 bytes, word-
@@ -5571,6 +5577,153 @@ SYSCLIB `prnt`; FILEIO `func_00744`; CDVDMAN `func_01E98`; CDVDFSV `func_02760`,
   `snd989.orig.c` (the installed sources before this pass); `v0.log`, `verify.log`. The
   working copies in `build/iop_drivers/tmp/t44/` were deleted.
 
+## Forty-fifth pass (22 December, after 4 a.m.)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch45/v0.log`, before any
+change): exactly the twenty-nine handed-over counts (the log equals `scratch44/verify.log`).
+Snapshot before the first edit: `drivers-20261222-0407.zip`. Final rerun:
+`build/iop_drivers/scratch45/verify.log`.
+
+| Module | Matched linked | Change |
+|---|---|---|
+| CDVDMAN (IOPRP280) | **127 of 142** (was 125) | `func_01E98` (the cdrom0: read without a cache file, 1692 bytes) and `func_000B0` (the cdrom0: init) matched |
+| DNAS280 CDVDMAN | **134 of 150** (was 132) | the same two, from the same source |
+
+The other twenty-seven counts are unchanged; the final rerun's lines equal `v0.log` except
+the two CDVDMAN lines.
+
+**Three new shared causes** (all found in `cdrom_dev.c`):
+- **An error block written out at each use, not shared through a label.** Retail's
+  `func_01E98` has its cache-read error block (print, `unk_d13c = 0`, leave the loop)
+  out of line, before the loop, reached by two `bnez v0` branches. That is what this
+  compiler's jump optimiser does with an `if (error != 0) { ...; break; }` block written at
+  both cache reads (it merges the two copies and moves the block out of line); with one
+  copy reached by `goto read_error` (the earlier reading) the label keeps it in place. 380 ->
+  181 words, same size.
+- **Data defined in the same file before the function changes the assembler's output.**
+  Retail stores `cache_lsn` right after loading the value (`lw t0,28(sp); lui at; sw
+  t0,%lo(cache_lsn)(at)`) with no load-delay nop. `iop-as` gives that only when it already
+  knows the symbol; for an `extern` it inserts a nop. Retail's 0xd140 is in `.data` with the
+  value 0, so `cache_lsn` is now defined (`u32 cache_lsn = 0;`) in `cdrom_dev.c` before
+  `func_01E98` (its `extern` in `cdvdman.h` stays). This was the last word of the function.
+  `build/iop_drivers/scratch45/scan.sh` looked for the same nop in every other near miss
+  of eighteen source files (an H-only inserted nop in `sd.py`): no other case of it (the
+  few hits are spilled-register reloads or block-order differences).
+- **The state written through the non-volatile view (`cdvd_plain`).** `func_000B0` (17 words
+  for four passes): retail forms cdvd+0x10 (read2_flg) as the base of all its state stores,
+  but stores read2_flg third. Written through `cdvd_plain` with read2_flg first, the
+  address base comes first and the scheduler (free to move non-volatile stores) puts the
+  store where retail has it: exact. Through the volatile `cdvd` the stores keep source
+  order (read2_flg first: 5 words; end_result first: 17). This CORRECTS the reading that
+  the cdrom0: device writes the state through the volatile object in this function.
+
+**Other changes that decided `func_01E98`** (spec `scratch45/feF`, forms `fe1` V1-V5): the
+sector counts `nsec`, `cnt`, `first` unsigned (retail `sltu` / `sltiu`); the buffer offsets
+as one index (`&unk_d278[((nsec - 1) << 11) + off]`, `&tmp[((sec - cache_lsn) << 11) +
+off]`: retail adds `off` before the base); the short step's sector count in a block
+variable of its own (`count`, retail's a1; with `nsec` itself the registers of nsec / n /
+off were rotated). Word counts on the way: 380, 181 (error blocks), 181 (unsigned), 103
+(index), 65 (count variable, 4 bytes long: the nop), exact (cache_lsn defined).
+
+**Item 1, each with its forms**
+- CDVDMAN `sceCdInit` (specs `ci1`-`ci3`): `cdvd.unk80 = cdvd.error = 0` either way round,
+  `+0x80` through an integer address or a block-local pointer: all 37 words (unchanged).
+  `SetEventFlag(*(volatile s32 *)&cdvd_ef, 0x29)`: 13 words (the `cdvd_ef` load then
+  stays after the stores, as in retail; not installed, a volatile cast at one use is not a
+  plausible spelling); `cdvd_ef` declared volatile in `cdvdman.h`: 125 -> 121 module-wide,
+  rejected. Through `cdvd_plain`: all four stores 32 words, `unk80` first 33, only `unk80`
+  through `cdvd_plain` 14 (it becomes a separate symbol address; not plausible, not
+  installed). Still open: retail's `addiu v0,v0,124; sw zero,0(v0)` (the +0x80 address not
+  folded) and the `cdvd_ef` load kept after that store (which suggests the store's address
+  is one alias analysis cannot place).
+- CDVDMAN `func_01E98`: matched (above).
+- CDVDFSV `func_02760` (`cf2`, `cf3`): a separate entry pointer set in the loop header
+  gives retail's prologue (data kept in a1, copied to s4 at the loop) but the loop still
+  makes a second pointer entry+4 (137 words, 696 bytes); reads in lsn / nsec / buf order,
+  a struct entry pointer: 137; an index `data[i * 3 + k]`: 169; the DVD flag in a variable
+  before the call: 144. None better than the installed 66 words.
+- CDVDFSV `func_02A10` (`cf7`): the parameter as `u32 *data` (no `data = request` copy):
+  433 words; with the declarations of `chunk` / `sector_size` swapped: 433. Not better
+  than 47.
+- CDVDFSV `func_03938` (`cf5`): the 1 as a block variable `one` used for both: 7 words
+  (unchanged); through `param`: 193.
+- The DNAS280 CDVDFSV functions: its six unmatched are the IOPRP280 ones (one source), so
+  the tries above cover them.
+- SYSCLIB `prnt` (one listing, no form): a register permutation only (fmt s7 / ap s1 in
+  retail, s6 / s2 here), 78 words.
+- FILEIO `func_00744` (`fi1`): `req` used directly instead of the `rq` copy: 125 words
+  (was 109).
+
+**Item 2**
+- SIFMAN `sceSifDmaStat` (`sf1`, V1-V6, all with the volatile read of `sif.id` at each
+  compare): a `goto queued;` to a `return 1` placed after `return -1` gives retail's block
+  layout exactly (V1, 27 words, 116 bytes): left are registers (this compiler copies `id`
+  to a1 at entry and puts `&sif.id` in a0; retail keeps id in a0 and the address in a1) and
+  the delay slots (`move v0,zero` taken into the first `beq`). A local volatile pointer
+  (V3, V4: 27), the high half in a variable (V5: 25), `return 0` through a label too (V6:
+  13 words, 112 bytes, but its `return 0` is not merged into the shared `jr ra`), a result
+  variable (V2: 27). Not installed.
+- USBD `func_018C8` (`ub1`): the endpoint word in a variable before the control word (64
+  words), set by if / else in two steps (56) or in one assignment per branch (47): all
+  worse than 3.
+- CDVDMAN `sceCdGetReadPos` (`rp1`): the state read through `cdvd_plain` (all, or only
+  `recover` / only `read2_*`): 45-46 words, no better.
+- SIFCMD `func_006E8`, `func_00BF0`, `func_00A74`, `func_00D18`, DBCMAN `func_013EC` /
+  `func_0153C`, MC2_S1's 3, USBD's other 8: listings read again (`scan/` logs), no new
+  form compiled; their recorded causes stand (SIFCMD `func_006E8` and CDVDMAN `func_00C10`
+  share one: retail's loop entry test is `blez` on a count this compiler proves
+  non-negative, so it emits `beqz`).
+
+**Item 3 (989NOMID)**: not started this pass.
+
+### Facts established (see "RPC facts for the port")
+
+Fact 62 (cdrom0: read): `func_01E98` is now matched, so the disc read path (steps of up to
+0x4000 bytes, whole aligned steps straight into the buffer, others through unk_d278, kept
+for the next step) is byte-verified; its content is unchanged. One detail now confirmed by
+the matched code: a read error in either cache read clears `unk_d13c` (the cache is
+dropped) and ends the transfer with the bytes read so far; a read error of a direct read
+leaves `unk_d13c` as it was set (0) before the read. The error byte's line for
+`func_000B0` (cdrom0: init clears it) is now from matched code.
+
+### Corrections
+
+- CDVDMAN `func_01E98`'s reading: the first cache read's error was a `goto` into the
+  second's block; it is a block of its own (same behaviour). The counts are unsigned.
+- `cache_lsn` (0xd140) is defined in `cdrom_dev.c` (retail `.data`, value 0), not only
+  declared.
+- CDVDMAN `func_000B0`: the stores go through `cdvd_plain` (non-volatile), read2_flg first
+  in the source; the earlier note ("a non-volatile pointer ... do not") tested a pointer
+  and two stores only.
+- The "Other drivers" table rows CDVDMAN (was 124 matched, 16 not; now 127 / 13) and
+  DNAS_CDVDMAN (131 / 17 -> 134 / 14) were also behind the forty-second pass's count.
+
+### Not started this pass
+
+989NOMID (all 27, including `func_16460` and `func_14440`); THREADMAN, MODLOAD, LOADCORE,
+SYSMEM, IOMAN, TIMEMANI, STDIO, MSIFRPC near misses beyond the nop scan; SYSCLIB `prnt` and
+FILEIO `func_00744` beyond the one form / listing above.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed, and
+  `verify_all.sh` is unchanged.
+- Sources installed (copied to `.new`, then renamed, each after its own linked check of
+  that same file, IOPRP280 and the DNAS280 variant check): `iop_drivers/CDVDMAN/cdrom_dev.c`
+  twice (spec `scratch45/feF`: 126 / 133; then `b0F`: 127 / 134). `todo.sh` (in
+  `verify_all.sh`) rewrote `snd989.c` during the rerun with identical content (hash
+  checked against the 0407 snapshot); the status file was unchanged by it.
+- Snapshots: `drivers-20261222-0407.zip` (before the first edit), `-0458`, `-0512`
+  (before this status edit) and one at the end; older ones pruned to the rule (the 1230 one
+  kept).
+- Scratch `build/iop_drivers/scratch45/`: the forty-fourth pass's helpers pointed at
+  scratch45 (`n45.sh` is `n44.sh`), new `cdv.sh` (CDVDMAN unlinked check of a copy, header
+  spec in `H`), `lkc.sh` (CDVDMAN linked + DNAS280 check of a copy), `g.sh` (any module,
+  unlinked check of a copy), `scan.sh` (the nop scan, logs in `scan/`); specs `ci1`-`ci3`,
+  `ch1`, `fe1`, `feF`, `b01`, `b0F`, `cf2`, `cf3`, `cf5`, `cf7`, `fi1`, `rp1`, `sf1`, `ub1`,
+  `st1` (this status edit); their logs; `cdrom_dev.orig.c` (the installed source before
+  this pass); `v0.log`, `verify.log`. The working copies in `build/iop_drivers/tmp/t45/`
+  were deleted.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
@@ -5648,6 +5801,26 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the forty-fifth pass (`build/iop_drivers/scratch45/verify.log`): CDVDMAN
+**127/142**, DNAS280 CDVDMAN **134/150**, the twenty-seven others unchanged (989NOMID
+494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26 in the tool's
+line = 25 of 25 C + 1 stub, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, DNAS280 CDVDFSV 44/50,
+EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 14/15, MSIFRPC 19/21, SYSMEM 18/20,
+TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 42/45, SYSCLIB 41/47, SIFCMD 43/48,
+FILEIO 50/52, LOADCORE 40/54, MODLOAD 62/69, THREADMAN 130/139, LGAUD 17/129 counted). Next,
+in order:
+1. 989NOMID: `func_16460` and `func_14440` (forty-fourth pass's notes), then the other 25;
+   try first this pass's causes where they fit (an error or exit block written at each
+   use; state written through a non-volatile view where retail's address base is not the
+   first member stored).
+2. The `cdvd_plain` cause on the other CDVDMAN functions whose difference is the state's
+   address base or store order (`sceCdInit`'s last block, `func_0609C`, `sceCdStandby`,
+   `func_0287C`, `func_02A54`), and the `blez` / `beqz` loop-entry cause shared by CDVDMAN
+   `func_00C10` and SIFCMD `func_006E8`.
+3. SIFMAN `sceSifDmaStat` from the `goto queued` form (`scratch45/sf1` V1: layout exact;
+   left the registers of id / `&sif.id` and one delay slot); CDVDFSV `func_02760` from
+   the separate entry pointer (prologue right, the entry+4 pointer left).
 
 Counts after the forty-fourth pass (`build/iop_drivers/scratch44/verify.log`): SYSMEM
 **18/20**, the twenty-eight others unchanged (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47,

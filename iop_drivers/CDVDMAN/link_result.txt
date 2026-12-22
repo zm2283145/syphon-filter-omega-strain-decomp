@@ -1,1 +1,1 @@
-linked check IOPRP280/CDVDMAN: 125 of 142 functions (35296 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 12816 bytes of retail filler; strings 114 ok / 0 bad / 0 not referenced by code; jump tables 3 ok / 0 bad
+linked check IOPRP280/CDVDMAN: 127 of 142 functions (37400 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 10712 bytes of retail filler; strings 122 ok / 0 bad / 0 not referenced by code; jump tables 4 ok / 0 bad

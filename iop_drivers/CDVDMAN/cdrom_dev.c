@@ -48,13 +48,12 @@ void *sceGetFsvRbuf(void)
    flags (cdvd_ef with masks 0x29, the others with bit 0 set), sets the device's spindle
    and try-count overrides to -1 (none), calls sceCdSC(-13) and marks all 16 files
    closed. Returns 0.
-   NOT MATCHED (twenty-eighth pass): 17 words differ, all in the state stores' address
-   offsets. Retail forms the address cdvd+0x10 (read2_flg) in v0 and stores the other
-   members at offsets from it (-0xc for end_result); this compiles cdvd+4, the first member
-   stored. The values and the order of the stores agree. Storing read2_flg first gives
-   retail's base (5 words then differ, the store's place); a non-volatile pointer to the
-   state, or the first two stores through cdvd_plain, do not. The same address form is what
-   keeps sceCdInit from matching. */
+   What decided the match (forty-fifth pass; it was 17 words off): the state is written
+   through cdvd_plain, the view without volatile, with read2_flg first. Retail forms
+   cdvd+0x10 (read2_flg) as the base of all these stores, so read2_flg's address comes
+   first; the stores are not volatile, so the scheduler moves read2_flg's store to where
+   retail has it (after end_result and unk58). Through the volatile cdvd the stores stay
+   in source order (5 words off with read2_flg first, 17 with end_result first). */
 s32 func_000B0(void)
 {
     EventFlagParam param;
@@ -62,22 +61,22 @@ s32 func_000B0(void)
     s32 i;
 
     printf("cdvdman Init\n");
-    cdvd.end_result = 1;
-    cdvd.unk58 = 1;
-    cdvd.read2_flg = 0;
-    cdvd.unk0c = 0;
-    cdvd.error = 0;
-    cdvd.dl_layer1_start = 0;
-    cdvd.dl_reading = 0;
-    cdvd.unk80 = 0;
-    cdvd.unk84 = 0;
-    cdvd.dl_emu_disc = 0;
-    cdvd.dl_fixed = 0;
-    cdvd.unk9c = 0;
-    cdvd.unk94 = 0;
-    cdvd.unk98 = 0;
-    cdvd.dl_type = 0xff;
-    cdvd.unka0 = 0;
+    cdvd_plain.read2_flg = 0;
+    cdvd_plain.end_result = 1;
+    cdvd_plain.unk58 = 1;
+    cdvd_plain.unk0c = 0;
+    cdvd_plain.error = 0;
+    cdvd_plain.dl_layer1_start = 0;
+    cdvd_plain.dl_reading = 0;
+    cdvd_plain.unk80 = 0;
+    cdvd_plain.unk84 = 0;
+    cdvd_plain.dl_emu_disc = 0;
+    cdvd_plain.dl_fixed = 0;
+    cdvd_plain.unk9c = 0;
+    cdvd_plain.unk94 = 0;
+    cdvd_plain.unk98 = 0;
+    cdvd_plain.dl_type = 0xff;
+    cdvd_plain.unka0 = 0;
     ncmd_owner = 0;
     spindle_override = -1;
     param.attr = 2;
@@ -982,14 +981,22 @@ s32 func_01D38(IopFile *f)
    spindle_override (when set) gives the read's spindle and the file's mode (0-5, other
    values 1) and is reset to -1 at the end. Returns the bytes read, or the error of
    func_003F0 (unk_d13c cleared).
-   NOT MATCHED (twenty-eighth pass, first and only attempt): 1664 bytes against 1692,
-   380 words differ. Retail keeps total, pos, start, end, the step's offset-free lsn, the
-   step's head length, cd and tmp in stack slots (sp+0x18 .. +0x34) and the rest in s0-s7
-   and fp; this compiles another allocation throughout. The control flow and the calls
-   follow the disassembly, but it is an unverified reading. Notes from reading it: the
-   cache_lsn stored after a cache read is the step's first sector BEFORE the head
-   adjustment (retail's stack slot +0x1c), and the head copy takes the previous step's
-   sector count (nsec - 1) to find its sector in unk_d278. */
+   The cache_lsn stored after a cache read is the step's first sector BEFORE the head
+   adjustment, and the head copy takes the previous step's sector count (nsec - 1) to find
+   its sector in unk_d278.
+   What decided the match (forty-fifth pass; it was 380 words off): each cache read's
+   error handled in its own block (printf, unk_d13c = 0, break; retail's jump optimiser
+   moves the merged block before the loop, which a shared goto label prevents); the sector
+   counts unsigned (sltu / sltiu); the buffer offsets as one index, &unk_d278[(... << 11)
+   + off] (retail adds off before the base); the short step's sector count in a block
+   variable of its own; and cache_lsn defined in this file before the function (see
+   below). */
+
+/* cache_lsn (address 0xd140, declared in cdvdman.h) is defined here: retail is in .data
+   with the value 0, and its store after the load of the step's lsn has no load-delay nop,
+   which iop-as gives only when it already knows the symbol (an extern gets a nop). */
+u32 cache_lsn = 0;
+
 s32 func_01E98(IopFile *f, u8 *buffer, s32 size)
 {
     CdRMode mode;
@@ -1003,12 +1010,12 @@ s32 func_01E98(IopFile *f, u8 *buffer, s32 size)
     u8 *tmp;
     s32 result;
     s32 slot;
-    s32 nsec;
+    u32 nsec;
     s32 n;
     u32 off;
     u32 sec;
-    s32 cnt;
-    s32 first;
+    u32 cnt;
+    u32 first;
     s32 error;
 
     nsec = 1;
@@ -1072,7 +1079,7 @@ s32 func_01E98(IopFile *f, u8 *buffer, s32 size)
             n = 0x4000;
             if (tmp != 0 && off != 0 && unk_d13c != 0) {
                 head = 0x800 - off;
-                func_0B270(buffer, unk_d278 + ((nsec - 1) << 11) + off, head);
+                func_0B270(buffer, &unk_d278[((nsec - 1) << 11) + off], head);
                 nsec = 8;
                 sec++;
                 unk_d13c = 0;
@@ -1081,10 +1088,11 @@ s32 func_01E98(IopFile *f, u8 *buffer, s32 size)
             else
                 nsec = 8;
         } else {
-            nsec = size / 2048;
+            s32 count = size / 2048;
+
             if (size & 0x7ff)
-                nsec++;
-            nsec += off != 0;
+                count++;
+            nsec = count + (off != 0);
         }
         tmp = unk_d278;
         if (sec + nsec > end)
@@ -1092,7 +1100,7 @@ s32 func_01E98(IopFile *f, u8 *buffer, s32 size)
         if (cdvd_debug > 0)
             printf("sce_Read LBN= %d sectors= %d\n", sec, nsec);
         if (unk_d13c != 0 && sec >= cache_lsn && sec + nsec <= cache_lsn + cache_count) {
-            func_0B270(buffer, tmp + ((sec - cache_lsn) << 11) + off, n);
+            func_0B270(buffer, &tmp[((sec - cache_lsn) << 11) + off], n);
         } else if (((u32)buffer & 3) == 0 && off == 0 && n == 0x4000) {
             if (cdvd_debug > 0)
                 printf("FIO Usr addr LSN:%d SEC:%d ADDR:%08x\n", sec, nsec, buffer);
@@ -1127,8 +1135,11 @@ s32 func_01E98(IopFile *f, u8 *buffer, s32 size)
                 }
                 sceCdSync(0);
                 error = sceCdGetError();
-                if (error != 0)
-                    goto read_error;
+                if (error != 0) {
+                    printf("Read Error= 0x%02x\n", error);
+                    unk_d13c = 0;
+                    break;
+                }
             }
             while (sceCdRE(sec + first, cnt - first, tmp + (first << 11), &mode) == 0) {
                 if (cdvd_debug > 0)
@@ -1138,7 +1149,6 @@ s32 func_01E98(IopFile *f, u8 *buffer, s32 size)
             sceCdSync(0);
             error = sceCdGetError();
             if (error != 0) {
-            read_error:
                 printf("Read Error= 0x%02x\n", error);
                 unk_d13c = 0;
                 break;

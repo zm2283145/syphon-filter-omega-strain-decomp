@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GuiNetContacts parts joined (claude-merge-7)
+
+SFOGame/Source/GuiNetContacts: 9 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## path parts joined (claude-merge-7)
 
 SFOGame/Source/path: 3 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

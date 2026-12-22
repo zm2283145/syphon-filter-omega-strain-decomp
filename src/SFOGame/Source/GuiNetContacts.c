@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiNetContacts: 12 files, 002AD730-002ADF00
+ * SFOGame/Source/GuiNetContacts: 20 files, 002AD730-002AEB40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -74,6 +74,7 @@ char * GuiNetContacts_GetClassName(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern void GuiNetContacts_IsClass();
 #endif /* merge_units */
@@ -81,10 +82,12 @@ int GuiNetContacts_IsClass(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern void GuiNetContacts_SelectAgentRemove();
 #endif /* merge_units */
 void GuiNetContacts_SelectAgentRemove(); /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -95,7 +98,7 @@ extern void GuiNetContacts_onMessage();
 struct S_002ADAB0; /* merge_units */
 #pragma pop /* merge_units */
 int GuiNetContacts_onMessage(struct S_002ADAB0* self, void* w, int msg, int sub, char* text); /* merge_units */
-#define GuiNetContacts_onMessage(a0, a1, a2, a3, a4) ((void)GuiNetContacts_onMessage((void *)(a0), (void *)(a1), (int)(a2), (int)(a3), (char *)(a4))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -106,13 +109,14 @@ extern void GuiNetContacts_Deactivate();
 struct ActiveFlagObj; /* merge_units */
 #pragma pop /* merge_units */
 void GuiNetContacts_Deactivate(struct ActiveFlagObj* self); /* merge_units */
-#define GuiNetContacts_Deactivate(a0) (GuiNetContacts_Deactivate((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void GuiNetContacts_Activate();
 #endif /* merge_units */
 void GuiNetContacts_Activate(); /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -123,7 +127,7 @@ extern void GuiNetContacts_onAdd();
 struct Screen; /* merge_units */
 #pragma pop /* merge_units */
 void GuiNetContacts_onAdd(struct Screen* self); /* merge_units */
-#define GuiNetContacts_onAdd(a0) (GuiNetContacts_onAdd((void *)(a0))) /* merge_units */
+
 
 extern void GuiScreen_PollLobby();
 extern void GuiMissionLobbyScreen_onInput();
@@ -150,10 +154,7 @@ extern char D_004DE8A0[];
 extern void* String_Dtor(void* p, short f);
 extern void* SFOLobbyList_dtor(void* p, short f);
 extern void* GuiLobbyScreen_dtor(void* p, short f);
-#if 0 /* merge_units */
 extern void operator_delete(void* p);
-#endif /* merge_units */
-#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
 
 
@@ -180,10 +181,6 @@ O2AD920* GuiNetContacts_dtor(O2AD920* self, short del)
     return self;
 }
 void * const D_004DDC20[32] = { (void*)0x0, (void*)0x0, (void*)GuiNetContacts_dtor, (void*)GuiNetContacts_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionLobbyScreen_onWake, (void*)GuiMissionLobbyScreen_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionLobbyScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionLobbyScreen_onAdvanceTime, (void*)GuiNetContacts_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetContacts_GetClassName, (void*)GuiNetContacts_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetContacts_Activate, (void*)GuiNetContacts_Deactivate, (void*)GuiMissionLobbyScreen_SelectAgentChat, (void*)GuiMissionLobbyScreen_SelectAgentInfo, (void*)GuiMenuScreen_JoinGame, (void*)GuiNetContacts_SelectAgentRemove, (void*)0x0 };
-#undef GuiNetContacts_onMessage /* merge_units */
-#undef GuiNetContacts_Deactivate /* merge_units */
-#undef GuiNetContacts_onAdd /* merge_units */
-#undef operator_delete /* merge_units */
 static inline void merge_flush_GuiMissionList_2AD920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiMissionList_2AD920 */
@@ -230,17 +227,14 @@ extern int globalization_Utf8ToLocal_String(String* s);
 #elif REGION_KOR
 extern int KOR_00423440(String* s);
 #endif
-#if 0 /* merge_units */
 extern void* String_Dtor(void* s, short flag);
-#endif /* merge_units */
-#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 
 
 #if 0 /* merge_units */
 extern int std_basic_string_char_char_traits_char_c_str(String* s);
 #endif /* merge_units */
 char* std_basic_string_char_char_traits_char_c_str(void* s); /* merge_units */
-#define std_basic_string_char_char_traits_char_c_str(a0) ((int)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
 
 
 
@@ -248,7 +242,7 @@ char* std_basic_string_char_char_traits_char_c_str(void* s); /* merge_units */
 extern int GuiLobbyScreen_GetLobbyString(Obj2AD* o, int type, int a, int b, int c, int d);
 #endif /* merge_units */
 int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_units */
-#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
+
 
 
 
@@ -258,7 +252,7 @@ extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, c
 
 /* Sets the id and name from rec, then registers the object (event 0x35) with the manager. */
 void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)
-{
+{ extern int std_basic_string_char_char_traits_char_c_str(String* s); extern int GuiLobbyScreen_GetLobbyString(Obj2AD* o, int type, int a, int b, int c, int d); /* merge_units */
     void* mgr;
     String tmp;
     int h;
@@ -275,16 +269,12 @@ void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)
     mgr = D_004FFC04;
     cGameFrontEnd_PushMessageBox((void*)(mgr), 5, (const char*)(((char*)D_004ABB08)), (const char*)(GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0)), (int)(o), REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE) REGION_PAL_ARG(0) REGION_KARG(0));
 }
-#undef String_Dtor /* merge_units */
-#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
-#undef GuiLobbyScreen_GetLobbyString /* merge_units */
 static inline void merge_flush_GuiMissionList_2ADA10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiMissionList_2ADA10 */
 
 /* merge_units: begin func_002ADAB0 */
 #pragma push /* merge_units */
-#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 #pragma cplusplus on
 struct S_002ADAB0 {
     char pad0[0x88]; void* p88; char pad8C[0xC]; void* p98; char pad9C[0x64]; int f100; char s104[0x5C]; void* p160;
@@ -297,12 +287,15 @@ extern char D_004ABB08[];
 
 
 
+
 void* Gui_Manager(void);
 void* GuiManager_OpenGui(void* a, char* b, char* c);
 #if 0 /* merge_units */
 int GuiLobbyScreen_GetLobbyString(S_002ADAB0* self, int a, char* b, int c, int d, int e);
 #endif /* merge_units */
-#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (int)(a2), (a3), (a4), (a5))) /* merge_units */
+namespace mu_func_002ADAB0 { extern "C" int GuiLobbyScreen_GetLobbyString(S_002ADAB0* self, int a, char* b, int c, int d, int e); } /* merge_units */
+#define GuiLobbyScreen_GetLobbyString mu_func_002ADAB0::GuiLobbyScreen_GetLobbyString /* merge_units */
+
 
 
 
@@ -420,7 +413,6 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
     }
     return GuiMissionLobbyScreen_onMessage(self, w, msg, sub, text);
 }
-#undef String_Dtor /* merge_units */
 #undef D_004ABB08 /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
 static inline void merge_flush_func_002ADAB0(void) {} /* merge_units */
@@ -445,7 +437,7 @@ typedef struct S2ADE60 { char pad0[0x80]; unsigned char shown; char pad81[7]; P2
 #if 0 /* merge_units */
 extern G2ADE60* cDME_GetLobby(void);
 #endif /* merge_units */
-#define cDME_GetLobby() ((G2ADE60 *)cDME_GetLobby()) /* merge_units */
+
 
 
 
@@ -454,7 +446,7 @@ extern void SFOLobby_MissionScreenExit(G2ADE60* g);
 extern void cGameFrontEnd_LobbyCallback(void);
 extern void SFOLobby_ContactScreenStart(G2ADE60* g, void* cb, void* a, void* b);
 void GuiNetContacts_Activate(S2ADE60* s)
-{
+{ extern G2ADE60* cDME_GetLobby(void); /* merge_units */
     if (!s->shown) {
         G2ADE60* g = cDME_GetLobby();
         if (g) {
@@ -469,7 +461,6 @@ void GuiNetContacts_Activate(S2ADE60* s)
         s->shown = 1;
     }
 }
-#undef cDME_GetLobby /* merge_units */
 static inline void merge_flush_func_002ADE60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002ADE60 */
@@ -548,3 +539,150 @@ GuiNetListScreen* GuiNetContacts_ctor(GuiNetListScreen* self) {
 static inline void merge_flush_GuiNetContacts_2ADFC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiNetContacts_2ADFC0 */
+
+/* merge_units: begin func_002AE010 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "triple_member_dtor_de8a0.h"
+
+/* Destructor: members, base, optionally delete. */
+DEFINE_TRIPLE_MEMBER_DTOR_DE8A0(GuiMissionLobbyScreen_dtor_2)
+static inline void merge_flush_func_002AE010(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AE010 */
+
+/* merge_units: begin func_002AE0B0 */
+#pragma push /* merge_units */
+/* Short-string-optimized string: bit 0 of the first byte marks heap storage. */
+typedef struct SsoString {
+    union {
+        struct { unsigned char isLong : 1; unsigned char shortLen : 7; } s;
+        int flags;
+    } h;
+    int longLen;
+    char* longData;
+} SsoString;
+
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
+extern unsigned int strlen(const char* s);
+extern void std_basic_string_char_char_traits_char_reserve(SsoString* str, int n);
+extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
+
+/* Constructs the string from a C string. */
+SsoString* String_CtorCStr_2AE0B0(SsoString* str, const char* text)
+{
+    Allocator alloc;
+    unsigned int len;
+    str->h.flags = 0;
+    str->longLen = 0;
+    str->longData = 0;
+    len = strlen(text);
+    std_basic_string_char_char_traits_char_reserve(str, len);
+    std_basic_string_char_char_traits_char_do_replace(str, 0, 0, text, text + len, alloc);
+    return str;
+}
+static inline void merge_flush_func_002AE0B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AE0B0 */
+
+/* merge_units: begin func_002AE130 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_replace_range.h"
+
+extern "C" { char D_004ABB30[] = "basic_string: out_of_range"; }
+extern "C" { char D_004ABB50[] = "basic_string: length_error"; }
+DEFINE_STRING_REPLACE_RANGE(String_Replace_2AE130, D_004ABB30, D_004ABB50, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_0048BCC8, D_0048BCD0, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+static inline void merge_flush_func_002AE130(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AE130 */
+
+/* merge_units: begin func_002AE620 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "short_string_assign.h"
+
+/* Assign one string to another. */
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_15)
+static inline void merge_flush_func_002AE620(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AE620 */
+
+/* merge_units: begin func_002AE6B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_reserve.h"
+
+extern "C" { char D_004ABB70[] = "basic_string::reserve length_error"; }
+DEFINE_STRING_RESERVE(String_Reserve_2AE6B0, D_004ABB70, D_0049ADE0, 0x5C, D_0049AE90, 0x64)
+static inline void merge_flush_func_002AE6B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AE6B0 */
+
+/* merge_units: begin func_002AE9F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "stream_string_dtor.h"
+
+/* Destroy a string holder: free heap storage, optionally delete. */
+DEFINE_STREAM_STRING_DTOR(String_Dtor_2AE9F0)
+static inline void merge_flush_func_002AE9F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AE9F0 */
+
+/* merge_units: begin func_002AEAE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define std_basic_string_char_char_traits_char_do_replace std_basic_string_char_char_traits_char_do_replace__mu_func_002AEAE0 /* merge_units */
+#include "short_string_replace.h"
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+#define std_basic_string_char_char_traits_char_do_replace(a0, a1, a2, a3, a4, a5) ((ShortStr *)std_basic_string_char_char_traits_char_do_replace((SsoString *)(a0), (int)(a1), (int)(a2), (a3), (a4), (*(Allocator *)&(a5)))) /* merge_units */
+
+/* Replace a range of a string with another string. */
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_16)
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+static inline void merge_flush_func_002AEAE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AEAE0 */
+
+/* merge_units: begin func_002AEB40 */
+#pragma push /* merge_units */
+/* Short-string-optimized string: bit 0 of the first word selects the long form. */
+typedef union String_002AEB40 {
+    struct {
+        unsigned int cap;
+        int size;
+        char* data;
+    } l;
+    struct {
+        unsigned char isLong : 1;
+        unsigned char size : 7;
+        char data[11];
+    } s;
+} String_002AEB40;
+
+/* Empty tag object passed by value (an allocator in the original C++). */
+typedef struct Tag {
+    signed char unused;
+} Tag;
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_do_replace(String_002AEB40*, int, int, int, int, Tag);
+#endif /* merge_units */
+
+
+/* Calls std_basic_string_char_char_traits_char_do_replace(str, 0, size(str), a, b, tag). */
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_17(String_002AEB40* str, int a, int b) { extern void std_basic_string_char_char_traits_char_do_replace(String_002AEB40*, int, int, int, int, Tag); /* merge_units */
+    Tag tag;
+    int size;
+    if (str->l.cap & 1) {
+        size = str->l.size;
+    } else {
+        size = (unsigned char)str->s.size;
+    }
+    std_basic_string_char_char_traits_char_do_replace(str, 0, size, a, b, tag);
+}
+static inline void merge_flush_func_002AEB40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AEB40 */

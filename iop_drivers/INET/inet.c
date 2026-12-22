@@ -300,10 +300,6 @@ struct arp_entry *arp_lookup(struct netif *ifp, u32 addr)
     return arp_add(ifp, addr);
 }
 
-/* NOT MATCHED: 2 words differ. Retail reads arp_head after the first store into e->hw_addr;
- * gcc 2.8 here moves the read above the stores (a store into a struct field is taken not to
- * alias a scalar global). A pointer variable for hw_addr and a struct list head were tried
- * (both worse). */
 /* @0x00344 arp_update: an ARP packet from addr/hw was received. Only an address already in
  * the cache is updated (no new entry is made here). A sender MAC of all zeros, all ones or
  * the interface's own is ignored. On the first answer the entry becomes resolved, the
@@ -341,7 +337,13 @@ void arp_update(struct netif *ifp, u32 addr, u16 *hw)
             timer_stop(e->timer);
             e->timer = timer_start(arp_timeout, e, 1200000);
         }
-        MAC_COPY(e->hw_addr, hw);
+        /* The first halfword stored through *e->hw_addr (matches: as e->hw_addr[0], in
+         * MAC_COPY, gcc takes the store as a struct member that cannot alias the scalar
+         * arp_head and reads arp_head above all three stores; retail reads it after the first).
+         * *(e->hw_addr + 1) for the others is also exact. */
+        *e->hw_addr = *hw;
+        e->hw_addr[1] = hw[1];
+        e->hw_addr[2] = hw[2];
         if (e != arp_head)
             arp_to_front(e);
         return;
@@ -418,10 +420,6 @@ void arp_gratuitous(struct netif *ifp)
     arp_snd_reply(ifp, &req);
 }
 
-/* NOT MATCHED: 167 words differ. Retail loads arp_bcast_addr[0] before it stores the Ethernet
- * type (only that load moves above the store); here every bcast load stays after it, and the
- * one-instruction shift changes every later word. Tried: copying dst before the type, const
- * tables (then all three loads move up). The packet built is the same. */
 /* @0x00994 arp_snd_request: a broadcast request for addr: Ethernet destination
  * ff:ff:ff:ff:ff:ff, op 1, sender = this interface (0.0.0.0 without an address), target MAC
  * 00:00:00:00:00:00. */
@@ -441,7 +439,14 @@ void arp_snd_request(struct netif *ifp, u32 addr)
     }
     eh = (struct ether_header *)p->wp;
     eh->type = 0x806;
-    MAC_COPY(eh->dst, arp_bcast_addr);
+    /* The first halfword read through a const u16 pointer (matches: retail loads only
+     * arp_bcast_addr[0] above the type store; as arp_bcast_addr[0], *arp_bcast_addr or
+     * *(u16 *)arp_bcast_addr every load stays below it (167 words), with the whole table
+     * const all three move up). Whether Sony's source had such a cast the bytes cannot
+     * show; it is the spelling found that gives the order. */
+    eh->dst[0] = *(const u16 *)arp_bcast_addr;
+    eh->dst[1] = arp_bcast_addr[1];
+    eh->dst[2] = arp_bcast_addr[2];
     MAC_COPY(eh->src, IF_HWADDR(ifp));
     p->wp += sizeof(struct ether_header);
     eh->type = swap16(eh->type);
@@ -460,8 +465,6 @@ void arp_snd_request(struct netif *ifp, u32 addr)
     netif_output(ifp, p);
 }
 
-/* NOT MATCHED: 1 word differs: retail tests op < 3 with slti, gcc here with sltiu (it knows
- * the halfword is not negative). */
 /* @0x00cc8 arp_rcv: an ARP packet (Ethernet header removed). Shorter than 28 bytes: counted
  * and returned. It is converted to host order in place; anything but Ethernet/IPv4 (hrd 1,
  * pro 0x800, hln 6, pln 4) is returned, as is an op other than 1 or 2 (freed). Then the
@@ -485,8 +488,13 @@ struct pkt *arp_rcv(struct netif *ifp, struct pkt *p)
         if (hrd != 1 || ah->pro != 0x800 || *(u16 *)&ah->hln != 0x406) {
             ERR(270, "arp_rcv - bad data");
         } else {
-            if (ah->op != 0)        /* two tests: written with && gcc makes one range test */
-            if (ah->op < 3) {
+            /* op's two tests through an int copy (matches: read straight from the halfword gcc
+             * tests op < 3 with sltiu, retail has slti; written with && it makes one range
+             * test); the later tests read ah->op again, as retail reloads it */
+            int op = ah->op;
+
+            if (op != 0)
+            if (op < 3) {
                 arp_update(ifp, get32(ah->spa), ah->sha);
                 if (ah->op == 2)
                     arp_update(ifp, get32(ah->tpa), ah->tha);
@@ -3164,9 +3172,12 @@ static inline void dns_hton(struct dns_header *hp)
     hp->arcount = swap16(hp->arcount);
 }
 
-/* NOT MATCHED: 8 words differ: retail writes the header's id and flags through buf (s2) and
- * keeps hp as a second copy (a2) for the final swaps; here both go through a2; and the
- * question type is built in v0 where gcc here uses a1. Tried: hp set before / after the
+/* NOT MATCHED: 3 words differ (thirty-third network pass; was 8): the question type is built in
+ * v0 in retail, in a1 here. The header written through casts of buf, then cp, then hp set (the
+ * copy kept for the final swaps) gave retail's s2 / a2 use (8 -> 3; with hp set first 8, with
+ * hp before the bzero 126, cp after hp 5). Thirty-third pass, all 3 or worse for the type: if /
+ * else 3, n as a conditional 3, c (the u8) as the type 25 (26 with hp set before cp), the type's
+ * store before cp[0] 25, cp[0] stored before the type is chosen 26. Earlier: hp set before / after the
  * bzero, the stores through a cast of buf, a separate type variable, (hp + 1) for cp.
  * Thirty-second network pass: if / else for the type 8; the header through casts of buf with a
  * block-local header pointer (or hp set) at the end 113, a block-local pointer at the end alone
@@ -3183,12 +3194,14 @@ int res_mkquery(u8 *buf, int buflen, char *name, int id, int ptr)
     int n;
 
     inet_bzero(buf, buflen);
-    hp = (struct dns_header *)buf;
-    hp->id = id;
-    hp->opcode = 0;
-    hp->rd = 1;
-    hp->rcode = 0;
+    /* the header through buf and hp set after cp: retail's registers (s2 for the stores, a2 for
+     * the final swaps) */
+    ((struct dns_header *)buf)->id = id;
+    ((struct dns_header *)buf)->opcode = 0;
+    ((struct dns_header *)buf)->rd = 1;
+    ((struct dns_header *)buf)->rcode = 0;
     cp = buf + sizeof(struct dns_header);
+    hp = (struct dns_header *)buf;
     c = *name++;
     while (c != 0) {
         lp = cp++;
@@ -4728,7 +4741,12 @@ void netif_thread(void *arg)
 
 /* NOT MATCHED: 37 words differ. Retail reloads p->rp after the length test (here it is kept
  * from the test) and its switch tests 0x806 first (beq, slti 0x807, bne 0x800); here 0x800
- * is tested first. Tried: case order, the constant 14, a signed length test. */
+ * is tested first. Tried: case order, the constant 14, a signed length test. Thirty-third
+ * pass: a third case above 0x806 that only breaks (e.g. 0x8035) gives retail's decision tree
+ * (beq 0x806, slti 0x807, then 0x800; gcc drops the third test, its target being the end), and
+ * the swap stored first with a switch on eh->type gives retail's andi; still 37-38 words with
+ * either case order: retail reloads p->rp after the length test, places ip_rcv's call right
+ * after the tests (bne 0x800 to the end) and arp_rcv's after it. Not installed. */
 /* @0x01004 ether_rcv: a frame from a network driver. Shorter than 14 bytes: counted and handed
  * back to the caller. Otherwise the type is converted to host order in place and the frame
  * goes to arp_rcv (0x0806) or ip_rcv (0x0800); anything else is freed. */
@@ -5169,7 +5187,9 @@ static inline void tcp_route_link(struct tcp_route *e)
 
 /* NOT MATCHED: 3 words differ, register use at the end: retail stores through v1 and moves
  * the result to v0 last; here v0 is copied first and used for the two stores (also with the
- * link step written inline, and with "return tcp_route_head"). */
+ * link step written inline, and with "return tcp_route_head"; thirty-third pass: the link
+ * step returning e and its result returned 3, the head read once into a local 3, a
+ * block-local copy of r passed to it 4). */
 /* @0x12ca0 tcp_route_get: the entry for (laddr, faddr, tos), moved to the front; made when
  * missing and mtu > 0 (mtu0 = mtu = the given MTU, 10-minute timer); 0 otherwise. */
 struct tcp_route *tcp_route_get(u32 laddr, u32 faddr, u8 tos, int mtu)
@@ -8304,7 +8324,10 @@ int sceInetPoll(struct inet_pollfd *fds, int nfds, int ms)
 /* NOT MATCHED: 3 words differ: retail computes the low byte in v1, gcc here reuses a0 (an
  * inline helper tried). The same for sceInetHtonl (2 words). Thirty-second network pass: the
  * result built in two statements (r = high; r |= low; with and without an initialiser) 3, a
- * variable for the high half 3, the halves in the other order 5. */
+ * variable for the high half 3, the halves in the other order 5. Thirty-third pass (cc1 output
+ * compared): a u16 parameter (ANSI or old-style) adds an andi; an int parameter gives sra; the
+ * masks before the shifts; an old-style u32 parameter: gcc always shifts a0 in place, retail
+ * never writes a0. */
 /* @0x10110 sceInetHtons (exports 17 and 18, sceInetNtohs: the same code). */
 u32 sceInetHtons(u32 x)
 {
@@ -10602,10 +10625,7 @@ void *inet_alloc(int size)
     return b + 1;
 }
 
-/* NOT MATCHED: 3 words: retail computes the address after the block in a scratch register
- * (v0) and reads the next block's size through it; this compile reuses p's register (a1).
- * A separate variable for it gives 6 words. The merge steps keep their (size + 12) in a
- * variable, as retail's code reuses it.
+/* The merge steps keep their (size + 12) in a variable, as retail's code reuses it.
  * @0x0a7b0 inet_free: NULL is ignored. The block leaves the used list and goes on the free
  * list before the first free block after it in memory (found by walking the used blocks that
  * follow it without a gap), or at the end; then it is merged with a free block right before
@@ -10653,9 +10673,12 @@ int inet_free(void *ptr)
     }
     if (b->next != 0) {
         n = b->size + MEM_HDR;
-        p = (struct mem_blk *)((char *)b + n);
-        if (p == b->next) {
-            b->size = n + p->size;
+        /* the address after b compared without a variable (matches: through p, as in the
+         * step before, gcc reuses p's register where retail has a scratch one, 3 words; with
+         * a variable of its own 6; reading the size through the computed address instead of
+         * b->next is also exact) */
+        if ((struct mem_blk *)((char *)b + n) == b->next) {
+            b->size = n + b->next->size;
             if ((b->next = b->next->next) != 0)
                 b->next->prev = b;
             else
@@ -11025,9 +11048,10 @@ struct inet_log {
 };
 extern struct inet_log inet_log;    /* @0x1b2e0 inet_log (bss) */
 
-/* NOT MATCHED: 4 words: retail adds the ring offset to the base first and the 12 of buf
- * last ((log + off) + 12, the add landing in memcpy's delay slot); this compile adds
- * (off + 12) + log. Tried &buf[off] and buf + off. log_read has the same difference.
+/* Both ring addresses are written as (char *)l + offset + 12, 12 being buf's offset in the
+ * record (matches: retail adds the ring offset to the base first and the 12 last, the add
+ * landing in memcpy's delay slot; &l->buf[off] and l->buf + off give (off + 12) + l, 4 words;
+ * &((char *)l + off)[12] and a cast of l + off to the record with ->buf are also exact).
  * @0x0953c log_write: the formatter's output call: appends len bytes (interrupts off),
  * dropping the oldest bytes when the ring would overflow; *total grows by len. Returns
  * data. */
@@ -11045,9 +11069,9 @@ const char *log_write(const char *data, int len, int *total)
     n = 0x2000 - (l->wr & 0x1fff);
     if (len < n)
         n = len;
-    memcpy(&l->buf[l->wr & 0x1fff], data, n);
+    memcpy((char *)l + (l->wr & 0x1fff) + 12, data, n);
     if (n < len)
-        memcpy(&l->buf[(l->wr + n) & 0x1fff], data + n, len - n);
+        memcpy((char *)l + ((l->wr + n) & 0x1fff) + 12, data + n, len - n);
     l->wr += len;
     l->count += len;
     CpuResumeIntr(s);
@@ -11055,7 +11079,7 @@ const char *log_write(const char *data, int len, int *total)
     return data;
 }
 
-/* NOT MATCHED: 4 words, the same address order as log_write.
+/* The ring addresses as in log_write.
  * @0x0964c log_read: takes up to len bytes of the oldest text (interrupts off); returns the
  * bytes taken. */
 int log_read(void *buf, int len)
@@ -11070,9 +11094,9 @@ int log_read(void *buf, int len)
     if (len < n)
         n = len;
     if (n > 0)
-        memcpy(buf, &l->buf[l->rd & 0x1fff], n);
+        memcpy(buf, (char *)l + (l->rd & 0x1fff) + 12, n);
     if (n < len)
-        memcpy((char *)buf + n, &l->buf[(l->rd + n) & 0x1fff], len - n);
+        memcpy((char *)buf + n, (char *)l + ((l->rd + n) & 0x1fff) + 12, len - n);
     l->rd += len;
     l->count -= len;
     CpuResumeIntr(s);

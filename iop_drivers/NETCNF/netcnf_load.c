@@ -851,7 +851,8 @@ int load_attach(sceNetCnfEnv_t *e)
  * NOT MATCHED: 7 words: the phone-number loop's counter is a2 and its value v1 in retail, v1
  * and v0 here (declaration order, a local for the value, a do-while tried;
  * thirty-second network pass, all 7: a while loop, a continue form, an unsigned counter, i <= 9,
- * the test without != 0)
+ * the test without != 0; thirty-third pass: block-local walking pointers to both arrays 10,
+ * i = 0 set before the keyword loop 150 (636 bytes))
  */
 void merge_ifc(sceNetCnfInterface_t *dst, sceNetCnfInterface_t *src)
 {

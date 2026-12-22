@@ -127,7 +127,9 @@ int ring_unlock(struct ring *r)
 
 /* NOT MATCHED: 3 words differ: retail computes the room before the wrap into a2 (the send
  * call's argument) and keeps a copy in s1; here it is computed into s1 and copied to a2 (one
- * try: the compare written the other way round, no change).
+ * try: the compare written the other way round, no change; thirty-third pass, all 3: the
+ * argument written as RING_SIZE - r->rd, room assigned inside the test, a block-local copy
+ * passed).
  * @0x0c8a0 ser_flush: writes the send ring to the device while it takes data; a write of 0
  * bytes flushes the device's buffer (control 0xc0000111). When the device takes nothing, a
  * 100 ms timer tries again. */

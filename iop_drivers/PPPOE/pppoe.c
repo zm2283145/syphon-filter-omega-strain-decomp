@@ -235,10 +235,7 @@ struct pppoe *find_active(struct netif *ifp, int discovering)
 struct mac bcast_mac = { { 0xffff, 0xffff, 0xffff } };     /* @0x32a0 bcast_mac */
 struct mac zero_mac = { { 0, 0, 0 } };                      /* @0x32a8 zero_mac */
 
-/* NOT MATCHED: 4 words differ, scheduling only: retail loads zero_mac's first halfword and
- * cookie_len before the two zero stores of state and sid; here they follow them (statement
- * orders, a struct copy, u16 arrays and a const object were tried).
- * @0x006a8 session_down: back to idle; with send_padt set, a PADT goes to the peer first.
+/* @0x006a8 session_down: back to idle; with send_padt set, a PADT goes to the peer first.
  * The line numbers passed to the timer calls are retail's (__LINE__ of the original file). */
 void session_down(struct pppoe *rec, int send_padt)
 {
@@ -252,7 +249,13 @@ void session_down(struct pppoe *rec, int send_padt)
     SetEventFlag(rec->ops.evfid, 0x20000);
     rec->state = 0;
     rec->sid = 0;
-    MAC_COPY(&rec->peer, &zero_mac);
+    /* zero_mac's first halfword read as *zero_mac.w (matches: as zero_mac.w[0], in
+     * MAC_COPY, gcc keeps the read below the state and sid stores; read through '*' it is
+     * not taken as a struct member and is scheduled above them, as in retail;
+     * *(zero_mac.w + 1) / + 2 for the other two is also exact) */
+    rec->peer.w[0] = *zero_mac.w;
+    rec->peer.w[1] = zero_mac.w[1];
+    rec->peer.w[2] = zero_mac.w[2];
     if (rec->cookie_len != 0 && rec->cookie != NULL)
         sceInetFreeMem(rec->ifp, rec->cookie);
     rec->cookie_len = 0;
@@ -1067,6 +1070,9 @@ int can_unload(void)
  * the assembler moved into the loop branch's delay slot (addiu s2,s2,-4); retail has a nop
  * there. The loop is a goto into a do-while because every other shape tried (while, for, for(;;)
  * with break, the increment at the end) duplicates the test at the top, which retail does not.
+ * Thirty-third pass (cc1 output read): the undo is cc1's own (its delay-slot pass puts
+ * "addu $18,$18,-4" in timer_init's jal slot), so that pass takes argv as live after the loop
+ * where retail's did not; no form tried.
  * @0x02388 start: options debug=<hex>, thpri=<9..123> (default 68), thstack=<n>[KB] (default
  * 16 KB); argc < 0 is the unload request */
 int start(int argc, char **argv)

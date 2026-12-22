@@ -601,7 +601,9 @@ void mark_attached(char *dir, int kind, char *line, sceNetCnfEnv_t *e)
  * NOT MATCHED: 11 words, registers only: retail holds the new line's length in s0 and the index of
  * the last loop in s2 (here s2 and s0). The limit tests are a switch (retail's compare tree); with
  * an if on 0 <= type < 3 the compiler folds the range into one unsigned compare. With the length
- * in the number loop's index and the count in the last loop's: 19 words. */
+ * in the number loop's index and the count in the last loop's: 19 words. Thirty-third network
+ * pass: a block-local length for the line 225 (2180 bytes), a block-local index for the last
+ * loop 13, both 225, i declared before n 11. */
 int add_entry(char *fname, int type, char *usr_name, sceNetCnfEnv_t *e, char *icon, char *iconsys, int no_check)
 {
     char tmp[256];
@@ -1008,7 +1010,11 @@ done:
  * variable (186), the rmdir result kept (3). Thirty-second network pass, eight more: a goto to a
  * label before the card block's return 0, an explicit return 0 after the rmdir, dd assigned on its
  * own line, an early return 0 for dd < 0, an else return 0, a goto from the rmdir's success: all
- * 1; the rmdir test inverted 4; a goto to one shared -7 126. */
+ * 1; the rmdir test inverted 4; a goto to one shared -7 126. Thirty-third pass (the hard disk's
+ * tail, which the branch reaches here): its last test inverted (!= -5 return 0) 3, r set in it 3
+ * (r then in s0), a result variable 25 (848 bytes), one conditional return 80 (840 bytes). The
+ * branch goes to the end's "return 0" because gcc's jump pass finds it identical to the card's
+ * (cc1 output); retail did not merge them. */
 int delete_all(char *fname)
 {
     struct dir_entry de;

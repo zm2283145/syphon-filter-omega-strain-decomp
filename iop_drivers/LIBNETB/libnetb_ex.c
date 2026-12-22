@@ -1354,7 +1354,11 @@ int ping_send(int cid, u16 seq, sceInetAddress_t *addr, u8 *sent, char *name)
  * (u16)sum, sum & 0xffff, sum ^= 0xffff, sum = sum + (sum >> 16); 11: return (u16)~sum, ~sum & 0xffff,
  * a u16 or int answer variable (declared before or after sum), a block-local u16, one
  * return of ~(sum + (sum >> 16)), sum = 0 as a statement, a for loop, copies of p and len,
- * *p then p++, a block-local hi half; u32 sum 4; len -= 2 first 23. */
+ * *p then p++, a block-local hi half; u32 sum 4; len -= 2 first 23. Thirty-third pass: return
+ * (u16)sum after the inversion 2, the inverted value in len 2; return ~sum 11 (the tail is then
+ * retail's nor v0 / andi v0,v0, but sum goes to a2 and a shift moves into the odd-byte branch's
+ * delay slot), return ~len with len the folded sum 11, sum = ~sum & 0xffff 11, (u16)~(u32)sum
+ * 11, u32 sum with return ~sum 11 and with sum = ~sum 4. */
 /* @0x03320 ip_cksum: Internet checksum of len bytes (halfwords as loaded, an odd last byte
  * added as it is), inverted. */
 u16 ip_cksum(u16 *p, int len)

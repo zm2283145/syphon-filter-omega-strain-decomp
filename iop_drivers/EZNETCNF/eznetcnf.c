@@ -500,16 +500,18 @@ u32 send_ee(void *src, void *dest, int size, int nowait)
     return id;
 }
 
-/* NOT MATCHED: 2 words, registers only: retail keeps kind in a2 and ifc in a1 (ifc = 0 copied
- * from kind), here the other way round. The explicit `case 0` is what gives retail's case tree
- * (test 1 first, then < 2); without it gcc tests 2 first. Tried: both declaration orders,
- * separate assignments.
+/* Matched (thirty-second network pass): the two zeros as plain assignments, kind first, then
+ * ifc (retail's kind in a2 with ifc copied from it). With initialisers in either declaration
+ * order the two registers were swapped (2 words). The explicit `case 0` is what gives retail's
+ * case tree (test 1 first, then < 2); without it gcc tests 2 first.
  * @0x00974 ifc_kind: 0 none, 2 Ethernet (types 1 and 3), 3 PPP, 4 PPPoE (type 2 with pppoe set) */
 int ifc_kind(sceNetCnfEnv_t *e)
 {
-    sceNetCnfInterface_t *ifc = 0;
-    int kind = 0;
+    sceNetCnfInterface_t *ifc;
+    int kind;
 
+    kind = 0;
+    ifc = 0;
     if (e != 0 && e->root != 0 && e->root->pair_head != 0)
         ifc = e->root->pair_head->ifc;
     if (ifc != 0) {

@@ -1345,8 +1345,13 @@ int ping_send(int cid, u16 seq, sceInetAddress_t *addr, u8 *sent, char *name)
     return 0;
 }
 
-/* NOT MATCHED: 11 words differ, register allocation only: retail keeps the sum in a2; four
- * spellings tried (BSD in_cksum's answer variable among them). */
+/* NOT MATCHED: 2 words differ (thirty-second network pass; was 11): retail computes the
+ * inversion into v0 and masks v0 (nor v0 / andi v0,v0); here nor v1 / andi v0,v1. The
+ * inversion as a statement of its own (sum = ~sum; return sum;) took it from 11 to 2; also 2:
+ * (u16)sum, sum & 0xffff, sum ^= 0xffff, sum = sum + (sum >> 16); 11: return (u16)~sum, ~sum & 0xffff,
+ * a u16 or int answer variable (declared before or after sum), a block-local u16, one
+ * return of ~(sum + (sum >> 16)), sum = 0 as a statement, a for loop, copies of p and len,
+ * *p then p++, a block-local hi half; u32 sum 4; len -= 2 first 23. */
 /* @0x03320 ip_cksum: Internet checksum of len bytes (halfwords as loaded, an odd last byte
  * added as it is), inverted. */
 u16 ip_cksum(u16 *p, int len)
@@ -1361,7 +1366,8 @@ u16 ip_cksum(u16 *p, int len)
         sum += *(u8 *)p;
     sum = (sum >> 16) + (sum & 0xffff);
     sum += sum >> 16;
-    return ~sum;
+    sum = ~sum;
+    return sum;
 }
 
 /* @0x0337c print_inet_error */
@@ -1429,7 +1435,11 @@ int check_pending(sceaInetSimpleAsyncInfo *a, u8 is_slot, u8 mode, u8 *pending)
 }
 
 /* NOT MATCHED: 17 words differ, register allocation only: retail first copies the slot pointer
- * to v1 and computes size - 64 into a0; three spellings tried. */
+ * to v1 and computes size - 64 into a0; three spellings tried. Thirty-second network pass, ten
+ * more, all 17 unless noted: a slot copy q for everything, for the stores only (block-local),
+ * assigned as a statement; length = capacity; size - 64 in its own variable (with and without q);
+ * a chained assignment; a ret variable for the 2; size -= 64 (16); the stores in an
+ * `if (size >= 64)` block (15, a different block order). */
 /* @0x0357c slot_init: the whole buffer becomes one empty slot. */
 int slot_init(struct slot *s, u32 size)
 {

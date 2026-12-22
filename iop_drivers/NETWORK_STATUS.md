@@ -3401,6 +3401,23 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Thirty-second network pass (2026-12-22, afternoon; IN PROGRESS, paused on the owner's request)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v63.log` = `v62.log`,
+  755 of 930). Shared tools older than this agent's copies; no regeneration.
+- Installed so far (each after a linked check of the exact file in `build/iop_drivers/net/t/p32/`):
+  **EZNETCNF `ifc_kind` matched (EZNETCNF 22 of 22 in that check)**: the two zeros as plain
+  assignments, `kind = 0; ifc = 0;` in that order (initialisers in either declaration order: 2
+  words; `ifc = (void *)kind` also exact). LIBNETB `ip_cksum` 11 -> 2 words (not matched;
+  `sum = ~sum; return sum;`), LIBNETB 37 of 46 unchanged; forms in the sources' notes.
+- Tried, not installed: LIBNETB `slot_init` (17; ten forms, in its note), `async_send_block_thread`
+  (13; kind assigned as a statement in either order with pending, declared first, the sending
+  block in an if, a trailing continue: all 13; the inner loop as do-while 96).
+- Stopped in: NETCNF `delete_all` (1 word; five forms: a goto to a label before the mc block's
+  return 0, an explicit return 0 after the rmdir, dd assigned on its own line: all 1; the rmdir
+  test inverted 4; a goto to a shared -7: 126). Retail's dopen-failure branch goes to the mc
+  block's own `move v0,zero` return; here it goes to the function's last one.
+- Not yet rerun at the end; counts above are from the per-file linked checks.
 ## Thirty-first network pass (2026-12-22, midday; started after the owner's WSL pause)
 
 - The pause arrived before any command of this pass had run; nothing was in progress. Rerun of

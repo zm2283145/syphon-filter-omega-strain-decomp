@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, fifty-second pass (989NOMID 495 -> 496 of 521 matched linked: `snd_InitMovieSoundEx`; USBD `func_03678` (17 words), SYSMEM `func_00580` (retail's size and layout), LOADCORE `func_00030` (90 words) and 989NOMID `snd_StartMovieSoundEx` installed closer, NOT MATCHED; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-second pass").
+Last updated: 2026-12-22, fifty-third pass (989NOMID 496 -> 497 of 521 matched linked: `snd_StartMovieSoundEx`, from a goto to the shared tail, a variable of its own for the second voice's id and core / number set again for the last call; 989NOMID `grain40_ADD_REGISTER` 15 -> 13 and `func_0EE48` 28 -> 27 words in scratch, not installed; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-third pass").
+Fifty-second pass (989NOMID 495 -> 496 of 521 matched linked: `snd_InitMovieSoundEx`; USBD `func_03678` (17 words), SYSMEM `func_00580` (retail's size and layout), LOADCORE `func_00030` (90 words) and 989NOMID `snd_StartMovieSoundEx` installed closer, NOT MATCHED; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-second pass").
 Fifty-first pass (THREADMAN 131 -> 132 of 139 matched linked: the
 system timer's interrupt handler `func_05A8C`, from four new causes found together (two
 neighbouring field writes both volatile; a block-local copy of a pointer passed to a call;
@@ -195,7 +196,7 @@ A machine draft is not counted as decompiled anywhere in this file.
 | LIBSD.IRX | 59 (+1 empty stub at 0xa0) | 59, whole file rebuilds byte-identical | 0 | 0 |
 | SDRDRV.IRX | 12 (+1 empty stub at 0x10b0) | 12, whole file rebuilds byte-identical | 0 | 0 |
 | LGAUD.IRX (Logitech USB headset) | 129 | 17 counted (plain C); 59 byte-identical in `run_match.sh`'s linked check, 42 of them only with register pinning or empty asm statements (not counted; forty-second pass) | 70 (`lg_device.c`) | 0 |
-| 989NOMID.IRX (989snd sound engine) | 521 | 496 (85,804 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 25 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
+| 989NOMID.IRX (989snd sound engine) | 521 | 497 (86,956 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 24 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
 
 Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 December): 146 exact functions, 29,492 bytes, no lost matches; unchanged from the eleventh pass. Output kept in `build/iop_audio/scratch/run_match_last.txt` (`rm.sh` reruns it).
 
@@ -260,7 +261,7 @@ Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 Decembe
 - First result: all 413 functions that were exact unlinked are also exact linked (44,536 bytes),
   the whole `.text` equals retail with 68,956 bytes of filler, and 38 strings are equal.
 
-Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 496 matched linked (`nomid989/link989.py`) (85,804 bytes), 25 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
+Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 497 matched linked (`nomid989/link989.py`) (86,956 bytes), 24 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
 - **Every one of the 521 functions is now written by hand** in `iop_audio/nomid989/snd989.c`
   (about 13,000 lines): the RPC side, the tick, block sounds and their grains, LFOs, glides, the
   loader and bank handling, the SPU memory allocator, voices, duckers, reverb, movie audio and the
@@ -6778,12 +6779,109 @@ CDVDMAN, CDVDFSV, MC2_S1, DBCMAN func_0153C, USBD's others, the other kernel nea
   `tmp/t52`, plus `us.sh`, `usd.sh`, `usx.sh`, `gx.sh`, `nt.sh`, `ntp.sh`, `nfin3.sh`,
   `rtl.sh`, `rtlg.sh`, `vres.py` (resolves `#if V` groups), `mv52.py`, `smfix.py`,
   `smv_fix.py`, `sm_mv.py` and the specs named above; logs. `tmp/t52/` deleted at the end.
+## Fifty-third pass (22 December, after 12.15 p.m.; paused 12.55-13.40 at the owner's request)
+
+State found at the start (`build/iop_drivers/scratch53/v0.log`): all twenty-nine handed-over
+counts confirmed. Snapshot before the first edit: `drivers-20261222-1219.zip`; another at
+the pause (`-1256`). Final rerun: `build/iop_drivers/scratch53/verify.log` (equal to
+`scratch52/verify.log` except 989NOMID's lines).
+
+| Module | Matched linked | Change |
+|---|---|---|
+| 989NOMID | **497 of 521** (was 496) | `snd_StartMovieSoundEx` matched |
+
+**Shared causes found this pass** (all from `snd_StartMovieSoundEx`)
+- **A path that ends with the same statement as the function's end jumps to it by goto,
+  after its own `if (nested == 0) CpuResumeIntr(state);`.** Written with its own
+  `D_1D9DC = 1; return;`, the compiler cross-jumped the two tails together with the
+  resume call (12 bytes short). With the goto to a label before the final store the size
+  and layout are retail's (217 -> 57 words).
+- **The second of two copied blocks has its own variable for a value the first also
+  computes** (`id2` for the second voice's id): one variable for both raised its priority
+  and rotated three saved registers (core / number / id: retail s6 / s7 / s8). The
+  second block's id is in s2 in retail.
+- **Variables set again for a last call** (`core = movie_voices[0] / 24; number = ... % 24;
+  snd989_export90(core, number, 0);`) instead of the expressions as arguments.
+The last two together took the 57 words to 0; either alone did not (60, 194 words).
+
+**Matched**
+- 989NOMID `snd_StartMovieSoundEx` (1152 bytes; spec `scratch53/smF`, from `sm1` / `sm2`
+  V=4). The fifty-second pass's corrections (group as a word, unsigned pitch division)
+  are confirmed by the match. `id2` is a name of this reading.
+
+**Tried, not installed (fixed budget; specs in `scratch53/`)**
+- `func_0A0C0` (`fa1`, `fa2`, 11 forms): the walker loaded once and tested, a block-local
+  pointer to `first_block`, the guarded do-while, a `for` walk, a prev / walk pair, the
+  unlink with `block->next`: 6 words at best (as installed; the forms with `block->next`
+  lose retail's size: 240-256 bytes). Retail walks in a1 and reloads `block->next` from s2.
+- `snd989_export5` (`ex1`, 4 forms: a block-local -1, `return tick_lock_depth`, the two
+  stores swapped, a block-local pointer to D_1D8F8): 7 words each.
+- `func_1ABD4` front half (`pa1`, 7 forms with s16 copies of out[0] / out[1] declared in
+  four places): 103 at best (V6, as in the 51st pass); retail's out[1] test is an `lh`
+  apart from the copy's `lhu`, here the test reads the copy.
+- `snd989_export58` (`e58`, `e58b`, 10 forms: the result variable as quotient, a block-local
+  quotient, `samples <<= 10` in place): 19 or 25 words. Retail takes the quotient in v1 and
+  copies it to s0 after the trap.
+- `func_0EE48` (`ee1`, 5 forms): `boundary -= boundary & 0x1FFFF` gives 27 words (from 28);
+  not installed (no match).
+- `grain40_ADD_REGISTER` (`g40`, `g40b`, `g40c`): the base pointer set inside the `>= 0`
+  arm gives retail's `addiu v0,a0,0x4c` in the branch's slot: 15 -> 13 words (left: the sum
+  in a2 where retail loads into a0 and adds in place; the D_1D810 address and `nor` order).
+  Also tried with it: the load and add split, the terms swapped, declarations reordered,
+  the clamp as else-if or `> 0x7f` (13-14). Not installed.
+- USBD `func_03678` (`ua1`: the device loop's increments swapped, `hc->devices` stored
+  first, device from `hc->pipes`, device from eds): 19-271 words, none better than 17.
+- SYSMEM `func_00580` (`sy1`: mode 1's walk from `found`, mode 1 without `b = found`, the
+  two return-0 tests joined): 101 words (unchanged) or worse (1016 / 1024 bytes).
+- LOADCORE `func_00030` (`lc5`: the notify pointer and lc.reboot_notify set in one
+  chained assignment (two orders), the image_info store after the SYSMEM record, a
+  block-local pointer to lc.image_info): 90-283 words; retail forms &lc.image_info in v0
+  (a temporary), here in s2 kept to the reboot_notify store.
+- SYSMEM `func_00060` (`sy2`: a block-local pointer to sysmem.table, the whole function
+  through `&sysmem`, no table local, the test reversed): 10-19 words, no change.
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed. Now byte-verified (movie audio, facts 40-49 area): in ADPCM
+mode each movie voice gets envelope 0x000f / 0x1fc0, pitch `(rate << 12) / 48000`
+unsigned, its SPU start address (second voice D_1D9C0 bytes further on, both plus the
+pause offset D_1D9EC), dry output on, and its volume from func_1AE88 of the panned level
+and the volume group (a full word) halved; mono puts both sides on voice 0 (second side
+0 for stereo); the voices are keyed on (export 90) second voice first; block mode starts
+the looping transfer (sceSdBlockTrans mode 0x13), sets the core's input volume and turns
+the input on (bits 6-7 of 0x800); both end with D_1D9DC = 1.
+
+### Corrections
+
+- `snd_StartMovieSoundEx`: the source's statement that the block path returns on its own
+  is replaced by the goto to the shared tail (the behaviour is the same).
+
+### Not started this pass
+
+CDVDMAN, CDVDFSV, MC2_S1, DBCMAN `func_0153C`, USBD's other near misses (`func_04A34`,
+`func_05728`, `func_05070`), the other kernel near misses except SYSMEM `func_00060`.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed; the 989NOMID
+  step of `verify_all.sh` rewrote the 989NOMID row of "Audio modules" (497) and
+  `mark_unmatched.py` the unmatched notes.
+- Source installed (copied to `.new`, then renamed, after the linked check of that exact
+  file, MD5 bd330762825468272210cfc0e1c72ba8): `iop_audio/nomid989/snd989.c`.
+- My first detached WSL launch (PID 22628) hung and was stopped by PID; later launches
+  went through `bg.sh` called synchronously.
+- Scratch `build/iop_drivers/scratch53/`: the 52nd pass helpers pointed at scratch53 /
+  `tmp/t53` (`us.sh`, `usd.sh` now read `iop_drivers/USBD/usbd.c`), new `nd.sh` (spec +
+  side-by-side diff of one 989NOMID function) and `ks.sh` (spec + unlinked check for an
+  `iop_drivers` module), the specs named above, `lc0.txt`, logs. `tmp/t53/` deleted.
+- Snapshots: kept `drivers-20261220-1230`, `-1219` (before the first edit) and the newest
+  five (the final one included); `-1019` and `-1026` pruned.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch52/verify.log` (none changed in the fifty-second pass).
+Counts are matched linked from `scratch53/verify.log` (none changed in the fifty-second or fifty-third pass).
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -6856,6 +6954,24 @@ yet. LGAUD is different: its delay slots do show assembler swaps, so it was not 
 
 ## Next step
 
+Counts after the fifty-third pass (`build/iop_drivers/scratch53/verify.log`): 989NOMID
+**497/521**, the twenty-eight others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,
+SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD
+113/120, CDVDFSV 43/47, CDVDMAN 129/142, DNAS280 CDVDMAN 136/150, DNAS280 CDVDFSV 46/50,
+EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 20/21, SYSMEM 18/20,
+TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45, SYSCLIB 41/47, SIFCMD 45/48,
+FILEIO 50/52, LOADCORE 40/54, MODLOAD 62/69, THREADMAN 132/139, LGAUD 17/129 counted). Next:
+1. The fifty-third pass's causes where they fit: a goto to a shared final statement where
+   retail keeps a path's own call before a jump to the function's tail (any near miss
+   whose retail has a `j` into its last block after its own call: 989NOMID's large stream
+   functions, CDVDMAN, MODLOAD); a variable of its own in the second of two copied blocks
+   where retail's registers differ between the copies (989NOMID `func_16460`,
+   `func_13964`, `snd_PlayVAGStreamByLocEx`); variables set again for a last call.
+2. Not started: CDVDMAN, CDVDFSV, MC2_S1, DBCMAN `func_0153C`, USBD's others, the
+   kernel near misses (SYSMEM `func_00060` tried again, unchanged).
+3. With a new idea only: 989NOMID `func_0A0C0`, `snd989_export5`, `snd989_export58`,
+   `func_1ABD4`, `grain40_ADD_REGISTER` (13-word form `scratch53/g40` V1), `func_0EE48`;
+   USBD `func_03678`, SYSMEM `func_00580`, LOADCORE `func_00030` (see the pass's "Tried").
 Counts after the fifty-second pass (`build/iop_drivers/scratch52/verify.log`): 989NOMID
 **496/521**, the twenty-eight others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,
 SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD

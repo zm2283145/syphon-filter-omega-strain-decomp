@@ -11914,7 +11914,11 @@ s32 func_0254C(Lfo *lfo)
      D_1D9EC), dry output on, and its volume: one voice with both sides for mono, or left on
      the first voice and right on the second for stereo. Both are then keyed on (export 90).
    D_1D9DC becomes 1: movie audio is playing.
-   [not matched: size 1140 (retail 1152), 217 words differ] */
+   Matched in the fifty-third pass. What decided it: the block-mode path resumes the
+   interrupts itself and jumps to the shared `D_1D9DC = 1` at the end (a goto; with its own
+   store and return the compiler merged the two tails, 12 bytes short); the second voice's
+   id is a variable of its own (`id2`, a name of this reading), so core and number get
+   retail's registers; and the final key-on sets core and number again before the call. */
 extern s32 D_1D9E8;                /* sample rate of ADPCM movie audio */
 
 void snd_StartMovieSoundEx(s32 buffer, s32 size, s32 start, s32 rate, s32 channels)
@@ -11937,8 +11941,7 @@ void snd_StartMovieSoundEx(s32 buffer, s32 size, s32 start, s32 rate, s32 channe
         sceSdSetParam((u16)movie_dma_channel | 0x800, sceSdGetParam((u16)movie_dma_channel | 0x800) | 0xC0);
         if (nested == 0)
             CpuResumeIntr(state);
-        D_1D9DC = 1;
-        return;
+        goto done;
     }
     D_1D9E4 = channels;
     D_1D9E8 = rate;
@@ -11960,24 +11963,29 @@ void snd_StartMovieSoundEx(s32 buffer, s32 size, s32 start, s32 rate, s32 channe
     else
         sceSdSetParam(id | 0x100, (u16)func_1AE88(D_1E53C[1], D_1D9D0) >> 1);
     if (channels >= 2) {
+        s32 id2;    /* the second voice's id: a variable of its own (retail's registers) */
+
         core = movie_voices[1] / 24;
         number = movie_voices[1] % 24;
-        id = core | (number * 2);
-        sceSdSetParam(id | 0x300, 0x000F);
-        sceSdSetParam(id | 0x400, 0x1FC0);
-        sceSdSetParam(id | 0x200, ((u32)rate << 12) / 48000);
-        sceSdSetAddr(id | 0x2040, movie_spu_address + D_1D9C0 + D_1D9EC);
+        id2 = core | (number * 2);
+        sceSdSetParam(id2 | 0x300, 0x000F);
+        sceSdSetParam(id2 | 0x400, 0x1FC0);
+        sceSdSetParam(id2 | 0x200, ((u32)rate << 12) / 48000);
+        sceSdSetAddr(id2 | 0x2040, movie_spu_address + D_1D9C0 + D_1D9EC);
         sw = (core | 0x1800) & 0xFFFF;
         sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
         sw = (core | 0x1A00) & 0xFFFF;
         sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
-        sceSdSetParam(id, 0);
-        sceSdSetParam(id | 0x100, (u16)func_1AE88(D_1E53C[1], D_1D9D0) >> 1);
+        sceSdSetParam(id2, 0);
+        sceSdSetParam(id2 | 0x100, (u16)func_1AE88(D_1E53C[1], D_1D9D0) >> 1);
         snd989_export90(core, number, 0);
     }
-    snd989_export90(movie_voices[0] / 24, movie_voices[0] % 24, 0);
+    core = movie_voices[0] / 24;
+    number = movie_voices[0] % 24;
+    snd989_export90(core, number, 0);
     if (nested == 0)
         CpuResumeIntr(state);
+done:   /* the block-mode path joins here (retail's shared tail) */
     D_1D9DC = 1;
 }
 

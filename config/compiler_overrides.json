@@ -48,7 +48,6 @@
   "lib/func_002BC7C8": "ee-gcc2.96-G0",
   "lib/func_002BC808": "ee-gcc2.96-G0",
   "SFOGame/Source/GuiSlideShow/func_00328830": "cwps2-3.0b38",
-  "SFOGame/Source/GuiLobbyScreen/func_0033C190": "cwps2-3.0b38",
   "lib/func_002B5F98": "ee-gcc2.96",
   "lib/func_002B5FD8": "ee-gcc2.96",
   "lib/func_002B6018": "ee-gcc2.96",
@@ -187,7 +186,6 @@
   "lib/medius/medius_2FE5A8": "ee-gcc2.96-G0",
   "lib/medius/medius_2FFD70": "ee-gcc2.96-G0",
   "SFOGame/Source/npc/func_0015B9A0": "cwps2-3.0b38",
-  "SFOGame/Source/GuiLobbyScreen/func_0033D800": "cwps2-3.0b38",
   "lib/medius/medius_2E7118": "ee-gcc2.96-G0",
   "lib/medius/medius_2E4A30": "ee-gcc2.96-G0",
   "lib/libkernl/libkernl_1158F8": "ee-gcc2.9-991111",
@@ -1143,7 +1141,6 @@
   "SFOGame/Source/GuiMessageBox": "cwps2-3.0b38",
   "SFOGame/Source/pickup_menu": "cwps2-3.0b50",
   "SFOGame/Source/hud_weapon": "cwps2-3.0b38",
-  "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiAccountLogin": "cwps2-3.0b38",
   "SFOGame/Source/NetCopyMsg": "cwps2-3.0b38",
   "SFOGame/Source/GuiTitleScreen": "cwps2-3.0b38",
@@ -1456,5 +1453,6 @@
   "SFOGame/Source/ai_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/character": "cwps2-3.0b50",
   "SFOGame/Source/path_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38"
+  "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
+  "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38"
 }

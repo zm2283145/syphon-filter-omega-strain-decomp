@@ -1,11 +1,71 @@
 /*
- * SFOGame/Source/GuiLobbyScreen: 18 files, 0033C280-0033D0C0
+ * SFOGame/Source/GuiLobbyScreen: 21 files, 0033C120-0033D800
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_0033C120 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose03_types.h"
+
+extern FlaggedRel D_00532A70[5];
+/* Runtime array constructor without destructor: (array, ctor, element size, count). */
+extern void __destroy_array(void* array, void* ctor, int size, int count);
+#if 0 /* merge_units */
+extern int std_vector_imp_Record_ctor(FlaggedRel*);
+#endif /* merge_units */
+Rel * std_vector_imp_Record_ctor(); /* merge_units */
+#define std_vector_imp_Record_ctor(...) ((int)std_vector_imp_Record_ctor(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cArray_Record_dtor(int, int);
+#endif /* merge_units */
+void* cArray_Record_dtor(void* self, short deleteFlag); /* merge_units */
+
+
+Rel* std_vector_RatingRecord_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+
+/* Static initializer: construct the five entries of D_00532A70. */
+void __arraydtor_cArray_Record(void) { extern int cArray_Record_dtor(int, int); /* merge_units */
+    __destroy_array(D_00532A70, cArray_Record_dtor, 16, 5);
+}
+
+FlaggedRel* cArray_Record_ctor(FlaggedRel* self) {
+    std_vector_imp_Record_ctor(self);
+    self->unk0C = 1;
+    return self;
+}
+#undef std_vector_imp_Record_ctor /* merge_units */
+static inline void merge_flush_func_0033C120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033C120 */
+
+/* merge_units: begin func_0033C190 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "guarded_buffer_dtor.h"
+
+DEFINE_GUARDED_BUFFER_CLEAR_DTOR(std_vector_imp_Record_dtor, D_0049B3F8)
+static inline void merge_flush_func_0033C190(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033C190 */
+
 /* merge_units: begin func_0033C280 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "region.h"
 
 /*
@@ -28,16 +88,24 @@ static inline void merge_flush_func_0033C280(void) {} /* merge_units */
 
 /* merge_units: begin func_0033C2A0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "nested_null_dtor.h"
 
+namespace mu_func_0033C2A0 { /* merge_units */
 DEFINE_NESTED_NULL_DTOR2(cArray_Record_dtor, std_vector_imp_Record_dtor)
+} /* merge_units */
+#define cArray_Record_dtor mu_func_0033C2A0::cArray_Record_dtor /* merge_units */
+#define std_vector_imp_Record_dtor mu_func_0033C2A0::std_vector_imp_Record_dtor /* merge_units */
+#undef cArray_Record_dtor /* merge_units */
+#undef std_vector_imp_Record_dtor /* merge_units */
 static inline void merge_flush_func_0033C2A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0033C2A0 */
 
 /* merge_units: begin func_0033C300 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 Rel* std_vector_Record_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
@@ -50,6 +118,7 @@ static inline void merge_flush_func_0033C300(void) {} /* merge_units */
 
 /* merge_units: begin func_0033C320 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 struct S33 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual void v24(); };
 struct V33 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual void v23(void*, int); virtual void v24(void*); };
@@ -63,6 +132,7 @@ extern G33* D_004FFC04;
 extern char D_004FFC04 []; /* merge_units */
 #define D_004FFC04 (*(G33 **)&D_004FFC04) /* merge_units */
 
+
 extern char D_004B99D8[];
 #if 0 /* merge_units */
 extern char* GuiLobbyScreen_GetLobbyString(O33*, int, char*, char*, int, int);
@@ -72,10 +142,23 @@ namespace mu_func_0033C320 { extern "C" char* GuiLobbyScreen_GetLobbyString(O33*
 #define GuiLobbyScreen_GetLobbyString mu_func_0033C320::GuiLobbyScreen_GetLobbyString /* merge_units */
 
 
+
 extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));
 
+#if 0 /* merge_units */
 extern void FrontEnd_StartSplashThread(G33*);
+#endif /* merge_units */
+int FrontEnd_StartSplashThread(...); /* merge_units */
+namespace mu_func_0033C320 { extern "C" void FrontEnd_StartSplashThread(G33*); } /* merge_units */
+#define FrontEnd_StartSplashThread mu_func_0033C320::FrontEnd_StartSplashThread /* merge_units */
+
+#if 0 /* merge_units */
 extern void FrontEnd_StopSplashThread(G33*);
+#endif /* merge_units */
+int FrontEnd_StopSplashThread(...); /* merge_units */
+namespace mu_func_0033C320 { extern "C" void FrontEnd_StopSplashThread(G33*); } /* merge_units */
+#define FrontEnd_StopSplashThread mu_func_0033C320::FrontEnd_StopSplashThread /* merge_units */
+
 #if 0 /* merge_units */
 extern void cGameFrontEnd_PopMessageBox(G33*, int);
 #endif /* merge_units */
@@ -84,16 +167,30 @@ namespace mu_func_0033C320 { extern "C" void cGameFrontEnd_PopMessageBox(G33*, i
 #define cGameFrontEnd_PopMessageBox mu_func_0033C320::cGameFrontEnd_PopMessageBox /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern int Gui_Manager(void);
+#endif /* merge_units */
+int Gui_Manager(...); /* merge_units */
+namespace mu_func_0033C320 { extern "C" int Gui_Manager(void); } /* merge_units */
+#define Gui_Manager mu_func_0033C320::Gui_Manager /* merge_units */
+
 #if 0 /* merge_units */
 extern W33* GuiManager_OpenGui(int, char*, char*);
 #endif /* merge_units */
-void* GuiManager_OpenGui(void* a, char* b, char* c); /* merge_units */
+int GuiManager_OpenGui(...); /* merge_units */
 namespace mu_func_0033C320 { extern "C" W33* GuiManager_OpenGui(int, char*, char*); } /* merge_units */
 #define GuiManager_OpenGui mu_func_0033C320::GuiManager_OpenGui /* merge_units */
 
+
 extern void GuiManager_CloseGui(int, W33*);
+#if 0 /* merge_units */
 extern int cDME_GetLobby(void);
+#endif /* merge_units */
+char* cDME_GetLobby(...); /* merge_units */
+namespace mu_func_0033C320 { extern "C" int cDME_GetLobby(void); } /* merge_units */
+#define cDME_GetLobby mu_func_0033C320::cDME_GetLobby /* merge_units */
+
 extern int SFOLobby_CheckMissionLobby(int, int);
 extern int SFOLobby_CellIsPlayerInCell(int);
 #if REGION_PAL || REGION_KOR
@@ -105,9 +202,10 @@ extern unsigned char SFOLobby_ContactUpdateMemberList(int, int);
 #if 0 /* merge_units */
 extern V33* Gui_Canvas(void);
 #endif /* merge_units */
-void* Gui_Canvas(void); /* merge_units */
+void** Gui_Canvas(...); /* merge_units */
 namespace mu_func_0033C320 { extern "C" V33* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_func_0033C320::Gui_Canvas /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void GuiWidget_SendMessage(W33*, V33*, int, int, int);
@@ -115,6 +213,7 @@ extern void GuiWidget_SendMessage(W33*, V33*, int, int, int);
 void GuiWidget_SendMessage(void*, void*, int, int, int); /* merge_units */
 namespace mu_func_0033C320 { extern "C" void GuiWidget_SendMessage(W33*, V33*, int, int, int); } /* merge_units */
 #define GuiWidget_SendMessage mu_func_0033C320::GuiWidget_SendMessage /* merge_units */
+
 
 
 }
@@ -197,8 +296,12 @@ extern "C" int GuiLobbyScreen_PushLobbyScreen(O33* self, int type) {
 }
 #undef D_004FFC04 /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
+#undef FrontEnd_StartSplashThread /* merge_units */
+#undef FrontEnd_StopSplashThread /* merge_units */
 #undef cGameFrontEnd_PopMessageBox /* merge_units */
+#undef Gui_Manager /* merge_units */
 #undef GuiManager_OpenGui /* merge_units */
+#undef cDME_GetLobby /* merge_units */
 #undef Gui_Canvas /* merge_units */
 #undef GuiWidget_SendMessage /* merge_units */
 static inline void merge_flush_func_0033C320(void) {} /* merge_units */
@@ -207,6 +310,7 @@ static inline void merge_flush_func_0033C320(void) {} /* merge_units */
 
 /* merge_units: begin func_0033C7C0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct String { int w[3]; } String;
 #if 0 /* merge_units */
 extern void* D_004FFC04;
@@ -214,9 +318,11 @@ extern void* D_004FFC04;
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cGameFrontEnd_PopMessageBox(void*, int);
 #endif /* merge_units */
+
 
 
 extern int SFOLobby_ContactInviteAgent(int, int);
@@ -226,16 +332,18 @@ extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const cha
 #endif /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char* std_basic_string_char_char_traits_char_c_str(String*);
 #endif /* merge_units */
 char* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
 
 
+
 extern void* String_Dtor(void*, short);
 
 void GuiLobbyScreen_ContactInviteAgent(O33* self, int buddy, char* name)
-{ extern void cGameFrontEnd_PopMessageBox(void*, int); extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*); extern char* std_basic_string_char_char_traits_char_c_str(String*); /* merge_units */
+{ extern char* GuiLobbyScreen_GetLobbyString(O33*, int, char*, char*, int, int); extern int cDME_GetLobby(void); extern void cGameFrontEnd_PopMessageBox(void*, int); extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*); extern char* std_basic_string_char_char_traits_char_c_str(String*); /* merge_units */
     int lobby;
     int h;
     lobby = cDME_GetLobby();
@@ -276,6 +384,7 @@ static inline void merge_flush_func_0033C7C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033C9E0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #if 0 /* merge_units */
 extern void* D_004FFC04;
 #endif /* merge_units */
@@ -283,10 +392,11 @@ extern void* D_004FFC04;
 
 
 
+
 extern int SFOLobby_CellInviteAgent(int, int);
 
 void GuiLobbyScreen_CellInviteAgent(O33* self, int buddy, char* name)
-{ extern void cGameFrontEnd_PopMessageBox(void*, int); extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*); /* merge_units */
+{ extern char* GuiLobbyScreen_GetLobbyString(O33*, int, char*, char*, int, int); extern void cGameFrontEnd_PopMessageBox(void*, int); extern int cDME_GetLobby(void); extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*); extern char* std_basic_string_char_char_traits_char_c_str(String*); /* merge_units */
     int lobby;
     int h;
     lobby = cDME_GetLobby();
@@ -344,6 +454,7 @@ static inline void merge_flush_func_0033C9E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033CCA0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct E33C { char pad[0xC]; unsigned char bc; char name[0x203]; int f210; } E33C;
 typedef struct L33C { char pad[0x20]; int f20; char pad2[0x18]; int f3c; } L33C;
 typedef struct W33C { char pad[0x10]; int f10; } W33C;
@@ -352,6 +463,7 @@ typedef struct G33C { char pad[0x31]; unsigned char b31; } G33C;
 #if 0 /* merge_units */
 extern L33C* cDME_GetLobby(void);
 #endif /* merge_units */
+
 
 
 extern E33C* SFOLobby_MessageGetSlot(L33C*, int);
@@ -364,6 +476,7 @@ extern G33C* D_004FFC04;
 #define D_004FFC04 (*(G33C **)&D_004FFC04) /* merge_units */
 
 
+
 extern char* strncpy(char*, const char*, unsigned int);
 extern void globalization_Utf8ToLocal_charP(char*);
 extern void cGameFrontEnd_LobbyDestroy(G33C*, int);
@@ -371,6 +484,7 @@ extern void cGameFrontEnd_SendLobbyShutdown(G33C*);
 #if 0 /* merge_units */
 extern void GuiWidget_SendMessage(O33C*, W33C*, int, int, int);
 #endif /* merge_units */
+
 
 
 void GuiScreen_PollLobby(O33C* o) { extern L33C* cDME_GetLobby(void); extern void GuiWidget_SendMessage(O33C*, W33C*, int, int, int); /* merge_units */
@@ -417,11 +531,13 @@ static inline void merge_flush_func_0033CCA0(void) {} /* merge_units */
 
 /* merge_units: begin GuiLobbyScreen_33CE30 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #if 0 /* merge_units */
 extern void* D_00532FE0;
 #endif /* merge_units */
 extern char D_00532FE0 []; /* merge_units */
 #define D_00532FE0 (*(void **)&D_00532FE0) /* merge_units */
+
 
 extern int sprintf(char*, const char*, ...);
 extern char* nGlobalization_GetString_charP(char*);
@@ -429,6 +545,7 @@ extern char* nGlobalization_GetString_charP(char*);
 extern void FormatString(void*, char*, char*, char*, int, int);
 #endif /* merge_units */
 void FormatString(void* self, const char* fmt, const char* a0, const char* a1, const char* a2, const char* a3); /* merge_units */
+
 
 extern char* std_basic_string_char_char_traits_char_c_str(void*);
 char* GuiLobbyScreen_GetLobbyString(void* self, unsigned char id, char* a, char* b, int c, int d) { extern void FormatString(void*, char*, char*, char*, int, int); /* merge_units */
@@ -448,12 +565,14 @@ static inline void merge_flush_GuiLobbyScreen_33CE30(void) {} /* merge_units */
 
 /* merge_units: begin func_0033CEF0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
 #if 0 /* merge_units */
 int GuiLobbyScreen_PushLobbyScreen(int, int);
 #endif /* merge_units */
+
 
                                  
 extern int D_00532FD0;
@@ -485,11 +604,13 @@ static inline void merge_flush_func_0033CEF0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033CF90 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct O O;
 #if 0 /* merge_units */
 extern void *D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
+
 
 
 
@@ -499,20 +620,24 @@ extern void *cDME_GetLobby(void);
 
 
 
+
 #if 0 /* merge_units */
 extern int GuiLobbyScreen_ReturnToOnlineOfflineSelect(O *o, void *snd, unsigned short msg, int param, int extra);
 #endif /* merge_units */
 void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char *c, int d, int e);
 #endif /* merge_units */
 
 
+
 extern int SFOLobby_CellRevokeAllInvites(void *p);
 #if 0 /* merge_units */
 extern void cGameFrontEnd_PopMessageBox(void *ui, int id);
 #endif /* merge_units */
+
 
 
 extern int GuiSaveAgentWidget_OnEvent(O *o, void *snd, unsigned short msg, int param, int extra);
@@ -546,6 +671,7 @@ static inline void merge_flush_func_0033CF90(void) {} /* merge_units */
 
 /* merge_units: begin GuiLobbyScreen_ReturnToOnlineOfflineSelect */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #pragma opt_propagation off
 struct Top_3D0C0 { char pad[8]; void* w; };
@@ -568,6 +694,7 @@ extern void* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
+
 extern unsigned char D_00532FE8;
 extern char D_004B9B80[];
 extern char D_004B9B98[];
@@ -577,20 +704,28 @@ Stack_3D0C0* Gui_Canvas(void);
 namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern "C" Stack_3D0C0* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::Gui_Canvas /* merge_units */
 
+
 #if 0 /* merge_units */
 void* Gui_Manager(void);
 #endif /* merge_units */
 namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern "C" void* Gui_Manager(void); } /* merge_units */
 #define Gui_Manager mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::Gui_Manager /* merge_units */
 
+
 int cGameFrontEnd_PopMessageBox(void* ui, int id);
 int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));
+#if 0 /* merge_units */
 void* GuiManager_OpenGui(void* a, char* b, char* c);
+#endif /* merge_units */
+namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern "C" void* GuiManager_OpenGui(void* a, char* b, char* c); } /* merge_units */
+#define GuiManager_OpenGui mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::GuiManager_OpenGui /* merge_units */
+
 #if 0 /* merge_units */
 char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);
 #endif /* merge_units */
 namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern "C" char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d); } /* merge_units */
 #define GuiLobbyScreen_GetLobbyString mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::GuiLobbyScreen_GetLobbyString /* merge_units */
+
 
 void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, const void* s);
@@ -603,6 +738,7 @@ char* nGlobalization_GetString_charP(const char* tag);
 #endif /* merge_units */
 namespace mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect { extern "C" char* nGlobalization_GetString_charP(const char* tag); } /* merge_units */
 #define nGlobalization_GetString_charP mu_GuiLobbyScreen_ReturnToOnlineOfflineSelect::nGlobalization_GetString_charP /* merge_units */
+
 
 #endif
 }
@@ -661,6 +797,7 @@ void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self)
 #undef D_004FFC04 /* merge_units */
 #undef Gui_Canvas /* merge_units */
 #undef Gui_Manager /* merge_units */
+#undef GuiManager_OpenGui /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
 #undef nGlobalization_GetString_charP /* merge_units */
 static inline void merge_flush_GuiLobbyScreen_ReturnToOnlineOfflineSelect(void) {} /* merge_units */
@@ -669,6 +806,7 @@ static inline void merge_flush_GuiLobbyScreen_ReturnToOnlineOfflineSelect(void) 
 
 /* merge_units: begin func_0033D310 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "vslot_pad.h"
 class C3D310 {
@@ -683,12 +821,14 @@ extern "C" unsigned char D_00532FE8;
 
 
 
+
 extern "C" void GuiWidget_onAdvanceTime(C3D310* self);
 #if 0 /* merge_units */
 extern "C" void GuiLobbyScreen_ReturnToOnlineOfflineSelect(C3D310* self);
 #endif /* merge_units */
 namespace mu_func_0033D310 { extern "C" void GuiLobbyScreen_ReturnToOnlineOfflineSelect(C3D310* self); } /* merge_units */
 #define GuiLobbyScreen_ReturnToOnlineOfflineSelect mu_func_0033D310::GuiLobbyScreen_ReturnToOnlineOfflineSelect /* merge_units */
+
 
 
 
@@ -707,6 +847,7 @@ static inline void merge_flush_func_0033D310(void) {} /* merge_units */
 
 /* merge_units: begin func_0033D360 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
 #pragma cplusplus on
 
@@ -732,6 +873,7 @@ static inline void merge_flush_func_0033D360(void) {} /* merge_units */
 
 /* merge_units: begin func_0033D3A0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 struct Sub3D3A0 { char pad[0x10]; int state; };
 class C3D3A0 {
@@ -755,6 +897,7 @@ static inline void merge_flush_func_0033D3A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033D3F0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit: GuiLobbyScreen.cc. Functions are named by address
@@ -777,13 +920,17 @@ static inline void merge_flush_func_0033D3F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033D430 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma push
 #pragma cplusplus on
 #include "alloc_guard.h"
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+
 
 #pragma cplusplus on
 struct O33D430 { void* vt; };
@@ -795,6 +942,7 @@ extern int D_00532FD8;
 extern void* D_00532FE0;
 #endif /* merge_units */
 #define D_00532FE0 (*(void **)&D_00532FE0) /* merge_units */
+
 
 void* String_Dtor(void* p, short f);
 
@@ -835,6 +983,7 @@ static inline void merge_flush_func_0033D430(void) {} /* merge_units */
 
 /* merge_units: begin func_0033D580 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
@@ -853,6 +1002,7 @@ extern char D_004DE830 []; /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern char D_004E1220;
 #endif /* merge_units */
@@ -862,10 +1012,12 @@ extern char D_004E1220 []; /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern char * D_00532FE0;
 #endif /* merge_units */
 #define D_00532FE0 (*(char **)&D_00532FE0) /* merge_units */
+
 
 
 
@@ -906,6 +1058,7 @@ static inline void merge_flush_func_0033D580(void) {} /* merge_units */
 
 /* merge_units: begin func_0033D6A0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 typedef struct String_0033D6A0 { char* begin; char* end; char* cap; } String_0033D6A0;
 extern "C" {
@@ -916,11 +1069,13 @@ namespace mu_func_0033D6A0 { extern "C" void std_basic_string_char_char_traits_c
 #define std_basic_string_char_char_traits_char_ctor_charP mu_func_0033D6A0::std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* list, String_0033D6A0* s);
 #endif /* merge_units */
 namespace mu_func_0033D6A0 { extern "C" void std_basic_string_char_char_traits_char_assign_basicstringR(void* list, String_0033D6A0* s); } /* merge_units */
 #define std_basic_string_char_char_traits_char_assign_basicstringR mu_func_0033D6A0::std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
+
 
 
 void* String_Dtor(void* s, short flags);
@@ -967,3 +1122,47 @@ void FormatString(void* self, const char* fmt, const char* a0, const char* a1, c
 static inline void merge_flush_func_0033D6A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0033D6A0 */
+
+/* merge_units: begin func_0033D800 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#pragma mpwc_relax on
+
+
+struct VC0033D800 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(...); };
+extern "C" {
+int FrontEnd_StopSplashThread(...);
+int FrontEnd_StartSplashThread(...);
+int Gui_Manager(...);
+void **Gui_Canvas(...);
+int GuiManager_OpenGui(...);
+char * cDME_GetLobby(...);
+#if 0 /* merge_units */
+extern int D_004FFC04;
+#endif /* merge_units */
+#define D_004FFC04 (*(int*)&D_004FFC04) /* merge_units */
+
+}
+extern "C" void GuiNetJoinMission_OpenMissionSetup(char * arg0) {
+    int temp_s0;
+    void **temp_v0_2;
+    char * temp_v0;
+
+    temp_v0 = cDME_GetLobby();
+    if ((temp_v0 == NULL) || (F_(temp_v0, 0x255C, int) != 5)) {
+        return;
+    }
+    FrontEnd_StartSplashThread(D_004FFC04);
+    temp_s0 = GuiManager_OpenGui(Gui_Manager(), "GuiMissionSetup", "MSNSETUP");
+    FrontEnd_StopSplashThread(D_004FFC04);
+    if (temp_s0 != 0) {
+        F_(arg0, 0x14, unsigned short) = (unsigned short) (F_(arg0, 0x14, unsigned short) & 0xFFFD);
+        temp_v0_2 = Gui_Canvas();
+        ((VC0033D800 *)(temp_v0_2))->v23(temp_s0, 0x14);
+    }
+}
+#undef D_004FFC04 /* merge_units */
+static inline void merge_flush_func_0033D800(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0033D800 */

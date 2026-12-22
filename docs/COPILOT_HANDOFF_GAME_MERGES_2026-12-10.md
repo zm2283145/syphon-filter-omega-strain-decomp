@@ -1,5 +1,9 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GuiLobbyScreen parts joined (claude-merge-7)
+
+SFOGame/Source/GuiLobbyScreen: 4 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.
+
 ## GuiNetContacts parts joined (claude-merge-7)
 
 SFOGame/Source/GuiNetContacts: 9 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

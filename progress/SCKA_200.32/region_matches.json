@@ -13180,6 +13180,20 @@
    "align": 16
   },
   {
+   "region_address": "0x004C6D60",
+   "size": 16,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiNetJoinMission_OpenMissionSetup",
+   "align": 16
+  },
+  {
+   "region_address": "0x004C6D70",
+   "size": 9,
+   "unit": "SFOGame/Source/GuiLobbyScreen",
+   "owner": "GuiNetJoinMission_OpenMissionSetup",
+   "align": 8
+  },
+  {
    "region_address": "0x004C6D88",
    "size": 10,
    "unit": "SFOGame/Source/GuiMissionLobbyScreen",

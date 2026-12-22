@@ -1,6 +1,14 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, fortieth pass (MODLOAD `func_01A14` written and matched; six
+Last updated: 2026-12-22, forty-first pass (three near misses matched: MODLOAD
+`func_02BE0` (61 -> 62 of 69) and THREADMAN `iSetEventFlag` (129 -> 130 of 139); two new
+shared causes (a test on a parameter written at each use instead of a variable, and a
+two-way value written as one conditional expression); SYSMEM `func_00AF8` (16 -> 3
+words), MODLOAD `func_01444` (14 -> 12) and THREADMAN SetEventFlag (87 -> 56) closer but
+not matched; DONGLE CORRECTED: on the disc but not loaded by the retail game, a
+copy-protection leftover of the prototypes; fact 90 corrected; LGAUD.IRX confirmed on
+the retail disc (already in "Audio modules"); the twenty-six other counts unchanged; no
+shared tool changed; see "Forty-first pass"). Fortieth pass (MODLOAD `func_01A14` written and matched; six
 more near misses matched: THREADMAN `func_0583C` and `func_058A0`, MODLOAD `func_01904`,
 LOADCORE `func_011D8`; MODLOAD 59 -> 61 of 69, THREADMAN 127 -> 129 of 139, LOADCORE 39
 -> 40 of 54; DONGLE's compiler identified from its `.comment` section (Metrowerks, "MW
@@ -682,8 +690,14 @@ hand-written source.
   (thirty-seventh pass), as is the entry stub at 0.
 - IOPRP280.IMG and DNAS280.IMG hold the same kernel modules; only CDVDMAN, CDVDFSV and EESYNC
   differ, so those three have a second `DNAS_` copy.
-- DONGLE.IRX is the game's own USB copy-protection key reader (vendor 0x064F, product 0x0BD8, SIF RPC
-  id 0xF111). Its section and symbol names are blanked. `dongle.c` is a complete hand-written version.
+- DONGLE.IRX is a USB copy-protection key reader (vendor 0x064F, product 0x0BD8, SIF RPC id 0xF111)
+  that is on the retail disc (`IRX/DONGLE.IRX`, 4752 bytes) but NOT loaded by the retail game
+  (CORRECTED in the forty-first pass from "the game's own ... key reader"): none of the three
+  retail executables (`orig/SCUS_972.64`, `SCES_520.33`, `SCKA_200.32`) contains the text
+  "dongle" in any case, while both prototypes (`orig/prototypes/SCUS_972.64_earlier_proto.elf`,
+  `SCUS_973.97_early_proto.elf`) name DONGLE.IRX and the earlier one has a `cDongle` class
+  (`Dongle.cc`, `DongleCallback`, "DONGLE INVALID ..."). It is a prototype leftover and is left
+  out of the work (no IDE set-up, no further effort; Zach's decision via the orchestrator). Its section and symbol names are blanked. `dongle.c` is a complete hand-written version.
   CORRECTED in the fortieth pass: the code is optimised (registers, filled call slots) and its
   compiler is named in its `.comment` section: "MW MIPS C Compiler (2.4.1.01)", Metrowerks
   CodeWarrior's IOP compiler; see "Fortieth pass".
@@ -2934,7 +2948,9 @@ except EESYNC):
       the first are taken in the same interrupt. The timer set-up `func_058A0` (clock
       rates, the 30 spare alarm blocks) is matched since the fortieth pass.
 
-90. **DONGLE, the game's USB key reader** [fortieth pass; from the hand-written
+90. **DONGLE, a USB key reader the retail game does not load** [CORRECTED in the
+    forty-first pass: on the disc, but only the prototypes load it (see the DONGLE note
+    under "Other drivers"); the PC port needs nothing of it. Fortieth pass; from the hand-written
     `iop_drivers/DONGLE/dongle.c`, NOT MATCHED (its compiler, Metrowerks CodeWarrior's IOP
     C compiler 2.4.1.01, cannot be run here), read against the disassembly
     `build/iop_drivers/scratch40/dongle.d`; nothing here is byte-verified]:
@@ -2953,9 +2969,9 @@ except EESYNC):
       never cleared, so after the first read every call returns the same 8 bytes.
     - Module start: always stays resident (returns 0), whether or not the driver
       registered.
-    - For the PC port: the EE side sees only this RPC; a replacement can answer every call
-      with the 8 key bytes the game expects (not known from the IOP side: they come from
-      the device).
+    - For the PC port: nothing; the retail executables never load DONGLE.IRX or call RPC
+      0xf111 (forty-first pass). What follows the first line above describes the module
+      only as an archive of the prototype copy protection.
 
 ### Where the twentieth pass stopped
 
@@ -4843,24 +4859,155 @@ ProbeExecutableObject), and all of item 4 (CDVDMAN `func_0AA38`, sceCdInit,
   this pass), the job logs, `v0.log` and the final `verify.log`. The working copies in
   `build/iop_drivers/tmp/t40/` were deleted.
 
+## Forty-first pass (22 December, after midnight)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch41/v0.log`, before any
+change): exactly the twenty-eight handed-over counts (identical lines to
+`scratch40/verify.log`). Snapshot before the first edit: `drivers-20261222-0044.zip`.
+Work order item 1 done (each listed near miss tried within a fixed budget); item 2 tried
+for DNAS280 sceCdReadDiskID only; item 3 not started. The pass stopped at a clean point.
+Final rerun: `build/iop_drivers/scratch41/verify.log`.
+
+| Module | Matched linked | Change |
+|---|---|---|
+| MODLOAD | **62 of 69** (was 61) | `func_02BE0` matched |
+| THREADMAN | **130 of 139** (was 129) | `iSetEventFlag` matched |
+
+The other twenty-six counts are unchanged (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47,
+MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN
+124/142, DNAS280 CDVDMAN 131/150, DNAS280 CDVDFSV 44/50, EESYNC 4/4, DNAS280 EESYNC 4/4,
+ROMDRV 15/15, STDIO 14/15, MSIFRPC 19/21, SYSMEM 17/20, TIMEMANI 29/31, LOADFILE 32/32,
+SIFMAN 32/38, IOMAN 42/45, SYSCLIB 41/47, SIFCMD 43/48, FILEIO 50/52, LOADCORE 40/54).
+
+**Newly matched, and their causes** (two new shared causes, in bold):
+- MODLOAD `func_02BE0` (the reboot-time shutdown calls): **the print test written as
+  `flags & 0x80000000` at both uses, with no variable**; the loop optimiser hoists the
+  second test out of the loop and retail's `move s3,s0` is that hoisted copy. With it,
+  the fortieth pass's cause: the reboot bits read once into a local (`f = lib->flags &
+  6`) before the mode test, and the exports through a local pointer (`ex`, retail's
+  s0 = lib + 20). Forms tried first: `f` alone (51 words), `f` unmasked (50), `ex`
+  alone or with `f` (47-50), a `verbose` variable as s32, assigned inside the first if,
+  or tested directly only at the first use (all 50 words: registers exchanged).
+- THREADMAN `iSetEventFlag`: **the any / all test as one conditional expression**
+  (`ok = (t->wait_mode & 1) ? (e->bits & bits) : ((e->bits & bits) == bits);`), which
+  loads wait_mode before wait_bits and gives retail's registers (evfid's register reused
+  for t). Tried first: the mode in a local (masked or not), the assignment of the wait
+  bits inside each branch (352-368 against 348 bytes).
+
+**Closer, still NOT MATCHED** (installed; each comment says what is left):
+- SYSMEM `func_00AF8`: 16 -> 3 words. An early return for one table, then `while
+  (table->next != 0 && table->next->next != 0)` (the first test is redundant but gives
+  retail's unrotated walk and the reload of table->next after it). Left: retail's two
+  clearing stores go through a copy of the table pointer in v0. Tried for that copy: the
+  pointer copied to a local before or inside the if, the stores in the loop body, the
+  inverted test with returns, the assignment inside the if.
+- MODLOAD `func_01444`: 14 -> 12 words with `p = args` before the -209 test; left:
+  command and args in s7 / s6 exchanged. Tried: both `command == 4 ?` choices as if /
+  else (worse), `arglen + args`, the -209 test as two ifs, the count as a for or by index.
+- THREADMAN SetEventFlag: 87 -> 56 words with the conditional expression above (the
+  registers of evfid, bits and the flag are now retail's). Left: t in a1 (here a0) with
+  the copy to `last` later, and the `CpuResumeIntr; return 0` block placed between the
+  n == 1 and n > 0 blocks. Tried: that block duplicated inside, `n <= 0`, `n == 0`,
+  `else if` (cross-jumping gives the same layout each time).
+
+**Tried this pass, no change** (forms in `scratch41/s1`-`s3`, `tm1`, `sm1`-`sm6`, `ms1`,
+`f1`, `th1`, `th2`, `th5`, `mo1`-`mo5`, `lc1`, `dk1`-`dk3`):
+- STDIO `fdgets` (1 word): the call result in a second variable (`t = fdgetc(fd); c =
+  t`, `c = t = ...`, `t = c = ...`) switched on, `c << 24 >> 24`, the declarations in two
+  other orders, `while (1)` and `do ... while (1)`, a separate variable for the ^V
+  character.
+- TIMEMANI `AllocHardTimer` (5 words, one register): `id = t - timers; id = (id + 1) <<
+  28`, the condition as `continue` tests, a `do` / `while`; a `break` out of the loop
+  with the work after it is 416 against 404 bytes.
+- SYSMEM `func_00060` (10 words): no local for the table, the size masked into `size`
+  first, the compare on the masked argument, `sysmem.calls = 0` first, the compare
+  reversed, `&D_00F93[0]` (10-14 words).
+- MSIFRPC `func_0047C` (3 words, prologue): the call inside the first if, `!entry`;
+  `result` preset with nested ifs is 89 words.
+- FILEIO `func_00328` (260 against 268 bytes): `buffer_max` in a local, `if (r != 0)
+  goto done` with `i = r` or `i = 0`, a `while` loop, the clearing after the loop
+  (256-276 bytes). Retail's loop-entry test compares FreeSysMemory's result with
+  buffer_max, so that compile did not know the result is 0 there; not reproduced.
+- THREADMAN `func_06514` (144 against 152 bytes): the remainder before the quotient with
+  a temporary in the loop (140 bytes), `i = qhi = 0`, `for (i = qhi; ...)` (144), a
+  temporary for the high word (164). Retail reads the first quotient twice (a dead
+  `mflo`) and counts i up; this compiler still reverses the loop.
+- LOADCORE ProbeExecutableObject: a `goto` to the one failure block from the type test,
+  with the type as a conditional expression (512 bytes) or the if chain (504, 102
+  words), the type as a nested conditional (520).
+- DNAS280 sceCdReadDiskID (registers in the key reads; checked through a scratch copy of
+  both folders, `scratch41/vc.sh`): `id[i] = KEYi ^ XOR`, an indexed loop over the key
+  registers, a walking `id++` pointer: 131 of 150 each time.
+- Not tried this pass: MODLOAD `func_0173C`, LOADCORE `func_00030` (224 words of
+  saved-register allocation in a 1608-byte function, beyond a bounded try), THREADMAN
+  `func_05A8C`, SIFMAN's six, SYSCLIB `prnt`, SIFCMD's five, FILEIO `func_00744`, MSIFRPC
+  `sceSifMEntryLoop`, SYSMEM `func_00580`.
+
+### Facts established (see "RPC facts for the port")
+
+Fact 90 CORRECTED: DONGLE is not loaded by the retail game (below). No other fact changed;
+the two matched functions are kernel internals (shutdown calls before a reboot, event
+flags set from an interrupt) whose behaviour facts 88 and 89 already describe.
+
+### Corrections
+
+- DONGLE: "the game's own USB copy-protection key reader" CORRECTED to "on the disc but
+  not loaded by retail; a copy-protection leftover of the prototypes". Checked this pass
+  from the files: the retail ISO (`orig/reference/Syphon Filter - The Omega Strain
+  (USA).iso`, read-only directory walk, `scratch41/isols.py`) has `IRX/DONGLE.IRX` (4752
+  bytes); a case-insensitive search (`scratch41/strs.py`) finds no "dongle" in
+  `orig/SCUS_972.64`, `SCES_520.33` or `SCKA_200.32`; `SCUS_972.64_earlier_proto.elf`
+  has 52 hits (`DONGLE.IRX`, `Dongle.cc`, `cDongle` methods, "DONGLE INVALID <%d : %d>")
+  and `SCUS_973.97_early_proto.elf` one (`DONGLE.IRX`). DONGLE stays out of the work.
+- LGAUD: it has no folder under `iop_drivers/` because it is the LGAUD module of
+  `iop_audio/` (`lg_*.c`; row in "Audio modules": 59 of 129 matched linked). Confirmed
+  this pass: `IRX/LGAUD.IRX` (49237 bytes) is on the retail disc, and all three retail
+  executables name `LGAUD.IRX`, the `lgAud*` calls and `lgdev.irx`. No inventory change
+  was needed.
+- MODLOAD `func_02BE0`'s difference "copies the print flag to s3": the copy is the loop
+  optimiser's hoisted test, not a variable.
+- THREADMAN SetEventFlag's earlier note "Tried: the condition as a ternary": the ternary
+  alone is what matches iSetEventFlag and brings SetEventFlag to 56 words.
+- No change to any function list.
+
+### Not started this pass
+
+Work order item 2 except DNAS280 sceCdReadDiskID (CDVDMAN `func_0AA38`, sceCdInit,
+`func_01E98`, the shared causes across the CDVDMAN and CDVDFSV builds) and all of item 3
+(USBD's 9, MC2_S1's 3, DBCMAN's 2, SIO2D's 1, 989NOMID's 27).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed; `verify_all.sh`
+  unchanged; only the MODLOAD and THREADMAN lines of the final rerun differ from `v0.log`.
+- Snapshots: `drivers-20261222-0044.zip` (before the first edit), `-0107` (after the
+  MODLOAD and THREADMAN installs) and the final one; older ones pruned to the rule.
+- Scratch `build/iop_drivers/scratch41/`: the fortieth pass's helper scripts pointed at
+  scratch41 (`bg.sh`, `t.sh`, `r.sh`, `v.sh`, `d.sh`, `x.sh`, `tv.sh`, `ed.py`, `fd.py`,
+  `cmp.py`), `vc.sh` (DNAS280 CDVDMAN check of a scratch copy), `strs.py` and `isols.py`
+  (the DONGLE / LGAUD checks), `th3.py`, `th4.py`, `threadman.base.c`, the edit specs
+  above and the install specs `moF`, `moG`, `thF`, `smF`, the installed sources before
+  this pass (`modload.orig.c`, `modload.mid.c`, `threadman.orig.c`, `sysmem.orig.c`),
+  `st1.py`, `st2.py`, `sec.md`, `nxt.md` (this file's edits), `v0.log`, `verify.log`.
+  The working copies in `build/iop_drivers/tmp/t41/` were deleted.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch40/verify.log`.
+Counts are matched linked from `scratch41/verify.log`.
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
-| SYSMEM | 17 / 20 | 75 (allocation modes, results) | `func_00060` (10 words), `func_00AF8` (16), `func_00580` (allocator core, block order) |
+| SYSMEM | 17 / 20 | 75 (allocation modes, results) | `func_00060` (10 words), `func_00AF8` (3), `func_00580` (allocator core, block order) |
 | LOADCORE | 40 / 54 | 87 | `func_00030`, `ProbeExecutableObject`, `UnLinkLibraryEntries`, `ApplyElfRelSection` (registers); 10 assembler entries |
 | EESYNC (+ DNAS280) | 4 / 4 (4 / 4) | 74 (reboot handlers; DNAS280 clears EE 0x84000-0xfffff) | - |
 | SYSCLIB | 41 / 47 | 85 | `prnt` (registers); 5 assembler routines |
 | SIFMAN | 32 / 38 | 80, 81 (DMA queue, flags, transfer calls) | `func_00544`, `sceSifSetOneDma` (tag read-back), `sceSifDmaStat`, the three channel transfers (word-count registers) |
 | SIFCMD | 43 / 48 | 83, 84 (commands, RPC packets) | module start (2 words), `func_006E8`, `func_00A74`, `func_00BF0`, `func_00D18` |
-| THREADMAN | 129 / 139 | 87, 89 (thread id, unsupported calls, scheduling, waits, alarms) | 7 written NOT MATCHED: SetEventFlag / iSetEventFlag (registers), GetThreadStackFreeSize (10 words), ipAllocateVpl, `func_05A8C`, `func_064D8`, `func_06514`; 3 assembler |
+| THREADMAN | 130 / 139 | 87, 89 (thread id, unsupported calls, scheduling, waits, alarms) | 6 written NOT MATCHED: SetEventFlag (56 words: one register, block order), GetThreadStackFreeSize (10 words), ipAllocateVpl, `func_05A8C`, `func_064D8`, `func_06514`; 3 assembler |
 | TIMEMANI | 29 / 31 | 79 | `AllocHardTimer` (1 register); the -1 stub (assembler) |
-| MODLOAD | 61 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 7 written NOT MATCHED (`func_01188`, `func_01444`, `func_0173C`, `func_025E8`, `func_026F0`, `func_02BE0`, `func_02CDC`); `func_02E60` assembler |
+| MODLOAD | 62 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 6 written NOT MATCHED (`func_01188`, `func_01444` (12 words, two registers), `func_0173C`, `func_025E8`, `func_026F0`, `func_02CDC`); `func_02E60` assembler |
 | IOMAN | 42 / 45 | 82 | module start, `io_lseek` (1 word), `io_lseek64` |
 | ROMDRV | 15 / 15 | 76 | - |
 | STDIO | 14 / 15 | 77 | `fdgets` (1 word) |
@@ -4921,6 +5068,18 @@ yet. LGAUD is different: its delay slots do show assembler swaps, so it was not 
 
 ## Next step
 
+Counts after the forty-first pass (`build/iop_drivers/scratch41/verify.log`): MODLOAD
+**62/69**, THREADMAN **130/139**, the twenty-six others unchanged. DONGLE is out of the
+work (prototype leftover, not loaded by retail). Next, in order:
+1. Work order item 2: CDVDMAN `func_0AA38` (try the forty-first pass's two causes: a
+   value tested where it is used rather than through a variable, two-way values as one
+   conditional expression; then the fortieth pass's), sceCdInit, `func_01E98`; the CDVDFSV
+   builds' `func_02A10`, `func_02760`, `func_02568`, `func_03938`.
+2. Work order item 3: USBD's 9, MC2_S1's 3, DBCMAN's 2, SIO2D's 1, 989NOMID's 27.
+3. Kernel near misses not tried this pass: SIFMAN's six, SYSCLIB `prnt`, SIFCMD's five,
+   FILEIO `func_00744`, MSIFRPC `sceSifMEntryLoop`, MODLOAD `func_0173C`, THREADMAN
+   `func_05A8C`; the conditional-expression cause on any if / else that assigns one
+   variable (it matched iSetEventFlag).
 Counts after the fortieth pass (`build/iop_drivers/scratch40/verify.log`): MODLOAD
 **61/69**, THREADMAN **129/139**, LOADCORE **40/54**, the twenty-five others unchanged.
 Next, in order:
@@ -4930,7 +5089,8 @@ Next, in order:
    found this pass (an indexed loop for a walking pointer, a plain `for` for a
    `do` / `while`, struct fields read into locals once, a decrement before the reload).
 2. CDVDMAN `func_0AA38`, sceCdInit, `func_01E98`, DNAS280 sceCdReadDiskID, USBD's 9.
-3. DONGLE needs a decision from Zach: whether to set up the CodeWarrior IDE's IOP
+3. (Superseded in the forty-first pass: DONGLE is not loaded by retail and is left out.)
+   DONGLE needs a decision from Zach: whether to set up the CodeWarrior IDE's IOP
    compiler plug-in (`cw_builds\CodeWarrior\bin\plugins\Compiler\ccps2iop_mips.dll`,
    which writes retail's `.comment` string) for command-line builds. Without it DONGLE
    can only stay a reading.

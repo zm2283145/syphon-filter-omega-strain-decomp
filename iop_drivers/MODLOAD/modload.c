@@ -1053,8 +1053,10 @@ s32 func_01188(Module *m, const char *name, s32 arglen, const char *args, s32 *r
    itself. State 4 (other) or 5 (self) during the call; afterwards bit 0-1 of the result:
    1 stopped (state 6 or 7), 0 still running (state 3, -209), 2 or 3 removable resident
    (0x13, -209). */
-/* NOT MATCHED (14 words): command and args swap registers (retail s6 / s7), and p = args
-   is scheduled into the delay slot of the -209 test in retail. */
+/* NOT MATCHED (12 words; was 14): command and args swap registers (retail s7 / s6); the
+   rest is retail's since "p = args" is written before the -209 test (forty-first pass).
+   Tried without a change of the swap: the two "command == 4 ?" choices as if / else
+   (worse), "arglen + args", the -209 test as two ifs, the argument count as a for. */
 s32 func_01444(Module *m, s32 command, s32 caller, s32 arglen, const char *args, s32 *result)
 {
     void *gp;
@@ -1078,10 +1080,10 @@ s32 func_01444(Module *m, s32 command, s32 caller, s32 arglen, const char *args,
     }
     if ((m->newflags & 0x10) == 0)
         return -211;
+    p = args;
     if (command == 4 && caller == m->id)
         return -209;
     argc = 1;
-    p = args;
     while (p < args + arglen) {
         p += strlen(p) + 1;
         argc++;
@@ -1788,29 +1790,34 @@ void func_02BC0(char *d, const char *s)
 /* 0x02be0: before a reboot: calls export 2 (the "shutdown" entry) of each library that
    has exports 0-2, at mode 0 the libraries whose reboot bits (flags & 6) are not 2, at
    mode 2 those whose bits are not 0. Bit 31 of flags prints msg and each library. */
-/* NOT MATCHED (four words longer): retail keeps the library in a1 and the export pointer
-   in s0 (lib + 20), loads flags once before the mode test and copies the print flag to
-   s3; the tests and calls are the same. */
+/* Matched in the forty-first pass. What matches: the reboot bits read once into a local
+   before the mode test, the exports through a local pointer (retail's s0 = lib + 20), and
+   the print test written as "flags & 0x80000000" at both uses (no variable): the loop
+   optimiser hoists the second test and retail's "move s3,s0" is that hoisted copy. A
+   "verbose" variable gives the same tests with the registers exchanged (four words longer). */
 void func_02BE0(const char *msg, u32 flags, s32 mode)
 {
-    u32 verbose = flags & 0x80000000;
     Library *lib;
     Library *next;
+    u32 f;
+    u32 *ex;
 
-    if (verbose)
+    if (flags & 0x80000000)
         Kprintf(msg);
     for (lib = (Library *)GetLibraryEntryTable()->let_next; lib != 0; lib = next) {
         next = lib->next;
+        f = lib->flags & 6;
         if (mode == 2) {
-            if ((lib->flags & 6) == 0)
+            if (f == 0)
                 continue;
-        } else if ((lib->flags & 6) == 2) {
+        } else if (f == 2) {
             continue;
         }
-        if (lib->exports[0] != 0 && (&lib->exports[0])[1] != 0 && (&lib->exports[0])[2] != 0) {
-            if (verbose)
-                Kprintf("  %.8s %x \n", lib->name, (&lib->exports[0])[2]);
-            ((void (*)(s32))(&lib->exports[0])[2])(0);
+        ex = (u32 *)&lib->exports[0];
+        if (ex[0] != 0 && ex[1] != 0 && ex[2] != 0) {
+            if (flags & 0x80000000)
+                Kprintf("  %.8s %x \n", lib->name, ex[2]);
+            ((void (*)(s32))ex[2])(0);
         }
     }
 }

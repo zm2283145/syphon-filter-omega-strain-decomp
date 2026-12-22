@@ -1802,11 +1802,15 @@ s32 DeleteEventFlag(s32 evfid)
 
 /* 0x02f78, thevent export 6: wakes every waiter whose condition holds, in queue order;
    one woken thread may run at once (func_005D8), more ask for a new choice. */
-/* NOT MATCHED (484 against 472 bytes): register allocation; retail keeps evfid in s1,
-   bits in s0 and the flag in s2 (here s0 / s2 / s1). Tried: the condition as a ternary, as
-   if / else and as retail's "ok = bits & wb; if (!any) ok = ok == wb"; the wait bits in
-   their own variable and in the argument's variable (kept: it gives retail's extra saved
-   register). */
+/* NOT MATCHED (480 against 472 bytes, 56 words; was 484 and 87 words before the
+   forty-first pass): with the any / all test as one conditional expression (what matches
+   iSetEventFlag) the registers of evfid, bits and the flag are now retail's; what is left:
+   retail holds t in a1 (here a0) and copies it to "last" after the waiting count's load,
+   and places the "CpuResumeIntr; return 0" block between the n == 1 block and the n > 0
+   block (bgtz), where this source puts it at the end (blez). Tried in the forty-first
+   pass, no change (cross-jumping gives the same layout): the n > 0 block with its own
+   CpuResumeIntr / return, "if (n <= 0)", "if (n == 0)", "else if (n > 0)". Tried before:
+   the condition as if / else, the wait bits in their own variable. */
 s32 SetEventFlag(s32 evfid, u32 bits)
 {
     u32 ok;
@@ -1836,9 +1840,7 @@ s32 SetEventFlag(s32 evfid, u32 bits)
             t = (Thread *)p;
             p = p->next;
             bits = t->wait_bits;   /* the argument's variable reused, as retail */
-            ok = e->bits & bits;
-            if (!(t->wait_mode & 1))
-                ok = ok == bits;
+            ok = (t->wait_mode & 1) ? (e->bits & bits) : ((e->bits & bits) == bits);
             if (ok) {
                 res = (u32 *)t->context->v0;
                 t->context->v0 = 0;
@@ -1868,7 +1870,10 @@ s32 SetEventFlag(s32 evfid, u32 bits)
 }
 
 /* 0x03150, thevent export 7. */
-/* NOT MATCHED (352 against 348 bytes): as SetEventFlag (the same register choice). */
+/* Matched in the forty-first pass: the any / all test written as one conditional
+   expression (retail loads wait_mode before wait_bits, and evfid's register is reused
+   for t). The thirty-ninth pass's "ok = e->bits & bits; if (!any) ok = ok == bits" form
+   was 352 bytes against 348 with the saved registers exchanged. */
 s32 iSetEventFlag(s32 evfid, u32 bits)
 {
     u32 ok;
@@ -1893,9 +1898,7 @@ s32 iSetEventFlag(s32 evfid, u32 bits)
             t = (Thread *)p;
             p = p->next;
             bits = t->wait_bits;   /* the argument's variable reused, as retail */
-            ok = e->bits & bits;
-            if (!(t->wait_mode & 1))
-                ok = ok == bits;
+            ok = (t->wait_mode & 1) ? (e->bits & bits) : ((e->bits & bits) == bits);
             if (ok) {
                 res = (u32 *)t->context->v0;
                 t->context->v0 = 0;

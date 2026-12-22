@@ -1,1 +1,1 @@
-linked check IOPRP280/MODLOAD: 61 of 69 functions (9336 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 3848 bytes of retail filler; strings 15 ok / 0 bad / 0 not referenced by code; jump tables 1 ok / 0 bad
+linked check IOPRP280/MODLOAD: 62 of 69 functions (9588 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 3596 bytes of retail filler; strings 16 ok / 0 bad / 0 not referenced by code; jump tables 1 ok / 0 bad

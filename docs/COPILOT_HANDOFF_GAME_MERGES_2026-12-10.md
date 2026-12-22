@@ -1,5 +1,16 @@
 # Game source consolidation handoff · December 10, 2026
 
+## GuiSlideShow in fewer files after declaration fixes (claude-merge-7)
+
+GuiSlideShow_NextSlide calls GuiSlideShow_UpdateCurrentSlide with one argument in the
+Korean build and with two (the slide direction too) in the US and PAL builds. The
+two-argument prototype was a merge_units namespace view that round 194 had moved into
+the non-Korean branch by hand; a re-merge regenerates such views unconditionally, which
+broke the Korean build. The prototype is now written in the source, in its own
+namespace inside the non-Korean branch, and called by that name (the same call the view
+made). The region hunks of the joined file were rebuilt from its region views
+(build/agents/tools_1221/rx_rebuild.py).
+
 ## xlib in fewer files after declaration fixes (claude-merge-7)
 
 xlib_3.c declared the PAL word D_pal_00544440 (Korean KOR_00550F60) as an int, while

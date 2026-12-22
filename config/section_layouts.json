@@ -2200,15 +2200,6 @@
       "@14"
     ]
   },
-  "SFOGame/Source/GuiSlideShow": {
-    "merge_data/d_004B8788": [
-      "@372"
-    ],
-    "merge_data/d_004B8910": [
-      "D_004B8910",
-      "@14"
-    ]
-  },
   "SFOGame/Source/netBackpackMsg": {
     "merge_data/d_004A9350": [
       "@186"
@@ -4730,6 +4721,22 @@
     ],
     "merge_data/d_004BC2A8": [
       "D_004BC2A8"
+    ]
+  },
+  "SFOGame/Source/GuiSlideShow": {
+    "merge_data/d_004B8788": [
+      "@372"
+    ],
+    "merge_data/d_004B87A0": [
+      "D_004B87A0",
+      "D_004B87C0"
+    ],
+    "merge_data/d_004B87E0": [
+      "D_004B87E0"
+    ],
+    "merge_data/d_004B8910": [
+      "D_004B8910",
+      "@14"
     ]
   }
 }

@@ -122,6 +122,7 @@
 | SFOGame_Source_gameCamera (3) | 268 | 206 | 62 | 491 | 223 |
 | Libs_SFOLib_Source_ska | 268 | 206 | 62 | 488 | 220 |
 | Libs_SFOLib_Source_xlib | 268 | 206 | 62 | 487 | 219 |
+| SFOGame_Source_GuiSlideShow | 268 | 207 | 61 | 480 | 212 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -129,13 +130,13 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 ## Newly in one source file
 
-`fstream`, `gameobj`, `GenInfoObject`, `globalization`, `guiCanvas`, `guiInterfaceDecorator`, `guiTextListWidget`, `joystick`, `lights`, `mem`, `scriptBase`, `shadows`, `specfx`, `vu0man`, `xdrawprim`, `SFOLobby_Lobby`, `SFOLobby_Main`, `GuiMissionStatList`, `AgentData`, `backpack`, `bullet`, `frontCharacter`, `gameCanvas`, `gameSound`, `Generator`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentCreate`, `GuiAgentInfo`, `GuiAgentLoad`, `GuiAgentModify`, `GuiCommandCenter`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiEquipmentModify`, `GuiEquipmentSetup`, `GuiGameOptions`, `GuiKeyboard`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionList`, `GuiMissionLobbyScreen`, `GuiMissionSetup`, `GuiMissionStatistics`, `GuiNetAgencyCell`, `GuiNetContacts`, `GuiNetJoinMission`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineConnect`, `GuiOnlineOfflineSelect`, `GuiOnlineOptions`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `GuiSubTitleDisplay`, `GuiTitleScreen`, `GuiWeaponDisplay`, `hud`, `hud_netlobby`, `hud_weapon`, `inventory`, `Loader`, `machine`, `map`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `NetNPC`, `pickup_menu`, `playerCamera`, `tank`, `targetManager`, `taser`, `message`, `GuiSaveAgentWidget`, `GuiEndGameStatistics`, `guiMLTextWidget`, `humanLadder`, `gameCanvas`, `NetMsgThrottle`, `WeaponVisChangeMsg`, `playerControls`, `guiManager`, `DME`, `materialProperties`, `gameConsole`, `mp_vobuf`, `NetLabelMsg`, `GuiEndGameStatistics`, `SFOLobby_Mission`, `SFOLobby_Account`, `NetObjectMgr`, `character`, `GuiNetContacts`, `GuiLobbyScreen`.
+`fstream`, `gameobj`, `GenInfoObject`, `globalization`, `guiCanvas`, `guiInterfaceDecorator`, `guiTextListWidget`, `joystick`, `lights`, `mem`, `scriptBase`, `shadows`, `specfx`, `vu0man`, `xdrawprim`, `SFOLobby_Lobby`, `SFOLobby_Main`, `GuiMissionStatList`, `AgentData`, `backpack`, `bullet`, `frontCharacter`, `gameCanvas`, `gameSound`, `Generator`, `grenade`, `GuiAccountLogin`, `GuiAchievementScreen`, `GuiAgentCreate`, `GuiAgentInfo`, `GuiAgentLoad`, `GuiAgentModify`, `GuiCommandCenter`, `GuiEndGameObjectives`, `GuiEndGameStatistics`, `GuiEquipmentModify`, `GuiEquipmentSetup`, `GuiGameOptions`, `GuiKeyboard`, `GuiLobbyScreen`, `GuiMessageBox`, `GuiMissionList`, `GuiMissionLobbyScreen`, `GuiMissionSetup`, `GuiMissionStatistics`, `GuiNetAgencyCell`, `GuiNetContacts`, `GuiNetJoinMission`, `GuiNetMessages`, `GuiObjectives`, `GuiOnlineConnect`, `GuiOnlineOfflineSelect`, `GuiOnlineOptions`, `GuiPersonnelMenu`, `GuiRatings`, `GuiSlideShow`, `GuiSubTitleDisplay`, `GuiTitleScreen`, `GuiWeaponDisplay`, `hud`, `hud_netlobby`, `hud_weapon`, `inventory`, `Loader`, `machine`, `map`, `netBackpackMsg`, `NetCopyMsg`, `NetMsg`, `NetNPC`, `pickup_menu`, `playerCamera`, `tank`, `targetManager`, `taser`, `message`, `GuiSaveAgentWidget`, `GuiEndGameStatistics`, `guiMLTextWidget`, `humanLadder`, `gameCanvas`, `NetMsgThrottle`, `WeaponVisChangeMsg`, `playerControls`, `guiManager`, `DME`, `materialProperties`, `gameConsole`, `mp_vobuf`, `NetLabelMsg`, `GuiEndGameStatistics`, `SFOLobby_Mission`, `SFOLobby_Account`, `NetObjectMgr`, `character`, `GuiNetContacts`, `GuiLobbyScreen`, `GuiSlideShow`.
 
 ## By source area
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 115 | 37 | 316 |
+| SFOGame | 116 | 36 | 309 |
 | SFOLib | 77 | 23 | 152 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
@@ -144,11 +145,11 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 | Current source files per module | Number of modules |
 | --- | ---: |
-| 1 | 206 |
+| 1 | 207 |
 | 2 | 24 |
 | 3 | 15 |
 | 4–5 | 11 |
-| 6–9 | 7 |
+| 6–9 | 6 |
 | 10 or more | 5 |
 
 ## Still split
@@ -162,7 +163,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GameGOBJ` | 17 | 10 |
 | `Libs/SFOLib/Source/ska` | 18 | 8 |
 | `SFOGame/Source/gameCamera` | 7 | 8 |
-| `SFOGame/Source/GuiSlideShow` | 2 | 8 |
 | `SFOGame/Source/scriptUtils` | 12 | 8 |
 | `SFOGame/Source/humanIk` | 14 | 7 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 7 |
@@ -369,6 +369,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `SFOGame/Source/GuiRanks` | 1 | `src/SFOGame/Source/GuiRanks.c` |
 | `SFOGame/Source/GuiRatings` | 2 | `src/SFOGame/Source/GuiRatings.c` |
 | `SFOGame/Source/GuiSaveAgentWidget` | 3 | `src/SFOGame/Source/GuiSaveAgentWidget.c` |
+| `SFOGame/Source/GuiSlideShow` | 2 | `src/SFOGame/Source/GuiSlideShow.c` |
 | `SFOGame/Source/GuiSubTitleDisplay` | 4 | `src/SFOGame/Source/GuiSubTitleDisplay.c` |
 | `SFOGame/Source/GuiTitleScreen` | 2 | `src/SFOGame/Source/GuiTitleScreen.c` |
 | `SFOGame/Source/GuiWeaponDisplay` | 3 | `src/SFOGame/Source/GuiWeaponDisplay.c` |
@@ -717,17 +718,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 - `src/SFOGame/Source/GuiScoresEquip.c`
 - `src/SFOGame/Source/GuiScoresEquip_2.c`
 - `src/SFOGame/Source/GuiScoresEquip_3.c`
-
-### SFOGame/Source/GuiSlideShow
-
-- `src/SFOGame/Source/GuiSlideShow.c`
-- `src/SFOGame/Source/GuiSlideShow/func_00328830.c`
-- `src/SFOGame/Source/GuiSlideShow/func_00328890.c`
-- `src/SFOGame/Source/GuiSlideShow/func_00328910.c`
-- `src/SFOGame/Source/GuiSlideShow/func_00328E00.c`
-- `src/SFOGame/Source/GuiSlideShow/func_00328E90.c`
-- `src/SFOGame/Source/GuiSlideShow/func_003291D0.c`
-- `src/SFOGame/Source/GuiSlideShow_2.c`
 
 ### SFOGame/Source/GuiStartMenu
 

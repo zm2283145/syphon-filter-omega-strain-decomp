@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiSlideShow: 32 files, 00326DA0-00327890
+ * SFOGame/Source/GuiSlideShow: 40 files, 00326DA0-003292C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -52,6 +52,7 @@ extern G6DE0* D_004FFC04;
 extern char D_004FFC04 []; /* merge_units */
 #define D_004FFC04 (*(G6DE0 **)&D_004FFC04) /* merge_units */
 
+
 extern char g_Game[];
 extern char D_004B8748[];
 extern char D_004B8758[];
@@ -65,10 +66,12 @@ int GuiSlideShow_AddSlide(Menu6DE0*, int, char*, int, char*);
 #endif /* merge_units */
 int GuiSlideShow_AddSlide(); /* merge_units */
 
+
 #if 0 /* merge_units */
 void GuiSlideShow_AddSection(Menu6DE0*, int);
 #endif /* merge_units */
 int GuiSlideShow_AddSection(); /* merge_units */
+
 
 void std_vector_deleter_Section_clear(void*);
 int cAgentData_HasZeusItem(int, int, int, int);
@@ -81,6 +84,7 @@ typedef struct A6DE0 { int x0; int n; Grp6DE0* d; } A6DE0;
 static inline Grp6DE0* GAt6DE0(A6DE0* a, unsigned int i) { return &a->d[i]; }
 #define GRP6DE0(m, i) GAt6DE0((A6DE0*)(m)->list, i)
 #else
+
 #undef GRP6DE0 /* merge_units */
 #define GRP6DE0(m, i) G(m, i)
 #endif
@@ -161,6 +165,7 @@ extern char g_Game []; /* merge_units */
 
 
 
+
 extern char D_004DADF0[];
 
 #if 0 /* merge_units */
@@ -169,10 +174,12 @@ extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int);
 void cStopSoundMsg_ctor_cSndFxR_bool(void*, void*, int); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */
+
 
 
 extern void* cFileMan_dtor(void*, short);
@@ -223,6 +230,7 @@ extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_327120* msg, void* act
 #endif /* merge_units */
 
 
+
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
 extern void* cFileMan_dtor(void* part, short flags);
 
@@ -235,6 +243,7 @@ extern void cSndFx_SetSndFx(void* action, int kind, char* voice, int a, int b);
 extern void SoundMsg_WrapAction(SoundMsg_327120* msg, void* action);
 #endif /* merge_units */
 void SoundMsg_WrapAction(void*, void*); /* merge_units */
+
 
 
 
@@ -289,16 +298,13 @@ static inline void merge_flush_cPlaySoundMsg_dtor_327220(void) {} /* merge_units
 #pragma cplusplus on
 typedef struct G_3272B0 { char pad[0x10]; int n; char pad14[8]; int sel; } G_3272B0;
 typedef struct S_3272B0 { char pad[0x4C]; int count; G_3272B0* groups; int pad54; int cur; } S_3272B0;
-#if 0 /* merge_units */
-extern "C" void GuiSlideShow_UpdateCurrentSlide(S_3272B0* o, int dir);
-#endif /* merge_units */
-struct T27890; /* merge_units */
-extern "C" void GuiSlideShow_UpdateCurrentSlide(T27890* self); /* merge_units */
+struct T27890;
+extern "C" void GuiSlideShow_UpdateCurrentSlide(T27890* self);
 #if REGION_KOR
 static inline G_3272B0** GroupsPtr(S_3272B0* o) { return &o->groups; }
 #else
-namespace mu_func_003272B0 { extern "C" void GuiSlideShow_UpdateCurrentSlide(S_3272B0* o, int dir); } /* merge_units */
-#define GuiSlideShow_UpdateCurrentSlide mu_func_003272B0::GuiSlideShow_UpdateCurrentSlide /* merge_units */
+/* the US and PAL builds pass the slide direction as a second argument */
+namespace slide_dir { extern "C" void GuiSlideShow_UpdateCurrentSlide(S_3272B0* o, int dir); }
 #endif
 
 static inline G_3272B0* At_3272B0(G_3272B0** gp, int i) { return &(*gp)[i]; }
@@ -386,7 +392,7 @@ extern "C" bool GuiSlideShow_NextSlide(S_3272B0* o, int dir)
 #if REGION_KOR
     GuiSlideShow_UpdateCurrentSlide((T27890*)o);
 #else
-    GuiSlideShow_UpdateCurrentSlide(o, dir);
+    slide_dir::GuiSlideShow_UpdateCurrentSlide(o, dir);
 #endif
     {
         bool r = 1;
@@ -395,7 +401,6 @@ extern "C" bool GuiSlideShow_NextSlide(S_3272B0* o, int dir)
     }
 }
 #pragma pop
-#undef GuiSlideShow_UpdateCurrentSlide /* merge_units */
 static inline void merge_flush_func_003272B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003272B0 */
@@ -418,9 +423,11 @@ extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_327530* msg, void* act
 
 
 
+
 #if 0 /* merge_units */
 extern void SoundMsg_WrapAction(SoundMsg_327530* msg, void* action);
 #endif /* merge_units */
+
 
 
 
@@ -506,9 +513,11 @@ typedef struct T27890 { char pad[0x4C]; int count; E27890* items; char p54[4]; i
 extern void GuiSlideShow_SetCurrentSlide(T27890* self, int idx, int arg);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void GuiSlideShow_NextSlide(T27890* self, int flag);
 #endif /* merge_units */
+
 
 
 
@@ -574,6 +583,7 @@ namespace mu_func_00327960 { extern "C" int GuiSlideShow_NextSlide(T27960* self,
 
 
 
+
 extern "C" int Gui_Canvas(void);
 extern "C" int Gui_Manager(void);
 extern "C" void GuiWidget_SendMessage(T27960* self, int v, int f, int a, int b);
@@ -582,6 +592,7 @@ extern "C" int std_basic_string_char_char_traits_char_c_str(void* s);
 #endif /* merge_units */
 namespace mu_func_00327960 { extern "C" int std_basic_string_char_char_traits_char_c_str(void* s); } /* merge_units */
 #define std_basic_string_char_char_traits_char_c_str mu_func_00327960::std_basic_string_char_char_traits_char_c_str /* merge_units */
+
 
 extern "C" int GuiManager_OpenGui(int a, int b, int c);
 extern "C" void GuiCanvas_Transition(int a, T27960* self, int b);
@@ -703,10 +714,12 @@ void std_basic_string_char_char_traits_char_ctor_charP(void*, void*); /* merge_u
 
 
 
+
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String*, String*);
 #endif /* merge_units */
 void std_basic_string_char_char_traits_char_assign_basicstringR(void*, void*); /* merge_units */
+
 
 
 
@@ -752,9 +765,11 @@ extern void GuiWidget_onSleep(Screen* self);
 extern void cStopSoundMsg_ctor_cSndFxR_bool(Event* e, void* src, int a2);
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Event* e, const char* name, int enable);
 #endif /* merge_units */
+
 
 
 extern void* cFileMan_dtor(void* s, short flags);
@@ -797,6 +812,7 @@ extern void* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
+
 extern char* D_00491560;
 extern char* D_00491568;
 extern void GuiWidget_onWake(S327D90* self);
@@ -808,10 +824,12 @@ extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self);
 
 
 
+
 #if 0 /* merge_units */
 extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name);
 #endif /* merge_units */
 void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
+
 
 
 
@@ -927,6 +945,7 @@ namespace mu_func_00327FD0 { extern "C" W327FD0* GuiWidget_FindChild_charP(S327F
 
 
 
+
 void GuiTextWidget_SetDisableWrap(W327FD0* w, int a);
 }
 extern "C" void GuiSlideShow_onAdd(S327FD0* self)
@@ -968,16 +987,30 @@ void std_basic_string_char_char_traits_char_ctor_charP(Str_328140* s, char* c);
 
 
 
+
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s);
 #endif /* merge_units */
 
 
 
+
 void* String_Dtor(void* s, short f);
 
 
+#if 0 /* merge_units */
 void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct V_3292C0; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct E_3292C0; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_imp_Slide_insert(struct V_3292C0* v, struct E_3292C0* pos, unsigned int n, const struct E_3292C0* value); /* merge_units */
+
 
 static inline void CtorE_328140(E_328140* e)
 {
@@ -995,7 +1028,7 @@ static inline G_328140* At_328140(O_328140* self, int i)
 }
 
 int GuiSlideShow_AddSlide(O_328140* o, int idx, char* name, int val, char* desc)
-{ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_328140* s, char* c); extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s); /* merge_units */
+{ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_328140* s, char* c); extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s); extern void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e); /* merge_units */
     G_328140* g = At_328140(o, idx);
     if (g == 0) return -1;
     {
@@ -1060,6 +1093,7 @@ void cArray_Slide_ctor(void* s);
 struct OwnedRel; struct OwnedRel * cArray_Slide_ctor(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(Str_328310* s, char* c);
 #endif /* merge_units */
@@ -1067,9 +1101,11 @@ void std_basic_string_char_char_traits_char_ctor_charP(Str_328310* s, char* c);
 
 
 
+
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s);
 #endif /* merge_units */
+
 
 
 
@@ -1083,11 +1119,9 @@ void* std_vector_deleter_Slide_dtor(void* self, short deleteFlag); /* merge_unit
 
 
 
+
 int GuiSlideShow_AddSection(O_328310* o, char* s)
-{
-    extern void std_basic_string_char_char_traits_char_ctor_charP(Str_328310* s, char* c); /* merge_units */
-    extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s); /* merge_units */
-    extern void std_vector_deleter_Slide_dtor(void* s, short f); /* merge_units */
+{ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_328310* s, char* c); extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, Str_328310* s); extern void std_vector_deleter_Slide_dtor(void* s, short f); /* merge_units */
     E_328310 e;
     Str_328310 t;
     int r;
@@ -1258,6 +1292,7 @@ Rel * std_vector_Section_ctor(); /* merge_units */
 
 
 
+
 extern void std_vector_deleter_Section_clear(void* p);
 
 
@@ -1332,3 +1367,245 @@ Rel* std_vector_Section_ctor(Rel* r) {
 static inline void merge_flush_func_00328810(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00328810 */
+
+/* merge_units: begin func_00328830 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+namespace mu_func_00328830 { /* merge_units */
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_Section_dtor, std_vector_deleter_Section_dtor)
+} /* merge_units */
+#define std_vector_imp_Section_dtor mu_func_00328830::std_vector_imp_Section_dtor /* merge_units */
+#define std_vector_deleter_Section_dtor mu_func_00328830::std_vector_deleter_Section_dtor /* merge_units */
+#undef std_vector_imp_Section_dtor /* merge_units */
+#undef std_vector_deleter_Section_dtor /* merge_units */
+static inline void merge_flush_func_00328830(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00328830 */
+
+/* merge_units: begin func_00328890 */
+#pragma push /* merge_units */
+/* Empty tag object passed by value (an allocator in the original C++). */
+typedef struct Tag {
+    signed char unused;
+} Tag;
+
+extern int strlen(const char*);
+extern void std_basic_string_char_char_traits_char_reserve(String*, int);
+extern void std_basic_string_char_char_traits_char_do_replace(String*, int, int, const char*, const char*, Tag);
+
+/* Constructs a string from a C string. */
+String* String_CtorCStr_328890(String* self, const char* text) {
+    Tag tag;
+    int len;
+    self->a = 0;
+    self->b = 0;
+    self->c = 0;
+    len = strlen(text);
+    std_basic_string_char_char_traits_char_reserve(self, len);
+    std_basic_string_char_char_traits_char_do_replace(self, 0, 0, text, text + len, tag);
+    return self;
+}
+static inline void merge_flush_func_00328890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00328890 */
+
+/* merge_units: begin func_00328910 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_replace_range.h"
+
+extern "C" { char D_004B87A0[] = "basic_string: out_of_range"; }
+extern "C" { char D_004B87C0[] = "basic_string: length_error"; }
+DEFINE_STRING_REPLACE_RANGE(String_Replace_328910, D_004B87A0, D_004B87C0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00491570, D_00491578, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+static inline void merge_flush_func_00328910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00328910 */
+
+/* merge_units: begin func_00328E00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "short_string_assign.h"
+
+/* Assign one string to another. */
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_17)
+static inline void merge_flush_func_00328E00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00328E00 */
+
+/* merge_units: begin func_00328E90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_reserve.h"
+
+extern "C" { char D_004B87E0[] = "basic_string::reserve length_error"; }
+DEFINE_STRING_RESERVE(String_Reserve_328E90, D_004B87E0, D_0049ADE0, 0x5C, D_0049AE90, 0x64)
+static inline void merge_flush_func_00328E90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00328E90 */
+
+/* merge_units: begin func_003291D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "stream_string_dtor.h"
+
+/* Destroy a string holder: free heap storage, optionally delete. */
+DEFINE_STREAM_STRING_DTOR(String_Dtor_3291D0)
+static inline void merge_flush_func_003291D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003291D0 */
+
+/* merge_units: begin func_003292C0 */
+#pragma push /* merge_units */
+/* std_vector_imp_Slide_insert: vector<T>::insert(pos, n, value) for a 0x2C-byte element holding two strings
+ * (copy-constructed by std_basic_string_char_char_traits_char_ctor_basicstringR); same shape as std_vector_imp_GuiAnimationTrack_insert. */
+#pragma cplusplus on
+#include "tstr_types.h"
+
+struct E_3292C0 { char s[0xC]; int x0C; char t[0xC]; unsigned char x1C; int x20; int x24; int x28; };
+struct V_3292C0 { unsigned int cap; unsigned int count; E_3292C0* data; };
+extern "C" {
+extern char D_004B8810[];
+extern char D_004B88C0[];
+void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const void* s);
+E_3292C0* std_copy_backward_Slide_copy_backward(E_3292C0* first, E_3292C0* last, E_3292C0* result);
+void std_fill_n_Slide_int_fill_n(E_3292C0* p, unsigned int n, const E_3292C0* v);
+#if 0 /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_26(V_3292C0* a, V_3292C0* b);
+#endif /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_26(PtrVec* a, PtrVec* b); /* merge_units */
+namespace mu_func_003292C0 { extern "C" void std_swap_vectordeleterR_vectordeleterR_26(V_3292C0* a, V_3292C0* b); } /* merge_units */
+#define std_swap_vectordeleterR_vectordeleterR_26 mu_func_003292C0::std_swap_vectordeleterR_vectordeleterR_26 /* merge_units */
+
+
+#if 0 /* merge_units */
+void std_vector_deleter_Slide_dtor(void* v, short f);
+#endif /* merge_units */
+namespace mu_func_003292C0 { extern "C" void std_vector_deleter_Slide_dtor(void* v, short f); } /* merge_units */
+#define std_vector_deleter_Slide_dtor mu_func_003292C0::std_vector_deleter_Slide_dtor /* merge_units */
+
+}
+
+static inline void construct(E_3292C0* p, const E_3292C0* s)
+{
+    if (p) {
+        std_basic_string_char_char_traits_char_ctor_basicstringR(p, s);
+        p->x0C = s->x0C;
+        std_basic_string_char_char_traits_char_ctor_basicstringR(p->t, s->t);
+        p->x1C = s->x1C;
+        p->x20 = s->x20;
+        p->x24 = s->x24;
+        p->x28 = s->x28;
+    }
+}
+
+#define T E_3292C0
+namespace mu_func_003292C0 { extern "C" /* merge_units */
+void std_vector_imp_Slide_insert(V_3292C0* v, T* pos, unsigned int n, const T* value)
+{
+    if (n == 0)
+        return;
+    if (n > 0x22E8BA || v->count > 0x22E8BA - n) {
+        Libc_Fprintf(D_00489738->stream, D_004B8810);
+        Libc_Abort();
+    }
+    if (v->count + n <= v->cap) {
+        T* p; T* q; T* src; T* dst; T* end;
+        end = v->data + v->count;
+        unsigned int after = end - pos;
+        if (after < n) {
+            p = end;
+            for (; after < n; n--) {
+                construct(p, value);
+                p++;
+                v->count++;
+            }
+            for (q = pos; q < end; q++, p++) {
+                construct(p, q);
+                v->count++;
+            }
+        } else {
+            src = end - n;
+            dst = end;
+            for (; src < end; src++, dst++) {
+                construct(dst, src);
+                v->count++;
+            }
+            if (end - (after - n) <= value && value < end)
+                value += n;
+            std_copy_backward_Slide_copy_backward(pos, pos + (after - n), end);
+        }
+        std_fill_n_Slide_int_fill_n(pos, n, value);
+    } else {
+        V_3292C0 tmp;
+        T* dst;
+        unsigned int newCap;
+        T** tdata;
+        T* src;
+        unsigned int* tcount;
+        T* srcEnd;
+        unsigned int need;
+        tcount = &tmp.count;
+        tdata = &tmp.data;
+        tmp.cap = 0;
+        *tcount = 0;
+        *tdata = 0;
+        need = v->count + n;
+        newCap = v->cap ? v->cap : 1;
+        while (need > newCap) {
+            if (newCap < 0x11745D)
+                newCap *= 2;
+            else
+                newCap = 0x22E8BA;
+        }
+        *tdata = (T*)TStr_Alloc(newCap * sizeof(T), D_004B88C0, 0x5C);
+        tmp.cap = newCap;
+        src = v->data;
+        srcEnd = src + v->count;
+        dst = *tdata;
+        for (; src < pos; src++, dst++) {
+            construct(dst, src);
+            (*tcount)++;
+        }
+        for (; n; n--, dst++) {
+            construct(dst, value);
+            (*tcount)++;
+        }
+        for (; src < srcEnd; src++, dst++) {
+            construct(dst, src);
+            (*tcount)++;
+        }
+        std_swap_vectordeleterR_vectordeleterR_26(&tmp, v);
+        std_vector_deleter_Slide_dtor(&tmp, -1);
+    }
+}
+} /* merge_units */
+#define std_vector_imp_Slide_insert mu_func_003292C0::std_vector_imp_Slide_insert /* merge_units */
+#undef std_swap_vectordeleterR_vectordeleterR_26 /* merge_units */
+#undef std_vector_deleter_Slide_dtor /* merge_units */
+#undef std_vector_imp_Slide_insert /* merge_units */
+static inline void merge_flush_func_003292C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003292C0 */
+
+/* merge_units: begin func_00329860 */
+#pragma push /* merge_units */
+void std_swap_vectordeleterR_vectordeleterR_26(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+static inline void merge_flush_func_00329860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00329860 */

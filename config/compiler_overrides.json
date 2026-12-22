@@ -1200,7 +1200,6 @@
   "SFOGame/Source/human_2": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup": "cwps2-3.0b50",
-  "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_2": "cwps2-3.0b38",
   "SFOGame/Source/human_18": "cwps2-3.0b38",
   "SFOGame/Source/gameFrontEnd_4": "cwps2-3.0b38",
@@ -1428,11 +1427,7 @@
   "lib/medius/func_0046E6F0": "mwcps2-3.0.3-020716",
   "CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2": "cwps2-3.0b38",
   "CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2_2": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_4": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_5": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_7": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_9": "cwps2-3.0b38",
-  "SFOGame/Source/gameCamera_10": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_11": "cwps2-3.0b38",
   "lib/libkernl/libkernl": "ee-gcc2.9-991111",
   "lib/libkernl/libkernl_2": "ee-gcc2.9-991111",
@@ -1454,5 +1449,7 @@
   "Libs/SFOLib/Source/character": "cwps2-3.0b50",
   "SFOGame/Source/path_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
-  "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38"
+  "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
+  "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
+  "SFOGame/Source/gameCamera_4": "cwps2-3.0b38"
 }

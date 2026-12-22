@@ -1,6 +1,10 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-21, thirty-second pass (five modules nobody had hand-written, all
+Last updated: 2026-12-21, thirty-third pass (two more kernel modules hand-written and
+matched linked, both in `verify_all.sh`: TIMEMANI 29/31 and LOADFILE 32/32; RPC facts
+78-80 new: LOADFILE's RPC server 0x80000006 and its ELF loader, TIMEMANI, and SIFMAN's DMA
+queue and flags from the disassembly; the eighteen earlier counts unchanged; see
+"Thirty-third pass"). Thirty-second pass (five modules nobody had hand-written, all
 matched linked and in `verify_all.sh`: EESYNC 4/4 and its DNAS280 copy 4/4, ROMDRV
 15/15, STDIO 14/15, MSIFRPC 19/21, SYSMEM 17/20; RPC facts 70-77 new (MSIFRPC's
 handshake, bind / call / unbind, EESYNC's reboot handlers, SYSMEM, ROMDRV, STDIO); the
@@ -2389,6 +2393,65 @@ except EESYNC):
 77. **STDIO** [matched except `fdgets`, 1 word]: printf/fdprintf buffer 64 bytes per
     write, "\n" goes out as "\r\n"; fdputc expands tabs to the next multiple of 8;
     fdputs writes "<NULL>" for a null string; gets reads from fd 0 and echoes to fd 1.
+78. **LOADFILE, RPC server 0x80000006** [matched, all 32 functions; the same module in
+    IOPRP280 and DNAS280]: not started when boot mode 3 has bit 0 or 1 set (prints "No SIF
+    service" / "No LoadFile service"). Server thread: priority 0x58, stack 0x1000;
+    `sceSifInitRpc(0)`, one server, receive buffer 0x200 bytes, no call-back. Request
+    layout for the module calls: word 0 (argument length, module id or buffer address),
+    word 1 (argument length for calls 6 and 7), path at +8 (252 bytes), arguments or
+    section name at +0x104 (252 bytes). Reply: one static 16-byte block (IOP 0x1f80).
+    - 0: `LoadStartModule(path, word0, args)` -> {id, module result}; -201 for an illegal
+      boot device (`IsIllegalBootDevice`). It prints "loadmodule: fname ..." and "id ...".
+    - 1: load an EE ELF file, or one section by name ("all" = the whole file) -> {entry,
+      gp, 0}. On any error word 0 is 0 (the error code is written first and then
+      overwritten with 0), so the EE only sees entry 0; an illegal boot device also gives 0.
+    - 2: poke {address, type 0 byte / 1 half / 2 word, value} -> word 0 = 0.
+    - 3: peek {address, type} -> the value in word 0; for a byte or half word only the low
+      byte or half of word 0 is written, the rest keeps what the last call left there.
+    - 4: `LoadStartKelfModule`; 5: as 1 through hooks MODLOAD installs
+      (`GetLoadfileCallbacks`), section must be "all" (else -405), with no hooks set -201;
+      6: `LoadModuleBuffer(word0)` then `StartModule(id, "LBbyEE", word1, args)`;
+      7: `StopModule(word0, word1, args)`; 8: `UnloadModule(word0)`;
+      9: `SearchModuleByName(path)`; 10: `SearchModuleByAddress(word0)`.
+    - 0xff: word 0 = 0x30303832 ("2800", the module's version text); any other number:
+      no reply data.
+    - ELF loading: opens the file read-only (-203 if not), a 64 KB heap (-400), a read
+      buffer of 128 KB halved up to seven times until IOP memory allows (-400), used as two
+      halves in turn. Header must be ELF, class 1, data 1, type 2 (executable), machine 8,
+      header size 0x34, program header size 0x20 and, if there are sections, section
+      header size 0x28 (else -201). Every PT_LOAD segment with a file size is sent to its
+      p_vaddr by SIF DMA, in file-offset order; the part of memsz beyond filesz is not
+      cleared; a segment below EE 0x80000 refuses the whole file (-201). Entry = e_entry,
+      gp is always 0. A single section needs a string table section (type 3, flags, link
+      and info 0), size not 0 and an address of at least 0x80000 (else -201). Read errors
+      -204. The loader waits for each buffer's previous DMA (`sceSifDmaStat` >= 0) before
+      refilling it, and returns without waiting for the last DMA.
+79. **TIMEMANI** [matched except `AllocHardTimer` (one register) and the -1 stub]:
+    IOP-side only (no SIF use), for the modules that take a hardware counter. Six counters:
+    0-2 at 0xbf801100/1110/1120 (16-bit), 3-5 at 0xbf801480/1490/14a0 (32-bit); interrupts
+    4, 5, 6, 14, 15, 16; accepted sources (1 system clock, 2 pixel, 4 h-blank, 8 hold)
+    0x0b, 0x0d, 1, 5, 1, 1; largest prescale 1, 1, 8, 1, 256, 256. Timer id =
+    (index + 1) << 28 | register address >> 4. `AllocHardTimer(source, size, prescale)`
+    tries counters 2, 5, 4, 3, 0, 1 in that order (-150 none). `SetTimerHandler` sets mode
+    bits 0x58 (interrupt on target, repeat, reset on target), `SetOverflowHandler` 0x60;
+    the handler's return value is the next target, 0 stops the counter. `SetupHardTimer`
+    mode bits: 0x80000000 | gate mode (0, 1, 3, 5, 7 allowed, else -405), source 2 or 4 ->
+    0x100, prescale 8 -> 0x200 (counters 0-2) or 0x2000 (3-5), 16 -> 0x4000, 256 ->
+    0x6000. Errors: -100 interrupt context, -151 bad id, -152 source, -153 prescale,
+    -154 running, -155 not set up, -156 not running.
+80. **SIFMAN** [disassembly only, not written yet]: SIF registers 0xbd000000 (EE address
+    of the EE's receive area, read by `sceSifGetMainAddr`), 0xbd000010 (IOP sub address),
+    0xbd000020 (main-to-sub flag; reads repeat until two agree), 0xbd000030 (sub-to-main
+    flag), 0xbd000040 (control). `sceSifInit` waits until the EE has set bit 0x10000 of
+    the main-to-sub flag, sets up the SIF1 chain (`sceSifSetDChain`), sub address 0, then
+    writes 0x10000 to the sub-to-main flag. `sceSifSetDma(list, count)` queues up to 32
+    transfers per batch and returns 0 when there is no room, else an id =
+    batch counter << 16 | queue slot << 8 | count (the counter as it was before this call;
+    it goes up by one each time a batch starts). `sceSifDmaStat(id)`: 1 while the batch is
+    queued behind the one being sent, 0 while it is being sent, -1 once it has gone (or
+    whenever SIF0 is idle). Sizes are rounded up to words, the EE address masked to
+    0x1fffffff, the IOP address to 0xffffff; attribute 0x2 sets bit 30 of the tag's first
+    word, attribute 0x4 bit 31 of its third.
 
 ### Where the twentieth pass stopped
 
@@ -3466,6 +3529,82 @@ LOADCORE, THREADMAN, SIFMAN, SIFCMD, IOMAN, MODLOAD, FILEIO, LOADFILE, TIMEMANI,
 - Load: other projects ran heavy jobs on this PC all evening (load average 10-19); a
   module's unlinked check took 40-90 s.
 
+## Thirty-third pass (21 December, evening)
+
+State found at the start (`verify_all.sh`, `scratch33/v0.log`, before any change):
+exactly the eighteen handed-over counts. Snapshot before the first edit:
+`drivers-20261221-1830.zip` (taken at 18:23; the name is only a label). Work order item 1,
+smallest first: TIMEMANI and LOADFILE written, both checked linked and added to
+`verify_all.sh`. Final rerun: `scratch/verify53.log` (counts in "Next step").
+
+| Module (folder) | Source | Matched linked | Not matched |
+|---|---|---|---|
+| TIMEMANI (`TIMEMANI`) | `timemani.c` | 29 of 31 | `AllocHardTimer` (5 words: one register), `timrman_export19` (the -1 stub: retail uses `addi`, which IOP GCC never emits; hand-written assembler, documented, not expected from C) |
+| LOADFILE (`LOADFILE`) | `loadfile.c` | 32 of 32 | - |
+
+- **Toolchain**: both as the other Sony kernel modules: IOP GCC 2.8.1 `cc1 -O2 -G0`, no
+  `-msoft-float`, `iop-as -g` (the defaults). IOPRP280 and DNAS280 carry the same
+  TIMEMANI and LOADFILE (same sizes; the thirty-second pass compared the hashes), so the
+  IOPRP280 checks cover both.
+- **asm statement**: TIMEMANI's start reads the CPU revision with `mfc0 $15` (PRId);
+  C cannot express that, so it is one asm statement with a comment.
+- **LOADFILE was linked from two object files**: the heap functions (0x1590 on) start a
+  new .rodata block at a 16-byte boundary. One source file here; strings are checked at
+  retail's addresses, so this does not affect the count.
+- **What decided matches** (IOP GCC 2.8.1), in the order found:
+  - TIMEMANI: the range test on a timer id as `(u32)i >= 6` with a signed `i` where retail
+    later compares `i < 3` with `slti` (SetupHardTimer, StartHardTimer), unsigned `i`
+    elsewhere; `if (i >= 6) return -151;` before the access in the getters (the other
+    order puts the error return first); `if (addr & 0x400)` for the 32-bit case first in
+    GetTimerCounter / GetTimerCompare; the interrupt handler's stop path as an if block
+    that returns 0, then `return 1`; `t->sources & source` (not `& 1`) in the source-1
+    case (the compiler then keeps the signed byte load); ReferHardTimer's loop stepping a
+    pointer in the for statement.
+  - LOADFILE: `if (thid > 0) { StartThread; return 0; } return 1;` (with the error
+    return first, the compiler no longer shares the two printf calls of the boot-mode
+    tests); the ELF magic test as one `&&` chain that returns 0; volatile stores in the
+    poke call; the string-table test reads `flags` (offset 8), not `addr`; in the sort the
+    comparison written `list[j].offset > entry.offset`; in both DMA loops `remain -= n`
+    after `CpuSuspendIntr`; in the section loader `done = 0` after `io_lseek`; in the main
+    loader the loop counter shared by both loops, the second bound unsigned (`sizeof`),
+    `i` declared before `size`, `r.cur = 0` before `r.chunk`; in the heap set-up a local
+    copy of `heap` (retail does not reload it after the stores) and the failure return
+    first.
+
+### Facts established (see "RPC facts for the port", 78-80)
+
+LOADFILE's RPC server 0x80000006: every call number, request and reply layout, the error
+values and how the EE sees them (entry 0 on any ELF error), and what its ELF loader
+accepts. TIMEMANI's counters, ids and mode bits. SIFMAN's flags, `sceSifInit` handshake and
+`sceSifSetDma` / `sceSifDmaStat` results, from the disassembly only.
+
+### Corrections
+
+- Within the pass: LOADFILE's string-table check reads the section's `flags`, not its
+  `addr` (first reading, found when the function did not match).
+- No correction to an earlier pass's reading.
+
+### Not started this pass
+
+SIFMAN (listing read, facts 80 taken from it; no C yet), IOMAN, SYSCLIB, SIFCMD, FILEIO,
+LOADCORE, MODLOAD, THREADMAN; work order items 2 and 3 (STDIO `fdgets`, MSIFRPC
+`func_0047C` / `sceSifMEntryLoop`, SYSMEM `func_00060` / `func_00AF8` / `func_00580`;
+CDVDMAN `func_0AA38`, `sceCdInit`, `func_01E98`, DNAS280 `sceCdReadDiskID`; 989NOMID's 27,
+USBD's 9, LIBSD without `-msoft-float`).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed.
+  `build/iop_audio/scratch/verify_all.sh` gained two lines (TIMEMANI, LOADFILE) after the
+  SYSMEM line; the eighteen earlier counts are unchanged in `verify53.log`.
+- Snapshots: `drivers-20261221-1830.zip` (before the first edit), `-1855`, and a final
+  one; `-1630`, `-1635` and `-1737` removed (rule: the 1230 one, this pass's first, the
+  newest five).
+- Scratch `build/iop_drivers/scratch33/`: `t.sh` and `bg.sh` (the thirty-second pass's,
+  pointed at scratch33 / `tmp/t33`), `runs.sh` (batches of specs), the specs tried
+  (`e*`, `r*`, `rp*`, `rr1`, `a*`, `ap*`, `L*`, `R*`, `D1`, `F1`, `Z*`, `X*`, `C*`, `v`,
+  `st*`) and the job logs (`*.log`).
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -3514,6 +3653,20 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-third pass (`scratch/verify53.log`): 989NOMID 494/521, DBCMAN
+74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD
+111/120, CDVDFSV 41/47, CDVDMAN 124/142, DNAS280 CDVDMAN 131/150, DNAS280 CDVDFSV 44/50,
+EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 14/15, MSIFRPC 19/21, SYSMEM 17/20,
+and new: TIMEMANI **29/31**, LOADFILE **32/32**. Next, in order:
+1. The rest of work order item 1, smallest first: SIFMAN (38; listing read, fact 80;
+   `func_00610` the queue, `func_00544` one tag, `func_00348` the interrupt handler; the
+   rest are short register accessors that keep a read-back in a stack local), IOMAN (45),
+   SYSCLIB (47), SIFCMD (48, EE-visible), FILEIO (52, EE-visible), LOADCORE (53), MODLOAD
+   (69), THREADMAN (139). Expect IOP GCC 2.8.1 `-O2 -G0` with `iop-as -g`.
+2. Bounded tries: TIMEMANI `AllocHardTimer` (one register), STDIO `fdgets`, MSIFRPC
+   `func_0047C` and `sceSifMEntryLoop`, SYSMEM `func_00060`, `func_00AF8`, `func_00580`.
+3. Work order items 2 and 3 as before.
 
 Counts after the thirty-second pass (`scratch/verify52.log`): 989NOMID 494/521, DBCMAN
 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD

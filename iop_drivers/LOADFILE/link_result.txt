@@ -1,0 +1,1 @@
+linked check IOPRP280/LOADFILE: 32 of 32 functions (6196 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 556 bytes of retail filler; strings 24 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad

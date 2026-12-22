@@ -15469,6 +15469,55 @@
    "align": 16
   },
   {
+   "region_address": "0x004CD498",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/character",
+   "owner": "cCharActionMsg_DestinationParams_ClearPrevMsg",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD578",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/character",
+   "owner": "cCharActionMsg_DestinationParams_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD588",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/character",
+   "owner": "cCharActionMsg_MotionParams_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD5A8",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/character",
+   "owner": "cCharActionMsg_ObjectId_Int_Scalar_Bool_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD5B8",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/character",
+   "owner": "cCharActionMsg_ObjectId_Int_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD5C8",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/character",
+   "owner": "cCharActionMsg_ObjectId_Clone",
+   "align": 8
+  },
+  {
+   "region_address": "0x004CD5D8",
+   "size": 13,
+   "unit": "Libs/SFOLib/Source/character",
+   "owner": "cCharActionMsg_Vector_Clone",
+   "align": 8
+  },
+  {
    "region_address": "0x004CD768",
    "size": 11,
    "unit": "Libs/SFOLib/Source/gobjController",

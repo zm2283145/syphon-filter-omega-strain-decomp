@@ -1098,17 +1098,6 @@
       "@835"
     ]
   },
-  "Libs/SFOLib/Source/character": {
-    "merge_data/d_004BDA80": [
-      "D_004BDA80"
-    ],
-    "merge_data/d_004BDBC8": [
-      "D_004BDBC8"
-    ],
-    "merge_data/d_004BDDD8": [
-      "D_004BDDD8"
-    ]
-  },
   "SFOGame/Source/main": {
     "merge_data/d_0049AD80": [
       "D_0049AD80"
@@ -1364,27 +1353,6 @@
     ],
     "merge_data/d_004DAE90": [
       "D_004DAE90"
-    ]
-  },
-  "Libs/SFOLib/Source/character_5": {
-    "merge_data/d_00493938": [
-      "D_00493938",
-      "D_00493940"
-    ],
-    "merge_data/d_004BDDF8": [
-      "@251"
-    ],
-    "merge_data/d_004BDE18": [
-      "@339"
-    ],
-    "merge_data/d_004BDE28": [
-      "@357"
-    ],
-    "merge_data/d_004BDE38": [
-      "@375"
-    ],
-    "merge_data/d_004BDE48": [
-      "@321"
     ]
   },
   "Libs/SFOLib/Source/GenInfoObject": {
@@ -4704,6 +4672,42 @@
     ],
     "merge_data/d_004DCD30": [
       "D_004DCD30"
+    ]
+  },
+  "Libs/SFOLib/Source/character": {
+    "merge_data/d_00493938": [
+      "D_00493938",
+      "D_00493940"
+    ],
+    "merge_data/d_004BDA80": [
+      "D_004BDA80"
+    ],
+    "merge_data/d_004BDBC8": [
+      "D_004BDBC8"
+    ],
+    "merge_data/d_004BDD08": [
+      "@1108"
+    ],
+    "merge_data/d_004BDDD8": [
+      "D_004BDDD8"
+    ],
+    "merge_data/d_004BDDE8": [
+      "@1573"
+    ],
+    "merge_data/d_004BDDF8": [
+      "@2201"
+    ],
+    "merge_data/d_004BDE18": [
+      "@2286"
+    ],
+    "merge_data/d_004BDE28": [
+      "@2304"
+    ],
+    "merge_data/d_004BDE38": [
+      "@2322"
+    ],
+    "merge_data/d_004BDE48": [
+      "@2268"
     ]
   }
 }

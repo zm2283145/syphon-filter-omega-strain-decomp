@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-fifth network pass, `v50.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-sixth network pass, `v52.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -28,9 +28,17 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 112 (23,532 bytes) | 16 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
 | INET | INET_service 2.01 (0x201) | 329 | 232 (58,636 bytes) | 64 | 33 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 171 | 43 (10,232 bytes) | 8 | 120 |
+| PPP | INET_PPP 2.01 (0x201) | 171 | 99 (20,308 bytes) | 14 | 58 (the modem-export stub 0x11988 among them) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **930** | **623** | **133** | **174** (INET's assembler routine and 2 stubs and NETCNF's stub among them) |
+| **Total** | | **930** | **679** | **139** | **112** (INET's assembler routine and 2 stubs, NETCNF's stub and PPP's stub among them) |
+
+Twenty-sixth pass: PPP 43 -> 99 of 171 (five more of its object files written as sources: the
+module layer `ppp_module.c` 0x0d340-0x0ee1c, the PPPoE glue `pppoe_glue.c` 0x11520-0x11904, the
+timer list `ppp_timer.c` 0x0bfc0-0x0c57c, `ser.c` 0x0c580-0x0d33c, and the last three functions
+of `dll.c`). Six more written, not matched (`cfg_get` 4 words, `cfg_set` 62, `start` 1 (PPPOE's
+cause), `ser_flush` 3, `ser_fill` 166, `dll_input` 83). **CORRECTED: `PPP.functions.txt`: 130
+entries renamed from `func_XXXXX` to the sources' names (readings; 38 `func_` left).** No other
+count changed (`v52.log`).
 
 Twenty-fifth pass: PPP 17 -> 43 of 171 (three more of its object files written as sources:
 `pppmain.c` 0x08fd0-0x09b74 with the two automaton tables defined, `pap.c` 0x08690-0x08fcc and
@@ -2123,16 +2131,21 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      configuration word 0x44, which is the configured IPCP mask that word comes from, not read
      again in this pass), the MTU of fact 62, and DNS 1 / 2 (IPCP's request words) only where the
      interface has none; then event flag bit 0. At Dead all four interface words are cleared.
-62. [`ppp_mtu` 0xd954 and the PPPoE output 0x11520: disassembly only; **the lowering at network up:
-   matched since the twenty-fifth pass** (`ppp_phase`); the PPPoE branch of `dll_snd` 0x2e7c:
-   disassembly only] **The PPP
+62. [**matched since the twenty-sixth pass** (`ppp_mtu` 0xd954 in `ppp_module.c`, the PPPoE output
+   `dll_output_over_ether` 0x11520 and `ether_input` 0x117ac in `pppoe_glue.c`; was disassembly
+   only); the lowering at network up matched since the twenty-fifth pass (`ppp_phase`); the PPPoE
+   branch of `dll_snd` 0x2e7c: disassembly only] **The PPP
    interface's MTU, and PPP frames over PPPoE.** The MTU (`ppp_mtu` 0xd954, kept in the record's
    settings word 0x88) defaults to **1492 when the modem device is PPPoE** (protocol version's high
    byte 1, fact 46) **and 1500 otherwise**; at network up it is lowered to the peer's MRU when the
    peer sent an MRU of at least 128 that is smaller. Over PPPoE (`dll_output_over_ether` 0x11520)
    each queued frame (the 2-byte PPP protocol and the payload) is copied into one buffer and given
    to the modem device's send call; a frame longer than the MTU + 2 is dropped ("drop big packet")
-   and a short write is reported. **For cross-play: an IP datagram from a PS2 on PPPoE is at most
+   and a short write is reported. **CORRECTED (twenty-sixth pass, matched code): the limit is the
+   device's default MTU (1492 over PPPoE, else 1500) + 2, computed from the protocol version, not
+   the configured MTU word 0x88; a frame over it is taken off the queue and NOT freed (retail
+   slip, a leak).** Received frames: one modem read of up to that size per packet, handed to
+   `dll_rcv` 0x32d0, repeated while reads return data. **For cross-play: an IP datagram from a PS2 on PPPoE is at most
    1492 bytes (or the ISP's smaller MRU), which agrees with fact 46.** Twenty-fifth pass, `dll_snd`
    [disassembly only]: when the modem device is PPPoE (protocol version bit 0x100) a frame is only
    the 2-byte protocol and the payload: no address / control bytes, no protocol-field compression,
@@ -2197,7 +2210,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    authenticator response in it is not checked**); **a Failure is ignored** (the client fails when
    its wait, restart time-out x budget, runs out). Success / Failure messages are kept up to 255
    bytes.
-66. [disassembly only, twenty-fifth pass, **new**; dll.c 0x027e0 / 0x02e7c / 0x032d0 / 0x037c8]
+66. [disassembly only, twenty-fifth pass; **twenty-sixth pass: the receiver 0x037c8 written as C
+   (`dll_input`, unmatched by 83 words, register choice; logic read), `dll_start` / `dll_stop`
+   matched**; dll.c 0x027e0 / 0x02e7c / 0x032d0 still disassembly only]
    **The serial (modem) framing** (RFC 1662), not used over PPPoE (fact 62). `dll_snd`: VJ header
    compression of TCP (IP protocol 6, at least 40 bytes) when the peer accepted VJ; address /
    control 0xff 0x03 unless ACFC was accepted (LCP frames always carry them); the protocol in one
@@ -2208,6 +2223,44 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    The receiver checks the FCS against 0xf0b8 and the address / control and protocol bytes
    ("dll_rcv - bad fcs / bad adr/ctl / no proto ..."), and hands 0xc021 to LCP, 0xc023 PAP, 0xc223
    CHAP, 0x8021 IPCP, 0x21 / 0x2d / 0x2f to IP / VJ; another protocol gets a Protocol-Reject.
+   Twenty-sixth pass (`dll_input` [unmatched, logic read]): bytes before the first flag are
+   skipped; a frame is cut at each 0x7e and passed on when non-empty; 0x7d escapes the next byte
+   (XOR 0x20); a frame longer than its 1506-byte buffer is dropped and the receiver hunts for a
+   flag again; without address / control (ACFC) the frame is placed 2 or 3 bytes into the buffer.
+   Over PPPoE no serial call-backs are set (`dll_start`, matched).
+67. [matched unless marked, twenty-sixth pass, **new**; `ppp_module.c`, `ppp_timer.c`, `ser.c`;
+   names are readings] **PPP's module layer, timers and serial rings** (nothing here reaches the
+   wire except through the defaults below, which the game's INETCTL configuration overrides).
+   - Module start: options `debug=<hex>` (default 15, copied into each new record), `thpri=` 9-123
+     (default 68), `thstack=<n>[KB]` (default 16 KB) [`start` unmatched by 1 word, PPPOE's
+     cause]; a 100 ms alarm drives the timer list; the modem export table is registered (exports
+     4 / 5 register / unregister a device, 6-23 return -513).
+   - `sceModemRegisterDevice`: one record per modem device (0x1a34 bytes + its module name), an
+     INET network device "pppX" with module name "ppp,<device's module name>", type 2, flags
+     0x40, MTU from `ppp_mtu`, and a thread of its own; the record starts in phase Dead.
+     **RETAIL SLIP: when the event flag cannot be made the result is the device record's own
+     `evfid` field.** Unregister moves the record to a dead list (the manager thread frees it);
+     a record still opening its device has its thread killed.
+   - Defaults (`ppp_defaults`): ours and allowed MRU = the MTU, ACCM 0 (allowed any), magic number,
+     PFC, ACFC, no authentication; IPCP address 0.0.0.0 with mask 0; VJ compression except over
+     PPPoE; LCP / IPCP restart 1000 ms, PAP / CHAP restart 3000 ms; Max-Terminate 2, Max-Configure
+     10, 5 echo failures, 5 authentication requests; idle time-out 90 s; wait after login 10 s;
+     no LCP echo.
+   - INET's interface control: codes 0x8xxxxxxx read the thread priority (as the result; set
+     within 9-123, else -403), the interface type 2 and five counters (three more always 0); bit
+     30 goes to the modem device's control; bit 14 / 15 write / read the configuration through a
+     table of 122 items (code, type, record offset; codes 0x9000400x and 0x9000800x name the same
+     items) [`cfg_get` unmatched by 4 words, `cfg_set` by 62; logic read]. Writes are refused
+     (-502) once dialling has started; strings are copied.
+   - Timers (`ppp_timer.c`, the same list as PPPOE's): 100 ms ticks, records of 32 bytes in
+     blocks of 16.
+   - `ser.c`: two 8 KB rings (receive, send) between `dll.c` and the modem device's recv / send
+     calls; the send ring is written out while the device takes data and retried by a 100 ms
+     timer [`ser_flush` unmatched by 3 words]; received data wakes the frame code at once when a
+     flag byte came in, else after 100 ms [`ser_fill` unmatched by 166 words, registers; logic
+     read]; a read or write of 0 bytes flushes the device's buffer (control 0xc0000110 /
+     0xc0000111). Opening the device waits for its answer (event bits 0 / 1) and fails when it is
+     unplugged or asked to stop.
 
 ## First network pass (2026-12-20, evening)
 
@@ -3150,6 +3203,82 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Twenty-sixth network pass (2026-12-22, morning)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v51.log` = `v50.log`,
+  623 of 930). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (21 December, 22:37); DRIVER_DECOMP_STATUS.md changed (the
+  other agent's forty-seventh pass) but notes no shared tool change: no regeneration. Final rerun
+  `v52.log` (all twelve): PPP 99/171 (whole `.text` identical, 81 strings and 4 jump tables at
+  retail's addresses), every other count unchanged (**679 of 930**).
+- **PPP 43 -> 99**, five more retail object files as sources (each linked-checked as the exact
+  file before it was installed):
+  - `ppp_module.c` 0x0d340-0x0ee1c (28 functions, 25 matched): module start / stop, the alarm and
+    manager thread, packet helpers, INET's netdev calls (start / stop / xmit / control), the status
+    text, `ppp_mtu`, the device control codes, the configuration table `cfg_table` (0x13480, 122
+    entries, defined from retail's bytes), `ppp_defaults`, the record thread, the modem exports
+    (`sceModemRegisterDevice` / `sceModemUnregisterDevice`, the 6-23 stub returning -513, written
+    as C and matched). Not matched: `cfg_get` (4 words), `cfg_set` (62), `start` (1, PPPOE's
+    cause). The start of this file at 0x0d340 is a reading (no gap; its strings and `.sdata`
+    begin there).
+  - `pppoe_glue.c` 0x11520-0x11904 (4 of 4): `dll_output_over_ether`, `ether_input` (retail's
+    names), `pppoe_send` (empty), `pppoe_recv`. **CORRECTED: the glue starts at 0x11520, not
+    0x11404**: 0x11404 (the event printer) ends the debug printers' file (no gap before it; its
+    strings and `.sdata` are those of the printers).
+  - `ppp_timer.c` 0x0bfc0-0x0c57c (7 of 7, the same list as PPPOE's; its `.sdata` from 0x13b30).
+    `timer_left`, `timer_init`, `timer_free` (0x0c440-0x0c534) belong here, not to ser.c.
+  - `ser.c` 0x0c580-0x0d33c (20 functions, 18 matched; `ppp_lock` / `ppp_unlock` 0x0d300 / 0x0d320
+    included). Not matched: `ser_flush` (3 words), `ser_fill` (166). **CORRECTED: ser.c starts at
+    0x0c580** (was 0x0c440 in `ppp.c`'s header).
+  - `dll.c`: its last three functions (`dll_input` 0x037c8 not matched, 83 words; `dll_start`,
+    `dll_stop` matched); 0x027e0 / 0x02e7c / 0x032d0 not written. Its strings end at 0x11f30
+    ("dll_input - no space"), the last string before ipcp.c's.
+- `ppp.h` grew the record's fields these files use (list links, thread, event flag, flags,
+  counters, the frame queue 0x674, the receive state 0x680-0x68c, the rings 0x183c / 0x1858, the
+  ring timers, the info string 0x190c), INET's netdev record fields, the full modem-device layout,
+  `GP_ENTER` / `GP_LEAVE`; `struct ppp` is 0x1a34 bytes (the module name follows it, retail's
+  allocation size). The other PPP files compile to the same bytes (43 still matched).
+- Shapes the bytes decided (noted in the sources): three separate `case`s returning the zero
+  counter (one shared label gives a different compare tree); `ppp_control`'s cases in retail's
+  order of bodies; the record pointer through `ppp->cfg` directly in `ppp_defaults` and
+  `prot_ver & ~0xff` there (retail's `and` with -256; elsewhere `& 0xff00`); the record thread's
+  end request as a `break` to the free / stop code after the loop and the wait failure as a
+  `goto out`; a moving pointer in `set_status2` (`q += m`, so `q - buf` is not folded); `dev_start`
+  testing for failure first; the field order f42, priv, control in the registration; the default
+  MTU in a variable before `+ 2` in `ether_input` (else the compiler folds 1502 / 1494); a failed
+  read's block written first in `ether_input`; `dev = &ppp->dev` assigned after the allocation in
+  `dll_output_over_ether`; `ser_flush`'s flush / unlock blocks inside the loop (labels in the if
+  block, retail's block order); `ser_write`'s byte as `char`; `dialing` (0x1888) as `char` (retail's
+  `lb`).
+- Work order item 1 (PPP): module / modem layer, `ppp_mtu` (fact 62's disassembly-only lines now
+  matched code), the PPPoE glue, the timer list and ser.c done as above; dll.c only in part
+  (`dll_tx` 0x027e0, `dll_snd` 0x02e7c, `dll_rcv` 0x032d0 not written, so fact 66's framing stays
+  disassembly only and dll.c's start address 0x027e0 is still a reading); **chat.c, the DES / MD4 /
+  MD5 / SHA-1 / VJ files and the debug printers not written**. `fsm_action` / `fsm_next`
+  confirmed byte for byte against retail (all 160 halfwords at 0x121c0 and 160 bytes at 0x12300
+  equal pppmain.c's tables; compared from the IRX, the linked check does not compare `.data`).
+  Configuration word 0x44 feeds IPCP's mask word 0x51c: confirmed in matched code (`ipcp_event`,
+  "this layer started": `l->mask = cfg->want.ipcp.mask`, cfg 0x1ec + 0x44 = ipcp 0x4cc + 0x50).
+  The sources' names copied into `PPP.functions.txt` (names only; the list linked-checked).
+  **Items 2-5 (the PPP near misses with the local-before-call cause, NETCNF's formatter /
+  keyword writer and near misses, the bounded register tries, DEV9 / SMAP / NETCNFIF, INET's
+  debug printers) not started.**
+- Facts changed (tags flagged): **62** ([disassembly only -> matched]; the drop limit CORRECTED;
+  the leak noted), **66** (the receiver written, unmatched; start / stop matched), **new 67**
+  (module layer, defaults, control codes, timers, serial rings).
+
+### Corrections to earlier notes
+
+- `ppp.c`'s header: ser.c 0x0c440 -> 0x0c580 (the timer list runs to 0x0c57c); the PPPoE glue
+  0x11404 -> 0x11520 (0x11404 is the debug printers' event printer); the header now lists the
+  files written.
+- `ppp.h`: the packet field at 0x08 was named `ifp` (an interface pointer); it is the packet's
+  start, set to the write pointer at allocation (`pkt_alloc`): `start`. `status` was a 0xa7-byte
+  array; it is 0x51 bytes (80 characters), followed by other fields (0x190c-0x1930).
+- `PPP.functions.txt`: 130 entries renamed from `func_XXXXX` (the twenty-fifth pass said none were).
+- Fact 62 said the PPPoE output drops frames over "the MTU + 2"; the limit is the device's
+  default MTU + 2 (above).
+
 ## Twenty-fifth network pass (2026-12-22, morning)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v49.log` = `v48.log`,
@@ -3647,28 +3776,42 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. PPP, the rest (120 not written): chat.c 0x00f40 (the chat-script engine: what it sends to a
-   modem, its time-outs; "ABORT" / "TIMEOUT" status words), dll.c as C (0x027e0-0x03bec; fact 66
-   is disassembly only), the timer list 0x0bfc0 (`timeout` / `untimeout`), ser.c, the module /
-   modem layer 0x0d340 (`ppp_mtu`, `pkt_alloc`, the device calls, the modem exports), the DES /
-   MD4 / MD5 / SHA-1 / VJ files, the PPPoE glue 0x11404; the debug printers 0x0ee20 last. Use the
-   inline PUT16 / PUT32 everywhere. Open near misses: `lcp_snd` / `ipcp_snd` 22 words (the
-   `len + 4` scheduling), `pap_snd` / `chap_snd` (register choice), `pap_rcv` (1 instruction),
-   `chap_rcv` (6 words), `lcp_rcv` / `ipcp_rcv` (registers).
-2. NETCNF, the rest (19): the formatter 0x6960 and keyword writer 0x6f2c as the missing parts of
-   `netcnf_save.c`; then bounded tries on the 16 near misses (registers last).
+1. PPP, the rest (58 not written, the export stub 0x11988 among them): `dll.c`'s `dll_tx`
+   0x027e0, `dll_snd` 0x02e7c, `dll_rcv` 0x032d0 (fact 66 to matched code), chat.c 0x00f40, the
+   DES 0x01f00 / MD4 0x06990 / MD5 0x07460 / SHA-1 / VJ files (0x09b80, 0x0a1e0, 0x0b190 with the
+   byte helpers `ppp_bcopy` / `ppp_bzero` / `ppp_memchr`), the debug printers 0x0ee20-0x11518
+   last. Near misses: `cfg_get` (4 words, one register), `ser_flush` (3), `start` (PPPOE's cause),
+   `cfg_set`, `ser_fill`, `dll_input`; then the older ones with the local-before-call cause first
+   (`lcp_snd` / `ipcp_snd` 22 words, `pap_snd`, `chap_snd`, `pap_rcv`, `chap_rcv`).
+2. NETCNF, the rest (19): the formatter 0x6960 and keyword writer 0x6f2c; then the 16 near misses.
 3. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
    `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's three, PPPOE's
    six, `res_mkquery`, `res_getanswer`, sceInetAddress2Name, `wchan_wait`, `ip_loopback`,
    `timer_stop`, `inet_loop`, sceInetRegisterNetDevice, `inet_unload`, `inet_alloc`, `inet_free`,
-   `sb_copy`, `sb_drop`, `log_write`, `log_read`; with the other agent's shared causes first, the
-   twenty-third pass's "then-block with a return goes last" layout rule, the twenty-fourth pass's
-   `flags |= cond ? BIT : 0` form and this pass's inline multi-byte puts.
+   `sb_copy`, `sb_drop`, `log_write`, `log_read`; the other agent's shared causes first.
 4. DEV9's 15, SMAP `smap_init`, NETCNFIF's 21.
 5. INET's debug printers (33 not written, the assembler routine and the 2 export-table stubs
-   among them): `log_vprintf` 0x9738 and its `%<TAG>` printers, the ARP / ether debug printers.
+   among them).
 
 ## Housekeeping
+
+Twenty-sixth pass: snapshots `net-20261222-0716.zip` (before the first edit),
+`net-20261222-0736.zip` (before the first PPP install), `net-20261222-0750.zip` (before the dll.c
+install) and a final one (the newest `net-*.zip` by time); the oldest removed to keep five. Files
+created: `iop_drivers/PPP/ppp_module.c`, `pppoe_glue.c`, `ppp_timer.c`, `ser.c`, `dll.c`;
+changed: `iop_drivers/PPP/ppp.h`, `ppp.c` (the `@unit` lines), `PPP.functions.txt` (names), this
+file. Every source was written in the cloud workspace, copied with the device commit tool (LF),
+linked-checked as the same files in `build/iop_drivers/net/t/p26/` (70, 74, 81, 97, 99 of 171;
+the list 99) and installed through a temporary name, SHA-256 compared. The checks rewrote
+`iop_drivers/PPP/link_result.txt` (tool output). Scratch in `build/iop_drivers/net/`: logs `v51.log`
+(first rerun) and `v52.log` (final); the working folder `t/p26/` (copies, `rd.sh`, per-function
+diffs) and `t/lk_PPP.txt`, `t/nt.txt`, `t/d_*.txt` removed at the end; no temporary link folder
+was made. Staged to the cloud workspace (read only): `PPP.s`, `PPP.IRX` (strings, `.sdata`, the
+configuration table and the automaton tables read with a small reader), the PPP sources,
+`PPP.functions.txt`, `PPP.m2c.c`, PPPOE's sources (the timer list and module code were adapted
+from them), `net_link_module.py`, the net scripts, this file. Read on the PC:
+`iop_audio/DRIVER_DECOMP_STATUS.md` (read only), `inet.c` (its export-table declaration). Sony's
+SDK was not opened. Nothing downloaded or installed on the PC; no git command.
 
 Twenty-fifth pass: snapshots `net-20261222-0628.zip` (before the first edit),
 `net-20261222-0639.zip` (before the first PPP install), `net-20261222-0655.zip` (before the second)

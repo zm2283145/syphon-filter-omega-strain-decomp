@@ -7,10 +7,34 @@ typedef unsigned int u32;
 #define NULL ((void *)0)
 
 /* A packet buffer (INET's sceInetPkt layout: rp at 0x10, wp at 0x14). */
+struct pkt_queue { struct pkt *head, *tail; };
+
+/* A queued output frame (dll_snd): its packet chain at 0x0c. */
+struct frame {
+    struct frame *next;         /* 0x00 */
+    struct frame *prev;         /* 0x04 */
+    int f08;                    /* 0x08 */
+    struct pkt *pkt;            /* 0x0c */
+};
+struct frame_queue { struct frame *head, *tail; };
+
+struct ppp;
+/* An 8 KB byte ring between the frame code and the modem device (ser.c, 0x1c bytes) */
+struct ring {
+    int wr;                     /* 0x00: write index */
+    int rd;                     /* 0x04: read index */
+    int count;                  /* 0x08: bytes in the ring */
+    int sema;                   /* 0x0c */
+    int f10;                    /* 0x10 */
+    void (*cb)(struct ppp *ppp, int n);    /* 0x14: the frame code's call-back */
+    u8 *buf;                    /* 0x18 */
+};
+
 struct pkt {
     struct pkt *next;           /* 0x00 */
     struct pkt *prev;           /* 0x04 */
-    void *ifp;                  /* 0x08 */
+    u8 *start;                  /* 0x08: set to wp when the packet is allocated (pkt_alloc;
+                                 * CORRECTED twenty-sixth pass, was read as an interface pointer) */
     u8 *base;                   /* 0x0c */
     u8 *rp;                     /* 0x10 */
     u8 *wp;                     /* 0x14 */
@@ -105,7 +129,11 @@ struct ppp_cfg {
     void *device;               /* 0x00: passed to the device open (ppp_start) */
     char *dial;                 /* 0x04: the dial chat script, or NULL / "" */
     char *login;                /* 0x08: the login chat script, or NULL / "" */
-    u8 pad0c[0x20 - 0x0c];
+    char *f0c;                  /* 0x0c: three more strings set by control code 0x90008003 / 0x2e-0x30 */
+    char *f10[3];               /* 0x10 */
+    u8 f1c;                     /* 0x1c: control code 0x9000802c */
+    u8 f1d;                     /* 0x1d: control code 0x90008036 (cleared by ppp_defaults) */
+    u8 pad1e[2];
     char *user;                 /* 0x20: PAP: our name and password (when the PAP record has none) */
     char *passwd;               /* 0x24 */
     char *peer_user;            /* 0x28: PAP: the name and password the peer must give */
@@ -131,9 +159,24 @@ struct ppp_cfg {
 /* INET's interface record of the PPP interface (the fields used; offsets as INET's code has
  * them, see iop_drivers/INET/inet.c). Packets are allocated through it. */
 struct ppp_netif {
-    u8 pad00[0x4c];
+    u8 pad00[0x08];
+    char name[12];              /* 0x08: "pppX" (INET numbers the interface) */
+    char *module;               /* 0x14 */
+    char *vendor;               /* 0x18 */
+    char *device;               /* 0x1c */
+    u8 bus_type;                /* 0x20 */
+    u8 bus_loc[31];             /* 0x21 */
+    u16 type;                   /* 0x40: 2 (PPP) */
+    u16 f42;                    /* 0x42 */
+    void *priv;                 /* 0x44: the PPP record */
+    int flags;                  /* 0x48 */
     int evf;                    /* 0x4c: event flag (bit 0 network up, bit 5 status changed) */
-    u8 pad50[0x70 - 0x50];
+    struct pkt_queue inq;       /* 0x50: received IP packets for INET */
+    struct pkt_queue outq;      /* 0x58: IP packets INET sends */
+    int (*start)(void *priv);   /* 0x60 */
+    int (*stop)(void *priv);    /* 0x64 */
+    int (*xmit)(void *priv);    /* 0x68 */
+    int (*control)(void *priv, int code, void *ptr, int len);  /* 0x6c */
     u32 ip_addr;                /* 0x70 */
     u32 netmask;                /* 0x74 */
     u8 pad78[0x80 - 0x78];
@@ -144,10 +187,27 @@ struct ppp_netif {
     u8 pad1b4[0x1b8 - 0x1b4];
 };
 
-/* The modem device (Sony's sceModemOps_t, inet/modem.h; only the field used here). */
+/* The modem device (the layout of Sony's sceModemOps_t, inet/modem.h; names are readings). */
 struct modem_ops {
-    u8 pad00[0x34];
+    struct modem_ops *next;     /* 0x00 */
+    struct modem_ops *prev;     /* 0x04 */
+    char *module_name;          /* 0x08 */
+    char *vendor_name;          /* 0x0c */
+    char *device_name;          /* 0x10 */
+    u8 bus_type;                /* 0x14 */
+    u8 bus_loc[31];             /* 0x15 */
     u16 prot_ver;               /* 0x34: high byte 1 = PPPoE */
+    u16 impl_ver;               /* 0x36 */
+    void *priv;                 /* 0x38 */
+    int evfid;                  /* 0x3c */
+    int rcv_len;                /* 0x40 */
+    int snd_len;                /* 0x44 */
+    int (*start)(void *priv, int flags);                        /* 0x48 */
+    int (*stop)(void *priv, int flags);                         /* 0x4c */
+    int (*recv)(void *priv, void *ptr, int len);                /* 0x50 */
+    int (*send)(void *priv, void *ptr, int len);                /* 0x54 */
+    int (*control)(void *priv, int code, void *ptr, int len);   /* 0x58 */
+    void *reserved[4];          /* 0x5c: [0] the PPP record */
 };
 
 /* PAP (ppp + 0x5c0, 0x2c bytes). Index 0 is the client side (we authenticate to the peer),
@@ -188,12 +248,20 @@ struct chap {
 };
 
 struct ppp {
-    u8 pad00[0x18];
-    u32 debug;                  /* 0x018: bit 0 phases (pppmain.c), bit 1 FSM states, bit 3 chat */
-    u8 pad1c[0x04];
+    struct ppp *next;           /* 0x000: the list of records (ppp_module.c) */
+    struct ppp *prev;           /* 0x004 */
+    int tid;                    /* 0x008: the record's thread (ppp_thread) */
+    int evf;                    /* 0x00c: its event flag */
+    int thpri;                  /* 0x010 */
+    int thstack;                /* 0x014 */
+    u32 debug;                  /* 0x018: bit 0 phases (pppmain.c), bit 1 FSM states, bit 3 chat,
+                                 * bit 17 the thread's events */
+    int flags;                  /* 0x01c: bit 1 cleared when a packet was handed to INET */
     struct ppp_netif dev;       /* 0x020 */
     struct modem_ops *modem;    /* 0x1d8 */
-    u8 pad1dc[0x1e8 - 0x1dc];
+    int tx_pkts;                /* 0x1dc: control code 0x80010001 */
+    int rx_pkts;                /* 0x1e0: control code 0x80010000 */
+    int rx_errs;                /* 0x1e4: control code 0x80010004 */
     int phase;                  /* 0x1e8: see pppmain.c (PH_*) */
     struct ppp_cfg cfg;         /* 0x1ec */
     u8 pad294[0x298 - 0x294];
@@ -202,7 +270,7 @@ struct ppp {
     int wait_tid;               /* 0x2a0: the wait after the login phase */
     char close_req;             /* 0x2a4: the link is being closed on request (ppp_disconnect) */
     char notify;                /* 0x2a5: a result is waiting for the caller */
-    u8 pad2a6;
+    char plugout;               /* 0x2a6: the device was unplugged (ppp_thread, event bit 1) */
     char go_on;                 /* 0x2a7: no wait after the login phase; LCP / IPCP not closed */
     u8 pad2a8[0x4b4 - 0x2a8];
     int f4b4;                   /* 0x4b4: cleared when the link is dead */
@@ -229,12 +297,38 @@ struct ppp {
     int lcp_echo_tid;           /* 0x5bc */
     struct pap pap;             /* 0x5c0 */
     struct chap chap;           /* 0x5ec */
-    u8 pad66c[0x1888 - 0x66c];
-    u8 dialing;                 /* 0x1888: set while the device is being opened */
-    char status[0x1930 - 0x1889];   /* 0x1889: the status text ("PHASE ...", "AUTH ...", "ABORT ...") */
+    int dll_flags;              /* 0x66c: bit 0 the frame layer is started (dll.c) */
+    u8 pad670[0x674 - 0x670];
+    struct frame_queue txq;     /* 0x674: frames waiting for the device (dll_snd; PPPoE: dll_output_over_ether) */
+    int f67c;                   /* 0x67c: cleared by dll_start */
+    int rx_flags;               /* 0x680: flag bytes seen (0: still looking for the first) */
+    int rx_esc;                 /* 0x684: the last byte was the escape 0x7d */
+    int rx_state;               /* 0x688: 0x7e after a flag, 0xff after the address, 3 after the control byte, 0 in the frame */
+    struct pkt *rxp;            /* 0x68c: the frame being received */
+    u8 pad690[0x183c - 0x690];
+    struct ring rx;             /* 0x183c: bytes from the modem device (ser.c) */
+    struct ring tx;             /* 0x1858: bytes for the modem device */
+    int rx_bytes;               /* 0x1874: control code 0x80010002 */
+    int tx_bytes;               /* 0x1878: control code 0x80010003 */
+    int ser_flags;              /* 0x187c: bit 0 the rings are set up */
+    int rx_tid;                 /* 0x1880: the receive ring's 100 ms timer */
+    int tx_tid;                 /* 0x1884: the send ring's */
+    char dialing;               /* 0x1888: set while the device is being opened (tested with lb) */
+    char status[0x51];          /* 0x1889: the status text ("PHASE ...", "AUTH ...", "ABORT ..."),
+                                 * at most 0x50 characters */
+    u8 pad18da[0x190c - 0x18da];
+    int info_len;               /* 0x190c: the length of info (control type 's') */
+    u8 f1910;                   /* 0x1910: set to 1 at registration */
+    char info[0x1930 - 0x1911]; /* 0x1911 */
     int auth_msg_len;           /* 0x1930: the message of the peer's last PAP Ack / Nak */
     char auth_msg[0x100];       /* 0x1934 (CHAP clamps a message to sizeof - 1) */
+    /* 0x1a34: the module name "ppp,<device's module name>" follows the record */
 };
+
+/* Switches $gp to this module's small-data base and back (every entry point INET or the modem
+ * device calls; as INET's and PPPOE's GP_ENTER). */
+#define GP_ENTER(save) __asm__ volatile ("move %0,$gp\n\tla $gp,_gp" : "=r" (save))
+#define GP_LEAVE(save) __asm__ volatile ("move $gp,%0" : : "r" (save))
 
 /* FSM events (RFC 1661) and the action bits of the state table. */
 enum { EV_UP, EV_DOWN, EV_OPEN, EV_CLOSE, EV_TO_P, EV_TO_M, EV_RCR_P, EV_RCR_M, EV_RCA, EV_RCN,

@@ -1610,9 +1610,11 @@ void *func_025E8(FileInfo *fi, LoadMem *lm, s32 offset, s32 *err)
    last fit, 2 at distaddr, or inside the AllocLoadMemory block distaddr at distoffset (not
    0). -201 for other types. Returns 0 on an error, else the module flags: 1, or 0x21 for a
    module inside a load-memory block. */
-/* NOT MATCHED (11 words): the same blocks and order as retail, but the saved registers of
-   err / distoffset / distaddr / flags are allocated differently (retail s4 / s5 / s1 / s2,
-   here s5 / s4 / s2 / s1). */
+/* Matched (fifty-fourth pass): the failed allocation of case 1 / 3 is one block that sets
+   *err (-205 or -400) by if / else and returns 0, and success leaves the switch for the
+   shared `return flags`. Written as an early `return flags` on success with two returns
+   for the errors, the saved registers of err / distoffset / distaddr / flags came out
+   s5 / s4 / s2 / s1 (retail s4 / s5 / s1 / s2). */
 s32 func_026F0(void *image, FileInfo *fi, s32 position, void *distaddr, s32 distoffset, s32 *err)
 {
     s32 flags = 1;
@@ -1622,14 +1624,14 @@ s32 func_026F0(void *image, FileInfo *fi, s32 position, void *distaddr, s32 dist
     case 1:
     case 3:
         base = (fi->text_start - 0x30) >> 8 << 8 & 0x1fffffff;
-        if (AllocSysMemory(2, fi->mem_size + fi->text_start - base, (void *)base) != 0)
-            return flags;
-        if (QueryBlockTopAddress((void *)base) > 0) {
-            *err = -205;
+        if (AllocSysMemory(2, fi->mem_size + fi->text_start - base, (void *)base) == 0) {
+            if (QueryBlockTopAddress((void *)base) > 0)
+                *err = -205;
+            else
+                *err = -400;
             return 0;
         }
-        *err = -400;
-        return 0;
+        break;
     case 4:
         if (position != 2) {
             fi->text_start = (u32)AllocSysMemory(position, fi->mem_size + 0x30, 0);

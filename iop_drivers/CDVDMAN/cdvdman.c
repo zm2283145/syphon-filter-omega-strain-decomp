@@ -1685,11 +1685,11 @@ s32 func_06870(void)
    sector 16 (N command 6, command number 5: parameters lsn 16, count 1, try count 0,
    spindle 1, pattern 0) into dual_info by DMA (0x20 words x 0x10 blocks, mode 0x80);
    on any other disc type N command 2 (command number 5). 1 when accepted, else 0.
-   NOT MATCHED: 224 bytes against retail's 236, 50 words differ. Retail has ONE call of
-   func_061DC that both branches set up (CD: a0 6, a1 the parameter bytes, a2 0xb, the DMA
-   record on the stack; other: a0 2, a1 0, a2 0) and jumps into; with two calls (or one
-   call through a result variable: 220 bytes) the compiler merges them differently.
-   Unverified reading; the store order of the parameter bytes was not compared. */
+   Matched (fifty-fourth pass). The disc-type test is two nested ifs: written as one `&&`
+   the compiler folds it into a range check (addiu -16 / sltiu 4), retail tests < 0x14 and
+   >= 0x10 separately; the two returns are then cross-jumped into retail's one shared call.
+   The order of the stores below is the one that gives retail's schedule (bytes cannot
+   tell how the original was laid out otherwise). */
 s32 sceCdStandby(void)
 {
     DmaParams dma;
@@ -1697,27 +1697,28 @@ s32 sceCdStandby(void)
     s32 type;
 
     type = CDVD_DISK_TYPE;
-    if (type < 0x14 && type >= 0x10) {
-        param[0] = 0x10;
-        param[1] = 0;
-        param[2] = 0;
-        param[3] = 0;
-        param[4] = 1;
-        param[5] = 0;
-        param[6] = 0;
-        param[7] = 0;
-        param[8] = 0;
-        param[9] = 1;
-        param[10] = 0;
-        dma.block_words = 0x20;
-        dma.blocks = 0x10;
-        dma.buffer = dual_info;
-        dma.unk08 = 0;
-        dma.chunk = 0;
-        dma.mode = 0x80;
-        dma.nsec = 0;
-        return func_061DC(6, param, 11, 5, &dma, 1) >= 0;
-    }
+    if (type < 0x14)
+        if (type >= 0x10) {
+            param[0] = 0x10;
+            param[4] = 1;
+            param[9] = 1;
+            dma.mode = 0x80;
+            dma.block_words = 0x20;
+            dma.blocks = 0x10;
+            param[3] = 0;
+            param[2] = 0;
+            param[1] = 0;
+            param[7] = 0;
+            param[6] = 0;
+            param[5] = 0;
+            param[8] = 0;
+            param[10] = 0;
+            dma.chunk = 0;
+            dma.nsec = 0;
+            dma.unk08 = 0;
+            dma.buffer = dual_info;
+            return func_061DC(6, param, 11, 5, &dma, 1) >= 0;
+        }
     return func_061DC(2, 0, 0, 5, 0, 1) >= 0;
 }
 
@@ -1808,21 +1809,21 @@ extern u32 dmac_ch_get_madr(s32 channel);
    0 during read recovery (steps 1, 2); for a Read2 (stream) read the sectors done
    (unk_d5c0) times the sector size of its kind (2048, 2328, 2340); for an sceCdRead0
    read (command 1) the DMA channel 3 address minus the read's buffer; else 0.
-   NOT MATCHED: same size, 45 words differ. Retail forms the address of cdvd.recover in a0
-   before copying the size table and reaches read2_flg and read2_kind from it (-0x20,
-   -8), and keeps the table's address in a1 for the index; this source forms the state
-   address twice and indexes from sp. Tried: a pointer to the table (212 bytes), one
-   result variable (47 words), both (208 bytes). Unverified reading. */
+   Matched (fifty-fourth pass): the recovery test is written as the positive condition
+   around the two read tests (`recover == 0 || recover == 3`), with one `return 0` at the
+   end. Written as an early `return 0` (`!= 0 && != 3`) the compiler forms the state's
+   address again after the test; retail keeps &cdvd.recover in a0 and reaches read2_flg /
+   read2_kind from it (-0x20, -8). */
 u32 sceCdGetReadPos(void)
 {
     u32 sizes[3] = { 0x800, 0x918, 0x924 };
 
-    if (cdvd.recover != 0 && cdvd.recover != 3)
-        return 0;
-    if (cdvd.read2_flg != 0)
-        return unk_d5c0 * sizes[cdvd.read2_kind];
-    if (cur_func == 1)
-        return dmac_ch_get_madr(3) - (u32)read0_buf;
+    if (cdvd.recover == 0 || cdvd.recover == 3) {
+        if (cdvd.read2_flg != 0)
+            return unk_d5c0 * sizes[cdvd.read2_kind];
+        if (cur_func == 1)
+            return dmac_ch_get_madr(3) - (u32)read0_buf;
+    }
     return 0;
 }
 

@@ -3198,10 +3198,20 @@ void func_058A0(void)
    counter wraps and runs the alarms that are due, in time order. A handler's result is
    the next interval (at least alarm_min); 0 ends the alarm. The tag 1 alarm moves on by
    2^32 clocks. */
-/* NOT MATCHED (516 against 524 bytes): retail keeps the overflow count's increment and
-   last_count store unscheduled (a nop in the load delay), passes the alarm through a1 for
-   both re-insert paths (one shared func_062BC call) and takes the handler result in v0.
-   Tried the list head in its own variable (kept: retail keeps it in s3). */
+/* Matched in the fifty-first pass. What matches, and why it is written so:
+   - the overflow count and last_count are written through volatile views (retail keeps
+     the increment and the store in order, with a nop in the load delay; only when both
+     accesses are volatile does this compiler leave them so; one of them alone is not
+     enough);
+   - the loop is "for (...; ; a = next)" with `continue` on the freed path (retail's
+     freed path jumps to the shared "a = next" at the loop's end);
+   - each re-insert path re-adds through a block-local copy of the alarm pointer (retail
+     does the 64-bit add through a1, the call's argument register, on both paths, and the
+     two calls share one jal);
+   - the clamp is a conditional expression in the add (retail tests the handler result in
+     v0 and copies it to a0 in the delay slot). Bytes do not tell this from a separate
+     "u32 d = r; if (r < min) d = min;" or from the result tested in its own block-local
+     variable before "r = res": all three are exact. */
 s32 func_05A8C(ThreadmanState *s)
 {
     u32 status, now, r;
@@ -3212,17 +3222,16 @@ s32 func_05A8C(ThreadmanState *s)
     status = GetTimerStatus(s->systime_timer);
     now = GetTimerCounter(s->systime_timer);
     if (status & 0x1000) {
-        s->timer_overflows++;
-        s->last_count = now;
+        (*(volatile u32 *)&s->timer_overflows)++;
+        *(volatile u32 *)&s->last_count = now;
     }
     head = &s->alarms;
     if (status & 0x800) {
-        a = (Alarm *)s->alarms.next;
-        for (;;) {
+        for (a = (Alarm *)s->alarms.next; ; a = next) {
             now = GetTimerCounter(s->systime_timer);
             if (now < s->last_count && (GetTimerStatus(s->systime_timer) & 0x1000)) {
-                s->timer_overflows++;
-                s->last_count = now;
+                (*(volatile u32 *)&s->timer_overflows)++;
+                *(volatile u32 *)&s->last_count = now;
             }
             t = func_0668C(s->timer_overflows, now);
             if (&a->queue == head)
@@ -3231,22 +3240,23 @@ s32 func_05A8C(ThreadmanState *s)
             if (t < a->target)
                 break;
             func_066C0(&a->queue);
-            if (a->tag == 1)
-                a->target += 0x100000000LL;
-            else {
+            if (a->tag == 1) {
+                Alarm *q = a;
+                q->target += 0x100000000LL;   /* a periodic alarm: one turn of the low word */
+                func_062BC(head, q);
+            } else {
                 r = a->handler(a->arg);
                 if (r == 0) {
-                    func_06618(a);
+                    func_06618(a);            /* handler said stop: free the alarm */
                     s->alarm_active--;
-                    a = next;
                     continue;
                 }
-                if (r < s->alarm_min)
-                    r = s->alarm_min;
-                a->target += r;
+                {
+                    Alarm *q = a;
+                    q->target += (r < s->alarm_min) ? s->alarm_min : r;
+                    func_062BC(head, q);
+                }
             }
-            func_062BC(head, a);
-            a = next;
         }
         func_05C98(s->systime_timer, t, &th.alarms);
     }

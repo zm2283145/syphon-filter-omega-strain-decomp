@@ -1,6 +1,13 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, fiftieth pass (989NOMID 494 -> 495 of 521, IOMAN 43 -> 45 of 45,
+Last updated: 2026-12-22, fifty-first pass (THREADMAN 131 -> 132 of 139 matched linked: the
+system timer's interrupt handler `func_05A8C`, from four new causes found together (two
+neighbouring field writes both volatile; a block-local copy of a pointer passed to a call;
+the loop step as the `for` statement's third part; a clamp inside the add); THREADMAN
+`SetEventFlag` now has retail's whole tail (one register left) and SIFMAN `sceSifDmaStat`
+retail's block layout, neither installed; the other twenty-eight counts unchanged; no shared
+tool changed; see "Fifty-first pass").
+Fiftieth pass (989NOMID 494 -> 495 of 521, IOMAN 43 -> 45 of 45,
 MSIFRPC 19 -> 20 of 21 and THREADMAN 130 -> 131 of 139 matched linked:
 `snd_PlaySoundByNameVolPanPMPB`, `io_lseek`, `io_lseek64`, MSIFRPC's unbind handler and
 `ipAllocateVpl`, from two new shared causes (a result path that jumps to one shared
@@ -3008,8 +3015,9 @@ except EESYNC):
       memory from the top; free blocks are reused oldest first (`func_0583C`, matched in
       the fortieth pass; this line was written from it while it was unmatched); FreeFpl -426 for an address
       outside the pool and gives the block straight to the first waiter.
-    - Alarms and time [matched, except the timer interrupt handler func_05A8C and the
-      clock divide func_06514 and multiply func_064D8: written, NOT MATCHED]: 36.864 clocks
+    - Alarms and time [matched, except the clock divide func_06514 and multiply
+      func_064D8: written, NOT MATCHED; the timer interrupt handler func_05A8C matched in
+      the fifty-first pass]: 36.864 clocks
       per microsecond (4608 / 125; 25 / 1 when boot mode 7 has the value 200); a 32-bit
       hardware timer with an overflow count gives the 64-bit system time. SetAlarm: one
       alarm per (handler, argument) pair (-104 if it exists), a time below 100 us is
@@ -6529,12 +6537,162 @@ THREADMAN `func_05A8C` (listing compared only); 989NOMID's other 19.
   (the sources before this pass); `st50.py` with `sec50.md` / `next50.md` (this edit);
   `v0.log`, `v0n.log`, `verify.log` and the per-run logs. The working copies in
   `build/iop_drivers/tmp/t50/` were deleted.
+## Fifty-first pass (22 December, after 9.45 a.m.)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch51/v0.log`, before any
+change): the twenty-nine handed-over counts, all confirmed (989NOMID's linked step ran
+without an interop failure this time). Snapshot before the first edit:
+`drivers-20261222-0947.zip`. Final rerun: `build/iop_drivers/scratch51/verify.log` (equal to
+`scratch50/verify.log` except THREADMAN's line).
+
+| Module | Matched linked | Change |
+|---|---|---|
+| THREADMAN | **132 of 139** (was 131) | `func_05A8C` (the system timer's interrupt handler) matched |
+
+**Shared causes found this pass** (all from THREADMAN `func_05A8C`; each alone was not
+enough, the four together are exact)
+- **Two neighbouring field writes that retail keeps in source order, with a nop in the load
+  delay, are volatile accesses, and both must be.** `s->timer_overflows++; s->last_count =
+  now;` was scheduled by this compiler (the store moved into the load delay). With only the
+  store, or only the increment, through a volatile view nothing changes; with both,
+  retail's order and nop appear in both places. Written `(*(volatile u32
+  *)&s->timer_overflows)++; *(volatile u32 *)&s->last_count = now;` with a comment. Whether
+  Sony's structure had these members volatile cannot be told from the bytes; the matched
+  reader `func_05EC8` was not changed.
+- **A block-local copy of a pointer that is passed to a call** (`{ Alarm *q = a;
+  q->target += ...; func_062BC(head, q); }`). Retail does the 64-bit add through a1, the
+  call's second argument register, on both re-insert paths, and the two paths share one
+  `jal`. Through `a` itself the add used s0; with a `static inline` helper doing the add and
+  the call the a1 pattern appeared, but the 2^32 constant was hoisted out of the loop into
+  s4 / s5 (two more saved registers, 536 bytes).
+- **The loop's step as the `for` statement's third part** (`for (a = first; ; a = next)`
+  with `continue` on the freed path): retail's freed path jumps to a shared `a = next` (a
+  `j` to a `j` with `move s0,s1` in its slot). `a = next` written in each path was threaded.
+- **The clamp written inside the add** (`q->target += (r < s->alarm_min) ? s->alarm_min :
+  r;`): retail tests the handler's result in v0 and copies it to a0 in the delay slot. With
+  `if (r < min) r = min;` before the add the copy came first and the slot held a nop.
+  Bytes do not tell this from `u32 d = r; if (r < min) d = min;` or from the result tested
+  in its own block-local variable before `r = res;`: all three are exact.
+The network agent's "terms of a sum in retail's order" changed `func_05A8C` a lot
+(`a->target = r + a->target`: 492 bytes) but was not the cause.
+
+**Item 1: the three closer readings (fixed budget; none matched)**
+- THREADMAN `SetEventFlag` (specs `se3`-`se6`): **the end written with the n > 0 block as a
+  goto target after the common return** (`if (n > 0) goto wake; } CpuResumeIntr(state);
+  return 0; wake: th.next = 0; return func_00474(...)`, with `if (bits != 0) {` kept; spec
+  `se3` V2) gives **retail's whole tail**: the `bne n,1`, the n == 1 block, `bgtz n` to the
+  wake-all block with `move a0,zero` in its slot, and the shared `CpuResumeIntr; return 0`
+  that `bits == 0` also jumps to. 476 against 472 bytes; what is left is t's register in
+  the loop (retail a1, here a0: retail copies t to a0 for `func_066C0` in a delay slot and
+  to `last` after the waiting count's load; here t is already in a0, so one slot stays a
+  nop). Tried for that register, all 56 words with the tail right (476 bytes): the call
+  through `&last->queue`; `waiting--` before `last = t`; `last = t` first; the call through
+  `(ListNode *)t`; the declarations in three other orders; t declared inside the loop body;
+  a block-local copy of t for the call (with `last` set before it or from it). Worse: the
+  wait bits read before `p = p->next` (452 bytes, 86 words), `p = t->queue.next` (452, 86),
+  the wait bits read three times without the variable (464, 114). Not installed (476
+  against the installed 480; neither matches).
+- SIFMAN `sceSifDmaStat` (specs `sf6`, `sf7`): **the shared-return cause gives retail's
+  block layout**: `return -1;` then `queued: r = 1; done: return r;`, the second compare's
+  arm `{ r = 0; goto done; }` (spec `sf7` V1): retail's `beq ... done` with `move v0,zero` in
+  its slot, the -1 return between, `li v0,1` falling into the shared `jr ra`. 112 against
+  108 bytes, 12 words: here the `queued` block gets its own `jr ra` with `li v0,1` in the
+  slot (one word), and the registers are exchanged (retail: hi in v1, &sif.id in a1, the
+  second read in a0; here &sif.id in v1, hi in a0). Tried with it: hi as `u32` with a
+  `(u16)` compare, `(u16)(hi + 1)` without the increment, r declared before hi, no hi
+  variable (12 each); r = 1 / r = 0 set before each test (22); both arms as `{ r = ...;
+  goto done; }` (16); the reads not volatile (104 bytes, 14). Not installed.
+- FILEIO `func_00328` (specs `fi3`, `fi4`): the call inside the test (`if ((r =
+  FreeSysMemory(buf)) == 0)`, also with `!`), `i = r` before `buffer_count--`, `if (!r)`, r
+  and i as u32 / u32, s32 / s32, u32 / s32, the declarations swapped (260 bytes, 36 words
+  each). Left as the fiftieth pass's `fi1` V1 (264 bytes, 29): retail tests the loop's
+  entry with the result's register (`sltu a1,v1`) but sets the index to the constant 0
+  (`move a0,zero`); no form tried gives both.
+
+**Item 2: the functions not started**
+- THREADMAN `func_05A8C` (specs `ak1`-`ak12`, final `thF`): **matched**, see above. Also
+  tried on the way: the tag test's arms the other way round (107 words), the handler test
+  with the success arm first (520-536 bytes), the freed path as a goto after the loop body
+  (106), `0x100000000LL + a->target` (107), the inline helper with `d += a->target` or a
+  separate 64-bit local (528 / 536), 2^32 written `(s64)a->tag << 32` through the helper
+  (504), the test as `if ((r = a->handler(a->arg)) == 0)` or `!(...)`, last_count stored
+  before the increment, the increment as `x = x + 1` (no change each).
+- FILEIO `func_00744` (spec `fr1`): the size test's arms the other way round (110 words),
+  the head's `(addr & 0x3f)` test the other way round (108, from 109), both (110). Left as
+  before (registers and stack slots of fd and the head address).
+- USBD `func_03678` (1464 bytes, 348 words), LOADCORE `func_00030` (1612 bytes, 224 words),
+  SYSMEM `func_00580` (1020 bytes, 219 words): not tried beyond reading their notes and
+  sizes; each needs a pass of its own.
+
+**Item 3 (fixed budget)**
+- 989NOMID `func_1ABD4` (the pan / volume split; specs `pn1`, `pn2`): the front half's
+  "louder side" test and divisions from block-local `s16` copies of out[0] and out[1] (103
+  words, from 111; also with the comparison the other way round, 103); in addition the
+  back half's `out[0] >= 0` tests from an `s16` copy (103), or only the `else if` one (700
+  bytes, 110). Left: in the front half retail reads out[1] twice (`lh` for the test, `lhu`
+  for the copy) and tests the 16-bit copy with `sll`. Not installed. The 989NOMID unlinked
+  list (`scratch51/n0.log`) is unchanged: 495 of 521.
+- USBD `func_04A34` (spec `ub2`): a block-local copy of the callback for the one-packet call,
+  set at its declaration or after the `$gp` switch (2 words each, unchanged).
+- DBCMAN `func_013EC` (spec `db1`): the success arm first, a goto to the stores (8 words
+  each, unchanged).
+- Not reached: 989NOMID's other 17 (next by words: `snd_InitMovieSoundEx`, 100), CDVDMAN's
+  and CDVDFSV's remaining ones, MC2_S1's two, DBCMAN `func_0153C`, USBD's others, the
+  other kernel near misses.
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed. Now byte-verified: fact 89's alarm line for the timer interrupt
+(`func_05A8C`): on an overflow the 64-bit system time's high word is counted up and the
+counter remembered (also when the overflow is seen while the due alarms are walked); due
+alarms are taken in time order; an alarm of tag 1 (the system's own periodic one) is put
+back 2^32 clocks later without a call; any other alarm's handler is called with its
+argument: a result of 0 frees the alarm, any other result is the next interval, raised to
+the minimum (`alarm_min`) and added to the alarm's own target time (not to the present
+time) before it is put back in order; at the end the timer compare is set for the next
+alarm (`func_05C98`). The handler returns 1.
+
+### Corrections
+
+- THREADMAN `func_05A8C`: the note "takes the handler result in v0" described the effect;
+  the cause is the clamp inside the add. Its other two points (the unscheduled stores, the
+  alarm through a1) were right as effects; their causes are the volatile pair and the
+  block-local pointer copy. "Tried the list head in its own variable" stands (retail keeps
+  head in s3, as now).
+- THREADMAN `SetEventFlag`: the forty-first pass's finding that writing the n > 0 block
+  apart does not change the layout does not hold for a shared block placed after the common
+  return as a goto target: that is retail's tail (Item 1). The source's note is unchanged
+  this pass (the installed reading is unchanged).
+- Fact 89's tag "[matched, except the timer interrupt handler func_05A8C and ...]": now only
+  `func_06514` and `func_064D8` are excepted; the kernel summary's THREADMAN row lists 4
+  written NOT MATCHED (was 5).
+
+### Not started this pass
+
+USBD `func_03678`; LOADCORE `func_00030`; SYSMEM `func_00580` (read only); 989NOMID's other
+17; CDVDMAN, CDVDFSV, MC2_S1 and the kernel near misses other than those above.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed, and
+  `verify_all.sh` is unchanged. Its 989NOMID step (`todo.sh`) rewrote the 989NOMID row of
+  the "Audio modules" table (495) as it does on every run.
+- Source installed (copied to `.new`, then renamed; the checked copy itself after the
+  linked check of that file, MD5 4d1a7fdf97fdc6f287bcc31021d02df7):
+  `iop_drivers/THREADMAN/threadman.c` (spec `thF`: 132 linked).
+- Snapshots: `drivers-20261222-0947.zip` (before the first edit), `-1017` (before the status
+  edit) and one at the end; older ones pruned to the rule (the 1230 one kept).
+- Scratch `build/iop_drivers/scratch51/`: the fiftieth pass's helpers pointed at scratch51 /
+  `tmp/t51` (`n51.sh` is `n50.sh`); the specs named above; `threadman.orig.c` (the source
+  before this pass); `st51.py` with `head51.md`, `sec51a.md`-`sec51c.md`, `next51.md` (this
+  edit); `v0.log`, `n0.log`, `verify.log` and the per-run logs. The working copies in
+  `build/iop_drivers/tmp/t51/` were deleted.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch50/verify.log` (IOMAN and THREADMAN changed in the fiftieth pass).
+Counts are matched linked from `scratch51/verify.log` (THREADMAN changed in the fifty-first pass).
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -6544,7 +6702,7 @@ Counts are matched linked from `scratch50/verify.log` (IOMAN and THREADMAN chang
 | SYSCLIB | 41 / 47 | 85 | `prnt` (registers); 5 assembler routines |
 | SIFMAN | 37 / 38 | 80, 81 (DMA queue, flags, transfer calls) | `sceSifDmaStat` (block order; its double read of the counter is a volatile read) |
 | SIFCMD | 45 / 48 | 83, 84 (commands, RPC packets) | `func_006E8` (27 words, registers), `func_00A74` (8-word form: old / new value registers), `func_00D18` (registers) |
-| THREADMAN | 131 / 139 | 87, 89 (thread id, unsupported calls, scheduling, waits, alarms) | 5 written NOT MATCHED: SetEventFlag (56 words; a 43-word form at retail's size in `scratch50/se1`), GetThreadStackFreeSize (10 words), `func_05A8C`, `func_064D8`, `func_06514`; 3 assembler |
+| THREADMAN | 132 / 139 | 87, 89 (thread id, unsupported calls, scheduling, waits, alarms) | 4 written NOT MATCHED: SetEventFlag (56 words; retail's tail in `scratch51/se3` V2, left t's register), GetThreadStackFreeSize (10 words), `func_064D8`, `func_06514`; 3 assembler |
 | TIMEMANI | 29 / 31 | 79 | `AllocHardTimer` (1 register); the -1 stub (assembler) |
 | MODLOAD | 62 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 6 written NOT MATCHED (`func_01188`, `func_01444` (12 words, two registers), `func_0173C`, `func_025E8`, `func_026F0`, `func_02CDC`); `func_02E60` assembler |
 | IOMAN | 45 / 45 | 82 | - |
@@ -6607,6 +6765,26 @@ yet. LGAUD is different: its delay slots do show assembler swaps, so it was not 
 
 ## Next step
 
+Counts after the fifty-first pass (`build/iop_drivers/scratch51/verify.log`): THREADMAN
+**132/139**, the twenty-eight others unchanged (989NOMID 495/521, DBCMAN 74/76, DS2U_S1 47/47,
+MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB
+24/24, USBD 113/120, CDVDFSV 43/47, CDVDMAN 129/142, DNAS280 CDVDMAN 136/150, DNAS280 CDVDFSV
+46/50, EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 20/21, SYSMEM 18/20,
+TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45, SYSCLIB 41/47, SIFCMD 45/48,
+FILEIO 50/52, LOADCORE 40/54, MODLOAD 62/69, LGAUD 17/129 counted). Next, in order:
+1. The new causes where they fit: a volatile pair where retail leaves two neighbouring
+   field writes unscheduled with a nop in a load delay; a block-local copy of a pointer
+   passed to a call where retail works through an argument register (a1 / a0) before the
+   call (first THREADMAN `SetEventFlag`'s t in a1 from `scratch51/se3` V2, whose tail is
+   now retail's; USBD `func_04A34`'s a3); a loop step in the `for` statement where retail
+   jumps to a jump; a clamp inside the expression that uses it where retail tests a call's
+   result in v0 (TIMEMANI `AllocHardTimer`, MODLOAD `func_025E8`).
+2. SIFMAN `sceSifDmaStat` from `scratch51/sf7` V1 (retail's layout; left: the queued
+   block's own `jr ra` and exchanged registers); FILEIO `func_00328` from `scratch50/fi1` V1;
+   989NOMID `func_1ABD4` from `scratch51/pn1` V1 (103 words).
+3. Not started: USBD `func_03678`, LOADCORE `func_00030`, SYSMEM `func_00580` (each a pass
+   of its own); 989NOMID's other 17 (smallest by words `snd_InitMovieSoundEx`), CDVDMAN,
+   CDVDFSV, MC2_S1, DBCMAN `func_0153C`, USBD's others.
 Counts after the fiftieth pass (`build/iop_drivers/scratch50/verify.log`): 989NOMID
 **495/521**, IOMAN **45/45**, MSIFRPC **20/21**, THREADMAN **131/139**, the twenty-five
 others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in

@@ -1,6 +1,9 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-21, thirty-third pass (two more kernel modules hand-written and
+Last updated: 2026-12-21, thirty-fourth pass (SIFMAN and IOMAN hand-written, both
+checked linked and added to `verify_all.sh`: SIFMAN 32 of 38, IOMAN 42 of 45; RPC fact 80
+rewritten from the matched code, facts 81 (SIFMAN's DMA transfer calls) and 82 (IOMAN)
+new; the twenty earlier counts unchanged; see "Thirty-fourth pass"). Thirty-third pass (two more kernel modules hand-written and
 matched linked, both in `verify_all.sh`: TIMEMANI 29/31 and LOADFILE 32/32; RPC facts
 78-80 new: LOADFILE's RPC server 0x80000006 and its ELF loader, TIMEMANI, and SIFMAN's DMA
 queue and flags from the disassembly; the eighteen earlier counts unchanged; see
@@ -416,13 +419,13 @@ hand-written source.
 | SYSMEM | System_Memory_Manager (IOPRP280 = DNAS280) | 20 | 17 (matched linked) | 3 | see note | see note |
 | LOADCORE | Module_Manager | 53 | 0 | 0 | 16 | 37 |
 | SIFCMD | IOP_SIF_rpc_interface | 48 | 0 | 0 | 19 | 29 |
-| SIFMAN | IOP_SIF_manager | 38 | 0 | 0 | 8 | 30 |
+| SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 32 (matched linked) | 6 | see note | see note |
 | THREADMAN | Multi_Thread_Manager | 139 | 0 | 0 | 16 | 123 |
-| IOMAN | IO/File_Manager | 45 | 0 | 0 | 14 | 31 |
+| IOMAN | IO/File_Manager (IOPRP280 = DNAS280) | 45 | 42 (matched linked) | 3 | see note | see note |
 | MODLOAD | Moldule_File_loader | 69 | 0 | 0 | 18 | 51 |
 | FILEIO | FILEIO_service | 52 | 0 | 0 | 3 | 49 |
-| LOADFILE | LoadModuleByEE | 32 | 0 | 0 | 3 | 29 |
-| TIMEMANI | Timer_Manager | 31 | 0 | 0 | 3 | 28 |
+| LOADFILE | LoadModuleByEE (IOPRP280 = DNAS280) | 32 | 32 (matched linked) | 0 | see note | see note |
+| TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 29 (matched linked) | 2 | see note | see note |
 | ROMDRV | ROM_file_driver (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
 | EESYNC | SyncEE (IOPRP280) | 4 | 4 (matched linked) | 0 | see note | see note |
 | SYSCLIB | System_C_lib | 47 | 0 | 0 | 9 | 38 |
@@ -2439,7 +2442,8 @@ except EESYNC):
     0x100, prescale 8 -> 0x200 (counters 0-2) or 0x2000 (3-5), 16 -> 0x4000, 256 ->
     0x6000. Errors: -100 interrupt context, -151 bad id, -152 source, -153 prescale,
     -154 running, -155 not set up, -156 not running.
-80. **SIFMAN** [disassembly only, not written yet]: SIF registers 0xbd000000 (EE address
+80. **SIFMAN** [matched, except where marked; thirty-fourth pass, was "disassembly
+    only"]: SIF registers 0xbd000000 (EE address
     of the EE's receive area, read by `sceSifGetMainAddr`), 0xbd000010 (IOP sub address),
     0xbd000020 (main-to-sub flag; reads repeat until two agree), 0xbd000030 (sub-to-main
     flag), 0xbd000040 (control). `sceSifInit` waits until the EE has set bit 0x10000 of
@@ -2452,6 +2456,62 @@ except EESYNC):
     whenever SIF0 is idle). Sizes are rounded up to words, the EE address masked to
     0x1fffffff, the IOP address to 0xffffff; attribute 0x2 sets bit 30 of the tag's first
     word, attribute 0x4 bit 31 of its third.
+    From the matched code (thirty-fourth pass): module start (`func_00000`) refuses (no
+    resident) unless the CPU revision is at least 0x10, bit 3 of 0xbf801450 is clear and
+    the SBUS id word 0xbd000060 is 0x1d000060 or has its top 20 bits clear.
+    `sceSifInit` runs once (`sceSifCheckInit` returns the flag): DMA DPCR2 |= 0x8800,
+    channels 9 and 10 stopped, `sceSifDma2Init`, bit 0 of 0xbf801450 set, the queue
+    emptied and its handler registered on interrupt 42 (channel 9), then the wait for the
+    EE described above (with interrupts suspended around each read). The queue
+    (`func_004C0`, `func_00544`, `func_00610`, `func_00348`): two buffers of 32 tags and
+    two lists of 32 call-backs; the batch is sent at once if channel 9 is idle, else when
+    the channel 9 interrupt ends the transfer before it; the last tag of a batch gets
+    bit 31 of its first word (end), and a batch appended to a waiting one clears that bit
+    on the previous last tag, so waiting calls go out as one transfer; each start bumps
+    the 16-bit counter. `sceSifSetDmaIntr(list, count, func, arg)` adds `func(arg)` to
+    the call-backs of the batch it joined; at the interrupt the function set by
+    `sceSifSetDmaIntrHandler` runs first, then those call-backs, in order. The tag's third
+    word is quadwords | 0x10000000 (EE "cnt" tag). `sceSifDmaStat` itself is NOT
+    MATCHED (one load more in retail; the reading above stands). `sceSifSetMSFlag` /
+    `sceSifSetSMFlag` write the value given and return the register read back (twice
+    until stable); `sceSifSetSubAddr` returns the register read back;
+    `sceSifIntrMain` sets then clears bit 1 of 0xbf801450. Module stop (export 2)
+    releases interrupt 42 and stops channels 9 and 10.
+81. **SIFMAN transfer calls** [`sceSifSetOneDma` and the three `sceSifDmaNTransfer` NOT
+    MATCHED (registers only); `Sync` / `Sending` matched]: `sceSifSetOneDma(src, dest,
+    size, attr)` sends one block on channel 9 outside the queue from its own tag
+    (first word | 0x80000000, EE address masked to 0x0fffffff, not 0x1fffffff), without
+    waiting and without touching the queue. `sceSifDma0Transfer(addr, size, mode)`
+    (channel 9), `sceSifDma1Transfer` (channel 10), `sceSifDma2Transfer` (channel 2):
+    normal mode, block size 32 words (channel 2: the smaller of 32 and the length),
+    block count rounded up; CHCR 0x01000201 for channel 9, 0x01000200 for channel 10
+    (0x41000200 with mode bit 0x10), channel 2 0x01000201 with mode bit 1, else as
+    channel 10; `mode` is ignored on channel 9. Each `Sync` busy-waits on CHCR bit 24,
+    each `Sending` returns that bit. Exports 1, 3, 33, 34, 35 return at once.
+82. **IOMAN** [matched, except module start, `lseek` (1 word) and `lseek64`; thirty-fourth
+    pass]: the IOP file layer behind FILEIO and every IOP module's file calls. 32 file
+    slots (fd = slot number, 0-31; a slot is free while its device word is 0, and -20
+    while an open is under way); up to 16 devices, found by the name before the ':' of
+    a path after leading spaces are skipped, with trailing decimal digits of that name
+    taken as the unit ("mc0:" -> device "mc", unit 0; names up to 31 characters); an
+    unknown device prints "Unknown device '...'" and, once after each AddDrv, the list of
+    known devices. Errors are returned negated and also stored in IOMAN's own errno word:
+    EMFILE 24 (no free slot; also prints "ioabort exit:out of file descriptors [too many
+    open]"), ENODEV 19 (no ':' or no device), EBADF 9 (bad fd; read needs open flag 1,
+    write flag 2, dread a directory slot), EINVAL 22 (lseek whence not 0-2, with
+    "invalid lseek arg" written to fd 1), EUNSUP 48 (an extended call on a device whose
+    type lacks 0x10000000), EXDEV 18 (rename / symlink across devices or units). open
+    passes flags and the third argument (mode) to the device and returns the slot;
+    close returns the fd; the path calls (remove, mkdir, rmdir, getstat, chstat, format,
+    rename, chdir, sync, mount, umount) return 0 or the error; devctl and readlink
+    return the device's result; an unknown op inside the dispatchers returns 0. close
+    and dclose are one function (it calls dclose for a slot opened by dopen). Export 22
+    returns the device type of an open fd. AddDrv fails (-1) on a duplicate name, a
+    full list, a failing init, or a call during another AddDrv / DelDrv (with
+    "AddDrv()/DelDrv() recursive/mutithread call error !!"). Start-up registers tty:
+    and opens fd 0 (flags 3) and fd 1 (flags 2) on it, at thread priority 4 (export 23,
+    mode 1: dummytty:); tty: and dummytty: are "CONSOLE" devices whose 17 calls all
+    return 0. Nothing is skipped when boot mode 3 has bit 2 set except that stdio set-up.
 
 ### Where the twentieth pass stopped
 
@@ -3605,6 +3665,112 @@ USBD's 9, LIBSD without `-msoft-float`).
   (`e*`, `r*`, `rp*`, `rr1`, `a*`, `ap*`, `L*`, `R*`, `D1`, `F1`, `Z*`, `X*`, `C*`, `v`,
   `st*`) and the job logs (`*.log`).
 
+## Thirty-fourth pass (21 December, evening)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch34/v0.log`, before any
+change): exactly the twenty handed-over counts. Snapshot before the first edit:
+`drivers-20261221-1906.zip`. The session's server restarted about 11 minutes in; on
+resuming, the files were checked: `sifman.c` was the complete first draft, the variant
+blocks were only in the scratch copy `build/iop_drivers/tmp/t34/w.c`, no job was running;
+nothing needed restoring. Work order item 1, smallest first: SIFMAN and IOMAN written,
+both checked linked and added to `verify_all.sh`. Final rerun: `scratch34/verify2.log`
+(counts in "Next step"; `verify.log` is the rerun after SIFMAN alone, same counts).
+
+| Module (folder) | Source | Matched linked | Not matched |
+|---|---|---|---|
+| IOMAN (`IOMAN`) | `ioman.c` | 42 of 45 | `func_00000` (module start: a branch shape and the loop's induction registers), `io_lseek` (1 word: a delay slot), `io_lseek64` (block order of its 64-bit return) |
+| SIFMAN (`SIFMAN`) | `sifman.c` | 32 of 38 | `func_00544` (tag builder: retail reads the tag's third word back and rebuilds an address), `sceSifDmaStat` (retail loads the queue id twice), `sceSifSetOneDma` (as `func_00544`), `sceSifDma0Transfer` / `sceSifDma1Transfer` (5 words each: registers of the word count), `sceSifDma2Transfer` (the same, plus registers) |
+
+- **Toolchain**: as the other Sony kernel modules: IOP GCC 2.8.1 `cc1 -O2 -G0`, no
+  `-msoft-float`, `iop-as -g` (the defaults). IOPRP280 and DNAS280 carry the same SIFMAN
+  (the thirty-second pass compared the hashes), so the IOPRP280 check covers both.
+- **IOMAN's `.sbss`** (16 bytes: the AddDrv lock, the free device-list nodes, the
+  errno word and the device list): cc1 `-G0` writes uninitialised globals as `.comm`,
+  and `iop-as` (its own `-G` default is 8) puts ones that small in `.sbss`; the code
+  reaches them with `lui` / `%lo` as everywhere. So IOMAN is the same toolchain; the
+  check needed no tool change (the four words are placed by `@0x` notes like other data).
+- **IOMAN names**: `IOMAN.functions.txt` had `ioman_exportNN` for twelve exports; they
+  are renamed there to the ps2sdk names used in `ioman.c` (`StdioInit` 23, `io_lseek64`
+  30, `io_ioctl2` 34, `io_rename` 25, `io_symlink` 32, `io_chdir` 26, `io_sync` 27,
+  `io_mount` 28, `io_umount` 29, `io_devctl` 31, `io_readlink` 33) and, for export 22,
+  `io_GetDevType` (our name: it returns the device type of an fd). The old list is kept
+  as `build/iop_drivers/scratch34/IOMAN.functions.orig.txt`. No address or size changed.
+- **What decided IOMAN's matches**: every error exit written in full where it happens,
+  the compiler then merging the identical tails (a shared `goto fail` label gives other
+  code); "if (r >= 0) return ...;" before the error exit after a device call; the
+  chdir / mkdir / rmdir / sync dispatch as an if chain in that order (a switch is laid out
+  differently); the whence test as two nested ifs (with `&&` the compiler merges the two
+  tests into one unsigned compare); in DelDrv and AddDrv the list words read into
+  locals before the stores; AddDrv's result set in each branch, with the list link
+  stored once after them; `func_001F4` opens fd 0 with flags 3, not 1 (a first reading
+  from the draft).
+- **asm statement**: SIFMAN's module start reads the CPU revision with `mfc0 $15` (PRId), as in
+  TIMEMANI; one asm statement with a comment.
+- **volatile locals**: every "read the register back" retail does (DPCR, CHCR, SMFLAG,
+  0xbf801450) is stored to a stack slot that nothing reads; that is a `volatile u32
+  dummy` local, commented in each function.
+- **What decided SIFMAN's matches** (IOP GCC 2.8.1), in the order found:
+  - the flag readers (`func_0008C`, `func_000C0`): `for (;;)` with the `return` inside
+    the loop (with `break`, or a `while`, the compiler copies the test above the loop;
+    a goto loop is not treated as a loop and the register address is not hoisted);
+  - `func_004C0`: `sif.count = 0` as the first statement (the compiler then bases every
+    store on `&sif.count`, as retail, which passes `&sif` to `RegisterIntrHandler` as
+    that base - 4);
+  - the queue (`func_00610`, `func_00348`): plain, non-volatile tag stores; the swap of
+    buffers and call-back lists written the same way in both;
+  - `sceSifDma1Transfer` / `sceSifDma2Transfer`: one CHCR store of a whole constant in
+    each branch (`0x41000200` / `0x01000200`): the compiler merges the stores' tails,
+    which is the retail layout; `(?:) | 0x200` is 12 bytes shorter.
+- **Variants tried and not kept** (in `tmp/t34/w.c`, removed at the end): a volatile tag
+  type (gives retail's read-back of the tag's third word in `func_00544` but breaks
+  `func_00610`), a volatile queue id (breaks `sceSifDmaStat` further), eight shapes of
+  `sceSifDmaStat`, and seven spellings of the word count (`?:`, `!!`, `/ 4`, `% 4`,
+  swapped operands, an incrementing if, the size parameter reused). Details are in
+  each function's NOT MATCHED comment.
+
+### Facts established (see "RPC facts for the port", 80-82)
+
+Fact 80 (SIFMAN's start-up, queue, flags) is now from matched code except
+`sceSifDmaStat`, whose reading is unchanged but stays unmatched C. Fact 81 new: the
+one-shot and per-channel transfer calls (unmatched, registers only). Fact 82 new:
+IOMAN's file table, device lookup, error numbers and results (matched, except module
+start and the two lseeks).
+
+### Corrections
+
+- No correction to an earlier pass's reading: fact 80 as written from the disassembly
+  agrees with the matched code.
+- Within the pass: IOMAN's stdio set-up opens fd 0 with flags 3 (read-write), not 1 (the
+  machine draft printed the argument as a pointer); its name buffer for the device is
+  32 bytes, not 16 (first reading).
+
+### Not started this pass
+
+SYSCLIB, SIFCMD, FILEIO, LOADCORE, MODLOAD, THREADMAN (work order item 1, rest);
+work order items 2 and 3 (no bounded tries this pass).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed.
+  `build/iop_audio/scratch/verify_all.sh` gained two lines (SIFMAN, IOMAN) after the
+  LOADFILE line; the twenty earlier counts are unchanged in the final rerun.
+  `iop_drivers/IOMAN/IOMAN.functions.txt` (module-owned, not shared) renamed as above.
+- The module table ("Other drivers") rows for SIFMAN and IOMAN updated; the TIMEMANI and
+  LOADFILE rows still showed the machine-draft numbers after the thirty-third pass and
+  are CORRECTED to 29 / 2 and 32 / 0 (matched linked / not matched).
+- The network agent's two fixes to the link tools (small `.comm` objects collected from
+  every `@unit` file; a small-data string whose first user is unmatched still declared
+  at that point) were not taken into these modules' checks; neither SIFMAN nor IOMAN
+  needs them (one source file each; IOMAN's small words are placed by `@0x` notes).
+- Snapshots: `drivers-20261221-1906.zip` (before the first edit) and later ones.
+- Scratch `build/iop_drivers/scratch34/`: `bg.sh`, `t.sh` (the thirty-third pass's,
+  pointed at scratch34), `r.sh` (unlinked check of a file in `tmp/t34/` with
+  `-D V=n`; needs `MAP=` set to the module's function list), `sifman.d` / `ioman.d`
+  (objdump listings: `irx2asm.py` needs capstone, which is not installed in WSL's
+  Python), `IOMAN.functions.orig.txt`, `v0.log`, `verify.log` and the final
+  `verify2.log`. The variant copies in `build/iop_drivers/tmp/t34/` were deleted.
+
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -3653,6 +3819,30 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-fourth pass (`build/iop_drivers/scratch34/verify2.log`): 989NOMID
+494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB
+24/24, USBD 111/120, CDVDFSV 41/47, CDVDMAN 124/142, DNAS280 CDVDMAN 131/150, DNAS280
+CDVDFSV 44/50, EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 14/15, MSIFRPC 19/21,
+SYSMEM 17/20, TIMEMANI 29/31, LOADFILE 32/32, and new: SIFMAN **32/38**, IOMAN **42/45**.
+Next, in order:
+1. The rest of work order item 1, smallest first: SYSCLIB (47; expect some hand-written
+   assembler string / memory routines), SIFCMD (48, EE-visible: the SIF command and
+   RPC layer), FILEIO (52, EE-visible: the file RPC server over IOMAN, fact 82),
+   LOADCORE (53), MODLOAD (69), THREADMAN (139). Listings: `iop-objdump -dr` on
+   `build/iop_drivers/irx/IOPRP280/<MODULE>` (as `scratch34/ioman.d`).
+2. Bounded tries: IOMAN `io_lseek` (1 word), `io_lseek64`, `func_00000`; SIFMAN's word
+   count (one cause for three functions) and the tag read-back of `func_00544` /
+   `sceSifSetOneDma`; TIMEMANI `AllocHardTimer`, STDIO
+   `fdgets`, MSIFRPC `func_0047C` and `sceSifMEntryLoop`, SYSMEM `func_00060`,
+   `func_00AF8`, `func_00580`.
+3. Work order item 3 as before (CDVDMAN `func_0AA38`, `sceCdInit`, `func_01E98`,
+   DNAS280 `sceCdReadDiskID`; 989NOMID's 27, USBD's 9, LIBSD without `-msoft-float`).
+4. The network agent's two link-tool fixes (small `.comm` objects from every `@unit`
+   file; a small-data string declared where its first user is unmatched) are not yet
+   used by the driver checks; adopt them where a module needs them, with a before/after
+   `verify_all.sh`.
+
 
 Counts after the thirty-third pass (`scratch/verify53.log`): 989NOMID 494/521, DBCMAN
 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB 24/24, USBD

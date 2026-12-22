@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twentieth network pass, `v38.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-first network pass, `v40.log` / `v41.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,19 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
-| INET | INET_service 2.01 (0x201) | 328 | 211 (51,368 bytes) | 57 | 60 (+1 assembler routine among them) |
+| INET | INET_service 2.01 (0x201) | 329 | 232 (58,636 bytes) | 64 | 33 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **929** | **447** | **102** | **380** (+1 assembler routine) |
+| **Total** | | **930** | **468** | **109** | **353** (INET's assembler routine and 2 stubs among them) |
+
+Twenty-first pass: INET 211 -> 232 of 329 (ICMP unreachable, the multicast group code and
+`mopt_control`, module start and the TCP dump, the packet-list helpers, the memory pool's
+init / debug stubs, `inet_bzero`, `inet_bcopy`, the random generator, `log_printf`).
+Eight more written, not matched (`inet_unload` 2 words, `inet_alloc` 8, `inet_free` 3,
+`sb_copy` 5, `sb_drop` 8, `log_write` 4, `log_read` 4; and see the pass section).
+**CORRECTED: INET's function list had 0x11f9c (module start) as 2,312 bytes; it is two
+functions, start (1,652 bytes) and a TCP debug dump at 0x12610 (660 bytes); the list is split,
+INET's denominator 328 -> 329, the total 929 -> 930.**
 
 Twentieth pass: INET 191 -> 211 of 328 (INET's timer thread's alarm, the per-interface
 thread `netif_thread`, 13 of the 14 netdev exports with their helpers, `ip_up` / `ip_down`,
@@ -487,7 +496,7 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    already held wins**). The total length is known when the fragment without MF arrives. Every
    fragment that does not complete the datagram restarts a **30 s timer** (30,000 ms); on
    expiry the record and its fragments are dropped (no ICMP time exceeded). Before adding, when
-   reassembly memory (0x1aff0) is above half of 0x1b2bc, or free pool memory (0x1b2b4) is at or
+   reassembly memory (0x1aff0) is above half of 0x1b2bc (the pool size, 51,200 bytes for the game; twenty-first pass), or free pool memory (0x1b2b4) is at or
    below a reserve of pool/8 (0x1b2c0), the oldest record is dropped. Complete: one buffer of the
    total length, fragments copied in offset order, delivered without its IP header (the header
    copy of the fragment that completed it is passed up).
@@ -533,8 +542,11 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    icmp.c's own named copy (`icmp_err_fmt`, 0x19e40); still 10 words (registers).
 30a. [matched, sixth pass] ICMP input (`icmp_rcv`, 0x6478): shorter than 8 bytes or a bad
    checksum: dropped. **Only two types are handled: 3 (destination unreachable) goes to
-   0x868c (`ip_icmp_unreach`, not written: it passes the quoted datagram on, e.g. to TCP's
-   path-MTU code, fact 39) and 8 (echo request).** An echo request whose source is not a
+   0x868c (`ip_icmp_unreach`, **matched in the twenty-first pass**: it converts the quoted IP
+   header to host order and, when its header length is at least 20 bytes, the data holds it
+   and it is version 4, hands a quoted TCP datagram (protocol 6) to TCP's path-MTU code,
+   fact 39, which acts on code 4 only; **every other code and every other quoted protocol
+   (UDP included) is ignored**) and 8 (echo request).** An echo request whose source is not a
    broadcast address (`is_broadcast` on the receiving interface) is answered with type 0, the
    request's code, id, seq and data, from the interface's address to the source, **with the
    TTL the request arrived with** (the received IP header's TTL field, not 64), DF clear. An
@@ -553,6 +565,20 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    and again after a random 1-100 ticks (0.1-10 s). Leaving sends a leave only when this host
    sent the last report, the group is not 224.0.0.1 and no IGMPv1 querier is present. An
    IGMPv1 querier mark expires 400 s after the last v1 query (1 s timer).
+   **[matched, twenty-first pass] Group records and the device filter** (`ip_memb_join`
+   0x8a50, `ip_memb_leave` 0x8b7c, `ip_mcast_filter` 0x88f4, `ip_mcast_ifup` 0x908c): each
+   interface keeps one record per group (0x1c bytes, newest first) with a join count; the
+   interface is the one the membership names (`netif_by_addr`), else the route's; -514 when
+   there is none or it is not multicast capable (flag 0x400). Only the first join sends the
+   report (igmp_join) and only the last leave the leave message; each change rewrites the
+   device's multicast filter: device control **0x81040000** with 6 bytes per group
+   (01:00:5e + the low 23 bits), **64 groups or more: the same code with no list and length
+   -1 (receive all multicasts)**. RETAIL SLIP (latent): `ip_memb_leave` frees the group record
+   before `igmp_leave` reads its group and "reported" words. INET's allocator keeps its
+   header in front of the block (fact 52) and nothing between the two calls allocates, so the
+   record is normally intact and the leave goes out as intended; only a thread switch at
+   that instant to a thread that allocates from INET's pool could reuse the block (a reading
+   of the code, not observed). A port need not copy this. An interface that comes up joins 224.0.0.1 on its own address (no report).
    [unmatched, scheduling of the first block only; the rest instruction for instruction]
    IGMP input (`igmp_rcv` 0x67c4): bad length or checksum dropped. A v1 query (max response
    0) marks the interface v1, limit 10 s, and counts only when sent to 224.0.0.1 with group 0;
@@ -955,7 +981,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    0x1abc0 / 0x1abc4) and its first word points at an ops table that starts with the word
    0x496e6574 ("Inet"; tables: `udp_ops` 0x1ac90, `tcp_ops` 0x1ac00, `raw_ops` 0x1ab80), else
    -512; a missing entry in the table: -513. Create: -504 while INET's free memory is at a
-   quarter of the word at 0x1b2bc or below; remote address checked (fact 45d) and the nine
+   quarter of the word at 0x1b2bc (**the pool size, mem=; twenty-first pass**: 25,600 bytes
+   with the game's 100 KB) or below; remote address checked (fact 45d) and the nine
    reserved words must be 0 (-512); type 0 UDP (`udp_create`), 1 CONNECT / 2 LISTEN
    (`tcp_create`, listen = type 2), 3 RAW (`raw_create`: the local port is the IP protocol,
    below 256; remote address and port must be 0; every call a new socket); other types -512.
@@ -1317,7 +1344,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      0x109fc, matched); code < 0 goes to the device driver's control call-back (netdev record
      0x6c, with its private pointer 0x44), code >= 0 to INET's `netif_control` (0x10244,
      [unmatched, logic read instruction for instruction]); no interface: 0x280 gives INET's free
-     memory, 0x281 its pool size (4-byte buffer), else -512.
+     memory, 0x281 **the lowest free memory since start** (4-byte buffer; CORRECTED in the
+     twenty-first pass from "its pool size": the word is the allocator's low-water mark, fact
+     52), else -512.
    - `netif_control` codes: 0x10000-0x2ffff take no data (ptr and len must be 0), the rest a
      buffer (-512 without). Gets of the netdev record: 0 name (9 bytes), 1-3 module / vendor /
      device names (with the NUL; buffer too small -512), 4 bus type (1), 5 bus location (31), 6
@@ -1648,8 +1677,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       that runs INET's own timer code inherits this; one that uses its own timers will be
       "more correct" than the PS2 (only timing differs; packet contents do not).
       A SetAlarm failure prints "inet: SetAlarm (%d)" and ends the thread (all timers stop).
-    - **[disassembly only, twentieth pass] Module start options (0x11f9c, not written as C) and
-      the thread defaults, settled**: `mem=<n>[KB|MB]` (pool size, default 0x20000 = 128 KB),
+    - **[matched since the twenty-first pass; was disassembly only] Module start options
+      (`start` 0x11f9c) and the thread defaults, settled**: `mem=<n>[KB|MB]` (pool size, default 0x20000 = 128 KB),
       `thpri=<n>` (9..123, else the module does not load), `thstack=<n>[KB]`, `debug=<hex>`
       (inet_debug); anything else prints "inet: invalid option (%s)" and returns 1 (not
       loaded). **The game passes only "mem=100KB" (fact 1's section), so INET's pool is 102,400
@@ -1659,8 +1688,14 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       with the start time (both clock words) + the clock seed (`inet_srand` 0xaf70), INET's
       thread, the API and log semaphores, the pool (AllocSysMemory), the "inet" and "netdev"
       export tables, then timer / ARP / IP / UDP / TCP / raw / IGMP initialisation; returns 2
-      (removable) when modload answers, else 0. Unload (0x11de4, not written) releases both
-      export tables first and refuses (2) when either is still in use.
+      (removable) when modload answers, else 0. [unmatched C, 2 words of one delay slot]
+      Unload (`inet_unload` 0x11de4, start with argc < 0) releases the "inet" table, then the
+      "netdev" table, and refuses (2, "inet: can't unload (busy0/1)") when either is still in
+      use; else it ends INET's thread, both semaphores and wait channels, every interface's
+      event flag and thread, wakes the sockets, stops the timers and frees the pool (1).
+      **RETAIL SLIP: when only the netdev table is busy the inet table stays released while
+      INET keeps running.** Not reached by the game (it never unloads INET). Failures during
+      start undo the steps in reverse order and return 1.
 49. [matched unless marked, nineteenth pass, **new**; 0x0e048-0x0eb60] **Routes, name servers
     and an interface coming up or going down.** Wire-relevant first.
     - **Interface up** (`netif_up` 0xe770): without an address only a PPPoE interface (flag
@@ -1673,7 +1708,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       (flag 4)**, every configured route naming the interface goes up, **DNS server 1 and, only
       when the device's protocol version (netdev halfword 0x40) is 2 or more, DNS server 2**
       are added, **a multicast-capable interface (0x400) joins 224.0.0.1** (`ip_mcast_ifup`
-      0x908c, not written; no IGMP report for that group, fact 31a), the interface event is
+      0x908c, matched since the twenty-first pass; no IGMP report for that group, fact 31a),
+      the interface event is
       signalled, a PPPoE interface's hook word 2 runs.
     - **Interface down** (`netif_down` 0xe9b8): flags 1, 2 and 4 cleared; its routes lose the
       interface and flag 1 (they stay in the table); its DNS servers are removed; **TCP
@@ -1756,23 +1792,80 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       which PPPOE's reading names "busy" and "down all": still open (PPPOE not re-read).**
     - Unused export slots (inet 23, 26, 33-35, 37, 42-46; netdev 16-23) share one entry that
       returns -513 (`inet_nosys` 0x11d6c).
-51. [disassembly only, twentieth pass, **new**; `mopt_control` 0x8d28 not written; helpers
-    `netif_by_addr` 0x88ac and `mopt_free` 0x8cc0 matched] **Multicast socket options (UDP
-    sockets; sceInetControl codes as Sony's inet.h).** 4 / 5 SET / GET_MULTICAST_IF (16-byte
-    sceInetAddress, checked as fact 45e; the stored word picks the interface by
-    `netif_by_addr`: **a value below 2^24 is taken as an interface id, anything else as an
-    address**); 6 / 7 SET / GET_MULTICAST_TTL (4 bytes, **no range check**; default 1, fact
-    43); 8 / 9 SET / GET_MULTICAST_LOOP (4 bytes, default 1); 10 ADD_MEMBERSHIP (32 bytes:
-    group and interface addresses, both checked; the group must be multicast, else -512; an
-    existing membership -513; -504 without memory; the join (0x8a50, not read) is what sends
-    the IGMP report of fact 31a); 11 DROP_MEMBERSHIP (224.0.0.1 refused; not a member -513).
-    Wrong lengths -512. **Reading, not checked further: a UDP socket closed while still a
-    member does not leave the group**: the memberships are kept on the list at udp_sock 0x50
-    (what `mopt_control` and `udp_rcv` use) while `udp_free` -> `mopt_free` [matched] only
-    leaves and frees the list at 0x48, so the group would stay joined on the interface (no
-    IGMP leave, queries still answered) until INET stops. [EE source] The EE's insock layer
-    (`src/lib/libinsck/libinsck_5.c`) passes codes 4-11 through from its socket options;
-    whether game code sets them was not traced.
+51. [**matched, twenty-first pass**; was disassembly only; `mopt_control` 0x8d28, `mopt_init`,
+    `mopt_free`, `udp_control`, `udp_free`, `udp_new` all matched] **Multicast socket options
+    (UDP sockets; sceInetControl codes as Sony's inet.h).** NULL or a non-word-aligned buffer
+    -512 for every code. 4 / 5 SET / GET_MULTICAST_IF (16-byte sceInetAddress, checked as fact
+    45e; the stored word picks the interface by `netif_by_addr`: **a value below 2^24 is taken
+    as an interface id, anything else as an address**); 6 / 7 SET / GET_MULTICAST_TTL (4 bytes,
+    **no range check**; default 1, fact 43); 8 / 9 SET / GET_MULTICAST_LOOP (4 bytes, default
+    1); 10 ADD_MEMBERSHIP (32 bytes: group and interface addresses, both checked; the group must
+    be multicast, else -512; the same group and interface already joined -513; -504 without
+    memory; the join's error (-514 no usable interface) is returned and the record freed; the
+    join sends the IGMP report of fact 31a); 11 DROP_MEMBERSHIP (224.0.0.1 refused with -512;
+    not a member -513). Wrong lengths -512; other codes -512.
+    **Settled in matched code: a UDP socket closed while still a member does not leave the
+    group.** `udp_control` gives `mopt_control` the list at udp_sock 0x50 (struct ip_mopt +0x14,
+    head and tail), which `udp_rcv` reads; `mopt_init` clears only the list at 0x48 (+0x0c) and
+    `udp_free` -> `mopt_free` leaves and frees only that list, which nothing ever fills. So
+    each membership of a closed socket stays: its 28-byte record is never freed (pool leak),
+    the interface's group keeps its join count, so **no IGMP leave is sent and general queries
+    for the group are still answered** (fact 31a) until INET stops; a later socket joining the
+    same group only raises the count. (The 0x50 list starts empty only because `udp_new` zeroes
+    the socket.) [EE source] The insock layer (`src/lib/libinsck/libinsck_5.c`,
+    `sceInsockSetsockopt`) maps IP-level options 9 / 10 / 11 / 12 / 13 to codes 4 / 6 / 8 / 10
+    / 11; `sceNetGlueSetsockopt` (`src/lib/func_0045ADD8.c`) widens one-byte values of options
+    10 / 11. **No caller of either was found in `src/` by name** (the game's own code and the
+    Medius library sources searched; a call through a pointer would not show), so as far as
+    the EE source shows, the game sets no multicast option and joins no group (only INET's own
+    224.0.0.1 join on interface up).
+52. [matched unless marked, twenty-first pass, **new**; `iop_drivers/INET/inet.c`, retail
+    0x0a26c-0x0aef0] **INET's memory pool** (not on the wire; it sets when INET runs out).
+    - One block from AllocSysMemory at start (`mem=`, the game 100 KB), cleared, then
+      `mem_init` 0xa598 [matched]: one free block; free memory and the low-water mark start at
+      the pool size, **the reserve is the pool size / 8** (12,800 bytes for the game).
+    - `inet_alloc` 0xa5dc [unmatched, 8 words: two registers; logic instruction for
+      instruction]: sizes rounded up to 4, **a 12-byte header per block**, first fit on a
+      free list kept in address order; a block with more than 12 bytes left over is split (the
+      rest stays free in its place, so allocations come from the front of a block); used
+      blocks go on a second list in address order. Free memory drops by size + 12 and the
+      low-water mark (`mem_free_min` 0x1b2b8, what sceInetInterfaceControl 0x281 reports)
+      follows it. No reserve test here: the callers test the reserve (facts 45e, 50).
+    - `inet_free` 0xa7b0 [unmatched, 3 words: one register]: back on the free list in address
+      order, merged with a free neighbour before and after. NULL ignored; returns 0.
+    - `inet_bzero` 0xadf4 and `inet_bcopy` 0xa990 [matched]: INET's own; bcopy copies
+      backwards when the destination lies inside the source, uses words when both ends are
+      word aligned (16-byte steps through SYSCLIB's `_wmemcopy` forwards), halfwords when the
+      destination is only halfword aligned, else bytes.
+    - `pkt_insert` 0xa2e8 [matched]: the ordered insert behind TCP reassembly and IP fragment
+      reassembly (facts 27, 41c): ordered by sequence / offset (signed difference), the new
+      buffer's front is cut where it overlaps the one before and its end where it overlaps
+      the one after (**the data already held wins**); a buffer left with nothing is taken out
+      again (1). `pkt_append` 0xa26c and the three "MEM_DEBUG is undefined" stubs are not
+      called.
+53. [matched, twenty-first pass, **new**; retail 0x0aef0-0x0b0c8] **INET's random generator**
+    (TCP ISN and first ephemeral port, DHCP xids and retry jitter, sceInetRand; facts 34, 45i,
+    46, 50): a 521-word lagged XOR generator (x[n] = x[n-32] XOR x[n-521], refreshed 521 words
+    at a time; Matsumoto's "random 521"). `inet_srand` 0xaf70: words 0..16 from 32 steps each of
+    seed = seed * 1566083941 + 1 (the top bit of each step), words 17..520 from
+    x[i] = (x[i-17] << 23) ^ (x[i-16] >> 9) ^ x[i-1], then three refreshes; `inet_rand` 0xb07c
+    returns the next word (the first call after seeding refreshes again and returns x[0]).
+    The seed (module start, fact 48) is GetSystemTime's two words added + the RTC minute * 60
+    + second. A port that wants PS2-like ISNs and xids can run this exactly; nothing on the
+    wire depends on the values matching.
+54. [twenty-first pass, **new**] **INET's log ring and socket-buffer copies.**
+    - [unmatched, 4 words each, address order] The log (what sceInetGetLog and INETLOG read,
+      fact 7) is **an 8 KB ring at 0x1b2e0; when full the oldest text is overwritten**
+      (`log_write` 0x953c, the formatter's output call); `log_read` 0x964c takes the oldest
+      bytes. [matched] `log_printf` 0x9df8. The formatter `log_vprintf` 0x9738 and its `%<PROTO>`,
+      `%<PORT>`, `%<DUMP>`, `%<TIME>`, `%<IADR>`, `%<EADR>` printers (table 0x1aac0) are not
+      written; the game does not load INETLOG and sets no debug bits (fact 48).
+    - [unmatched, 5 / 8 words: one scratch register] `sb_copy` 0x9f40 (what `tcp_output` sends
+      from) and `sb_drop` 0xa0d4 (acknowledged data, receive copies), logic instruction for
+      instruction: **`sb_copy` reports 0x20 (URG) when a copied buffer is urgent and 8 (PSH)
+      when the copy reaches the end of the send buffer or stops before a buffer whose urgent
+      bit differs**; that is where TCP's PSH comes from (fact 32). `sb_drop` drops an urgent
+      buffer whole without copying unless asked to keep it.
 
 ## First network pass (2026-12-20, evening)
 
@@ -2715,6 +2808,100 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Twenty-first network pass (2026-12-22, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v39.log` = `v38.log`,
+  447 of 929). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (21 December, 22:37) and DRIVER_DECOMP_STATUS.md notes no
+  newer tool change (its forty-second pass: "no shared tool changed"), so no regeneration.
+  Final reruns: `v40.log` (all twelve) and `v41.log` (INET after a last comment / rename
+  install): INET 232/329 (whole `.text` identical, 152 strings and 7 jump tables at retail's
+  addresses), every other count unchanged (468 of 930).
+- **INET: 211 -> 232 of 329 matched linked** (31 functions written, 23 matched; the split of the
+  list entry added one function). In address order:
+  - ICMP and multicast (ip.c): `ip_icmp_unreach` 0x868c, `ip_mcast_filter` 0x88f4,
+    `ip_memb_join` 0x8a50, `ip_memb_leave` 0x8b7c, `mopt_control` 0x8d28, `ip_mcast_ifup`
+    0x908c (facts 30a, 31a, 51).
+  - Pool, packet lists, generator: `pkt_append` 0xa26c, `pkt_insert` 0xa2e8, `mem_debug1-3`
+    0xa520 / 0xa548 / 0xa570, `mem_init` 0xa598, `inet_bcopy` 0xa990, `inet_bzero` 0xadf4,
+    `rnd_refresh` 0xaef0, `inet_srand` 0xaf70, `inet_rand` 0xb07c (facts 52, 53).
+  - `log_printf` 0x9df8; `inet_export2` 0x11ddc (inet export 2, empty), `start` 0x11f9c
+    (module start, fact 48), `tcp_dump` 0x12610 (tcp.c's first function, a debug dump).
+  - Written, NOT MATCHED (causes and forms tried in the source): `inet_unload` 0x11de4 (2
+    words: busy = 1 lands in the jal's delay slot instead of the branch's; 8 forms),
+    `inet_alloc` 0xa5dc (8 words, two registers; 7 forms), `inet_free` 0xa7b0 (3 words, one
+    register; 3 forms), `sb_copy` 0x9f40 (5) and `sb_drop` 0xa0d4 (8 words: a scratch register
+    for the chosen length; 6 forms), `log_write` 0x953c and `log_read` 0x964c (4 words each:
+    address association; 2 forms). Names other than start and the sceInet* exports are
+    readings.
+- Shapes the bytes decided (noted in the source where not obvious): `ip_icmp_unreach` with the
+  data length in a variable after the conversion and the header length compared with
+  `sizeof` (retail's unsigned compare); `mopt_control` with two copies of the buffer pointer
+  (codes 4 / 5 and 10 / 11; retail keeps both in saved registers), one test for NULL or
+  unaligned, GET_IF and codes 6-10 leaving through `break` to one `return 0`; the group list
+  heads read once through the stored link (`if ((g->next = l->head) != 0) g->next->prev = g`);
+  `start` with the invalid-option block inside the first option's digit test (retail places it
+  first) and the semaphore fields in the order attr, init, max, option; `tcp_dump`'s state
+  names as a switch of calls (cross-jumped into one call); the pool's header size as a plain
+  int with (size + 12) added to pointers, "mem_free -= 12 + size" and the rest in two steps
+  (gcc's folding otherwise reorders the constant), the merge sizes kept in a variable;
+  `inet_bcopy` with byte-pointer parameters used directly (a void * copied to locals gives
+  another prologue; the declaration is therefore unprototyped) and the forward case first;
+  `rnd_refresh`'s second loop restarting at 32; `inet_bzero` with the 1-3 odd words as a
+  fall-through switch.
+- **Source changes outside the new code** (readings; every matched function unchanged, linked
+  check): `struct igmp_group` 0x04 `prev`, 0x0c `ifaddr`, 0x10 `refs`; `struct if_inet` 0x0c is
+  a list `struct igmp_list` (head, tail; the three users now read `.head`); `struct ip_memb` is
+  0x1c bytes with 0x04 `prev`; `struct ip_mopt` holds two lists `struct memb_list` (0x0c `x0c`,
+  0x14 `memb`), `udp_sock`'s pad at 0x54 is gone (the tail of `memb`); `ip_memb_leave` and
+  `inet_free` return int; `tcp_icmp_mtu` takes the packet as a seventh (unused) argument (what
+  retail passes); `sb_copy`'s offset is int; `reasm_limit` renamed `inet_mem_size` and
+  `mem_total` renamed `mem_free_min` (see the corrections); `struct sema_param`, `struct mem_blk`,
+  `struct inet_log` new; new data with `@0x` notes: `inet_exports` 0x19080, `netdev_exports`
+  0x19160 (externs), `inet_pool` 0x1b2c4, `inet_version` 0x1b220, `tcp_nl` 0x1b1fc, the pool
+  lists 0x1b248-0x1b25c, `rnd_j` 0x1b260 (defined), `rnd_x` 0x1d3f0 and `inet_log` 0x1b2e0 (bss
+  externs). `iop_drivers/INET/INET.functions.txt`: the 0x11f9c entry split (see the
+  corrections).
+- Work order item 1 [mostly done]: ICMP unreachable, the join / leave code and `mopt_control`
+  (fact 51 settled in matched code; `src/` searched: no caller of the insock / netglue
+  setsockopt calls found by name), module start (matched) and unload (2 words), `pkt_insert`,
+  the allocator 0xa26c-0xaf70 (all written; `inet_alloc` / `inet_free` unmatched), the
+  generator. Not reached: `log_vprintf` 0x9738 (1,728 bytes) and its `%<TAG>` printers
+  0x90f0-0x94a0 (debug only; their small strings duplicate arp.c's, so they need named objects),
+  the ARP / ether debug printers 0x14dc-0x3780. The stubs 0x19154 / 0x191d8 are the
+  export-table files' own `jr ra` entries (inet exports 1 and 3, netdev 1-3) and `cksum_add16`
+  0x6040 is hand-written assembler: documented, not counted.
+- Items 2-5 (NETCNF, PPP and PPPoE hook words 2 / 3, the bounded register tries, DEV9's 15,
+  SMAP `smap_init`): not started.
+- Facts for the port changed (tags flagged): **30a** (ICMP unreachable: [matched]; only TCP
+  code 4 acted on), **31a** (group records, device filter code 0x81040000, the all-multicast
+  fallback at 64 groups, a latent leave slip [matched]), **45n** (0x281 CORRECTED: the lowest
+  free memory, not the pool size), **45e** (the create test's word is the pool size), **48**
+  (module start [disassembly only -> matched]; unload [unmatched], one retail slip), **49**
+  (`ip_mcast_ifup` matched), **51** ([disassembly only -> matched]; the membership leak on close
+  settled; EE side searched), **new 52** (memory pool), **new 53** (random generator), **new
+  54** (log ring, TCP PSH / URG flags from `sb_copy`).
+
+### Corrections to earlier notes
+
+- `iop_drivers/INET/INET.functions.txt` had 0x11f9c (module start) as 2,312 bytes: it returns
+  at 0x1260c and 0x12610 is another function (a TCP debug dump, 660 bytes, the first function
+  of tcp.c's code). Split; INET 328 -> 329 functions, total 929 -> 930.
+- The word at 0x1b2bc (`reasm_limit` in `inet.c`) is the pool size asked for with `mem=`
+  (written by module start, read by mem_init's caller); reassembly's limit is half of it and
+  sceInetCreate's -504 test a quarter of it. Renamed `inet_mem_size`; facts 45e and 27's
+  wording now say "pool size".
+- The word at 0x1b2b8 (`mem_total`, "the pool's size (sceInetInterfaceControl 0x281)") is the
+  allocator's low-water mark of free memory (start prints it as "free_min"); renamed
+  `mem_free_min`, fact 45n corrected.
+- Fact 51 was a reading from the disassembly ("not checked further"); it now stands on matched
+  code. Its "the join (0x8a50, not read)" is read: -514 (not -510) when no usable interface.
+- `inet.c` declared `inet_free` and `ip_memb_leave` void; both return int. `struct ip_mopt`
+  called 0x0c / 0x10 one pointer plus "its tail"; they are one list (head, tail) like 0x14 /
+  0x18.
+- Fact 48 said module start was not written as C and unload not written; start is matched,
+  unload written (2 words).
+
 ## Twentieth network pass (2026-12-22, night)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v37.log` = `v36.log`,
@@ -2858,22 +3045,39 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. INET, the rest (60 not written, the assembler routine among them): module start 0x11f9c and
-   unload 0x11de4 as C (through `inet_sys`), ICMP unreachable 0x868c and the multicast group code
-   0x88f4-0x9358 (`mopt_control` 0x8d28; settle fact 51's membership reading), `pkt_insert`
-   0xa2e8, the allocator 0xa26c-0xaf70 (with `log_vprintf` 0x9738, `inet_srand` 0xaf70), the
-   ARP / ether debug printers 0x14dc-0x3780, the small stubs.
+1. INET, the rest (33 not written, the assembler routine and the 2 export-table stubs among
+   them): `log_vprintf` 0x9738 and its `%<TAG>` printers 0x90f0-0x94a0 (debug only; define their
+   small strings as named objects where arp.c has the same text), the ARP / ether debug printers
+   0x14dc-0x3780. Then INET's unmatched list (`inet_alloc`, `inet_free`, `sb_copy` / `sb_drop`,
+   `log_write` / `log_read`, `inet_unload` and the older ones) under item 4's budget rules.
 2. NETCNF (131, none written): the parser, keyword table 0xabd4, the IFC initialiser 0x4dd0 and
    the merge 0x6350 / 0x65bc used on the lobby path (facts 45m / 45o).
 3. PPP (171), then PPPOE's facts against the PPP record, and PPPOE's hook words 2 / 3 against
    INET's use (facts 49, 50).
 4. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
    `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's three, PPPOE's
-   six, `res_mkquery`, `res_getanswer`; this pass's two (`inet_loop`, sceInetRegisterNetDevice)
-   and the nineteenth pass's four already have 3-12 forms each.
+   six, `res_mkquery`, `res_getanswer`; the twentieth pass's two (`inet_loop`,
+   sceInetRegisterNetDevice) and the nineteenth pass's four already have 3-12 forms each.
 5. DEV9's 15, SMAP `smap_init`.
 
 ## Housekeeping
+
+Twenty-first pass: snapshots `net-20261222-0303.zip` (before the first edit),
+`net-20261222-0340.zip` (about an hour in) and a final one (the newest `net-*.zip` by time); the
+oldest removed to keep five. Files changed: `iop_drivers/INET/inet.c` (installed seven times,
+each time the file the linked check had just passed: 217, 220, 220, 230, 231, 231, 232 of 329;
+size and SHA-256 compared, copied in place through a temporary name),
+`iop_drivers/INET/INET.functions.txt` (the 0x11f9c entry split, LF kept) and this file (written
+in the cloud workspace, copied with the device commit tool, LF). Scratch in
+`build/iop_drivers/net/`: logs `v39.log` (first rerun), `v40.log` (final, all twelve),
+`v41.log` (INET after the last install); the working folder `t/` (`w.c`, variant sources,
+`run.sh` / `rv.sh` / `dd.sh` / `lk.sh`, spec and result files) emptied at the end; no temporary
+link folder was made. Staged to the cloud workspace (read only): `inet.c`, `INET.functions.txt`,
+`INET.s`, `INET.m2c.c`, this file, `vr7.sh`, `var.py`. Read on the PC: the export tables of
+`INET.IRX` (`hx.py`), the EE sources `src/lib/libinsck/libinsck_5.c` and
+`src/lib/func_0045ADD8.c` and a name search of `src/` (read only), `iop_audio/DRIVER_DECOMP_STATUS.md`
+(read only), PPPOE's and INETCTL's sources (read only, for the option-parsing shape). Nothing
+downloaded or installed on the PC; no git command.
 
 Twentieth pass: snapshots `net-20261222-0220.zip` (before the first edit), `net-20261222-0246.zip`
 (before the first `inet.c` install) and a final one (the newest `net-*.zip` by time); the oldest

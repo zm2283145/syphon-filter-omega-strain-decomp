@@ -104,11 +104,14 @@ int ether_rx_bad;               /* @0x1b134 ether_rx_bad: frames too short for t
 int is_broadcast(struct netif *ifp, u32 addr);              /* @0x06ea8 is_broadcast */
 void arp_snd_request(struct netif *ifp, u32 addr);
 void *inet_alloc(int size);                                 /* @0x0a5dc inet_alloc */
-void inet_free(void *p);                                    /* @0x0a7b0 inet_free */
+int inet_free(void *p);                                     /* @0x0a7b0 inet_free: returns 0 */
 void inet_bzero(void *p, int size);                         /* @0x0adf4 inet_bzero */
 int pkt_free(void *pkt);                                    /* @0x09ebc pkt_free */
 u32 route_lookup(u32 addr);
-void inet_bcopy(const void *src, void *dst, int n);         /* @0x0a990 inet_bcopy */
+/* inet_bcopy (src, dst, n) is declared without a prototype: its definition takes byte
+ * pointers and uses them directly (a void * parameter copied to a local gives another
+ * prologue, decided by the bytes), while callers pass any object pointer. */
+void inet_bcopy();                                          /* @0x0a990 inet_bcopy */
 u32 cksum_add16(u32 sum, void *p, int len);                 /* @0x06040 cksum_add16 (assembler) */
 int timer_start(void (*fn)(void *), void *arg, int ms);     /* @0x174f8 timer_start */
 int timer_stop(int id);                                     /* @0x17614 timer_stop: returns 0 */
@@ -1540,19 +1543,25 @@ void icmp_snd(struct netif *ifp, u32 unused, u32 dst, int ttl, u16 type, u16 cod
 /* IGMP state of an interface (netif field 0x1a0; only the fields used so far). */
 struct igmp_group {
     struct igmp_group *next;    /* 0x00 */
-    char pad04[0x08 - 0x04];
+    struct igmp_group *prev;    /* 0x04 */
     u32 addr;                   /* 0x08: the group address (host order) */
-    char pad0c[0x14 - 0x0c];
+    u32 ifaddr;                 /* 0x0c: the interface address the first join named (0 = by route) */
+    int refs;                   /* 0x10: joins counted (sockets, and 224.0.0.1 at interface up) */
     int reported;               /* 0x14: set when the report was sent */
     int timer;                  /* 0x18: report delay in 100 ms ticks; 0 = none pending */
 };
+/* A list of joined groups (head, tail). */
+struct igmp_list {
+    struct igmp_group *head;    /* 0x00 */
+    struct igmp_group *tail;    /* 0x04 */
+};
+
 /* Per-interface IP state (netif field 0x1a0): multicast groups and counters. */
 struct if_inet {
     int thid;                   /* 0x00: the interface's thread (sceInetChangeThreadPriority) */
     int id;                     /* 0x04: the interface id (sceInetGetInterfaceList) */
     int unit;                   /* 0x08: the n of "eth<n>" / "ppp<n>" */
-    struct igmp_group *groups;  /* 0x0c: joined multicast groups */
-    char pad10[0x14 - 0x10];
+    struct igmp_list groups;    /* 0x0c: joined multicast groups (ip_memb_join) */
     int v1_router;              /* 0x14: 1 = an IGMPv1 querier was heard */
     int v1_age;                 /* 0x18: seconds since the IGMPv1 querier was heard */
     int ip_in;                  /* 0x1c: IP datagrams received */
@@ -1640,7 +1649,7 @@ void igmp_snd(struct netif *ifp, int type, struct igmp_group *g)
  * Anything else is dropped. The packet is always freed. */
 struct pkt *igmp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p)
 {
-    struct igmp_group **head = &ifp->inet->groups;
+    struct igmp_group **head = &ifp->inet->groups.head;
     struct igmp_group *g;
     u8 *ih = p->rp;
     u32 len = p->wp - ih;
@@ -1730,7 +1739,7 @@ void igmp_tick(struct netif *ifp)
 {
     struct igmp_group *g;
 
-    for (g = ifp->inet->groups; g != 0; g = g->next) {
+    for (g = ifp->inet->groups.head; g != 0; g = g->next) {
         if (g->timer == 0)
             continue;
         if (--g->timer <= 0) {
@@ -2028,8 +2037,11 @@ struct reasm *reasm_head;       /* @0x1b240 reasm_head: newest first */
 struct reasm *reasm_tail;       /* @0x1b244 reasm_tail */
 int ip_rx_count;                /* @0x1b2b0 ip_rx_count: datagrams accepted by ip_rcv */
 int mem_free;                   /* @0x1b2b4 mem_free: free bytes of INET's memory pool */
-int mem_total;                  /* @0x1b2b8 mem_total: the pool's size (sceInetInterfaceControl 0x281) */
-int reasm_limit;                /* @0x1b2bc reasm_limit */
+int mem_free_min;               /* @0x1b2b8 mem_free_min: the lowest free memory so far (sceInetInterfaceControl
+                                 * 0x281; was read as the pool's size, "mem_total") */
+int inet_mem_size;              /* @0x1b2bc inet_mem_size: the pool size asked for (mem=, 128 KB
+                                 * by default; was read as "reasm_limit" before module start was
+                                 * written) */
 int mem_reserve;                /* @0x1b2c0 mem_reserve: pool size / 8 */
 int raw_count = 0;              /* @0x1b0f0 raw_count: open raw IP sockets */
 
@@ -2113,7 +2125,7 @@ struct reasm *reasm_find(struct iphdr *ih)
  * `li v0,1` with the counter increment here (retail jumps to the wait block's return), and
  * the copy loop forms (*pp)->wp + offset before the MIN in retail. */
 /* @0x07ae0 ip_reasm: adds fragment *pp (header removed, offset in field08) of datagram ih to
- * record r (0 = none yet). When reassembly memory is above half of reasm_limit, or the pool
+ * record r (0 = none yet). When reassembly memory is above half of inet_mem_size, or the pool
  * is low, the oldest record is dropped first. Returns 1 when the fragment was kept and the
  * datagram is not complete (the 30 s timer is restarted), or on an error; 0 with *pp = the
  * whole data when complete (fragments are copied in offset order; overlaps were trimmed by
@@ -2125,7 +2137,7 @@ int ip_reasm(struct netif *ifp, struct pkt **pp, struct iphdr *ih, struct reasm 
     u32 e;
 
     ip_reasm_mem += (*pp)->wp - (*pp)->rp;
-    if (reasm_limit >> 1 < ip_reasm_mem || !(mem_reserve < mem_free)) {
+    if (inet_mem_size >> 1 < ip_reasm_mem || !(mem_reserve < mem_free)) {
         reasm_free(reasm_tail);
         r = reasm_find(ih);
     }
@@ -2254,7 +2266,7 @@ struct pkt *ip_rcv(struct netif *ifp, struct pkt *p, int from_wire)
         }
     }
     if (is_multicast(ifp, dst) > 0) {
-        for (g = ifp->inet->groups; g != 0; g = g->next)
+        for (g = ifp->inet->groups.head; g != 0; g = g->next)
             if (dst == g->addr)
                 break;
         if (g == 0)
@@ -4971,7 +4983,7 @@ int wchan_signal(void *wc, int n);                          /* @0x0d408 wchan_si
 int wchan_wakeup(void *wc);                                 /* @0x0d7cc wchan_wakeup */
 void sock_poll(void);                                       /* @0x0fef0 sock_poll */
 struct pkt *sb_get(struct tcb *tp, int off, int len, int *flags);   /* @0x12f0c sb_get */
-int sb_copy(struct pkt **q, u32 off, u8 *dst, int len, void *flags); /* @0x09f40 sb_copy */
+int sb_copy(struct pkt **q, int off, u8 *dst, int len, void *flags); /* @0x09f40 sb_copy */
 int tcp_drop(struct tcb *tp, int err);                      /* @0x168c8 tcp_drop */
 int tcp_output(struct tcb *tp, int flags, u32 seq, u32 ack, int len);
 void tcp_rexmt(struct tcb *tp);
@@ -5198,7 +5210,8 @@ int pmtu_next(int mtu, int nexthop)
 
 /* @0x12e5c tcp_icmp_mtu: ICMP destination unreachable code 4 (fragmentation needed and DF
  * set) for a datagram from laddr to faddr lowers that destination's path MTU. */
-void tcp_icmp_mtu(int code, u32 unused, int nexthop, u32 laddr, u32 faddr, u8 tos)
+void tcp_icmp_mtu(int code, u32 unused, int nexthop, u32 laddr, u32 faddr, u8 tos,
+                  struct pkt *p)
 {
     struct tcp_route *r;
 
@@ -6846,22 +6859,32 @@ int tcp_control(struct tcb *tp, int code, int *ptr, int len)
  * poll). ---- */
 
 /* IP multicast options of a socket (ip.c). */
+/* A multicast membership of a socket (list ip_mopt.memb), 0x1c bytes as allocated by
+ * mopt_control (the interface's struct igmp_group has the same size and first four words;
+ * the original may have used one type for both, the bytes cannot tell). */
+struct ip_memb {
+    struct ip_memb *next;       /* 0x00 */
+    struct ip_memb *prev;       /* 0x04 */
+    u32 addr;                   /* 0x08: the group */
+    u32 ifaddr;                 /* 0x0c: the interface (address or id, netif_by_addr), 0 = by route */
+    char pad10[0x1c - 0x10];
+};
+
+/* A list of memberships (head, tail). */
+struct memb_list {
+    struct ip_memb *head;       /* 0x00 */
+    struct ip_memb *tail;       /* 0x04 */
+};
+
 struct ip_mopt {
     u32 ifaddr;                 /* 0x00: interface for sending (SET_MULTICAST_IF), 0 = route */
     int ttl;                    /* 0x04: multicast TTL, 1 at first */
     int loop;                   /* 0x08: loop back own multicasts, 1 at first */
-    struct ip_memb *x0c;        /* 0x0c: a list mopt_free leaves and frees (no code read so far
-                                 * fills it; the memberships are at 0x14) */
-    void *groups;               /* 0x10: its tail */
-    struct ip_memb *memb;       /* 0x14: memberships, read by udp_rcv (set elsewhere) */
-};
-
-/* A multicast membership of a socket (list ip_mopt.memb), as udp_rcv reads it. */
-struct ip_memb {
-    struct ip_memb *next;       /* 0x00 */
-    int x04;
-    u32 addr;                   /* 0x08: the group */
-    u32 ifaddr;                 /* 0x0c: the interface's address, 0 = by route */
+    struct memb_list x0c;       /* 0x0c: the list mopt_init clears and mopt_free leaves and
+                                 * frees; nothing ever adds to it (mopt_control is given the
+                                 * list at 0x14) */
+    struct memb_list memb;      /* 0x14: memberships (mopt_control), read by udp_rcv; never
+                                 * cleared by mopt_init (udp_new zeroes the socket first) */
 };
 
 /* A received datagram waiting in a UDP socket's queue (udp_recv_one), 0x18 bytes. */
@@ -6892,7 +6915,6 @@ struct udp_sock {
     int timer;                  /* 0x30 */
     int wchan[2];               /* 0x34 */
     struct ip_mopt mopt;        /* 0x3c */
-    char pad54[0x58 - 0x54];
 };
 
 extern int udp_ops[];                                       /* @0x1ac90 udp_ops */
@@ -6909,24 +6931,25 @@ void mopt_init(struct ip_mopt *m)
 {
     m->ttl = 1;
     m->loop = 1;
-    m->groups = 0;
-    m->x0c = 0;
+    m->x0c.tail = 0;
+    m->x0c.head = 0;
 }
 
-void ip_memb_leave(struct ip_memb *e);                      /* @0x08b7c ip_memb_leave */
+int ip_memb_leave(struct ip_memb *e);                       /* @0x08b7c ip_memb_leave */
 
-/* @0x08cc0 mopt_free: leaves and frees every record of the list at 0x0c. */
+/* @0x08cc0 mopt_free: leaves and frees every record of the list at 0x0c (always empty: the
+ * memberships are on the list at 0x14, which is not freed; fact 51). */
 void mopt_free(struct ip_mopt *m)
 {
     struct ip_memb *e, *next;
 
-    for (e = m->x0c; e != 0; e = next) {
+    for (e = m->x0c.head; e != 0; e = next) {
         next = e->next;
         ip_memb_leave(e);
         inet_free(e);
     }
-    m->groups = 0;
-    m->x0c = 0;
+    m->x0c.tail = 0;
+    m->x0c.head = 0;
 }
 
 /* ---- Timers, retail 0x173ec-0x177b4 (nineteenth pass; names are readings, the messages
@@ -7412,7 +7435,7 @@ struct pkt *udp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p)
     for (u = udp_head; u != 0; u = u->next) {
         if ((u->laddr == 0 || u->laddr == dst) && (u->lport == 0 || u->lport == uh->dport)
             && (u->faddr == 0 || u->faddr == src) && (u->fport == 0 || u->fport == uh->sport)) {
-            for (m = u->mopt.memb; m != 0; m = m->next) {
+            for (m = u->mopt.memb.head; m != 0; m = m->next) {
                 if (dst != m->addr)
                     continue;
                 i = netif_by_addr(m->ifaddr);
@@ -7431,7 +7454,7 @@ struct pkt *udp_rcv(struct netif *ifp, u32 src, u32 dst, int ttl, struct pkt *p)
     for (u = udp_head; u != 0; u = u->next) {
         if ((u->laddr == 0 || u->laddr == dst) && (u->lport == 0 || u->lport == uh->dport)
             && (u->faddr == 0 || u->faddr == src) && (u->fport == 0 || u->fport == uh->sport)) {
-            for (m = u->mopt.memb; m != 0; m = m->next) {
+            for (m = u->mopt.memb.head; m != 0; m = m->next) {
                 if (dst != m->addr)
                     continue;
                 i = netif_by_addr(m->ifaddr);
@@ -7596,7 +7619,7 @@ int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, i
                 return -504;
         }
         if (loop != 0) {
-            for (m = u->mopt.memb; m != 0; m = m->next) {
+            for (m = u->mopt.memb.head; m != 0; m = m->next) {
                 if (faddr != m->addr)
                     continue;
                 c = pkt_alloc(0, n + 8);
@@ -7868,7 +7891,7 @@ int sceInetAddress2Name(int flags, char *name, int len, struct inet_address *pad
  * reserved-word loop's "found" exit right after the first test, here they come later;
  * registers are retail's (if/else, !(a < b), gotos and a flag loop tried). */
 /* @0x0f30c sceInetCreate (export 6): -504 while INET's free memory is at a quarter of
- * reasm_limit or below; -512 for a bad remote address (reserved words not 0) or reserved
+ * inet_mem_size or below; -512 for a bad remote address (reserved words not 0) or reserved
  * words not 0 or an unknown type. The address word goes to the protocol as it is. */
 int sceInetCreate(struct inet_param *param)
 {
@@ -7877,7 +7900,7 @@ int sceInetCreate(struct inet_param *param)
 
     GP_ENTER(gp);
     ra = &param->remote_addr;
-    if ((reasm_limit >> 2) >= mem_free) {
+    if ((inet_mem_size >> 2) >= mem_free) {
         ret = -504;
         goto out;
     }
@@ -8698,10 +8721,266 @@ struct netif *netif_by_addr(u32 addr)
     return ifp;
 }
 
+/* ---- ICMP errors and multicast groups (ip.c), retail 0x0868c and 0x088f4-0x0908c
+ * (twenty-first pass; names are readings). ---- */
+
+/* @0x0868c ip_icmp_unreach: an ICMP destination unreachable (from icmp_rcv: the code, the
+ * message's two halfwords, p->rp = the quoted datagram). The quoted IP header is converted
+ * to host order in place; with a header length of at least 20 bytes that the data holds and
+ * version 4, p->rp moves past it and a quoted TCP datagram goes to tcp_icmp_mtu (code,
+ * the two halfwords, source, destination, TOS, packet). Other protocols are ignored; the
+ * caller frees the packet. Shapes the bytes decided: the length in a variable computed
+ * after the conversion, the header length compared with sizeof (retail's unsigned compare). */
+void ip_icmp_unreach(u32 code, u32 w1, u32 w2, struct pkt *p)
+{
+    struct iphdr *ih = (struct iphdr *)p->rp;
+    int hlen = (ih->vhl & 0xf) << 2;
+    int len;
+
+    ip_hton(ih);
+    len = p->wp - p->rp;
+    if (hlen >= sizeof(struct iphdr) && len >= hlen && ih->vhl >> 4 == 4) {
+        p->rp += hlen;
+        if (ih->proto == 6)
+            tcp_icmp_mtu(code, w1, w2, get_addr(ih->src), get_addr(ih->dst), ih->tos, p);
+    }
+}
+
+/* @0x088f4 ip_mcast_filter: gives the device the Ethernet addresses of the interface's joined
+ * groups (device control 0x81040000, 6 bytes per group: 01:00:5e and the low 23 bits of the
+ * group); 64 groups or more: the same code with no list and length -1 (all multicasts).
+ * Returns the device's result; -504 without memory. */
+int ip_mcast_filter(struct netif *ifp)
+{
+    struct igmp_list *l = &ifp->inet->groups;
+    struct igmp_group *g;
+    u16 *mac, *buf;
+    int n, i, r;
+
+    n = 0;
+    for (g = l->head; g != 0; g = g->next)
+        n++;
+    if (n >= 64)
+        return ifp->control(ifp->priv, 0x81040000, 0, -1);
+    buf = inet_alloc(n * 6);
+    if (buf == 0)
+        return -504;
+    mac = buf;
+    g = l->head;
+    for (i = 0; i < n && g != 0; i++) {
+        MAC_COPY(mac, ether_ipmcast_addr);
+        ((u8 *)mac)[3] = (g->addr >> 16) & 0x7f;
+        ((u8 *)mac)[4] = g->addr >> 8;
+        ((u8 *)mac)[5] = g->addr;
+        mac += 3;
+        g = g->next;
+    }
+    r = ifp->control(ifp->priv, 0x81040000, buf, n * 6);
+    inet_free(buf);
+    return r;
+}
+
+/* @0x08a50 ip_memb_join: joins m's group on the interface m names (netif_by_addr), else on
+ * the route's interface; -514 without one or when it is not multicast capable (0x400). A
+ * group already joined there only counts one more join; a new one (0x1c bytes, -504 without
+ * memory) goes to the head of the interface's list, is reported (igmp_join) and the device's
+ * filter is rewritten. */
+int ip_memb_join(struct ip_memb *m)
+{
+    struct netif *ifp;
+    struct igmp_list *l;
+    struct igmp_group *g;
+
+    ifp = netif_by_addr(m->ifaddr);
+    if (ifp == 0 && (ifp = route_ifp(m->addr)) == 0)
+        return -514;
+    if (!(ifp->flags & 0x400))
+        return -514;
+    l = &ifp->inet->groups;
+    for (g = l->head; g != 0; g = g->next) {
+        if (m->addr == g->addr) {
+            g->refs++;
+            return 0;
+        }
+    }
+    g = inet_alloc(sizeof(struct igmp_group));
+    if (g == 0)
+        return -504;
+    /* The head is read once (through the stored link), as retail. */
+    g->addr = m->addr;
+    g->ifaddr = m->ifaddr;
+    g->refs = 1;
+    if ((g->next = l->head) != 0)
+        g->next->prev = g;
+    else
+        l->tail = g;
+    g->prev = 0;
+    l->head = g;
+    igmp_join(ifp, g);
+    ip_mcast_filter(ifp);
+    return 0;
+}
+
+/* @0x08b7c ip_memb_leave: the reverse: -514 as above, -513 when the group is not joined on
+ * that interface; the last leave unlinks and frees the record, sends the leave message
+ * (igmp_leave) and rewrites the filter. RETAIL SLIP: the record is freed before igmp_leave
+ * reads its group and "reported" words, so whether a leave is sent depends on what the
+ * allocator left in the freed block. */
+int ip_memb_leave(struct ip_memb *m)
+{
+    struct netif *ifp;
+    struct igmp_list *l;
+    struct igmp_group *g;
+
+    ifp = netif_by_addr(m->ifaddr);
+    if (ifp == 0 && (ifp = route_ifp(m->addr)) == 0)
+        return -514;
+    if (!(ifp->flags & 0x400))
+        return -514;
+    l = &ifp->inet->groups;
+    for (g = l->head; g != 0; g = g->next)
+        if (m->addr == g->addr)
+            break;
+    if (g == 0)
+        return -513;
+    if (--g->refs <= 0) {
+        UNLINK(g, l->head, l->tail);
+        inet_free(g);
+        igmp_leave(ifp, g);
+        ip_mcast_filter(ifp);
+    }
+    return 0;
+}
+
+/* Shapes the bytes decided in mopt_control: two copies of ptr (a for codes 4 / 5, mr for 10 /
+ * 11: retail keeps both in saved registers), one test for NULL or unaligned, GET_IF and the
+ * 6-10 cases leaving through break (to one shared return 0), the others returning 0. */
+/* @0x08d28 mopt_control: a UDP socket's multicast options (sceInetControl codes 4-11, ptr
+ * word aligned, else -512): 4 / 5 SET / GET_MULTICAST_IF (a 16-byte sceInetAddress), 6 / 7
+ * TTL and 8 / 9 LOOP (4 bytes, no range check), 10 ADD_MEMBERSHIP and 11 DROP_MEMBERSHIP (two
+ * sceInetAddress: group, interface). Wrong lengths or addresses -512; a group that is not
+ * multicast -512; 224.0.0.1 cannot be dropped (-512); an existing membership (same group and
+ * interface) -513, a missing one -513; -504 without memory; a failed join (ip_memb_join)
+ * gives its error. New memberships go to the head of the list. */
+int mopt_control(struct memb_list *list, struct ip_mopt *m, int code, void *ptr, int len)
+{
+    struct inet_address *a = ptr;
+    struct inet_address *mr = ptr;
+    struct ip_memb *e;
+    u32 group, ifaddr;
+    int r;
+
+    if (ptr == 0 || ((u32)ptr & 3))
+        return -512;
+    switch (code) {
+    case 4:
+        if (len != sizeof(struct inet_address))
+            return -512;
+        if (addr_check(a) != 0)
+            return -512;
+        inet_bcopy(&a->addr, &m->ifaddr, 4);
+        return 0;
+    case 5:
+        if (len != sizeof(struct inet_address))
+            return -512;
+        inet_bzero(a, sizeof(struct inet_address));
+        inet_bcopy(&m->ifaddr, &a->addr, 4);
+        break;
+    case 6:
+        if (len != 4)
+            return -512;
+        m->ttl = *(int *)ptr;
+        break;
+    case 7:
+        if (len != 4)
+            return -512;
+        *(int *)ptr = m->ttl;
+        break;
+    case 8:
+        if (len != 4)
+            return -512;
+        m->loop = *(int *)ptr;
+        break;
+    case 9:
+        if (len != 4)
+            return -512;
+        *(int *)ptr = m->loop;
+        break;
+    case 10:
+        if (len != 2 * sizeof(struct inet_address))
+            return -512;
+        if (addr_check(mr) != 0)
+            return -512;
+        if (addr_check(mr + 1) != 0)
+            return -512;
+        inet_bcopy(&mr->addr, &group, 4);
+        if (!is_multicast(0, group))
+            return -512;
+        inet_bcopy(&mr[1].addr, &ifaddr, 4);
+        for (e = list->head; e != 0; e = e->next)
+            if (group == e->addr && ifaddr == e->ifaddr)
+                return -513;
+        e = inet_alloc(sizeof(struct ip_memb));
+        if (e == 0)
+            return -504;
+        e->addr = group;
+        e->ifaddr = ifaddr;
+        r = ip_memb_join(e);
+        if (r < 0) {
+            inet_free(e);
+            return r;
+        }
+        if ((e->next = list->head) != 0)
+            e->next->prev = e;
+        else
+            list->tail = e;
+        e->prev = 0;
+        list->head = e;
+        break;
+    case 11:
+        if (len != 2 * sizeof(struct inet_address))
+            return -512;
+        if (addr_check(mr) != 0)
+            return -512;
+        if (addr_check(mr + 1) != 0)
+            return -512;
+        inet_bcopy(&mr->addr, &group, 4);
+        if (!is_multicast(0, group) || group == 0xe0000001)
+            return -512;
+        inet_bcopy(&mr[1].addr, &ifaddr, 4);
+        for (e = list->head; e != 0; e = e->next)
+            if (group == e->addr && ifaddr == e->ifaddr)
+                break;
+        if (e == 0)
+            return -513;
+        UNLINK(e, list->head, list->tail);
+        ip_memb_leave(e);
+        inet_free(e);
+        return 0;
+    default:
+        return -512;
+    }
+    return 0;
+}
+
+/* @0x0908c ip_mcast_ifup: a multicast-capable interface (0x400) that comes up joins
+ * 224.0.0.1 on its own address (no report is sent for that group, igmp_join). */
+int ip_mcast_ifup(struct netif *ifp)
+{
+    struct ip_memb m;
+
+    if (!(ifp->flags & 0x400))
+        return 0;
+    m.addr = 0xe0000001;
+    m.ifaddr = ifp != 0 ? ifp->ip_addr : 0;
+    return ip_memb_join(&m);
+}
+
 /* @0x10aec sceInetInterfaceControl (export 25): an interface's code < 0 goes to its device
  * (netdev control call-back with the device's private pointer), code >= 0 to INET's
  * interface control (netif_control 0x10244). Without an interface: 0x280 gives INET's free
- * memory, 0x281 its pool size (4-byte buffers); everything else -512. */
+ * memory, 0x281 the lowest free memory since start (4-byte buffers; CORRECTED in the twenty-first
+ * pass from "its pool size"); everything else -512. */
 int sceInetInterfaceControl(int id, int code, void *ptr, int len)
 {
     int ret, gp, s;
@@ -8723,7 +9002,7 @@ int sceInetInterfaceControl(int id, int code, void *ptr, int len)
         }
     } else if (code == 0x281) {
         if (len == 4) {
-            inet_bcopy(&mem_total, ptr, 4);
+            inet_bcopy(&mem_free_min, ptr, 4);
             ret = 0;
         }
     }
@@ -9361,11 +9640,332 @@ int modload_present(void)
     return n >= 0;
 }
 
+/* ---- Module start and unload (sysdep.c), retail 0x11ddc-0x1260c (twenty-first pass; names
+ * other than start are readings). ---- */
+
+int printf(const char *fmt, ...);
+int strncmp(const char *a, const char *b, int n);
+int strcmp(const char *a, const char *b);
+long strtol(const char *s, char **end, int base);
+/* CreateSema's parameters (Sony's SemaParam order). */
+struct sema_param {
+    u32 attr;
+    u32 option;
+    int init;
+    int max;
+};
+
+int CreateSema(struct sema_param *p);
+int DeleteSema(int sema);
+void *AllocSysMemory(int mode, int size, void *addr);
+int FreeSysMemory(void *p);
+int RegisterLibraryEntries(void *exports);
+int ReleaseLibraryEntries(void *exports);
+void mem_init(void *pool, int size);                        /* @0x0a598 mem_init */
+void inet_srand(u32 seed);                                  /* @0x0af70 inet_srand */
+void udp_wakeup_all(void);
+void tcp_wakeup_all(void);
+void raw_wakeup_all(void);
+void timer_exit(void);
+void timer_init(void);
+void arp_init(void);
+void udp_init(void);
+void tcp_init(void);
+void raw_init(void);
+void igmp_init(void);
+void clock_seed_init(void);
+int modload_present(void);
+
+#define isdigit(c) (look_ctype_table(c) & 4)
+
+extern char inet_exports[];     /* @0x19080 inet_exports: the "inet" export table (version 1.1) */
+extern char netdev_exports[];   /* @0x19160 netdev_exports: the "netdev" export table */
+char *inet_pool;                /* @0x1b2c4 inet_pool: INET's memory (AllocSysMemory) */
+char *inet_version = "Version 2.1.0";   /* @0x1b220 inet_version */
+
+/* @0x11ddc inet_export2: export 2 of the "inet" table, empty. */
+void inet_export2(void)
+{
+}
+
+/* NOT MATCHED: 2 words: retail sets busy = 1 in the delay slot of the branch after the netdev
+ * release (gcc emitted it after the call); this compile puts it before the call (the jal's
+ * delay slot). Tried: busy = 1 before the call, inside the if, busy++, the result in a
+ * variable with busy = 1 after it, busy as the result, busy set in each if, nested ifs
+ * (8 forms, 2 to 94 words).
+ * @0x11de4 inet_unload: start with argc < 0. Refused (2, "can't unload (busy0)" or
+ * "(busy1)") while the inet or the netdev export table is still in use; else INET's thread,
+ * both semaphores and both wait channels go, every interface's event flag and thread,
+ * then the sockets are woken (UDP, TCP, raw), the timers stopped and the pool freed; 1.
+ * RETAIL SLIP: when only the netdev table is busy, the inet table stays released although
+ * INET keeps running (and the API lock taken here is released). */
+int inet_unload(void)
+{
+    struct netif *ifp;
+    int state, busy;
+
+    busy = 0;
+    api_enter();
+    CpuSuspendIntr(&state);
+    if (ReleaseLibraryEntries(inet_exports) != 0)
+        goto refused;
+    if (ReleaseLibraryEntries(netdev_exports) != 0) {
+        busy = 1;
+        goto refused;
+    }
+    TerminateThread(inet_sys.thread);
+    DeleteThread(inet_sys.thread);
+    DeleteSema(inet_sys.api_sema);
+    DeleteSema(inet_sys.log_sema);
+    wchan_signal(inet_sys.wchans.log, 1);
+    wchan_signal(inet_sys.wchans.if_event, 1);
+    for (ifp = netif_list; ifp != 0; ifp = ifp->next) {
+        if (ifp->evf != 0)
+            DeleteEventFlag(ifp->evf);
+        if (ifp->inet->thid != 0) {
+            TerminateThread(ifp->inet->thid);
+            DeleteThread(ifp->inet->thid);
+        }
+    }
+    udp_wakeup_all();
+    tcp_wakeup_all();
+    raw_wakeup_all();
+    timer_exit();
+    FreeSysMemory(inet_pool);
+    CpuResumeIntr(state);
+    return 1;
+refused:
+    CpuResumeIntr(state);
+    printf("inet: can't unload (busy%d)\n", busy);
+    api_leave();
+    return 2;
+}
+
+/* @0x11f9c start: the module's entry (export 0). Options: mem=<n>[KB|MB] (pool, 128 KB by
+ * default), thpri=<9..123>, thstack=<n>[KB], debug=<hex> (inet_debug); anything else prints
+ * "invalid option" and the module is not loaded (1). Then the banner and settings are printed,
+ * the generator is seeded (start time and CD clock seed), INET's thread started, the API and
+ * log semaphores made, the pool allocated and cleared, both export tables registered and the
+ * protocols initialised; 2 (removable) when modload answers, else 0. Failures undo what was
+ * done and return 1 (gotos, as retail's one exit path per step). */
+int start(int argc, char **argv)
+{
+    struct sema_param sp;
+    int state, r;
+    char *p, *s;
+
+    if (argc < 0)
+        return inet_unload();
+    printf("INET (%s)", inet_version);
+    printf(" DEBUG");
+    printf(modload_present() ? " REMOVABLE" : " (REMOVABLE)");
+    printf(sysdep_nl);
+    inet_mem_size = 0x20000;
+    for (argc--, argv++; argc > 0; argc--, argv++) {
+        if (strncmp("mem=", *argv, 4) == 0) {
+            s = *argv;
+            p = s + 4;
+            if (!isdigit(s[4])) {
+            bad:    /* every invalid option ends here: retail places this block first */
+                sceInetPrintf("inet: invalid option (%s)\n", *argv);
+                return 1;
+            }
+            inet_mem_size = strtol(p, 0, 10);
+            while (*p != 0 && isdigit(*p))
+                p++;
+            if (strcmp(p, "KB") == 0)
+                inet_mem_size <<= 10;
+            else if (strcmp(p, "MB") == 0)
+                inet_mem_size <<= 20;
+            else if (*p != 0)
+                goto bad;
+        } else if (strncmp("thpri=", *argv, 6) == 0) {
+            s = *argv;
+            p = s + 6;
+            if (!isdigit(s[6]))
+                goto bad;
+            inet_thpri = strtol(p, 0, 10);
+            if (inet_thpri < 9 || inet_thpri > 123)
+                goto bad;
+            while (*p != 0 && isdigit(*p))
+                p++;
+            if (*p != 0)
+                goto bad;
+        } else if (strncmp("thstack=", *argv, 8) == 0) {
+            s = *argv;
+            p = s + 8;
+            if (!isdigit(s[8]))
+                goto bad;
+            inet_thstack = strtol(p, 0, 10);
+            while (*p != 0 && isdigit(*p))
+                p++;
+            if (strcmp(p, "KB") == 0)
+                inet_thstack <<= 10;
+            else if (*p != 0)
+                goto bad;
+        } else if (strncmp("debug=", *argv, 6) == 0) {
+            for (p = *argv + 6; *p != 0; p++) {
+                inet_debug <<= 4;
+                if (*p >= '0' && *p <= '9')
+                    inet_debug |= *p - '0';
+                else if (*p >= 'a' && *p <= 'f')
+                    inet_debug |= *p - 'a' + 10;
+                else
+                    goto bad;
+            }
+        } else
+            goto bad;
+    }
+    printf("inet: mem=%dKB", inet_mem_size >> 10);
+    printf(" thpri=%d thstack=%d\n", inet_thpri, inet_thstack);
+    printf("inet: debug=0x%x &debug=%p", inet_debug, &inet_debug);
+    printf(" &free_{size,min}=%p,%p", &mem_free, &mem_free_min);
+    printf(sysdep_nl);
+    clock_seed_init();
+    GetSystemTime(inet_sys.clock);
+    inet_srand(inet_sys.clock[1] + inet_sys.clock[0] + clock_seed);
+    inet_sys.thread = thread_start((void (*)(void *))inet_thread_main, 0);
+    if (inet_sys.thread <= 0)
+        goto no_thread;
+    sp.attr = 1;
+    sp.init = 1;
+    sp.max = 1;
+    sp.option = 0;
+    if ((inet_sys.api_sema = CreateSema(&sp)) <= 0) {
+        sceInetPrintf("inet: CreatSema (%d)\n", inet_sys.api_sema);
+        goto no_api_sema;
+    }
+    if ((inet_sys.log_sema = CreateSema(&sp)) <= 0) {
+        sceInetPrintf("inet: CreatSema (%d)\n", inet_sys.log_sema);
+        goto no_log_sema;
+    }
+    CpuSuspendIntr(&state);
+    inet_pool = AllocSysMemory(0, inet_mem_size, 0);
+    CpuResumeIntr(state);
+    if (inet_pool == 0) {
+        sceInetPrintf("inet: AllocSysMemory\n");
+        goto no_pool;
+    }
+    inet_bzero(inet_pool, inet_mem_size);
+    mem_init(inet_pool, inet_mem_size);
+    inet_sys.mem_ready = 1;
+    inet_sys.sock_mem[0] = inet_pool;
+    inet_sys.sock_mem[1] = inet_pool + inet_mem_size;
+    if ((r = RegisterLibraryEntries(inet_exports)) != 0) {
+        sceInetPrintf("inet: RegisterLibraryEntries (inet) -> %d\n", r);
+        goto no_exports;
+    }
+    if ((r = RegisterLibraryEntries(netdev_exports)) != 0) {
+        sceInetPrintf("inet: RegisterLibraryEntries (netdev) -> %d\n", r);
+        ReleaseLibraryEntries(inet_exports);
+        goto no_exports;
+    }
+    timer_init();
+    arp_init();
+    ip_up();
+    udp_init();
+    tcp_init();
+    raw_init();
+    igmp_init();
+    inet_sys.up = 1;
+    return modload_present() ? 2 : 0;
+
+no_exports:
+    CpuSuspendIntr(&state);
+    FreeSysMemory(inet_pool);
+    CpuResumeIntr(state);
+no_pool:
+    DeleteSema(inet_sys.log_sema);
+no_log_sema:
+    DeleteSema(inet_sys.api_sema);
+no_api_sema:
+    TerminateThread(inet_sys.thread);
+    DeleteThread(inet_sys.thread);
+no_thread:
+    wchan_signal(inet_sys.wchans.log, 1);
+    wchan_signal(inet_sys.wchans.if_event, 1);
+    return 1;
+}
+
+/* ---- tcp.c's debug dump (retail 0x12610, the first function of tcp.c; twenty-first pass;
+ * names are readings). Not called by INET's own code. ---- */
+
+void inet_print_port(u32 port);                             /* @0x015c0 inet_print_port */
+static const char tcp_nl[] = "\n";                          /* @0x1b1fc tcp_nl */
+
+/* @0x12610 tcp_dump: the TCP counters, then each connection: remote and local address and
+ * port, state name, the send and receive buffer counts and the running timers (seconds). */
+void tcp_dump(void)
+{
+    struct tcb *tp;
+
+    sceInetPrintf("TCP out=%ld rex=%ld inp=%ld\n", tcp_out_count, tcp_rex_count, tcp_in_count);
+    for (tp = tcb_head; tp != 0; tp = tp->next) {
+        sceInetPrintf(" R=");
+        inet_print_addr(tp->faddr);
+        sceInetPrintf(",");
+        inet_print_port(tp->fport);
+        sceInetPrintf(" L=");
+        inet_print_addr(tp->laddr);
+        sceInetPrintf(",");
+        inet_print_port(tp->lport);
+        sceInetPrintf(" ");
+        switch (tp->state) {
+        case 0:
+            sceInetPrintf("Closed");
+            break;
+        case 1:
+            sceInetPrintf("Listen");
+            break;
+        case 2:
+            sceInetPrintf("Syn-Sent");
+            break;
+        case 3:
+            sceInetPrintf("Syn-Received");
+            break;
+        case 4:
+            sceInetPrintf("Established");
+            break;
+        case 5:
+            sceInetPrintf("Fin-Wait-1");
+            break;
+        case 6:
+            sceInetPrintf("Fin-Wait-2");
+            break;
+        case 7:
+            sceInetPrintf("Close-Wait");
+            break;
+        case 8:
+            sceInetPrintf("Closing");
+            break;
+        case 9:
+            sceInetPrintf("Last-Ack");
+            break;
+        case 10:
+            sceInetPrintf("Time-Wait");
+            break;
+        }
+        if (tp->snd.cc > 0)
+            sceInetPrintf(" sb=%ld", tp->snd.cc);
+        if (tp->snd.extra > 0)
+            sceInetPrintf(" una=%ld", tp->snd.extra);
+        if (tp->rcv.cc > 0)
+            sceInetPrintf(" rb=%ld", tp->rcv.cc);
+        if (tp->t_rexmt > 0)
+            sceInetPrintf(" rexmit=%ld", tp->t_rexmt / 1000);
+        if (tp->t_persist > 0)
+            sceInetPrintf(" persist=%ld", tp->t_persist / 1000);
+        if (tp->t_2msl > 0)
+            sceInetPrintf(" timewait=%ld", tp->t_2msl / 1000);
+        if (tp->t_user > 0)
+            sceInetPrintf(" user=%ld", tp->t_user / 1000);
+        sceInetPrintf(tcp_nl);
+    }
+}
+
 /* ---- UDP socket calls after sendto (udp_ops), retail 0x18bb8-0x19074 (tenth pass; names
  * are readings). The same shapes as the raw socket's. ---- */
 
-int mopt_control(struct ip_memb **memb, struct ip_mopt *m, int code, void *ptr, int len);
-                                                            /* @0x08d28 mopt_control */
 
 /* @0x18bb8 udp_send: Send on a connected UDP socket: udp_sendto to its foreign address and
  * port. */
@@ -9789,4 +10389,688 @@ out:
     if (ret == 0 || ret == -500)
         return n;
     return ret;
+}
+
+
+/* ---- Packet lists, INET's memory pool and its random generator, retail 0x0a26c-0x0b0c8
+ * (twenty-first pass; names are readings). The pool is one block from AllocSysMemory
+ * (start); every allocation has a 12-byte header and is a multiple of 4 bytes. Used blocks
+ * are kept on a list in address order, free blocks on another, merged with their free
+ * neighbours when freed. Interrupts are off (intr_disable) while a list is changed. ---- */
+
+/* @0x0a26c pkt_append: a new buffer holding size bytes of data (pkt_alloc), its word 0x0c
+ * set to flags, appended to the list (head, tail); returns size, or 0 without memory. Not
+ * called by INET's own code. */
+int pkt_append(struct pkt **list, void *data, int size, int flags)
+{
+    struct pkt *q;
+
+    q = pkt_alloc(data, size);
+    if (q == 0)
+        return 0;
+    q->field0c = flags;
+    if ((q->prev = list[1]) != 0)
+        q->prev->next = q;
+    else
+        list[0] = q;
+    list[1] = q;
+    return size;
+}
+
+/* @0x0a2e8 pkt_insert: puts p into the list (head, tail) in order of word 0x08 (a sequence
+ * number or byte offset; compared as a signed difference), before the first buffer whose
+ * number is greater. Then data that overlaps the buffer before it is cut off p's front and
+ * data that overlaps the buffer after it off p's end; when nothing is left (length below 0)
+ * p is taken off the list again and 1 returned; else 0. */
+int pkt_insert(struct pkt **list, struct pkt *p)
+{
+    struct pkt *q;
+    int n;
+
+    for (q = list[0]; q != 0; q = q->next)
+        if ((int)(p->field08 - q->field08) < 0)
+            break;
+    if (q != 0) {
+        if ((p->prev = q->prev) != 0)
+            p->prev->next = p;
+        else
+            list[0] = p;
+        p->next = q;
+        q->prev = p;
+    } else {
+        if ((p->prev = list[1]) != 0)
+            p->prev->next = p;
+        else
+            list[0] = p;
+        list[1] = p;
+    }
+    if ((q = p->prev) != 0) {
+        n = q->field08 + (q->wp - q->rp) - p->field08;
+        if (n > 0) {
+            p->rp += n;
+            p->field08 += n;
+        }
+    }
+    if ((q = p->next) != 0) {
+        n = p->field08 + (p->wp - p->rp) - q->field08;
+        if (n > 0)
+            p->wp -= n;
+    }
+    if (p->wp - p->rp < 0) {
+        (p->prev != 0 ? p->prev->next : list[0]) = p->next;    /* GNU C conditional lvalue */
+        (p->next != 0 ? p->next->prev : list[1]) = p->prev;
+        p->prev = 0;
+        p->next = 0;
+        return 1;
+    }
+    return 0;
+}
+
+/* The pool's block header (12 bytes, before every allocation). */
+struct mem_blk {
+    struct mem_blk *next;       /* 0x00 */
+    struct mem_blk *prev;       /* 0x04 */
+    int size;                   /* 0x08: bytes after the header */
+};
+/* The header size as an int: the bytes show plain int arithmetic ((size + 12) added to the
+ * pointer, "- 12 - size"), which sizeof (unsigned) would reorder. */
+#define MEM_HDR 12
+
+struct mem_blk *mem_used_head;  /* @0x1b248 mem_used_head: allocated blocks, address order */
+struct mem_blk *mem_used_tail;  /* @0x1b24c mem_used_tail */
+struct mem_blk *mem_free_head;  /* @0x1b250 mem_free_head: free blocks, address order */
+struct mem_blk *mem_free_tail;  /* @0x1b254 mem_free_tail */
+struct mem_blk *mem_start;      /* @0x1b258 mem_start: the pool */
+char *mem_end;                  /* @0x1b25c mem_end: its end */
+
+/* The pool's three debug calls, built without them (each prints one message). Not called by
+ * INET's own code. */
+/* @0x0a520 mem_debug1 */
+void mem_debug1(void)
+{
+    sceInetPrintf("MEM_DEBUG is undefined\n");
+}
+
+/* @0x0a548 mem_debug2 */
+void mem_debug2(void)
+{
+    sceInetPrintf("MEM_DEBUG is undefined\n");
+}
+
+/* @0x0a570 mem_debug3 */
+void mem_debug3(void)
+{
+    sceInetPrintf("MEM_DEBUG is undefined\n");
+}
+
+/* @0x0a598 mem_init: the whole pool becomes one free block; free memory and its low-water
+ * mark (mem_free_min, read by sceInetInterfaceControl 0x281) start at the pool size, the
+ * reserve is an eighth of it. A pool smaller than a header is ignored. */
+void mem_init(void *pool, int size)
+{
+    struct mem_blk *b = pool;
+
+    if (size < sizeof(struct mem_blk))
+        return;
+    b->size = size - MEM_HDR;
+    mem_end = (char *)pool + size;
+    mem_free_head = b;
+    mem_free_tail = b;
+    b->prev = 0;
+    b->next = 0;
+    mem_start = b;
+    mem_free = size;
+    mem_free_min = size;
+    mem_reserve = size >> 3;
+}
+
+/* NOT MATCHED: 8 words, two registers exchanged: retail keeps the rounded size in v1 and the
+ * rest in a2, this compile the other way round (logic and every other instruction as retail).
+ * Shapes the bytes decided: the rounded size in its own variable, the rest computed in two
+ * steps and "mem_free -= 12 + size" (gcc's folding otherwise reorders the constant). Tried for
+ * the registers: three declaration orders, the rest in one expression (87 words), in three
+ * steps, b = p before it (89).
+ * @0x0a5dc inet_alloc: first fit on the free list (size rounded up to 4); a block with more
+ * than a header's worth left over is split, the rest staying free in its place. The block
+ * goes on the used list before the used block that follows it in memory (or at the end).
+ * Free memory goes down by size + 12 and the low-water mark follows it. 0 when no free block
+ * is big enough (there is no reserve test here; the callers make it). */
+void *inet_alloc(int size)
+{
+    struct mem_blk *p, *b;
+    int s, n, rest;
+
+    s = intr_disable();
+    n = (size + 3) & ~3;
+    for (p = mem_free_head; p != 0; p = p->next)
+        if (p->size >= n)
+            break;
+    if (p == 0) {
+        intr_restore(s);
+        return 0;
+    }
+    rest = p->size - MEM_HDR;
+    rest -= n;
+    b = p;
+    if (rest > 0) {
+        p = (struct mem_blk *)((char *)b + (n + MEM_HDR));
+        b->size = n;
+        p->size = rest;
+        if ((p->next = b->next) != 0)
+            p->next->prev = p;
+        else
+            mem_free_tail = p;
+        if ((p->prev = b->prev) != 0)
+            p->prev->next = p;
+        else
+            mem_free_head = p;
+    } else {
+        UNLINK(b, mem_free_head, mem_free_tail);
+    }
+    p = (struct mem_blk *)((char *)p + (p->size + MEM_HDR));
+    if (mem_used_head == 0) {
+        b->prev = 0;
+        b->next = 0;
+        mem_used_tail = b;
+        mem_used_head = b;
+    } else if ((char *)p >= mem_end) {
+        b->next = 0;
+        b->prev = mem_used_tail;
+        mem_used_tail->next = b;
+        mem_used_tail = b;
+    } else {
+        if ((b->prev = p->prev) != 0)
+            b->prev->next = b;
+        else
+            mem_used_head = b;
+        b->next = p;
+        p->prev = b;
+    }
+    mem_free -= MEM_HDR + b->size;
+    mem_free_min = MIN(mem_free_min, mem_free);
+    intr_restore(s);
+    return b + 1;
+}
+
+/* NOT MATCHED: 3 words: retail computes the address after the block in a scratch register
+ * (v0) and reads the next block's size through it; this compile reuses p's register (a1).
+ * A separate variable for it gives 6 words. The merge steps keep their (size + 12) in a
+ * variable, as retail's code reuses it.
+ * @0x0a7b0 inet_free: NULL is ignored. The block leaves the used list and goes on the free
+ * list before the first free block after it in memory (found by walking the used blocks that
+ * follow it without a gap), or at the end; then it is merged with a free block right before
+ * and right after it. Free memory goes up by size + 12. Returns 0. */
+int inet_free(void *ptr)
+{
+    struct mem_blk *b, *p, *q;
+    int s, n;
+
+    if (ptr == 0)
+        return 0;
+    s = intr_disable();
+    b = (struct mem_blk *)ptr - 1;
+    UNLINK(b, mem_used_head, mem_used_tail);
+    mem_free += b->size + MEM_HDR;
+    p = b;
+    while (p->next == (struct mem_blk *)((char *)p + (p->size + MEM_HDR)))
+        p = p->next;
+    p = (struct mem_blk *)((char *)p + (p->size + MEM_HDR));
+    if ((char *)p < mem_end) {
+        if ((b->prev = p->prev) != 0)
+            b->prev->next = b;
+        else
+            mem_free_head = b;
+        b->next = p;
+        p->prev = b;
+    } else {
+        b->next = 0;
+        if ((b->prev = mem_free_tail) != 0)
+            b->prev->next = b;
+        else
+            mem_free_head = b;
+        mem_free_tail = b;
+    }
+    if ((q = b->prev) != 0) {
+        n = q->size + MEM_HDR;
+        if ((struct mem_blk *)((char *)q + n) == b) {
+            q->size = n + b->size;
+            b = b->prev;
+            if ((b->next = b->next->next) != 0)
+                b->next->prev = b;
+            else
+                mem_free_tail = b;
+        }
+    }
+    if (b->next != 0) {
+        n = b->size + MEM_HDR;
+        p = (struct mem_blk *)((char *)b + n);
+        if (p == b->next) {
+            b->size = n + p->size;
+            if ((b->next = b->next->next) != 0)
+                b->next->prev = b;
+            else
+                mem_free_tail = b;
+        }
+    }
+    intr_restore(s);
+    return 0;
+}
+
+void *_wmemcopy(void *dst, const void *src, int n);
+
+/* @0x0a990 inet_bcopy: copies n bytes from src to dst (BSD bcopy order), backwards when dst
+ * lies inside the source. With 4 bytes or more: single bytes until the source is word
+ * aligned; then, when the destination is word aligned too, words (the odd 1-3 first, the
+ * rest in 16-byte steps, forwards through SYSCLIB's _wmemcopy), when it is only halfword
+ * aligned, halfwords (8 bytes per step); otherwise bytes. */
+void inet_bcopy(const u8 *s, u8 *d, int n)
+{
+    int k;
+
+    if (s >= d || d >= s + n) {
+        if (n >= 4) {
+            if ((u32)s & 1) {
+                *d++ = *s++;
+                n--;
+            }
+            if ((u32)s & 2) {
+                *d++ = *s++;
+                *d++ = *s++;
+                n -= 2;
+            }
+            if (!((u32)d & 1)) {
+                if (!((u32)d & 2)) {
+                    switch ((n >> 2) & 3) {
+                    case 3:
+                        *(u32 *)d = *(u32 *)s;
+                        s += 4;
+                        d += 4;
+                    case 2:
+                        *(u32 *)d = *(u32 *)s;
+                        s += 4;
+                        d += 4;
+                    case 1:
+                        *(u32 *)d = *(u32 *)s;
+                        s += 4;
+                        d += 4;
+                    }
+                    k = n & ~15;
+                    _wmemcopy(d, s, k);
+                    s += k;
+                    d += k;
+                    n &= 3;
+                } else {
+                    switch ((n >> 1) & 3) {
+                    case 3:
+                        *(u16 *)d = *(u16 *)s;
+                        s += 2;
+                        d += 2;
+                    case 2:
+                        *(u16 *)d = *(u16 *)s;
+                        s += 2;
+                        d += 2;
+                    case 1:
+                        *(u16 *)d = *(u16 *)s;
+                        s += 2;
+                        d += 2;
+                    }
+                    k = n >> 3;
+                    while (k-- > 0) {
+                        ((u16 *)d)[0] = ((u16 *)s)[0];
+                        ((u16 *)d)[1] = ((u16 *)s)[1];
+                        ((u16 *)d)[2] = ((u16 *)s)[2];
+                        ((u16 *)d)[3] = ((u16 *)s)[3];
+                        s += 8;
+                        d += 8;
+                    }
+                    n &= 1;
+                }
+            }
+        }
+        while (n-- > 0)
+            *d++ = *s++;
+    } else {
+        s += n;
+        d += n;
+        if (n >= 4) {
+            if ((u32)s & 1) {
+                *--d = *--s;
+                n--;
+            }
+            if ((u32)s & 2) {
+                *--d = *--s;
+                *--d = *--s;
+                n -= 2;
+            }
+            if (!((u32)d & 1)) {
+                if (!((u32)d & 2)) {
+                    switch ((n >> 2) & 3) {
+                    case 3:
+                        s -= 4;
+                        d -= 4;
+                        *(u32 *)d = *(u32 *)s;
+                    case 2:
+                        s -= 4;
+                        d -= 4;
+                        *(u32 *)d = *(u32 *)s;
+                    case 1:
+                        s -= 4;
+                        d -= 4;
+                        *(u32 *)d = *(u32 *)s;
+                    }
+                    k = n >> 4;
+                    while (k-- > 0) {
+                        ((u32 *)d)[-1] = ((u32 *)s)[-1];
+                        ((u32 *)d)[-2] = ((u32 *)s)[-2];
+                        ((u32 *)d)[-3] = ((u32 *)s)[-3];
+                        ((u32 *)d)[-4] = ((u32 *)s)[-4];
+                        s -= 16;
+                        d -= 16;
+                    }
+                    n &= 3;
+                } else {
+                    switch ((n >> 1) & 3) {
+                    case 3:
+                        s -= 2;
+                        d -= 2;
+                        *(u16 *)d = *(u16 *)s;
+                    case 2:
+                        s -= 2;
+                        d -= 2;
+                        *(u16 *)d = *(u16 *)s;
+                    case 1:
+                        s -= 2;
+                        d -= 2;
+                        *(u16 *)d = *(u16 *)s;
+                    }
+                    k = n >> 3;
+                    while (k-- > 0) {
+                        ((u16 *)d)[-1] = ((u16 *)s)[-1];
+                        ((u16 *)d)[-2] = ((u16 *)s)[-2];
+                        ((u16 *)d)[-3] = ((u16 *)s)[-3];
+                        ((u16 *)d)[-4] = ((u16 *)s)[-4];
+                        s -= 8;
+                        d -= 8;
+                    }
+                    n &= 1;
+                }
+            }
+        }
+        while (n-- > 0)
+            *--d = *--s;
+    }
+}
+
+/* @0x0adf4 inet_bzero: clears size bytes: up to 3 single bytes to a word boundary, then
+ * words (the odd 1-3 words first, then 16 bytes per step), then the last bytes. */
+void inet_bzero(void *ptr, int size)
+{
+    u8 *p = ptr;
+    int n;
+
+    if (size >= 4) {
+        if ((u32)p & 1) {
+            *p++ = 0;
+            size--;
+        }
+        if ((u32)p & 2) {
+            *p++ = 0;
+            *p++ = 0;
+            size -= 2;
+        }
+        switch ((size >> 2) & 3) {
+        case 3:
+            *(u32 *)p = 0;
+            p += 4;
+        case 2:
+            *(u32 *)p = 0;
+            p += 4;
+        case 1:
+            *(u32 *)p = 0;
+            p += 4;
+        }
+        n = size >> 4;
+        while (n-- > 0) {
+            ((u32 *)p)[0] = 0;
+            ((u32 *)p)[1] = 0;
+            ((u32 *)p)[2] = 0;
+            ((u32 *)p)[3] = 0;
+            p += 16;
+        }
+        size &= 3;
+    }
+    while (size-- > 0)
+        *p++ = 0;
+}
+
+/* INET's random generator: a 521-word lagged XOR generator (x[n] = x[n-32] ^ x[n-521],
+ * the "random 521" of Matsumoto and Kurita), seeded by a linear congruential generator.
+ * inet_rand feeds TCP's ISN and ports, DHCP's xids and sceInetRand (facts 34, 45i, 50). */
+extern u32 rnd_x[521];          /* @0x1d3f0 rnd_x: the generator's state (bss) */
+int rnd_j;                      /* @0x1b260 rnd_j: the last word handed out */
+
+/* @0x0aef0 rnd_refresh: the next 521 words. */
+void rnd_refresh(void)
+{
+    int i;
+
+    for (i = 0; i < 32; i++)
+        rnd_x[i] ^= rnd_x[i + 489];
+    for (i = 32; i < 521; i++)
+        rnd_x[i] ^= rnd_x[i - 32];
+}
+
+/* @0x0af70 inet_srand: x[0..16] from 32 steps each of seed = seed * 1566083941 + 1 (the
+ * top bits), the rest from the shift-register rule, then three refreshes; the next call of
+ * inet_rand refreshes again and returns x[0]. */
+void inet_srand(u32 seed)
+{
+    int i, j;
+    u32 u = 0;
+
+    for (i = 0; i <= 16; i++) {
+        for (j = 0; j < 32; j++) {
+            seed = seed * 1566083941 + 1;
+            u = (u >> 1) | (seed & 0x80000000);
+        }
+        rnd_x[i] = u;
+    }
+    rnd_x[16] = (rnd_x[16] << 23) ^ (rnd_x[0] >> 9) ^ rnd_x[15];
+    for (i = 17; i <= 520; i++)
+        rnd_x[i] = (rnd_x[i - 17] << 23) ^ (rnd_x[i - 16] >> 9) ^ rnd_x[i - 1];
+    rnd_refresh();
+    rnd_refresh();
+    rnd_refresh();
+    rnd_j = 520;
+}
+
+/* @0x0b07c inet_rand */
+u32 inet_rand(void)
+{
+    if (++rnd_j >= 521) {
+        rnd_refresh();
+        rnd_j = 0;
+    }
+    return rnd_x[rnd_j];
+}
+
+
+/* ---- Socket buffer copies (retail 0x09f40-0x0a268, twenty-first pass; names are readings).
+ * A buffer chain is a pkt list (head, tail); word 0x0c of a buffer holds its flags, 0x20 =
+ * urgent data. ---- */
+
+/* NOT MATCHED: 5 words: retail chooses the copy length into a scratch register and then
+ * copies it to n's saved register; this compile writes n directly (the test of the
+ * unclamped length is shared as in retail). Tried: MIN() (26 words: the test is computed
+ * twice), n preset to m (26), the flag tests before the clamp (72), the test in a variable
+ * (65). sb_drop has the same difference (8 words).
+ * @0x09f40 sb_copy: copies up to len bytes starting off bytes into the chain to dst (when
+ * given; else only counts), without taking them off. *flags (a word store) gets 0x20 when a
+ * copied buffer is urgent, 8 when the copy reaches the end of the chain (the last buffer
+ * copied to its end) or stops before a buffer whose urgent bit differs (TCP_output takes
+ * these as its URG and PSH flags, fact 32). Returns the bytes copied, 0 when off lies
+ * beyond the chain. */
+int sb_copy(struct pkt **q, int off, u8 *dst, int len, void *flags)
+{
+    struct pkt *p = *q;
+    int f, left, n, m;
+
+    f = 0;
+    for (; off > 0; p = p->next) {
+        if (p == 0 || off < p->wp - p->rp)
+            break;
+        off -= p->wp - p->rp;
+    }
+    if (off > 0 && p == 0)
+        return 0;
+    for (left = len; p != 0 && left > 0; p = p->next) {
+        m = p->wp - p->rp - off;
+        if (left < m)
+            n = left;
+        else
+            n = m;
+        if (p->field0c & 0x20)
+            f |= 0x20;
+        else if (!(left < m) && p->next == 0)
+            f |= 8;
+        if (n > 0 && dst != 0) {
+            inet_bcopy(p->rp + off, dst, n);
+            dst += n;
+        }
+        left -= n;
+        off = 0;
+        if (p->next != 0 && ((f ^ p->next->field0c) & 0x20)) {
+            if (!(f & 0x20))
+                f |= 8;
+            break;
+        }
+    }
+    if (flags != 0)
+        *(int *)flags = f;
+    return len - left;
+}
+
+/* NOT MATCHED: 8 words, the same scratch-register difference as sb_copy.
+ * @0x0a0d4 sb_drop: takes up to len bytes off the front of the chain (head, tail), copying
+ * them to dst when given; emptied buffers are freed. An urgent buffer (0x20) is dropped whole
+ * without being copied unless keep_urg is set. *flags gets the urgent bit of every buffer
+ * touched and all the flags of each buffer taken completely. Returns the bytes taken. */
+int sb_drop(struct pkt **q, u8 *dst, int len, int *flags, int keep_urg)
+{
+    struct pkt *p;
+    int f, left, n, m;
+
+    f = 0;
+    for (left = len; (p = *q) != 0 && left > 0; left -= n) {
+        if ((p->field0c & 0x20) && !keep_urg) {
+            if ((*q = p->next) != 0)
+                p->next->prev = 0;
+            else
+                q[1] = 0;
+            p->next = 0;
+            pkt_free(p);
+            n = 0;
+            continue;
+        }
+        m = p->wp - p->rp;
+        if (left < m)
+            n = left;
+        else
+            n = m;
+        if (n > 0 && dst != 0) {
+            inet_bcopy(p->rp, dst, n);
+            dst += n;
+        }
+        f |= p->field0c & 0x20;
+        if (left >= p->wp - p->rp)
+            f |= p->field0c;
+        p->rp += n;
+        if (p->wp - p->rp <= 0) {
+            if ((*q = p->next) != 0)
+                p->next->prev = 0;
+            else
+                q[1] = 0;
+            p->next = 0;
+            pkt_free(p);
+        }
+    }
+    if (flags != 0)
+        *flags = f;
+    return len - left;
+}
+
+
+/* ---- INET's log ring (what sceInetGetLog and INETLOG read), retail 0x0953c-0x09734 and
+ * 0x09df8 (twenty-first pass; names are readings). The formatter log_vprintf (0x09738) and
+ * its %<TAG> printers (0x090f0-0x094a0, table 0x1aac0) are not written. ---- */
+
+void *memcpy(void *dst, const void *src, int n);
+
+/* The log: an 8 KB ring; the oldest text is overwritten when it is full. */
+struct inet_log {
+    u32 wr;                     /* 0x00: total bytes written */
+    u32 rd;                     /* 0x04: total bytes read (or overwritten) */
+    int count;                  /* 0x08: bytes held */
+    char buf[0x2000];           /* 0x0c */
+};
+extern struct inet_log inet_log;    /* @0x1b2e0 inet_log (bss) */
+
+/* NOT MATCHED: 4 words: retail adds the ring offset to the base first and the 12 of buf
+ * last ((log + off) + 12, the add landing in memcpy's delay slot); this compile adds
+ * (off + 12) + log. Tried &buf[off] and buf + off. log_read has the same difference.
+ * @0x0953c log_write: the formatter's output call: appends len bytes (interrupts off),
+ * dropping the oldest bytes when the ring would overflow; *total grows by len. Returns
+ * data. */
+const char *log_write(const char *data, int len, int *total)
+{
+    struct inet_log *l = &inet_log;
+    int s, n;
+
+    CpuSuspendIntr(&s);
+    n = l->count + len - 0x2000;        /* first the overflow, then the first part's size */
+    if (n > 0) {
+        l->count -= n;
+        l->rd += n;
+    }
+    n = 0x2000 - (l->wr & 0x1fff);
+    if (len < n)
+        n = len;
+    memcpy(&l->buf[l->wr & 0x1fff], data, n);
+    if (n < len)
+        memcpy(&l->buf[(l->wr + n) & 0x1fff], data + n, len - n);
+    l->wr += len;
+    l->count += len;
+    CpuResumeIntr(s);
+    *total += len;
+    return data;
+}
+
+/* NOT MATCHED: 4 words, the same address order as log_write.
+ * @0x0964c log_read: takes up to len bytes of the oldest text (interrupts off); returns the
+ * bytes taken. */
+int log_read(void *buf, int len)
+{
+    struct inet_log *l = &inet_log;
+    int s, n;
+
+    CpuSuspendIntr(&s);
+    if (l->count < len)
+        len = l->count;
+    n = 0x2000 - (l->rd & 0x1fff);
+    if (len < n)
+        n = len;
+    if (n > 0)
+        memcpy(buf, &l->buf[l->rd & 0x1fff], n);
+    if (n < len)
+        memcpy((char *)buf + n, &l->buf[(l->rd + n) & 0x1fff], len - n);
+    l->rd += len;
+    l->count -= len;
+    CpuResumeIntr(s);
+    return len;
+}
+
+/* @0x09df8 log_printf: log_vprintf with its own arguments (used by the %<TAG> printers). */
+int log_printf(const char *fmt, ...)
+{
+    return log_vprintf(fmt, __builtin_next_arg(fmt));   /* va_start, as sceInetPrintf */
 }

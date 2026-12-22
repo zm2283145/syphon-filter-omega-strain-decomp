@@ -238,7 +238,8 @@
 0x11ddc     8 func_11DDC  ; inet export 2
 0x11de4   384 func_11DE4
 0x11f64    56 func_11F64
-0x11f9c  2312 func_11F9C  ; inet export 0, netdev export 0
+0x11f9c  1652 func_11F9C  ; inet export 0, netdev export 0 (size corrected in the twenty-first pass: was 2312, which took in the next function)
+0x12610   660 func_12610
 0x128a4    24 func_128A4
 0x128bc   248 func_128BC
 0x129b4    60 func_129B4

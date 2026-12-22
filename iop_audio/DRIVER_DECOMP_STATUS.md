@@ -1,6 +1,10 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, forty-fifth pass (CDVDMAN 125 -> 127 of 142 and DNAS280 CDVDMAN
+Last updated: 2026-12-22, forty-sixth pass (STDIO 14 -> 15 of 15, CDVDMAN 127 -> 128 of 142
+and DNAS280 CDVDMAN 134 -> 135 of 150 matched linked: `fdgets` (its switched value
+declared char) and `func_00C10` (a loop's entry test written `> 0`, which keeps retail's
+`blez`); the other twenty-six counts unchanged; no shared tool changed; see "Forty-sixth
+pass"). Forty-fifth pass (CDVDMAN 125 -> 127 of 142 and DNAS280 CDVDMAN
 132 -> 134 of 150 matched linked: `func_01E98` and `func_000B0`, from three new shared causes (an
 error block written at each use, which the jump optimiser moves out of line; `cache_lsn`
 defined in the file, which removes `iop-as`'s load-delay nop; the state written through the
@@ -474,7 +478,7 @@ hand-written source.
 | SIO2D | sio2d | 26 | 25 (matched linked) | 1 | 0 | 0 |
 | SIO2MAN | sio2man | 49 | 49 (matched linked) | 0 | 0 | 0 |
 | DONGLE | (no name) | 9 | 0 | 9 | 0 | 0 |
-| CDVDMAN | cdvd_driver | 142 | 127 (matched linked) | 13 | see note | see note |
+| CDVDMAN | cdvd_driver | 142 | 128 (matched linked) | 12 | see note | see note |
 | CDVDFSV | cdvd_ee_driver | 47 | 41 (matched linked) | 4 | see note | see note |
 | USBD | USB_driver | 120 | 111 (matched linked) | 9 | 0 | 0 |
 | USBKB | USB_Keyboard_Driver | 24 | 24 (matched linked) | 0 | 0 | 0 |
@@ -493,8 +497,8 @@ hand-written source.
 | ROMDRV | ROM_file_driver (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
 | EESYNC | SyncEE (IOPRP280) | 4 | 4 (matched linked) | 0 | see note | see note |
 | SYSCLIB | System_C_lib (IOPRP280 = DNAS280) | 47 | 41 (matched linked) | 1 | see note | see note |
-| STDIO | Stdio (IOPRP280 = DNAS280) | 15 | 14 (matched linked) | 1 | see note | see note |
-| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 134 (matched linked, IOPRP280 source; see note) | 14 | see note | see note |
+| STDIO | Stdio (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
+| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 135 (matched linked, IOPRP280 source; see note) | 13 | see note | see note |
 | DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 44 (matched linked, IOPRP280 source; see note) | 4 | see note | see note |
 | DNAS_EESYNC | SyncEE (DNAS image) | 4 | 4 (matched linked, EESYNC source; see note) | 0 | see note | see note |
 | SMAP | INET_SMAP_driver | 27 | 0 | 0 | 5 | 22 |
@@ -5724,12 +5728,138 @@ FILEIO `func_00744` beyond the one form / listing above.
   `st1` (this status edit); their logs; `cdrom_dev.orig.c` (the installed source before
   this pass); `v0.log`, `verify.log`. The working copies in `build/iop_drivers/tmp/t45/`
   were deleted.
+## Forty-sixth pass (22 December, after 5 a.m.)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch46/v0.log`, before any
+change): exactly the twenty-nine handed-over counts (the log equals `scratch45/verify.log`).
+Snapshot before the first edit: `drivers-20261222-0519.zip`. Final rerun:
+`build/iop_drivers/scratch46/verify.log`.
+
+| Module | Matched linked | Change |
+|---|---|---|
+| STDIO | **15 of 15** (was 14) | `fdgets` matched |
+| CDVDMAN (IOPRP280) | **128 of 142** (was 127) | `func_00C10` (the cache file maker) matched |
+| DNAS280 CDVDMAN | **135 of 150** (was 134) | the same function, from the same source |
+
+The other twenty-six counts are unchanged; the final rerun's lines equal `v0.log` except
+these three.
+
+**Two new shared causes**
+- **A loop's entry test written `> 0` as its own `if` around a `do` / `while`.** Retail
+  tests a loop count with `blez` where this compiler, given a plain `for`, emits `beqz`
+  (it knows the count is not negative: a logical shift, a byte). Written as `i = 0; if (n
+  > 0) do { ... } while (++i < n);` the test stays `blez`. CDVDMAN `func_00C10` (the first
+  write loop, count `total >> 15`): exact (spec `scratch46/cv1`, installed as `cvF`). SIFCMD
+  `func_006E8` (spec `sc1` V4): the entry test becomes retail's `blez` but the function
+  stays 27 words (its registers). USBD `func_00814` (spec `ub1`): 33 words, worse than 9
+  (the loop bound is a field read again each pass; the guard changes how it is read).
+- **A value switched on as a char is declared char.** STDIO `fdgets`: with `char c` (and
+  `c = fdgetc(fd); switch (c)`) the switch's sign extension is formed from the call's
+  result register, as in retail; with `s32 c` and a `(char)` cast it was formed from the
+  copy in s0 (spec `st1`, V1 and V3 exact; `switch (c = fdgetc(fd))` gives the same bytes;
+  the form installed is V3, spec `stF`). Behaviour is unchanged: the old source compared
+  and stored the char value too.
+
+**Item 1 (989NOMID; fixed budget, no match)**
+- `func_16460` (spec `p1`, V1-V7): read again from the listing. Retail's extra voice: the
+  quotient is computed into the register of `xnumber` and stored to its slot (`sw a1,40(sp)`,
+  then overwritten by the remainder), and copied to `xcore` (`move s8,a1`); the channel's own
+  voice the same way (`move s4,s7`, then the number into s7). Its SPU id keeps only
+  `number << 1` in s3 (`move s3,s0` after the first call) and ORs the core in again at each
+  call, kept from the pitch call on. Forms: `number = voice / 24; core = number; number =
+  voice % 24` (V2) or `- core * 24` (V4) or `- number * 24` (V5): 382 words, no change (the
+  compiler ties the copy away; no `move` appears); `id = number << 1` after the first call
+  with `core | id` in the calls (V1, V3: 396; the whole `core | id` is still kept in one
+  register), `id` set before the first call (V6, V7: 436, 1800 bytes). Not installed.
+- `func_14440` (spec `p2`): the declarations of `failed` / `transfer` / `error` in two
+  other orders: 964 words, unchanged (frame 120 against 112; `failed` still spilled). The
+  shared-label cause does not apply: its failure blocks are already written at each use.
+- The other 25: not tried this pass.
+
+**Item 2 (kernel near misses), each with its forms**
+- STDIO `fdgets`: matched (above).
+- IOMAN `io_lseek` / `io_lseek64` (spec `io1`): the EINVAL block written at each of the two
+  whence tests (V1, V2): 28 and 39 words, worse than 1 and the installed 292 bytes.
+- TIMEMANI `AllocHardTimer` (spec `tm1`): `u32 i` (6 words), `t` declared before `i` (5),
+  `u32 i` with `s32 id` (6): none better than 5.
+- THREADMAN `func_06514` (specs `th1`, `th2`): with `u32 i` the byte loop counts up as in
+  retail (`sltiu`, 148 bytes against 152; was 144 counting down), but 34 words: left is
+  retail's second read of each quotient (`mflo` / `mfhi` / `mflo`, the first dead). Also
+  tried: a `do` / `while` (144 bytes, 32 words), `qlo <<= 8; qlo += r / div` (34), the
+  remainder before the quotient through a temporary (144, 31), `r %= div` (34). Not
+  installed (no fewer words than the installed form).
+- THREADMAN `ipAllocateVpl` (spec `th1`): the two id tests in one if around the allocation
+  (V1, 12 words), the block as `void *` (V2, 12; V3 with the tests joined, 16): unchanged.
+- THREADMAN `SetEventFlag` (spec `th3`): the `CpuResumeIntr; return 0` block written at each
+  use (an early `bits == 0` exit, V1: 476 bytes; `if (n <= 0)` exit, V2 / V3: 480): all 56
+  words.
+- SIFCMD `func_006E8` (spec `sc1`): the size reused as the count (V1, 60 words), the count
+  in the loop test (V2, 58), the count in two steps (V3, 61), the `> 0` guard (V4, 27,
+  `blez` now as retail).
+- MODLOAD `func_02CDC` (listing only): retail's extra `nop` after `mfc0 a1,c0_prid` is not
+  a hazard on prid (the next instruction is `andi v0,s1,1`), so a different statement order
+  would not explain it; not changed (an asm `nop` would be padding).
+- SYSMEM `func_00060`, DBCMAN `func_013EC` / `func_0153C`, FILEIO `func_00328`, MSIFRPC's
+  two: notes and listings read again against the new causes; none fits (register
+  exchanges, or a folded constant from a jump equivalence in `func_00328`); no form
+  compiled.
+- MODLOAD's other six, LOADCORE's, SYSCLIB `prnt`, SIFCMD's other four, SIFMAN
+  `sceSifDmaStat`, MSIFRPC's two, FILEIO `func_00744`: not tried this pass.
+
+**Items 3-4**: the `blez` / `beqz` cause is settled above. CDVDFSV's and DNAS280 CDVDFSV's
+functions, MC2_S1's three, USBD's other eight, CDVDMAN `sceCdInit`: not tried this pass.
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed. CDVDMAN `func_00C10` (the cache file of cdrom0:, made by open
+with a cache request) is now matched, so its behaviour as written in its comment is
+byte-verified (size: the file's sectors + 8 + a map of one bit per 8 sectors, rounded up
+to sectors; filled with zeros 32 KiB then 2 KiB at a time; a short write counts as -5; on
+failure the cache file is closed and removed). STDIO `fdgets` (export 13) is matched: a
+line of at most 125 characters with backspace / delete editing, ^V quoting, a tab as a
+space and a bell for unprintable input.
+
+### Corrections
+
+- STDIO `fdgets`: `c` is a char in the matched source (was `s32` with a cast); the
+  thirty-second pass's note ("c as u32" tried) did not try the narrow type.
+- CDVDMAN `func_00C10`: the twenty-eighth / twenty-ninth passes' reading ("no C form keeps
+  blez") is corrected: the explicit `> 0` entry test keeps it.
+- The "Kernel modules summary" said its counts were from `scratch44/verify.log`; they are
+  now from `scratch46/verify.log`.
+
+### Not started this pass
+
+989NOMID's other 25; CDVDFSV and DNAS280 CDVDFSV; MC2_S1's three; USBD's other eight;
+CDVDMAN `sceCdInit`; MODLOAD's other six; LOADCORE; SYSCLIB `prnt`; SIFCMD's other four;
+SIFMAN `sceSifDmaStat`; FILEIO `func_00744`.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed, and
+  `verify_all.sh` is unchanged. `todo.sh` (in `verify_all.sh`) left `snd989.c` and this
+  file unchanged (hashes checked against the 0519 snapshot after the rerun).
+- Sources installed (copied to `.new`, then renamed, each after a linked check):
+  `iop_drivers/STDIO/stdio.c` (spec `stF`, 15 of 15 linked, the checked copy itself
+  installed); `iop_drivers/CDVDMAN/cdrom_dev.c` (spec `cvF`: 128 / 135 linked on a copy
+  that had a `#define V 0` first line, which nothing in the file uses; the installed file
+  is the spec applied to the old source, compared equal to that copy without the line, and
+  checked linked again in place: 128 / 135).
+- Snapshots: `drivers-20261222-0519.zip` (before the first edit), `-0609` (before this
+  status edit) and one at the end; older ones pruned to the rule (the 1230 one kept).
+- Scratch `build/iop_drivers/scratch46/`: the forty-fifth pass's helpers pointed at
+  scratch46 (`n46.sh` is `n45.sh`), new `lki.sh` (any module: linked check of a copy with a
+  spec applied) and `install.sh` (install that copy through `.new`); specs `p1`, `p2`, `st1`,
+  `stF`, `io1`, `tm1`, `sc1`, `cv1`, `cvF`, `ub1`, `th1`-`th3`, and `st46.py` (this status
+  edit); their logs, `d16.log`, `d14.txt`, `p1d1.txt`, `p1d2.txt`; `stdio.orig.c`,
+  `cdrom_dev.orig.c` (the sources before this pass); `v0.log`, `verify.log`. The working
+  copies in `build/iop_drivers/tmp/t46/` were deleted.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch44/verify.log`.
+Counts are matched linked from `scratch46/verify.log`.
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -5744,7 +5874,7 @@ Counts are matched linked from `scratch44/verify.log`.
 | MODLOAD | 62 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 6 written NOT MATCHED (`func_01188`, `func_01444` (12 words, two registers), `func_0173C`, `func_025E8`, `func_026F0`, `func_02CDC`); `func_02E60` assembler |
 | IOMAN | 42 / 45 | 82 | module start, `io_lseek` (1 word), `io_lseek64` |
 | ROMDRV | 15 / 15 | 76 | - |
-| STDIO | 14 / 15 | 77 | `fdgets` (1 word) |
+| STDIO | 15 / 15 | 77 | - |
 | LOADFILE | 32 / 32 | 78 (server 0x80000006) | - |
 | FILEIO | 50 / 52 | 86 (servers 0x80000001, 0x80000003) | `func_00328` (loop-entry test), `func_00744` (registers, stack slots) |
 
@@ -5802,6 +5932,24 @@ yet. LGAUD is different: its delay slots do show assembler swaps, so it was not 
 
 ## Next step
 
+Counts after the forty-sixth pass (`build/iop_drivers/scratch46/verify.log`): STDIO
+**15/15**, CDVDMAN **128/142**, DNAS280 CDVDMAN **135/150**, the twenty-six others unchanged
+(989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26 in
+the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD 111/120, CDVDFSV 41/47, DNAS280
+CDVDFSV 44/50, EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, MSIFRPC 19/21, SYSMEM 18/20,
+TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 42/45, SYSCLIB 41/47, SIFCMD 43/48,
+FILEIO 50/52, LOADCORE 40/54, MODLOAD 62/69, THREADMAN 130/139, LGAUD 17/129 counted). Next,
+in order:
+1. The two new causes on every near miss they fit: a narrow (char / u8 / s16) variable
+   where retail narrows a call's result straight from v0; a `> 0` entry test where retail
+   has `blez` / `bgtz` (SIFCMD `func_006E8` now has it; left are its registers).
+2. 989NOMID's 25 not tried (list in "Forty-third pass"), then `func_16460` from the
+   reading above (the quotient stored into the number's register and copied to the core;
+   the SPU id kept as `number << 1` only) and THREADMAN `func_06514` from `u32 i` (left:
+   the second read of each quotient).
+3. Not reached: CDVDFSV and DNAS280 CDVDFSV, MC2_S1's three, USBD's eight, CDVDMAN
+   `sceCdInit`, MODLOAD's six, LOADCORE, SYSCLIB `prnt`, SIFMAN `sceSifDmaStat`, FILEIO
+   `func_00744`.
 Counts after the forty-fifth pass (`build/iop_drivers/scratch45/verify.log`): CDVDMAN
 **127/142**, DNAS280 CDVDMAN **134/150**, the twenty-seven others unchanged (989NOMID
 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26 in the tool's

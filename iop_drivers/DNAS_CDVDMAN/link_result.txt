@@ -1,1 +1,1 @@
-linked check DNAS280/CDVDMAN: 134 of 150 functions (38352 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 11312 bytes of retail filler; strings 123 ok / 0 bad / 0 not referenced by code; jump tables 4 ok / 0 bad
+linked check DNAS280/CDVDMAN: 135 of 150 functions (39568 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 10096 bytes of retail filler; strings 133 ok / 0 bad / 0 not referenced by code; jump tables 4 ok / 0 bad

@@ -424,12 +424,13 @@ s32 func_00AEC(IopFile *f, IoxDirent *dirent)
    cache file is closed and removed (on "host" the remove's result is not used), the
    buffer freed and the fields cleared; the result is the open's error (open non-zero) or
    the close's (open 0).
-   NOT MATCHED (twenty-eighth pass): one word. Retail tests the first write loop's count
-   (total >> 15) with blez, this compiles beqz (the compiler knows a logical shift right
-   is not negative). Tried: a while loop, the count computed before the clearing loop,
-   the shift written in the loop test: no change or worse. Twenty-ninth pass, also no
-   change: `total / 0x8000`, `(total >> 11) >> 4`, `(s32)total >> 15`. Everything else, including
-   the two error tails shared by both write loops, agrees. */
+   Matched in the forty-sixth pass: the first write loop is written with its entry test
+   as its own `if (chunks > 0)` around a do / while. Retail tests that count with blez;
+   as a plain `for` this compiler turns the entry test into beqz (it knows a logical
+   shift right is not negative), but it keeps a test written `> 0` as blez. (Tried
+   before without effect: a while loop, the count computed before the clearing loop, the
+   shift in the loop test, `total / 0x8000`, `(total >> 11) >> 4`, `(s32)total >> 15`.)
+   The second loop stays a plain `for`. */
 s32 func_00C10(CdFile *file, s32 open, s32 index)
 {
     char name[0x200];
@@ -493,13 +494,16 @@ s32 func_00C10(CdFile *file, s32 open, s32 index)
         for (i = 0; i < 0x8000; i++)
             unk_d278[i] = 0;
         chunks = total >> 15;
-        for (i = 0; i < chunks; i++) {
-            result = io_write(fd, unk_d278, 0x8000);
-            if (result != 0x8000) {
-                if (result >= 0)
-                    result = -5;
-                goto fail;
-            }
+        i = 0;
+        if (chunks > 0) {
+            do {
+                result = io_write(fd, unk_d278, 0x8000);
+                if (result != 0x8000) {
+                    if (result >= 0)
+                        result = -5;
+                    goto fail;
+                }
+            } while (++i < chunks);
         }
         chunks = (total >> 11) - chunks * 16;
         for (i = 0; i < chunks; i++) {

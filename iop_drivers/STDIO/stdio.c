@@ -191,22 +191,21 @@ s32 getchar(void)
    and delete remove a character, ^V takes the next one as it is, a tab becomes a space,
    anything else unprintable rings the bell. Returns buffer, or 0 at end of file before
    any character.
-   NOT MATCHED (1 word, thirty-second pass): retail forms the switch's (char) from the
-   call's result register (sll v0,v0,24), this source from the copy in s0 (sll v0,s0,24);
-   every other word is equal. Tried without a change: the call apart from the switch,
-   "ch = c" before the switch, "ch = c = fdgetc(fd)" as the switch expression, c as u32,
-   c declared inside the loop. */
+   Matched in the forty-sixth pass with `c` declared char: the (char) of the switch is then
+   formed from the call's result register, as in retail (with `s32 c` and a (char) cast it
+   was formed from the copy in s0, 1 word). `switch (c = fdgetc(fd))` gives the same bytes. */
 char *fdgets(char *buffer, s32 fd)
 {
     char *p;
     char *end;
-    s32 c;
+    char c;
     char ch;
 
     p = buffer;
     end = buffer + 125;
     for (;;) {
-        switch ((char)(c = fdgetc(fd))) {
+        c = fdgetc(fd);
+        switch (c) {
         case 0x16:
             c = fdgetc(fd);
             if (p < end) {

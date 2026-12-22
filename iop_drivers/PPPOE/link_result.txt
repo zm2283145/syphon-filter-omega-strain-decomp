@@ -1,1 +1,1 @@
-linked check PPPOE: 0 of 41 functions (0 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 12064 bytes of retail filler; strings 0 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad
+linked check PPPOE: 35 of 41 functions (7212 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 4852 bytes of retail filler; strings 33 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad

@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-21 at the end of the sixteenth network pass, `v29.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the seventeenth network pass, `v32.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -29,8 +29,11 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
 | INET | INET_service 2.01 (0x201) | 328 | 146 (32,760 bytes) | 49 (+1 assembler routine) | 133 |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
-| PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 0 | 0 | 41 |
-| **Total** | | **929** | **347** | **88** | **494** (+1 assembler routine) |
+| PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
+| **Total** | | **929** | **382** | **94** | **453** (+1 assembler routine) |
+
+Seventeenth pass: PPPOE written in full (`iop_drivers/PPPOE/pppoe.c` with the `@unit`
+`pppoe_timer.c` and the shared `pppoe.h`), 0 -> 35 of 41.
 
 Sixteenth pass: INETCTL written in full (`iop_drivers/INETCTL/inetctl.c`), 0 -> 50 of 53.
 
@@ -112,7 +115,7 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | INETCTL | `-O2` | 8 (gp 0xc560) | without `-g` | **settled** by matching (50 functions, sixteenth pass) |
 | LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
 | PPP | ? | 8 (gp 0x1ba40) | without `-g`? | guess |
-| PPPOE | ? | 8 (gp 0xb230) | without `-g`? | guess |
+| PPPOE | `-O2` | 8 (gp 0xb230) | without `-g` | **settled** by matching (35 functions in two files, seventeenth pass; the assembler fills `jal` delay slots with the `%lo` half of `la` and the second half of the `$gp` switch, as in INET) |
 | NETCNF | ? | 0 (switches `$gp` to 0x12fd0 around call-backs) | `-g`? | guess |
 | NETCNFIF | `-O2` (`-g` changes nothing so far) | 0 | without `-g` | **settled** by matching (9 functions); `usage` differs with `iop-as -g`. Thirteenth pass: retail's assembler output differs from this `iop-as` at two kinds of places only (`rpc_dispatch`, `send_to_ee`): no load-delay `nop` before a `$at` store macro, and the `%lo` half of a macro moved into a `jal` delay slot; not reproduced with any flag tried (see `rpc_dispatch`) |
 | EZNETCNF | `-O2` | 0 | without `-g` | **settled** by matching (20 functions, fifteenth pass) |
@@ -1413,6 +1416,93 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      reports with 0xc0000200).
 
 
+46. [matched unless marked, seventeenth pass, **new**; `iop_drivers/PPPOE/pppoe.c`,
+    `pppoe_timer.c`] **PPPOE: the frames it puts on the link** (RFC 2516; names are readings,
+    `pppoeds_rcv` is retail's own). **For cross-play:** PPPoE is spoken only between the PS2
+    and the ISP's access concentrator on the local link; no PPPoE frame reaches another player,
+    so the PC port needs nothing from this module to talk to PS2 players. What does reach them:
+    an IP datagram from a PS2 on PPPoE is at most **1492 bytes** (the PPPoE payload limit below
+    minus PPP's 2-byte protocol field), and its TTL / IDs are INET's (facts 25, 28).
+   - **Every frame** (`pppoe_output` 0x880): Ethernet destination as given, source = the
+     interface's MAC (netif 0x88), type = the record's discovery type (default 0x8863) or, for
+     session frames, its session type (default 0x8864); PPPoE header ver/type 0x11, code,
+     session id and length (both big-endian), then the payload. **A payload over 1494 bytes is
+     not sent** (`len + 6 > 1500`). The frame goes out through INET's output hook (word 5 of the
+     hook table, which INET's sceInetRegisterPPPoE fills with its 0x11c58), or is freed if INET
+     has not set it.
+   - **PADI** (code 0x09, `send_padi` 0xa44): to ff:ff:ff:ff:ff:ff, session id 0. Tags:
+     **Service-Name (0x0101) always**, empty unless control 0xd0000001 set one; **Host-Uniq
+     (0x0103) when set**. At attach the Host-Uniq is set to **4 bytes, big-endian, of word 8 of
+     the PPP layer's interface record** (`pppoe_attach` 0x1dd0); INETCTL's PPPoE setup sends
+     0xd0000004 (fact 45q), which sets the same 4 bytes again or removes the tag. No AC-Name in
+     a PADI. Not sent if the tags + 10 bytes exceed 1484.
+   - **PADR** (0x19, `send_padr` 0xbc4): to the MAC of the accepted PADO, session id 0. Tags:
+     Service-Name (always), Host-Uniq when set, **AC-Cookie (0x0104) when the PADO had one**;
+     **no AC-Name and no Relay-Session-Id**. Not sent if the tags + 10 exceed 1492.
+   - **Retries** [unmatched `retry_cb` 0x78c, registers only; the timer list is matched]: a PADI
+     (then a PADR) is sent at most **4 times**; the wait after send n (n = 0..3) is
+     `(4 << n) * 1000 - 1000 + sceInetRand() % 2000` ms, i.e. **3, 7, 15, 31 s plus 0-1.999 s**.
+     The timer list (`pppoe_timer.c`) ticks once per ms (a 1 ms alarm, USec2SysClock(1000), wakes
+     the manager thread; delays are in ticks). After the fourth wait the attempt ends through
+     `session_down(rec, 1)` [unmatched, 4 words of scheduling]: **a PADT is sent to the
+     record's peer with its session id; when the PADIs went unanswered that is
+     00:00:00:00:00:00 with session id 0** (the peer is only set by a PADO); state idle; the
+     modem event flag gets 0x20 (sceModemEFP_Disconnect) and 0x20000.
+   - **PADT** (0xa7, no tags, to the peer, with the session id) is also sent by the PPP layer's
+     stop (`modem_stop` 0x187c, when the record is not idle) and by INET's "down all" hook
+     (`pppoe_down_all` 0x2164). A received PADT is accepted only with the record's session id
+     and from the peer's MAC; it ends the session without an answer.
+   - **Receiving** (`pppoe_input` 0x1740, INET's hook 4 for every received Ethernet frame):
+     frames under 14 bytes and frames whose type is not **0x8863 / 0x8864 (fixed values; the
+     configurable types are used for sending only)** go back to INET. Discovery frames
+     [`pppoeds_rcv` 0xe70, unmatched, registers only] are dropped unless the interface has a
+     record that is not idle, or when ver/type is not 0x11. Tags until End-Of-List (0) or the
+     length: AC-Name, Host-Uniq, AC-Cookie are noted (the last of each wins); Service-Name,
+     Vendor-Specific (0x0105), Relay-Session-Id (0x0110) skipped; Service-Name-Error, AC-System-
+     Error, Generic-Error (0x0201-0x0203) printed and otherwise ignored (the frame is still
+     processed); other tags printed. **PADO** (code 7) only after a PADI (state 2): the source
+     must not be 00:00:00:00:00:00, ff:ff:ff:ff:ff:ff or the interface's own MAC; a set Host-Uniq
+     must come back with the same length and bytes; a set AC-Name (control 0xd0000002) must
+     match the PADO's; **the first PADO that passes wins** (its cookie is kept, the PADR retries
+     start). **PADS** (0x65) only after a PADR (state 3), from the peer, Host-Uniq checked; **its
+     session id is taken as it is (0 is not treated as an error)**; state session (4); the modem
+     event flag gets 0x10000. Error tags in a PADS do not stop it.
+   - **Session frames** (`pppoe_sess_rcv` 0x154c): the record is found by session id among
+     those in session and the source must be its peer; the length field must fit in the frame
+     (Ethernet padding after it is cut off). PPP protocol 0x0021 (IP) goes **straight to the PPP
+     interface's input queue** when the PPP layer's phase (word 0x1e8) is 7, nothing is queued
+     for the modem path and the PPP record's word 0x1c is 0; everything else is queued for the
+     PPP layer's receive call (`modem_recv` 0x18d8 [unmatched, registers only]: one frame per
+     call, cut to the caller's buffer, **the rest of a longer frame is lost**). Sending
+     (`modem_send` 0x1990): each frame from the PPP layer becomes one session frame (code 0,
+     the session id); **outside the session nothing is sent but the length is still
+     returned**.
+   - **The modem device** (one per interface, sceModemRegisterDevice; Sony's sceModemOps_t
+     layout): module name "pppoe", vendor / device / bus from the INET interface, protocol
+     version 0x100 (PPP over Ethernet), implementation 0. Start (`modem_start` 0x17dc) returns 0
+     only in session (and sets 0x01 StartDone, 0x10 Connect); else it starts discovery (or finds
+     another record of the interface in discovery) and returns -1. Control (`pppoe_control`
+     0x1a30 [unmatched, registers only]): 0xc0000100 interface type 0 (generic), 0xc0010000 /
+     0xc0010001 received / sent byte counts, 0xc0000200 dial file "" (none); PPPoE's own codes,
+     **only while idle** (else -502): 0xd0000001 Service-Name, 0xd0000002 AC-Name, 0xd0000003
+     Host-Uniq (bytes as given), 0xd0000004 Host-Uniq on (the 4 bytes above) / off (a 1-byte
+     argument; **the buffer allocated is the argument's length, 1 byte, and 4 bytes are written
+     into it**), 0xd0000005 both Ethernet types (4 bytes), 0xd0000006 the session type and the
+     two bytes after it (the session id field). Wrong length -512, unknown code -513, no memory
+     -504.
+   - **Hooks and start-up** [matched; `start` 0x2388 unmatched by 1 word]: the hook table INET
+     gets (export 14) is 8 words: attach (interface control 0x20000), detach (0x20001), busy
+     (-502 while a record is not idle), down all, input, INET's output (filled by INET), 2 unused.
+     **INET's netif word 0x1b4 is PPPOE's list of records** (INET counts PPPoE starts in it
+     while no PPPoE layer is registered, fact 45n; at registration INET calls attach that many
+     times for each interface with flag 0x200: sceInetRegisterPPPoE 0x11c88, disassembly only).
+     Options
+     `debug=<hex>` (bit 0 discovery messages, bit 1 frame dumps), `thpri=` 9-123 (default 68),
+     `thstack=<n>[KB]` (default 16 KB); the game passes none (fact 1). Start returns 2
+     (removable) when modload can list modules, else 0. **Unload** (`module_stop` 0x21d4)
+     unregisters from INET and ends the thread before it checks for busy records; a busy unload
+     returns 2 and leaves the module without its hooks and thread (not reached by the game).
+
 ## First network pass (2026-12-20, evening)
 
 - Snapshot before the first edit: `build/driver_snapshots/net-20261220-1744.zip`.
@@ -2261,22 +2351,80 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - None found wrong. Precision added to fact 45m: the DHCP booleans are keyword type 'b' (also
   0xff when unset), besides type '1'.
 
+## Seventeenth network pass (2026-12-22, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v30.log` = `v29.log`,
+  347 of 929). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (22:37) and DRIVER_DECOMP_STATUS.md notes no newer tool
+  change, so no regeneration. Final rerun `v32.log`: PPPOE 35/41, every other count unchanged.
+- **PPPOE: 0 -> 35 of 41 matched linked** (whole `.text` identical, 33 strings at retail's
+  addresses). Retail was two object files: `pppoe.c` (0x0000-0x2780) and the timer list
+  (0x2780-0x2d00, written as `pppoe_timer.c`, an `@unit`; the file name is a reading): the timer
+  file has its own "\n" in `.sdata` (0x32ec, besides pppoe.c's 0x3264), and both `.rodata`
+  (0x31a4 -> 0x31b0) and `.sdata` (0x32d7 -> 0x32e0) are padded to 16 bytes between the two
+  files (the two zero words at 0x32d8 are that padding, not variables). Shared declarations in
+  `pppoe.h`. Toolchain `-O2 -G8`, `iop-as` without `-g` (the guess, now settled).
+- NOT MATCHED (causes in the source): `session_down` 0x6a8 (4 words, two loads scheduled before
+  two stores in retail), `retry_cb` 0x78c (52, retail keeps `&rec->retry` in s0 across a call),
+  `pppoeds_rcv` 0xe70 (334, register allocation of the tag variables), `modem_recv` 0x18d8 (12,
+  s0/s1 swap), `pppoe_control` 0x1a30 (173, register allocation and with it where the three
+  allocate-and-copy tails are merged), `start` 0x2388 (1 word, an undo of the argv increment at
+  the loop exit). Each was tried with 2-6 spellings; recorded in the source comments.
+- Shapes the bytes decided (noted in the sources): `htons` and the 16-bit tag writer are
+  **inline functions** (`static __inline__`): a macro on the u16 value loses the mask before a
+  halfword store, and an `int` argument with `(u32)v >> 8` and `v & 0xff` is what folds the tag
+  constants into one register; `pppoe_output`'s code argument is `u8`; the modem entry points
+  and the timer call-back take `void *` and copy it (`hexdump` likewise takes `void *`); the
+  interface list is a struct (`if_list`, two words at 0x3248: as two plain words the compiler
+  moves the list loads above the record stores, as retail does not); the timer list's
+  pointer-to-pointer unlinks; the three error tags of a discovery frame share one print through a
+  label inside the first case; `start`'s option loop is a goto into a do-while (every other loop
+  shape tried has its test duplicated at the top); `pppoe_attach`'s failure label sits inside the
+  out-of-memory block; `ifp == e->ifp` operand order.
+- Facts for the port: **new fact 46** (PPPOE's frames, tags, retries and timers, receive rules,
+  modem device and control codes). No earlier fact changed tag.
+- Not reached this pass: INET `dhcp_snd` / `dhcp_udp_input` and the resolver (item 2), NETCNF
+  (item 3), the bounded register tries of item 4, DEV9's 15, SMAP `smap_init`, PPP (item 5).
+
+### Corrections to earlier notes
+
+- INET's `struct pppoe_hooks` in `inet.c` lists only the first two words (start / stop); PPPOE
+  shows the table is 8 words (attach, detach, busy, down all, input, INET's output, 2 unused) and
+  that INET writes word 5. Not wrong, incomplete; `inet.c` is unchanged (no INET edit this pass).
+- The toolchain row for PPPOE was a guess ("without `-g`?"); now settled, same values.
+
 ## Next step
 
-1. The register near misses still untried (fixed budget each): the `$gp`-versus-argument swap
-   (Recv / Send / SendTo / Control), `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7,
-   `netif_control` (0x10244; a size variable assigned per case before one shared
-   test-and-copy). INETCTL's three (results kept in a1 / a v0-v1 swap) look like the same kind
-   of allocation tie as these; one idea to try on all: the order in which gcc creates the
-   pseudos (declaration order, a temporary per call result).
-2. INET: `netif_by_ipaddr`, the route / name-server list code (0xe0c8, 0xe328, 0xe5ac, 0xe670),
-   `netif_by_addr` (0x88ac), `dhcp_snd` (0x38a4) and `dhcp_udp_input` (0x4b68) as C, the
-   resolver's 0xbee0, 0xc344, 0xca4c, 0xccd4 and exports 4, 5, 14, the netdev exports
-   (0x11308-0x11d50).
-3. NETCNF's file parser and keyword table as C (the IFC initialiser 0x4dd0 and the merge
-   0x6350 / 0x65bc are read, fact 45o), DEV9's 15, SMAP `smap_init`, then PPP and PPPOE.
+1. INET: `dhcp_snd` (0x38a4, 1,456 bytes) and `dhcp_udp_input` (0x4b68, 4,372 bytes) as C (moves
+   fact 45i's disassembly-only lines to matched), then the resolver's 0xbee0, 0xc344, 0xca4c,
+   0xccd4 (fact 45j).
+2. NETCNF (131, none written): the file parser, keyword table, the IFC record initialiser
+   (0x4dd0) and the merge (0x6350 / 0x65bc) used on the lobby path (facts 45m / 45o).
+3. The register near misses, fixed budget each: the `$gp`-versus-argument swap (Recv / Send /
+   SendTo / Control), `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`,
+   INETCTL's three; PPPOE's six (above) belong to the same kind. One idea for all of them from
+   this pass: a `void *` parameter copied into a typed local changed the prologue order or the
+   first use's register in two PPPOE functions (`hexdump`, `modem_stop`), not in `retry_cb` or
+   `modem_recv`.
+4. DEV9's 15, SMAP `smap_init`, then PPP (171).
 
 ## Housekeeping
+
+Seventeenth pass: snapshots `net-20261221-2349.zip` (before the first edit),
+`net-20261222-0037.zip` (before installing PPPOE) and a final one (the newest `net-*.zip` by
+time); the oldest (`net-20261221-2335.zip`, `net-20261221-2350.zip`, then the next oldest)
+removed to keep five. Files created: `iop_drivers/PPPOE/pppoe.h`, `iop_drivers/PPPOE/pppoe_timer.c`;
+changed: `iop_drivers/PPPOE/pppoe.c` (was a header comment) and this file. The sources were
+written in the cloud workspace and copied with the device commit tool (LF), size and SHA-256
+checked, and installed only after a linked check of the same files (35 of 41). Scratch in
+`build/iop_drivers/net/`: logs `v30.log` (first rerun), `v31.log` (PPPOE after the install),
+`v32.log` (final); the working folder `t/po/` (variant sources, `po.sh` / `pv.sh` / `cx.sh`,
+small compiler tests, edit scripts for this file) and `t/lk_PPPOE.txt` removed at the end; no
+temporary link folder was made. Read on the PC: `build/iop_drivers/asm/PPPOE.s` and the
+`.sdata` / `.data` bytes of `PPPOE.IRX` (with a small ELF reader in the Linux shell), INET's
+`sceInetRegisterPPPoE` in `INET.s`; Sony's SDK `inet/modem.h` for the sceModemOps_t layout and
+names only (nothing copied). Nothing staged to the cloud workspace from the PC; nothing
+downloaded or installed on the PC; no git command.
 
 Sixteenth pass: snapshots `net-20261221-2303.zip` (before the first edit), `net-20261221-2338.zip`
 (before installing `inetctl.c`) and a final one (the newest `net-*.zip` by time; the names come

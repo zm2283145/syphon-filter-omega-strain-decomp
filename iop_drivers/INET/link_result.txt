@@ -1,1 +1,1 @@
-linked check INET: 146 of 328 functions (32760 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 70728 bytes of retail filler; strings 46 ok / 0 bad / 0 not referenced by code; jump tables 3 ok / 0 bad
+linked check INET: 150 of 328 functions (40324 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 63164 bytes of retail filler; strings 84 ok / 0 bad / 0 not referenced by code; jump tables 5 ok / 0 bad

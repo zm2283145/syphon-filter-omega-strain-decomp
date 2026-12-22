@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the seventeenth network pass, `v32.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the eighteenth network pass, `v34.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,13 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
-| INET | INET_service 2.01 (0x201) | 328 | 146 (32,760 bytes) | 49 (+1 assembler routine) | 133 |
+| INET | INET_service 2.01 (0x201) | 328 | 150 (40,324 bytes) | 51 (+1 assembler routine) | 127 |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **929** | **382** | **94** | **453** (+1 assembler routine) |
+| **Total** | | **929** | **386** | **96** | **447** (+1 assembler routine) |
+
+Eighteenth pass: INET 146 -> 150 of 328 (the DHCP sender and reply handler, the resolver's
+transport and driver; two more resolver functions written, not matched).
 
 Seventeenth pass: PPPOE written in full (`iop_drivers/PPPOE/pppoe.c` with the `@unit`
 `pppoe_timer.c` and the shared `pppoe.h`), 0 -> 35 of 41.
@@ -478,7 +481,7 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    foreign port each equal the datagram's or are 0; **a socket's foreign address that is a
    broadcast address of the receiving interface also matches**; with none it makes a new
    socket (state 0). An open socket (state 2) gets the datagram; otherwise a just-made socket
-   is freed and the datagram goes to `dhcp_udp_input` (0x4b68, disassembly only: it keeps it
+   is freed and the datagram goes to `dhcp_udp_input` (0x4b68, matched since the eighteenth pass: it keeps it
    only when a DHCP client runs on that interface, the destination port is 68 and the datagram
    has at least 244 bytes), else it comes back and ip_rcv sends ICMP port unreachable (fact
    27). **CORRECTED/added: a socket that exists but is not open (state 1, created) also gives
@@ -1037,9 +1040,11 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      after the user's FIN (flag 0x400000) when count > 0; count <= 0 returns 0 at once. No
      memory -504; an abort (-501) returns at once, flags unset.
 
-45i. [**twelfth pass, new**; matched where marked, else disassembly only] **The DHCP client**
+45i. [**twelfth pass, new**; matched where marked, else disassembly only; **eighteenth pass: `dhcp_snd` and
+   `dhcp_udp_input` matched, so every line below is from matched code except the four option
+   senders and `dhcp_retransmit` / `dhcp_control` (unmatched C, registers only)**] **The DHCP client**
    (dhcp.c, 0x3780-0x6040; names are readings). Wire-relevant first.
-   - **Every message** (`dhcp_snd` 0x38a4, not written, read from the disassembly): UDP from
+   - **Every message** (`dhcp_snd` 0x38a4, **matched, eighteenth pass**; was disassembly only): UDP from
      port 68 to port 67, IP TTL 64, DF off (TOS 0 and the ID counter as fact 25). BOOTP header:
      op 1, htype 1, hlen 6, hops 0, xid in network order, **secs 0, flags 0 (the broadcast bit is
      never set)**, ciaddr = the IP source address used (0.0.0.0 or ours), yiaddr / siaddr / giaddr
@@ -1092,8 +1097,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      to the end of the lease**; the end of the lease (`dhcp_set_timers` 0x4670, 64-bit ms;
      infinite values set no timer) starts over, and the interface's event flag gets bit
      0x20000 when a bound, renewing or rebinding client starts over (address lost).
-   - **Which replies count** (`dhcp_udp_input` 0x4b68, not written, read from the disassembly;
-     `dhcp_reply_bad` 0x4a94 matched): only datagrams to port 68 of at least 244 bytes; xid,
+   - **Which replies count** (`dhcp_udp_input` 0x4b68, **matched, eighteenth pass**; was disassembly
+     only; `dhcp_reply_bad` 0x4a94 matched): only datagrams to port 68 of at least 244 bytes; xid,
      htype 1, hlen 6 and chaddr must match (**op is not checked**). Options are read only
      after the magic cookie: 1 (length 4), 3 (first router, length >= 4), 6 (first two
      servers), 51, 53 (length 1), 54, 58, 59 (length 4); **all others are skipped, option 15
@@ -1105,31 +1110,51 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      rebinding: an ACK gives a new lease (rebinding: it must carry option 54, which becomes
      the server); a NAK as above. A reply without option 53 is a BOOTP reply, taken while
      selecting or bound: it fills the interface's addresses not yet set; no lease timers.
+     **Added by the match (eighteenth pass, [matched]):** the option walk stops at option 255, at
+     an option whose length byte or data would pass the end of the datagram (the values read so far
+     still count), and pad bytes (0) are skipped; the first OFFER sets yiaddr, mask, router, the
+     two DNS servers, server and lease (not T1 / T2: those come from the ACK through
+     `dhcp_lease_check`) and stops the DISCOVER timer; **an ACK that arrives while the ARP check of
+     an earlier ACK runs is ignored**; a NAK while renewing or rebinding starts over without first
+     setting the state to 0, so `dhcp_init` reports the lost lease (event flag bit 0x20000); a
+     BOOTP reply also stops the client's main timer, sets the state to bound (3) and calls
+     `netif_addr_changed`; the class-mask default applies to a BOOTP reply only when the interface
+     has an address and no mask. In the requesting state retail's switch on the message type has
+     a third case below 5 that does nothing (an OFFER is the likely one; the bytes cannot say).
    - Quirk read from the disassembly (not run): `dhcp_init` forgets the main timer without
      stopping it, so after a NAK the REQUEST retransmission timer still runs and can send the
      old REQUEST once more and later start the client over again.
-45j. [**twelfth pass, new**; disassembly only unless marked] **The DNS resolver** (resolv.c,
+45j. [**twelfth pass, new**; disassembly only unless marked; **eighteenth pass: the transport
+   `res_udp` 0xca4c and the driver `res_lookup` 0xccd4 matched; the query builder `res_mkquery`
+   0xbee0 (8 words) and the reply parser `res_getanswer` 0xc344 (registers and block placement)
+   written as C, unmatched; two corrections flagged below**] **The DNS resolver** (resolv.c,
    0xc0dc-0xd1c0; helpers matched: `res_tolower` 0xc1e8, `res_unlabel` 0xc2d8,
    `resolver_abort` 0xd114; unmatched `res_expand` 0xc0dc, `res_get16` 0xc1b8,
    `res_strcasecmp` 0xc23c). Wire-relevant first.
-   - **Query** (0xbee0): id = **one global counter starting at 1, +1 per lookup** (0x1b100; the
+   - **Query** (`res_mkquery` 0xbee0, [unmatched C, 8 words]): id = **one global counter starting at 1, +1 per lookup** (0x1b100; the
      same id for every retry and every server), **flags 0x0100 (RD only)**, QDCOUNT 1, the other
      counts 0; the name as labels split at dots (a backslash takes the next character
      literally; labels 1-63 bytes; at most 512 bytes in all), **QTYPE A (1)**, or PTR (12) for
      sceInetAddress2Name with the name "d.c.b.a.in-addr.arpa"; QCLASS IN. No EDNS, no TCP.
-   - **Transport** (0xca4c, one try): a UDP socket from an ephemeral port (fact 43) to port 53
+   - **Transport** (`res_udp` 0xca4c, [matched], one try; a new UDP socket per try): a UDP socket from an ephemeral port (fact 43) to port 53
      of one server, the query sent, **one datagram of up to 512 bytes received** with a time-out
      of ms, the socket closed.
-   - **Servers, retries, time-outs** (0xccd4): the name-server list (0x1b154, count 0x1b15c)
+   - **Servers, retries, time-outs** (`res_lookup` 0xccd4, [matched]; a receive aborted with
+     sceInetAbort gives -501, which ends the lookup and is not turned into -500; a PTR answer
+     longer than the caller's buffer gives -512): the name-server list (0x1b154, count 0x1b15c)
      copied at the start, in its order (none: -517 NO_RECOVERY); **ms 6000 and nretry 4 when the caller gives
      0 or less**. For each of nretry rounds every server is tried in turn; only TRY_AGAIN (-516)
      moves on to the next server, any other result ends the lookup. Worst case nretry x
      servers x ms (48 s with two servers and the defaults).
-   - **Reply checks** (0xc344): shorter than 12 bytes -517; **an id that does not match gives
-     -516, so the resolver moves on rather than waiting for another datagram**; QR must be set,
-     opcode 0, TC clear (a truncated reply is -516, not retried over TCP); rcode 0 goes on,
-     **3 (NXDOMAIN) -515 HOST_NOT_FOUND and the lookup stops**, any other rcode -516 (next
-     server); QDCOUNT must be 1 and the question must name what was asked (case ignored) with
+   - **Reply checks** (`res_getanswer` 0xc344, retail's own name; [unmatched C, logic read
+     instruction for instruction]): shorter than 12 bytes -517; **an id that does not match gives
+     -516, so the resolver moves on rather than waiting for another datagram**; **CORRECTED
+     (eighteenth pass): QR clear, an opcode other than 0, or TC set give -517 (NO_RECOVERY), which
+     ends the lookup** (the twelfth pass read a truncated reply as -516; it is not retried over
+     TCP and not sent to the next server); rcode 0 goes on, **3 (NXDOMAIN) -515 HOST_NOT_FOUND and
+     the lookup stops; CORRECTED: only rcode 2 (SERVFAIL) gives -516 (next server), every other
+     rcode (1 FORMERR, 4 NOTIMP, 5 REFUSED, ...) gives -517 and ends the lookup** (was "any other
+     rcode -516"); QDCOUNT must be 1 and the question must name what was asked (case ignored) with
      the right type and class IN; then the answers in order: names compared case-insensitively,
      class IN, a CNAME replaces the name looked for, an A record with 4 bytes of data (or a PTR,
      for Address2Name) answers; none -518 NO_DATA. Compression pointers are followed.
@@ -1502,6 +1527,30 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      (removable) when modload can list modules, else 0. **Unload** (`module_stop` 0x21d4)
      unregisters from INET and ends the thread before it checks for busy records; a busy unload
      returns 2 and leaves the module without its hooks and thread (not reached by the game).
+
+47. [disc + EE source, eighteenth pass, **new**; inventory only, nothing decompiled] **The disc's
+    `NETGUI/` folder** (read with `iso_get.py`, read only). It holds Sony's network configuration
+    program: `NTGUI2CN.ELF`, `NTGUI2CP.ELF`, `NTGUI2HN.ELF`, `NTGUI2HP.ELF` (about 4.2 MB each),
+    fonts, `JIS2UCS.BIN` / `UCS2JIS.BIN`, `CNF/`, `RESOURCE/`, `INET.LOG` and `NETGUI/MODULES/`
+    with 22 files: DEV9 13,197, EZMIDI 60,804, INET 141,181, INETCTL 24,781, IOPRP280.IMG
+    269,889, LIBSD 28,605, MCMAN 95,877, MCSERV 7,417, MODHSYN 59,669, MODMIDI 21,965, NETCNF
+    65,805, NTGUI2 31,029, PADMAN 43,813, PPP 102,285, PPPOE 17,121, SDRDRV 8,065, SIO2MAN 6,641,
+    SMAP 16,977, SPDUART 18,105, USBD 34,969, USBINIT 3,123, USBKB 12,853 bytes. **Against the
+    game's `IRX/` copies (SHA-256): only IOPRP280.IMG is identical; DEV9, INET, INETCTL, LIBSD,
+    NETCNF, PPP, PPPOE, SDRDRV, SIO2MAN, SMAP, USBD and USBKB are different builds** (NETCNF,
+    PPPOE, LIBSD, SIO2MAN, USBD, USBKB and IOPRP280 have the same size but not the same bytes,
+    except IOPRP280); EZMIDI, MCMAN, MCSERV, MODHSYN, MODMIDI, NTGUI2, PADMAN, SPDUART and USBINIT
+    are only in NETGUI. **Used by retail**: all three executables (`orig/SCUS_972.64`,
+    `SCES_520.33`, `SCKA_200.32`) contain `cdrom0:\NETGUI\NTGUI2CN.ELF;1` (Korean: `NTGUI2CK`),
+    `cdrom0:\NETGUI\NTGUI2CP.ELF;1` and the `host0:NETGUI/NTGUI2H?.ELF` development paths;
+    [EE source] `SFOLobby_ConfigLaunchNetGui` (`src/Libs/SFOLobby/SFOLobby/SFOLobby_Config.c`,
+    called from `GuiOnlineConnect.c`, label `label_launch_netgui_`) starts it with LoadExecPS2
+    (CN when the machine is idle or done, else CP). The game itself never loads anything from
+    `NETGUI/MODULES/`; `NTGUI2CN.ELF` names those 21 module paths itself (plus `AN986.IRX`, which
+    is not on this disc). So these modules belong to Sony's separate configuration program, which
+    replaces the game while it runs; the game's own network stack is the `IRX/` set this file
+    covers. For the port: the configuration program only writes the memory-card configuration
+    that EZNETCNF later reads (fact 45p); nothing of it reaches another player.
 
 ## First network pass (2026-12-20, evening)
 
@@ -2393,22 +2442,88 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   that INET writes word 5. Not wrong, incomplete; `inet.c` is unchanged (no INET edit this pass).
 - The toolchain row for PPPOE was a guess ("without `-g`?"); now settled, same values.
 
+## Eighteenth network pass (2026-12-22, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v33.log` = `v32.log`,
+  382 of 929). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (21 December, 22:37) and DRIVER_DECOMP_STATUS.md notes no newer
+  tool change, so no regeneration. Final rerun `v34.log`: INET 150/328 (whole `.text` identical, 84
+  strings and 5 jump tables at retail's addresses), every other count unchanged (386 of 929).
+- **INET: 146 -> 150 of 328 matched linked.** Newly matched: `dhcp_snd` (0x38a4, 1,456 bytes),
+  `dhcp_udp_input` (0x4b68, 4,372 bytes, with its option jump table 0x19d18 and state table
+  0x19e08), `res_udp` (0xca4c) and `res_lookup` (0xccd4). Written, NOT MATCHED (causes in the
+  source): `res_mkquery` (0xbee0, 8 words: which register holds the buffer for the header stores
+  and the question type), `res_getanswer` (0xc344, about 400 words in the unlinked count: register
+  allocation, retail keeps `ret` in a stack slot, and the placement of the A-record block). All
+  names are readings except `res_getanswer`, which retail's own error messages give.
+- Shapes the bytes decided (noted in the source where not obvious):
+  - `dhcp_snd`: the caller's length kept in its own variable (`n = len`) while `len` grows into the
+    option total; the message size as an `if / else` (with `size = 308; if (len >= 64) ...` gcc
+    keeps the `len < 64` result in `$fp` across the calls and reuses it for the padding test).
+  - `dhcp_udp_input`: the state switch has an explicit empty `case 3` (retail's 5-entry jump
+    table); the requesting state's type switch has a third, empty case below 5 (gives retail's
+    `slti 6` test; written as `case 2`, the value cannot be told); the option-length test as
+    `o + (o[1] + 2)`; the length handed to the debug dump in two steps (as one expression gcc
+    reuses the options address); `(u32)` on the length test (retail's `sltiu`).
+  - `res_lookup`: the PTR name's address word copied to a local before the `sprintf` (else gcc
+    loads its top byte with `lbu`); `strlen` is declared `u32` (retail's unsigned compare; the
+    one earlier user, `netif_control`, compiles the same).
+  - `res_udp`: `ret` declared before `ops`; `r->query_len != ops->send(...)` operand order.
+  - `res_getanswer`: the id argument is an `int` compared as `(u16)` (retail reads it with `lhu`).
+  - resolv.c gets its own "# ERR #" format (`res_err_fmt`, 0x1a230) like the other files; the
+    ip.c definitions of `ERR` / `ERR_FMT` are restored after the resolver for the code below it
+    that still uses them (`ether_rcv`). New small data `res_id` (0x1b100, initial 1) defined in
+    the source; new prototypes with `@0x` notes: `inet_print_mac` 0x1574, `inet_dump` 0x16ec,
+    `inet_print_err` 0x2b88, `inet_hexdump` 0x32fc, `ns_copy` 0xe52c (readings).
+- Facts for the port changed (tags flagged): **45i** (both remaining DHCP lines raised from
+  disassembly only to matched, details added), **45j** (transport and driver raised to matched,
+  query and reply checks to unmatched C; **two corrections**: truncated / non-reply / non-query
+  replies and rcodes other than 2 and 3 give -517 and end the lookup), **29** (tag of the DHCP
+  hand-over), **new 47** (the disc's `NETGUI/` folder, the orchestrator's request).
+- Not reached this pass: INET exports 4, 5, 14 (Name2Address, Address2String, Address2Name, read
+  for their callees only), the rest of INET in address order, NETCNF (item 2), PPP (item 3), the
+  bounded register tries of item 4 (none tried), DEV9's 15 and SMAP `smap_init` (item 5).
+
+### Corrections to earlier notes
+
+- Fact 45j: a truncated reply (TC) is -517, not -516 (it ends the lookup instead of trying the next
+  server); QR clear and a non-zero opcode are -517 too; only rcode 2 gives -516, other non-zero
+  rcodes give -517 (the twelfth pass said "any other rcode -516").
+- Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
+  0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
+  section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
 ## Next step
 
-1. INET: `dhcp_snd` (0x38a4, 1,456 bytes) and `dhcp_udp_input` (0x4b68, 4,372 bytes) as C (moves
-   fact 45i's disassembly-only lines to matched), then the resolver's 0xbee0, 0xc344, 0xca4c,
-   0xccd4 (fact 45j).
-2. NETCNF (131, none written): the file parser, keyword table, the IFC record initialiser
-   (0x4dd0) and the merge (0x6350 / 0x65bc) used on the lobby path (facts 45m / 45o).
-3. The register near misses, fixed budget each: the `$gp`-versus-argument swap (Recv / Send /
-   SendTo / Control), `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`,
-   INETCTL's three; PPPOE's six (above) belong to the same kind. One idea for all of them from
-   this pass: a `void *` parameter copied into a typed local changed the prologue order or the
-   first use's register in two PPPOE functions (`hexdump`, `modem_stop`), not in `retry_cb` or
-   `modem_recv`.
+1. INET: exports 4, 5 and 14 (0xf030, 0xf180, 0xf204: varargs abort id, `GP_ENTER`, the API lock,
+   the dotted-number parser 0xbcb0 and formatter 0xbc30), then the remaining INET functions in
+   address order (0xbba0-0xbcb0, the name-server / route list code 0xe080-0xe670, the interface
+   output 0xdbf8 / local delivery 0xda2c, timers 0x173ec-0x17614), recording wire facts.
+2. NETCNF (131, none written): the parser, keyword table 0xabd4, the IFC initialiser 0x4dd0 and
+   the merge 0x6350 / 0x65bc used on the lobby path (facts 45m / 45o).
+3. The bounded register tries (item 4 of this pass's order, none tried yet): the `$gp`-versus-
+   argument swap, `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's
+   three, PPPOE's six, and now `res_mkquery` (8 words) and `res_getanswer`.
 4. DEV9's 15, SMAP `smap_init`, then PPP (171).
 
 ## Housekeeping
+
+Eighteenth pass: snapshots `net-20261222-0046.zip` (before the first edit), `net-20261222-0108.zip`
+(before the first `inet.c` install), `net-20261222-0123.zip` (before the second) and a final one
+(the newest `net-*.zip` by time); the oldest (`net-20261221-2338.zip`, `-2345`, `-2349`, then the
+next oldest) removed to keep five. Files changed: `iop_drivers/INET/inet.c` and this file (written
+in the cloud workspace, copied with the device commit tool, LF; each `inet.c` install was the
+linked-checked file, size and SHA-256 compared). Scratch in `build/iop_drivers/net/`: logs
+`v33.log` (first rerun) and `v34.log` (final); the working folder `t/` (variant sources, object
+files, `ob.sh` / `obs.sh` (build one source to an object file for a side-by-side disassembly in the
+cloud workspace), `nghash.py` / `ng2.sh` / `ng3.py` (the NETGUI inventory, read only), their
+outputs, `lk.txt`) emptied at the end; no temporary link folder was made. Read on the PC: the ISO
+(directory listing and hashes of `NETGUI/MODULES` and `IRX` files, strings of `NTGUI2CN.ELF`, all
+read only, nothing extracted), `orig/SCUS_972.64`, `SCES_520.33`, `SCKA_200.32` (strings) and the
+EE sources named in fact 47. Staged to the cloud workspace (read only): `inet.c`,
+`INET.functions.txt`, `INET.s`, this file, the net scripts and the compiled object files of the
+variants (capstone used there; nothing installed). Nothing downloaded or installed on the PC; no
+git command.
 
 Seventeenth pass: snapshots `net-20261221-2349.zip` (before the first edit),
 `net-20261222-0037.zip` (before installing PPPOE) and a final one (the newest `net-*.zip` by

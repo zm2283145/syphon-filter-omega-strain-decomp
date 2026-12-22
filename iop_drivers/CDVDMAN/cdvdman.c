@@ -2675,11 +2675,15 @@ extern Bytes16 rm_unknown;                 /* @0xc9f0 rm_unknown: "M_NAME_UNKNOW
    0 and 8, 2 ms apart (9 result bytes each, without func_05190's own locking): *status
    = first result byte 0, ORed with the second's; name bytes 0-7 and 8-15 = result bytes
    1-8 of each. Returns 1 when both commands succeeded, else 0.
-   NOT MATCHED (twenty-seventh pass): same size, 18 words. The only difference is in the
-   version expression: retail loads buf[2] into v1 and buf[1] into a0, this compiles to
-   the other way round (and the or order follows). Tried four other orders of the three
-   terms (18 to 20 words); the parameter buffer is 8 bytes because retail's frame puts
-   the event-flag word at sp+0x30. Behaviour as above. */
+   NOT MATCHED (twenty-seventh pass; closer in the forty-seventh): same size, 10 words.
+   The version built in three statements from byte 3 up (`version = buf[3]; version |=
+   buf[2] << 8; version |= buf[1] << 16`) gives retail's registers there (as one
+   expression, in any of five orders: 18 to 20 words). What still differs is only the end:
+   retail loads unk_d274 for func_0361C after the second name copy, this compiler before
+   it (tried: the copy through a Bytes8 pointer or as an array element, the flag in a
+   local, the status store after the copy (13 words), a volatile read (25)). The
+   parameter buffer is 8 bytes because retail's frame puts the event-flag word at sp+0x30.
+   Behaviour as above. */
 s32 sceCdRM(char *name, u32 *status)
 {
     u8 buf[16];
@@ -2691,7 +2695,9 @@ s32 sceCdRM(char *name, u32 *status)
 
     *status = 0;
     r1 = func_086C8(buf, status);
-    version = buf[3] | buf[2] << 8 | buf[1] << 16;
+    version = buf[3];
+    version |= buf[2] << 8;
+    version |= buf[1] << 16;
     if (r1 != 1 || version < 0x10500) {
         *(Bytes16 *)name = rm_unknown;
         *status |= 0x40;

@@ -3776,13 +3776,15 @@ void func_05E88(Pipe *pipe)
 
 /* 0x05ed4: a device's port has been reset: SET_ADDRESS follows 0x15 ticks later
    (func_05E88), with a first retry delay of 20. Returns 0.
-   NOT MATCHED: 5 words, same size; registers only: retail copies the device pointer to
-   v0 and loads 20 into v1, this compiler the other way round. Tried: a local copy of
-   the pointer, the store folded into the call. */
+   Matched (forty-seventh pass) with the control pipe read into a variable of its own
+   first; read in the argument list, the device pointer and the 20 had each other's
+   registers (5 words). */
 s32 func_05ED4(Device *device)
 {
+    void *control = device->control;  /* read first: see above */
+
     device->retry_delay = 20;
-    func_013E0(&device->timer, func_05E88, device->control, 0x15);
+    func_013E0(&device->timer, func_05E88, control, 0x15);
     return 0;
 }
 

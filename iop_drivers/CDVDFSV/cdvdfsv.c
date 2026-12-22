@@ -1374,14 +1374,16 @@ SifDmaData chain_dma;                      /* @0x5308 chain_dma: progress word o
    (2048, 2328 or 2340 by the pattern, also for DVD) and is sent by SIF DMA (waited
    for). The first failure stops the chain (printed when debugging). The reply is not
    written.
-   NOT MATCHED: 692 bytes against 688, 66 words. The loop's loads differ: this compiler
-   makes a second pointer (entry + 4) for the count and buffer words where retail
-   addresses all three words from one pointer, and so the registers of buf/lsn/nsec are
-   shifted by one (retail: result s0, buf s1, lsn s2, nsec s3). Tried: a separate entry
-   pointer (152 words), a struct array indexed by i (680 bytes, 167 words), the progress
-   record filled in another order. Walking "data" itself is the closest. */
-void func_02760(u32 *data, s32 size, s32 *reply)
+   Matched (forty-seventh pass) from three changes: the entries indexed by i
+   (`data[i * 3 + n]`; walking "data" made a second pointer, entry + 4, 66 words), the
+   disc-type test read into is_dvd before the call (retail reads the register before
+   sceCdSC(-4)), and the request pointer copied to "data" after the progress record's
+   address is set (as a parameter used directly, the copy was scheduled first, 8 words).
+   "request" and "data" are readings; bytes do not show the original names. */
+void func_02760(u32 *request, s32 size, s32 *reply)
 {
+    s32 is_dvd;
+    u32 *data;
     s32 param;
     s32 state;
     s32 result;
@@ -1395,6 +1397,7 @@ void func_02760(u32 *data, s32 size, s32 *reply)
 
     read_error = 0xFE;
     chain_dma.data = &read_progress;
+    data = request;  /* here, not at the top: see above */
     chain_dma.addr = data[0x310 / 4];
     read_progress = 0;
     chain_dma.size = 4;
@@ -1414,10 +1417,10 @@ void func_02760(u32 *data, s32 size, s32 *reply)
         sector_size = 0x800;
         break;
     }
-    for (i = 0; i < 0x40; i++, data += 3) {
-        buf = data[2];
-        lsn = data[0];
-        nsec = data[1];
+    for (i = 0; i < 0x40; i++) {
+        buf = data[i * 3 + 2];
+        lsn = data[i * 3];
+        nsec = data[i * 3 + 1];
         if (lsn == -1 || nsec == -1 || buf == -1)
             break;
         if (buf & 1) {
@@ -1435,8 +1438,8 @@ void func_02760(u32 *data, s32 size, s32 *reply)
         } else {
             if (cdvd_debug > 0)
                 printf("ReadChain EE  Memory addr= 0x%08x sector= %d\n", lsn, nsec);
-            result = func_02568(lsn, nsec, buf, mode, *(volatile u8 *)0xBF40200F == 0x14,
-                                sceCdSC(-4, &param) == 0);
+            is_dvd = *(volatile u8 *)0xBF40200F == 0x14;
+            result = func_02568(lsn, nsec, buf, mode, is_dvd, sceCdSC(-4, &param) == 0);
         }
         if (result == 0) {
             if (cdvd_debug > 0)
@@ -2067,12 +2070,10 @@ extern u8 *D_05358;                        /* @0x5358 D_05358 */
    device "cdrom_stm0:" (devctl 0x4396 / 0x4398 with the request; a 4-byte reply, 0 on
    failure), 12 sceCdApplyNCmd, 13 func_0091C, 14 the drive-ready test func_03890. The
    reply word 0 is the result; unknown numbers give 0.
-   NOT MATCHED: 7 words, same size, all in case 19. Retail loads the word at +0xa0 first,
-   stores the constant 1 (fifth argument) and then compares with that register
-   (`sltu v0,v0,v1`); this compiler stores the 1 first and compares with an immediate
-   (`sltiu v0,v0,1`). Tried: `== 0`, `< 1`, `< (u32)1`, `!x`, the flag in a variable
-   first (4 bytes longer); twenty-first pass: `1 > x`, `x ? 0 : 1`, a volatile or signed
-   read of the field (all still these 7 words). */
+   Matched (forty-seventh pass): case 19 reads the word at +0xa0 into a variable of its
+   own before the call; then retail's order (the load first, the constant 1 of the fifth
+   argument in a register, `sltu` against it) comes out. Written in the argument list,
+   the 1 was stored first and compared as an immediate (`sltiu`), 7 words. */
 s32 *func_03938(s32 fno, void *data, s32 size)
 {
     s32 param;
@@ -2087,9 +2088,12 @@ s32 *func_03938(s32 fno, void *data, s32 size)
     case 1:
         func_01BE8(data, size, ncmd_reply, is_dvd, sceCdSC(-4, &param) == 0, 0);
         break;
-    case 19:
-        func_01BE8(data, size, ncmd_reply, is_dvd, 1, *(u32 *)(D_05358 + 0xA0) == 0);
+    case 19: {
+        u32 field = *(u32 *)(D_05358 + 0xA0);  /* read before the call: see above */
+
+        func_01BE8(data, size, ncmd_reply, is_dvd, 1, field == 0);
         break;
+    }
     case 15:
         func_02760(data, size, ncmd_reply);
         break;

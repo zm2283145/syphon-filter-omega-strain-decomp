@@ -5136,7 +5136,7 @@
   {
    "name": "XLib_ClearZBuffer",
    "symbol": "XLib_ClearZBuffer",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0039F470",
    "us_address": "0x0037A1E0",
    "size": 360,
@@ -5145,7 +5145,7 @@
   {
    "name": "XLib_ClearActiveBuffer",
    "symbol": "XLib_ClearActiveBuffer",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0039F5E0",
    "us_address": "0x0037A370",
    "size": 540,
@@ -5154,7 +5154,7 @@
   {
    "name": "XLib_ClearScreen_void",
    "symbol": "XLib_ClearScreen_void",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0039F800",
    "us_address": "0x0037A5C0",
    "size": 360,
@@ -5163,7 +5163,7 @@
   {
    "name": "XLib_NextFrame",
    "symbol": "XLib_NextFrame",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0039FC10",
    "us_address": "0x0037A9F0",
    "size": 1576,
@@ -5172,7 +5172,7 @@
   {
    "name": "XLib_DeferDeleteDmaData",
    "symbol": "XLib_DeferDeleteDmaData",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x003A0300",
    "us_address": "0x0037B0C0",
    "size": 500,
@@ -7235,12 +7235,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/xlib_3",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/xlib_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -14803,7 +14797,7 @@
   {
    "region_address": "0x004CB9D0",
    "size": 8,
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "owner": "XLib_DeferDeleteDmaData",
    "align": 8
   },

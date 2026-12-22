@@ -1,5 +1,13 @@
 # Game source consolidation handoff · December 10, 2026
 
+## xlib in fewer files after declaration fixes (claude-merge-7)
+
+xlib_3.c declared the PAL word D_pal_00544440 (Korean KOR_00550F60) as an int, while
+xlib_4.c declares and calls it as a function pointer, void (*)(void). In one file the
+PAL and Korean builds rejected the redeclaration. XLib_Init only clears it, so it now
+uses the function-pointer type; the store is the same `sw $zero`. The region hunks of
+the joined file were rebuilt from its region views (build/agents/tools_1221/rx_rebuild.py).
+
 ## ska parts joined (claude-merge-7)
 
 Libs/SFOLib/Source/ska: 4 source files changed by merge_units (namespace strategy for conflicting prototypes); see the commit body.

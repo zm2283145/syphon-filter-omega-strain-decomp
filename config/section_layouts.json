@@ -4723,5 +4723,13 @@
     "merge_data/d_004DFC30": [
       "D_004DFC30"
     ]
+  },
+  "Libs/SFOLib/Source/xlib_3": {
+    "merge_data/d_004BC200": [
+      "@819"
+    ],
+    "merge_data/d_004BC2A8": [
+      "D_004BC2A8"
+    ]
   }
 }

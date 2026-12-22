@@ -3759,7 +3759,7 @@
   {
    "name": "XLib_NextFrame",
    "symbol": "XLib_NextFrame",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0039C7F0",
    "us_address": "0x0037A9F0",
    "size": 1576,
@@ -3768,7 +3768,7 @@
   {
    "name": "XLib_DeferDeleteDmaData",
    "symbol": "XLib_DeferDeleteDmaData",
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "region_address": "0x0039CEE0",
    "us_address": "0x0037B0C0",
    "size": 500,
@@ -4673,12 +4673,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/xlib_3",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/xlib_4",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -11515,7 +11509,7 @@
   {
    "region_address": "0x004C5CC0",
    "size": 8,
-   "unit": "Libs/SFOLib/Source/xlib_4",
+   "unit": "Libs/SFOLib/Source/xlib_3",
    "owner": "XLib_DeferDeleteDmaData",
    "align": 8
   },

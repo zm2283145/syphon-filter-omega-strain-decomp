@@ -84388,8 +84388,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 245,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 260,
   "before": [
    "static inline void merge_flush_func_0037A1C0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -84420,8 +84420,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 247,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 262,
   "before": [
    "/* merge_units: end func_0037A1C0 */",
    "",
@@ -84452,13 +84452,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 269,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 288,
   "before": [
-   "extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);",
+   "",
    "",
    "void XLib_ClearZBuffer(R1E0* o)",
-   "{",
+   "{ extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e); /* merge_units */",
    "    unsigned int tbp = o->tbp[o->cur];",
    "    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 8, 0, 1);"
   ],
@@ -84495,8 +84495,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 292,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 311,
   "before": [
    "    q->hi = (u64_t)tbp | ((u64_t)(o->w >> 6) << 16) | ((u64_t)o->psm << 24); q++; q->lo = 0x4C;",
    "    q->hi = 0x32001; q++; q->lo = 0x47;",
@@ -84527,15 +84527,15 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 301,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 325,
   "before": [
-   "static inline void merge_flush_func_0037A1E0(void) {} /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_0037A370 { extern \"C\" u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e); } /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037A1E0 */",
-   "",
-   "/* merge_units: begin func_0037A370 */",
-   "#pragma push /* merge_units */"
+   "#define cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc mu_func_0037A370::cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -84559,13 +84559,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 303,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 327,
   "before": [
-   "/* merge_units: end func_0037A1E0 */",
-   "",
-   "/* merge_units: begin func_0037A370 */",
-   "#pragma push /* merge_units */",
+   "#pragma cplusplus on /* merge_units */",
+   "namespace mu_func_0037A370 { extern \"C\" u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e); } /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "#define cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc mu_func_0037A370::cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc /* merge_units */",
    "#if !REGION_KOR /* func_0037A370: the Korean build compiles this with default propagation */",
    "#pragma opt_propagation off"
   ],
@@ -84591,10 +84591,10 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 325,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 354,
   "before": [
-   "extern u64_t D_004BC1B0[];",
+   "",
    "}",
    "",
    "extern \"C\" void XLib_ClearActiveBuffer(R370* o, int w, int h, int* rgba, int flag, int idx)",
@@ -84638,8 +84638,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 356,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 385,
   "before": [
    "    q->hi = 1; q++; q->lo = 0x1A;",
    "    q->hi = 0x4E; q++; q->lo = 0;",
@@ -84655,23 +84655,23 @@
   "after": [
    "    o->ready = 1;",
    "}",
+   "#undef cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc /* merge_units */",
+   "#undef D_004BC1B0 /* merge_units */",
    "static inline void merge_flush_func_0037A370(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037A370 */",
-   ""
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "    o->ready = 1;",
    "}",
+   "#undef cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc /* merge_units */",
+   "#undef D_004BC1B0 /* merge_units */",
    "static inline void merge_flush_func_0037A370(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037A370 */",
-   ""
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 365,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 396,
   "before": [
    "static inline void merge_flush_func_0037A370(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -84702,8 +84702,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 367,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 398,
   "before": [
    "/* merge_units: end func_0037A370 */",
    "",
@@ -84734,13 +84734,13 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 387,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 418,
   "before": [
    "} R5C0;",
    "",
    "void XLib_ClearScreen_void(R5C0* o)",
-   "{",
+   "{ extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e); /* merge_units */",
    "    unsigned int tbp = o->tbp[o->cur];",
    "    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 8, 0, 1);"
   ],
@@ -84777,8 +84777,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 410,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 441,
   "before": [
    "    q->hi = (u64_t)tbp | ((u64_t)(o->w >> 6) << 16) | ((u64_t)o->psm << 24); q++; q->lo = 0x4C;",
    "    q->hi = 0x30000; q++; q->lo = 0x47;",
@@ -84809,8 +84809,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 643,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 675,
   "before": [
    "    c->frame2 = GS_FRAME(fbp, w >> 6, psm, 0xFFFFFF);",
    "    c->zbuf = GS_ZBUF(zbp, zpsm, zmsk);",
@@ -84829,7 +84829,7 @@
    "extern void (*D_pal_00544440)(void);",
    "#endif",
    "void XLib_NextFrame(GsCtx37A9F0* c)",
-   "{",
+   "{ extern void XLib_NextFrameSlave(GsCtx37A9F0*); extern void XLib_ClearActiveBuffer(GsCtx37A9F0*, int, int, int*, int, int); extern void XLib_DisplayLastFrame(GsCtx37A9F0*); extern void XLib_DeferDeleteDmaData(GsCtx37A9F0*, int); extern void XLib_ClearScreen_void(GsCtx37A9F0*); /* merge_units */",
    "    int i;",
    "    unsigned int t;"
   ],
@@ -84837,14 +84837,14 @@
    "extern void (*D_pal_00544440)(void);",
    "#endif",
    "void XLib_NextFrame(GsCtx37A9F0* c)",
-   "{",
+   "{ extern void XLib_NextFrameSlave(GsCtx37A9F0*); extern void XLib_ClearActiveBuffer(GsCtx37A9F0*, int, int, int*, int, int); extern void XLib_DisplayLastFrame(GsCtx37A9F0*); extern void XLib_DeferDeleteDmaData(GsCtx37A9F0*, int); extern void XLib_ClearScreen_void(GsCtx37A9F0*); /* merge_units */",
    "    int i;",
    "    unsigned int t;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 673,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 705,
   "before": [
    "        col[3] = c->clear1;",
    "        col[0] = 0x80;",
@@ -84877,8 +84877,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 828,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 875,
   "before": [
    "var_s2 = (char *)(F_(var_s2, 0x4, int));",
    "temp_s0 = F_(temp_s1, 0xC, int);",
@@ -84911,8 +84911,8 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 834,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 881,
   "before": [
    "                        cMemMan_Deallocate(0, temp_s0_2, \"xlib.cc\", REGION_KSEL(REGION_SEL(0x812, 0x81b), 0x81f));",
    "                        }",
@@ -84945,214 +84945,432 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 2,
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1153,
   "before": [
-   "/*"
-  ],
-  "old": [
-   " * Libs/SFOLib/Source/xlib: 2 files, 0037B330-0037B5C0"
-  ],
-  "new": [
-   " * Libs/SFOLib/Source/xlib: 17 files, 00379B70-0037B2C0"
-  ],
-  "after": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
-   "/* merge_units: begin func_00379B70 */",
-   "#pragma push /* merge_units */"
-  ],
-  "after_new": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
-   "/* merge_units: begin func_00379B70 */",
-   "#pragma push /* merge_units */"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 851,
-  "before": [
-   "#undef std_list_deleter_tDataDelRec_tail /* merge_units */",
-   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_9 /* merge_units */",
-   "static inline void merge_flush_func_0037B0C0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037B0C0 */",
-   ""
-  ],
-  "old": [],
-  "new": [
-   "/* merge_units: begin func_0037B2C0 */",
-   "#pragma push /* merge_units */",
-   "#include \"xlib_types.h\"",
-   "",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * xlib.cc",
-   " */",
-   "",
-   "",
-   "/* Construct from a single word. */",
-   "XlibWord* std_list_deleter_tDataDelRec_generic_iterator_ctor(XlibWord* self, int value) {",
-   "    self->value = value;",
-   "    return self;",
-   "}",
-   "",
-   "/* Address of the payload following the header word. */",
-   "void* std_list_deleter_tDataDelRec_tail(XlibWord* self) {",
-   "    return self->data;",
-   "}",
-   "",
-   "/* Identity accessor. */",
-   "void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_9(void* self) {",
-   "    return self;",
-   "}",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0037B2C0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037B2C0 */",
-   "",
-   "/* merge_units: begin func_0037B2F0 */",
-   "#pragma push /* merge_units */",
-   "typedef struct Request3 { int a; int b; int kind; } Request3;",
-   "extern void std_list_deleter_tDataDelRec_insert(int* out, void* list, void** slot, Request3* req);",
-   "",
-   "/* Builds a kind-2 request (a, b) and submits it to the list at +0x1108 with slot +0x110C. */",
-   "void XLib_RequestDeleteDmaData(char* self, int a, int b)",
-   "{",
-   "    int result;",
-   "    void* slot;",
-   "    Request3 req;",
-   "    req.a = a;",
-   "    req.b = b;",
-   "    req.kind = 2;",
-   "    slot = self + 0x110C;",
-   "    std_list_deleter_tDataDelRec_insert(&result, self + 0x1108, &slot, &req);",
-   "}",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0037B2F0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037B2F0 */",
-   ""
-  ],
-  "after": [
-   "/* merge_units: begin func_0037B330 */",
-   "#pragma push /* merge_units */",
-   "/* 0037B330 XLib_DisplayBlendedLastFrame - xlib.cc */",
-   "#pragma cplusplus on",
-   "typedef unsigned long u_long64;",
-   "struct BTexHdr { char p0[4]; unsigned short width; unsigned short height; char p8[2]; unsigned short psm; };"
-  ],
-  "after_new": [
-   "/* merge_units: begin func_0037B330 */",
-   "#pragma push /* merge_units */",
-   "/* 0037B330 XLib_DisplayBlendedLastFrame - xlib.cc */",
-   "#pragma cplusplus on",
-   "typedef unsigned long u_long64;",
-   "struct BTexHdr { char p0[4]; unsigned short width; unsigned short height; char p8[2]; unsigned short psm; };"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 907,
-  "before": [
-   "/* merge_units: end func_0037B2F0 */",
-   "",
-   "/* merge_units: begin func_0037B330 */",
-   "#pragma push /* merge_units */",
-   "/* 0037B330 XLib_DisplayBlendedLastFrame - xlib.cc */",
-   "#pragma cplusplus on"
-  ],
-  "old": [
-   "#include \"types.h\""
-  ],
-  "new": [],
-  "after": [
-   "typedef unsigned long u_long64;",
-   "struct BTexHdr { char p0[4]; unsigned short width; unsigned short height; char p8[2]; unsigned short psm; };",
-   "struct BTex { char p0[0x44]; BTexHdr* hdr; char p48[8]; u_long64 tex0; };",
-   "struct BTexMan { char p0[8]; BTex** tex; };",
-   "struct XLib {",
-   "    unsigned int displayFlags;"
-  ],
-  "after_new": [
-   "typedef unsigned long u_long64;",
-   "struct BTexHdr { char p0[4]; unsigned short width; unsigned short height; char p8[2]; unsigned short psm; };",
-   "struct BTex { char p0[0x44]; BTexHdr* hdr; char p48[8]; u_long64 tex0; };",
-   "struct BTexMan { char p0[8]; BTex** tex; };",
-   "struct XLib {",
-   "    unsigned int displayFlags;"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_4.c",
-  "line": 1042,
-  "before": [
-   "    }",
-   "}",
-   "#undef XLib_DisplayBlendedLastFrame /* merge_units */",
-   "static inline void merge_flush_xlib_12(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end xlib_12 */"
-  ],
-  "old": [],
-  "new": [
-   "",
-   "/* merge_units: begin func_0037B770 */",
-   "#pragma push /* merge_units */",
-   "typedef struct Sub10CC {",
-   "    int unk0;",
-   "    int unk4;",
-   "    int unk8;",
-   "} Sub10CC;",
-   "",
-   "typedef struct Obj10CC {",
-   "    char pad[0x10CC];",
-   "    Sub10CC sub;",
-   "} Obj10CC;",
-   "",
-   "typedef struct Rgba {",
-   "    int r, g, b, a;",
-   "} Rgba;",
-   "",
-   "extern void XLib_FrameBuffToUserEnv(Obj10CC*, int);",
-   "extern int cUserFrameEnv_GetVramAddr(Sub10CC*);",
-   "extern int cUserFrameEnv_GetWidth(Sub10CC*);",
-   "extern int cUserFrameEnv_GetHeight(Sub10CC*);",
-   "extern void XLib_FullScreenSprite(Obj10CC*, Rgba*, int, int, int, int, int);",
-   "",
-   "/* Redraws with a neutral grey (0x80) color using the sub-object's geometry. */",
-   "void XLib_ScreenBlur(Obj10CC* o) {",
-   "    Rgba color;",
-   "    Sub10CC* sub;",
-   "    int extra;",
-   "    int a;",
-   "    int b;",
-   "    sub = &o->sub;",
-   "    XLib_FrameBuffToUserEnv(o, 0);",
-   "    extra = sub->unk8;",
-   "    color.r = 0x80;",
-   "    color.g = 0x80;",
-   "    color.b = 0x80;",
-   "    color.a = 0x80;",
-   "    a = cUserFrameEnv_GetVramAddr(sub);",
-   "    b = cUserFrameEnv_GetWidth(sub);",
-   "    XLib_FullScreenSprite(o, &color, a, b, cUserFrameEnv_GetHeight(sub), extra, 0);",
-   "}",
    "static inline void merge_flush_func_0037B770(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037B770 */"
+   "/* merge_units: end func_0037B770 */",
+   "",
+   "/* merge_units: begin func_0037B810 */",
+   "#pragma push /* merge_units */"
   ],
-  "after": [],
-  "after_new": []
+  "old": [],
+  "new": [
+   "#if !REGION_KOR /* func_0037B810: the Korean build compiles this with default propagation */"
+  ],
+  "after": [
+   "#pragma opt_propagation off",
+   "",
+   "typedef struct RB810 {",
+   "    char pad0[0x1C];",
+   "    int w;",
+   "    int h;"
+  ],
+  "after_new": [
+   "#pragma opt_propagation off",
+   "#endif /* !REGION_KOR (func_0037B810) */",
+   "",
+   "typedef struct RB810 {",
+   "    char pad0[0x1C];",
+   "    int w;"
+  ]
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 1481,
+  "line": 1155,
+  "before": [
+   "/* merge_units: end func_0037B770 */",
+   "",
+   "/* merge_units: begin func_0037B810 */",
+   "#pragma push /* merge_units */",
+   "#if !REGION_KOR /* func_0037B810: the Korean build compiles this with default propagation */",
+   "#pragma opt_propagation off"
+  ],
+  "old": [],
+  "new": [
+   "#endif /* !REGION_KOR (func_0037B810) */"
+  ],
+  "after": [
+   "",
+   "typedef struct RB810 {",
+   "    char pad0[0x1C];",
+   "    int w;",
+   "    int h;",
+   "    char pad24[0xD0 - 0x24];"
+  ],
+  "after_new": [
+   "",
+   "typedef struct RB810 {",
+   "    char pad0[0x1C];",
+   "    int w;",
+   "    int h;",
+   "    char pad24[0xD0 - 0x24];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1203,
+  "before": [
+   "",
+   "",
+   "",
+   "void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int tv, int psm, int ai)",
+   "{ extern GsQ *cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void *q, int a, int b, int c, int d, int e); extern void XLib_UpdateRenderFrameEnv(RB810 *o); /* merge_units */",
+   "    unsigned int x1;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    unsigned int y1;",
+   "#else"
+  ],
+  "after": [
+   "    int y1;",
+   "    unsigned int tu;",
+   "    int tv16;",
+   "    int x0;",
+   "    int y0;",
+   "    int n;"
+  ],
+  "after_new": [
+   "    int y1;",
+   "#endif",
+   "    unsigned int tu;",
+   "#if REGION_KOR",
+   "    unsigned int tv16;",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1207,
+  "before": [
+   "{ extern GsQ *cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void *q, int a, int b, int c, int d, int e); extern void XLib_UpdateRenderFrameEnv(RB810 *o); /* merge_units */",
+   "    unsigned int x1;",
+   "#if REGION_KOR",
+   "    unsigned int y1;",
+   "#else",
+   "    int y1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    unsigned int tu;",
+   "    int tv16;",
+   "    int x0;",
+   "    int y0;",
+   "    int n;",
+   "    GsQ *q;"
+  ],
+  "after_new": [
+   "    unsigned int tu;",
+   "#if REGION_KOR",
+   "    unsigned int tv16;",
+   "#else",
+   "    int tv16;",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1209,
+  "before": [
+   "#if REGION_KOR",
+   "    unsigned int y1;",
+   "#else",
+   "    int y1;",
+   "#endif",
+   "    unsigned int tu;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    unsigned int tv16;",
+   "#else"
+  ],
+  "after": [
+   "    int tv16;",
+   "    int x0;",
+   "    int y0;",
+   "    int n;",
+   "    GsQ *q;",
+   ""
+  ],
+  "after_new": [
+   "    int tv16;",
+   "#endif",
+   "    int x0;",
+   "    int y0;",
+   "    int n;",
+   "    GsQ *q;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1213,
+  "before": [
+   "#endif",
+   "    unsigned int tu;",
+   "#if REGION_KOR",
+   "    unsigned int tv16;",
+   "#else",
+   "    int tv16;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    int x0;",
+   "    int y0;",
+   "    int n;",
+   "    GsQ *q;",
+   "",
+   "    tv16 = tv * 16;"
+  ],
+  "after_new": [
+   "    int x0;",
+   "    int y0;",
+   "    int n;",
+   "    GsQ *q;",
+   "",
+   "    tv16 = tv * 16;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1277,
+  "before": [
+   "    q->hi = (u64_t)(unsigned int)(fbp << 5) | ((u64_t)(fbw >> 6) << 14) | ((u64_t)(unsigned int)psm << 20) | 0xAA8000000ULL; q++; q->lo = 6;",
+   "    q->hi = 5; q++; q->lo = 8;",
+   "    q->hi = 0x156; q++; q->lo = 0;",
+   "    q->hi = (long long)rgba[0] | ((long long)rgba[1] << 8) | ((long long)rgba[2] << 16) | ((long long)rgba[3] << 24) | ((u64_t)0x3F800000 << 32); q++; q->lo = 1;",
+   "    q->hi = 0; q++; q->lo = 3;",
+   "    q->hi = (u64_t)(unsigned int)x0 | ((u64_t)(unsigned int)y0 << 16); q++; q->lo = 5;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    q->hi = (u64_t)tu | ((u64_t)tv16 << 16); q++; q->lo = 3;",
+   "    q->hi = (u64_t)x1 | ((u64_t)y1 << 16); q++; q->lo = 5;",
+   "#else"
+  ],
+  "after": [
+   "    { u64_t t = tu; q->hi = t | ((u64_t)(unsigned int)tv16 << 16); } q++; q->lo = 3;",
+   "    { u64_t t = x1; q->hi = t | ((u64_t)(unsigned int)y1 << 16); } q++; q->lo = 5;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004BC1B0 /* merge_units */",
+   "static inline void merge_flush_func_0037B810(void) {} /* merge_units */"
+  ],
+  "after_new": [
+   "    { u64_t t = tu; q->hi = t | ((u64_t)(unsigned int)tv16 << 16); } q++; q->lo = 3;",
+   "    { u64_t t = x1; q->hi = t | ((u64_t)(unsigned int)y1 << 16); } q++; q->lo = 5;",
+   "#endif",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004BC1B0 /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1283,
+  "before": [
+   "#if REGION_KOR",
+   "    q->hi = (u64_t)tu | ((u64_t)tv16 << 16); q++; q->lo = 3;",
+   "    q->hi = (u64_t)x1 | ((u64_t)y1 << 16); q++; q->lo = 5;",
+   "#else",
+   "    { u64_t t = tu; q->hi = t | ((u64_t)(unsigned int)tv16 << 16); } q++; q->lo = 3;",
+   "    { u64_t t = x1; q->hi = t | ((u64_t)(unsigned int)y1 << 16); } q++; q->lo = 5;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004BC1B0 /* merge_units */",
+   "static inline void merge_flush_func_0037B810(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0037B810 */"
+  ],
+  "after_new": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef D_004BC1B0 /* merge_units */",
+   "static inline void merge_flush_func_0037B810(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0037B810 */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1294,
+  "before": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0037B810 */",
+   "",
+   "/* merge_units: begin func_0037BD40 */",
+   "#pragma push /* merge_units */",
+   "#define D_004BC1B0 (*(u64_t (*)[])&D_004BC1B0) /* merge_units */"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR /* func_0037BD40: the Korean build compiles this with default propagation */"
+  ],
+  "after": [
+   "#pragma opt_propagation off",
+   "",
+   "typedef struct RB810_0037BD40 {",
+   "    char pad0[0x1C];",
+   "    int w;",
+   "    int h;"
+  ],
+  "after_new": [
+   "#pragma opt_propagation off",
+   "#endif /* !REGION_KOR (func_0037BD40) */",
+   "",
+   "typedef struct RB810_0037BD40 {",
+   "    char pad0[0x1C];",
+   "    int w;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1296,
+  "before": [
+   "",
+   "/* merge_units: begin func_0037BD40 */",
+   "#pragma push /* merge_units */",
+   "#define D_004BC1B0 (*(u64_t (*)[])&D_004BC1B0) /* merge_units */",
+   "#if !REGION_KOR /* func_0037BD40: the Korean build compiles this with default propagation */",
+   "#pragma opt_propagation off"
+  ],
+  "old": [],
+  "new": [
+   "#endif /* !REGION_KOR (func_0037BD40) */"
+  ],
+  "after": [
+   "",
+   "typedef struct RB810_0037BD40 {",
+   "    char pad0[0x1C];",
+   "    int w;",
+   "    int h;",
+   "    char pad24[0x2C - 0x24];"
+  ],
+  "after_new": [
+   "",
+   "typedef struct RB810_0037BD40 {",
+   "    char pad0[0x1C];",
+   "    int w;",
+   "    int h;",
+   "    char pad24[0x2C - 0x24];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1455,
+  "before": [
+   "static inline void merge_flush_func_0037BD40(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0037BD40 */",
+   "",
+   "/* merge_units: begin func_0037C350 */",
+   "#pragma push /* merge_units */"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR /* func_0037C350: the Korean build compiles this with default propagation */"
+  ],
+  "after": [
+   "#pragma opt_propagation off",
+   "#pragma opt_common_subs off",
+   "",
+   "",
+   "typedef struct R7C350 {",
+   "    char pad0[0xD0];"
+  ],
+  "after_new": [
+   "#pragma opt_propagation off",
+   "#endif /* !REGION_KOR (func_0037C350) */",
+   "#if !REGION_KOR",
+   "#pragma opt_common_subs off",
+   "#endif",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1457,
+  "before": [
+   "/* merge_units: end func_0037BD40 */",
+   "",
+   "/* merge_units: begin func_0037C350 */",
+   "#pragma push /* merge_units */",
+   "#if !REGION_KOR /* func_0037C350: the Korean build compiles this with default propagation */",
+   "#pragma opt_propagation off"
+  ],
+  "old": [],
+  "new": [
+   "#endif /* !REGION_KOR (func_0037C350) */",
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "#pragma opt_common_subs off",
+   "",
+   "",
+   "typedef struct R7C350 {",
+   "    char pad0[0xD0];",
+   "    unsigned char restore;      /* 0xD0 */"
+  ],
+  "after_new": [
+   "#pragma opt_common_subs off",
+   "#endif",
+   "",
+   "",
+   "typedef struct R7C350 {",
+   "    char pad0[0xD0];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 1460,
+  "before": [
+   "#pragma push /* merge_units */",
+   "#if !REGION_KOR /* func_0037C350: the Korean build compiles this with default propagation */",
+   "#pragma opt_propagation off",
+   "#endif /* !REGION_KOR (func_0037C350) */",
+   "#if !REGION_KOR",
+   "#pragma opt_common_subs off"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "",
+   "typedef struct R7C350 {",
+   "    char pad0[0xD0];",
+   "    unsigned char restore;      /* 0xD0 */",
+   "    char padD1[0x120 - 0xD1];"
+  ],
+  "after_new": [
+   "",
+   "",
+   "typedef struct R7C350 {",
+   "    char pad0[0xD0];",
+   "    unsigned char restore;      /* 0xD0 */",
+   "    char padD1[0x120 - 0xD1];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/xlib_3.c",
+  "line": 2653,
   "before": [
    "            cTexMan_RemoveTexture(self->p1058, e->id, 0);",
    "            if (e->flag) cTexMan_RemoveTexture(self->p1058, e->id + 1, 0);",
@@ -85192,7 +85410,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 1491,
+  "line": 2663,
   "before": [
    "        e->a = 0;",
    "        e->b = 0;",
@@ -85226,7 +85444,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 1493,
+  "line": 2665,
   "before": [
    "        e->c = 0;",
    "        e->d = 0;",
@@ -85260,7 +85478,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 1495,
+  "line": 2667,
   "before": [
    "        e->e = 0;",
    "    }}",
@@ -85280,37 +85498,37 @@
    "    XLib_DeferDeleteDmaData(self, 1);",
    "    self->flags = -1;",
    "}",
-   "static inline void merge_flush_func_0037E320(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef XLib_DeferDeleteDmaData /* merge_units */"
   ],
   "after_new": [
    "    self->p105C = 0;",
    "    XLib_DeferDeleteDmaData(self, 1);",
    "    self->flags = -1;",
    "}",
-   "static inline void merge_flush_func_0037E320(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */"
+   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef XLib_DeferDeleteDmaData /* merge_units */"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 1742,
+  "line": 2930,
   "before": [
    "    self->screen.zbuf = (u_long)zbp | ((u_long)zpsm << 24) | ((u_long)zmsk << 32);",
    "    self->screen.xyoffset = (u_long)xoff | ((u_long)yoff << 32);",
    "}",
    "",
    "#if REGION_PAL",
-   "extern \"C\" int D_pal_00544440;"
+   "extern \"C\" void (*D_pal_00544440)(void); /* the callback xlib_4 calls and clears; XLib_Init clears it first */"
   ],
   "old": [],
   "new": [
    "#elif REGION_KOR",
-   "extern \"C\" int KOR_00550F60; /* Korean address of the int XLib_Init clears first (PAL 0x544440) */"
+   "extern \"C\" void (*KOR_00550F60)(void); /* Korean address of the callback XLib_Init clears first (PAL 0x544440) */"
   ],
   "after": [
    "#endif",
-   "/* PAL's xlib.cpp has eight more lines above XLib_Init */",
+   "/* PAL's xlib.cpp has eight more lines above XLib_Init, the Korean one twelve */",
    "#define LN_XI(x) ((x) + REGION_SEL(0, 8))",
    "void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, int zDepth, unsigned int modeFlags, int maxVerts, int maxStrips)",
    "{",
@@ -85327,21 +85545,19 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 1745,
+  "line": 2934,
   "before": [
-   "",
    "#if REGION_PAL",
-   "extern \"C\" int D_pal_00544440;",
+   "extern \"C\" void (*D_pal_00544440)(void); /* the callback xlib_4 calls and clears; XLib_Init clears it first */",
    "#elif REGION_KOR",
-   "extern \"C\" int KOR_00550F60; /* Korean address of the int XLib_Init clears first (PAL 0x544440) */",
-   "#endif"
+   "extern \"C\" void (*KOR_00550F60)(void); /* Korean address of the callback XLib_Init clears first (PAL 0x544440) */",
+   "#endif",
+   "/* PAL's xlib.cpp has eight more lines above XLib_Init, the Korean one twelve */"
   ],
   "old": [
-   "/* PAL's xlib.cpp has eight more lines above XLib_Init */",
    "#define LN_XI(x) ((x) + REGION_SEL(0, 8))"
   ],
   "new": [
-   "/* PAL's xlib.cpp has eight more lines above XLib_Init, the Korean one twelve */",
    "#define LN_XI(x) ((x) + REGION_KSEL(REGION_SEL(0, 8), 0xC))"
   ],
   "after": [
@@ -85363,7 +85579,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 1757,
+  "line": 2945,
   "before": [
    "    int b;",
    "    int s;",
@@ -85392,430 +85608,6 @@
    "    self->displayFlags = modeFlags;",
    "    self->screen.width = scrWidth;",
    "    self->screen.height = scrHeight;"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 11,
-  "before": [
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
-   "",
-   "/* merge_units: begin func_0037B810 */",
-   "#pragma push /* merge_units */",
-   ""
-  ],
-  "old": [],
-  "new": [
-   "#if !REGION_KOR /* func_0037B810: the Korean build compiles this with default propagation */"
-  ],
-  "after": [
-   "#pragma opt_propagation off",
-   "typedef unsigned long long u64_t;",
-   "typedef struct GsQ { u64_t lo, hi; } GsQ;",
-   "typedef struct RB810 {",
-   "    char pad0[0x1C];",
-   "    int w;"
-  ],
-  "after_new": [
-   "#pragma opt_propagation off",
-   "#endif /* !REGION_KOR (func_0037B810) */",
-   "typedef unsigned long long u64_t;",
-   "typedef struct GsQ { u64_t lo, hi; } GsQ;",
-   "typedef struct RB810 {",
-   "    char pad0[0x1C];"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 13,
-  "before": [
-   "",
-   "/* merge_units: begin func_0037B810 */",
-   "#pragma push /* merge_units */",
-   "",
-   "#if !REGION_KOR /* func_0037B810: the Korean build compiles this with default propagation */",
-   "#pragma opt_propagation off"
-  ],
-  "old": [],
-  "new": [
-   "#endif /* !REGION_KOR (func_0037B810) */"
-  ],
-  "after": [
-   "typedef unsigned long long u64_t;",
-   "typedef struct GsQ { u64_t lo, hi; } GsQ;",
-   "typedef struct RB810 {",
-   "    char pad0[0x1C];",
-   "    int w;",
-   "    int h;"
-  ],
-  "after_new": [
-   "typedef unsigned long long u64_t;",
-   "typedef struct GsQ { u64_t lo, hi; } GsQ;",
-   "typedef struct RB810 {",
-   "    char pad0[0x1C];",
-   "    int w;",
-   "    int h;"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 62,
-  "before": [
-   "void XLib_UpdateRenderFrameEnv(void*); /* merge_units */",
-   "",
-   "",
-   "void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int tv, int psm, int ai)",
-   "{ extern GsQ *cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void *q, int a, int b, int c, int d, int e); extern void XLib_UpdateRenderFrameEnv(RB810 *o); /* merge_units */",
-   "    unsigned int x1;"
-  ],
-  "old": [],
-  "new": [
-   "#if REGION_KOR",
-   "    unsigned int y1;",
-   "#else"
-  ],
-  "after": [
-   "    int y1;",
-   "    unsigned int tu;",
-   "    int tv16;",
-   "    int x0;",
-   "    int y0;",
-   "    int n;"
-  ],
-  "after_new": [
-   "    int y1;",
-   "#endif",
-   "    unsigned int tu;",
-   "#if REGION_KOR",
-   "    unsigned int tv16;",
-   "#else"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 66,
-  "before": [
-   "{ extern GsQ *cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void *q, int a, int b, int c, int d, int e); extern void XLib_UpdateRenderFrameEnv(RB810 *o); /* merge_units */",
-   "    unsigned int x1;",
-   "#if REGION_KOR",
-   "    unsigned int y1;",
-   "#else",
-   "    int y1;"
-  ],
-  "old": [],
-  "new": [
-   "#endif"
-  ],
-  "after": [
-   "    unsigned int tu;",
-   "    int tv16;",
-   "    int x0;",
-   "    int y0;",
-   "    int n;",
-   "    GsQ *q;"
-  ],
-  "after_new": [
-   "    unsigned int tu;",
-   "#if REGION_KOR",
-   "    unsigned int tv16;",
-   "#else",
-   "    int tv16;",
-   "#endif"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 68,
-  "before": [
-   "#if REGION_KOR",
-   "    unsigned int y1;",
-   "#else",
-   "    int y1;",
-   "#endif",
-   "    unsigned int tu;"
-  ],
-  "old": [],
-  "new": [
-   "#if REGION_KOR",
-   "    unsigned int tv16;",
-   "#else"
-  ],
-  "after": [
-   "    int tv16;",
-   "    int x0;",
-   "    int y0;",
-   "    int n;",
-   "    GsQ *q;",
-   ""
-  ],
-  "after_new": [
-   "    int tv16;",
-   "#endif",
-   "    int x0;",
-   "    int y0;",
-   "    int n;",
-   "    GsQ *q;"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 72,
-  "before": [
-   "#endif",
-   "    unsigned int tu;",
-   "#if REGION_KOR",
-   "    unsigned int tv16;",
-   "#else",
-   "    int tv16;"
-  ],
-  "old": [],
-  "new": [
-   "#endif"
-  ],
-  "after": [
-   "    int x0;",
-   "    int y0;",
-   "    int n;",
-   "    GsQ *q;",
-   "",
-   "    tv16 = tv * 16;"
-  ],
-  "after_new": [
-   "    int x0;",
-   "    int y0;",
-   "    int n;",
-   "    GsQ *q;",
-   "",
-   "    tv16 = tv * 16;"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 136,
-  "before": [
-   "    q->hi = (u64_t)(unsigned int)(fbp << 5) | ((u64_t)(fbw >> 6) << 14) | ((u64_t)(unsigned int)psm << 20) | 0xAA8000000ULL; q++; q->lo = 6;",
-   "    q->hi = 5; q++; q->lo = 8;",
-   "    q->hi = 0x156; q++; q->lo = 0;",
-   "    q->hi = (long long)rgba[0] | ((long long)rgba[1] << 8) | ((long long)rgba[2] << 16) | ((long long)rgba[3] << 24) | ((u64_t)0x3F800000 << 32); q++; q->lo = 1;",
-   "    q->hi = 0; q++; q->lo = 3;",
-   "    q->hi = (u64_t)(unsigned int)x0 | ((u64_t)(unsigned int)y0 << 16); q++; q->lo = 5;"
-  ],
-  "old": [],
-  "new": [
-   "#if REGION_KOR",
-   "    q->hi = (u64_t)tu | ((u64_t)tv16 << 16); q++; q->lo = 3;",
-   "    q->hi = (u64_t)x1 | ((u64_t)y1 << 16); q++; q->lo = 5;",
-   "#else"
-  ],
-  "after": [
-   "    { u64_t t = tu; q->hi = t | ((u64_t)(unsigned int)tv16 << 16); } q++; q->lo = 3;",
-   "    { u64_t t = x1; q->hi = t | ((u64_t)(unsigned int)y1 << 16); } q++; q->lo = 5;",
-   "}",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "static inline void merge_flush_func_0037B810(void) {}",
-   "#undef D_004BC1B0 /* merge_units */"
-  ],
-  "after_new": [
-   "    { u64_t t = tu; q->hi = t | ((u64_t)(unsigned int)tv16 << 16); } q++; q->lo = 3;",
-   "    { u64_t t = x1; q->hi = t | ((u64_t)(unsigned int)y1 << 16); } q++; q->lo = 5;",
-   "#endif",
-   "}",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef D_004BC1B0 /* merge_units */"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 142,
-  "before": [
-   "#if REGION_KOR",
-   "    q->hi = (u64_t)tu | ((u64_t)tv16 << 16); q++; q->lo = 3;",
-   "    q->hi = (u64_t)x1 | ((u64_t)y1 << 16); q++; q->lo = 5;",
-   "#else",
-   "    { u64_t t = tu; q->hi = t | ((u64_t)(unsigned int)tv16 << 16); } q++; q->lo = 3;",
-   "    { u64_t t = x1; q->hi = t | ((u64_t)(unsigned int)y1 << 16); } q++; q->lo = 5;"
-  ],
-  "old": [],
-  "new": [
-   "#endif"
-  ],
-  "after": [
-   "}",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef D_004BC1B0 /* merge_units */",
-   "static inline void merge_flush_func_0037B810(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037B810 */"
-  ],
-  "after_new": [
-   "}",
-   "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef D_004BC1B0 /* merge_units */",
-   "static inline void merge_flush_func_0037B810(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037B810 */"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 153,
-  "before": [
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037B810 */",
-   "",
-   "/* merge_units: begin func_0037BD40 */",
-   "#pragma push /* merge_units */",
-   "#define D_004BC1B0 (*(u64_t (*)[])&D_004BC1B0) /* merge_units */"
-  ],
-  "old": [],
-  "new": [
-   "#if !REGION_KOR /* func_0037BD40: the Korean build compiles this with default propagation */"
-  ],
-  "after": [
-   "#pragma opt_propagation off",
-   "",
-   "typedef struct Sub10CC { int unk0; int unk4; int unk8; } Sub10CC;",
-   "typedef struct RB810_0037BD40 {",
-   "    char pad0[0x1C];",
-   "    int w;"
-  ],
-  "after_new": [
-   "#pragma opt_propagation off",
-   "#endif /* !REGION_KOR (func_0037BD40) */",
-   "",
-   "typedef struct Sub10CC { int unk0; int unk4; int unk8; } Sub10CC;",
-   "typedef struct RB810_0037BD40 {",
-   "    char pad0[0x1C];"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 155,
-  "before": [
-   "",
-   "/* merge_units: begin func_0037BD40 */",
-   "#pragma push /* merge_units */",
-   "#define D_004BC1B0 (*(u64_t (*)[])&D_004BC1B0) /* merge_units */",
-   "#if !REGION_KOR /* func_0037BD40: the Korean build compiles this with default propagation */",
-   "#pragma opt_propagation off"
-  ],
-  "old": [],
-  "new": [
-   "#endif /* !REGION_KOR (func_0037BD40) */"
-  ],
-  "after": [
-   "",
-   "typedef struct Sub10CC { int unk0; int unk4; int unk8; } Sub10CC;",
-   "typedef struct RB810_0037BD40 {",
-   "    char pad0[0x1C];",
-   "    int w;",
-   "    int h;"
-  ],
-  "after_new": [
-   "",
-   "typedef struct Sub10CC { int unk0; int unk4; int unk8; } Sub10CC;",
-   "typedef struct RB810_0037BD40 {",
-   "    char pad0[0x1C];",
-   "    int w;",
-   "    int h;"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 308,
-  "before": [
-   "static inline void merge_flush_func_0037BD40(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0037BD40 */",
-   "",
-   "/* merge_units: begin func_0037C350 */",
-   "#pragma push /* merge_units */"
-  ],
-  "old": [],
-  "new": [
-   "#if !REGION_KOR /* func_0037C350: the Korean build compiles this with default propagation */"
-  ],
-  "after": [
-   "#pragma opt_propagation off",
-   "#pragma opt_common_subs off",
-   "",
-   "",
-   "typedef struct R7C350 {",
-   "    char pad0[0xD0];"
-  ],
-  "after_new": [
-   "#pragma opt_propagation off",
-   "#endif /* !REGION_KOR (func_0037C350) */",
-   "#if !REGION_KOR",
-   "#pragma opt_common_subs off",
-   "#endif",
-   ""
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 310,
-  "before": [
-   "/* merge_units: end func_0037BD40 */",
-   "",
-   "/* merge_units: begin func_0037C350 */",
-   "#pragma push /* merge_units */",
-   "#if !REGION_KOR /* func_0037C350: the Korean build compiles this with default propagation */",
-   "#pragma opt_propagation off"
-  ],
-  "old": [],
-  "new": [
-   "#endif /* !REGION_KOR (func_0037C350) */",
-   "#if !REGION_KOR"
-  ],
-  "after": [
-   "#pragma opt_common_subs off",
-   "",
-   "",
-   "typedef struct R7C350 {",
-   "    char pad0[0xD0];",
-   "    unsigned char restore;      /* 0xD0 */"
-  ],
-  "after_new": [
-   "#pragma opt_common_subs off",
-   "#endif",
-   "",
-   "",
-   "typedef struct R7C350 {",
-   "    char pad0[0xD0];"
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/xlib_3.c",
-  "line": 313,
-  "before": [
-   "#pragma push /* merge_units */",
-   "#if !REGION_KOR /* func_0037C350: the Korean build compiles this with default propagation */",
-   "#pragma opt_propagation off",
-   "#endif /* !REGION_KOR (func_0037C350) */",
-   "#if !REGION_KOR",
-   "#pragma opt_common_subs off"
-  ],
-  "old": [],
-  "new": [
-   "#endif"
-  ],
-  "after": [
-   "",
-   "",
-   "typedef struct R7C350 {",
-   "    char pad0[0xD0];",
-   "    unsigned char restore;      /* 0xD0 */",
-   "    char padD1[0x120 - 0xD1];"
-  ],
-  "after_new": [
-   "",
-   "",
-   "typedef struct R7C350 {",
-   "    char pad0[0xD0];",
-   "    unsigned char restore;      /* 0xD0 */",
-   "    char padD1[0x120 - 0xD1];"
   ]
  },
  {

@@ -121,6 +121,7 @@
 | SFOGame_Source_GuiLobbyScreen | 268 | 206 | 62 | 495 | 227 |
 | SFOGame_Source_gameCamera (3) | 268 | 206 | 62 | 491 | 223 |
 | Libs_SFOLib_Source_ska | 268 | 206 | 62 | 488 | 220 |
+| Libs_SFOLib_Source_xlib | 268 | 206 | 62 | 487 | 219 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -135,7 +136,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
 | SFOGame | 115 | 37 | 316 |
-| SFOLib | 77 | 23 | 153 |
+| SFOLib | 77 | 23 | 152 |
 | SFOLobby | 14 | 2 | 19 |
 | Legacy named game modules | 0 | 0 | 0 |
 
@@ -145,8 +146,8 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | --- | ---: |
 | 1 | 206 |
 | 2 | 24 |
-| 3 | 14 |
-| 4–5 | 12 |
+| 3 | 15 |
+| 4–5 | 11 |
 | 6–9 | 7 |
 | 10 or more | 5 |
 
@@ -172,7 +173,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 5 |
 | `SFOGame/Source/ai` | 5 | 5 |
 | `SFOGame/Source/weapon` | 12 | 5 |
-| `Libs/SFOLib/Source/xlib` | 7 | 4 |
 | `SFOGame/Source/gameFrontEnd` | 6 | 4 |
 | `SFOGame/Source/GuiGameScreen` | 6 | 4 |
 | `SFOGame/Source/hotbox` | 7 | 4 |
@@ -188,6 +188,7 @@ The current map also has **203** separate static-initializer stubs and **477** u
 | `Libs/SFOLib/Source/particle` | 9 | 3 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 3 |
 | `Libs/SFOLib/Source/text` | 4 | 3 |
+| `Libs/SFOLib/Source/xlib` | 7 | 3 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 3 |
 | `SFOGame/Source/GuiScoresEquip` | 4 | 3 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 3 |
@@ -572,7 +573,6 @@ The current map also has **203** separate static-initializer stubs and **477** u
 
 - `src/Libs/SFOLib/Source/xlib.c`
 - `src/Libs/SFOLib/Source/xlib_2.c`
-- `src/Libs/SFOLib/Source/xlib_4.c`
 - `src/Libs/SFOLib/Source/xlib_3.c`
 
 ### Libs/SFOLobby/SFOLobby/SFO_MGCL

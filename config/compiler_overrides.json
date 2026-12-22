@@ -1213,10 +1213,8 @@
   "Libs/SFOLib/Source/ska_2": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/ska_7": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38",
   "Libs/SFOLib/Source/manUtils": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/xlib_4": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MovieSubtitles": "cwps2-3.0b38",
   "Libs/SFOLib/Source/MemCard_3": "cwps2-3.0b38",
   "SFOGame/Source/weapon": "cwps2-3.0b38",
@@ -1448,5 +1446,6 @@
   "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_3": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_4": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/ska_5": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/xlib_3": "cwps2-3.0b38"
 }

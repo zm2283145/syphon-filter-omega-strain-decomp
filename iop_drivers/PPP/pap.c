@@ -103,8 +103,9 @@ void pap_server_timeout(void *arg)
         pap_server_result(ppp, 2);
 }
 
-/* NOT MATCHED: 1 instruction short: retail loads the message length byte into v0 and copies it
- * to s0 (here it is loaded into s0 directly); three spellings of the clamp were tried.
+/* The message length byte is read into an int local of its own and then copied to n: retail
+ * loads it into v0 and copies it to s0 (read straight into n, it is loaded into s0, one
+ * instruction short; through a u8 or u16 local it is masked; twenty-eighth pass).
  * @0x08a5c pap_rcv: one received PAP packet (rp after the protocol field). The message of an
  * Ack / Nak is kept (auth_msg). A request is answered Ack "Welcome!!" when name and password
  * equal the configured ones, else Nak "Login incorrect"; an Ack ends the client side, a Nak
@@ -137,7 +138,11 @@ int pap_rcv(struct ppp *ppp, struct pkt *p)
     }
     if ((code == 2 || code == 3) && len > 0) {
         len--;
-        n = *p->rp++;
+        {
+            int m = *p->rp++;
+
+            n = m;
+        }
         if (n > len)
             n = len;
         memcpy(ppp->auth_msg, p->rp, n);

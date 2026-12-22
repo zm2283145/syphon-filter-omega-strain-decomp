@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-seventh network pass, `v54.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-eighth network pass, `v56.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,20 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 112 (23,532 bytes) | 16 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 232 (58,636 bytes) | 64 | 33 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 171 | 117 (30,516 bytes) | 14 | 40 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8 among them) |
+| INET | INET_service 2.01 (0x201) | 329 | 233 (58,980 bytes) | 63 | 33 (the assembler routine and the 2 export-table stubs among them) |
+| PPP | INET_PPP 2.01 (0x201) | 171 | 142 (42,040 bytes) | 13 | 16 (the VJ file's 3, the debug printers' 11, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **930** | **697** | **139** | **94** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **930** | **723** | **137** | **70** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Twenty-eighth pass: PPP 117 -> 142 and INET 232 -> 233 (**723 of 930**, `v56.log`). Five more PPP
+object files written from retail's bytes: the Internet checksum `cksum.c` 0x0bd40-0x0bfb0 (3 of 3),
+MD4 `md4.c` 0x06990-0x0745c (8 of 8), MD5 `md5.c` 0x07460-0x08684 (8 of 8), SHA-1 `sha1.c`
+0x09b80-0x0a1d4 (2 of 3; `sha1_block` 77 words, registers) and DES `des.c` 0x01f00-0x027dc (1 of
+2; `des_block` 486 words, registers). Near misses matched: `chap_snd`, `chap_rcv`, `pap_rcv` and
+INET's `in_cksum_part` (with PPP's copy). Two new shared causes: **a sum whose terms gcc
+reassociates is written in retail's order of additions (the constant split or placed where
+retail adds it)** and **a fold's low half as a `(u16)` cast, not `& 0xffff`** (see the pass
+section). **CORRECTED: `PPP.functions.txt`: 16 more names (readings; 12 `func_` left).**
 
 Twenty-seventh pass: PPP 99 -> 117 of 171. `dll.c` completed (`dll_snd`, `dll_rcv` matched;
 `dll_tx` written, not matched, 52 words, registers), `chat.c` 0x00f40-0x01efc written and matched
@@ -181,7 +191,7 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | INET | `-O2` | 8 (gp 0x22cb0) | without `-g` | **settled** by matching (16 functions): `igmp_timeout` (0x6cd0) is exact only without `iop-as -g` (13 words differ with it: the assembler fills a `jal` delay slot with the `%lo` half of `la a0`) |
 | INETCTL | `-O2` | 8 (gp 0xc560) | without `-g` | **settled** by matching (50 functions, sixteenth pass) |
 | LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
-| PPP | `-O2` | 8 (gp 0x1ba40) | without `-g` | **settled** by matching (117 functions in twelve files by the twenty-seventh pass; `lcp_timer_start` is exact only with its file-name string reached through `$gp`; jal delay slots hold the `%lo` half of `la`, so no `iop-as -g`) |
+| PPP | `-O2` | 8 (gp 0x1ba40) | without `-g` | **settled** by matching (142 functions in seventeen files by the twenty-eighth pass; `lcp_timer_start` is exact only with its file-name string reached through `$gp`; jal delay slots hold the `%lo` half of `la`, so no `iop-as -g`) |
 | PPPOE | `-O2` | 8 (gp 0xb230) | without `-g` | **settled** by matching (35 functions in two files, seventeenth pass; the assembler fills `jal` delay slots with the `%lo` half of `la` and the second half of the `$gp` switch, as in INET) |
 | NETCNF | `-O2` | 0 (the exports switch `$gp` to 0x12fd0) | `-g` | **settled** by matching (112 functions in ten files, twenty-third pass; the first guess was right) |
 | NETCNFIF | `-O2` (`-g` changes nothing so far) | 0 | without `-g` | **settled** by matching (9 functions); `usage` differs with `iop-as -g`. Thirteenth pass: retail's assembler output differs from this `iop-as` at two kinds of places only (`rpc_dispatch`, `send_to_ee`): no load-delay `nop` before a `$at` store macro, and the `%lo` half of a macro moved into a `jal` delay slot; not reproduced with any flag tried (see `rpc_dispatch`) |
@@ -387,11 +397,14 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    in host order and converts to network order for the sum; protocol; then the length of every
    buffer of the packet chain, each byte-swapped separately) plus the data of every buffer.
    The sum is folded to 16 bits; the caller inverts it. The per-buffer summing
-   (`in_cksum_part`, 0x60a8) is [unmatched, 8 words, return-value register only]: a buffer at
+   (`in_cksum_part`, 0x60a8) is [**matched since the twenty-eighth pass**; was unmatched, 8
+   words]: a buffer at
    an odd address contributes 0 (!), an odd trailing byte is added as the low byte; blocks of 32
    bytes or more go through a hand-written assembler routine (0x6040, 8 halfwords per step).
    Standard Internet checksum otherwise; a port using a normal RFC 1071 checksum gives the same
-   wire bytes for halfword-aligned buffers.
+   wire bytes for halfword-aligned buffers. **PPP carries a byte-identical copy of the three
+   functions** (0x0bd40 / 0x0be98 / 0x0bee0, `iop_drivers/PPP/cksum.c`, [matched, twenty-eighth
+   pass]) for its VJ header compression (fact 69).
 19. [matched] Address classes: `is_multicast` (0x6e70): 224.0.0.0/4, -1 if the interface is
    not multicast capable (flag 0x400). `is_broadcast` (0x6ea8): 0.0.0.0 and 255.255.255.255
    always; on a broadcast-capable interface (flag 4) with an address: its broadcast address,
@@ -2191,7 +2204,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    empty name or password is left out together with its length byte** (RFC 1334 wants a zero
    length byte). An Ack ends the client side; **a Nak sends the request again at once** (the
    budget keeps counting). The message of an Ack / Nak is kept with its length byte as the bound
-   [`pap_rcv` unmatched by one instruction]. Server (we asked for PAP): waits restart time-out x
+   [`pap_rcv` **matched since the twenty-eighth pass**; was unmatched by one instruction]. Server (we asked for PAP): waits restart time-out x
    budget for a request; a name and password equal to configuration words 0x28 / 0x2c (length and
    bytes) get an Ack "Welcome!!" (done), anything else a Nak "Login incorrect" (the server side
    fails at once). The client side fails at once when the peer asked for no authentication
@@ -2211,8 +2224,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    DES-encrypted with the three 7-byte parts of MD4(password as UCS-2) padded to 21 bytes, flag 1);
    0x81 MS-CHAP-V2: 49 bytes (a random 16-byte peer challenge, 8 zero bytes, the NT response over
    the first 8 bytes of SHA-1(peer challenge, challenge, user name after any "DOMAIN\"), flags 0);
-   otherwise MD5(id, secret word 0x24, challenge), 16 bytes [`chap_rcv` unmatched by 6 words, the
-   order of two additions; the logic is exact]. The password is made UCS-2 by zero-extending each
+   otherwise MD5(id, secret word 0x24, challenge), 16 bytes [`chap_rcv` and `chap_snd` **matched
+   since the twenty-eighth pass**; were unmatched by 6 and 2 words; the hashes and DES: fact 69]. The password is made UCS-2 by zero-extending each
    byte (ASCII only, at most 256 characters). A Success ends the client side (**the MS-CHAP-V2
    authenticator response in it is not checked**); **a Failure is ignored** (the client fails when
    its wait, restart time-out x budget, runs out). Success / Failure messages are kept up to 255
@@ -2316,6 +2329,21 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    (-5). **In the Dial phase the up to 31 bytes received after the matched expect token (the
    modem's CONNECT message) become the connection info** (control type 's', fact 67). A script
    already running is left alone by a second start.
+69. [twenty-eighth pass, **new**; `iop_drivers/PPP/md4.c`, `md5.c`, `sha1.c`, `des.c`, `cksum.c`;
+   names are readings] **The hashes and the cipher behind CHAP / MS-CHAP (fact 65) are the
+   standard algorithms**, so a port can use any correct implementation and send the same bytes
+   to the ISP: MD4 (RFC 1320) and MD5 (RFC 1321) [matched, 8 of 8 each: init / update / final,
+   the block transform, little-endian word load / store, byte copy / fill; the context is 0x58
+   bytes (state, 64-bit bit count low word first, 64-byte buffer) and is cleared by final],
+   SHA-1 [`sha1_init` and the one-call `sha1(data, len, digest)` matched; the block function
+   `sha1_block` unmatched by 77 words, registers only, logic read: the standard 80 steps with a
+   16-word rolling schedule; the digest is big-endian]. DES [`des_ecb` 0x026a8 matched;
+   `des_block` 0x01f00 unmatched by 486 words, registers only, logic read]: one block, big-endian
+   in and out, the standard tables (in `.data` 0x12ea0-0x131e7, defined in `des.c` from retail's
+   bytes). **The 7-byte MS-CHAP key is spread to 8 bytes, 7 bits each, without setting parity
+   bits** (the low bit of each byte is whatever the shift leaves there; DES ignores it, so any
+   standard key expansion gives the same cipher text). The Internet checksum copy (fact 18) is
+   used by the VJ code (not written yet; fact 66).
 
 ## First network pass (2026-12-20, evening)
 
@@ -3258,6 +3286,91 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Twenty-eighth network pass (2026-12-22, morning)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v55.log`, 697 of 930).
+  The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December) are older
+  than this agent's copies (21 December, 22:37); DRIVER_DECOMP_STATUS.md (the other agent's
+  forty-ninth pass) notes no shared tool change: no regeneration. Final rerun `v56.log` (all
+  twelve): PPP 142/171 (whole `.text` identical, 138 strings and 10 jump tables at retail's
+  addresses), INET 233/329 (8 jump tables), every other count unchanged (**723 of 930**).
+- **New shared cause: a sum the compiler reassociates.** gcc folds `a + (b + c)` and moves the
+  constant to the first operand's register; the bytes show which register retail adds the
+  constant to, and the source is the order that gives it. `chap_snd`: `vlen + 1 + (nlen + 4)`
+  (the value field and the header + name; written `vlen + (nlen + 5)` gcc adds 5 to vlen; 2
+  words -> exact). `chap_rcv`: `0x69 + slen + vlen` for both allocation sizes (the order of the
+  copies; `0x69 + vlen + slen` adds 0x69 to the secret length; 6 words -> exact; forms
+  `V + slen + 0x69`, `slen + V + 0x69` 36 words, `V + 0x68 + (slen + 1)` and `V + 1 + (slen +
+  0x68)` 6, `slen + 1 + (V + 0x68)` and `slen + 0x68 + (V + 1)` exact too: the bytes do not
+  decide among these three; the simplest was kept). Tried without gain on LIBNETB's `slot_init`.
+- **New shared cause: a fold written with a `(u16)` cast.** `while (sum >> 16) sum = (u16)sum +
+  (sum >> 16); return sum;` (u16 return): the fold's low half and the return value are then one
+  value, and the delay-slot `andi` is retail's return (with `& 0xffff` a second `andi` followed
+  the loop). INET's `in_cksum_part` (8 words -> exact) and PPP's copy. Tried without gain on
+  LIBNETB's `ip_cksum` (11 words, unchanged; a u32 sum too).
+- **The int-local cause again** (the twenty-seventh pass's): `pap_rcv` reads the message length
+  byte into an int block local and copies it to n (retail's `lbu v0` + `move s0,v0`; through a u8
+  or u16 local it is masked, 1 word; `if ((n = *p->rp++) > len)` or `--len` in the test, 135
+  words; a ternary, 145) -> exact. On `dll_input` the byte as an int made it worse (83 -> 123).
+- **PPP 117 -> 142**, five new object files written from retail's bytes (each linked-checked as
+  the exact file set before it was installed: 120, 123, 139, 141, 142 of 171):
+  - `cksum.c` 0x0bd40-0x0bfb0 (3 of 3): `in_cksum_part`, `cksum_chain`, `cksum_pseudo`, the same
+    bytes as INET's (INET's source was the model). 0x0bcd8 is named `cksum_add16` in the list (the
+    assembler routine, still not written; its name is needed to link the call).
+  - `md4.c` 0x06990-0x0745c and `md5.c` 0x07460-0x08684 (8 of 8 each, first try): init, update,
+    final, transform, store / load (words <-> little-endian bytes), copy, fill; the padding blocks
+    `md4_pad` 0x131f0 / `md5_pad` 0x13230 defined (0x80 then zeros, compared with retail's bytes).
+    The transforms' constants, rotations and word order were checked against the bytes (all 64
+    MD5 constants occur in retail's transform). Each file has its own copy of the helpers.
+  - `sha1.c` 0x09b80-0x0a1d4: `sha1_init`, `sha1` matched (moving pointers for the word loads
+    and the digest store: index forms gave 107 words); `sha1_block` not matched (77 words: a, b, c
+    in other registers; forms: the constant in a variable 211, the macro's parentheses / a
+    statement-split sum 81-142, the schedule through a temporary 77, declaration orders and the
+    loads of h reversed 77-79).
+  - `des.c` 0x01f00-0x027dc: `des_ecb` matched (the data loop's shift and or as two statements; 66
+    words as one expression); `des_block` not matched (486 words, registers; its frame needed five
+    18-word arrays with the subkeys from k[1]: 489 words and a 712-byte frame with 17 words). The
+    seven tables and the S-boxes (0x12ea0-0x131e7) defined from retail's bytes.
+  - `PPP.functions.txt`: 16 names copied from the sources (readings): `des_block`,
+    `md4_transform` / `_store` / `_load` / `_copy` / `_fill`, the same five for MD5, `sha1_init`,
+    `sha1_block`, `cksum_add16`, `in_cksum_part`, `cksum_chain`, `cksum_pseudo` (12 `func_` left).
+- Work order item 1, each with its forms (fixed budget; no match unless said):
+  - PPPOE: **PUT16 with a u16 parameter does not fit PPPOE** (`send_padi` 3 and `send_padr` 4
+    words then differ; the other near misses unchanged): PPPOE's PUT16 keeps its int. `start`
+    (1 word; PPP's `start` the same cause): argv's increment at the loop's end or in the `while`
+    test (111 words each). `modem_recv` (12): the result in len (45), the dequeue inside the
+    test with n declared first (33), the clamp as `n > len` (12). `session_down`, `retry_cb`,
+    `pppoeds_rcv`, `pppoe_control` not tried.
+  - PPP: `chap_snd`, `chap_rcv`, `pap_rcv` matched (above). `cfg_get` (4): the buffer untyped (27),
+    declarations reordered, type read before the offset, `e->off + ppp` (4 each). `ser_flush` (3):
+    the room in the test, computed in the branch, `&r->buf[r->rd]`, the compare reversed with
+    declarations reordered (3 each). `cfg_set` (62): a switch (76), the copies with `len` (62), one
+    branch for '2' and '4' with `type - '0'` (84). `dll_input` (83): `ppp->rxp->wp = p->rp` in the
+    ACFC branch (77; not installed), three other spellings of that branch (83-85), the byte as an
+    int (123). `ser_fill` (166): the test as `n > room`, the clamp as an if (166 each). `dll_tx`,
+    `ppp_bcopy`, `ppp_bcmp` not tried.
+  - LIBNETB: `slot_init` and `ip_cksum` with an untyped pointer argument copied to a typed local
+    (17 and 11, unchanged); `ip_cksum` with the cast fold or a u32 sum (11).
+  - **Not tried this pass**: INET's other near misses, INETCTL's three, EZNETCTL's two, EZNETCNF's
+    two, LIBNETB's other five, NETCNF's 16, `res_mkquery`, the `$gp`-versus-argument swap group.
+- Work order item 2: checksum functions, MD4, MD5, SHA-1, DES done as above; **the VJ file
+  (`vj_compress` 0x0a1e0, `vj_uncompress` 0x0a914, `vj_init` 0x0b05c; its state lives in the PPP
+  record at 0x690-0x182c, two 16-slot tables of 0x8c bytes at 0x698 / 0xf60) and the debug
+  printers 0x0ee20-0x11518 not written.** SHA-1's end (0x0a1d4) settles the VJ file's start at
+  0x0a1e0. **Items 3 (NETCNF's formatter 0x6960 and keyword writer 0x6f2c) and 4 (DEV9, SMAP
+  `smap_init`, NETCNFIF, INET's debug printers) not started.**
+- Facts changed (tags flagged): **18** (`in_cksum_part` [unmatched -> matched]; PPP's copy
+  added), **64** (`pap_rcv` [unmatched -> matched]), **65** (`chap_rcv` [unmatched -> matched]),
+  **new 69** (the hashes and DES).
+
+### Corrections to earlier notes
+
+- `PPP.functions.txt`: 16 entries renamed from `func_XXXXX` (above).
+- `ppp.c`'s header: DES, MD4 / MD5, SHA-1 and the checksum files named with their ranges; the
+  VJ file starts at 0x0a1e0 (SHA-1 ends at 0x0a1d4); the count of written files (17).
+- The NOT MATCHED notes of `chap_snd`, `chap_rcv`, `pap_rcv` (and INET's `in_cksum_part`) are
+  replaced by notes on the shape that matched.
+
 ## Twenty-seventh network pass (2026-12-22, morning)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v53.log` = `v52.log`,
@@ -3911,28 +4024,45 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. PPP, the rest (40 not written, the export stub 0x11988 and the assembler routine 0x0bcd8 among
-   them): the checksum functions 0x0bd40 / 0x0be98 / 0x0bee0 (read, short), the VJ file
-   (`vj_compress` 0x0a1e0, `vj_uncompress` 0x0a914, `vj_init` 0x0b05c; its start, 0x09b80 or later,
-   to be settled against SHA-1's end), DES 0x01f00 / `des_ecb` 0x026a8, MD4 0x06990, MD5 0x07460,
-   SHA-1 0x09bc0 / 0x09f80, the debug printers 0x0ee20-0x11518 last. Near misses: try PUT16's u16
-   parameter's sibling causes first (`chap_snd` 2 words), then `cfg_get` (4), `ser_flush` (3),
-   `start` (1, PPPOE's cause), `pap_rcv`, `chap_rcv`, `cfg_set`, `ser_fill`, `dll_input`,
-   `dll_tx` (52, registers), `ppp_bcopy`, `ppp_bcmp`.
-2. Check PPPOE's PUT16 (and INET's / NETCNF's multi-byte writers) for the same u16-parameter cause:
-   PPPOE has six near misses.
+1. PPP, the rest (16 not written, 13 not matched): the VJ file (`vj_init` 0x0b05c first, small;
+   then `vj_compress` 0x0a1e0, `vj_uncompress` 0x0a914; the record's VJ fields 0x690-0x182c go
+   into `ppp.h`), the debug printers 0x0ee20-0x11518 last (0x11988 is the modem-export stub and
+   0x0bcd8 the assembler routine: documented, not counted). Near misses: `dll_input` (77 with the
+   form noted above), `sha1_block` / `des_block` (registers), `cfg_get`, `ser_flush`, `start`,
+   `cfg_set`, `ser_fill`, `dll_tx`, `ppp_bcopy`, `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`.
+2. The two new causes (a reassociated sum written in retail's order; a `(u16)` fold) and the
+   int-local cause on the near misses not tried this pass: INET's (`tcp_usend`, `tcp_open`,
+   `udp_sendto`, `netif_control`, `res_mkquery`, `res_getanswer`, sceInetAddress2Name,
+   `wchan_wait`, `ip_loopback`, `timer_stop`, `inet_loop`, sceInetRegisterNetDevice,
+   `inet_unload`, `inet_alloc`, `inet_free`, `sb_copy`, `sb_drop`, `log_write`, `log_read`),
+   INETCTL's three, EZNETCTL's two, EZNETCNF's two, LIBNETB's 7 (`block_recv`, `ring_alloc` have
+   size sums), NETCNF's 16, PPPOE's four untried (`session_down`, `retry_cb`, `pppoeds_rcv`,
+   `pppoe_control`), the `$gp`-versus-argument swap group.
 3. NETCNF, the rest (19): the formatter 0x6960 and keyword writer 0x6f2c; then the 16 near misses.
-4. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
-   `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7, `netif_control`, INETCTL's three, PPPOE's
-   six, `res_mkquery`, `res_getanswer`, sceInetAddress2Name, `wchan_wait`, `ip_loopback`,
-   `timer_stop`, `inet_loop`, sceInetRegisterNetDevice, `inet_unload`, `inet_alloc`, `inet_free`,
-   `sb_copy`, `sb_drop`, `log_write`, `log_read`; the shared causes first (an int local for a byte,
-   a field read into its own local, PUT16-style parameter types).
-5. DEV9's 15, SMAP `smap_init`, NETCNFIF's 21.
-6. INET's debug printers (33 not written, the assembler routine and the 2 export-table stubs
+4. DEV9's 15, SMAP `smap_init`, NETCNFIF's 21.
+5. INET's debug printers (33 not written, the assembler routine and the 2 export-table stubs
    among them).
 
 ## Housekeeping
+
+Twenty-eighth pass: snapshots `net-20261222-0843.zip` (before the first edit),
+`net-20261222-0909.zip` (before the first new PPP file was installed) and a final one (the newest
+`net-*.zip` by time); the oldest removed to keep five. Files created: `iop_drivers/PPP/cksum.c`,
+`md4.c`, `md5.c`, `sha1.c`, `des.c`; changed: `iop_drivers/PPP/chap.c`, `pap.c`, `ppp.c` (the
+`@unit` lines, header), `PPP.functions.txt` (names), `iop_drivers/INET/inet.c` (`in_cksum_part`
+only), this file. Every source was written in the cloud workspace (or edited in scratch with a
+guarded replacement script), copied with the device commit tool (LF), linked-checked as the same
+files in `build/iop_drivers/net/t/p28/` (PPP 120, 123, 139, 141, 142 of 171; INET 233 of 329) and
+installed through a temporary name, SHA-256 compared. `verify_net.sh` rewrote the
+`link_result.txt` of every network module (tool output). Scratch in `build/iop_drivers/net/`:
+logs `v55.log` (first rerun) and `v56.log` (final); the working folder `t/p28/` (copies, variant
+sources and specs, `r.sh` / `d.sh` / `vv.sh` / `rep.py`, diffs) and `t/lk_PPP.txt` removed at the
+end; no temporary link folder was made. Staged to the cloud workspace (read only): `PPP.s`,
+`PPPOE.s`, the PPP, PPPOE, LIBNETB, INETCTL, EZNETCTL, EZNETCNF, NETCNF, INET, NETCNFIF, DEV9 and
+SMAP sources, `PPP.functions.txt`, `PPPOE.functions.txt`, this file,
+`iop_audio/DRIVER_DECOMP_STATUS.md` (read only), check diffs; the `PPP.IRX` already in the cloud
+workspace was read for `.data` (the padding blocks and the DES tables). Sony's SDK was not opened.
+Nothing downloaded or installed on the PC; no git command.
 
 Twenty-seventh pass: snapshots `net-20261222-0759.zip` (before the first edit),
 `net-20261222-0817.zip` (before the first PPP install), `net-20261222-0829.zip` (before the chat.c

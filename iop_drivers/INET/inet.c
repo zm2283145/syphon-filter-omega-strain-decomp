@@ -2464,9 +2464,6 @@ int is_broadcast(struct netif *ifp, u32 addr)
  * `beq $zero, a2`): adds len/16 blocks of 8 halfwords at p (16-byte aligned) to sum, without
  * folding the carries. Documented, not counted. */
 
-/* NOT MATCHED: 8 words differ. Retail returns the `andi v0,a0,0xffff` that sits in the fold
- * loop's delay slot; here a second andi follows the loop (return type u16; `return sum &
- * 0xffff`, a u32 return, the operand order and a for-loop form were tried). */
 /* @0x060a8 in_cksum_part: adds the 16-bit words of len bytes at p (halfword aligned; an odd
  * address gives 0) to sum and folds the result to 16 bits (one's complement sum, words as
  * loaded in the IOP's little-endian order; a trailing odd byte is added as the low byte).
@@ -2499,7 +2496,9 @@ u16 in_cksum_part(u32 sum, u16 *p, int len)
     if (len & 1)
         sum += *(u8 *)p;
     while (sum >> 16)
-        sum = (sum & 0xffff) + (sum >> 16);
+        sum = (u16)sum + (sum >> 16);   /* a cast, not & 0xffff: then the fold's low half and
+                                         * the result are one value (retail returns the andi
+                                         * in the loop's delay slot; twenty-eighth pass) */
     return sum;
 }
 

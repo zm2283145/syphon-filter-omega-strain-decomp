@@ -24,11 +24,10 @@ void sha1(const void *data, int len, u8 *digest);               /* @0x09f80 sha1
 void chap_client_timeout(void *arg);
 void chap_server_timeout(void *arg);
 
-/* NOT MATCHED: 2 words differ (19 before PUT16's parameter became a u16, twenty-seventh pass):
- * the two additions of the length: retail adds 5 to the name length (s3) and then the value
- * length (s4); here 5 goes to the value length's register. Nine spellings were tried (three in
- * the twenty-fifth pass, six in the twenty-seventh: the sum in other orders, an if / else, a
- * default then an if).
+/* The length is written as the value field (length byte and value) plus the header and the
+ * name: with the constant split this way the compiler adds 5 to the name length first and then
+ * the value length, as retail does (written vlen + (nlen + 5) or in other orders it adds 5 to
+ * the value length; twenty-eighth pass).
  * @0x00000 chap_snd: sends one CHAP packet: code, id, then (when value is given) a length byte
  * and the value, then the name (not counted by a length byte). -1 when no packet memory. */
 int chap_snd(struct ppp *ppp, int code, int id, u8 *value, int vlen, char *name, int nlen)
@@ -36,7 +35,7 @@ int chap_snd(struct ppp *ppp, int code, int id, u8 *value, int vlen, char *name,
     struct pkt *p;
     int len;
 
-    len = value ? vlen + (nlen + 5) : nlen + 4;
+    len = value ? vlen + 1 + (nlen + 4) : nlen + 4;
     p = pkt_alloc(&ppp->dev, len);
     if (p == NULL)
         return -1;
@@ -194,9 +193,9 @@ void mschap2_response(u8 *out, u8 *challenge, int clen, char *secret, int slen, 
     des_ecb(digest, key + 14, out + 40);
 }
 
-/* NOT MATCHED: 6 words differ: the operands of the two allocation sizes (retail adds 0x69 to the
- * value / challenge length, then the secret length; here 0x69 goes to the secret length); four
- * spellings and two declaration orders were tried. Everything else is exact.
+/* The two allocation sizes are written header + secret + value (the order of the copies):
+ * written 0x69 + value + secret the compiler adds 0x69 to the secret length's register, retail
+ * to the value's (twenty-eighth pass).
  * @0x006c8 chap_rcv: one received CHAP packet (rp after the protocol field). The message of a
  * Success / Failure is kept (auth_msg, at most 255 bytes). A Challenge is answered whatever the
  * client state (MS-CHAP, MS-CHAP-V2 or MD5 by the algorithm LCP accepted); a Response is checked
@@ -272,7 +271,7 @@ int chap_rcv(struct ppp *ppp, struct pkt *p)
                 if (chap_snd(ppp, 2, id, r2, 49, c->name, c->name_len) != 0)
                     chap_client_result(ppp, 2);
             } else {
-                buf = sceInetAllocMem(&ppp->dev, 0x69 + vlen + slen);
+                buf = sceInetAllocMem(&ppp->dev, 0x69 + slen + vlen);
                 if (buf == NULL)
                     goto nobuf;
                 buf[0x68] = id;
@@ -294,7 +293,7 @@ int chap_rcv(struct ppp *ppp, struct pkt *p)
             }
             secret = c->sv_secret;
             slen = c->sv_secret_len;
-            buf = sceInetAllocMem(&ppp->dev, 0x69 + ppp->chap.challenge_len + slen);
+            buf = sceInetAllocMem(&ppp->dev, 0x69 + slen + ppp->chap.challenge_len);
             if (buf == NULL)
                 goto nobuf;
             buf[0x68] = id;

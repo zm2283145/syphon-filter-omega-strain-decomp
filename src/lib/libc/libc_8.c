@@ -1,17 +1,66 @@
 /*
- * lib/libc: 5 files, 00126A18-00126BD8
+ * lib/libc: 6 files, 00126918-00126A18
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin libc_126918 */
+typedef struct _Bigint { struct _Bigint *_next; int _k, _maxwds, _sign, _wds; unsigned long _x[1]; } _Bigint;
+struct _reent126918 { char pad[0x48]; _Bigint *_p5s; };
+static const int p05[3] = { 5, 25, 125 };
+extern _Bigint *Newlib_Multadd(struct _reent126918 *, _Bigint *, int, int);
+/* weak discarded stub: models callee defined in the same retail file (affects delay-slot filling) */
+_Bigint * __attribute__((weak, section(".dtors_drop"))) Newlib_I2b(struct _reent126918 *p, int i) { return 0; }
+extern _Bigint *Newlib_Multiply(struct _reent126918 *, _Bigint *, _Bigint *);
+#if 0 /* merge_units */
+extern void Newlib_Bfree(struct _reent126918 *, _Bigint *);
+#endif /* merge_units */
+void Newlib_Bfree(void*, void*); /* merge_units */
+#define Newlib_Bfree(a0, a1) (Newlib_Bfree((void *)(a0), (void *)(a1))) /* merge_units */
+
+_Bigint *Newlib_Pow5mult(struct _reent126918 *ptr, _Bigint *b, int k)
+{
+    _Bigint *b1, *p5, *p51;
+    int i;
+    if ((i = k & 3) != 0)
+        b = Newlib_Multadd(ptr, b, p05[i - 1], 0);
+    if (!(k >>= 2))
+        return b;
+    if (!(p5 = ptr->_p5s)) {
+        p5 = ptr->_p5s = Newlib_I2b(ptr, 625);
+        p5->_next = 0;
+    }
+    for (;;) {
+        if (k & 1) {
+            b1 = Newlib_Multiply(ptr, b, p5);
+            Newlib_Bfree(ptr, b);
+            b = b1;
+        }
+        if (!(k >>= 1))
+            break;
+        if (!(p51 = p5->_next)) {
+            p51 = p5->_next = Newlib_Multiply(ptr, p5, p5);
+            p51->_next = 0;
+        }
+        p5 = p51;
+    }
+    return b;
+}
+#undef Newlib_Bfree /* merge_units */
+/* merge_units: end libc_126918 */
+
 /* merge_units: begin libc_126A18 */
-typedef struct _Bigint { struct _Bigint *_next; int _k, _maxwds, _sign, _wds; unsigned int _x[1]; } _Bigint;
-extern _Bigint *Newlib_Balloc(void *, int);
-extern void Newlib_Bfree(void *, _Bigint *);
-_Bigint *Newlib_Lshift(void *ptr, _Bigint *b, int k)
+typedef struct _Bigint_126A18 { struct _Bigint_126A18 *_next; int _k, _maxwds, _sign, _wds; unsigned int _x[1]; } _Bigint_126A18;
+extern _Bigint_126A18 *Newlib_Balloc(void *, int);
+#if 0 /* merge_units */
+extern void Newlib_Bfree(void *, _Bigint_126A18 *);
+#endif /* merge_units */
+#define Newlib_Bfree(a0, a1) (Newlib_Bfree((a0), (void *)(a1))) /* merge_units */
+
+_Bigint_126A18 *Newlib_Lshift(void *ptr, _Bigint_126A18 *b, int k)
 {
     int i, k1, n, n1;
-    _Bigint *b1;
+    _Bigint_126A18 *b1;
     unsigned int *x, *x1, *xe, z;
 
     n = k >> 5;
@@ -42,6 +91,7 @@ _Bigint *Newlib_Lshift(void *ptr, _Bigint *b, int k)
     Newlib_Bfree(ptr, b);
     return b1;
 }
+#undef Newlib_Bfree /* merge_units */
 /* merge_units: end libc_126A18 */
 
 /* merge_units: begin libc_126B70 */
@@ -70,15 +120,16 @@ int Newlib_Mcmp(G6Big* a, G6Big* b)
 
 /* merge_units: begin func_00126BD8 */
 #if 0 /* merge_units */
-extern int Newlib_Mcmp(_Bigint *, _Bigint *);
+extern int Newlib_Mcmp(_Bigint_126A18 *, _Bigint_126A18 *);
 #endif /* merge_units */
-#define Newlib_Mcmp(a0, a1) (Newlib_Mcmp((G6Big *)(a0), (G6Big *)(a1))) /* merge_units */
+#define Newlib_Mcmp(a0, a1) (Newlib_Mcmp((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 #define Sign_Extend(a,b) /*no-op*/
 #define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)b, ((unsigned short *)a)[0] = (unsigned short)c, a++)
-_Bigint *Newlib_Mdiff(void *ptr, _Bigint *a, _Bigint *b)
+_Bigint_126A18 *Newlib_Mdiff(void *ptr, _Bigint_126A18 *a, _Bigint_126A18 *b)
 {
-    _Bigint *c;
+    _Bigint_126A18 *c;
     int i, wa, wb;
     int borrow, y;
     unsigned int *xa, *xae, *xb, *xbe, *xc;
@@ -172,7 +223,7 @@ typedef union DU { double d; unsigned int i[2]; } DU;
 extern int Newlib_Hi0bits(unsigned int);
 #define Ebits 11
 #define Exp_1 0x3ff00000
-double Newlib_B2d(_Bigint *a, int *e)
+double Newlib_B2d(_Bigint_126A18 *a, int *e)
 {
     unsigned int *xa, *xa0, w, y, z;
     int k;

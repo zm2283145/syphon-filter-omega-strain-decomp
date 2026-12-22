@@ -1,18 +1,57 @@
 /*
- * lib/libc: 5 files, 00126460-001266D0
+ * lib/libc: 6 files, 00126358-00126460
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00126460 */
+/* merge_units: begin libc_126358 */
+/* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
 typedef struct _Bigint { struct _Bigint *_next; int _k, _maxwds, _sign, _wds; unsigned int _x[1]; } _Bigint;
+_Bigint * __attribute__((weak, section(".dtors_drop"))) Newlib_Balloc(void * a0, int a1) { return 0; }
+extern void Newlib_Bfree(void *, _Bigint *);
+extern void *memcpy(void *, const void *, unsigned int);
+_Bigint *Newlib_Multadd(void *ptr, _Bigint *b, int m, int a)
+{
+    int i, wds;
+    unsigned int *x, y;
+    unsigned int xi, z;
+    _Bigint *b1;
+    wds = b->_wds;
+    x = b->_x;
+    i = 0;
+    do {
+        xi = *x;
+        y = (xi & 0xffff) * m + a;
+        z = (xi >> 16) * m + (y >> 16);
+        a = (int)(z >> 16);
+        *x++ = (z << 16) + (y & 0xffff);
+    } while (++i < wds);
+    if (a) {
+        if (wds >= b->_maxwds) {
+            b1 = Newlib_Balloc(ptr, b->_k + 1);
+            memcpy(&b1->_sign, &b->_sign, b->_wds * sizeof(int) + 2 * sizeof(int));
+            Newlib_Bfree(ptr, b);
+            b = b1;
+        }
+        b->_x[wds++] = a;
+        b->_wds = wds;
+    }
+    return b;
+}
+/* merge_units: end libc_126358 */
+
+/* merge_units: begin func_00126460 */
 #if 0 /* merge_units */
 extern _Bigint *Newlib_Balloc(void *, int);
 #endif /* merge_units */
-int Newlib_Balloc(int, int); /* merge_units */
-#define Newlib_Balloc(a0, a1) ((_Bigint *)Newlib_Balloc((int)(a0), (a1))) /* merge_units */
+#define Newlib_Balloc(a0, a1) ((_Bigint *)Newlib_Balloc((a0), (a1))) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern _Bigint *Newlib_Multadd(void *, _Bigint *, int, int);
+#endif /* merge_units */
+#define Newlib_Multadd(a0, a1, a2, a3) (Newlib_Multadd((a0), (a1), (a2), (a3))) /* merge_units */
+
 _Bigint *Newlib_S2b(void *ptr, const char *s, int nd0, int nd, unsigned int y9)
 {
     _Bigint *b;
@@ -39,6 +78,7 @@ _Bigint *Newlib_S2b(void *ptr, const char *s, int nd0, int nd, unsigned int y9)
     return b;
 }
 #undef Newlib_Balloc /* merge_units */
+#undef Newlib_Multadd /* merge_units */
 /* merge_units: end func_00126460 */
 
 /* merge_units: begin func_00126590 */
@@ -130,7 +170,11 @@ int Newlib_Lo0bits(unsigned int *y)
 /* merge_units: begin func_001266D0 */
 #include "types.h"
 
+#if 0 /* merge_units */
 extern int Newlib_Balloc(int, int);
+#endif /* merge_units */
+#define Newlib_Balloc(a0, a1) ((int)Newlib_Balloc((void *)(a0), (a1))) /* merge_units */
+
 
 int Newlib_I2b(int a0, int a1) {
     int tmp0;
@@ -140,6 +184,7 @@ int Newlib_I2b(int a0, int a1) {
     *(int*)((char*)tmp0 + 16) = 1;
     return tmp0;
 }
+#undef Newlib_Balloc /* merge_units */
 /* merge_units: end func_001266D0 */
 
 /* merge_units: begin func_00126708 */
@@ -154,7 +199,8 @@ struct _reent;
 #if 0 /* merge_units */
 extern _Bigint_00126708 *Newlib_Balloc(struct _reent *ptr, int k);
 #endif /* merge_units */
-#define Newlib_Balloc(a0, a1) ((_Bigint_00126708 *)Newlib_Balloc((int)(a0), (a1))) /* merge_units */
+#define Newlib_Balloc(a0, a1) ((_Bigint_00126708 *)Newlib_Balloc((void *)(a0), (a1))) /* merge_units */
+
 
 
 #define Storeinc(a,b,c) (((unsigned short *)a)[0] = (unsigned short)c, ((unsigned short *)a)[1] = (unsigned short)b, a++)

@@ -4,7 +4,6 @@
   "main/func_0013AE00": "cwps2-3.0b38",
   "main/func_0027C538": "cwps2-3.0b38",
   "lib/libkernl/libkernl_117558": "ee-gcc2.96",
-  "lib/libc/libc_128910": "ee-gcc2.96",
   "lib/stdio/stdio": "ee-gcc2.96-G0",
   "lib/strtod/strtod": "ee-gcc2.96-G0",
   "lib/strtol/strtol": "ee-gcc2.96-G0",
@@ -380,9 +379,6 @@
   "main/sinit/StaticInit_GuiMapScreenFactory": "cwps2-3.0b38",
   "main/sinit/StaticInit_gameCanvas": "cwps2-3.0b38",
   "main/sinit/StaticInit_RegisterActivateBodyToss": "cwps2-3.0b38",
-  "lib/libc/libc_126358": "ee-gcc2.96-G0",
-  "lib/libc/libc_126918": "ee-gcc2.96-G0",
-  "lib/libc/libc_128878": "ee-gcc2.96-G0",
   "lib/libc/libc_128E80": "ee-gcc2.96-G0",
   "lib/libc/libc_129630": "ee-gcc2.96-G0",
   "lib/medius/medius_2D8708": "ee-gcc2.96-G0",
@@ -817,8 +813,6 @@
   "lib/libc/libc_4": "ee-gcc2.96",
   "lib/libc/libc_5": "ee-gcc2.96-G0",
   "lib/libc/libc_6": "ee-gcc2.96-G0",
-  "lib/libc/libc_7": "ee-gcc2.96-G0",
-  "lib/libc/libc_8": "ee-gcc2.96-G0",
   "lib/libc/libc_9": "ee-gcc2.96-G0",
   "lib/libc/libc_10": "ee-gcc2.96-G0",
   "lib/libc/libc_11": "ee-gcc2.96",
@@ -1472,5 +1466,8 @@
   "lib/rt_xmlparse/rt_xmlparse_3": "ee-gcc2.96",
   "lib/rt_xmlparse/rt_xmlparse_4": "ee-gcc2.96",
   "SFOGame/Source/ai_4": "cwps2-3.0b38",
-  "SFOGame/Source/ai_6": "cwps2-3.0b38"
+  "SFOGame/Source/ai_6": "cwps2-3.0b38",
+  "lib/libc/libc_7": "ee-gcc2.96-G0",
+  "lib/libc/libc_8": "ee-gcc2.96-G0",
+  "lib/libc/libc_13": "ee-gcc2.96-G0"
 }

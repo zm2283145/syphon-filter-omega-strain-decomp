@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-21 at the end of the ninth network pass, `v13.log`)
+## Counts (verify_net.sh, rerun 2026-12-21 at the end of the tenth network pass, `v15.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,10 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 25 | 0 | 0 | 25 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 21 | 0 | 0 | 21 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
-| INET | INET_service 2.01 (0x201) | 328 | 85 (22,308 bytes) | 21 (+1 assembler routine) | 222 |
+| INET | INET_service 2.01 (0x201) | 328 | 109 (25,776 bytes) | 34 (+1 assembler routine) | 185 |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 0 | 0 | 41 |
-| **Total** | | **927** | **192** | **52** | **683** (+1 assembler routine) |
+| **Total** | | **927** | **216** | **65** | **646** (+1 assembler routine) |
 
 Before any source was written, `verify_net.sh` reported 0 matched for all twelve modules with
 `.text` identical (pure retail filler), which confirmed the pipeline (including the $gp
@@ -684,7 +684,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    time-out (-500) the connection is aborted with a RST (`tcp_drop` -501)**; except after an
    abort (-501) a closed block is freed and an open one has its buffers emptied. [unmatched, 4
    words] Per-interface segment room (`tcp_hdr_init` 0x15ae0): 40 bytes + 14 on Ethernet (+2
-   alignment).
+   alignment). Receive, info, poll and interface down: fact 45f (tenth pass).
 43. [helpers matched; sendto unmatched, 242 words of register allocation, read instruction for
    instruction in the eighth pass] UDP sockets (`udp_ops` 0x1ac90). **TTL: 64 for unicast and
    broadcast datagrams; a multicast destination uses the socket's multicast TTL, default 1,
@@ -703,7 +703,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    use skipped; no randomisation, unlike TCP).** Create (`udp_create` 0x186b8 [matched]): lport
    -1 = ephemeral, else 1..65535 (-505), fport <= 65535 (-506), one socket per (lport, faddr,
    fport) (-507 when it exists); states 0 new, 1 created, 2 open (`udp_open`/`udp_close`
-   [matched]); a socket is 0x58 bytes (`udp_new` [matched]). Input: fact 29 [matched].
+   [matched]); a socket is 0x58 bytes (`udp_new` [matched]). Input: fact 29 [matched]; receive,
+   info, control and poll: fact 45f (tenth pass).
 44. [unmatched, 7 words: prologue order] sceInetControl for TCP (`tcp_control` 0x16b0c):
    **SET_FLAGS (3): bit 0 sceINETC_FLAGS_NODELAY = flag 0x40000 (Nagle off, fact 36); bit 1
    URPRFC = flag 0x80000 (the urgent pointer points at the last urgent byte, facts 32 and
@@ -814,25 +815,113 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      capacity = n rounded up to 64 (an error gives 0/0 and the slot is still marked ready), the
      address, port and flags, ready = ready2 = 1; the unused rest becomes an empty slot; data (with
      the new empty header) and then the header are DMAed to the EE's copy at the same offset.
-45c. [unmatched: `ping_send` 166 words, `ping_recv` 199, `ip_cksum` 11; logic read instruction
-   for instruction; INET's raw send disassembly only] **RAW records (type 3) are an ICMP echo
-   ("ping") facility.**
+45c. [**INET side raised to matched in the tenth pass** (`raw_send` 0xb594, `raw_rcv` 0xb1f0 and
+   the rest of the raw socket matched; `raw_recv` 0xb7d0 unmatched, 21 words, registers only);
+   LIBNETB side unmatched: `ping_send` 166 words, `ping_recv` 199, `ip_cksum` 11, logic read
+   instruction for instruction] **RAW records (type 3) are an ICMP echo ("ping") facility.**
    - Request (`ping_send`): a 28-byte packet (IP header + 8-byte ICMP header, **no payload**) sent
      with sceInetSend on the RAW socket (500 ms): IP header TTL 64, protocol 1, source 0, the rest
      0; ICMP type 8, code 0, **identifier 0xa5a5 (the same for every PS2), sequence number = the
-     slot's 16-bit value in network order**, the standard Internet checksum of the 8 bytes. INET's
-     raw send (0xb594, disassembly only): the socket must be open (-508), count >= 20 (-512); it
-     converts the given header from network order, finds the interface by route to its destination
-     (255.255.255.255: none; no route: -514) and sends the bytes after the header with `ip_snd`
-     (fact 25): **protocol and TTL from the given header, source = the interface address, DF clear,
-     ID from INET's counter, TOS 0**. On the wire: a standard echo request, TTL 64, 28 bytes of IP.
-   - Address byte order: LIBNETB byte-swaps the address word before INET, which converts it back
-     from network order, so **the EE's address word of a RAW slot (sceInetAddress data[0..3]) is
-     taken as a host-order integer, not as network-order bytes**; a reply's source comes back to
-     the EE the same way (not checked against the EE code).
+     slot's 16-bit value in network order**, the standard Internet checksum of the 8 bytes.
+   - INET's raw send (`raw_send` 0xb594, **matched**): the socket must be open (-508), count >= 20
+     (-512); the given 20-byte header is converted from network order and **only its protocol,
+     TTL and destination are used**: the interface by route to the destination (255.255.255.255:
+     none, so every interface, fact 25; no route: -514), no memory -504, then `ip_snd` with
+     **source = the interface address, DF clear, no options, ID from INET's counter, TOS 0**;
+     returns count. On the wire: a standard echo request, TTL 64, 28 bytes of IP.
+   - INET's raw delivery (`raw_rcv` 0xb1f0, **matched**): every IP datagram INET accepts (after
+     reassembly, before the protocol handlers, which still get it: ICMP still answers echo
+     requests itself, fact 30a) is copied to every open raw socket whose protocol is 0 or the
+     datagram's and whose queue has room (limit 32 KB by default; a datagram counts 20 + its
+     data): one buffer = **the 20-byte IP header converted back to network order (as on the
+     wire, except that IP options are not copied; the header-length nibble still says what the
+     sender sent) followed by the IP payload**. The first failed allocation stops the copying.
+   - INET's raw receive (`raw_recv` 0xb7d0, unmatched, registers only): one datagram per call,
+     at most count bytes, **the rest of that datagram is dropped**; count <= 0 returns 0 at once.
+     So **the 28 bytes a ping reply delivers are the reply's IP header (20 bytes, network order)
+     and its 8-byte ICMP header** (type, code, checksum, identifier, sequence; options never
+     shift them); any ICMP payload is dropped.
    - Reply (`ping_recv`): sceInetRecv of 28 bytes (wait forever; 2 ms pause after an empty
      read); accepted when protocol 1, ICMP type 0 and identifier 0xa5a5 (sequence and source are
      not checked); anything else is read and dropped.
+   - Address byte order: fact 45d (**resolved against the EE code in the tenth pass**).
+45d. [EE source; INET side disassembly only (sceInetCreate / SendTo / RecvFrom unmatched, logic
+   read instruction for instruction) and matched (`raw_send`, `tcp_info`, `udp_info`); tenth pass,
+   **new**] **IPv4 addresses in sceInetAddress are a host-order (little-endian) 32-bit word, not
+   network-order bytes.** INET's sceInetAddress is 16 bytes: a reserved word (must be 0), then
+   data[0..11]; data[0..3] is read as one 32-bit word and handed to the protocols unchanged
+   (sceInetCreate's remote address, sceInetSendTo's destination); data[4..11] must be 0 (-512).
+   A received sender comes back the same way (sceInetRecvFrom clears all 16 bytes, then stores
+   the word); sceInetInfo copies the local and remote words the same way. So for a.b.c.d,
+   **data[0..3] = d, c, b, a**. [EE source] The game's `sceBInetIP2Address`
+   (`src/lib/func_0034C7A8.c`) parses "a.b.c.d" and stores d, c, b, a in data[0..3]
+   (sscanf "%u.%u.%u.%u"); `sceBInetAddress2IP` (`src/lib/func_0034C840.c`) prints data[3],
+   data[2], data[1], data[0]; the Medius layer (`src/lib/medius/medius_48.c`) builds every
+   send, sendto and echo address with `sceBInetIP2Address`. With LIBNETB passing UDP/TCP
+   addresses unchanged (fact 45b) and byte-swapping the RAW word into the IP header (which
+   `raw_send` converts back), **the game's a.b.c.d reaches the wire as a.b.c.d on all three
+   paths**. Ports are plain integers. **For the port: keep the sceInetAddress word in host
+   order (d, c, b, a in memory) wherever EE code builds or reads one.**
+45e. [unmatched, tenth pass, **new**; registers in the connection-id check only, logic read
+   instruction for instruction] INET's socket calls (exports 6-13: sceInetCreate 0xf30c, Open
+   0xf478, Close 0xf560, Recv 0xf648, Send 0xf8fc, Abort 0xfbe0, RecvFrom 0xf774, SendTo
+   0xfa40). Every export switches `$gp` to INET's own on entry and back on exit, and runs the
+   protocol call under INET's API lock (0xd2d4 / 0xd31c; a non-zero result of the lock is
+   returned). A connection id is valid when word aligned, inside the socket memory (bounds at
+   0x1abc0 / 0x1abc4) and its first word points at an ops table that starts with the word
+   0x496e6574 ("Inet"; tables: `udp_ops` 0x1ac90, `tcp_ops` 0x1ac00, `raw_ops` 0x1ab80), else
+   -512; a missing entry in the table: -513. Create: -504 while INET's free memory is at a
+   quarter of the word at 0x1b2bc or below; remote address checked (fact 45d) and the nine
+   reserved words must be 0 (-512); type 0 UDP (`udp_create`), 1 CONNECT / 2 LISTEN
+   (`tcp_create`, listen = type 2), 3 RAW (`raw_create`: the local port is the IP protocol,
+   below 256; remote address and port must be 0; every call a new socket); other types -512.
+   Recv and RecvFrom: ptr 0 or count < 0: -512. Send and SendTo: the same, and -504 while
+   free memory is at its reserve (pool / 8) or below. SendTo: the destination is checked as in
+   Create; **RETAIL SLIP: a port above 65535 returns -506 without releasing INET's lock and
+   without restoring the caller's `$gp`** (what the held lock does to later calls was not
+   read). Abort: flags 0x52534c56 ("RSLV") aborts a name lookup of that id (0xd114) instead.
+45f. [matched unless marked, tenth pass, **new**] Receiving, polling and socket information.
+   - UDP (`udp_ops`): Send on a connected socket = `udp_sendto` to its foreign address and port
+     (`udp_send` 0x18bb8). Receive (`udp_recvfrom` 0x18bec, unmatched, registers only; `udp_recv`
+     0x18d88 matched): **one datagram per call, at most count bytes, the rest of the datagram is
+     dropped**; waits (ms) while the queue is empty; count <= 0 returns 0; flags out 0; the
+     sender's address word and port are stored when asked. RETAIL SLIP: the queued-bytes count
+     goes down by the bytes copied, not by the datagram's length (fact 29's overflow reset
+     clears the drift when the queue is empty). Abort (`udp_abort` 0x18db4): a waiting receive
+     returns the abort's error (-501 through sceInetAbort). Info (`udp_info` 0x18e2c): proto 2,
+     queued bytes, local and foreign address and port, state 1 (closed) when new, 2 created, 3
+     opened. Control
+     (`udp_control` 0x18f08, unmatched, prologue order only): GET/SET_RCVBUF (14/15; set only
+     while created and not yet open, -513; negative -512), the send-buffer codes 12/13 -512,
+     GET_INFO (1; with no socket every UDP socket, but **only len > 0 is checked before each
+     0x4c-byte record: retail slip, a short buffer is overrun**), every other code to the
+     multicast options (0x8d28). Poll (`udp_poll` 0x1904c): POLLIN while anything is queued.
+   - RAW (`raw_ops`, fact 45c): the same shapes; control: only GET/SET_RCVBUF (set before the
+     open; `raw_control` 0xba50 unmatched, prologue order only), GET_INFO with len checked
+     against 0x4c; info proto 3, local port = the IP protocol, state 1 before the open, 3 after.
+   - TCP: Info (`tcp_info` 0x169c4): proto 1; receive queue = bytes held; send queue = bytes not
+     sent + not acknowledged; **INET's TCP states map to Sony's sceINETI_STATE numbers: 0 closed
+     -> 1, 1 LISTEN -> 4, 2 SYN-SENT -> 5, 3 SYN-RECEIVED -> 6, 4 ESTABLISHED -> 7, 5 FIN-WAIT-1
+     -> 8, 6 FIN-WAIT-2 -> 9, 7 CLOSE-WAIT -> 10, 8 CLOSING -> 11, 9 LAST-ACK -> 12, 10
+     TIME-WAIT -> 13** (this settles INET's own state numbering). Poll (`tcp_poll` 0x16d6c):
+     POLLIN when data are held, or flag 0x100000 is set (reported once, then cleared), or in
+     state 0 or a state from CLOSE-WAIT on; POLLPRI when urgent data are held; POLLOUT in
+     ESTABLISHED or CLOSE-WAIT with room in the send buffer (unsent + unacknowledged < size);
+     POLLFIN when nothing is queued to send or the state is not SYN-RECEIVED, ESTABLISHED or
+     CLOSE-WAIT; POLLCLS in states closed, LISTEN, SYN-SENT and TIME-WAIT. Interface down
+     (`tcp_ifdown` 0x16eb4): every connection on that interface loses its route and interface
+     and gets error -503 (sceINETE_LINK_DOWN); one in TIME-WAIT is freed, the others go to state
+     0 and their callers are woken.
+   - TCP receive (`tcp_recv` 0x16598, unmatched, 31 words, registers only): states SYN-SENT and
+     SYN-RECEIVED (and LISTEN) wait for the connection; ESTABLISHED to CLOSE-WAIT deliver;
+     CLOSING, LAST-ACK and TIME-WAIT: -509; closed: the connection's error, else -508. Copies up
+     to count bytes; **returns as soon as something was copied and the buffer is empty** (no
+     waiting for the full count); waits (ms) only while nothing was copied. Urgent data come
+     first: bytes already copied in this call are put back at the front of the buffer and the
+     urgent bytes are copied to the start of the caller's buffer (flag URG). Taking data sends a
+     window update (`tcp_send` with flag 0x8000) unless a FIN arrived (flag 0x100). Flags out:
+     URG 2, FIN 4 (FIN arrived and nothing left), TIM 8 (time-out); returns the bytes copied for
+     success or a time-out (-500), else the error; an abort (-501) returns at once, flags unset.
 
 INETCTL, NETCNF and the EZ modules: nothing known from matched code yet. Their machine
 drafts (`*.m2c.c`) are unverified.
@@ -1308,21 +1397,90 @@ drafts (`*.m2c.c`) are unverified.
   UDP/RAW "flags +0x24 / result +0x28" are header words 9 and 10 of a slot; a ready slot needs
   header words 0 and 15 both 1 (as read before).
 
+## Tenth network pass (2026-12-21, evening)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (DEV9 33/48, SMAP
+  22/27, INETLOG 5/5, NETCNFIF 10/31, INET 85/328, LIBNETB 37/46, all others 0; `v14.log`). The
+  shared `try_match.py` / `link_module.py` are older than the net copies (20 December), so the
+  copies were not regenerated. Snapshots: `net-20261221-1917.zip` (before the first edit),
+  `net-20261221-1937.zip` (before installing the exports) and a final one.
+- **INET: 85 -> 109 of 328 matched linked** (whole `.text` identical, 31 strings and 3 jump
+  tables at retail's addresses; `v15.log`). Newly matched (24):
+  - the raw socket (retail 0x0b0d0-0x0bb98, a source file of its own in retail): `raw_new`,
+    `raw_free`, `raw_rcv`, `raw_init`, `raw_wakeup_all`, `raw_create`, `raw_open`, `raw_close`,
+    `raw_send`, `raw_abort`, `raw_cancel`, `raw_info`, `raw_poll`, `raw_nop` (14);
+  - UDP: `udp_send`, `udp_recv`, `udp_abort`, `udp_cancel`, `udp_info`, `udp_poll`, `udp_nop` (7);
+  - TCP: `tcp_info` (with its jump table), `tcp_poll`, `tcp_ifdown` (3).
+- Written, NOT MATCHED (13, causes in the source): `raw_recv` 21 words and `udp_recvfrom` 35
+  (register allocation), `raw_control` 6 and `udp_control` 7 (only the order of two prologue
+  instructions, the same kind as `tcp_control`'s), `tcp_recv` 31 (register allocation; block
+  order is retail's), and the exports sceInetCreate 78 (block order), sceInetOpen, Close, Abort
+  11 each, RecvFrom 10, Recv and Send 21 each, SendTo 18 (registers in the connection-id check).
+- Shapes the bytes decided (noted in the source): `UNLINK` (moved above the raw section, same
+  text) for `raw_free`; `raw_send` reads the header through a pointer (retail reads the
+  destination back after converting it); `raw_rcv` has no variable for the data length
+  (`size - 20`, computed once before the loop); `raw_abort` / `udp_abort` keep the result in a
+  variable with the error set in an else; `raw_info` sets its zero word before the bzero;
+  `tcp_poll` works on a copy of its argument; `tcp_ifdown` compares `ifp != tp->ifp`; the
+  control functions test 12 and 13 separately (`||` becomes a range test, a switch a jump
+  table). The exports use one asm statement each way for `$gp` (`GP_ENTER` / `GP_LEAVE`: C
+  cannot name the register); the socket-memory bounds are declared without a size so that the
+  compiler reaches them with lui, as retail does.
+- Readings corrected in `inet.c`: `sb_drop`'s arguments are (chain, destination, length, flags
+  out, keep-urgent) and it returns the bytes taken (was "(q, off, len, dst, x)", read from the
+  code at 0x0a0d4); `udp_sendto` takes a seventh argument (ms, unused; `udp_send` passes it);
+  the UDP socket's word at 0x10 is the abort error (was padding); `tcp_info` takes the
+  sceInetInfo record. None of these changes the code of a matched function (linked check).
+- EE source read for fact 45d: `src/lib/func_0034C7A8.c` (`sceBInetIP2Address`),
+  `src/lib/func_0034C840.c` (`sceBInetAddress2IP`), `src/lib/medius/medius_48.c` (the Medius
+  send/echo paths), `src/lib/libnet/*.c` (`sceBInet*`, `libnetb_send_echo`).
+- LIBNETB near misses: one bounded try each on `slot_init` and `ip_cksum` (the argument through
+  an untyped pointer): unchanged (17 and 11 words, register allocation). The other seven were
+  not retried.
+- Facts for the port changed (tags flagged): **45c raised** (INET side matched; the 28 bytes a
+  ping reply delivers are now known); **new 45d** (address byte order, EE source: resolves the
+  open point of 45c); **new 45e** (the socket calls, unmatched, one retail slip); **new 45f**
+  (receive, poll, info; TCP state numbering; two retail slips).
+- Not reached: TCP send (0x15f50, 1608 bytes), sceInetControl / Poll (0xfdb4, 0x1004c) and the
+  other exports (4, 5, 14-24), the older INET near misses, `tcp_open` and `udp_sendto`, DHCP and
+  DNS, NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP
+  `smap_init`, PPP, PPPOE.
+
+### Corrections to earlier notes
+
+- The ninth pass's next step paired "TCP recv/send" with 0x15f50, 0x16598 in that order: the code
+  at 0x16598 is the receive (it drains the receive buffer), 0x15f50 the send (fact 42's
+  `tcp_ops` list was right).
+- `sb_drop`'s argument names in `inet.c` (see above); `tcp_ack`'s call (destination 0, flags 0,
+  keep-urgent 1) frees acknowledged data without copying.
+
 ## Next step
 
-1. LIBNETB's 9 near misses (all register allocation or block layout; `ping_send`'s early memset
-   arguments and the `sllv` shifts are the open question there).
-2. INET's socket layer: TCP recv/send/poll/info (0x15f50, 0x16598, 0x16d6c, 0x169c4), UDP
-   recv/recvfrom/control/poll (0x18bb8-0x1904c), the raw socket (0xb07c-0xbee0, its send read for
-   fact 45c), the sceInet* exports (0xf030-0x10170), the wait/wake helpers; then DHCP
-   (0x3780-0x5d28) and DNS; bounded tries on `tcp_open` and `udp_sendto`.
-3. INET near misses: `tcp_open` (45, one store), `tcp_hdr_init` (4), `tcp_control` (7),
-   `tcp_seq_ok` (27), `tcp_rcv` (126), `tcp_reass`, `tcp_create`, `tcp_ack` 5, `tcp_route_get` 3,
-   `tcp_rexmt` 47, `arp_rcv` 1, `arp_update` 2, `icmp_snd` 10, `in_cksum_part` 8, `igmp_rcv`.
+1. INET's TCP send (0x15f50) and the remaining exports: sceInetControl (0xfdb4), sceInetPoll
+   (0x1004c, with 0xfcdc / 0xff14), Name2Address / Address2String / Address2Name (4, 5, 14), the
+   byte-order helpers (17-22) and sceInetGetInterfaceList (24); then DHCP (0x3780-0x5d28) and
+   DNS; bounded tries on `tcp_open` and `udp_sendto`.
+2. The register-allocation near misses share two patterns worth one focused try each: the
+   control functions' prologue order (`raw_control`, `udp_control`, `tcp_control`: retail copies
+   len first) and the socket-versus-local swaps (`raw_recv`, `udp_recvfrom`, `tcp_recv`, the
+   exports' connection-id check). A fix for one pattern may fix the group.
+3. LIBNETB's 9 near misses; INET's older ones (`tcp_hdr_init` 4, `tcp_control` 7, `tcp_ack` 5,
+   `tcp_route_get` 3, `arp_rcv` 1, `arp_update` 2, `icmp_snd` 10, `in_cksum_part` 8, ...).
 4. NETCNFIF `rpc_dispatch`, INETCTL, EZNETCTL, EZNETCNF, NETCNF, DEV9's 15, SMAP `smap_init`,
    PPP, PPPOE.
 
 ## Housekeeping
+
+Tenth pass: snapshots `net-20261221-1917.zip` (before the first edit), `net-20261221-1937.zip`
+(before installing the exports) and a final one (the newest `net-*.zip`); the oldest were
+removed to keep five. Files changed: `iop_drivers/INET/inet.c` (written in the cloud workspace
+and copied with the device commit tool, LF; every install followed a linked check of the same
+file) and this file (same way). Scratch added in `build/iop_drivers/net/`: `bg.sh` (runs
+`verify_net.sh` in the background into a log: `wsl -e bash .../bg.sh LOG [MODULE...]`), logs
+`v14.log` (first rerun) and `v15.log` (final); `t/` emptied at the end (variant sources, diffs,
+copies of the function lists). Staged to the cloud workspace: `INET.s`, `inet.c`,
+`INET.functions.txt`, `LIBNETB.s`, `libnetb_ex.c`, `nl.sh`, this file and the EE sources named
+above (read only). Nothing downloaded or installed on the PC; no git.
 
 Ninth pass: snapshots `net-20261221-1836.zip` (before the first edit), `net-20261221-1905.zip`
 (before installing libnetb_ex.c) and a final one (the newest `net-*.zip`); the oldest were

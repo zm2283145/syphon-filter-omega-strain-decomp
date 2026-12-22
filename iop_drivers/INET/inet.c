@@ -1596,6 +1596,386 @@ u16 cksum_chain(u32 sum, struct pkt *p)
     return sum;
 }
 
+/* ---- Raw IP sockets (sceINETT_RAW), retail 0x0b0d0-0x0bb98 (tenth pass; names are
+ * readings). No error strings: retail's raw source prints nothing. ---- */
+
+/* Unlinks e from a doubly linked list (retail's shape: both links read first). */
+#define UNLINK(e, head, tail) \
+    ((e)->next != 0 ? (e)->next->prev : (tail)) = (e)->prev; \
+    ((e)->prev != 0 ? (e)->prev->next : (head)) = (e)->next
+
+/* A raw socket, 0x30 bytes. */
+struct raw_sock {
+    int *ops;                   /* 0x00: raw_ops */
+    struct raw_sock *next;      /* 0x04: list raw_head .. raw_tail */
+    struct raw_sock *prev;      /* 0x08 */
+    int state;                  /* 0x0c: 0 created, 1 open */
+    int error;                  /* 0x10: set by raw_abort, returned by a waiting raw_recv */
+    int proto;                  /* 0x14: IP protocol received (0 = every protocol) */
+    int rcv_hiwat;              /* 0x18: receive limit in bytes, 0x8000 (32 KB) at creation */
+    int rcv_cc;                 /* 0x1c: bytes queued (each datagram: 20 + its data) */
+    struct pkt *queue;          /* 0x20: received datagrams, one buffer each */
+    struct pkt *queue_tail;     /* 0x24 */
+    int wchan[2];               /* 0x28 */
+};
+
+/* The part of Sony's sceInetInfo_t that INET fills (0x4c bytes). */
+struct inet_info {
+    int cid;                    /* 0x00 */
+    int proto;                  /* 0x04: 1 TCP, 2 UDP, 3 IP */
+    int recv_queue_length;      /* 0x08 */
+    int send_queue_length;      /* 0x0c */
+    int local_reserved;         /* 0x10 */
+    u8 local_adr[12];           /* 0x14 */
+    int local_port;             /* 0x20 */
+    int remote_reserved;        /* 0x24 */
+    u8 remote_adr[12];          /* 0x28 */
+    int remote_port;            /* 0x34 */
+    int state;                  /* 0x38: 0 unknown, 1 closed, 3 opened (raw) */
+    int reserved[4];            /* 0x3c */
+};
+
+void wchan_signal(void *wc, int n);
+void wchan_wakeup(void *wc);
+int wchan_wait(void *wc, int *ms);
+void sock_poll(void);
+struct netif *route_ifp(u32 addr);
+extern int raw_ops[];                                       /* @0x1ab80 raw_ops */
+struct raw_sock *raw_head;      /* @0x1b264 raw_head */
+struct raw_sock *raw_tail;      /* @0x1b268 raw_tail */
+
+/* @0x0b0d0 raw_new: a new raw socket for protocol proto, state 0, appended to the list. */
+struct raw_sock *raw_new(int proto)
+{
+    struct raw_sock *s;
+
+    s = inet_alloc(0x30);
+    if (s == 0)
+        return 0;
+    inet_bzero(s, 0x30);
+    s->ops = raw_ops;
+    s->state = 0;
+    s->proto = proto;
+    s->rcv_hiwat = 0x8000;
+    s->prev = raw_tail;
+    if (raw_tail != 0)
+        raw_tail->next = s;
+    else
+        raw_head = s;
+    s->next = 0;
+    raw_tail = s;
+    raw_count++;
+    return s;
+}
+
+/* @0x0b168 raw_free: wakes the sleepers, frees the queued datagrams, unlinks and frees the
+ * socket. */
+void raw_free(struct raw_sock *s)
+{
+    wchan_signal(s->wchan, 0);
+    pkt_free(s->queue);
+    UNLINK(s, raw_head, raw_tail);
+    s->ops = 0;
+    inet_free(s);
+    raw_count--;
+}
+
+/* @0x0b1f0 raw_rcv: called by ip_rcv for every datagram (ih in host order, p = the data after
+ * the header) while raw sockets exist. Every open socket whose protocol is 0 or the
+ * datagram's and that has room (rcv_cc + 20 + data <= rcv_hiwat) gets a copy in one buffer:
+ * the 20-byte header converted back to network order (options are not copied) followed by
+ * the data. Stops at the first allocation failure. Always 0: the datagram goes on to the
+ * protocols as well. */
+int raw_rcv(struct netif *ifp, struct iphdr *ih, struct pkt *p)
+{
+    /* No variable for the data length: retail computes size - 20 once before the loop
+     * (decided by the bytes; a len variable gives other registers). */
+    struct raw_sock *s;
+    struct pkt *q;
+    int size;
+
+    size = p->wp - p->rp + 20;
+    for (s = raw_head; s != 0; s = s->next) {
+        if (s->state != 1)
+            continue;
+        if (s->proto != 0 && s->proto != ih->proto)
+            continue;
+        if (s->rcv_hiwat < s->rcv_cc + size)
+            continue;
+        q = pkt_alloc(0, size);
+        if (q == 0)
+            break;
+        inet_bcopy(ih, q->wp, 20);
+        ((struct iphdr *)q->wp)->len = swap16(((struct iphdr *)q->wp)->len);
+        ((struct iphdr *)q->wp)->id = swap16(((struct iphdr *)q->wp)->id);
+        ((struct iphdr *)q->wp)->off = swap16(((struct iphdr *)q->wp)->off);
+        put32(((struct iphdr *)q->wp)->src, swap32(get32(((struct iphdr *)q->wp)->src)));
+        put32(((struct iphdr *)q->wp)->dst, swap32(get32(((struct iphdr *)q->wp)->dst)));
+        q->wp += 20;
+        inet_bcopy(p->rp, q->wp, size - 20);
+        q->wp += size - 20;
+        if ((q->prev = s->queue_tail) != 0)
+            q->prev->next = q;
+        else
+            s->queue = q;
+        q->next = 0;
+        s->queue_tail = q;
+        s->rcv_cc += size;
+        wchan_wakeup(s->wchan);
+        sock_poll();
+    }
+    return 0;
+}
+
+/* @0x0b494 raw_init */
+void raw_init(void)
+{
+    raw_tail = 0;
+    raw_head = 0;
+}
+
+/* @0x0b4a4 raw_wakeup_all */
+void raw_wakeup_all(void)
+{
+    struct raw_sock *s;
+
+    for (s = raw_head; s != 0; s = s->next)
+        wchan_signal(s->wchan, 1);
+}
+
+/* @0x0b4e8 raw_create: sceInetCreate for RAW: the local port is the IP protocol (below 256);
+ * the foreign address and port must be 0 (-512); -504 without memory. Every call makes a new
+ * socket. The first argument is not used. */
+int raw_create(int unused, u32 proto, u32 faddr, u32 fport)
+{
+    struct raw_sock *s;
+
+    if (proto >= 0x100 || faddr != 0 || fport != 0)
+        return -512;
+    s = raw_new(proto);
+    if (s == 0)
+        return -504;
+    return (int)s;
+}
+
+/* @0x0b53c raw_open */
+int raw_open(struct raw_sock *s)
+{
+    if (s->state != 0)
+        return -507;
+    s->state = 1;
+    return 0;
+}
+
+/* @0x0b560 raw_close */
+int raw_close(struct raw_sock *s)
+{
+    if (s->state != 1)
+        return -508;
+    raw_free(s);
+    return 0;
+}
+
+/* @0x0b594 raw_send: sceInetSend on a raw socket. buf holds a 20-byte IP header in network
+ * order and then the data; count >= 20 (-512). Only the header's protocol, TTL and
+ * destination are used: the datagram is sent with ip_snd from the interface's own address
+ * (the interface found by route to the destination, -514 without one; none for
+ * 255.255.255.255), DF clear, no options, INET's own id. Returns count. */
+int raw_send(struct raw_sock *s, u8 *buf, u32 count)
+{
+    struct netif *ifp;
+    struct pkt *q;
+    struct iphdr hdr, *ih;      /* through a pointer: retail reads the destination back */
+    u32 dst;
+
+    ifp = 0;
+    ih = &hdr;
+    if (s->state != 1)
+        return -508;
+    if (count < 20)
+        return -512;
+    inet_bcopy(buf, ih, 20);
+    buf += 20;
+    ip_hton(ih);
+    dst = get32(ih->dst);
+    count -= 20;
+    if (dst != 0xffffffff) {
+        ifp = route_ifp(dst);
+        if (ifp == 0)
+            return -514;
+    }
+    q = pkt_alloc(buf, count);
+    if (q == 0)
+        return -504;
+    ip_snd(ifp, ifp != 0 ? ifp->ip_addr : 0, dst, ih->proto, ih->ttl, 0, q, 0);
+    return count + 20;
+}
+
+/* NOT MATCHED: 21 words differ, register allocation only: retail keeps s in s2 and len in s3,
+ * here they are swapped (declaration orders, an unsigned len, a for loop and the checks
+ * after the loop written as one if tried). The logic was read instruction for instruction. */
+/* @0x0b7d0 raw_recv: sceInetRecv on a raw socket: waits (ms as for TCP) for a datagram, then
+ * copies at most count bytes of it (header and data, see raw_rcv) and DROPS THE REST; one
+ * datagram per call. count <= 0 returns 0 at once. Returns the bytes copied (0 with buf ==
+ * 0), the wait's error, or the error set by raw_abort. The flags are not used. */
+int raw_recv(struct raw_sock *s, u8 *buf, int count, int *pflags, int ms)
+{
+    int len, n;
+    struct pkt *q;
+
+    if (s->state != 1)
+        return -508;
+    if (count <= 0)
+        return 0;
+    n = 0;
+    s->error = 0;
+    while ((q = s->queue) == 0) {
+        n = wchan_wait(s->wchan, &ms);
+        if (n < 0)
+            return n;
+        n = s->error;
+        if (n != 0)
+            return n;
+    }
+    if (n != 0 || q == 0)
+        return n;
+    if ((s->queue = q->next) != 0)
+        q->next->prev = 0;
+    else
+        s->queue_tail = 0;
+    q->prev = 0;
+    q->next = 0;
+    len = q->wp - q->rp;
+    n = 0;
+    if (buf != 0) {
+        n = count;
+        if (n > 0) {
+            if (len < n)
+                n = len;
+            inet_bcopy(q->rp, buf, n);
+        }
+    }
+    s->rcv_cc -= len;
+    pkt_free(q);
+    return n;
+}
+
+/* @0x0b914 raw_abort: an open socket's waiting raw_recv returns err. -508 for no socket. */
+int raw_abort(struct raw_sock *s, int err)
+{
+    int ret = 0;
+
+    if (s != 0) {
+        if (s->state == 1)
+            s->error = err;
+        wchan_wakeup(s->wchan);
+        sock_poll();
+    } else
+        ret = -508;
+    return ret;
+}
+
+/* @0x0b96c raw_cancel: raw_abort with -501 (sceINETE_ABORT). */
+int raw_cancel(struct raw_sock *s)
+{
+    return raw_abort(s, -501);
+}
+
+/* @0x0b98c raw_info: sceInetInfo for a raw socket: proto 3 (IP), the bytes queued, address 0,
+ * local port = the IP protocol, state 1 (closed) before the open, 3 (opened) after. */
+int raw_info(struct raw_sock *s, struct inet_info *info)
+{
+    u32 zero;
+
+    zero = 0;
+    inet_bzero(info, 0x4c);
+    info->cid = (int)s;
+    info->proto = 3;
+    info->recv_queue_length = s->rcv_cc;
+    info->send_queue_length = 0;
+    inet_bcopy(&zero, info->local_adr, 4);
+    info->local_port = s->proto;
+    inet_bcopy(&zero, info->remote_adr, 4);
+    info->remote_port = 0;
+    switch (s->state) {
+    case 0:
+        info->state = 1;
+        break;
+    case 1:
+        info->state = 3;
+        break;
+    default:
+        info->state = 0;
+        break;
+    }
+    return 1;
+}
+
+/* NOT MATCHED: 6 words differ, only the order of two prologue instructions: retail saves s2
+ * and copies len (a3) into it first, here that pair comes third (u32 / int len, int / void
+ * ptr, u32 code and declaration orders tried). Everything after the prologue is identical. */
+/* @0x0ba50 raw_control: sceInetControl on a raw socket. GET_INFO (1): this socket, or with
+ * s == 0 every raw socket (0x4c bytes each; returns the count); GET_RCVBUF (14, len 4) and
+ * SET_RCVBUF (15, only before the open: -513; negative: -512; len not checked); the send
+ * buffer codes (12, 13) and every other code: -512. */
+int raw_control(struct raw_sock *s, int code, void *ptr, int len)
+{
+    int n, v;
+
+    /* Two tests: `code == 12 || code == 13` becomes one range test, a switch a jump table. */
+    if (code == 12)
+        return -512;
+    if (code == 13)
+        return -512;
+    if (code == 14) {
+        if (len != sizeof(int))
+            return -512;
+        *(int *)ptr = s->rcv_hiwat;
+        return 0;
+    }
+    if (code == 15) {
+        if (s->state != 0)
+            return -513;
+        n = *(int *)ptr;            /* n, not a variable of its own: decided by the bytes */
+        if (n < 0)
+            return -512;
+        s->rcv_hiwat = n;
+        return 0;
+    }
+    if (code != 1)
+        return -512;
+    if (s != 0) {
+        if (len < sizeof(struct inet_info))
+            return -512;
+        return raw_info(s, ptr);
+    }
+    n = 0;
+    for (s = raw_head; s != 0; s = s->next) {
+        if (len < sizeof(struct inet_info))
+            return -512;
+        v = raw_info(s, ptr);
+        if (v < 0)
+            return v;
+        n++;
+        ptr = (u8 *)ptr + 0x4c;
+        len -= 0x4c;
+    }
+    return n;
+}
+
+/* @0x0bb70 raw_poll: readable (sceINET_POLLIN) while anything is queued. */
+int raw_poll(struct raw_sock *s, int events)
+{
+    if ((events & 1) && s->rcv_cc > 0)
+        return 1;
+    return 0;
+}
+
+/* @0x0bb98 raw_nop: an empty entry of raw_ops. */
+void raw_nop(void)
+{
+}
+
 /* @0x0d944 netif_foreach: calls fn for every interface, with the lock held. */
 void netif_foreach(void (*fn)(struct netif *))
 {
@@ -1841,9 +2221,6 @@ static inline void put16_be(u8 *p, u16 v)
 /* Takes e out of a doubly linked list (head/tail globals). Written with GNU C's conditional
  * lvalue: retail loads both link fields before the test, which this gives (decided by the
  * bytes of tcb_free; the if/else form loads them in each branch). */
-#define UNLINK(e, head, tail) \
-    ((e)->next != 0 ? (e)->next->prev : (tail)) = (e)->prev; \
-    ((e)->prev != 0 ? (e)->prev->next : (head)) = (e)->next
 
 extern int tcp_ops[];                                       /* @0x1ac00 tcp_ops */
 int pmtu_table[] = { 65535, 65280, 32000, 17914, 9180, 8166, 4352, 2002, 1492, 1006, 508,
@@ -2361,7 +2738,10 @@ void tcp_persist(struct tcb *tp)
     tcp_output(tp, (tp->flags & 0x80) ? 0x10 : 0, tp->snd_nxt, tp->rcv_nxt, 1);
 }
 
-void sb_drop(struct pkt **q, u32 off, int len, u8 *dst, int x);  /* @0x0a0d4 sb_drop */
+/* sb_drop: takes up to len bytes off the front of a buffer chain, copying them to dst when
+ * given, ORs the buffers' flags into *flags and returns the bytes taken (arguments CORRECTED
+ * in the tenth pass from (q, off, len, dst, x), read from the code at 0x0a0d4). */
+int sb_drop(struct pkt **q, u8 *dst, int len, int *flags, int x);  /* @0x0a0d4 sb_drop */
 void tcp_send(struct tcb *tp);
 
 /* NOT MATCHED: 5 words differ, register allocation only: retail keeps the RTT sample in a0
@@ -3211,7 +3591,7 @@ again:
  * open, close, recv, send, abort, recvfrom (none), sendto (none), control, poll). ---- */
 
 int tcp_sendfin(struct tcb *tp, int *ms);                   /* @0x15ccc tcp_sendfin */
-int tcp_info(struct tcb *tp, int *info);                    /* @0x169c4 tcp_info */
+int tcp_info(struct tcb *tp, struct inet_info *info);       /* @0x169c4 tcp_info */
 
 /* NOT MATCHED: 53 words differ: the foreign-port test. Retail tests fport <= 0 and then
  * fport > 0xffff (signed) for an active socket and (u32)fport > 0xffff for a listening one,
@@ -3510,7 +3890,7 @@ int tcp_control(struct tcb *tp, int code, int *ptr, int len)
     if (tp != 0) {
         if ((u32)len < 0x4c)
             return -512;
-        return tcp_info(tp, ptr);
+        return tcp_info(tp, (struct inet_info *)ptr);
     }
     n = 0;
     for (tp = tcb_head; tp != 0; tp = tp->next) {
@@ -3518,7 +3898,7 @@ int tcp_control(struct tcb *tp, int code, int *ptr, int len)
 
         if (len <= 0)
             return -512;
-        r = tcp_info(tp, ptr);
+        r = tcp_info(tp, (struct inet_info *)ptr);
         if (r < 0)
             return r;
         ptr += 0x4c / 4;
@@ -3566,7 +3946,7 @@ struct udp_sock {
     struct udp_sock *next;      /* 0x04: list udp_head .. udp_tail */
     struct udp_sock *prev;      /* 0x08 */
     int state;                  /* 0x0c: 0 new, 1 created, 2 open */
-    int pad10;
+    int error;                  /* 0x10: set by udp_abort, returned by a waiting recv */
     u32 faddr;                  /* 0x14 */
     u32 laddr;                  /* 0x18 */
     u16 fport;                  /* 0x1c */
@@ -3943,8 +4323,10 @@ drop:
  * the data are copied into a buffer of their own and the headers chained in front (IP then
  * fragments, fact 25). Multicast loop-back: only when the sending socket itself has joined
  * the destination group, a complete UDP datagram (checksum included) is handed to udp_rcv
- * as if received on that interface. Returns the bytes sent. pflags is not used. */
-int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, int fport)
+ * as if received on that interface. Returns the bytes sent. pflags and ms are not used
+ * (ms: the seventh argument udp_send passes, tenth pass). */
+int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, int fport,
+               int ms)
 {
     struct netif *ifp;
     struct pkt *p, *c;
@@ -4099,4 +4481,776 @@ int inet_time(void)
     GetSystemTime(clk);
     SysClock2USec(clk, &sec, &usec);
     return sec * 1000 + (usec + 500) / 1000;
+}
+
+/* ---- The socket calls exported to other modules (sceInet*, exports 6-13), retail
+ * 0x0f30c-0x0fcd8 (tenth pass; names from Sony's inet.ilb, the rest are readings). Every
+ * export switches $gp to INET's own small-data base on entry and back to the caller's on
+ * the way out; C cannot name $gp, so that is the one asm statement each (GP_ENTER /
+ * GP_LEAVE). ---- */
+
+/* Sony's sceInetAddress_t: a reserved word, then 12 bytes of which the first 4 are the
+ * address, read as one 32-bit word in INET's own (host, little-endian) order. */
+struct inet_address {
+    int reserved;               /* 0x00: must be 0 */
+    u32 addr;                   /* 0x04 */
+    int pad[2];                 /* 0x08: must be 0 */
+};
+
+/* Sony's sceInetParam_t (sceInetCreate). */
+struct inet_param {
+    int type;                   /* 0x00: 0 DGRAM, 1 CONNECT, 2 LISTEN, 3 RAW */
+    int local_port;             /* 0x04 */
+    struct inet_address remote_addr;    /* 0x08 */
+    int remote_port;            /* 0x18 */
+    int reserved[9];            /* 0x1c: must be 0 */
+};
+
+/* The calls a socket's ops table holds (udp_ops, tcp_ops, raw_ops), after a magic word. */
+struct sock_ops {
+    int magic;                  /* 0x00: 0x496e6574 "Inet" (read as a word) */
+    int (*open)(void *s, int ms);                                       /* 0x04 */
+    int (*close)(void *s, int ms);                                      /* 0x08 */
+    int (*recv)(void *s, void *ptr, int count, int *pflags, int ms);    /* 0x0c */
+    int (*send)(void *s, void *ptr, int count, int *pflags, int ms);    /* 0x10 */
+    int (*abort)(void *s);                                              /* 0x14 */
+    int (*recvfrom)(void *s, void *ptr, int count, int *pflags, u32 *faddr, int *fport,
+                    int ms);                                            /* 0x18 */
+    int (*sendto)(void *s, void *ptr, int count, int *pflags, u32 faddr, int fport,
+                  int ms);                                              /* 0x1c */
+};
+
+#define INET_MAGIC 0x496e6574
+
+#define GP_ENTER(save) __asm__ volatile ("move %0,$gp\n\tla $gp,_gp" : "=r" (save))
+#define GP_LEAVE(save) __asm__ volatile ("move $gp,%0" : : "r" (save))
+
+/* [0] start, [1] end of the memory the socket records lie in (declared without a size:
+ * retail reaches it with lui, not through $gp). */
+extern char *sock_mem[];        /* @0x1abc0 sock_mem */
+
+int api_enter(void);                                        /* @0x0d2d4 api_enter */
+void api_leave(void);                                       /* @0x0d31c api_leave */
+int addr_check(struct inet_address *a);                     /* @0x0e080 addr_check */
+int resolver_abort(int cid);                                /* @0x0d114 resolver_abort */
+int tcp_create(int listen, int lport, u32 faddr, int fport);
+int udp_create(int unused, int lport, u32 faddr, u32 fport);
+
+/* The ops table of a connection id, 0 when cid is not a socket record (aligned, inside
+ * the socket memory, ops table with the magic word). */
+static inline struct sock_ops *cid_ops(int cid)
+{
+    struct sock_ops *ops = 0;
+
+    if ((cid & 3) == 0 && (char *)cid >= sock_mem[0] && (char *)cid < sock_mem[1]) {
+        ops = *(struct sock_ops **)cid;
+        if (*(u32 *)ops != INET_MAGIC)
+            ops = 0;
+    }
+    return ops;
+}
+
+static inline int any_nonzero(int *p, int *end)
+{
+    for (; p < end; p++)
+        if (*p != 0)
+            return 1;
+    return 0;
+}
+
+/* NOT MATCHED: 78 words differ, block order: retail places the -504 exit and the
+ * reserved-word loop's "found" exit right after the first test, here they come later;
+ * registers are retail's (if/else, !(a < b), gotos and a flag loop tried). */
+/* @0x0f30c sceInetCreate (export 6): -504 while INET's free memory is at a quarter of
+ * reasm_limit or below; -512 for a bad remote address (reserved words not 0) or reserved
+ * words not 0 or an unknown type. The address word goes to the protocol as it is. */
+int sceInetCreate(struct inet_param *param)
+{
+    int gp, ret;
+    struct inet_address *ra;
+
+    GP_ENTER(gp);
+    ra = &param->remote_addr;
+    if ((reasm_limit >> 2) >= mem_free) {
+        ret = -504;
+        goto out;
+    }
+    ret = -512;
+    if (addr_check(ra) != 0)
+        goto out;
+    ret = -512;
+    if (any_nonzero(param->reserved, &param->reserved[9]) != 0)
+        goto out;
+    ret = api_enter();
+    if (ret != 0)
+        goto out;
+    switch (param->type) {
+    case 1:
+    case 2:
+        ret = tcp_create(param->type == 2, param->local_port, ra->addr, param->remote_port);
+        break;
+    case 0:
+        ret = udp_create(0, param->local_port, ra->addr, param->remote_port);
+        break;
+    case 3:
+        ret = raw_create(0, param->local_port, ra->addr, param->remote_port);
+        break;
+    default:
+        ret = -512;
+        break;
+    }
+    api_leave();
+out:
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* NOT MATCHED: 11 words differ, register allocation in the connection-id check: retail holds the ops pointer in v1, the
+ * loaded magic word in a0 and the constant in v0, here a0 (a3), v0 and v1 (an inline function in
+ * four shapes, a macro, a constant-first and an unsigned compare tried). */
+/* @0x0f478 sceInetOpen (export 7): -512 not a socket, -513 no such call. */
+int sceInetOpen(int cid, int ms)
+{
+    int ret;
+    struct sock_ops *ops;
+    int gp;
+
+    GP_ENTER(gp);
+    ret = api_enter();
+    if (ret == 0) {
+        ops = cid_ops(cid);
+        ret = -512;
+        if (ops != 0) {
+            if (ops->open == 0)
+                ret = -513;
+            else
+                ret = ops->open((void *)cid, ms);
+        }
+        api_leave();
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* NOT MATCHED: 11 words differ, as sceInetOpen. */
+/* @0x0f560 sceInetClose (export 8) */
+int sceInetClose(int cid, int ms)
+{
+    int ret;
+    struct sock_ops *ops;
+    int gp;
+
+    GP_ENTER(gp);
+    ret = api_enter();
+    if (ret == 0) {
+        ops = cid_ops(cid);
+        ret = -512;
+        if (ops != 0) {
+            if (ops->close == 0)
+                ret = -513;
+            else
+                ret = ops->close((void *)cid, ms);
+        }
+        api_leave();
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* NOT MATCHED: 21 words differ: as sceInetOpen, and retail keeps ptr and count in s2/s3
+ * and the caller's $gp in s4, here s3/s4 and s2 (declaration orders tried). */
+/* @0x0f648 sceInetRecv (export 9): ptr 0 or count < 0: -512. */
+int sceInetRecv(int cid, void *ptr, int count, int *pflags, int ms)
+{
+    int ret;
+    struct sock_ops *ops;
+    int gp;
+
+    GP_ENTER(gp);
+    ret = -512;
+    if (ptr != 0 && count >= 0) {
+        ret = api_enter();
+        if (ret == 0) {
+            ops = cid_ops(cid);
+            ret = -512;
+            if (ops != 0) {
+                if (ops->recv == 0)
+                    ret = -513;
+                else
+                    ret = ops->recv((void *)cid, ptr, count, pflags, ms);
+            }
+            api_leave();
+        }
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* NOT MATCHED: 10 words differ, as sceInetOpen. */
+/* @0x0f774 sceInetRecvFrom (export 12): the sender's address (whole sceInetAddress cleared,
+ * then the address word) and port are stored even when the call failed. */
+int sceInetRecvFrom(int cid, void *ptr, int count, int *pflags, struct inet_address *addr,
+                    int *pport, int ms)
+{
+    int ret;
+    struct sock_ops *ops;
+    int gp;
+    u32 faddr;
+    int fport;
+
+    GP_ENTER(gp);
+    ret = -512;
+    if (ptr != 0 && count >= 0) {
+        ret = api_enter();
+        if (ret == 0) {
+            ops = cid_ops(cid);
+            ret = -512;
+            if (ops != 0) {
+                if (ops->recvfrom == 0)
+                    ret = -513;
+                else {
+                    ret = ops->recvfrom((void *)cid, ptr, count, pflags, &faddr, &fport, ms);
+                    if (addr != 0) {
+                        inet_bzero(addr, 16);
+                        inet_bcopy(&faddr, &addr->addr, 4);
+                    }
+                    if (pport != 0)
+                        *pport = fport;
+                }
+            }
+            api_leave();
+        }
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* NOT MATCHED: 21 words differ, as sceInetRecv. */
+/* @0x0f8fc sceInetSend (export 10): -504 while INET's free memory is at its reserve. */
+int sceInetSend(int cid, void *ptr, int count, int *pflags, int ms)
+{
+    int ret;
+    struct sock_ops *ops;
+    int gp;
+
+    GP_ENTER(gp);
+    ret = -512;
+    if (ptr != 0 && count >= 0) {
+        ret = -504;
+        if (mem_free > mem_reserve) {
+            ret = api_enter();
+            if (ret == 0) {
+                ops = cid_ops(cid);
+                ret = -512;
+                if (ops != 0) {
+                    if (ops->send == 0)
+                        ret = -513;
+                    else
+                        ret = ops->send((void *)cid, ptr, count, pflags, ms);
+                }
+                api_leave();
+            }
+        }
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* NOT MATCHED: 18 words differ: as sceInetRecv (ptr in s3 and $gp in s4 in retail), and
+ * retail moves the ops pointer into s0 in a delay slot. */
+/* @0x0fa40 sceInetSendTo (export 13). RETAIL SLIP: a port above 65535 returns -506 at once,
+ * without api_leave and without restoring the caller's $gp. */
+int sceInetSendTo(int cid, void *ptr, int count, int *pflags, struct inet_address *addr,
+                  u32 port, int ms)
+{
+    int ret;
+    struct sock_ops *ops;
+    int gp;
+    u32 faddr;
+
+    GP_ENTER(gp);
+    ret = -512;
+    if (ptr != 0 && count >= 0) {
+        ret = -504;
+        if (mem_free > mem_reserve) {
+            ret = api_enter();
+            if (ret == 0) {
+                ops = cid_ops(cid);
+                if (ops == 0)
+                    ret = -512;
+                else if (ops->sendto == 0)
+                    ret = -513;
+                else if (addr_check(addr) != 0)
+                    ret = -512;
+                else {
+                    if (port > 0xffff)
+                        return -506;
+                    inet_bcopy(&addr->addr, &faddr, 4);
+                    ret = ops->sendto((void *)cid, ptr, count, pflags, faddr, port, ms);
+                }
+                api_leave();
+            }
+        }
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* NOT MATCHED: 11 words differ, as sceInetOpen. */
+/* @0x0fbe0 sceInetAbort (export 11): flags "RSLV" (0x52534c56) aborts a name lookup of that
+ * id instead (resolver_abort). */
+int sceInetAbort(int cid, int flags)
+{
+    int ret;
+    struct sock_ops *ops;
+    int gp;
+
+    GP_ENTER(gp);
+    ret = api_enter();
+    if (ret == 0) {
+        if (flags == 0x52534c56)
+            ret = resolver_abort(cid);
+        else {
+            ops = cid_ops(cid);
+            ret = -512;
+            if (ops != 0) {
+                ret = -513;
+                if (ops->abort != 0)
+                    ret = ops->abort((void *)cid);
+            }
+        }
+        api_leave();
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* ---- UDP socket calls after sendto (udp_ops), retail 0x18bb8-0x19074 (tenth pass; names
+ * are readings). The same shapes as the raw socket's. ---- */
+
+int mopt_control(struct ip_memb **memb, struct ip_mopt *m, int code, void *ptr, int len);
+                                                            /* @0x08d28 mopt_control */
+
+/* @0x18bb8 udp_send: Send on a connected UDP socket: udp_sendto to its foreign address and
+ * port. */
+int udp_send(struct udp_sock *u, u8 *ptr, int count, int *pflags, int ms)
+{
+    return udp_sendto(u, ptr, count, pflags, u->faddr, u->fport, ms);
+}
+
+/* NOT MATCHED: 35 words differ, register allocation only: retail keeps u in s1, q in s2,
+ * pfaddr in s6 and pflags in s7; here u/q and pfaddr/pflags are swapped (declaration
+ * orders tried; raw_recv has the same kind of swap). */
+/* @0x18bec udp_recvfrom: waits (ms) for a datagram, then copies at most count bytes of it
+ * and DROPS THE REST; one datagram per call; count <= 0 returns 0 at once. Stores flags 0,
+ * the sender's address and port where asked. Returns the bytes copied (0 with ptr == 0),
+ * the wait's error or the error set by udp_abort. RETAIL SLIP: rcv_cc goes down by the bytes
+ * copied, not by the datagram's length (udp_recv_one resets it when it overflows with an
+ * empty queue). */
+int udp_recvfrom(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 *pfaddr,
+                 int *pfport, int ms)
+{
+    struct udpq *q;
+    struct pkt *p;
+    int n, len;
+
+    if (u->state != 2)
+        return -508;
+    if (count <= 0)
+        return 0;
+    n = 0;
+    u->error = 0;
+    while ((q = u->queue) == 0) {
+        n = wchan_wait(u->wchan, &ms);
+        if (n < 0)
+            return n;
+        n = u->error;
+        if (n != 0)
+            return n;
+    }
+    if (n != 0 || q == 0)
+        return n;
+    p = q->pkt;
+    if ((u->queue = q->next) != 0)
+        q->next->prev = 0;
+    else
+        u->queue_tail = 0;
+    len = PKT_LEN(p);
+    n = 0;
+    if (ptr != 0) {
+        n = count;
+        if (n > 0) {
+            if (len < n)
+                n = len;
+            inet_bcopy(p->rp, ptr, n);
+        }
+    }
+    u->rcv_cc -= n;
+    if (pflags != 0)
+        *pflags = 0;
+    if (pfaddr != 0)
+        *pfaddr = q->src;
+    if (pfport != 0)
+        *pfport = q->sport;
+    pkt_free(p);
+    inet_free(q);
+    return n;
+}
+
+/* @0x18d88 udp_recv: udp_recvfrom without the sender. */
+int udp_recv(struct udp_sock *u, u8 *ptr, int count, int *pflags, int ms)
+{
+    return udp_recvfrom(u, ptr, count, pflags, 0, 0, ms);
+}
+
+/* @0x18db4 udp_abort: an open socket's waiting udp_recvfrom returns err. */
+int udp_abort(struct udp_sock *u, int err)
+{
+    int ret = 0;
+
+    if (u != 0) {
+        if (u->state == 2)
+            u->error = err;
+        wchan_wakeup(u->wchan);
+        sock_poll();
+    } else
+        ret = -508;
+    return ret;
+}
+
+/* @0x18e0c udp_cancel: udp_abort with -501 (sceINETE_ABORT). */
+int udp_cancel(struct udp_sock *u)
+{
+    return udp_abort(u, -501);
+}
+
+/* @0x18e2c udp_info: sceInetInfo for a UDP socket: proto 2, the bytes queued, the local and
+ * foreign address and port, state 1 (closed) when new, 2 (created), 3 (opened). */
+int udp_info(struct udp_sock *u, struct inet_info *info)
+{
+    inet_bzero(info, 0x4c);
+    info->cid = (int)u;
+    info->proto = 2;
+    info->recv_queue_length = u->rcv_cc;
+    info->send_queue_length = 0;
+    inet_bcopy(&u->laddr, info->local_adr, 4);
+    info->local_port = u->lport;
+    inet_bcopy(&u->faddr, info->remote_adr, 4);
+    info->remote_port = u->fport;
+    switch (u->state) {
+    case 0:
+        info->state = 1;
+        break;
+    case 1:
+        info->state = 2;
+        break;
+    case 2:
+        info->state = 3;
+        break;
+    default:
+        info->state = 0;
+        break;
+    }
+    return 1;
+}
+
+/* NOT MATCHED: 7 words differ, only the prologue order: retail copies len (a3) into s2
+ * before u (a0) into s0, as in raw_control (a K&R definition and `register len` tried). */
+/* @0x18f08 udp_control: sceInetControl on a UDP socket. GET_INFO (1): this socket, or with
+ * u == 0 every UDP socket (returns the count; RETAIL SLIP: for the list only len > 0 is
+ * checked before each 0x4c-byte record); GET_RCVBUF (14, len 4); SET_RCVBUF (15) only while
+ * created, not yet open (-513); the send buffer codes (12, 13): -512; every other code goes
+ * to the multicast options (mopt_control). */
+int udp_control(struct udp_sock *u, int code, void *ptr, int len)
+{
+    int n, v;
+
+    /* Two tests: `code == 12 || code == 13` becomes one range test. */
+    if (code == 12)
+        return -512;
+    if (code == 13)
+        return -512;
+    if (code == 14) {
+        if (len != sizeof(int))
+            return -512;
+        *(int *)ptr = u->rcv_hiwat;
+        return 0;
+    }
+    if (code == 15) {
+        if (u->state != 1)
+            return -513;
+        n = *(int *)ptr;
+        if (n < 0)
+            return -512;
+        u->rcv_hiwat = n;
+        return 0;
+    }
+    if (code != 1) {
+        if (u == 0)
+            return -512;
+        return mopt_control(&u->mopt.memb, &u->mopt, code, ptr, len);
+    }
+    if (u != 0) {
+        if (len < sizeof(struct inet_info))
+            return -512;
+        return udp_info(u, ptr);
+    }
+    n = 0;
+    for (u = udp_head; u != 0; u = u->next) {
+        if (len <= 0)
+            return -512;
+        v = udp_info(u, ptr);
+        if (v < 0)
+            return v;
+        n++;
+        ptr = (u8 *)ptr + 0x4c;
+        len -= 0x4c;
+    }
+    return n;
+}
+
+/* @0x1904c udp_poll: readable (sceINET_POLLIN) while anything is queued. */
+int udp_poll(struct udp_sock *u, int events)
+{
+    if ((events & 1) && u->rcv_cc > 0)
+        return 1;
+    return 0;
+}
+
+/* @0x19074 udp_nop: an empty entry of udp_ops. */
+void udp_nop(void)
+{
+}
+
+/* ---- TCP socket information and poll, retail 0x169c4 and 0x16d6c-0x16f5c (tenth pass;
+ * names are readings). ---- */
+
+/* @0x169c4 tcp_info: sceInetInfo for a TCP control block: proto 1; receive queue = bytes
+ * held; send queue = bytes not sent + bytes not acknowledged; addresses and ports; state
+ * = TCP state + 1, except state 0 (closed) = 1 and listen (1) = 4 (Sony's
+ * sceINETI_STATE_* numbers). */
+int tcp_info(struct tcb *tp, struct inet_info *info)
+{
+    inet_bzero(info, 0x4c);
+    info->cid = (int)tp;
+    info->proto = 1;
+    info->recv_queue_length = tp->rcv.cc;
+    info->send_queue_length = tp->snd.cc + tp->snd.extra;
+    inet_bcopy(&tp->laddr, info->local_adr, 4);
+    info->local_port = tp->lport;
+    inet_bcopy(&tp->faddr, info->remote_adr, 4);
+    info->remote_port = tp->fport;
+    switch (tp->state) {
+    case 0:
+        info->state = 1;
+        break;
+    case 1:
+        info->state = 4;
+        break;
+    case 2:
+        info->state = 5;
+        break;
+    case 3:
+        info->state = 6;
+        break;
+    case 4:
+        info->state = 7;
+        break;
+    case 5:
+        info->state = 8;
+        break;
+    case 6:
+        info->state = 9;
+        break;
+    case 7:
+        info->state = 10;
+        break;
+    case 8:
+        info->state = 11;
+        break;
+    case 9:
+        info->state = 12;
+        break;
+    case 10:
+        info->state = 13;
+        break;
+    default:
+        info->state = 0;
+        break;
+    }
+    return 1;
+}
+
+/* @0x16d6c tcp_poll: sceInetPoll's events for a TCP socket. POLLIN (1): data held, flag
+ * 0x100000 (cleared here once reported), state 0 or a state from 7 on; POLLPRI (2): urgent
+ * data held; POLLOUT (4): state 4 or 7 with room in the send buffer; POLLFIN (0x200):
+ * nothing queued to send, or a state other than 3, 4 and 7; POLLCLS (0x400): states 0, 1, 2
+ * and 10. */
+int tcp_poll(struct tcb *tp, int events)
+{
+    struct tcb *t;              /* a copy of the argument: decided by the bytes (registers) */
+    int r = 0;
+
+    t = tp;
+
+    if (events & 1) {
+        if (t->rcv.cc > 0 || (t->flags & 0x100000) || t->state == 0 || t->state >= 7) {
+            r |= 1;
+            t->flags &= ~0x100000;
+        }
+    }
+    if ((events & 2) && t->rcv.extra > 0)
+        r |= 2;
+    if ((events & 4) && (t->state == 4 || t->state == 7)
+        && t->snd.cc + t->snd.extra < t->snd.hiwat)
+        r |= 4;
+    if ((events & 0x200)
+        && (t->snd.head == 0 || !(t->state == 3 || t->state == 4 || t->state == 7)))
+        r |= 0x200;
+    if ((events & 0x400)
+        && (t->state == 1 || t->state == 2 || t->state == 10 || t->state == 0))
+        r |= 0x400;
+    return r;
+}
+
+/* @0x16eb4 tcp_ifdown: every control block on interface ifp loses its route and interface
+ * and gets error -503 (sceINETE_LINK_DOWN); one in time-wait (10) is freed, the others go to
+ * state 0 and their sleepers are woken. */
+void tcp_ifdown(struct netif *ifp)
+{
+    struct tcb *tp, *next;
+
+    for (tp = tcb_head; tp != 0; tp = next) {
+        next = tp->next;
+        if (ifp != tp->ifp)
+            continue;
+        tcp_route_free(tp->route);
+        tp->ifp = 0;
+        tp->error = -503;
+        if (tp->state != 10) {
+            tp->state = 0;
+            wchan_wakeup(tp->wchan);
+            sock_poll();
+        } else
+            tcb_free(tp);
+    }
+}
+
+/* NOT MATCHED: 31 words differ, register allocation only: retail keeps n in s3, left in s2,
+ * took in s4 and p in s5; here n s2, left s3, took s5, p s4 (declaration orders tried). The
+ * logic was read instruction for instruction (block order is retail's). */
+/* @0x16598 tcp_recv: Recv on a TCP socket (tcp_ops). Copies up to count bytes from the
+ * receive buffer, waiting (ms) while it is empty; returns as soon as something was copied
+ * and the buffer ran dry. States 1-3 wait for the connection; state 0 (or no block): -508,
+ * or the block's error; states from 8 on: -509. Urgent data (urgq) take precedence: bytes
+ * already copied in this call are put back at the front of the receive buffer first, and
+ * the urgent bytes are copied to the start of ptr (flag URG). Taking data sends a window
+ * update (flag 0x8000, tcp_send) unless a FIN arrived (flag 0x100). Flags out: URG (2), FIN
+ * (4: FIN arrived and nothing left), TIM (8: the wait timed out, -500); the call returns the
+ * bytes copied for 0 or -500, else the error; -501 (aborted) returns at once, flags unset. */
+int tcp_recv(struct tcb *tp, u8 *ptr, int count, int *pflags, int ms)
+{
+    int n, took, ret, left, flags, first, len, k, f;
+    struct pkt *q;
+    u8 *p;
+
+    n = 0;
+    took = 0;
+    p = ptr;
+    left = count;
+    flags = 0;
+    if (tp != 0)
+        tp->error = 0;
+    first = 1;
+again:
+    if (tp == 0 || tp->state == 0) {
+        ret = -508;
+        if (tp != 0 && tp->error != 0)
+            ret = tp->error;
+        goto out;
+    }
+    ret = tp->error;
+    if (ret != 0)
+        goto out;
+    if (tp->state <= 0)
+        goto closing;
+    if (tp->state < 4)
+        goto wait;
+    if (tp->state >= 8)
+        goto closing;
+    if (tp->urgq != 0) {
+        if (n > 0) {
+            q = pkt_alloc(ptr, n);
+            if (q != 0) {
+                q->field0c = flags;
+                if ((q->next = tp->rcv.head) != 0)
+                    q->next->prev = q;
+                else
+                    tp->rcv.tail = q;
+                q->prev = 0;
+                tp->rcv.head = q;
+                tp->rcv.cc += n;
+            }
+        }
+        n = sb_drop(&tp->urgq, ptr, count, &flags, 1);
+        tp->rcv.extra -= n;
+        flags |= 0x20;
+        goto done;
+    }
+    /* A goto loop: retail's test stays at the top (a while loop is rotated). */
+copy:
+    if (left <= 0 || (flags & 8))
+        goto done;
+    if (tp->rcv.cc == 0) {
+        if (tp->flags & 0x100)
+            goto done;
+        if (took) {
+            tp->flags |= 0x8000;
+            tcp_send(tp);
+            took = 0;
+        }
+        if (first && n > 0)
+            goto out;
+    wait:
+        ret = wchan_wait(tp->wchan, &ms);
+        if (ret < 0)
+            goto out;
+        goto again;
+    }
+    len = tp->rcv.cc;
+    if (left < len)
+        len = left;
+    k = sb_drop(&tp->rcv.head, p, len, &flags, 0);
+    p += k;
+    n += k;
+    left -= k;
+    tp->rcv.cc -= k;
+    took = 1;
+    goto copy;
+closing:
+    ret = -509;
+    goto out;
+done:
+    if (took && !(tp->flags & 0x100)) {
+        tp->flags |= 0x8000;
+        tcp_send(tp);
+    }
+out:
+    if (ret == -501)
+        return ret;
+    if (tp != 0)
+        tp->t_user = 0;
+    if (pflags != 0) {
+        f = ((u32)flags >> 4) & 2;
+        if (tp != 0 && (tp->flags & 0x100) && tp->rcv.cc == 0)
+            f |= 4;
+        if (ret == -500)
+            f |= 8;
+        if (ret == -501)
+            f |= 0x20;
+        *pflags = f;
+    }
+    if (ret == 0 || ret == -500)
+        return n;
+    return ret;
 }

@@ -1,6 +1,10 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-21, thirty-fifth pass (SYSCLIB and SIFCMD hand-written, both
+Last updated: 2026-12-21, thirty-sixth pass (FILEIO hand-written, checked linked and added
+to `verify_all.sh`: FILEIO 50 of 52; RPC fact 86 new (FILEIO's services, function numbers
+and packet layouts); `link_module.py` changed once (jump-table address loaded with `la`),
+the twenty-four earlier counts unchanged; LOADCORE, MODLOAD, THREADMAN not started; see
+"Thirty-sixth pass"). Thirty-fifth pass (SYSCLIB and SIFCMD hand-written, both
 checked linked and added to `verify_all.sh`: SYSCLIB 41 of 47, SIFCMD 43 of 48; RPC facts
 83-85 new (SIFCMD's command layer and packets, SIFCMD's RPC layer, SYSCLIB); the
 twenty-two earlier counts unchanged; FILEIO, LOADCORE, MODLOAD, THREADMAN not started
@@ -427,7 +431,7 @@ hand-written source.
 | THREADMAN | Multi_Thread_Manager | 139 | 0 | 0 | 16 | 123 |
 | IOMAN | IO/File_Manager (IOPRP280 = DNAS280) | 45 | 42 (matched linked) | 3 | see note | see note |
 | MODLOAD | Moldule_File_loader | 69 | 0 | 0 | 18 | 51 |
-| FILEIO | FILEIO_service | 52 | 0 | 0 | 3 | 49 |
+| FILEIO | FILEIO_service (IOPRP280 = DNAS280) | 52 | 50 (matched linked) | 2 | see note | see note |
 | LOADFILE | LoadModuleByEE (IOPRP280 = DNAS280) | 32 | 32 (matched linked) | 0 | see note | see note |
 | TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 29 (matched linked) | 2 | see note | see note |
 | ROMDRV | ROM_file_driver (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
@@ -2628,6 +2632,87 @@ except EESYNC):
     0, width, precision, '*'; h l L accepted (h only matters for %n); no floating point;
     %p is plain lower-case hex without "0x"; "(null)" for a NULL %s [unmatched C, a
     reading]. `sprintf` stores the terminator on prnt's end call.
+86. **FILEIO** [thirty-sixth pass; matched linked except `func_00328` (buffer release) and
+    `func_00744` (read), which are unmatched C: their lines are marked; the same module in
+    IOPRP280 and DNAS280; field names are ours, offsets from the code].
+    - Module start: not started when boot mode 3 has bit 0 (" No SIF service(fileio)") or
+      bit 1 (" No FILEIO service"). Starts two threads (attr 0x2000000, priority 0x60):
+      the file service (stack 0x1000) and the IOP heap service (stack 0x800). The IOP
+      information service (server 0x80000007; function 1 = boot mode 6's first half word
+      with bits 0-1 cleared, 0x800 without one) is in the module, but nothing starts its
+      thread, so that server is never registered [disassembly: nothing refers to 0x25f0].
+    - **File service, server 0x80000001**, receive buffer 0xc40 bytes; every call gets a
+      16-byte RPC answer: word 0 = 1 when the request was taken, 0 when not (no free
+      thread slot of 32, no 0xc40-byte message, no mailbox or thread). The real result
+      comes later, asynchronously, as SIF command **0x80000011**, whose extra data (the
+      reply) is DMAed into one of two EE reply buffers used in turn; the 16-byte command
+      packet's opt word (+0xc) is the index (0 or 1) of the buffer used. Sends are
+      serialised by a semaphore and retried every 2 ms while the SIF refuses; the sender
+      waits for the DMA.
+    - Function **0xff**: a request of 8 bytes gives the two EE reply buffer addresses, any
+      other size its first word for both. Answer {0x30303832 ("2800"), 2}. Until it is
+      called both addresses are 0.
+    - Every request starts with three words that the reply carries back as words 0, 2 and
+      3; reply word 1 = the function number, word 4 = the result, then function-specific
+      words (what the EE keeps in the three words is not visible from the IOP).
+    - Function numbers and request layouts (offsets in the request): 0 open (+0xc flags,
+      +0x10 mode, +0x14 name 0x400 bytes, +0x414 the EE's descriptor number); 1 close (+0xc
+      fd, +0x10 EE descriptor); 2 read (+0xc fd, +0x10 EE buffer, +0x14 size, +0x1c EE
+      descriptor); 3 write (+0xc fd, +0x10 EE buffer, +0x14 size, +0x18 head bytes, +0x1c
+      head data, at most 16 bytes, +0x2c EE descriptor); 4 lseek (+0xc fd, +0x10 offset,
+      +0x14 whence, +0x18 EE descriptor); 5 ioctl (+0xc fd, +0x10 cmd, +0x14 argument 0x400
+      bytes, +0x414 and +0x418 copied to reply words 5 and 6, +0x41c argument length, 0 =
+      none); 6 remove (+0xc name); 7 mkdir (+0xc mode, +0x10 name); 8 rmdir; 9 dopen; 10
+      dclose (+0xc fd); 11 dread (+0xc fd, +0x10 EE address, copied to reply word 5); 12
+      getstat (+0xc EE address to reply word 5, +0x10 name); 13 chstat (+0xc mask, +0x10
+      stat 0x40 bytes, +0x50 name); 14 format (+0xc device, +0x40c block device, +0x80c
+      argument, +0xc0c argument length); 15 AddDrv (the word at +0xc is passed as the
+      device pointer); 16 DelDrv (+0xc name); 17 rename (+0xc, +0x40c); 18 chdir; 19 sync
+      (+0x10 flag, +0x14 name); 20 mount (+0xc fs name, +0x40c device, +0x80c argument,
+      +0xc0c flag, +0xc10 argument length); 21 umount; 22 lseek64 (+0xc fd, +0x10 64-bit
+      offset, +0x18 whence, +0x1c EE descriptor); 23 devctl (+0xc name, +0x40c argument,
+      +0x80c cmd, +0x810 argument length, +0x814 / +0x818 to reply words 5 / 6, +0x818 =
+      output size); 24 symlink (+0xc, +0x40c); 25 readlink (+0xc size, +0x10 EE address,
+      +0x14 name); 26 ioctl2 (as ioctl; +0x418 = output size). Other numbers: answer 0 and
+      "sce_fileio: unrecognized code %x".
+    - Threads: open (0) creates a mailbox and a thread (stack 0x1800, priority 0x60 from
+      the data word at 0x2d88) that opens the file, replies, and then serves that file's
+      close / read / write / lseek / lseek64 messages in order until close; the mailbox is
+      found through the EE descriptor number the request carries (a 32-entry table, no
+      range check), so the calls on one file are serialised. A failed open ends that
+      thread (the reply has the error). Every other function (5-26 except 22) runs in a
+      thread of its own, so these can complete in any order. Finished threads are deleted
+      when a later request looks for a free slot.
+    - Replies: 32 bytes for most (words 5-7 zero); 0x15c for dread / getstat (word 5 = the
+      EE address from the request, the io_dirent / io_stat at +0x18); 0x41c for ioctl,
+      ioctl2, devctl, readlink (words 5-6 from the request, data at +0x1c; for ioctl the
+      data area is NOT filled: ioctl's output does not reach the EE); lseek64: the 64-bit
+      result in words 4-5; read: 0xa4 bytes (below).
+    - Read [unmatched C]: below 64 bytes everything is read into the reply (head). Else the
+      bytes before the EE buffer's first 64-byte boundary (head) and after its last one
+      (tail) travel in the reply (+0x14 head size, +0x18 tail size, +0x1c head EE address
+      = the buffer, +0x20 tail EE address, +0x24 head 64 bytes, +0x64 tail 64 bytes); the
+      middle goes by SIF DMA in pieces of the r/w buffer's size (16 KB, halved up to seven
+      times if memory is short), each piece waiting for the previous DMA. A short read ends
+      the transfer: of a middle piece its 64-byte multiple is DMAed and the rest becomes
+      the tail. Result = bytes read, or the error if the last read failed; -12 when no
+      buffer could be had ("Error:Cannot alloc r/w buffer"). The EE copies head and tail
+      itself; the DMA of the middle is queued before the reply is sent.
+    - Write [matched]: the request's head bytes are written first, then the rest is pulled
+      from the EE with `sceSifGetOtherData` (retried every 2 ms) and written in buffer-sized
+      pieces; a short write stops; result = bytes written, or the error.
+    - Buffers [`func_00100` matched, `func_00328` unmatched]: at most 4 at once (callers
+      wait on event flag bit 1); the first one allocated is kept for good and reused.
+    - Power-off [matched]: a thread asks CDVDMAN for its power-off event flag (devctl
+      0x4391 on "cdrom0:", retried every 128 ms) and for every event bit 0x10 sends SIF
+      command **0x80000013** (16-byte packet, no data) to the EE.
+    - **IOP heap service, server 0x80000003** [matched], receive buffer 0x100 bytes,
+      answer word 0: 1 AllocSysMemory(0, size, 0); 2 FreeSysMemory(addr) -> its result;
+      3 load a whole file (+0 IOP address, +4 path) -> 0, -1 (open failed), -2 (short
+      read); 4 AllocSysMemory(+4 mode, +0 size, +8 address); 5 QueryMemSize; 6
+      QueryMaxFreeMemSize; 7 QueryTotalFreeMemSize; 8 QueryBlockTopAddress(+0); 9
+      QueryBlockSize(+0); others print "sce_iopmem: unrecognized code %x" and answer what
+      the last call left there.
 
 ### Where the twentieth pass stopped
 
@@ -3987,6 +4072,99 @@ service (99/11/03)" and "iop infomation service (00/02/29)" (sic), and it has an
   (`*.d`, `sc.txt`, `fc.txt` with relocation lines removed), `prnt.diff`, `v0.log` and
   the final `verify.log`. The variant copies in `build/iop_drivers/tmp/t35/` were deleted.
 
+## Thirty-sixth pass (21 December, evening)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch36/v0.log`, before any
+change): exactly the twenty-four handed-over counts. Snapshot before the first edit:
+`drivers-20261221-2019.zip`. The session's server restarted once during FILEIO; on resuming,
+`fileio.c` was checked (complete, the first round of edits in it, no job running) and work
+went on. Work order item 1: FILEIO written, checked linked and added to `verify_all.sh`.
+The pass stopped there because the session had grown long; LOADCORE, MODLOAD and
+THREADMAN were not started. Final rerun: `build/iop_drivers/scratch36/verify.log`.
+
+| Module (folder) | Source | Matched linked | Not matched |
+|---|---|---|---|
+| FILEIO (`FILEIO`) | `fileio.c` | 50 of 52 | `func_00328` (buffer release, 260 against 268 bytes: retail tests the loop entry with FreeSysMemory's result register), `func_00744` (read, 856 against 852 bytes: register and stack-slot use) |
+
+- **Toolchain**: as the other Sony kernel modules: IOP GCC 2.8.1 `cc1 -O2 -G0`, no
+  `-msoft-float`, `iop-as -g` (the defaults). IOPRP280 and DNAS280 carry the same FILEIO
+  (the thirty-second pass compared the hashes).
+- **Retail was linked from three object files** (code gaps at 0x2054 and 0x254c, .rodata
+  restarting at 16-byte boundaries 0x2c90 and 0x2d10): the file service, the IOP heap
+  service, the IOP information service. One source file here (strings are checked at
+  retail's addresses, as for LOADFILE).
+- **The 8-byte `.sbss`** is `ee_buffers` (the EE's two reply buffers), an uninitialised
+  global (`.comm`) as in IOMAN; `fd_mbx` (128 bytes) is the other common symbol and lies
+  after `.bss` (0x3d40). Placed by `@0x` notes; no tool change needed for them.
+- **ioman exports 25-34** have no names in `iop_drivers/tools/imports.json`, so their stub
+  names are `ioman_25` ... `ioman_34`; `fileio.c` keeps the ps2sdk names through
+  `#define io_rename ioman_25` and so on, placed before the prototypes (placed after
+  them, the calls lost their prototypes and lseek64 stopped matching).
+- **What decided matches** (IOP GCC 2.8.1), in the order found:
+  - module start: one `fail: return 1;` label after the second printf that every failure
+    jumps to (with separate returns the compiler keeps three return-1 blocks);
+  - every 32-byte reply: the three zero words stored last to first (`unused[2]`, `[1]`,
+    `[0]`); lseek64's two the same way;
+  - `cb_index` volatile (retail reads it twice, for the packet's opt word and the buffer
+    index); `ee_buffers` volatile with `ee_buffers[0] = ee_buffers[1] = data[0]` (retail
+    reads [1] back after storing it); the 0xff answer's result word written before the
+    extra word;
+  - ioctl, ioctl2, devctl: two calls in an if / else (argument present or not), which the
+    compiler merges into one call with the argument loads in each branch;
+  - open, close, write: the parameter copied into a local first (`req = arg`; retail
+    moves a0 twice and prints from the first copy);
+  - the open file's thread: `ReceiveMbx(&p, mbx); m = p;` (m in a register, as retail;
+    receiving into `&m` keeps it in memory);
+  - the RPC function: `for (i = 0, slot = -1; ...)`; one `ret: return &file_result;`
+    after the SendMbx test, which the thread-start success and the thread-table failure
+    jump to; in the mailbox path `m->mbx = fd_mbx[fds]` before the priority and fno
+    stores; the routing as a switch with cases 0, 1-4 and 22 and a default (the
+    compiler's decision tree is retail's), the EE descriptor offset as an if chain;
+  - heap load: `r = fsize != io_read(...) ? -2 : 0;` (r set after the read; an if / else
+    after a separate read result gives the same bytes).
+- **Readings that are choices**: all structure, field and data names are ours; only the
+  import names are ps2sdk's. The request words 0-2 are called ee0-ee2 because the IOP only
+  echoes them. `rw_buffers[10]` is the size of the gap before `file_result` (only
+  `buffer_max` = 4 entries are used).
+
+### Facts established (see "RPC facts for the port", 86)
+
+Fact 86 new: FILEIO's file service (server 0x80000001: every function number and request
+layout, the 16-byte answer, the asynchronous reply by SIF command 0x80000011 into two EE
+buffers, the read and write transfer rules, the per-file thread and mailbox, ioctl's output
+not returned), the power-off notice (SIF command 0x80000013), the IOP heap service (server
+0x80000003), and that the IOP information service (0x80000007) is never started.
+
+### Corrections
+
+- No correction to an earlier pass's reading. The thirty-fifth pass's note that FILEIO has
+  three services stands, with the addition that the third (information) is never started.
+
+### Not started this pass
+
+LOADCORE, MODLOAD, THREADMAN (work order item 1; listings `scratch35/loadcore.d`,
+`modload.d`, `threadman.d`); work order items 2 and 3 (no bounded tries this pass); the
+"Kernel modules summary" (the boot kernel set is not complete yet).
+
+### Housekeeping
+
+- **Shared tool changed**: `iop_drivers/tools/link_module.py`: a jump table whose address
+  the code loads once into a register (`la $18,$L28`, hoisted out of FILEIO `func_017D8`'s
+  loop) is now placed at retail's address (before: "jump table ... not placed", one word
+  different). Before the change `scratch36/v0.log`, after it `scratch36/v1.log` and the
+  final `verify.log`: the twenty-four earlier counts are unchanged. The old file is kept as
+  `scratch36/link_module.orig.py`. Network agent: copies of the link tool you use may want
+  the same lines.
+- `build/iop_audio/scratch/verify_all.sh` gained one line (FILEIO) after the SIFCMD line.
+- Snapshots: `drivers-20261221-2019.zip` (before the first edit), `-2045`, and a final one.
+- Scratch `build/iop_drivers/scratch36/`: `bg.sh`, `t.sh`, `r.sh`, `v.sh` (the
+  thirty-fifth pass's, pointed at scratch36 / `tmp/t36`), `cmp.py` (compacts an
+  `iop-objdump -dr` listing: relocations folded in, calls to import stubs named
+  `library_N`), `fileio.txt` (FILEIO's compacted listing), the edit specs (`a*`, `b*`
+  variants tried; `m*` applied to `fileio.c`; `t1` the tool change; `st1` this status
+  update), `f1.log`, `lk1.log`, `v0.log`, `v1.log`, `verify.log`. The variant copies in
+  `build/iop_drivers/tmp/t36/` were deleted.
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -4035,6 +4213,17 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-sixth pass (`build/iop_drivers/scratch36/verify.log`): the
+twenty-four of the thirty-fifth pass unchanged (below) and new: FILEIO **50/52**. Next, in
+order:
+1. The rest of work order item 1: LOADCORE (53), MODLOAD (69), THREADMAN (139); listings
+   in `scratch35/*.d` (`scratch36/cmp.py` makes them readable); then the "Kernel modules
+   summary".
+2. Bounded tries: FILEIO `func_00328` (the loop-entry test on FreeSysMemory's result) and
+   `func_00744` (register and stack-slot allocation: try fewer locals, the fd and the
+   head address as separate variables); then the thirty-fifth pass's list below.
+3. Work order item 3 as before.
 
 Counts after the thirty-fifth pass (`build/iop_drivers/scratch35/verify.log`): 989NOMID
 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26, USBKB

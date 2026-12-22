@@ -247,6 +247,10 @@ def main(argv=None):
             # the reference from code (lw $2,$Ln($2) or %hi/%lo), not the entries of the table
             text = re.sub(r"(?<![\w$])" + re.escape(label) + r"(?=\()", "XLNK_T" + label[2:], text)
             text = re.sub(r"(%(?:hi|lo)\()" + re.escape(label) + r"\)", r"\1XLNK_T" + label[2:] + ")", text)
+            # the table's address loaded once into a register ("la $18,$L28", hoisted out of
+            # a loop; FILEIO func_017D8), added in the thirty-sixth pass
+            text = re.sub(r"(\tla\t\$\w+,)" + re.escape(label) + r"[ \t]*$", r"\1XLNK_T" + label[2:], text,
+                          flags=re.M)
         out.append(text)
         built.append((start, size, name))
     filler(position, retail.text_size)

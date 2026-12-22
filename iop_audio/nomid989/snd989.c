@@ -7257,7 +7257,9 @@ void func_0EF68(u32 address, u32 size)
    thread; it is refused with CD error 0x13 while shutting down or while the reader is busy.
    D_1E39C guards against a second caller. The queued path returns 1. */
 extern s32 D_1E39C;
-extern u8 D_1E2F8;
+/* A word: snd_InitVAGStreamingEx stores it with sw; the readers' lbu is the compiler
+   narrowing the load (both declarations give the readers the same bytes). */
+extern s32 D_1E2F8;
 extern s32 D_1E310;
 extern s32 D_1E31C;
 extern s32 D_1E330;
@@ -12406,7 +12408,13 @@ s32 func_122C4(StreamChan *channel, s32 *signal)
    cleared, the threads are started and every channel range is set to all channels. Returns
    1, or 0 after undoing everything (func_17220). Errors 0x25 (already set up), 0x26-0x29
    (thread), 0x2a-0x2e (memory).
-   [not matched: size 1696 (retail 1724), 382 words differ] */
+   Closer in the forty-third pass (382 -> 214 words): the size rounded through the loop
+   variable as a block count (retail keeps the count in a register and stores the result
+   back to the parameter's slot), the handler records' words through a local pointer but
+   the sixteen volume bytes through D_1E2EC[i] (retail reloads D_1E2EC for each byte).
+   Left: the first stores' registers, the order of the -1 / 1 constants before that loop,
+   `memory` kept on the stack where retail has s6, and later register choices.
+   [not matched: size 1708 (retail 1724), 214 words differ] */
 extern void func_15C64();
 extern void func_14440();
 
@@ -12437,9 +12445,10 @@ s32 snd_InitVAGStreamingEx(s32 count, s32 size, s32 cd_mode, s32 ee_buffer)
     sceCdSync(0x10);
     D_1E2F8 = cd_mode;
     D_1E2F0 = count;
-    size = (size / 0x1000) * 0x1000;
-    if (size < 0x2000)
-        size = 0x2000;
+    i = size / 0x1000;
+    if (i < 2)
+        i = 2;
+    size = i * 0x1000;
     D_1E2FC = size >> 1;
     thread[0] = 0x02000000;
     thread[2] = (s32)func_15838;
@@ -12492,14 +12501,15 @@ s32 snd_InitVAGStreamingEx(s32 count, s32 size, s32 cd_mode, s32 ee_buffer)
     }
     memset(D_1E2EC, 0, count * 0x58);
     for (i = 0; i < count; i++) {
-        u8 *handler = (u8 *)&D_1E2EC[i];
-        *(s32 *)handler = (i << 16) | 0x04000001;
-        *(s32 *)(handler + 0x1C) = 0;
-        *(s32 *)(handler + 0x18) = 0;
-        *(s32 *)(handler + 0x38) = -1;
-        *(s32 *)(handler + 0x54) = 1;
+        Handler58 *handler = &D_1E2EC[i];
+
+        handler->handle = (i << 16) | 0x04000001;
+        *(s32 *)&handler->unk08[0x14] = 0;     /* +0x1c */
+        *(s32 *)&handler->unk08[0x10] = 0;     /* +0x18 */
+        *(s32 *)&handler->unk08[0x30] = -1;    /* +0x38 */
+        *(s32 *)&handler->unk08[0x4C] = 1;     /* +0x54 */
         for (j = 0; j < 16; j++)
-            handler[0x3C + j] = 0x7F;
+            D_1E2EC[i].unk08[0x34 + j] = 0x7F; /* +0x3c: the sixteen track volumes */
     }
     memory = (u8 *)D_1D980(size * count, 5, 0);
     if (memory == 0) {

@@ -312,17 +312,17 @@ static void func_004C0(void)
 }
 
 /* 0x00544: one request -> one tag at the end of the buffer being filled.
-   NOT MATCHED (size 188 against 204): retail reads tag->qwc back from memory for the
-   "|= 0x80000000" and builds a fresh address for the closing sif.count++; this C keeps
-   both in registers, and its temporaries take other registers. Declaring the tag pointer
-   volatile gives the read-back (23 words then differ, registers only) but is not kept:
-   a volatile tag type breaks func_00610, which matches with plain stores. */
+   The quad-word count is stored in each branch of its test (the compiler merges the two
+   stores afterwards, so retail has one); that is what makes retail read tag->qwc back for
+   the "|= 0x80000000" and form sif.count's address afresh at the end, since nothing is
+   known about memory after the merged branches. With one store after "qwc++" both stay in
+   registers (29 words differ). `words` is declared before `src` (the other order exchanges
+   their registers, 6 words). */
 static void func_00544(SifDmaTransfer *t)
 {
     SifDmaTag *tag;
-    u32 src;
     u32 words;
-    u32 qwc;
+    u32 src;
 
     tag = &sif.cur[sif.count];
     src = (u32)t->src & 0xffffff;
@@ -331,10 +331,10 @@ static void func_00544(SifDmaTransfer *t)
     if (t->attr & 2)
         tag->src = src | 0x40000000;
     tag->words = words & 0xffffff;
-    qwc = words >> 2;
     if (words & 3)
-        qwc++;
-    tag->qwc = qwc | 0x10000000;
+        tag->qwc = ((words >> 2) + 1) | 0x10000000;
+    else
+        tag->qwc = (words >> 2) | 0x10000000;
     if (t->attr & 4)
         tag->qwc |= 0x80000000;
     tag->dest = (u32)t->dest & 0x1fffffff;
@@ -417,32 +417,36 @@ s32 sceSifDmaStat(u32 id)
 }
 
 /* 0x00910, export 9: one transfer on channel 9 outside the queue, from its own tag.
-   NOT MATCHED (240 against 252 bytes): as func_00544, retail reads one_tag.qwc back for
-   the "|= 0x80000000", and it loads &one_tag into t0 first; registers differ. */
+   Written as func_00544: the tag through a pointer (retail keeps &one_tag in t0 and
+   stores it to TADR), the quad-word count stored in each branch, and the word count's
+   part-word test in its own variable as in sceSifDma0Transfer. */
 void sceSifSetOneDma(void *src, void *dest, u32 size, s32 attr)
 {
     volatile u32 dummy;   /* read-back kept in a stack slot, as retail */
+    SifDmaTag *tag;
     u32 s;
     u32 words;
-    u32 qwc;
+    u32 rest;
 
+    tag = &one_tag;
     s = ((u32)src & 0xffffff) | 0x80000000;
-    words = (size >> 2) + ((size & 3) != 0);
-    one_tag.src = s;
-    one_tag.words = words & 0xffffff;
+    rest = (size & 3) != 0;
+    words = (size >> 2) + rest;
+    tag->src = s;
+    tag->words = words & 0xffffff;
     if (attr & 2)
-        one_tag.src = s | 0x40000000;
-    qwc = words >> 2;
+        tag->src = s | 0x40000000;
     if (words & 3)
-        qwc++;
-    one_tag.qwc = qwc | 0x10000000;
+        tag->qwc = ((words >> 2) + 1) | 0x10000000;
+    else
+        tag->qwc = (words >> 2) | 0x10000000;
     if (attr & 4)
-        one_tag.qwc |= 0x80000000;
-    one_tag.dest = (u32)dest & 0x0fffffff;
+        tag->qwc |= 0x80000000;
+    tag->dest = (u32)dest & 0x0fffffff;
     if ((SIF_CONTROL & 0x20) == 0)
         SIF_CONTROL = 0x20;
     DMA9_CHCR = 0;
-    DMA9_TADR = (u32)&one_tag;
+    DMA9_TADR = (u32)tag;
     DMA9_BCR_BS = 32;
     DMA9_CHCR = 0x01000701;
     dummy = DMA9_CHCR;
@@ -462,17 +466,18 @@ u32 sceSifIsSending(void)
 }
 
 /* 0x00a64, export 12: channel 9 in normal mode, blocks of 32 words.
-   NOT MATCHED (5 words, registers only): retail computes (size & 3) != 0 in v1 and
-   size >> 2 in a1 before adding; this C takes a3 for the first. The same three words
-   differ in sceSifDma1Transfer and sceSifDma2Transfer. Tried without effect:
-   "? 1 : 0", "!!", "/ 4" and "% 4", the operands swapped, an if that increments
-   (changes the layout), size as the result variable, a signed size, no mode parameter. */
+   The word count's "part word" test is its own variable (rest, a reading's name): written
+   inside the sum, the compiler gives the test mode's dead register a2 and moves it before
+   the address load (4-5 words differ). The same holds in sceSifDma1Transfer and
+   sceSifDma2Transfer. */
 void sceSifDma0Transfer(void *addr, u32 size, s32 mode)
 {
     volatile u32 dummy;   /* read-back kept in a stack slot, as retail */
     u32 words;
+    u32 rest;
 
-    words = (size >> 2) + ((size & 3) != 0);
+    rest = (size & 3) != 0;
+    words = (size >> 2) + rest;
     if ((SIF_CONTROL & 0x20) == 0)
         SIF_CONTROL = 0x20;
     DMA9_CHCR = 0;
@@ -500,15 +505,17 @@ u32 sceSifDma0Sending(void)
 }
 
 /* 0x00b78, export 15: channel 10 in normal mode; mode 0x10 sets CHCR bit 30.
-   NOT MATCHED (5 words): the word count, as in sceSifDma0Transfer. The two CHCR stores
-   with whole constants are what matches (the compiler merges their tails); a "?:" on the
-   high half is 12 bytes shorter. */
+   The word count as in sceSifDma0Transfer. The two CHCR stores with whole constants are
+   what matches (the compiler merges their tails); a "?:" on the high half is 12 bytes
+   shorter. */
 void sceSifDma1Transfer(void *addr, u32 size, s32 mode)
 {
     volatile u32 dummy;   /* read-back kept in a stack slot, as retail */
     u32 words;
+    u32 rest;
 
-    words = (size >> 2) + ((size & 3) != 0);
+    rest = (size & 3) != 0;
+    words = (size >> 2) + rest;
     if ((SIF_CONTROL & 0x40) == 0)
         SIF_CONTROL = 0x40;
     DMA10_CHCR = 0;
@@ -540,23 +547,22 @@ u32 sceSifDma1Sending(void)
 
 /* 0x00ca8, export 18: channel 2; mode 1 to the device (CHCR 0x01000201), else from it,
    0x10 setting CHCR bit 30. Block size min(words, 32).
-   NOT MATCHED: the word count as in sceSifDma0Transfer, and retail keeps words in a1
-   and the block size in a3 with the BS address loaded early into t0. */
+   The word count as in sceSifDma0Transfer; the block size is one conditional expression
+   stored directly (retail forms the BS address before the test). Written "words > 32 ?
+   32 : words" it is 3 words off, through a variable bs set by an if 51 words. */
 void sceSifDma2Transfer(void *addr, u32 size, s32 mode)
 {
     volatile u32 dummy;   /* read-back kept in a stack slot, as retail */
     u32 words;
-    u32 bs;
+    u32 rest;
 
-    words = (size >> 2) + ((size & 3) != 0);
+    rest = (size & 3) != 0;
+    words = (size >> 2) + rest;
     if ((SIF_CONTROL & 0x80) == 0)
         SIF_CONTROL = 0x80;
-    bs = words;
     DMA2_CHCR = 0;
     DMA2_MADR = (u32)addr & 0xffffff;
-    if (words > 32)
-        bs = 32;
-    DMA2_BCR_BS = bs;
+    DMA2_BCR_BS = (words < 33) ? words : 32;
     if (words & 0x1f)
         DMA2_BCR_BA = (words >> 5) + 1;
     else

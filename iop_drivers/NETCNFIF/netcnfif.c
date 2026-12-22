@@ -386,6 +386,95 @@ void env_init(sceNetCnfEnv_t *e, void *mem, int size, int f_no_decode)
 }
 
 /* NOT MATCHED (verify_net.sh, 2026-12-22): 3 words differ; an unverified reading. Retail
+ * increments the name-server counter after loading the format's address ("lui / addiu a0"
+ * first); here the increment comes first. Tried: "i++;" as a statement, "i += 1", "i = i +
+ * 1" in the call. Written in the thirtieth pass from retail's bytes; what retail's registers
+ * needed: the pair and the interface taken after their tests (retail copies them in the
+ * branch delay slots), the device record in its own variable, and one counter (i) for the
+ * name servers and the phone-number loop (with a separate counter: 40 words). */
+/* @0x00ec4 print_env: debug dump of an environment's first pair, its interface record (with
+ * the name servers and the gateway of its commands, and the first three phone numbers) and
+ * its device record. No caller in this module (like print_data); the name is a reading. */
+void print_env(sceNetCnfEnv_t *e)
+{
+    sceNetCnfPair_t *p;
+    sceNetCnfInterface_t *ifc, *dev;
+    sceNetCnfCommand_t *c;
+    char buf[256];
+    int i;
+
+    printf("-----------------------\n");
+    if (e->root != 0 && e->root->pair_head != 0) {
+        p = e->root->pair_head;
+        printf("display_name     : \"%s\"\n", p->display_name);
+        printf("attach_ifc       : \"%s\"\n", p->attach_ifc);
+        printf("attach_dev       : \"%s\"\n", p->attach_dev);
+        if (p->ifc != 0) {
+            ifc = p->ifc;
+            i = 0;
+            printf("address          : \"%s\"\n", ifc->address);
+            printf("netmask          : \"%s\"\n", ifc->netmask);
+            printf("auth_name        : \"%s\"\n", ifc->auth_name);
+            printf("auth_key         : \"%s\"\n", ifc->auth_key);
+            printf("dhcp_host_name   : \"%s\"\n", ifc->dhcp_host_name);
+            printf("peer_name        : \"%s\"\n", ifc->peer_name);
+            printf("type(ifc)        : \"%d\"\n", ifc->type);
+            printf("dhcp             : \"%x\"\n", ifc->dhcp);
+            printf("want.dns1_nego   : \"%x\"\n", ifc->want.dns1_nego);
+            printf("want.dns2_nego   : \"%x\"\n", ifc->want.dns2_nego);
+            printf("allow.f_auth     : \"%d\"\n", ifc->allow.f_auth);
+            printf("allow.auth       : \"%d\"\n", ifc->allow.auth);
+            printf("pppoe            : \"%x\"\n", ifc->pppoe);
+            printf("want.prc_nego    : \"%x\"\n", ifc->want.prc_nego);
+            printf("want.acc_nego    : \"%x\"\n", ifc->want.acc_nego);
+            printf("want.accm_nego   : \"%x\"\n", ifc->want.accm_nego);
+            printf("mtu              : \"%d\"\n", ifc->mtu);
+            printf("idle_timeout(ifc): \"%d\"\n", ifc->idle_timeout);
+            printf("redial_count     : \"%d\"\n", ifc->redial_count);
+            for (c = ifc->cmd_head; c != 0; c = c->forw) {
+                switch (c->code) {
+                case 1:
+                    sceNetCnfAddress2String(buf, sizeof(buf), &((sceNetCnfNameServer_t *)c)->address);
+                    printf("dns%d_address     : \"%s\"\n", ++i, buf);
+                    break;
+                case 3:
+                    sceNetCnfAddress2String(buf, sizeof(buf), &((sceNetCnfRoute_t *)c)->re.gateway);
+                    printf("gateway          : \"%s\"\n", buf);
+                    break;
+                }
+            }
+            for (i = 0; i < 10; i++) {
+                if (ifc->phone_numbers[i] != 0) {
+                    switch (i) {
+                    case 0:
+                        printf("phone_numbers1   : \"%s\"\n", ifc->phone_numbers[0]);
+                        break;
+                    case 1:
+                        printf("phone_numbers2   : \"%s\"\n", ifc->phone_numbers[1]);
+                        break;
+                    case 2:
+                        printf("phone_numbers3   : \"%s\"\n", ifc->phone_numbers[2]);
+                        break;
+                    }
+                }
+            }
+        }
+        if ((dev = p->dev) != 0) {
+            printf("type(dev)        : \"%d\"\n", dev->type);
+            printf("vendor           : \"%s\"\n", dev->vendor);
+            printf("product          : \"%s\"\n", dev->product);
+            printf("chat_additional  : \"%s\"\n", dev->chat_additional);
+            printf("outside_number   : \"%s\"\n", dev->outside_number);
+            printf("outside_delay    : \"%s\"\n", dev->outside_delay);
+            printf("dialing_type     : \"%d\"\n", dev->dialing_type);
+            printf("phy_config       : \"%d\"\n", dev->phy_config);
+            printf("idle_timeout(dev): \"%d\"\n", dev->idle_timeout);
+        }
+    }
+    printf("-----------------------\n");
+}
+
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 3 words differ; an unverified reading. Retail
  * reaches the shared address conversion from the *count == 1 test by a taken branch and falls
  * through to the end; here the test is inverted (bne to the end). Tried: if / else-if chains,
  * the test of 0 written first or inverted, a switch on *count (17-27 words). */

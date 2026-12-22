@@ -188,6 +188,208 @@ int attach_pair(sceNetCnfEnv_t *e, int type)
     return 0;
 }
 
+/* @0x01c64 ifc_from_data: an interface (type 1) or device (type 2) record from the EE's
+ * sceNetcnfifData; only the fields that are set (not -1 / 0xff / empty) are taken. When none
+ * is, the record is dropped and -100 returned. */
+int ifc_from_data(sceNetCnfEnv_t *e, sceNetcnfifData_t *d, int type)
+{
+    int empty;
+    int r = 0;
+    int idle;
+
+    if (e->ifc == 0) {
+        if ((e->ifc = sceNetCnfAllocMem(e, sizeof(sceNetCnfInterface_t), 2)) == 0)
+            return -2;
+        sceNetCnfInitIFC(e->ifc);
+    }
+    ifc_init(e->ifc);
+    empty = 1;
+    switch (type) {
+    case 1:
+        if (d->ifc_type != -1) {
+            e->ifc->type = d->ifc_type;
+            empty = 0;
+        }
+        if (d->dhcp != 0xff) {
+            e->ifc->dhcp = d->dhcp;
+            empty = 0;
+        }
+        if (d->dhcp_host_name[0] != 0) {
+            empty = 0;
+            e->ifc->dhcp_host_name = d->dhcp_host_name;
+        }
+        if (d->address[0] != 0) {
+            empty = 0;
+            e->ifc->address = d->address;
+        }
+        if (d->netmask[0] != 0) {
+            empty = 0;
+            e->ifc->netmask = d->netmask;
+        }
+        if ((r = dns_from_data(e, d)) < 0)
+            return r;
+        if (r != 0)
+            empty = 0;
+        if (d->phone_numbers1[0] != 0) {
+            empty = 0;
+            e->ifc->phone_numbers[0] = d->phone_numbers1;
+        }
+        if (d->phone_numbers2[0] != 0) {
+            empty = 0;
+            e->ifc->phone_numbers[1] = d->phone_numbers2;
+        }
+        if (d->phone_numbers3[0] != 0) {
+            empty = 0;
+            e->ifc->phone_numbers[2] = d->phone_numbers3;
+        }
+        if (d->auth_name[0] != 0) {
+            empty = 0;
+            e->ifc->auth_name = d->auth_name;
+        }
+        if (d->auth_key[0] != 0) {
+            empty = 0;
+            e->ifc->auth_key = d->auth_key;
+        }
+        if (d->peer_name[0] != 0) {
+            empty = 0;
+            e->ifc->peer_name = d->peer_name;
+        }
+        if (d->dns1_nego != 0xff) {
+            e->ifc->want.dns1_nego = d->dns1_nego;
+            empty = 0;
+        }
+        if (d->dns2_nego != 0xff) {
+            e->ifc->want.dns2_nego = d->dns2_nego;
+            empty = 0;
+        }
+        if (d->f_auth != 0) {
+            e->ifc->allow.f_auth = d->f_auth;
+            empty = 0;
+        }
+        e->ifc->allow.auth = d->auth;
+        if (d->pppoe != 0xff) {
+            e->ifc->pppoe = d->pppoe;
+            empty = 0;
+        }
+        if (d->prc_nego != 0xff) {
+            e->ifc->want.prc_nego = d->prc_nego;
+            empty = 0;
+        }
+        if (d->acc_nego != 0xff) {
+            e->ifc->want.acc_nego = d->acc_nego;
+            empty = 0;
+        }
+        if (d->accm_nego != 0xff) {
+            e->ifc->want.accm_nego = d->accm_nego;
+            empty = 0;
+        }
+        if (d->mtu != -1) {
+            e->ifc->mtu = d->mtu;
+            empty = 0;
+        }
+        idle = d->ifc_idle_timeout;
+        if (idle != -1) {
+            e->ifc->idle_timeout = idle;
+            empty = 0;
+        }
+        break;
+    case 2:
+        if (d->dev_type != -1) {
+            e->ifc->type = d->dev_type;
+            empty = 0;
+        }
+        if (d->vendor[0] != 0) {
+            empty = 0;
+            e->ifc->vendor = d->vendor;
+        }
+        if (d->product[0] != 0) {
+            empty = 0;
+            e->ifc->product = d->product;
+        }
+        if (d->phy_config != -1) {
+            e->ifc->phy_config = d->phy_config;
+            empty = 0;
+        }
+        if (d->chat_additional[0] != 0) {
+            if ((r = sceNetCnfConvA2S(d->chat_additional, chat_buf, sizeof(chat_buf))) < 0)
+                return r;
+            empty = 0;
+            e->ifc->chat_additional = chat_buf;
+        }
+        if (d->outside_number[0] != 0) {
+            empty = 0;
+            e->ifc->outside_number = d->outside_number;
+        }
+        if (d->outside_delay[0] != 0) {
+            empty = 0;
+            e->ifc->outside_delay = d->outside_delay;
+        }
+        if (d->dialing_type != -1) {
+            e->ifc->dialing_type = d->dialing_type;
+            empty = 0;
+        }
+        idle = d->dev_idle_timeout;
+        if (idle != -1) {
+            e->ifc->idle_timeout = idle;
+            empty = 0;
+        }
+        break;
+    }
+    if (empty) {
+        e->ifc = 0;
+        return -100;
+    }
+    return r;
+}
+
+/* @0x020bc root_from_data: the whole configuration: the root and its first pair (named
+ * "<attach_ifc> + <attach_dev>"), then the interface and the device records; a record with
+ * nothing set (-100) is not an error. Matched with the existing first pair taken in the
+ * else arm (retail copies it in the test's delay slot); "if ((p = pair_head) == 0)" and three
+ * other forms: 3 words. */
+int root_from_data(sceNetCnfEnv_t *e, sceNetcnfifData_t *d)
+{
+    sceNetCnfPair_t *p;
+    int i, r;
+
+    if (d->attach_ifc[0] == 0 || d->attach_dev[0] == 0)
+        return -100;
+    if (e->root == 0) {
+        if ((e->root = sceNetCnfAllocMem(e, sizeof(sceNetCnfRoot_t), 2)) == 0)
+            return -2;
+    }
+    e->root->version = 3;
+    e->root->redial_count = -1;
+    e->root->redial_interval = -1;
+    e->root->dialing_type = -1;
+    if (e->root->pair_head == 0) {
+        if ((p = sceNetCnfAllocMem(e, sizeof(sceNetCnfPair_t), 2)) == 0)
+            return -2;
+        if ((p->back = e->root->pair_tail) != 0)
+            p->back->forw = p;
+        else
+            e->root->pair_head = p;
+        p->forw = 0;
+        e->root->pair_tail = p;
+    } else
+        p = e->root->pair_head;
+    strcpy(display_buf, d->attach_ifc);
+    strcat(display_buf, " + ");
+    strcat(display_buf, d->attach_dev);
+    p->display_name = display_buf;
+    p->attach_ifc = d->attach_ifc;
+    p->attach_dev = d->attach_dev;
+    for (i = 0; i < 2; i++) {
+        e->ifc = 0;
+        r = ifc_from_data(e, d, i + 1);
+        if (r < 0 && r != -100)
+            return r;
+        if ((r = attach_pair(e, i + 1)) < 0)
+            return r;
+    }
+    return r;
+}
+
 /* @0x02284 data_to_env: type 0 the whole configuration, 1 / 2 an interface / device record
  * attached to the first pair; the work pointer is then rounded up to 4 and made the base */
 int data_to_env(sceNetCnfEnv_t *e, void *data, int type)

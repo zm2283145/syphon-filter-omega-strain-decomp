@@ -103,6 +103,7 @@ typedef struct sceNetCnfInterface {
     u8 auth_timeout, auth_max_failure, reserved[6];
     int phy_config;                     /* 0x14c */
     sceNetCnfCommand_t *cmd_head, *cmd_tail;  /* 0x150 */
+    int unknown158[2];                  /* 0x158: ifc_from_data allocates 0x160 bytes */
 } sceNetCnfInterface_t;
 typedef struct sceNetCnfPair {          /* 0x28 bytes */
     struct sceNetCnfPair *forw, *back;
@@ -193,8 +194,12 @@ extern void *sceNetCnfAllocMem(sceNetCnfEnv_t *, int, int);
 extern void bzero(void *, unsigned int);
 extern unsigned int strlen(const char *);
 extern void *memcpy(void *, const void *, unsigned int);
+extern char *strcat(char *, const char *);
+extern void sceNetCnfInitIFC(sceNetCnfInterface_t *);
 
 extern int ns_count;                    /* @0x6160 ns_count: name servers copied so far */
+extern char chat_buf[0x100];            /* @0x6170 chat_buf: ifc_from_data's converted chat script */
+extern char display_buf[0x100];         /* @0x6270 display_buf: root_from_data's pair name */
 extern sceNetCnfRoute_t route_cmd;      /* @0x6370 route_cmd */
 extern sceNetCnfNameServer_t ns1_cmd;   /* @0x63d0 ns1_cmd */
 extern sceNetCnfNameServer_t ns2_cmd;   /* @0x63f0 ns2_cmd */

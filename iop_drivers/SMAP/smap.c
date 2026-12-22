@@ -518,24 +518,36 @@ next:
         goto next;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 463 words differ; an unverified reading. */
 /* @0x00998 smap_phy_init: resets the PHY and brings the link up (auto-negotiation, or the fixed
  * mode in nego_conf), then sets the EMAC3's duplex and flow-control bits to match.
  * Returns 0 (also when a stop was requested), -1 when the PHY does not come out of reset.
- * The control flow follows the retail branches (several gotos); block order and register use
- * still differ. */
+ * Thirtieth pass: matched (463 words at the start of the pass). What retail's bytes needed:
+ * - one variable (v) for every PHY value that crosses a call (BMCR, BMSR, the new ANAR, the
+ *   EMAC3 mode) and one counter (retry) for the reset, fixed-mode, retry and register loops;
+ * - "v = read(...); v &= 0xffff;" in two statements (written as one, gcc tests the unmasked
+ *   copy of the result and keeps it in another register);
+ * - the auto-negotiation retries as a do / while inside goto loops ("restart" / "again"):
+ *   retail loads the 0x20 constant before the do / while only, so the outer loops are not
+ *   C loops (with for (;;) gcc hoists it further);
+ * - "pause = 0" before the speed and duplex bits, each computed from phy[4] & phy[5] (no
+ *   variable for the common bits), and the no-auto pause bit as "(nego_conf & 0x400) != 0";
+ * - the auto pause bit written "(...& 0x400) / 0x400": retail compares with sltu, and every
+ *   "!= 0" form tried (!= 0, ? 1 : 0, > 0, == 0x400, a u16 cast, "& 1", "&& 1", the operands
+ *   swapped) gives gcc's shift-and-mask; the bytes do not show how Sony wrote it;
+ * - "u32 fcscr, recr" (sltiu) and "v = anar & 0x1f; v |= ..." in two statements. */
 int smap_phy_init(struct smap_softc *sc)
 {
     u8 *emac3 = sc->emac3;
     u16 phy[6];
     int speed100 = 0, full, pause;
-    int i, retry, bmcr, bmsr, anar, old, common, mode;
+    int i, retry, v, anar, old;
+    int common;
 
     if (verbose)
         sceInetPrintf("smap: Resetting PHY\n");
     smap_write_phy(emac3, 0, 0x8000);
-    for (i = 9; smap_read_phy(emac3, 0) & 0x8000; i--) {
-        if (i <= 0) {
+    for (retry = 9; smap_read_phy(emac3, 0) & 0x8000; retry--) {
+        if (retry <= 0) {
             sceInetPrintf("smap: PHY reset error\n");
             return -1;
         }
@@ -548,61 +560,65 @@ int smap_phy_init(struct smap_softc *sc)
             sceInetPrintf("smap: no auto mode (conf=0x%x)\n", nego_conf);
         speed100 = (nego_conf & 0x180) != 0;
         full = nego_conf & 0x140;
-        bmcr = speed100 << 13;
+        v = speed100 << 13;
         if (full)
-            bmcr |= 0x100;
-        smap_write_phy(emac3, 0, bmcr);
+            v |= 0x100;
+        smap_write_phy(emac3, 0, v);
 fixed:
         sceInetPrintf("smap: Waiting Valid Link for %dMbps\n", speed100 ? 100 : 10);
-        i = 0;
+        retry = 0;
         for (;;) {
             DelayThread(200000);
             if (sc->stop_req)
                 return 0;
-            i++;
             if (smap_read_phy(emac3, 1) & 4)
                 goto link_up;
-            if (i >= 5)
+            retry++;
+            if (retry >= 5)
                 sc->link = 0;
         }
     }
     if (!use_strap) {
         smap_write_phy(emac3, 0, 0);
-        bmsr = smap_read_phy(emac3, 1) & 0xffff;
+        v = smap_read_phy(emac3, 1);
+        v &= 0xffff;
         old = nego_conf;
-        if (!(bmsr & 0x4000))
+        if (!(v & 0x4000))
             nego_conf &= ~0x100;
-        if (!(bmsr & 0x2000))
+        if (!(v & 0x2000))
             nego_conf &= ~0x80;
-        if (!(bmsr & 0x1000))
+        if (!(v & 0x1000))
             nego_conf &= ~0x40;
-        if (!(bmsr & 0x800))
+        if (!(v & 0x800))
             nego_conf &= ~0x20;
         if (verbose)
-            sceInetPrintf("smap: no strap mode (conf=0x%x->0x%x, bmsr=0x%x)\n", old, nego_conf, bmsr);
-        anar = smap_read_phy(emac3, 4) & 0xffff;
-        bmcr = (anar & 0x1f) | (nego_conf & 0x5e0);
+            sceInetPrintf("smap: no strap mode (conf=0x%x->0x%x, bmsr=0x%x)\n", old, nego_conf, v);
+        anar = smap_read_phy(emac3, 4);
+        anar &= 0xffff;
+        v = anar & 0x1f;
+        v |= nego_conf & 0x5e0;
         if (verbose)
-            sceInetPrintf("smap: anar=0x%x->0x%x\n", anar, bmcr);
-        smap_write_phy(emac3, 4, bmcr);
+            sceInetPrintf("smap: anar=0x%x->0x%x\n", anar, v);
+        smap_write_phy(emac3, 4, v);
         smap_write_phy(emac3, 0, 0x1200);
     } else if (!(smap_read_phy(emac3, 0) & 0x1000)) {
         auto_nego = 0;
         goto fixed;
     }
-    bmcr = smap_read_phy(emac3, 0) & 0xffff;
-    sceInetPrintf("smap: auto mode (BMCR=0x%x ANAR=0x%x)\n", bmcr, smap_read_phy(emac3, 4) & 0xffff);
+    sceInetPrintf("smap: auto mode (BMCR=0x%x ANAR=0x%x)\n", smap_read_phy(emac3, 0) & 0xffff,
+                  smap_read_phy(emac3, 4) & 0xffff);
 restart:
     retry = 0;
 again:
-    for (;;) {
+    do {
         for (i = 0; i < 3; i++) {
             DelayThread(1000000);
             if (sc->stop_req)
                 return 0;
         }
-        bmsr = smap_read_phy(emac3, 1) & 0xffff;
-        if ((bmsr & 0x30) == 0x20) {
+        v = smap_read_phy(emac3, 1);
+        v &= 0xffff;
+        if ((v & 0x30) == 0x20) {
             for (i = 0; i < 20; i++) {
                 DelayThread(200000);
                 if (sc->stop_req)
@@ -614,41 +630,41 @@ again:
         sc->link = 0;
         if (verbose)
             sceInetPrintf("smap: restarting auto nego (BMCR=0x%x, BMSR=0x%x)\n",
-                          smap_read_phy(emac3, 0) & 0xffff, bmsr);
+                          smap_read_phy(emac3, 0) & 0xffff, v);
         smap_write_phy(emac3, 0, 0x1200);
-        if (++retry < 3)
-            continue;
-        if (!(smap_read_phy(emac3, 1) & 4))
-            goto restart;
-        if (verbose)
-            sceInetPrintf("smap: waitting valid link for 100Mbps Half-Duplex\n");
-        smap_write_phy(emac3, 0, 0x2000);
-        DelayThread(1000000);
-        if (sc->stop_req)
-            return 0;
-        if (smap_read_phy(emac3, 1) & 4)
-            break;
-        if (verbose)
-            sceInetPrintf("smap: waitting valid link for 10Mbps Half-Duplex\n");
-        smap_write_phy(emac3, 0, 0);
-        DelayThread(1000000);
-        if (sc->stop_req)
-            return 0;
+    } while (++retry < 3);
+    if (!(smap_read_phy(emac3, 1) & 4))
+        goto restart;
+    if (verbose)
+        sceInetPrintf("smap: waitting valid link for 100Mbps Half-Duplex\n");
+    smap_write_phy(emac3, 0, 0x2000);
+    DelayThread(1000000);
+    if (sc->stop_req)
+        return 0;
+    if (smap_read_phy(emac3, 1) & 4)
+        goto done;
+    if (verbose)
+        sceInetPrintf("smap: waitting valid link for 10Mbps Half-Duplex\n");
+    smap_write_phy(emac3, 0, 0);
+    DelayThread(1000000);
+    if (sc->stop_req)
+        return 0;
+    if (!(smap_read_phy(emac3, 1) & 4)) {
         retry = 0;
-        if (smap_read_phy(emac3, 1) & 4)
-            break;
+        goto again;
     }
+done:
     auto_nego = 0;
 link_up:
     sc->link = 1;
-    for (i = 0; i < 6; i++)
-        phy[i] = smap_read_phy(emac3, i);
+    for (retry = 0; retry < 6; retry++)
+        phy[retry] = smap_read_phy(emac3, retry);
     if (verbose)
         sceInetPrintf("smap: PHY: %04x %04x %04x %04x %04x %04x\n",
                       phy[0], phy[1], phy[2], phy[3], phy[4], phy[5]);
     if (phy[2] == 0x2000 && (phy[3] & 0xfff0) == 0x5c20) {
         if (auto_nego) {
-            int fcscr, recr;
+            u32 fcscr, recr;
 
             smap_read_phy(emac3, 0x14);
             smap_read_phy(emac3, 0x15);
@@ -680,16 +696,15 @@ link_up:
         }
     }
     if (phy[0] & 0x1000) {
-        common = phy[4] & phy[5];
-        speed100 = (common & 0x180) != 0;
-        full = (common & 0x140) != 0;
         pause = 0;
+        speed100 = (phy[4] & phy[5] & 0x180) != 0;
+        full = (phy[4] & phy[5] & 0x140) != 0;
         if (full)
-            pause = (common & 0x400) != 0;
+            pause = (phy[4] & phy[5] & 0x400) / 0x400;   /* see the note above */
     } else {
         speed100 = (phy[0] >> 13) & 1;
         full = (phy[0] >> 8) & 1;
-        pause = (nego_conf >> 10) & 1;
+        pause = (nego_conf & 0x400) != 0;
     }
     if (speed100)
         sc->nego = full ? 8 : 4;
@@ -699,12 +714,12 @@ link_up:
         sc->nego |= 0x40;
     sceInetPrintf("smap: %s %s Duplex Mode %s Flow Control\n", speed100 ? "100BaseTX" : "10BaseT",
                   full ? "Full" : "Half", pause ? "with" : "without");
-    mode = emac3_read(emac3, 4) & 0x67ffffff;
+    v = emac3_read(emac3, 4) & 0x67ffffff;
     if (full)
-        mode |= 0x80000000;
+        v |= 0x80000000;
     if (pause)
-        mode |= 0x18000000;
-    emac3_write(emac3, 4, mode);
+        v |= 0x18000000;
+    emac3_write(emac3, 4, v);
     return 0;
 }
 
@@ -881,10 +896,11 @@ int smap_xmit(struct smap_softc *sc, int flags)
  * outer loop as "i = n; while (i-- > 0)" (retail counts down; the for loop 16, "while (n-- >
  * 0)" 10, "while (--n >= 0)" 20 words), and the fill loop of the all-multicast case on j (on
  * i 4, on k 4, on n 5 words). */
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 2 words differ; an unverified reading. Retail
- * loads the constant 0xffff before the fill loop's counter 3 (the bnez delay slot holds
- * "li v1,0xffff"); here the counter comes first. Tried without change: -1, ~0, (u16)-1, a
- * do / while, "hash[j--]", "list != 0", other declaration orders, poly declared second. */
+/* Thirtieth pass: matched with the fill value in a block-local u16 ("u16 all = 0xffff",
+ * declared before the list test): retail loads the constant before the loop counter (the
+ * bnez delay slot holds "li v1,0xffff"); with the constant written in the store, -1, ~0,
+ * (u16)-1, a do / while, "hash[j--]", the arms of the list test the other way round, |= and
+ * other declaration orders all put the counter first (2 words). */
 /* @0x0165c smap_set_multicast: programs the EMAC3's 64-bit group-address hash from a list of
  * 6-byte addresses (len in bytes); len < 0 with no list accepts every multicast frame. */
 int smap_set_multicast(struct smap_softc *sc, u8 *list, int len)
@@ -898,10 +914,11 @@ int smap_set_multicast(struct smap_softc *sc, u8 *list, int len)
 
     bzero(hash, sizeof(hash));
     if (len < 0) {
+        u16 all = 0xffff;
         if (list)
             return -0x200;
         for (j = 3; j >= 0; j--)
-            hash[j] = 0xffff;
+            hash[j] = all;
     } else {
         n = len / 6;
         if (len != n * 6)
@@ -934,18 +951,13 @@ int smap_set_multicast(struct smap_softc *sc, u8 *list, int len)
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 122 words differ, nearly all of them branch and
- * jump targets after the nego-mode cases (this function is 6 words shorter than retail); an
- * unverified reading. */
 /* @0x0181c smap_control: netdev control (sceInetNDCC_* codes, netdev.h).
- * The switch tree matches. Twenty-ninth pass (156 -> 122 words): retail keeps the nego value
- * being built in a register and stores it after every step without reloading it; written
- * here as a u32 local t stored with each step ("v = t |= ..." / "nego_conf = t |= ..."),
- * v unsigned (retail shifts it with srl), "(u32)nego_conf >> 5", and the link-status case
- * before the nego-status case (retail's order of the case bodies). What is left: retail
- * builds each first value in v0 and copies it to v1 (a "move" the C here does not give), and
- * two branch delay slots that retail leaves as nop are filled here. Tried: "v = t" after
- * each if (137-139 words), t as int (123), a ternary for the auto bit (137). */
+ * Thirtieth pass: matched. Retail keeps the nego value being built in a register (t) and
+ * stores it unchanged before each test ("v = t; if (...) t |= bit;"), the set case after each
+ * test ("nego_conf = t" after every if); the first value goes through the stored variable
+ * with a chained assignment ("t = v = ..." / "t = nego_conf = ..."), which gives retail's
+ * "move v1,v0" (written "v = ...; t = v;" the bytes are the same). Twenty-ninth pass forms
+ * ("v = t |= ..." 122 words, "v = t" after each if 137-139, t as int, a ternary) differ. */
 int smap_control(void *priv, int code, void *ptr, int len)
 {
     struct smap_softc *sc = priv;
@@ -1006,16 +1018,18 @@ int smap_control(void *priv, int code, void *ptr, int len)
     case 0x8001100c: p = &sc->tx_window_er; break;
     case 0x80020000:
         v = 0;
-        t = (auto_nego != 0) << 7;
-        v = t;
+        t = v = (auto_nego != 0) << 7;
         if (nego_conf & 0x400)
-            v = t |= 0x40;
+            t |= 0x40;
+        v = t;
         if (nego_conf & 0x100)
-            v = t |= 8;
+            t |= 8;
+        v = t;
         if (nego_conf & 0x80)
-            v = t |= 4;
+            t |= 4;
+        v = t;
         if (nego_conf & 0x40)
-            v = t |= 2;
+            t |= 2;
         v = (((u32)nego_conf >> 5) & 1) | t;
         p = &v;
         break;
@@ -1023,16 +1037,19 @@ int smap_control(void *priv, int code, void *ptr, int len)
         if (ptr && len == 4) {
             bcopy(ptr, &v, 4);
             auto_nego = (v >> 7) & 1;
-            t = (v << 4) & 0x400;
-            nego_conf = t;
+            t = nego_conf = (v << 4) & 0x400;
             if (v & 8)
-                nego_conf = t |= 0x100;
+                t |= 0x100;
+            nego_conf = t;
             if (v & 4)
-                nego_conf = t |= 0x80;
+                t |= 0x80;
+            nego_conf = t;
             if (v & 2)
-                nego_conf = t |= 0x40;
+                t |= 0x40;
+            nego_conf = t;
             if (v & 1)
-                nego_conf = t |= 0x20;
+                t |= 0x20;
+            nego_conf = t;
             r = 0;
         }
         break;

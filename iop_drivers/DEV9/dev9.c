@@ -66,7 +66,6 @@ extern int CpuResumeIntr(int);
 
 extern char dev9_exports[];                     /* @0x500 dev9_exports */
 extern char dev9x_device[];                     /* @0x263c dev9x_device */
-extern char *const speed_names_init[4];         /* @0x23ec speed_names_init */
 extern char pcmcia_start_msg[];                 /* @0x2554 pcmcia_start_msg */
 extern char bay_start_msg[];                    /* @0x2580 bay_start_msg */
 
@@ -245,7 +244,10 @@ int usage(void)
     return 1;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 57 words differ; an unverified reading. */
+/* Matched in the thirtieth pass (57 words before): the power-off handler loop counts up (gcc
+ * reverses it, as in speed_init), and a bad option jumps to "bad_option: return usage();"
+ * placed between the last case and the default of the hardware switch, where retail has that
+ * block (written in the loop, gcc keeps it there; the goto and its label are what match). */
 /* @0x00318 _start: export 0, module entry. "-sa SA_THFIFO" gives the DMA semaphore attribute
  * 0 (FIFO), default 1. */
 int _start(int argc, char **argv)
@@ -261,12 +263,12 @@ int _start(int argc, char **argv)
         if (argv[0][0] != '-')
             break;
         if (strcmp("-sa", argv[0]) != 0 || --argc <= 0)
-            return usage();
+            goto bad_option;
         argv++;
         if (strcmp("SA_THFIFO", argv[0]) == 0)
             sema_attr = 0;
     }
-    for (i = 15; i >= 0; i--)
+    for (i = 0; i < 16; i++)
         poweroff_handlers[i] = 0;
     switch (DEV9_REV & 0xf0) {
     case 0x20:
@@ -279,6 +281,8 @@ int _start(int argc, char **argv)
         printf("dev9: CXD9611 detected.\n");
         result = expbay_init(&sema_attr);
         break;
+    bad_option:
+        return usage();
     default:
         result = 1;
         printf("dev9: unknown dev9 hardware.\n");
@@ -381,60 +385,63 @@ int SpdDmaTransfer(u32 ctrl, void *addr, u32 bcr, u32 dir)
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 153 words differ; an unverified reading. */
+/* Matched in the thirtieth pass (153 words before): the two PIO registers through pointer
+ * locals, which retail keeps in s7 / s3 for the whole function. */
 /* @0x008e8 read_eeprom: reads the Ethernet address (3 halfwords) and its checksum from the
  * adaptor's serial EEPROM through SPEED's PIO pins. eeprom_data[0]: 1 read, -1 failed. */
 int read_eeprom(void)
 {
+    volatile u8 *dir = &SPD_PIO_DIR;
+    volatile u8 *data = &SPD_PIO_DATA;
     int i, j;
 
     if (eeprom_data[0] < 0) {
-        SPD_PIO_DIR = 1;
+        *dir = 1;
         return -2;
     }
-    SPD_PIO_DIR = 0xe1;
+    *dir = 0xe1;
     DelayThread(1);
-    SPD_PIO_DATA = 0x80;
+    *data = 0x80;
     DelayThread(1);
     for (i = 0; i < 2; i++) {
-        SPD_PIO_DATA = 0xa0;
+        *data = 0xa0;
         DelayThread(1);
-        SPD_PIO_DATA = 0xe0;
+        *data = 0xe0;
         DelayThread(1);
     }
     for (i = 0; i < 7; i++) {
-        SPD_PIO_DATA = 0x80;
+        *data = 0x80;
         DelayThread(1);
-        SPD_PIO_DATA = 0xc0;
+        *data = 0xc0;
         DelayThread(1);
     }
-    SPD_PIO_DATA = 0xc0;
+    *data = 0xc0;
     DelayThread(1);
-    if (SPD_PIO_DATA & 0x10) {
+    if (*data & 0x10) {
         DelayThread(1);
-        SPD_PIO_DATA = 0;
+        *data = 0;
         DelayThread(1);
-        SPD_PIO_DIR = 1;
+        *dir = 1;
         eeprom_data[0] = 0;
         return -1;
     }
     DelayThread(1);
-    SPD_PIO_DATA = 0x80;
+    *data = 0x80;
     DelayThread(1);
     for (i = 0; i < 4; i++) {
         eeprom_data[i + 1] = 0;
         for (j = 15; j >= 0; j--) {
-            SPD_PIO_DATA = 0xc0;
+            *data = 0xc0;
             DelayThread(1);
-            if (SPD_PIO_DATA & 0x10)
+            if (*data & 0x10)
                 eeprom_data[i + 1] |= 1 << j;
-            SPD_PIO_DATA = 0x80;
+            *data = 0x80;
             DelayThread(1);
         }
     }
-    SPD_PIO_DATA = 0;
+    *data = 0;
     DelayThread(1);
-    SPD_PIO_DIR = 1;
+    *dir = 1;
     eeprom_data[0] = 1;
     return 0;
 }
@@ -459,12 +466,10 @@ void SpdSetLED(int on)
     SPD_PIO_DATA = on == 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 2 words differ; an unverified reading. Retail
- * strength-reduces the handler-clearing loop (the offset starts at the constant 60 and steps
- * by -4); here the offset is recomputed from i (sll) each time. The semaphore's attr stored
- * first is what retail's order needs (twenty-ninth pass, 9 -> 2 words). Tried without change:
- * do / while, "for (i = 16; --i >= 0; )", "while (--i >= 0)", "intr_handlers[i--]"; an
- * upward loop with "15 - i" 38 words. */
+/* Thirtieth pass: matched with the handler-clearing loop counting up ("for (i = 0; i < 16;
+ * i++)"): gcc's loop optimizer reverses that loop (it counts down to 0 and steps the byte
+ * offset from 60 by -4), which is retail's code; every count-down form (twenty-ninth and
+ * thirtieth passes: for / do / while, "i > -1", offsets, pointers) keeps the shift. */
 /* @0x00b9c speed_init */
 int speed_init(u32 *attr)
 {
@@ -487,7 +492,7 @@ int speed_init(u32 *attr)
     dev9_set_intr(0x103);
     SpdIntrDisable(0xffff);
     register_pcic_callback(dev9_intr_dispatch);
-    for (i = 15; i >= 0; i--)
+    for (i = 0; i < 16; i++)
         intr_handlers[i] = 0;
     for (i = 0; i < 4; i++) {
         pre_dma_cbs[i] = 0;
@@ -498,16 +503,17 @@ int speed_init(u32 *attr)
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 98 words differ; an unverified reading. */
+/* Matched in the thirtieth pass (98 words before): the chip-name table is a block-local array
+ * with a string initializer, declared after the SMAP set-up (gcc copies the initializer from
+ * its .rodata template, 0x23ec, after reading the revision; the strings 0x23d8-0x23e8 and the
+ * template were described before as a named table "speed_names_init"), and the revision is a
+ * switch whose variable becomes the table index ("i = 1" / "i -= 0xe" / "i = 0"). */
 /* @0x00c9c speed_device_init: card detect, power on, MANFID check, SSBUS mode, SMAP set-up
  * (8 tries), then prints the SPEED revision. */
 int speed_device_init(void)
 {
-    char *names[4] = { speed_names_init[0], speed_names_init[1], speed_names_init[2], speed_names_init[3] };
     int tries = 0;
     int result;
-    int rev;
-    int index;
 
     eeprom_data[0] = 0;
 again:
@@ -535,17 +541,27 @@ again:
         printf("dev9: smap initialization failed, %d\n", result);
         eeprom_data[0] = -1;
     }
-    rev = SPD_REV;
-    if (rev == 9)
-        index = 1;
-    else if (rev < 9 || rev >= 0x12 || rev < 0x10)
-        index = 0;
-    else
-        index = rev - 0xe;
-    if (index != 0)
-        printf("dev9: Speed chip: %s\n", names[index]);
-    else
-        printf("dev9: Speed chip: Rev%x\n", SPD_REV);
+    {
+        int i = SPD_REV;
+        char *names[4] = { "unknown", "TS", "ES1", "ES2" };
+
+        switch (i) {
+        case 9:
+            i = 1;
+            break;
+        case 0x10:
+        case 0x11:
+            i -= 0xe;
+            break;
+        default:
+            i = 0;
+            break;
+        }
+        if (i != 0)
+            printf("dev9: Speed chip: %s\n", names[i]);
+        else
+            printf("dev9: Speed chip: Rev%x\n", SPD_REV);
+    }
     return 0;
 }
 
@@ -640,8 +656,8 @@ void pcic_set_intr(int mask)
     DEV9_1476 = v & 0xff;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 43 words differ; an unverified reading. */
-/* @0x0104c pcic_ssbus_mode */
+/* @0x0104c pcic_ssbus_mode (matched in the thirtieth pass: the store to 0xBF801418 written
+ * in each case, as retail has it twice; after the switch it was 43 words). */
 int pcic_ssbus_mode(int mode)
 {
     int stat = DEV9_1474 & 7;
@@ -655,6 +671,7 @@ int pcic_ssbus_mode(int mode)
         pcic_set_mode(1);
         R8(0xB0000020) = 1;
         DEV9_1474 = mode;
+        R32(0xBF801418) = 0xe01a3043;
         break;
     case 5:
         pcic_set_mode(2);
@@ -664,18 +681,19 @@ int pcic_ssbus_mode(int mode)
         pcic_set_mode(1);
         R8(0xB0000020) = 1;
         DEV9_1474 = 7;
+        R32(0xBF801418) = 0xe01a3043;
         break;
     default:
         return -1;
     }
-    R32(0xBF801418) = 0xe01a3043;
     DelayThread(5000);
     DEV9_POWER &= ~1;
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 39 words differ; an unverified reading. */
-/* @0x01164 pcic_card_detect */
+/* @0x01164 pcic_card_detect (matched in the thirtieth pass: the card kind and the voltage as
+ * nested conditional expressions in the printf call; retail stores the last arm's value first
+ * and overwrites it, and reloads card_vcc for the second one. if / else chains: 39 words). */
 int pcic_card_detect(void)
 {
     char *kind;
@@ -683,19 +701,9 @@ int pcic_card_detect(void)
 
     card_vcc = pcic_card_vcc();
     card_type = pcic_card_type();
-    if (card_type == 2)
-        kind = "CardBus";
-    else if (card_type == 1)
-        kind = "16bit";
-    else
-        kind = "no";
-    if (card_vcc == 2)
-        volts = 5;
-    else if (card_vcc == 1)
-        volts = 3;
-    else
-        volts = 0;
-    printf("dev9: %s pcmcia card detected. vcc = %dV\n", kind, volts);
+    printf("dev9: %s pcmcia card detected. vcc = %dV\n",
+           card_type == 2 ? "CardBus" : card_type == 1 ? "16bit" : "no",
+           card_vcc == 2 ? 5 : card_vcc == 1 ? 3 : 0);
     if (card_vcc == 3)
         return -1;
     if (card_type != 1)
@@ -726,48 +734,59 @@ void pcic_power_off(void)
     DEV9_1474 = 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 66 words differ; an unverified reading. */
-/* @0x01320 read_cis: walks the card's CIS tuples for the MANFID tuple (0x20). */
+/* NOT MATCHED (verify_net.sh, 2026-12-22): 1 word differs; an unverified reading. Retail's
+ * last OR of the MANFID takes the combined high bytes as its first operand ("or a1,v0,v1");
+ * here gcc swaps the operands. Tried without change: "| (int)p[4]", "| (u8)p[4]", "| (p[4] <<
+ * 0)", u32 casts, u32 manfid, "manfid |= ..." steps (24 words), p[4] first (31), other
+ * groupings (8, 10). Thirtieth pass (66 -> 1 word): the walk as a do / while on "p < end"
+ * (a null tuple goes to that test), start / end pointer locals (retail keeps both in registers
+ * and prints p - start), the next-tuple pointer q computed once for the bound check and the
+ * step, the invalid-tuple block inside the first bound test (retail's block order), p set
+ * from start before end, the MANFID compare written "== id: return 0". */
+/* @0x01320 read_cis: walks the card's CIS tuples for the MANFID tuple (0x20). A null tuple
+ * (code 0) is skipped; 0xff (end of chain) or a link byte 0xff ends the walk. */
 int read_cis(int id)
 {
-    volatile u8 *p;
+    volatile u8 *p, *q, *start, *end;
     int code, len;
     int manfid;
 
     pcic_set_mode(2);
-    p = (volatile u8 *)0xB0000000;
     R32(0xBF801418) = 0x1a00bb;
-    for (;;) {
+    start = (volatile u8 *)0xB0000000;
+    p = start;
+    end = start + 0x1000;
+    do {
         code = *p;
         p += 2;
-        if (code == 0 || code == 0xff)
+        if (code == 0)
+            continue;
+        if (code == 0xff)
             break;
-        if ((u32)p >= 0xB0001000)
-            goto invalid;
+        if (p >= end) {
+invalid:
+            printf("dev9: invalid tuples (off=0x%x)\n", p - start);
+            return -1;
+        }
         len = *p;
         p += 2;
         if (len == 0xff)
             break;
-        if ((u32)(p + len * 2) > 0xB0001000)
+        q = p + len * 2;
+        if (q > end)
             goto invalid;
         if (code == 0x20) {
-            if ((u32)(p + 8) > 0xB0001000)
+            if (p + 8 > end)
                 goto invalid;
             manfid = (p[2] << 24) | (p[0] << 16) | (p[6] << 8) | p[4];
-            if (manfid != id) {
-                printf("dev9: unexpected MANFID (0x%08x)\n", manfid);
-                return -1;
-            }
-            return 0;
+            if (manfid == id)
+                return 0;
+            printf("dev9: unexpected MANFID (0x%08x)\n", manfid);
+            return -1;
         }
-        p += len * 2;
-        if ((u32)p >= 0xB0001000)
-            break;
-    }
+        p = q;
+    } while (p < end);
     printf("dev9: MANFID not found\n");
-    return -1;
-invalid:
-    printf("dev9: invalid tuples (off=0x%x)\n", (u32)p - 0xB0000000);
     return -1;
 }
 
@@ -803,8 +822,10 @@ int pcic_intr(void *arg)
     return 1;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 28 words differ; an unverified reading. */
-/* @0x0159c pcmcia_init */
+/* @0x0159c pcmcia_init (matched in the thirtieth pass with the chained assignment
+ * "DEV9_147A = DEV9_147C = 1", which gives retail's shared upper half of the two addresses;
+ * gcc reads the volatile register back for the value, as retail does. Two statements: 28
+ * words). */
 int pcmcia_init(u32 *attr)
 {
     u16 *mode;
@@ -832,8 +853,7 @@ int pcmcia_init(u32 *attr)
         DEV9_1466 = DEV9_1466;
         DEV9_1468 = 0x10;
         DEV9_146A = 0x90;
-        DEV9_147C = 1;
-        DEV9_147A = DEV9_147C;
+        DEV9_147A = DEV9_147C = 1;
         card_vcc = pcic_card_vcc();
         card_type = pcic_card_type();
         if (speed_device_init() != 0)

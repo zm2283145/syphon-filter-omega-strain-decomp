@@ -313,10 +313,10 @@ void func_0006C(SifCmdInitPkt *packet, SifCmdData *data)
 s32 func_006E8(SifCmdData *data);
 
 /* 0x000d0, export 0: module start. Refused (1) when boot mode 3 says no SIF service.
-   NOT MATCHED (2 words, thirty-fifth pass): the loop that clears sregs; retail counts a
-   byte offset down from 124 beside i (strength-reduced), this source forms i << 2 in each
-   pass. Tried: a separate counter, do-while, while (--i >= 0), a pointer walking down,
-   sregs[31 - i]; none gives retail's loop (two were worse). */
+   The sregs loop is a plain upward loop (forty-ninth pass): retail's count from 31 down
+   with a byte offset falling from 124 is this compiler's own loop reversal of it (the
+   index then serves only the end test). Written as a downward loop, the offset is formed
+   with a shift in each pass instead (2 words). */
 s32 func_000D0(void)
 {
     u32 *mode;
@@ -351,7 +351,7 @@ s32 func_000D0(void)
         sys_handlers[i].func = 0;
         sys_handlers[i].data = 0;
     }
-    for (i = 31; i >= 0; i--)
+    for (i = 0; i < 32; i++)
         sregs[i] = 0;
     sys_handlers[0].func = (SifCmdHandler)func_0001C;
     sys_handlers[0].data = &cmd_data;
@@ -586,7 +586,7 @@ s32 func_006E8(SifCmdData *data)
     return 1;
 }
 
-void func_00BF0(SifRpcRendPkt *packet, SifRpcData *rpc);
+void func_00BF0(void *arg, SifRpcData *rpc);
 void func_01024(SifRpcBindPkt *packet, SifRpcData *rpc);
 void func_01264(SifRpcCallPkt *packet, SifRpcData *rpc);
 void func_00D18(SifRpcOtherDataPkt *packet, SifRpcData *rpc);
@@ -720,34 +720,30 @@ void *func_00BA4(SifRpcData *rpc, s32 index)
 /* 0x00bf0, command 0x80000008: an answer from the EE. For a call: the client's end
    function; for a bind: the server and its buffer; then the waiting caller's event bit
    is set and the request packet freed.
-   NOT MATCHED (14 words, forty-fourth pass; was 33): the case 0x8000000c (an empty case:
-   the get-other-data answer needs only the common part) is a reading from the branch
-   shape: with it, retail's unsigned "cid > 0x8000000a" test appears, as in retail. Each
-   of the two cases reads the client into a pointer of its own block (forty-fourth pass):
-   retail then keeps it in a register for the bind case's two stores (no read-back of
-   packet->client between them) and the client after the switch takes packet's s0. What
-   is left: in both cases v0 and v1 are exchanged (retail: the client in v1, the loaded
-   value or the end function in v0), and retail saves s1 before s0 and copies packet to
-   s0 after the first constant. Tried: one client variable for the cases and the common
-   part (52 words), the block pointer in only one case (14 or 52), the end function in a
-   variable (14), the server in a variable (14); earlier: the cases in either order. */
-void func_00BF0(SifRpcRendPkt *packet, SifRpcData *rpc)
+   Matched in the forty-ninth pass. What the bytes decide: the case 0x8000000c (an empty
+   case: the get-other-data answer needs only the common part) gives retail's unsigned
+   "cid > 0x8000000a" test; the two cases share one client pointer `c`, kept apart from
+   `client` of the common part (one variable for all three: 52 words; a block pointer of
+   its own per case: 14 words, v0 / v1 exchanged); and the packet comes in as the
+   handler's untyped first argument and is copied to a typed local (typed parameter:
+   4 words, retail saves s1 first and copies the packet to s0 after the first constant). */
+void func_00BF0(void *arg, SifRpcData *rpc)
 {
+    SifRpcRendPkt *packet = arg;
     SifRpcClientData *client;
+    SifRpcClientData *c;
 
     switch (packet->cid) {
-    case 0x8000000a: {
-        SifRpcClientData *c = packet->client;
+    case 0x8000000a:
+        c = packet->client;
         if (c->end_function != 0)
             c->end_function(c->end_param);
         break;
-    }
-    case 0x80000009: {
-        SifRpcClientData *c = packet->client;
+    case 0x80000009:
+        c = packet->client;
         c->server = packet->server;
         c->buff = packet->buff;
         break;
-    }
     case 0x8000000c:
         break;
     }

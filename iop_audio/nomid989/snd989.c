@@ -5812,11 +5812,17 @@ void snd_UnloadBank(Bank *bank)
    same for every block inside a container ("MMID", count in byte 7, pointers from +0x10),
    then take it off the first_block list. D_1D9B0 is set while inside a container so the inner
    calls skip func_0A250.
-   NOT MATCHED: retail loads block->next after the walk loop; this compiler moves the load in
-   front of the loop (4 bytes shorter), and retail walks in a1 where this compiler uses v1.
-   4 shapes tried earlier; in the seventeenth pass 3 more (guarded do-while, empty `for`,
-   `while (1)` with a break), all the same 16 words.
-   [not matched: size 256 (retail 264), 16 words differ] */
+   NOT MATCHED: retail loads block->next after the walk loop; written `walk->next =
+   block->next` this compiler moves the load in front of the loop (4 bytes shorter, 16
+   words; 4 shapes tried earlier, in the seventeenth pass a guarded do-while, an empty
+   `for`, `while (1)` with a break). Forty-ninth pass: the unlink written through the walker
+   (`walk->next = walk->next->next`, the same value: the loop ends when walk->next is the
+   block) keeps the load after the loop and gives retail's size and layout; 6 words left:
+   retail walks in a1 (here a0) and loads the next pointer from the block's own register
+   (s2), here from the walker's loaded next. Tried for those: the walker as a block local,
+   declared first, the guarded do-while (6 each), a goto loop (244 bytes), the unlink
+   through `container` (30 words).
+   [not matched: 6 words differ] */
 extern s32 D_1D9B0;
 typedef struct { u32 magic; u8 unk04[3]; s8 count; u8 unk08[8]; s32 blocks[1]; } Container;
 
@@ -5841,7 +5847,7 @@ void func_0A0C0(Rec994 *block)
             walk = first_block;
             while (walk->next != block)
                 walk = walk->next;
-            walk->next = block->next;
+            walk->next = walk->next->next;
         }
     }
 }
@@ -7831,7 +7837,14 @@ void func_03970(void)
    Seventeenth pass: the two error exits written as `if (quiet != 0) return 0; if (D_1D908
    != 0) printf(...); return 0;` and as nested ifs, and a second bank variable set before
    the magic test in three ways: no change in any of them (60 words).
-   [not matched: size 412 (retail 432), 60 words differ] */
+   Forty-ninth pass: volume, pan and pitch as conditional expressions and bend as a default
+   followed by an if (what this compiler lays out as retail: one call, bend's 0 in the
+   branch delay slot) bring it to retail's size with 6 words left, registers only: retail
+   keeps bend in v0 and the bank for the call in t0, here bend is in t0 and the bank in t1.
+   Tried for those: bend as s32, pitch and bend as s32, bend declared first, bend as an
+   if / else or a conditional expression too (440 bytes, 14 words), a bank copy for both
+   calls (63 words).
+   [not matched: 6 words differ] */
 typedef struct {
     Bank *bank;                    /* 0x00: or the bank's name */
     s32 unk04;
@@ -7878,15 +7891,9 @@ u32 snd_PlaySoundByNameVolPanPMPB(PlayByName *params)
     }
     if (bank->magic == 0x6B6C4253)
         return func_03FA8(bank, index, -1, -1, params);
-    volume = 0x400;
-    if (params->flags & 4)
-        volume = params->volume;
-    pan = -1;
-    if (params->flags & 8)
-        pan = params->pan;
-    pitch = 0;
-    if (params->flags & 0x10)
-        pitch = params->pitch;
+    volume = (params->flags & 4) ? params->volume : 0x400;
+    pan = (params->flags & 8) ? params->pan : -1;
+    pitch = (params->flags & 0x10) ? params->pitch : 0;
     bend = 0;
     if (params->flags & 0x20)
         bend = params->bend;

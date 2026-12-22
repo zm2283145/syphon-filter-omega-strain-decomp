@@ -1,1 +1,1 @@
-linked check IOPRP280/IOMAN: 42 of 45 functions (6632 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 1144 bytes of retail filler; strings 11 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad
+linked check IOPRP280/IOMAN: 43 of 45 functions (6816 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 960 bytes of retail filler; strings 11 ok / 0 bad / 2 not referenced by code; jump tables 0 ok / 0 bad

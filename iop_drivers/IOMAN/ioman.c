@@ -173,11 +173,11 @@ static void func_01C5C(void);
 
 /* 0x00000, export 0: module start. Registers the exports (kept across a reboot: mode 2),
    empties the device list and the file table, and opens stdin / stdout on tty:.
-   NOT MATCHED (172 against 184 bytes): retail tests the RegisterLibraryEntries result
-   with a beqz over a "j" to the "return 1", and its free-list loop keeps the counter, the
-   byte offset (from 112) and the pointer in three registers; this C branches straight to
-   the return and recomputes the offset with a shift. Tried without effect: the body
-   inside "if (... == 0)", the loop as nodes[i - 1] from 15 down, "nodes + i + 1". */
+   The free-list loop is a plain upward loop (forty-ninth pass): retail's count from 14
+   down, with a byte offset falling from 112 and the pointer in registers of their own, is
+   this compiler's reversal of it. Written downward (as before), the offset was formed
+   with a shift each pass and the RegisterLibraryEntries test branched straight to the
+   return (172 against 184 bytes). */
 s32 func_00000(void)
 {
     s32 i;
@@ -189,7 +189,7 @@ s32 func_00000(void)
     bzero(nodes, sizeof(nodes));
     devices = 0;
     free_nodes = nodes;
-    for (i = 14; i >= 0; i--)
+    for (i = 0; i < 15; i++)
         nodes[i].next = &nodes[i + 1];
     bzero(files, sizeof(files));
     StdioInit(0);

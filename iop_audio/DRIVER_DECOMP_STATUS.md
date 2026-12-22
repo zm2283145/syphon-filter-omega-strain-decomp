@@ -1,6 +1,12 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, forty-first pass (three near misses matched: MODLOAD
+Last updated: 2026-12-22, forty-second pass (CDVDMAN `func_0AA38` matched: IOPRP280
+CDVDMAN 124 -> 125 of 142, DNAS280 CDVDMAN 131 -> 132 of 150; LGAUD CORRECTED: 59
+byte-identical in its check but only 17 plain C, so 17 of 129 counted; LGAUD's check
+(`iop_audio/run_match.sh`) added to `verify_all.sh`; RPC fact 91 new (LGAUD's RPC
+server 0x50494c42, function numbers, packets, formats, PS-ADPCM playback); the
+twenty-six other counts unchanged; no shared tool changed; see "Forty-second pass").
+Forty-first pass (three near misses matched: MODLOAD
 `func_02BE0` (61 -> 62 of 69) and THREADMAN `iSetEventFlag` (129 -> 130 of 139); two new
 shared causes (a test on a parameter written at each use instead of a variable, and a
 two-way value written as one conditional expression); SYSMEM `func_00AF8` (16 -> 3
@@ -130,7 +136,7 @@ A machine draft is not counted as decompiled anywhere in this file.
 |---|---|---|---|---|
 | LIBSD.IRX | 59 (+1 empty stub at 0xa0) | 59, whole file rebuilds byte-identical | 0 | 0 |
 | SDRDRV.IRX | 12 (+1 empty stub at 0x10b0) | 12, whole file rebuilds byte-identical | 0 | 0 |
-| LGAUD.IRX (Logitech USB headset) | 129 | 59 (linked) | 70 (`lg_device.c`) | 0 |
+| LGAUD.IRX (Logitech USB headset) | 129 | 17 counted (plain C); 59 byte-identical in `run_match.sh`'s linked check, 42 of them only with register pinning or empty asm statements (not counted; forty-second pass) | 70 (`lg_device.c`) | 0 |
 | 989NOMID.IRX (989snd sound engine) | 521 | 494 (84,544 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 27 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
 
 Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 December): 146 exact functions, 29,492 bytes, no lost matches; unchanged from the eleventh pass. Output kept in `build/iop_audio/scratch/run_match_last.txt` (`rm.sh` reruns it).
@@ -150,6 +156,12 @@ Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 Decembe
 
 ### LGAUD
 
+- Forty-second pass: checked by `iop_audio/run_match.sh` (line "LGAUD linked functions and
+  relocations exact: 59"), now also run by `verify_all.sh` with
+  `build/iop_audio/scratch/lg_pinned.py`, which shows that only 17 of the 59 are plain C
+  (the rest pin registers; not counted). Plain C does not reproduce retail with IOP GCC
+  2.8.1 or ProDG 2.95.2 (epilogue order, argument registers; see "Forty-second pass"), so
+  the toolchain is still the blocker. EE-side facts: RPC fact 91.
 - `match.py` now declares every LGAUD symbol a leaf mentions with `.extern name,4` before assembling
   it. Reason: retail has the last instruction of stores to globals in `jal` delay slots, and `iop-as`
   only does that when it already knows the symbol's size. Tested with small assembler inputs and with
@@ -2973,6 +2985,69 @@ except EESYNC):
       0xf111 (forty-first pass). What follows the first line above describes the module
       only as an archive of the prototype copy protection.
 
+91. **LGAUD, the Logitech USB headset driver: what crosses to the EE** [forty-second pass.
+    Tags per line: **[disassembly]** read from the retail code this pass (constants,
+    jump table, import numbers); **[byte-identical, pinned]** from a function whose bytes
+    the LGAUD check proves but whose source uses register pinning (behaviour verified,
+    source form not accepted); **[unmatched]** from `lg_device.c` / `lg_decode.h` /
+    `lg_startup.h` C that is not matched (an unverified reading). Names are earlier
+    readings (lg_*), not Logitech's; ps2sdk names for the Sony calls.]
+    - **Server** [disassembly, `0x1e20`]: a thread runs `sceSifInitRpc(0)`,
+      `sceSifSetRpcQueue(&queue 0x9170, GetThreadId())`, `sceSifRegisterRpc(&server
+      0x9188, 0x50494c42, dispatch 0x1e94, buffer, 0, 0, &queue)`, `sceSifRpcLoop`
+      (sifcmd imports 14, 19, 17, 22; 24 and 25 remove them at unload). Server id
+      **0x50494c42** (bytes "BLIP"). The buffer is allocated at start (below); no RPC
+      server exists when the module is loaded with `rpc=0`.
+    - **Dispatch** [disassembly: `addiu a0,a0,-1; sltiu 23` and the 23-entry table at
+      0x8f78; the C in `lg_rpc.c` is unmatched]: function numbers 1-23; 10, 15 and any
+      other number answer result 0x80000000. Packet (offsets in the receive buffer, the
+      same buffer is returned): +0 result (written by every call), +8 device ordinal,
+      +12 handle, +16 byte "first", +17 byte "second", +18 byte "selector", +32 payload
+      (words), +48 stream data.
+      1 device info (ordinal +8, out at +32); 2 open (ordinal +8, request at +32, handle
+      written to +12, counted as an RPC user); 3 close (+12, rpc=1); 4 / 5 / 6 / 7 / 17
+      locked calls on the handle (`lg_export11`..`15`: operation A with 0/1, operation B
+      with 0/1/2); 8 **capture read** (handle, selector = "immediate", data at +48,
+      in/out length word at +32); 9 **playback write, PCM** (same layout); 21
+      **playback write, PS-ADPCM** (same layout); 11 / 12 control queries (+32); 13 / 14
+      `lg_command(handle, 1 or 2, first, second)`; 16 **version**: +8 = 0x01090400
+      (1.09.004), +32 = the maximum stream size, result 0; 18 / 19 feature reads (+32); 20
+      and 22 no arguments (22 closes every device); 23 sets the notification word (+32).
+    - **Buffer and limits** [disassembly for the constants 9, 123, 0x100000, 368, 2048,
+      0x02000000, the default priority 48 (`.data` 0x90cc) and the USBD check; the rest
+      unmatched]: options `thpri=` (9-123, default 48), `rpc=` (0 or 1, default 1),
+      `maxstream=` (0-0x100000, default 65536); RPC buffer = max(maxstream + 48, 368)
+      bytes, so one call carries at most `maxstream` bytes of samples after the 48-byte
+      header; RPC thread attribute 0x02000000, stack 2048. Refuses to stay (prints "USBD
+      Version insufficient") when USBD's version string is below 2.4.3.0.
+    - **Open request** (payload at +32) [unmatched]: byte flags (bit 0 playback, bit 1
+      capture), a pad byte, then two 6-byte formats, capture first, playback second; a
+      format is u8 channels, u8 bits, u16 rate (Hz, so at most 65535), u16 milliseconds
+      (the buffer length). Up to 8 devices; the handle is a running number << 4 | slot.
+      The IOP picks the closest endpoint (`lg_select_endpoint`) and then uses **the
+      endpoint's** channels and bits, not the request's; re-opening with another format
+      fails (0x80000004). Errors: 0x80000002 bad ordinal, 0x80000004 not possible,
+      0x80000006 no such device.
+    - **Stream buffer** [byte-identical, pinned: `lg_init_stream`]: frame size =
+      bits / 8 x channels (byte +0x2e of the stream), ring = frame x round(ms x rate /
+      1000) plus frame x round(64 x rate / 1000) (64 ms more), plus the endpoint's packet
+      size for playback; samples per 1 ms USB frame = rate / 1000 with the remainder kept
+      apart (`p[14]`, `p[13]`). Three semaphores per stream.
+    - **Sample format** [unmatched]: capture (8) and PCM playback (9) copy raw bytes in the
+      endpoint's format: no conversion, no resampling; a non-immediate call rounds the
+      length down to whole frames and waits until all of it is moved; an immediate call
+      moves what fits and returns the count in the length word.
+    - **PS-ADPCM playback (21)** [unmatched; predictor table at 0x9130 read from `.data`:
+      {0,0}, {60,0}, {115,-52}, {98,-55}, {122,-60}]: the length is rounded down to 16-byte
+      blocks; each block (shift / filter byte, flag byte, 14 data bytes) gives 28 samples
+      written in the endpoint's width (8 or 16 bit) and copied to both channels for stereo;
+      flag byte 7 clears the predictor history (silence). This is the PS2's own VAG
+      format, so a port that sends voice as VAG blocks must decode them the same way.
+    - For the port: nothing in LGAUD changes voice data beyond the ADPCM decode for
+      playback; what a PS2 player sends over the network is decided by the EE side, not by
+      this module. Not verified here: the USB transfer timing (`lg_prepare_packets`,
+      `lg_start_first` / `_second`, all unmatched) beyond 1 ms frames and 8 transfers per
+      queue (structure sizes checked by the source's size asserts only).
 ### Where the twentieth pass stopped
 
 Final `verify_all.sh` rerun: `build/iop_audio/scratch/verify24.log` (counts in the "Next
@@ -4990,6 +5065,165 @@ Work order item 2 except DNAS280 sceCdReadDiskID (CDVDMAN `func_0AA38`, sceCdIni
   this pass (`modload.orig.c`, `modload.mid.c`, `threadman.orig.c`, `sysmem.orig.c`),
   `st1.py`, `st2.py`, `sec.md`, `nxt.md` (this file's edits), `v0.log`, `verify.log`.
   The working copies in `build/iop_drivers/tmp/t41/` were deleted.
+## Forty-second pass (22 December, after midnight)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch42/v0.log`, before any
+change): exactly the twenty-eight handed-over counts (identical lines to
+`scratch41/verify.log`); `iop_audio/run_match.sh` (`scratch42/rm0.log`): "LGAUD linked
+functions and relocations exact: 59", "146 exact functions, 29492 bytes". Snapshot before
+the first edit: `drivers-20261222-0122.zip`. Final rerun: `scratch42/verify.log`.
+
+| Module | Matched linked | Change |
+|---|---|---|
+| CDVDMAN (IOPRP280) | **125 of 142** (was 124) | `func_0AA38` matched |
+| DNAS280 CDVDMAN | **132 of 150** (was 131) | the same function, same source |
+| LGAUD | 59 byte-identical, **17 counted** (was "59") | CORRECTED: 42 of the 59 need register pinning or empty asm statements |
+
+The other twenty-six counts are unchanged.
+
+**How LGAUD is checked and counted (answer to the work order).** LGAUD is not built by
+`link_module.py`: its sources are several files with different compile settings
+(`lg_globals.c` with `-msplit-addresses -fcall-used-1`, `lg_clock.c` with `-mcpu=r4100`,
+`lg_scale.c` with EE-GCC, the rest IOP GCC 2.8.1), so it cannot take the same `lk.sh` form
+without changing the shared link tool. Its check is `iop_audio/run_match.sh`
+(`match.py`): every function in `LG_LINKED` (58) plus `lg_classify` is linked at its retail
+address and compared with retail bytes and relocations (the check stops with an error on
+any difference); the other 70 are compiled and reported "different". The whole file is not
+rebuilt ("LGAUD complete file: not exact"). `verify_all.sh` now runs it and prints the
+LGAUD line, followed by `build/iop_audio/scratch/lg_pinned.py`, which sorts the 59 by
+source form (no other count changes; before/after in Housekeeping).
+
+**CORRECTION, LGAUD count.** Of the 59 byte-identical functions only 17 are plain C:
+`lg_copy_fields`, `lg_summary`, `lg_export5`, `lg_export6`, `lg_export19`, `lg_export20`,
+`lg_min`, `lg_max`, `lg_abs`, `lg_reset_status`, `lg_mode_mask`, `lg_mode_value`,
+`lg_has_flag`, `lg_wait_second`, `lg_wait_first`, `lg_get_status`, `lg_classify`
+(`lg_reset_status` needs its file's `-fcall-used-1` option). 40 use `register ...
+__asm__("$n")` pinning (among them `lg_init_stream`, `lg_write_ring`, `lg_read_full`,
+`lg_receive_packets`, `lg_free_device`, `lg_compare_string`, `lg_poll_callback`,
+`lg_find_device`, `lg_add_descriptor`; the full list is printed by `lg_pinned.py -v`) and 2
+(`lg_set_notification`, `lg_next_bytes`) empty asm statements as scheduling barriers. The
+rules of this work do not count those, so LGAUD is **17 of 129** counted; the 42 stay in
+the check as byte-verified readings (their bytes still prove what the code does, which is
+used in fact 91), each to be rewritten in plain C once the right compiler is found. No
+source was changed for this.
+
+**LGAUD, why the other 70 are not matched (two tests this pass, `scratch42/cc.sh`).**
+Plain C for `lg_export11` and `lg_command_one` compiled with IOP GCC 2.8.1 and with ProDG's
+IOP GCC 2.95.2 gives the same code from both, and neither is retail:
+- `lg_export11` (lock, call, unlock, return the result): both compilers put `move v0,s0`
+  before `lw ra`; retail has `lw ra; move v0,s0; lw s0`. Not changed by `-mcpu=` r2000,
+  r3000, r3900, r4000, r4100, r4300, r4600, r4650, r5000, r6000, r8000, nor by
+  `-fno-delayed-branch`, `-mmips-as`, `-mgas`, `-mabicalls`, `-mhalf-pic`, `-mlong-calls`,
+  `-fno-schedule-insns2`, `-fschedule-insns`, `-O1`, `-O3`, `-Os`, `-mips2`, `-mips3`,
+  `-fomit-frame-pointer`, `-mentry`, `-membedded-data`, `-mgpopt` (2.8.1).
+- `lg_command_one` (`lg_command(handle, 1, first & 255, second & 255)`): retail `move
+  a3,a2; andi a1,a1,0xff; addiu sp; move a2,a1; andi a3,a3,0xff` (masks in the argument
+  registers, then copies); both compilers `andi v0,a1; andi a3,a2; li a1,1 ... move a2,v0`,
+  with u8 or u32 parameters and with 8 flag sets (`-O1`, `-fschedule-insns`,
+  `-fno-expensive-optimizations`, `-fno-rerun-cse-after-loop`, `-fno-cse-skip-blocks`, ...).
+- The EE-GCC 2.95.2 / 2.95.3 builds under `D:\Claude\compiler_downloads\ps2_compilers`
+  (already unpacked there; nothing installed) emit R5900 `sq`/`lq` frames for IOP flags and
+  are not candidates.
+- LGAUD.IRX says "Version 1.09.004, built on Sep 15 2003", Logitech's "liblgaud"; its
+  divide traps are GNU `as` encodings (`break 7`, 0x0007000d), so not SN's `Ps2IopAs`.
+Reading: Logitech used a GCC whose epilogue and argument allocation differ from both
+compilers here (the epilogue shape suggests a GCC that fills the first restore's load delay
+from the function body, e.g. a later GCC with RTL epilogues). Until that compiler is on
+the PC, plain C will not match these functions, so no LGAUD function was added this pass.
+Work order item 1 is therefore limited to the EE-side facts (fact 91, new).
+
+**CDVDMAN `func_0AA38` matched** (the path-table / directory sector read through the
+cache file, behind the file search): two causes, both of the forty-first pass's kind:
+- **the replacement search indexes `ptbl_cache[k]` instead of stepping an entry
+  pointer** (the shared cause "indexed loop"): the loop optimiser then makes the pointer
+  itself and keeps ptbl_cache_used, ptbl_cache_size and ptbl_cache in registers, as retail
+  (30 words -> 2);
+- **the final read's error test as one block** (`if (sceCdGetError() != 0) { print;
+  return 0; } return nsec;`): with an early `return nsec` the delay-slot filler took the
+  target's `move v0,zero` into the print test's branch (2 words -> exact).
+Forms tried (`scratch42/aa1`, `aa2`): the pointer initialised in the `for` (28 words), the
+pointer formed from the index at the top of each pass (17), an explicit `if (used) do ...
+while` (146 words, 8 bytes longer), the result through `nsec = 0` inside the block (174
+words) or after the print (2 words). Linked check of the installed file: IOPRP280 125 of
+142, DNAS280 132 of 150 (`scratch42/finaa.log`).
+
+**Tried this pass, no change** (specs in `scratch42/`):
+- CDVDMAN `sceCdInit` (read only; difference re-read, nothing new tried beyond the
+  twenty-seventh pass): retail forms +0x80's address in its own register (`addiu v0,v0,124;
+  sw zero,0(v0)`); with that store's base unknown the scheduler keeps the `cdvd_ef` load
+  after the stores and `li a1,41` after the `la`, so the `bnez` delay slot stays a `nop`.
+  One cause, three words; the source spelling that makes it is still unknown.
+- CDVDMAN `func_01E98` (1664 against 1692 bytes): not tried (larger than this pass's
+  budget).
+- CDVDFSV `func_02760` (`fs1`): the entry words by `data[i * 3 + k]` (169 words), loaded in
+  address order (66), the end test on `data[k]` before the loads (139), `*data` for the
+  first word (66): unchanged at 66 words.
+- USBD `func_018C8` (`ub1`): the direction ORed into the endpoint number by an if / else
+  into a variable, in two operand orders (56 words, 4 bytes longer), the whole store in
+  each branch (62): unchanged at 3 words. USBD `func_04A34`: `if ((callback =
+  copy.callback) == 0)`, the calls inside `if (callback != 0)`: unchanged at 2 words.
+- DBCMAN `func_013EC` (`db1`): the end as one conditional expression with a comma
+  expression (17 words), the stores in an if / else (8), the compare result in `i` and
+  returned (7 words, not a match).
+- MC2_S1 `func_02AB0` (`mc1`): the data indexed `data[i]` with `data += 0x80` after the
+  loop (30 words, 8 bytes longer, both statement orders), the line updates as conditional
+  expressions (4): unchanged.
+- SIO2D's one: `func_018FC` (exports 1 and 2) is `jr ra; nop`; the module is `-O0`, where an
+  empty function has a frame, so it is either an assembler stub or from an optimised
+  unit. Documented here, not tried; the count stays 25 of 26.
+- SIFMAN `sceSifDma0Transfer` (`sf1`): the word count as `(size & 3) ? (size >> 2) + 1 :
+  size >> 2` gives 4 words (was 5; left: the `andi` scheduled before the address `lui`, in
+  a2 where retail has v1); the block count as one expression (35 words) or a conditional
+  expression (31). Not installed (not a match).
+- SIFCMD module start (`sc1`): `sregs[--i]` (46 words), `while (i-- > 0)` (4),
+  `cmd_data.sregs[i]` (7), `i > -1` (2): unchanged at 2 words.
+- THREADMAN `func_05A8C` (`th1`): the tag test inverted, the handler call inside the
+  test, both: 107 words each time (cross-jumping gives one layout).
+- Not tried this pass: SIFMAN's other five, SIFCMD's other four, SYSCLIB `prnt`, FILEIO
+  `func_00744`, MSIFRPC `sceSifMEntryLoop`, 989NOMID's 27 (work order item 4).
+
+### Facts established (see "RPC facts for the port")
+
+Fact 91 new: LGAUD's SIF RPC server, its 23 function numbers, the packet layout, the
+stream request and formats, PS-ADPCM playback decoding, buffer and thread limits; each
+line tagged. No other fact changed.
+
+### Corrections
+
+- LGAUD's count "59 of 129 matched linked" CORRECTED to "59 byte-identical in its linked
+  check, 17 counted (plain C); 42 rely on register pinning or empty asm statements".
+- CDVDMAN `func_0AA38`'s note "this source reloads them (locals made it worse)": the loads
+  are kept once the loop is indexed; the note is replaced in the source.
+- SIO2D's unmatched function is an 8-byte `jr ra; nop` stub (exports 1 and 2), not C at
+  the module's `-O0` (first stated here; the count is unchanged).
+- No change to any function list.
+
+### Not started this pass
+
+Work order item 2 beyond `func_0AA38` (sceCdInit and `func_01E98` only read); item 3's
+SIFMAN other five, SIFCMD other four, SYSCLIB `prnt`, FILEIO `func_00744`, MSIFRPC
+`sceSifMEntryLoop`; item 4 (989NOMID's 27).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed.
+  `build/iop_audio/scratch/verify_all.sh` gained two lines before `todo.sh`: `bash
+  iop_audio/run_match.sh | grep` (the LGAUD line and the 146-function line) and `python3
+  build/iop_audio/scratch/lg_pinned.py` (new file). The twenty-eight module lines of the
+  final rerun equal `v0.log` except CDVDMAN and DNAS280 CDVDMAN (network agent: no tool of
+  yours changes; copy the two lines if you want LGAUD in your copy).
+- Source installed (copied to `.new`, then renamed, after its own linked check):
+  `iop_drivers/CDVDMAN/cdvdman.c` (spec `scratch42/installed_aaF.spec`).
+- Snapshots: `drivers-20261222-0122.zip` (before the first edit), `-0145` (after the
+  CDVDMAN install), `-0151` (before the status edit) and the final one; older ones pruned
+  to the rule (the 1230 one kept).
+- Scratch `build/iop_drivers/scratch42/`: the forty-first pass's helpers pointed at
+  scratch42 (`bg.sh`, `t.sh`, `r.sh`, `v.sh`, `d.sh`, `x.sh`, `tv.sh`, `ed.py`, `fd.py`,
+  `cmp.py`), new `cc.sh` (one file to assembler with 2.8.1 or ProDG), `vv.sh` (V variants,
+  commas for alternatives), `fin.sh` (copy, edit, linked and DNAS280 check), `lgpin.py`
+  (first version of `lg_pinned.py`), the specs `aa1`, `aa2`, `aaF`, `fs1`, `ub1`, `db1`,
+  `mc1`, `sf1`, `sc1`, `th1`, their logs, `aa38*.txt`, `dinit.log`, `sf1d.txt`, `v0.log`,
+  `rm0.log`, `verify.log`. The working copies in `build/iop_drivers/tmp/t42/` were deleted.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
@@ -5068,6 +5302,17 @@ yet. LGAUD is different: its delay slots do show assembler swaps, so it was not 
 
 ## Next step
 
+Counts after the forty-second pass (`build/iop_drivers/scratch42/verify.log`): CDVDMAN
+**125/142**, DNAS280 CDVDMAN **132/150**, LGAUD **17/129** counted (59 byte-identical, 42
+of them pinned), the twenty-six others unchanged. Next, in order:
+1. LGAUD needs its compiler before more C can match (a GCC with scheduled epilogues; the
+   build string says 15 September 2003). If one is found, rewrite the 42 pinned
+   functions in plain C first, then the 70. Without it, only facts (91) can be added.
+2. CDVDMAN `sceCdInit` (one cause: +0x80's address in its own register), `func_01E98`;
+   CDVDFSV `func_02760`, `func_02A10`, `func_02568`, `func_03938` (both builds).
+3. Bounded tries not reached: SIFMAN's other five (the word count's conditional expression
+   brought `sceSifDma0Transfer` to 4 words; try it on Dma1 / Dma2), SIFCMD's other four,
+   SYSCLIB `prnt`, FILEIO `func_00744`, MSIFRPC `sceSifMEntryLoop`; then 989NOMID's 27.
 Counts after the forty-first pass (`build/iop_drivers/scratch41/verify.log`): MODLOAD
 **62/69**, THREADMAN **130/139**, the twenty-six others unchanged. DONGLE is out of the
 work (prototype leftover, not loaded by retail). Next, in order:

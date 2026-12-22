@@ -4020,14 +4020,14 @@ s32 func_0A61C(s32 dir, s32 layer)
    long, searching from the one after the last written). If the cache file cannot be
    positioned, or the cache is off, the sectors are read from the disc. Returns nsec, or 0
    when sceCdRE refuses or sceCdGetError() reports an error.
-   NOT MATCHED (twenty-second pass): same size (1356 bytes), 30 words differ. Retail keeps
-   ptbl_cache_used, ptbl_cache_size and ptbl_cache in registers across the replacement
-   search (loop bound and wrap pointer from the loads before the if); this source reloads
-   them (locals for them made it worse: the compiler rematerialises the loads). The last
-   error print's return 0 is laid out differently (a delay slot). Everything else, the
-   switch included, is identical. What helped: separate case bodies with the constants
-   (retail's sb of the switch register is the constant's register reused), and indexing
-   ptbl_cache[ptbl_cache_slot] directly when an entry is filled or cleared. */
+   Matched in the forty-second pass with two changes: the replacement search indexes
+   ptbl_cache[k] instead of stepping an entry pointer (the loop optimiser then makes the
+   pointer and keeps ptbl_cache_used, ptbl_cache_size and ptbl_cache in registers, as
+   retail), and the final read's error test is written as one block that returns 0, with
+   return nsec after it (an early "return nsec" let the delay-slot filler take the
+   target's "move v0,zero"). Earlier finds that still hold: separate case bodies with the
+   constants, and ptbl_cache[ptbl_cache_slot] indexed directly when an entry is filled or
+   cleared. */
 s32 func_0AA38(s32 nsec, u32 lsn, void *buffer, s32 layer)
 {
     CdRMode mode;
@@ -4039,7 +4039,6 @@ s32 func_0AA38(s32 nsec, u32 lsn, void *buffer, s32 layer)
     u32 offset;
     s32 size;
     s32 written;
-    CacheEntry *e;
 
     done = 0;
     mode.trycount = 0x10;
@@ -4105,16 +4104,11 @@ s32 func_0AA38(s32 nsec, u32 lsn, void *buffer, s32 layer)
                     ptbl_cache_slot = 0;
                 best = ptbl_cache_slot;
                 k = best;
-                e = &ptbl_cache[best];
-                for (i = 0; i < ptbl_cache_used; i++) {
-                    if (k >= ptbl_cache_size) {
-                        e = ptbl_cache;
+                for (i = 0; i < ptbl_cache_used; i++, k++) {
+                    if (k >= ptbl_cache_size)
                         k = 0;
-                    }
-                    if (e->nsec >= nsec && e->hits < ptbl_cache[best].hits)
+                    if (ptbl_cache[k].nsec >= nsec && ptbl_cache[k].hits < ptbl_cache[best].hits)
                         best = k;
-                    e++;
-                    k++;
                 }
                 ptbl_cache_slot = best;
                 offset = ptbl_cache[best].offset;
@@ -4147,11 +4141,12 @@ s32 func_0AA38(s32 nsec, u32 lsn, void *buffer, s32 layer)
     if (sceCdRE(lsn, nsec, buffer, &mode) == 0)
         return 0;
     sceCdSync(3);
-    if (sceCdGetError() == 0)
-        return nsec;
-    if (cdvd_debug > 0)
-        Kprintf("cd_read: error code %x\n", sceCdGetError());
-    return 0;
+    if (sceCdGetError() != 0) {
+        if (cdvd_debug > 0)
+            Kprintf("cd_read: error code %x\n", sceCdGetError());
+        return 0;
+    }
+    return nsec;
 }
 
 /* 0x0af84: makes (open non-zero) or removes (open 0) the path-table cache file

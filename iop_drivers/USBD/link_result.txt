@@ -1,1 +1,1 @@
-linked check USBD: 112 of 120 functions (20184 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 5112 bytes of retail filler; strings 11 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad
+linked check USBD: 113 of 120 functions (20496 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 4800 bytes of retail filler; strings 11 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad

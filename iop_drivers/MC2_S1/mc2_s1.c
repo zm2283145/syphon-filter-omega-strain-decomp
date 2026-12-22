@@ -1532,21 +1532,21 @@ void func_02AB0(u8 *data, s32 size, s32 check_size)
    compared. Returns 1 when the data is good (also when the stored bytes are all 0xff or
    `check_size` is 0), 0 when a piece cannot be repaired. Before returning 0 retail runs two
    loops that only shift (8 and 4 times); their results are not used.
-   NOT MATCHED: 404 bytes against 408, 88 words (most are branch offsets after the one
-   missing instruction). What still differs, exactly:
-   - retail keeps the two shifts (`sra a1,a1,1` and `sra v1,v1,1`) in the delay slots of the
-     two counting loops; this compiler removes them as dead code. So in the original source
-     the shifted values were used for something the compiler could not drop before its
-     liveness pass. A dropped bit count was tried (`if (x & 1) n++;`, `if (x != 0) n++;`,
-     `n += x & 1;`, counting down by hand): all give the same empty loops as here.
-   - as a consequence line1 and the line1 ^ line0 value sit in exchanged registers (retail
-     t0 and a1) and the loop counter is a0 in retail, v0 here;
-   - retail copies check_size into a2 again in the delay slot of the memcpy call
-     (`move a2,s2`); this compiler knows a2 still holds it.
-   Settled by this attempt: the saved bytes are copied with `memcpy(saved, data + size,
-   check_size)` and the two byte pointers are set afterwards (that gives retail's s1 = saved
-   bytes, s0 = new bytes). The paths and the return values were re-read against the
-   disassembly, but the function is unverified. */
+   Matched (forty-eighth pass). What decided it:
+   - the shifted values are tested after the loops, each test returning 0 like the code
+     after it (`if (lines != 0) return 0; if (fold != 0) return 0; return 0;`). The tests
+     keep the shifts alive through the liveness pass; the later jump pass then finds both
+     ways lead to the same return and removes the tests, leaving retail's loops that only
+     shift. Without the tests the shifts are deleted as dead (the older reading);
+   - `if (check_size == 0) return 1;` as an early return (retail sets a2 again from s2 for
+     the memcpy call; with the whole body inside `if (check_size != 0)` it does not);
+   - line0 is the loops' counter once it is no longer needed (retail's a0), and lines is
+     written `line1 ^ (lines = line0)`: a copy of line0 first, then the xor with line1 as
+     the first operand. These two are odd spellings kept because they are what match;
+     `lines = line0; lines ^= line1;` leaves the xor's operands exchanged (1 word) and
+     `lines = line1 ^ line0;` exchanges the registers of line1 and lines (6 words).
+   Whether the original tested the shifted values for a purpose (say a debugging message
+   compiled out) cannot be told from the bytes. */
 s32 func_02B4C(u8 *data, s32 size, s32 check_size)
 {
     u32 saved[4];
@@ -1558,41 +1558,45 @@ s32 func_02B4C(u8 *data, s32 size, s32 check_size)
     s32 line1;
     s32 lines;
     s32 fold;
-    s32 i;
     u8 a, b, c, d, e, f;
 
-    if (check_size != 0) {
-        memcpy(saved, data + size, check_size);
-        old = (u8 *)saved;
-        new = data + size;
-        func_02AB0(data, size, check_size);
-        done = 0;
-        if (~((u32 *)old)[0] == 0 && ~((u32 *)old)[1] == 0 && ~((u32 *)old)[2] == 0)
-            return 1;
-        while (size - done > 0) {
-            a = *new++;
-            b = *old++;
-            c = *new++;
-            d = *old++;
-            e = *new++;
-            f = *old++;
-            line0 = d ^ c;
-            line1 = f ^ e;
-            lines = line1 ^ line0;
-            column = b ^ a;
-            fold = (column & 0xf) ^ (column >> 4);
-            if (line1 == 0 && line0 == 0 && column == 0) {
-                done += 0x80;
-            } else if (lines == 0x7f && fold == 7) {
-                data[done + line1] ^= 1 << (column >> 4);
-                done += 0x80;
-            } else {
-                for (i = 0; i < 8; i++)
-                    lines >>= 1;
-                for (i = 0; i < 4; i++)
-                    fold >>= 1;
+    if (check_size == 0)
+        return 1;
+    memcpy(saved, data + size, check_size);
+    old = (u8 *)saved;
+    new = data + size;
+    func_02AB0(data, size, check_size);
+    done = 0;
+    if (~((u32 *)old)[0] == 0 && ~((u32 *)old)[1] == 0 && ~((u32 *)old)[2] == 0)
+        return 1;
+    while (size - done > 0) {
+        a = *new++;
+        b = *old++;
+        c = *new++;
+        d = *old++;
+        e = *new++;
+        f = *old++;
+        line0 = d ^ c;
+        line1 = f ^ e;
+        lines = line1 ^ (lines = line0);    /* this spelling matches; see above */
+        column = b ^ a;
+        fold = (column & 0xf) ^ (column >> 4);
+        if (line1 == 0 && line0 == 0 && column == 0) {
+            done += 0x80;
+        } else if (lines == 0x7f && fold == 7) {
+            data[done + line1] ^= 1 << (column >> 4);
+            done += 0x80;
+        } else {
+            /* line0 is free now and counts the loops (retail's a0) */
+            for (line0 = 0; line0 < 8; line0++)
+                lines >>= 1;
+            for (line0 = 0; line0 < 4; line0++)
+                fold >>= 1;
+            if (lines != 0)
                 return 0;
-            }
+            if (fold != 0)
+                return 0;
+            return 0;
         }
     }
     return 1;

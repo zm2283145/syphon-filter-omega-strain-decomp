@@ -966,10 +966,12 @@ Pipe *func_010D8(Device *device, u32 x48)
 /* 0x01180: close pipe `pipe` of `device`: take it out of the active list if it is there,
    out of the device's list of pipes, and put it at the end of the free list. Records that
    are not in the table are left alone. Returns 0.
-   NOT MATCHED: 5 words, same size: in the second half of the unlink from the device's list
-   retail keeps the previous pipe in v1 and the next in v0, this compiler the other way
-   round. Tried: links without locals, block-scoped locals in either order (what matched
-   func_00FA8 and func_014EC), mixed forms (11 shapes). */
+   Matched (forty-eighth pass): in the second half of the unlink from the device's list
+   the two variables swap roles (`next` holds the previous pipe, `prev` the next one), so
+   the first value read stays in the same variable, and register, as in the first half;
+   written with the variables in their named roles retail's v1 / v0 were exchanged
+   (5 words; 11 other shapes tried in the eighteenth pass). The swapped names are kept
+   because that is what matches. */
 s32 func_01180(Device *device, Pipe *pipe)
 {
     s32 id = pipe - hc->pipes;
@@ -998,12 +1000,12 @@ s32 func_01180(Device *device, Pipe *pipe)
             next->prev = prev;
         else
             device->last_pipe = prev;
-        prev = pipe->prev;
-        next = pipe->next;
-        if (prev != 0)
-            prev->next = next;
+        next = pipe->prev;          /* roles swapped on purpose: see above */
+        prev = pipe->next;
+        if (next != 0)
+            next->next = prev;
         else
-            device->control = next;
+            device->control = prev;
         prev = hc->pipe_last;
         pipe->prev = prev;
         if (prev != 0)

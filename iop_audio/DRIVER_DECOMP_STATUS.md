@@ -1,6 +1,14 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, forty-seventh pass (CDVDFSV 41 -> 43 of 47, DNAS280 CDVDFSV
+Last updated: 2026-12-22, forty-eighth pass (MC2_S1 73 -> 74 of 76, USBD 112 -> 113 of 120,
+CDVDMAN 128 -> 129 of 142 and DNAS280 CDVDMAN 135 -> 136 of 150 matched linked: MC2_S1
+`func_02B4C`, USBD `func_01180` and CDVDMAN `sceCdRM`, from three new shared causes (a
+value tested after a loop where both outcomes return the same, which keeps its
+computation alive past the liveness pass; one pair of variables reused in swapped roles,
+so the first value read keeps its register; an 8-byte copy written with memcpy rather
+than a struct copy, so a later global load is not scheduled above it); the other
+twenty-five counts unchanged; no shared tool changed; see "Forty-eighth pass").
+Forty-seventh pass (CDVDFSV 41 -> 43 of 47, DNAS280 CDVDFSV
 44 -> 46 of 50 and USBD 111 -> 112 of 120 matched linked: `func_03938`, `func_02760` and
 `func_05ED4`, from one new shared cause (a field read into a variable of its own before
 the call that uses it); CDVDMAN `sceCdRM` closer (18 -> 10 words), not matched; the other
@@ -479,23 +487,23 @@ hand-written source.
 |---|---|---|---|---|---|---|
 | DBCMAN | Dbc_Manager | 76 | 74 (matched linked) | 2 | 0 | 0 |
 | DS2U_S1 | ds2u_s1 | 47 | 47 (matched linked) | 0 | 0 | 0 |
-| MC2_S1 | mc2_s1 | 76 | 73 (matched linked) | 3 | 0 | 0 |
+| MC2_S1 | mc2_s1 | 76 | 74 (matched linked) | 2 | 0 | 0 |
 | SIO2D | sio2d | 26 | 25 (matched linked) | 1 | 0 | 0 |
 | SIO2MAN | sio2man | 49 | 49 (matched linked) | 0 | 0 | 0 |
 | DONGLE | (no name) | 9 | 0 | 9 | 0 | 0 |
-| CDVDMAN | cdvd_driver | 142 | 128 (matched linked) | 12 | see note | see note |
+| CDVDMAN | cdvd_driver | 142 | 129 (matched linked) | 11 | see note | see note |
 | CDVDFSV | cdvd_ee_driver | 47 | 43 (matched linked) | 2 | see note | see note |
-| USBD | USB_driver | 120 | 112 (matched linked) | 8 | 0 | 0 |
+| USBD | USB_driver | 120 | 113 (matched linked) | 7 | 0 | 0 |
 | USBKB | USB_Keyboard_Driver | 24 | 24 (matched linked) | 0 | 0 | 0 |
 | DEV9 | dev9 | 48 | 0 | 0 | 14 | 34 |
 | MSIFRPC | IOP_MSIF_rpc_interface | 21 | 19 (matched linked) | 2 | see note | see note |
-| SYSMEM | System_Memory_Manager (IOPRP280 = DNAS280) | 20 | 17 (matched linked) | 3 | see note | see note |
-| LOADCORE | Module_Manager (IOPRP280 = DNAS280) | 54 | 39 (matched linked) | 5 | see note | see note |
+| SYSMEM | System_Memory_Manager (IOPRP280 = DNAS280) | 20 | 18 (matched linked) | 2 | see note | see note |
+| LOADCORE | Module_Manager (IOPRP280 = DNAS280) | 54 | 40 (matched linked) | 4 | see note | see note |
 | SIFCMD | IOP_SIF_rpc_interface (IOPRP280 = DNAS280) | 48 | 43 (matched linked) | 5 | see note | see note |
-| SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 32 (matched linked) | 6 | see note | see note |
-| THREADMAN | Multi_Thread_Manager (IOPRP280 = DNAS280) | 139 | 26 (matched linked) | 1 | see note | see note |
+| SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 37 (matched linked) | 1 | see note | see note |
+| THREADMAN | Multi_Thread_Manager (IOPRP280 = DNAS280) | 139 | 130 (matched linked) | 6 | see note | see note |
 | IOMAN | IO/File_Manager (IOPRP280 = DNAS280) | 45 | 42 (matched linked) | 3 | see note | see note |
-| MODLOAD | Moldule_File_loader (IOPRP280 = DNAS280) | 69 | 18 (matched linked) | 0 | see note | see note |
+| MODLOAD | Moldule_File_loader (IOPRP280 = DNAS280) | 69 | 62 (matched linked) | 6 | see note | see note |
 | FILEIO | FILEIO_service (IOPRP280 = DNAS280) | 52 | 50 (matched linked) | 2 | see note | see note |
 | LOADFILE | LoadModuleByEE (IOPRP280 = DNAS280) | 32 | 32 (matched linked) | 0 | see note | see note |
 | TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 29 (matched linked) | 2 | see note | see note |
@@ -503,7 +511,7 @@ hand-written source.
 | EESYNC | SyncEE (IOPRP280) | 4 | 4 (matched linked) | 0 | see note | see note |
 | SYSCLIB | System_C_lib (IOPRP280 = DNAS280) | 47 | 41 (matched linked) | 1 | see note | see note |
 | STDIO | Stdio (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
-| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 135 (matched linked, IOPRP280 source; see note) | 13 | see note | see note |
+| DNAS_CDVDMAN | cdvd_driver (DNAS image) | 150 | 136 (matched linked, IOPRP280 source; see note) | 12 | see note | see note |
 | DNAS_CDVDFSV | cdvd_ee_driver (DNAS image) | 50 | 46 (matched linked, IOPRP280 source; see note) | 2 | see note | see note |
 | DNAS_EESYNC | SyncEE (DNAS image) | 4 | 4 (matched linked, EESYNC source; see note) | 0 | see note | see note |
 | SMAP | INET_SMAP_driver | 27 | 0 | 0 | 5 | 22 |
@@ -517,7 +525,7 @@ hand-written source.
 | EZNETCTL | eznetctl_inet | 25 | 0 | 0 | 3 | 22 |
 | PPP | INET_PPP | 171 | 0 | 0 | 26 | 145 |
 | PPPOE | INET_PPPoE_driver | 41 | 0 | 0 | 2 | 39 |
-| **Total** | | **2376** | **417** | **31** | **324** | **1604** |
+| **Total** | | **2376** | **1341** | **82** | **324** | **1604** |
 
 - Note (thirty-seventh pass): rows LOADCORE, MODLOAD and THREADMAN are now hand-written
   (`loadcore.c` in full; `modload.c` and `threadman.c` begun). LOADCORE's list has 54
@@ -702,9 +710,10 @@ hand-written source.
     table at 0x34a0). It is still machine draft only and is the one function of MC2_S1 that
     nobody has read. It calls most of the others, so their argument meanings in the source
     come from their own code only.
-  - Not matched (3), notes in the source: `func_00764` (13 words: two registers exchanged
-    throughout), `func_02AB0` (4 words: the registers of the two line accumulators exchanged),
-    `func_02B4C` (91 words; not worked beyond the first reading, unverified).
+  - Not matched (2), notes in the source: `func_00764` (13 words: two registers exchanged
+    throughout), `func_02AB0` (4 words: the registers of the two line accumulators exchanged).
+    `func_02B4C` matched in the forty-eighth pass (CORRECTED: the older note's 91 words
+    were 88 from the fifteenth pass's reading).
   - What it is: one card port (the loops run over a count of 1). SIO2D calls back when a
     device appears on port 2 (`func_01A28`, `func_01AC4`); the card is set up
     (`func_006A0`), DBCMAN is told, and a thread asks the card every 30 vertical blanks
@@ -2277,7 +2286,7 @@ and constants named.
     is returned and cleared; S 5 is repeated every 4 ms until it succeeds with 0 when bit
     0 of 0xbf40200a differs. `func_04238` calls it with id 4, which indexes the word after
     the four flags (retail; not a port concern).
-    [unmatched, 18 words of register choice only] `sceCdRM(name, status)`: the mechanism
+    [matched in the forty-eighth pass] `sceCdRM(name, status)`: the mechanism
     version from S 3 (0); below 0x10500 or on failure name = "M_NAME_UNKNOWN", *status
     |= 0x40, returns 1; else two S 0x17 (0 and 8) give the 16-byte name.
 57. **`sceCdRead` and the Read2 path** [`sceCdRead` matched; `func_076A8` and `sceCdRV`
@@ -6002,12 +6011,164 @@ SIFCMD's four; FILEIO `func_00744`; MODLOAD's other four; LOADCORE's other three
   `k_*`), `cdvdfsv.orig.c`, `usbd.orig.c`, `cdvdman.orig.c` (the sources before this
   pass), `st47.py` (this edit), `v0.log`, `verify.log`. The working copies in
   `build/iop_drivers/tmp/t47/` were deleted.
+## Forty-eighth pass (22 December, after 7 a.m.)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch48/v0.log`, before any
+change): exactly the twenty-nine handed-over counts (the log equals `scratch47/verify.log`
+line for line). Snapshot before the first edit: `drivers-20261222-0715.zip`. Final rerun:
+`build/iop_drivers/scratch48/verify.log` (equal to `v0.log` except the four lines below).
+
+| Module | Matched linked | Change |
+|---|---|---|
+| MC2_S1 | **74 of 76** (was 73) | `func_02B4C` (the parity check and repair) matched |
+| USBD | **113 of 120** (was 112) | `func_01180` (close a pipe) matched |
+| CDVDMAN (IOPRP280) | **129 of 142** (was 128) | `sceCdRM` matched |
+| DNAS280 CDVDMAN | **136 of 150** (was 135) | `sceCdRM`, from the same source |
+
+**Three new shared causes**
+- **A value tested after its loop, where both outcomes return the same** (MC2_S1
+  `func_02B4C`). Retail keeps two loops that only shift a value (8 and 4 times) before
+  returning 0. With nothing after the loops this compiler's liveness pass deletes the
+  shifts. Written as `if (lines != 0) return 0; if (fold != 0) return 0; return 0;` the
+  shifts stay alive through that pass, and the later jump pass removes the two tests
+  because both ways lead to the same return: retail's code exactly. (88 -> 13 words with
+  that and `if (check_size == 0) return 1;` as an early return, which makes retail's
+  second `move a2,s2` for the memcpy call appear.) What the original tested the values for
+  cannot be told from the bytes.
+- **One pair of variables reused, roles swapped** (USBD `func_01180`, MC2_S1 `func_02B4C`).
+  Registers follow the variables: where retail keeps the first value read in the same
+  register in two similar blocks, the same variable holds it in both, even when its name
+  then fits the other role. USBD: in the second half of the unlink, `next = pipe->prev;
+  prev = pipe->next;` (5 words -> exact). MC2_S1: line0 as the loops' counter once it is
+  free (13 -> 6 words), and lines written `line1 ^ (lines = line0)` (6 -> exact; `lines =
+  line0; lines ^= line1;` leaves the xor's operands exchanged, 1 word). Both spellings are
+  odd and are kept, with a comment, only because they are what matches.
+- **memcpy rather than a struct copy for an 8-byte unaligned copy** (CDVDMAN `sceCdRM`).
+  Written as `*(Bytes8 *)(name + 8) = *(Bytes8 *)&buf[1];`, this compiler treats the stores
+  as unable to touch the scalar global unk_d274 and loads it for func_0361C above the
+  copy; `memcpy(name + 8, &buf[1], 8)` gives the same lwl / lwr / swl / swr words (it is
+  expanded inline) but keeps the load after the copy, as retail (10 words -> exact). Both
+  copies of the function are now memcpy (same bytes for the first one).
+The network agent's finding (multi-byte packet writers as static inline functions instead
+of macros) was not used: none of the near misses worked here builds packets with put
+helpers.
+**Item 1, each with its forms (fixed budget; no match unless said)**
+- MC2_S1 `func_02B4C` (specs `mb1`-`mb5`, installed as `mbF`): **matched**, see above.
+  Forms on the way: tests after the loops in three spellings (shifts kept each time); the
+  pointers set before the memcpy (91 words); the declaration orders of line0 / line1 /
+  lines / i (13 each); a separate counter for one loop (10); a `while (--i >= 0)` loop (13);
+  `lines = line1; lines ^= line0;` (412 bytes, worse); `lines = line0 ^ 0; ...` (1).
+- USBD `func_01180` (spec `ub1`, installed as `ubF`): **matched**, see above. The same
+  shape with block-scoped `p` / `n` in their named roles stays at 5 words.
+- USBD `func_00814` (specs `ub2`, `ub3`): the loop wrapped in `if (hub->ports > 0)` (38
+  words), a do / while inside that test (37), `while (hub->ports - i > 0)` (16), the count
+  through an s32 local `n` stored to hub->ports (9, unchanged), `n` also given i on the
+  failure path (9), `i` itself holding the count first (39). Left: retail's `blez` on the
+  byte count and the req / device registers (s4 / s3).
+- USBD `func_02258` (spec `ub4`): the packet count read into a local before the `next`
+  store (12 words), the count local for `multi` and `n` too (1032 bytes, worse), both
+  (worse), the control word built in a local before the `next` store (12). Left: `multi`
+  computed straight into a2 and retail's load order in the multi-packet branch.
+- USBD `func_05070` (spec `ub5`): the size tests on `desc[0]` (472 -> 488 bytes, worse),
+  the switch on a `u8 type` local (56, unchanged), the length copied to a local in each
+  case (56). Left: retail's copy of the length into v1 before the table jump, s0 / s1.
+- USBD `func_03678`: listing read only (1508 against 1464 bytes, 348 words): not tried.
+- CDVDMAN `sceCdRM` (spec `cm1`, installed as `cmF`): **matched**, see above. The copy
+  through a `u32 *` local (10 words, unchanged); `__builtin_memcpy` is exact too (the plain
+  `memcpy` is used).
+- CDVDMAN `sceCdInit` (spec `ci1`): its last block through `cdvd_plain`: all four stores
+  (580 bytes, 32 words), the first three only (**10 words**, from 37; not installed: no
+  count change and it mixes the two views), +0x80 only (14), the first three plus +0x80
+  through a volatile cast of `cdvd_plain` (580 bytes) or a plain cast of `cdvd` (33). Left
+  in the 10-word form: retail forms +0x80 from the same base register (`addiu v0,v0,124`
+  after the three stores) and loads cdvd_ef after them.
+- CDVDMAN `func_01254` (spec `cd1`): the window test as `if (... && ...) ; else` and as
+  `if (!(... && ...))`: 2 words each, unchanged. The other CDVDMAN near misses
+  (`func_0609C` 15 words, `sceCdGetReadPos` 45, `func_0287C` 33 and the large ones): not
+  tried this pass.
+- SIFCMD `func_00A74` (spec `sc2`): `if (pid == 1) { pid++; rpc->pid = pid; pid = 1; }`
+  **8 words** (from 27; not installed), with `rpc->pid = ++pid` (8), with `pid = rpc->pid
+  + 1; rpc->pid = pid;` first (8), `{ ++rpc->pid; pid = 1; }` (27), `{ rpc->pid = 2; pid =
+  1; }` (40). Left: the old counter value and the new one in exchanged registers (retail
+  keeps the old one in v0). `func_00D18` (spec `sc1`): the test inverted with the arms
+  swapped, rec_id and rpc in block locals, the shifted id in a local in the arm: all 228
+  bytes, 53 words, unchanged. Module start, `func_006E8`, `func_00BF0`: not tried.
+- FILEIO `func_00744` (spec `fi1`): the request used directly with no `rq` copy (125
+  words, worse), the three request reads in two other orders (109 each, unchanged).
+- MODLOAD `func_0173C` (specs `ml1`, `ml2`): the switch on a u32, char, u8 local or a u32
+  cast (45-46 words), the if form in three spellings (228 bytes, 44), a one-range switch
+  with `s != 1` in its default (236 bytes, 45). Left: retail's range test 6-7 with the
+  state copied first, then `== 1`. `func_01444` (spec `ml3`): `p = args` before the switch
+  (151 words, worse), after the -209 test (13). `func_025E8`, `func_02CDC`: listings read,
+  not tried.
+- LOADCORE `ProbeExecutableObject` (spec `lc1`): three declaration orders, fi in a local:
+  127 words each, unchanged. `func_00030`, `ApplyElfRelSection`: listings read, not tried.
+- SYSCLIB `prnt`: not tried this pass.
+**Item 2 (989NOMID, smallest first; ProDG; no match)**
+- `snd989_export58` (spec `e58`): the quotient copied to `result` first, `result` as the
+  quotient, the second quotient into `samples`, `result += whole` from a second quotient in
+  `whole`: 19 words each, unchanged.
+- `func_0EE48` (spec `ee1`): the record walked from `table` with `record++` (28 words), a
+  counting-down loop over `D_2416C` (288 -> 284 bytes, worse).
+- `cmd077` (spec `c77`): the data pointer in a local and the entry moved on before the call
+  (60 words, worse), the same with the function pointer in a local (60), only the function
+  pointer in a local (35, unchanged).
+- The other 19 and the two large ones: not tried this pass.
+
+**Item 3**: MC2_S1 `func_02AB0` (spec `mb6`): the early return (4 words), the two
+accumulator statements swapped (5), written `x = ~i ^ x` (4). DBCMAN's two, THREADMAN's
+six, SIFMAN `sceSifDmaStat`, SYSMEM's two, IOMAN's three, TIMEMANI, MSIFRPC: not tried.
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed. `sceCdRM` (fact 56: the 16-byte model name from two S
+commands 0x17) is now matched, so that line is byte-verified. MC2_S1 `func_02B4C` (check
+and repair of a single wrong bit per 0x80 bytes with three check bytes; 1 good, 0 not
+repairable) and USBD `func_01180` (close a pipe) are matched; neither is EE-visible.
+
+### Corrections
+
+- MC2_S1 `func_02B4C`: the source note's reading ("the shifted values were used for
+  something the compiler could not drop") is corrected: they are tested after the loops
+  with both outcomes returning 0 (a reading; see the shared cause). The module note said 91
+  words; the check said 88.
+- CDVDMAN `sceCdRM`: the cause was the struct-typed copy itself (the forty-seventh pass
+  tried the copy through a Bytes8 pointer, which is still a struct copy).
+- The "Other drivers" table's rows for SYSMEM (17), LOADCORE (39), SIFMAN (32), THREADMAN
+  (26) and MODLOAD (18) still had their first-pass counts; set to the verified 18, 40, 37,
+  130, 62 (not-matched column: C functions only, assembler entries in neither column), and
+  the Total row's two hand-written columns recomputed from the rows (417 / 31 -> 1341 /
+  82; the DNAS280 rows count as modules of their own there, as the Functions column already
+  did; the network modules' rows are the network agent's and were not changed).
+
+### Not started this pass
+
+USBD `func_03678` (read only); CDVDMAN's other near misses except `sceCdInit` and
+`func_01254`; SYSCLIB `prnt`; SIFCMD module start, `func_006E8`, `func_00BF0`; MODLOAD
+`func_025E8`, `func_02CDC`; LOADCORE `func_00030`, `ApplyElfRelSection`; 989NOMID's other 19
+and the two large ones; DBCMAN's two; THREADMAN's six and the other kernel near misses.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed, and
+  `verify_all.sh` is unchanged.
+- Sources installed (copied to `.new`, then renamed, each the checked copy itself after a
+  linked check of that file): `iop_drivers/MC2_S1/mc2_s1.c` (spec `mbF`: 74 linked),
+  `iop_drivers/USBD/usbd.c` (spec `ubF`: 113 linked), `iop_drivers/CDVDMAN/cdvdman.c` (spec
+  `cmF`: 129 / 136 linked, both builds).
+- Snapshots: `drivers-20261222-0715.zip` (before the first edit), `-0743` (before the
+  status edit) and one at the end; older ones pruned to the rule (the 1230 one kept).
+- Scratch `build/iop_drivers/scratch48/`: the forty-seventh pass's helpers pointed at
+  scratch48 (`n48.sh` is `n47.sh`); the specs named above, their logs, `mc2_s1.orig.c`,
+  `usbd.orig.c`, `cdvdman.orig.c` (the sources before this pass), `st48.py` with
+  `sec48.md` / `next48.md` (this edit), `v0.log`, `verify.log`. The working copies in
+  `build/iop_drivers/tmp/t48/` were deleted.
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch47/verify.log` (none changed in the forty-seventh pass).
+Counts are matched linked from `scratch48/verify.log` (none changed in the forty-eighth pass).
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -6080,7 +6241,24 @@ yet. LGAUD is different: its delay slots do show assembler swaps, so it was not 
 
 ## Next step
 
-Counts after the forty-seventh pass (`build/iop_drivers/scratch47/verify.log`): CDVDFSV
+Counts after the forty-eighth pass (`build/iop_drivers/scratch48/verify.log`): MC2_S1
+**74/76**, USBD **113/120**, CDVDMAN **129/142**, DNAS280 CDVDMAN **136/150**, the twenty-five
+others unchanged (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, SIO2MAN 49/49, SIO2D 25/26 in
+the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, CDVDFSV 43/47, DNAS280 CDVDFSV 46/50,
+EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 19/21, SYSMEM 18/20,
+TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 42/45, SYSCLIB 41/47, SIFCMD 43/48, FILEIO
+50/52, LOADCORE 40/54, MODLOAD 62/69, THREADMAN 130/139, LGAUD 17/129 counted). Next, in
+order:
+1. The three new causes on every register-swap near miss: one variable reused for the
+   first value read in two similar blocks (SIFCMD `func_00A74` from the 8-word form,
+   MC2_S1 `func_00764` and `func_02AB0`, USBD `func_00814`, MODLOAD `func_01444`, 989NOMID
+   `func_0EE48`, `snd989_export58`); memcpy for struct copies before a global load; a value
+   tested where retail keeps an apparently dead computation.
+2. CDVDMAN `sceCdInit` from the 10-word form (spec `scratch48/ci1` V2: +0x80 from the same
+   base register, cdvd_ef loaded after the stores), then `func_0609C`, `func_0287C`,
+   `sceCdGetReadPos`.
+3. Not started: SYSCLIB `prnt`, SIFCMD's three, MODLOAD `func_025E8` / `func_02CDC`,
+   LOADCORE's two, USBD `func_03678`, THREADMAN's six, DBCMAN's two, 989NOMID's other 19.Counts after the forty-seventh pass (`build/iop_drivers/scratch47/verify.log`): CDVDFSV
 **43/47**, DNAS280 CDVDFSV **46/50**, USBD **112/120**, the twenty-six others unchanged
 (989NOMID 494/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 73/76, SIO2MAN 49/49, SIO2D 25/26 in
 the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, CDVDMAN 128/142, DNAS280 CDVDMAN

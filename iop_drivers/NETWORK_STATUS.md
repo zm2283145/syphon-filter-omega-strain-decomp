@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-21 at the end of the thirteenth network pass, `v22.log`)
+## Counts (verify_net.sh, rerun 2026-12-21 at the end of the fourteenth network pass, `v24.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,10 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 25 | 0 | 0 | 25 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 21 | 0 | 0 | 21 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 0 | 0 | 131 |
-| INET | INET_service 2.01 (0x201) | 328 | 132 (30,572 bytes) | 47 (+1 assembler routine) | 149 |
+| INET | INET_service 2.01 (0x201) | 328 | 146 (32,760 bytes) | 49 (+1 assembler routine) | 133 |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 0 | 0 | 171 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 0 | 0 | 41 |
-| **Total** | | **927** | **239** | **79** | **609** (+1 assembler routine) |
+| **Total** | | **927** | **253** | **81** | **593** (+1 assembler routine) |
 
 Before any source was written, `verify_net.sh` reported 0 matched for all twelve modules with
 `.text` identical (pure retail filler), which confirmed the pipeline (including the $gp
@@ -280,7 +280,13 @@ from the game's EE code in `src/`.
    to sceInetCtlSetConfiguration (LIBNETB id 32 takes an environment address in w0). Nothing here reaches the wire directly; what INETCTL does with the
    environment is fact 45k. [EE source] The game's EE library has the sceNetcnfif* wrappers
    (`src/lib/func_0027C618.c` .. `func_0027CFE8.c`, `func_0027C7B8.c` loads an entry by
-   searching the list); their game-side callers were not located by a name search.
+   searching the list). **[EE source, fourteenth pass] No game code calls them**: searched in
+   `src/` and `asm/` by name, by `func_0027Cxxx` name and by address, the only callers of the
+   NETCNFIF wrappers are `Iop_LoadNetModules` (`sceNetcnfifInit`, `sceNetcnfifCreateMc2Thread`)
+   and `GuiEquipmentModify.c` (`sceNetcnfifDeleteMc2Thread`); the EE's `sceInetCtl*` /
+   `sceLibnetSetConfiguration` wrappers in `src/lib/libnet/libnet.c` have no callers either.
+   The game's own configuration path is EZNETCTL / EZNETCNF (fact 45m), so this RPC server's
+   load / convert / set-environment functions are not used by the game.
    [matched] With call-backs installed (11), NETCNF's file access goes back to the EE: the IOP
    binds the EE's server 0x80001101 (made by the EE's `sceNetcnfifCreateMc2Thread`) and calls
    12 open / 13 read / 14 close (`ee_callback_close`, matched; the reply word, or -1); the
@@ -1059,7 +1065,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      never pass 0x10f / 0x110 to sceInetInterfaceControl (every call site read, fact 45k), and
      the game's EE code only uses the get codes 2, 3, 8 and 0xb (`GuiOnlineConnect.c`,
      `medius_48.c`, `libnet.c`), so the defaults above (30 s, 500 ms) apply. The DHCP host name
-     (option 12) IS set, by INETCTL from the configuration (code 0x10e, fact 45k).
+     (option 12) is set by INETCTL only when the configuration has one (code 0x10e,
+     fact 45k); **[disc, fourteenth pass] the game's NET005.CNF has none** (fact 45m), so on that
+     path no option 12 is sent; on the EZNETCTL path it depends on the memory-card file.
    - **Lease** [matched]: `dhcp_lease_check` (0x48fc): T1 as given when 0 < T1 < lease or
      infinite (0xffffffff), else lease / 2; T2 as given when T1 < T2 < lease or infinite, else
      3/4 lease + T1/4 (7/8 with the default T1); a lease, T1 or T2 of 0 refuses the ACK.
@@ -1128,15 +1136,17 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    Configuring one interface (0x1688; the pair's ctl gives the interface record and the
    interface id), in this order, wire-relevant:
    - **DHCP on/off**: code 0x10004 when the configuration's `dhcp` byte is 1, else 0x10005;
-     in INET (worker 0x10244, read this pass) 0x10004 sets netif flag 0x20 (fact 45i's "an
-     interface with DHCP") and 0x10005 clears it.
+     in INET (worker 0x10244, `netif_control`, [unmatched C since the fourteenth pass, fact
+     45n]) 0x10004 sets netif flag 0x20 (fact 45i's "an interface with DHCP") and 0x10005
+     clears it.
    - **Static address and mask**: codes 0x109 / 0x10a with a 16-byte sceInetAddress made by
      `sceInetName2Address(4 = NoDNS, ...)` from the `address` / `netmask` strings; a NULL
      string sets nothing (INET: 0x109 -> netif 0x70, 0x10a -> 0x74, 0x10b -> 0x78).
    - **DHCP host name** (only when dhcp == 1 and `dhcp_host_name` is set): code 0x10e with the
      string and length strlen(name), **plus 1 (the terminating NUL) when
      `dhcp_host_name_null_terminated` is set**. INET copies it to netif 0x98 and the length to
-     0x198 (length above 256: -512; on an interface whose word 0x40 is 0: -513), so DHCP
+     0x198 (length above 256: -512; on an interface whose netdev protocol version, the
+     halfword at 0x40, is 0: -513; made precise in the fourteenth pass), so DHCP
      option 12 carries exactly those bytes (fact 45i). Then code 0x11000 when
      `dhcp_release_on_stop` is 1, else 0x11001 (INET: bit 0 of netif 0x19c set / cleared; what
      reads that bit in INET was not found by a plain search).
@@ -1155,9 +1165,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    What INETCTL exports (Sony's inetctl.ilb names): 4 SetConfiguration, 5 UpInterface, 6
    DownInterface, 7 SetAutoMode, 8 / 9 Register / UnregisterEventHandler, 10 GetState, 11
    GetConfiguration, 12 SetDialingData, 13 ClearDialingData; the EE reaches them through
-   LIBNETB ids 30-35 and 50-53 (fact 45). The contents of NET005.CNF were not read (the disc
-   files are not on this PC), so whether the game's own file sets `dhcp_host_name` or a
-   `phy_config` is not known.
+   LIBNETB ids 30-35 and 50-53 (fact 45). **Settled in the fourteenth pass [disc]: the game's
+   NET005.CNF sets DHCP, no host name and `phy_config auto`** (fact 45m).
 45l. [disassembly only + EE source, thirteenth pass, **new**] **EZNETCTL and EZNETCNF** (loaded
    by `SFOLibInit_RequestEzNetConfig`; the EE side is `src/lib/libezctl/libezctl.c` and
    `src/lib/libezcnf/libezcnf.c`). EZNETCTL ("eznetctl_inet" 1.16) serves RPC id
@@ -1172,6 +1181,69 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    card through NETCNF, results sent to the EE by SIF DMA); nothing of it reaches the wire.
    NETCNF (NET_configuration 1.20, 131 functions): not read this pass beyond its imports
    (file I/O, `sceCdRI`).
+
+
+45m. [disc + EE source, fourteenth pass, **new**] **The game's network configuration file
+   and which configuration path the game takes.** Read from the retail disc image
+   (`GAMEDATA/NETWORK/`, files copied to `build/iop_drivers/net/disc/`, scratch only):
+   - **NET005.CNF** (the file INETCTL is given) names one pair, "IFC005.CNF + DEV002.CNF".
+     **IFC005.CNF**: `type nic`, `dhcp`, `-address`, `-netmask` (address and mask not set). No
+     `dhcp_host_name`, no `mtu`, no routes, no name servers. **DEV002.CNF**: `type nic`,
+     vendor "SCE", product "Ethernet (Network Adaptor)", `phy_config auto`. Plain text (the game
+     passes `-no_decode`).
+   - So on that path (facts 45i, 45k): DHCP on (code 0x10004); no static address; **no code
+     0x10e, so DHCP option 12 (host name) is never sent**; no `dhcp_release_on_stop`, so 0x11001
+     (by fact 45k's rule); link mode code 0x81020000 with 0xcf (auto-negotiation, the SMAP
+     default). Whether INETCTL sends code 0x10c when the file has no `mtu` was not read.
+   - Also on the disc, referenced by nothing in `src/`: NET003.CNF ("IFC003.CNF + DEV003.CNF",
+     `type eth`, i.e. a USB Ethernet adaptor) with a `dhcp` line and static address, route and
+     name-server lines that start with `-` (read as "not set"; NETCNF's parser was not read),
+     and ICON.SYS / SYS_NET.ICO (NETCNF's icon arguments).
+   - [EE source] **Which path runs**: `Iop_LoadNetModules(arg)` loads INETCTL only the first
+     time (flag 0x004934B0). `cMachine_InitDME` (`machine.c`; called from the mission lobby and
+     mission set-up screens, `cMachine_ChooseNetworkServer`, and `main.c`'s multiplayer host
+     start) passes 1: INETCTL configures the interface from NET005.CNF by itself. The front end's
+     online path (`gameFrontEnd.c`, before `cDME_CreateLobby`) passes 0: INETCTL starts with
+     `-no_auto -verbose` and the lobby applies a memory-card configuration through EZNETCTL
+     (`SFOLobby_Config.c`: `ezNetCnfGetProperties`, then `SFOLobby_NetUp`: `ezNetCtlSetProperties`,
+     at least 2.5 s after the last shutdown, `ezNetCtlUpInterface`, then up to 60 s waiting for
+     state 3 = up, 5 = failed). What EZNETCTL puts in the configuration (host name, link mode)
+     depends on the player's memory-card file and was not read.
+45n. [matched unless marked, fourteenth pass, **new**] **INET's interface control and exports
+   25-41** (names: Sony's inet.ilb; helpers are readings).
+   - **sceInetInterfaceControl (export 25, 0x10aec)**: the interface by id (`netif_by_id`
+     0x109fc, matched); code < 0 goes to the device driver's control call-back (netdev record
+     0x6c, with its private pointer 0x44), code >= 0 to INET's `netif_control` (0x10244,
+     [unmatched, logic read instruction for instruction]); no interface: 0x280 gives INET's free
+     memory, 0x281 its pool size (4-byte buffer), else -512.
+   - `netif_control` codes: 0x10000-0x2ffff take no data (ptr and len must be 0), the rest a
+     buffer (-512 without). Gets of the netdev record: 0 name (9 bytes), 1-3 module / vendor /
+     device names (with the NUL; buffer too small -512), 4 bus type (1), 5 bus location (31), 6
+     / 7 protocol / implementation version (2), 8 flags (4), 13 hardware address (16 bytes), 15
+     the DHCP flags word (4). Addresses (16-byte sceInetAddress): 9 / 10 / 11 get address /
+     mask / broadcast, 0x109 / 0x10a / 0x10b set them (checked: -512). MTU: 12 get, 0x10c set
+     (4 bytes, no range check). DHCP host name: 14 get (returns its length), 0x10e set (at most
+     256 bytes, -513 when the protocol version is 0). 0x10f / 0x110 DHCP times (fact 45i). Flag
+     codes: 0x10000 up (flag 1, event flag bit 0x10000), 0x10001 down (flag 1 cleared, event
+     bit 0x20000), 0x10002 / 0x10003 flag 4 (broadcast) on / off, 0x10004 / 0x10005 DHCP flag
+     0x20 on / off, 0x11000 / 0x11001 DHCP flags bit 0, 0x20000 / 0x20001 PPPoE on / off (flag
+     0x200; through the hooks PPPOE registers with netdev export 14, `pppoe_hooks` 0x1b160; when
+     none are registered 0x20000 only counts at netif 0x1b4). Counters 0x200-0x20b: the if_inet
+     IP / TCP / UDP counters 0x1c-0x48. Any other code -512.
+   - **Routes and name servers** (all matched): sceInetGetRoutingTable (27; NULL gives the
+     count; 0x48-byte entries: destination, gateway, mask, flags, mss, window, interface name 9
+     bytes), sceInetAddRouting (28; destination and mask checked, the gateway only with flag 4;
+     **flags 0x19 refused**, -512), sceInetDelRouting (29, by destination), sceInetGetNameServers
+     (30; NULL gives the count; 16-byte addresses), sceInetAddNameServer / DelNameServer (31 /
+     32). The list code itself (0xe0c8, 0xe328, 0xe5ac, 0xe670) is not written.
+   - sceInetChangeThreadPriority (36, matched): 9..123 else -403; sets INET's thread and every
+     interface's thread (if_inet word 0), running at priority 1 meanwhile. sceInetWait /
+     SignalInterfaceEvent (39 / 40, matched): one wait channel (0x1abe0). sceInetGetLog /
+     AbortLog (38 / 41, matched): waits on the log channel (0x1abe8) while the log is empty.
+   - Interface ids (`id_alloc` 0x11294, matched; used by sceInetRegisterNetDevice): **the
+     lowest free id 0..99 from a bitmap**, so the first registered interface gets id 0.
+   Nothing here reaches the wire except through the settings above (DHCP flag, host name,
+   addresses, MTU).
 
 
 ## First network pass (2026-12-20, evening)
@@ -1844,24 +1916,104 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - None of the earlier facts was found wrong. Fact 17 is made precise (not corrected): get list
   sends w0 x 0x240 bytes (the size the EE asked for), whatever the number of entries found.
 
+## Fourteenth network pass (2026-12-21, night)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (DEV9 33/48, SMAP
+  22/27, INETLOG 5/5, NETCNFIF 10/31, LIBNETB 37/46, INET 132/328, all others 0; `v23.log`).
+  The shared `link_module.py` (20:45) is older than the net copy regenerated in the twelfth pass
+  (20:52) and DRIVER_DECOMP_STATUS.md notes no later tool change, so the copies were kept.
+  Final rerun `v24.log`: INET 146/328 (whole `.text` identical, 46 strings and 3 jump tables at
+  retail's addresses), every other module unchanged.
+- **Work order item 1 (disc file, game-side callers)**: the retail ISO was read with a small
+  read-only ISO 9660 reader (`build/iop_drivers/net/iso_get.py`); the six `.CNF` files of
+  `GAMEDATA/NETWORK/` were copied to `build/iop_drivers/net/disc/`. New fact 45m (what NET005.CNF
+  sets, which load path uses it, the lobby's EZNETCTL path); facts 17, 45i, 45k updated. No game
+  code calls the EE sceNetcnfif* configuration wrappers or sceInetCtl* (searched by name,
+  `func_` name and address in `src/` and `asm/`).
+- **Item 2, bounded attempts (no new match; budgets spent):**
+  - DHCP option senders' s0/s1 shape (`dhcp_snd_renew` as the test case, 9 forms in all with
+    the earlier passes' 3): a pointer variable and a length variable set before the debug test
+    (both orders), declared before or after the buffer, a running length from 0, the length set
+    twice, `register`. The pointer then sits in s0 as in retail, but gcc always reloads the
+    constant 7 (`li`) after the print instead of keeping it in s1: cse carries the constant
+    across the skipped debug block. Unchanged at 39 words; the other three senders not retried.
+  - Prologue-order group (`raw_control` as the test case): K&R definitions (three parameter
+    declaration orders), a local copy of len (two forms), `cc1 -g`: the order of the
+    parameter-copy pairs never changes (gcc copies a0, a2, a3 in that order, retail a3 first).
+  - Not reached (time): the `$gp`-versus-argument swap, `tcp_usend`, `tcp_open`, `udp_sendto`,
+    LIBNETB's 7 near misses.
+- **Item 3: INET 132 -> 146 of 328 matched linked.** Newly matched (14): `netif_by_id`
+  (0x109fc), sceInetInterfaceControl (export 25), sceInetGetRoutingTable (27),
+  sceInetAddRouting (28), sceInetDelRouting (29), sceInetGetNameServers (30),
+  sceInetAddNameServer (31), sceInetDelNameServer (32), sceInetChangeThreadPriority (36),
+  sceInetGetLog (38), sceInetWaitInterfaceEvent (39), sceInetSignalInterfaceEvent (40),
+  sceInetAbortLog (41), `id_alloc` (0x11294). Written, NOT MATCHED (2): the interface control
+  worker `netif_control` (0x10244, 409 words: only the copy-length register, see the source and
+  fact 45n; three forms tried), `netif_by_ipaddr` (0x10a6c, 13 words: retail's extra pointer test
+  on loop entry; three forms tried). Export 23 is the shared 8-byte stub at 0x11d6c (exports 23,
+  26, 33-35, 37, 42-46 and netdev 16-23), not written. `dhcp_snd` / `dhcp_udp_input` as C: not
+  reached.
+- Shapes the bytes decided (noted in the source): error returns written as `if (bad) ret =
+  -512; else { ... }` (a `ret = -512` before the call keeps it in a saved register);
+  `id == ifp->inet->id` operand order; the name-server loop's steps in the `for` statement;
+  `id_alloc`'s found block after the loop's `return -1` (`goto found`); the two wait channels
+  (0x1abe0 / 0x1abe8) DEFINED in the source as one 16-byte object: retail's assembler filled
+  the `jal` delay slot with the `%lo` half of their address, which this `iop-as` does only for
+  an object whose size it knows at that point and that is too big for `$gp` (an extern of
+  unknown size gave 13 different words in exports 40 and 41).
+- Source changes outside the new code (readings; no matched function changed, linked check):
+  `struct netif` gained the netdev record fields module / vendor / device (0x14-0x1c), bus type
+  and location (0x20 / 0x21), protocol / implementation version (0x40 / 0x42), priv (0x44),
+  control (0x6c), dhcp_flags (0x19c, was padding), pppoe_count (0x1b4); its name field is now
+  0x08-0x13 (was declared up to 0x48, overlapping these fields). `struct route` gained mss,
+  window and the interface name (0x18-0x20). `if_inet` word 0 is the interface's thread
+  (`thid`, was padding). New data with `@0x` notes: `route_count` 0x1b150, `ns_list` 0x1b154,
+  `ns_count` 0x1b15c, `mem_total` 0x1b2b8, `pppoe_hooks` 0x1b160, `inet_thread` 0x1abd0
+  (extern), `inet_wchans` 0x1abe0 (defined). `wchan_wakeup` returns int (export 40 returns its
+  value; both prototypes changed).
+- Items 4 and 5 (INETCTL / EZNETCTL / EZNETCNF as C; DEV9, SMAP `smap_init`, NETCNF, PPP,
+  PPPOE): not started.
+
+### Corrections to earlier notes
+
+- Fact 45k: "an interface whose word 0x40 is 0" is the netdev record's protocol version
+  halfword at 0x40 (read from `netif_control`). Fact 45k's open point (NET005.CNF's contents) is
+  settled (fact 45m); fact 17's open point (game-side callers) is closed: there are none.
+- `inet.c`'s `struct netif` declared `name` as 0x40 bytes; the interface name is 9 bytes at
+  0x08 and the netdev fields follow from 0x14 (no matched code used the old size).
+
 ## Next step
 
-1. INET: the interface control worker 0x10244 (read this pass, fact 45k) and exports 23,
-   25-41 as C; `dhcp_snd` (0x38a4) and `dhcp_udp_input` (0x4b68) as C; the resolver's
-   0xbee0, 0xc344, 0xca4c, 0xccd4 and exports 4, 5, 14.
+1. INET: `netif_control` (0x10244, one cause: the copy length must reuse the tested size's
+   register; try a size variable assigned per case before one shared test-and-copy, or a
+   macro) and `netif_by_ipaddr`; the route / name-server list code (0xe0c8, 0xe328, 0xe5ac,
+   0xe670) and `netif_by_addr` (0x88ac); `dhcp_snd` (0x38a4) and `dhcp_udp_input` (0x4b68) as
+   C; the resolver's 0xbee0, 0xc344, 0xca4c, 0xccd4 and exports 4, 5, 14; sceInetRegisterNetDevice
+   and the other netdev exports (0x11308-0x11d50).
 2. INETCTL as C (start with the small wrappers 0x0-0x530 and 0x1688, which fact 45k rests
-   on), then EZNETCTL; NETCNFIF's data converters (0x16c8 / 0x2284: which sceNetcnfifData
-   fields become dhcp, dhcp_host_name, phy_config); NETCNF's parser if the port needs the
-   file format.
-3. The register near misses (bounded): the DHCP senders' s0/s1 pattern (one cause for four
-   functions), `dhcp_retransmit`; `tcp_usend` 228, `udp_sendto` 241, the exports
-   Recv / Send / SendTo / Control (`$gp` against ptr / count), the prologue-order group
-   (`raw_control`, `udp_control`, `tcp_control`, `info_all`; K&R definitions still untried);
-   `tcp_open`; LIBNETB's 7 near misses. NETCNFIF's assembler difference (`rpc_dispatch`,
-   `send_to_ee`) needs another idea than assembler flags.
+   on), then EZNETCTL (what `ezNetCtlSetProperties` puts in the configuration: host name, link
+   mode, for fact 45m's lobby path), EZNETCNF; NETCNF's parser if the port needs the file
+   format (also: what a leading `-` means, fact 45m).
+3. The register near misses still untried this pass: the `$gp`-versus-argument swap
+   (Recv / Send / SendTo / Control), `tcp_usend`, `tcp_open`, `udp_sendto`, LIBNETB's 7. The
+   DHCP senders and the prologue-order group need a new idea (forms tried are listed in the
+   fourteenth pass). NETCNFIF's assembler difference needs another idea than assembler flags.
 4. DEV9's 15, SMAP `smap_init`, PPP, PPPOE.
 
 ## Housekeeping
+
+Fourteenth pass: snapshots `net-20261221-2140.zip` (before the first edit), `net-20261221-2205.zip`
+(before installing `inet.c`) and a final one (the newest `net-*.zip`); the oldest
+(`net-20261221-2032.zip`, `net-20261221-2102.zip`, then the next oldest) removed to keep five.
+Files changed: `iop_drivers/INET/inet.c` (written in the cloud workspace, copied with the device
+commit tool, LF, size and hash checked; installed only after a linked check of the same file:
+146 of 328, whole `.text` identical) and this file (same way). Scratch added in
+`build/iop_drivers/net/`: `iso_get.py` (read-only ISO 9660 lister / extractor), `disc/` (the
+six `.CNF` files of `GAMEDATA/NETWORK/`, 103 bytes and less each), variant specs `s14a.py`-
+`s14e.py`, logs `v23.log` (first rerun) and `v24.log` (final); `t/` emptied at the end. The ISO
+was only read. Staged to the cloud workspace (read only): `inet.c`, `INET.s`,
+`INET.functions.txt`, `INETCTL.s`, `inetctl.c`, `INETCTL.functions.txt`, this file. Nothing
+downloaded or installed on the PC; no git command.
 
 Thirteenth pass: snapshots `net-20261221-2116.zip` (before the first edit) and a final one (the
 newest `net-*.zip`); the oldest (`net-20261221-2023.zip`, then the next oldest) removed to keep

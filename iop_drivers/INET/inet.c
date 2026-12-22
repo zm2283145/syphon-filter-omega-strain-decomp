@@ -17,10 +17,19 @@ extern int sceInetPrintf(const char *, ...);
 struct netif {
     struct netif *next;         /* 0x00: list of interfaces (netif_list) */
     char pad04[0x08 - 0x04];
-    char name[0x48 - 0x08];     /* 0x08: the interface's name (DHCP messages print it) */
+    char name[0x14 - 0x08];     /* 0x08: the interface's name, 9 bytes (DHCP messages print it) */
+    char *module;               /* 0x14: the netdev record's module, vendor and device names */
+    char *vendor;               /* 0x18 */
+    char *device;               /* 0x1c */
+    u8 bus_type;                /* 0x20 */
+    u8 bus_loc[31];             /* 0x21 */
+    u16 prot_ver;               /* 0x40 */
+    u16 impl_ver;               /* 0x42 */
+    void *priv;                 /* 0x44: the device's private pointer (control call-back) */
     int flags;                  /* 0x48: 4 = broadcast capable, 0x20 = DHCP, 0x400 = multicast capable */
     int evf;                    /* 0x4c: event flag (DHCP sets 0x20000 when the lease is lost) */
-    char pad50[0x70 - 0x50];
+    char pad50[0x6c - 0x50];
+    int (*control)(void *priv, int code, void *ptr, int len);   /* 0x6c: device control */
     u32 ip_addr;                /* 0x70 */
     u32 netmask;                /* 0x74 */
     u32 broadcast;              /* 0x78 */
@@ -31,10 +40,11 @@ struct netif {
     char pad8e[0x98 - 0x8e];
     char dhcp_hostname[0x100];  /* 0x98: sent as DHCP option 12 */
     int dhcp_hostname_len;      /* 0x198 */
-    int pad19c;
+    int dhcp_flags;             /* 0x19c: bit 0 = release the lease on stop (codes 0x11000 / 0x11001) */
     struct if_inet *inet;       /* 0x1a0 */
     char pad1a4[0x1b0 - 0x1a4];
     u32 dns2;                   /* 0x1b0 */
+    int pppoe_count;            /* 0x1b4: PPPoE turned on without the PPPoE layer (code 0x20000) */
 };
 
 /* Packet buffer: a chain of these makes one packet. The data lies between rp and wp. */
@@ -1120,7 +1130,7 @@ struct igmp_group {
 };
 /* Per-interface IP state (netif field 0x1a0): multicast groups and counters. */
 struct if_inet {
-    int pad00;
+    int thid;                   /* 0x00: the interface's thread (sceInetChangeThreadPriority) */
     int id;                     /* 0x04: the interface id (sceInetGetInterfaceList) */
     char pad08[0x0c - 0x08];
     struct igmp_group *groups;  /* 0x0c: joined multicast groups */
@@ -1600,6 +1610,7 @@ struct reasm *reasm_head;       /* @0x1b240 reasm_head: newest first */
 struct reasm *reasm_tail;       /* @0x1b244 reasm_tail */
 int ip_rx_count;                /* @0x1b2b0 ip_rx_count: datagrams accepted by ip_rcv */
 int mem_free;                   /* @0x1b2b4 mem_free: free bytes of INET's memory pool */
+int mem_total;                  /* @0x1b2b8 mem_total: the pool's size (sceInetInterfaceControl 0x281) */
 int reasm_limit;                /* @0x1b2bc reasm_limit */
 int mem_reserve;                /* @0x1b2c0 mem_reserve: pool size / 8 */
 int raw_count = 0;              /* @0x1b0f0 raw_count: open raw IP sockets */
@@ -2092,12 +2103,18 @@ struct route {
     u32 gateway;                /* 0x0c */
     u32 mask;                   /* 0x10 */
     int flags;                  /* 0x14: 1 = up, 4 = through a gateway */
+    int mss;                    /* 0x18 */
+    int window;                 /* 0x1c */
+    char ifname[12];            /* 0x20: the interface's name (9 bytes used) */
 };
 
 /* Small data of the interface/route code (.sdata). */
 struct netif *netif_list = 0;   /* @0x1b13c netif_list */
 int netif_count = 0;            /* @0x1b144 netif_count: interfaces in netif_list */
 struct route *route_list = 0;   /* @0x1b148 route_list */
+int route_count = 0;            /* @0x1b150 route_count: routes in route_list */
+struct nameserver *ns_list = 0; /* @0x1b154 ns_list: the name servers (fact 45j) */
+int ns_count = 0;               /* @0x1b15c ns_count */
 
 /* @0x09e30 pkt_alloc: one buffer with room for size bytes; the data is copied in when given. */
 struct pkt *pkt_alloc(void *data, int size)
@@ -2179,7 +2196,7 @@ struct inet_info {
 };
 
 void wchan_signal(void *wc, int n);
-void wchan_wakeup(void *wc);
+int wchan_wakeup(void *wc);
 int wchan_wait(void *wc, int *ms);
 void sock_poll(void);
 struct netif *route_ifp(u32 addr);
@@ -2921,7 +2938,7 @@ int GetSystemTime(u32 *clock);
 void SysClock2USec(u32 *clock, int *sec, int *usec);
 int inet_time(void);                                        /* @0x16f60 inet_time */
 void wchan_signal(void *wc, int n);                         /* @0x0d408 wchan_signal */
-void wchan_wakeup(void *wc);                                /* @0x0d7cc wchan_wakeup */
+int wchan_wakeup(void *wc);                                 /* @0x0d7cc wchan_wakeup */
 void sock_poll(void);                                       /* @0x0fef0 sock_poll */
 struct pkt *sb_get(struct tcb *tp, int off, int len, int *flags);   /* @0x12f0c sb_get */
 int sb_copy(struct pkt **q, u32 off, u8 *dst, int len, void *flags); /* @0x09f40 sb_copy */
@@ -5916,6 +5933,657 @@ int sceInetGetInterfaceList(int *ids, int n)
     }
     GP_LEAVE(gp);
     return ret;
+}
+
+/* ---- Interfaces, routes, name servers, thread priority, interface events and the log:
+ * exports 25-41 (retail 0x109fc-0x11308, fourteenth pass; the sceInet* names are Sony's
+ * inet.ilb, the others readings). ---- */
+
+int route_add(u32 dest, u32 gateway, u32 mask, int flags, int mss, int window, char *ifname); /* @0x0e0c8 route_add */
+int route_del(u32 dest);                                    /* @0x0e328 route_del */
+int ns_add(u32 addr);                                       /* @0x0e5ac ns_add */
+int ns_del(u32 addr);                                       /* @0x0e670 ns_del */
+int log_read(void *buf, int len);                           /* @0x0964c log_read */
+int wchan_abort(void *wc);                                  /* @0x0d8ac wchan_abort */
+int ReferThreadStatus(int thid, void *info);
+int ChangeThreadPriority(int thid, int prio);
+
+/* Declared without a size: retail reaches these with lui, not through $gp. */
+extern int inet_thread[];       /* @0x1abd0 inet_thread: INET's own thread id */
+
+/* The wait channels of the interface events and of the log. One 16-byte object (a reading):
+ * retail's assembler knew the size of what it addressed here (it fills a jal delay slot with
+ * the %lo half of the address), so the object is defined in this file before its first use
+ * (an extern of unknown size is not reordered by iop-as; one of 8 bytes would be reached
+ * through $gp). Bytes cannot tell this from two objects larger than 8 bytes. */
+struct inet_wchans {
+    int if_event[2];            /* 0x1abe0: sceInetWaitInterfaceEvent */
+    int log[2];                 /* 0x1abe8: sceInetGetLog */
+} inet_wchans = { { 0, 0 }, { 0, 0 } };    /* @0x1abe0 inet_wchans */
+
+/* Sony's sceInetRoutingEntry_t (0x48 bytes). */
+struct inet_rtentry {
+    struct inet_address dst;    /* 0x00 */
+    struct inet_address gateway;    /* 0x10 */
+    struct inet_address mask;   /* 0x20 */
+    int flags;                  /* 0x30 */
+    int mss;                    /* 0x34 */
+    int window;                 /* 0x38 */
+    char ifname[12];            /* 0x3c: 9 bytes copied */
+};
+
+/* A name server (list ns_list). */
+struct nameserver {
+    struct nameserver *next;    /* 0x00 */
+    struct nameserver *prev;    /* 0x04 */
+    u32 addr;                   /* 0x08 */
+};
+
+/* IOP thread status record (ReferThreadStatus). */
+struct thread_info {
+    u32 attr, option;
+    int status;
+    void *entry, *stack;
+    int stack_size;
+    void *gp;
+    int init_prio, cur_prio;    /* 0x1c, 0x20 */
+    int wait_type, wait_id, wakeup_count;
+    long *regs;
+    u32 reserved[4];
+};
+
+/* The PPPoE layer's hooks (sceInetRegisterPPPoE, netdev export 14): called when an interface
+ * is told to start or stop PPPoE (interface control 0x20000 / 0x20001). */
+struct pppoe_hooks {
+    int (*start)(struct netif *ifp);    /* 0x00 */
+    void (*stop)(struct netif *ifp);    /* 0x04 */
+};
+struct pppoe_hooks *pppoe_hooks = 0;    /* @0x1b160 pppoe_hooks */
+
+int strlen(const char *s);
+
+/* Copies a record field of exactly len == size bytes out (netif_control). An inline helper:
+ * retail passes the register that held the size for the test as the copy length. */
+static inline int if_get(void *src, void *dst, int len, int size)
+{
+    if (len != size)
+        return -512;
+    inet_bcopy(src, dst, size);
+    return 0;
+}
+
+/* NOT MATCHED: 409 words differ. The compare tree of the switch, every case's tests and the
+ * shared return-0 / return -512 tails are retail's; what differs: where a field of exactly
+ * len bytes is copied out (cases 0, 4-7, 12, 13, 15), retail passes the register that held
+ * the size for the test as the copy length (`move a2,v0` in one tail shared by those cases),
+ * gcc here loads the constant again (`li a2,N`), so those tails are not merged and every
+ * later block moves. Tried: len or the literal as the length, return or break at the end of
+ * each case, this inline helper. */
+/* @0x10244 netif_control: INET's interface control (sceInetInterfaceControl with code >= 0).
+ * Codes 0x10000-0x2ffff take no data (ptr and len must be 0), the others a buffer. Gets of
+ * the netdev record (0 name 9 bytes, 1-3 module / vendor / device strings with their NUL,
+ * 4 bus type, 5 bus location 31 bytes, 6 / 7 protocol / implementation version, 8 flags, 13
+ * hardware address 16 bytes, 15 the DHCP flags word), addresses (9-11 get, 0x109-0x10b set:
+ * 16-byte sceInetAddress, checked), MTU (12 get, 0x10c set), the DHCP host name (14 get,
+ * 0x10e set, at most 256 bytes; both -513 on an interface with protocol version 0), DHCP
+ * times (0x10f / 0x110 to dhcp_control), the flag codes (0x10000 / 0x10001 up / down with
+ * the event flag signalled, 0x10002 / 0x10003 broadcast flag 4, 0x10004 / 0x10005 DHCP flag
+ * 0x20, 0x11000 / 0x11001 bit 0 of the DHCP flags word, 0x20000 / 0x20001 PPPoE on / off:
+ * flag 0x200) and the IP counters (0x200-0x20b, if_inet words 0x1c-0x48). Anything else
+ * -512. */
+int netif_control(struct netif *ifp, int code, void *ptr, int len)
+{
+    struct inet_address *a = ptr;
+    int n;
+
+    if ((code & 0x30000) == 0) {
+        if (ptr == 0)
+            return -512;
+    } else {
+        if (ptr != 0)
+            return -512;
+        if (len != 0)
+            return -512;
+    }
+    /* Where retail copies len bytes (after testing len against the size) the source says
+     * len, where it copies a literal 4 it says 4: the bytes tell the two apart (the tested
+     * constant's register is reused as the length). */
+    switch (code) {
+    case 0:
+        return if_get(ifp->name, ptr, len, 9);
+    case 1:
+        n = strlen(ifp->module) + 1;
+        if (len < n)
+            return -512;
+        inet_bcopy(ifp->module, ptr, n);
+        break;
+    case 2:
+        n = strlen(ifp->vendor) + 1;
+        if (len < n)
+            return -512;
+        inet_bcopy(ifp->vendor, ptr, n);
+        break;
+    case 3:
+        n = strlen(ifp->device) + 1;
+        if (len < n)
+            return -512;
+        inet_bcopy(ifp->device, ptr, n);
+        break;
+    case 4:
+        return if_get(&ifp->bus_type, ptr, len, 1);
+    case 5:
+        return if_get(ifp->bus_loc, ptr, len, 31);
+    case 6:
+        return if_get(&ifp->prot_ver, ptr, len, 2);
+    case 7:
+        return if_get(&ifp->impl_ver, ptr, len, 2);
+    case 8:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->flags, ptr, 4);
+        break;
+    case 9:
+        if (len != 16)
+            return -512;
+        inet_bzero(a, len);
+        inet_bcopy(&ifp->ip_addr, &a->addr, 4);
+        break;
+    case 0x109:
+        if (len != 16)
+            return -512;
+        if (addr_check(a) != 0)
+            return -512;
+        inet_bcopy(&a->addr, &ifp->ip_addr, 4);
+        break;
+    case 10:
+        if (len != 16)
+            return -512;
+        inet_bzero(a, len);
+        inet_bcopy(&ifp->netmask, &a->addr, 4);
+        break;
+    case 0x10a:
+        if (len != 16)
+            return -512;
+        if (addr_check(a) != 0)
+            return -512;
+        inet_bcopy(&a->addr, &ifp->netmask, 4);
+        break;
+    case 11:
+        if (len != 16)
+            return -512;
+        inet_bzero(a, len);
+        inet_bcopy(&ifp->broadcast, &a->addr, 4);
+        break;
+    case 0x10b:
+        if (len != 16)
+            return -512;
+        if (addr_check(a) != 0)
+            return -512;
+        inet_bcopy(&a->addr, &ifp->broadcast, 4);
+        break;
+    case 12:
+        return if_get(&ifp->mtu, ptr, len, 4);
+    case 0x10c:
+        if (len != 4)
+            return -512;
+        inet_bcopy(ptr, &ifp->mtu, 4);
+        break;
+    case 13:
+        return if_get(ifp->hw_addr, ptr, len, 16);
+    case 0x10000:
+        ifp->flags |= 1;
+        SetEventFlag(ifp->evf, 0x10000);
+        break;
+    case 0x10001:
+        ifp->flags &= ~1;
+        SetEventFlag(ifp->evf, 0x20000);
+        break;
+    case 0x10002:
+        ifp->flags |= 4;
+        break;
+    case 0x10003:
+        ifp->flags &= ~4;
+        break;
+    case 0x10004:
+        ifp->flags |= 0x20;
+        break;
+    case 0x10005:
+        ifp->flags &= ~0x20;
+        break;
+    case 14:
+        if (ifp->prot_ver == 0)
+            return -513;
+        n = ifp->dhcp_hostname_len;
+        if (len < n)
+            return -512;
+        inet_bcopy(ifp->dhcp_hostname, ptr, n);
+        return n;
+    case 0x10e:
+        if (ifp->prot_ver == 0)
+            return -513;
+        if ((unsigned)len > 256)
+            return -512;
+        inet_bcopy(ptr, ifp->dhcp_hostname, len);
+        ifp->dhcp_hostname_len = len;
+        break;
+    case 15:
+        return if_get(&ifp->dhcp_flags, ptr, len, 4);
+    case 0x11000:
+        ifp->dhcp_flags |= 1;
+        break;
+    case 0x11001:
+        ifp->dhcp_flags &= ~1;
+        break;
+    case 0x20000:
+        if (ifp->flags & 0x200)
+            return 0;
+        if (pppoe_hooks != 0) {
+            if (pppoe_hooks->start(ifp) < 0)
+                return 0;
+        } else
+            ifp->pppoe_count++;
+        ifp->flags |= 0x200;
+        break;
+    case 0x20001:
+        if (ifp->flags & 0x200)
+            if (pppoe_hooks != 0)
+                pppoe_hooks->stop(ifp);
+        ifp->flags &= ~0x200;
+        break;
+    case 0x10f:
+    case 0x110:
+        return dhcp_control(ifp, code, ptr, len);
+    case 0x200:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->ip_in, ptr, 4);
+        break;
+    case 0x201:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->ip_out, ptr, 4);
+        break;
+    case 0x202:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->ip_in_drop, ptr, 4);
+        break;
+    case 0x203:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->ip_discard, ptr, 4);
+        break;
+    case 0x204:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->tcp_in, ptr, 4);
+        break;
+    case 0x205:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->tcp_out, ptr, 4);
+        break;
+    case 0x206:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->tcp_in_err, ptr, 4);
+        break;
+    case 0x207:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->tcp_nospace, ptr, 4);
+        break;
+    case 0x208:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->udp_in, ptr, 4);
+        break;
+    case 0x209:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->udp_out, ptr, 4);
+        break;
+    case 0x20a:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->udp_in_drop, ptr, 4);
+        break;
+    case 0x20b:
+        if (len != 4)
+            return -512;
+        inet_bcopy(&ifp->inet->udp_nospace, ptr, 4);
+        break;
+    default:
+        return -512;
+    }
+    return 0;
+}
+
+/* @0x109fc netif_by_id: the interface with this id (if_inet word 1), or 0; under INET's lock. */
+struct netif *netif_by_id(int id)
+{
+    struct netif *ifp;
+    int s = lock();
+
+    for (ifp = netif_list; ifp != 0; ifp = ifp->next)
+        if (id == ifp->inet->id)    /* operand order: decided by the bytes */
+            break;
+    unlock(s);
+    return ifp;
+}
+
+/* The interface's address, 0 without an interface: written as an inline helper because
+ * retail's loop tests the pointer once more on entry (where "no interface" compares 0 with
+ * addr), which is what gcc makes of an inlined test. */
+static inline int netif_has_addr(struct netif *ifp, u32 addr)
+{
+    if (ifp == 0)
+        return addr == 0;
+    return ifp->ip_addr == addr;
+}
+
+/* NOT MATCHED: 13 words differ: retail tests the pointer once more on loop entry (where no
+ * interface compares addr with 0) and branches; this inline helper, a ?: value and the test
+ * written out in the loop body all let gcc drop that test. */
+/* @0x10a6c netif_by_ipaddr: the interface with this address, or 0; under INET's lock. */
+struct netif *netif_by_ipaddr(u32 addr)
+{
+    struct netif *ifp;
+    int s = lock();
+
+    for (ifp = netif_list; ifp != 0; ifp = ifp->next)
+        if (netif_has_addr(ifp, addr))
+            break;
+    unlock(s);
+    return ifp;
+}
+
+/* @0x10aec sceInetInterfaceControl (export 25): an interface's code < 0 goes to its device
+ * (netdev control call-back with the device's private pointer), code >= 0 to INET's
+ * interface control (netif_control 0x10244). Without an interface: 0x280 gives INET's free
+ * memory, 0x281 its pool size (4-byte buffers); everything else -512. */
+int sceInetInterfaceControl(int id, int code, void *ptr, int len)
+{
+    int ret, gp, s;
+    struct netif *ifp;
+
+    GP_ENTER(gp);
+    ret = -512;
+    ifp = netif_by_id(id);
+    s = lock();
+    if (ifp != 0) {
+        if (code < 0)
+            ret = ifp->control(ifp->priv, code, ptr, len);
+        else
+            ret = netif_control(ifp, code, ptr, len);
+    } else if (code == 0x280) {
+        if (len == 4) {
+            inet_bcopy(&mem_free, ptr, 4);
+            ret = 0;
+        }
+    } else if (code == 0x281) {
+        if (len == 4) {
+            inet_bcopy(&mem_total, ptr, 4);
+            ret = 0;
+        }
+    }
+    unlock(s);
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x10c00 sceInetGetRoutingTable (export 27): rt 0 gives the number of routes; else up to
+ * n entries (0x48 bytes each, cleared first) in list order; returns how many. */
+int sceInetGetRoutingTable(struct inet_rtentry *rt, int n)
+{
+    int ret, gp, s, lim;
+    struct route *r;
+
+    GP_ENTER(gp);
+    if (rt == 0)
+        ret = route_count;
+    else {
+        lim = route_count;
+        if (n < lim)
+            lim = n;
+        ret = 0;
+        s = lock();
+        for (r = route_list; ret < lim && r != 0; r = r->next) {
+            inet_bzero(rt, sizeof(struct inet_rtentry));
+            inet_bcopy(&r->dest, &rt->dst.addr, 4);
+            inet_bcopy(&r->gateway, &rt->gateway.addr, 4);
+            inet_bcopy(&r->mask, &rt->mask.addr, 4);
+            rt->flags = r->flags;
+            rt->mss = r->mss;
+            rt->window = r->window;
+            inet_bcopy(r->ifname, rt->ifname, 9);
+            rt++;
+            ret++;
+        }
+        unlock(s);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x10d2c sceInetAddRouting (export 28): destination and mask (and the gateway when flag 4)
+ * must be valid addresses and flags 0x19 clear, else -512; then route_add. */
+int sceInetAddRouting(struct inet_rtentry *rt)
+{
+    int ret, gp;
+    u32 dest, gateway, mask;
+
+    GP_ENTER(gp);
+    if (addr_check(&rt->dst) != 0)
+        ret = -512;
+    else if (addr_check(&rt->mask) != 0)
+        ret = -512;
+    else if ((rt->flags & 4) && addr_check(&rt->gateway) != 0)
+        ret = -512;
+    else if (rt->flags & 0x19)
+        ret = -512;
+    else {
+        inet_bcopy(&rt->dst.addr, &dest, 4);
+        inet_bcopy(&rt->gateway.addr, &gateway, 4);
+        inet_bcopy(&rt->mask.addr, &mask, 4);
+        ret = route_add(dest, gateway, mask, rt->flags, rt->mss, rt->window, rt->ifname);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x10e18 sceInetDelRouting (export 29): the route to this destination. */
+int sceInetDelRouting(struct inet_address *a)
+{
+    int ret, gp;
+    u32 dest;
+
+    GP_ENTER(gp);
+    if (addr_check(a) != 0)
+        ret = -512;
+    else {
+        inet_bcopy(&a->addr, &dest, 4);
+        ret = route_del(dest);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x10e78 sceInetGetNameServers (export 30): a 0 gives the number of name servers; else up
+ * to n addresses (16 bytes each, cleared first) in list order; returns how many. */
+int sceInetGetNameServers(struct inet_address *a, int n)
+{
+    int ret, gp, s, lim;
+    struct nameserver *ns;
+
+    GP_ENTER(gp);
+    ret = 0;
+    if (a == 0)
+        ret = ns_count;
+    else {
+        lim = ns_count;
+        if (n < lim)
+            lim = n;
+        inet_bzero(a, lim * sizeof(struct inet_address));
+        s = lock();
+        /* the steps in the for statement: as the body's last statements they are
+         * scheduled differently (decided by the bytes) */
+        for (ns = ns_list; ns != 0 && ret < lim; ns = ns->next, ret++, a++)
+            inet_bcopy(&ns->addr, &a->addr, 4);
+        unlock(s);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x10f50 sceInetAddNameServer (export 31) */
+int sceInetAddNameServer(struct inet_address *a)
+{
+    int ret, gp;
+    u32 addr;
+
+    GP_ENTER(gp);
+    if (addr_check(a) != 0)
+        ret = -512;
+    else {
+        inet_bcopy(&a->addr, &addr, 4);
+        ret = ns_add(addr);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x10fb0 sceInetDelNameServer (export 32) */
+int sceInetDelNameServer(struct inet_address *a)
+{
+    int ret, gp;
+    u32 addr;
+
+    GP_ENTER(gp);
+    if (addr_check(a) != 0)
+        ret = -512;
+    else {
+        inet_bcopy(&a->addr, &addr, 4);
+        ret = ns_del(addr);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x11010 sceInetChangeThreadPriority (export 36): prio 9..123 (else -403) for INET's
+ * thread and every interface's thread (if_inet word 0); the caller runs at priority 1
+ * meanwhile and gets its own priority back. */
+int sceInetChangeThreadPriority(int prio)
+{
+    int ret, gp;
+    struct thread_info info;
+    struct netif *ifp;
+
+    GP_ENTER(gp);
+    ret = 0;
+    if ((unsigned)(prio - 9) >= 115)
+        ret = -403;
+    else {
+        ReferThreadStatus(0, &info);
+        ChangeThreadPriority(0, 1);
+        ChangeThreadPriority(inet_thread[0], prio);
+        for (ifp = netif_list; ifp != 0; ifp = ifp->next)
+            ChangeThreadPriority(ifp->inet->thid, prio);
+        ChangeThreadPriority(0, info.cur_prio);
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x110dc sceInetWaitInterfaceEvent (export 39): sleeps (ms) until an interface event. */
+int sceInetWaitInterfaceEvent(int ms)
+{
+    int ret, gp;
+
+    GP_ENTER(gp);
+    ret = api_enter();
+    if (ret == 0) {
+        ret = wchan_wait(inet_wchans.if_event, &ms);
+        api_leave();
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x11140 sceInetSignalInterfaceEvent (export 40): wakes the sleepers of export 39. */
+int sceInetSignalInterfaceEvent(void)
+{
+    int ret, gp;
+
+    GP_ENTER(gp);
+    ret = api_enter();
+    if (ret == 0) {
+        ret = wchan_wakeup(inet_wchans.if_event);
+        api_leave();
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x1119c sceInetGetLog (export 38): up to len bytes of INET's log; sleeps (ms) while the
+ * log is empty. */
+int sceInetGetLog(void *buf, int len, int ms)
+{
+    int ret, gp;
+
+    GP_ENTER(gp);
+    ret = api_enter();
+    if (ret == 0) {
+        for (;;) {
+            ret = log_read(buf, len);
+            if (ret > 0)
+                break;
+            ret = wchan_wait(inet_wchans.log, &ms);
+            if (ret < 0)
+                break;
+        }
+        api_leave();
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x11238 sceInetAbortLog (export 41): a waiting sceInetGetLog returns (-501). */
+int sceInetAbortLog(void)
+{
+    int ret, gp;
+
+    GP_ENTER(gp);
+    ret = api_enter();
+    if (ret == 0) {
+        ret = wchan_abort(inet_wchans.log);
+        api_leave();
+    }
+    GP_LEAVE(gp);
+    return ret;
+}
+
+/* @0x11294 id_alloc: the first clear bit of a 25-word bitmap (800 bits), or -1 when none or
+ * when it is 100 or above (sceInetRegisterNetDevice: interface ids). */
+int id_alloc(u32 *map)
+{
+    unsigned int i;
+    int base, b;
+    u32 w, m;
+
+    base = 0;
+    for (i = 0; i < 25; i++, base += 32) {
+        w = *map++;
+        if (w == 0xffffffff)
+            continue;
+        for (b = 0, m = 1; b < 32; b++, m <<= 1)
+            if ((w & m) == 0)
+                goto found;
+    }
+    return -1;
+found:      /* retail has this block after the loop's return */
+    base += b;
+    return base < 100 ? base : -1;
 }
 
 /* ---- UDP socket calls after sendto (udp_ops), retail 0x18bb8-0x19074 (tenth pass; names

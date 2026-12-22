@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-fourth network pass, `v48.log`)
+## Counts (verify_net.sh, rerun 2026-12-22 at the end of the twenty-fifth network pass, `v50.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -28,9 +28,16 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 20 (3,960 bytes) | 2 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 112 (23,532 bytes) | 16 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
 | INET | INET_service 2.01 (0x201) | 329 | 232 (58,636 bytes) | 64 | 33 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 171 | 17 (3,880 bytes) | 4 | 150 |
+| PPP | INET_PPP 2.01 (0x201) | 171 | 43 (10,232 bytes) | 8 | 120 |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 35 (7,212 bytes) | 6 | 0 |
-| **Total** | | **930** | **597** | **129** | **204** (INET's assembler routine and 2 stubs and NETCNF's stub among them) |
+| **Total** | | **930** | **623** | **133** | **174** (INET's assembler routine and 2 stubs and NETCNF's stub among them) |
+
+Twenty-fifth pass: PPP 17 -> 43 of 171 (three more of its object files written as sources:
+`pppmain.c` 0x08fd0-0x09b74 with the two automaton tables defined, `pap.c` 0x08690-0x08fcc and
+`chap.c` 0x00000-0x00f3c). Four more written, not matched (`pap_snd` 18 words, `pap_rcv` 1
+instruction, `chap_snd` 19 words, `chap_rcv` 6 words). PUT16 / PUT32 became inline functions in
+`ppp.h` (a shared cause, see the pass section): `lcp_snd` 242 -> 22 and `ipcp_snd` 177 -> 22
+differing words, still not matched. No other count changed (`v50.log`).
 
 Twenty-fourth pass: PPP 0 -> 17 of 171 (its toolchain settled; two of its about seventeen
 object files written as sources, `ipcp.c` 0x03bf0-0x04ee0 and `lcp.c` 0x04ee0-0x06988, with the
@@ -159,7 +166,7 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | INET | `-O2` | 8 (gp 0x22cb0) | without `-g` | **settled** by matching (16 functions): `igmp_timeout` (0x6cd0) is exact only without `iop-as -g` (13 words differ with it: the assembler fills a `jal` delay slot with the `%lo` half of `la a0`) |
 | INETCTL | `-O2` | 8 (gp 0xc560) | without `-g` | **settled** by matching (50 functions, sixteenth pass) |
 | LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (37 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
-| PPP | `-O2` | 8 (gp 0x1ba40) | without `-g` | **settled** by matching (17 functions in two files, twenty-fourth pass; `lcp_timer_start` is exact only with its file-name string reached through `$gp`; jal delay slots hold the `%lo` half of `la`, so no `iop-as -g`) |
+| PPP | `-O2` | 8 (gp 0x1ba40) | without `-g` | **settled** by matching (43 functions in five files by the twenty-fifth pass; `lcp_timer_start` is exact only with its file-name string reached through `$gp`; jal delay slots hold the `%lo` half of `la`, so no `iop-as -g`) |
 | PPPOE | `-O2` | 8 (gp 0xb230) | without `-g` | **settled** by matching (35 functions in two files, seventeenth pass; the assembler fills `jal` delay slots with the `%lo` half of `la` and the second half of the `$gp` switch, as in INET) |
 | NETCNF | `-O2` | 0 (the exports switch `$gp` to 0x12fd0) | `-g` | **settled** by matching (112 functions in ten files, twenty-third pass; the first guess was right) |
 | NETCNFIF | `-O2` (`-g` changes nothing so far) | 0 | without `-g` | **settled** by matching (9 functions); `usage` differs with `iop-as -g`. Thirteenth pass: retail's assembler output differs from this `iop-as` at two kinds of places only (`rpc_dispatch`, `send_to_ee`): no load-delay `nop` before a `$at` store macro, and the `%lo` half of a macro moved into a `jal` delay slot; not reproduced with any flag tried (see `rpc_dispatch`) |
@@ -2085,9 +2092,11 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      to Max-Configure). **In Ack-Rcvd the restart timer is stopped** (RFC 1661 keeps it running),
      so a peer that acks our request and never sends its own leaves LCP waiting there (no echo
      outside Opened). The event / state tables (16 x 10, RFC 1661's automaton) are shared with
-     IPCP (`fsm_action` 0x121c0, `fsm_next` 0x12300, in pppmain.c's data; declared, not yet
-     defined). Up: authentication fields of a direction without authentication are cleared, the
-     echo starts, the PPP layer gets event 4 (result 0); down: event 4 with -6; finished: event 8.
+     IPCP (`fsm_action` 0x121c0, `fsm_next` 0x12300, **defined in pppmain.c since the twenty-fifth
+     pass**, values retail's bytes; the linked check places them at retail's address). Up: authentication fields of a direction without authentication are cleared, the
+     echo starts, the PPP layer gets event 4 (result 0); down: event 4 with -6; finished: event 8
+     (twenty-fifth pass: these are `ppp_phase` calls, "phase 4 Establish / phase 8 Terminate has
+     finished", fact 63).
 61. [matched unless marked, twenty-fourth pass, **new**; `iop_drivers/PPP/ipcp.c`] **IPCP**
    (RFC 1332, DNS options of RFC 1877). Wire-relevant for cross-play only through the addresses it
    gives the PS2's PPP interface (its own IP address is what other players see).
@@ -2108,10 +2117,15 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      IP-Address option in its own request fails it (event 6 with -6).** A used-up budget in a
      negotiating state closes LCP. Own restart timer (configuration word 0x78, 100 ms ticks),
      Max-Terminate / Max-Configure of its own; in Ack-Rcvd the timer is stopped as in LCP.
-   - [disassembly only, `ppp_phase` 0x9204 at 0x95e4] At network up the PPP interface gets our
-     address, the configured netmask (configuration word 0x44) and DNS 1 / 2 where the interface
-     has none.
-62. [disassembly only, twenty-fourth pass, **new**; 0x0d954, 0x095e4, 0x11520] **The PPP
+   - [matched, twenty-fifth pass, **was disassembly only**; `ppp_phase` in `pppmain.c`] At network
+     up (phase Network finished) the PPP interface gets our address (IPCP's request word, record
+     0x4e4), the netmask IPCP keeps (record 0x51c; **CORRECTED**: the earlier note named
+     configuration word 0x44, which is the configured IPCP mask that word comes from, not read
+     again in this pass), the MTU of fact 62, and DNS 1 / 2 (IPCP's request words) only where the
+     interface has none; then event flag bit 0. At Dead all four interface words are cleared.
+62. [`ppp_mtu` 0xd954 and the PPPoE output 0x11520: disassembly only; **the lowering at network up:
+   matched since the twenty-fifth pass** (`ppp_phase`); the PPPoE branch of `dll_snd` 0x2e7c:
+   disassembly only] **The PPP
    interface's MTU, and PPP frames over PPPoE.** The MTU (`ppp_mtu` 0xd954, kept in the record's
    settings word 0x88) defaults to **1492 when the modem device is PPPoE** (protocol version's high
    byte 1, fact 46) **and 1500 otherwise**; at network up it is lowered to the peer's MRU when the
@@ -2119,7 +2133,81 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    each queued frame (the 2-byte PPP protocol and the payload) is copied into one buffer and given
    to the modem device's send call; a frame longer than the MTU + 2 is dropped ("drop big packet")
    and a short write is reported. **For cross-play: an IP datagram from a PS2 on PPPoE is at most
-   1492 bytes (or the ISP's smaller MRU), which agrees with fact 46.**
+   1492 bytes (or the ISP's smaller MRU), which agrees with fact 46.** Twenty-fifth pass, `dll_snd`
+   [disassembly only]: when the modem device is PPPoE (protocol version bit 0x100) a frame is only
+   the 2-byte protocol and the payload: no address / control bytes, no protocol-field compression,
+   no VJ header compression and no FCS (those are the serial framing of fact 66).
+63. [matched, twenty-fifth pass, **new**; `iop_drivers/PPP/pppmain.c`; names are readings] **PPP
+   phases and the connection calls.** Phase numbers (record word 0x1e8): 0 not started, 1 Dead,
+   2 Dial, 3 Login, 4 Establish (LCP), 5 Auth, 6 Network (IPCP), 7 Ready, 8 Terminate.
+   `ppp_phase(ppp, n, err)` means "phase n has finished with err" (0 success) and starts the next
+   one; a call for a phase that is not current returns -2, except Terminate with 0 (LCP finished),
+   which closes LCP and goes to Dead from any phase (**retail calls `lcp_close` there without an
+   argument; it works because $a0 still holds the record**). Dial: the device is opened (a
+   non-zero result means "pending": the phase stays Dead and the call returns 0), then the dial
+   chat script (configuration word 4) when there is one. Login: the login chat script (word 8),
+   then a wait of configuration word 0x80 ms (100 ms ticks) unless `ppp_go_on` was called (byte
+   0x2a7). Establish: the serial layer started, LCP opened and up. Auth: PAP and CHAP each start
+   the sides LCP negotiated; any side Closed (2) gives the status "AUTH Failed" and Terminate; the
+   phase waits while any side is Starting (1). Network: IPCP opened and up. Ready: the connect
+   time-out stopped, the idle time-out (word 0x7c ms) started, the interface set up (fact 61).
+   A failure in Dial or Login goes straight to Dead; from Auth on to Terminate (PAP / CHAP
+   stopped; IPCP and LCP down and closed, "down" skipped after `ppp_go_on`). Dead: every timer
+   stopped, the serial layer stopped, the interface's address / mask / DNS cleared, the device
+   closed; **when the modem device is not PPPoE the module waits 2 seconds (20 x 100 ms) before
+   the link counts as dead**; unless the close was requested, the status "PHASE TIMEOUT" and event
+   bit 5 tell the caller. `ppp_connect(secs)` starts dialling from Dead with an optional connect
+   time-out of secs x 10 ticks; `ppp_disconnect` ends the current phase with -6; the idle
+   time-out does the same from Ready. [disassembly only, `dll_snd` 0x3228] **A frame queued while
+   Dead starts dialling** (dial on demand); in Dial / Login frames stay queued; from Establish
+   on they go out. **For cross-play:** nothing here reaches another player; what they see is the
+   address and MTU (facts 61 / 62).
+64. [matched unless marked, twenty-fifth pass, **new**; `iop_drivers/PPP/pap.c`] **PAP** (RFC
+   1334), between the PS2 and the ISP only. Client (the peer asked for PAP): an
+   Authenticate-Request (code 1, id counting up) with Peer-ID length + name and Password length +
+   password (the PAP record's strings, else configuration words 0x20 / 0x24), sent at once and
+   every restart time-out (configuration word 0x8c ms, 100 ms ticks) until word 0xa4 requests
+   have gone out, then the client side fails. **RETAIL SLIP [`pap_snd` unmatched, logic read]: an
+   empty name or password is left out together with its length byte** (RFC 1334 wants a zero
+   length byte). An Ack ends the client side; **a Nak sends the request again at once** (the
+   budget keeps counting). The message of an Ack / Nak is kept with its length byte as the bound
+   [`pap_rcv` unmatched by one instruction]. Server (we asked for PAP): waits restart time-out x
+   budget for a request; a name and password equal to configuration words 0x28 / 0x2c (length and
+   bytes) get an Ack "Welcome!!" (done), anything else a Nak "Login incorrect" (the server side
+   fails at once). The client side fails at once when the peer asked for no authentication
+   although we allowed only PAP; the server side when we wanted PAP and our request went without
+   it.
+65. [matched unless marked, twenty-fifth pass, **new**; `iop_drivers/PPP/chap.c`] **CHAP, MS-CHAP
+   and MS-CHAP-V2**, between the PS2 and the ISP only. Server (we asked for CHAP, MD5 only): a
+   Challenge (code 1, id counting up) with a **new random value of 16-47 bytes** (`sceInetRand`,
+   which moves INET's random sequence, fact 53) and our name (word 0x20), resent every restart
+   time-out until the budget (word 0xa4) is used up, then fails. A Response whose name is not
+   word 0x28 fails the server side at once; a 16-byte value equal to MD5(id, secret word 0x2c,
+   challenge) gets Success "success" (done); anything else Failure "failure" with no state change
+   (the next Challenge follows at the time-out). Client (the peer asked for CHAP): **every
+   Challenge is answered** (no state test) when its name equals word 0x28 or word 0x28 is "*",
+   else the client side fails; the Response carries our name (word 0x20) and, by the algorithm
+   LCP accepted: 0x80 MS-CHAP: 49 bytes (24 zero bytes, the NT response: the challenge
+   DES-encrypted with the three 7-byte parts of MD4(password as UCS-2) padded to 21 bytes, flag 1);
+   0x81 MS-CHAP-V2: 49 bytes (a random 16-byte peer challenge, 8 zero bytes, the NT response over
+   the first 8 bytes of SHA-1(peer challenge, challenge, user name after any "DOMAIN\"), flags 0);
+   otherwise MD5(id, secret word 0x24, challenge), 16 bytes [`chap_rcv` unmatched by 6 words, the
+   order of two additions; the logic is exact]. The password is made UCS-2 by zero-extending each
+   byte (ASCII only, at most 256 characters). A Success ends the client side (**the MS-CHAP-V2
+   authenticator response in it is not checked**); **a Failure is ignored** (the client fails when
+   its wait, restart time-out x budget, runs out). Success / Failure messages are kept up to 255
+   bytes.
+66. [disassembly only, twenty-fifth pass, **new**; dll.c 0x027e0 / 0x02e7c / 0x032d0 / 0x037c8]
+   **The serial (modem) framing** (RFC 1662), not used over PPPoE (fact 62). `dll_snd`: VJ header
+   compression of TCP (IP protocol 6, at least 40 bytes) when the peer accepted VJ; address /
+   control 0xff 0x03 unless ACFC was accepted (LCP frames always carry them); the protocol in one
+   byte when PFC was accepted and its high byte is 0; FCS-16 (initial 0xffff, sent complemented,
+   low byte first). The transmitter (0x027e0) writes an opening flag 0x7e (left out in one case,
+   a byte flag and a counter, not read further), escapes 0x7d and 0x7e always and bytes below 0x20
+   whose ACCM bit is set (0x7d, then the byte XOR 0x20), and a closing flag, into an 8 KB ring.
+   The receiver checks the FCS against 0xf0b8 and the address / control and protocol bytes
+   ("dll_rcv - bad fcs / bad adr/ctl / no proto ..."), and hands 0xc021 to LCP, 0xc023 PAP, 0xc223
+   CHAP, 0x8021 IPCP, 0x21 / 0x2d / 0x2f to IP / VJ; another protocol gets a Protocol-Reject.
 
 ## First network pass (2026-12-20, evening)
 
@@ -3062,6 +3150,74 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Twenty-fifth network pass (2026-12-22, morning)
+
+- Rerun of `verify_net.sh` before any change gave the handed-over counts (`v49.log` = `v48.log`,
+  597 of 930). The shared `link_module.py` (21 December, 20:45) and `try_match.py` (20 December)
+  are older than this agent's copies (21 December, 22:37): no regeneration. Final rerun `v50.log`
+  (all twelve): PPP 43/171 (whole `.text` identical, 35 strings and 4 jump tables at retail's
+  addresses), every other count unchanged (**623 of 930**). `ppp.c`'s header comment changed after
+  `v50.log`; the linked check of that exact file gave 43 again before it was installed.
+- **PPP 17 -> 43**, three more retail object files as sources: `pppmain.c` (all 11 functions
+  matched: `ppp_start`, `ppp_stop`, `idle_timeout`, `idle_restart`, `wait_done`, `ppp_phase`
+  0x09204 (467 words), `conn_timeout`, `idle_left`, `ppp_connect`, `ppp_disconnect`, `ppp_go_on`;
+  the two automaton tables `fsm_action` / `fsm_next` defined there from retail's bytes; the phase
+  numbers in fact 63), `pap.c` (8 functions, 6 matched) and `chap.c` (11 functions, 9 matched,
+  among them both MS-CHAP response builders). `ppp.h` gained the interface record (`struct
+  ppp_netif`, was an opaque `pool`), the modem pointer, the PAP and CHAP records and the fields
+  `pppmain.c` uses; `lcp.c` / `ipcp.c` changed only in the record name (`&ppp->dev`) and one
+  declaration (`u32 n`).
+- **New shared cause (PPP): a multi-byte put must be an inline function, not a macro.** With
+  PUT16 / PUT32 as `static __inline__` functions taking the value as a parameter, retail's copy of
+  the value into a fresh register and its early shifts appear: `lcp_snd` 242 -> 22, `ipcp_snd` 177
+  -> 22, `pap_snd` 67 -> 18 differing words. PUTC as an inline function is worse (295 / 224): it
+  stays a macro. (PPPOE's PUT16 was already an inline function for the same reason.) The rest of
+  `lcp_snd` / `ipcp_snd` (22 words each) is where `len + 4` / `len + 8` are computed in codes 2-4
+  and 7; not solved (one try: the parameter as `int` with casts, no change).
+- Shapes the bytes decided (noted in the sources): `err = 0` after the dial chat-script test (before
+  it, the compiler drops it); the call to `lcp_close` through an unprototyped pointer with no
+  argument (retail passes none); in callbacks a `void *` parameter passed on directly to `pap_snd`
+  (retail sets up that argument first) with the copy kept for the last call; a `case 0xc223:
+  break;` in `pap_start` and `case 0xc023: break;` in `chap_start` and `case 4: break;` in
+  `chap_rcv` (each gives retail's compare tree); the PAP length as `4 + (n1 > 0 ? n1 + 1 : 0) +
+  (n2 > 0 ? n2 + 1 : 0)` and CHAP's as `vlen + (nlen + 5)`; `out[48] = 1` before the second clear
+  in `mschap_response`; `chap_reset` clears the state before the debug print; `chap_rcv`'s
+  failures after a send as `if (chap_snd(...) != 0) chap_client_result(ppp, 2);` (the jumps to one
+  shared call are the compiler's); the CHAP message clamp against `sizeof(ppp->auth_msg) - 1`
+  (retail's unsigned compare; `auth_msg` is therefore 256 bytes); a 16-bit test of the two flag
+  bytes 0x2a4 / 0x2a5 as one halfword (`ppp_go_on`, retail's `lhu`).
+- Written, NOT MATCHED (budgets used, each difference in the source): `pap_snd` 18 words and
+  `chap_snd` 19 (register choice of the string and packet lengths and the PUT16 copy; three length
+  spellings and three declaration orders tried); `pap_rcv` one instruction (a byte loaded into v0
+  then copied; three clamp spellings tried); `chap_rcv` 6 words (operand order of two allocation
+  sizes; four spellings, two declaration orders tried).
+- Work order item 1: pppmain.c, PAP, CHAP / MS-CHAP done as far as above (facts 63-65); dll.c's
+  framing read from the disassembly only (fact 66); **the chat scripts (chat.c), dll.c as C, the
+  timer list, ser.c, the module / modem layer and the debug printers are not written**. Fact 62's
+  disassembly-only lines: the network-up part is now matched code; `ppp_mtu` and the PPPoE output
+  stay disassembly only. **Items 2-5 (NETCNF's formatter / keyword writer and near misses, the
+  bounded register tries, DEV9 / SMAP / NETCNFIF, INET's debug printers) not started.**
+- Facts changed (tags flagged): **60** (tables now defined; the events are `ppp_phase` calls),
+  **61** (network-up line: [disassembly only -> matched], netmask source CORRECTED), **62** (tags
+  split; PPPoE frames have no address / control / FCS, disassembly only), **new 63** (phases,
+  matched), **new 64** (PAP), **new 65** (CHAP / MS-CHAP), **new 66** (serial framing,
+  disassembly only).
+
+### Corrections to earlier notes
+
+- `ppp.c`'s header put dll.c at 0x01f00; 0x026a8 is the DES routine CHAP's MS-CHAP code calls,
+  so DES code sits at 0x01f00 and dll.c more likely starts at 0x027e0 (no 16-byte gap there; a
+  reading, header updated).
+- `ppp.h`: the record's field at 0x20 was an opaque `struct pktpool pool`; it is INET's interface
+  record of the PPP interface (packets are allocated through it): `struct ppp_netif dev`.
+  `ppp_phase` returns int (was declared void). The debug word's bit 0 prints the phases.
+- Fact 60 said the automaton tables were declared, not defined; fact 61 named configuration word
+  0x44 as the netmask's source (see fact 61).
+- The `lcp_snd` / `ipcp_snd` NOT MATCHED notes (242 / 177 words, "no form of the macros gives
+  it") are replaced: the inline PUT16 / PUT32 were that form; 22 words each remain.
+- `PPP.functions.txt` still names every entry `func_XXXXX`; the sources' names are readings and
+  were not copied into the list in this pass.
+
 ## Twenty-fourth network pass (2026-12-22, morning)
 
 - Rerun of `verify_net.sh` before any change gave the handed-over counts (`v47.log` = `v46.log`,
@@ -3491,12 +3647,14 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-1. PPP, the rest (150 not written): first `pppmain.c` 0x8fd0 (it defines the automaton tables
-   `fsm_action` / `fsm_next` the two written files declare, and the phase function 0x9204 with
-   the network-up code of facts 61 / 62), then pap.c and chap.c (authentication on the wire to the
-   ISP: PAP / CHAP / MS-CHAP packets and their timers), then dll.c, the module / modem layer and
-   the timer list; the debug printers 0xee20-0x11404 last. `lcp_snd` / `ipcp_snd`'s packet-pointer
-   form is shared by every `*_snd`: solve it once before writing pap.c / chap.c.
+1. PPP, the rest (120 not written): chat.c 0x00f40 (the chat-script engine: what it sends to a
+   modem, its time-outs; "ABORT" / "TIMEOUT" status words), dll.c as C (0x027e0-0x03bec; fact 66
+   is disassembly only), the timer list 0x0bfc0 (`timeout` / `untimeout`), ser.c, the module /
+   modem layer 0x0d340 (`ppp_mtu`, `pkt_alloc`, the device calls, the modem exports), the DES /
+   MD4 / MD5 / SHA-1 / VJ files, the PPPoE glue 0x11404; the debug printers 0x0ee20 last. Use the
+   inline PUT16 / PUT32 everywhere. Open near misses: `lcp_snd` / `ipcp_snd` 22 words (the
+   `len + 4` scheduling), `pap_snd` / `chap_snd` (register choice), `pap_rcv` (1 instruction),
+   `chap_rcv` (6 words), `lcp_rcv` / `ipcp_rcv` (registers).
 2. NETCNF, the rest (19): the formatter 0x6960 and keyword writer 0x6f2c as the missing parts of
    `netcnf_save.c`; then bounded tries on the 16 near misses (registers last).
 3. The bounded register tries (none tried yet in the listed set): the `$gp`-versus-argument swap,
@@ -3504,13 +3662,30 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    six, `res_mkquery`, `res_getanswer`, sceInetAddress2Name, `wchan_wait`, `ip_loopback`,
    `timer_stop`, `inet_loop`, sceInetRegisterNetDevice, `inet_unload`, `inet_alloc`, `inet_free`,
    `sb_copy`, `sb_drop`, `log_write`, `log_read`; with the other agent's shared causes first, the
-   twenty-third pass's "then-block with a return goes last" layout rule and this pass's
-   `flags |= cond ? BIT : 0` form.
+   twenty-third pass's "then-block with a return goes last" layout rule, the twenty-fourth pass's
+   `flags |= cond ? BIT : 0` form and this pass's inline multi-byte puts.
 4. DEV9's 15, SMAP `smap_init`, NETCNFIF's 21.
 5. INET's debug printers (33 not written, the assembler routine and the 2 export-table stubs
    among them): `log_vprintf` 0x9738 and its `%<TAG>` printers, the ARP / ether debug printers.
 
 ## Housekeeping
+
+Twenty-fifth pass: snapshots `net-20261222-0628.zip` (before the first edit),
+`net-20261222-0639.zip` (before the first PPP install), `net-20261222-0655.zip` (before the second)
+and a final one (the newest `net-*.zip` by time); the oldest removed to keep five. Files created:
+`iop_drivers/PPP/pppmain.c`, `iop_drivers/PPP/pap.c`, `iop_drivers/PPP/chap.c`; changed:
+`iop_drivers/PPP/ppp.h`, `ppp.c`, `lcp.c`, `ipcp.c`, this file. Every source was written in the
+cloud workspace, copied with the device commit tool (LF), linked-checked as the same files in
+`build/iop_drivers/net/t/p25/` (28, 34, 43, 43 of 171) and installed through a temporary name,
+SHA-256 compared. The check rewrote `iop_drivers/PPP/link_result.txt` (tool output). Scratch in
+`build/iop_drivers/net/`: logs `v49.log` (first rerun) and `v50.log` (final); the working folder
+`t/p25/` (variant sources, `r.sh` / `rv.sh` / `lk.sh`, results) and `t/lk_PPP.txt` removed at the
+end; no temporary link folder was made. Staged to the cloud workspace (read only): `PPP.s`,
+`PPP.IRX` (strings and the automaton tables read with a small reader), the PPP sources,
+`PPP.functions.txt`, `PPP.m2c.c`, this file. Read on the PC: `iop_drivers/INET/inet.c` and
+`iop_drivers/PPPOE/pppoe.h` (the interface record's offsets), the net tool copies,
+`iop_audio/DRIVER_DECOMP_STATUS.md` (read only, for the shared tool dates). Sony's SDK was not
+opened. Nothing downloaded or installed on the PC; no git command.
 
 Twenty-fourth pass: snapshots `net-20261222-0553.zip` (before the first edit),
 `net-20261222-0620.zip` (before installing the PPP sources) and a final one (the newest `net-*.zip`

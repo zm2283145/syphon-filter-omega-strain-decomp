@@ -6,10 +6,10 @@
 void lcp_timer_start(struct ppp *ppp);
 void lcp_echo_start(struct ppp *ppp);
 
-/* NOT MATCHED: 242 words differ: the order and registers of the packet-pointer updates
- * (retail computes each new write pointer before the byte store and keeps it as the base of the
- * following stores; no form of the PUTC / PUT16 / PUT32 macros tried gives that, see
- * NETWORK_STATUS.md). The logic was read instruction by instruction.
+/* NOT MATCHED: 22 words differ (242 before PUT16 / PUT32 became inline functions, twenty-fifth
+ * pass): in codes 2-4 and 7 retail computes len + 4 (and len + 8) at the start of the case, before
+ * the argument moves of ppp_bcopy, and keeps the two values in a3 / t0 the other way round; here
+ * they are computed where they are used. The logic was read instruction by instruction.
  * @0x04ee0 lcp_snd: builds and sends one LCP packet. Codes 2-4 send back the given options,
  * 7 rejects a packet (rcode, id and data are the rejected packet's), 9 / 10 carry our magic
  * number (0 when it is not negotiated). Code 8 (Protocol-Reject) is not built here (dll.c). */
@@ -18,9 +18,9 @@ void lcp_snd(struct ppp *ppp, u8 *data, int code, int id, int len, int rcode)
     struct pkt *p;
     struct lcp *l;
     u8 *h;
-    int n;
+    u32 n;
 
-    p = pkt_alloc(&ppp->pool, ppp_mtu(ppp));
+    p = pkt_alloc(&ppp->dev, ppp_mtu(ppp));
     if (p == NULL) {
         PPP_ERR("lcp.c", 30, "lcp_snd - no space");
         return;
@@ -599,7 +599,7 @@ int lcp_rcv(struct ppp *ppp, struct pkt *p)
         goto done;
     }
 done:
-    pkt_free(&ppp->pool, p);
+    pkt_free(&ppp->dev, p);
     return 0;
 }
 

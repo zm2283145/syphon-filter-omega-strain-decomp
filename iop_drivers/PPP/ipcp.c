@@ -6,16 +6,17 @@
 
 void ipcp_timer_start(struct ppp *ppp);
 
-/* NOT MATCHED: 177 words differ, the same packet-pointer scheduling as lcp_snd.
+/* NOT MATCHED: 22 words differ, the same two places as lcp_snd (the scheduling of len + 4 /
+ * len + 8 in codes 2-4 and 7).
  * @0x03bf0 ipcp_snd: builds and sends one IPCP packet (codes 1-7, as lcp_snd) */
 void ipcp_snd(struct ppp *ppp, u8 *data, int code, int id, int len, int rcode)
 {
     struct pkt *p;
     struct ipcp *l;
     u8 *h;
-    int n;
+    u32 n;
 
-    p = pkt_alloc(&ppp->pool, ppp_mtu(ppp));
+    p = pkt_alloc(&ppp->dev, ppp_mtu(ppp));
     if (p == NULL) {
         PPP_ERR("ipcp.c", 27, "ipcp_snd - no space");
         return;
@@ -408,7 +409,7 @@ int ipcp_rcv(struct ppp *ppp, struct pkt *p)
         goto done;
     }
 done:
-    pkt_free(&ppp->pool, p);
+    pkt_free(&ppp->dev, p);
     return 0;
 }
 

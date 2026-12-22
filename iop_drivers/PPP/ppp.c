@@ -6,13 +6,18 @@
  * a lui / addiu pair).
  * Retail was linked from about seventeen object files, each starting on a 16-byte boundary,
  * with its file name in its strings where it has one: chap.c 0x00000, chat.c 0x00f40,
- * dll.c 0x01f00, ipcp.c 0x03bf0, lcp.c 0x04ee0, two MD4 / MD5 files 0x06990 and 0x07460,
+ * then DES 0x01f00 (0x026a8 is the DES call chap.c's MS-CHAP code uses, so dll.c more likely
+ * starts at 0x027e0, with no gap: twenty-fifth pass, a reading), ipcp.c 0x03bf0, lcp.c 0x04ee0,
+ * two MD4 / MD5 files 0x06990 and 0x07460,
  * pap.c 0x08690, pppmain.c 0x08fd0, then 0x09b80, 0x0a1e0, 0x0b190, the timer list 0x0bfc0,
  * ser.c 0x0c440, the module and modem layer 0x0d340, the debug printers 0x0ee20 and the
  * PPP-over-Ethernet glue 0x11404 (boundaries after 0x08fd0 are read from the 16-byte gaps and
  * the strings, not all confirmed). One source file per retail object file: the written ones
- * are listed below. The automaton tables (fsm_action 0x121c0, fsm_next 0x12300) are in
- * pppmain.c's .rodata and are declared, not defined, until that file is written.
+ * are listed below (five of them by the twenty-fifth pass). The automaton tables (fsm_action
+ * 0x121c0, fsm_next 0x12300) are defined in pppmain.c.
  */
+/* @unit chap.c */
 /* @unit ipcp.c */
 /* @unit lcp.c */
+/* @unit pap.c */
+/* @unit pppmain.c */

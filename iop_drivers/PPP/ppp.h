@@ -102,35 +102,113 @@ struct ipcp {
 
 /* The configuration (ppp + 0x1ec); only the fields the sources use are named. */
 struct ppp_cfg {
-    u8 pad00[0x30];
+    void *device;               /* 0x00: passed to the device open (ppp_start) */
+    char *dial;                 /* 0x04: the dial chat script, or NULL / "" */
+    char *login;                /* 0x08: the login chat script, or NULL / "" */
+    u8 pad0c[0x20 - 0x0c];
+    char *user;                 /* 0x20: PAP: our name and password (when the PAP record has none) */
+    char *passwd;               /* 0x24 */
+    char *peer_user;            /* 0x28: PAP: the name and password the peer must give */
+    char *peer_passwd;          /* 0x2c */
     struct ppp_want want;       /* 0x30 */
     struct ppp_want allow;      /* 0x50 */
     int lcp_restart_ms;         /* 0x70 */
     int lcp_echo_ms;            /* 0x74 */
     int ipcp_restart_ms;        /* 0x78 */
-    u8 pad7c[0x08];
+    int idle_ms;                /* 0x7c: idle time-out (0 or less: none) */
+    int wait_ms;                /* 0x80: the wait after the login phase (0 or less: none) */
     int chap_alg;               /* 0x84 */
     int mtu;                    /* 0x88: 0 until ppp_mtu sets it */
-    u8 pad8c[0x04];
+    int auth_restart_ms;        /* 0x8c: PAP's (and CHAP's) restart time-out */
     int lcp_max_terminate;      /* 0x90 */
     int ipcp_max_terminate;     /* 0x94 */
     int lcp_max_configure;      /* 0x98 */
     int ipcp_max_configure;     /* 0x9c */
     int echo_fails;             /* 0xa0 */
+    int auth_max;               /* 0xa4: PAP / CHAP requests sent before giving up */
 };
 
-struct pktpool {
-    u8 pad[0x1c8];
+/* INET's interface record of the PPP interface (the fields used; offsets as INET's code has
+ * them, see iop_drivers/INET/inet.c). Packets are allocated through it. */
+struct ppp_netif {
+    u8 pad00[0x4c];
+    int evf;                    /* 0x4c: event flag (bit 0 network up, bit 5 status changed) */
+    u8 pad50[0x70 - 0x50];
+    u32 ip_addr;                /* 0x70 */
+    u32 netmask;                /* 0x74 */
+    u8 pad78[0x80 - 0x78];
+    u32 dns1;                   /* 0x80 */
+    int mtu;                    /* 0x84 */
+    u8 pad88[0x1b0 - 0x88];
+    u32 dns2;                   /* 0x1b0 */
+    u8 pad1b4[0x1b8 - 0x1b4];
+};
+
+/* The modem device (Sony's sceModemOps_t, inet/modem.h; only the field used here). */
+struct modem_ops {
+    u8 pad00[0x34];
+    u16 prot_ver;               /* 0x34: high byte 1 = PPPoE */
+};
+
+/* PAP (ppp + 0x5c0, 0x2c bytes). Index 0 is the client side (we authenticate to the peer),
+ * 1 the server side (the peer authenticates to us). The states are automaton states
+ * (print_state): 0 not used, 1 Starting (running), 2 Closed (failed), 9 Opened (done). */
+struct pap {
+    char *user;                 /* 0x00: our name and password (client) */
+    char *passwd;               /* 0x04 */
+    char *peer_user;            /* 0x08: what the peer must send (server) */
+    char *peer_passwd;          /* 0x0c */
+    int state[2];               /* 0x10 */
+    int left[2];                /* 0x18: requests (client) / waits (server) left */
+    int id;                     /* 0x20: identifier of our next Authenticate-Request */
+    int tid[2];                 /* 0x24 */
+};
+
+/* CHAP (ppp + 0x5ec, 0x80 bytes; the first 0x30 are cleared by chap_stop). Index 0 / 1 and the
+ * states as in struct pap. */
+struct chap {
+    char *name;                 /* 0x00: client: our name in the Response */
+    char *peer;                 /* 0x04: client: the authenticator's name we accept ("*": any) */
+    char *secret;               /* 0x08: client */
+    char *sv_peer;              /* 0x0c: server: the peer's name we accept */
+    char *sv_name;              /* 0x10: server: our name in the Challenge */
+    char *sv_secret;            /* 0x14: server */
+    int name_len;               /* 0x18 */
+    int peer_len;               /* 0x1c */
+    int secret_len;             /* 0x20 */
+    int sv_peer_len;            /* 0x24 */
+    int sv_name_len;            /* 0x28 */
+    int sv_secret_len;          /* 0x2c */
+    int state[2];               /* 0x30 */
+    int left[2];                /* 0x38 */
+    int id;                     /* 0x40: identifier of our next Challenge */
+    int tid[2];                 /* 0x44 */
+    u8 challenge[0x30];         /* 0x4c: our last Challenge value */
+    int challenge_len;          /* 0x7c: 16-47 */
 };
 
 struct ppp {
     u8 pad00[0x18];
-    u32 debug;                  /* 0x018: bit 1 FSM states, bit 3 chat */
+    u32 debug;                  /* 0x018: bit 0 phases (pppmain.c), bit 1 FSM states, bit 3 chat */
     u8 pad1c[0x04];
-    struct pktpool pool;        /* 0x020 */
-    int phase;                  /* 0x1e8 */
+    struct ppp_netif dev;       /* 0x020 */
+    struct modem_ops *modem;    /* 0x1d8 */
+    u8 pad1dc[0x1e8 - 0x1dc];
+    int phase;                  /* 0x1e8: see pppmain.c (PH_*) */
     struct ppp_cfg cfg;         /* 0x1ec */
-    u8 pad290[0x4cc - 0x290];
+    u8 pad294[0x298 - 0x294];
+    int conn_tid;               /* 0x298: the connect time-out (ppp_connect) */
+    int idle_tid;               /* 0x29c: the idle time-out */
+    int wait_tid;               /* 0x2a0: the wait after the login phase */
+    char close_req;             /* 0x2a4: the link is being closed on request (ppp_disconnect) */
+    char notify;                /* 0x2a5: a result is waiting for the caller */
+    u8 pad2a6;
+    char go_on;                 /* 0x2a7: no wait after the login phase; LCP / IPCP not closed */
+    u8 pad2a8[0x4b4 - 0x2a8];
+    int f4b4;                   /* 0x4b4: cleared when the link is dead */
+    u8 pad4b8[0x4c4 - 0x4b8];
+    int tid4c4;                 /* 0x4c4: a timer stopped with the others */
+    u8 pad4c8[0x4cc - 0x4c8];
     struct ipcp ipcp;           /* 0x4cc */
     int ipcp_state;             /* 0x528 */
     int ipcp_restart;           /* 0x52c */
@@ -149,6 +227,13 @@ struct ppp {
     int lcp_echo_left;          /* 0x5b4 */
     int lcp_restart_tid;        /* 0x5b8 */
     int lcp_echo_tid;           /* 0x5bc */
+    struct pap pap;             /* 0x5c0 */
+    struct chap chap;           /* 0x5ec */
+    u8 pad66c[0x1888 - 0x66c];
+    u8 dialing;                 /* 0x1888: set while the device is being opened */
+    char status[0x1930 - 0x1889];   /* 0x1889: the status text ("PHASE ...", "AUTH ...", "ABORT ...") */
+    int auth_msg_len;           /* 0x1930: the message of the peer's last PAP Ack / Nak */
+    char auth_msg[0x100];       /* 0x1934 (CHAP clamps a message to sizeof - 1) */
 };
 
 /* FSM events (RFC 1661) and the action bits of the state table. */
@@ -171,7 +256,8 @@ enum { EV_UP, EV_DOWN, EV_OPEN, EV_CLOSE, EV_TO_P, EV_TO_M, EV_RCR_P, EV_RCR_M, 
 extern const u16 fsm_action[16][10];    /* @0x121c0 fsm_action */
 extern const u8 fsm_next[16][10];       /* @0x12300 fsm_next */
 
-/* A whole PPP packet is written through pkt->wp. */
+/* A whole PPP packet is written through pkt->wp (PUTC a macro: an inline function is worse,
+ * twenty-fifth pass). */
 #define PUTC(p, c)  (*(p)->wp++ = (c))
 
 #define PPP_ERR(file, line, msg) sceInetPrintf("# ERR # %s:%d: %s\n", file, line, msg)
@@ -180,14 +266,14 @@ int sceInetPrintf(const char *fmt, ...);
 unsigned int sceInetRand(void);
 
 int ppp_mtu(struct ppp *ppp);                                   /* @0x0d954 ppp_mtu */
-struct pkt *pkt_alloc(struct pktpool *pool, int len);           /* @0x0d5d8 pkt_alloc */
-void pkt_free(struct pktpool *pool, struct pkt *p);             /* @0x0d610 pkt_free */
+struct pkt *pkt_alloc(struct ppp_netif *dev, int len);          /* @0x0d5d8 pkt_alloc */
+void pkt_free(struct ppp_netif *dev, struct pkt *p);            /* @0x0d610 pkt_free */
 void dll_snd(struct ppp *ppp, int proto, struct pkt *p);        /* @0x02e7c dll_snd */
 void ppp_bcopy(const void *src, void *dst, int len);            /* @0x0b190 ppp_bcopy */
 void ppp_bzero(void *p, int len);                               /* @0x0b5e0 ppp_bzero */
 int timeout(void (*fn)(void *), void *arg, int ticks, const char *file, int line);   /* @0x0c088 timeout */
 int untimeout(int id, const char *file, int line);              /* @0x0c22c untimeout */
-void ppp_phase(struct ppp *ppp, int phase, int err);            /* @0x09204 ppp_phase */
+int ppp_phase(struct ppp *ppp, int phase, int err);             /* @0x09204 ppp_phase */
 void print_state(int state);                                    /* @0x0f440 print_state */
 void chap_reset(struct ppp *ppp);                               /* @0x00ef0 chap_reset */
 void pap_start(struct ppp *ppp);                                /* @0x08d7c pap_start */
@@ -197,5 +283,24 @@ void lcp_close(struct ppp *ppp);
 /* Bytes in network order through a pointer (the whole value is formed before the stores). */
 #define GET16(cp)       ((cp)[0] << 8 | (cp)[1])
 #define GET32(cp)       ((cp)[0] << 24 | (cp)[1] << 16 | (cp)[2] << 8 | (cp)[3])
-#define PUT16(p, v)     do { u8 *cp_ = (p)->wp; u32 v_ = (v); *cp_++ = v_ >> 8; *cp_++ = v_; (p)->wp = cp_; } while (0)
-#define PUT32(p, v)     do { u8 *cp_ = (p)->wp; u32 v_ = (v); *cp_++ = v_ >> 24; *cp_++ = v_ >> 16; *cp_++ = v_ >> 8; *cp_++ = v_; (p)->wp = cp_; } while (0)
+/* PUT16 and PUT32 are inline functions (as PPPOE's PUT16): the parameter is a copy of the
+ * value, formed before the stores (retail's extra register and early shifts). Twenty-fifth pass:
+ * this took lcp_snd from 242 to 22 differing words and ipcp_snd from 177 to 22. */
+static __inline__ void PUT16(struct pkt *p, u32 v)
+{
+    u8 *q = p->wp;
+
+    q[0] = v >> 8;
+    q[1] = v;
+    p->wp = q + 2;
+}
+static __inline__ void PUT32(struct pkt *p, u32 v)
+{
+    u8 *q = p->wp;
+
+    q[0] = v >> 24;
+    q[1] = v >> 16;
+    q[2] = v >> 8;
+    q[3] = v;
+    p->wp = q + 4;
+}

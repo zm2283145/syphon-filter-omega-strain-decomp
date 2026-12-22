@@ -2783,6 +2783,61 @@ except EESYNC):
       always return -1 (not supported); CheckThreadStack returns 0 in an interrupt;
       GetSystemTimeLow reads the system-time hardware timer; the ready queues are 128, one
       per priority, with a 4-word bitmap.
+88. **MODLOAD requests, load, start, stop, unload, reboot** [thirty-eighth pass; each line
+    tagged; IOPRP280 and DNAS280 carry the same MODLOAD; error values from the code].
+    - Request hand-off [matched: `func_00E54`, `func_00B94`]: every load, start, stop and
+      unload is a 0x38-byte request run by the load thread: -100 in an interrupt,
+      GetThreadId's error, WaitSema's error; one request at a time behind the semaphore
+      (1 of 1); the caller waits for event flag bit 1 (mode 0x11: OR, clear); a request
+      made from the load thread itself runs directly. The result is the module id or a
+      negative error; -202 for an unknown module id.
+    - Loading a file [matched: `func_020D4`, `func_0224C`, `func_022D4`, `func_023EC`,
+      `func_028C8`, `IsIllegalBootDevice`; unmatched C (registers / layout only):
+      `func_01904`, `func_026F0`, `func_025E8`]: -201 for no path, for a path that
+      IsIllegalBootDevice refuses, and for an image that is not COFF (1), ELF executable
+      (3) or IRX (4); -203 when the file cannot be opened (read only), -204 when its size
+      is not above 0 or a seek or read fails; -400 no memory; -205 when a fixed-address
+      image's memory is in use or a placement overlaps; -217 for a load-memory offset below
+      32 or not a multiple of 16; -200 when the imports cannot be linked (the memory is
+      freed). Access mode 1 reads the whole file into a temporary buffer at the other end
+      of memory; modes 2 and 4 go to `func_01A14` (not written, not read this pass).
+    - **Boot devices** [matched]: a module path (after leading blanks) must start with
+      `rom`, `host`, `cdrom` or `atfile` followed by a digit or `:`; anything else (for
+      example `mc0:`) fails with -201 before any file access.
+    - Start [unmatched C, 2 words: `func_01188`]: -206 unless the module is loaded and not
+      started; argv is { the name given, the argument strings, 0 }, argc counted from the
+      NUL-separated arguments; *result gets the entry's return value; the load thread is
+      back at priority 8 after it; the low two bits of that value: 0 resident, 2 removable
+      resident, 1 or 3 the module is unloaded again at once.
+    - Stop [unmatched C: `func_01444`; StopModule and SelfStopModule matched]: -100 in an
+      interrupt; StopModule -209 (SelfStopModule -100) after a printed panic when the
+      caller is not inside a module; -207 for a module loaded or starting, -216 while
+      stopping, -208 when already stopped, -211 unless it was started as removable, -209
+      for StopModule on the calling module itself; the entry is called with argc negative
+      and argv[0] "other" (StopModule) or "self"; only a result with low bits 1 stops it
+      (result 0), everything else leaves it running (-209).
+    - Unload [unmatched C: `func_0173C`; UnloadModule, SelfUnloadModule matched]: -211
+      unless removable or never started, -210 unless never started or stopped; flag 0x40
+      (SetModuleFlags) fills the text with 'M' and data and bss with 0xff; the memory is
+      freed. SelfUnloadModule stops and unloads the caller and deletes the calling thread;
+      it never returns (a failure prints and the thread sleeps).
+    - Queries [matched]: SearchModuleByName gives the highest id with that name;
+      GetModuleIdListByName (name 0: all modules) stores at most max ids and the total
+      count; ReferModuleStatus fills ps2sdk's ModuleStatus (name copied to 56 bytes,
+      version, flags, id, entry, gp, text address and size, data and bss size);
+      LoadStartKelfModule returns -1.
+    - Reboot [ReBootStart and `func_02F70` matched; unmatched C: `func_02BE0` (registers),
+      `func_02CDC` (one nop after mfc0)]: ReBootStart sets priority 7, calls export 2 of
+      every library with exports 0-2 in two rounds (first those whose reboot bits are not 0,
+      then, through syscall 12, those whose bits are not 2), applies the ROM's register list and cache
+      setting unless flags bits 0 / 1 say not, finds IOPBOOT in the ROM directory and calls
+      it with the memory size in MB, (flags & 0xff00) | 2 and the command line copied to
+      0x480 (or 1 and 0 without a command line). Bit 31 of flags prints each library.
+    - The updater [matched: `func_01014`]: when boot mode 4's first byte is 2, MODLOAD
+      adds a reboot-notify handler that loads the file named in boot mode 5's command line
+      at 0x100000, calls it and then halts the IOP (break 2; break 1 if it cannot load).
+    - Default file functions [matched]: open, read, lseek and close are IOMAN's io_*
+      calls; the size is found by seeking to the end and back to 0.
 
 ### Where the twentieth pass stopped
 
@@ -4336,12 +4391,100 @@ SYSCLIB, SIFCMD near misses; CDVDMAN, DNAS280, 989NOMID, USBD, LIBSD).
 - Load: the PowerShell tool dropped twice on calls near 80-100 s; every check after that
   ran detached (`bg.sh`) and was polled.
 
+## Thirty-eighth pass (21 December, late evening; interrupted once by a server restart)
+
+State found at the start (`verify_all.sh`, `build/iop_drivers/scratch38/v0.log`, before any
+change): exactly the twenty-eight handed-over counts. Snapshot before the first edit:
+`drivers-20261221-2158.zip`. Work order item 1 (MODLOAD) done except one function; the
+session's server restarted mid-pass (the files were checked against the snapshot: the
+installed `modload.c` was the linked-checked 31 / 69 version, nothing else had changed),
+and the pass stopped after MODLOAD. Final rerun: `build/iop_drivers/scratch38/verify.log`.
+
+| Module (folder) | Source | Matched linked | Not matched / not written |
+|---|---|---|---|
+| MODLOAD (`MODLOAD`) | `modload.c` | **59 of 69** (was 18) | 8 written, NOT MATCHED (below); `func_01A14` (the loader for access modes 2 and 4, 1728 bytes) not written; `func_02E60` hand-written assembler (`li v0, 12 / syscall / jr ra`) |
+
+- **Newly matched (41)**: StopModule, UnloadModule, SelfStopModule, SelfUnloadModule,
+  SearchModuleByName, SearchModuleByAddress, LoadStartKelfModule, GetModuleIdListByName,
+  GetModuleIdList, ReferModuleStatus, `func_00B94` (the load thread's body),
+  `func_00E54` (the request hand-off), `func_00F20`, `func_01014` (the updater reboot
+  handler), IsIllegalBootDevice, `func_020D4`, `func_0224C`, `func_022D4`, `func_023EC`,
+  `func_024A8`, `func_02598`, `func_0288C`, `func_028C8`, the eight default file functions
+  `func_0294C` - `func_029DC`, `func_02A30`, `func_02A68`, `func_02ACC`,
+  SetSecrmanCallbacks, SetCheckKelfPathCallback, GetLoadfileCallbacks, `func_02BC0`,
+  ReBootStart, `func_02F68` (the empty export), `func_02F70` (the ROM directory search).
+- **Written, NOT MATCHED** (each with its difference in `modload.c`): `func_01188` (start;
+  2 words: the loop end from p, not args), `func_01444` (stop; 14 words: two saved
+  registers swapped), `func_0173C` (unload; the state test's decision tree),
+  `func_01904` (one word short: argument set-up order), `func_025E8` (two words short:
+  register copies), `func_026F0` (11 words: saved-register allocation), `func_02BE0`
+  (four words longer: registers), `func_02CDC` (one word: retail has a nop after mfc0).
+- **asm statements** (each commented): `$ra` read with `move %0, $31` in StopModule,
+  SelfStopModule, SelfUnloadModule (`__builtin_return_address(0)` reloads it from its
+  stack slot instead); `$gp` read and set around module entry calls (LOADCORE's form);
+  `break 1` / `break 2` in the updater (no C for them); `mfc0 %0, $15` in `func_02CDC`.
+  `__builtin_alloca` in the start and stop functions (retail adjusts sp by the argument
+  sizes, with a frame pointer).
+- **What decided matches** (IOP GCC 2.8.1), in the order found: in the load thread, cases
+  0 and 2 as `if (err != 0) *ret = err; else *ret = m->id;` (the other order threads each
+  arm separately); SearchModuleByName's end as `return id != 0 ? id : -202;`;
+  GetModuleIdListByName with `n = total = 0;`; in IsIllegalBootDevice one variable for the
+  character and the word (retail keeps both in a3) and the XOR as its own statement; the
+  updater's `noload == 0` case first; the argument-copy loops as `while` loops with the
+  count incremented last; `if ((*size = f->size(opt, fd)) <= 0) { close; return -204; }`
+  and in func_022D4 the failure block first (the other spellings put the blocks the other
+  way round); func_026F0 with each error stored and returned where it happens and
+  `return flags` at the end (one shared error store gives a different layout); in
+  func_01904 the temporary buffer's mode from `r->position != 1` (first reading:
+  `r->access`).
+- **Readings that are choices**: the request record fields `caller`, `ret`, `evf`, the
+  `FileFuncs` table, `LoadMemEntry`, `RomDirEntry` (the 10-byte name written as two words
+  and a halfword because the code compares it so), `ModloadState`'s callback fields
+  (ps2sdk's callback names), `ModuleStatus` (ps2sdk's), `Module.id` signed (the code
+  compares it with slt). Offsets are the matched code's.
+
+### Facts established (see "RPC facts for the port", 88)
+
+Fact 88 new: MODLOAD's request hand-off, load errors and devices, start / stop / unload
+states and errors, queries, reboot, the updater handler, the default file functions; each
+tagged matched / unmatched.
+
+### Corrections
+
+- MODLOAD's request record (`modload.c`, thirty-seventh pass): fields 0x08, 0x28 and 0x2c
+  were `unk08`, `unk28`, `unk2c`; they are the caller (module id, or thread id for an
+  unload of the caller), the pointer the result is written through, and the event flag
+  to set; the command, position and access bytes are signed (the code reads them with lb).
+- MODLOAD's state at 0x3740: `unk0c[4]` is the CheckKelfPath callback and the three
+  secrman callbacks.
+- No change to any function list.
+
+### Not started this pass
+
+THREADMAN's 109 unwritten functions (work order item 2), LOADCORE's five near misses and
+THREADMAN `func_0668C` (item 3), the other kernel near misses (item 4), and MODLOAD's
+`func_01A14`.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed;
+  `verify_all.sh` unchanged.
+- Snapshots: `drivers-20261221-2158.zip` (before the first edit), `-2243` (after installing
+  the 59 / 69 source) and the final one; older ones pruned to the rule (the 1230 one, this
+  pass's first, the newest five).
+- Scratch `build/iop_drivers/scratch38/`: `bg.sh`, `t.sh`, `r.sh`, `v.sh`, `cmp.py`,
+  `ed.py` (the thirty-seventh pass's, pointed at scratch38), `dat.py` (strings and words
+  of a retail image), `unv.py` (resolves the `#if V == n` variants of a working copy),
+  the edit specs `m1` - `m14`, `st.py` and `st_*.md` (this status update), the job logs
+  and the final `verify.log`. The working copies in `build/iop_drivers/tmp/t38/` were
+  deleted.
+
 ### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch37/verify.log`.
+Counts are matched linked from `scratch38/verify.log`.
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -4353,7 +4496,7 @@ Counts are matched linked from `scratch37/verify.log`.
 | SIFCMD | 43 / 48 | 83, 84 (commands, RPC packets) | module start (2 words), `func_006E8`, `func_00A74`, `func_00BF0`, `func_00D18` |
 | THREADMAN | 26 / 139 | 87 (thread id, unsupported calls) | `func_0668C` (64-bit return); 3 assembler; 109 not written |
 | TIMEMANI | 29 / 31 | 79 | `AllocHardTimer` (1 register); the -1 stub (assembler) |
-| MODLOAD | 18 / 69 | 87 (request entry points and errors) | 51 not written |
+| MODLOAD | 59 / 69 | 87, 88 (requests, load / start / stop / unload, reboot) | 8 written NOT MATCHED (`func_01188`, `func_01444`, `func_0173C`, `func_01904`, `func_025E8`, `func_026F0`, `func_02BE0`, `func_02CDC`); `func_01A14` not written; `func_02E60` assembler |
 | IOMAN | 42 / 45 | 82 | module start, `io_lseek` (1 word), `io_lseek64` |
 | ROMDRV | 15 / 15 | 76 | - |
 | STDIO | 14 / 15 | 77 | `fdgets` (1 word) |
@@ -4413,6 +4556,16 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the thirty-eighth pass (`build/iop_drivers/scratch38/verify.log`): the
+twenty-seven others unchanged and MODLOAD **59/69** (was 18/69). Next, in order:
+1. THREADMAN's 109 (`scratch37/threadman.txt`; the state structure in `threadman.c` is
+   the start), then MODLOAD `func_01A14` (the loader for access modes 2 and 4: reads the
+   header, checks the thread stack, reads the image in parts; m2c draft in
+   `MODLOAD.m2c.c`).
+2. Bounded tries on MODLOAD's eight near misses (each says its difference; the scratch38
+   specs hold the variants tried), LOADCORE's five, THREADMAN `func_0668C`, then the
+   other kernel near misses.
 
 Counts after the thirty-seventh pass (`build/iop_drivers/scratch37/verify.log`): the
 twenty-five of the thirty-sixth pass unchanged (989NOMID 494/521, DBCMAN 74/76, DS2U_S1

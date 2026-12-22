@@ -531,15 +531,21 @@ void sceSifClearSif1CB(void)
    the receive is re-armed. Else the packet is copied to the stack, its size byte in the
    buffer cleared, the receive re-armed and the handler called (with the copy). An id
    beyond its table is ignored. Returns 1.
-   NOT MATCHED (58 words, thirty-fifth pass): retail masks the size byte again after the
-   load (andi 0xff: a value held as a byte, then widened), keeps the buffer pointers in
-   other registers, counts the copy with blez, and loads the copied cid three times (once
-   for the sign test and again in each branch); this source loads it once. A u8 size
-   variable and an indexed copy loop did not change the count. */
+   The packet is read through a volatile pointer (forty-fourth pass): that is what gives
+   retail's second mask of the size byte after its load (andi 0xff) and its three loads
+   of the copied cid (the sign test, then once in each branch); with a plain pointer the
+   compiler loads the cid once (58 words). The cid is read into `cid` in both branches.
+   NOT MATCHED (27 words): registers only, besides the copy loop's entry test: retail has
+   the packet in a2 (here a3), the size and the word count in v1, and tests the count
+   with blez (here beqz: this compiler knows the count is not negative), and adds the
+   handler table to the index the other way round at the join. Tried: a u8 size, the size
+   reused as the count (worse, 60), the declarations reordered (no change), an indexed
+   copy (61), the table and index set in each branch and the handler formed after the
+   join (47). */
 s32 func_006E8(SifCmdData *data)
 {
     u32 buf[28];
-    SifCmdHeader *packet;
+    volatile SifCmdHeader *packet;
     SifCmdHandlerData *h;
     u32 *src;
     u32 *dst;
@@ -570,12 +576,13 @@ s32 func_006E8(SifCmdData *data)
             return 1;
         h = &data->sys_table[cid];
     } else {
-        if (packet->cid >= data->usr_count)
+        cid = packet->cid;
+        if (cid >= data->usr_count)
             return 1;
-        h = &data->usr_table[packet->cid];
+        h = &data->usr_table[cid];
     }
     if (h->func != 0)
-        h->func(packet, h->data);
+        h->func((SifCmdHeader *)packet, h->data);
     return 1;
 }
 
@@ -713,25 +720,34 @@ void *func_00BA4(SifRpcData *rpc, s32 index)
 /* 0x00bf0, command 0x80000008: an answer from the EE. For a call: the client's end
    function; for a bind: the server and its buffer; then the waiting caller's event bit
    is set and the request packet freed.
-   NOT MATCHED (33 words, thirty-fifth pass): the case 0x8000000c (an empty case: the
-   get-other-data answer needs only the common part) is a reading from the branch shape:
-   with it, retail's unsigned "cid > 0x8000000a" test appears, as in retail; the rest
-   differs in which of v0 / v1 holds the client and the end function, and in block
-   order. Tried: the client in a variable, a function-pointer variable, the cases in
-   either order. */
+   NOT MATCHED (14 words, forty-fourth pass; was 33): the case 0x8000000c (an empty case:
+   the get-other-data answer needs only the common part) is a reading from the branch
+   shape: with it, retail's unsigned "cid > 0x8000000a" test appears, as in retail. Each
+   of the two cases reads the client into a pointer of its own block (forty-fourth pass):
+   retail then keeps it in a register for the bind case's two stores (no read-back of
+   packet->client between them) and the client after the switch takes packet's s0. What
+   is left: in both cases v0 and v1 are exchanged (retail: the client in v1, the loaded
+   value or the end function in v0), and retail saves s1 before s0 and copies packet to
+   s0 after the first constant. Tried: one client variable for the cases and the common
+   part (52 words), the block pointer in only one case (14 or 52), the end function in a
+   variable (14), the server in a variable (14); earlier: the cases in either order. */
 void func_00BF0(SifRpcRendPkt *packet, SifRpcData *rpc)
 {
     SifRpcClientData *client;
 
     switch (packet->cid) {
-    case 0x8000000a:
-        if (packet->client->end_function != 0)
-            packet->client->end_function(packet->client->end_param);
+    case 0x8000000a: {
+        SifRpcClientData *c = packet->client;
+        if (c->end_function != 0)
+            c->end_function(c->end_param);
         break;
-    case 0x80000009:
-        packet->client->server = packet->server;
-        packet->client->buff = packet->buff;
+    }
+    case 0x80000009: {
+        SifRpcClientData *c = packet->client;
+        c->server = packet->server;
+        c->buff = packet->buff;
         break;
+    }
     case 0x8000000c:
         break;
     }

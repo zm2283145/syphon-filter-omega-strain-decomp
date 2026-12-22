@@ -425,15 +425,13 @@ static s32 func_0097C(u32 address)
 /* 0x00af8: keeps the chain of tables right: a new table when the last one's 28th
    descriptor is in use, and the last table freed when the 28th of the table before it
    is unused.
-   NOT MATCHED (3 words, forty-first pass; was 16): the walk to the last table but one is
-   now retail's (an early return when there is one table, then a while loop with both
-   tests, the first one redundant but what gives retail's unrotated loop and the reload
-   of table->next after it). What is left: retail does the two clearing stores through a
-   copy of the table pointer in v0 ("move v0,s0" in the delay slot of the size test).
-   Tried in the forty-first pass without that copy: the pointer copied to a local before
-   or inside the if, the stores inside a loop body, "if (last == 0 || ...) return", the
-   assignment inside the if; the goto walk of the thirty-second pass and a walk on
-   "table->next->next" alone are 16-24 words off. */
+   The walk to the last table but one: an early return when there is one table, then a
+   while loop with both tests (the first one redundant, but it is what gives retail's
+   unrotated loop and the reload of table->next after it; forty-first pass). The table
+   that loses its successor is set into `add` in the taken arm of the test, with `else
+   return` (forty-fourth pass): that is what gives retail's copy of the pointer in v0
+   ("move v0,s0") for the two clearing stores. The same copy in a new variable, the
+   copy made before the test, or the test with no copy are 3-20 words off. */
 static void func_00AF8(void)
 {
     MemTable *table;
@@ -466,11 +464,13 @@ static void func_00AF8(void)
     while (table->next != 0 && table->next->next != 0)
         table = table->next;
     last = table->next;
-    if (last != 0 && table->block[27].size == 0) {
-        table->block[30].next = 0;
-        table->next = 0;
-        func_0097C((u32)last);
-    }
+    if (last != 0 && table->block[27].size == 0)
+        add = table;
+    else
+        return;
+    add->block[30].next = 0;
+    add->next = 0;
+    func_0097C((u32)last);
 }
 
 /* 0x00c38: the block holding `address`, or 0. */

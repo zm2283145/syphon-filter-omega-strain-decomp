@@ -12594,44 +12594,35 @@ s32 snd_InitVAGStreamingEx(s32 count, s32 size, s32 cd_mode, s32 ee_buffer)
    if any, is set up alongside the first channel with left and right swapped and the
    channel's pan forced to 270. Streams longer than one buffer get flag 0x200 (set the loop
    address on the first tick). The voices are added to the pending key-ons, and to D_1E54C
-   when the channel has flag 0x100. Retail writes the voice setup out twice; here it is one
-   helper.
-   [not matched: size 1728 (retail 1848), 424 words differ] */
-static __inline__ void setup_stream_voice(s32 voice, s32 paused, s32 pitch, s32 address)
-{
-    VoiceRecord *record = &D_2535C[voice];
-    s32 core = voice / 24;
-    s32 number = voice % 24;
-    s32 id = core | (number * 2);
-    s32 sw;
-
-    sceSdSetParam(id & 0xFFFF, paused ? 0 : (u16)func_1AE88(record->volume_left, record->group) >> 1);
-    sceSdSetParam((id | 0x100) & 0xFFFF, paused ? 0 : (u16)func_1AE88(record->volume_right, record->group) >> 1);
-    sw = (core | 0x1800) & 0xFFFF;
-    sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
-    sw = (core | 0x1A00) & 0xFFFF;
-    sceSdSetSwitch(sw, sceSdGetSwitch(sw) | (1 << number));
-    sceSdSetParam((id | 0x200) & 0xFFFF, paused ? 0 : pitch);
-    sceSdSetAddr((id | 0x2040) & 0xFFFF, address);
-    sceSdSetParam((id | 0x300) & 0xFFFF, 0x80F);
-    sceSdSetParam((id | 0x400) & 0xFFFF, 0x1FC0);
-}
-
+   when the channel has flag 0x100. Retail writes the voice setup out twice, once for the
+   extra voice and once for the channel's own, and reads the handler, the voice number and
+   the voice record from the channel at each use (forty-fourth pass: written so; it was
+   one inline helper, 424 words off). The extra voice's core and number start at 0, and
+   `extra = -1` is in the else arm of the first-channel test (retail's jump over it).
+   Left: register choice (core and the extra's core are copies of the quotient in retail),
+   the order of D_1E390's store, the voice's SPU id kept as number * 2 rather than with
+   the core. Tried: no voice variable (383 words), the remainder before the quotient (371,
+   but frame 96 against retail's 88), the remainder as voice - core * 24 (382).
+   [not matched: size 1820 (retail 1848), 382 words differ] */
+#define CHAN_HANDLER(c) (*(u8 **)((u8 *)(c) + 0xD0))   /* the channel's sound handler */
 void func_16460(StreamChan *channel, s32 all)
 {
     s32 first = 1;
+    s32 xcore = 0;
+    s32 xnumber = 0;
     s32 state;
-    s32 nested = CpuSuspendIntr(&state);
+    s32 nested;
+    s32 extra;
+    s32 voice;
+    s32 core;
+    s32 number;
+    s32 paused;
+    s32 id;
+    s32 bit;
 
+    nested = CpuSuspendIntr(&state);
     while (channel != 0) {
         u8 *chan = (u8 *)channel;
-        u8 *handler = *(u8 **)(chan + 0xD0);
-        VoiceRecord *record;
-        s32 extra = -1;
-        s32 paused;
-        s32 voice;
-        s32 core;
-        s32 bit;
 
         if (CHAN_VOICE(channel) == -1) {
             channel->flags |= 0x80;
@@ -12640,61 +12631,86 @@ void func_16460(StreamChan *channel, s32 all)
             return;
         }
         if (first != 0) {
-            if (handler[0x16] & 0x10) {
-                *(s16 *)(handler + 0x10) = (s8)chan[0xC4];
-                *(s16 *)(handler + 0x12) = *(s16 *)(chan + 0xC6);
+            if (CHAN_HANDLER(chan)[0x16] & 0x10) {
+                *(s16 *)(CHAN_HANDLER(chan) + 0x10) = (s8)chan[0xC4];
+                *(s16 *)(CHAN_HANDLER(chan) + 0x12) = *(s16 *)(chan + 0xC6);
             }
             first = 0;
-            extra = *(s32 *)(handler + 0x38);
-        }
+            extra = *(s32 *)(CHAN_HANDLER(chan) + 0x38);
+        } else
+            extra = -1;
         voice = CHAN_VOICE(channel);
-        record = &D_2535C[voice];
-        record->volume_right = 0;
-        record->volume_left = 0;
-        D_1E390++;
-        record->group = handler[0x17];
-        record->unk0c = (s32)handler;
         paused = channel->flags & 0x10;
+        D_2535C[voice].volume_right = 0;
+        D_2535C[voice].volume_left = 0;
+        D_1E390++;
+        D_2535C[CHAN_VOICE(channel)].group = CHAN_HANDLER(chan)[0x17];
+        D_2535C[CHAN_VOICE(channel)].unk0c = (s32)CHAN_HANDLER(chan);
+        core = voice / 24;
+        number = voice % 24;
         if (extra != -1)
             *(s16 *)(chan + 6) = 270;
-        func_1A884((s8)handler[0x3C + (s8)chan[5]], *(s16 *)(handler + 0x10), *(s16 *)(handler + 0x12),
-                   (s8)chan[4], *(s16 *)(chan + 6), 0x7F, 0, &record->volume_left);
+        func_1A884((s8)CHAN_HANDLER(chan)[0x3C + (s8)chan[5]], *(s16 *)(CHAN_HANDLER(chan) + 0x10),
+                   *(s16 *)(CHAN_HANDLER(chan) + 0x12), (s8)chan[4], *(s16 *)(chan + 6), 0x7F, 0,
+                   &D_2535C[CHAN_VOICE(channel)].volume_left);
         if (!(CH32(chan, 0x10) & 0x800) && (CHU32(chan, 0x0C) >> 1) < CHU32(chan, 0xA8))
             channel->flags |= 0x200;
         if (extra != -1) {
-            VoiceRecord *other = &D_2535C[extra];
-
-            other->volume_right = record->volume_left;
-            other->volume_left = record->volume_right;
-            other->group = record->group;
-            other->unk0c = (s32)handler;
+            /* the extra voice: left and right swapped */
+            D_2535C[extra].volume_right = D_2535C[CHAN_VOICE(channel)].volume_left;
+            D_2535C[extra].volume_left = D_2535C[CHAN_VOICE(channel)].volume_right;
+            D_2535C[extra].group = D_2535C[CHAN_VOICE(channel)].group;
+            D_2535C[extra].unk0c = (s32)CHAN_HANDLER(chan);
+            xcore = extra / 24;
+            xnumber = extra % 24;
+            sceSdSetParam(xcore | (xnumber << 1),
+                          paused ? 0 : (u16)func_1AE88(D_2535C[extra].volume_left, D_2535C[extra].group) >> 1);
+            sceSdSetParam(xcore | (xnumber << 1) | 0x100,
+                          paused ? 0 : (u16)func_1AE88(D_2535C[extra].volume_right, D_2535C[extra].group) >> 1);
+            sceSdSetSwitch(xcore | 0x1800, sceSdGetSwitch(xcore | 0x1800) | (1 << xnumber));
+            sceSdSetSwitch(xcore | 0x1A00, sceSdGetSwitch(xcore | 0x1A00) | (1 << xnumber));
+            id = xcore | (xnumber << 1);
+            sceSdSetParam(id | 0x200, paused ? 0 : func_181C4(*(s16 *)(CHAN_HANDLER(chan) + 0x14), CHU32(chan, 8)));
             CH32(chan, 0xBC) = CH32(chan, 0x18) + CH32(chan, 0x8C) + 0x30;
-            setup_stream_voice(extra, paused, func_181C4(*(s16 *)(handler + 0x14), CHU32(chan, 8)), CH32(chan, 0xBC));
+            sceSdSetAddr(id | 0x2040, CH32(chan, 0xBC));
+            sceSdSetParam(id | 0x300, 0x80F);
+            sceSdSetParam(id | 0x400, 0x1FC0);
         }
+        sceSdSetParam(core | (number << 1),
+                      paused ? 0 : (u16)func_1AE88(D_2535C[CHAN_VOICE(channel)].volume_left,
+                                                   D_2535C[CHAN_VOICE(channel)].group) >> 1);
+        sceSdSetParam(core | (number << 1) | 0x100,
+                      paused ? 0 : (u16)func_1AE88(D_2535C[CHAN_VOICE(channel)].volume_right,
+                                                   D_2535C[CHAN_VOICE(channel)].group) >> 1);
+        sceSdSetSwitch(core | 0x1800, sceSdGetSwitch(core | 0x1800) | (1 << number));
+        sceSdSetSwitch(core | 0x1A00, sceSdGetSwitch(core | 0x1A00) | (1 << number));
+        id = core | (number << 1);
+        sceSdSetParam(id | 0x200, paused ? 0 : func_181C4(*(s16 *)(CHAN_HANDLER(chan) + 0x14), CHU32(chan, 8)));
         CH32(chan, 0xBC) = CH32(chan, 0x18) + CH32(chan, 0x8C);
         if (!(CH32(chan, 0x10) & 0x100))
             CH32(chan, 0xBC) += 0x30;
-        setup_stream_voice(voice, paused, func_181C4(*(s16 *)(handler + 0x14), CHU32(chan, 8)), CH32(chan, 0xBC));
+        sceSdSetAddr(id | 0x2040, CH32(chan, 0xBC));
+        sceSdSetParam(id | 0x300, 0x80F);
+        sceSdSetParam(id | 0x400, 0x1FC0);
         channel->flags |= 4;
-        core = voice / 24;
-        bit = 1 << (voice % 24);
+        bit = 1 << number;
         keyon_pending[core] |= bit;
         if (channel->flags & 0x100)
             D_1E54C[core] |= bit;
         else
             D_1E54C[core] &= ~bit;
         if (extra != -1) {
-            core = extra / 24;
-            bit = 1 << (extra % 24);
-            keyon_pending[core] |= bit;
+            bit = 1 << xnumber;
+            keyon_pending[xcore] |= bit;
             if (channel->flags & 0x100)
-                D_1E54C[core] |= bit;
+                D_1E54C[xcore] |= bit;
             else
-                D_1E54C[core] &= ~bit;
+                D_1E54C[xcore] &= ~bit;
         }
-        if (all == 0)
-            break;
-        channel = (StreamChan *)channel->unkc8;
+        if (all != 0)
+            channel = (StreamChan *)channel->unkc8;
+        else
+            channel = 0;
     }
     if (nested == 0)
         CpuResumeIntr(state);
@@ -12898,8 +12914,10 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
 
 /* @0x14440 func_14440: the read-completion thread: woken (D_1D920) each time a read ends,
    whether a caller's CD read or the fill of a stream buffer. It is by far the largest
-   function in the module; the three helpers below are part of it in retail, split out here
-   so it can be followed.
+   function in the module. The header read is written in place (forty-fourth pass: as an
+   inline helper taking `&failed` it kept that flag in memory, where retail has it in s8);
+   the data read stays an inline helper, whose `*transfer` keeps the other flag in memory,
+   as retail does (sp+44).
 
    A caller's read (D_1E358 set): the CD error is collected (error 0x41 ends the request).
    For an EE request the sectors just read are sent on to the EE by SIF DMA (error 0x42).
@@ -12908,11 +12926,11 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
 
    A stream buffer (D_1E354): a CD error (error 0x40), a stream that was freed meanwhile, or
    a sound already in error just drops the buffer (and flags the sound 4). Otherwise:
-   - a header read (flag 0x10) goes to stream_header_read;
+   - a header read (flag 0x10) is read in place (described before stream_data_read);
    - a data read goes to stream_data_read.
    Finally the stream thread is signalled again and, when everything is idle, a thread waiting
    in export 61 is woken. Never returns.
-   [not matched: size 4320 (retail 4460), 1029 words differ] */
+   [not matched: size 4264 (retail 4460), 964 words differ] */
 #define SWAP32(x) (((x) >> 24) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
 static __inline__ void align_loop_point(u8 *chan, s32 step_on)
@@ -12928,7 +12946,8 @@ static __inline__ void align_loop_point(u8 *chan, s32 step_on)
         CHU32(chan, 0xA0) -= CHU32(chan, 0x98);
 }
 
-/* The first sector of a stream has arrived: read its header and plan the rest.
+/* The header read of func_14440 (written in place there since the forty-fourth pass): the
+   first sector of a stream has arrived: read its header and plan the rest.
    "VAGp" (either byte order): one mono file per channel. Rate and data size give the pitch,
    the length in samples (size / 16 * 28) and the bytes to read; the buffer flags say whether
    the data fits in one half-buffer (last, 4), in two, or needs streaming (0x20). A stereo
@@ -12941,239 +12960,8 @@ static __inline__ void align_loop_point(u8 *chan, s32 step_on)
    (func_17DB0, error 0x44) and voices for all but the first (error 0x7a), each channel is
    planned like a VAG channel with flag 0x100, and the stream's first buffer is re-read from
    the start of the data.
-   Anything else is error 0x45. `*failed` carries a queueing failure between calls, as in
+   Anything else is error 0x45. `failed` carries a queueing failure between passes, as in
    retail. */
-static __inline__ void stream_header_read(u8 *stream, s32 stream_flags, s32 *failed)
-{
-    u8 *handler = *(u8 **)(stream + 0xD0);
-    u8 *header = FILLING->data + CH32(stream, 0x8C);
-    u32 magic = *(u32 *)header;
-
-    if (magic == 0x70474156 || magic == 0x56414770) {
-        u8 *second = *(u8 **)(stream + 0xC8);
-        u32 rate = *(u32 *)(header + 0x10);
-        u32 size = *(u32 *)(header + 0x0C);
-        u32 total;
-
-        if (magic == 0x70474156) {
-            rate = SWAP32(rate);
-            size = SWAP32(size);
-        }
-        CHU32(stream, 0xB8) = rate;
-        CH32(stream, 0x08) = (rate << 12) / 48000;
-        CH32(stream, 0xB0) = (size >> 4) * 28;
-        total = size + CH32(stream, 0x8C) + 0x30;
-        CH32(stream, 0x10) = 9;
-        CH32(stream, 0xB4) = 0;
-        CHU32(stream, 0xAC) = total;
-        CHU32(stream, 0xA8) = total;
-        CH32(stream, 0x3C) = 1;
-        if (total < (CHU32(stream, 0x0C) >> 1) + 1) {
-            CH32(stream, 0x10) = 0xD;
-            if (stream_flags & 0x400)
-                CH32(stream, 0x10) = 0x80D;
-        } else if (total < CHU32(stream, 0x0C) + 1) {
-            CH32(stream, 0x3C) = 5;
-        } else {
-            CH32(stream, 0x10) = 0x29;
-        }
-        if (second != 0) {
-            CHU32(second, 0xAC) = size + CH32(second, 0x8C) + 0x30;
-            CHU32(second, 0xA8) = CHU32(second, 0xAC);
-            CH32(second, 0x08) = CH32(stream, 0x08);
-            CHU32(second, 0xB8) = CHU32(stream, 0xB8);
-            CH32(second, 0x10) = 9;
-            CH32(second, 0x3C) = 1;
-            CH32(second, 0x10) |= CH32(stream, 0x10) & 0x800;
-            CH32(second, 0xB4) = 0;
-            CH32(second, 0xB0) = CH32(stream, 0xB0);
-            if (func_16E44(second + 0x10) == 0)
-                *failed = 1;
-            stream[4] = 0x7F;
-            stream[5] = 0;
-            *(s16 *)(stream + 6) = 270;
-            second[4] = 0x7F;
-            second[5] = 0;
-            *(s16 *)(second + 6) = 90;
-            if (CH32(stream, 0x10) & 4) {
-                CH32(stream, 0x10) &= ~4;
-                CH32(second, 0x10) |= 0x1000;
-            }
-        } else {
-            stream[4] = 0x7F;
-            stream[5] = 0;
-            *(s16 *)(stream + 6) = 0;
-        }
-        if (*failed == 0 && (CHU32(stream, 0x0C) >> 1) < CHU32(stream, 0xAC)) {
-            if (second != 0 && func_16E44(second + 0x3C) == 0)
-                *failed = 1;
-            if (*failed == 0 && func_16E44(stream + 0x3C) == 0)
-                *failed = 1;
-        }
-        if (*failed == 0) {
-            func_1377C(0);
-        } else {
-            D_1E354 = 0;
-            *failed = 0;
-            (*(u8 **)(stream + 0xD0))[0x16] |= 4;
-        }
-        return;
-    }
-    if (magic == 0x56504B20) {
-        s32 is_next_up = (*(u8 **)(handler + 0x4C) == stream);
-        u32 count = *(u32 *)(header + 0x14);
-        s32 stream_unused = 1;
-        s32 gave_up = 0;
-        s32 state;
-        s32 nested;
-        u8 *first;
-        u8 *chan;
-        u8 *prev;
-        u32 i;
-
-        if (*(s32 *)(handler + 0x38) != -1) {
-            func_020E8(0x6A, 0, 0, 0, 0);
-            func_1A1C8(*(s32 *)(*(u8 **)(stream + 0xD0) + 0x38));
-            *(s32 *)(*(u8 **)(stream + 0xD0) + 0x38) = -1;
-        }
-        if (*(u32 *)(header + 0x0C) != CHU32(stream, 0x0C)) {
-            func_020E8(0x43, CH32(stream, 0x0C), *(s32 *)(header + 0x0C), 0, 0);
-            D_1E354 = 0;
-            (*(u8 **)(stream + 0xD0))[0x16] |= 4;
-            return;
-        }
-        snd_LockMasterTick(0x58);
-        snd989_export71(1, 0x5C);
-        nested = CpuSuspendIntr(&state);
-        first = (u8 *)func_17DB0(stream, count);
-        if (first == 0) {
-            if (nested == 0)
-                CpuResumeIntr(state);
-            func_020E8(0x44, 0, 0, 0, 0);
-            D_1E354 = 0;
-            (*(u8 **)(stream + 0xD0))[0x16] |= 4;
-            snd989_export74();
-            snd_UnlockMasterTick();
-            return;
-        }
-        for (i = 0, chan = first; i < count; i++, chan = *(u8 **)(chan + 0xCC)) {
-            CH32(chan, 0) = stream_flags | 2;
-            if (chan == stream)
-                stream_unused = 0;
-        }
-        if (nested == 0)
-            CpuResumeIntr(state);
-        prev = first;
-        for (i = 0, chan = first; i < count; i++, chan = *(u8 **)(chan + 0xCC)) {
-            u8 *owner = *(u8 **)(stream + 0xD0);
-            u32 rate;
-            u32 size;
-
-            *(u8 **)(chan + 0xD0) = owner;
-            if (owner[0x16] & 2)
-                CH32(chan, 0) |= 0x10;
-            CH32(chan, 0xC8) = 0;
-            CH32(chan, 0x88) = CH32(stream, 0x88);
-            if (i == 0) {
-                CH32(chan, 0x7C) = CH32(stream, 0x7C);
-                if (chan != stream)
-                    CH32(stream, 0x7C) = -1;
-            } else {
-                *(u8 **)(prev + 0xC8) = chan;
-                prev = chan;
-                CH32(chan, 0x7C) = func_18A58((s8)(*(u8 **)(stream + 0xD0))[0x17], 0x7F, 1);
-            }
-            if (CH32(chan, 0x7C) == -1) {
-                u8 *undo;
-
-                func_020E8(0x7A, count, 0, 0, 0);
-                for (undo = first; undo != chan; undo = *(u8 **)(undo + 0xCC)) {
-                    if (CH32(undo, 0x7C) != -1) {
-                        func_1A1C8(CH32(undo, 0x7C));
-                        CH32(undo, 0x7C) = -1;
-                    }
-                }
-                D_1E354 = 0;
-                gave_up = 1;
-                (*(u8 **)(stream + 0xD0))[0x16] |= 4;
-                break;
-            }
-            D_2535C[CH32(chan, 0x7C)].unk08 = 4;
-            D_2535C[CH32(chan, 0x7C)].unk0c = CH32(chan, 0xD0);
-            rate = *(u32 *)(header + 0x10);
-            CHU32(chan, 0xB8) = rate;
-            CH32(chan, 0x08) = (rate << 12) / 48000;
-            size = *(u32 *)(header + 4);
-            CH32(chan, 0xB4) = 0;
-            CH32(chan, 0x10) = 0x109;
-            CH32(chan, 0x3C) = 0x101;
-            CH32(chan, 0xB0) = (size >> 4) * 28;
-            CHU32(chan, 0xAC) = size;
-            CHU32(chan, 0xA8) = size;
-            if (i == 0) {
-                CH32(chan, 0x10) = 0x309;
-                CH32(chan, 0x3C) = 0x301;
-            }
-            if (CHU32(chan, 0xAC) < (CHU32(chan, 0x0C) >> 1) + 1)
-                CH32(chan, 0x10) |= 4;
-            else if (CHU32(stream, 0xAC) < CHU32(stream, 0x0C) + 1)
-                CH32(chan, 0x3C) |= 4;
-            else
-                CH32(chan, 0x10) |= 0x20;
-            chan[4] = header[0x18 + i * 4];
-            *(s16 *)(chan + 6) = *(s16 *)(header + 0x1A + i * 4);
-            CH32(chan, 0x68) = 0;
-            CH32(chan, 0x24) = 0;
-            CH32(chan, 0x50) = 0;
-            CH32(chan, 0x6C) = 0;
-            CH32(chan, 0x74) = 0;
-            CH32(chan, 0x70) = 0;
-            CH32(chan, 0xBC) = 0;
-            CH32(chan, 0xC0) = 0;
-            CH32(chan, 0x8C) = 0;
-            chan[5] = header[0x19 + i * 4];
-            if (i == 0) {
-                CH32(chan, 0x84) = CH32(stream, 0x88) + 1;
-                CH32(chan, 0x88) = CH32(stream, 0x88);
-                if (CH32(chan, 0) & 0x1C000)
-                    align_loop_point(chan, 1);
-            }
-        }
-        if (gave_up == 0) {
-            nested = CpuSuspendIntr(&state);
-            if (stream_unused != 0) {
-                CH32(stream, 0) = 1;
-                CH32(stream, 0x7C) = -1;
-            }
-            if (is_next_up == 0) {
-                *(u8 **)(*(u8 **)(first + 0xD0) + 4) = first;
-                *(u32 *)(*(u8 **)(first + 0xD0) + 0x34) = count;
-            }
-            for (chan = first; chan != 0; chan = *(u8 **)(chan + 0xC8)) {
-                s32 *voices = (s32 *)(*(u8 **)(first + 0xD0) + 0x18);
-                voices[CH32(chan, 0x7C) / 24] |= 1 << (CH32(chan, 0x7C) % 24);
-            }
-            D_1E354 = first + 0x10;
-            if (nested == 0)
-                CpuResumeIntr(state);
-            if (*failed == 0 && (CHU32(first, 0x0C) >> 1) < CHU32(first, 0xAC) && func_16E44(first + 0x3C) == 0)
-                *failed = 1;
-            if (*failed == 0) {
-                func_1377C(0);
-            } else {
-                D_1E354 = 0;
-                *failed = 0;
-                (*(u8 **)(first + 0xD0))[0x16] |= 4;
-            }
-        }
-        snd989_export74();
-        snd_UnlockMasterTick();
-        return;
-    }
-    D_1E354 = 0;
-    func_020E8(0x45, CH32(stream, 0x88), CH32(stream, 0x8C), 0, 0);
-    (*(u8 **)(stream + 0xD0))[0x16] = 4;
-}
 
 /* A data read has arrived. The buffer's ADPCM blocks are checked and trimmed by func_16B98,
    which returns the usable length (stored at +0x18; for an interleaved stream, in every
@@ -13345,7 +13133,229 @@ void func_14440(void)
                     D_1E354 = 0;
                     handler[0x16] |= 4;
                 } else if (FILLING->flags & 0x10) {
-                    stream_header_read(stream, stream_flags, &failed);
+                    u8 *header = FILLING->data + CH32(stream, 0x8C);
+                    u32 magic = *(u32 *)header;
+
+                    if (magic == 0x70474156 || magic == 0x56414770) {
+                        u8 *second = *(u8 **)(stream + 0xC8);
+                        u32 rate = *(u32 *)(header + 0x10);
+                        u32 size = *(u32 *)(header + 0x0C);
+                        u32 total;
+
+                        if (magic == 0x70474156) {
+                            rate = SWAP32(rate);
+                            size = SWAP32(size);
+                        }
+                        CHU32(stream, 0xB8) = rate;
+                        CH32(stream, 0x08) = (rate << 12) / 48000;
+                        CH32(stream, 0xB0) = (size >> 4) * 28;
+                        total = size + CH32(stream, 0x8C) + 0x30;
+                        CH32(stream, 0x10) = 9;
+                        CH32(stream, 0xB4) = 0;
+                        CHU32(stream, 0xAC) = total;
+                        CHU32(stream, 0xA8) = total;
+                        CH32(stream, 0x3C) = 1;
+                        if (total < (CHU32(stream, 0x0C) >> 1) + 1) {
+                            CH32(stream, 0x10) = 0xD;
+                            if (stream_flags & 0x400)
+                                CH32(stream, 0x10) = 0x80D;
+                        } else if (total < CHU32(stream, 0x0C) + 1) {
+                            CH32(stream, 0x3C) = 5;
+                        } else {
+                            CH32(stream, 0x10) = 0x29;
+                        }
+                        if (second != 0) {
+                            CHU32(second, 0xAC) = size + CH32(second, 0x8C) + 0x30;
+                            CHU32(second, 0xA8) = CHU32(second, 0xAC);
+                            CH32(second, 0x08) = CH32(stream, 0x08);
+                            CHU32(second, 0xB8) = CHU32(stream, 0xB8);
+                            CH32(second, 0x10) = 9;
+                            CH32(second, 0x3C) = 1;
+                            CH32(second, 0x10) |= CH32(stream, 0x10) & 0x800;
+                            CH32(second, 0xB4) = 0;
+                            CH32(second, 0xB0) = CH32(stream, 0xB0);
+                            if (func_16E44(second + 0x10) == 0)
+                                failed = 1;
+                            stream[4] = 0x7F;
+                            stream[5] = 0;
+                            *(s16 *)(stream + 6) = 270;
+                            second[4] = 0x7F;
+                            second[5] = 0;
+                            *(s16 *)(second + 6) = 90;
+                            if (CH32(stream, 0x10) & 4) {
+                                CH32(stream, 0x10) &= ~4;
+                                CH32(second, 0x10) |= 0x1000;
+                            }
+                        } else {
+                            stream[4] = 0x7F;
+                            stream[5] = 0;
+                            *(s16 *)(stream + 6) = 0;
+                        }
+                        if (failed == 0 && (CHU32(stream, 0x0C) >> 1) < CHU32(stream, 0xAC)) {
+                            if (second != 0 && func_16E44(second + 0x3C) == 0)
+                                failed = 1;
+                            if (failed == 0 && func_16E44(stream + 0x3C) == 0)
+                                failed = 1;
+                        }
+                        if (failed == 0) {
+                            func_1377C(0);
+                        } else {
+                            D_1E354 = 0;
+                            failed = 0;
+                            (*(u8 **)(stream + 0xD0))[0x16] |= 4;
+                        }
+                    } else if (magic == 0x56504B20) {
+                        s32 is_next_up = (*(u8 **)(handler + 0x4C) == stream);
+                        u32 count = *(u32 *)(header + 0x14);
+                        s32 stream_unused = 1;
+                        s32 gave_up = 0;
+                        s32 state;
+                        s32 nested;
+                        u8 *first;
+                        u8 *chan;
+                        u8 *prev;
+                        u32 i;
+
+                        if (*(s32 *)(handler + 0x38) != -1) {
+                            func_020E8(0x6A, 0, 0, 0, 0);
+                            func_1A1C8(*(s32 *)(*(u8 **)(stream + 0xD0) + 0x38));
+                            *(s32 *)(*(u8 **)(stream + 0xD0) + 0x38) = -1;
+                        }
+                        if (*(u32 *)(header + 0x0C) != CHU32(stream, 0x0C)) {
+                            func_020E8(0x43, CH32(stream, 0x0C), *(s32 *)(header + 0x0C), 0, 0);
+                            D_1E354 = 0;
+                            (*(u8 **)(stream + 0xD0))[0x16] |= 4;
+                        } else {
+                            snd_LockMasterTick(0x58);
+                            snd989_export71(1, 0x5C);
+                            nested = CpuSuspendIntr(&state);
+                            first = (u8 *)func_17DB0(stream, count);
+                            if (first == 0) {
+                                if (nested == 0)
+                                    CpuResumeIntr(state);
+                                func_020E8(0x44, 0, 0, 0, 0);
+                                D_1E354 = 0;
+                                (*(u8 **)(stream + 0xD0))[0x16] |= 4;
+                            } else {
+                                for (i = 0, chan = first; i < count; i++, chan = *(u8 **)(chan + 0xCC)) {
+                                    CH32(chan, 0) = stream_flags | 2;
+                                    if (chan == stream)
+                                        stream_unused = 0;
+                                }
+                                if (nested == 0)
+                                    CpuResumeIntr(state);
+                                prev = first;
+                                for (i = 0, chan = first; i < count; i++, chan = *(u8 **)(chan + 0xCC)) {
+                                    u8 *owner = *(u8 **)(stream + 0xD0);
+                                    u32 rate;
+                                    u32 size;
+
+                                    *(u8 **)(chan + 0xD0) = owner;
+                                    if (owner[0x16] & 2)
+                                        CH32(chan, 0) |= 0x10;
+                                    CH32(chan, 0xC8) = 0;
+                                    CH32(chan, 0x88) = CH32(stream, 0x88);
+                                    if (i == 0) {
+                                        CH32(chan, 0x7C) = CH32(stream, 0x7C);
+                                        if (chan != stream)
+                                            CH32(stream, 0x7C) = -1;
+                                    } else {
+                                        *(u8 **)(prev + 0xC8) = chan;
+                                        prev = chan;
+                                        CH32(chan, 0x7C) = func_18A58((s8)(*(u8 **)(stream + 0xD0))[0x17], 0x7F, 1);
+                                    }
+                                    if (CH32(chan, 0x7C) == -1) {
+                                        u8 *undo;
+
+                                        func_020E8(0x7A, count, 0, 0, 0);
+                                        for (undo = first; undo != chan; undo = *(u8 **)(undo + 0xCC)) {
+                                            if (CH32(undo, 0x7C) != -1) {
+                                                func_1A1C8(CH32(undo, 0x7C));
+                                                CH32(undo, 0x7C) = -1;
+                                            }
+                                        }
+                                        D_1E354 = 0;
+                                        gave_up = 1;
+                                        (*(u8 **)(stream + 0xD0))[0x16] |= 4;
+                                        break;
+                                    }
+                                    D_2535C[CH32(chan, 0x7C)].unk08 = 4;
+                                    D_2535C[CH32(chan, 0x7C)].unk0c = CH32(chan, 0xD0);
+                                    rate = *(u32 *)(header + 0x10);
+                                    CHU32(chan, 0xB8) = rate;
+                                    CH32(chan, 0x08) = (rate << 12) / 48000;
+                                    size = *(u32 *)(header + 4);
+                                    CH32(chan, 0xB4) = 0;
+                                    CH32(chan, 0x10) = 0x109;
+                                    CH32(chan, 0x3C) = 0x101;
+                                    CH32(chan, 0xB0) = (size >> 4) * 28;
+                                    CHU32(chan, 0xAC) = size;
+                                    CHU32(chan, 0xA8) = size;
+                                    if (i == 0) {
+                                        CH32(chan, 0x10) = 0x309;
+                                        CH32(chan, 0x3C) = 0x301;
+                                    }
+                                    if (CHU32(chan, 0xAC) < (CHU32(chan, 0x0C) >> 1) + 1)
+                                        CH32(chan, 0x10) |= 4;
+                                    else if (CHU32(stream, 0xAC) < CHU32(stream, 0x0C) + 1)
+                                        CH32(chan, 0x3C) |= 4;
+                                    else
+                                        CH32(chan, 0x10) |= 0x20;
+                                    chan[4] = header[0x18 + i * 4];
+                                    *(s16 *)(chan + 6) = *(s16 *)(header + 0x1A + i * 4);
+                                    CH32(chan, 0x68) = 0;
+                                    CH32(chan, 0x24) = 0;
+                                    CH32(chan, 0x50) = 0;
+                                    CH32(chan, 0x6C) = 0;
+                                    CH32(chan, 0x74) = 0;
+                                    CH32(chan, 0x70) = 0;
+                                    CH32(chan, 0xBC) = 0;
+                                    CH32(chan, 0xC0) = 0;
+                                    CH32(chan, 0x8C) = 0;
+                                    chan[5] = header[0x19 + i * 4];
+                                    if (i == 0) {
+                                        CH32(chan, 0x84) = CH32(stream, 0x88) + 1;
+                                        CH32(chan, 0x88) = CH32(stream, 0x88);
+                                        if (CH32(chan, 0) & 0x1C000)
+                                            align_loop_point(chan, 1);
+                                    }
+                                }
+                                if (gave_up == 0) {
+                                    nested = CpuSuspendIntr(&state);
+                                    if (stream_unused != 0) {
+                                        CH32(stream, 0) = 1;
+                                        CH32(stream, 0x7C) = -1;
+                                    }
+                                    if (is_next_up == 0) {
+                                        *(u8 **)(*(u8 **)(first + 0xD0) + 4) = first;
+                                        *(u32 *)(*(u8 **)(first + 0xD0) + 0x34) = count;
+                                    }
+                                    for (chan = first; chan != 0; chan = *(u8 **)(chan + 0xC8)) {
+                                        s32 *voices = (s32 *)(*(u8 **)(first + 0xD0) + 0x18);
+                                        voices[CH32(chan, 0x7C) / 24] |= 1 << (CH32(chan, 0x7C) % 24);
+                                    }
+                                    D_1E354 = first + 0x10;
+                                    if (nested == 0)
+                                        CpuResumeIntr(state);
+                                    if (failed == 0 && (CHU32(first, 0x0C) >> 1) < CHU32(first, 0xAC) && func_16E44(first + 0x3C) == 0)
+                                        failed = 1;
+                                    if (failed == 0) {
+                                        func_1377C(0);
+                                    } else {
+                                        D_1E354 = 0;
+                                        failed = 0;
+                                        (*(u8 **)(first + 0xD0))[0x16] |= 4;
+                                    }
+                                }
+                            }
+                            snd989_export74();
+                            snd_UnlockMasterTick();
+                        }
+                    } else {
+                        D_1E354 = 0;
+                        func_020E8(0x45, CH32(stream, 0x88), CH32(stream, 0x8C), 0, 0);
+                        (*(u8 **)(stream + 0xD0))[0x16] = 4;
+                    }
                 } else if (stream_data_read(stream, &transfer) != 0 && transfer != 0) {
                     transfer = 0;
                     SignalSema(D_1E36C);

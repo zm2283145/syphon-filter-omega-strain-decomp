@@ -17,7 +17,8 @@
  * 0x0bd40-0x0bfb0 (cksum.c, twenty-eighth pass), the timer list 0x0bfc0,
  * ser.c 0x0c580 (twenty-sixth pass, was 0x0c440: the timer list ends at 0x0c57c), the module
  * and modem layer 0x0d340, the debug printers 0x0ee20-0x11518 and the PPP-over-Ethernet glue
- * 0x11520 (twenty-sixth pass, was 0x11404, which is the printers' event printer); boundaries
+ * 0x11520 (twenty-sixth pass, was 0x11404, which is the printers' event printer; ppp_debug.c,
+ * forty-second pass: its first three functions written); boundaries
  * after 0x08fd0 are read from the 16-byte gaps and the strings, not all confirmed. One source file per retail object file: the written ones
  * are listed below (seventeen by the twenty-eighth pass). The automaton tables (fsm_action
  * 0x121c0, fsm_next 0x12300) are defined in pppmain.c.
@@ -35,6 +36,7 @@
 /* @unit pap.c */
 /* @unit pppmain.c */
 /* @unit ppp_module.c */
+/* @unit ppp_debug.c */
 /* @unit pppoe_glue.c */
 /* @unit ppp_timer.c */
 /* @unit ser.c */

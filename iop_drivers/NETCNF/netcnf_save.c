@@ -1,21 +1,20 @@
 /* NETCNF, object file 5 of retail's link (0x6960-0x7d04, .text gaps at 0x695c and 0x7d04): the
- * writer (what AddEntry / EditEntry save). Written here: everything except the keyword-table
- * writer (0x6f2c, NOT WRITTEN: retail filler in the linked check); the formatter into the
- * env's work area (0x6960, its own printf: %c %s %S %d %u %o %x %X %p) written in the
- * thirty-ninth network pass, not matched.
+ * writer (what AddEntry / EditEntry save). All of it is written: the formatter into the
+ * env's work area (0x6960, its own printf: %c %s %S %d %u %o %x %X %p; thirty-ninth network
+ * pass, not matched) and the keyword-table writer (0x6f2c, forty-second pass).
  * Hand-written source, being matched against the game's NETCNF.IRX; see iop_drivers/NETWORK_STATUS.md.
  * Toolchain and conventions: netcnf.c. Names are readings.
  * Functions without a NOT MATCHED line are byte-identical to retail in the linked check.
  */
 #include "netcnf.h"
 
-extern int func_06F2C(sceNetCnfEnv_t *e, struct keyword *k, void *base); /* the keyword writer (not written) */
 extern char *make_path(sceNetCnfEnv_t *e, char *name);         /* netcnf_load.c */
 extern int write_encoded(char *path, u8 *data, int size);      /* netcnf_crypt.c */
 extern int file_open(char *path, int flags, int mode);         /* netcnf_file.c */
 extern int file_write(int fd, void *buf, int size);
 extern int file_close(int fd);
 extern int sceNetCnfAddress2String(char *buf, int len, sceNetCnfAddress_t *a);
+extern int sprintf(char *, const char *, ...);
 
 extern struct keyword root_keywords[];  /* @0xab80 root_keywords */
 extern struct keyword ifc_keywords[];   /* @0xabd4 ifc_keywords */
@@ -197,6 +196,175 @@ int put(sceNetCnfEnv_t *e, char *fmt, ...)
     return func_06960(e, fmt, __builtin_next_arg(fmt));        /* va_start, as INET's log_printf */
 }
 
+/* @0x06f2c func_06F2C: the keyword writer (forty-second network pass, written from retail's bytes).
+ * Writes one line per keyword of a table (root_keywords or ifc_keywords) for the record at base,
+ * the value at base + k->offset printed by the keyword's type character; an unset value (0xff
+ * byte, -1 or negative word, null string) writes nothing. The want.* / allow.* mru, accm and auth
+ * keywords are written only when the record's f_mru / f_accm / f_auth flag of that side is set.
+ * The first negative put() result is returned, 0 at the table's end. Types: '1' byte, '4' int,
+ * 'M' u16 (mru), 'C' u32 in hex (accm), 'A' authentication protocol, 'D' dialing type, 'T'
+ * interface type, 'b' flag ("-" before the keyword when 0), 'p' quoted string, 'L' log flag
+ * names (unnamed bits as one hex number), 'c' CHAP type, 'P' phy mode; a value with no name is
+ * written as 0x%x. An unknown type prints an internal error with a line number (302) and
+ * returns printf's result: retail returns the value printf left in v0, so `return printf(...)`
+ * is the spelling that matches (the bytes cannot show the source's). Shapes the bytes decided:
+ * the table walk is a goto loop with its end test at the top (a for loop is inverted by gcc:
+ * 421 words differ; for (;; k++) with the test inside: 425); the want / allow flag test is one
+ * condition with a ?: (two nested ifs let gcc share one flag test: 406 words). The test written
+ * as `!(... ? want.f : allow.f)` matches too (the bytes cannot tell them apart). The name is the
+ * function list's; a reading. */
+int func_06F2C(sceNetCnfEnv_t *e, struct keyword *k, void *base)
+{
+    sceNetCnfInterface_t *ifc = base;
+    char *str;
+    int v, i, r;
+
+    /* A goto loop (see above). */
+top:
+    if (k->name == 0)
+        return 0;
+    switch (k->type) {
+    case 'M':
+        if (strcmp("want.mru", k->name) == 0 ? ifc->want.f_mru == 0 : ifc->allow.f_mru == 0)
+            break;
+        if ((r = put(e, "%s %d\n", k->name, *(u16 *)((char *)base + k->offset))) < 0)
+            return r;
+        break;
+    case 'C':
+        if (strcmp("want.accm", k->name) == 0 ? ifc->want.f_accm == 0 : ifc->allow.f_accm == 0)
+            break;
+        if ((r = put(e, "%s 0x%08x\n", k->name, *(u32 *)((char *)base + k->offset))) < 0)
+            return r;
+        break;
+    case 'A':
+        if (strcmp("want.auth", k->name) == 0 ? ifc->want.f_auth == 0 : ifc->allow.f_auth == 0)
+            break;
+        switch (v = *(u8 *)((char *)base + k->offset)) {
+        case 0: str = "any"; break;
+        case 1: str = "pap"; break;
+        case 2: str = "chap"; break;
+        case 3: str = "pap/chap"; break;
+        case 4: str = "chap/pap"; break;
+        default: sprintf(str = (char *)e->lbuf, "0x%x", v); break;
+        }
+        if ((r = put(e, "%s %s\n", k->name, str)) < 0)
+            return r;
+        break;
+    case 'D':
+        if ((v = *(int *)((char *)base + k->offset)) == -1)
+            break;
+        switch (v) {
+        case 0: str = "tone"; break;
+        case 1: str = "pulse"; break;
+        case 2: str = "any"; break;
+        default: sprintf(str = (char *)e->lbuf, "0x%x", v); break;
+        }
+        if ((r = put(e, "%s %s\n", k->name, str)) < 0)
+            return r;
+        break;
+    case 'T':
+        if ((v = *(int *)((char *)base + k->offset)) == -1)
+            break;
+        switch (v) {
+        case 0: str = "any"; break;
+        case 1: str = "eth"; break;
+        case 2: str = "ppp"; break;
+        case 3: str = "nic"; break;
+        default: sprintf(str = (char *)e->lbuf, "0x%x", v); break;
+        }
+        if ((r = put(e, "%s %s\n", k->name, str)) < 0)
+            return r;
+        break;
+    case 'b':
+        if ((v = *(u8 *)((char *)base + k->offset)) == 0xff)
+            break;
+        if ((r = put(e, "%s%s\n", v ? "" : "-", k->name)) < 0)
+            return r;
+        break;
+    case '4':
+        if ((v = *(int *)((char *)base + k->offset)) < 0)
+            break;
+        if ((r = put(e, "%s %d\n", k->name, v)) < 0)
+            return r;
+        break;
+    case '1':
+        if ((v = *(u8 *)((char *)base + k->offset)) == 0xff)
+            break;
+        if ((r = put(e, "%s %d\n", k->name, v)) < 0)
+            return r;
+        break;
+    case 'p':
+        if ((str = *(char **)((char *)base + k->offset)) == 0)
+            break;
+        if ((r = put(e, "%s \"%S\"\n", k->name, str)) < 0)
+            return r;
+        break;
+    case 'L':
+        if ((v = *(int *)((char *)base + k->offset)) == -1)
+            break;
+        if ((r = put(e, "%s", k->name)) < 0)
+            return r;
+        for (i = 0; i < 32; i++) {
+            if (((v >> i) & 1) == 0)
+                continue;
+            switch (i) {
+            case 0: str = "phase"; break;
+            case 1: str = "cp"; break;
+            case 2: str = "auth"; break;
+            case 3: str = "chat"; break;
+            case 4: str = "private"; break;
+            case 5: str = "dll"; break;
+            case 6: str = "dump"; break;
+            case 16: str = "timer"; break;
+            case 17: str = "event"; break;
+            default: str = 0; break;
+            }
+            if (str == 0)
+                continue;
+            if ((r = put(e, " %s", str)) < 0)
+                return r;
+            v &= ~(1 << i);
+        }
+        if (v != 0 && (r = put(e, " 0x%x", v)) < 0)
+            return r;
+        if ((r = put(e, "\n")) < 0)
+            return r;
+        break;
+    case 'c':
+        if ((v = *(u8 *)((char *)base + k->offset)) == 0xff)
+            break;
+        switch (v) {
+        case 0: str = "no"; break;
+        case 5: str = "md5"; break;
+        case 0x80: str = "ms-v1"; break;
+        case 0x81: str = "ms-v2"; break;
+        default: sprintf(str = (char *)e->lbuf, "0x%x", v); break;
+        }
+        if ((r = put(e, "%s %s\n", k->name, str)) < 0)
+            return r;
+        break;
+    case 'P':
+        if ((v = *(int *)((char *)base + k->offset)) == -1)
+            break;
+        switch (v) {
+        case 1: str = "auto"; break;
+        case 2: str = "10"; break;
+        case 3: str = "10_fd"; break;
+        case 4: str = "10_fd_pause"; break;
+        case 5: str = "tx"; break;
+        case 6: str = "tx_fd"; break;
+        case 7: str = "tx_fd_pause"; break;
+        default: sprintf(str = (char *)e->lbuf, "0x%x", v); break;
+        }
+        if ((r = put(e, "%s %s\n", k->name, str)) < 0)
+            return r;
+        break;
+    default:
+        return printf("netcnf: internal save error (%d, type=%c)\n", 302, k->type);
+    }
+    k++;
+    goto top;
+}
 /* @0x07658 put_commands: the interface's nameserver add / del (codes 1 / 2) and route add / del
  * (3 / 4) lines; -1 for another code or an address that does not print */
 int put_commands(sceNetCnfEnv_t *e, sceNetCnfInterface_t *ifc)

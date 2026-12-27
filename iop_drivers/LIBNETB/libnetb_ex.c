@@ -1174,11 +1174,24 @@ int block_send(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     return 0;
 }
 
-/* NOT MATCHED: 42 words differ (forty-fifth pass, from 90): register allocation, retail keeps
- * total (capacity + 64) in s8 and spills data_off to the stack, gcc here the other way round
- * (the two definitions swapped: 42; total built in two statements: 59), and the first
- * argument check (retail fills its delay slot with the return value 2 and branches to the
- * epilogue; gcc here fills it with got's store and branches to a shared `return 2`).
+/* NOT MATCHED: 32 words differ (fifty-seventh network pass; 42 from the forty-fifth pass, 90
+ * before). What the bytes decided in the fifty-seventh pass: the argument checks are three ifs,
+ * each with its own `return 2` (each branch then goes to the epilogue with the 2 in its delay
+ * slot and got's store stays above the first test, as retail; joined by `||` the checks share
+ * one return block, which gcc's second jump pass cross-jumps into the RAW arm's `return 2`, and
+ * the first branch's delay slot takes got's store), and need is assigned inside ring_alloc's
+ * argument list (as a statement of its own gcc copies it to a1 right after the load, with a
+ * load-delay nop retail does not have; the bytes cannot tell this from other spellings that put
+ * the load among the argument set-up). Left: retail keeps total (capacity + 64) in s8 and
+ * spills data_off to the stack, gcc here the other way round (the two definitions swapped: 42;
+ * total built in two statements: 59; five declaration orders with this pass's head: 32 each);
+ * &size is set before need's load (retail after); the RAW copy's temporaries are t0 / t1 (retail
+ * t1 / t2). Fifty-seventh pass, other forms: three ifs with got's store after them 42 (the head
+ * then right except that store), the checks joined by `||` with got's store after them 162,
+ * three ifs with need set by its own statement 164 (4 bytes longer: the nop), ring_alloc's
+ * result through ret instead of TRY 179. Fifty-sixth pass (with the `||` checks): declarations
+ * in four orders (data_off before total, total last, total first, total as int) 42 each; cc1 -g
+ * 42 (and 8 matched LIBNETB functions broken).
  * Forty-fifth pass: the slot's rounded size is read back into ret, not into a variable of
  * its own (retail keeps it in ret's register s0; with its own variable gcc shared its + 64
  * with the rest's sum: 52 -> from 90), and the rest is computed in two statements, total - 64
@@ -1205,10 +1218,13 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     u32 rest;
 
     got = 0;
-    if (a == NULL || kind >= BLOCK_NONE || name == NULL)
+    if (a == NULL)
         return 2;
-    need = a->max_size;
-    TRY(ring_alloc(a, need, &size, &got));
+    if (kind >= BLOCK_NONE)
+        return 2;
+    if (name == NULL)
+        return 2;
+    TRY(ring_alloc(a, need = a->max_size, &size, &got));   /* need set in the call: see above */
     if (got == 0) {
         DelayThread(500);
         return 0;

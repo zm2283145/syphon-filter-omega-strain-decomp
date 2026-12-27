@@ -6438,7 +6438,10 @@ int wchan_wait(void *wc, int *ms);                           /* @0x0d558 wchan_w
  * branch too the loop's entry test comes back). Everything else is retail's instruction for
  * instruction. Fifty-third pass: the active branch ending with its own "tp->error = 0; goto
  * wait;" and the store before "wait:" after the if 45 (gcc cross-jumps the two stores into
- * one); with "ret = 0" in both too 62. */
+ * one); with "ret = 0" in both too 62. Fifty-sixth pass (the merge seen in the RTL dumps: cc1's
+ * second jump pass): the goto form with "wait:" before or after "ret = 0" 45 each, the arms
+ * inverted (with goto or if / else) 78, the error field declared volatile 45 (and 35 other INET
+ * functions worse), cc1 -g 45 (and 17 matched INET functions broken). */
 /* @0x15b48 tcp_open: the socket call Open (tcp_ops[1], sceInetOpen). Only a block in state
  * 0 or 1 can be opened (-507). Listening (flag 1): state LISTEN. Active: the interface by
  * route to faddr (none: -514), a broadcast faddr is refused (-506), laddr = the interface's

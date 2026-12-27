@@ -1017,7 +1017,14 @@ done:
  * tail, which the branch reaches here): its last test inverted (!= -5 return 0) 3, r set in it 3
  * (r then in s0), a result variable 25 (848 bytes), one conditional return 80 (840 bytes). The
  * branch goes to the end's "return 0" because gcc's jump pass finds it identical to the card's
- * (cc1 output); retail did not merge them. */
+ * (cc1 output); retail did not merge them. Fifty-seventh pass (RTL dumps): cc1's second jump
+ * pass deletes the card's "v0 = 0" and sends its jump (and the failed open's branch) to a new
+ * label before the end's "v0 = 0"; with an early return for the failed open both card returns
+ * follow a conditional branch and both are still merged (1). Other forms: the end as
+ * "!= -5 return 0; return -18" keeps the card's tail exactly as retail (3 words left: the end's
+ * two loads of v0 in the other order, beq / bne), so the merge needs the end to finish with
+ * "v0 = 0"; the card part as an inline helper 197 (856 bytes), the hard-disk part as one 199
+ * (832 bytes). */
 int delete_all(char *fname)
 {
     struct dir_entry de;

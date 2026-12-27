@@ -300,9 +300,13 @@ void lcp_echo_start(struct ppp *ppp)
     }
 }
 
-/* NOT MATCHED: 692 words differ, register allocation: retail keeps the code byte in t0 (saved
- * around the calls, 8 more bytes of frame) and the option's data pointer (o + 2) in a register of
- * its own; the case layout and every test follow retail's order.
+/* NOT MATCHED: 689 words differ (unlinked check, fifty-sixth / fifty-seventh passes; 3,228 bytes
+ * against retail's 3,216), register allocation: retail keeps the code byte in t0 (saved around
+ * the calls, 8 more bytes of frame) and the option's data pointer (o + 2) in a register of its
+ * own; the case layout and every test follow retail's order. Fifty-fourth pass: d = o + 2 as in
+ * ipcp_rcv 685 words but 3,232 bytes (not used). Fifty-sixth pass: d = o + 2 in the
+ * Configure-Request loop with every option byte read through d, set at the loop top 699 (3,232
+ * bytes), set after the length test 710 (3,236).
  * @0x05c38 lcp_rcv: one received LCP packet (rp after the protocol field). A Configure-Request
  * gives RCR+ when every option is acceptable, else RCR- for the FIRST option that is not (it
  * alone is nak'ed with our value or rejected). */

@@ -1094,7 +1094,8 @@ int smap_control(void *priv, int code, void *ptr, int len)
  * low read 14. Fifty-fifth pass: hw_addr[0] then [1] (as retail's store order) 18, the same
  * with (u8) casts 18, hi >> 8 in a block-local stored first 18 (gcc then does both swaps
  * before any store); hw_addr[1] through a pointer built as an integer sum with the index
- * first 6. */
+ * first 6. Fifty-sixth pass: hi through a block-local u16 85, hi >> 8 into a u8 before the low
+ * read 18, (hi & 0xffff) >> 8 stored first 18. */
 /* @0x01d44 smap_attach: fills in the netdev record (MAC address read back from the EMAC3),
  * creates the event flag and the thread and registers the device with INET. */
 int smap_attach(void)

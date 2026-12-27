@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-sixth network pass, `v114.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-seventh network pass, `v116.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -31,6 +31,32 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
 | **Total** | | **933** | **853** | **72** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-seventh pass: no count changed (**853 of 933**, `v115.log` at the start = `v114.log`'s
+handed-over counts, final `v116.log` = `v115.log`). **Closer, installed: LIBNETB `block_recv`
+42 -> 32 words** (now retail's head): the argument checks written as three ifs, each with its
+own `return 2` (joined by `||` they share one return block, which cc1's second jump pass
+cross-jumps into the RAW arm's `return 2`, and the first branch's delay slot then takes got's
+store), and need assigned inside ring_alloc's argument list (as its own statement gcc copies it
+to a1 right after the load, with a load-delay nop retail does not have). **Item 1 (the
+global-array pointer-local cause): no candidate found.** In every unmatched network function's
+differing blocks retail and this build form the same number of `lui` addresses (a scan of the
+unlinked listings), and the near misses that use a global array or buffer around a call (NETCNF
+`add_entry`, `check_file`, `write_file`, `read_plain`, NETCNFIF `add_ns`, `send_to_ee`, INET
+`timer_stop`, `arp_gratuitous`) differ in registers or in the explained assembler case, not in
+where an address is formed; no form tried for it. **Item 2 (duplicate tails), observation only:**
+RTL dumps of NETCNF `delete_all` show cc1's second jump pass deleting the card's `v0 = 0` and
+sending its jump (and the failed open's branch) to a new label before the end's `v0 = 0`, also
+when both card returns follow a conditional branch (early return for the failed open); with the
+end written `!= -5 return 0; return -18` the card's tail is retail's and 3 words are left in the
+end's order. Matched functions keep such pairs where the tail before the epilogue differs at that
+point (e.g. NETCNF `netcnf_init`, `file_size`); the source shape retail had for `delete_all` and
+INET `tcp_open` is still not found. Tried without a gain (forms in the pass section): PPPOE
+`pppoeds_rcv` (declaration and initialisation orders, 334 each), LIBNETB `slot_init` (the checks
+as three ifs, 17). Comment-only installs (linked checks unchanged): the notes of INET
+`tcp_open`, PPP `lcp_rcv`, SMAP `smap_attach` brought up to the fifty-sixth pass's forms, NETCNF
+`delete_all`'s with this pass's. Not started: PPP `print_pkt`, INET `res_getanswer` (budget). No
+fact changed.
 
 Fifty-sixth pass: NETCNFIF 25 -> 27 (**853 of 933**, `v113.log` at the start = `v112.log`'s
 handed-over counts, final `v114.log`; every other module's line identical). **Two matches,
@@ -3924,6 +3950,74 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fifty-seventh network pass (2026-12-27, evening)
+
+- Start: the fifty-sixth pass's clean-up job id (1836) added to its Housekeeping entry. The
+  shared `try_match.py` (20 December) / `link_module.py` (21 December) are older than this
+  agent's `mk_tools.py`: no regeneration. Snapshot `net-20261227-1734.zip` before the first
+  edit. Rerun of `verify_net.sh` before any source change: `v115.log`, the handed-over counts
+  (853 of 933, every line as `v114.log`). Every WSL job was started hidden, one at a time,
+  through `t/p57/job.sh NAME` (runs `NAME.cmd`, output in `NAME.out` ending in DONE; started by
+  `t/p57/go.ps1`, which prints the id); variants were copies of a module folder under `t/p57/`
+  made by `t/p57/mkv.py` (each replaced text asserted to occur once, LF, written through a
+  temporary name) and checked unlinked (`t/p57/tryv.sh`, `nt.sh`); RTL dumps by `t/p57/rtl.sh`
+  (cc1 `-dj -dJ -dg -dd`, the check's flags). Counts below are differing words in the unlinked
+  check. Between about 17:40 and 17:57 WSL was not usable: an outside `wsl --shutdown` ended
+  one job of this agent's without output and an outside process then held the WSL disk (jobs
+  printed "Failed to attach disk ... ERROR_SHARING_VIOLATION"); the jobs were rerun after.
+- **Item 1 (global array reached through a pointer local):** a scan of the unlinked listings of
+  every unmatched network function (`t/p57/scan.py`: `lui` instructions in the differing lines,
+  retail against this build) found the same count on both sides in every function: no near miss
+  shows retail forming an address late that this build keeps in a register. The candidates that
+  use a global array or buffer around a call were read: NETCNF `add_entry` (11: n and the last
+  loop's index exchange s0 / s2; db_path is in s0 on both sides), `check_file` (67; special_file
+  is a pointer, not an array), `write_file` (30: e / flag registers), `read_plain` (30: fd /
+  size), `check_free` (14), `merge_ifc` (7); NETCNFIF `add_ns` (10: the constant 1 in v1),
+  `send_to_ee` (16: the explained assembler case, the `%lo` half in the `jal` delay slot),
+  `ifc_init` (7: no global); INET `timer_stop` (23; already through a pointer local m),
+  `arp_gratuitous` (28; no call between the table and its use); LIBNETB's five and PPPOE's two
+  use no global array around a call. No form written for this cause.
+- **Item 2 (duplicate tails):**
+  - LIBNETB `block_recv` **42 -> 32, installed.** Forms: the checks as three ifs with got's
+    store first 164 (retail's head exactly, but 4 bytes longer: with need set by its own
+    statement gcc puts `move a1,s0` right after the load, a load-delay nop), the same with
+    got's store after the checks 42, the `||` checks with got's store after them 162, ring_alloc
+    through ret instead of TRY 179; **three ifs and `TRY(ring_alloc(a, need = a->max_size,
+    &size, &got))` 32** (retail's size; left: &size set before need's load, total / data_off
+    in s8 / the stack exchanged, the RAW copy's t0 / t1 for t1 / t2); with it five declaration
+    orders (data_off before total, total first, data_off first, total last, size after got) 32
+    each.
+  - NETCNF `delete_all` (1): RTL dumps (`-dg` against `-dJ`): the card's `v0 = 0` (insn after
+    the open's target label) is deleted by the second jump pass and its jump goes to a new
+    label before the end's `v0 = 0`. With the failed open as an early `return 0` (both card
+    returns after a conditional branch) both are merged the same way (1). The end as `!= -5
+    return 0; return -18` keeps the card's tail exactly as retail; 3 words left (`bne` with
+    `move v0,zero` in the slot and `li v0,-18` last, retail `beq` with `li v0,-18` in the slot
+    and `move v0,zero` last). The card part as an inline helper 197 (856 bytes), the hard-disk
+    part as one 199 (832 bytes). Not changed (note updated).
+  - Matched functions with such pairs, for comparison (`t/p57/dup.py` over the listings):
+    NETCNF `netcnf_init` keeps three `li v0,1; j epilogue` copies beside the `li v0,1` before
+    the epilogue, each after a call (DeleteSema against printf); `file_size` keeps two
+    `li v0,-6`. Not studied further.
+  - INET `tcp_open` (45): retail's listing reread (the active arm `j` past the shared store with
+    `error = 0` in the delay slot; the listen arm's `j` to that store with `state = 1` in its
+    slot); no new form (budget); note brought up to the fifty-sixth pass's forms.
+- **Item 3:** PPPOE `pppoeds_rcv` (334): the tag variables declared in retail's register order,
+  initialised in that order, and both: 334 each (retail also reloads ifp from its argument slot
+  before find_active, which this build does not: ifp gets no register in retail). PPP
+  `print_pkt`, INET `res_getanswer` not started (budget).
+- Also tried: LIBNETB `slot_init` with the checks as three ifs 17 (unchanged).
+- Installs, each linked-checked as the same files in `t/p57/<name>/` and installed through a
+  temporary name, SHA-256 compared: LIBNETB (`libnetb_ex.c`, `block_recv`; 41), and
+  comment-only: PPP (`lcp.c`; 161), SMAP (`smap.c`; 26), INET (`inet.c`; 292), NETCNF
+  (`netcnf_db.c`; 117).
+- Facts: none changed.
+
+### Corrections to earlier notes
+
+- PPP `lcp_rcv`'s note said 692 words; the unlinked check gives 689 (3,228 bytes against
+  3,216), as the fifty-sixth pass section says: corrected in the note.
+
 ## Fifty-sixth network pass (2026-12-27, evening)
 
 - Start: the fifty-fifth pass's clean-up job id (34596) added to its Housekeeping entry. The
@@ -6857,6 +6951,19 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-seventh pass: one closer (LIBNETB `block_recv` 42 -> 32: separate checks each with its own
+return, need set inside the call); the global-array cause had no candidate. Next:
+- `block_recv` (32): &size before need's load, total / data_off (s8 / stack), the RAW copy's
+  temporaries;
+- the duplicate tails: NETCNF `delete_all` needs the end not to finish with `v0 = 0` when the
+  second jump pass runs while its final bytes do; compare the RTL of `netcnf_init` (matched,
+  three kept copies) with `delete_all`'s to see what stops the merge there; then INET
+  `tcp_open` the same way;
+- look for other `a || b || c` checks with a shared `return` among the near misses (the
+  block_recv shape; `slot_init` was not one);
+- not started: PPP `print_pkt`, INET `res_getanswer`;
+- the fifty-sixth pass's list below otherwise stands.
+
 Fifty-sixth pass: two NETCNFIF matches from where an address is formed (a pointer of its own
 for buffer + dlen; a pointer local for a global array whose element address gcc otherwise keeps
 across a call). Next:
@@ -7021,6 +7128,24 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fifty-seventh pass: snapshots `net-20261227-1734.zip` (before the first edit),
+`net-20261227-1821.zip` (hourly, before the installs), one before this file's scripted edit and
+a final one (the newest `net-*.zip` by time); the oldest removed to keep five. Files changed:
+`iop_drivers/LIBNETB/libnetb_ex.c` (`block_recv` closer; 41), `iop_drivers/PPP/lcp.c`,
+`iop_drivers/SMAP/smap.c`, `iop_drivers/INET/inet.c`, `iop_drivers/NETCNF/netcnf_db.c` (notes
+only; 161 / 26 / 292 / 117), this file (also the fifty-sixth pass's clean-up id 1836); none
+created. Scratch: logs `v115.log` (first rerun) and `v116.log` (final); `lkl.sh` rewrote
+`t/lk_LIBNETB.txt`, `t/lk_PPP.txt`, `t/lk_SMAP.txt`, `t/lk_INET.txt`, `t/lk_NETCNF.txt`;
+`verify_net.sh` and `lkl.sh` rewrote the `link_result.txt` of the network modules (tool output).
+The working folder `t/p57/` removed at the end by a hidden WSL job. Nothing staged to the cloud
+workspace; Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL processes
+started by this agent, one at a time: 22732 (first rerun), 37404, 9812, 32836, 13352 (ended
+without output by an outside `wsl --shutdown` at 17:40), 5176 (its rerun), 34724, 12004, 30464,
+2432, 34828, 12068 (none ran: WSL could not attach its disk, held by an outside process), 29512,
+37564, 6384, 38008, 18128, 35176, 28884, 26348, 20368, 28328, 25744, 37000, 33584, 36240, 36728
+(final rerun) and the final clean-up job (its id is in the pass report; to be added next pass);
+all finished; none other stopped.
+
 Fifty-sixth pass: snapshots `net-20261227-1645.zip` (before the first edit),
 `net-20261227-1718.zip` (hourly), `net-20261227-1730.zip` (before this file's scripted edit) and
 a final one (the newest `net-*.zip` by time); the oldest ones removed to keep five. Files
@@ -7034,8 +7159,8 @@ staged to the cloud workspace; Sony's SDK not opened. Nothing downloaded or inst
 command. WSL processes started by this agent, one at a time: 33044 (first rerun), 26820, 29448,
 8116, 4160, 34504, 35164, 33080, 33108, 3092, 16368, 22200, 3204, 36908, 7160, 36276, 26600,
 5300, 21668, 1216, 17372, 38436, 31276, 37676, 33640, 36612, 15272, 34392, 37864, 3036, 17464,
-35352, 33620, 33564, 38004 (final rerun) and the final clean-up job (its id is in the pass
-report; to be added next pass); all finished; none other stopped.
+35352, 33620, 33564, 38004 (final rerun) and the final clean-up job 1836 (its id added in the
+fifty-seventh pass); all finished; none other stopped.
 
 Fifty-fifth pass: snapshots `net-20261227-1611.zip` (before the first edit), one before this
 file's scripted edit and a final one (the newest `net-*.zip` by time); the oldest removed to

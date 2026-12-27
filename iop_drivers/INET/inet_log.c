@@ -11,7 +11,8 @@ int CpuSuspendIntr(int *state);
 int CpuResumeIntr(int state);
 int GetSystemTime(u32 *clock);
 void SysClock2USec(u32 *clock, int *sec, int *usec);
-int log_vprintf(const char *fmt, void *ap);                 /* 0x09738 log_vprintf (not written) */
+int log_vprintf(const char *fmt, char *ap);
+int strlen(const char *s);
 void *memcpy(void *dst, const void *src, int n);
 
 /* The log: an 8 KB ring; the oldest text is overwritten when it is full. */
@@ -120,6 +121,11 @@ struct log_tag {
     int conv;                   /* 0x10: the conversion ('d', 'v', 'u', 'p'; 3 and 11 for
                                  * the two tables) */
 };
+/* A PROTO / PORT value table entry. */
+struct log_name {
+    char *name;
+    unsigned int value;
+};
 extern struct log_tag log_tags[];   /* @0x1aac0 log_tags (.data) */
 
 /* @0x094a0 log_tag_find: the table entry whose name stands between '<' and '>' at fmt (fmt
@@ -195,6 +201,193 @@ int log_read(void *buf, int len)
     l->count -= len;
     CpuResumeIntr(s);
     return len;
+}
+
+/* The formatter's output: a 256-byte line buffer, written to the ring by log_write when it is
+ * full or a newline is written; log_write returns the buffer, which becomes the write pointer
+ * again. */
+extern char log_buf[256];           /* @0x1d2f0 log_buf (bss) */
+extern char *log_ptr;               /* @0x1b0dc log_ptr (small data, = log_buf) */
+extern char log_digits[];           /* @0x1ab4c log_digits (.data, "0123456789abcdef") */
+extern char log_DIGITS[];           /* @0x1ab60 log_DIGITS (.data, "0123456789ABCDEF") */
+
+/* One byte into the line buffer (the byte in a local of its own: written with the argument
+ * used twice, the %c case's byte is read again and its copy is shared with the others; the
+ * bytes cannot show the source's spelling). */
+#define LOG_PUTC(ch) \
+    do { \
+        int c_ = (ch); \
+        *log_ptr++ = c_; \
+        if (log_ptr >= &log_buf[sizeof(log_buf) - 1] || c_ == '\n') \
+            log_ptr = (char *)log_write(log_buf, log_ptr - log_buf, &total); \
+    } while (0)
+
+/* The next argument (gcc's MIPS va_arg for a word, as inet.c's va_arg). */
+#define VA_ARG(ap, t) (((t *)((ap) = (char *)((((int)(ap) + 3) & -4) + 4)))[-1])
+
+/* A decimal digit; the byte read unsigned, as retail's lbu (the two-sided test gives the same
+ * instructions but a different loop entry). */
+#define LOG_ISDIGIT(ch) ((unsigned)((u8)(ch) - '0') < 10)
+
+/* NOT MATCHED (forty-sixth network pass, written from retail's bytes): 1,712 bytes against
+ * retail's 1,728; 385 words differ in the unlinked check (most of them offsets after the
+ * size difference). The logic and block order are read as
+ * retail's (case blocks c, s, p, X / x, d / u, o with the number and print code, C, S, <,
+ * default). Left, in order of weight: (1) register allocation of two hoisted constants:
+ * retail keeps the va_arg mask -4 in s8 and rebuilds the line buffer's end (log_buf + 255)
+ * with lui / addiu at each byte written; here gcc gives s8 to the end and loads -4 at each
+ * va_arg (20 bytes; with the end test written as a subtraction the mask gets s8, so both are
+ * hoisted here and the end wins on priority; goto forms of the three inner byte loops, tried
+ * to lower its weighted use count, did not change it); (2) the %c case's byte and pointer
+ * registers (retail: value a1, pointer v1, so its tail is not cross-jumped with the
+ * default's); (3) the width loop's registers (retail: digit v0, width * 10 - '0' v1, test a0;
+ * here a0, v0, v1) and the switch's character (retail lb; here lbu with a sign extension);
+ * (4) pad and neg in s4 / s5 swapped; (5) the negative width: retail computes (width + 1) -
+ * n in the branch and width - n in the other; here width - n, then + 1 (the two-branch forms
+ * give (n - 1) or the sum reassociated). Forms that decided the shape: the width digit in a
+ * variable of its own (c = *fmt++) gives retail's test before the loop (other spellings let
+ * gcc share the loop's test and enter it by a jump); %S's loop as while ((c = *p++) != 0)
+ * (one lb for the test and the argument, as retail); the top's byte as LOG_PUTC(*fmt).
+ * @0x09738 log_vprintf: printf into the log; returns the characters written. Flags '-'
+ * (left-justify), '0' (pad with zeros), a decimal width, 'l' (ignored). Conversions: %c, %s,
+ * %d, %u, %o, %x, %X, %p (hex, at least 8 digits, zero-padded), %C (one character,
+ * C-escaped by log_print_char), %S (a string, C-escaped), %<TAG> (the tag table's printer,
+ * or the value's name from its table, else the value through the entry's format; an unknown
+ * tag prints "(???<rest of fmt>)" through sceInetPrintf). Any other character after '%' is
+ * written as it is. A negative %d's width is one larger than given, as in NETCNF's
+ * formatter. */
+int log_vprintf(const char *fmt, char *ap)
+{
+    char buf[20];
+    char *p;
+    int c, left, pad, width, base, neg, n, i, total;
+    unsigned int v;
+    struct log_tag *t;
+    struct log_name *e;
+
+    total = 0;
+    for (; *fmt != 0; fmt++) {
+        if (*fmt != '%') {
+            LOG_PUTC(*fmt);
+            continue;
+        }
+        fmt++;
+        left = 0;
+        if (*fmt == '-') {
+            fmt++;
+            left = 1;
+        }
+        pad = ' ';
+        if (*fmt == '0') {
+            pad = '0';
+            fmt++;
+        }
+        width = 0;
+        while (LOG_ISDIGIT(*fmt)) {
+            c = *fmt++;
+            width = width * 10 - '0' + c;
+        }
+        if (*fmt == 'l')
+            fmt++;
+        base = 0;
+        switch (*fmt) {
+        case 'c':
+            LOG_PUTC(VA_ARG(ap, int));
+            break;
+        case 's':
+            p = VA_ARG(ap, char *);
+            neg = 0;
+            goto print;
+        case 'p':
+            if (width < 8)
+                width = 8;
+            pad = '0';
+        case 'X':
+        case 'x':
+            base += 6;
+        case 'd':
+        case 'u':
+            base += 2;
+        case 'o':
+            base += 8;
+            v = VA_ARG(ap, unsigned int);
+            buf[19] = 0;
+            p = &buf[19];
+            if (*fmt == 'd' && (int)v < 0) {
+                v = -v;
+                neg = 1;
+            } else
+                neg = 0;
+            do {
+                *--p = (*fmt == 'X' ? log_DIGITS : log_digits)[v % base];
+                v /= base;
+            } while (v != 0);
+        print:
+            n = strlen(p);
+            width -= n;
+            if (neg)
+                width++;
+            if (pad == '0' && neg)
+                LOG_PUTC('-');
+            while (!left && width-- > 0)
+                LOG_PUTC(pad);
+            if (pad != '0' && neg)
+                LOG_PUTC('-');
+            while (*p != 0) {
+                c = *p++;
+                LOG_PUTC(c);
+            }
+            while (left && width-- > 0)
+                LOG_PUTC(' ');
+            break;
+        case 'C':
+            total += log_print_char(VA_ARG(ap, int));
+            break;
+        case 'S':
+            p = VA_ARG(ap, char *);
+            while ((c = *p++) != 0)
+                total += log_print_char(c);
+            break;
+        case '<':
+            t = log_tag_find((char *)fmt);
+            if (t == 0)
+                total += sceInetPrintf("(???%s)", fmt);
+            else if (t->fn != 0) {
+                switch (t->conv) {
+                case 'd':               /* DUMP: data, length */
+                    c = VA_ARG(ap, int);
+                    total += t->fn(c, VA_ARG(ap, int));
+                    break;
+                case 'v':               /* TIME */
+                    total += t->fn();
+                    break;
+                case 'u':               /* IADR */
+                    total += t->fn(VA_ARG(ap, int));
+                    break;
+                case 'p':               /* EADR */
+                    total += t->fn(VA_ARG(ap, void *));
+                    break;
+                }
+            } else {
+                v = VA_ARG(ap, int);
+                for (i = t->conv, e = t->table; i > 0; i--, e++)
+                    if (v == e->value)
+                        break;
+                if (i > 0)
+                    total += log_printf("%s", e->name);
+                else
+                    total += log_printf(t->arg, v);
+            }
+            while (fmt[1] != 0 && *fmt != '>')
+                fmt++;
+            break;
+        default:
+            c = *fmt;
+            LOG_PUTC(c);
+            break;
+        }
+    }
+    return total;
 }
 
 /* @0x09df8 log_printf: log_vprintf with its own arguments (used by the %<TAG> printers). */

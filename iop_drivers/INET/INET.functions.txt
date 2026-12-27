@@ -97,7 +97,7 @@
 0x094a0   156 log_tag_find
 0x0953c   272 func_0953C
 0x0964c   236 func_0964C
-0x09738  1728 func_09738
+0x09738  1728 log_vprintf
 0x09df8    48 func_09DF8
 0x09e30   140 func_09E30
 0x09ebc    60 func_09EBC

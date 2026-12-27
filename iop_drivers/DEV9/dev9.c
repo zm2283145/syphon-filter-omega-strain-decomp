@@ -1014,7 +1014,12 @@ int smap_read_phy(volatile u8 *emac3, int reg, u32 *data)
     return 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 260 words differ; an unverified reading. */
+/* NOT MATCHED (forty-sixth network pass: 260 words differ in the unlinked check, most of them
+ * offsets after one 4-byte difference; 53 rows of the side-by-side listing differ, was 80).
+ * Left: the EMAC3-reset wait reads the two halves of the register into v0 and v1 and issues
+ * both reads before the stores to the stack word (retail reuses v0, so each store comes
+ * before the next read; 4 bytes); the 0xea05 / counter constants' order after the data loop
+ * and the place of the 0x80000000 store (scheduling). */
 /* @0x01c5c smap_init: brings the SMAP block and its PHY to a known state and checks the data
  * path once: FIFO and EMAC3 resets, descriptors cleared, EMAC3 set-up (MAC address 0), PHY
  * reset, then PHY loopback at 100 Mbit/s full duplex and one 1514-byte frame of counting
@@ -1032,9 +1037,11 @@ int smap_init(void)
     if (!(SPD_CAPS & 1))
         return 0;
     /* The two FIFO waits are goto loops: as for/while loops their test is copied to the bottom.
-     * NOT MATCHED overall: retail's EMAC3-reset wait is a loop with its invariants hoisted but
-     * its test not copied (this C copies it), and the loop counters of the two descriptor
-     * loops are incremented after the last read-back in retail, before it here. */
+     * The EMAC3-reset wait and the loopback wait are while (1) loops that leave by a break at
+     * the top (forty-sixth pass): retail hoists their invariants (a real loop) but keeps the
+     * test at the top, which a while (1) with the exit as its first statement gives; a for /
+     * while loop with the test in its head has the test copied to the bottom (four forms
+     * tried). */
     base[0xf00] = 1;
     i = 9;
 wait_txfifo:
@@ -1056,15 +1063,19 @@ wait_rxfifo:
         goto wait_rxfifo;
     }
     emac3_set(emac3, 0, 0x20000000);
-    for (i = 9; emac3_get(emac3, 0) & 0x20000000; i--) {
+    i = 9;
+    while (1) {
+        if (!(emac3_get(emac3, 0) & 0x20000000))
+            break;
         if (i <= 0)
             return 3;
         DelayThread(1000);
+        i--;
     }
     if (SPD_REV >= 0x11)
         base[2] = 1;
     bd = (volatile u16 *)(base + 0x2f00);
-    for (i = 0; i < 64; i++, bd += 4) {
+    for (i = 0; i < 64; i++) {      /* the step at the end of the body, as retail's order */
         bd[0] = 0;
         bd[0];
         bd[1] = 0;
@@ -1073,9 +1084,10 @@ wait_rxfifo:
         bd[2];
         bd[3] = 0;
         bd[3];
+        bd += 4;
     }
     bd = (volatile u16 *)(base + 0x3100);
-    for (i = 0; i < 64; i++, bd += 4) {
+    for (i = 0; i < 64; i++) {      /* the step at the end of the body, as retail's order */
         bd[0] = 0x80;
         bd[0];
         bd[1] = 0;
@@ -1084,6 +1096,7 @@ wait_rxfifo:
         bd[2];
         bd[3] = 0;
         bd[3];
+        bd += 4;
     }
     *(volatile u16 *)(base + 0x28) = 0x7c;
     if (SPD_REV < 0x11)
@@ -1126,13 +1139,15 @@ wait_phy:
     bd[0] = 0x83;               /* 0x8300 (ready, FCS, pad), byte-swapped */
     bd[0];
     emac3_set(emac3, 0x08, 0x80000000);
-    for (i = 9; ; i--) {
+    i = 9;
+    while (1) {
         v = SPD_INTR_STAT;
         if ((v & 0x34) == 0x34)
             break;
         if (i <= 0)
             return 6;
         DelayThread(1000);
+        i--;
     }
     emac3_set(emac3, 0, 0x20000000);
     return 0;

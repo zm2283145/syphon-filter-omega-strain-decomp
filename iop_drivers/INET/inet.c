@@ -9289,7 +9289,7 @@ extern u32 eth_ids[];           /* @0x1dc20 eth_ids: interface numbers in use, "
 extern u32 ppp_ids[];           /* @0x1dc88 ppp_ids: the same for "ppp<n>" */
 void netif_thread(void *arg);                               /* @0x0eb64 netif_thread */
 int evf_create(void);                                       /* @0x0d4e0 evf_create */
-int log_vprintf(const char *fmt, void *ap);                 /* @0x09738 log_vprintf */
+int log_vprintf(const char *fmt, char *ap);                 /* @0x09738 log_vprintf */
 int WaitSema(int sema);
 int SignalSema(int sema);
 int TerminateThread(int thid);

@@ -775,17 +775,14 @@ void dhcp_snd(struct dhcp *d, u32 src, u32 dst, u32 xid, u8 *opts, int len);
 void dhcp_init(struct dhcp *d);
 void dhcp_snd_request(struct dhcp *d, u32 addr, u32 server, u32 xid);
 
-/* NOT MATCHED: 17 words differ (thirty-ninth network pass; was 23): the argument and a local
- * copy d of it, as retail (the timer's call-back argument is a void *; the copy, not the
- * type, is what counts: a typed parameter with the copy gives the same 23), keep the
- * pointer twice (the argument for the first tests and dhcp_init, d for the resend) and r in
- * a third register, in retail's frame (0x30, s0-s3). The delay written "rand % 2000 - 1000 +
- * (4 << count) * 1000" puts the -1000 where retail adds it (23 -> 17; the other four orders
- * 24-32). Left: retail has the argument in s1 and r in s0 (here s0 and s1), and reads the
- * count for the delay through r (here gcc reads it through d + 0x5c). Tried this pass for
- * that: the count as d->rex.count, the call through r->fn, the tests through r, r set from
- * the argument: 17 each. Earlier: r declared first from the argument 66, both set by
- * statements 23; an inlined helper for the resend part, an explicit second pointer. */
+/* Shape the bytes decided (fortieth network pass; was 17 words): the delay computed in its
+ * own statement into a local and the count's increment as the statement after it (written
+ * as one expression with r->count++, gcc read the count through d + 0x5c and gave the
+ * argument and r each other's registers); the argument and a local copy d of it, as retail
+ * (the timer's call-back argument is a void *), keep the pointer twice: the argument for the
+ * first tests and dhcp_init, d for the resend; the delay as "rand % 2000 - 1000 + (4 <<
+ * count) * 1000" puts the -1000 where retail adds it. The same shape matched PPPOE's
+ * retry_cb. */
 /* @0x03780 dhcp_retransmit: sends the REQUEST (first call from the reply handler) and arms
  * the next try: 4 sends in all, 4, 8, 16 and 32 s apart (each +-1 s at random); when the last
  * wait ends the client starts over (dhcp_init). */
@@ -793,6 +790,7 @@ void dhcp_retransmit(void *arg)
 {
     struct dhcp *d = arg;
     struct dhcp_rex *r = &d->rex;
+    int delay;
 
     if (inet_debug & 0x20)
         sceInetPrintf("DHCP: dhcp_retransmit\n");
@@ -805,8 +803,9 @@ void dhcp_retransmit(void *arg)
         return;
     }
     d->rex.fn(d, r->arg[0], r->arg[1], r->arg[2], r->arg[3]);
-    d->timer = timer_start((void (*)(void *))dhcp_retransmit, d,
-                           inet_rand() % 2000 - 1000 + (4 << r->count++) * 1000);
+    delay = inet_rand() % 2000 - 1000 + (4 << r->count) * 1000;
+    r->count++;
+    d->timer = timer_start((void (*)(void *))dhcp_retransmit, d, delay);
 }
 
 /* @0x038a4 dhcp_snd: builds and sends one BOOTP/DHCP message from port 68 to port 67: op 1,
@@ -6630,16 +6629,22 @@ static inline int sb_space(struct sockbuf *sb)
     return sb->hiwat - sb->cc;
 }
 
-/* NOT MATCHED: 38 words differ (thirty-ninth network pass; was 160), most of them branch
- * offsets: the function is one word shorter here. Every register is now retail's: the
+/* NOT MATCHED: 34 words differ (fortieth network pass; was 38), most of them branch
+ * offsets: the function is one word shorter here (the hiwat reload below). Every register
+ * is now retail's: the
  * urgent path's skip count is the same variable as len (160 -> 146: retail keeps it in
  * len's s4), and "tp->snd.cc += k" stands at the end of each branch of the merge test,
  * not after the if / else (146 -> 38: retail loads cc in each branch and gcc cross-jumps
  * the add and store). Left: retail reloads hiwat and cc after the "room" error test (here
- * hiwat is kept in a0 from the test before; imin written out 196), and adds the 20 bytes
- * of header room in another order in the two pkt_alloc sizes (hdr + (k + 20); here
- * (hdr + 20) + k: the operand orders, sizeof(struct tcphdr) and a (u32) cast give the same
- * 38). Earlier: with the socket as a void * parameter converted in a typed local tp (as
+ * hiwat is kept in a0 from the test before; imin written out 196; written as a while loop
+ * 209, a while around the goto loop or a for (;;) inside the if 170, the full test as an
+ * inline sb_full 220, the clamp in place 196), and in the merge's pkt_alloc size adds the
+ * 20 bytes of header room to the queued length before the reserve (here (hdr + 20) + len:
+ * the operand orders, a block-local for the sum (197; with the reserve in it 34) give no
+ * gain). The single buffer's size: a block-local "need = k + 20" stops gcc moving the 20
+ * outward (38 -> 34; written in the sum, the operand orders, sizeof(struct tcphdr) and a
+ * (u32) cast gave 38). Earlier: with the socket as a void * parameter converted in a typed
+ * local tp (as
  * udp_sendto) n is in fp and urg on the stack as in retail. The logic was read instruction
  * for instruction and the block order is retail's. Name and reading are the thirty-eighth
  * pass's. */
@@ -6803,7 +6808,12 @@ again:
                 count -= k;
                 tp->snd.cc += k;
             } else {
-                p = pkt_alloc(0, tp->hdr_reserve + (k + 20));
+                {
+                    /* a block-local: retail adds the 20 bytes to k before the reserve */
+                    int need = k + 20;
+
+                    p = pkt_alloc(0, tp->hdr_reserve + need);
+                }
                 if (p == 0)
                     goto nomem;
                 p->rp += tp->hdr_reserve;
@@ -10389,9 +10399,11 @@ void tcp_ifdown(struct netif *ifp)
     }
 }
 
-/* NOT MATCHED: 20 words differ (thirty-eighth network pass; was 31), register allocation
+/* NOT MATCHED: 19 words differ (fortieth network pass; was 20), register allocation
  * only: retail keeps n in s3 and left in s2, here the other way round. The socket as a void *
- * parameter converted in a typed local tp (31 -> 26) and p initialised from ptr in its
+ * parameter converted in a typed local tp (31 -> 26), "n = took = 0" as one statement (retail
+ * copies took's zero from n's register: 20 -> 19; "took = n = 0" and "took = n" 20) and p
+ * initialised from ptr in its
  * declaration (26 -> 20; ptr as void * too 20, p declared last 20, p = ptr as a statement
  * after took 26) give retail's took (s4) and p (s5). Tried for n / left: the declaration
  * orders left-n-took, n-left, took-n, the counters last; left set first; n and took as
@@ -10413,8 +10425,7 @@ int tcp_recv(void *so, u8 *ptr, int count, int *pflags, int ms)
     int n, took, ret, left, flags, first, len, k, f;
     struct pkt *q;
 
-    n = 0;
-    took = 0;
+    n = took = 0;
     left = count;
     flags = 0;
     if (tp != 0)

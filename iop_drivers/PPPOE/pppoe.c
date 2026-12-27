@@ -261,15 +261,19 @@ void session_down(struct pppoe *rec, int send_padt)
     rec->cookie_len = 0;
 }
 
-/* NOT MATCHED: 52 words differ, register allocation: retail keeps &rec->retry in s0 across
- * the sceInetRand call (count is reached through it, the call-back through rec in s1); here
- * gcc folds it back into rec + 0x10 and keeps rec in s0 (five spellings tried).
+/* Shape the bytes decided (fortieth network pass; was 52 words): the delay computed in its
+ * own statement into a local, with the count's increment as the statement after it (in one
+ * expression with rt->count++ gcc folded rt back into rec + 0x10 and kept rec in s0; retail
+ * keeps rt in s0 across the sceInetRand call), and the delay as "rand % 2000 - 1000 + (4 <<
+ * count) * 1000" (the thirty-ninth pass's order "% 2000 + ((4 << count) * 1000 - 1000)" 6
+ * words, "+ (4 << count) * 1000 - 1000" 7). INET's dhcp_retransmit matched the same way.
  * @0x0078c retry_cb: sends the discovery message again (PADI or PADR) with a growing wait:
  * 3 s, 7 s, 15 s, 31 s plus 0-2 s at random; after four sends the attempt ends with a PADT. */
 void retry_cb(void *arg)
 {
     struct pppoe *rec = arg;
     struct retry *rt = &rec->retry;
+    int delay;
 
     if (rt->fn == NULL)
         return;
@@ -280,8 +284,9 @@ void retry_cb(void *arg)
         session_down(rec, 1);
         return;
     }
-    rec->timer = timer_add(retry_cb, rec,
-                           sceInetRand() % 2000 + ((4 << rt->count++) * 1000 - 1000), "pppoe.c", 337);
+    delay = sceInetRand() % 2000 - 1000 + (4 << rt->count) * 1000;
+    rt->count++;
+    rec->timer = timer_add(retry_cb, rec, delay, "pppoe.c", 337);
     rec->retry.fn(rec);
 }
 

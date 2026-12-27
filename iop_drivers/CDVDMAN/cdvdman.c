@@ -927,13 +927,14 @@ extern s32 unk_d274;
    level 1. Then, for EVERY mode: end_result = 1 (no command running), +0x58 = 1, THE
    ERROR BYTE = 0, +0x80 = 0, spindle_override = -1, cdvd_ef gets masks 0x29, bit 0 of
    scmd_ef, unk_d274 and search_ef set (S command, search free). Returns 1.
-   NOT MATCHED (twenty-seventh pass): 584 bytes against retail's 588. Retail forms the
-   address of +0x80 in a register of its own (addiu v0, v0, 0x7c; sw zero, 0(v0)) where
-   this compiles to sw zero, 0x7c(v0), and retail loads cdvd_ef and 0x29 after the four
-   state stores (here before them, so the bnez delay slot at 0x5054 is filled). Everything
-   else, including the loop, agrees. Tried: spindle_override stored first, a local
-   pointer, +0x80 through a word index or a byte offset cast: no change. The order and
-   values of the stores are the same in both, so the behaviour above is the disassembly's. */
+   Matched in the seventy-first pass: end_result and +0x80 are written through one
+   pointer, set to the first and then to the second (the variable reused for a later
+   value). That gives retail's +0x80 address formed in the pointer's register (addiu
+   v0,v0,0x7c; sw zero,0(v0)) and cdvd_ef loaded after the four stores; with the fields
+   written by name (584 bytes, 37 words) or +0x80 through a pointer of its own the
+   compiler folds the offset into the store. The cast is needed because +0x80 is
+   unsigned; the bytes cannot tell which of the two fields' types the pointer had (both
+   spellings give the same bytes). */
 s32 sceCdInit(s32 mode)
 {
     s32 old;
@@ -979,10 +980,15 @@ s32 sceCdInit(s32 mode)
         if (cdvd_debug > 0)
             printf("sceCdInit Ready check end.\n");
     }
-    cdvd.end_result = 1;
-    cdvd.unk58 = 1;
-    cdvd.error = 0;
-    cdvd.unk80 = 0;
+    {
+        volatile s32 *p = &cdvd.end_result;
+
+        *p = 1;                         /* no command running */
+        cdvd.unk58 = 1;
+        cdvd.error = 0;
+        p = (volatile s32 *)&cdvd.unk80;
+        *p = 0;                         /* no time-out */
+    }
     spindle_override = -1;
     SetEventFlag(cdvd_ef, 0x29);
     SetEventFlag(scmd_ef, 1);

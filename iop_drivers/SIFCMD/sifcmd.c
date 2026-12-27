@@ -546,7 +546,13 @@ void sceSifClearSif1CB(void)
    formed after the join (47); sixtieth pass (`scratch60/sc1`-`sc4`): dst before src (27),
    a while loop (27), packet set to buf before the copy (78), the handler as table + cid,
    cid + table or two statements (no change or worse), the counter first in the for (57),
-   the counter or the size reused as cid (70). */
+   the counter or the size reused as cid (70).
+   Seventy-first pass: 17 -> 13 words with `cid` also holding the packet size and then
+   the word count (no size variable; the variable reused for a later value, as in the
+   network agent's INET `tcp_ack`). The size, the count and the counter are now in
+   retail's registers; left: the packet pointer's copy for sceSifSetDChain's call and the
+   handler table added to the index the other way round at the join (13 words). Also
+   tried this pass: the counter as `cid` (17), the two variables' roles swapped (17). */
 s32 func_006E8(SifCmdData *data)
 {
     u32 buf[28];
@@ -554,21 +560,20 @@ s32 func_006E8(SifCmdData *data)
     SifCmdHandlerData *h;
     u32 *src;
     u32 *dst;
-    s32 size;
     s32 i;
     s32 cid;
 
     if (data->sif1_cb != 0)
         data->sif1_cb(data->sif1_cb_arg);
     packet = data->pktbuf;
-    size = packet->psize;
-    if (size == 0) {
+    cid = packet->psize;                /* first the packet size, then the word count */
+    if (cid == 0) {
         sceSifSetDChain();
         return 1;
     }
     packet->psize = 0;
     src = (u32 *)packet;
-    for (dst = buf, size = (size + 3) / 4, i = 0; i < size; i++)
+    for (dst = buf, cid = (cid + 3) / 4, i = 0; i < cid; i++)
         *dst++ = *src++;
     sceSifSetDChain();
     packet = (SifCmdHeader *)buf;
@@ -770,16 +775,23 @@ u32 func_00CC8(SifRpcRendPkt *packet)
 
 /* 0x00d18, command 0x8000000c: the EE asks for IOP memory (src, dest, size): it is sent
    with an answer 0x80000008 whose cid is 0x8000000c, retried from an alarm.
-   NOT MATCHED (53 words, thirty-fifth pass): retail loads rec_id into v1 and moves rpc to
-   a0 in the branch's delay slot; this source moves rpc first and keeps rec_id in a1, and
-   the following block order differs. Tried: rec_id in a local, a ?: expression. */
+   NOT MATCHED (3 words, seventy-first pass; was 53): rec_id is first read into `rend`
+   itself (the variable reused for a later value, here with a cast), which gives retail's
+   block order and delay slots; left: rec_id is held in rend's saved register (s0) where
+   retail has the temporary v1. The test of rend with the shift from rend, or the shift
+   read again from the packet, give the same 3 words. Tried: rec_id in a u32 or s32 local
+   of its own (declared before or after the others), in clock.lo, in a second pointer
+   local, rend set to the packet viewed as a reply packet (all 53); the arms in the other
+   order (53); earlier: a ?: expression. The cast is odd; it is kept because it is what
+   gives retail's layout (to be ruled on). */
 void func_00D18(SifRpcOtherDataPkt *packet, SifRpcData *rpc)
 {
     SifRpcRendPkt *rend;
     iop_sys_clock_t clock;
 
-    if (packet->rpc.rec_id & 4)
-        rend = func_00BA4(rpc, packet->rpc.rec_id >> 16);
+    rend = (SifRpcRendPkt *)packet->rpc.rec_id;
+    if ((u32)rend & 4)
+        rend = func_00BA4(rpc, (u32)rend >> 16);
     else
         rend = func_00B54(rpc);
     rend->rpc.pkt_addr = packet->rpc.pkt_addr;

@@ -2250,7 +2250,16 @@ s32 func_07360(void *arg)
    alarm (88), alarm set between the stores (88), a pointer to read2_chunk for both its
    stores (88), the chunk held in arg4 (89), chunk declared first (88), every state
    access through a state pointer (volatile, set at the top or before the set-up, or the
-   plain alias: 196-203, shorter). */
+   plain alias: 196-203, shorter).
+   Seventy-third pass: 88 -> 76 words (still 860 bytes) with the chunk set in an else arm
+   (`else chunk = nsec;`) instead of first set to nsec and then overwritten: the chunk is
+   now a register of its own (retail's), the length keeps s0 and the buffer s1 as in
+   retail. The same 76 with the chunk as one conditional expression or as an if / else-if
+   chain. Left: lsn and arg4 are exchanged (retail s3 / s2, here s2 / s3), so are the disc
+   type and the handler (retail s7 / s6), and read2_chunk's address is in s3 where retail
+   has s1; the failure path still forms the state's address again (`lui` / `addiu`, the 8
+   extra bytes) where retail addresses error, read2_chunk, read2_flg and +0x9c from
+   read2_chunk's register. */
 s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg5)
 {
     u32 ms;
@@ -2297,13 +2306,13 @@ s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg
     cdvd.read2_mode.trycount = mode->trycount;
     cdvd.read2_mode.spindlctrl = mode->spindlctrl;
     cdvd.unk7c = 0;
-    chunk = nsec;
     if (nsec > 0x40) {
         if (lsn & 0xf)
             chunk = 0x10 - (lsn & 0xf);
         else
             chunk = 0x40;
-    }
+    } else
+        chunk = nsec;
     cdvd.read2_chunk = chunk;
     read_alarm[1] = 0;
     read_alarm[0] = sceCdSC(-15, &ms) * 36864;

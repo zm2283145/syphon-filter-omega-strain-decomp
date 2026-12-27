@@ -535,7 +535,8 @@ void sceSifClearSif1CB(void)
    retail's second mask of the size byte after its load (andi 0xff) and its three loads
    of the copied cid (the sign test, then once in each branch); with a plain pointer the
    compiler loads the cid once (58 words). The cid is read into `cid` in both branches.
-   NOT MATCHED (5 words, seventy-second pass; was 13): registers only at the join.
+   MATCHED in the seventy-third pass (see the last paragraph); the notes below record
+   how it got there.
    Sixtieth pass (17 words; was 27): Retail keeps the size
    and the word count in v1 and the loop counter in a1; here they are swapped (size and
    count in a1, counter in v1), and at the join retail adds the handler table to the index
@@ -561,7 +562,15 @@ void sceSifClearSif1CB(void)
    the handler address in the index's register (`addu v0,v0,v1`, function in v1); here in
    the table's (`addu v1,v1,v0`, function in v0). Tried for that: `table + cid`, `cid +
    table`, a byte-offset sum, the function read into a local of its own (5 each); the
-   table set in each arm and `h += cid` or `h = &h[cid]` (27, 4 bytes short). */
+   table set in each arm and `h += cid` or `h = &h[cid]` (27, 4 bytes short).
+   Seventy-third pass: MATCHED with the handler's address written as an integer sum in
+   each arm, the scaled index first and the table's address (as a u32) second. As a
+   pointer sum the table comes first whatever the spelling, and the address then takes
+   the table's register; as this integer sum it takes the index's register, as in retail
+   (a reading, not confirmed in the compiler: gcc's register preference for a sum follows
+   its first operand). The bytes need the index first. Also tried: the handler called in
+   each arm (5 words), the offset in a variable of its own added after the table (1),
+   the table in h and `h = &h[cid]` after the join (27, 4 bytes short). */
 s32 func_006E8(SifCmdData *data)
 {
     u32 buf[28];
@@ -589,12 +598,12 @@ s32 func_006E8(SifCmdData *data)
         cid = packet->cid & 0x7fffffff;
         if (cid >= data->sys_count)
             return 1;
-        h = &data->sys_table[cid];
+        h = (SifCmdHandlerData *)(cid * sizeof(SifCmdHandlerData) + (u32)data->sys_table);
     } else {
         cid = packet->cid;
         if (cid >= data->usr_count)
             return 1;
-        h = &data->usr_table[cid];
+        h = (SifCmdHandlerData *)(cid * sizeof(SifCmdHandlerData) + (u32)data->usr_table);
     }
     if (h->func != 0)
         h->func((SifCmdHeader *)packet, h->data);

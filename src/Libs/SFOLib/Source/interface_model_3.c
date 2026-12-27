@@ -1827,7 +1827,7 @@ typedef struct FileMan05A0 { char pad[0x9C]; } FileMan05A0;
 typedef struct PStr05A0 { signed char len; char text[0x80]; } PStr05A0;
 typedef struct Obj05A0 {
     char pad0[0xC];
-    SsoString name;
+    SsoString file;
     int f18;
     char pad1C[0x6E - 0x1C];
     unsigned short count;
@@ -1886,8 +1886,8 @@ void cInterfaceModel_Refresh(Obj05A0* o, int arg1)
     FileMan05A0 fm;
     int i;
 
-    if (Len05A0(&o->name) > 0) {
-        Copy_003F05A0(&s, s.text, std_basic_string_char_char_traits_char_c_str(&o->name));
+    if (Len05A0(&o->file) > 0) {
+        Copy_003F05A0(&s, s.text, std_basic_string_char_char_traits_char_c_str(&o->file));
         Append((char*)&s, D_004BE048);
         cFileMan_ctor_void(&fm);
         cFileMan_EncodeFilename_charP_cFileManR(&fm, (char*)&s + 1, arg1);

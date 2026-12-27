@@ -1,1 +1,1 @@
-linked check INETCTL: 50 of 53 functions (11424 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 4640 bytes of retail filler; strings 70 ok / 0 bad / 1 not referenced by code; jump tables 5 ok / 0 bad
+linked check INETCTL: 52 of 53 functions (14864 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 1200 bytes of retail filler; strings 77 ok / 0 bad / 1 not referenced by code; jump tables 5 ok / 0 bad

@@ -540,19 +540,20 @@ u8 *add_str(u8 *d, u8 *s, int *left)
     return d;
 }
 
-/* NOT MATCHED (forty-ninth network pass: 11 words differ, was 39): register allocation in
- * the dial-file load only: retail holds env_ptr in v1 and the work memory in v0 (here the
- * other way round). The answer-mode path leaving through `goto out` to the function's one
- * `return r` gives retail's shared tail `addu s1,s1,v0; move v0,s1` (with a return of its
- * own: 39). Tried for the registers: a goto to one shared call, a chained assignment, a
- * block-local env pointer (also this pass), the statement order of the env set-up, the
- * work memory read before the env loads, dial_mem as a `char *` field, m declared first;
- * fiftieth pass: the mem_base / mem_ptr stores as one chained assignment, the three saves in
- * the reverse order (all 11). rec->dial_mem used in place of m: 723 words differ (CORRECTED
- * in the fiftieth pass: this form compiles; the forty-ninth pass's notes called it a compile
- * failure without having checked. Its listing reloads rec->dial_mem after the stores through
- * env_ptr and keeps rec in a saved register ($fp) up to the load, and the registers of
- * nearly the whole function change with it). */
+/* Matched in the fifty-second network pass (was 11 words, 39 before the forty-ninth): the end
+ * of the work memory is written as the new base plus 0x400 (env_ptr->mem_base + 0x400, read
+ * back from the field just set; gcc reuses the stored register), not m + 0x400; that gave
+ * retail's env_ptr in v1 and the work memory in v0. The bytes cannot tell mem_base from
+ * mem_ptr there (both exact), nor whether the three saves are block-local initialised
+ * declarations (also exact). The answer-mode path leaving through `goto out` to the
+ * function's one `return r` gives retail's shared tail `addu s1,s1,v0; move v0,s1` (with a
+ * return of its own: 39). Earlier forms for the registers, all 11: a goto to one shared
+ * call, a chained assignment, a block-local env pointer, the statement order of the env
+ * set-up, the work memory read before the env loads, dial_mem as a `char *` field, m
+ * declared first, the mem_base / mem_ptr stores as one chained assignment, the three saves
+ * in the reverse order, all 24 declaration orders of base, ptr, last and m (11 or 13);
+ * rec->dial_mem used in place of m 723 (CORRECTED in the fiftieth pass: this form compiles;
+ * its listing reloads rec->dial_mem after the stores through env_ptr). */
 /* @0x00a4c ppp_setup: the PPP settings of a modem / PPPoE interface. Codes 0x9000xxxx go to
  * the PPP device; 0xc0000200 reads the device's dial file name into work_buf. Returns the
  * sum of the results (0 = all set), -1 on a failure in the chat / dial part. */
@@ -682,7 +683,7 @@ fail:
     env_ptr->mem_ptr = m;
     env_ptr->dir_name = 0;
     env_ptr->arg_fname = work_buf;
-    env_ptr->mem_last = m + 0x400;
+    env_ptr->mem_last = env_ptr->mem_base + 0x400;
     if (verbose)
         printf("inetctl: Loading %s\n", work_buf);
     i = sceNetCnfLoadDial(env_ptr, pair);
@@ -1678,17 +1679,20 @@ int sceInetCtlGetState(int id, int *pstate)
 sceNetCnfPair_t *dial_pair = &dial_pair_buf;   /* @0x4654 dial_pair */
 sceNetCnfCtl_t *dial_ctl = &dial_ctl_buf;      /* @0x4658 dial_ctl */
 
-/* NOT MATCHED (fifty-first network pass: 6 words differ, was 13). The saved env words as
- * block-locals of the load branch, mem_ptr and mem_base given as initialised declarations,
- * give retail's registers (dial_ctl in v0, env_ptr in v1; before, the other way round).
- * Left: retail stores dial_pair->ctl before it loads the saved words (here the
- * initialisers' loads come first), and it computes mem_last from m's register (m + 0x400;
- * here d + 0x410). Forms (words): all four as function locals in three statement orders
- * and the store before or after the saves 13 (16 with the store last); m without a
- * variable, m as (char *)d + 0x10 13; the four as block-locals without initialisers 13;
- * all three saves initialised 11; base only 9; base and ptr 7; ptr and base 6 (also with
- * last and m as function locals, or m as (char *)d + sizeof(*d)); the store moved into an
- * initialiser with a comma 13; last loaded before the store 10. */
+/* Matched in the fifty-second network pass (was 6 words, 13 before the fifty-first). Two
+ * things decided it: the dial_pair->ctl store comes before a block whose initialised
+ * declarations save the three env words in field order (base, ptr, last: retail's loads of
+ * 8, 0xc and 0x10 after the store, into s3 / s4 / s2), and the end of the work memory is
+ * written as the new base plus 0x400 (retail's m + 0x400 from m's register; m + 0x400 gives
+ * d + 0x410). Forms (unlinked words): with the store first and the block, ptr / base / last
+ * initialised 2, last assigned after ptr / base 2, base / ptr / last exact; mem_last from
+ * mem_base or mem_ptr with the fifty-first pass's form 5 (either spelling: the bytes cannot
+ * tell mem_base from mem_ptr here, both were just set to m); base before ptr as
+ * function-block initialisers (store after them) 67. Fifty-first pass's forms: all four as
+ * function locals 13 (16 with the store last); m without a variable or as (char *)d + 0x10
+ * 13; block-locals without initialisers 13; all three saves initialised 11; base only 9; base
+ * and ptr 7; ptr and base 6; the store in an initialiser with a comma 13; last loaded before
+ * the store 10. */
 /* @0x03318 sceInetCtlSetDialingData (export 12): a dial file for the PPP device's dial_cnf
  * name path, given (dial) or loaded now. -1 no path, -2 no memory, -3 load error (the entry
  * is then lost, retail slip). */
@@ -1720,29 +1724,30 @@ int sceInetCtlSetDialingData(char *path, sceNetCnfDial_t *dial)
     if (dial != 0)
         d->dial = dial;
     else {
-        char *last, *m;
-        char *ptr = env_ptr->mem_ptr, *base = env_ptr->mem_base;
-
         dial_pair->ctl = dial_ctl;
-        last = env_ptr->mem_last;
-        m = (char *)(d + 1);
-        env_ptr->mem_base = m;
-        env_ptr->mem_ptr = m;
-        env_ptr->dir_name = 0;
-        env_ptr->arg_fname = path;
-        env_ptr->mem_last = m + 0x400;
-        if (verbose)
-            printf("inetctl: Loading %s\n", path);
-        r = sceNetCnfLoadDial(env_ptr, dial_pair);
-        env_ptr->mem_base = base;
-        env_ptr->mem_ptr = ptr;
-        env_ptr->mem_last = last;
-        if (r != 0) {
-            printf("inetctl: sceNetCnfLoadDial -> %d\n", r);
-            r = -3;
-            goto out;
+        {
+            char *base = env_ptr->mem_base, *ptr = env_ptr->mem_ptr, *last = env_ptr->mem_last;
+            char *m;
+
+            m = (char *)(d + 1);
+            env_ptr->mem_base = m;
+            env_ptr->mem_ptr = m;
+            env_ptr->dir_name = 0;
+            env_ptr->arg_fname = path;
+            env_ptr->mem_last = env_ptr->mem_base + 0x400;
+            if (verbose)
+                printf("inetctl: Loading %s\n", path);
+            r = sceNetCnfLoadDial(env_ptr, dial_pair);
+            env_ptr->mem_base = base;
+            env_ptr->mem_ptr = ptr;
+            env_ptr->mem_last = last;
+            if (r != 0) {
+                printf("inetctl: sceNetCnfLoadDial -> %d\n", r);
+                r = -3;
+                goto out;
+            }
+            d->dial = dial_ctl->dial;
         }
-        d->dial = dial_ctl->dial;
     }
     d->back = dial_tail;
     if (dial_tail != 0)

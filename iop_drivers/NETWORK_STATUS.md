@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-fourth network pass, `v110.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-fifth network pass, `v112.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -31,6 +31,18 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
 | **Total** | | **933** | **851** | **74** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-fifth pass: no count changed (**851 of 933**, `v111.log` at the start = `v110.log`'s
+handed-over counts, final `v112.log` = `v111.log`). The fifty-fourth pass's struct-field cause
+and the other driver agent's index-first integer-sum hint (`(T *)(i * sizeof(T) + (u32)table)`)
+were tried on every named near miss that stores through an indexed pointer or indexes a
+table: SMAP `smap_attach`, DEV9 `pcic_set_intr`, INET `arp_gratuitous`, NETCNFIF `ifc_init`,
+`ee_callback_open` / `ee_callback_read`, LIBNETB `block_recv`, PPPOE `pppoeds_rcv`, PPP
+`vj_uncompress`, `ipcp_rcv`, INET `res_getanswer`: **no count and no word count changed** (forms
+in the pass section). Comment-only installs (linked checks unchanged): NETCNFIF's stale
+`ifc_init` / `ee_callback_open` notes updated, SMAP `smap_attach`'s and DEV9 `pcic_set_intr`'s
+notes. Not started: PPP `lcp_rcv`, `print_pkt`; INET `netif_by_ipaddr` and LIBNETB's other
+four not retried (no indexed store or table in them). No fact changed.
 
 Fifty-fourth pass: DEV9 46 -> 47 (**851 of 933**, `v109.log` at the start = `v108.log`'s
 handed-over counts, final `v110.log`; every other module's line identical). **One new cause:
@@ -3881,6 +3893,67 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fifty-fifth network pass (2026-12-27, late afternoon)
+
+- Start: rerun of `verify_net.sh` before any source change gave the handed-over counts
+  (`v111.log`: 851 of 933, the same lines as `v110.log`). The shared `try_match.py` (20
+  December) / `link_module.py` (21 December) are older than this agent's `mk_tools.py`: no
+  regeneration. The fifty-fourth pass's clean-up job id (35384) added to its Housekeeping
+  entry. Snapshot `net-20261227-1611.zip` before the first edit. Every WSL job was started
+  hidden, one at a time (one short overlap at the start, see Housekeeping), through
+  `t/p55/job.sh NAME` (runs `NAME.cmd`, output in `NAME.out` ending in DONE); variants were
+  copies under `t/p55/` made from the device Linux VM by guarded replacements (`t/p55/mkv.py`,
+  `mki.py`: each replaced text asserted to occur once, LF, written through a temporary name),
+  checked unlinked (`t/p55/vt.sh`, `nt.sh`). Counts below are differing words in the unlinked
+  check; no form below was installed.
+- **Item 1 (struct-field cause and the index-first integer-sum hint):**
+  - SMAP `smap_attach` (6; retail: high swap into v0, hi >> 8 into v1 stored as hw_addr[0],
+    then the low swap, then hw_addr[1] from v0): hw_addr[0] then [1] 18, the same with (u8)
+    casts 18, hi >> 8 in a block-local stored first 18 (in all three gcc does both swaps before
+    any store), hw_addr[1] through a pointer built index first 6. Not changed.
+  - DEV9 `pcic_set_intr` (3): `v = m` and the 0x10 test as a goto past `v = 1` (u8 or int m)
+    34, `if (!(mask & 0x10)) v = m; else v = 1;` (u8 m) 3. No table or indexed store here; not
+    changed.
+  - INET `arp_gratuitous` (28; retail keeps &req.tpa / &req.spa in v1 / v0, first byte through
+    sp): a local four-byte store helper taking `void *` 28, taking the address as a u32 31,
+    with index-first sums `*(u8 *)(i + (u32)p)` 31, as a loop 31. Not changed.
+  - INET `netif_by_ipaddr` (2): not retried (no indexed store or table; its forms stand).
+  - NETCNFIF `ifc_init` (7): the phone-number loop's store as an index-first integer sum, or as
+    `((char **)((u32)ifc->phone_numbers + i * 4))[0]`, 7; auth after f_auth and before mtu 13
+    (with or without the index-first loop). Not changed.
+  - NETCNFIF `ee_callback_open` (41) / `ee_callback_read` (24): retail builds the second copy's
+    address as (dlen + buffer) + 0x10, the hint's shape; written `(char *)(dlen + (u32)ee_buffer)
+    + 0x10` (and + 0x14), `(char *)(dlen + 0x10 + (u32)ee_buffer)`, `(dlen + (char *)ee_buffer)
+    + 0x10`, through a message struct's `data` / `&data[dlen]` (the struct-field form, one or
+    both copies): 41 / 24 each (gcc keeps buffer + 0x10 in s2 for both copies, as before); the
+    index-first address with the size as `dlen + plen + 0x4f` 46. Not changed; the stale notes of
+    both functions and of `ifc_init` now list the fifty-second, fifty-third and this pass's forms
+    (comment-only install, linked check NETCNFIF 25).
+  - LIBNETB `block_recv` (42): the slot header as `(struct slot *)(a->write_loc + (u32)
+    a->buffer_start)` 45, the rest slot as `(struct slot *)(ret + (u32)data)` 42, the EE
+    addresses with the offset first 42, all three 45. Not changed. LIBNETB's other four
+    (`ip_cksum`, `slot_init`, `async_send_block_thread`, the dispatch) have no indexed store or
+    table: not retried.
+  - PPPOE `pppoeds_rcv` (334): the three tag steps as `(u8 *)(len + (u32)tag)`, the end
+    pointer index first, both: 334 each. Not changed.
+- **Item 2:**
+  - PPP `vj_uncompress` (87): the two DELTA32 fields as fields of a small TCP-header struct
+    (`seq`, `ack`) in the default case 87, also in cases 0xb / 0xf 87; both slot lookups
+    `&ppp->vj_rx[...]` as index-first sums 89. Not changed.
+  - PPP `ipcp_rcv` (381): code / id / len declared in four other orders: 381 each (2,140 bytes).
+    Not changed.
+  - INET `res_getanswer` (301): `cp = rdata + rdlen` and `end = msg + len` as index-first sums
+    (each, both) 301. Not changed.
+  - Not started: PPP `lcp_rcv`, `print_pkt` (budget).
+- Comment-only installs, each linked-checked as the same files in `t/p55/<MODULE>_inst/` and
+  installed through a temporary name, SHA-256 compared: NETCNFIF (`netcnfif.c`,
+  `netcnfif_write.c`; 25), SMAP (`smap.c`; 26), DEV9 (`dev9.c`; 47). No logic changed.
+- Facts: none changed.
+
+### Corrections to earlier notes
+
+- None found this pass.
+
 ## Fifty-fourth network pass (2026-12-27, afternoon)
 
 - Start: rerun of `verify_net.sh` before any source change gave the handed-over counts
@@ -6677,6 +6750,18 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-fifth pass: the struct-field cause and the index-first integer-sum hint changed nothing
+in the network near misses (gcc gives the same code for every spelling of these addresses
+tried). Next:
+- PPP `lcp_rcv`, `print_pkt` (not started this pass);
+- NETCNFIF `ee_callback_open` / `_read`: the shape that stops gcc keeping buffer + 0x10 in a
+  register for both copies is still not found (the address spellings are exhausted; look at
+  how the first copy's address is formed instead);
+- SMAP `smap_attach` (6): find what makes gcc store hw_addr[0] between the two swaps; INET
+  `arp_gratuitous` (28) the same kind of question (an address kept in a register for three
+  of four byte stores);
+- the fifty-fourth pass's list below otherwise stands.
+
 Fifty-fourth pass: one new cause matched DEV9 `smap_init` (pointer stores written as struct
 fields let gcc move an inline helper's stack store, as retail) and a data pointer of its own
 brought PPP `ipcp_rcv` closer. Next:
@@ -6816,6 +6901,23 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fifty-fifth pass: snapshots `net-20261227-1611.zip` (before the first edit), one before this
+file's scripted edit and a final one (the newest `net-*.zip` by time); the oldest removed to
+keep five. Files changed: `iop_drivers/NETCNFIF/netcnfif.c`, `iop_drivers/NETCNFIF/
+netcnfif_write.c` (notes only; 25), `iop_drivers/SMAP/smap.c` (note only; 26),
+`iop_drivers/DEV9/dev9.c` (note only; 47), this file (also the fifty-fourth pass's clean-up
+id 35384); none created. Scratch: logs `v111.log` (first rerun) and `v112.log` (final);
+`lkl.sh` rewrote `t/lk_NETCNFIF.txt`, `t/lk_SMAP.txt`, `t/lk_DEV9.txt`; `verify_net.sh` and
+`lkl.sh` rewrote the `link_result.txt` of the network modules (tool output). The working folder
+`t/p55/` removed at the end by a hidden WSL job. Nothing staged to the cloud workspace; Sony's
+SDK not opened. Nothing downloaded or installed; no git command. WSL processes started by this
+agent: 35548 (first rerun), 36500 (a one-function listing started while the first rerun was
+still running: the only overlap), 23808, 38548, 9884, one job whose id was not captured (the
+PowerShell call that started it timed out before printing it; the `pcic_set_intr` forms,
+`a4`; it finished), 37480, 25824, 34068, 16728, 29200, 7976, 31820, 26752, 17796, 35232,
+31428, 7656, 11628, 35096 (final rerun) and the final clean-up job (its id is in the pass
+report; to be added next pass); all finished; none other stopped.
+
 Fifty-fourth pass: snapshots `net-20261227-1529.zip` (before the first edit),
 `net-20261227-1607.zip` (before this file's scripted edit) and a final one (the newest
 `net-*.zip` by time); the oldest ones removed to keep five. Files changed:
@@ -6832,7 +6934,7 @@ at the end by a hidden WSL job. Scratch: logs `v109.log` (first rerun) and `v110
 Nothing downloaded or installed; no git command. WSL processes started by this agent: 37228,
 36808, 34720, 31848, 19596, 14608, 35028, 1224, 21648, 31088, 9732, 27556, 14708, 27500,
 35632, 32892, 36168, 29184, 36048, 36372, 25372, 22128, 18392, 6704, 16492, 37252, 9884 and
-the final clean-up job (its id is in the pass report; to be added next pass); all others
+the final clean-up job 35384 (its id added in the fifty-fifth pass); all others
 finished; none other stopped.
 
 Fifty-third pass: snapshots `net-20261227-1448.zip` (before the first edit),

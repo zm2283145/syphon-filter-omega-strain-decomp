@@ -689,7 +689,20 @@ void bind_ee(void)
  * length kept without +1 (63), a char pointer to the buffer (57). Forty-first pass: the size
  * sum with plen first (plen + dlen + 0x4f) 41, kept; the lengths as chained assignments into
  * the buffer words 47 (44 with plen first); the raw length with + 0x50 61, with + 1 + ... +
- * 0x4f 66; the second address as &ee_buffer[4] + dlen 41; through a block-local pointer 55. */
+ * 0x4f 66; the second address as &ee_buffer[4] + dlen 41; through a block-local pointer 55.
+ * Fifty-second pass, all 41: &((char *)ee_buffer)[0x10 + dlen], (char *)(ee_buffer + 4) +
+ * dlen, dlen + (char *)ee_buffer + 0x10, the copy's length read back as ee_buffer[3]; with
+ * the raw path length (size plen + dlen + 0x50) 61. Fifty-third pass: one pointer for both
+ * destinations (the second as ... + dlen + 0x10, p += dlen, ... + 0x10 + dlen or
+ * &((char *)&ee_buffer[4])[dlen]) 43, both lengths read back from ee_buffer[2] 43; the second
+ * as (char *)&ee_buffer[4] + ee_buffer[2] 14, but that reads the stored length back from
+ * memory (an lw retail does not have) and still keeps buffer + 0x10 in a register: not used.
+ * Fifty-fifth pass, all 41: the second address
+ * as an integer sum with the index first, (char *)(dlen + (u32)ee_buffer) + 0x10, as
+ * (char *)(dlen + 0x10 + (u32)ee_buffer) or (dlen + (char *)ee_buffer) + 0x10; both copies
+ * through a message struct (flags, mode, dlen, plen, data[]) as data and &data[dlen]; the sum
+ * dlen + plen + 0x4f with the index-first address 46. gcc here keeps buffer + 0x10 in s2 for
+ * both copies (retail: dlen + buffer, then + 0x10). */
 /* @0x02464 ee_callback_open: NETCNF's open call-back, sent to the EE as RPC function 12
  * (flags, mode, the two string lengths, then the device and path strings); the EE's reply:
  * word 0 the result, word 1 the file size */
@@ -713,7 +726,8 @@ int ee_callback_open(const char *device, const char *path, int flags, int mode, 
 
 /* NOT MATCHED (forty-first network pass: 24 words differ; was 30): the same register
  * difference as ee_callback_open; the size sum with plen first, as there (24); an unverified
- * reading. */
+ * reading. Fifty-fifth pass: the second address with the index first or through a message
+ * struct's data[dlen], as for ee_callback_open: 24 each. */
 /* @0x02558 ee_callback_read: NETCNF's read call-back, RPC function 13 (fd, the two string
  * lengths, offset, size, the strings); the EE returns the result in word 0 and the data from
  * word 1 on */

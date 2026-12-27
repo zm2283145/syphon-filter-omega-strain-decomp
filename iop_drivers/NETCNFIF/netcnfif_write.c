@@ -12,7 +12,12 @@
  * constant 4 and its store after f_auth's; left: retail has 4 in v1 and -1 in v0, here the two
  * are exchanged. Forms of this pass: auth before f_auth or first of the group (13), after
  * phy_config (7), mtu first (11), mtu before f_auth (8), auth after outside_delay (12), at the
- * end (22), after type (25). */
+ * end (22), after type (25). Fifty-second / fifty-third passes: auth before mtu 13,
+ * phy_config = mtu = -1 13, phy_config = ifc->mtu 41, mtu and phy_config through one pointer
+ * given each in turn 7. Fifty-fifth pass, 7 unless noted: the phone-number loop's store
+ * written as an integer sum with the index first, (char **)(i * sizeof(char *) + (u32)...),
+ * or as ((char **)((u32)ifc->phone_numbers + i * 4))[0]; auth after f_auth and before mtu
+ * (with or without the index-first loop) 13. */
 /* @0x01740 ifc_init: the "not set" values of a new interface record */
 void ifc_init(sceNetCnfInterface_t *ifc)
 {

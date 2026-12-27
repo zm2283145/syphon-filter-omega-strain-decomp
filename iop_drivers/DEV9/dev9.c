@@ -638,7 +638,8 @@ void pcic_set_mode(int mode)
  * parameter as u32 3. Fifty-fourth pass (retail: and into v1, beqz with the copy to the result
  * in the delay slot, then li 1): "v = 0; if (mask & 1) v = 1; if (mask & 0x10) v = 1;" with an
  * int or a u8 v, "(mask & 1) ? 1 : 0", "(mask & 1) != 0", an int m copied to v before the
- * test: 34 each. */
+ * test: 34 each. Fifty-fifth pass: v = m with the 0x10 case as a goto past "v = 1" (u8 or
+ * int m) 34, "if (!(mask & 0x10)) v = m; else v = 1;" with a u8 m 3. */
 /* @0x00fc0 pcic_set_intr: translates the dev9 interrupt mask to the PCIC's bits */
 void pcic_set_intr(int mask)
 {

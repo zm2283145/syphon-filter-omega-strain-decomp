@@ -11479,16 +11479,22 @@ s32 func_0F884(void)
    -2 = a read error: the sound is flagged 4, or torn down at once if no buffer is in use.
    Otherwise the transfer thread is signalled if a channel asked for it, and a queued part is
    prepared (func_10D7C) when the word at +0x54 says so.
-   NOT MATCHED (sixty-fourth pass, rewritten in parts from retail's listing; 225 -> 205
-   words, same size): the channel walk is `for (...; channel != 0 && result == 0; ...)`
-   (retail steps and tests the channel before the result), `result = 0` is set just before
-   it, func_11B54 gets a second argument 1 (CORRECTED: retail passes it at both calls), and
-   a channel waiting to start loses flag 0x80 with `&=` on the value just stored. Left:
-   retail's frame is 8 bytes larger (the voice list at sp+0x18, not +0x10: something of 8
-   bytes below it, not found), which moves every stack offset, and retail keeps the
-   handler in s3 and the first channel in s2, here the reverse. Tried: the two channel
-   pointers declared in the other order (no change).
-   [not matched: size 964 (retail 968), 205 words differ] */
+   NOT MATCHED (sixty-fourth pass, rewritten in parts from retail's listing; sixty-seventh
+   pass 205 -> 37 words, same size): the channel walk is `for (...; channel != 0 && result
+   == 0; ...)` (retail steps and tests the channel before the result), `result = 0` is set
+   just before it, func_11B54 gets a second argument 1 (CORRECTED: retail passes it at both
+   calls), and a channel waiting to start loses flag 0x80 with `&=` on the value just
+   stored. Sixty-seventh pass: the voice index is stepped by its own statement inside each
+   loop body (`voices[i] = ...; i++;`, and after the `if` in the next-up loop; as the `for`
+   step it moved the increment to the loop end), and the release loop walks with a
+   variable of its own (`walk`), which gives retail's s2 / s3 (handler / first channel) and
+   the loop-entry tests on the first channel. Left: retail's frame is 8 bytes larger (the
+   voice list at sp+0x18, not +0x10: something of 8 bytes below it, not found), which moves
+   every stack offset, and the collect loop's entry test (retail tests the first channel,
+   here the walker). Tried: the two channel pointers declared in the other order (no
+   change), a `s32 *v` walking the list (85 words), `walk` for every loop after the tick
+   loop (42), for the collect loop only (41), for the next-up loop only (38).
+   [not matched: 37 words differ] */
 void func_11EFC(SoundHandler *handler)
 {
     u8 *raw = (u8 *)handler;
@@ -11520,8 +11526,9 @@ void func_11EFC(SoundHandler *handler)
             func_155AC(handler);
         } else {
             interleaved = CH32(head, 0x10) & 0x100;
-            for (channel = head, i = 0; channel != 0; channel = (StreamChan *)channel->unkc8, i++) {
+            for (channel = head, i = 0; channel != 0; channel = (StreamChan *)channel->unkc8) {
                 voices[i] = CHAN_VOICE(channel);
+                i++;
                 channel->flags = 1;
                 if (interleaved != 0) {
                     func_19620(CHAN_VOICE(channel));
@@ -11534,10 +11541,11 @@ void func_11EFC(SoundHandler *handler)
                 func_10D7C(handler, kind);
             if (HANDLER_NEXT_UP(handler) != 0) {
                 handler->sound = HANDLER_NEXT_UP(handler);
-                for (channel = HANDLER_NEXT_UP(handler), i = 0; channel != 0; channel = (StreamChan *)channel->unkc8, i++) {
+                for (channel = HANDLER_NEXT_UP(handler), i = 0; channel != 0; channel = (StreamChan *)channel->unkc8) {
                     s32 was;
                     if (interleaved == 0)
                         CHAN_VOICE(channel) = voices[i];
+                    i++;
                     was = channel->flags;
                     channel->flags = was & ~0x10;
                     if (was & 0x80) {
@@ -11554,6 +11562,8 @@ void func_11EFC(SoundHandler *handler)
                     HANDLER_NEXT_UP(handler) = 0;
                 }
             } else {
+                StreamChan *walk;
+
                 nested = CpuSuspendIntr(&state);
                 if (*(s32 *)(raw + 0x38) != -1) {
                     func_19620(*(s32 *)(raw + 0x38));
@@ -11561,13 +11571,13 @@ void func_11EFC(SoundHandler *handler)
                     D_2535C[*(s32 *)(raw + 0x38)].unk1a = 0;
                     *(s32 *)(raw + 0x38) = -1;
                 }
-                for (channel = head; channel != 0; channel = (StreamChan *)channel->unkc8) {
-                    channel->flags = 1;
-                    if (CHAN_VOICE(channel) != -1) {
-                        func_19620(CHAN_VOICE(channel));
-                        func_1A10C(CHAN_VOICE(channel));
-                        D_2535C[CHAN_VOICE(channel)].unk1a = 0;
-                        CHAN_VOICE(channel) = -1;
+                for (walk = head; walk != 0; walk = (StreamChan *)walk->unkc8) {
+                    walk->flags = 1;
+                    if (CHAN_VOICE(walk) != -1) {
+                        func_19620(CHAN_VOICE(walk));
+                        func_1A10C(CHAN_VOICE(walk));
+                        D_2535C[CHAN_VOICE(walk)].unk1a = 0;
+                        CHAN_VOICE(walk) = -1;
                     }
                     D_1E390--;
                 }
@@ -12123,7 +12133,7 @@ done:   /* the block-mode path joins here (retail's shared tail) */
    are saved to the record's save area. For an interleaved stream every channel's matching
    buffer is pointed into the data, one after another, each half a buffer further on.
    The saving is written out at both sites, as in retail (unaligned word moves).
-   [not matched: size 1136 (retail 1172), 279 words differ] */
+   [not matched: size 1164 (retail 1172), 215 words differ] */
 #define FILL_EDGE ((EdgeBuffer *)D_1E354)
 #define CHAN_EDGES(c) ((EdgeBuffer *)((u8 *)(c) + 0x10))
 s32 func_13964(s32 offset, u32 size, s32 sectors, s32 source)
@@ -12134,16 +12144,24 @@ s32 func_13964(s32 offset, u32 size, s32 sectors, s32 source)
     s32 which;
     s32 along = 0;
     s32 line, left;
+    u8 **data;
 
     /* The edge-byte save is written out at both sites (retail has it in place and reads
        the buffer record again for every line); the stream's position is recomputed at each
        use. Retail tests the stream's 0x400 flag before the buffer's 0x100 flag, and the
        buffer number in the interleaved case is 0 or 1 (an index), not a byte offset.
-       NOT MATCHED (nineteenth pass): 1136 bytes against 1172. Retail keeps the addresses of
-       D_1E324 and D_1D920 in s3/s2 and `along = 0` is set after the 0x100 test; in the
-       interleaved walk retail forms channel + 0x14 once per channel (in both arms of the
-       first-channel test) and adds the scaled buffer number to it, where this source folds
-       the 0x14 into the store. */
+       NOT MATCHED (nineteenth pass; sixty-seventh pass 279 -> 215 words, 1164 bytes against
+       1172). Sixty-seventh pass: in the interleaved walk the data word is reached through a
+       pointer to the channel's first buffer's data word (`data = (u8 **)(channel + 0x14)`,
+       then `data[which * 11]`), as func_16068's SPU address word; retail keeps that pointer
+       (t4) for the copies and recomputes which * 0x2C there, as here. Left: retail sets the
+       pointer in each arm of the first-channel test (here once before it), keeps the
+       addresses of D_1E324 and D_1D920 in s3/s2 (here the reverse), loads FILLING once
+       into t0 at the top and sets `along = 0` after the 0x100 test; register allocation
+       differs throughout. Tried (sixty-seventh pass): the first channel's word through its
+       own pointer set before the loop (217 words), the copies' data through
+       CHAN_EDGES(channel)[which].data (282), `along = 0` at the start of the interleaved
+       block (258), with the pointer also set in each arm (254). */
     if ((*(s32 *)stream & 0x400) && !(FILLING->flags & 0x100)) {
         memcpy(FILLING->data + offset,
                (u8 *)(CH32(stream, 0x88) + ((CH32(stream, 0x84) - CH32(stream, 0x88)) << 11)),
@@ -12161,19 +12179,21 @@ s32 func_13964(s32 offset, u32 size, s32 sectors, s32 source)
         first = (u8 *)FILLING->stream;
         which = (u8 *)FILLING != first + 0x10;
         for (channel = first; channel != 0; channel = *(u8 **)(channel + 0xC8)) {
+            /* the data word of the channel's first buffer (buffers are 0x2C bytes, 11 words) */
+            data = (u8 **)(channel + 0x14);
             if (channel == first)
-                CHAN_EDGES(channel)[which].data =
+                data[which * 11] =
                     (u8 *)(CH32(channel, 0x88) + ((CH32(channel, 0x84) - CH32(channel, 0x88)) << 11));
             else
-                CHAN_EDGES(channel)[which].data = CHAN_EDGES(first)[which].data + along;
+                data[which * 11] = CHAN_EDGES(first)[which].data + along;
             if (!(FILLING->flags & 0x10)) {
                 left = FILLING->end;
                 for (line = 0; line < 5 && left >= 16; line++, left -= 16)
                     memcpy(CHAN_EDGES(channel)[which].saved + line * 16,
-                           CHAN_EDGES(channel)[which].data + line * 16, 16);
+                           data[which * 11] + line * 16, 16);
                 if ((u32)FILLING->end > 0x20)
                     memcpy(CHAN_EDGES(channel)[which].saved + FILLING->end - 0x20,
-                           CHAN_EDGES(channel)[which].data + FILLING->end - 0x20, 0x20);
+                           data[which * 11] + FILLING->end - 0x20, 0x20);
             }
             along += CHU32(channel, 0x0C) >> 1;
         }

@@ -5556,12 +5556,14 @@ void func_1948C(s32 voice)
     D_1E56C[voice / 24] &= ~(1 << (voice % 24));
 }
 
+/* func_1937C (not written yet) is a void function. Without this prototype the call is an
+   implicit declaration returning int, and then the compiler sets the return value 0 before
+   the last two stores instead of after them (fifty-seventh pass; that was the 7-word
+   difference). */
+void func_1937C(void);
+
 /* @0x7610 snd989_export5: shut the sound system down.
-   NOT MATCHED: 7 words. Retail loads -1 into v0 for the store to D_1D8F8 and sets the return
-   value 0 last; here the return value is set before the stores and -1 goes through v1.
-   Volatile variables, a result variable and other return forms were tried (8 shapes).
-   [not matched: 7 words differ] */
-/* It sets the tick lock's depth to 1 by hand for the duration, without taking the lock. */
+   It sets the tick lock's depth to 1 by hand for the duration, without taking the lock. */
 s32 snd989_export5(void)
 {
     tick_lock_depth = 1;

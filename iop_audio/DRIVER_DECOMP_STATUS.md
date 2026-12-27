@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-22, fifty-sixth pass (USBD 113 -> 114 of 120 matched linked: `func_05070`, from three shared causes (a copy of the length decreased in place by the size tests, AllocSysMemory's calls written out instead of an inline helper, the spilled value stored first); `func_03CD0`'s `inline` withdrawn; no other function closer enough to install; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-sixth pass").
+Last updated: 2026-12-27, fifty-seventh pass (989NOMID 497 -> 498 of 521 matched linked: `snd989_export5`, from a new shared cause (a call to a function with no declaration in scope is an implicit `int` call; declared `void`, the return value's set stays after the last stores); the cause does not reach DBCMAN's two "return set last" near misses, whose callees are all declared; TIMEMANI `AllocHardTimer` unchanged; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-seventh pass").
+Fifty-sixth pass (USBD 113 -> 114 of 120 matched linked: `func_05070`, from three shared causes (a copy of the length decreased in place by the size tests, AllocSysMemory's calls written out instead of an inline helper, the spilled value stored first); `func_03CD0`'s `inline` withdrawn; no other function closer enough to install; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-sixth pass").
 Fifty-fifth pass (MODLOAD 63 -> 64 of 69 matched linked: `func_0173C`, from a new shared cause (a u16 local copy of a u16 field, which gives retail's copy and lets the compiler fold the 6 / 7 pair into one range test); USBD `func_05728` recorded as matching unlinked only with a dead loop, not counted; no other function closer enough to install; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-fifth pass").
 Fifty-fourth pass (CDVDMAN 129 -> 131 of 142, DNAS280 CDVDMAN 136 -> 138 of 150 and MODLOAD 62 -> 63 of 69 matched linked: `sceCdStandby`, `sceCdGetReadPos`, `func_026F0`, from three shared causes (a range test written as two nested ifs; a guard written as the positive condition around the body with one return after it; a failure written as one block with if / else for the error code and one return, success leaving for the shared return); USBD `func_05728` matches in scratch only with a dead loop after the walk (not installed: a decision); MODLOAD `func_0173C` 58 -> 6, CDVDMAN `func_0287C` 33 -> 31, FILEIO `func_00328` to retail's size (22 words) in scratch, not installed; the other twenty-six counts unchanged; no shared tool changed; see "Fifty-fourth pass").
 Fifty-third pass (989NOMID 496 -> 497 of 521 matched linked: `snd_StartMovieSoundEx`, from a goto to the shared tail, a variable of its own for the second voice's id and core / number set again for the last call; 989NOMID `grain40_ADD_REGISTER` 15 -> 13 and `func_0EE48` 28 -> 27 words in scratch, not installed; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-third pass").
@@ -199,7 +200,7 @@ A machine draft is not counted as decompiled anywhere in this file.
 | LIBSD.IRX | 59 (+1 empty stub at 0xa0) | 59, whole file rebuilds byte-identical | 0 | 0 |
 | SDRDRV.IRX | 12 (+1 empty stub at 0x10b0) | 12, whole file rebuilds byte-identical | 0 | 0 |
 | LGAUD.IRX (Logitech USB headset) | 129 | 17 counted (plain C); 59 byte-identical in `run_match.sh`'s linked check, 42 of them only with register pinning or empty asm statements (not counted; forty-second pass) | 70 (`lg_device.c`) | 0 |
-| 989NOMID.IRX (989snd sound engine) | 521 | 497 (86,956 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 24 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
+| 989NOMID.IRX (989snd sound engine) | 521 | 498 (87,192 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 23 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
 
 Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 December): 146 exact functions, 29,492 bytes, no lost matches; unchanged from the eleventh pass. Output kept in `build/iop_audio/scratch/run_match_last.txt` (`rm.sh` reruns it).
 
@@ -264,7 +265,7 @@ Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 Decembe
 - First result: all 413 functions that were exact unlinked are also exact linked (44,536 bytes),
   the whole `.text` equals retail with 68,956 bytes of filler, and 38 strings are equal.
 
-Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 497 matched linked (`nomid989/link989.py`) (86,956 bytes), 24 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
+Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 498 matched linked (`nomid989/link989.py`) (87,192 bytes), 23 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
 - **Every one of the 521 functions is now written by hand** in `iop_audio/nomid989/snd989.c`
   (about 13,000 lines): the RPC side, the tick, block sounds and their grains, LFOs, glides, the
   loader and bank handling, the SPU memory allocator, voices, duckers, reverb, movie audio and the
@@ -449,7 +450,7 @@ Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521
   voice setup out twice, as retail). The block copies in them are `memcpy` with a constant size, which
   the compiler expands in line as `lwl`/`lwr` moves.
 - **Tried and left this stretch** (notes in the source): `grain40_ADD_REGISTER`,
-  `snd989_export58`, `snd989_export5`, `cmd077`, `func_0A0C0`, `func_0EE48`, `func_182CC`,
+  `snd989_export58`, `snd989_export5` (matched in the fifty-seventh pass), `cmd077`, `func_0A0C0`, `func_0EE48`, `func_182CC`,
   `func_142D0` (the last two not worked beyond reading the difference).
 - `snd989_matched_draft.c` is gone: every function it held has been rewritten by hand into `snd989.c`.
 - Copilot's 13 small 989NOMID matches (`leaves.c` / `iop281.c`, linked check) are all functions that
@@ -7259,12 +7260,98 @@ MODLOAD `func_025E8`, `func_02CDC`; FILEIO `func_00744`; LOADCORE `func_00030`,
 - No WSL launch hung this pass. Every job went through `bg.sh` called synchronously.
 - Snapshots: kept `drivers-20261220-1230`, `-1616` (before the first edit) and the newest
   five.
-### Kernel modules summary
+## Fifty-seventh pass (22 December evening, resumed 27 December after the server stop)
+
+State found at the start (`build/iop_drivers/scratch57/v0.log`, 22 December, and again after
+the four-day stop, `scratch57/v1.log`, 27 December): both equal to `scratch56/verify.log`, so
+all twenty-nine handed-over counts were confirmed twice. The runs' `mark_unmatched.py` step
+changed no source of mine (every `.c` / `.h` under `iop_audio/` and the driver folders
+compared equal to the copies taken before each run, `scratch57/pre/src.tar` and `src2.tar`);
+the only files that differed were the network agent's `INET/inet.c` and `PPP/vj.c`. My
+scratch and `tmp/t57` copies were as left; no tracked file of mine had been changed before
+the stop. Snapshots: `drivers-20261222-1726.zip` (before the first edit), `-20261227-0114`
+(before the install). Final rerun: `build/iop_drivers/scratch57/verify.log`.
+
+| Module | Matched linked | Change |
+|---|---|---|
+| 989NOMID | **498 of 521** (was 497; 87,192 of 111,708 code bytes) | `snd989_export5` |
+
+**Shared cause found this pass**
+- **A call to an undeclared function.** `snd989_export5` calls `func_1937C`, which the file
+  never declared, so the call was an implicit declaration returning `int` (a call that sets
+  v0). With `void func_1937C(void);` in scope, the function matches: the return value 0 is
+  then set after the last two stores (`move v0,zero` before `jr ra`) and -1 goes through
+  v0, as in retail. Found by shrinking the preprocessed file: a stand-alone copy of the
+  function with all callees declared `void` gave retail's code; the same copy with any one
+  callee returning `int` (`func_07998` or `func_0A838` tried) gave this compiler's old order
+  (`scratch57/pd/t*.i`, `c5.sh`). Before the change the file had 103 implicit
+  declarations; none is in another unmatched 989NOMID function (`scratch57/pd/impl.txt`),
+  so no other count changes from this. The prototype's type cannot be confirmed by bytes
+  beyond this function (`func_1937C` itself is not written yet; it is only called here).
+- Checked for the driver modules (`scratch57/impl.sh`, IOP GCC 2.8.1 with
+  `-Wimplicit-function-declaration` on all twenty-five sources): implicit calls are only in
+  functions that already match (MC2_S1 `func_01F30`, CDVDFSV `func_00754` / `func_0091C`,
+  CDVDMAN `func_05BF8`). DBCMAN `func_013EC` / `func_0153C` have none: every callee is defined
+  above them with a prototype, so the export5 cause does not explain them. The work order's
+  "one cause for all three" is therefore not confirmed: in DBCMAN (2.8.1) the RTL dumps
+  (`scratch57/rtl/`) show again that the first scheduling pass moves the `v0 = 1` set (a
+  hard-register set) above the two `sh` stores while v1 still holds the compared 1.
+
+**Matched**
+- 989NOMID `snd989_export5` (7 words before; specs `scratch57/e5a`, installed `e5F`): the
+  prototype above. Its old NOT MATCHED comment was replaced by one that says why the
+  prototype is there.
+
+**Tried, not installed (fixed budget; specs in `scratch57/`)**
+- DBCMAN `func_013EC` (`db1`-`db3`): the two stores in a `static inline` helper (void, or
+  returning 1 that is returned); `else return 0` after the stores with `return 1` after the
+  if; the three tests nested with an else return each (204 bytes, 28 words); `if (...)
+  goto ok; return 0; ok:`; `if (...) return 0; else { stores }`; `s16 dep` (216 bytes). All
+  others 8 words, unchanged. `func_0153C` has the same shape and was not retried.
+- TIMEMANI `AllocHardTimer` (`ah1`): `((u32)(t - timers) + 1) << 28` (5 words, unchanged);
+  the loop left by `break` with the found block after it, behind `if (i == 6)` or `if (i <
+  6)` (416 bytes, 89 words).
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed. Now byte-verified: 989NOMID's shut-down export (`snd989_export5`)
+sets the tick lock's depth to 1, stops the system's parts in its order, sets both key-off
+pending words to 0xFFFFFF, switches the four SPU switches 0x1800 / 0x1A00 / 0x1801 / 0x1A01 to 0,
+sets master volume 16 to 0, then sets the depth back to 0 and D_1D8F8 to -1 and returns 0.
+
+### Corrections
+
+- 989NOMID: the readings that `snd989_export5`'s difference "looks like one cause in two
+  compilers" shared with DBCMAN (fifty-sixth pass) and that "no new cause fits" (forty-ninth,
+  fiftieth passes) are withdrawn: its cause was the missing prototype of `func_1937C`.
+
+### Not started this pass
+
+MODLOAD `func_025E8`, `func_02CDC`; FILEIO `func_00744`; LOADCORE `func_00030`,
+`ProbeExecutableObject`, `ApplyElfRelSection`; CDVDMAN `sceCdInit`, `func_076A8`, `sceCdRV`,
+`sceCdDiskReady`, `func_02A54`; 989NOMID's other 22 (`func_0EE48`'s callees were looked at
+for the new cause only: its difference is in the loop's registers).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed. The 989NOMID
+  step of `verify_all.sh` rewrote the 989NOMID row of "Audio modules" (now 498).
+- Source installed (copied to `.new`, then renamed, after the linked check of that exact
+  file, `link989.py`: 498 functions matched linked): `iop_audio/nomid989/snd989.c` (MD5
+  678fd95b6caed4b59dcc0778aef3ca55).
+- Scratch `build/iop_drivers/scratch57/`: the 56th pass helpers pointed at scratch57 /
+  `tmp/t57`, `impl.sh` (new: implicit declarations per driver source), `rtl.sh` / `fx.py`
+  (copies of scratch25's RTL dump helpers), `pd/` (stand-alone ProDG tests: `c5.sh`,
+  `bis.py`, `dd.py`, the `.i` files), the specs named above, `pre/` (sources before each
+  run), logs. `tmp/t57/` deleted at the end.
+- The session's server stopped for four days mid-pass; nothing of mine was lost.
+- Snapshots: kept `drivers-20261220-1230`, `-20261222-1726` (before the first edit) and the
+  newest five.### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch56/verify.log` (none changed in the fifty-sixth pass; MODLOAD last changed in the fifty-fifth).
+Counts are matched linked from `scratch57/verify.log` (none changed in the fifty-sixth or fifty-seventh pass; MODLOAD last changed in the fifty-fifth).
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
@@ -7336,6 +7423,24 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the fifty-seventh pass (`build/iop_drivers/scratch57/verify.log`): 989NOMID
+**498/521**, the twenty-eight others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,
+SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD
+114/120, CDVDFSV 43/47, CDVDMAN 131/142, DNAS280 CDVDMAN 138/150, DNAS280 CDVDFSV 46/50, EESYNC
+4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 20/21, SYSMEM 18/20, TIMEMANI
+29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45, SYSCLIB 41/47, SIFCMD 45/48, FILEIO 50/52,
+LOADCORE 40/54, MODLOAD 64/69, THREADMAN 132/139, LGAUD 17/129 counted). Next:
+1. The fifty-seventh pass's cause where it fits: any near miss whose retail sets a value
+   later than here around a call should have its callees' declarations checked (an
+   undeclared callee is an `int` call; `void` may be what the source had, and the reverse).
+   `-Wimplicit-function-declaration` lists them (`scratch57/impl.sh`, `pd/impl.txt`).
+2. DBCMAN `func_013EC` / `func_0153C`: a cause of its own (2.8.1's first scheduling pass);
+   the forms tried are in the source and in "Fifty-seventh pass".
+3. Not started: MODLOAD `func_025E8` / `func_02CDC`, FILEIO `func_00744`, LOADCORE's three
+   large ones, CDVDMAN `sceCdInit` / `func_076A8` / `sceCdRV` / `sceCdDiskReady` /
+   `func_02A54`, 989NOMID's other 22 (smallest: `func_0A0C0` 6, `grain40_ADD_REGISTER` 15,
+   `snd989_export58` 19, `func_0EE48` 28, `cmd077` 35 words); TIMEMANI `AllocHardTimer`.>>>>
 
 Counts after the fifty-sixth pass (`build/iop_drivers/scratch56/verify.log`): USBD
 **114/120**, the twenty-eight others unchanged (989NOMID 497/521, DBCMAN 74/76, DS2U_S1 47/47,

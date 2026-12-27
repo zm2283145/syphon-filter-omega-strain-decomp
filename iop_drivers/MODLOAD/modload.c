@@ -7,10 +7,10 @@
  *
  * Begun in the thirty-seventh pass; the thirty-eighth wrote everything else except
  * func_01A14 (the loader for access modes 2 and 4, written and matched in the fortieth)
- * and func_02E60 (hand-written assembler: syscall 12). Three functions are
- * written but NOT MATCHED (each says why): func_01188, func_01444, func_02CDC
+ * and func_02E60 (hand-written assembler: syscall 12). Every C function matches
  * (func_01904 was matched in the fortieth, func_026F0 in the fifty-fourth, func_0173C in
- * the fifty-fifth, func_025E8 in the fifty-eighth).
+ * the fifty-fifth, func_025E8 in the fifty-eighth, func_01188, func_01444 and func_02CDC
+ * in the fifty-ninth).
  *
  * Toolchain, found by matching (thirty-seventh pass): IOP GCC 2.8.1 cc1 -O2 -G0 (no
  * -msoft-float) and iop-as -g, as the other Sony kernel modules.
@@ -980,13 +980,13 @@ s32 func_01014(void)
    started (state 1). The state is 2 during the call; afterwards bit 0-1 of the result:
    0 resident (state 3), 2 removable resident (0x13), 1 or 3 the module is taken out again
    (its text filled with 'M' and its data with 0xff when flag 0x40 is set). */
-/* NOT MATCHED (2 words): retail computes the end of the counting loop from p (s0) after
-   p = args, this source from args (s6); a separate end variable changes the loop more. */
+/* Matched in the fifty-ninth pass: one variable, buf, walks the args strings to count
+   them and later the copy (with a pointer of its own for the count, the compiler forms
+   the loop end from args' register, retail from the walk's). */
 s32 func_01188(Module *m, const char *name, s32 arglen, const char *args, s32 *result)
 {
     s32 state;
     void *gp;
-    const char *p;
     char *buf;
     char **argv;
     s32 argc;
@@ -995,10 +995,10 @@ s32 func_01188(Module *m, const char *name, s32 arglen, const char *args, s32 *r
     asm volatile ("move %0, $gp" : "=r"(gp));
     if ((m->newflags & 0xf) != 1)
         return -206;
-    p = args;
+    buf = (char *)args;
     argc = 1;
-    while (p < args + arglen) {
-        p += strlen(p) + 1;
+    while (buf < args + arglen) {
+        buf += strlen(buf) + 1;
         argc++;
     }
     buf = __builtin_alloca(arglen + strlen(name) + 1);
@@ -1054,14 +1054,13 @@ s32 func_01188(Module *m, const char *name, s32 arglen, const char *args, s32 *r
    itself. State 4 (other) or 5 (self) during the call; afterwards bit 0-1 of the result:
    1 stopped (state 6 or 7), 0 still running (state 3, -209), 2 or 3 removable resident
    (0x13, -209). */
-/* NOT MATCHED (12 words; was 14): command and args swap registers (retail s7 / s6); the
-   rest is retail's since "p = args" is written before the -209 test (forty-first pass).
-   Tried without a change of the swap: the two "command == 4 ?" choices as if / else
-   (worse), "arglen + args", the -209 test as two ifs, the argument count as a for. */
+/* Matched in the fifty-ninth pass: as in func_01188, one variable, buf, walks the args
+   strings to count them and later the copy, set after the -209 test. (With a pointer of
+   its own set before the test: 12 words, command and args in each other's registers;
+   buf set before the test: 12; buf after it with a copy of command: 4.) */
 s32 func_01444(Module *m, s32 command, s32 caller, s32 arglen, const char *args, s32 *result)
 {
     void *gp;
-    const char *p;
     char *buf;
     char **argv;
     s32 argc;
@@ -1081,12 +1080,12 @@ s32 func_01444(Module *m, s32 command, s32 caller, s32 arglen, const char *args,
     }
     if ((m->newflags & 0x10) == 0)
         return -211;
-    p = args;
     if (command == 4 && caller == m->id)
         return -209;
+    buf = (char *)args;
     argc = 1;
-    while (p < args + arglen) {
-        p += strlen(p) + 1;
+    while (buf < args + arglen) {
+        buf += strlen(buf) + 1;
         argc++;
     }
     buf = __builtin_alloca(arglen + 1);
@@ -1833,8 +1832,6 @@ void func_02BE0(const char *msg, u32 flags, s32 mode)
    control from 0xbfc02010 / 0xbfc02014 (the first of each pair for a processor revision
    below 16 or when bit 3 of 0xbf801450 is set), then finds "IOPBOOT" in the ROM directory
    and calls it with (memory size in MB, flags, command line copied to 0x480 or 0, 0). */
-/* NOT MATCHED (one word): retail has a nop after mfc0 that this asm statement does not
-   produce (SIFMAN's and TIMEMANI's same statement match where retail has none). */
 void func_02CDC(const char *cmdline, u32 flags)
 {
     char name[12];
@@ -1844,8 +1841,13 @@ void func_02CDC(const char *cmdline, u32 flags)
     void (*boot)(u32, u32, char *, u32);
 
     func_02BE0(" ReBootStart:di: Terminate resident Libraries\n", flags, 0);
-    /* the processor revision (COP0 register 15) */
-    asm volatile ("mfc0 %0, $15" : "=r"(prid));
+    /* the processor revision (COP0 register 15). mfc0 cannot be written in C. The nop
+       after it is in retail; the assembler would not add it here, because the next
+       instruction does not use the register (SIFMAN's and TIMEMANI's same statement
+       match without one, where retail has none). It is the usual hazard nop after a
+       coprocessor-0 read; the bytes cannot show whether retail's source spelled it in
+       the asm statement like this or through a macro. */
+    asm volatile ("mfc0 %0, $15\n\tnop" : "=r"(prid));
     if ((flags & 1) == 0) {
         if (prid < 16 || (*(volatile u32 *)0xbf801450 & 8))
             p = (u32 *)rom[2];

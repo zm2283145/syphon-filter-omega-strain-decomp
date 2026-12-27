@@ -2975,9 +2975,11 @@ int raw_info(struct raw_sock *s, struct inet_info *info)
     return 1;
 }
 
-/* NOT MATCHED: 6 words differ, only the order of two prologue instructions: retail saves s2
- * and copies len (a3) into it first, here that pair comes third (u32 / int len, int / void
- * ptr, u32 code and declaration orders tried). Everything after the prologue is identical. */
+/* NOT MATCHED: 4 words differ (thirty-seventh network pass; was 6), only the prologue order:
+ * retail copies len (a3) into s2, then s (a0) into s0, then ptr (a2) into s3; here s comes
+ * first. The record pointer as a pointer of its own (p = ptr, one 0x4c-byte record per step) puts ptr's
+ * copy last as in retail (6 -> 4; the same cause in udp_control and tcp_control). Earlier:
+ * u32 / int len, int / void ptr, u32 code and declaration orders. */
 /* @0x0ba50 raw_control: sceInetControl on a raw socket. GET_INFO (1): this socket, or with
  * s == 0 every raw socket (0x4c bytes each; returns the count); GET_RCVBUF (14, len 4) and
  * SET_RCVBUF (15, only before the open: -513; negative: -512; len not checked); the send
@@ -2985,6 +2987,7 @@ int raw_info(struct raw_sock *s, struct inet_info *info)
 int raw_control(struct raw_sock *s, int code, void *ptr, int len)
 {
     int n, v;
+    struct inet_info *p = ptr;
 
     /* Two tests: `code == 12 || code == 13` becomes one range test, a switch a jump table. */
     if (code == 12)
@@ -2994,13 +2997,13 @@ int raw_control(struct raw_sock *s, int code, void *ptr, int len)
     if (code == 14) {
         if (len != sizeof(int))
             return -512;
-        *(int *)ptr = s->rcv_hiwat;
+        *(int *)p = s->rcv_hiwat;
         return 0;
     }
     if (code == 15) {
         if (s->state != 0)
             return -513;
-        n = *(int *)ptr;            /* n, not a variable of its own: decided by the bytes */
+        n = *(int *)p;            /* n, not a variable of its own: decided by the bytes */
         if (n < 0)
             return -512;
         s->rcv_hiwat = n;
@@ -3011,17 +3014,17 @@ int raw_control(struct raw_sock *s, int code, void *ptr, int len)
     if (s != 0) {
         if (len < sizeof(struct inet_info))
             return -512;
-        return raw_info(s, ptr);
+        return raw_info(s, p);
     }
     n = 0;
     for (s = raw_head; s != 0; s = s->next) {
         if (len < sizeof(struct inet_info))
             return -512;
-        v = raw_info(s, ptr);
+        v = raw_info(s, p);
         if (v < 0)
             return v;
         n++;
-        ptr = (u8 *)ptr + 0x4c;
+        p++;
         len -= 0x4c;
     }
     return n;
@@ -6818,8 +6821,11 @@ out:
     return ret;
 }
 
-/* NOT MATCHED: 7 words differ: retail's prologue saves s1 (len) first, and the second
- * SET_FLAGS test reloads *ptr through the incoming a2 rather than s2. */
+/* NOT MATCHED: 4 words differ (thirty-seventh network pass; was 7), the prologue order only:
+ * retail copies len (a3, s1), then tp (a0, s0), then ptr (a2, s2); here tp comes first. A copy
+ * p of ptr used for GET_INFO (the one record and the walk) gives retail's reads of *ptr through
+ * the incoming a2 (the earlier codes use ptr, the copy is made after them): 7 -> 4; the copy
+ * used for the walk only 5, a u8 copy stepped by 0x4c 4. */
 /* @0x16b0c tcp_control: sceInetControl for TCP sockets (codes as in Sony's inet.h). 2
  * GET_FLAGS: only the no-delay bit (sic: URPRFC is not reported); 3 SET_FLAGS: bit 0
  * (sceINETC_FLAGS_NODELAY) = flag 0x40000 (Nagle off), bit 1 (URPRFC) = flag 0x80000 (the
@@ -6831,6 +6837,7 @@ out:
 int tcp_control(struct tcb *tp, int code, int *ptr, int len)
 {
     int n;
+    int *p = ptr;
 
     if (code == 2) {
         if (len != 4)
@@ -6896,7 +6903,7 @@ int tcp_control(struct tcb *tp, int code, int *ptr, int len)
     if (tp != 0) {
         if ((u32)len < 0x4c)
             return -512;
-        return tcp_info(tp, (struct inet_info *)ptr);
+        return tcp_info(tp, (struct inet_info *)p);
     }
     n = 0;
     for (tp = tcb_head; tp != 0; tp = tp->next) {
@@ -6904,10 +6911,10 @@ int tcp_control(struct tcb *tp, int code, int *ptr, int len)
 
         if (len <= 0)
             return -512;
-        r = tcp_info(tp, (struct inet_info *)ptr);
+        r = tcp_info(tp, (struct inet_info *)p);
         if (r < 0)
             return r;
-        ptr += 0x4c / 4;
+        p += 0x4c / 4;
         len -= 0x4c;
         n++;
     }
@@ -8220,27 +8227,31 @@ int raw_control(struct raw_sock *s, int code, void *ptr, int len);
 int udp_control(struct udp_sock *u, int code, void *ptr, int len);
 int tcp_control(struct tcb *tp, int code, int *ptr, int len);
 
-/* NOT MATCHED: 15 words differ: the prologue order (retail copies len into s1 first, the
- * pattern of raw_control and udp_control) and where "total += n" before the last call is
- * scheduled. Name and reading are this pass's. */
+/* NOT MATCHED: 11 words differ (thirty-seventh network pass; was 15): the prologue is now
+ * retail's (ptr's walk in a copy p of its own, made after the argument test reads ptr: retail
+ * copies len into s1 first); left: retail adds the UDP count into total in place (s2, in the
+ * branch delay slot after the UDP test), here the sum goes into s0 in the last call's delay
+ * slot. Tried: p tested too 11, p assigned after the test 28, total += n after the raw call 18,
+ * the UDP call and test as two statements 11. Name and reading are the twenty-first pass's. */
 /* @0x0fcdc info_all: sceInetControl's GET_INFO (code 1) with cid 0: one 0x4c-byte
  * sceInetInfo record for every TCP, then every UDP, then every raw socket; returns the
  * number of records or the first error. */
 int info_all(char *ptr, int len)
 {
     int n, total;
+    char *p = ptr;
 
     if (len < 0 || ptr == 0)
         return -512;
-    if ((n = tcp_control(0, 1, (int *)ptr, len)) < 0)
+    if ((n = tcp_control(0, 1, (int *)p, len)) < 0)
         return n;
     total = n;
-    ptr += n * 0x4c;
+    p += n * 0x4c;
     len -= n * 0x4c;
-    if ((n = udp_control(0, 1, ptr, len)) < 0)
+    if ((n = udp_control(0, 1, p, len)) < 0)
         return n;
     total += n;
-    if ((n = raw_control(0, 1, ptr + n * 0x4c, len - n * 0x4c)) < 0)
+    if ((n = raw_control(0, 1, p + n * 0x4c, len - n * 0x4c)) < 0)
         return n;
     return total + n;
 }
@@ -10160,8 +10171,12 @@ int udp_info(struct udp_sock *u, struct inet_info *info)
     return 1;
 }
 
-/* NOT MATCHED: 7 words differ, only the prologue order: retail copies len (a3) into s2
- * before u (a0) into s0, as in raw_control (a K&R definition and `register len` tried). */
+/* NOT MATCHED: 5 words differ (thirty-seventh network pass; was 7), only the prologue order:
+ * retail copies code, len (a3, s2), u (a0, s0), then ptr (a2, s3); here u comes before len.
+ * The record pointer p = ptr gave 7 -> 5 (as raw_control). Tried this pass: p declared before n
+ * and v, or assigned as a statement 5; a copy of len as well 7; a copy of u (s = u, the walk
+ * through s) 81; a separate walk variable 18; a switch on code 79 (one range test). Earlier:
+ * a K&R definition and `register len`. */
 /* @0x18f08 udp_control: sceInetControl on a UDP socket. GET_INFO (1): this socket, or with
  * u == 0 every UDP socket (returns the count; RETAIL SLIP: for the list only len > 0 is
  * checked before each 0x4c-byte record); GET_RCVBUF (14, len 4); SET_RCVBUF (15) only while
@@ -10170,6 +10185,7 @@ int udp_info(struct udp_sock *u, struct inet_info *info)
 int udp_control(struct udp_sock *u, int code, void *ptr, int len)
 {
     int n, v;
+    struct inet_info *p = ptr;
 
     /* Two tests: `code == 12 || code == 13` becomes one range test. */
     if (code == 12)
@@ -10179,13 +10195,13 @@ int udp_control(struct udp_sock *u, int code, void *ptr, int len)
     if (code == 14) {
         if (len != sizeof(int))
             return -512;
-        *(int *)ptr = u->rcv_hiwat;
+        *(int *)p = u->rcv_hiwat;
         return 0;
     }
     if (code == 15) {
         if (u->state != 1)
             return -513;
-        n = *(int *)ptr;
+        n = *(int *)p;
         if (n < 0)
             return -512;
         u->rcv_hiwat = n;
@@ -10194,22 +10210,22 @@ int udp_control(struct udp_sock *u, int code, void *ptr, int len)
     if (code != 1) {
         if (u == 0)
             return -512;
-        return mopt_control(&u->mopt.memb, &u->mopt, code, ptr, len);
+        return mopt_control(&u->mopt.memb, &u->mopt, code, p, len);
     }
     if (u != 0) {
         if (len < sizeof(struct inet_info))
             return -512;
-        return udp_info(u, ptr);
+        return udp_info(u, p);
     }
     n = 0;
     for (u = udp_head; u != 0; u = u->next) {
         if (len <= 0)
             return -512;
-        v = udp_info(u, ptr);
+        v = udp_info(u, p);
         if (v < 0)
             return v;
         n++;
-        ptr = (u8 *)ptr + 0x4c;
+        p++;
         len -= 0x4c;
     }
     return n;

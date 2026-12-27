@@ -5814,17 +5814,18 @@ void snd_UnloadBank(Bank *bank)
    same for every block inside a container ("MMID", count in byte 7, pointers from +0x10),
    then take it off the first_block list. D_1D9B0 is set while inside a container so the inner
    calls skip func_0A250.
-   NOT MATCHED: retail loads block->next after the walk loop; written `walk->next =
-   block->next` this compiler moves the load in front of the loop (4 bytes shorter, 16
-   words; 4 shapes tried earlier, in the seventeenth pass a guarded do-while, an empty
-   `for`, `while (1)` with a break). Forty-ninth pass: the unlink written through the walker
-   (`walk->next = walk->next->next`, the same value: the loop ends when walk->next is the
-   block) keeps the load after the loop and gives retail's size and layout; 6 words left:
-   retail walks in a1 (here a0) and loads the next pointer from the block's own register
-   (s2), here from the walker's loaded next. Tried for those: the walker as a block local,
-   declared first, the guarded do-while (6 each), a goto loop (244 bytes), the unlink
-   through `container` (30 words).
-   [not matched: 6 words differ] */
+   Matched in the sixty-second pass: after the walk, the unlink is guarded by a test of
+   walk->next against the block (`if (walk->next == block) walk->next = block->next;`).
+   The loop only ends when that holds, so the compiler drops the test, but reading the
+   field again in the test lets it use the block's own register (retail's s2) for the next
+   pointer and keeps the load after the loop (retail's a1 walker). The bytes cannot show
+   whether the source had this test or another form that expands the same way. Before:
+   `walk->next = block->next` moved the load in front of the loop (16 words); through the
+   walker, `walk->next = walk->next->next` (forty-ninth pass), 6 words (the walker's
+   register and the next pointer from the walker's loaded next); the walker as a block
+   local, declared first, a guarded do-while, an empty `for`, `while (1)` with a break, a
+   goto loop, the unlink through `container`, first_block read once into the walker, the
+   loop's next pointer in its own variable: 6-30 words. */
 extern s32 D_1D9B0;
 typedef struct { u32 magic; u8 unk04[3]; s8 count; u8 unk08[8]; s32 blocks[1]; } Container;
 
@@ -5849,7 +5850,8 @@ void func_0A0C0(Rec994 *block)
             walk = first_block;
             while (walk->next != block)
                 walk = walk->next;
-            walk->next = walk->next->next;
+            if (walk->next == block)
+                walk->next = block->next;
         }
     }
 }

@@ -6,10 +6,11 @@
  *
  * Begun in the thirty-seventh pass (the state accessors, the ready-queue insert, the list
  * helpers, the heap wrappers, the -1 stubs); the thirty-ninth pass wrote the rest: every
- * function except the three hand-written assembler routines below is C. Seven are written
- * but NOT MATCHED, each with its difference: SetEventFlag, iSetEventFlag,
- * GetThreadStackFreeSize, ipAllocateVpl, func_05A8C, func_064D8, func_06514 (func_058A0
- * and func_0583C were matched in the fortieth pass).
+ * function except the three hand-written assembler routines below is C. Of the C
+ * functions four are still NOT MATCHED, each with its difference: SetEventFlag,
+ * GetThreadStackFreeSize, func_064D8, func_06514 (func_058A0 and func_0583C were matched
+ * in the fortieth pass, iSetEventFlag in the forty-first, ipAllocateVpl in the fiftieth,
+ * func_05A8C in the fifty-first; this list said seven until the sixty-second pass).
  *
  * Toolchain, found by matching (thirty-seventh pass): IOP GCC 2.8.1 cc1 -O2 -G0 (no
  * -msoft-float) and iop-as -g, as the other Sony kernel modules.

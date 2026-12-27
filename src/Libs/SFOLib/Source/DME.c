@@ -1465,6 +1465,7 @@ typedef struct NetHostGameCfg {
     int unk18;
     int port;
     DmeSessionCfg sess;
+    int unk74; /* +0x74: last word of the config, after the 0x54-byte session block */
 } NetHostGameCfg;
 unsigned int D_00494180[2] = { 0x4, 0x0 }; /* game port */
 #if 0 /* merge_units */

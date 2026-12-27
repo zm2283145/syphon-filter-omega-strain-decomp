@@ -392,12 +392,14 @@ extern int rt_udp_buffer_data_for_send(RtPeer_s_307A20 *e, RtHdr *hdr, void *bod
 extern void rt_udp_send_messages(RtUdp_s_307A20 *r, RtPeer_s_307A20 *e);
 extern void *rt_list_buf_get_next(void *pkt);
 extern int rt_udp_append_data_to_packet(RtUdp_s_307A20 *r, RtPeer_s_307A20 *e, int flags, void *pkt, void *data, int len);
-extern int rt_udp_get_send_header(void *pkt, unsigned char *st);
+/* The 12-byte send record rt_udp_get_send_header copies out of a queued packet; byte 0 is its state. */
+typedef struct ScfAddr12 { unsigned char b[12]; } ScfAddr12;
+extern int rt_udp_get_send_header(void *pkt, ScfAddr12 *st);
 extern int rt_udp_get_packet_header(void *pkt, RtHdr *hdr);
 int rt_udp_send(RtUdp_s_307A20 *r, unsigned int idx, unsigned char flags, void *data, unsigned int len)
 {
     RtHdr h;
-    unsigned char st[4];
+    ScfAddr12 st;
     void *p;
     void *found = 0;
     RtPeer_s_307A20 *e;
@@ -410,7 +412,7 @@ int rt_udp_send(RtUdp_s_307A20 *r, unsigned int idx, unsigned char flags, void *
     if (data == 0 || len == 0 || r->f38 < len) return 1;
     if (rt_list_buf_get_head(e->q1C, &p) != 0) return 10;
     while (p != 0 && !(unsigned char)(flags & 1) && r->f3C != 0) {
-        if (rt_udp_get_send_header(p, st) != 0 || rt_udp_get_packet_header(p, &h) != 0 || st[0] != 0) { p = rt_list_buf_get_next(p); continue; }
+        if (rt_udp_get_send_header(p, &st) != 0 || rt_udp_get_packet_header(p, &h) != 0 || st.b[0] != 0) { p = rt_list_buf_get_next(p); continue; }
         {
             if (found != 0 && (flags & 2)) {
                 found = (h.flags & 2) ? 0 : found;

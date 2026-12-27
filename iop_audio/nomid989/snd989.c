@@ -9673,18 +9673,25 @@ failed:
    - Rear half: the table is read mirrored (left and right swapped). In stereo mode (2)
      nothing is inverted. Otherwise one side is inverted: the side that already was, or, if
      neither or both were, the quieter side.
-   NOT MATCHED: same size as retail; the table lookups, the scaling and the stores are
-   retail's. Settled while trying: the pan angle itself becomes the table index (`pan =
-   index`); the table is an array of two-member records indexed directly; the old volumes
-   are re-read from out[0] and out[1] at every test (no locals); "both negative" and
-   "exactly one negative" are two separate ifs, not if / else if; each of the four
-   multiplications by the sign divides again (retail has the divide-by-zero trap twice per
-   side). Still different: in the front half retail tests out[0] once with a branch and
-   re-tests it from the 16-bit copy it kept, where this compiler orders the three tests
-   differently; in the back half retail keeps a 16-bit copy of out[0] and tests it again
-   after the out[1] test, this compiler does not keep the copy. Tried four ways of writing
-   the "exactly one negative" condition.
-   [not matched: 111 words differ] */
+   NOT MATCHED: the table lookups, the scaling and the stores are retail's. Settled while
+   trying: the pan angle itself becomes the table index (`pan = index`); the table is an
+   array of two-member records indexed directly; the old volumes are re-read from out[0]
+   and out[1] at every test (no locals); "both negative" and "exactly one negative" are two
+   separate ifs, not if / else if; each of the four multiplications by the sign divides
+   again (retail has the divide-by-zero trap twice per side).
+   Sixty-fourth pass (111 -> 44 words, rewritten from retail's listing): the louder side is
+   found as `ABS(out[0]) > ABS(out[1])` (out[0]'s absolute value first; the old
+   `ABS(out[1]) < ABS(out[0])` gives the registers swapped), the "exactly one negative"
+   test as `(out[0] >= 0 && out[1] < 0) || (out[0] < 0 && out[1] >= 0)`, and the back half
+   as `if (out[0] < 0 || out[1] < 0) { ... } else` with the quieter-side choice last.
+   Still different (one cause, the same in func_1A560 and func_1A884): retail tests out[0]
+   a second time from the 16-bit copy it kept (front half: after the "both negative" block;
+   back half: after the out[1] test), where this compiler knows the sign already and jumps
+   past the test. Forms tried this pass (words): the back half as an else-if chain 47,
+   with the out[0] >= 0 test first 47, as one condition for "negate right" 49, with a flag
+   for the side 42 / 41 (a flag retail does not set); the "exactly one" test in five other
+   orders 101-106 and as `?:` 47, as `(a < 0) != (b < 0)` 111; out[0] in an s16 local 111.
+   [not matched: size 680 (retail 692), 44 words differ] */
 typedef struct { s16 left; s16 right; } PanEntry;
 #define PAN_TABLE ((PanEntry *)D_1DEC0)
 
@@ -9697,6 +9704,7 @@ void func_1ABD4(s32 volume, s32 pan, s16 *out)
     extern PanEntry D_1DEC0_p[180];   /* @0x1dec0 D_1DEC0_p */
 #define TL(i) D_1DEC0_p[i].left
 #define TR(i) D_1DEC0_p[i].right
+#define ABS(x) ((x) < 0 ? -(x) : (x))
 
     if (playback_mode == 1) {
         out[0] = level;
@@ -9719,39 +9727,36 @@ void func_1ABD4(s32 volume, s32 pan, s16 *out)
             left = -left;
             right = -right;
         }
-        if ((out[0] < 0 && out[1] >= 0) || (out[1] < 0 && out[0] >= 0)) {
-#define ABS(x) ((x) < 0 ? -(x) : (x))
-            if (ABS(out[1]) < ABS(out[0])) {
+        if ((out[0] >= 0 && out[1] < 0) || (out[0] < 0 && out[1] >= 0)) {
+            if (ABS(out[0]) > ABS(out[1])) {
                 left *= out[0] / ABS(out[0]);
                 right *= out[0] / ABS(out[0]);
             } else {
                 left *= out[1] / ABS(out[1]);
                 right *= out[1] / ABS(out[1]);
             }
-#undef ABS
         }
     } else {
         pan -= 180;
         right = (level * TL(pan)) / 16383;
         left = (level * TR(pan)) / 16383;
         if (playback_mode != 2) {
-            if (out[0] >= 0 && out[1] >= 0) {
-                if (right < left)
+            if (out[0] < 0 || out[1] < 0) {
+                if (out[0] >= 0)
+                    right = -right;
+                else if (out[1] >= 0)
+                    left = -left;
+                else if (left < right)
                     right = -right;
                 else
                     left = -left;
-            } else if (out[0] >= 0) {
+            } else if (right < left)
                 right = -right;
-            } else if (out[1] < 0) {
-                if (left < right)
-                    right = -right;
-                else
-                    left = -left;
-            } else {
+            else
                 left = -left;
-            }
         }
     }
+#undef ABS
     out[0] = left;
     out[1] = right;
 #undef TL
@@ -9927,6 +9932,10 @@ void func_134AC(void)
         func_0A330(0, D_1E328);
 }
 
+typedef struct QueuedPart { s32 flags; s32 location; s32 length; s8 volume; s8 channel; s16 pan; struct QueuedPart *next; } QueuedPart;
+#define HANDLER_NEXT_UP(h) (*(StreamChan **)((u8 *)(h) + 0x4C))
+#define HANDLER_PARTS(h)   (*(QueuedPart **)((u8 *)(h) + 0x50))
+
 /* @0x10d7c func_10D7C: start loading a stream sound's next queued part (the list at +0x50)
    so it can follow the one playing; does nothing if a next-up stream (+0x4c) already exists.
    Channels are claimed as for the playing stream (two when the playing stream has two
@@ -9934,46 +9943,66 @@ void func_134AC(void)
    become channel flags 0x100 and 0x400, its location and length go to func_1106C, and its
    channel number (and, for handler flag 0x10, volume and pan) is copied. The first channel's
    first buffer is queued for the reader.
-   [not matched: size 548 (retail 752), 132 words differ] */
-typedef struct QueuedPart { s32 flags; s32 location; s32 length; s8 volume; s8 channel; s16 pan; struct QueuedPart *next; } QueuedPart;
-#define HANDLER_NEXT_UP(h) (*(StreamChan **)((u8 *)(h) + 0x4C))
-#define HANDLER_PARTS(h)   (*(QueuedPart **)((u8 *)(h) + 0x50))
-
+   NOT MATCHED (sixty-fourth pass, rewritten from retail's listing; was 132 words and 204
+   bytes short): retail has no loop over the channels: the block for the first channel is
+   written out, and the same block again for the second under `if (stereo)`; the queued part
+   is read again through the handler at every use (no `part` local); the two channels are
+   two locals whose addresses are passed (an array gave a base register). Left: the last
+   three statements, where retail loads D_1E368 before storing the next-up pointer and puts
+   the store in SignalSema's delay slot; this compiler stores first (one word longer, 756
+   bytes against 752). Tried: the store through a `void *` and a `u32` lvalue (no change).
+   [not matched: size 756 (retail 752), 15 words differ] */
 void func_10D7C(SoundHandler *handler, s32 flags)
 {
-    StreamChan *channel[2];
+    StreamChan *ch0;
+    StreamChan *ch1;
     StreamChan *playing;
-    QueuedPart *part;
-    s32 stereo = 0;
-    s32 i;
+    s32 stereo;
 
-    channel[0] = 0;
-    channel[1] = 0;
+    ch0 = 0;
+    ch1 = 0;
     if (HANDLER_NEXT_UP(handler) != 0 || HANDLER_PARTS(handler) == 0)
         return;
+    stereo = 0;
     playing = (StreamChan *)handler->sound;
-    if (func_17748(playing) == 2)
-        stereo = (CH32(playing, 0x10) & 0x100) == 0;
-    if (func_10350(&channel[0], &channel[1], stereo, CH32(playing, 0x10) & 0x100, handler->unk17) == 0)
+    if (func_17748(playing) == 2) {
+        /* the bit in a variable of its own: tested in place, `(x & 0x100) == 0` is
+           compiled as a shift and xor where retail has `andi` / `sltiu` */
+        s32 mode = CH32(playing, 0x10) & 0x100;
+        stereo = mode == 0;
+    }
+    if (func_10350(&ch0, &ch1, stereo, CH32(playing, 0x10) & 0x100, handler->unk17) == 0)
         return;
-    for (i = 0; i < (stereo ? 2 : 1); i++) {
-        part = HANDLER_PARTS(handler);
-        channel[i]->flags |= 0x10;
-        if (part->flags & 2)
-            channel[i]->flags |= 0x100;
-        if (part->flags & 4)
-            channel[i]->flags |= 0x400;
-        func_1106C(handler, channel[i], part->location, part->length, 1, flags);
-        ((u8 *)channel[i])[0xC5] = HANDLER_PARTS(handler)->channel;
+    ch0->flags |= 0x10;
+    if (HANDLER_PARTS(handler)->flags & 2)
+        ch0->flags |= 0x100;
+    if (HANDLER_PARTS(handler)->flags & 4)
+        ch0->flags |= 0x400;
+    func_1106C(handler, ch0, HANDLER_PARTS(handler)->location, HANDLER_PARTS(handler)->length, 1, flags);
+    ((u8 *)ch0)[0xC5] = HANDLER_PARTS(handler)->channel;
+    if (handler->flags16 & 0x10) {
+        ((u8 *)ch0)[0xC4] = HANDLER_PARTS(handler)->volume;
+        *(s16 *)((u8 *)ch0 + 0xC6) = HANDLER_PARTS(handler)->pan;
+    }
+    HANDLER_PARTS(handler)->flags = 0;
+    HANDLER_PARTS(handler) = HANDLER_PARTS(handler)->next;
+    if (stereo) {
+        ch1->flags |= 0x10;
+        if (HANDLER_PARTS(handler)->flags & 2)
+            ch1->flags |= 0x100;
+        if (HANDLER_PARTS(handler)->flags & 4)
+            ch1->flags |= 0x400;
+        func_1106C(handler, ch1, HANDLER_PARTS(handler)->location, HANDLER_PARTS(handler)->length, 1, flags);
+        ((u8 *)ch1)[0xC5] = HANDLER_PARTS(handler)->channel;
         if (handler->flags16 & 0x10) {
-            ((u8 *)channel[i])[0xC4] = HANDLER_PARTS(handler)->volume;
-            *(s16 *)((u8 *)channel[i] + 0xC6) = HANDLER_PARTS(handler)->pan;
+            ((u8 *)ch1)[0xC4] = HANDLER_PARTS(handler)->volume;
+            *(s16 *)((u8 *)ch1 + 0xC6) = HANDLER_PARTS(handler)->pan;
         }
         HANDLER_PARTS(handler)->flags = 0;
         HANDLER_PARTS(handler) = HANDLER_PARTS(handler)->next;
     }
-    func_16E44((u8 *)channel[0] + 0x10);
-    HANDLER_NEXT_UP(handler) = channel[0];
+    func_16E44((u8 *)ch0 + 0x10);
+    HANDLER_NEXT_UP(handler) = ch0;
     SignalSema(D_1E368);
 }
 
@@ -10307,22 +10336,32 @@ void func_12B18(void)
 #undef D_1E358_v
 }
 
+#define PAN_TABLE_CHOSEN ((PanEntry *)D_1DBEC)
+
 /* @0x1a560 func_1A560: left and right levels for a voice from three volumes (sound 0..127,
    tone 0..127 and group-independent master 0..127, multiplied) and three pan angles (added).
    The pan law is the one in func_1ABD4, including the meaning of negative (phase-inverted)
    levels already in `out`, but with the pan table chosen through export 92 (D_1DBEC).
    A total volume of 0 gives 0, 0.
-   [not matched: size 772 (retail 804), 188 words differ] */
-#define PAN_TABLE_CHOSEN ((PanEntry *)D_1DBEC)
-
-void func_1A560(s32 volume, s32 pan, s16 tone_volume, s16 tone_pan, s32 master_volume, s32 master_pan, s16 *out)
+   NOT MATCHED (sixty-fourth pass, rewritten from retail's listing; was 188 words): the
+   level is one variable scaled in three statements (written as one expression the
+   compiler multiplies master_volume by 0x102 first); tone volume and pan are whole words
+   (as s16 parameters they are sign-extended here, retail does not); the pan law is written
+   as in func_1ABD4 (retail's code from the table lookup on is the same, word for word,
+   as func_1ABD4's). Left: as func_1ABD4 (the re-test of out[0] from a 16-bit copy), and
+   the table pointer's register (retail reuses a0 that held its high half).
+   [not matched: size 792 (retail 804), 52 words differ] */
+void func_1A560(s32 volume, s32 pan, s32 tone_volume, s32 tone_pan, s32 master_volume, s32 master_pan, s16 *out)
 {
-    s32 level = (((volume * 0x102 * master_volume) / 127) * tone_volume) / 127;
+    s32 level = volume * 0x102;
     s32 index;
     s32 left;
     s32 right;
-    s32 sign;
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+#define TBL PAN_TABLE_CHOSEN
 
+    level = (level * master_volume) / 127;
+    level = (level * tone_volume) / 127;
     if (level == 0) {
         out[0] = 0;
         out[1] = 0;
@@ -10342,48 +10381,47 @@ void func_1A560(s32 volume, s32 pan, s16 tone_volume, s16 tone_pan, s32 master_v
         index = pan + 90;
     else
         index = pan - 270;
-    if (index < 180) {
-        left = (level * PAN_TABLE_CHOSEN[index].left) / 16383;
-        right = (level * PAN_TABLE_CHOSEN[index].right) / 16383;
+    pan = index;
+    if (pan < 180) {
+        left = (level * TBL[pan].left) / 16383;
+        right = (level * TBL[pan].right) / 16383;
         if (out[0] < 0 && out[1] < 0) {
             left = -left;
             right = -right;
-        } else if ((out[0] < 0) != (out[1] < 0)) {
-            s32 old_left = out[0];
-            s32 old_right = out[1];
-            s32 abs_left = old_left < 0 ? -old_left : old_left;
-            s32 abs_right = old_right < 0 ? -old_right : old_right;
-            if (abs_right < abs_left)
-                sign = old_left / abs_left;
-            else
-                sign = old_right / abs_right;
-            left *= sign;
-            right *= sign;
+        }
+        if ((out[0] < 0 && out[1] >= 0) || (out[0] >= 0 && out[1] < 0)) {
+            if (ABS(out[0]) > ABS(out[1])) {
+                left *= out[0] / ABS(out[0]);
+                right *= out[0] / ABS(out[0]);
+            } else {
+                left *= out[1] / ABS(out[1]);
+                right *= out[1] / ABS(out[1]);
+            }
         }
     } else {
-        index -= 180;
-        right = (level * PAN_TABLE_CHOSEN[index].left) / 16383;
-        left = (level * PAN_TABLE_CHOSEN[index].right) / 16383;
+        pan -= 180;
+        right = (level * TBL[pan].left) / 16383;
+        left = (level * TBL[pan].right) / 16383;
         if (playback_mode != 2) {
-            if (out[0] >= 0 && out[1] >= 0) {
-                if (right < left)
+            if (out[0] < 0 || out[1] < 0) {
+                if (out[0] >= 0)
+                    right = -right;
+                else if (out[1] >= 0)
+                    left = -left;
+                else if (left < right)
                     right = -right;
                 else
                     left = -left;
-            } else if (out[0] >= 0) {
+            } else if (right < left)
                 right = -right;
-            } else if (out[1] < 0) {
-                if (left < right)
-                    right = -right;
-                else
-                    left = -left;
-            } else {
+            else
                 left = -left;
-            }
         }
     }
     out[0] = left;
     out[1] = right;
+#undef ABS
+#undef TBL
 }
 
 /* @0x15d3c func_15D3C: put saved bytes back over the start and end of a freshly read stream
@@ -10694,15 +10732,22 @@ s32 snd_InitMovieSoundEx(u32 buffer_size, s32 spu_size, s32 volume, s32 pan, s32
 
 /* @0x1a884 func_1A884: as func_1A560 with a fourth volume multiplied in (and the arguments
    in a different order).
-   [not matched: size 868 (retail 848), 209 words differ] */
-void func_1A884(s8 extra_volume, s16 volume, s16 pan, s8 tone_volume, s32 tone_pan, s32 master_volume, s32 master_pan, s16 *out)
+   NOT MATCHED (sixty-fourth pass, rewritten as func_1A560; was 209 words): the four volume
+   arguments are whole words (retail never narrows them), the level is scaled in steps.
+   Left: as func_1A560.
+   [not matched: size 836 (retail 848), 52 words differ] */
+void func_1A884(s32 extra_volume, s32 volume, s32 pan, s32 tone_volume, s32 tone_pan, s32 master_volume, s32 master_pan, s16 *out)
 {
-    s32 level = (((((volume * 0x102 * master_volume) / 127) * tone_volume) / 127) * extra_volume) / 127;
+    s32 level = volume * 0x102;
     s32 index;
     s32 left;
     s32 right;
-    s32 sign;
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+#define TBL PAN_TABLE_CHOSEN
 
+    level = (level * master_volume) / 127;
+    level = (level * tone_volume) / 127;
+    level = (level * extra_volume) / 127;
     if (level == 0) {
         out[0] = 0;
         out[1] = 0;
@@ -10722,48 +10767,47 @@ void func_1A884(s8 extra_volume, s16 volume, s16 pan, s8 tone_volume, s32 tone_p
         index = pan + 90;
     else
         index = pan - 270;
-    if (index < 180) {
-        left = (level * PAN_TABLE_CHOSEN[index].left) / 16383;
-        right = (level * PAN_TABLE_CHOSEN[index].right) / 16383;
+    pan = index;
+    if (pan < 180) {
+        left = (level * TBL[pan].left) / 16383;
+        right = (level * TBL[pan].right) / 16383;
         if (out[0] < 0 && out[1] < 0) {
             left = -left;
             right = -right;
-        } else if ((out[0] < 0) != (out[1] < 0)) {
-            s32 old_left = out[0];
-            s32 old_right = out[1];
-            s32 abs_left = old_left < 0 ? -old_left : old_left;
-            s32 abs_right = old_right < 0 ? -old_right : old_right;
-            if (abs_right < abs_left)
-                sign = old_left / abs_left;
-            else
-                sign = old_right / abs_right;
-            left *= sign;
-            right *= sign;
+        }
+        if ((out[0] < 0 && out[1] >= 0) || (out[0] >= 0 && out[1] < 0)) {
+            if (ABS(out[0]) > ABS(out[1])) {
+                left *= out[0] / ABS(out[0]);
+                right *= out[0] / ABS(out[0]);
+            } else {
+                left *= out[1] / ABS(out[1]);
+                right *= out[1] / ABS(out[1]);
+            }
         }
     } else {
-        index -= 180;
-        right = (level * PAN_TABLE_CHOSEN[index].left) / 16383;
-        left = (level * PAN_TABLE_CHOSEN[index].right) / 16383;
+        pan -= 180;
+        right = (level * TBL[pan].left) / 16383;
+        left = (level * TBL[pan].right) / 16383;
         if (playback_mode != 2) {
-            if (out[0] >= 0 && out[1] >= 0) {
-                if (right < left)
+            if (out[0] < 0 || out[1] < 0) {
+                if (out[0] >= 0)
+                    right = -right;
+                else if (out[1] >= 0)
+                    left = -left;
+                else if (left < right)
                     right = -right;
                 else
                     left = -left;
-            } else if (out[0] >= 0) {
+            } else if (right < left)
                 right = -right;
-            } else if (out[1] < 0) {
-                if (left < right)
-                    right = -right;
-                else
-                    left = -left;
-            } else {
+            else
                 left = -left;
-            }
         }
     }
     out[0] = left;
     out[1] = right;
+#undef ABS
+#undef TBL
 }
 
 /* @0x15838 func_15838: the SPU transfer thread. Buffers that have been read wait on the
@@ -10918,6 +10962,8 @@ s32 func_0D0E4(s32 core, s32 type, s32 delay, s32 feedback)
     return 0;
 }
 
+extern s32 D_24E1C[4];
+
 /* @0x13f2c func_13F2C: fill a stream buffer from a sound held in memory (a ring: start +0x9c,
    length +0x98, read position +0xa0, total read +0xa4), in EE memory (source flag 0x4000,
    fetched with sceSifGetOtherData) or IOP memory (copied). The read wraps at the end of the
@@ -10925,13 +10971,23 @@ s32 func_0D0E4(s32 core, s32 type, s32 delay, s32 feedback)
    by SIF DMA of a 16-byte copy (D_24E1C) for flags 0xc000, otherwise directly. Fails with
    error 0x6e (sound gets flag 4) if the record was never fetched (start sector -1) or a
    transfer fails. Returns 1, or a negative value.
-   [not matched: size 832 (retail 932), 198 words differ] */
-extern s32 D_24E1C[4];
-
+   NOT MATCHED (sixty-fourth pass, rewritten from retail's listing; was 198 words and 100
+   bytes short; now retail's size): the buffer record (D_1E354) and its stream are read
+   again at every use, except in the write-back, where retail keeps the record in a
+   register and re-reads only the stream (a local `buffer`); the size is copied to a local
+   after the first test; the loop is `while (left != 0 && result >= 0)` with the part taken
+   as `left` unless the ring has less; the failure is the `if` arm of an if / else with one
+   `return result` after it; the receive record is 7 words (Sony's sceSifReceiveData), which
+   puts the DMA record at sp+0x34. Left: the copy into D_24E1C (retail has the value in a0
+   and the address in v1, here the reverse), the DMA record's destination loaded into a1
+   in retail (the record pointer's register), and in the direct write-back retail computes
+   `source & 0x10000` and does not use it (`lui v0,1; and v0,s7,v0`): a test whose two arms
+   compiled to the same code? An `else if (source & 0x10000)` with the same two stores in
+   both arms was tried and gives 948 bytes (the arms are not merged).
+   [not matched: 54 words differ] */
 s32 func_13F2C(s32 offset, u32 size, s32 sectors, s32 source)
 {
-    u8 *stream = (u8 *)READING->stream;
-    s32 receive[6];
+    s32 receive[7];
     SifDma dma;
     s32 state;
     s32 nested;
@@ -10941,75 +10997,76 @@ s32 func_13F2C(s32 offset, u32 size, s32 sectors, s32 source)
     u32 position;
     u8 *out;
     u32 part;
+    u32 avail;
+    u32 left;
+    ReadBuffer *buffer;
 
-    if (CH32(stream, 0x88) == -1) {
+    if (CH32(READING->stream, 0x88) == -1) {
         func_020E8(0x6E, 0, 0, 0, 0);
         READING->stream->sound->flags16 |= 4;
         D_1E354 = 0;
         return -1;
     }
-    position = CHU32(stream, 0xA0);
+    position = CHU32(READING->stream, 0xA0);
     out = READING->data + offset;
+    left = size;
     if (READING->flags & 0x100)
-        size = sectors << 11;
-    while (size != 0) {
-        stream = (u8 *)READING->stream;
-        part = CHU32(stream, 0x9C) + CHU32(stream, 0x98) - position;
-        if (size < part)
-            part = size;
+        left = sectors << 11;
+    while (left != 0 && result >= 0) {
+        avail = CHU32(READING->stream, 0x9C) + CHU32(READING->stream, 0x98) - position;
+        part = left;
+        if (avail < left)
+            part = avail;
         if (source & 0x4000) {
             result = sceSifGetOtherData(receive, position, out, part, 0);
         } else {
             memcpy(out, (void *)position, part);
             result = 0;
         }
-        stream = (u8 *)READING->stream;
         position += part;
-        if (position == CHU32(stream, 0x9C) + CHU32(stream, 0x98))
-            position = CHU32(stream, 0x9C);
-        size -= part;
+        if (position == CHU32(READING->stream, 0x9C) + CHU32(READING->stream, 0x98))
+            position = CHU32(READING->stream, 0x9C);
+        left -= part;
         out += part;
         copied += part;
-        if (result < 0)
-            break;
     }
     if (result < 0) {
         D_1E324 = -1;
         func_020E8(0x6E, 0, 0, 0, 0);
         READING->stream->sound->flags16 |= 4;
         D_1E354 = 0;
-        return result;
-    }
-    if (!(READING->flags & 0x10)) {
-        stream = (u8 *)READING->stream;
-        CHU32(stream, 0xA0) = position;
-        CH32(stream, 0xA4) += copied;
-        if (source & 0xC000) {
-            D_24E1C[0] = CH32(stream, 0x98);
-            D_24E1C[1] = CH32(stream, 0x9C);
-            D_24E1C[2] = CH32(stream, 0xA0);
-            D_24E1C[3] = CH32(stream, 0xA4);
-            dma.src = D_24E1C;
-            dma.size = 0x40;
-            dma.attr = 0;
-            dma.dest = (void *)CH32(stream, 0x94);
-            nested = CpuSuspendIntr(&state);
-            id = sceSifSetDmaIntr(&dma, 1, snd_dma_done, &D_1C628);
-            if (nested == 0)
-                CpuResumeIntr(state);
-            while (sceSifDmaStat(id) >= 0)
-                WaitSema(D_1C628);
-        } else {
-            s32 *record = (s32 *)CH32(stream, 0x94);
-            record[2] = CH32(stream, 0xA0);
-            record[3] = CH32(stream, 0xA4);
+    } else {
+        buffer = READING;
+        if (!(buffer->flags & 0x10)) {
+            CHU32(buffer->stream, 0xA0) = position;
+            CH32(buffer->stream, 0xA4) += copied;
+            if (source & 0xC000) {
+                D_24E1C[0] = CH32(buffer->stream, 0x98);
+                D_24E1C[1] = CH32(buffer->stream, 0x9C);
+                D_24E1C[2] = CH32(buffer->stream, 0xA0);
+                D_24E1C[3] = CH32(buffer->stream, 0xA4);
+                dma.src = D_24E1C;
+                dma.size = 0x40;
+                dma.attr = 0;
+                dma.dest = (void *)CH32(buffer->stream, 0x94);
+                nested = CpuSuspendIntr(&state);
+                id = sceSifSetDmaIntr(&dma, 1, snd_dma_done, &D_1C628);
+                if (nested == 0)
+                    CpuResumeIntr(state);
+                while (sceSifDmaStat(id) >= 0)
+                    WaitSema(D_1C628);
+            } else {
+                ((s32 *)CH32(buffer->stream, 0x94))[2] = CH32(buffer->stream, 0xA0);
+                ((s32 *)CH32(buffer->stream, 0x94))[3] = CH32(buffer->stream, 0xA4);
+            }
         }
+        D_1E324 = 0;
+        result = 1;
+        if (!(READING->flags & 0x10))
+            READING->stream->sector += sectors;
+        SignalSema(D_1D920);
     }
-    D_1E324 = 0;
-    if (!(READING->flags & 0x10))
-        READING->stream->sector += sectors;
-    SignalSema(D_1D920);
-    return 1;
+    return result;
 }
 
 /* @0x11b54 func_11B54: tear a stream sound down for good (called when it has finished or
@@ -11017,10 +11074,12 @@ s32 func_13F2C(s32 offset, u32 size, s32 sectors, s32 source)
    channel's voice are silenced, keyed off and returned to the free list with priority 0,
    every channel of the playing and next-up streams is marked free (flags 1) and its two
    buffers are taken off both queues, and the handler is released. The stream thread is then
-   signalled. D_1E398 keeps the function from running twice at once. */
+   signalled. D_1E398 keeps the function from running twice at once.
+   The second parameter is never read; func_11EFC, the only caller, passes 1 (CORRECTED in
+   the sixty-fourth pass: it was declared with one parameter). */
 extern s32 D_1E398;
 
-void func_11B54(u32 handle)
+void func_11B54(u32 handle, s32 unused)
 {
     SoundHandler *handler;
     StreamChan *channel;
@@ -11212,15 +11271,22 @@ void func_06358(u32 handle, s32 volume, s32 pan, s32 no_children)
    plus `offset`. Results: 0, -2 (error 0x18: export 6 missing), -10 (error 0x19: a transfer
    is already running, load_error 0x104), -11 (no SPU memory, 0x103), -12 (the transfer
    would not start, 0x105).
-   [not matched: size 896 (retail 960), 214 words differ] */
+   Matched in the sixty-fourth pass by a rewrite from retail's listing. What the old draft
+   had wrong: the bank size and SPU address are taken into locals at the end of each
+   header branch (the size was read from the header at every use); the pointer fix-up is
+   written in each arm of the magic test (retail tests the magic before setting flag 1);
+   the channel wait is snd_InitMovieSoundEx's (a `waited` flag, counting in the channel
+   variable itself); the SPU address is a variable of its own (reusing the parameter
+   swaps two saved registers in the prologue). */
 s32 func_093AC(Bank *bank, u8 *data, u32 size, s32 offset, s32 resume, u32 spu_address, u32 spu_size, s32 done)
 {
     s32 *words = (s32 *)bank;
     s32 state;
     s32 nested;
     s32 channel;
-    s32 address;
-    s32 i;
+    s32 waited = 0;
+    u32 bank_size;
+    u32 address;
 
     if ((void *)snd989_export6 == 0) {
         func_020E8(0x18, 0, 0, 0, 0);
@@ -11241,6 +11307,7 @@ s32 func_093AC(Bank *bank, u8 *data, u32 size, s32 offset, s32 resume, u32 spu_a
             words[10] = spu_address;
             words[2] &= ~4;
         }
+        bank_size = words[11];
         address = words[10];
     } else {
         if (spu_size != 0) {
@@ -11252,16 +11319,17 @@ s32 func_093AC(Bank *bank, u8 *data, u32 size, s32 offset, s32 resume, u32 spu_a
             words[9] = spu_address;
             words[2] &= ~4;
         }
+        bank_size = words[11];
         address = words[9];
     }
     if (resume == 0) {
         if (words[2] & 4) {
             nested = CpuSuspendIntr(&state);
-            address = func_0ED70(words[11]);
+            address = func_0ED70(bank_size);
             if (nested == 0)
                 CpuResumeIntr(state);
             if (address == 0) {
-                func_020E8(0x1A, words[11], 0, 0, 0);
+                func_020E8(0x1A, bank_size, 0, 0, 0);
                 load_error = 0x103;
                 return -11;
             }
@@ -11271,10 +11339,10 @@ s32 func_093AC(Bank *bank, u8 *data, u32 size, s32 offset, s32 resume, u32 spu_a
                 words[9] = address;
         } else {
             nested = CpuSuspendIntr(&state);
-            if (func_0F0D8(address, words[11]) == 0) {
+            if (func_0F0D8(address, bank_size) == 0) {
                 if (nested == 0)
                     CpuResumeIntr(state);
-                func_020E8(0x1B, words[11], address, 0, 0);
+                func_020E8(0x1B, bank_size, address, 0, 0);
                 load_error = 0x103;
                 return -11;
             }
@@ -11282,16 +11350,25 @@ s32 func_093AC(Bank *bank, u8 *data, u32 size, s32 offset, s32 resume, u32 spu_a
                 CpuResumeIntr(state);
         }
         if (!(words[2] & 1)) {
-            words[2] |= 1;
-            words[7] += (s32)bank;
-            words[8] += (s32)bank;
-            if (bank->magic == 0x32764253)
+            if (bank->magic == 0x32764253) {
+                words[2] |= 1;
+                words[7] += (s32)bank;
+                words[8] += (s32)bank;
                 words[9] += (s32)bank;
+            } else {
+                words[2] |= 1;
+                words[7] += (s32)bank;
+                words[8] += (s32)bank;
+            }
         }
     }
     load_done_callback = done;
     while ((channel = snd989_export88()) == -1) {
-        for (i = 0; i < 1000; i++)
+        if (waited == 0)
+            waited = 1;
+        /* busy wait, counting in channel itself from the -1 it holds (as in
+           snd_InitMovieSoundEx) */
+        for (; channel < 1000; channel++)
             ;
     }
     load_busy = channel + 1;
@@ -11401,7 +11478,16 @@ s32 func_0F884(void)
    -2 = a read error: the sound is flagged 4, or torn down at once if no buffer is in use.
    Otherwise the transfer thread is signalled if a channel asked for it, and a queued part is
    prepared (func_10D7C) when the word at +0x54 says so.
-   [not matched: size 964 (retail 968), 225 words differ] */
+   NOT MATCHED (sixty-fourth pass, rewritten in parts from retail's listing; 225 -> 205
+   words, same size): the channel walk is `for (...; channel != 0 && result == 0; ...)`
+   (retail steps and tests the channel before the result), `result = 0` is set just before
+   it, func_11B54 gets a second argument 1 (CORRECTED: retail passes it at both calls), and
+   a channel waiting to start loses flag 0x80 with `&=` on the value just stored. Left:
+   retail's frame is 8 bytes larger (the voice list at sp+0x18, not +0x10: something of 8
+   bytes below it, not found), which moves every stack offset, and retail keeps the
+   handler in s3 and the first channel in s2, here the reverse. Tried: the two channel
+   pointers declared in the other order (no change).
+   [not matched: size 964 (retail 968), 205 words differ] */
 void func_11EFC(SoundHandler *handler)
 {
     u8 *raw = (u8 *)handler;
@@ -11411,7 +11497,7 @@ void func_11EFC(SoundHandler *handler)
     s32 signal = 0;
     s32 start_now = 0;
     s32 kind;
-    s32 result = 0;
+    s32 result;
     s32 interleaved;
     s32 state;
     s32 nested;
@@ -11419,16 +11505,14 @@ void func_11EFC(SoundHandler *handler)
 
     if (handler->flags16 & 4) {
         if (func_11AC4(handler) == 0 && func_11A68(handler) == 0)
-            func_11B54(handler->handle);
+            func_11B54(handler->handle, 1);
         return;
     }
     head = (StreamChan *)handler->sound;
     kind = head->flags & 0x1F800;
-    for (channel = head; channel != 0; channel = (StreamChan *)channel->unkc8) {
+    result = 0;
+    for (channel = head; channel != 0 && result == 0; channel = (StreamChan *)channel->unkc8)
         result = func_122C4(channel, &signal);
-        if (result != 0)
-            break;
-    }
     CH32(head, 0x74) = 0;
     if (result == -1) {
         if (head->flags & 0x400) {
@@ -11456,7 +11540,7 @@ void func_11EFC(SoundHandler *handler)
                     was = channel->flags;
                     channel->flags = was & ~0x10;
                     if (was & 0x80) {
-                        channel->flags = was & ~0x90;
+                        channel->flags &= ~0x80;
                         start_now = 1;
                     }
                 }
@@ -11493,7 +11577,7 @@ void func_11EFC(SoundHandler *handler)
         }
     } else if (result == -2) {
         if (func_11AC4(handler) == 0 && func_11A68(handler) == 0) {
-            func_11B54(handler->handle);
+            func_11B54(handler->handle, 1);
             return;
         }
         handler->flags16 |= 4;

@@ -1,14 +1,14 @@
 /* NETCNF, object file 5 of retail's link (0x6960-0x7d04, .text gaps at 0x695c and 0x7d04): the
- * writer (what AddEntry / EditEntry save). Written here: the parts around the two large ones;
- * NOT WRITTEN: the formatter into the env's work area (0x6960, its own printf: %c %s %S %d %u %x
- * %X ...) and the keyword-table writer (0x6f2c); both are retail filler in the linked check.
+ * writer (what AddEntry / EditEntry save). Written here: everything except the keyword-table
+ * writer (0x6f2c, NOT WRITTEN: retail filler in the linked check); the formatter into the
+ * env's work area (0x6960, its own printf: %c %s %S %d %u %o %x %X %p) written in the
+ * thirty-ninth network pass, not matched.
  * Hand-written source, being matched against the game's NETCNF.IRX; see iop_drivers/NETWORK_STATUS.md.
  * Toolchain and conventions: netcnf.c. Names are readings.
  * Functions without a NOT MATCHED line are byte-identical to retail in the linked check.
  */
 #include "netcnf.h"
 
-extern int func_06960(sceNetCnfEnv_t *e, char *fmt, void *ap);        /* the formatter (not written) */
 extern int func_06F2C(sceNetCnfEnv_t *e, struct keyword *k, void *base); /* the keyword writer (not written) */
 extern char *make_path(sceNetCnfEnv_t *e, char *name);         /* netcnf_load.c */
 extern int write_encoded(char *path, u8 *data, int size);      /* netcnf_crypt.c */
@@ -22,6 +22,174 @@ extern struct keyword ifc_keywords[];   /* @0xabd4 ifc_keywords */
 
 int put(sceNetCnfEnv_t *e, char *fmt, ...);
 int write_file(sceNetCnfEnv_t *e, char *name, int attach);
+
+/* One byte into the work area; -2 when it is full. */
+#define PUTC(c) \
+    do { \
+        if ((u8 *)e->mem_ptr >= (u8 *)e->mem_last) \
+            return -2; \
+        *((u8 *)e->mem_ptr)++ = (c); \
+    } while (0)
+
+/* The next argument (gcc's MIPS va_arg for a word). */
+#define VA_ARG(ap, t) (((t *)((ap) = (char *)(((int)(ap) + 3) & ~3) + 4))[-1])
+
+/* NOT MATCHED (thirty-ninth network pass, first written from retail's bytes): 1,468 bytes
+ * against retail's 1,440, about 347 words differ (most are offsets). The logic and block
+ * order are read as retail's; left: registers (retail keeps e in s1, fmt in s2, width in s3
+ * and p in s0; here s0, s3, s2, s1), the first PUTC's full exit (retail's shared "return -2"
+ * stands right after it; here gcc keeps the last copy), the top's character (retail loads it
+ * with lbu and sign-extends it for the '%' test; here gcc reuses the lb of the loop test),
+ * the width digit ((w * 10 - '0') + c in retail; here (c - '0') + w * 10, three spellings
+ * tried) and the switch index (written "ch = *fmt", 8 bytes closer than "*fmt"). Shapes the
+ * bytes decided: the outer loop, the width loop and the quoted-string loop are goto loops
+ * (retail loads the constants '-', backslash, '"', 0x7f, 'x' inside them; while / for loops
+ * have them hoisted into registers and saved across the calls: 1,480 bytes); the base built
+ * by the fall-through cases (x: +6, d / u: +2, o: +8 from 0, retail's addiu chain); the %c
+ * value through c (retail loads the word: 306 words against 342); "width -= n" then "if
+ * (neg) width++" (retail adds 1 for a negative number). The first form (for / while loops,
+ * mem_ptr advanced in a statement of its own after the byte store, so gcc reloads it): 1,624
+ * bytes. Tried: the full test inverted for the first PUTC (no difference).
+ * @0x06960 func_06960: NETCNF's own printf into the env's work area (mem_ptr .. mem_last);
+ * -2 when the area is full, else 0. Flags: '-' (left-justify), '0' (pad with zeros), a
+ * decimal width, 'l' (ignored). Conversions: %c; %s and %S (a null pointer prints nothing;
+ * %S writes the string quoted: '"' and backslash escaped with backslash, bytes outside 0x20-0x7e as
+ * \xNN in lower-case hex, except a Shift-JIS pair (lead 0x81-0x9f / 0xe0-0xfc, second
+ * 0x40-0xfc but not 0x7f), which is copied); %d (signed), %u, %o, %x, %X; %p (hex, at least
+ * 8 digits, zero-padded). Any other character after '%' is written as it is. A negative %d
+ * writes its '-' before zero padding and after space padding, and its width is one larger
+ * than given (the sign does not count against it). The name is the m2c draft's; a reading. */
+int func_06960(sceNetCnfEnv_t *e, char *fmt, char *ap)
+{
+    u8 buf[20];
+    u8 *p;
+    char c;
+    int left, pad, width, quote, base, neg, n, ch;
+    unsigned int v;
+
+    /* A goto loop: retail loads its constants where they are used (a for loop has them
+     * hoisted into registers and saved across the calls). */
+    goto test;
+top:
+    c = *fmt;
+    if (c != '%') {
+        PUTC(c);
+        goto next;
+    }
+    fmt++;
+    left = 0;
+    if (*fmt == '-') {
+        fmt++;
+        left = 1;
+    }
+    pad = ' ';
+    if (*fmt == '0') {
+        pad = '0';
+        fmt++;
+    }
+    width = 0;
+    goto digit;
+more:
+    width = width * 10 - '0' + *fmt++;
+digit:
+    if (look_ctype_table(*fmt) & 4)
+        goto more;
+    base = quote = 0;
+    if (*fmt == 'l')
+        fmt++;
+    switch (ch = *fmt) {
+    case 'c':
+        c = VA_ARG(ap, int);
+        PUTC(c);
+        break;
+    case 'S':
+        quote = 1;
+    case 's':
+        p = VA_ARG(ap, u8 *);
+        neg = 0;
+        if (p == 0)
+            break;
+        goto print;
+    case 'p':
+        if (width < 8)
+            width = 8;
+        pad = '0';
+    case 'X':
+    case 'x':
+        base += 6;
+    case 'd':
+    case 'u':
+        base += 2;
+    case 'o':
+        base += 8;
+        v = VA_ARG(ap, unsigned int);
+        buf[19] = 0;
+        p = &buf[19];
+        if (*fmt == 'd' && (int)v < 0) {
+            v = -v;
+            neg = 1;
+        } else
+            neg = 0;
+        do {
+            *--p = (*fmt == 'X' ? "0123456789ABCDEF" : "0123456789abcdef")[v % base];
+            v /= base;
+        } while (v != 0);
+    print:
+        n = strlen((char *)p);
+        width -= n;
+        if (neg)
+            width++;
+        if (pad == '0' && neg)
+            PUTC('-');
+        while (!left && width-- > 0)
+            PUTC(pad);
+        if (pad != '0' && neg)
+            PUTC('-');
+        if (quote) {
+            /* A goto loop: retail loads the constants inside it (a while loop has them
+             * hoisted). */
+            if ((ch = *p++) != 0) {
+            quoted:
+                if ((ch >= 0x81 && ch < 0xa0) || (ch >= 0xe0 && ch < 0xfd)) {
+                    if ((u8)(*p - 0x40) < 0xbd && *p != 0x7f) {
+                        PUTC(ch);
+                        PUTC(*p++);
+                        goto qnext;
+                    }
+                }
+                if (ch == '"' || ch == '\\') {
+                    PUTC('\\');
+                    PUTC(ch);
+                } else if (ch >= ' ' && ch < 0x7f)
+                    PUTC(ch);
+                else {
+                    PUTC('\\');
+                    PUTC('x');
+                    PUTC("0123456789abcdef"[ch >> 4]);
+                    PUTC("0123456789abcdef"[ch & 0xf]);
+                }
+            qnext:
+                if ((ch = *p++) != 0)
+                    goto quoted;
+            }
+        } else {
+            while (*p != 0)
+                PUTC(*p++);
+        }
+        while (left && width-- > 0)
+            PUTC(' ');
+        break;
+    default:
+        PUTC(*fmt);
+        break;
+    }
+next:
+    fmt++;
+test:
+    if (*fmt != 0)
+        goto top;
+    return 0;
+}
 
 /* @0x06f00 put: printf into the work area */
 int put(sceNetCnfEnv_t *e, char *fmt, ...)

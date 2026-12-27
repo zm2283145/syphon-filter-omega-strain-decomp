@@ -1367,27 +1367,19 @@ s32 func_0287C(IopFile *f, s32 cmd)
    -22 for a malformed argument), 0x4397 closes it (func_0AF84(0, 0, 0); -16 while a file
    has a cache file). Others print "Un-support devctl" and return -5.
    The cases are written in retail's layout order (that is what the case blocks follow).
-   NOT MATCHED (fifty-ninth pass): retail's size, 1548 bytes, 54 words differ (was 1552
-   bytes and 202 words). Left: case 0x4327 forms its -5 / 0 in v0 and jumps to the
-   `result = v0' of func_0AF84's call (0x300c), where this source sets the result
-   register itself (s1) and goes to the common exit; and case 0x4395 copies arg into s1
-   (the result's register, free there) after the -16 test, where this source walks arg's
-   own register (s2), so every p[] address differs. What made the size retail's: the
-   pointer p local to case 0x4395 and set in its declaration (fifty-eighth pass: a
-   function-wide p moved the other registers); dev_trycount defined in this file before
-   this function (as cache_lsn: retail's 0x4382 store has no load-delay nop after the
-   lbu, which iop-as adds when the symbol is extern); 0x4327 written as "result = -5;
-   if (call >= 0 && stm_result != 0) result = 0;". Tried for 0x4327 without a change:
-   the ?: form, if / else, else-if per outcome, a nested ?: and "&& ? 0 : -5" (all 1544
-   bytes); for 0x4395: result = -16 inside the test's block (1552), p declared in the
-   case and set after "i = 0" (1552). Earlier tries (twenty-eighth, thirty-first passes):
-   an inline helper for the stream command, a local for the result (s0 or v1, 12 or 36
-   bytes more). For sceCdTrayReq, sceCdSetTimeout, sceCdApplySCmd (and DNAS280's
-   sceCdReadDiskID) the result is an if / else (-5, else 0). Notes from reading it:
+   Matched (sixtieth pass; was 54 words): case 0x4327's value comes from the inline
+   helper stm_command (see there); in case 0x4395 p is set from arg after the -16 test
+   (retail copies arg into s1, the result's register, which is free there: with p set in
+   its declaration the walk used arg's own register, s2). Earlier causes still needed:
+   dev_trycount defined in this file before this function (as cache_lsn: retail's 0x4382
+   store has no load-delay nop after the lbu, which iop-as adds when the symbol is
+   extern); p local to case 0x4395 (a function-wide p moved the other registers). For
+   sceCdTrayReq, sceCdSetTimeout, sceCdApplySCmd (and DNAS280's sceCdReadDiskID) the
+   result is an if / else (-5, else 0). Notes from reading it:
    0x4395 passes the text from the FIRST comma on to strtol for cache_nsec (the comma
    included), and the disc-type test of 0x4387 compares with 0x10 twice.
-   DNAS280 (thirty-first pass, under #ifdef DNAS280; disassembly read, NOT MATCHED like
-   the rest of this function): three more numbers, laid out after 0x4388: 0x431d
+   DNAS280 (thirty-first pass, under #ifdef DNAS280; matched with the rest of this function in
+   the sixtieth pass): three more numbers, laid out after 0x4388: 0x431d
    sceCdReadGUID and 0x4326 sceCdReadModelID (each up to 4 tries with unk_d274 waited
    for first, as 0x430c; -5 when it fails), 0x431e sceCdReadDiskID (-5 when it does not
    return 1). */
@@ -1400,6 +1392,17 @@ s32 sceCdReadGUID(u32 *guid);
 s32 sceCdReadModelID(u32 *id);
 s32 sceCdReadDiskID(u8 *id);
 #endif
+/* Case 0x4327's stream command: 0 when cdrom_stm0:'s devctl 0x4393 is accepted and
+   reports success, else -5. An inline helper is what matches (sixtieth pass): its value
+   is formed in v0 and goes to the result through the `move s1,v0' that func_02A54 shares
+   with func_0AF84's two calls; written in the case, the result register is set directly.
+   The name is a reading; the bytes cannot show whether retail's source had a helper of
+   its own or a macro-like inline function. */
+static inline s32 stm_command(StmDevctl *stm, s32 *stm_result)
+{
+    return ioman_31("cdrom_stm0:", 0x4393, stm, sizeof(*stm), stm_result, 4) >= 0 && *stm_result != 0 ? 0 : -5;
+}
+
 s32 func_02A54(IopFile *f, const char *name, s32 cmd, void *arg, u32 arglen, u32 *buf)
 {
     StmDevctl stm;
@@ -1561,9 +1564,7 @@ s32 func_02A54(IopFile *f, const char *name, s32 cmd, void *arg, u32 arglen, u32
         stm.posszarg2 = ((u32 *)arg)[1];
         stm.buffer = ((void **)arg)[2];
         stm.cmdid = 5;
-        result = -5;
-        if (ioman_31("cdrom_stm0:", 0x4393, &stm, sizeof(stm), &stm_result, 4) >= 0 && stm_result != 0)
-            result = 0;
+        result = stm_command(&stm, &stm_result);
         break;
     case 0x4389:
         if (sceCdReadDvdDualInfo((s32 *)&sc, buf) == 0)
@@ -1577,11 +1578,12 @@ s32 func_02A54(IopFile *f, const char *name, s32 cmd, void *arg, u32 arglen, u32
             result = -5;
         break;
     case 0x4395: {
-        u8 *p = arg;
+        u8 *p;
 
         result = -16;
         if (ptbl_cache_fd != -1)
             break;
+        p = arg;
         i = 0;
         while (i < arglen && p[i] != ',' && p[i] != 0) {
             cache_path[i] = p[i];

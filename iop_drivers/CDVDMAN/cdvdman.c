@@ -2563,14 +2563,13 @@ s32 sceCdReadCDDA(u32 lsn, u32 nsec, void *buffer, CdRMode *mode)
    the DMA moves 2064-byte sectors (12 words x 43 blocks per sector, mode 0x8c). The
    request is kept in the state for recovery as sceCdRead0 does (+0x34 is func_06DE4's
    answer).
-   NOT MATCHED (twenty-seventh pass): 548 bytes against retail's 564. Retail keeps the
-   address of state +0x34 in a saved register (s0) across the func_06C8C call and
-   stores +0x54 through it (s0 + 0x20); this compiles to a fresh address after the call
-   and one saved register fewer, so every register after the prologue differs. The
-   statements, their order and the constants (12 x 43, 0x8c, command 8, number 0xe) are
-   the same in both. Tried: the count n before the chunk test, the chunk as one
-   conditional expression, n folded into the block count: no change (the last one
-   worse). */
+   Matched (sixtieth pass; was 548 against 564 bytes): the chunk is one conditional
+   expression assigned to dma.chunk and cdvd.unk54 together, with the inner test written
+   chunk > nsec. Read back from dma.chunk, its value comes into the shared store
+   through the address of state +0x34 that the compiler then keeps (s0) across the
+   func_06C8C call, as retail does. The same expression with if / else, nsec >= chunk or
+   nsec < chunk does not match (548-560 bytes, or 3 words: the inner branch the other
+   way). */
 s32 sceCdRV(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, u32 chunk, s32 arg5)
 {
     DmaParams dma;
@@ -2595,14 +2594,7 @@ s32 sceCdRV(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, u32 chunk, s32 arg5)
     cmd.trycount = mode->trycount;
     cmd.spindle = func_06C8C(mode->spindlctrl, 1, lsn + nsec);
     cmd.pattern = 0;
-    if (chunk != 0) {
-        if (nsec >= chunk)
-            dma.chunk = chunk;
-        else
-            dma.chunk = nsec;
-    } else
-        dma.chunk = 0;
-    cdvd.unk54 = dma.chunk;
+    cdvd.unk54 = dma.chunk = chunk != 0 ? (chunk > nsec ? nsec : chunk) : 0;
     n = 1;
     if (chunk == 0)
         n = nsec;

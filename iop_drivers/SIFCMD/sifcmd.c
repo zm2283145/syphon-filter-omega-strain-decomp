@@ -535,13 +535,18 @@ void sceSifClearSif1CB(void)
    retail's second mask of the size byte after its load (andi 0xff) and its three loads
    of the copied cid (the sign test, then once in each branch); with a plain pointer the
    compiler loads the cid once (58 words). The cid is read into `cid` in both branches.
-   NOT MATCHED (27 words): registers only, besides the copy loop's entry test: retail has
-   the packet in a2 (here a3), the size and the word count in v1, and tests the count
-   with blez (here beqz: this compiler knows the count is not negative), and adds the
-   handler table to the index the other way round at the join. Tried: a u8 size, the size
-   reused as the count (worse, 60), the declarations reordered (no change), an indexed
-   copy (61), the table and index set in each branch and the handler formed after the
-   join (47). */
+   NOT MATCHED (17 words, sixtieth pass; was 27): registers only. Retail keeps the size
+   and the word count in v1 and the loop counter in a1; here they are swapped (size and
+   count in a1, counter in v1), and at the join retail adds the handler table to the index
+   the other way round. The sixtieth pass's form: dst, the count and the counter set in
+   the for statement's first part, with the size variable reused as the count (packet now
+   in retail's a2, retail's blez kept); dst set before the loop gives 27, the count in a
+   variable of its own 17 (beqz). Tried: a u8 size, the declarations reordered (no
+   change), an indexed copy (61), the table and index set in each branch and the handler
+   formed after the join (47); sixtieth pass (`scratch60/sc1`-`sc4`): dst before src (27),
+   a while loop (27), packet set to buf before the copy (78), the handler as table + cid,
+   cid + table or two statements (no change or worse), the counter first in the for (57),
+   the counter or the size reused as cid (70). */
 s32 func_006E8(SifCmdData *data)
 {
     u32 buf[28];
@@ -550,7 +555,6 @@ s32 func_006E8(SifCmdData *data)
     u32 *src;
     u32 *dst;
     s32 size;
-    s32 n;
     s32 i;
     s32 cid;
 
@@ -563,10 +567,8 @@ s32 func_006E8(SifCmdData *data)
         return 1;
     }
     packet->psize = 0;
-    n = (size + 3) / 4;
     src = (u32 *)packet;
-    dst = buf;
-    for (i = 0; i < n; i++)
+    for (dst = buf, size = (size + 3) / 4, i = 0; i < size; i++)
         *dst++ = *src++;
     sceSifSetDChain();
     packet = (SifCmdHeader *)buf;

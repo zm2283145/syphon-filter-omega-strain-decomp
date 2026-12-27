@@ -541,16 +541,22 @@ void *func_00100(s32 *size)
 }
 
 /* 0x00328: gives a buffer back (the kept one is only marked free).
-   NOT MATCHED (260 against 268 bytes, thirty-sixth pass): retail keeps FreeSysMemory's
-   result in a1, branches on it straight to CpuResumeIntr, and tests the loop's entry as
-   "result < buffer_max" (sltu with that register); here the compiler knows the result is
-   0 and tests "buffer_max != 0", and the free-path layout differs after that. Tried:
-   for (i = 0 ...), the call inside the if; neither changes it. */
+   NOT MATCHED (264 against 268 bytes, 29 words; was 260 bytes, 36 words, until the
+   sixty-eighth pass): retail keeps FreeSysMemory's result in a1, tests the loop's entry
+   as "result < buffer_max" with that register and walks the list with a second
+   register set to 0 (a0); with the result itself as the loop index (this source) the
+   entry test reads the result as retail's does, but the walk uses the same register,
+   so retail's `move a1,v0` and `move a0,zero` are missing. Reusing the result variable
+   as the index is a reading: the bytes show only that the entry test is on the result.
+   Tried: for (i = r ...) and for (i = 0 ...) (36 words, the compiler tests
+   "buffer_max != 0"), the call inside the if, r / i signed or unsigned in all four
+   combinations, a while loop, the search loop with the clear after it (276 bytes), the
+   slot cleared with the result's value, both tests in the loop condition (retail's
+   size, 24 words, but a test with no purpose: not kept). */
 void func_00328(void *buf)
 {
     s32 state;
-    s32 r;
-    u32 i;
+    u32 r;
 
     CpuSuspendIntr(&state);
     if (buf == first_buffer && buf != 0) {
@@ -561,9 +567,9 @@ void func_00328(void *buf)
         r = FreeSysMemory(buf);
         if (r == 0) {
             buffer_count--;
-            for (i = r; i < buffer_max; i++) {
-                if (rw_buffers[i] == buf) {
-                    rw_buffers[i] = 0;
+            for (r = 0; r < buffer_max; r++) {
+                if (rw_buffers[r] == buf) {
+                    rw_buffers[r] = 0;
                     break;
                 }
             }

@@ -683,6 +683,170 @@ void arp_init(void)
     ether_tx_count = 0;
 }
 
+/* ---- The debug printers, retail 0x01530-0x0377c (forty-third pass: the first five written;
+ * names are readings; the first eight written). The same printers as PPP's ppp_debug.c (the dump is PPP's hex_dump
+ * with each line indented). This object file has its own copies of "%s: ", " " and "\n" (small data);
+ * in this single file gcc would share them with later users, so they are named objects. ---- */
+
+static const char dbg_title_fmt[] = "%s: ";                 /* @0x1ad2c dbg_title_fmt */
+static const char dbg_space[] = " ";                        /* @0x1ad3c dbg_space */
+static const char dbg_nl[] = "\n";                          /* @0x1ad40 dbg_nl */
+
+/* @0x01530 inet_print_addr: an address in host order, dotted */
+void inet_print_addr(u32 addr)
+{
+    sceInetPrintf("%d.%d.%d.%d", addr >> 24, (addr >> 16) & 0xff, (addr >> 8) & 0xff,
+        addr & 0xff);
+}
+
+/* @0x01574 inet_print_mac: a MAC address, colon-separated hex */
+void inet_print_mac(u8 *mac)
+{
+    sceInetPrintf("%02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4],
+        mac[5]);
+}
+
+/* @0x015c0 inet_print_port: a TCP / UDP port by name, or as a number */
+void inet_print_port(u32 port)
+{
+    switch ((u16)port) {
+    case 0:
+        sceInetPrintf("any");
+        break;
+    case 7:
+        sceInetPrintf("echo");
+        break;
+    case 9:
+        sceInetPrintf("discard");
+        break;
+    case 13:
+        sceInetPrintf("daytime");
+        break;
+    case 19:
+        sceInetPrintf("chargen");
+        break;
+    case 20:
+        sceInetPrintf("ftp-data");
+        break;
+    case 21:
+        sceInetPrintf("ftp");
+        break;
+    case 53:
+        sceInetPrintf("domain");
+        break;
+    case 67:
+        sceInetPrintf("bootps");
+        break;
+    case 68:
+        sceInetPrintf("bootpc");
+        break;
+    case 69:
+        sceInetPrintf("tftp");
+        break;
+    default:
+        sceInetPrintf("%d", (u16)port);
+        break;
+    }
+}
+
+/* @0x016ec inet_dump: with a title, "title: " (when it is not empty) and len bytes as hex on
+ * one line; without one, 16 bytes a line indented by two spaces, hex then the printable
+ * characters ('.' for the others). PPP's hex_dump without the indent (CORRECTED forty-third pass: the first parameter
+ * is the title, read as flags before; every caller passes 0). */
+void inet_dump(char *title, u8 *data, int len)
+{
+    u8 *p = data;     /* the walk through a copy of data (PPP's hex_dump: with data itself
+                         * gcc copies len to its saved register first) */
+    int i;
+
+    if (title != 0) {
+        if (*title != 0)
+            sceInetPrintf(dbg_title_fmt, title);
+        for (i = 0; i < len; i++)
+            sceInetPrintf("%02x%s", p[i], i < len - 1 ? dbg_space : dbg_nl);
+    } else {
+        while (len > 0) {
+            sceInetPrintf("  ");
+            for (i = 0; i < 16; i++)
+                sceInetPrintf(i < len ? "%02x " : "   ", p[i]);
+            sceInetPrintf("  ");
+            for (i = 0; i < 16 && i < len; i++)
+                sceInetPrintf("%c", p[i] >= ' ' && p[i] < 0x7f ? p[i] : '.');
+            sceInetPrintf(dbg_nl);
+            p += 16;
+            len -= 16;
+        }
+    }
+}
+
+/* @0x01848 inet_debug_nop: an empty function (8 bytes, `jr ra`; no caller found in the
+ * module's code) */
+void inet_debug_nop(void)
+{
+}
+
+/* @0x01850 inet_print_char: one character, C-escaped (PPP's print_char) */
+void inet_print_char(char c)
+{
+    switch (c) {
+    case '"':
+        sceInetPrintf("\\\"");
+        break;
+    case '\\':
+        sceInetPrintf("\\\\");
+        break;
+    case '\n':
+        sceInetPrintf("\\n");
+        break;
+    case '\t':
+        sceInetPrintf("\\t");
+        break;
+    case '\r':
+        sceInetPrintf("\\r");
+        break;
+    case '\b':
+        sceInetPrintf("\\b");
+        break;
+    case '\f':
+        sceInetPrintf("\\f");
+        break;
+    default:
+        if ((c & 0xe0) == 0 || c == 0x7f || (c & 0x80) != 0)
+            sceInetPrintf("\\x%02x", (u8)c);
+        else
+            sceInetPrintf("%c", c);
+        break;
+    }
+}
+
+/* @0x019b4 inet_print_string: a string through inet_print_char */
+void inet_print_string(char *s)
+{
+    while (*s != 0) {
+        inet_print_char(*s);
+        s++;
+    }
+}
+
+/* @0x019f8 inet_print_proto: an IP protocol's short name */
+void inet_print_proto(int proto)
+{
+    switch (proto) {
+    case 1:
+        sceInetPrintf("ICMP");
+        break;
+    case 6:
+        sceInetPrintf("TCP ");
+        break;
+    case 0x11:
+        sceInetPrintf("UDP ");
+        break;
+    default:
+        sceInetPrintf("0x%x ", proto);
+        break;
+    }
+}
+
 /* ---- dhcp.c (0x3780-0x6040): the DHCP client. Readings of names except the strings'. ---- */
 
 /* The address set DHCP (or BOOTP) gives an interface, 0x24 bytes, host order. */
@@ -1174,7 +1338,7 @@ int dhcp_reply_bad(struct dhcp *d, struct bootp *bp)
 }
 
 void inet_print_mac(u8 *mac);                                /* @0x01574 inet_print_mac */
-void inet_dump(int flags, u8 *p, int len);                  /* @0x016ec inet_dump */
+void inet_dump(char *title, u8 *p, int len);                /* @0x016ec inet_dump */
 void dhcp_snd_request(struct dhcp *d, u32 addr, u32 server, u32 xid);
 
 /* @0x04b68 dhcp_udp_input: a UDP datagram that no socket took. Only datagrams to port 68 of

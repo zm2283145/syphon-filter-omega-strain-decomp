@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-second network pass, `v85.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-third network pass, `v87.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,28 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 115 (26,432 bytes) | 15 | 1 (the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 256 (69,212 bytes) | 40 | 33 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 171 | 146 (43,100 bytes) | 15 | 10 (the debug printers' 8, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
+| INET | INET_service 2.01 (0x201) | 329 | 264 (70,592 bytes) | 40 | 25 (the assembler routine and the 2 export-table stubs among them) |
+| PPP | INET_PPP 2.01 (0x201) | 174 | 156 (46,056 bytes) | 16 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 38 (7,868 bytes) | 3 | 0 |
-| **Total** | | **930** | **791** | **95** | **44** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **809** | **96** | **28** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Forty-third pass: INET 256 -> 264, PPP 146 -> 156 (**809 of 933**, `v86.log` at the start =
+`v85.log`'s handed-over counts, final `v87.log`; every module's `.text` identical). **PPP's debug
+printers written in full** (`ppp_debug.c`): ten matched as first written (the protocol, code,
+state, event and action printers, the address and port printers, the automaton trace, the
+result printer, the event-mask printer); `print_pkt` written, NOT MATCHED (6,216 bytes against
+6,264: registers and the VJ fields' one-byte path, which gcc moves out of line in every form
+tried). **CORRECTED: PPP's list had two entries that each held more than one function**:
+0x0f8b8 (292 bytes) is the address printer 0x0f8b8 (68) and the port printer 0x0f8fc (224);
+`print_pkt` (6,696) is `print_pkt` 0x0f9dc (6,264), the trace printer 0x11254 (192) and the
+result printer 0x11314 (240). PPP's denominator 171 -> 174, the total 930 -> 933. **INET's debug
+printers started** (0x01530-0x019f8, before the dhcp.c part of `inet.c`): eight matched (address,
+MAC and port printers, the dump, an empty function, the character / string / protocol
+printers). The dump is PPP's hex_dump with each line indented by two spaces; its object file's
+own "%s: ", " " and "\n" are named small-data objects (later parts of `inet.c` use the same
+literals). **CORRECTED: `inet_dump`'s first parameter is a title string (as PPP's), read as flags
+before; every caller passes 0.** Work order items 2 and 3 (NETCNF's formatter, LIBNETB, PPPOE,
+the list-walk guard): not started this pass. See the pass section.
 
 Forty-second pass: NETCNF 114 -> 115, PPP 143 -> 146 (**791 of 930**, `v84.log` at the start =
 `v83.log`'s handed-over counts, final `v85.log`; every module's `.text` identical). **NETCNF's
@@ -2146,6 +2164,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       bytes. [matched] `log_printf` 0x9df8. The formatter `log_vprintf` 0x9738 and its `%<PROTO>`,
       `%<PORT>`, `%<DUMP>`, `%<TIME>`, `%<IADR>`, `%<EADR>` printers (table 0x1aac0) are not
       written; the game does not load INETLOG and sets no debug bits (fact 48).
+    - [matched; forty-third pass, **new**] INET's debug printers 0x1530-0x19f8 (address,
+      MAC, port, dump, character, string, protocol): debug output only. PPP's printers
+      (`ppp_debug.c`, all written; `print_pkt` [unmatched]) likewise; nothing on the wire.
     - [matched; thirty-fourth pass, tag changed from unmatched] `sb_copy` 0x9f40 (what `tcp_output` sends
       from) and `sb_drop` 0xa0d4 (acknowledged data, receive copies), logic instruction for
       instruction: **`sb_copy` reports 0x20 (URG) when a copied buffer is urgent and 8 (PSH)
@@ -3593,6 +3614,66 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Forty-third network pass (2026-12-27, morning)
+
+- Start (05:40): rerun of `verify_net.sh` before any change gave the handed-over counts (`v86.log`:
+  791 of 930, every `.text` identical, = `v85.log`). The shared `try_match.py` and `link_module.py`
+  were not changed after this agent's copies (no newer tool change noted): no regeneration.
+  Snapshot `net-20261227-0541.zip` before the first edit. Every WSL job was started hidden
+  (`Start-Process -WindowStyle Hidden`), one at a time.
+- Work order item 1, PPP (`ppp_debug.c`, retail 0x0f118-0x11518):
+  - Ten printers written from retail's bytes and **exact as first written**: `print_proto`
+    0x0f118 (IP protocol numbers and PPP protocol fields in one switch; default "0x%x "),
+    `print_code` 0x0f2ec (1-11, 14, 15), `print_state` 0x0f440 (the 0xff case first in the
+    source: gcc's tree falls into it; "Inital" is retail's spelling), `print_event` 0x0f5d8,
+    `print_actions` 0x0f764, `print_ipaddr` 0x0f8b8, `print_port` 0x0f8fc (switch on the
+    port's low 16 bits; 5000 and up as "user+n"), `print_trace` 0x11254, `print_result`
+    0x11314 (0 to -7), `print_events` 0x11404. Names are readings. `print_port` and
+    `print_result` have no caller in PPP's code.
+  - **CORRECTED: the list entries 0x0f8b8 and `print_pkt` held more than one function** (each
+    ends in `jr ra` and the next starts with a frame): split into 0x0f8b8 / 0x0f8fc and
+    0x0f9dc / 0x11254 / 0x11314; PPP's denominator 171 -> 174. The printers' list entries
+    renamed from `func_` to the source's names (readings).
+  - `print_pkt` 0x0f9dc (6,264 bytes) written, NOT MATCHED, installed. Forms: GET32 as the ppp.h
+    macro, the chain length as an inline function, the dump as a while loop: 6,316-6,320 bytes,
+    1,404 words; **GET32 as an inline function of a pointer** (retail keeps the field's address
+    in a register), the dump as a for loop to max with the end-of-data test at the top and
+    " ..." after the loop, the chain walked with a local `q`: 6,268 bytes, 1,194 words;
+    **a block-local per option case** (retail keeps accm in a1, auth in s0): 6,284, 1,310 (fewer
+    instruction-kind differences, more register numbers); the VJ field's swap as a macro or
+    as an inline function of a u16, the test either way round, the increment apart, the
+    one-byte value as `*cp++ << 8` (six forms): 6,216 bytes, 1,322-1,331 words. Left: registers
+    (p s3 and debug s5 in retail), the VJ fields' one-byte path (retail keeps it in line, gcc
+    moves it out of line in every form), retail's three-byte swap keeps a `srl` / `andi 0xff`
+    that gcc folds here. The installed form is the last (closest by instruction kinds).
+- Work order item 1, INET (`inet.c`, before the dhcp.c part): the debug printers' object file
+  0x01530-0x0377c (arp.c ends with `arp_ifdown` 0x14dc). Written and **matched**:
+  `inet_print_addr` 0x1530, `inet_print_mac` 0x1574, `inet_print_port` 0x15c0 (names to 69,
+  "tftp"; no "user+" case), `inet_dump` 0x16ec (first form 47 words: **INET's dump prints two
+  spaces at the start of each line**; with that, exact), `inet_debug_nop` 0x1848 (an empty
+  function; no caller found), `inet_print_char` 0x1850, `inet_print_string` 0x19b4,
+  `inet_print_proto` 0x19f8. "%s: ", " " and "\n" are named objects `dbg_title_fmt`,
+  `dbg_space`, `dbg_nl` at retail's small-data addresses (sysdep.c's `sysdep_nl` precedent).
+  **CORRECTED: `inet_dump`'s first parameter is the title (`char *`), not flags.** Not written:
+  0x1a94 (the ICMP printer, 788 bytes) to 0x3284, `inet_hexdump` 0x32fc, and the `%<TAG>`
+  printers 0x90f0-0x94a0 with `log_vprintf` 0x9738.
+- Work order items 2 and 3 (NETCNF `func_06960`; LIBNETB `block_recv`, `ping_recv`, `ping_send`;
+  PPPOE `start`, `pppoeds_rcv`; the list-walk guard over INET's / NETCNF's lists; PPP's and
+  INET's near misses): not started (the pass was stopped at this clean point).
+- Every install was linked-checked as the same files first (PPP 156 of 174 twice, `.text`
+  identical, strings 251 / 250 ok, jump tables 14 ok; INET 261 then 264 of 329, `.text` identical,
+  strings 179 / 191 ok, jump tables 9 ok) and copied through a temporary name, SHA-256 compared.
+  Final rerun `v87.log`: 809 of 933, every module's `.text` identical.
+- Facts: fact 54 gets a bullet for the debug printers (debug output only, [matched] /
+  `print_pkt` [unmatched]). No wire fact changed.
+
+### Corrections to earlier notes
+
+- PPP's function list: 0x0f8b8 (292 bytes) is two functions and `print_pkt` (6,696 bytes) three;
+  split (PPP 171 -> 174, total 930 -> 933).
+- INET `inet_dump` (0x16ec): the first parameter is a title string, not flags (prototype
+  corrected; callers unchanged).
 
 ## Forty-second network pass (2026-12-27, morning; resumed once after a server restart)
 
@@ -5377,6 +5458,10 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Forty-third pass: items 2 and 3 of its work order were not reached; they come first (NETCNF
+`func_06960`; LIBNETB `block_recv`, `ping_recv`, `ping_send`; PPPOE `start`, `pppoeds_rcv`; the
+list-walk guard cause over INET's protocol control block lists and NETCNF's lists).
+
 0. The forty-first pass's cause where it fits: a result or variable set after the test that
    guards it (in an else branch) rather than before (`modem_recv`); and check each countdown
    constant against retail's load (`bind_ee`'s 0x10000). Then the fortieth pass's cause where it fits: a value passed to a call computed into a local in
@@ -5402,11 +5487,33 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    `ifc_init` (7), `add_ns` (10); LIBNETB `ip_cksum` (2), `slot_init` (17),
    `async_send_block_thread` (13); SMAP `smap_attach` (18); PPPOE's other three (334, 173
    and 1 words; the notes in `pppoe.c`).
-5. INET's and PPP's debug printers last (PPP: `ppp_debug.c` holds the first three; 0x0f118 on
-   are not written). INETCTL's and EZNETCTL's `$at` cases and the
+5. INET's other debug printers: 0x1a94 (ICMP printer) to 0x3284, `inet_hexdump` 0x32fc, then
+   `log_vprintf` 0x9738 with its `%<TAG>` printers 0x90f0-0x94a0 (named objects for small
+   strings that later parts of `inet.c` also use, as `dbg_nl`); PPP `print_pkt` (the VJ
+   fields' one-byte path and registers; forty-third pass forms). INETCTL's and EZNETCTL's `$at` cases and the
    gcc-merged returns (NETCNF `delete_all`, PPPOE / PPP `start`, `sceInetHtons`) stay last.
 
 ## Housekeeping
+
+Forty-third pass: snapshots `net-20261227-0541.zip` (before the first edit),
+`net-20261227-0546.zip` (before the first PPP install), `net-20261227-0612.zip` (before the first
+INET install), one before this file's scripted edit and a final one (the newest `net-*.zip` by
+time); the oldest removed to keep five. Files changed: `iop_drivers/PPP/ppp_debug.c` (installed
+twice: the ten printers; then `print_pkt` and the header), `iop_drivers/PPP/PPP.functions.txt`
+(the splits and names), `iop_drivers/INET/inet.c` (installed twice: 261, 264), this file; none
+created. Each install was linked-checked as the same files in
+`build/iop_drivers/net/t/p43/<MODULE>/<variant>/` and copied through a temporary name, SHA-256
+compared. Variants were written in the cloud workspace (guarded replacements, every replaced
+text asserted to occur once, LF) and copied with the device commit tool; checked with `mkv.sh`,
+`job.sh`, `jd.sh`, `jb.sh`, `lk.sh`, `cs1.sh`, `ji.sh`, `lki.sh`, `jil.sh` (one hidden WSL job at
+a time) in `t/p43/`. Scratch: logs `v86.log` (first rerun) and `v87.log` (final); the working
+folder `t/p43/` removed at the end; `lkl.sh` runs rewrote `t/lk_PPP.txt` and `t/lk_INET.txt`
+(scratch). `verify_net.sh` rewrote the `link_result.txt` of every network module (tool output).
+Staged to the cloud workspace (read only): this file, `PPP.IRX` and `INET.IRX` (the game's network
+modules, for string and jump-table reads), `build/iop_drivers/asm/PPP.s`, `INET.s`, PPP's
+`ppp_debug.c`, `ppp.c`, `ppp.h`, `PPP.functions.txt`, `PPP.m2c.c`, INET's `inet.c` and
+`INET.functions.txt`, and the checks' output. Sony's SDK not opened. Nothing downloaded or
+installed on the PC; no git command.
 
 Forty-second pass: snapshots `net-20261227-0510.zip` (before the first edit),
 `net-20261227-0535.zip` (before the PPP install), one before this file's scripted edit and a final

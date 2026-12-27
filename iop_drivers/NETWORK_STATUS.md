@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-second network pass, `v106.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-third network pass, `v108.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -22,15 +22,35 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | DEV9 | dev9 2.05 (0x205) | 48 | 46 (7,008 bytes) | 2 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
 | NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 25 (7,152 bytes) | 6 | 0 |
-| LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 40 (11,556 bytes) | 6 | 0 |
+| LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 41 (12,288 bytes) | 5 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 52 (14,864 bytes) | 1 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 117 (26,960 bytes) | 13 | 1 (the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 288 (81,160 bytes) | 36 | 5 (the assembler routine and the 2 export-table stubs among them) |
+| INET | INET_service 2.01 (0x201) | 329 | 292 (82,340 bytes) | 32 | 5 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
-| **Total** | | **933** | **845** | **80** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **850** | **75** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-third pass: LIBNETB 40 -> 41, INET 288 -> 292 (**850 of 933**, `v107.log` at the start =
+`v106.log`'s handed-over counts, final `v108.log`; every module's `.text` identical). **Two
+causes, both about where an address lives**: (1) **the other driver agent's pointer-reuse
+hint** (one pointer local given a second address later): **LIBNETB `ping_send` matched** (was
+3: the two packet copies' destinations through one pointer `p = g_ps_pkt; ... p = g_ps_pkt +
+20;`); (2) **a walking pointer whose length is passed as `p - opt`** (each option copy or field
+followed by its own step, the type / length bytes as `*p++`): gcc then keeps the option
+buffer's address and the length in s0 / s1 across the debug print, as retail does: **INET
+`dhcp_snd_request` (was 67), `dhcp_snd_renew` (39), `dhcp_snd_decline` (75),
+`dhcp_snd_release` (60) matched**. Closer, installed: **SMAP `smap_attach` 18 -> 6** (hw_addr[1]
+stored before hw_addr[0]: every register of retail's EMAC3 reads; left: where hi >> 8 is
+stored), **DEV9 `smap_init` 260 -> 8 words, now retail's size** (the EMAC3-reset wait's read
+written out with the high half through a pointer local; left: two scheduling places), **INET
+`arp_gratuitous` 43 -> 28** (target MAC before sender MAC, target address before sender
+address). Tried without a change (forms in the pass section): DEV9 `pcic_set_intr`, NETCNFIF
+`ifc_init`, `ee_callback_open` (one form 14 but it reads the stored length back from memory,
+which retail does not: not installed), INET `tcp_open` (gcc cross-jumps the two error stores),
+`netif_by_ipaddr` (not retried: its eight forms of the fifty-first pass stand). Not started:
+PPP `vj_uncompress`, `print_pkt`, `ipcp_rcv`, INET `res_getanswer` (budget).
 
 Fifty-second pass: INETCTL 50 -> 52 (**845 of 933**, `v105.log` at the start = `v104.log`'s
 handed-over counts, final `v106.log`; every other module's `.text` identical, INETCTL's too).
@@ -726,7 +746,8 @@ from the game's EE code in `src/`.
    status/enable 0x1c0, pause timer 0xffff, group hash 0, inter-frame gap 4, transmit
    threshold 0x60000000, receive watermark 0x08004000. All 64 receive descriptors start empty
    (0x8000).
-12. [unmatched] SMAP netdev record (`smap_attach`; only registers differ from retail, 18 words):
+12. [unmatched] SMAP netdev record (`smap_attach`; only the place of one byte store differs from
+   retail, 6 words since the fifty-third pass, was 18; logic unchanged):
    module "smap", vendor "SCE", device "Ethernet (Network Adaptor)", bus type 5 (NIC),
    prot_ver 2, impl_ver 0, flags 0x490 (ARP, NIC, multicast), MTU 1500.
 13. [**matched since the thirtieth pass**; was unmatched] SMAP control codes (`smap_control`): interface type
@@ -873,7 +894,8 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    (copied byte for byte). [matched; thirty-third pass, tag changed from unmatched] ARP request
    (`arp_snd_request`, 0x994): Ethernet destination ff:ff:ff:ff:ff:ff, op 1, sha = ours, spa =
    our address (0.0.0.0 while the interface has none), tha = 00:00:00:00:00:00, tpa = the
-   address asked for. [unmatched, 43 words: register use for two field addresses; same packet]
+   address asked for. [unmatched, 28 words since the fifty-third pass (was 43): register choice
+   and load order only; same packet]
    Gratuitous ARP (`arp_gratuitous`, 0x8d8, used by DHCP): a made-up request "from"
    ff:ff:ff:ff:ff:ff / 0.0.0.0 for our own address answered by `arp_snd_reply`: an op-2 frame
    to ff:ff:ff:ff:ff:ff with sha/spa = ours, tha = ff:ff:ff:ff:ff:ff, tpa = 0.0.0.0 (as the
@@ -1410,8 +1432,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 45c. [**INET side raised to matched in the tenth pass** (`raw_send` 0xb594, `raw_rcv` 0xb1f0 and
    the rest of the raw socket matched; `raw_recv` 0xb7d0 **matched in the thirty-eighth pass**);
    LIBNETB side: **`ping_recv` matched in the forty-seventh pass (tag change: unmatched ->
-   matched)**; `ping_send` unmatched (3 words since the forty-eighth pass, was 74: only the
-   argument set-up order before sceInetSend differs; the ICMP id's double store is reproduced),
+   matched)**; **`ping_send` matched in the fifty-third pass (tag change: unmatched -> matched;
+   logic unchanged; the ICMP id's double store is reproduced)**,
    `ip_cksum` 11, logic read instruction for instruction] **RAW records (type 3) are an ICMP echo ("ping") facility.**
    - Request (`ping_send`): a 28-byte packet (IP header + 8-byte ICMP header, **no payload**) sent
      with sceInetSend on the RAW socket (500 ms): IP header TTL 64, protocol 1, source 0, the rest
@@ -1588,9 +1610,10 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      memory -504; an abort (-501) returns at once, flags unset.
 
 45i. [**twelfth pass, new**; matched where marked, else disassembly only; **eighteenth pass: `dhcp_snd` and
-   `dhcp_udp_input` matched, so every line below is from matched code except the four option
-   senders and `dhcp_retransmit` (unmatched C, registers only); `dhcp_control` matched in the
-   forty-eighth pass**] **The DHCP client**
+   `dhcp_udp_input` matched, so every line below is from matched code except `dhcp_retransmit`
+   (unmatched C, registers only); `dhcp_control` matched in the forty-eighth pass; **the four
+   option senders matched in the fifty-third pass (tag change: unmatched -> matched; the
+   messages unchanged)**] **The DHCP client**
    (dhcp.c, 0x3780-0x6040; names are readings). Wire-relevant first.
    - **Every message** (`dhcp_snd` 0x38a4, **matched, eighteenth pass**; was disassembly only): UDP from
      port 68 to port 67, IP TTL 64, DF off (TOS 0 and the ID counter as fact 25). BOOTP header:
@@ -1607,13 +1630,14 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      to 255.255.255.255, a new xid (`inet_rand`, 0xb07c) each time [matched:
      `dhcp_snd_discover` 0x3e54]. REQUEST while selecting: 53 = 3, 50 (address offered), 54
      (server), **55 = 1, 3, 15, 6** (mask, router, domain name, DNS), from 0.0.0.0 to
-     255.255.255.255, the DISCOVER's xid [unmatched `dhcp_snd_request` 0x3f0c, registers only].
+     255.255.255.255, the DISCOVER's xid [matched `dhcp_snd_request` 0x3f0c, fifty-third pass].
      REQUEST when renewing / rebinding: 53 = 3 only, ciaddr = our address, to the server
-     (renewing) or 255.255.255.255 (rebinding), a new xid [unmatched `dhcp_snd_renew` 0x4078].
+     (renewing) or 255.255.255.255 (rebinding), a new xid [matched `dhcp_snd_renew` 0x4078, fifty-third pass].
      DECLINE: 53 = 4, 50, 54, from 0.0.0.0; **the only caller passes 255.255.255.255 as the
-     server, so it goes to 255.255.255.255 with option 54 = 255.255.255.255** [unmatched
-     `dhcp_snd_decline` 0x4130; caller `dhcp_arp_reply` 0x49e0 matched]. RELEASE: 53 = 7, 54,
-     from our address to the server, the last xid; sent only by a bound client
+     server, so it goes to 255.255.255.255 with option 54 = 255.255.255.255** [matched
+     `dhcp_snd_decline` 0x4130, fifty-third pass; caller `dhcp_arp_reply` 0x49e0 matched]. RELEASE: 53 = 7, 54,
+     from our address to the server, the last xid [matched `dhcp_snd_release` 0x4290, fifty-third
+     pass]; sent only by a bound client
      (`dhcp_release` 0x5da4, matched; a client in any other state is set to state 3 instead).
    - **Timing** [matched unless marked]: an interface with DHCP (flag 0x20) coming up
      (`dhcp_start` 0x5d28) clears its addresses; `dhcp_init` (0x43a8) waits **600-1499 ms at
@@ -3838,6 +3862,99 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Fifty-third network pass (2026-12-27, afternoon; resumed once after a server restart)
+
+- Start: rerun of `verify_net.sh` before any source change gave the handed-over counts
+  (`v107.log`: 845 of 933, the same lines as `v106.log`, every `.text` identical). The shared
+  `try_match.py` (21 December 00:26 UTC) and `link_module.py` (22 December 01:45 UTC) are older
+  than this agent's `mk_tools.py` (22 December 03:37 UTC): no regeneration. Snapshots
+  `net-20261227-1448.zip` before the first edit, `net-20261227-1510.zip` (after the restart
+  check), `net-20261227-1525.zip` before this file's scripted edit. Every WSL job was started
+  hidden, one at a time, through `t/p53/job.sh NAME` (runs `NAME.cmd`, output in `NAME.out`
+  ending in DONE); variants were copies of a module's files under `t/p53/<MODULE>/` with `#if`
+  define sets made from the device Linux VM by guarded replacements (`t/p53/mkv.py`: every
+  replaced text asserted to occur once, LF, written through a temporary name), checked unlinked
+  (`nt.sh ... -D`). Counts below are differing words in the unlinked check.
+- **Server restart** in the middle of the pass (during the SMAP store-order sweep): on resuming,
+  every network file was compared with `net-20261227-1448.zip` (only `LIBNETB/libnetb_ex.c`
+  differed, the `ping_send` install, SHA-256 equal to its linked-checked copy); this file was
+  untouched. The sweep's job (30212, this agent's) was still running and was stopped; a smaller
+  sweep (30 orders) replaced it.
+- **Item 1 (pointer-reuse hint and the just-stored-field cause):**
+  - **LIBNETB `ping_send` 3 -> matched, installed.** `u8 *p; p = g_ps_pkt; memcpy(p, ...); p =
+    g_ps_pkt + 20; memcpy(p, ...);` puts the packet's address into a1 before cid's move into a0,
+    as retail. (Earlier: the calls with `g_ps_pkt` / `g_ps_pkt + 20`, or a pointer set once: 3.)
+    The variant had p block-local; the installed form declares it with the function's locals
+    (linked check: LIBNETB 41, `.text` identical).
+  - SMAP `smap_attach` 18 -> **6, installed**: `hw_addr[1] = hi;` before `hw_addr[0] = hi >> 8;`
+    gives every register of retail (base a0, raw high word v1, swapped v0, raw low word a1,
+    swapped v1); left: retail stores hw_addr[0] right after the high swap (hi >> 8 through v1),
+    here it is computed last in hi's register. Also 6: the event-flag stores after those two
+    bytes, `(u8)(hi >> 8)`, hi as a block-local int, the two bytes through one pointer given [1]
+    then [0]. Worse: hw_addr[0] first through the pointer (16), `(u8)hi` (18), the low bytes
+    last-first (19, with either high order), a u16 high word (86), the event-flag stores before
+    the reads with the new order (25); all 30 orders of the six byte stores with the low bytes
+    in order: 6 (the installed one) or 17-19.
+  - NETCNFIF `ifc_init` (7): auth before mtu 13 (the scheduler then moves the auth store up
+    past f_auth), mtu and phy_config through one pointer given each in turn 7, `phy_config =
+    ifc->mtu` 41. Not changed.
+  - NETCNFIF `ee_callback_open` (41): one pointer for both destinations, the second as
+    `(char *)ee_buffer + dlen + 0x10` 43, as `p += dlen` 43, `(char *)ee_buffer + 0x10 + dlen`
+    43, `&((char *)&ee_buffer[4])[dlen]` 43; the second as `(char *)&ee_buffer[4] +
+    ee_buffer[2]` 14, but that reads the stored length back from memory (an `lw` retail does
+    not have) and gcc still keeps buffer + 0x10 in a register: not retail's shape, **not
+    installed**; both copies' lengths read back from ee_buffer[2] 43.
+  - DEV9 `pcic_set_intr` (3): `v = mask & 1; if (mask & 0x10) v = 1;` 34; the same through a u8
+    or u32 m 34; the parameter as u32 3. Not changed (nothing here stores several fields).
+  - INET `tcp_open` (45): the active branch ending with its own `tp->error = 0; goto wait;` and
+    the store before `wait:` after the if 45 (gcc cross-jumps the two stores into one); with
+    `ret = 0` in both too 62. Not changed. INET `netif_by_ipaddr` (2): not retried (no field
+    stores; the fifty-first pass's eight forms stand).
+  - **The rest, the same causes:** **INET `dhcp_snd_renew` 39 -> matched**: the walking
+    pointer (`p = opt; inet_bcopy(dhcp_cookie, p, 4); p += 4; inet_bcopy(dhcp_opt_request, p,
+    3); p += 3; len = p - opt;`) and `dhcp_snd(..., opt, len)` keep the buffer's address and the
+    length in s0 / s1 across the debug print, as retail (the earlier notes said "a running
+    length and a walking pointer were tried": not this combination). The same pointer given
+    opt, opt + 4, opt again (with the constant 7 or a len of 7): 39. Then, with the option
+    fields as `*p++ = code; *p++ = 4; put32(p, swap32(x)); p += 4;`, **`dhcp_snd_request` (67),
+    `dhcp_snd_decline` (75), `dhcp_snd_release` (60) matched**; with `p[0] = code; p[1] = 4;
+    put32(p + 2, ...); p += 6;` 40, 33, 6. Linked check of the four: INET 292, `.text` identical.
+  - INET `arp_gratuitous` 43 -> **28, installed**: the target MAC copied before the sender MAC
+    and put32 of the target address before the (zero) sender address give retail's addresses
+    of the two address fields in registers (first byte through sp, the rest through the
+    register) and retail's frame; also 28: the two addresses through one pointer given tpa then
+    spa or spa then tpa, the first halfword through a const u16 pointer. Worse: the pointer form
+    with the sender MAC first 40 (tpa then spa, or written out byte by byte), the pointer set to
+    tpa before the MAC copies 40, ip read again from ifp 42, the original order with the target
+    put32 first 43, the pointer form in the original order 44, the target put32 between the two
+    MAC copies 40. Left: register choice (retail ifp in a3, 1 in v1, ip in a1) and
+    arp_bcast_addr's load order ([0], [2], [1]).
+  - Listings read, not changed: NETCNFIF `send_to_ee` (16: the explained assembler `jal` delay
+    slot case), `add_ns` (10: the constant 1 in v1 / v0), LIBNETB `slot_init` (17: retail copies
+    the slot pointer to v1), NETCNF `check_free` (14: t0 / t1 exchanged), `merge_ifc` (7), INET
+    `tcp_create` (53).
+- **Item 2:**
+  - **DEV9 `smap_init` 260 -> 8 words, now retail's size, installed.** The EMAC3-reset wait's
+    read written out in the loop with the high half stored through a pointer local (`p =
+    &((u16 *)&val)[1]; *p = ...; ((u16 *)&val)[0] = ...;`) gives retail's s3 = sp + 20 and
+    each store before the next read. The helper `emac3_get` itself in the pointer form (both
+    halves): smap_init 31 but `smap_write_phy` / `smap_read_phy` 12 each (so not changed); a
+    separate pointer-form helper or the block with both halves through the pointer 31; `p[1]`
+    through a pointer set to the word 260; the pointer stepped down 31; a volatile stack word
+    302. Left (8): after the data loop retail loads the counter 9 before 0xea05, and stores
+    emac3_set's 0x80000000 to its stack word before the base[0xf10] / descriptor stores; `i = 9`
+    moved before the bd[2] store or before base[0xf10]: 8. Linked check: DEV9 46.
+  - PPP `vj_uncompress`, `print_pkt`, `ipcp_rcv`, INET `res_getanswer`: not started (budget).
+- Facts: fact 45c `ping_send` **unmatched -> matched**; fact 45i the four DHCP option senders
+  **unmatched -> matched** (messages unchanged); fact 12 (`smap_attach`) and the gratuitous ARP
+  line: word counts updated, still unmatched. No logic changed.
+
+### Corrections to earlier notes
+
+- The DHCP option senders' notes said "a running length and a walking pointer were tried";
+  the walking pointer with the length passed as `p - opt` is what matches (the earlier forms
+  are not recorded in detail, so which combination was tried cannot be told).
 
 ## Fifty-second network pass (2026-12-27, afternoon)
 
@@ -6470,6 +6587,19 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-third pass: two address causes matched five functions (one pointer local given a second
+address later; a walking pointer whose length is passed as `p - opt`) and brought three closer.
+Next:
+- look for more option / packet builders that pass a constant length or keep a buffer address
+  across a call (PPP's LCP / IPCP / PAP / CHAP senders are matched; check NETCNF and the PPP
+  unmatched list for the same shape), and for two-halfword reads into a stack word (DEV9
+  `smap_init`'s pattern) in other near misses;
+- SMAP `smap_attach` (6: retail stores hw_addr[0] right after the high swap), DEV9 `smap_init`
+  (8: the counter / 0xea05 order and the 0x80000000 stack store), INET `arp_gratuitous` (28:
+  register choice, arp_bcast_addr's load order);
+- not started: PPP `vj_uncompress`, `print_pkt`, `ipcp_rcv`, INET `res_getanswer`; the
+  fifty-second pass's list below otherwise stands (without the functions matched here).
+
 Fifty-second pass: a value written as the field just set (`env_ptr->mem_base + 0x400`) rather
 than the local stored there matched both INETCTL near misses; INETCTL's last miss is the
 explained `$at` case. Next:
@@ -6582,6 +6712,26 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
    gcc-merged returns (NETCNF `delete_all`, PPPOE / PPP `start`, `sceInetHtons`) stay last.
 
 ## Housekeeping
+
+Fifty-third pass: snapshots `net-20261227-1448.zip` (before the first edit),
+`net-20261227-1510.zip` (after the restart check), `net-20261227-1525.zip` (before this file's
+scripted edit) and a final one (the newest `net-*.zip` by time); the oldest removed to keep
+five. Files changed: `iop_drivers/LIBNETB/libnetb_ex.c` (`ping_send` matched; 41),
+`iop_drivers/SMAP/smap.c` (`smap_attach` 18 -> 6; 26), `iop_drivers/INET/inet.c` (the four DHCP
+option senders matched, `arp_gratuitous` 43 -> 28; 292), `iop_drivers/DEV9/dev9.c` (`smap_init`
+260 -> 8; 46), this file; none created. Each source was linked-checked as the same file in
+`t/p53/<MODULE>_inst/` and installed through a temporary name, SHA-256 compared. Variants were
+made from the device Linux VM and checked by hidden WSL jobs (`t/p53/job.sh`, one `.cmd` per
+job, one at a time); the working folder `t/p53/` removed at the end by a hidden WSL job.
+Scratch: logs `v107.log` (first rerun) and `v108.log` (final). `verify_net.sh` and `lkl.sh`
+rewrote the `link_result.txt` of the network modules and `t/lk_*.txt` (tool output). Nothing
+staged to the cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git
+command. WSL processes started by this agent: 35232, 34296, 16428, 11552, 2944, 944, 30908,
+37200, 33720, 30212 (stopped by this agent after the server restart: its own sweep, replaced
+by a smaller one), 36876, 32552, 19668, 30484, 30608, 32900, 35944, 26696, 27980, 30604, 35588,
+37688, 33104, 14744, 37528, 33736, 28032, 34412 and the final clean-up job (its id is in the
+pass report; to be added next pass); all others finished; none other stopped. (After the
+restart the id 35232 belonged to another program's conhost; it was not touched.)
 
 Fifty-second pass: snapshots `net-20261227-1413.zip` (before the first edit),
 `net-20261227-1445.zip` (before this file's scripted edit) and a final one (the newest

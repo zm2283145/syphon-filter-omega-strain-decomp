@@ -1345,16 +1345,15 @@ static __inline__ void icmp_hton(struct icmp_hdr *h)
     h->seq = SW16(h->seq);
 }
 
-/* NOT MATCHED (forty-eighth pass, unlinked check: 3 words differ, same size; was 74, and 166
- * before the forty-seventh pass). Rewritten with ping_recv's forms: the packet a 28-byte
- * buffer filled with memcpy (retail's lwl / swl), the swaps through the inline functions, the
- * address word read before the TTL and protocol are set (retail's load comes first), and the
- * ICMP header's swaps through icmp_hton after the code is set (the double id store, see
- * there; the swaps in the caller, or the code set inside the helper or after it, give 66-74).
- * What is left is the order of the argument set-up after ip_cksum: retail loads the packet's
- * address into a1 (lui / addiu) before cid's move into a0; here the move comes first. Tried
- * without a change (3): the packet through a pointer local, &g_ps_pkt[0] / [20] and a plain 28,
- * the length in a block-local; worse: the two copies in an inline helper (64). */
+/* Matched (fifty-third network pass; was 3 words, 74 before the forty-eighth pass, 166 before
+ * the forty-seventh). Written with ping_recv's forms: the packet a 28-byte buffer filled with
+ * memcpy (retail's lwl / swl), the swaps through the inline functions, the address word read
+ * before the TTL and protocol are set (retail's load comes first), and the ICMP header's swaps
+ * through icmp_hton after the code is set (the double id store, see there). The last 3 words
+ * (retail loads the packet's address into a1 before cid's move into a0) came from the two
+ * copies' destinations written through one pointer local that is given the second address
+ * later (the other driver agent's pointer-reuse hint); with g_ps_pkt / g_ps_pkt + 20 written
+ * in the calls, or a pointer set once, the move came first. */
 /* @0x03044 ping_send: sends an ICMP echo request (type 8, code 0, id 0xa5a5, sequence number
  * seq, no data) to addr through the RAW socket: a 28-byte packet with an IP header of TTL 64,
  * protocol 1, source 0, the rest 0 (filled in by INET). *sent = 1 when it went out. */
@@ -1362,6 +1361,7 @@ int ping_send(int cid, u16 seq, sceInetAddress_t *addr, u8 *sent, char *name)
 {
     int flags;
     int ret;
+    u8 *p;
 
     if (sent == NULL)
         return 2;
@@ -1384,8 +1384,10 @@ int ping_send(int cid, u16 seq, sceInetAddress_t *addr, u8 *sent, char *name)
     g_ps_icmp.code = 0;
     icmp_hton(&g_ps_icmp);
     g_ps_icmp.cksum = ip_cksum((u16 *)&g_ps_icmp, sizeof(g_ps_icmp));
-    memcpy(g_ps_pkt, &g_ps_ip, sizeof(g_ps_ip));
-    memcpy(g_ps_pkt + sizeof(g_ps_ip), &g_ps_icmp, sizeof(g_ps_icmp));
+    p = g_ps_pkt;
+    memcpy(p, &g_ps_ip, sizeof(g_ps_ip));
+    p = g_ps_pkt + sizeof(g_ps_ip);
+    memcpy(p, &g_ps_icmp, sizeof(g_ps_icmp));
     ret = sceInetSend(cid, &g_ps_pkt, sizeof(g_ps_pkt), &flags, 500);
     if (ret < 0) {
         printf("SEND/%s: sceInetSend() failed, ", name);

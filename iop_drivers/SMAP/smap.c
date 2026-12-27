@@ -1073,18 +1073,20 @@ int smap_control(void *priv, int code, void *ptr, int len)
     return r;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 18 words differ; an unverified reading. Only the
- * registers of the two EMAC3 address reads and their swaps differ: retail loads sc->emac3 into
- * a0, swaps the high word into v0 and stores hw_addr[0] before swapping the low word into v1;
- * here the base goes to v1 and both swaps come first. Tried without change (thirty-first
- * pass): the event-flag stores before the reads or after the address bytes (25 / 18), the
+/* NOT MATCHED (fifty-third network pass: 6 words differ; was 18); an unverified reading.
+ * hw_addr[1] stored before hw_addr[0] gives every register of retail's two EMAC3 address
+ * reads and swaps (base in a0, raw high word v1, swapped v0, raw low word a1, swapped v1);
+ * left: retail stores hw_addr[0] (hi >> 8 through v1) right after the high swap, before the
+ * low swap; here hi >> 8 is computed last, in hi's own register, after hw_addr[1]. Fifty-third
+ * pass, also 6: the event-flag stores after these two bytes, a (u8) cast on hi >> 8, hi as a
+ * block-local int, the two bytes through one pointer given [1] then [0]; worse: every other
+ * order of the six byte stores with the low bytes in order (17-19; 30 orders), hw_addr[0]
+ * first through the pointer (16), (u8)hi (18), the low bytes last-first (19), a u16 high word
+ * (86), the event-flag stores before the reads (25). Earlier passes (old order, 18 each unless
+ * given): the event-flag stores before the reads or after the address bytes (25 / 18), the
  * bytes through a block-local u8 pointer (85), a block-local emac3, hi / lo as int, declared
  * lo first, (u8) casts, the low bytes stored last first (19), the raw reads with the swaps as
- * separate statements before or between the byte stores; twenty-ninth pass: a local emac3,
- * the reads raw with the swaps split, the stores moved, int / u32 types (all 18). Thirty-fifth
- * pass: the event-flag stores first and each read just before its own bytes (88), the low
- * read after the high bytes with the event-flag stores between (88), a block-local emac3
- * pointer for the two reads (18). */
+ * separate statements; each read just before its own bytes (88). */
 /* @0x01d44 smap_attach: fills in the netdev record (MAC address read back from the EMAC3),
  * creates the event flag and the thread and registers the device with INET. */
 int smap_attach(void)
@@ -1114,8 +1116,8 @@ int smap_attach(void)
     ef.attr = 0;
     ef.initPattern = 0;
     ef.option = 0;
-    ops->hw_addr[0] = hi >> 8;
     ops->hw_addr[1] = hi;
+    ops->hw_addr[0] = hi >> 8;
     ops->hw_addr[2] = lo >> 24;
     ops->hw_addr[3] = lo >> 16;
     ops->hw_addr[4] = lo >> 8;

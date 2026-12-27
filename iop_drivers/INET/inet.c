@@ -338,9 +338,16 @@ void arp_snd_reply(struct netif *ifp, struct arphdr *req)
     netif_output(ifp, p);
 }
 
-/* NOT MATCHED: 43 words differ. Retail keeps &req.spa and &req.tpa in registers for the byte
- * stores (as the inlined put32 does for heap pointers elsewhere); here gcc folds them into
- * stack offsets. Frame size (0x38, with the 8 bytes an inlined function leaves) matches. */
+/* NOT MATCHED (fifty-third network pass: 28 words differ; was 43); an unverified reading.
+ * The target MAC copied before the sender MAC and the target address stored before the
+ * (zero) sender address give retail's &req.tpa / &req.spa kept in registers for the byte
+ * stores (the first byte through sp, the rest through the register) and retail's frame (0x38).
+ * Left: register choice (retail ifp in a3, the constant 1 in v1, ip in a1; here t0, a0, v1)
+ * and the order of arp_bcast_addr's three loads (retail [0], [2], [1]). Fifty-third pass, also
+ * 28: the two addresses through one pointer local given tpa then spa (or spa then tpa), the
+ * first halfword read through a const u16 pointer (arp_snd_request's spelling); worse: the
+ * pointer form with the sender MAC first (40), ip read again from ifp (42), the original order
+ * with put32 of the target first (43), the pointer form in the original order (44). */
 /* @0x008d8 arp_gratuitous: announces the interface's address. A request "from"
  * ff:ff:ff:ff:ff:ff / 0.0.0.0 for the interface's own address is made up on the stack and
  * answered with arp_snd_reply: an op-2 frame to ff:ff:ff:ff:ff:ff, sender = this interface,
@@ -358,10 +365,10 @@ void arp_gratuitous(struct netif *ifp)
     req.hln = 6;
     req.pln = 4;
     req.op = 1;
-    MAC_COPY(req.sha, arp_bcast_addr);
-    put32(req.spa, 0);
     MAC_COPY(req.tha, ifp->hw_addr);
+    MAC_COPY(req.sha, arp_bcast_addr);
     put32(req.tpa, ip);
+    put32(req.spa, 0);
     arp_snd_reply(ifp, &req);
 }
 
@@ -857,83 +864,125 @@ void dhcp_snd_discover(struct dhcp *d)
     d->timer = timer_start((void (*)(void *))dhcp_init, d, ms);
 }
 
-/* NOT MATCHED: 67 words differ: retail loads the option buffer's address and the constant
- * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
- * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* Matched (fifty-third network pass; was 67 words): the options are written through a
+ * walking pointer p (each copy or field followed by its own step, the type and length bytes
+ * as *p++) and the length passed as p - opt, computed before the debug print. gcc then keeps
+ * the buffer's address and the length in s0 / s1 across the print, as retail does; with
+ * constant offsets and the constant length it rebuilds them after the print. The pointer
+ * steps are a reading: the bytes show only the kept address and length. */
 /* @0x03f0c dhcp_snd_request: a REQUEST for addr from server (options 50, 54 and the
  * parameter list) to 255.255.255.255 from 0.0.0.0. */
 void dhcp_snd_request(struct dhcp *d, u32 addr, u32 server, u32 xid)
 {
     u8 opt[32];
+    u8 *p;
+    int len;
 
-    inet_bcopy(dhcp_cookie, opt, 4);
-    inet_bcopy(dhcp_opt_request, opt + 4, 3);
-    opt[7] = 50;
-    opt[8] = 4;
-    put32(opt + 9, swap32(addr));
-    opt[13] = 54;
-    opt[14] = 4;
-    put32(opt + 15, swap32(server));
-    inet_bcopy(dhcp_opt_params, opt + 19, 6);
+    p = opt;
+    inet_bcopy(dhcp_cookie, p, 4);
+    p += 4;
+    inet_bcopy(dhcp_opt_request, p, 3);
+    p += 3;
+    *p++ = 50;
+    *p++ = 4;
+    put32(p, swap32(addr));
+    p += 4;
+    *p++ = 54;
+    *p++ = 4;
+    put32(p, swap32(server));
+    p += 4;
+    inet_bcopy(dhcp_opt_params, p, 6);
+    p += 6;
+    len = p - opt;
     if (inet_debug & 0x20)
         sceInetPrintf("DHCP: Snd DHCPREQUEST to=0x%lx xid=0x%lx\n", 0xffffffff, xid);
-    dhcp_snd(d, 0, 0xffffffff, xid, opt, 25);
+    dhcp_snd(d, 0, 0xffffffff, xid, opt, len);
 }
 
-/* NOT MATCHED: 39 words differ: retail loads the option buffer's address and the constant
- * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
- * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* Matched (fifty-third network pass; was 39 words): the options are written through a
+ * walking pointer p (each copy or field followed by its own step, the type and length bytes
+ * as *p++) and the length passed as p - opt, computed before the debug print. gcc then keeps
+ * the buffer's address and the length in s0 / s1 across the print, as retail does; with
+ * constant offsets and the constant length it rebuilds them after the print. The pointer
+ * steps are a reading: the bytes show only the kept address and length. */
 /* @0x04078 dhcp_snd_renew: a REQUEST with the message type only, from ciaddr to dst (the
  * server when renewing, 255.255.255.255 when rebinding). addr is not used. */
 void dhcp_snd_renew(struct dhcp *d, u32 addr, u32 dst, u32 xid, u32 ciaddr)
 {
     u8 opt[32];
+    u8 *p;
+    int len;
 
-    inet_bcopy(dhcp_cookie, opt, 4);
-    inet_bcopy(dhcp_opt_request, opt + 4, 3);
+    p = opt;
+    inet_bcopy(dhcp_cookie, p, 4);
+    p += 4;
+    inet_bcopy(dhcp_opt_request, p, 3);
+    p += 3;
+    len = p - opt;
     if (inet_debug & 0x20)
         sceInetPrintf("DHCP: Snd DHCPREQUEST(lease) to=0x%lx xid=0x%lx\n", dst, xid);
-    dhcp_snd(d, ciaddr, dst, xid, opt, 7);
+    dhcp_snd(d, ciaddr, dst, xid, opt, len);
 }
 
-/* NOT MATCHED: 75 words differ: retail loads the option buffer's address and the constant
- * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
- * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* Matched (fifty-third network pass; was 75 words): the options are written through a
+ * walking pointer p (each copy or field followed by its own step, the type and length bytes
+ * as *p++) and the length passed as p - opt, computed before the debug print. gcc then keeps
+ * the buffer's address and the length in s0 / s1 across the print, as retail does; with
+ * constant offsets and the constant length it rebuilds them after the print. The pointer
+ * steps are a reading: the bytes show only the kept address and length. */
 /* @0x04130 dhcp_snd_decline: a DECLINE for addr (options 50 and 54 = server) sent from
  * 0.0.0.0 to the server value itself. */
 void dhcp_snd_decline(struct dhcp *d, u32 addr, u32 server, u32 xid)
 {
     u8 opt[32];
+    u8 *p;
+    int len;
 
-    inet_bcopy(dhcp_cookie, opt, 4);
-    inet_bcopy(dhcp_opt_decline, opt + 4, 3);
-    opt[7] = 50;
-    opt[8] = 4;
-    put32(opt + 9, swap32(addr));
-    opt[13] = 54;
-    opt[14] = 4;
-    put32(opt + 15, swap32(server));
+    p = opt;
+    inet_bcopy(dhcp_cookie, p, 4);
+    p += 4;
+    inet_bcopy(dhcp_opt_decline, p, 3);
+    p += 3;
+    *p++ = 50;
+    *p++ = 4;
+    put32(p, swap32(addr));
+    p += 4;
+    *p++ = 54;
+    *p++ = 4;
+    put32(p, swap32(server));
+    p += 4;
+    len = p - opt;
     if (inet_debug & 0x20)
         sceInetPrintf("DHCP: Snd DHCPDECLINE to=0x%lx xid=0x%lx\n", server, xid);
-    dhcp_snd(d, 0, server, xid, opt, 19);
+    dhcp_snd(d, 0, server, xid, opt, len);
 }
 
-/* NOT MATCHED: 60 words differ: retail loads the option buffer's address and the constant
- * length into s0/s1 before the debug print and keeps them across it; gcc here rebuilds them
- * after the print. Constant offsets, a running length and a walking pointer were tried. */
+/* Matched (fifty-third network pass; was 60 words): the options are written through a
+ * walking pointer p (each copy or field followed by its own step, the type and length bytes
+ * as *p++) and the length passed as p - opt, computed before the debug print. gcc then keeps
+ * the buffer's address and the length in s0 / s1 across the print, as retail does; with
+ * constant offsets and the constant length it rebuilds them after the print. The pointer
+ * steps are a reading: the bytes show only the kept address and length. */
 /* @0x04290 dhcp_snd_release: a RELEASE (option 54) from ciaddr to the server. */
 void dhcp_snd_release(struct dhcp *d, u32 server, u32 xid, u32 ciaddr)
 {
     u8 opt[32];
+    u8 *p;
+    int len;
 
-    inet_bcopy(dhcp_cookie, opt, 4);
-    inet_bcopy(dhcp_opt_release, opt + 4, 3);
-    opt[7] = 54;
-    opt[8] = 4;
-    put32(opt + 9, swap32(server));
+    p = opt;
+    inet_bcopy(dhcp_cookie, p, 4);
+    p += 4;
+    inet_bcopy(dhcp_opt_release, p, 3);
+    p += 3;
+    *p++ = 54;
+    *p++ = 4;
+    put32(p, swap32(server));
+    p += 4;
+    len = p - opt;
     if (inet_debug & 0x20)
         sceInetPrintf("DHCP: Snd DHCPRELEASE to=0x%lx xid=0x%lx\n", server, xid);
-    dhcp_snd(d, ciaddr, server, xid, opt, 13);
+    dhcp_snd(d, ciaddr, server, xid, opt, len);
 }
 
 /* @0x043a8 dhcp_init: (re)starts the client: a lost lease is reported (event flag bit

@@ -1014,12 +1014,18 @@ int smap_read_phy(volatile u8 *emac3, int reg, u32 *data)
     return 0;
 }
 
-/* NOT MATCHED (forty-sixth network pass: 260 words differ in the unlinked check, most of them
- * offsets after one 4-byte difference; 53 rows of the side-by-side listing differ, was 80).
- * Left: the EMAC3-reset wait reads the two halves of the register into v0 and v1 and issues
- * both reads before the stores to the stack word (retail reuses v0, so each store comes
- * before the next read; 4 bytes); the 0xea05 / counter constants' order after the data loop
- * and the place of the 0x80000000 store (scheduling). */
+/* NOT MATCHED (fifty-third network pass: 8 words differ, same size; was 260 words, most of
+ * them offsets after one 4-byte difference). The EMAC3-reset wait's read written out with the
+ * high half stored through a pointer local (the other driver agent's pointer-reuse hint):
+ * retail keeps that half's address (sp + 20) in s3 and stores the low half straight through
+ * sp, so each store comes before the next read, as here. Through emac3_get (the helper the
+ * other EMAC3 reads use) both reads come first; the helper itself in the pointer form gives
+ * this function 31 words but breaks smap_write_phy / smap_read_phy (12 each); both halves
+ * through the pointer (given [1] then [0]) 31, a pointer stepped down 31, p[1] through a
+ * pointer set to the word 260. Left: after the data loop retail loads the counter 9 before
+ * 0xea05, and stores emac3_set's 0x80000000 to its stack word before the base[0xf10] /
+ * descriptor stores (scheduling); `i = 9` moved before the bd[2] store or before base[0xf10]:
+ * no change (8). */
 /* @0x01c5c smap_init: brings the SMAP block and its PHY to a known state and checks the data
  * path once: FIFO and EMAC3 resets, descriptors cleared, EMAC3 set-up (MAC address 0), PHY
  * reset, then PHY loopback at 100 Mbit/s full duplex and one 1514-byte frame of counting
@@ -1065,8 +1071,18 @@ wait_rxfifo:
     emac3_set(emac3, 0, 0x20000000);
     i = 9;
     while (1) {
-        if (!(emac3_get(emac3, 0) & 0x20000000))
-            break;
+        {
+            /* emac3_get written out: the high half through a pointer (what gives retail's
+             * register for its address; see the note above) */
+            u32 val;
+            u16 *p;
+
+            p = &((u16 *)&val)[1];
+            *p = *(volatile u16 *)(emac3 + 0);
+            ((u16 *)&val)[0] = *(volatile u16 *)(emac3 + 2);
+            if (!(val & 0x20000000))
+                break;
+        }
         if (i <= 0)
             return 3;
         DelayThread(1000);

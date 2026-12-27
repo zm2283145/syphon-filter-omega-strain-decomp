@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-third network pass, `v108.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-fourth network pass, `v110.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -19,7 +19,7 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | Module | Name, version (game) | Functions | Matched linked | Written, not matched | Not written |
 |---|---|---|---|---|---|
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
-| DEV9 | dev9 2.05 (0x205) | 48 | 46 (7,008 bytes) | 2 | 0 |
+| DEV9 | dev9 2.05 (0x205) | 48 | 47 (8,268 bytes) | 1 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
 | NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 25 (7,152 bytes) | 6 | 0 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 41 (12,288 bytes) | 5 | 0 |
@@ -30,7 +30,21 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INET | INET_service 2.01 (0x201) | 329 | 292 (82,340 bytes) | 32 | 5 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
-| **Total** | | **933** | **850** | **75** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **851** | **74** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-fourth pass: DEV9 46 -> 47 (**851 of 933**, `v109.log` at the start = `v108.log`'s
+handed-over counts, final `v110.log`; every other module's line identical). **One new cause:
+DEV9 `smap_init` matched** (was 8) with the SMAP buffer descriptors reached through a struct of
+four halfwords instead of a u16 pointer with indexes: gcc then moves emac3_set's stack store
+of 0x80000000 above the descriptor stores and loads the counter after 0xea05, as retail. A
+likely reason (not confirmed): gcc 2.8's alias rule that a scalar at a fixed stack address
+cannot overlap a varying address inside a struct. Closer, installed: **PPP `ipcp_rcv` 421 ->
+381 words** (2,132 -> 2,140 bytes, retail 2,148: the option's data through its own pointer
+`d = o + 2`). Tried without a gain (forms in the pass section): DEV9 `pcic_set_intr`, SMAP
+`smap_attach`, INET `arp_gratuitous`, `netif_by_ipaddr`, `res_getanswer`, PPP `lcp_rcv` (689
+-> 685 words but 3,232 bytes against 3,216: not installed), `vj_uncompress`, PPPOE
+`pppoeds_rcv`. **Correction:** the fifty-third pass's note on `arp_gratuitous` said its form
+gives retail's address registers; it does not (pass section). Not started: PPP `print_pkt`.
 
 Fifty-third pass: LIBNETB 40 -> 41, INET 288 -> 292 (**850 of 933**, `v107.log` at the start =
 `v106.log`'s handed-over counts, final `v108.log`; every module's `.text` identical). **Two
@@ -783,13 +797,16 @@ from the game's EE code in `src/`.
    duplex and common bit 0x400; otherwise speed and duplex from BMCR bits 13 / 8 and pause from
    nego_conf bit 0x400. nego = 8 (100 full), 4 (100 half), 2 (10 full), 1 (10 half), | 0x40
    with pause. EMAC3 mode 1 = (old & 0x67ffffff) | 0x80000000 (full) | 0x18000000 (pause).
-16. [unmatched, disassembly checked] DEV9's `smap_init` (0x1c5c, run before SMAP is loaded):
+16. [**matched since the fifty-fourth pass**; was unmatched, disassembly checked] DEV9's
+   `smap_init` (0x1c5c, run before SMAP is loaded):
    resets the FIFOs and the EMAC3, clears the descriptors, writes the EMAC3 set-up (MAC address
    0, receive mode 0x3f000000), resets the PHY, then puts the PHY in loopback at 100 Mbit/s full
    duplex (BMCR 0x6100) and sends one 1514-byte frame of counting words through it, waiting for
    SPEED interrupt bits 0x34; then resets the EMAC3 again. With the PHY in loopback this frame
    should not reach the cable (not tested on hardware). Its two PHY helpers (0x1a70, 0x1b1c)
-   are matched.
+   are matched. The transmit descriptor written is four halfwords at 0xb0003000: control
+   0x8300 (stored byte-swapped as 0x83), a reserved word, length 0x5ea (stored as 0xea05) and
+   the buffer pointer (SMAP's transmit pointer register 0xb0000f04 plus 0x1000, byte-swapped).
 
 17. [unmatched, thirteenth pass, **was disassembly only**: `rpc_dispatch` 0x3c0 written as C, 2
    words differ (assembler output only, see the source); numbering as Sony's 3.0.3
@@ -894,8 +911,9 @@ INET (TCP/IP stack; third pass). Wire-relevant first.
    (copied byte for byte). [matched; thirty-third pass, tag changed from unmatched] ARP request
    (`arp_snd_request`, 0x994): Ethernet destination ff:ff:ff:ff:ff:ff, op 1, sha = ours, spa =
    our address (0.0.0.0 while the interface has none), tha = 00:00:00:00:00:00, tpa = the
-   address asked for. [unmatched, 28 words since the fifty-third pass (was 43): register choice
-   and load order only; same packet]
+   address asked for. [unmatched, 28 words since the fifty-third pass (was 43): retail's address
+   registers for the two address fields (the fifty-third pass's note that these matched was
+   wrong, corrected in the fifty-fourth pass), register choice and load order; same packet]
    Gratuitous ARP (`arp_gratuitous`, 0x8d8, used by DHCP): a made-up request "from"
    ff:ff:ff:ff:ff:ff / 0.0.0.0 for our own address answered by `arp_snd_reply`: an op-2 frame
    to ff:ff:ff:ff:ff:ff with sha/spa = ours, tha = ff:ff:ff:ff:ff:ff, tpa = 0.0.0.0 (as the
@@ -3863,6 +3881,78 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fifty-fourth network pass (2026-12-27, afternoon)
+
+- Start: rerun of `verify_net.sh` before any source change gave the handed-over counts
+  (`v109.log`: 850 of 933, the same lines as `v108.log`). The shared `try_match.py` /
+  `link_module.py` are older than this agent's `mk_tools.py` (as in the fifty-third pass): no
+  regeneration. Snapshots `net-20261227-1529.zip` before the first edit and
+  `net-20261227-1607.zip` before this file's scripted edit. Every WSL job was started hidden,
+  one at a time, through `t/p54/job.sh NAME` (runs `NAME.cmd`, output in `NAME.out` ending in
+  DONE); variants were copies under `t/p54/` made from the device Linux VM by guarded
+  replacements (`t/p54/mkv.py`: each replaced text asserted to occur once, LF, written through
+  a temporary name), checked unlinked (`nt.sh`). Counts below are differing words in the
+  unlinked check.
+- **Item 1:**
+  - **DEV9 `smap_init` 8 -> matched, installed.** Retail's two scheduling places (the counter 9
+    loaded after 0xea05 and after the hoisted 0xb0000028; emac3_set's 0x80000000 stored to its
+    stack word before the base[0xf10] / descriptor stores) both come out right when the buffer
+    descriptors are reached through `volatile struct smap_bd *` (four u16 fields; names are
+    readings) instead of a `volatile u16 *` with indexes 0..3. Only the last block (the
+    transmit descriptor) through the struct also matches; the bytes cannot tell the two apart,
+    the struct is used throughout. Worse: base[0xf10] through a constant address 83, that and
+    bd[0] through constants 86, the data loop with a counter of its own 13, SPD_INTR_STAT read
+    through base 59. Why it works is not confirmed; a likely reason is gcc 2.8's alias rule
+    that a scalar at a fixed (stack) address cannot overlap a varying address inside a struct,
+    which frees the scheduler to move the stack store. **Hint for other near misses: a stack
+    word (an inline helper's copy) whose store retail schedules across pointer stores may need
+    those stores to be struct fields.** Linked check: DEV9 47, `.text` identical.
+  - DEV9 `pcic_set_intr` (3; retail: `and` into v1, `beqz` with the copy to the result in the
+    delay slot, then `li 1`): `v = 0; if (mask & 1) v = 1; if (mask & 0x10) v = 1;` with an int
+    or a u8 v, `(mask & 1) ? 1 : 0`, `(mask & 1) != 0`, an int m copied to v before the test:
+    34 each. Not changed; the source note now lists the fifty-third and fifty-fourth passes'
+    forms (installed with `smap_init`).
+  - SMAP `smap_attach` (6): retail's byte stores are in address order (hw_addr[0] right after
+    the high swap, the low swap scheduled between hw_addr[0] and hw_addr[1]). hw_addr[0], then
+    the low read, then hw_addr[1] 15; raw reads first with each swap as its own statement and
+    hw_addr[0] between the swaps 18; the low read raw, swapped after hw_addr[0] 18; [1], [0],
+    then the low read 14. Not changed; the source note lists these (comment-only install,
+    linked check SMAP 26).
+  - INET `arp_gratuitous` (28): **correction** of the fifty-third pass's note: retail keeps
+    &req.tpa / &req.spa in registers (v1 = sp + 40, v0 = sp + 30; first byte through sp, the
+    other three through the register); the installed form stores all eight bytes through sp,
+    so that part is not reproduced. Tried: both addresses through a walking pointer (one
+    pointer or one each) 31, the zero address as a four-byte loop 34, `put32` itself (inet.h)
+    with a walking pointer 31 (and 44 matched functions broken). Not changed; source note
+    corrected.
+  - INET `netif_by_ipaddr` (2): the test as `addr - (...) == 0` or `(addr ^ (...)) == 0` 7,
+    the ?: value in a block-local first 16. Not changed; source note updated.
+- **Item 2:**
+  - **PPP `ipcp_rcv` 421 -> 381 words, installed** (2,132 -> 2,140 bytes, retail 2,148): the
+    option's data through a pointer of its own, `d = o + 2;` at the top of each option loop's
+    body, every GET and data byte through d (retail keeps o + 2 in a1). Only the GETs through d
+    422; d set after the length test 450; d block-local in each loop 381. Linked check PPP 161.
+  - PPP `lcp_rcv`: the same `d = o + 2` form 685 words (was 689) but 3,232 bytes (was 3,228,
+    retail 3,216): further from retail's size, not installed.
+  - PPPOE `pppoeds_rcv` (334): the AC-Name / Host-Uniq / AC-Cookie tags with a walking pointer
+    (`len = GET16(p); p += 2; ac = p; p += len;`) 334. Not changed.
+  - PPP `vj_uncompress` (87): the two DELTA32 fields through a block-local `u32 *` or as
+    `*(u32 *)&th[n]` 87. Not changed.
+  - INET `res_getanswer` (301): cp stepped past the record-data length (rdlen from cp[-2] /
+    cp[-1]) 301; `cp = rdata; cp += rdlen;` 301. Not changed; source note updated.
+  - INET `tcp_open`: comment-only update with the fifty-third pass's forms (installed with
+    the notes above; linked check INET 292). NETCNFIF `ifc_init` / `ee_callback_open` were not
+    installed this pass, so their stale notes are still to be updated.
+  - Not started: PPP `print_pkt` (budget).
+- Facts: fact 16 (`smap_init`) **unmatched -> matched** (and the transmit descriptor's four
+  halfwords added); the gratuitous ARP line's bracket corrected (see above). No logic changed.
+
+### Corrections to earlier notes
+
+- Fifty-third pass, `arp_gratuitous`: "give retail's &req.tpa / &req.spa kept in registers" was
+  wrong; the installed form keeps neither address in a register (listing of this pass:
+  retail `addiu v1,sp,40` / `sb v0,2(v1)`, here `sb v0,42(sp)`). The word count (28) stands.
+
 ## Fifty-third network pass (2026-12-27, afternoon; resumed once after a server restart)
 
 - Start: rerun of `verify_net.sh` before any source change gave the handed-over counts
@@ -6587,6 +6677,19 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-fourth pass: one new cause matched DEV9 `smap_init` (pointer stores written as struct
+fields let gcc move an inline helper's stack store, as retail) and a data pointer of its own
+brought PPP `ipcp_rcv` closer. Next:
+- check near misses where retail schedules a stack store (an inline helper's copy, a local
+  whose address is taken) across stores through a pointer: write those stores as struct fields;
+- INET `arp_gratuitous` (28: retail keeps &req.tpa / &req.spa in registers; the source shape is
+  not found), SMAP `smap_attach` (6), DEV9 `pcic_set_intr` (3), INET `netif_by_ipaddr` (2);
+- PPP `ipcp_rcv` (381) from the `d = o + 2` form; `lcp_rcv` with that form and another change
+  that brings the size back to 3,216;
+- NETCNFIF `ifc_init` / `ee_callback_open`: update their notes with the fifty-third pass's
+  forms when next installed;
+- not started: PPP `print_pkt`; the fifty-third pass's list below otherwise stands.
+
 Fifty-third pass: two address causes matched five functions (one pointer local given a second
 address later; a walking pointer whose length is passed as `p - opt`) and brought three closer.
 Next:
@@ -6713,6 +6816,25 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fifty-fourth pass: snapshots `net-20261227-1529.zip` (before the first edit),
+`net-20261227-1607.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest ones removed to keep five. Files changed:
+`iop_drivers/DEV9/dev9.c` (`smap_init` matched, `pcic_set_intr`'s note; 47),
+`iop_drivers/PPP/ipcp.c` (`ipcp_rcv` 421 -> 381; 161), `iop_drivers/INET/inet.c` (notes only:
+`arp_gratuitous` corrected, `tcp_open`, `netif_by_ipaddr`, `res_getanswer`; 292),
+`iop_drivers/SMAP/smap.c` (`smap_attach`'s note; 26), this file; none created. Each source was
+linked-checked as the same file in `t/p54/<MODULE>_inst/` and installed through a temporary
+name, SHA-256 compared. Variants were made from the device Linux VM and checked by hidden WSL
+jobs (`t/p54/job.sh`, one `.cmd` per job, one at a time); the working folder `t/p54/` removed
+at the end by a hidden WSL job. Scratch: logs `v109.log` (first rerun) and `v110.log` (final).
+`verify_net.sh` and `lkl.sh` rewrote the `link_result.txt` of the network modules and
+`t/lk_*.txt` (tool output). Nothing staged to the cloud workspace; Sony's SDK not opened.
+Nothing downloaded or installed; no git command. WSL processes started by this agent: 37228,
+36808, 34720, 31848, 19596, 14608, 35028, 1224, 21648, 31088, 9732, 27556, 14708, 27500,
+35632, 32892, 36168, 29184, 36048, 36372, 25372, 22128, 18392, 6704, 16492, 37252, 9884 and
+the final clean-up job (its id is in the pass report; to be added next pass); all others
+finished; none other stopped.
+
 Fifty-third pass: snapshots `net-20261227-1448.zip` (before the first edit),
 `net-20261227-1510.zip` (after the restart check), `net-20261227-1525.zip` (before this file's
 scripted edit) and a final one (the newest `net-*.zip` by time); the oldest removed to keep
@@ -6729,8 +6851,8 @@ staged to the cloud workspace; Sony's SDK not opened. Nothing downloaded or inst
 command. WSL processes started by this agent: 35232, 34296, 16428, 11552, 2944, 944, 30908,
 37200, 33720, 30212 (stopped by this agent after the server restart: its own sweep, replaced
 by a smaller one), 36876, 32552, 19668, 30484, 30608, 32900, 35944, 26696, 27980, 30604, 35588,
-37688, 33104, 14744, 37528, 33736, 28032, 34412 and the final clean-up job (its id is in the
-pass report; to be added next pass); all others finished; none other stopped. (After the
+37688, 33104, 14744, 37528, 33736, 28032, 34412 and the final clean-up job 35240 (its id
+added in the fifty-fourth pass); all others finished; none other stopped. (After the
 restart the id 35232 belonged to another program's conhost; it was not touched.)
 
 Fifty-second pass: snapshots `net-20261227-1413.zip` (before the first edit),

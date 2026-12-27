@@ -1086,7 +1086,12 @@ int smap_control(void *priv, int code, void *ptr, int len)
  * given): the event-flag stores before the reads or after the address bytes (25 / 18), the
  * bytes through a block-local u8 pointer (85), a block-local emac3, hi / lo as int, declared
  * lo first, (u8) casts, the low bytes stored last first (19), the raw reads with the swaps as
- * separate statements; each read just before its own bytes (88). */
+ * separate statements; each read just before its own bytes (88). Fifty-fourth pass (retail's
+ * byte stores are in address order: hw_addr[0] right after the high swap, the low word's swap
+ * scheduled between it and hw_addr[1]): hw_addr[0] then the low read then hw_addr[1] 15; the
+ * raw reads first and each swap as its own statement, hw_addr[0] between the two swaps 18; the
+ * high read swapped, the low read raw and swapped after hw_addr[0] 18; [1], [0] and then the
+ * low read 14. */
 /* @0x01d44 smap_attach: fills in the netdev record (MAC address read back from the EMAC3),
  * creates the event flag and the thread and registers the device with INET. */
 int smap_attach(void)

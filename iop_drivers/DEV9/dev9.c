@@ -633,7 +633,12 @@ void pcic_set_mode(int mode)
  * before the test (34), if / else (34 with an int m, 3 with a u8 m), "!(mask & 0x10) ? m : 1",
  * "== 0", "!= 0" (4 with int, 3 with u8), u32 m (4), u8 v (4). Twenty-ninth pass: v as u8,
  * u16, u32, a separate statement, "v = 0; v |= mask & 1", an else branch, a ternary, a copy of
- * mask, "!= 0" in the test, a (u8) cast at the store (34 each). */
+ * mask, "!= 0" in the test, a (u8) cast at the store (34 each). Fifty-third pass:
+ * "v = mask & 1; if (mask & 0x10) v = 1;" 34, the same through a u8 or u32 m 34, the
+ * parameter as u32 3. Fifty-fourth pass (retail: and into v1, beqz with the copy to the result
+ * in the delay slot, then li 1): "v = 0; if (mask & 1) v = 1; if (mask & 0x10) v = 1;" with an
+ * int or a u8 v, "(mask & 1) ? 1 : 0", "(mask & 1) != 0", an int m copied to v before the
+ * test: 34 each. */
 /* @0x00fc0 pcic_set_intr: translates the dev9 interrupt mask to the PCIC's bits */
 void pcic_set_intr(int mask)
 {
@@ -1014,18 +1019,25 @@ int smap_read_phy(volatile u8 *emac3, int reg, u32 *data)
     return 0;
 }
 
-/* NOT MATCHED (fifty-third network pass: 8 words differ, same size; was 260 words, most of
- * them offsets after one 4-byte difference). The EMAC3-reset wait's read written out with the
- * high half stored through a pointer local (the other driver agent's pointer-reuse hint):
- * retail keeps that half's address (sp + 20) in s3 and stores the low half straight through
- * sp, so each store comes before the next read, as here. Through emac3_get (the helper the
- * other EMAC3 reads use) both reads come first; the helper itself in the pointer form gives
- * this function 31 words but breaks smap_write_phy / smap_read_phy (12 each); both halves
- * through the pointer (given [1] then [0]) 31, a pointer stepped down 31, p[1] through a
- * pointer set to the word 260. Left: after the data loop retail loads the counter 9 before
- * 0xea05, and stores emac3_set's 0x80000000 to its stack word before the base[0xf10] /
- * descriptor stores (scheduling); `i = 9` moved before the bd[2] store or before base[0xf10]:
- * no change (8). */
+/* SMAP buffer descriptor (four halfwords; the field names are readings) */
+struct smap_bd {
+    u16 ctrl;
+    u16 reserved;
+    u16 length;
+    u16 ptr;
+};
+
+/* Matched in the fifty-fourth network pass (was 8 words: two scheduling places). The buffer
+ * descriptors are reached through a struct of four halfwords (field names are readings); with
+ * a plain u16 pointer (bd[0] .. bd[3]) gcc kept emac3_set's 0x80000000 stack store after the
+ * descriptor stores and loaded the counter 9 before 0xea05. A likely reason, not confirmed:
+ * gcc 2.8's alias rule that a scalar at a fixed (stack) address cannot overlap a varying
+ * address inside a struct lets the scheduler move the stack store up. Only the last block
+ * through the struct (the loops through u16 indexes) also matches; the bytes cannot tell the
+ * two apart, the struct is used throughout here. The EMAC3-reset wait's read is written out
+ * with the high half stored through a pointer local (the other driver agent's pointer-reuse
+ * hint, fifty-third pass): retail keeps that half's address (sp + 20) in s3 and stores the low
+ * half straight through sp, so each store comes before the next read. */
 /* @0x01c5c smap_init: brings the SMAP block and its PHY to a known state and checks the data
  * path once: FIFO and EMAC3 resets, descriptors cleared, EMAC3 set-up (MAC address 0), PHY
  * reset, then PHY loopback at 100 Mbit/s full duplex and one 1514-byte frame of counting
@@ -1036,7 +1048,7 @@ int smap_init(void)
 {
     volatile u8 *base = (volatile u8 *)0xB0000100;
     volatile u8 *emac3 = (volatile u8 *)0xB0002000;
-    volatile u16 *bd;
+    volatile struct smap_bd *bd;
     u32 v;
     int i;
 
@@ -1090,29 +1102,29 @@ wait_rxfifo:
     }
     if (SPD_REV >= 0x11)
         base[2] = 1;
-    bd = (volatile u16 *)(base + 0x2f00);
+    bd = (volatile struct smap_bd *)(base + 0x2f00);
     for (i = 0; i < 64; i++) {      /* the step at the end of the body, as retail's order */
-        bd[0] = 0;
-        bd[0];
-        bd[1] = 0;
-        bd[1];
-        bd[2] = 0;
-        bd[2];
-        bd[3] = 0;
-        bd[3];
-        bd += 4;
+        bd->ctrl = 0;
+        bd->ctrl;
+        bd->reserved = 0;
+        bd->reserved;
+        bd->length = 0;
+        bd->length;
+        bd->ptr = 0;
+        bd->ptr;
+        bd++;
     }
-    bd = (volatile u16 *)(base + 0x3100);
+    bd = (volatile struct smap_bd *)(base + 0x3100);
     for (i = 0; i < 64; i++) {      /* the step at the end of the body, as retail's order */
-        bd[0] = 0x80;
-        bd[0];
-        bd[1] = 0;
-        bd[1];
-        bd[2] = 0;
-        bd[2];
-        bd[3] = 0;
-        bd[3];
-        bd += 4;
+        bd->ctrl = 0x80;
+        bd->ctrl;
+        bd->reserved = 0;
+        bd->reserved;
+        bd->length = 0;
+        bd->length;
+        bd->ptr = 0;
+        bd->ptr;
+        bd++;
     }
     *(volatile u16 *)(base + 0x28) = 0x7c;
     if (SPD_REV < 0x11)
@@ -1143,17 +1155,17 @@ wait_phy:
     smap_write_phy(emac3, 0, 0x6100);
     DelayThread(10000);
     emac3_set(emac3, 0, 0x18000000);
-    bd = (volatile u16 *)(base + 0x2f00);
+    bd = (volatile struct smap_bd *)(base + 0x2f00);
     v = *(volatile u16 *)(base + 0xf04) + 0x1000;
     for (i = 0; i < 0x5ea; i += 4)
         *(volatile u32 *)(base + 0x1000) = i;
-    bd[2] = 0xea05;             /* length 0x5ea, byte-swapped */
-    bd[2];
-    bd[3] = ((u16)v >> 8) | ((u16)v << 8);
-    bd[3];
+    bd->length = 0xea05;
+    bd->length;
+    bd->ptr = ((u16)v >> 8) | ((u16)v << 8);
+    bd->ptr;
     base[0xf10] = 0;
-    bd[0] = 0x83;               /* 0x8300 (ready, FCS, pad), byte-swapped */
-    bd[0];
+    bd->ctrl = 0x83;
+    bd->ctrl;
     emac3_set(emac3, 0x08, 0x80000000);
     i = 9;
     while (1) {

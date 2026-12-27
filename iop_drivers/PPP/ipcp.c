@@ -219,15 +219,18 @@ void ipcp_timer_start(struct ppp *ppp)
         ppp->ipcp_restart_tid = timeout(ipcp_timeout, ppp, (l->restart_ms + 99) / 100, "ipcp.c", 212);
 }
 
-/* NOT MATCHED: 421 words differ, register allocation (retail holds code, id and length in
- * t4 / t3 / t2 and the option's data pointer o + 2 in a1; a cursor form of the GET macros was
- * tried, 449 words).
+/* NOT MATCHED (fifty-fourth network pass: 381 words differ, 2140 bytes against retail's 2148;
+ * was 421 words, 2132 bytes): register allocation (retail holds code, id and length in t4 / t3
+ * / t2). The option's data reached through a pointer of its own, d = o + 2, set at the top of
+ * each option loop's body (retail keeps o + 2 in a1): every GET and data byte through d 381
+ * (only the GETs through d 422; d set after the length test 450; d block-local in each loop
+ * 381). A cursor form of the GET macros was tried earlier, 449 words.
  * @0x045bc ipcp_rcv: one received IPCP packet (rp after the protocol field); ignored in the
  * Initial state. As in LCP only the first unacceptable option of a request is answered. */
 int ipcp_rcv(struct ppp *ppp, struct pkt *p)
 {
     struct ipcp *l = &ppp->ipcp;
-    u8 *cp, *o;
+    u8 *cp, *o, *d;
     u8 code, id;
     int len;
     u32 v;
@@ -252,6 +255,7 @@ int ipcp_rcv(struct ppp *ppp, struct pkt *p)
     case 1:
         ppp->ipcp_reject = 0;
         for (o = p->rp; o < p->wp; o += o[1]) {
+            d = o + 2;
             if (p->wp < o + o[1])
                 goto reject;
             switch (o[0]) {
@@ -260,46 +264,46 @@ int ipcp_rcv(struct ppp *ppp, struct pkt *p)
                     goto reject;
                 if (o[1] != 6)
                     goto reject;
-                v = GET32(o + 2);
+                v = GET32(d);
                 if ((l->allow.addr & l->allow_mask) != (v & l->allow_mask)) {
                     /* nak'ed with the address the configuration allows */
                     v = l->allow.addr;
-                    o[2] = v >> 24;
-                    o[3] = v >> 16;
-                    o[4] = v >> 8;
-                    o[5] = v;
+                    d[0] = v >> 24;
+                    d[1] = v >> 16;
+                    d[2] = v >> 8;
+                    d[3] = v;
                     goto nak;
                 }
                 l->his.flags |= IO_ADDR;
-                l->his.addr = GET32(o + 2);
+                l->his.addr = GET32(d);
                 break;
             case 2:
                 if (!(l->allow.flags & IO_VJ))
                     goto reject;
                 if (o[1] != 4 && o[1] != 6)
                     goto reject;
-                v = GET16(o + 2);
+                v = GET16(d);
                 if (o[1] == 4) {
                     if (v != l->allow.vj_proto) {
-                        o[2] = l->allow.vj_proto >> 8;
-                        o[3] = l->allow.vj_proto;
+                        d[0] = l->allow.vj_proto >> 8;
+                        d[1] = l->allow.vj_proto;
                         goto nak;
                     }
                     l->his.flags |= IO_VJ | IO_VJ_OLD;
                     l->his.vj_proto = l->allow.vj_proto;
                     l->his.vj_maxslot = l->allow.vj_maxslot;
                     l->his.vj_cslot = l->allow.vj_cslot;
-                } else if (v == l->allow.vj_proto && o[4] >= 3 && o[4] < 16 && o[5] < 2) {
+                } else if (v == l->allow.vj_proto && d[2] >= 3 && d[2] < 16 && d[3] < 2) {
                     l->his.flags = (l->his.flags & ~IO_VJ_OLD) | IO_VJ;
                     l->his.vj_proto = l->allow.vj_proto;
-                    l->his.vj_maxslot = o[4];
-                    l->his.vj_cslot = o[5];
+                    l->his.vj_maxslot = d[2];
+                    l->his.vj_cslot = d[3];
                 } else {
                     /* nak'ed with 15 slots, no slot-id compression */
-                    o[4] = 15;
-                    o[5] = 0;
-                    o[2] = l->allow.vj_proto >> 8;
-                    o[3] = l->allow.vj_proto;
+                    d[2] = 15;
+                    d[3] = 0;
+                    d[0] = l->allow.vj_proto >> 8;
+                    d[1] = l->allow.vj_proto;
                     goto nak;
                 }
                 break;
@@ -319,36 +323,37 @@ int ipcp_rcv(struct ppp *ppp, struct pkt *p)
         goto done;
     case 3:
         for (o = p->rp; o < p->wp; o += o[1]) {
+            d = o + 2;
             if (p->wp < o + o[1])
                 break;
             switch (o[0]) {
             case 3:
                 if ((l->req.flags & IO_ADDR) && o[1] == 6) {
-                    v = GET32(o + 2);
+                    v = GET32(d);
                     if ((l->want.addr & l->mask) == (v & l->mask))
                         l->req.addr = v;
                 }
                 break;
             case 0x81:
                 if ((l->req.flags & IO_DNS1) && o[1] == 6)
-                    l->req.dns1 = GET32(o + 2);
+                    l->req.dns1 = GET32(d);
                 break;
             case 0x83:
                 if ((l->req.flags & IO_DNS2) && o[1] == 6)
-                    l->req.dns2 = GET32(o + 2);
+                    l->req.dns2 = GET32(d);
                 break;
             case 2:
                 if ((l->req.flags & IO_VJ) && (o[1] == 4 || o[1] == 6)) {
-                    v = GET16(o + 2);
+                    v = GET16(d);
                     if (o[1] == 4) {
                         if (v != l->req.vj_proto)
                             l->req.flags &= ~IO_VJ;
                     } else {
-                        u8 m = o[4];
+                        u8 m = d[2];
 
-                        if (v == l->req.vj_proto && m >= 3 && m < 16 && o[5] < 2) {
+                        if (v == l->req.vj_proto && m >= 3 && m < 16 && d[3] < 2) {
                             l->req.vj_maxslot = m;
-                            l->req.vj_cslot = o[5];
+                            l->req.vj_cslot = d[3];
                         } else
                             l->req.flags &= ~IO_VJ;
                     }
@@ -360,6 +365,7 @@ int ipcp_rcv(struct ppp *ppp, struct pkt *p)
         goto done;
     case 4:
         for (o = p->rp; o < p->wp; o += o[1]) {
+            d = o + 2;
             if (p->wp < o + o[1])
                 break;
             switch (o[0]) {

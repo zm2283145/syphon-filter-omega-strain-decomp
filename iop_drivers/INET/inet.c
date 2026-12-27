@@ -340,10 +340,15 @@ void arp_snd_reply(struct netif *ifp, struct arphdr *req)
 
 /* NOT MATCHED (fifty-third network pass: 28 words differ; was 43); an unverified reading.
  * The target MAC copied before the sender MAC and the target address stored before the
- * (zero) sender address give retail's &req.tpa / &req.spa kept in registers for the byte
- * stores (the first byte through sp, the rest through the register) and retail's frame (0x38).
- * Left: register choice (retail ifp in a3, the constant 1 in v1, ip in a1; here t0, a0, v1)
- * and the order of arp_bcast_addr's three loads (retail [0], [2], [1]). Fifty-third pass, also
+ * (zero) sender address give retail's frame (0x38) and its first instructions. CORRECTED in
+ * the fifty-fourth pass (the earlier note said this form gives retail's address registers):
+ * retail keeps &req.tpa and &req.spa in registers (v1 = sp + 40, v0 = sp + 30) and stores the
+ * first byte of each address through sp and the other three through that register; here all
+ * four bytes of both go through sp. Left besides: register choice (retail ip in a1, the
+ * constant 1 in v1) and the order of arp_bcast_addr's three loads (retail [0], [2], [1]).
+ * Fifty-fourth pass: both addresses written out through a walking pointer (one pointer or one
+ * each) 31, the zero address as a four-byte loop 34, put32 itself with a walking pointer
+ * (inet.h; also breaks 44 matched functions) 31. Fifty-third pass, also
  * 28: the two addresses through one pointer local given tpa then spa (or spa then tpa), the
  * first halfword read through a const u16 pointer (arp_snd_request's spelling); worse: the
  * pointer form with the sender MAC first (40), ip read again from ifp (42), the original order
@@ -3387,7 +3392,9 @@ static const char res_err_fmt[] = "# ERR # %s:%d: %s\n";     /* @0x1a230 res_err
  * and ptr_len on the stack, places the A-record block right after the question count test,
  * and reads the flags halfword once (here the rcode test reloads it). Tried: the id as an int
  * compared as (u16) (taken: retail reads the argument with lhu), a separate pointer after the
- * TTL, the rdata test before the assignment. */
+ * TTL, the rdata test before the assignment. Fifty-fourth pass (a walking cp for the record
+ * data: cp stepped past the length and rdlen read as cp[-2] / cp[-1], or cp = rdata then
+ * cp += rdlen): 301 each. */
 /* @0x0c344 res_getanswer (retail's name, from its error messages): checks the reply msg of
  * len bytes to the query id for qname (type PTR when ptr_len > 0, else A) and takes the
  * answer: the address into *paddr (A) or the name into name (PTR). CNAMEs replace qname.
@@ -6429,7 +6436,9 @@ int wchan_wait(void *wc, int *ms);                           /* @0x0d558 wchan_w
  * delay slot filled from that copy); here gcc keeps one store after the if/else (also when
  * the store is written in each branch: gcc merges the two, and with "ret = 0" in each
  * branch too the loop's entry test comes back). Everything else is retail's instruction for
- * instruction. */
+ * instruction. Fifty-third pass: the active branch ending with its own "tp->error = 0; goto
+ * wait;" and the store before "wait:" after the if 45 (gcc cross-jumps the two stores into
+ * one); with "ret = 0" in both too 62. */
 /* @0x15b48 tcp_open: the socket call Open (tcp_ops[1], sceInetOpen). Only a block in state
  * 0 or 1 can be opened (-507). Listening (flag 1): state LISTEN. Active: the interface by
  * route to faddr (none: -514), a broadcast faddr is refused (-506), laddr = the interface's
@@ -8744,7 +8753,8 @@ struct netif *netif_by_id(int id)
  * Left: retail copies addr into v0 and tests the copy (`move v0,s1; beqz v0`), here addr is
  * tested in place. Tried for it: the ?: operands either way round, a ?: of two comparisons, of
  * !addr, of (u32)ifp, the address in a local first, an inline helper returning the address
- * (all 2 words or worse). */
+ * (all 2 words or worse). Fifty-fourth pass: the test as "addr - (...) == 0" or
+ * "(addr ^ (...)) == 0" 7, the ?: value in a block-local first 16. */
 /* @0x10a6c netif_by_ipaddr: the interface with this address, or 0; under INET's lock. */
 struct netif *netif_by_ipaddr(u32 addr)
 {

@@ -1155,9 +1155,15 @@ int block_send(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     return 0;
 }
 
-/* NOT MATCHED: 90 words differ, register allocation: retail keeps total (capacity + 64) in s8
- * and spills data_off to the stack, gcc here the other way round; retail's argument checks
- * branch straight to the epilogue. Five orderings tried. */
+/* NOT MATCHED: 42 words differ (forty-fifth pass, from 90): register allocation, retail keeps
+ * total (capacity + 64) in s8 and spills data_off to the stack, gcc here the other way round
+ * (the two definitions swapped: 42; total built in two statements: 59), and the first
+ * argument check (retail fills its delay slot with the return value 2 and branches to the
+ * epilogue; gcc here fills it with got's store and branches to a shared `return 2`).
+ * Forty-fifth pass: the slot's rounded size is read back into ret, not into a variable of
+ * its own (retail keeps it in ret's register s0; with its own variable gcc shared its + 64
+ * with the rest's sum: 52 -> from 90), and the rest is computed in two statements, total - 64
+ * first as in retail (one expression is reassociated to total - (size + 64): 52 -> 42). */
 /* @0x02a40 block_recv: takes a free slot (ring_alloc), receives one datagram into it (UDP:
  * sceInetRecvFrom, wait forever; RAW: the next echo reply, its sequence number as the data),
  * splits off the unused rest of the slot, DMAs data and header to the EE's ring and moves on. */
@@ -1177,7 +1183,6 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     int off;
     int data_off;
     int ret;
-    u32 len;
     u32 rest;
 
     got = 0;
@@ -1229,7 +1234,7 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
         if (ret & 63)
             s->capacity = ((ret >> 6) << 6) + 64;
     }
-    len = s->capacity;
+    ret = s->capacity;
     s->ready = 1;
     s->skip = 0;
     s->addr = addr;
@@ -1237,10 +1242,11 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     s->ee_addr = hdr;
     s->port = port;
     s->flags = flags;
-    rest = total - sizeof(struct slot) - len;
+    rest = total - sizeof(struct slot);
+    rest -= ret;
     if (rest != 0) {
-        n = (struct slot *)(data + len);
-        len += 64;
+        n = (struct slot *)(data + ret);
+        ret += 64;
         rest -= 64;
         n->ready = 0;
         n->skip = 0;
@@ -1248,8 +1254,8 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
         n->length = rest;
         n->ready2 = 0;
     }
-    if (len != 0) {
-        TRY(dma_to_ee(data, a->other_write_loc + data_off, len));
+    if (ret != 0) {
+        TRY(dma_to_ee(data, a->other_write_loc + data_off, ret));
     }
     TRY(dma_to_ee(hdr, a->other_write_loc + off, 64));
     a->write_loc += sizeof(struct slot) + s->capacity;
@@ -1259,7 +1265,12 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
 }
 
 /* NOT MATCHED: 199 words differ: the byte swaps of the IP header and the order of the header
- * copies differ (see ping_send); the logic was read instruction for instruction. */
+ * copies differ (see ping_send); the logic was read instruction for instruction. Retail copies
+ * the two headers with lwl / lwr / swl / swr (a block move of unknown alignment), keeps the
+ * packet, the header and the two address pointers in saved registers through the loop, and
+ * masks the 16-bit swaps with andi 0xff00 (gcc here: -256 in a saved register). Forty-fifth
+ * pass, not kept: memcpy for the two copies (199, gcc still knows the alignment), a u32
+ * inline swap16 as INET's (193). */
 /* @0x02d20 ping_recv: reads 28-byte packets (IP header + ICMP header) from the RAW socket
  * until one is an echo reply (type 0) with id 0xa5a5; gives its source address and sequence
  * number. 1 on a receive error. */

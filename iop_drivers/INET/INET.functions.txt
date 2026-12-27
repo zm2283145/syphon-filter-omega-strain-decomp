@@ -89,7 +89,7 @@
 0x08cc0   104 func_08CC0
 0x08d28   868 func_08D28
 0x0908c    88 func_0908C
-0x090f0   128 func_090F0
+0x090f0   128 log_print_dump
 0x09170   344 log_print_time
 0x092c8    68 log_print_iadr
 0x0930c    76 log_print_eadr

@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-fourth network pass, `v89.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-fifth network pass, `v91.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -27,10 +27,35 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 115 (26,432 bytes) | 15 | 1 (the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 278 (76,472 bytes) | 44 | 7 (the assembler routine and the 2 export-table stubs among them) |
+| INET | INET_service 2.01 (0x201) | 329 | 283 (79,092 bytes) | 40 | 6 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 174 | 156 (46,056 bytes) | 16 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 38 (7,868 bytes) | 3 | 0 |
-| **Total** | | **933** | **823** | **100** | **10** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **828** | **96** | **9** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Forty-fifth pass: INET 278 -> 283 (**828 of 933**, `v90.log` at the start = `v89.log`'s
+handed-over counts, final `v91.log`; every module's `.text` identical). **INET split along two
+retail object-file boundaries that its bytes show** (the orchestrator's decision, evidence in the
+pass section): the debug printers 0x01530-0x0377c are now `iop_drivers/INET/inet_debug.c` and the
+log ring with its formatter and `%<TAG>` printers 0x090f0-0x09e28 `iop_drivers/INET/inet_log.c`
+(`@unit` files of `inet.c`), with the shared types and byte-order helpers in the new
+`iop_drivers/INET/inet.h`; each unit has its own filler-aligned start, its own `.rodata` and
+small-data pools used by no other code, and its own copies of literals the rest of INET also has
+(gcc shares identical literals inside one file, which is why the single file needed named objects).
+The split itself was linked-checked at 278 (strings 267 -> 276 checked). **Matched after the
+split**: `inet_print_dns` 0x32fc (was 150 words), `inet_print_dtype` 0x2e90 and
+`inet_print_dclass` 0x3184 (3 each), `log_print_char` 0x9358 (18), and `%<DUMP>` 0x90f0, written
+(`log_print_dump`, INET's "not written" 7 -> 6). Causes: the DNS printers read their 16-bit fields
+through an inline `dbg_get16` (the expression in place gives other code; the dtype / dclass switch
+is on the assignment `*out = dbg_get16(p)`); the DNS record's class tested once around the type
+tests (two tests of the class: 97 words); the DNS message as a `u8 *` parameter with the header as
+a typed local (register order); `log_print_char`'s last two prints in retail's test order (`>=
+0x7f` first, "%c" last); `%<DUMP>`'s walk a local copy declared after the count (the
+thirty-seventh pass's cause). Near misses improved (installed, not matched): LIBNETB `block_recv`
+90 -> 42 (the slot's size read back into ret, the rest's sum as two statements). Tried without a
+count change (not installed): LIBNETB `ping_recv` (memcpy copies 199, an inline u32 swap16 193),
+NETCNF `func_06960`'s width digit (three statements give retail's sum order, still 347; a char
+local 311 words but 1,476 bytes). Not started: `log_vprintf` 0x9738 (1,728 bytes; budget), PPP
+`print_pkt`. See the pass section.
 
 Forty-fourth pass: INET 264 -> 278 (**823 of 933**, `v88.log` at the start = `v87.log`'s
 handed-over counts, final `v89.log`; every module's `.text` identical). **INET's debug printers'
@@ -1216,7 +1241,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      sleep until they are terminated.
    [EE source] The game's EE library (`src/lib/libnet`, `sceBInet*`) calls 0x64, 0x65 and 0x66
      with 0x50/0x10-byte buffers.
-45b. [unmatched: `block_send` 113 words, `block_recv` 90, `slot_init` 17, all
+45b. [unmatched: `block_send` 113 words, `block_recv` 42 (forty-fifth pass, was 90), `slot_init` 17, all
    register allocation or branch layout, logic read instruction for instruction; matched:
    `free_run`, `ring_next_ready`, `check_pending`, the threads, and `ring_alloc` (thirty-fourth
    pass, tag changed from unmatched: the receive-side cut below is now byte-verified)] The UDP/RAW slot ring, the same
@@ -2190,15 +2215,23 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       (`log_write` 0x953c, the formatter's output call); `log_read` 0x964c takes the oldest
       bytes. [matched] `log_printf` 0x9df8. [matched; forty-fourth pass, **changed**] the
       `%<TIME>` (time since boot as [days+][hh:]mm:ss.uuuuuu), `%<IADR>` and `%<EADR>` printers
-      and the table lookup 0x94a0 (table 0x1aac0: PROTO, PORT, DUMP, TIME, IADR, EADR); the
-      character printer 0x9358 [unmatched]. Not written: the formatter `log_vprintf` 0x9738 and
-      `%<DUMP>` 0x90f0. The game does not load INETLOG and sets no debug bits (fact 48).
+      and the table lookup 0x94a0 (table 0x1aac0: PROTO, PORT, DUMP, TIME, IADR, EADR);
+      [matched; forty-fifth pass, **tag changed from unmatched**] the character printer 0x9358;
+      [matched; forty-fifth pass, **new**] `%<DUMP>` 0x90f0 (bytes as hex separated by spaces).
+      Not written: the formatter `log_vprintf` 0x9738 (disassembly only: a printf into a static
+      256-byte buffer ending at 0x1d3ef, flushed through `log_write` when full or at a newline;
+      flags '-', '0', a width, 'l'; conversions from a jump table at 0x1a118, `%<TAG>` through the
+      table above). Forty-fifth pass: this code is its own source file, `inet_log.c`. The game
+      does not load INETLOG and sets no debug bits (fact 48).
     - [matched; forty-third pass, **new**] INET's debug printers 0x1530-0x19f8 (address,
       MAC, port, dump, character, string, protocol): debug output only. PPP's printers
       (`ppp_debug.c`, all written; `print_pkt` [unmatched]) likewise; nothing on the wire.
       [matched; forty-fourth pass, **changed**] the rest of INET's printers 0x1a94-0x3284 (ICMP,
-      IGMP, TCP, UDP, IP datagram, ARP, frame, error names, DNS names, hex); the DNS type,
-      class and message printers 0x2e90 / 0x3184 / 0x32fc [unmatched]. They print what a frame
+      IGMP, TCP, UDP, IP datagram, ARP, frame, error names, DNS names, hex); [matched;
+      forty-fifth pass, **tag changed from unmatched**] the DNS type, class and message printers
+      0x2e90 / 0x3184 / 0x32fc (all of 0x1530-0x377c now matched, in `inet_debug.c`; the message
+      printer prints an A record's address and an NS or CNAME record's name only for class IN,
+      anything else as hex). They print what a frame
       carries (the IP printer shows "[RA]" for a router-alert option alone); debug output only,
       nothing on the wire.
     - [matched; thirty-fourth pass, tag changed from unmatched] `sb_copy` 0x9f40 (what `tcp_output` sends
@@ -3648,6 +3681,107 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Forty-fifth network pass (2026-12-27, morning)
+
+- Start: rerun of `verify_net.sh` before any change gave the handed-over counts (`v90.log`: 823
+  of 933, every `.text` identical, the same lines as `v89.log`). The shared `try_match.py` (20
+  December) and `link_module.py` (21 December) are older than this agent's copies (`mk_tools.py`,
+  21 December): no regeneration. Snapshot `net-20261227-0707.zip` before the first edit,
+  `net-20261227-0716.zip` before the split was installed. Every WSL job was started hidden
+  (`Start-Process -WindowStyle Hidden`), one at a time.
+- **Work order item 1, the object-file boundaries of INET's debug printers and log ring, read from
+  the retail module's bytes** (relocations of `.text` and every `$gp`-relative load or address,
+  mapped to the functions of `INET.functions.txt`; INET.IRX itself, no SDK text):
+  - `.text`: the debug printers are 0x01530-0x0377c, followed by 4 bytes of filler before dhcp.c
+    at 0x03780 (a 16-byte boundary); the function before them, `arp_ifdown` 0x014dc, uses arp.c's
+    list head and ends exactly at 0x01530, itself a 16-byte boundary. The log ring's code is
+    0x090f0-0x09e28, with 12 bytes of filler before it (after ip.c's multicast code at 0x090e4)
+    and 8 after it (the packet-list code starts at 0x09e30).
+  - `.rodata`: the printers' strings and the DNS printer's jump table are one block,
+    0x19520-0x199f8, between arp.c's (0x19440-0x1951b, its "# ERR #" format first) and dhcp.c's
+    (from 0x199fc); the log ring's are 0x1a0dc-0x1a20f ("%02d.%06d", "%d.%d.%d.%d", the MAC
+    format and `log_vprintf`'s jump table 0x1a118), between ip.c's jump table and the memory
+    pool's "MEM_DEBUG" message. Small data: the printers' 0x1ace0-0x1af58 (after arp.c's file name
+    "arp.c" at 0x1acd8, before dhcp.c's data at 0x1af60), the log ring's 0x1b058-0x1b0e8. No code
+    outside each block uses its strings (the one shared word is `inet_debug`, arp.c's small bss).
+  - Literals duplicated across the boundaries (gcc 2.8 shares identical literals within one
+    compilation; the single-file `inet.c` needed named objects at retail's addresses for exactly
+    these): "%d.%d.%d.%d" at 0x19520 (printers) and 0x1a0e8 (log), the MAC format at 0x1952c and
+    0x1a0f4, "%02x%s" 0x1ad34 / 0x1b058, " " 0x1ad3c / 0x1b060, "" 0x1ae30 / 0x1b064, "%s" 0x1af40
+    / 0x1b0e8, "%c", "\\b", "\\t", "\\n", "\\r" and "\\x%02x" in both small-data pools, and "\n" at
+    0x1ad40 (printers) and 0x1afb0 (dhcp.c). Neither block prints a "# ERR #" message, so there
+    is no file-name string to name them; the names `inet_debug.c` and `inet_log.c` are readings.
+  - Result: **split** (the decision's standard is met: alignment filler, own string pools,
+    duplicated literals). New files `iop_drivers/INET/inet.h` (the typedefs, `sceInetPrintf`,
+    `inet_debug`, the byte-order helpers, `struct pkt` and the ARP, Ethernet, IP, TCP, UDP and DNS
+    headers, moved out of `inet.c` unchanged), `inet_debug.c` (0x01530-0x0377c) and `inet_log.c`
+    (0x090f0-0x09e28); `inet.c` includes the header and names both as `@unit`s. The fourteen named
+    objects that stood for the units' literals are plain literals again. Linked check of the split
+    before any other change: INET 278, `.text` identical, strings 276 ok (267 before: the units'
+    literals are now compared at their own addresses), jump tables 10.
+- Work order item 1, after the split (unlinked forms; names are readings):
+  - `inet_print_dns` 0x32fc: 150 -> 124 words with " " a literal (kept in a saved register through
+    both record loops, as retail); 97 with the class tested once around the type tests (`if
+    (class == 1) { if (type == 1 && rdlen == 4) ... else if (type == 2 || type == 5) ... else
+    hex } else hex`; retail's second test reuses the class's register; also tried: `class == 1
+    && type == 2 || class == 1 && type == 5` 124, a switch on the type 95); 37 (retail's size)
+    with the data length read by an inline `dbg_get16` (u32 or int: the same; the read and the
+    `p += 2` as one expression or `p = p + 2`: 97); **exact** with the message as a `u8 *`
+    parameter and the header as a typed local (a `void *` parameter with both as locals in four
+    declaration orders: 37; the header as the parameter: 4). **Matched.** `inet.c`'s prototype
+    follows (`u8 *msg`; both callers pass `u8` arrays).
+  - `inet_print_dtype` / `inet_print_dclass`: **exact** with `switch (*out = dbg_get16(p))` (with
+    the expression written out it was 3 words; `*out = dbg_get16(p); switch (*out)` 2; a u16
+    `dbg_get16` 3, and it costs `inet_print_dns` 63; an int or u16 local 56). **Matched.**
+  - `log_print_char` 0x9358: **exact** with `if ((u8)c >= 0x7f) return log_printf("\\x%02x",
+    (u8)c); return log_printf("%c", c);` after the control-character test (the `< 0x7f` form with
+    "%c" first: 18; an else chain 18; `c & 0xff` 22; one result variable 37). **Matched.**
+  - `%<DUMP>` 0x90f0, written as `log_print_dump(u8 *data, int len)`: the parameter walked itself 6
+    words (prologue order); **exact** with a local copy `p = data` declared after the count (the
+    copy declared first: 4). **Matched**; `INET.functions.txt` names it (was `func_090F0`).
+  - `log_vprintf` 0x9738 (1,728 bytes): **not written** (budget). Its shape for the next pass: a
+    printf into a static 256-byte buffer that ends at 0x1d3ef (the write pointer is a small-data
+    word at gp-0x7bd4), every output byte through an in-line PUTC that calls `log_write(buf, n,
+    &total)` when the buffer is full or the byte is a newline; flags '-', '0', a decimal width
+    ((w * 10 - '0') + c, as NETCNF's formatter), 'l'; the conversion switch is a jump table at
+    0x1a118 from '<' to 'x'; `%<TAG>` looks the name up with `log_tag_find` and calls the
+    entry's printer or prints from its value table; unknown tags print "(???%s)".
+- Work order item 2:
+  - LIBNETB `block_recv`: 90 -> 52 words with the slot's rounded size read back into `ret`
+    (retail keeps it in ret's register s0; as a variable of its own gcc shared its `+ 64` with the
+    rest's sum); 42 with the rest computed in two statements, total - 64 first (as one expression
+    gcc reassociates it to total - (size + 64); `(total - 64) - ret` in one expression: 52).
+    Left: total in s8 / data_off spilled in retail, the other way round here (the definitions
+    swapped: 42; total built in two statements: 59; data_off in two statements: 59), and the first
+    argument check's delay slot (retail: the return value; here got's store). Installed, not
+    matched (LIBNETB linked 38, `.text` identical).
+  - LIBNETB `ping_recv` (199): retail copies both headers with lwl / lwr / swl / swr, a block move
+    of unknown alignment; `memcpy` for the two copies: 199 (gcc knows the alignment of the
+    globals); an inline u32 `swap16` (INET's) for the 16-bit swaps: 193 (retail's andi 0xff00;
+    the macro on a u16 gives -256 in a saved register). Not installed.
+  - NETCNF `func_06960` (347): the width digit as `width *= 10; width -= '0'; width += *fmt++;`
+    gives retail's sum order ((w * 10 - '0') + c) but the count stays 347; `c = *fmt++` first
+    then the sum: 311 words but 1,476 bytes (lbu and a sign extension); a block-local for w * 10 -
+    '0', or `n` as the temporary, or the constant last: 347. Not installed.
+  - PPP `print_pkt`: not started.
+- Work order item 3 (the other PPP and INET near misses): not started.
+- Every install was linked-checked as the same files first (INET 278 for the split, then 281, then
+  283; LIBNETB 38) in `build/iop_drivers/net/t/p45/<MODULE>/s<n>/` and copied through a temporary
+  name, SHA-256 compared. Final rerun `v91.log`: 828 of 933, every module's `.text` identical.
+- Facts: fact 54's bullets changed (tags: the DNS printers and the character printer unmatched ->
+  matched; `%<DUMP>` new; `log_vprintf`'s shape, disassembly only); fact 45b's `block_recv`
+  count. Debug output only; no wire fact changed.
+
+### Corrections to earlier notes
+
+- INET's single-file note ("this file keeps them in one") no longer holds for the debug printers
+  and the log ring: they are retail object files of their own (evidence above).
+- `inet_print_dns`'s first parameter is the message as a `u8 *` (was `void *data` with two typed
+  locals); 0x090f0 is `log_print_dump(data, len)` (was not written, `func_090F0`).
+- The forty-fourth pass's cause (named objects are not hoisted) is confirmed as what blocked
+  `inet_print_dns` and `%<DUMP>`: both match with literals once their object files are sources of
+  their own.
 
 ## Forty-fourth network pass (2026-12-27, morning)
 
@@ -5565,23 +5699,23 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-Forty-fourth pass: INET's debug printers 0x1a94-0x377c are all written; the `%<TAG>` printers are
-written except `%<DUMP>`.
+Forty-fifth pass: INET's debug printers 0x1530-0x377c (`inet_debug.c`) are all matched; the log
+ring's object file (`inet_log.c`) is matched except `log_vprintf`, which is not written.
 
-0. **Decide (orchestrator) whether INET's debug printers 0x1530-0x377c and its log ring
-   0x90f0-0x9e2c get sources of their own** (`@unit` files, as PPP's): the forty-fourth pass's
-   cause (named objects are not hoisted) blocks `inet_print_dns` and `%<DUMP>`, and the named
-   objects would become plain literals. The units need the shared types (`struct pkt`, the
-   headers, `struct inet_log`), so INET would need a header.
-1. `log_vprintf` 0x9738 (1,728 bytes, a printf with the `%<TAG>` table, a static output buffer
-   flushed through `log_write`) and `%<DUMP>` 0x90f0; `inet_print_dtype` / `dclass` (3 each),
-   `log_print_char` (18).
-2. Not reached this pass: LIBNETB `block_recv` (90), `ping_recv` (199), `ping_send` (166; the
-   memset order note); PPPOE `pppoeds_rcv`, `pppoe_control`; PPP `print_pkt` (registers and the
-   VJ one-byte path); NETCNF `func_06960` (347: the shared `return -2`'s place); the list-walk
+1. `log_vprintf` 0x9738 (1,728 bytes; its shape is in the forty-fifth pass section): write it in
+   `inet_log.c` from retail's bytes; NETCNF's formatter `func_06960` is the closest model (goto
+   loops where retail loads its constants inside; the width digit in three statements).
+2. Not reached this pass: LIBNETB `block_recv` (42: total / data_off allocation, the first
+   argument check's delay slot), `ping_recv` (199: the headers' block move of unknown alignment,
+   the hoisted pointers), `ping_send` (166); PPPOE `pppoeds_rcv`, `pppoe_control`; PPP
+   `print_pkt` (registers and the VJ one-byte path); NETCNF `func_06960` (347); the list-walk
    guard where a near miss walks a pointer list.
+3. Retail object files inside other single-file sources: the same evidence (filler, own string
+   pools, literals duplicated across a boundary) may show more boundaries in `inet.c` (each part
+   with a "# ERR #" format of its own already is one); split only where the bytes show it, as this
+   pass did.
 
-3. The forty-first pass's cause where it fits: a result or variable set after the test that
+4. The forty-first pass's cause where it fits: a result or variable set after the test that
    guards it (in an else branch) rather than before (`modem_recv`); and check each countdown
    constant against retail's load (`bind_ee`'s 0x10000). Then the fortieth pass's cause where it fits: a value passed to a call computed into a local in
    its own statement, with a counter's increment (`x->count++`) as a statement of its own,
@@ -5590,26 +5724,49 @@ written except `%<DUMP>`.
    inside a loop, a `void *` argument converted in a typed local, each failed step with its own
    return, an early exit through a goto to the last return, a block-local for a sum that gcc
    reassociates).
-4. NETCNF's formatter `func_06960` (1,468 bytes against 1,440: registers, the first PUTC's exit
+5. NETCNF's formatter `func_06960` (1,468 bytes against 1,440: registers, the first PUTC's exit
    (retail shares only the store with the default case's PUTC), the top character's lb / lbu
    pair, the width digit's sum order; the forty-second pass's forms in the pass section); `unquote` (169: the loop entry reads s[1] and compares with
    *s's register), `merge_ifc` (7), `check_free` (14; 12 with a `void *` argument), `add_entry`
    (11), `do_keyword`.
-5. INET: `tcp_usend` (34: the hiwat reload after the room test, the merge's header-room sum),
+6. INET: `tcp_usend` (34: the hiwat reload after the room test, the merge's header-room sum),
    `tcp_recv` (19: n / left registers), `sceInetControl` / `sceInetRecv` / `sceInetSend` (the
    caller's $gp register), `tcp_open` (45), `timer_stop` (23), `netif_by_ipaddr` (13),
    `tcp_ack` (5), `tcp_route_get` (3), `sceInetHtons` / `sceInetHtonl` (3 / 2).
-6. PPP: `vj_uncompress` (332: which case's tail gcc cross-jumps with DELTA32's), `vj_compress`
+7. PPP: `vj_uncompress` (332: which case's tail gcc cross-jumps with DELTA32's), `vj_compress`
    (430), `dll_input`, `cfg_get`, `ser_flush`, `cfg_set`, `ser_fill`, `dll_tx`, `ppp_bcopy`,
    `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`, `sha1_block` / `des_block`.
-7. DEV9 `smap_init` (260) and `pcic_set_intr` (3); NETCNFIF the two EE call-backs (41 / 24),
+8. DEV9 `smap_init` (260) and `pcic_set_intr` (3); NETCNFIF the two EE call-backs (41 / 24),
    `ifc_init` (7), `add_ns` (10); LIBNETB `ip_cksum` (2), `slot_init` (17),
    `async_send_block_thread` (13); SMAP `smap_attach` (18); PPPOE's other three (334, 173
    and 1 words; the notes in `pppoe.c`).
-8. PPP `print_pkt` (the VJ fields' one-byte path and registers; forty-third pass forms). INETCTL's and EZNETCTL's `$at` cases and the
+9. PPP `print_pkt` (the VJ fields' one-byte path and registers; forty-third pass forms). INETCTL's and EZNETCTL's `$at` cases and the
    gcc-merged returns (NETCNF `delete_all`, PPPOE / PPP `start`, `sceInetHtons`) stay last.
 
 ## Housekeeping
+
+Forty-fifth pass: snapshots `net-20261227-0707.zip` (before the first edit),
+`net-20261227-0716.zip` (before the split's install), `net-20261227-0749.zip` (hourly),
+`net-20261227-0755.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest removed to keep five. Files changed: `iop_drivers/INET/inet.c`
+(installed twice: the split, 278; `inet_print_dns`'s prototype, 281), `iop_drivers/INET/
+INET.functions.txt` (`log_print_dump`), `iop_drivers/LIBNETB/libnetb_ex.c` (`block_recv`'s form
+and notes, `ping_recv`'s note), this file; created: `iop_drivers/INET/inet.h`,
+`iop_drivers/INET/inet_debug.c` (installed twice: 278, 281), `iop_drivers/INET/inet_log.c`
+(installed twice: 278, 283). Each install was linked-checked as the same files in
+`build/iop_drivers/net/t/p45/<MODULE>/s<n>/` and copied through a temporary name, SHA-256
+compared. Variants were made on the PC (the device Linux VM, guarded replacements, every replaced
+text asserted to occur once, LF) and checked with `job.sh`, `lk.sh`, `lkm.sh`, `nts.sh`,
+`ntm.sh`, `cs.sh`, `csg.sh` (one hidden WSL job at a time) in `t/p45/`, the unlinked forms with a
+stub main file naming one unit (`mk.py`, `mkm.py`). Scratch: logs `v90.log` (first rerun) and
+`v91.log` (final); the working folder `t/p45/` removed at the end. `verify_net.sh` rewrote the
+`link_result.txt` of every network module (tool output). Nothing staged to the cloud workspace;
+the boundary evidence was read from `build/iop_drivers/irx/INET.IRX` (relocations and `$gp`
+loads) on the PC. Sony's SDK not opened. Nothing downloaded or installed on the PC; no git
+command. WSL processes started by this agent: 27856, 26260, 27188, 9148, 2020, 27556, 30628,
+11584, 32424, 33372, 10764, 34132, 17772, 35940, 35540, 29844, 560, 32000, 35112, 34280, 9856,
+17344, 1228, 28868, 36176, 612, 19520, 8116, 20500, 24336, 32704, 17748, and the final
+clean-up job (all finished); none other stopped.
 
 Forty-fourth pass: snapshots `net-20261227-0621.zip` (before the first edit),
 `net-20261227-0643.zip` (before the first INET install), one before this file's scripted edit and

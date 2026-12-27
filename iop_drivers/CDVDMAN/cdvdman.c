@@ -2229,37 +2229,23 @@ s32 func_07360(void *arg)
      ERROR BYTE = 0xfe, read2_chunk = 0, read2_flg = 0, the +0x9c job cleared, the alarm
      cancelled, returns 0. Started: returns 1 (the data arrive by the interrupt path,
      func_07B48 / func_07360).
-   NOT MATCHED (twenty-seventh pass): 848 bytes against retail's 852, 202 words, mostly
-   registers. Retail keeps the alarm's address (s5) and func_03768's (s6) in saved
-   registers from the alarm set-up to the failure path's func_03588 call and the state
-   address +0x24 in s1 across the read call (two more saved registers, frame 0x48
-   against 0x40); it also tests unk_d1d4 and +0x9c with the jumps the other way round.
-   Tried: the alarm as a clock record (SysClock) instead of the word array: no change.
-   The statements, their order and every constant agree with the disassembly.
-   Seventy-second pass: 202 -> 88 words (860 bytes against 852) with the alarm's two
-   words written by name and its address and handler then taken into locals of their own
-   for the set-up call and the failure path's cancel (`alarm = read_alarm; handler =
-   func_03768;` after the two stores): the compiler now holds read_alarm + 4 in s0 across
-   sceCdSC and forms the alarm's address from it (`addiu s5,s0,-4`), the frame is 0x48
-   and the state address + 0x24 is in a saved register across the read calls, as in
-   retail. Left: the parameters' saved registers are permuted (retail lsn s3, nsec s0,
-   buffer s1, arg4 s2, and chunk a register of its own; here lsn s2, nsec s1, buffer s0,
-   arg4 s3, chunk in nsec's register), and the failure path forms the state's address
-   again (`lui/addiu`, 8 bytes) where retail addresses its fields from the + 0x24
-   register. Tried this pass: the locals set before the two stores (193), handler before
-   alarm (88), alarm set between the stores (88), a pointer to read2_chunk for both its
-   stores (88), the chunk held in arg4 (89), chunk declared first (88), every state
-   access through a state pointer (volatile, set at the top or before the set-up, or the
-   plain alias: 196-203, shorter).
-   Seventy-third pass: 88 -> 76 words (still 860 bytes) with the chunk set in an else arm
-   (`else chunk = nsec;`) instead of first set to nsec and then overwritten: the chunk is
-   now a register of its own (retail's), the length keeps s0 and the buffer s1 as in
-   retail. The same 76 with the chunk as one conditional expression or as an if / else-if
-   chain. Left: lsn and arg4 are exchanged (retail s3 / s2, here s2 / s3), so are the disc
-   type and the handler (retail s7 / s6), and read2_chunk's address is in s3 where retail
-   has s1; the failure path still forms the state's address again (`lui` / `addiu`, the 8
-   extra bytes) where retail addresses error, read2_chunk, read2_flg and +0x9c from
-   read2_chunk's register. */
+   Matched (seventy-fourth pass). What decided it: the failure handling written in each
+   arm, after that arm's read call (`if (result == 0) { ...; return 0; }` twice). The
+   compiler's jump pass merges the two identical tails into one (the CD arm then jumps
+   into the DVD arm's copy), so the layout is that of one shared failure block, but each
+   copy was compiled on the path that formed the address of read2_chunk before the alarm
+   set-up, so error, read2_chunk, read2_flg and +0x9c are addressed from that register
+   (retail's `sb v0,-35(s1)`); with one failure block after the if / else, the block
+   starts after a join label, the compiler forgets that register and forms the state's
+   address again (8 bytes longer), and the registers of lsn / arg4, the disc type /
+   handler and read2_chunk's address follow from that. The RTL dumps (cc1 -ds) showed
+   the join label in front of the test and a new register for cdvd + 1 after it; that
+   this is the whole cause is a reading, but the bytes are identical. The same bytes with
+   the success return also in each arm, and with each call tested directly (no result
+   variable); the form with `result` and one success return after the if / else is kept.
+   Earlier passes: 202 -> 88 words (seventy-second: the alarm's two words written by
+   name, its address and handler taken into locals) and 88 -> 76 (seventy-third: the
+   chunk set in an else arm). */
 s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg5)
 {
     u32 ms;
@@ -2325,22 +2311,34 @@ s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg
         cdvd.read2_flg = 3;
         result = sceCdRead0(lsn, chunk, dual_info, (CdRMode *)&cdvd.read2_mode, 0x10,
                             (s32)func_07360);
+        if (result == 0) {
+            cdvd.error = 0xfe;
+            cdvd.read2_chunk = 0;
+            cdvd.read2_flg = 0;
+            if (cdvd.unk9c != 0) {
+                cdvd.unk9c = cdvd.unk94 = cdvd.unk98 = 0;
+                func_08BE4(0, 0, 0);
+            }
+            func_03588(handler, alarm);
+            CpuResumeIntr(state);
+            return 0;
+        }
     } else {
         cdvd.read2_mode.datapattern = 0;
         cdvd.read2_flg = 1;
         result = sceCdRV(lsn, chunk, dual_info, mode, 0x10, (s32)func_07360);
-    }
-    if (result == 0) {
-        cdvd.error = 0xfe;
-        cdvd.read2_chunk = 0;
-        cdvd.read2_flg = 0;
-        if (cdvd.unk9c != 0) {
-            cdvd.unk9c = cdvd.unk94 = cdvd.unk98 = 0;
-            func_08BE4(0, 0, 0);
+        if (result == 0) {
+            cdvd.error = 0xfe;
+            cdvd.read2_chunk = 0;
+            cdvd.read2_flg = 0;
+            if (cdvd.unk9c != 0) {
+                cdvd.unk9c = cdvd.unk94 = cdvd.unk98 = 0;
+                func_08BE4(0, 0, 0);
+            }
+            func_03588(handler, alarm);
+            CpuResumeIntr(state);
+            return 0;
         }
-        func_03588(handler, alarm);
-        CpuResumeIntr(state);
-        return 0;
     }
     CpuResumeIntr(state);
     return 1;

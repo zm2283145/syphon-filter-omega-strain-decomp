@@ -567,8 +567,11 @@ void sceSifClearSif1CB(void)
    each arm, the scaled index first and the table's address (as a u32) second. As a
    pointer sum the table comes first whatever the spelling, and the address then takes
    the table's register; as this integer sum it takes the index's register, as in retail
-   (a reading, not confirmed in the compiler: gcc's register preference for a sum follows
-   its first operand). The bytes need the index first. Also tried: the handler called in
+   (CONFIRMED in the seventy-fourth pass from the compiler's RTL dumps, cc1 -dr -dg: the
+   integer sum and `&table[cid]` expand to the same RTL except the order of the add's two
+   operands, and global allocation records the result's preference as the first
+   operand's register: "82 preferences: 2" (the index's v0) against "3" (the table's
+   v1)). The bytes need the index first. Also tried: the handler called in
    each arm (5 words), the offset in a variable of its own added after the table (1),
    the table in h and `h = &h[cid]` after the join (27, 4 bytes short). */
 s32 func_006E8(SifCmdData *data)

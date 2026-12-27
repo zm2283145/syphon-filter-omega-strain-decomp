@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-27, sixty-fifth pass (989NOMID 500 -> 502 of 521 matched linked: `func_03FA8` and `func_122C4`, both rewritten from retail's listing; three more installed closer, NOT MATCHED: `func_084F0` 304 -> 2 words, `func_16068` 218 -> 8, `func_0254C` 110 -> 16 (func_02B24 now declared `inline`, so its body is expanded in each case as in retail); readings: BlockSoundHandler holds its four LFOs as an array at +0x5c, EdgeBuffer's +8 is the SPU address, func_03FA8's index is a whole word; `func_15D3C`, `func_13964`, `snd_InitVAGStreamingEx` and the pan-law cause tried, nothing installed; LOADCORE's "other ten" are the hand-written assembler entries; the other twenty-eight counts unchanged; no shared tool changed; see "Sixty-fifth pass").
+Last updated: 2026-12-27, sixty-sixth pass (989NOMID 502 -> 503 of 521 matched linked: `func_084F0`, the piece count and sent total cleared after the seek; `func_16068` installed closer, NOT MATCHED, 8 -> 4 words (the SPU address word reached from a pointer to the first buffer's word); func_122C4's inner test accepted as plausible source (orchestrator decision recorded); `func_0254C`, `func_10D7C`, `func_13F2C`, `func_1A560`, `func_1A884` tried, nothing installed; interrupted once by a server stop, resumed with files equal to the last install; the other twenty-eight counts unchanged; no shared tool changed; see "Sixty-sixth pass").
+Sixty-fifth pass (989NOMID 500 -> 502 of 521 matched linked: `func_03FA8` and `func_122C4`, both rewritten from retail's listing; three more installed closer, NOT MATCHED: `func_084F0` 304 -> 2 words, `func_16068` 218 -> 8, `func_0254C` 110 -> 16 (func_02B24 now declared `inline`, so its body is expanded in each case as in retail); readings: BlockSoundHandler holds its four LFOs as an array at +0x5c, EdgeBuffer's +8 is the SPU address, func_03FA8's index is a whole word; `func_15D3C`, `func_13964`, `snd_InitVAGStreamingEx` and the pan-law cause tried, nothing installed; LOADCORE's "other ten" are the hand-written assembler entries; the other twenty-eight counts unchanged; no shared tool changed; see "Sixty-fifth pass").
 Sixty-fourth pass (989NOMID 499 -> 500 of 521 matched linked: `func_093AC`, rewritten from retail's listing; six more 989NOMID functions rewritten and installed closer, NOT MATCHED: `func_1ABD4` 111 -> 44 words, `func_10D7C` 132 -> 15, `func_1A560` 188 -> 52, `func_1A884` 209 -> 52, `func_13F2C` 198 -> 54 (now retail's size), `func_11EFC` 225 -> 205; CORRECTED: `func_11B54` takes a second (unused) argument, func_11EFC passes 1; LOADCORE `ApplyElfRelSection` three loop forms tried, no gain; the other twenty-eight counts unchanged; no shared tool changed; see "Sixty-fourth pass").
 Sixty-third pass (no count changed: all twenty-nine handed-over counts confirmed at the start and unchanged at the end; the sixty-second pass's cause (a re-test of the field a walk stopped on) tried on every near miss that ends a walk and then uses or unlinks the node: MSIFRPC `sceSifMEntryLoop`, THREADMAN `SetEventFlag`, DBCMAN `func_0153C`, USBD `func_04A34`; no match; THREADMAN `SetEventFlag` installed closer, NOT MATCHED (480 -> 476 of 472 bytes, retail's block layout from a `goto wake`; left: t's register); the orchestrator's decision on plausible redundant checks recorded under "Decisions taken"; no shared tool changed; see "Sixty-third pass").
 Sixty-second pass (989NOMID 498 -> 499 of 521 matched linked: `func_0A0C0`, from a new cause: after a walk loop that ends when `walk->next == block`, the unlink written under a test of that same field (`if (walk->next == block) walk->next = block->next;`); ProDG drops the always-true test but, having read the field again in it, takes the next pointer from the block's own register and keeps the load after the loop; the sixtieth and sixty-first passes' causes tried on THREADMAN's four C near misses, DBCMAN's two, FILEIO `func_00744`, LOADCORE `func_00030`, CDVDMAN `func_076A8` / `func_0287C`, 989NOMID `grain40_ADD_REGISTER` / `snd989_export58` / `func_0EE48`, CDVDFSV `func_02568`, SYSMEM `func_00060`: no other match; the other twenty-eight counts unchanged; THREADMAN's header comment corrected; no shared tool changed; see "Sixty-second pass").
@@ -208,7 +209,7 @@ A machine draft is not counted as decompiled anywhere in this file.
 | LIBSD.IRX | 59 (+1 empty stub at 0xa0) | 59, whole file rebuilds byte-identical | 0 | 0 |
 | SDRDRV.IRX | 12 (+1 empty stub at 0x10b0) | 12, whole file rebuilds byte-identical | 0 | 0 |
 | LGAUD.IRX (Logitech USB headset) | 129 | 17 counted (plain C); 59 byte-identical in `run_match.sh`'s linked check, 42 of them only with register pinning or empty asm statements (not counted; forty-second pass) | 70 (`lg_device.c`) | 0 |
-| 989NOMID.IRX (989snd sound engine) | 521 | 502 (90,708 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 19 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
+| 989NOMID.IRX (989snd sound engine) | 521 | 503 (91,964 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 18 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
 
 Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 December): 146 exact functions, 29,492 bytes, no lost matches; unchanged from the eleventh pass. Output kept in `build/iop_audio/scratch/run_match_last.txt` (`rm.sh` reruns it).
 
@@ -273,7 +274,7 @@ Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 Decembe
 - First result: all 413 functions that were exact unlinked are also exact linked (44,536 bytes),
   the whole `.text` equals retail with 68,956 bytes of filler, and 38 strings are equal.
 
-Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 502 matched linked (`nomid989/link989.py`) (90,708 bytes), 19 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
+Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 503 matched linked (`nomid989/link989.py`) (91,964 bytes), 18 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
 - **Every one of the 521 functions is now written by hand** in `iop_audio/nomid989/snd989.c`
   (about 13,000 lines): the RPC side, the tick, block sounds and their grains, LFOs, glides, the
   loader and bank handling, the SPU memory allocator, voices, duckers, reverb, movie audio and the
@@ -8401,6 +8402,105 @@ buffer.
 - Snapshots: `drivers-20261227-0724` (before the first edit), `-0757`, and the final one;
   kept `drivers-20261220-1230`, `-20261227-0209` and the newest five.
 
+## Sixty-sixth pass (27 December, after 8.50 a.m.; interrupted once by a server stop)
+
+State found at the start (`build/iop_drivers/scratch66/v0.log`): equal line for line to
+`scratch65/verify.log`, so all twenty-nine handed-over counts were confirmed. The run's
+`mark_unmatched.py` step changed no source: every `.c` / `.h` compared equal to
+`scratch66/pre/src.tar` except `snd989.c` (time stamp only), `cmp0.log`. Final run:
+`build/iop_drivers/scratch66/verify.log` (989NOMID 503; the other twenty-eight lines equal to
+`v0.log`); its `mark_unmatched.py` step changed nothing in our files (`snd989.c` extracted from
+`scratch66/pre2/src.tar` is identical; `cmp2.log` also lists `iop_drivers/INET/inet.c`, the
+network agent's file, not ours). After the server stop the files were checked: `snd989.c`
+has the MD5 of the last install (238b...2d63), no `.new` file anywhere under `iop_audio/` or
+`iop_drivers/`, this file untouched, none of this pass's jobs still running.
+
+**989NOMID: 502 -> 503 of 521 matched linked.**
+
+- `func_084F0` (load a bank): **matched** (was 2 words). Fault: the order of the two clears
+  around the seek to the sample data. Retail's source cleared both after the seek
+  (`func_07B64(header->data_offset, 0); pieces = 0; sent = 0;`). Tried (`scratch66/h1.c`):
+  `sent = pieces = 0` before the seek (3 words), `pieces = sent = 0` (7), `for (sent = 0; ...;
+  sent += piece)` (11), `for (pieces = 0, sent = 0; ...; pieces++)` (133, 4 bytes short).
+  Installed after the linked check (`j2.log`, 503, MD5 50a8...fbcb6).
+- `func_16068` (SPU transfer finished): 8 -> 4 words, installed NOT MATCHED (`j11.log`,
+  linked check 503, MD5 238b...2d63). Fault: the channel buffer's SPU address. Retail's
+  (channel + 0x18) + which * 0x2C, kept in s1 across the two calls, comes from a pointer to
+  the first buffer's word and then a second pointer from it: `first = (s32 *)(channel +
+  0x18); addr = first + which * 11;` (`scratch66/b3.c` V8). Other forms tried (`b1.c`,
+  `b2.c`, `b3.c`): `(s32 *)(channel + 0x18) + which * 11` in one statement (13 words: the
+  loop optimiser folds 0x18 into the hoisted which * 44), `channel + 0x18 + off` with `off`
+  set before the loop (164, 4 bytes short; as a pointer variable 19), `(&buf->spu_address)[which
+  * 11]` (157, 4 bytes short), `(EdgeBuffer *)(channel + 0x10) + which` (15), `p = channel +
+  0x18; addr = (s32 *)(p + off)` (12), from the field's address plus a byte offset (19).
+  Left: the prologue forms TRANSFERS's address before the `sll` of the core; tried `!TRANSFERS[core]`,
+  `transfer = TRANSFERS[core]` first, `*(TRANSFERS + core)` (all 4 words).
+- `func_0254C` (16 words, cases 5 and 6): not changed. Retail reads the other LFO's base
+  rate once into a0 and the shifted value into v0 (here the reverse), and in case 6 has the
+  depth in v1 and the word in v0 (here the reverse). Tried (`c1.c`): case 5's product as
+  `(base >> 8) * depth` (17), the base in a local `u32 base` in both operand orders (16, 17),
+  case 6's product as `depth * word` (16), case 6's sum with the operands swapped (16).
+- `func_10D7C` (15 words): read only. Retail loads D_1E368 before storing the next-up
+  pointer. A store through the handler (an incoming argument) may alias a global for this
+  compiler, and the sixty-fourth pass's `void *` store changed nothing, which says
+  type-based aliasing is not in use; so the source must have read D_1E368 before the store,
+  and no plausible C order that does that was found. Not tried further.
+- `func_13F2C` (54 words): 54 -> 52 with the direct write-back written as `s32 *record =
+  ...; if (source & 0x10000) { record[2] = ...; record[3] = ...; } else { the same }`
+  (`e1.c` V2): the two arms are merged after register allocation, which leaves retail's
+  unused `lui v0,1; and v0,s7,v0`. Not installed: a gain of two words, and an if / else with
+  two identical arms is not clearly a plausible source shape (a question for the
+  orchestrator). The same with the test as `else if` and the stores written out (89 words,
+  8 bytes long) or with a record local in each arm (89, 4 bytes long). The copy into
+  D_24E1C: `dma.src` set first (97), a `copy` pointer (52), `&D_24E1C[0]` (52): no change.
+- Pan-law cause on `func_1A560` / `func_1A884` (work order 3): `u16 *out` with `(s16)` at
+  every read (`m2.c`): 52 words each, unchanged (as on func_1ABD4 last pass).
+- Not started: `func_16460`, `snd_PlayVAGStreamByLocEx`, `func_14440`, `func_11EFC`,
+  `func_15D3C`, `func_13964`, `snd_InitVAGStreamingEx`; LOADCORE `func_00030` /
+  `ApplyElfRelSection`; near misses in the other modules.
+
+Shared causes found this pass (989NOMID, ProDG 2.95.2):
+- A field address kept across calls and formed as (base + constant) + variable offset: a
+  pointer to the first record's field set in its own statement, then a second pointer from
+  it plus the index; in one expression the loop optimiser folds the constant into the
+  hoisted offset.
+- Order of plain clears around a call matters to the delay-slot filler: a clear written
+  after the call keeps the call's argument set first.
+
+### Facts established (see "RPC facts for the port")
+
+None changed.
+
+### Corrections
+
+None.
+
+### Not started this pass
+
+989NOMID `func_16460`, `snd_PlayVAGStreamByLocEx`, `func_14440`, `func_11EFC`,
+`func_15D3C`, `func_13964`, `snd_InitVAGStreamingEx`, `func_1ABD4`; LOADCORE `func_00030` /
+`ApplyElfRelSection`; all near misses outside 989NOMID.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed.
+- Source installed (copied to `.new`, then renamed, by `scratch66/inst989.sh` after the
+  linked check of that exact file): `iop_audio/nomid989/snd989.c` twice: func_084F0
+  (`j2.log` / `j3.log`, 503, MD5 50a8...fbcb6), then func_16068 (`j11.log` / `j12.log`,
+  503, MD5 238b...2d63).
+- Scratch `build/iop_drivers/scratch66/`: the sixty-fifth pass's helpers pointed at
+  scratch66 / `tmp/t66`, `inst989.sh` (new: install with an MD5 guard), `fin66.sh` (final run
+  with source tar), job scripts `j1`-`j20`, drafts `h1.c` (084F0), `b0`-`b4.c` (16068),
+  `c0.c` / `c1.c` (0254C), `d0.c` (10D7C), `e0`-`e2.c` (13F2C), `m0.c` / `m0b.c` / `m1.c` /
+  `m2.c` (pan; `m1.c`'s macro header is lost by `fput.py`, so `j19` did not compile),
+  installed forms `p084f0.c` / `p16068.c`, `pre/`, `pre2/`, logs.
+- Processes started (all hidden WSL, all finished): 31412 (start run), 29240, 34524, 35492,
+  31688, 9448, 11872, 21080, 18352, 20660, 35552, 31664, 3056, 28616, 27520, 36180, 2624,
+  35668, 30388, 35300 (before the server stop); 29464, 29324 (final run and source compare),
+  and the last status-file install.
+- Snapshots: `drivers-20261227-0854` (before the first edit), `-1114` (after the restart),
+  and the final one; kept `drivers-20261220-1230`, `-20261227-0209` and the newest five.
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -8449,6 +8549,22 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the sixty-sixth pass (`build/iop_drivers/scratch66/verify.log`): 989NOMID
+**503/521**, the twenty-eight others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,
+SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD
+114/120, CDVDFSV 43/47, CDVDMAN 133/142, DNAS280 CDVDMAN 140/150, DNAS280 CDVDFSV 46/50,
+EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 20/21, SYSMEM 18/20,
+TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45, SYSCLIB 41/47, SIFCMD 46/48,
+FILEIO 50/52, LOADCORE 42/54, MODLOAD 68/69, THREADMAN 132/139, LGAUD 17/129 counted). Next:
+1. The sixty-sixth pass's first-field pointer form on func_15D3C and func_13964 (the same
+   (walk + field) + offset address shape as func_16068's).
+2. Not started with the rewrite approach: `func_16460`, `snd_PlayVAGStreamByLocEx`,
+   `func_14440`, `func_11EFC`.
+3. A decision: func_13F2C's direct write-back as an if / else on `source & 0x10000` with two
+   identical arms (54 -> 52 words, not installed).
+4. func_16068's prologue (4 words), func_0254C's swapped registers, func_10D7C's load order,
+   LOADCORE `func_00030` / `ApplyElfRelSection`.
 
 Counts after the sixty-fifth pass (`build/iop_drivers/scratch65/verify.log`): 989NOMID
 **502/521**, the twenty-eight others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,
@@ -9177,6 +9293,11 @@ accumulators) rather than at more statement orders. The order below still holds.
   Already allowed before: an empty case for a real value, a sibling function's check
   idiom, a hazard nop after `mfc0` inside a needed asm statement, an inline helper where
   the bytes cannot tell it from code written out.
+- 989NOMID `func_122C4`'s inner test `if (pos != b || pos == c) pos = b;` (orchestrator,
+  27 December, sixty-sixth pass; the owner may overrule): accepted as a plausible-source
+  form. It reads as a programmer's reset condition (back to b when off it, or when at the
+  glitch value c), even though the second clause cannot change the result; it is a
+  condition, not dead code. The source keeps its comment saying so.
 
 ## Open questions for Zach
 

@@ -11806,11 +11806,11 @@ u32 func_03FA8(Bank *bank, s32 index, s16 volume, s16 pan, PlayParams *params)
    - if this was the stream's last buffer the stream gets flag 0x40.
    The core is then free: both threads are signalled. The flag bits are taken into variables
    of their own before the flag word is cut down to 0xF00, and TRANSFERS[core] is read again
-   at every use (retail reloads it after each call and store). Left: retail forms the channel buffer's SPU address as
-   (channel + 0x18) + which * 0x2C, this compiler as (channel + which * 0x2C) + 0x10 with
-   offset 8 (three forms that spell the sum out tried: 157 words); and the address of
-   TRANSFERS is formed one store earlier in the prologue.
-   [not matched: 8 words differ] */
+   at every use (retail reloads it after each call and store). For an interleaved stream
+   the buffer's SPU address word is reached from the first buffer's word, kept in a pointer
+   across the two calls (retail's (channel + 0x18) + which * 0x2C). Left: the address of
+   TRANSFERS is formed one instruction before retail's `sll` of the core in the prologue.
+   [not matched: 4 words differ] */
 void func_16068(s32 core)
 {
     u8 *stream;
@@ -11859,13 +11859,19 @@ void func_16068(s32 core)
                 if (TRANSFERS[core]->flags & 0x100) {
                     u8 *channel = (u8 *)TRANSFERS[core]->stream;
                     s32 which = (u8 *)TRANSFERS[core] != channel + 0x10;
+                    s32 *first;
+                    s32 *addr;
 
                     for (; channel != 0; channel = *(u8 **)(channel + 0xC8)) {
                         vcore = CH32(channel, 0x7C) / 24;
                         number = CH32(channel, 0x7C) % 24;
                         id = (vcore | (number * 2) | 0x2140) & 0xFFFF;
-                        sceSdSetAddr(id, ((EdgeBuffer *)(channel + 0x10))[which].spu_address);
-                        sceSdSetAddr(id, ((EdgeBuffer *)(channel + 0x10))[which].spu_address);
+                        /* the SPU address word of the channel's first buffer, then of
+                           the buffer just written (buffers are 0x2C bytes, 11 words) */
+                        first = (s32 *)(channel + 0x18);
+                        addr = first + which * 11;
+                        sceSdSetAddr(id, *addr);
+                        sceSdSetAddr(id, *addr);
                     }
                 } else {
                     if (extra != -1) {
@@ -12189,10 +12195,8 @@ s32 func_13964(s32 offset, u32 size, s32 sectors, s32 source)
    Errors: 0xe short read, 0x54 bad type (load_error 0x107), 0xf / 0x10 no memory (0x102),
    0x11 short bank read, 0x71 block bank older than version 2, 0x12 SPU send failed, 0x13
    embedded block failed. The header is read through a pointer to it; a header of the wrong
-   type falls through to the final `return bank` with bank still 0. Left: retail fills the delay slot of the data-size test
-   with the seek's `move a1,zero` and sets the piece count after it; here the two are in the
-   other order.
-   [not matched: 2 words differ] */
+   type falls through to the final `return bank` with bank still 0. The piece count and the
+   sent total are both cleared after the seek to the sample data. */
 s32 func_084F0(s32 spu_address, s32 spu_size)
 {
     BankFile file;
@@ -12254,8 +12258,8 @@ s32 func_084F0(s32 spu_address, s32 spu_size)
             return 0;
         }
         if (header->data_size != 0) {
-            pieces = 0;
             func_07B64(header->data_offset, 0);
+            pieces = 0;
             sent = 0;
             while (header->data_size != 0) {
                 got = func_07EB4(buffer, piece);

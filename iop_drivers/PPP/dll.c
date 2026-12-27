@@ -38,20 +38,21 @@ void ppp_ip_input(struct ppp *ppp, struct pkt *p, int plain);  /* @0x0d654 ppp_i
 /* A byte of a frame into the send ring: 0x7d and 0x7e always escaped, a control character
  * (below 0x20) when its bit in the ACCM is set */
 #define NEEDS_ESC(c, accm) ((c) == 0x7d || (c) == 0x7e || (((c) & 0xe0) == 0 && ((accm) & (1 << (c)))))
+/* Plain braces: the do { } while (0) form gives other registers (forty-seventh pass). */
 #define PUT_ESC(q, c, accm) \
-    do { \
+    { \
         if (NEEDS_ESC(c, accm)) { \
             *(q)++ = 0x7d; \
             (c) ^= 0x20; \
         } \
         *(q)++ = (c); \
-    } while (0)
+    }
 
-/* NOT MATCHED: 52 words differ, register choice only: retail keeps the ring's write index in
- * a2 and the two constants of the escape test (1, 0x7d) in t0 / a3; here they rotate (t0, a3,
- * a2). Tried: the outer loop as for (;;) (the constants then move to saved registers, 403
- * words), five declaration orders / types of the index, post-increment stores, the order of
- * the block's updates, the count update with and without a local, a while loop for the bytes.
+/* Forty-seventh pass: matched with PUT_ESC in plain braces (was 52 words, register choice
+ * only: with do { } while (0) the ring's write index and the escape test's two constants
+ * rotated through t0 / a3 / a2). Earlier forms tried (no change): the outer loop as for (;;)
+ * (403 words), five declaration orders / types of the index, post-increment stores, the order
+ * of the block's updates, the count update with and without a local, a while loop for the bytes.
  * @0x027e0 dll_tx: the send ring's call-back: while the ring has room for two full frames
  * (2 x 1506 bytes), the next queued frame is written into it with an opening flag (left out
  * when configuration byte 0x1d is set and a frame went out before), escaped bytes and a closing

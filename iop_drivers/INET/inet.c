@@ -3324,9 +3324,11 @@ static const char res_err_fmt[] = "# ERR # %s:%d: %s\n";     /* @0x1a230 res_err
 #define ERR_FMT res_err_fmt
 #define ERR(line, msg) ERR_F("resolv.c", line, msg)
 /* an error of res_getanswer: print, give up with ret */
-#define GA_ERR(line) do { ERR(line, "res_getanswer"); goto out; } while (0)
+/* Plain braces, not do { } while (0) (forty-seventh pass: 403 -> 301 words in res_getanswer). */
+#define GA_ERR(line) { ERR(line, "res_getanswer"); goto out; }
 
-/* NOT MATCHED: about 400 words differ (unlinked count; the logic was read instruction for
+/* NOT MATCHED: 301 words differ (forty-seventh pass, GA_ERR in plain braces; 403 with do { }
+ * while (0)). Earlier: about 400 words differ (unlinked count; the logic was read instruction for
  * instruction): retail keeps ret in a stack slot (all nine saved registers are taken: msg,
  * name, end, the counter, cp, its copy after the TTL, rdata twice, rdlen) and qname, paddr
  * and ptr_len on the stack, places the A-record block right after the question count test,

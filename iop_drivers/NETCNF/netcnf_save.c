@@ -22,19 +22,22 @@ extern struct keyword ifc_keywords[];   /* @0xabd4 ifc_keywords */
 int put(sceNetCnfEnv_t *e, char *fmt, ...);
 int write_file(sceNetCnfEnv_t *e, char *name, int attach);
 
-/* One byte into the work area; -2 when it is full. */
+/* One byte into the work area; -2 when it is full. Plain braces, not do { } while (0)
+ * (forty-seventh pass: with the loop form gcc lays the byte stores out differently: 1,468
+ * against 1,448 bytes; one call site needs braces before its else). */
 #define PUTC(c) \
-    do { \
+    { \
         if ((u8 *)e->mem_ptr >= (u8 *)e->mem_last) \
             return -2; \
         *((u8 *)e->mem_ptr)++ = (c); \
-    } while (0)
+    }
 
 /* The next argument (gcc's MIPS va_arg for a word). */
 #define VA_ARG(ap, t) (((t *)((ap) = (char *)(((int)(ap) + 3) & ~3) + 4))[-1])
 
-/* NOT MATCHED (thirty-ninth network pass, first written from retail's bytes): 1,468 bytes
- * against retail's 1,440, about 347 words differ (most are offsets). The logic and block
+/* NOT MATCHED (forty-seventh network pass: 1,448 bytes against retail's 1,440, 347 words
+ * differ, 263 differing listing rows; with PUTC in a do { } while (0) 1,468 bytes and 329
+ * rows; first written in the thirty-ninth pass). The logic and block
  * order are read as retail's; left: registers (retail keeps e in s1, fmt in s2, width in s3
  * and p in s0; here s0, s3, s2, s1), the first PUTC's full exit (retail's shared "return -2"
  * stands right after it; here gcc keeps the last copy), the top's character (retail loads it
@@ -159,9 +162,9 @@ digit:
                 if (ch == '"' || ch == '\\') {
                     PUTC('\\');
                     PUTC(ch);
-                } else if (ch >= ' ' && ch < 0x7f)
+                } else if (ch >= ' ' && ch < 0x7f) {
                     PUTC(ch);
-                else {
+                } else {
                     PUTC('\\');
                     PUTC('x');
                     PUTC("0123456789abcdef"[ch >> 4]);

@@ -211,16 +211,18 @@ extern char *log_ptr;               /* @0x1b0dc log_ptr (small data, = log_buf) 
 extern char log_digits[];           /* @0x1ab4c log_digits (.data, "0123456789abcdef") */
 extern char log_DIGITS[];           /* @0x1ab60 log_DIGITS (.data, "0123456789ABCDEF") */
 
-/* One byte into the line buffer (the byte in a local of its own: written with the argument
+/* One byte into the line buffer, in plain braces (forty-seventh pass: with do { } while (0)
+ * gcc gave s8 to the line buffer's end; with braces it keeps retail's -4 there and rebuilds
+ * the end at each byte). The byte in a local of its own (written with the argument
  * used twice, the %c case's byte is read again and its copy is shared with the others; the
  * bytes cannot show the source's spelling). */
 #define LOG_PUTC(ch) \
-    do { \
+    { \
         int c_ = (ch); \
         *log_ptr++ = c_; \
         if (log_ptr >= &log_buf[sizeof(log_buf) - 1] || c_ == '\n') \
             log_ptr = (char *)log_write(log_buf, log_ptr - log_buf, &total); \
-    } while (0)
+    }
 
 /* The next argument (gcc's MIPS va_arg for a word, as inet.c's va_arg). */
 #define VA_ARG(ap, t) (((t *)((ap) = (char *)((((int)(ap) + 3) & -4) + 4)))[-1])
@@ -229,9 +231,12 @@ extern char log_DIGITS[];           /* @0x1ab60 log_DIGITS (.data, "0123456789AB
  * instructions but a different loop entry). */
 #define LOG_ISDIGIT(ch) ((unsigned)((u8)(ch) - '0') < 10)
 
-/* NOT MATCHED (forty-sixth network pass, written from retail's bytes): 1,712 bytes against
- * retail's 1,728; 385 words differ in the unlinked check (most of them offsets after the
- * size difference). The logic and block order are read as
+/* NOT MATCHED (forty-seventh network pass: 1,716 bytes against retail's 1,728, 328 words
+ * differ in the unlinked check, 152 differing listing rows; forty-sixth pass, with LOG_PUTC in
+ * a do { } while (0): 1,712 bytes, 385 words, 198 rows). Forty-seventh pass: item (1) below
+ * is resolved by the braces (s8 holds -4 and the end is rebuilt at each byte, as retail);
+ * left: the width loop's registers, the switch's character (lbu and a sign extension here,
+ * retail's lb), the %c case's registers and the negative width (item (3)). The logic and block order are read as
  * retail's (case blocks c, s, p, X / x, d / u, o with the number and print code, C, S, <,
  * default). Left, in order of weight: (1) register allocation of two hoisted constants:
  * retail keeps the va_arg mask -4 in s8 and rebuilds the line buffer's end (log_buf + 255)

@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-sixth network pass, `v93.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-seventh network pass, `v96.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -22,15 +22,38 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | DEV9 | dev9 2.05 (0x205) | 48 | 46 (7,008 bytes) | 2 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
 | NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 25 (7,152 bytes) | 6 | 0 |
-| LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 38 (10,180 bytes) | 8 | 0 |
+| LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 39 (10,984 bytes) | 7 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 115 (26,432 bytes) | 15 | 1 (the 8-byte export stub 0xd08) |
 | INET | INET_service 2.01 (0x201) | 329 | 283 (79,092 bytes) | 41 | 5 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 174 | 156 (46,056 bytes) | 16 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
+| PPP | INET_PPP 2.01 (0x201) | 174 | 158 (49,592 bytes) | 14 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 38 (7,868 bytes) | 3 | 0 |
-| **Total** | | **933** | **828** | **97** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **831** | **94** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Forty-seventh pass: LIBNETB 38 -> 39, PPP 156 -> 158 (**831 of 933**, `v94.log` at the start =
+`v93.log`'s handed-over counts; after the server restart `v95.log`, final `v96.log` = `v95.log`;
+every module's `.text` identical). **New shared cause: a statement macro written as
+`do { ... } while (0)` gives other code than the same macro in plain braces** (block layout:
+gcc moves the then-branch of an if inside the "loop" out of line after an earlier jump; and
+register allocation). Plain braces matched or brought closer every function that uses such a
+macro: **PPP `dll_tx` matched** (PUT_ESC; was 52 words), **PPP `vj_compress` matched** (rewritten,
+ENCODE; was 430 words), **LIBNETB `ping_recv` matched** (rewritten, SWAP32_AT; was 199 words),
+`vj_uncompress` 332 -> 87 words (DELTA16 / DELTA32), `print_pkt` 766 -> 714 listing rows
+(VJ_FIELD), NETCNF `func_06960` 1,468 -> 1,448 bytes (PUTC; retail 1,440), INET `log_vprintf`
+385 -> 328 words (LOG_PUTC; the s8 contest of the forty-sixth pass is resolved by it), INET
+`res_getanswer` 403 -> 301 words (GA_ERR); LIBNETB's TRY stays a do-while (braces: `block_recv`
+42 -> 167). **Second shared cause: a byte swap as an inline function, not a macro, where retail
+keeps a mask gcc would fold away** (a (u16) cast or a u16 field store lets gcc narrow the
+macro's `& 0xff00` to -256 in a register or drop it; the function boundary keeps retail's andi;
+the 16-bit swap with both halves masked gives retail's andi 0xff of a sum). Other structural
+faults fixed (per function in the pass section): `vj_compress`'s two delta variables reused
+through the function, the window delta without the zero test, the list unlink through a local,
+the nested address test, case 0's fall-through; `ping_recv`'s packet as a byte buffer copied with
+memcpy and its success path leaving the loop with `break`; `ping_send` 166 -> 74 words (the
+same forms; left: the ICMP id's double store). Not started: DEV9 `smap_init`, PPPOE's misses,
+the other PPP / INET near misses. See the pass section.
 
 Forty-sixth pass: no count changed (**828 of 933**, `v92.log` at the start = `v91.log`'s
 handed-over counts, final `v93.log` = `v91.log`; every module's `.text` identical). **INET's
@@ -473,7 +496,7 @@ All: Sony's IOP GCC 2.8.1 `cc1` (`build/iop_audio/iop281/`), no `-msoft-float`, 
 | SMAP | `-O2` (no `-g`) | 8 (gp 0xb1b0) | without `-g` | **settled** by matching (26 functions by the thirty-first pass); `smap_pre_dma_cb` differs with `cc1 -g` and with `iop-as -g` |
 | INET | `-O2` | 8 (gp 0x22cb0) | without `-g` | **settled** by matching (16 functions): `igmp_timeout` (0x6cd0) is exact only without `iop-as -g` (13 words differ with it: the assembler fills a `jal` delay slot with the `%lo` half of `la a0`) |
 | INETCTL | `-O2` | 8 (gp 0xc560) | without `-g` | **settled** by matching (50 functions, sixteenth pass) |
-| LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (38 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
+| LIBNETB | `-O2` (no `-g`) | 8 (gp 0xdc60) | without `-g` | **settled** by matching (39 functions in two files, libnetb.c and its `@unit` libnetb_ex.c): `CreateStartLibnetThread` differs with `iop-as -g` and with `cc1 -g` |
 | PPP | `-O2` | 8 (gp 0x1ba40) | without `-g` | **settled** by matching (142 functions in seventeen files by the twenty-eighth pass; `lcp_timer_start` is exact only with its file-name string reached through `$gp`; jal delay slots hold the `%lo` half of `la`, so no `iop-as -g`) |
 | PPPOE | `-O2` | 8 (gp 0xb230) | without `-g` | **settled** by matching (35 functions in two files, seventeenth pass; the assembler fills `jal` delay slots with the `%lo` half of `la` and the second half of the `$gp` switch, as in INET) |
 | NETCNF | `-O2` | 0 (the exports switch `$gp` to 0x12fd0) | `-g` | **settled** by matching (113 functions in ten files by the thirty-second pass; the first guess was right) |
@@ -1291,8 +1314,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      the new empty header) and then the header are DMAed to the EE's copy at the same offset.
 45c. [**INET side raised to matched in the tenth pass** (`raw_send` 0xb594, `raw_rcv` 0xb1f0 and
    the rest of the raw socket matched; `raw_recv` 0xb7d0 **matched in the thirty-eighth pass**);
-   LIBNETB side unmatched: `ping_send` 166 words, `ping_recv` 199, `ip_cksum` 11, logic read
-   instruction for instruction] **RAW records (type 3) are an ICMP echo ("ping") facility.**
+   LIBNETB side: **`ping_recv` matched in the forty-seventh pass (tag change: unmatched ->
+   matched)**; `ping_send` unmatched (74 words), `ip_cksum` 11, logic read instruction for
+   instruction] **RAW records (type 3) are an ICMP echo ("ping") facility.**
    - Request (`ping_send`): a 28-byte packet (IP header + 8-byte ICMP header, **no payload**) sent
      with sceInetSend on the RAW socket (500 ms): IP header TTL 64, protocol 1, source 0, the rest
      0; ICMP type 8, code 0, **identifier 0xa5a5 (the same for every PS2), sequence number = the
@@ -2585,8 +2609,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    its wait, restart time-out x budget, runs out). Success / Failure messages are kept up to 255
    bytes.
 66. [**twenty-seventh pass: `dll_snd` 0x02e7c and `dll_rcv` 0x032d0 matched (were disassembly only;
-   tag change), the transmitter `dll_tx` 0x027e0 written, unmatched by 52 words (registers only,
-   logic read)**; the byte receiver `dll_input` 0x037c8 unmatched (83 words, logic read);
+   tag change), the transmitter `dll_tx` 0x027e0 written (unmatched by 52 words until the
+   forty-seventh pass, **matched in the forty-seventh pass: tag change unmatched -> matched**)**; the byte receiver `dll_input` 0x037c8 unmatched (83 words, logic read);
    `dll_start` / `dll_stop` matched; `fcs16` 0x0ba50 and its table matched]
    **The serial (modem) framing** (RFC 1662), not used over PPPoE (fact 62). `dll_snd`: VJ header
    compression of TCP (IP protocol 6, at least 40 bytes) when the peer accepted VJ; address /
@@ -2611,7 +2635,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    packet chain) is queued at the tail; in phase Dead the queue starts dialling, in phases 4-8 it
    goes out at once (PPPoE: `dll_output_over_ether`; serial: the transmitter), in Dial / Login it
    waits. A failed allocation prints "dll_snd - no space for header / tailer / buf" and drops the
-   packet. **Transmitter** [`dll_tx` unmatched, logic read]: only while the send ring has room
+   packet. **Transmitter** [`dll_tx` matched, forty-seventh pass]: only while the send ring has room
    for 3012 bytes (two 1506-byte frames); LCP frames are escaped with an ACCM of all ones, others
    with the peer's ACCM (LCP's `his.accm`); the opening flag is left out when configuration byte
    0x1d is set and a frame went out before (word 0x67c counts frames); event flag bit 19 is set
@@ -2700,9 +2724,10 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    used by the VJ code (fact 70).
 
 70. [twenty-ninth pass, **new**; `iop_drivers/PPP/vj.c`; `vj_init` 0x0b05c matched, `vj_compress`
-   0x0a1e0 **unmatched since the thirty-first pass** (written from the bytes, 430 words of register
-   allocation; was disassembly only), `vj_uncompress` 0x0a914 **unmatched since the thirty-fourth pass**
-   (written from the bytes, 1,868 bytes against 1,864; was disassembly only); names are readings] **PPP's VJ
+   0x0a1e0 **matched in the forty-seventh pass (tag change: unmatched -> matched;** rewritten from
+   retail's listing; written in the thirty-first pass), `vj_uncompress` 0x0a914 **unmatched since the
+   thirty-fourth pass** (forty-seventh pass: same size as retail, 87 words, one register exchange;
+   was disassembly only); names are readings] **PPP's VJ
    TCP/IP header compression (RFC 1144)**, used only when IPCP negotiates it (fact 61). State in
    the PPP record: 16 send and 16 receive slots of 0x8c bytes (next, prev, slot id, the saved IP
    header at +0xc and TCP header at +0x4c, 64 bytes each), each side a list kept most recently
@@ -3710,6 +3735,85 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Forty-seventh network pass (2026-12-27, morning; resumed once after a server restart)
+
+- Start: rerun of `verify_net.sh` before any change gave the handed-over counts (`v94.log`: 828
+  of 933, every `.text` identical, the same lines as `v93.log`). The shared `try_match.py` and
+  `link_module.py` are older than this agent's copies: no regeneration. Snapshot
+  `net-20261227-0839.zip` before the first edit. Every WSL job was started hidden, one at a time.
+  Each function was rewritten from a fresh side-by-side listing (`net_try_match.py -d`, retail
+  left, the draft right) with the structural faults fixed first; unlinked checks with a stub main
+  file naming one unit, variants as `-D` define sets.
+- **PPP `vj_compress` 0x0a1e0: matched** (430 words -> exact; wire-relevant: VJ header
+  compression). Structural faults, each confirmed by the bytes: (1) two delta variables reused
+  through the function (one for the urgent / window / sequence / IP-id deltas and finally the
+  length of the change bytes, one for the ack delta and finally the TCP checksum: retail keeps
+  them in s0 / s3 across the copies, and then p stays in its argument slot; 435 -> 104 listing
+  rows); (2) the move to the front reading each link once into a local (94); (3) the window delta
+  sent without the zero test (it is known not to be 0); (4) ENCODE in plain braces, not do-while
+  (the one-byte branch in line, 64); (5) the window's swap through an inline function (the (u16)
+  cast of the macro form lets gcc drop one andi 0xff00; 26); (6) case 0 written as "both tests
+  pass: break" falling into the uncompressed cases, and (7) the saved TCP header pointer set
+  inside a nested test after the address compare (retail fills the found branch's delay slot
+  with it): exact. Not kept: the inverted ENCODE test (117 rows), the header pointer set before
+  the compares (64).
+- **PPP `vj_uncompress` 0x0a914: 332 -> 87 words, same size** (not matched): the 16-bit swap as
+  an inline u32 function with both halves masked (retail's andi 0xff of the checksum and of each
+  delta's sum: the thirty-fifth pass's open checksum question), the DELTA macros in braces, the
+  slot id stored as the index before the toss state is cleared, both header lengths read before
+  the checksum is stored. Left: in the two DELTA32 paths retail loads the field into a0 and builds
+  the swap in v1, here the other way round, so gcc's cross-jumping of case 0xf / 0xb with the
+  sequence delta's tail differs. Tried (no gain): the inner swap through the function (87), the
+  sum's operands exchanged (1,936 bytes), the swap's terms reversed (95), both swaps as macros
+  with the byte step after (87), the field swapped into a local first (87), one sum local and one
+  swap after the if (74 rows but 1,900 bytes). Installed with the notes.
+- **PPP `print_pkt`**: VJ_FIELD in braces (the one-byte path now in line as retail), the swap as
+  vj.c's inline function, the field values in `code` (retail's shared s0): 766 -> 714 rows, 6,216
+  -> 6,240 bytes (retail 6,264); left: whole-function register allocation. Installed.
+- **PPP `dll_tx` 0x027e0: matched** (52 words, registers only) by PUT_ESC in plain braces.
+- **LIBNETB `ping_recv` 0x02d20: matched** (199 words): the packet as `u8 g_pr_pkt[28]` with
+  both headers copied by memcpy (the forty-sixth pass's starting point), the 16-bit swaps through
+  an inline u32 function (retail's andi 0xff00), the address words through SWAP32_AT in braces
+  with the word swap as an inline function (scheduling; the macro swap or do-while 116-211 rows,
+  an inline function taking the pointer 193), and the success path leaving the loop with
+  `break` (retail shares the final `return 0`). `ping_send` with the same forms and the address
+  word read before the TTL and protocol stores: 166 -> 74 words; left: retail stores the ICMP id
+  twice (0xa5a5 and its swap, each with its own li); here gcc folds the swap early and drops the
+  second store (SW16(PING_ID) the same). `block_recv` (42): TRY in braces 167 words (kept as
+  do-while), data_off / total declaration and statement orders unchanged (42).
+- NETCNF `func_06960`: PUTC in braces (one call site gets braces before its else): 1,468 ->
+  1,448 bytes, 329 -> 263 rows; left: registers (fmt / width exchanged), the top character's
+  sign extension, the first PUTC's shared exit. Installed (NETCNF linked 115).
+- INET `log_vprintf`: LOG_PUTC in braces: 385 -> 328 words, 198 -> 152 rows; s8 now holds -4 and
+  the line buffer's end is rebuilt at each byte, as retail. Left: the width loop's registers, the
+  switch character (lbu + sign extension here, lb in retail), the %c case, the negative width.
+  Installed (INET linked 283).
+- INET `res_getanswer` 0xc344: GA_ERR in braces: 403 -> 301 words. Installed (INET linked 283).
+- Not started: DEV9 `smap_init`, PPPOE `pppoeds_rcv` / `pppoe_control`, the other PPP and INET
+  near misses of the list (the do-while search found no other macro of that form in the
+  network sources).
+- Interrupted once (server restart, about two hours): on resuming, every installed file was
+  compared with its linked-checked scratch copy (SHA-256, all equal), no temporary file was left
+  in a module folder, this file was untouched, and none of the process ids this agent had noted
+  was still its own (two ids had been reused by unrelated processes; nothing was stopped).
+- Every install was linked-checked as the same files first in `build/iop_drivers/net/t/p47/`
+  and copied through a temporary name, SHA-256 compared. Final rerun `v96.log`: 831 of 933, every
+  module's `.text` identical.
+- Facts: 45c (`ping_recv` unmatched -> matched), 66 (`dll_tx` unmatched -> matched), 70
+  (`vj_compress` unmatched -> matched; `vj_uncompress`'s state). No fact's content changed; the
+  matched code confirms the wire behaviour already described (VJ compression, ping reply, the
+  serial transmitter).
+
+### Corrections to earlier notes
+
+- The thirty-fifth / thirty-sixth passes' reading of `vj_uncompress`'s checksum ("gcc here knows
+  the value fits a byte and drops the andi") was a macro / function question: the swap with both
+  halves masked as an inline function keeps it.
+- The forty-sixth pass's `log_vprintf` cause "two hoisted constants competing for s8" came from
+  LOG_PUTC's do-while form, not from priorities of the source's expressions.
+- `vj_compress`'s note said the draft's register difference was "what differs first"; the real
+  cause was the variable structure (two reused delta variables, see the pass section).
 
 ## Forty-sixth network pass (2026-12-27, morning)
 
@@ -5819,6 +5923,16 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Forty-seventh pass: check every remaining near miss for the two new shared causes first
+(statement macros in plain braces rather than do-while; swaps as inline functions where retail
+keeps a mask), then:
+- PPP `vj_uncompress` (87: the DELTA32 field / swap register exchange), `ping_send` (74: the ICMP
+  id's double store), `print_pkt` (714 rows: p in s3, debug in s5), `res_getanswer` (301),
+  `log_vprintf` (328: width loop, switch character), `func_06960` (1,448 bytes: fmt / width
+  registers, the first PUTC's exit), `block_recv` (42).
+- Not reached: DEV9 `smap_init` (EMAC3 wait), PPPOE `pppoeds_rcv` / `pppoe_control`, the list
+  below.
+
 Forty-sixth pass: every INET function except the assembler routine and the two stubs is now
 written; `log_vprintf` 0x9738 is written, not matched (registers: the va_arg mask -4 against the
 line buffer's end for s8, the width loop's and the %c case's registers; see the pass section).
@@ -5866,6 +5980,29 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
    gcc-merged returns (NETCNF `delete_all`, PPPOE / PPP `start`, `sceInetHtons`) stay last.
 
 ## Housekeeping
+
+Forty-seventh pass: snapshots `net-20261227-0839.zip` (before the first edit),
+`net-20261227-0919.zip` (hourly, before the NETCNF / INET installs), `net-20261227-1121.zip`
+(before this file's scripted edit) and a final one (the newest `net-*.zip` by time); the oldest
+removed to keep five. Files changed: `iop_drivers/PPP/vj.c` (`vj_compress` matched,
+`vj_uncompress` rewritten; PPP 157), `iop_drivers/PPP/ppp_debug.c` (`print_pkt`'s forms and
+note), `iop_drivers/PPP/dll.c` (PUT_ESC; PPP 158), `iop_drivers/LIBNETB/libnetb_ex.c`
+(`ping_recv` matched, `ping_send` rewritten; LIBNETB 39), `iop_drivers/NETCNF/netcnf_save.c`
+(PUTC), `iop_drivers/INET/inet_log.c` (LOG_PUTC), `iop_drivers/INET/inet.c` (GA_ERR and
+`res_getanswer`'s note), this file; none created. Each install was linked-checked as the same
+files in `build/iop_drivers/net/t/p47/<MODULE>/` and copied through a temporary name, SHA-256
+compared. Variants were made on the PC (the device Linux VM, guarded replacements, every replaced
+text asserted to occur once, LF; `unif.py` resolved the chosen define set into the installed
+text) and checked with `job.sh`, `multi.sh`, `vkc.sh`, `dm.sh`, `lm.sh`, `nm.sh`, `im.sh`,
+`dlm.sh`, `inm.sh`, `lk.sh`, `lk2.sh` (one hidden WSL job at a time) in `t/p47/`; the working
+folder `t/p47/` removed at the end. Scratch: logs `v94.log` (first rerun), `v95.log` (after the
+restart) and `v96.log` (final). `verify_net.sh` and `lkl.sh` rewrote the `link_result.txt` of the
+network modules and `t/lk_*.txt` (tool output). Nothing staged to the cloud workspace; Sony's SDK
+not opened. Nothing downloaded or installed; no git command. WSL processes started by this agent:
+27476, 8508, 24188, 31932, 34660, 5364, 10012, 31740, 28064, 34484, 34216, 19848, 35008, 27908,
+34820, 36248, 34688, 28548, 5512, 27120, 29380, 25068, 35804, 5172, 27348, 31768, 14812, 17400,
+35960, 30928, 36048 (before the restart), 18220, 34028, 28500, 31304 and the final clean-up job
+(all finished); none other stopped.
 
 Forty-sixth pass: snapshots `net-20261227-0803.zip` (before the first edit),
 `net-20261227-0833.zip` (before this file's scripted edit) and a final one (the newest

@@ -360,23 +360,25 @@ static __inline__ u32 get32(u8 *cp)
 /* A 16-bit field in network order, swapped (for a u16 value) */
 #define NTOHS(x) (((x) << 8 & 0xff00) | (x) >> 8)
 
-/* A u16 byte swap (inline: its parameter's truncation to 16 bits keeps retail's masks) */
-static __inline__ u16 swap16(u16 x)
+/* A 16-bit byte swap of a u32 with both halves masked (inline; forty-seventh pass, the form
+ * that matched in vj.c: retail's cp[-1] << 8 | ((cp[-1] >> 8 | cp[-2]) & 0xff)) */
+static __inline__ u32 swap16(u32 x)
 {
-    return ((x & 0xff) << 8) | ((x >> 8) & 0xff);
+    return (x << 8 & 0xff00) | (x >> 8 & 0xff);
 }
 
 /* A VJ-compressed field: one byte 1..255, or 0 and then 16 bits high byte first; kept in
- * network order as vj_uncompress stores it */
+ * network order as vj_uncompress stores it. Plain braces, not do { } while (0) (forty-seventh
+ * pass: with the loop form gcc moves the one-byte path out of line) */
 #define VJ_FIELD(f) \
-    do { \
+    { \
         if (*cp != 0) \
             (f) = swap16(*cp++); \
         else { \
             cp += 3; \
             (f) = swap16(cp[-2] << 8 | cp[-1]); \
         } \
-    } while (0)
+    }
 
 /* The bytes of a packet chain into n, walked with q */
 #define CHAIN_LEN(n, q, p) \
@@ -398,17 +400,16 @@ static __inline__ u16 swap16(u16 x)
             sceInetPrintf(" ..."); \
     } while (0)
 
-/* NOT MATCHED (forty-third network pass, first written from retail's bytes; 6,216 bytes against
- * 6,264, 1,322 words differ, most of them register numbers). The differences left:
+/* NOT MATCHED (forty-seventh network pass: 6,240 bytes against 6,264, 1,340 words differ, 714
+ * differing listing rows, was 766 rows and 6,216 bytes; first written in the forty-third pass).
+ * Forty-seventh pass, the structural faults found and fixed (the forms that matched in vj.c):
+ * VJ_FIELD in plain braces (with do { } while (0) gcc moved each one-byte path out of line;
+ * now in line as retail's, beqz to the three-byte path and j over it); the swap as an inline
+ * function of a u32 with both halves masked (gives retail's three-byte value cp[-1] << 8 |
+ * ((cp[-1] >> 8 | cp[-2]) & 0xff)); the field values kept in `code` (retail's code / auth / VJ
+ * field values share s0; masked to 16 bits where printed). The differences left:
  * - registers: retail keeps p in s3 and debug in s5 (here s5 and s2); retail's chain length
- *   shares s1 with proto, the code / auth / VJ field values share s0;
- * - each VJ field (U, W, A, S, I): retail keeps the one-byte path in line (beqz to the
- *   three-byte path, `j` over it) and keeps the field in s0, masked at its use; here gcc moves
- *   the one-byte path out of line (five 4-word blocks after the SD case) and folds the
- *   three-byte swap to cp[-1] << 8 | cp[-2] (retail: cp[-1] << 8 | ((cp[-1] >> 8 | cp[-2]) &
- *   0xff)). Tried: the test either way round, the increment apart, the one-byte value as
- *   `*cp++ << 8`, the swap as a macro and as an inline function of a u16 with and without the
- *   masks (six forms; the out-of-line move stays in all);
+ *   shares s1 with proto; here the VJ field still gets s0 only in some paths;
  * - LCP's fcsalt case: retail keeps the value in two registers (s1 and a copy in s0);
  * - the two dump loops: the byte's load (lbu a1) stands one instruction later in retail.
  * Earlier forms (pass notes): GET32 as the ppp.h macro (1,404 words; retail keeps the field's
@@ -424,7 +425,6 @@ void print_pkt(const char *dir, int proto, struct pkt *p, u32 debug)
 {
     int all = debug & 0x40;
     int code, changes, id, len, n, off, i, v;
-    u16 f;
     u8 *cp, *ip, *th, *end;
     struct pkt *q;
 
@@ -639,26 +639,26 @@ void print_pkt(const char *dir, int proto, struct pkt *p, u32 debug)
             break;
         default:
             if (changes & 1) {
-                VJ_FIELD(f);
-                sceInetPrintf("U=%04x ", NTOHS(f));
+                VJ_FIELD(code);
+                sceInetPrintf("U=%04x ", NTOHS((u16)code));
             }
             if (changes & 2) {
-                VJ_FIELD(f);
-                sceInetPrintf("W=%d ", (short)NTOHS(f));
+                VJ_FIELD(code);
+                sceInetPrintf("W=%d ", (short)NTOHS((u16)code));
             }
             if (changes & 4) {
-                VJ_FIELD(f);
-                sceInetPrintf("A=%d ", NTOHS(f));
+                VJ_FIELD(code);
+                sceInetPrintf("A=%d ", NTOHS((u16)code));
             }
             if (changes & 8) {
-                VJ_FIELD(f);
-                sceInetPrintf("S=%d ", NTOHS(f));
+                VJ_FIELD(code);
+                sceInetPrintf("S=%d ", NTOHS((u16)code));
             }
             break;
         }
         if (changes & 0x20) {
-            VJ_FIELD(f);
-            sceInetPrintf("I=%d ", (short)NTOHS(f));
+            VJ_FIELD(code);
+            sceInetPrintf("I=%d ", (short)NTOHS((u16)code));
         }
         CHAIN_LEN(n, q, p);
         sceInetPrintf("%dB", n - (cp - p->rp));

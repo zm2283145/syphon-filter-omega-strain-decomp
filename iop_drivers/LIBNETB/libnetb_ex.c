@@ -145,14 +145,27 @@ struct ping_pkt { struct ip_hdr ip; struct icmp_hdr icmp; };
 /* Byte order (the IP header of a RAW socket is in host order inside INET). */
 #define SWAP16(x) ((((x) << 8) & 0xff00) | ((x) >> 8))
 #define SWAP32(x) (((x) << 24) | (((x) & 0xff00) << 8) | (((x) >> 8) & 0xff00) | ((x) >> 24))
-/* Retail swaps the two address words of the IP header byte by byte (see ping_send). */
+/* Retail swaps the two address words of the IP header byte by byte (see ping_send).
+ * Forty-seventh pass: the word swapped through an inline function and the macro in plain
+ * braces (do { } while (0) or the macro swap gave other scheduling of the two words), and the
+ * 16-bit fields through an inline function of a u32 (the SWAP16 macro on a u16 field lets gcc
+ * narrow the mask to -256 in a register; retail's andi 0xff00 needs the function boundary). */
+static __inline__ u32 swap32(u32 x)
+{
+    return SWAP32(x);
+}
 #define SWAP32_AT(p) \
-    do { \
+    { \
         u8 *b_ = (u8 *)(p); \
         u32 v_ = b_[0] | (b_[1] << 8) | (b_[2] << 16) | (b_[3] << 24); \
-        v_ = SWAP32(v_); \
+        v_ = swap32(v_); \
         b_[0] = v_; b_[1] = v_ >> 8; b_[2] = v_ >> 16; b_[3] = v_ >> 24; \
-    } while (0)
+    }
+static __inline__ u32 swap16(u32 x)
+{
+    return (x << 8 & 0xff00) | x >> 8;
+}
+#define SW16(x) swap16(x)
 
 /* A helper's non-zero result is returned as it is; the block-local variable gives retail's
  * registers in block_recv. */
@@ -195,9 +208,9 @@ int g_send_delay = 10000;                            /* @0x5c9c g_send_delay (us
 struct icmp_hdr g_pr_icmp;                           /* @0x5ce8 g_pr_icmp */
 struct icmp_hdr g_ps_icmp;                           /* @0x5cf0 g_ps_icmp */
 struct ip_hdr g_pr_ip;                               /* @0x5d90 g_pr_ip */
-struct ping_pkt g_pr_pkt;                            /* @0x5da8 g_pr_pkt */
+u8 g_pr_pkt[28];                                     /* @0x5da8 g_pr_pkt */
 struct ip_hdr g_ps_ip;                               /* @0x5dc8 g_ps_ip */
-struct ping_pkt g_ps_pkt;                            /* @0x5de0 g_ps_pkt */
+u8 g_ps_pkt[28];                                     /* @0x5de0 g_ps_pkt */
 
 /* @0x00b40 libnetb_ex_get_version */
 char *libnetb_ex_get_version(void)
@@ -1264,13 +1277,12 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     return 0;
 }
 
-/* NOT MATCHED: 199 words differ: the byte swaps of the IP header and the order of the header
- * copies differ (see ping_send); the logic was read instruction for instruction. Retail copies
- * the two headers with lwl / lwr / swl / swr (a block move of unknown alignment), keeps the
- * packet, the header and the two address pointers in saved registers through the loop, and
- * masks the 16-bit swaps with andi 0xff00 (gcc here: -256 in a saved register). Forty-fifth
- * pass, not kept: memcpy for the two copies (199, gcc still knows the alignment), a u32
- * inline swap16 as INET's (193). */
+/* Forty-seventh pass, rewritten from retail's listing (was 199 words; the structural faults,
+ * each confirmed by the bytes): the received packet is a 28-byte buffer and the two headers are
+ * copied out with memcpy (retail's lwl / lwr / swl / swr: gcc's block move takes the smaller
+ * alignment of the two pointers; a struct assignment keeps lw / sw); the swaps through the inline
+ * swap16 / swap32 and SWAP32_AT in plain braces (above); the success path leaves the loop with
+ * break (retail shares the final "return 0"). */
 /* @0x02d20 ping_recv: reads 28-byte packets (IP header + ICMP header) from the RAW socket
  * until one is an echo reply (type 0) with id 0xa5a5; gives its source address and sequence
  * number. 1 on a receive error. */
@@ -1287,21 +1299,21 @@ int ping_recv(int cid, u16 *seq, sceInetAddress_t *addr, u8 *got, char *name)
     do {
         ret = sceInetRecv(cid, &g_pr_pkt, sizeof(g_pr_pkt), &flags, -1);
         if (ret == sizeof(g_pr_pkt)) {
-            g_pr_ip = g_pr_pkt.ip;
-            g_pr_icmp = g_pr_pkt.icmp;
-            g_pr_ip.len = SWAP16(g_pr_ip.len);
-            g_pr_ip.id = SWAP16(g_pr_ip.id);
-            g_pr_ip.off = SWAP16(g_pr_ip.off);
+            memcpy(&g_pr_ip, g_pr_pkt, sizeof(g_pr_ip));
+            memcpy(&g_pr_icmp, g_pr_pkt + sizeof(g_pr_ip), sizeof(g_pr_icmp));
+            g_pr_ip.len = SW16(g_pr_ip.len);
+            g_pr_ip.id = SW16(g_pr_ip.id);
+            g_pr_ip.off = SW16(g_pr_ip.off);
             SWAP32_AT(&g_pr_ip.src);
             SWAP32_AT(&g_pr_ip.dst);
-            g_pr_icmp.id = SWAP16(g_pr_icmp.id);
-            g_pr_icmp.seq = SWAP16(g_pr_icmp.seq);
+            g_pr_icmp.id = SW16(g_pr_icmp.id);
+            g_pr_icmp.seq = SW16(g_pr_icmp.seq);
             if (g_pr_icmp.id == PING_ID && g_pr_ip.p == 1 && g_pr_icmp.type == 0) {
                 memset(addr, 0, sizeof(*addr));
                 *(u32 *)addr->data = g_pr_ip.src;
                 *seq = g_pr_icmp.seq;
                 *got = 1;
-                return 0;
+                break;
             }
         } else if (ret < 0) {
             printf("RECV/%s: sceInetRecv() failed, ", name);
@@ -1314,10 +1326,14 @@ int ping_recv(int cid, u16 *seq, sceInetAddress_t *addr, u8 *got, char *name)
     return 0;
 }
 
-/* NOT MATCHED: 166 words differ. Retail sets up the arguments of the second memset (a0-a2)
- * before it swaps the IP header and then shifts by a2 (sllv with the 8 in a2); gcc here uses
- * constant shifts. SWAP32_AT (the address words swapped byte by byte) gives retail's
- * instruction kinds; a packed field or a 32-bit bit-field gives ulw/usw instead. */
+/* NOT MATCHED (forty-seventh pass: 74 words differ, same size; was 166). Rewritten with
+ * ping_recv's forms: the packet a 28-byte buffer filled with memcpy (retail's lwl / swl), the
+ * swaps through the inline functions, and the address word read before the TTL and protocol
+ * are set (retail's load comes first). What is left is the ICMP header: retail stores the id
+ * twice (0xa5a5, then its swap, each with its own li) and the type before the sequence number;
+ * here gcc folds the swapped constant early and drops the second store, which moves the rest
+ * (the forms with SW16(PING_ID) give the same). The argument setup of the second memset and
+ * of ip_cksum before the swaps (sllv by the 8 in a2 / a1) is reproduced. */
 /* @0x03044 ping_send: sends an ICMP echo request (type 8, code 0, id 0xa5a5, sequence number
  * seq, no data) to addr through the RAW socket: a 28-byte packet with an IP header of TTL 64,
  * protocol 1, source 0, the rest 0 (filled in by INET). *sent = 1 when it went out. */
@@ -1332,24 +1348,24 @@ int ping_send(int cid, u16 seq, sceInetAddress_t *addr, u8 *sent, char *name)
     if (addr == NULL)
         return 2;
     memset(&g_ps_ip, 0, sizeof(g_ps_ip));
-    g_ps_ip.ttl = 64;
     g_ps_ip.dst = *(u32 *)addr->data;
     g_ps_ip.p = 1;
-    g_ps_ip.len = SWAP16(g_ps_ip.len);
-    g_ps_ip.id = SWAP16(g_ps_ip.id);
-    g_ps_ip.off = SWAP16(g_ps_ip.off);
+    g_ps_ip.ttl = 64;
+    g_ps_ip.len = SW16(g_ps_ip.len);
+    g_ps_ip.id = SW16(g_ps_ip.id);
+    g_ps_ip.off = SW16(g_ps_ip.off);
     SWAP32_AT(&g_ps_ip.src);
     SWAP32_AT(&g_ps_ip.dst);
     memset(&g_ps_icmp, 0, sizeof(g_ps_icmp));
     g_ps_icmp.type = 8;
     g_ps_icmp.seq = seq;
     g_ps_icmp.id = PING_ID;
-    g_ps_icmp.id = SWAP16(g_ps_icmp.id);
+    g_ps_icmp.id = SW16(g_ps_icmp.id);
     g_ps_icmp.code = 0;
-    g_ps_icmp.seq = SWAP16(g_ps_icmp.seq);
+    g_ps_icmp.seq = SW16(g_ps_icmp.seq);
     g_ps_icmp.cksum = ip_cksum((u16 *)&g_ps_icmp, sizeof(g_ps_icmp));
-    g_ps_pkt.ip = g_ps_ip;
-    g_ps_pkt.icmp = g_ps_icmp;
+    memcpy(g_ps_pkt, &g_ps_ip, sizeof(g_ps_ip));
+    memcpy(g_ps_pkt + sizeof(g_ps_ip), &g_ps_icmp, sizeof(g_ps_icmp));
     ret = sceInetSend(cid, &g_ps_pkt, sizeof(g_ps_pkt), &flags, 500);
     if (ret < 0) {
         printf("SEND/%s: sceInetSend() failed, ", name);

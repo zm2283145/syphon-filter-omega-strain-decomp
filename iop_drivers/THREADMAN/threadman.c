@@ -6,11 +6,12 @@
  *
  * Begun in the thirty-seventh pass (the state accessors, the ready-queue insert, the list
  * helpers, the heap wrappers, the -1 stubs); the thirty-ninth pass wrote the rest: every
- * function except the three hand-written assembler routines below is C. Of the C
- * functions four are still NOT MATCHED, each with its difference: SetEventFlag,
- * GetThreadStackFreeSize, func_064D8, func_06514 (func_058A0 and func_0583C were matched
- * in the fortieth pass, iSetEventFlag in the forty-first, ipAllocateVpl in the fiftieth,
- * func_05A8C in the fifty-first; this list said seven until the sixty-second pass).
+ * function except the hand-written assembler routines below is C. Of the C functions two
+ * are still NOT MATCHED, each with its difference: SetEventFlag, GetThreadStackFreeSize
+ * (func_058A0 and func_0583C were matched in the fortieth pass, iSetEventFlag in the
+ * forty-first, ipAllocateVpl in the fiftieth, func_05A8C in the fifty-first; this list
+ * said seven until the sixty-second pass; func_064D8 and func_06514 were moved to the
+ * assembler routines in the sixty-ninth pass).
  *
  * Toolchain, found by matching (thirty-seventh pass): IOP GCC 2.8.1 cc1 -O2 -G0 (no
  * -msoft-float) and iop-as -g, as the other Sony kernel modules.
@@ -22,7 +23,10 @@
  * - func_00474: stores the current thread's context pointer (+0x5c, or +0x60 when the
  *   fourth argument is not 0) at +0x54 and executes "syscall" with v0 = 32 (the switch);
  * - func_06A30: a bit search using add / addi; thbase_export48 (0x06898): "jr ra /
- *   addi v0, zero, -1" (addi is never emitted by IOP GCC).
+ *   addi v0, zero, -1" (addi is never emitted by IOP GCC);
+ * - func_064D8 and func_06514, the 64-bit clock multiply and divide (sixty-ninth pass;
+ *   the evidence is with each function). The C kept for them describes what they do and
+ *   does not compile to their bytes.
  */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -3470,9 +3474,13 @@ s32 iCancelAlarm(s32 (*handler)(void *), void *arg)
 }
 
 /* 0x064d8: dst = src * mul (64 x 32 bits). */
-/* NOT MATCHED (72 against 60 bytes): retail does both products before the dst test and
-   uses multu for the high word's product (mflo only); IOP GCC emits mult for it. Tried
-   the high product as "(u64)src[1] * mul" with and without a cast to u32. */
+/* NOT MATCHED, and not expected from C: hand-written assembler in Sony's source,
+   documented, not counted (sixty-ninth pass). Retail forms the high word's product with
+   multu and reads only its low word (mflo). Of the 335 multiplies in the retail modules
+   checked here this is the only multu whose low word alone is used; the compiled ones
+   (215) all use mult, and IOP GCC 2.8.1 emits mult for every form of a 32-bit product
+   tried, including "(u32)((u64)src[1] * mul)" and the low word of a u64 product read
+   through a union. This C gives 72 bytes against 60. */
 void func_064D8(u32 *dst, u32 *src, u32 mul)
 {
     u32 lo = src[0];
@@ -3486,8 +3494,16 @@ void func_064D8(u32 *dst, u32 *src, u32 mul)
 }
 
 /* 0x06514: dst = src / div (64 / 32 bits, a byte at a time), the remainder to *rem. */
-/* NOT MATCHED (144 against 152 bytes): IOP GCC reverses the byte loop (counts 3 down to 0);
-   retail counts i up to 4 and reads the first quotient twice (mflo / mfhi / mflo). */
+/* NOT MATCHED, and not expected from C: hand-written assembler in Sony's source,
+   documented, not counted (sixty-ninth pass). Retail's first divide is "divu v1,v1,a2"
+   (the assembler's macro, ending in mflo v1) followed by mfhi v1 and a second mflo t0, so
+   the macro's quotient is dead; in the loop the macro's mflo v1 is dead again and the
+   mfhi / mflo come four instructions later. IOP GCC 2.8.1 emits a divide whose quotient
+   and remainder are both used as one instruction pattern, the macro into the quotient's
+   register followed at once by mfhi, and never reads LO a second time; of the 59 divides
+   in the retail modules checked here (each with its zero check) this function's two are
+   the only ones with a dead quotient read or a separate mflo. IOP GCC also reverses this loop (counts 3 down to 0) where retail counts
+   up to 4 with slti. This C gives 144 bytes against 152. */
 void func_06514(u32 *dst, u32 *src, u32 div, u32 *rem)
 {
     u32 qhi, qlo, r, lo;

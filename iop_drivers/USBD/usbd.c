@@ -1,8 +1,8 @@
 /*
  * USBD.IRX ("USB_driver" 2.4, prints "USB Driver (Version 1.1.0)") - Sony's USB host driver
  * (OHCI) with its built-in hub driver. Hand-written from the disassembly, in address order.
- * All 120 functions are here (eighteenth pass). 114 match linked (fifty-sixth pass); the
- * 6 that do not carry a NOT MATCHED note. The source is in address order up to 0x14ec and from there
+ * All 120 functions are here (eighteenth pass). 115 match linked (sixty-ninth pass); the
+ * 5 that do not carry a NOT MATCHED note. The source is in address order up to 0x14ec and from there
  * in the order the functions were written (each comment gives its address).
  * Compiler: Sony's IOP GCC 2.8.1, cc1 -O2 -G0 and no -msoft-float; assembler iop-as -g
  * (retail keeps `lui a0 / addiu a0 / jal printf / nop`).
@@ -1691,15 +1691,12 @@ s32 func_01E50(Pipe *pipe)
    packet (`iso.count` packets, each with its offset in the buffer; none: one packet,
    the whole buffer). Returns 1 when started; 0 as func_01E50 (here a pipe that has to
    wait joins the active list with the value 2).
-   NOT MATCHED: 11 words, same size; only instruction order and registers. Retail
-   computes `multi` straight into a2 and puts `n = 1` in the branch delay slot; here
-   the compare goes through v0 (or `n = 1` lands in the load delay slot). In the
-   multi-packet branch retail loads the buffer and the packet count and forms
-   `start | 0xe0000000` before storing `next`; here `next` is stored first. Tried (about
-   25 combinations): ternary, if/else and `n = 1; if (multi)` for n; `frame` as its own
-   variable or reusing `start`; the order of the control, next and buffer stores; the
-   two groupings of the control word. Kept: one `start` variable (7 words better) and,
-   in the one-packet branch, the buffer page stored before `next` (3 better). */
+   Matched in the sixty-ninth pass. Two details decide it: `multi` is a 16-bit flag (as
+   s32 the compare goes through v0 and is copied to a2; u8 gives the same bytes as u16,
+   so the width is a reading), and in the multi-packet branch the control word is
+   written `((count - 1) << 24) | 0xe0000000 | start` and stored before `next` (with
+   `start | 0xe0000000` grouped, or `next` stored first, the order of the loads and the
+   or differs). */
 s32 func_02258(Pipe *pipe)
 {
     Ed *ed = pipe->ed;
@@ -1708,7 +1705,7 @@ s32 func_02258(Pipe *pipe)
     Td *tail;
     u16 start;
     u16 n;
-    s32 multi;
+    u16 multi;
     u32 offset;
     u32 buffer;
     s32 i;
@@ -1804,8 +1801,8 @@ s32 func_02258(Pipe *pipe)
     pipe->next_frame = n + start;
     if (multi) {
         buffer = (u32)req->buffer;
+        itd->td.control = ((iso->count - 1) << 24) | 0xe0000000 | start;
         itd->td.next = tail;
-        itd->td.control = ((iso->count - 1) << 24) | (start | 0xe0000000);
         itd->td.cbp = (void *)(buffer & ~0xfff);
         itd->td.be = (buffer != 0 && req->length > 0) ? (u8 *)req->buffer + req->length - 1 : 0;
         offset = (buffer & 0xfff) | 0xe000;

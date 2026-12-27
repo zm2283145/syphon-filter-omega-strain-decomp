@@ -12911,11 +12911,22 @@ void func_16460(StreamChan *channel, s32 all)
      (func_17538; error 0x30), filled in, the channels set up (func_1106C) and the first
      buffer queued for reading; returns the new handle.
    Returns 0 on failure (error 0x2f if streaming is not set up).
-   [not matched: size 1924 (retail 1904), 466 words differ] */
+   Sixty-ninth pass, from retail's listing (466 -> 229 words): the retry after a vanished
+   `queue_to` is a backward goto (as a for loop the compiler kept the channel pair's
+   address in a register for the whole loop); the two channels are two locals of their
+   own, each passed by address to func_10350 (retail addresses each from sp, never from a
+   shared base; the bytes cannot tell this from an array the compiler did not cse); the
+   group goes to func_18A58 uncast (retail passes the word as it is); the two-part
+   queueing jumps to the one-part queueing's unlock and return. Left: in each voice-bit
+   update retail copies the quotient (move) and sets the voice-mask base after the
+   remainder; tried a voice variable, the quotient in a variable with v - q * 24 or v % 24,
+   v - v / 24 * 24 (229 or 230), and the bit in a variable first (226, not kept).
+   [not matched: size 1892 (retail 1904), 229 words differ] */
 u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 length2, s32 volume, s32 pan,
                              s32 group, u32 queue_to, s32 channel_number, s32 flags)
 {
-    StreamChan *channel[2];
+    StreamChan *chan0;
+    StreamChan *chan1;
     SoundHandler *handler;
     QueuedPart *part1;
     QueuedPart *part2;
@@ -12923,23 +12934,22 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
     s32 kind;
     s32 i;
 
-    for (;;) {
-        channel[0] = 0;
-        channel[1] = 0;
-        if (D_1E340 == 0) {
-            func_020E8(0x2F, 0, 0, 0, 0);
-            return 0;
-        }
-        snd_LockMasterTick(0x50);
-        if (queue_to == 0)
-            break;
+retry:
+    chan0 = 0;
+    chan1 = 0;
+    if (D_1E340 == 0) {
+        func_020E8(0x2F, 0, 0, 0, 0);
+        return 0;
+    }
+    snd_LockMasterTick(0x50);
+    if (queue_to != 0) {
         handler = snd_FindHandler(queue_to);
         if (handler == 0) {
             snd_UnlockMasterTick();
             if (flags & 0x10)
                 return 0;
             queue_to = 0;
-            continue;
+            goto retry;
         }
         raw = (u8 *)handler;
         if (flags & 8)
@@ -12948,8 +12958,8 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
             pan = *(s16 *)(raw + 0x12);
         if (volume == 0x7FFFFFFF)
             volume = (*(s16 *)(raw + 0x10) << 10) / 127;
-        channel[0] = (StreamChan *)handler->sound;
-        if (channel[0]->unkc8 != 0 && location2 != 0) {
+        chan0 = (StreamChan *)handler->sound;
+        if (chan0->unkc8 != 0 && location2 != 0) {
             part1 = (QueuedPart *)func_170E0();
             part2 = (QueuedPart *)func_170E0();
             if (part1 == 0 || part2 == 0) {
@@ -12988,8 +12998,7 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
             }
             func_17064(handler, part1);
             func_17064(handler, part2);
-            snd_UnlockMasterTick();
-            return 1;
+            goto queued;
         }
         part1 = (QueuedPart *)func_170E0();
         if (part1 == 0) {
@@ -13012,10 +13021,11 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
         if (flags & 4)
             part1->flags |= 4;
         func_17064(handler, part1);
+    queued:
         snd_UnlockMasterTick();
         return 1;
     }
-    if (func_10350(&channel[0], &channel[1], location2 != 0, 1, group) == 0) {
+    if (func_10350(&chan0, &chan1, location2 != 0, 1, group) == 0) {
         snd_UnlockMasterTick();
         return 0;
     }
@@ -13039,12 +13049,12 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
     handler->unk17 = group;
     handler->voices[0] = 0;
     handler->voices[1] = 0;
-    handler->voices[CHAN_VOICE(channel[0]) / 24] |= 1 << (CHAN_VOICE(channel[0]) % 24);
+    handler->voices[CHAN_VOICE(chan0) / 24] |= 1 << (CHAN_VOICE(chan0) % 24);
     if ((flags & 0x20) && location2 == 0) {
         if (*(s32 *)(raw + 0x38) != -1)
             printf("WOW! doubling voice is allocated 1!\n");
         snd989_export71(1, 0x5B);
-        *(s32 *)(raw + 0x38) = func_18A58((s8)group, 0x7F, 1);
+        *(s32 *)(raw + 0x38) = func_18A58(group, 0x7F, 1);
         if (*(s32 *)(raw + 0x38) != -1) {
             D_2535C[*(s32 *)(raw + 0x38)].unk08 = 4;
             D_2535C[*(s32 *)(raw + 0x38)].unk0c = (s32)handler;
@@ -13064,31 +13074,31 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
     for (i = 0; i < 16; i++)
         raw[0x3C + i] = 0x7F;
     if (location2 != 0) {
-        handler->voices[CHAN_VOICE(channel[1]) / 24] |= 1 << (CHAN_VOICE(channel[1]) % 24);
+        handler->voices[CHAN_VOICE(chan1) / 24] |= 1 << (CHAN_VOICE(chan1) % 24);
         *(s32 *)(raw + 0x34) += 1;
     }
     kind = flags & 0x1F800;
-    func_1106C(handler, channel[0], location1, length1, 0, kind);
+    func_1106C(handler, chan0, location1, length1, 0, kind);
     if (flags & 1)
-        channel[0]->flags |= 0x10;
+        chan0->flags |= 0x10;
     if (flags & 2)
-        channel[0]->flags |= 0x100;
+        chan0->flags |= 0x100;
     if (flags & 4)
-        channel[0]->flags |= 0x400;
-    ((u8 *)channel[0])[0xC5] = channel_number;
+        chan0->flags |= 0x400;
+    ((u8 *)chan0)[0xC5] = channel_number;
     if (location2 != 0) {
-        func_1106C(handler, channel[1], location2, length2, 0, kind);
+        func_1106C(handler, chan1, location2, length2, 0, kind);
         if (flags & 1)
-            channel[1]->flags |= 0x10;
+            chan1->flags |= 0x10;
         if (flags & 2)
-            channel[1]->flags |= 0x100;
+            chan1->flags |= 0x100;
         if (flags & 4)
-            channel[1]->flags |= 0x400;
-        ((u8 *)channel[1])[0xC5] = channel_number;
+            chan1->flags |= 0x400;
+        ((u8 *)chan1)[0xC5] = channel_number;
     }
     if (flags & 0x40)
         handler->flags16 |= 0x10;
-    func_16E44((u8 *)channel[0] + 0x10);
+    func_16E44((u8 *)chan0 + 0x10);
     SignalSema(D_1E368);
     func_0D9DC(handler);
     snd_UnlockMasterTick();

@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fiftieth network pass, `v102.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-first network pass, `v104.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -31,6 +31,23 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
 | **Total** | | **933** | **843** | **82** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-first pass: no count changed (**843 of 933**, `v103.log` at the start = `v102.log`'s
+handed-over counts, final `v104.log` = `v103.log`; every module's `.text` identical). Closer,
+installed: **INETCTL `sceInetCtlSetDialingData` 13 -> 6 words** (the saved env words as
+block-locals of the load branch, mem_ptr and mem_base as initialised declarations: retail's
+dial_ctl / env_ptr registers; left: the dial_pair->ctl store comes after the initialisers'
+loads, and mem_last is built from d, not from m), **INET `log_vprintf` 328 -> 324 words, 1,716
+-> 1,720 bytes (retail 1,728)** with the sign flag `neg` declared u8 (the other driver agent's
+narrow-flag hint; `left` as u8 is worse). Tried without a change (forms in the pass section):
+`netif_by_ipaddr` (8 forms incl. a flag variable as int / u8 and xor / subtraction tests; 2
+stays best), `ppp_setup` (all 24 declaration orders of the four dial-load locals: 11 or 13),
+`ser_flush` (5 declaration orders, the room before the clamp), `ser_fill` (u8 flags),
+`tcp_seq_ok` (a result variable as int / u8 / u16: 25-27), `block_recv` (data_off and total
+folded or reused: worse), `lcp_rcv` (code as int, the two bytes in the other order, both int),
+`vj_uncompress` (DELTA32 as an inline helper, the field in a block-local), NETCNF `func_06960`
+(left / neg / quote as u8: all worse), `print_pkt` (`all` as u8 or as 0/1). Not started:
+`tcp_open`, `ipcp_rcv`, `ping_send`, `res_getanswer`. See the pass section.
 
 Fiftieth pass: LIBNETB 39 -> 40, INET 287 -> 288, PPP 160 -> 161 (**843 of 933**, `v101.log` at
 the start = `v100.log`'s handed-over counts, final `v102.log`; every module's `.text` identical).
@@ -3804,6 +3821,68 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fifty-first network pass (2026-12-27, early afternoon)
+
+- Start: the fiftieth pass's clean-up job id 27820 added to its
+  Housekeeping list first. Rerun of `verify_net.sh` before any source change gave the
+  handed-over counts (`v103.log`: 843 of 933, the same lines as `v102.log`, every `.text`
+  identical). The shared `try_match.py` (20 December) and `link_module.py` (21 December,
+  20:45) are older than this agent's copies (`mk_tools.py`, 21 December, 22:37): no
+  regeneration. Snapshot `net-20261227-1334.zip` before the first edit, `net-20261227-1410.zip`
+  before this file's scripted edit. Every WSL job was started hidden (`Start-Process
+  -WindowStyle Hidden`), one at a time, through `t/p51/job.sh NAME` (runs `NAME.cmd`, output
+  in `NAME.out` ending in DONE); variants were copies of a module folder under
+  `t/p51/<MODULE>/<variant>/` made from the device Linux VM with guarded replacements
+  (`t/p51/mkv.py` + `ed.py`: every replaced text asserted to occur once, LF) and checked
+  unlinked (`nt.sh`). All counts below are differing words in the unlinked check.
+- **Work order item 1 (where a value is held; the narrow-flag hint):**
+  - INET `netif_by_ipaddr` (2): retail's null arm copies addr into v0 and tests the copy, as
+    a store-flag (xor / sltiu) would leave it, so the compare result was tried in a variable:
+    `hit = addr == (...)` as int 9, as u8 21; `(addr == (...)) != 0` 2; `!(addr ^ (...))` 2;
+    `addr - (...) == 0` 7; `(...) - addr == 0` 7; `!(ifp ? ifp->ip_addr ^ addr : addr)` 3;
+    `!(ifp ? addr - ifp->ip_addr : addr)` 2. Not changed (the installed form stays).
+  - **INETCTL `sceInetCtlSetDialingData` 13 -> 6, installed.** Function-level locals: m
+    without a variable 13, m as `(char *)d + 0x10` 13, the store after the saves 16, m first
+    or after the store 13, the saves in other orders 13, last before the store (with
+    initialisers) 10. Block-locals of the load branch: without initialisers 13 (either
+    declaration order of m), all three saves as initialised declarations 11 (also with m
+    initialised), base only 9, base and ptr 7, **ptr then base 6** (also with last and m as
+    function locals, or m as `(char *)d + sizeof(*d)`), the store moved into an initialiser
+    with a comma 13. With the initialisers gcc gives retail's v0 / v1 (dial_ctl / env_ptr);
+    left: retail stores dial_pair->ctl before it loads the saved words, and builds mem_last as
+    m + 0x400 from m's register (here d + 0x410). Installed after a linked check of the file
+    (INETCTL 50, `.text` identical).
+  - INETCTL `ppp_setup` (11): all 24 orders of `base, ptr, last, m` in the declaration: 11
+    (base before ptr) or 13 (ptr before base). There is no block for the
+    SetDialingData form (the load is in the function body). Not changed.
+  - LIBNETB `block_recv` (42): data_off removed (`off + 64` at the call) 157; total held in
+    `rest` from the start (the variable reused) 70; both 165. Not changed. `ping_send`: not
+    tried (budget).
+  - PPP `ser_flush` (3): the five other declaration orders of `n, room, w` 3; the room
+    computed before the clamp 11. `ser_fill` (166): `flags` as u8 169 (692 bytes). Not
+    changed. `lcp_rcv` (692): code as int 666 words but 3,068 bytes against 3,216; id before
+    code in the declaration 689 (3,228 bytes); both int 692 (3,056 bytes). Not changed.
+    `ipcp_rcv`: not tried.
+  - INET `tcp_seq_ok` (27): a result variable for both `&&` returns as int 27, u16 27, u8 27;
+    u8 for the first only 25, for the second only 27. Not changed (2 words for an extra
+    variable). `tcp_open`: not tried.
+- **Item 2:**
+  - NETCNF `func_06960` (331 words, 1,440 bytes): left as u8 344 (1,452 bytes), neg as u8 342
+    (1,444), quote as u8 343 (1,444), all three 345 (1,460). Not changed.
+  - **INET `log_vprintf` 328 -> 324 words, 1,716 -> 1,720 bytes (retail 1,728), installed:**
+    `neg` as u8; left as u8 389 (1,768), both 383 (1,772). Linked check of the file: INET 288,
+    `.text` identical. The bytes cannot confirm the type beyond this count.
+  - PPP `vj_uncompress` (87): DELTA32 as an inline helper taking the field's address 306
+    (1,912 bytes); the field in a block-local first 249 (1,848). Not changed.
+  - PPP `print_pkt` (1,340 words in this check, 6,240 bytes against 6,264): `all` as u8
+    1,341; as `(debug & 0x40) != 0` 1,480. Not changed.
+  - INET `res_getanswer`: not tried (no flag variable for the hint; budget).
+- Facts: none changed (no function newly matched; the two closer forms change no behaviour).
+
+### Corrections to earlier notes
+
+- None found this pass.
+
 ## Fiftieth network pass (2026-12-27, early afternoon)
 
 - Start: rerun of `verify_net.sh` before any change gave the handed-over counts (`v101.log`: 840
@@ -6298,6 +6377,14 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-first pass: initialised block-local declarations moved registers in
+`sceInetCtlSetDialingData` (13 -> 6) and a u8 flag helped `log_vprintf` a little; elsewhere the
+narrow-flag hint and variable reuse did not help. Next:
+- `sceInetCtlSetDialingData` (6: the dial_pair->ctl store before the saved words' loads with
+  the same registers; mem_last from m's register);
+- not reached: INET `tcp_open`, `res_getanswer`, PPP `ipcp_rcv`, LIBNETB `ping_send`;
+- the list below (the fiftieth pass's) otherwise stands.
+
 Fiftieth pass: three matches came from where a value lives (an error kept in the variable a
 later statement reuses; a record field reached through the record in each statement instead of
 a local copy; a pointer set once before the branches that use it). Check the other near misses
@@ -6393,6 +6480,21 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fifty-first pass: snapshots `net-20261227-1334.zip` (before the first edit),
+`net-20261227-1410.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest ones removed to keep five. Files changed:
+`iop_drivers/INETCTL/inetctl.c` (`sceInetCtlSetDialingData` 13 -> 6; 50),
+`iop_drivers/INET/inet_log.c` (`log_vprintf` 328 -> 324; 288), this file (also the fiftieth
+pass's clean-up id 27820); none created. Variants were made from the device Linux VM and
+checked by hidden WSL jobs (`t/p51/job.sh`, one `.cmd` per job, one at a time); the working
+folder `t/p51/` removed at the end by a hidden WSL job. Scratch: logs `v103.log` (first rerun)
+and `v104.log` (final). `verify_net.sh` and `lkl.sh` rewrote the `link_result.txt` of the
+network modules and `t/lk_*.txt` (tool output). Nothing staged to the cloud workspace; Sony's
+SDK not opened. Nothing downloaded or installed; no git command. WSL processes started by this
+agent: 35184, 1328, 34192, 5392, 29188, 20112, 35956, 22744, 15180, 19628, 18976, 29480, 27920,
+32752, 35136, 11340, 6620, 7860, 21648, 6464, 28572, 480, 37772, 21076 and the final clean-up
+job 35456 (all finished); none other stopped.
+
 Fiftieth pass: snapshots `net-20261227-1253.zip` (before the first edit),
 `net-20261227-1326.zip` (hourly), `net-20261227-1330.zip` (before this file's scripted edit) and
 a final one (the newest `net-*.zip` by time); the oldest removed to keep five. Files changed:
@@ -6407,7 +6509,7 @@ removed at the end by a hidden WSL job. Scratch: logs `v101.log` (first rerun) a
 Nothing downloaded or installed; no git command. WSL processes started by this agent: 9576,
 6968, 26356, 9044, 31688 (twice, the id reused), 27204, 10692, 37280, 35604, 26024, 28548, 8416,
 31392, 7440, 31888, 33940, 37252, 29128, 11268, 36660, 27872, 35368, 37224, 12804, 27520, 34176,
-5576, 31004, 22244, 34696, 37004, 35040, 2424, 37080 and the final clean-up job (all finished);
+5576, 31004, 22244, 34696, 37004, 35040, 2424, 37080 and the final clean-up job 27820 (its id added in the fifty-first pass; all finished);
 none other stopped.
 
 Forty-ninth pass: snapshots `net-20261227-1228.zip` (before the first edit),

@@ -231,7 +231,10 @@ extern char log_DIGITS[];           /* @0x1ab60 log_DIGITS (.data, "0123456789AB
  * instructions but a different loop entry). */
 #define LOG_ISDIGIT(ch) ((unsigned)((u8)(ch) - '0') < 10)
 
-/* NOT MATCHED (forty-seventh network pass: 1,716 bytes against retail's 1,728, 328 words
+/* NOT MATCHED (fifty-first network pass: 1,720 bytes against retail's 1,728, 324 words differ
+ * in the unlinked check, with the sign flag neg declared u8 (a 0/1 flag; as int 1,716 bytes
+ * and 328 words; left as u8 1,768 / 389, both u8 1,772 / 383). The bytes cannot confirm the
+ * type beyond this count. Forty-seventh network pass: 1,716 bytes against retail's 1,728, 328 words
  * differ in the unlinked check, 152 differing listing rows; forty-sixth pass, with LOG_PUTC in
  * a do { } while (0): 1,712 bytes, 385 words, 198 rows). Forty-seventh pass: item (1) below
  * is resolved by the braces (s8 holds -4 and the end is rebuilt at each byte, as retail);
@@ -265,8 +268,9 @@ int log_vprintf(const char *fmt, char *ap)
 {
     char buf[20];
     char *p;
-    int c, left, pad, width, base, neg, n, i, total;
+    int c, left, pad, width, base, n, i, total;
     unsigned int v;
+    u8 neg;     /* fifty-first pass: as u8 4 words closer than as int (note above) */
     struct log_tag *t;
     struct log_name *e;
 

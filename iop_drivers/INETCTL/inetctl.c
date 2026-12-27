@@ -1678,9 +1678,17 @@ int sceInetCtlGetState(int id, int *pstate)
 sceNetCnfPair_t *dial_pair = &dial_pair_buf;   /* @0x4654 dial_pair */
 sceNetCnfCtl_t *dial_ctl = &dial_ctl_buf;      /* @0x4658 dial_ctl */
 
-/* NOT MATCHED: 13 words differ, register allocation only: retail loads dial_ctl into v0
- * and env_ptr into v1 (here the other way round). Tried: three statement orders and a
- * block-local env pointer. */
+/* NOT MATCHED (fifty-first network pass: 6 words differ, was 13). The saved env words as
+ * block-locals of the load branch, mem_ptr and mem_base given as initialised declarations,
+ * give retail's registers (dial_ctl in v0, env_ptr in v1; before, the other way round).
+ * Left: retail stores dial_pair->ctl before it loads the saved words (here the
+ * initialisers' loads come first), and it computes mem_last from m's register (m + 0x400;
+ * here d + 0x410). Forms (words): all four as function locals in three statement orders
+ * and the store before or after the saves 13 (16 with the store last); m without a
+ * variable, m as (char *)d + 0x10 13; the four as block-locals without initialisers 13;
+ * all three saves initialised 11; base only 9; base and ptr 7; ptr and base 6 (also with
+ * last and m as function locals, or m as (char *)d + sizeof(*d)); the store moved into an
+ * initialiser with a comma 13; last loaded before the store 10. */
 /* @0x03318 sceInetCtlSetDialingData (export 12): a dial file for the PPP device's dial_cnf
  * name path, given (dial) or loaded now. -1 no path, -2 no memory, -3 load error (the entry
  * is then lost, retail slip). */
@@ -1688,7 +1696,6 @@ int sceInetCtlSetDialingData(char *path, sceNetCnfDial_t *dial)
 {
     int gp, r;
     struct dial_ent *d;
-    char *base, *ptr, *last, *m;
 
     GP_ENTER(gp);
     lock();
@@ -1713,9 +1720,10 @@ int sceInetCtlSetDialingData(char *path, sceNetCnfDial_t *dial)
     if (dial != 0)
         d->dial = dial;
     else {
+        char *last, *m;
+        char *ptr = env_ptr->mem_ptr, *base = env_ptr->mem_base;
+
         dial_pair->ctl = dial_ctl;
-        base = env_ptr->mem_base;
-        ptr = env_ptr->mem_ptr;
         last = env_ptr->mem_last;
         m = (char *)(d + 1);
         env_ptr->mem_base = m;

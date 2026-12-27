@@ -7,10 +7,10 @@
  *
  * Begun in the thirty-seventh pass; the thirty-eighth wrote everything else except
  * func_01A14 (the loader for access modes 2 and 4, written and matched in the fortieth)
- * and func_02E60 (hand-written assembler: syscall 12). Four functions are
- * written but NOT MATCHED (each says why): func_01188, func_01444, func_025E8,
- * func_02CDC (func_01904 was matched in the fortieth, func_026F0 in the fifty-fourth,
- * func_0173C in the fifty-fifth).
+ * and func_02E60 (hand-written assembler: syscall 12). Three functions are
+ * written but NOT MATCHED (each says why): func_01188, func_01444, func_02CDC
+ * (func_01904 was matched in the fortieth, func_026F0 in the fifty-fourth, func_0173C in
+ * the fifty-fifth, func_025E8 in the fifty-eighth).
  *
  * Toolchain, found by matching (thirty-seventh pass): IOP GCC 2.8.1 cc1 -O2 -G0 (no
  * -msoft-float) and iop-as -g, as the other Sony kernel modules.
@@ -324,7 +324,7 @@ Module *func_01904(LoadRequest *r, s32 fd, s32 size, FileInfo *fi, s32 *flags, s
 s32 func_0224C(FileFuncs *f, void *opt, const char *path, s32 *size);
 void *func_022D4(FileFuncs *f, void *opt, s32 fd, s32 *err, s32 size, s32 mode);
 s32 func_02598(u32 a, u32 asize, u32 b, u32 bsize);
-void *func_025E8(FileInfo *fi, LoadMem *lm, s32 offset, s32 *err);
+void *func_025E8(FileInfo *fi, void *addr, s32 offset, s32 *err);
 char *func_02A30(char *p);
 char *func_02A68(char *p);
 s32 func_026F0(void *image, FileInfo *fi, s32 position, void *distaddr, s32 distoffset, s32 *err);
@@ -1565,15 +1565,19 @@ s32 func_02598(u32 a, u32 asize, u32 b, u32 bsize)
 /* 0x025e8: places a module inside an AllocLoadMemory block: offset 1 after the last module
    in it, else at that offset (at least 32, a multiple of 16); -217 for a bad offset, -205
    when it would overlap its neighbours. Returns the address for the module record. */
-/* NOT MATCHED (two words short): retail keeps a copy of lm in a0 for the offset-1 path,
-   copies err to s3 in the prologue and walks the list with a second register (v1); the
-   comparisons and stores are the same. */
-void *func_025E8(FileInfo *fi, LoadMem *lm, s32 offset, s32 *err)
+/* Matched (fifty-eighth pass) by two things together: the block is a void * parameter with
+   a LoadMem pointer made from it in its declaration (`LoadMem *lm = addr`: that copy is
+   retail's `move a0,a1` on the offset-1 path and puts err's copy in the prologue), and the
+   walk has a pointer of its own that is copied to next in the loop test (retail's v1
+   beside s0). Each alone left 42 or 45 words; the walk as before left 61 (two words short). */
+void *func_025E8(FileInfo *fi, void *addr, s32 offset, s32 *err)
 {
+    LoadMem *lm = addr;
     u32 size = fi->mem_size + 0x40;
     LoadMemEntry *next;
     LoadMemEntry *prev;
     LoadMemEntry *e;
+    LoadMemEntry *p;
 
     if (offset == 1) {
         next = (LoadMemEntry *)&lm->modules;
@@ -1585,8 +1589,9 @@ void *func_025E8(FileInfo *fi, LoadMem *lm, s32 offset, s32 *err)
             return 0;
         }
         e = (LoadMemEntry *)((u8 *)lm + offset);
-        for (next = (LoadMemEntry *)lm->modules.next; next != (LoadMemEntry *)&lm->modules;
-             next = (LoadMemEntry *)next->node.next) {
+        /* the first module at or after e, else the list head */
+        for (p = (LoadMemEntry *)lm->modules.next; (next = p) != (LoadMemEntry *)&lm->modules;
+             p = (LoadMemEntry *)p->node.next) {
             if (e < next)
                 break;
         }

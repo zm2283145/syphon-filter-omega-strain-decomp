@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-27, fifty-seventh pass (989NOMID 497 -> 498 of 521 matched linked: `snd989_export5`, from a new shared cause (a call to a function with no declaration in scope is an implicit `int` call; declared `void`, the return value's set stays after the last stores); the cause does not reach DBCMAN's two "return set last" near misses, whose callees are all declared; TIMEMANI `AllocHardTimer` unchanged; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-seventh pass").
+Last updated: 2026-12-27, fifty-eighth pass (LOADCORE 40 -> 42 of 54 matched linked: `ProbeExecutableObject`, `UnLinkLibraryEntries`; MODLOAD 64 -> 65 of 69: `func_025E8`; from one shared cause, the use of a pointer parameter itself against a local copy of it: a copy such as `u8 *h = image` or `u32 *start = addr` gets its own register and moves the others, and the reverse in MODLOAD, where retail's code needs a typed local made from a `void *` parameter in its declaration; no wrong prototype found in any other unmatched function (callees checked against Sony's headers with `-aux-info`); MODLOAD `func_02CDC` matches with a `nop` in its `mfc0` asm statement, not installed (a decision); the other twenty-six counts unchanged; no shared tool changed; see "Fifty-eighth pass").
+Fifty-seventh pass (989NOMID 497 -> 498 of 521 matched linked: `snd989_export5`, from a new shared cause (a call to a function with no declaration in scope is an implicit `int` call; declared `void`, the return value's set stays after the last stores); the cause does not reach DBCMAN's two "return set last" near misses, whose callees are all declared; TIMEMANI `AllocHardTimer` unchanged; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-seventh pass").
 Fifty-sixth pass (USBD 113 -> 114 of 120 matched linked: `func_05070`, from three shared causes (a copy of the length decreased in place by the size tests, AllocSysMemory's calls written out instead of an inline helper, the spilled value stored first); `func_03CD0`'s `inline` withdrawn; no other function closer enough to install; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-sixth pass").
 Fifty-fifth pass (MODLOAD 63 -> 64 of 69 matched linked: `func_0173C`, from a new shared cause (a u16 local copy of a u16 field, which gives retail's copy and lets the compiler fold the 6 / 7 pair into one range test); USBD `func_05728` recorded as matching unlinked only with a dead loop, not counted; no other function closer enough to install; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-fifth pass").
 Fifty-fourth pass (CDVDMAN 129 -> 131 of 142, DNAS280 CDVDMAN 136 -> 138 of 150 and MODLOAD 62 -> 63 of 69 matched linked: `sceCdStandby`, `sceCdGetReadPos`, `func_026F0`, from three shared causes (a range test written as two nested ifs; a guard written as the positive condition around the body with one return after it; a failure written as one block with if / else for the error code and one return, success leaving for the shared return); USBD `func_05728` matches in scratch only with a dead loop after the walk (not installed: a decision); MODLOAD `func_0173C` 58 -> 6, CDVDMAN `func_0287C` 33 -> 31, FILEIO `func_00328` to retail's size (22 words) in scratch, not installed; the other twenty-six counts unchanged; no shared tool changed; see "Fifty-fourth pass").
@@ -2852,16 +2853,16 @@ except EESYNC):
       that is neither registered nor marked, -214 for null. QueryLibraryEntryTable returns
       the export function array of the table an import table would link to.
     - LOADCORE import tables [matched: validation `func_010A0`, `func_01138`, unlink
-      `func_01050`; unmatched C, registers only: the stub writer `func_011D8`,
-      `UnLinkLibraryEntries`]: magic 0x41e00000; stubs are "jr ra / addiu zero, zero, n";
+      `func_01050`, the stub writer `func_011D8`, `UnLinkLibraryEntries` (fifty-eighth
+      pass)]: magic 0x41e00000; stubs are "jr ra / addiu zero, zero, n";
       linking writes "j export[n]" (or "jr ra" when the library has fewer exports);
       flags bit 1 linked, bit 0 locked (LockLibraryClient). LinkLibraryEntries over a
       memory range: if one table has no library, everything is unlinked again and the
       result is -1. UnLinkLibraryEntries finds only the first client of each library in
       the range (the walk ends at the unlinked one) - a retail quirk.
     - LOADCORE modules [matched: RegisterModule, ReleaseModule, SearchModuleCBByAddr,
-      CopyModInfo, LoadExecutableObject; unmatched C: ProbeExecutableObject, the boot
-      `func_00030`]: the module record lies 0x30 bytes before its text; the list is sorted
+      CopyModInfo, LoadExecutableObject, ProbeExecutableObject (fifty-eighth pass);
+      unmatched C: the boot `func_00030`]: the module record lies 0x30 bytes before its text; the list is sorted
       by address; ids count from 3 (SYSMEM is 1, LOADCORE 2); an image is COFF (type 1),
       ELF executable (3) or IRX (4, ELF type 0xff80/0xff81 with the IOPMOD program header
       first); IRX relocations R_MIPS_16/32/26/HI16/LO16 and Sony's 250 (MHI16) are applied
@@ -2906,7 +2907,7 @@ except EESYNC):
       negative error; -202 for an unknown module id.
     - Loading a file [matched: `func_020D4`, `func_0224C`, `func_022D4`, `func_023EC`,
       `func_028C8`, `IsIllegalBootDevice`, `func_01904` and `func_01A14` (fortieth
-      pass); `func_026F0` (fifty-fourth pass); unmatched C (registers / layout only): `func_025E8`]: -201
+      pass); `func_026F0` (fifty-fourth pass); `func_025E8` (fifty-eighth pass)]: -201
       for no path, for a path that
       IsIllegalBootDevice refuses, and for an image that is not COFF (1), ELF executable
       (3) or IRX (4); -203 when the file cannot be opened (read only), -204 when its size
@@ -2957,7 +2958,7 @@ except EESYNC):
       count; ReferModuleStatus fills ps2sdk's ModuleStatus (name copied to 56 bytes,
       version, flags, id, entry, gp, text address and size, data and bss size);
       LoadStartKelfModule returns -1.
-    - Reboot [ReBootStart and `func_02F70` matched; unmatched C: `func_02BE0` (registers),
+    - Reboot [ReBootStart, `func_02F70` and `func_02BE0` matched; unmatched C:
       `func_02CDC` (one nop after mfc0)]: ReBootStart sets priority 7, calls export 2 of
       every library with exports 0-2 in two rounds (first those whose reboot bits are not 0,
       then, through syscall 12, those whose bits are not 2), applies the ROM's register list and cache
@@ -7346,24 +7347,156 @@ for the new cause only: its difference is in the loop's registers).
   run), logs. `tmp/t57/` deleted at the end.
 - The session's server stopped for four days mid-pass; nothing of mine was lost.
 - Snapshots: kept `drivers-20261220-1230`, `-20261222-1726` (before the first edit) and the
-  newest five.### Kernel modules summary
+  newest five.
+
+## Fifty-eighth pass (27 December, after 2 a.m.)
+
+State found at the start (`build/iop_drivers/scratch58/v0.log`): equal to
+`scratch57/verify.log`, so all twenty-nine handed-over counts were confirmed. The run's
+`mark_unmatched.py` step changed no source (every `.c` / `.h` under `iop_audio/` and
+`iop_drivers/` compared equal to `scratch58/pre/src.tar`; `snd989.c` differed in its time
+stamp only; the same after the final run, `pre/src2.tar`). Snapshots:
+`drivers-20261227-0209.zip` (before the first edit), `-0253`, and the final one. Final
+rerun: `build/iop_drivers/scratch58/verify.log` (differs from `v0.log` in the LOADCORE and
+MODLOAD lines only).
+
+| Module | Matched linked | Change |
+|---|---|---|
+| LOADCORE | **42 of 54** (was 40; 5096 bytes) | `ProbeExecutableObject`, `UnLinkLibraryEntries` |
+| MODLOAD | **65 of 69** (was 64; 10496 bytes) | `func_025E8` |
+
+**Shared cause found this pass: the pointer parameter itself, or a typed copy of it**
+- IOP GCC 2.8.1 gives a local copy of a pointer parameter (`u8 *h = image;`, `u32 *start
+  = addr;`, also `ElfHeader *eh = image;`) a register of its own, which moves every other
+  register; retail uses the parameter's own register there. Written with the parameter
+  itself (casts where the type differs), `ProbeExecutableObject` and `UnLinkLibraryEntries`
+  match. The network agent's cause (a walk through a local copy set up in its declaration)
+  is the same mechanism seen from the other side.
+- The reverse also occurs: MODLOAD `func_025E8` needs `LoadMem *lm = addr;` made in the
+  declaration from a `void *` parameter (retail's `move a0,a1` on the offset-1 path and the
+  err copy in the prologue), together with a walk pointer of its own copied to `next` in
+  the loop test (`for (p = first; (next = p) != head; p = p->next)`, retail's v1 beside
+  s0). Each part alone left 42 or 45 words.
+- Checked where it could fit (`scratch58/copies.py` lists, in every unmatched function,
+  locals that copy a parameter), not better: FILEIO `func_00744` (`rq` removed: 125 words,
+  was 109; a `void *` parameter with `FileReadReq *rq` in the declaration: 120); SYSCLIB
+  `prnt` (`fmt` set in its declaration: 91, was 78); CDVDFSV `func_02A10` (`data` removed,
+  with or without `mode` in its declaration: 1740 bytes, 433 words; was same size, 47);
+  MODLOAD `func_01188` (see "Tried"); 989NOMID `func_093AC` / `func_11EFC` / `func_16460`
+  (their cast copies as macros: no change, ProDG folds them). Closer but not matched:
+  CDVDMAN `func_02A54` and MODLOAD `func_01444` (see "Tried").
+
+**Prototype check (work order item 2)**
+- `scratch58/aux.sh` writes the prototypes in scope of every driver source and of
+  `snd989.c` (`cc1 -aux-info`) and those of Sony's IOP headers (read-only, names and types
+  only); `protocmp.py` compares return and argument classes (void, 8 / 16-bit signed or not,
+  word, pointer). Real differences: CDVDFSV `ExitDeleteThread`, DS2U_S1 `WaitVblankStart`
+  and MC2_S1 `WaitVblankEnd` are declared `void` (Sony `int`), MODLOAD `Kprintf` `void`
+  (Sony `void *`), THREADMAN `DeleteHeap` `s32` (Sony `void`); every call of them is in a
+  matched function (`func_0033C`, `func_04070`, `func_00408`, `func_02BE0`, `DeleteVpl`), so
+  none explains a near miss and none was changed. The rest were typedef spellings (u_long,
+  size_t, handler types).
+- `callees.py` lists, for each unmatched function, callees declared non-`void` whose result
+  it drops; `knr.py` lists calls made before a definition with only an unprototyped
+  declaration in scope. 989NOMID: every such callee returns a value other callers use
+  (`snd_StopHandler`, `func_07B64`, `func_097E0`, `snd_FindHandler`, `func_0F44C`,
+  `snd989_export70`), and no unprototyped call passes an 8- or 16-bit parameter, so the
+  fifty-seventh pass's cause reaches no other 989NOMID function. Drivers: the dropped
+  results are of imports whose Sony prototype is `int`, as declared here. No other
+  unmatched function is affected.
+
+**Matched**
+- LOADCORE `ProbeExecutableObject` (512 against 508 bytes before; specs `scratch58/pe1`-`pe6`):
+  the image read through the parameter (no `h` / `eh` copies: 32 words left, all retail's
+  registers), then the ELF type tested by one `||` condition around the record, with the
+  type set by one conditional expression, so other types leave through the shared failure
+  at the end. The same tests as an early `goto` to that failure also match (`pe5` V1); the
+  bytes cannot tell the two apart; the source uses the if form.
+- LOADCORE `UnLinkLibraryEntries` (15 words before; `ul1`, `ul2`): no `start` copy; the range
+  compared with `(u32 *)addr`.
+- MODLOAD `func_025E8` (two words short before; `ml3`-`ml8`): the cause above. Its prototype
+  now has `void *addr` (the caller passes `distaddr`, a `void *`).
+**Tried, not installed (fixed budget; specs in `scratch58/`)**
+- MODLOAD `func_02CDC` (`ml11`): with `asm volatile ("mfc0 %0, $15\n\tnop" ...)` it matches;
+  the assembler does not add that nop itself (the next instruction does not use the
+  register), so retail's source had it in some form. Not installed: a `nop` inside an asm
+  statement may count as padding under the rules, so it is a decision for the owner.
+  Without it the function stays NOT MATCHED by that one word.
+- MODLOAD `func_01188` (`ml1`, `ml2`, `ml9`, `ml10`): `p` set in its declaration (14 words),
+  `for (argc = 1, p = args; ...)` (4), `argc = 1` before `p = args` (4), `p = args` before
+  the state test (155), `&args[arglen]` (2), `args + arglen > p` (2), a copy of the args
+  parameter (13; 2 together with a copy of `command` in `func_01444`), the counting loop as
+  an inline helper (12 or 147). The 2 words stay: retail forms the end from p's register
+  (s0), this compiler from args' (s6).
+- MODLOAD `func_01444` (`ml9`, `ml10`): a copy of `command` made from a renamed parameter
+  leaves 6 words (the prologue's s5 / s6 order, and the loop end from args' register as in
+  `func_01188`); a copy of args 12, both copies 14, the inline counting helper 12 or 148.
+- CDVDMAN `func_02A54` (`cd1`, `cd2`): without the function-wide `p` (V1), or with `u8 *p =
+  arg` local to case 0x4395 (V3), the size is retail's, 1548 bytes, 234 words: case 0x4382
+  has a nop between `lbu` and the `dev_trycount` store that retail lacks (the assembler
+  adds it because the store macro uses the loaded register), case 0x4327's result is in
+  s1 (retail v0), and retail copies arg into s1 for case 0x4395. `u8 *p = arg` at the
+  top: 1560 bytes.
+- CDVDMAN `sceCdDiskReady` (`dr1`, `dr2`): `for (;;)` with a debug print inside, as in
+  CDVDFSV's `func_030D8`: retail's size (420 bytes) but 98 words (retail has no print there:
+  a coincidence of size); `for (;;)` with `break` 432 bytes; the print in the do-while 480;
+  the do-while as a `goto` loop with two tests 352 (cross-jumped into one test).
+- FILEIO `func_00744` (`fi1`, `fi2`): see the cause above (109 words stay).
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed. Now byte-verified: LOADCORE's image recognition (COFF / ELF
+executable / IRX, export 22) and its range unlink (export 9, with the first-client-only
+quirk), and MODLOAD's placement of a module inside an AllocLoadMemory block (offset 1:
+after the last module in it; else at the offset; -217, -205).
+
+### Corrections
+
+- Fact 87's tags still listed LOADCORE's stub writer `func_011D8` and MODLOAD's
+  `func_02BE0` as unmatched C, though both already match (neither is in its module's NOT
+  MATCHED list); corrected together with this pass's three.
+- MODLOAD's file header said four functions were NOT MATCHED; now three.
+- The fifty-seventh pass's section ran into "Kernel modules summary" without a line break;
+  fixed.
+
+### Not started this pass
+
+LOADCORE `func_00030`, `ApplyElfRelSection`; CDVDMAN `sceCdInit`, `func_076A8`, `sceCdRV`;
+989NOMID's other 22 (looked at for the prototype and copy causes only); DBCMAN's two and
+TIMEMANI `AllocHardTimer` (their prototypes checked: all declared, and as Sony's).
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed. The 989NOMID
+  step of `verify_all.sh` rewrites the 989NOMID row of "Audio modules" (unchanged, 498).
+- Sources installed (copied to `.new`, then renamed, each after the linked check of that
+  exact file): `iop_drivers/LOADCORE/loadcore.c` (MD5 bf686c98570b53f1875c554969087704),
+  `iop_drivers/MODLOAD/modload.c` (MD5 339076044744fa2887b310219e25e173).
+- Scratch `build/iop_drivers/scratch58/`: the 57th pass's helpers pointed at scratch58 /
+  `tmp/t58`, `go.sh` (runs NAME.sh into NAME.log; launched hidden), `aux.sh` and `aux/`,
+  `protocmp.py`, `callees.py`, `knr.py`, `copies.py`, `n1.py`, the specs named above,
+  `pre/` (sources before each run), logs. `tmp/t58/` deleted at the end.
+- Snapshots: kept `drivers-20261220-1230`, `-20261227-0209` (before the first edit) and the
+  newest five.
+
+### Kernel modules summary
 
 The thirteen modules of the IOPRP280 boot image that every check covers (IOPRP280 and
 DNAS280 hold the same files except CDVDMAN, CDVDFSV and EESYNC, which have their own
 DNAS280 rows). All are IOP GCC 2.8.1 `cc1 -O2 -G0`, no `-msoft-float`, `iop-as -g`.
-Counts are matched linked from `scratch57/verify.log` (none changed in the fifty-sixth or fifty-seventh pass; MODLOAD last changed in the fifty-fifth).
+Counts are matched linked from `scratch58/verify.log` (LOADCORE and MODLOAD changed in the fifty-eighth pass).
 
 | Module | Matched linked | EE-visible facts (see "RPC facts for the port") | Near misses / not written |
 |---|---|---|---|
 | SYSMEM | 18 / 20 | 75 (allocation modes, results) | `func_00060` (10 words), `func_00580` (allocator core, block order) |
-| LOADCORE | 40 / 54 | 87 | `func_00030`, `ProbeExecutableObject`, `UnLinkLibraryEntries`, `ApplyElfRelSection` (registers); 10 assembler entries |
+| LOADCORE | 42 / 54 | 87 | `func_00030`, `ApplyElfRelSection` (registers); 10 assembler entries |
 | EESYNC (+ DNAS280) | 4 / 4 (4 / 4) | 74 (reboot handlers; DNAS280 clears EE 0x84000-0xfffff) | - |
 | SYSCLIB | 41 / 47 | 85 | `prnt` (registers); 5 assembler routines |
 | SIFMAN | 37 / 38 | 80, 81 (DMA queue, flags, transfer calls) | `sceSifDmaStat` (block order; its double read of the counter is a volatile read) |
 | SIFCMD | 45 / 48 | 83, 84 (commands, RPC packets) | `func_006E8` (27 words, registers), `func_00A74` (8-word form: old / new value registers), `func_00D18` (registers) |
 | THREADMAN | 132 / 139 | 87, 89 (thread id, unsupported calls, scheduling, waits, alarms) | 4 written NOT MATCHED: SetEventFlag (56 words; retail's tail in `scratch51/se3` V2, left t's register), GetThreadStackFreeSize (10 words), `func_064D8`, `func_06514`; 3 assembler |
 | TIMEMANI | 29 / 31 | 79 | `AllocHardTimer` (1 register); the -1 stub (assembler) |
-| MODLOAD | 64 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 4 written NOT MATCHED (`func_01188` (2 words: the loop end's register), `func_01444` (12 words, two registers), `func_025E8`, `func_02CDC`); `func_02E60` assembler |
+| MODLOAD | 65 / 69 | 87, 88 (requests, load / start / stop / unload, access modes 2 and 4, reboot) | 3 written NOT MATCHED (`func_01188` (2 words: the loop end's register), `func_01444` (12 words, two registers; 6 with a copy of `command`), `func_02CDC` (one nop after mfc0; matches with the nop in the asm statement, a decision)); `func_02E60` assembler |
 | IOMAN | 45 / 45 | 82 | - |
 | ROMDRV | 15 / 15 | 76 | - |
 | STDIO | 15 / 15 | 77 | - |
@@ -7423,6 +7556,26 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the fifty-eighth pass (`build/iop_drivers/scratch58/verify.log`): LOADCORE
+**42/54**, MODLOAD **65/69**, the twenty-seven others unchanged (989NOMID 498/521, DBCMAN
+74/76, DS2U_S1 47/47, MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of
+25 C + 1 stub, USBKB 24/24, USBD 114/120, CDVDFSV 43/47, CDVDMAN 131/142, DNAS280 CDVDMAN
+138/150, DNAS280 CDVDFSV 46/50, EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15,
+MSIFRPC 20/21, SYSMEM 18/20, TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45,
+SYSCLIB 41/47, SIFCMD 45/48, FILEIO 50/52, THREADMAN 132/139, LGAUD 17/129 counted). Next:
+1. A decision: MODLOAD `func_02CDC` matches with `nop` inside its `mfc0` asm statement
+   (`scratch58/ml11` V1); install it, with a comment, only if that is accepted.
+2. The fifty-eighth pass's cause where it fits: in a near miss whose registers differ
+   throughout, the pointer parameter itself in place of a local copy, and the reverse (a
+   `void *` parameter with a typed local made in its declaration), also for non-pointer
+   parameters (MODLOAD `func_01444`'s copy of `command` gave 6 words): LOADCORE
+   `func_00030`, `ApplyElfRelSection`, CDVDMAN `func_076A8`, `sceCdRV`, SIFCMD's three.
+3. MODLOAD `func_01188` / `func_01444` share one residue (the loop end formed from args'
+   register; retail from p's); CDVDMAN `func_02A54` from `scratch58/cd2` V3 (retail's size;
+   left: the 0x4382 nop, 0x4327's result register, the 0x4395 copy).
+4. Not started: CDVDMAN `sceCdInit`, 989NOMID's other 22, DBCMAN's two, TIMEMANI
+   `AllocHardTimer`.
 
 Counts after the fifty-seventh pass (`build/iop_drivers/scratch57/verify.log`): 989NOMID
 **498/521**, the twenty-eight others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,

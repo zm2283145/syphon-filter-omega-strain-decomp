@@ -707,32 +707,31 @@ s32 LinkLibraryEntries(void *addr, u32 size)
 /* 0x00d68, export 9: unlinks every import table in [addr, addr + size) and releases the
    export tables there. Only the first unlinked client of each library is found: unlinking
    clears its next pointer, which ends the walk (as retail does).
-   NOT MATCHED (15 words): registers only. Retail keeps start in s4, end in s2 and the next
-   library in s3; this C puts them in s2, s3 and s4. Every instruction is otherwise retail's.
-   Tried: four declaration orders of start, end, lib, next. */
+   Matched (fifty-eighth pass): the range start is the parameter itself. With a local copy
+   (`u32 *start = addr`) start, end and the next library came out in s2, s3, s4 (retail s4,
+   s2, s3); four declaration orders of that form had been tried. */
 s32 UnLinkLibraryEntries(void *addr, u32 size)
 {
-    u32 *start = addr;
-    u32 *end = start + (size >> 2);
+    u32 *end = (u32 *)addr + (size >> 2);
     Library *lib, *next;
     ImportTable *c, *w, *t;
 
     for (lib = lc.let_next; lib != 0; lib = next) {
         next = lib->next;
         for (c = lib->clients; c != 0; c = c->next) {
-            if ((u32 *)c >= start && (u32 *)c < end) {
+            if ((u32 *)c >= (u32 *)addr && (u32 *)c < end) {
                 if (func_012A0(lib, c) != 0)
                     return -1;
                 c->flags &= ~7;
                 func_01050(c);
             }
         }
-        if ((u32 *)lib >= start && (u32 *)lib < end)
+        if ((u32 *)lib >= (u32 *)addr && (u32 *)lib < end)
             ReleaseLibraryEntries(lib);
     }
     w = (ImportTable *)&lc.mda_next;
     while (w->next != 0) {
-        if ((u32 *)w->next >= start && (u32 *)w->next < end) {
+        if ((u32 *)w->next >= (u32 *)addr && (u32 *)w->next < end) {
             w->next->flags &= ~7;
             func_01050(w->next);
             t = w->next->next;
@@ -981,25 +980,25 @@ s32 func_01458(s32 x)
    an IRX (ELF type 0xff80 / 0xff81, type 4) whose first program header is the IOPMOD
    record, and fills fi. -1 for anything else (and for a COFF image with version stamp
    0x7001).
-   NOT MATCHED (512 against 508 bytes): retail moves image to t0 and fi to a3 so that a1 can
-   hold the COFF section header; here image stays in a1 and fi in a3 shifts. Retail also
-   branches from the "not type 2" test straight to the one failure block at the end; this C
-   has a second failure copy there. Tried: a switch on the ELF type (548 bytes), a goto to
-   the failure block (504 bytes, 102 words), the e_type in an int local, declaration orders. */
+   Matched (fifty-eighth pass): the image is read through the parameter itself (casts, no
+   local copy of it; a copy such as `u8 *h = image` or `ElfHeader *eh = image` gets its own
+   register and moves the others), and the ELF type is tested by one `||` condition around
+   the record with the type set by one conditional expression, so that a type other than
+   4 / 3 leaves through the shared failure at the end (retail has a single store of the
+   type and no failure copy in the middle). An early `goto` to the failure with the same
+   tests also matches; the bytes cannot tell the two apart. */
 s32 ProbeExecutableObject(void *image, FileInfo *fi)
 {
-    u8 *h = image;
-    CoffAout *aout = (CoffAout *)(h + 20);
-    CoffScn *scn = (CoffScn *)(h + 76);
-    ElfHeader *eh = image;
+    CoffAout *aout = (CoffAout *)((u8 *)image + 20);
+    CoffScn *scn = (CoffScn *)((u8 *)image + 76);
     ElfPhdr *ph;
     IopMod *iopmod;
     s32 type;
 
     /* f_magic 0x162 (MIPS), a.out magic 0x107, fewer than 32 sections, f_opthdr 0x38 with
        f_flags bit 1 (read as one word), first section's physical address = text address */
-    if (*(u16 *)h == 0x162 && aout->magic == 0x107 && *(u16 *)(h + 2) < 32
-        && (*(u32 *)(h + 16) & 0x2ffff) == 0x20038 && scn->paddr == aout->text_start) {
+    if (*(u16 *)image == 0x162 && aout->magic == 0x107 && *(u16 *)((u8 *)image + 2) < 32
+        && (*(u32 *)((u8 *)image + 16) & 0x2ffff) == 0x20038 && scn->paddr == aout->text_start) {
         if (aout->vstamp == 0x7001)
             return -1;
         fi->type = 1;
@@ -1013,29 +1012,26 @@ s32 ProbeExecutableObject(void *image, FileInfo *fi)
         fi->mod_info = (ModInfo *)aout->mod_info;
         return fi->type;
     }
-    ph = (ElfPhdr *)(h + eh->phoff);
+    ph = (ElfPhdr *)((u8 *)image + ((ElfHeader *)image)->phoff);
     /* ident[4] and [5] (class 1, data 1) read as one half word */
-    if (*(u16 *)&eh->ident[4] == 0x101 && eh->machine == 8 && eh->phentsize == 32
-        && eh->phnum == 2 && ph[0].type == 0x70000080) {
-        type = eh->type;
-        if ((u16)(type + 0x80) < 2)
-            fi->type = 4;
-        else if (type == 2)
-            fi->type = 3;
-        else {
-            fi->type = -1;
-            return -1;
+    if (*(u16 *)&((ElfHeader *)image)->ident[4] == 0x101 && ((ElfHeader *)image)->machine == 8
+        && ((ElfHeader *)image)->phentsize == 32 && ((ElfHeader *)image)->phnum == 2
+        && ph[0].type == 0x70000080) {
+        type = ((ElfHeader *)image)->type;
+        /* ELF types 0xff80 / 0xff81: an IRX (4); type 2: an ELF executable (3) */
+        if ((u16)(type + 0x80) < 2 || type == 2) {
+            fi->type = (u16)(type + 0x80) < 2 ? 4 : 3;
+            iopmod = (IopMod *)((u8 *)image + ph[0].offset);
+            fi->entry = iopmod->entry;
+            fi->gp = iopmod->gp_value;
+            fi->text_start = ph[1].vaddr;
+            fi->text_size = iopmod->text_size;
+            fi->data_size = iopmod->data_size;
+            fi->bss_size = iopmod->bss_size;
+            fi->mem_size = ph[1].memsz;
+            fi->mod_info = (ModInfo *)iopmod->mod_info;
+            return fi->type;
         }
-        iopmod = (IopMod *)(h + ph[0].offset);
-        fi->entry = iopmod->entry;
-        fi->gp = iopmod->gp_value;
-        fi->text_start = ph[1].vaddr;
-        fi->text_size = iopmod->text_size;
-        fi->data_size = iopmod->data_size;
-        fi->bss_size = iopmod->bss_size;
-        fi->mem_size = ph[1].memsz;
-        fi->mod_info = (ModInfo *)iopmod->mod_info;
-        return fi->type;
     }
     fi->type = -1;
     return -1;

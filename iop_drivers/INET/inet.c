@@ -5460,11 +5460,9 @@ void tcp_persist(struct tcb *tp)
 int sb_drop(struct pkt **q, u8 *dst, int len, int *flags, int x);  /* @0x0a0d4 sb_drop */
 void tcp_send(struct tcb *tp);
 
-/* NOT MATCHED: 5 words differ, register allocation only: retail keeps the RTT sample in a0
- * and the error in a1; here both are a1 (with a separate error variable it goes to v1 and
- * 20 words differ). Tried: declaration orders, other spellings of the update. Thirty-fourth
- * pass: the sample as a block-local variable 17, the error as a block-local variable 17, both
- * block-local 17, "m = m - ..." 5. */
+/* Matched in the fiftieth network pass: the RTT error is held in t, the variable that later
+ * holds cwnd's increment (the sample m reused for the error: 5 words differ; a variable of its
+ * own for the error: 17; the sample in t and the error in m: 27). */
 /* @0x13dac tcp_ack: the ACK field of a segment (th in host order; seglen passed on to the
  * reset). No ACK flag: -1. An ACK at or below snd_una changes nothing (no duplicate-ACK
  * counting, no fast retransmit). An ACK beyond snd_nxt: a reset in SYN-RECEIVED (state 3),
@@ -5499,11 +5497,11 @@ int tcp_ack(struct tcb *tp, struct tcphdr *th, int seglen)
             m = 0;
         if (tp->srtt == 0)
             tp->srtt = m << 3;
-        m -= tp->srtt >> 3;     /* m is now the error */
-        tp->srtt += m;
-        if (m < 0)
-            m = -m;
-        tp->rttvar += m - (tp->rttvar >> 2);
+        t = m - (tp->srtt >> 3);    /* t is the error */
+        tp->srtt += t;
+        if (t < 0)
+            t = -t;
+        tp->rttvar += t - (tp->rttvar >> 2);
         tp->rto = ((tp->srtt >> 1) + tp->rttvar) >> 1;
         tp->rto = imin(tp->rto, 64000);
         tp->rto = tp->rto > 1000 ? tp->rto : 1000;
@@ -8689,28 +8687,28 @@ struct netif *netif_by_id(int id)
     return ifp;
 }
 
-/* The interface's address, 0 without an interface: written as an inline helper because
- * retail's loop tests the pointer once more on entry (where "no interface" compares 0 with
- * addr), which is what gcc makes of an inlined test. */
-static inline int netif_has_addr(struct netif *ifp, u32 addr)
-{
-    if (ifp == 0)
-        return addr == 0;
-    return ifp->ip_addr == addr;
-}
-
-/* NOT MATCHED: 13 words differ: retail tests the pointer once more on loop entry (where no
- * interface compares addr with 0) and branches; this inline helper, a ?: value and the test
- * written out in the loop body all let gcc drop that test. */
+/* NOT MATCHED (fiftieth network pass: 2 words differ, was 13): retail's loop tests the
+ * pointer once more inside the body, where "no interface" compares addr with 0; gcc keeps
+ * that test only when the walk is a do-while under an `if` (a for or while loop, the earlier
+ * inline helper, a ?: value or the test written out: gcc drops it). The null test inside the
+ * loop is redundant (the loop never runs with ifp == 0); the bytes show it, so it is kept.
+ * Left: retail copies addr into v0 and tests the copy (`move v0,s1; beqz v0`), here addr is
+ * tested in place. Tried for it: the ?: operands either way round, a ?: of two comparisons, of
+ * !addr, of (u32)ifp, the address in a local first, an inline helper returning the address
+ * (all 2 words or worse). */
 /* @0x10a6c netif_by_ipaddr: the interface with this address, or 0; under INET's lock. */
 struct netif *netif_by_ipaddr(u32 addr)
 {
     struct netif *ifp;
     int s = lock();
 
-    for (ifp = netif_list; ifp != 0; ifp = ifp->next)
-        if (netif_has_addr(ifp, addr))
-            break;
+    ifp = netif_list;
+    if (ifp != 0) {
+        do {
+            if (addr == (ifp != 0 ? ifp->ip_addr : 0))
+                break;
+        } while ((ifp = ifp->next) != 0);
+    }
     unlock(s);
     return ifp;
 }

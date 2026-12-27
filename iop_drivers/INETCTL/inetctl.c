@@ -546,8 +546,13 @@ u8 *add_str(u8 *d, u8 *s, int *left)
  * `return r` gives retail's shared tail `addu s1,s1,v0; move v0,s1` (with a return of its
  * own: 39). Tried for the registers: a goto to one shared call, a chained assignment, a
  * block-local env pointer (also this pass), the statement order of the env set-up, the
- * work memory read before the env loads, rec->dial_mem used in place of m, dial_mem as a
- * `char *` field, m declared first (all 11). */
+ * work memory read before the env loads, dial_mem as a `char *` field, m declared first;
+ * fiftieth pass: the mem_base / mem_ptr stores as one chained assignment, the three saves in
+ * the reverse order (all 11). rec->dial_mem used in place of m: 723 words differ (CORRECTED
+ * in the fiftieth pass: this form compiles; the forty-ninth pass's notes called it a compile
+ * failure without having checked. Its listing reloads rec->dial_mem after the stores through
+ * env_ptr and keeps rec in a saved register ($fp) up to the load, and the registers of
+ * nearly the whole function change with it). */
 /* @0x00a4c ppp_setup: the PPP settings of a modem / PPPoE interface. Codes 0x9000xxxx go to
  * the PPP device; 0xc0000200 reads the device's dial file name into work_buf. Returns the
  * sum of the results (0 = all set), -1 on a failure in the chat / dial part. */

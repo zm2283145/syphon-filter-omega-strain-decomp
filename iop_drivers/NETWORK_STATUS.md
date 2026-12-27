@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-ninth network pass, `v100.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fiftieth network pass, `v102.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -22,15 +22,36 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | DEV9 | dev9 2.05 (0x205) | 48 | 46 (7,008 bytes) | 2 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
 | NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 25 (7,152 bytes) | 6 | 0 |
-| LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 39 (10,984 bytes) | 7 | 0 |
+| LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 40 (11,556 bytes) | 6 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 117 (26,960 bytes) | 13 | 1 (the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 287 (80,404 bytes) | 37 | 5 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 174 | 160 (50,432 bytes) | 12 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
+| INET | INET_service 2.01 (0x201) | 329 | 288 (81,160 bytes) | 36 | 5 (the assembler routine and the 2 export-table stubs among them) |
+| PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
-| **Total** | | **933** | **840** | **85** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **843** | **82** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fiftieth pass: LIBNETB 39 -> 40, INET 287 -> 288, PPP 160 -> 161 (**843 of 933**, `v101.log` at
+the start = `v100.log`'s handed-over counts, final `v102.log`; every module's `.text` identical).
+**Three matches, each from where a value lives rather than from the control flow**: **INET
+`tcp_ack`** (was 5 words: the RTT error held in `t`, the variable that later holds cwnd's
+increment, not in the sample's `m`), **PPP `dll_input`** (was 83: after the 0x7e test the frame
+is reached as `ppp->rxp->...` in each statement, not through the local `p`; the listing then
+has retail's registers and its register copies of the frame pointer), **LIBNETB `block_send`**
+(was 75: the slot's data pointer set once before the kind tests, which gives retail's
+`move a0,a1` of kind at the start, and TRY for ping_send's and the first dma_to_ee's failures).
+Closer: INET `netif_by_ipaddr` 13 -> 2 words (the walk as a do-while under an `if`, with a
+redundant null test inside that retail has; left: retail tests a copy of addr). **CORRECTION:
+the forty-ninth pass's report, its pass section and `ppp_setup`'s note said the `rec->dial_mem`
+form (723 words) failed to compile "through a `void *` sum"; rebuilt this pass, it compiles
+(cc1 exit 0): its listing reloads rec->dial_mem after the stores through env_ptr and keeps rec
+in $fp, and nearly every register changes.** Tried without a count change (forms in the pass
+section): PPP `ser_fill` (the block order is now retail's with the timer start behind a label,
+166 -> 168 words; the missing copy of the room is not reproduced), `ser_flush`, `ipcp_rcv`,
+INET `tcp_open`, `tcp_seq_ok`, INETCTL `ppp_setup`, LIBNETB `block_recv`. Not started:
+`sceInetCtlSetDialingData`, `ping_send`, NETCNF `func_06960`, `log_vprintf`, `res_getanswer`,
+`vj_uncompress`, `print_pkt`. See the pass section.
 
 Forty-ninth pass: NETCNF 116 -> 117, INET 284 -> 287 (**840 of 933**, `v99.log` at the start =
 `v98.log`'s handed-over counts, final `v100.log`; every module's `.text` identical). **The
@@ -1087,7 +1108,8 @@ TCP (sixth pass). Wire-relevant first. Function and field names are readings.
    Window updates (`tcp_update_wnd` 0x140a0, matched): the peer's window is taken when the
    segment is newer by RFC 793's rule (seq after snd_wl1, or same seq and ack not before
    snd_wl2); 16-bit, no scaling.
-38. [unmatched, 5 words, register allocation only] ACK processing and RTT (`tcp_ack` 0x13dac):
+38. [**matched in the fiftieth pass: tag change unmatched -> matched** (was 5 words, register
+   allocation only)] ACK processing and RTT (`tcp_ack` 0x13dac):
    **duplicate ACKs (ack <= snd_una) are ignored: no fast retransmit or fast recovery.** An
    ACK beyond snd_nxt: a reset in SYN-RECEIVED (state 3), else a bare ACK unless a window probe
    is running. RTT only when nothing was retransmitted (Karn) and the timer runs: srtt
@@ -1327,7 +1349,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      sleep until they are terminated.
    [EE source] The game's EE library (`src/lib/libnet`, `sceBInet*`) calls 0x64, 0x65 and 0x66
      with 0x50/0x10-byte buffers.
-45b. [unmatched: `block_send` 113 words, `block_recv` 42 (forty-fifth pass, was 90), `slot_init` 17, all
+45b. [`block_send` **matched in the fiftieth pass: tag change unmatched -> matched** (113 words,
+   75 after the forty-ninth pass); unmatched: `block_recv` 42 (forty-fifth pass, was 90), `slot_init` 17, all
    register allocation or branch layout, logic read instruction for instruction; matched:
    `free_run`, `ring_next_ready`, `check_pending`, the threads, and `ring_alloc` (thirty-fourth
    pass, tag changed from unmatched: the receive-side cut below is now byte-verified)] The UDP/RAW slot ring, the same
@@ -2654,7 +2677,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    bytes.
 66. [**twenty-seventh pass: `dll_snd` 0x02e7c and `dll_rcv` 0x032d0 matched (were disassembly only;
    tag change), the transmitter `dll_tx` 0x027e0 written (unmatched by 52 words until the
-   forty-seventh pass, **matched in the forty-seventh pass: tag change unmatched -> matched**)**; the byte receiver `dll_input` 0x037c8 unmatched (83 words, logic read);
+   forty-seventh pass, **matched in the forty-seventh pass: tag change unmatched -> matched**)**; the byte receiver `dll_input` 0x037c8 **matched in the fiftieth pass: tag change unmatched -> matched** (was 83 words, logic read);
    `dll_start` / `dll_stop` matched; `fcs16` 0x0ba50 and its table matched]
    **The serial (modem) framing** (RFC 1662), not used over PPPoE (fact 62). `dll_snd`: VJ header
    compression of TCP (IP protocol 6, at least 40 bytes) when the peer accepted VJ; address /
@@ -3781,6 +3804,107 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fiftieth network pass (2026-12-27, early afternoon)
+
+- Start: rerun of `verify_net.sh` before any change gave the handed-over counts (`v101.log`: 840
+  of 933, every `.text` identical, the same lines as `v100.log`). The shared `try_match.py` (20
+  December) and `link_module.py` (21 December, 20:45) are older than this agent's copies
+  (`mk_tools.py`, 21 December, 22:37): no regeneration. Snapshot `net-20261227-1253.zip` before
+  the first edit, `net-20261227-1326.zip` (hourly), `net-20261227-1330.zip` before this file's
+  scripted edit. Every WSL job was started hidden (`Start-Process -WindowStyle Hidden`), one at a
+  time, through `t/p50/job.sh NAME` (runs `NAME.cmd`, output in `NAME.out` ending in DONE);
+  variants were made on the PC from the device Linux VM as copies under
+  `t/p50/<MODULE>/<variant>/` with guarded replacements (`t/p50/ed.py`: every replaced text
+  asserted to occur once, LF) and checked unlinked (`nt.sh`) or read as cc1 output (`cs.sh`).
+- **Correction first (work order).** INETCTL `ppp_setup` with `rec->dial_mem` in place of m
+  (mem_base, mem_ptr and mem_last + 0x400 all from rec->dial_mem) was rebuilt: cpp and cc1 both
+  exit 0, so it is not a compile failure; the unlinked check gives 723 words. Its listing reloads
+  rec->dial_mem after the stores through env_ptr and keeps rec in a saved register ($fp; the
+  installed form keeps the pair there) up to the load, so the registers of nearly the whole
+  function change. The forty-ninth pass's section, its report and `ppp_setup`'s note had a
+  compile failure "through a `void *` sum" as the cause (the note in `inetctl.c` even said 11
+  words); both places are corrected.
+- **Work order item 1, the shared-exit cause and several-exit functions:**
+  - **INET `tcp_ack` 0x13dac: matched** (was 5 words). Not an exit question: the RTT error is
+    held in `t` (`t = m - (tp->srtt >> 3); tp->srtt += t; ...`), the variable that later holds
+    cwnd's increment; retail then has the sample in a0 and the error in a1. Every `return 0`
+    through one `out:` label: 5 (no change); a variable of its own for the error, either
+    declaration order, with or without the shared exit: 17; the sample in t and the error in m:
+    27.
+  - **PPP `dll_input` 0x037c8: matched** (was 83 words). After the 0x7e test the frame is
+    reached as `ppp->rxp->...` in each statement (the length test, the no-address arm as
+    `ppp->rxp->wp = ppp->rxp->rp = ppp->rxp->start + ((c & 1) ? 3 : 2)`, the PFC arm, the drop
+    block); the local `p` stays only in the 0x7e path, which passes the frame to dll_rcv. The
+    listing then has retail's registers and its register copies of the frame pointer. Steps
+    (words): the no-address arm through ppp->rxp as two statements 85, as a chained assignment
+    of p's fields 83, ppp->rxp only in the no-address arm 20, also in the drop block 15,
+    everywhere but the drop block 4, everywhere 0.
+  - INET `netif_by_ipaddr` 0x10a6c: **13 -> 2 words, installed.** Retail tests the pointer once
+    more inside the loop body (where "no interface" compares addr with 0); gcc keeps that test
+    only with the walk as a do-while under `if (ifp != 0)` and the test as `addr == (ifp != 0 ?
+    ifp->ip_addr : 0)` (for and while loops, the earlier inline helper, an `&&` loop condition
+    or the arms written out: gcc drops the test, 13; the do-while with the inline helper keeps
+    it but computes values, not branches). The null test inside is redundant; the bytes show it.
+    Left: retail copies addr into v0 and tests the copy. Tried for it: the ?: operands the
+    other way round, a ?: of two comparisons, of `!addr`, of `(u32)ifp`, the address in a local
+    first, an inline helper returning the address (2 or worse).
+  - PPP `ser_fill` 0x0cacc (166): retail's block order (the flush and unlock blocks between
+    the frame-flag path and the timer start) comes with `if (flags == 0) goto start_timer;`
+    and the timer start after `out:`, but the count goes to 168 (692 bytes against 704): what
+    is left is retail's extra register, a copy of the room (s2 next to s5, with fp holding the
+    ring size). Not reproduced, with the new order: a `len = room` variable used for the
+    receive, the clamp and the flush test (168), `len` only in the last test, or in the first
+    two uses (168), as a block-local (168), `len = RING_SIZE - r->wr` (168), the room assigned
+    inside the call (168), the receive and its clamp as an inline helper (169, 716 bytes); the
+    modem ops through `ppp->modem` instead of the local m: 143 words but 720 bytes (retail does
+    keep m in s4). Not installed.
+  - PPP `ser_flush` (3): through `ppp->modem` 130 words, 592 bytes; the room assigned inside
+    the call 3. Not changed.
+  - PPP `ipcp_rcv` (421): through `ppp->ipcp.` instead of the local l 510; code and id as
+    int 417 words but 2,064 bytes against 2,148. Not changed. `lcp_rcv`: not tried.
+  - INET `tcp_open` (45): the active branch's own `tp->error = 0` and a `goto wait` past the
+    listening branch's copy (45), with `ret = 0` in each too (62). Not changed.
+  - INET `tcp_seq_ok` (27): a result variable set in the two `&&` places with one `return ok`
+    at the end, as `if (...) ok = 1;` (31) or `ok = ... && ...;` (29). Not changed.
+- **Item 2, the register-only leftovers:**
+  - **LIBNETB `block_send` 0x02804: matched** (was 75 words). The slot's data pointer is set
+    once, before the kind tests (`data = (char *)s + 64;`, used by both the UDP send and the
+    RAW echo's sequence copy): gcc then copies kind from a1 to a0 at the start as retail does
+    (why is not proved; a reading is that the pointer's a1 is set while kind is still live).
+    With that alone: 82 words (the results of ping_send and the first dma_to_ee went through
+    v1). With TRY for those two failures (as `block_recv`'s ring_alloc) and `err` kept for the
+    last dma_to_ee (retail copies that result to v1): exact. TRY for ping_send only 35; ret for
+    both results 82.
+  - LIBNETB `block_recv` (42): the `||` argument check as three `return 2` checks: 164. Not
+    changed.
+  - INETCTL `ppp_setup` (11): the mem_base / mem_ptr stores as one chained assignment 11, the
+    three saves in the reverse order 11. Not changed. `sceInetCtlSetDialingData` (13), LIBNETB
+    `ping_send` (3), NETCNF `func_06960`: not started (budget).
+- **Item 3:** INET `log_vprintf`, `res_getanswer`, PPP `vj_uncompress`, `print_pkt`: not
+  started (budget).
+- Every install was linked-checked as the same files first in `build/iop_drivers/net/t/p50/
+  <MODULE>/inst1/` (`lkl.sh`: INET 288, PPP 161, LIBNETB 40, INETCTL 50 for its comment, each
+  `.text` identical) and copied through a temporary name, SHA-256 compared. Final rerun
+  `v102.log`: 843 of 933, every module's `.text` identical.
+- Facts: 38 (`tcp_ack` unmatched -> matched), 45b (`block_send` unmatched -> matched), 66
+  (`dll_input` unmatched -> matched). No fact's content changed: the matched code confirms what
+  the facts said (no duplicate-ACK counting, Jacobson's RTT updates and the RTO bounds; the slot
+  send and its header write-back; HDLC unescaping and the ACFC / PFC placement).
+
+### Corrections to earlier notes
+
+- The forty-ninth pass's notes (its section, its report and `ppp_setup`'s source note) gave a
+  compile failure through a `void *` sum as the result of the `rec->dial_mem` form of
+  `ppp_setup`; it compiles and gives 723 words (see above). The source note had said 11.
+- `tcp_ack`'s note read its last 5 words as register allocation that no spelling reached; the
+  error's variable (the one reused for cwnd) decides it.
+- `dll_input`'s note read the packet pointer's registers as allocation only; they follow from
+  reaching the frame through `ppp->rxp` instead of a local.
+- `block_send`'s note read kind's copy to a0 and the v0 / v1 results as allocation; they follow
+  from where the data pointer is set and from TRY.
+- `netif_by_ipaddr`'s note said retail tests the pointer once more "on loop entry"; the test is
+  inside the loop body (the back edge jumps past it, the entry does not).
+
 ## Forty-ninth network pass (2026-12-27, midday)
 
 - Start: rerun of `verify_net.sh` before any change gave the handed-over counts (`v99.log`: 836
@@ -3801,8 +3925,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
     old note read retail's tail as shared by "the two final `r += ifctl(...)`"; it is the
     single return reached by a jump. Left (11 words): the dial-file load gives env_ptr v1 and
     the work memory v0 in retail, here the other way round. Tried for it (all 11): the work
-    memory read before the env loads, `rec->dial_mem` used in place of m (compile failed
-    through a `void *` sum; not pursued), dial_mem as a `char *` field, m declared first, a
+    memory read before the env loads, `rec->dial_mem` used in place of m (723 words;
+    CORRECTED in the fiftieth pass: this note said the form failed to compile through a
+    `void *` sum, which was never checked; rebuilt, it compiles), dial_mem as a `char *` field, m declared first, a
     block-local env pointer. Worse: the `fail:` label moved to the end with the allocation
     failure as a goto (312), the last `add_str` failure as `goto fail` (60, gcc then moves the
     "phone number not found" block to the end), every `return -1` as `goto fail` (60), the last
@@ -6173,6 +6298,18 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fiftieth pass: three matches came from where a value lives (an error kept in the variable a
+later statement reuses; a record field reached through the record in each statement instead of
+a local copy; a pointer set once before the branches that use it). Check the other near misses
+for these first, then:
+- INET `netif_by_ipaddr` (2: retail tests a copy of addr, `move v0,s1; beqz v0`);
+- PPP `ser_fill` (the copy of the room in s2 next to s5; the block order is solved by the
+  timer label, see the pass section), `ser_flush` (3, the same room copy), `ipcp_rcv` /
+  `lcp_rcv`;
+- INETCTL `ppp_setup` / `sceInetCtlSetDialingData` (11 / 13), LIBNETB `ping_send` (3);
+- NETCNF `func_06960`, INET `log_vprintf`, `res_getanswer`, PPP `vj_uncompress`, `print_pkt`
+  (not started this pass).
+
 Forty-ninth pass: the shared-exit cause found four more (an error value set in one block placed
 after the success path, a flag set in a block that falls into a shared exit, a last `out:`
 label on the return, a failure counted before its own return). Next:
@@ -6256,6 +6393,23 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fiftieth pass: snapshots `net-20261227-1253.zip` (before the first edit),
+`net-20261227-1326.zip` (hourly), `net-20261227-1330.zip` (before this file's scripted edit) and
+a final one (the newest `net-*.zip` by time); the oldest removed to keep five. Files changed:
+`iop_drivers/INET/inet.c` (`tcp_ack` matched, `netif_by_ipaddr` 13 -> 2; 288),
+`iop_drivers/PPP/dll.c` (`dll_input` matched; 161), `iop_drivers/LIBNETB/libnetb_ex.c`
+(`block_send` matched; 40), `iop_drivers/INETCTL/inetctl.c` (`ppp_setup`'s note corrected; 50),
+this file; none created. Variants were made on the PC with the device Linux VM and checked by
+hidden WSL jobs (`t/p50/job.sh`, one `.cmd` per job, one at a time); the working folder `t/p50/`
+removed at the end by a hidden WSL job. Scratch: logs `v101.log` (first rerun) and `v102.log`
+(final). `verify_net.sh` and `lkl.sh` rewrote the `link_result.txt` of the network modules and
+`t/lk_*.txt` (tool output). Nothing staged to the cloud workspace; Sony's SDK not opened.
+Nothing downloaded or installed; no git command. WSL processes started by this agent: 9576,
+6968, 26356, 9044, 31688 (twice, the id reused), 27204, 10692, 37280, 35604, 26024, 28548, 8416,
+31392, 7440, 31888, 33940, 37252, 29128, 11268, 36660, 27872, 35368, 37224, 12804, 27520, 34176,
+5576, 31004, 22244, 34696, 37004, 35040, 2424, 37080 and the final clean-up job (all finished);
+none other stopped.
+
 Forty-ninth pass: snapshots `net-20261227-1228.zip` (before the first edit),
 `net-20261227-1242.zip` (before the installs), `net-20261227-1248.zip` (before this file's
 scripted edit) and a final one (the newest `net-*.zip` by time); the oldest removed to keep
@@ -6272,7 +6426,8 @@ cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git 
 processes started by this agent: 27696, 24752, 7824, 27708, 7452, 34036, 29464, 31556, 37632,
 31568, 33248, 35588, 20204, 24952, 36956, 27836, 22880, 33204, 24960, 36348, 36228, 33468,
 27820, 30444, 14724, 956, 34924, 35604, 18108, 37488, 36920, 5576, 20420, 36244, 12528, 14812
-and the final clean-up job (all finished); none other stopped.
+and the final clean-up job 18836 (its id added in the fiftieth pass; all finished); none other
+stopped.
 
 Forty-eighth pass: snapshots `net-20261227-1127.zip` (before the first edit),
 `net-20261227-1203.zip` (hourly), one before this file's scripted edit and a final one (the

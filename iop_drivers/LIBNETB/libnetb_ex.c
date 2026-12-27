@@ -1092,16 +1092,14 @@ int create_start_thread(struct ThreadParam *tp, char *name, int (*entry)(void *)
     return -1;
 }
 
-/* NOT MATCHED: 75 words differ (forty-ninth network pass; was 113). Each argument check has
- * its own `return 2` (one `||` test sharing a return: 113): retail's first test then branches
- * straight to the epilogue with 2 in its delay slot, as here. Left: retail copies kind from a1
- * to a0 at the start (gcc here keeps it in a1 and hoists the 1 of the RAW test into a delay
- * slot) and returns the results of ping_send and of the first dma_to_ee straight from v0;
- * here those results pass through v1. Tried: the TRY form, a single err variable and an
- * int/u32 kind (earlier passes); this pass: a switch on kind with each case ending in break
- * (125), ret reused for ping_send's result (113), TRY for ping_send and the first or every
- * dma_to_ee with the split checks (117), TRY for ping_send only (92), the record as a
- * `void *` converted in a typed local (77). */
+/* Matched in the fiftieth network pass. The slot's data pointer is set once before the kind
+ * tests (gcc then copies kind from a1 to a0 at the start, as retail does; why is not proved:
+ * a reading is that the pointer's a1 is set while kind is still live; with the pointer
+ * computed inside each branch: 75 words differ), and ping_send's and the first dma_to_ee's
+ * failures return through TRY (their result then stays in v0, as in retail) while the last
+ * dma_to_ee keeps `err` (retail copies that one to v1). Only the data
+ * pointer moved: 82; with TRY for ping_send only: 35; with ret for both results: 82. Each
+ * argument check has its own `return 2` (one `||` test: 113, forty-ninth pass). */
 /* @0x02804 block_send: sends the current slot (UDP: one sceInetSendTo of the slot's data to
  * its address and port, 500 ms; RAW: an ICMP echo request whose sequence number is the slot's
  * first two data bytes), writes result and flags into its header, moves on and DMAs the header
@@ -1128,8 +1126,9 @@ int block_send(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     s = (struct slot *)(a->buffer_start + a->write_loc);
     hdr = s;
     if (s->skip == 0) {
+        data = (char *)s + 64;
         if (kind == BLOCK_UDP) {
-            ret = sceInetSendTo(a->cid, (char *)s + 64, s->length, &flags, &s->addr, s->port, 500);
+            ret = sceInetSendTo(a->cid, data, s->length, &flags, &s->addr, s->port, 500);
             if (ret < 0) {
                 if (ret == sceINETE_INSUFFICIENT_RESOURCES) {
                     ret = 0;
@@ -1143,10 +1142,8 @@ int block_send(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
             sent = 0;
             if (s->length < 2)
                 return 2;
-            data = (char *)s + 64;
             memcpy(&seq, data, 2);
-            if ((err = ping_send(a->cid, seq, &s->addr, &sent, name)) != 0)
-                return err;
+            TRY(ping_send(a->cid, seq, &s->addr, &sent, name));
             ret = (sent == 1) ? 2 : 0;
         } else {
             ret = 0;
@@ -1167,8 +1164,7 @@ int block_send(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
             a->data_waiting_size = s->result;
         if (a->last_returned_flag == 0)
             a->last_returned_flag = s->flags;
-        if ((err = dma_to_ee(a, a->other_processors_info, 16)) != 0)
-            return err;
+        TRY(dma_to_ee(a, a->other_processors_info, 16));
     }
     a->write_loc += sizeof(struct slot) + s->capacity;
     if (a->write_loc >= a->buffer_size)

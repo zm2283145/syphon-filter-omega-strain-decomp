@@ -410,11 +410,11 @@ bad:
 
 #define RX_MAX 1506             /* a received frame's buffer (its start + 1506 is the limit) */
 
-/* NOT MATCHED: 83 words differ: the packet pointer and the state word swap registers (a0 /
- * a1) from the length test on, retail copies the packet pointer into two more registers in
- * the no-address case (3 instructions longer) and its drop block goes through v0 / v1; the
- * logic reads as retail (tries: the 2 / 3 choice as an if, the drop's two stores in the
- * other order; no change).
+/* Matched in the fiftieth network pass: after the 0x7e test the frame is reached through
+ * ppp->rxp in each statement, not through the local p (which only the 0x7e path uses, to
+ * pass the frame to dll_rcv); the listing then has retail's registers and register copies of
+ * the frame pointer. With p throughout: 83 words differ; ppp->rxp only in the no-address
+ * case: 20; also in the drop block: 15; everywhere but the drop block: 4.
  * @0x037c8 dll_input: the receive ring's call-back: takes up to n bytes (more when more came
  * in meanwhile), unescapes them (0x7d: the next byte XOR 0x20) and cuts frames at the flag
  * byte 0x7e; a complete frame goes to dll_rcv. Before the first flag everything is skipped;
@@ -469,8 +469,7 @@ void dll_input(struct ppp *ppp, int n)
             ppp->rx_esc++;
             continue;
         }
-        p = ppp->rxp;
-        if (p->wp >= p->start + RX_MAX)
+        if (ppp->rxp->wp >= ppp->rxp->start + RX_MAX)
             goto drop;
         if (ppp->rx_esc)
             c ^= 0x20;
@@ -479,8 +478,7 @@ void dll_input(struct ppp *ppp, int n)
                 ppp->rx_state = 0xff;
                 goto store;
             }
-            p->rp = p->start + ((c & 1) ? 3 : 2);
-            p->wp = p->rp;
+            ppp->rxp->wp = ppp->rxp->rp = ppp->rxp->start + ((c & 1) ? 3 : 2);
         } else if (ppp->rx_state == 0xff) {
             if (c != 3)
                 goto drop;
@@ -488,7 +486,7 @@ void dll_input(struct ppp *ppp, int n)
             goto store;
         } else if (ppp->rx_state == 3) {
             if (c & 1) {
-                p->wp = ++p->rp;
+                ppp->rxp->wp = ++ppp->rxp->rp;
                 *ppp->rxp->wp++ = 0xff;
                 *ppp->rxp->wp++ = 3;
             }
@@ -500,8 +498,7 @@ void dll_input(struct ppp *ppp, int n)
         ppp->rx_esc = 0;
         continue;
     drop:
-        p = ppp->rxp;
-        p->rp = p->wp = p->start;
+        ppp->rxp->rp = ppp->rxp->wp = ppp->rxp->start;
         ppp->rx_flags = 0;
     }
     r->f10 = 0;

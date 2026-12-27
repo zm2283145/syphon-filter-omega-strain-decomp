@@ -682,72 +682,71 @@ void bind_ee(void)
     }
 }
 
-/* NOT MATCHED (forty-first network pass: 41 words differ; was 46); an unverified reading
- * (registers: retail keeps strlen(path) without the +1 in s0 and forms the size as s0 + dlen +
- * 0x50, and the second copy's address as (dlen + buffer) + 0x10, where gcc here reuses the
- * first copy's buffer + 0x10). Tried: the size as 0x10 + dlen + plen + 0x3f (61), the path
- * length kept without +1 (63), a char pointer to the buffer (57). Forty-first pass: the size
- * sum with plen first (plen + dlen + 0x4f) 41, kept; the lengths as chained assignments into
- * the buffer words 47 (44 with plen first); the raw length with + 0x50 61, with + 1 + ... +
- * 0x4f 66; the second address as &ee_buffer[4] + dlen 41; through a block-local pointer 55.
- * Fifty-second pass, all 41: &((char *)ee_buffer)[0x10 + dlen], (char *)(ee_buffer + 4) +
- * dlen, dlen + (char *)ee_buffer + 0x10, the copy's length read back as ee_buffer[3]; with
- * the raw path length (size plen + dlen + 0x50) 61. Fifty-third pass: one pointer for both
- * destinations (the second as ... + dlen + 0x10, p += dlen, ... + 0x10 + dlen or
- * &((char *)&ee_buffer[4])[dlen]) 43, both lengths read back from ee_buffer[2] 43; the second
- * as (char *)&ee_buffer[4] + ee_buffer[2] 14, but that reads the stored length back from
- * memory (an lw retail does not have) and still keeps buffer + 0x10 in a register: not used.
- * Fifty-fifth pass, all 41: the second address
- * as an integer sum with the index first, (char *)(dlen + (u32)ee_buffer) + 0x10, as
- * (char *)(dlen + 0x10 + (u32)ee_buffer) or (dlen + (char *)ee_buffer) + 0x10; both copies
- * through a message struct (flags, mode, dlen, plen, data[]) as data and &data[dlen]; the sum
- * dlen + plen + 0x4f with the index-first address 46. gcc here keeps buffer + 0x10 in s2 for
- * both copies (retail: dlen + buffer, then + 0x10). */
-/* @0x02464 ee_callback_open: NETCNF's open call-back, sent to the EE as RPC function 12
+/* Matched (fifty-sixth network pass; was 41 words). What the bytes decided: the path length is
+ * kept without its terminator (retail keeps strlen(path) in s0 and adds 1 for the header word and
+ * the copy; the size then folds to s0 + dlen + 0x50), and the path's destination is built from
+ * a pointer of its own set to buffer + dlen, then + 0x10 (retail's addu / addiu; every way of
+ * writing it as one expression let gcc reuse the first copy's buffer + 0x10 from a register, 41
+ * to 61 words in the forty-first to fifty-fifth passes). The size is written as the header
+ * (0x10) plus both strings rounded up to 64; (plen + dlen + 0x50) & ~0x3f gives the same bytes,
+ * the bytes cannot tell the two apart. Fifty-sixth pass, other forms: the second address as
+ * buffer + (dlen + 0x10) in one expression 41, through an int offset (off = dlen + 0x10) 11 or
+ * 9 (gcc folds dlen's + 1 into the offset), the raw path length with the address in one
+ * expression 61, the size as (dlen + plen + 0x50) 13. Names are readings.
+ * @0x02464 ee_callback_open: NETCNF's open call-back, sent to the EE as RPC function 12
  * (flags, mode, the two string lengths, then the device and path strings); the EE's reply:
  * word 0 the result, word 1 the file size */
 int ee_callback_open(const char *device, const char *path, int flags, int mode, int *filesize)
 {
     int dlen, plen;
+    char *p;
 
     ee_buffer[0] = flags;
     ee_buffer[1] = mode;
     dlen = strlen(device) + 1;
-    plen = strlen(path) + 1;
+    plen = strlen(path);
     ee_buffer[2] = dlen;
-    ee_buffer[3] = plen;
+    ee_buffer[3] = plen + 1;
     memcpy(&ee_buffer[4], device, dlen);
-    memcpy((char *)ee_buffer + dlen + 0x10, path, plen);
-    if (sceSifCallRpc(ee_client, 12, 0, ee_buffer, (plen + dlen + 0x4f) & ~0x3f, ee_buffer, 0x40, 0, 0) < 0)
+    p = (char *)ee_buffer + dlen;
+    memcpy(p + 0x10, path, plen + 1);
+    if (sceSifCallRpc(ee_client, 12, 0, ee_buffer, (0x10 + dlen + plen + 1 + 0x3f) & ~0x3f, ee_buffer, 0x40, 0, 0) < 0)
         return -1;
     *filesize = ee_buffer[1];
     return ee_buffer[0];
 }
 
-/* NOT MATCHED (forty-first network pass: 24 words differ; was 30): the same register
- * difference as ee_callback_open; the size sum with plen first, as there (24); an unverified
- * reading. Fifty-fifth pass: the second address with the index first or through a message
- * struct's data[dlen], as for ee_callback_open: 24 each. */
-/* @0x02558 ee_callback_read: NETCNF's read call-back, RPC function 13 (fd, the two string
+/* Matched (fifty-sixth network pass; was 24 words): the same two shapes as ee_callback_open
+ * (path length without its terminator, the path's destination through p = buffer + dlen), and
+ * the buffer reached through a pointer local m: with ee_buffer itself gcc computes the header
+ * store's address &ee_buffer[1] into a register before the call and reuses it as the reply
+ * copy's source (s0 = buffer + 4 before sceSifCallRpc, seen in the RTL dumps; retail forms it
+ * after the call). Other forms: "if (... >= 0) { copy; return } return -1" 16 (the branch the
+ * other way round), the reply source as (char *)ee_buffer + 4 or through p 16 / 28. Names are
+ * readings.
+ * @0x02558 ee_callback_read: NETCNF's read call-back, RPC function 13 (fd, the two string
  * lengths, offset, size, the strings); the EE returns the result in word 0 and the data from
  * word 1 on */
 int ee_callback_read(int fd, const char *device, const char *path, void *buf, int offset, int size)
 {
     int dlen, plen;
+    char *p;
+    u32 *m = ee_buffer;
 
-    ee_buffer[0] = fd;
+    m[0] = fd;
     dlen = strlen(device) + 1;
-    plen = strlen(path) + 1;
-    ee_buffer[1] = dlen;
-    ee_buffer[2] = plen;
-    ee_buffer[3] = offset;
-    ee_buffer[4] = size;
-    memcpy(&ee_buffer[5], device, dlen);
-    memcpy((char *)ee_buffer + dlen + 0x14, path, plen);
-    if (sceSifCallRpc(ee_client, 13, 0, ee_buffer, (plen + dlen + 0x53) & ~0x3f, ee_buffer, (size + 0x43) & ~0x3f, 0, 0) < 0)
+    plen = strlen(path);
+    m[1] = dlen;
+    m[2] = plen + 1;
+    m[3] = offset;
+    m[4] = size;
+    memcpy(&m[5], device, dlen);
+    p = (char *)m + dlen;
+    memcpy(p + 0x14, path, plen + 1);
+    if (sceSifCallRpc(ee_client, 13, 0, m, (0x14 + dlen + plen + 1 + 0x3f) & ~0x3f, m, (size + 0x43) & ~0x3f, 0, 0) < 0)
         return -1;
-    memcpy(buf, &ee_buffer[1], size);
-    return ee_buffer[0];
+    memcpy(buf, &m[1], size);
+    return m[0];
 }
 
 /* @0x02684 ee_callback_close: NETCNF's close call-back, sent to the EE as RPC function 14

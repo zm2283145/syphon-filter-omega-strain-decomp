@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-fifth network pass, `v112.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-sixth network pass, `v114.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -21,7 +21,7 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
 | DEV9 | dev9 2.05 (0x205) | 48 | 47 (8,268 bytes) | 1 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
-| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 25 (7,152 bytes) | 6 | 0 |
+| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 27 (7,696 bytes) | 4 | 0 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 41 (12,288 bytes) | 5 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 52 (14,864 bytes) | 1 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
@@ -30,7 +30,31 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INET | INET_service 2.01 (0x201) | 329 | 292 (82,340 bytes) | 32 | 5 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
-| **Total** | | **933** | **851** | **74** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **853** | **72** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-sixth pass: NETCNFIF 25 -> 27 (**853 of 933**, `v113.log` at the start = `v112.log`'s
+handed-over counts, final `v114.log`; every other module's line identical). **Two matches,
+both about where an address lives: NETCNFIF `ee_callback_open`** (was 41 words: the path length
+kept without its terminator, `+ 1` written at the header word and the copy, and the path's
+destination through a pointer of its own, `p = (char *)ee_buffer + dlen; memcpy(p + 0x10, ...)`;
+every one-expression spelling let gcc reuse the first copy's buffer + 0x10) and **NETCNFIF
+`ee_callback_read`** (was 24: the same two shapes, and the buffer reached through a pointer
+local `u32 *m = ee_buffer`: with the global array itself gcc keeps the header store's address
+&ee_buffer[1] in a register from before the call and reuses it as the reply copy's source; seen
+in the RTL dumps, where expand's address register for the store survives cse). **Hint for other
+near misses: a global array's element address used after a call that retail forms late may need
+the array reached through a pointer local.** The other driver agent's error-block-in-each-arm
+hint was tried where an if/else or switch shares a tail: INET `tcp_open` (45), LIBNETB
+`block_recv` (42), NETCNFIF `ee_callback_read`, PPP `ipcp_rcv` / `lcp_rcv`: no gain (forms in
+the pass section). **Observation, not a confirmed cause:** in `tcp_open` (the error store),
+`block_recv` (the first check's `return 2`) and NETCNF `delete_all` (the card's `return 0`)
+retail keeps two identical tails that this cc1 merges in its second jump pass (seen in the RTL
+dumps); cc1 `-g` and a `volatile` error field do not stop the merge; the source shape retail had
+is not found. **Correction:** PPP `ipcp_rcv`'s Configure-Reject loop set `d = o + 2` without
+reading it (a dead store; same assembler text without it): removed. Not started: PPP
+`print_pkt`, PPPOE `pppoeds_rcv`, INET `res_getanswer`, NETCNF's other thirteen (budget). Fact
+17 (NETCNFIF's RPC server and EE call-backs): open and read **unmatched -> matched**, message
+layout added.
 
 Fifty-fifth pass: no count changed (**851 of 933**, `v111.log` at the start = `v110.log`'s
 handed-over counts, final `v112.log` = `v111.log`). The fifty-fourth pass's struct-field cause
@@ -856,7 +880,14 @@ from the game's EE code in `src/`.
    load / convert / set-environment functions are not used by the game.
    [matched] With call-backs installed (11), NETCNF's file access goes back to the EE: the IOP
    binds the EE's server 0x80001101 (made by the EE's `sceNetcnfifCreateMc2Thread`) and calls
-   12 open / 13 read / 14 close (`ee_callback_close`, matched; the reply word, or -1); the
+   12 open / 13 read / 14 close (`ee_callback_close`, matched; the reply word, or -1). **[matched]
+   since the fifty-sixth pass, tag changed from unmatched**: open (`ee_callback_open`) sends
+   words flags, mode, dlen, plen (each string length with its terminator), the device string at
+   byte 0x10 and the path right after it (0x10 + dlen), (0x10 + dlen + plen + 63) & ~63 bytes,
+   and takes 0x40 bytes back (word 0 the result, word 1 the file size); read
+   (`ee_callback_read`) sends fd, dlen, plen, offset, size and the strings from byte 0x14,
+   (0x14 + dlen + plen + 63) & ~63 bytes, takes (size + 0x43) & ~63 bytes back and copies size
+   bytes from word 1 to the caller (word 0 the result); -1 when the call fails. The
    binding loop spins until the EE server exists (`bind_ee`, **[matched] since the forty-first
    pass, tag changed from unmatched**; between bind attempts it counts down from 0x10000:
    CORRECTED from 0xffff, which was one count short; not wire-relevant).
@@ -3893,6 +3924,82 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fifty-sixth network pass (2026-12-27, evening)
+
+- Start: the fifty-fifth pass's clean-up job id (34596) added to its Housekeeping entry. The
+  shared `try_match.py` (20 December) / `link_module.py` (21 December) are older than this
+  agent's `mk_tools.py`: no regeneration. Snapshot `net-20261227-1645.zip` before the first
+  edit. Rerun of `verify_net.sh` before any source change: `v113.log`, the handed-over counts
+  (851 of 933, every line as `v112.log`). Every WSL job was started hidden, one at a time,
+  through `t/p56/job.sh NAME` (runs `NAME.cmd`, output in `NAME.out` ending in DONE; started by
+  `t/p56/go.ps1`, which prints the id); variants were copies under `t/p56/` made from the device
+  Linux VM by guarded replacements (`t/p56/mkv.py`: each replaced text asserted to occur once,
+  LF, written through a temporary name), checked unlinked (`nt.sh`). RTL dumps (`t/p56/rtl.sh`:
+  cc1 `-dj -dJ -dd -dc`, the check's flags) were read for `block_recv` and `ee_callback_read`.
+  Counts below are differing words in the unlinked check.
+- **Item 1 (error-block-in-each-arm hint, and the functions' own differences):**
+  - **NETCNFIF `ee_callback_open` 41 -> matched, installed.** Retail keeps strlen(path) in s0
+    and plen = s0 + 1 in s2 (the size folds to s0 + dlen + 0x50), and forms the path's address
+    as dlen + buffer, then + 0x10. Forms: the raw path length with the address in one
+    expression (four spellings of the size) 61; the address as buffer + (dlen + 0x10) 41;
+    through an int offset `off = dlen + 0x10` 11 (gcc folds dlen's + 1 into it: off = raw + 17),
+    the same with the size as dlen + plen + 0x4f 9, with `off` in the size 55-57; `p =
+    (char *)ee_buffer + dlen; memcpy(p + 0x10, ...)` 55 alone, **exact with the raw path length**
+    and the size as (plen + dlen + 0x50) or (0x10 + dlen + plen + 1 + 0x3f) (the bytes cannot
+    tell the two apart; the second, header plus strings rounded to 64, is used), 13 with (dlen +
+    plen + 0x50), 62 with (plen + 1 + dlen + 0x4f). No if/else here; the hint did not apply.
+  - **NETCNFIF `ee_callback_read` 24 -> matched, installed.** The open form gives retail's head
+    (28 with the old tail, the function one word long); left was s0 = buffer + 4 set before
+    sceSifCallRpc. RTL dumps: the header store `ee_buffer[1] = dlen` gets an address register
+    from expand (ee_buffer + 4) that cse keeps and reuses for the reply copy's source. The hint's
+    shape (`if (... >= 0) { copy; return word 0; } return -1;`) and a result variable in each arm
+    16 each (retail's branch order is the early return's), the source as (char *)ee_buffer + 4,
+    as ee_buffer + 1 with *ee_buffer, or through p 16 / 28; **the whole buffer through `u32 *m =
+    ee_buffer` exact** with the early return (18 with the if / else).
+  - INET `tcp_open` (45): retail's listen arm jumps to an `error = 0` placed after the active
+    arm, which has its own `error = 0` and jumps past it (reorg's steal from the target): two
+    identical stores that this cc1 cross-jumps into one. Forms: the active arm ending `error =
+    0; goto wait;` with `wait:` before or after `ret = 0` 45 each (merged), `ret = 0` in both
+    62, the arms inverted (`if (!(flags & 1))`, with goto or if / else) 78, an extra test 52
+    (a probe only), the error field declared `volatile` 45 (and 35 other INET functions worse),
+    the listen store through a volatile cast 45 (probe only), cc1 `-g` 45 (and 17 matched INET
+    functions broken). Not changed.
+  - LIBNETB `block_recv` (42): RTL dumps show the first check's `v0 = 2; j epilogue` merged
+    into the RAW arm's identical block by the second jump pass (retail keeps both: each check
+    branches to the epilogue with `li v0,2` in its delay slot); left besides: total / data_off
+    swapped between s8 and the stack slot. Declarations in four orders (data_off before total,
+    total last, total first, total as int) 42 each; cc1 `-g` 42 (8 matched LIBNETB functions
+    broken). Not changed.
+  - NETCNF `delete_all` (1, the same kind of merge, its note): cc1 `-g` 1. Not changed. NETCNF's
+    other thirteen not retried (budget).
+  - NETCNFIF `add_ns` (10): retail's listing read (the code store after the switch, reached from
+    the default by the delay slots); no new form tried.
+  - PPP `ipcp_rcv` (381): retail forms o + 2 in each option case after its first tests (a1 at
+    0x473c / 0x47d8), here at the loop top. d set in each case of the Configure-Request loop
+    right before its GET 381 (same), also in the Configure-Nak loop 401. **Correction**: the
+    Configure-Reject loop's `d = o + 2` is never read (dead store; the assembler text without
+    it is identical): removed, linked check PPP 161, installed.
+- **Item 2:**
+  - PPP `lcp_rcv` (689 words, 3,228 bytes against 3,216): retail keeps code in t0 saved around
+    the calls (frame 80 against 72). d = o + 2 in the Configure-Request loop with every option
+    byte through d, set at the loop top 699 (3,232 bytes), after the length test 710 (3,236).
+    Not changed.
+  - SMAP `smap_attach` (6): hi through a block-local u16 85, hi >> 8 into a u8 before the low
+    read 18, `(hi & 0xffff) >> 8` stored first 18. Not changed.
+  - INET `arp_gratuitous` (28): retail's listing reread (first byte through sp, three through
+    a register for both addresses: what an inline helper with a pointer parameter would give
+    when combine folds the address into the first store only); the fifty-fifth pass's helper
+    forms stand; no new form.
+  - Not started: PPP `print_pkt`, PPPOE `pppoeds_rcv`, INET `res_getanswer` (budget).
+- Installs, each linked-checked as the same files in `t/p56/<MODULE>_inst/` and installed
+  through a temporary name, SHA-256 compared: NETCNFIF (`netcnfif.c`; 27), PPP (`ipcp.c`; 161).
+- Facts: fact 17's EE call-backs open / read **unmatched -> matched**, their message layout added.
+
+### Corrections to earlier notes
+
+- PPP `ipcp_rcv` (fifty-fourth pass's install): the Configure-Reject loop set d without reading
+  it; removed (bytes unchanged).
+
 ## Fifty-fifth network pass (2026-12-27, late afternoon)
 
 - Start: rerun of `verify_net.sh` before any source change gave the handed-over counts
@@ -6750,6 +6857,19 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-sixth pass: two NETCNFIF matches from where an address is formed (a pointer of its own
+for buffer + dlen; a pointer local for a global array whose element address gcc otherwise keeps
+across a call). Next:
+- look for the same global-array cause in other near misses (an element's address used after a
+  call while retail forms it late);
+- the cross-jump observation: find the source shape that keeps retail's two identical tails
+  (`tcp_open`, `block_recv`'s `return 2`, NETCNF `delete_all`); perhaps compare the RTL of a
+  matched function where retail has two identical tails, if one exists;
+- not started: PPP `print_pkt`, PPPOE `pppoeds_rcv`, INET `res_getanswer`, NETCNF's other
+  thirteen; source notes of `tcp_open`, `block_recv`, `lcp_rcv`, `smap_attach` not updated with
+  this pass's forms (they are in the pass section);
+- the fifty-fifth pass's list below otherwise stands.
+
 Fifty-fifth pass: the struct-field cause and the index-first integer-sum hint changed nothing
 in the network near misses (gcc gives the same code for every spelling of these addresses
 tried). Next:
@@ -6901,6 +7021,22 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fifty-sixth pass: snapshots `net-20261227-1645.zip` (before the first edit),
+`net-20261227-1718.zip` (hourly), `net-20261227-1730.zip` (before this file's scripted edit) and
+a final one (the newest `net-*.zip` by time); the oldest ones removed to keep five. Files
+changed: `iop_drivers/NETCNFIF/netcnfif.c` (`ee_callback_open`, `ee_callback_read` matched;
+27), `iop_drivers/PPP/ipcp.c` (dead store removed, note; 161), this file (also the fifty-fifth
+pass's clean-up id 34596); none created. Scratch: logs `v113.log` (first rerun) and `v114.log`
+(final); `lkl.sh` rewrote `t/lk_NETCNFIF.txt` and `t/lk_PPP.txt`; `verify_net.sh` and `lkl.sh`
+rewrote the `link_result.txt` of the network modules (tool output). The working folder
+`t/p56/` (variants, RTL dumps, job outputs) removed at the end by a hidden WSL job. Nothing
+staged to the cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git
+command. WSL processes started by this agent, one at a time: 33044 (first rerun), 26820, 29448,
+8116, 4160, 34504, 35164, 33080, 33108, 3092, 16368, 22200, 3204, 36908, 7160, 36276, 26600,
+5300, 21668, 1216, 17372, 38436, 31276, 37676, 33640, 36612, 15272, 34392, 37864, 3036, 17464,
+35352, 33620, 33564, 38004 (final rerun) and the final clean-up job (its id is in the pass
+report; to be added next pass); all finished; none other stopped.
+
 Fifty-fifth pass: snapshots `net-20261227-1611.zip` (before the first edit), one before this
 file's scripted edit and a final one (the newest `net-*.zip` by time); the oldest removed to
 keep five. Files changed: `iop_drivers/NETCNFIF/netcnfif.c`, `iop_drivers/NETCNFIF/
@@ -6915,8 +7051,8 @@ agent: 35548 (first rerun), 36500 (a one-function listing started while the firs
 still running: the only overlap), 23808, 38548, 9884, one job whose id was not captured (the
 PowerShell call that started it timed out before printing it; the `pcic_set_intr` forms,
 `a4`; it finished), 37480, 25824, 34068, 16728, 29200, 7976, 31820, 26752, 17796, 35232,
-31428, 7656, 11628, 35096 (final rerun) and the final clean-up job (its id is in the pass
-report; to be added next pass); all finished; none other stopped.
+31428, 7656, 11628, 35096 (final rerun) and the final clean-up job 34596 (its id added in the
+fifty-sixth pass); all finished; none other stopped.
 
 Fifty-fourth pass: snapshots `net-20261227-1529.zip` (before the first edit),
 `net-20261227-1607.zip` (before this file's scripted edit) and a final one (the newest

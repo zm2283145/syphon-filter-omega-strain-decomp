@@ -224,7 +224,11 @@ void ipcp_timer_start(struct ppp *ppp)
  * / t2). The option's data reached through a pointer of its own, d = o + 2, set at the top of
  * each option loop's body (retail keeps o + 2 in a1): every GET and data byte through d 381
  * (only the GETs through d 422; d set after the length test 450; d block-local in each loop
- * 381). A cursor form of the GET macros was tried earlier, 449 words.
+ * 381). A cursor form of the GET macros was tried earlier, 449 words. CORRECTED in the
+ * fifty-sixth pass: the Configure-Reject loop (code 4) also set d, which it never reads (a dead
+ * store; gcc's output is the same without it, compared as assembler text): removed. Fifty-sixth
+ * pass: d set inside each option case right before its GET (where retail forms o + 2, after
+ * the case's first tests) 381, also in the Configure-Nak loop 401.
  * @0x045bc ipcp_rcv: one received IPCP packet (rp after the protocol field); ignored in the
  * Initial state. As in LCP only the first unacceptable option of a request is answered. */
 int ipcp_rcv(struct ppp *ppp, struct pkt *p)
@@ -365,7 +369,6 @@ int ipcp_rcv(struct ppp *ppp, struct pkt *p)
         goto done;
     case 4:
         for (o = p->rp; o < p->wp; o += o[1]) {
-            d = o + 2;
             if (p->wp < o + o[1])
                 break;
             switch (o[0]) {

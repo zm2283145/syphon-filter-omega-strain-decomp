@@ -666,11 +666,12 @@ void func_00A20(SifRpcData *rpc, s32 bit)
 /* 0x00a74: a free request packet (rec_id = index << 16 | 6), with a new rpc_id: the
    counter is incremented, and when it reaches 1 (after a wrap) it is incremented once
    more, the packet still getting 1; 0 if all 32 are in use.
-   NOT MATCHED (27 words, thirty-fifth pass): retail sets the id register to the constant
-   1 again in the wrap case (li v1,1) and steps the loop counter before the pointers;
-   "rpc->pid++; pid = rpc->pid; if (pid == 1) rpc->pid = ++pid; pid = rpc->pid;" comes
-   to 9 words but reads the counter back, which changes what is meant, so it is not kept.
-   Also tried: the packet as rpc->pkt_table + i * 64 (worse). */
+   Matched (sixty-first pass): the id is taken from the counter after the increment, in
+   each arm of the test (`pid = rpc->pid++` when it is 1, `pid = rpc->pid` otherwise).
+   In the wrap arm the compiler knows the counter is 1, so it loads the constant (retail's
+   `li v1,1`) and stores old + 2. `if (++rpc->pid == 1)` with the same two arms gives the
+   same bytes; the bytes cannot tell the two spellings apart. Earlier forms (the id taken
+   from `++rpc->pid` before the test, then a second increment) were 3 to 38 words off. */
 SifRpcPktHeader *func_00A74(SifRpcData *rpc)
 {
     SifRpcPktHeader *packet;
@@ -683,9 +684,11 @@ SifRpcPktHeader *func_00A74(SifRpcData *rpc)
     for (i = 0; i < rpc->pkt_table_len; i++, packet = (SifRpcPktHeader *)((u8 *)packet + 64)) {
         if (!(packet->rec_id & 2)) {
             packet->rec_id = i << 16 | 6;
-            pid = ++rpc->pid;
-            if (pid == 1)
-                ++rpc->pid;
+            rpc->pid++;
+            if (rpc->pid == 1)
+                pid = rpc->pid++;
+            else
+                pid = rpc->pid;
             packet->rpc_id = pid;
             packet->pkt_addr = packet;
             CpuResumeIntr(state);

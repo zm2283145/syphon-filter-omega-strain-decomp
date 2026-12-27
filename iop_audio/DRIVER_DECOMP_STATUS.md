@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-27, seventy-first pass (CDVDMAN 133 -> 134 of 142 and DNAS280 CDVDMAN 140 -> 141 of 150 matched linked: `sceCdInit`, from the network agent's where-a-value-is-held cause in a new form: end_result and +0x80 written through one pointer variable set first to one field and then to the other, which gives retail's +0x80 address in the pointer's register and cdvd_ef loaded after the stores; SIFCMD `func_00D18` installed closer, NOT MATCHED, 53 -> 3 words (rec_id read first into `rend` itself, with a cast: flagged for a ruling) and `func_006E8` 17 -> 13 (`cid` also holds the packet size and the word count); the cause tried on every other unmatched function under ~15 words (USBD `func_018C8`, `func_04A34`, `func_00814`, CDVDFSV `func_02568`, DBCMAN `func_013EC`, TIMEMANI `AllocHardTimer`, MC2_S1 `func_02AB0`, `func_00764`, SYSMEM `func_00060`, THREADMAN `GetThreadStackFreeSize`, SIFMAN `sceSifDmaStat`, MSIFRPC `sceSifMEntryLoop`, 989NOMID `func_16068`, `snd_PlayVAGStreamByLocEx`): no other gain; CDVDMAN `func_0609C`, `func_0287C`, `func_076A8` (202 -> 193, not installed) and 989NOMID `func_16460` tried, nothing else installed; the other twenty-seven counts unchanged; no shared tool changed; see "Seventy-first pass").
+Last updated: 2026-12-27, seventy-second pass (no count changed: all twenty-nine handed-over counts confirmed at the start and unchanged at the end; SIFCMD `func_006E8` installed closer, NOT MATCHED, 13 -> 5 words (the copy's destination indexed, `buf[i] = *src++`, so the buffer address is a walking pointer set after the loop's entry test as in retail); CDVDMAN `func_076A8` installed closer, NOT MATCHED, 202 -> 88 words (860 bytes against 852; the alarm's two words written by name, then its address and handler taken into locals, which gives retail's read_alarm + 4 base in s0, the 0x48 frame and the state + 0x24 base); SIFCMD `func_00D18`'s rec_id cast recorded as ACCEPTED (orchestrator decision), still 3 words; FILEIO `func_00744`, LOADCORE `func_00030`, CDVDMAN state-pointer forms and DBCMAN `func_0153C` tried, nothing else installed; interrupted once by a server restart, resumed with files equal to the last install; no shared tool changed; see "Seventy-second pass").
+Seventy-first pass (CDVDMAN 133 -> 134 of 142 and DNAS280 CDVDMAN 140 -> 141 of 150 matched linked: `sceCdInit`, from the network agent's where-a-value-is-held cause in a new form: end_result and +0x80 written through one pointer variable set first to one field and then to the other, which gives retail's +0x80 address in the pointer's register and cdvd_ef loaded after the stores; SIFCMD `func_00D18` installed closer, NOT MATCHED, 53 -> 3 words (rec_id read first into `rend` itself, with a cast: flagged for a ruling) and `func_006E8` 17 -> 13 (`cid` also holds the packet size and the word count); the cause tried on every other unmatched function under ~15 words (USBD `func_018C8`, `func_04A34`, `func_00814`, CDVDFSV `func_02568`, DBCMAN `func_013EC`, TIMEMANI `AllocHardTimer`, MC2_S1 `func_02AB0`, `func_00764`, SYSMEM `func_00060`, THREADMAN `GetThreadStackFreeSize`, SIFMAN `sceSifDmaStat`, MSIFRPC `sceSifMEntryLoop`, 989NOMID `func_16068`, `snd_PlayVAGStreamByLocEx`): no other gain; CDVDMAN `func_0609C`, `func_0287C`, `func_076A8` (202 -> 193, not installed) and 989NOMID `func_16460` tried, nothing else installed; the other twenty-seven counts unchanged; no shared tool changed; see "Seventy-first pass").
 Seventieth pass (no count changed: all twenty-nine handed-over counts confirmed at the start and unchanged at the end; 989NOMID `snd_PlayVAGStreamByLocEx` installed closer, NOT MATCHED, 229 -> 23 words and now retail's size, from a new ProDG cause (each voice's `% 24` written before its `/ 24`, which gives retail's quotient copy); the same order tried on `func_16460` (371, frame grows, not installed) and `func_16068` (worse); the narrow-flag and scalar-pair causes checked over every remaining unmatched function (two flag locals tried, no gain; no other pair); an idiom audit of retail's bytes over 1,153 matched and 58 unmatched functions found no hand-written routine beyond those already documented, nothing reclassified; LOADCORE `ApplyElfRelSection` as a bit-field store, no gain; no shared tool changed; see "Seventieth pass").
 Sixty-ninth pass (USBD 114 -> 115 of 120 matched linked: `func_02258`, from two causes (a 0/1 flag declared 16-bit, so the compare result goes straight into the flag's register; the control word's OR chain with the constant in the middle, stored before `next`); THREADMAN `func_064D8` and `func_06514` RECLASSIFIED as hand-written assembler (documented, not counted: THREADMAN's C functions not matched 4 -> 2, assembler routines 3 -> 5; the tool's line stays 132 of 139), evidence from every multiply and divide in the retail modules and from IOP GCC's own output; 989NOMID `snd_PlayVAGStreamByLocEx` installed closer, NOT MATCHED, 1924 -> 1892 bytes of 1904, 466 -> 229 words (a backward-goto retry, two channel locals of their own, the group passed uncast, a shared success exit); the other twenty-seven counts unchanged; no shared tool changed; see "Sixty-ninth pass").
 Sixty-eighth pass (no count changed: all twenty-nine handed-over counts confirmed at the start and unchanged at the end; FILEIO `func_00328` installed closer, NOT MATCHED, 260 -> 264 bytes of 268, 36 -> 29 words (FreeSysMemory's result variable reused as the loop index, which gives retail's entry test on the result); the rewrite approach tried on TIMEMANI `AllocHardTimer`, USBD `func_04A34` / `func_018C8` / `func_00814`, SIFCMD `func_00D18`, MC2_S1 `func_02AB0`, CDVDFSV `func_02A10`, THREADMAN `func_064D8` / `func_06514`, nothing else installed; 989NOMID and LOADCORE not reached; no shared tool changed; see "Sixty-eighth pass").
@@ -9239,10 +9240,125 @@ byte-verified: "the order and values of the stores" note in the source is replac
   PowerShell call that started it timed out (the job finished: `j12.log` ends in DONE),
   35360 (SIFCMD install), 37248, 27832, 35040, 10136, 30212, 37564, 29152 (checks j13-j19),
   35964 (snapshot), 10056 (j20), 4724 again (final run and source compare; Windows reused
-  the id), plus the status-file install and the final snapshot / prune.
+  the id), 36228 and 18752 (the status-file install and the final snapshot / prune; ids
+  added by the seventy-second pass).
 - Snapshots: `drivers-20261227-1401` (before the first edit), `-1431` (after the two
   installs) and the final one; kept `drivers-20261220-1230`, `-20261227-0209` and the
   newest five.
+
+## Seventy-second pass (27 December, after 2.40 p.m.; interrupted once by a server restart)
+
+State found at the start (`build/iop_drivers/scratch72/v0.log`, run after the snapshot
+`drivers-20261227-1441`): all twenty-nine handed-over counts confirmed. The run's
+`mark_unmatched.py` step changed no source: every `.c` / `.h` compared equal to
+`scratch72/pre/src.tar` except `snd989.c` (time stamp only), `cmp0.log`. Final run:
+`build/iop_drivers/scratch72/verify.log`, all twenty-nine counts unchanged; its
+`mark_unmatched.py` step changed no source (`cmp2.log`: `snd989.c` time stamp only).
+
+Restart check (the session was cut off during the CDVDMAN forms job `j13`): no `.new`
+file in the owned folders; `SIFCMD/sifcmd.c` had the MD5 of its last install
+(630f...a5e7); the status file held only the housekeeping-id edit made before; job `j13`
+(process 20800) was still running and finished by itself (`j13.log` ends in DONE); the
+other captured ids were gone (36152 had been reused by an unrelated PowerShell process,
+left alone).
+
+**Installed closer (NOT MATCHED): SIFCMD `func_006E8`, 13 -> 5 words.** The copy written
+with the destination indexed (`for (cid = (cid + 3) / 4, i = 0; i < cid; i++) buf[i] =
+*src++;`, no dst pointer): the compiler makes the buffer's address a walking pointer of
+its own and sets it after the loop's entry test (retail's `addiu a2,sp,16` after the
+blez), and the source pointer's copy lands in the bgez delay slot as in retail. Left:
+at the join retail forms the handler's address in the index's register (`addu
+v0,v0,v1`, function in v1), this build in the table's (`addu v1,v1,v0`). Forms
+(`sc3`-`sc5.spec`): `buf[i] = *src++` with the count set in the for or before it, or with
+the step as its own statement (5 each); `buf[i] = src[i]` (53, 4 bytes long); for the
+join: `table + cid`, `cid + table`, a byte-offset sum, the function read into a local of
+its own (5 each), the table set in each arm and `h += cid` or `h = &h[cid]` after or in
+the arm (27, 4 bytes short). Linked check of the exact file (`j8.log`: 46 of 48), installed
+via `.new` and rename; then the comments of func_006E8 and func_00D18 updated (`j10.log`:
+46 of 48, MD5 630f...a5e7).
+
+**SIFCMD `func_00D18` (still 3 words; the cast form ACCEPTED, see "Decisions taken").**
+Forms (`sc1`, `sc2.spec`): rec_id read straight from the packet at both uses (53, 4
+bytes long: rpc's copy to a0 moves to the top and rec_id takes a1, so the bnez delay slot
+is a nop), the same with a block-local `id` or an assignment inside the test (53); the
+handler's arguments received as `void *` and copied to typed locals: packet only (55 read
+straight, 4 with the cast form), rpc only (53 either way), both (55, 4). The listing of
+the 53-word form says what retail needs: rpc kept in a1 until the branch (so that the
+copy to a0 is a delay-slot fill in both arms) and rec_id in a temporary other than a1.
+
+**Installed closer (NOT MATCHED): CDVDMAN `func_076A8`, 202 -> 88 words (860 bytes against
+retail's 852; was 848).** The pointer-reuse work order, on the read-time-out alarm: the
+two words written by name (`read_alarm[1] = 0; read_alarm[0] = sceCdSC(-15, &ms) *
+36864;`) and the alarm's address and handler then taken into locals of their own for the
+set-up call and the failure path's cancel (`alarm = read_alarm; handler = func_03768;`).
+The compiler now holds read_alarm + 4 in s0 across sceCdSC and forms the alarm's address
+from it (`addiu s5,s0,-4`, the word 0 store as `sw v1,-4(s0)` in the call's delay slot),
+the frame is 0x48 with s7, and the state address + 0x24 is in a saved register across the
+read calls, all as in retail. Left: the parameters' saved registers are permuted (retail
+lsn s3, nsec s0, buffer s1, arg4 s2, chunk a register of its own; here lsn s2, nsec s1,
+buffer s0, arg4 s3, chunk in nsec's register), and the failure path forms the state's
+address again (`lui` / `addiu`, the 8 extra bytes) where retail reaches its fields from the
++ 0x24 register. Forms (`cd5`-`cd7.spec`; the earlier 193-word base `scratch71/cd4.spec`
+V2): the locals set before the two stores (193), handler before alarm (88), alarm set
+between the stores (88), a pointer to read2_chunk for both its stores (88), the chunk held
+in arg4 (89), chunk declared first (88), every state access through a state pointer
+(volatile at the top 201, volatile set before the set-up 203, the plain alias 196; all
+shorter than retail). Linked check of the exact file (`j16.log`: 134 of 142 and DNAS280
+141 of 150, strings and jump tables ok), installed via `.new` and rename (MD5
+7db5...983e).
+
+**Tried, nothing installed:**
+- CDVDMAN `func_0609C` (15): not run again; its difference is where `a1 = 0` for
+  dmac_ch_set_chcr is scheduled, and the function stores through one field address only
+  (the record and +0xb8 from one base), so the pointer-reuse shape has nothing to act on.
+- FILEIO `func_00744` (109 words, `fl1.spec`): `rp` set to `r.head` for the head read and
+  then to `r.tail` for the tail copy and tail read (187, 872 bytes), `rp = r.tail` only
+  for the tail (128), `rp = r.head` only for the head with the old `rp = &r` (181).
+- LOADCORE `func_00030` (90, `lc1.spec`): the SYSMEM record in two statements, the
+  reboot-notify store as `lc.reboot_notify = notify = alloca(...)`, both (90 each: the
+  &lc.image_info base stays in s2).
+- DBCMAN `func_0153C` on its own (8, `db2`, `db3.spec`): the pair stored through a pointer
+  to the entry (16, 4 bytes short), dep stored before socket (8), one pointer set to the
+  socket field and then to the dep field (8), the stores under the positive test with one
+  `return 0` after (8), a result flag (47). The 8 words are retail's `li v0,1` after the
+  stores where this build copies the compare's 1 (`move v0,v1`) before them (the same as
+  func_013EC).
+- Not reached: 989NOMID's stream functions (`snd_PlayVAGStreamByLocEx`, `func_16460`,
+  `func_13F2C`, `func_13964`) and the other functions that store to several fields of one
+  structure.
+
+### Facts established (see "RPC facts for the port")
+
+None changed.
+
+### Corrections
+
+- None to earlier readings.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed (apart from this
+  file).
+- Source installed (copied to `.new`, then renamed, after the linked check of that exact
+  file): `iop_drivers/SIFCMD/sifcmd.c` (twice: MD5 4fa9...8601, then 630f...a5e7 with the
+  comments), `iop_drivers/CDVDMAN/cdvdman.c` (MD5 7db5...983e).
+- Scratch `build/iop_drivers/scratch72/`: the seventy-first pass's helpers pointed at
+  scratch72 / `tmp/t72`; new `go72.sh`, `fin72.sh`, `st72.py` (guarded status-file edit
+  through `.new`), specs `h1`, `sc1`-`sc5`, `sc_inst`, `sd_inst`, `sd2`, `cd4` (copy),
+  `cd5`-`cd7`, `cd_inst`, `fl1`, `lc1`, `db2`, `db3`, `st1`, job scripts `j1`-`j20`,
+  `i1`-`i3`, `fin_snap.sh`, logs (a one-line test file `zz2` was removed by
+  `fin_snap.sh`). `tmp/t72/` holds the compiled copies.
+- Processes started (all hidden WSL; all finished): 36152 (snapshot, start run, source
+  compare), 32904, 12492, 37436, 31848, 33968, 34320, 19504 (checks j1-j7), 30572 (SIFCMD
+  linked check), 33696 (SIFCMD install), 33736, 10332 (SIFCMD comment checks), 13884
+  (install), 18936, 35512, 20800 (CDVDMAN forms j11-j13; 20800 outlived the restart and
+  finished), 7304, 5340 (j14, j15), 27892 (CDVDMAN linked check), 3792 (CDVDMAN install),
+  28148 (FILEIO), 2448 (LOADCORE), 34896, 32636 (DBCMAN), 33308 (final run and source
+  compare), 32704 (final snapshot, prune, scratch clean-up).
+- Snapshots: `drivers-20261227-1441` (before the first edit) and the final
+  `drivers-20261227-1518` (taken just before this housekeeping list's last wording fix);
+  `-1342` and `-1358` pruned; kept
+  `drivers-20261220-1230`, `-20261227-0209` and the newest five.
 
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
@@ -9292,6 +9408,23 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the seventy-second pass (`build/iop_drivers/scratch72/verify.log`): all
+twenty-nine unchanged (989NOMID 503/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76, SIO2MAN
+49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD 115/120,
+CDVDFSV 43/47, CDVDMAN 134/142, DNAS280 CDVDMAN 141/150, DNAS280 CDVDFSV 46/50, EESYNC 4/4,
+DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 20/21, SYSMEM 18/20, TIMEMANI 29/31,
+LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45, SYSCLIB 41/47, SIFCMD 46/48, FILEIO 50/52,
+LOADCORE 42/54, MODLOAD 68/69, THREADMAN 132/139, LGAUD 17/129 counted). Next:
+1. CDVDMAN `func_076A8` (88 words): the parameters' register permutation (chunk wants a
+   register of its own, not nsec's) and the failure path's state base (retail reaches
+   error, read2_chunk, read2_flg and +0x9c from the + 0x24 register after the join).
+2. SIFCMD `func_006E8` (5: the handler address at the join), `func_00D18` (3: rpc kept in
+   a1 until the branch, rec_id in a temporary).
+3. Not reached this pass: the pointer-reuse cause on 989NOMID's stream functions and the
+   other unmatched functions that store to several fields of one structure; DBCMAN's two
+   "return 1 set after the stores" near misses need a cause that stops the compare's 1
+   being reused.
 
 Counts after the seventy-first pass (`build/iop_drivers/scratch71/verify.log`): 989NOMID
 503/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in the
@@ -10140,6 +10273,12 @@ accumulators) rather than at more statement orders. The order below still holds.
   The line between the accepted and the rejected forms: a condition that reads as a real
   check is allowed (func_0A0C0's guarded unlink, func_122C4's reset condition); a branch
   whose arms do the same thing is not. func_13F2C stays at 54 words.
+
+- SIFCMD `func_00D18`'s `rend = (SifRpcRendPkt *)packet->rpc.rec_id` (orchestrator, 27
+  December, seventy-second pass; the owner may overrule): ACCEPTED as normal source for
+  SIF RPC. The rec_id field carries the address of the receiving record as an integer;
+  casting it back to a pointer is what that field is for. The source keeps the form and
+  its comment.
 
 ## Open questions for Zach
 

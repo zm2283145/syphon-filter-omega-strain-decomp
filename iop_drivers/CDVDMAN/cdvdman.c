@@ -2235,7 +2235,22 @@ s32 func_07360(void *arg)
    address +0x24 in s1 across the read call (two more saved registers, frame 0x48
    against 0x40); it also tests unk_d1d4 and +0x9c with the jumps the other way round.
    Tried: the alarm as a clock record (SysClock) instead of the word array: no change.
-   The statements, their order and every constant agree with the disassembly. */
+   The statements, their order and every constant agree with the disassembly.
+   Seventy-second pass: 202 -> 88 words (860 bytes against 852) with the alarm's two
+   words written by name and its address and handler then taken into locals of their own
+   for the set-up call and the failure path's cancel (`alarm = read_alarm; handler =
+   func_03768;` after the two stores): the compiler now holds read_alarm + 4 in s0 across
+   sceCdSC and forms the alarm's address from it (`addiu s5,s0,-4`), the frame is 0x48
+   and the state address + 0x24 is in a saved register across the read calls, as in
+   retail. Left: the parameters' saved registers are permuted (retail lsn s3, nsec s0,
+   buffer s1, arg4 s2, and chunk a register of its own; here lsn s2, nsec s1, buffer s0,
+   arg4 s3, chunk in nsec's register), and the failure path forms the state's address
+   again (`lui/addiu`, 8 bytes) where retail addresses its fields from the + 0x24
+   register. Tried this pass: the locals set before the two stores (193), handler before
+   alarm (88), alarm set between the stores (88), a pointer to read2_chunk for both its
+   stores (88), the chunk held in arg4 (89), chunk declared first (88), every state
+   access through a state pointer (volatile, set at the top or before the set-up, or the
+   plain alias: 196-203, shorter). */
 s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg5)
 {
     u32 ms;
@@ -2243,6 +2258,8 @@ s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg
     s32 dvd;
     u32 chunk;
     s32 result;
+    s32 *alarm;
+    u32 (*handler)(void *);
 
     dvd = func_06DE4();
     if (dvd == 0) {
@@ -2290,7 +2307,9 @@ s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg
     cdvd.read2_chunk = chunk;
     read_alarm[1] = 0;
     read_alarm[0] = sceCdSC(-15, &ms) * 36864;
-    func_03524((SysClock *)read_alarm, func_03768, read_alarm);
+    alarm = read_alarm;
+    handler = func_03768;
+    func_03524((SysClock *)alarm, handler, alarm);
     if (dvd == 0) {
         cdvd.read2_mode.datapattern = 2;
         cdvd.read2_kind = mode->datapattern;
@@ -2310,13 +2329,14 @@ s32 func_076A8(u32 lsn, u32 nsec, void *buffer, CdRMode *mode, s32 arg4, s32 arg
             cdvd.unk9c = cdvd.unk94 = cdvd.unk98 = 0;
             func_08BE4(0, 0, 0);
         }
-        func_03588(func_03768, read_alarm);
+        func_03588(handler, alarm);
         CpuResumeIntr(state);
         return 0;
     }
     CpuResumeIntr(state);
     return 1;
 }
+
 
 /* 0x079fc: sceCdRE (export 114): func_076A8(lsn, nsec, buffer, mode, 0, 0) (the read
    behind sceCdRead; RPC fact 33 and func_04398 for DVDs). */

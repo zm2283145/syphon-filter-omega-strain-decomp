@@ -535,7 +535,8 @@ void sceSifClearSif1CB(void)
    retail's second mask of the size byte after its load (andi 0xff) and its three loads
    of the copied cid (the sign test, then once in each branch); with a plain pointer the
    compiler loads the cid once (58 words). The cid is read into `cid` in both branches.
-   NOT MATCHED (17 words, sixtieth pass; was 27): registers only. Retail keeps the size
+   NOT MATCHED (5 words, seventy-second pass; was 13): registers only at the join.
+   Sixtieth pass (17 words; was 27): Retail keeps the size
    and the word count in v1 and the loop counter in a1; here they are swapped (size and
    count in a1, counter in v1), and at the join retail adds the handler table to the index
    the other way round. The sixtieth pass's form: dst, the count and the counter set in
@@ -552,14 +553,21 @@ void sceSifClearSif1CB(void)
    network agent's INET `tcp_ack`). The size, the count and the counter are now in
    retail's registers; left: the packet pointer's copy for sceSifSetDChain's call and the
    handler table added to the index the other way round at the join (13 words). Also
-   tried this pass: the counter as `cid` (17), the two variables' roles swapped (17). */
+   tried this pass: the counter as `cid` (17), the two variables' roles swapped (17).
+   Seventy-second pass: 13 -> 5 words with the copy's destination indexed (`buf[i] =
+   *src++`, no dst pointer): the compiler makes the buffer address its own walking
+   pointer and sets it after the loop's entry test, as retail does, and the source
+   pointer's copy lands in the bgez delay slot. Left (5 words): at the join retail forms
+   the handler address in the index's register (`addu v0,v0,v1`, function in v1); here in
+   the table's (`addu v1,v1,v0`, function in v0). Tried for that: `table + cid`, `cid +
+   table`, a byte-offset sum, the function read into a local of its own (5 each); the
+   table set in each arm and `h += cid` or `h = &h[cid]` (27, 4 bytes short). */
 s32 func_006E8(SifCmdData *data)
 {
     u32 buf[28];
     volatile SifCmdHeader *packet;
     SifCmdHandlerData *h;
     u32 *src;
-    u32 *dst;
     s32 i;
     s32 cid;
 
@@ -573,8 +581,8 @@ s32 func_006E8(SifCmdData *data)
     }
     packet->psize = 0;
     src = (u32 *)packet;
-    for (dst = buf, cid = (cid + 3) / 4, i = 0; i < cid; i++)
-        *dst++ = *src++;
+    for (cid = (cid + 3) / 4, i = 0; i < cid; i++)
+        buf[i] = *src++;
     sceSifSetDChain();
     packet = (SifCmdHeader *)buf;
     if (packet->cid < 0) {
@@ -782,8 +790,15 @@ u32 func_00CC8(SifRpcRendPkt *packet)
    read again from the packet, give the same 3 words. Tried: rec_id in a u32 or s32 local
    of its own (declared before or after the others), in clock.lo, in a second pointer
    local, rend set to the packet viewed as a reply packet (all 53); the arms in the other
-   order (53); earlier: a ?: expression. The cast is odd; it is kept because it is what
-   gives retail's layout (to be ruled on). */
+   order (53); earlier: a ?: expression. The cast was accepted as plausible source by
+   the orchestrator (27 December, seventy-second pass; the owner may overrule): rec_id
+   carries the address of the receiving record as an integer, and casting it back to a
+   pointer is what that field is for.
+   Seventy-second pass, still 3 words: rec_id read straight from the packet at both uses
+   (53, 4 bytes long: rpc's copy to a0 moves to the top and rec_id takes a1), the same in
+   a block-local or assignment-in-test `id` (53); the handler's arguments received as
+   `void *` and copied to typed locals (packet only: 55 read straight, 4 with the cast
+   form; rpc only: 53 either way; both: 55, 4). */
 void func_00D18(SifRpcOtherDataPkt *packet, SifRpcData *rpc)
 {
     SifRpcRendPkt *rend;

@@ -12917,11 +12917,20 @@ void func_16460(StreamChan *channel, s32 all)
    own, each passed by address to func_10350 (retail addresses each from sp, never from a
    shared base; the bytes cannot tell this from an array the compiler did not cse); the
    group goes to func_18A58 uncast (retail passes the word as it is); the two-part
-   queueing jumps to the one-part queueing's unlock and return. Left: in each voice-bit
-   update retail copies the quotient (move) and sets the voice-mask base after the
-   remainder; tried a voice variable, the quotient in a variable with v - q * 24 or v % 24,
-   v - v / 24 * 24 (229 or 230), and the bit in a variable first (226, not kept).
-   [not matched: size 1892 (retail 1904), 229 words differ] */
+   queueing jumps to the one-part queueing's unlock and return. Seventieth pass (229 -> 23
+   words, now retail's size): each voice-bit update computes the voice's number (the
+   remainder) before its core (the quotient), in two locals of their own; with the
+   quotient first ProDG computes it straight into the core's register, where retail
+   computes it into a temporary, copies it (move) and reuses the temporary for the
+   remainder. The bytes cannot tell these locals from a macro with temporaries of its own
+   (same 23 words). Left: register choice only (retail's sign temporary is v1 and the
+   number a2 where this gives a0; in the third update the core's copy goes to v1, here
+   a0; in the second the voice is loaded into a0, here a2). Tried for it: the locals
+   declared first and assigned after, at function scope (26), the store written as
+   `x = x | bit`, the bit in a variable (35), the quotient left in the index, the number
+   as u32 (23 each) or u8 (192), a voice-mask pointer local set before the updates (237,
+   245); with the quotient first, an inline function or a macro (229 or 230).
+   [not matched: 23 words differ] */
 u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 length2, s32 volume, s32 pan,
                              s32 group, u32 queue_to, s32 channel_number, s32 flags)
 {
@@ -13049,7 +13058,11 @@ retry:
     handler->unk17 = group;
     handler->voices[0] = 0;
     handler->voices[1] = 0;
-    handler->voices[CHAN_VOICE(chan0) / 24] |= 1 << (CHAN_VOICE(chan0) % 24);
+    {
+        s32 number = CHAN_VOICE(chan0) % 24;
+        s32 core = CHAN_VOICE(chan0) / 24;
+        handler->voices[core] |= 1 << number;
+    }
     if ((flags & 0x20) && location2 == 0) {
         if (*(s32 *)(raw + 0x38) != -1)
             printf("WOW! doubling voice is allocated 1!\n");
@@ -13058,7 +13071,11 @@ retry:
         if (*(s32 *)(raw + 0x38) != -1) {
             D_2535C[*(s32 *)(raw + 0x38)].unk08 = 4;
             D_2535C[*(s32 *)(raw + 0x38)].unk0c = (s32)handler;
-            handler->voices[*(s32 *)(raw + 0x38) / 24] |= 1 << (*(s32 *)(raw + 0x38) % 24);
+            {
+                s32 number = *(s32 *)(raw + 0x38) % 24;
+                s32 core = *(s32 *)(raw + 0x38) / 24;
+                handler->voices[core] |= 1 << number;
+            }
         }
         snd989_export74();
     } else if (*(s32 *)(raw + 0x38) != -1) {
@@ -13074,7 +13091,11 @@ retry:
     for (i = 0; i < 16; i++)
         raw[0x3C + i] = 0x7F;
     if (location2 != 0) {
-        handler->voices[CHAN_VOICE(chan1) / 24] |= 1 << (CHAN_VOICE(chan1) % 24);
+        {
+            s32 number = CHAN_VOICE(chan1) % 24;
+            s32 core = CHAN_VOICE(chan1) / 24;
+            handler->voices[core] |= 1 << number;
+        }
         *(s32 *)(raw + 0x34) += 1;
     }
     kind = flags & 0x1F800;

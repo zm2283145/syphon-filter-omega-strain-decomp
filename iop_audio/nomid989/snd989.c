@@ -2539,6 +2539,7 @@ typedef struct {
     s16 cycle_skip;                /* 0x54 */
     s16 unk56;
     SoundBlockData *block;         /* 0x58 */
+    Lfo lfo[4];                    /* 0x5c: the four LFOs */
 } BlockSoundHandler;
 
 void grain07_PLUGIN_MESSAGE(BlockSoundHandler *handler, SoundEffect *effect, Grain *grain)
@@ -4259,7 +4260,7 @@ void func_0F380(TreeBlock *block)
 /* @0x2b24 func_02B24: advance an LFO by `ticks` and return its new level. */
 extern s32 (*D_1D7F8[])();         /* the wave functions, by LFO type */
 
-s32 func_02B24(Lfo *lfo, s32 ticks)
+inline s32 func_02B24(Lfo *lfo, s32 ticks)
 {
     s32 step = lfo->phase >> 16;
     s32 level;
@@ -10437,7 +10438,7 @@ void func_1A560(s32 volume, s32 pan, s32 tone_volume, s32 tone_pan, s32 master_v
    frame), and retail forms the offset of the matching buffer as (0 or 1) * 0x2c in the same
    way as here. 7 shapes tried (offset as a byte count, as an array index, as ?:).
    [not matched: size 780 (retail 812), 192 words differ] */
-typedef struct { s32 flags; u8 *data; u8 unk08[8]; u8 *stream; s32 last; s32 end; u8 unk1c[0x0C]; u8 *saved; } EdgeBuffer;
+typedef struct { s32 flags; u8 *data; s32 spu_address; s32 unk0c; u8 *stream; s32 last; s32 end; u8 unk1c[0x0C]; u8 *saved; } EdgeBuffer;
 
 static __inline__ void restore_edges(u8 *data, u8 *saved, s32 count_size, s32 end)
 {
@@ -11666,20 +11667,19 @@ void snd989_export54(u32 handle, s32 volume, s32 pan)
    means copies started through other sounds count against the instance limit. A sound with
    flag 2 first stops its playing copies. A handler is claimed (func_0D968), filled in, its
    four LFOs cleared, and grains are run until one sets a delay. Returns the new handle, or 0
-   if the sound does not exist, has no grains, may not play, or finished at once.
-   [not matched: size 936 (retail 984), 205 words differ] */
-u32 func_03FA8(Bank *bank, s16 index, s16 volume, s16 pan, PlayParams *params)
+   if the sound does not exist, has no grains, may not play, or finished at once. */
+u32 func_03FA8(Bank *bank, s32 index, s16 volume, s16 pan, PlayParams *params)
 {
     BlockSoundHeader *sound;
     SoundHandler *handler;
     BlockSoundHandler *block;
     u8 *raw;
-    s32 scale = 0x400;
-    s32 pan_now = -1;
-    s32 pitch = 0;
-    s32 bend = 0;
+    s32 scale;
+    s32 pan_now;
+    s32 pitch;
+    s32 bend;
     s32 level;
-    s32 result = 0;
+    s32 result;
     s32 i;
 
     if (index < 0 || index >= bank->block_sounds)
@@ -11692,12 +11692,17 @@ u32 func_03FA8(Bank *bank, s16 index, s16 volume, s16 pan, PlayParams *params)
         volume = sound->volume;
     if (pan == -1)
         pan = sound->pan;
+    scale = 0x400;
     if (params->unk28 & 4)
         scale = params->unk08;
+    pan_now = -1;
     if (params->unk28 & 8)
         pan_now = params->unk0c;
-    if (params->unk28 & 0x10)
+    if (!(params->unk28 & 0x10))
+        pitch = 0;
+    else
         pitch = params->unk20;
+    bend = 0;
     if (params->unk28 & 0x20)
         bend = params->unk22;
     if (scale == 0x7FFFFFFF)
@@ -11710,78 +11715,81 @@ u32 func_03FA8(Bank *bank, s16 index, s16 volume, s16 pan, PlayParams *params)
     if (*(u16 *)((u8 *)sound + 6) & 2)
         func_0E5D4(sound, 0, 1);
     snd_LockMasterTick(0x1A);
-    handler = func_0D968(sound, (s16)scale, ((u32)params->unk28 >> 31) ^ 1);
-    if (handler == 0) {
+    handler = func_0D968(sound, scale, ((u32)params->unk28 >> 31) ^ 1);
+    if (handler != 0) {
+        block = (BlockSoundHandler *)handler;
+        raw = (u8 *)handler;
+        handler->sound = sound;
+        *(void **)(raw + 0x120) = sound;
+        *(s32 *)(raw + 0x11C) = snd989_export70();
+        func_023E8(handler);
+        *(s32 *)(raw + 0x08) = 0;
+        *(s16 *)(raw + 0x0C) = volume;
+        *(s16 *)(raw + 0x0E) = pan;
+        *(s16 *)(raw + 0x10) = level;
+        *(s16 *)(raw + 0x12) = pan_now;
+        *(s16 *)(raw + 0x14) = pitch;
+        handler->flags16 = 0;
+        handler->unk17 = sound->unk01;
+        handler->voices[0] = 0;
+        handler->voices[1] = 0;
+        handler->unk34 = 60;
+        handler->unk35 = 0;
+        handler->unk36 = bend;
+        *(s16 *)(raw + 0x38) = 0;
+        *(s16 *)(raw + 0x3A) = scale;
+        *(s16 *)(raw + 0x3C) = 0;
+        *(s16 *)(raw + 0x3E) = pan_now;
+        *(s16 *)(raw + 0x40) = 0;
+        handler->unk42 = bend;
+        handler->unk44 = 0;
+        handler->unk46 = pitch;
+        block->delay = ((GrainEntry *)((BlockSound *)sound)->grains)->delay;
+        block->next_grain = 0;
+        if (params->unk28 & 0x40) {
+            block->registers[0] = ((s8 *)&params->unk24)[0];
+            block->registers[1] = ((s8 *)&params->unk24)[1];
+            block->registers[2] = ((s8 *)&params->unk24)[2];
+            block->registers[3] = ((s8 *)&params->unk24)[3];
+        } else {
+            block->registers[0] = 0;
+            block->registers[1] = 0;
+            block->registers[2] = 0;
+            block->registers[3] = 0;
+        }
+        block->cycle_on = 0;
+        block->cycle_count = 0;
+        block->cycle_skip = 0;
+        block->block = (SoundBlockData *)bank;
+        for (i = 0; i < 4; i++) {
+            block->lfo[i].type = 0;
+            block->lfo[i].phase = 0;
+            block->lfo[i].target = 0;
+            block->lfo[i].flags4 = 0;
+            block->lfo[i].flags5 = 0;
+            block->lfo[i].owner = (s32 *)handler;
+        }
+        result = 0;
+        if (block->next_grain != -1 && block->delay == 0) {
+            do {
+                result = func_06214(block);
+                if (result != 0)
+                    break;
+            } while (block->next_grain != -1 && block->delay == 0);
+        }
+        func_0D9DC(handler);
+        if (result != 0 || (block->delay == 0 && handler->voices[0] == 0 && handler->voices[1] == 0
+                            && handler->first_child == 0)) {
+            snd_StopHandler(handler, 1, 0, 0);
+            handler = 0;
+        }
+    }
+    if (handler != 0) {
         snd_UnlockMasterTick();
-        return 0;
-    }
-    block = (BlockSoundHandler *)handler;
-    raw = (u8 *)handler;
-    handler->sound = sound;
-    *(void **)(raw + 0x120) = sound;
-    *(s32 *)(raw + 0x11C) = snd989_export70();
-    func_023E8(handler);
-    *(s32 *)(raw + 0x08) = 0;
-    *(s16 *)(raw + 0x0C) = volume;
-    *(s16 *)(raw + 0x0E) = pan;
-    *(s16 *)(raw + 0x10) = level;
-    *(s16 *)(raw + 0x12) = pan_now;
-    handler->flags16 = 0;
-    *(s16 *)(raw + 0x14) = pitch;
-    handler->voices[0] = 0;
-    handler->voices[1] = 0;
-    handler->unk34 = 60;
-    handler->unk35 = 0;
-    handler->unk36 = bend;
-    *(s16 *)(raw + 0x38) = 0;
-    *(s16 *)(raw + 0x3A) = scale;
-    *(s16 *)(raw + 0x3C) = 0;
-    *(s16 *)(raw + 0x3E) = pan_now;
-    *(s16 *)(raw + 0x40) = 0;
-    handler->unk42 = bend;
-    handler->unk44 = 0;
-    handler->unk46 = pitch;
-    handler->unk17 = sound->unk01;
-    block->next_grain = 0;
-    block->delay = ((GrainEntry *)((BlockSound *)sound)->grains)->delay;
-    if (params->unk28 & 0x40) {
-        block->registers[0] = ((s8 *)&params->unk24)[0];
-        block->registers[1] = ((s8 *)&params->unk24)[1];
-        block->registers[2] = ((s8 *)&params->unk24)[2];
-        block->registers[3] = ((s8 *)&params->unk24)[3];
-    } else {
-        block->registers[0] = 0;
-        block->registers[1] = 0;
-        block->registers[2] = 0;
-        block->registers[3] = 0;
-    }
-    block->cycle_on = 0;
-    block->cycle_count = 0;
-    block->cycle_skip = 0;
-    block->block = (SoundBlockData *)bank;
-    for (i = 0; i < 4; i++) {
-        Lfo *lfo = (Lfo *)(raw + 0x5C + i * 0x30);
-        lfo->type = 0;
-        lfo->phase = 0;
-        lfo->target = 0;
-        lfo->flags4 = 0;
-        lfo->flags5 = 0;
-        lfo->owner = (s32 *)handler;
-    }
-    while (block->next_grain != -1 && block->delay == 0) {
-        result = func_06214(block);
-        if (result != 0)
-            break;
-    }
-    func_0D9DC(handler);
-    if (result != 0 || (block->delay == 0 && handler->voices[0] == 0 && handler->voices[1] == 0
-                        && handler->first_child == 0)) {
-        snd_StopHandler(handler, 1, 0, 0);
-        snd_UnlockMasterTick();
-        return 0;
+        return handler->handle;
     }
     snd_UnlockMasterTick();
-    return handler->handle;
+    return 0;
 }
 
 /* @0x16068 func_16068: an SPU transfer on `core` has finished. With saved edge bytes to put
@@ -11796,72 +11804,92 @@ u32 func_03FA8(Bank *bank, s16 index, s16 volume, s16 pan, PlayParams *params)
      goes back on the read queue (func_16E44; the sound gets error flag 4 if that fails),
      carrying flag 0x40 if it had flag 0x20;
    - if this was the stream's last buffer the stream gets flag 0x40.
-   The core is then free: both threads are signalled.
-   [not matched: size 992 (retail 1016), 218 words differ] */
+   The core is then free: both threads are signalled. The flag bits are taken into variables
+   of their own before the flag word is cut down to 0xF00, and TRANSFERS[core] is read again
+   at every use (retail reloads it after each call and store). Left: retail forms the channel buffer's SPU address as
+   (channel + 0x18) + which * 0x2C, this compiler as (channel + which * 0x2C) + 0x10 with
+   offset 8 (three forms that spell the sum out tried: 157 words); and the address of
+   TRANSFERS is formed one store earlier in the prologue.
+   [not matched: 8 words differ] */
 void func_16068(s32 core)
 {
-    Transfer *transfer = TRANSFERS[core];
     u8 *stream;
     u8 *handler;
     s32 flags;
+    s32 start;
+    s32 start_head;
+    s32 no_loop;
+    s32 requeue_mark;
     s32 last;
     s32 state;
     s32 nested;
+    s32 extra;
+    Transfer *transfer;
+    s32 vcore;
+    s32 number;
+    s32 id;
 
-    if (transfer == 0) {
+    if (TRANSFERS[core] == 0) {
         spu_dma_in_use[core] = 0;
         return;
     }
-    if (*(s32 *)transfer->stream & 0x800)
-        func_15D3C(transfer);
+    if (*(s32 *)TRANSFERS[core]->stream & 0x800)
+        func_15D3C(TRANSFERS[core]);
     transfer = TRANSFERS[core];
     flags = transfer->flags;
+    no_loop = flags & 1;
+    start = flags & 4;
+    start_head = flags & 0x1000;
+    requeue_mark = flags & 0x20;
     transfer->flags = flags & 0xF00;
     stream = (u8 *)TRANSFERS[core]->stream;
     last = *(s32 *)((u8 *)transfer + 0x14);
-    handler = *(u8 **)(stream + 0xD0);
-    if (!(*(s32 *)stream & 1) && !(handler[0x16] & 4)) {
-        if (flags & 4) {
-            handler[0x16] |= 8;
-            func_16460(TRANSFERS[core]->stream, 1);
-        } else if (flags & 0x1000) {
-            handler[0x16] |= 8;
-            func_16460(*(void **)(*(u8 **)((u8 *)TRANSFERS[core]->stream + 0xD0) + 4), 1);
-        } else if (!(flags & 1)) {
-            s32 extra = *(s32 *)(handler + 0x38);
+    if (!(*(s32 *)stream & 1)) {
+        handler = *(u8 **)(stream + 0xD0);
+        if (!(handler[0x16] & 4)) {
+            if (start) {
+                handler[0x16] |= 8;
+                func_16460(TRANSFERS[core]->stream, 1);
+            } else if (start_head) {
+                handler[0x16] |= 8;
+                func_16460(*(void **)(*(u8 **)((u8 *)TRANSFERS[core]->stream + 0xD0) + 4), 1);
+            } else if (!no_loop) {
+                extra = *(s32 *)(handler + 0x38);
+                nested = CpuSuspendIntr(&state);
+                if (TRANSFERS[core]->flags & 0x100) {
+                    u8 *channel = (u8 *)TRANSFERS[core]->stream;
+                    s32 which = (u8 *)TRANSFERS[core] != channel + 0x10;
 
-            transfer = TRANSFERS[core];
-            nested = CpuSuspendIntr(&state);
-            if (transfer->flags & 0x100) {
-                u8 *channel = (u8 *)transfer->stream;
-                s32 which = ((u8 *)transfer != channel + 0x10) ? 0x2C : 0;
-
-                for (; channel != 0; channel = *(u8 **)(channel + 0xC8)) {
-                    s32 voice = CH32(channel, 0x7C);
-                    s32 id = ((voice / 24) | ((voice % 24) * 2) | 0x2140) & 0xFFFF;
-                    sceSdSetAddr(id, CH32(channel, 0x18 + which));
-                    sceSdSetAddr(id, CH32(channel, 0x18 + which));
+                    for (; channel != 0; channel = *(u8 **)(channel + 0xC8)) {
+                        vcore = CH32(channel, 0x7C) / 24;
+                        number = CH32(channel, 0x7C) % 24;
+                        id = (vcore | (number * 2) | 0x2140) & 0xFFFF;
+                        sceSdSetAddr(id, ((EdgeBuffer *)(channel + 0x10))[which].spu_address);
+                        sceSdSetAddr(id, ((EdgeBuffer *)(channel + 0x10))[which].spu_address);
+                    }
+                } else {
+                    if (extra != -1) {
+                        vcore = extra / 24;
+                        number = extra % 24;
+                        sceSdSetAddr(vcore | (number * 2) | 0x2140, TRANSFERS[core]->spu_address);
+                    }
+                    vcore = CH32(TRANSFERS[core]->stream, 0x7C) / 24;
+                    number = CH32(TRANSFERS[core]->stream, 0x7C) % 24;
+                    sceSdSetAddr(vcore | (number * 2) | 0x2140, TRANSFERS[core]->spu_address);
                 }
-            } else {
-                s32 voice;
-                if (extra != -1)
-                    sceSdSetAddr((extra / 24) | ((extra % 24) * 2) | 0x2140, transfer->spu_address);
-                transfer = TRANSFERS[core];
-                voice = CH32(transfer->stream, 0x7C);
-                sceSdSetAddr((voice / 24) | ((voice % 24) * 2) | 0x2140, transfer->spu_address);
+                if (nested == 0)
+                    CpuResumeIntr(state);
             }
-            if (nested == 0)
-                CpuResumeIntr(state);
+            if ((*(s32 *)TRANSFERS[core]->stream & 0x1A)
+                && (*(s32 *)TRANSFERS[core]->stream & 0x420) != 0x20) {
+                if (requeue_mark)
+                    TRANSFERS[core]->flags |= 0x40;
+                if (!(TRANSFERS[core]->flags & 0x800) && func_16E44(TRANSFERS[core]) == 0)
+                    (*(u8 **)((u8 *)TRANSFERS[core]->stream + 0xD0))[0x16] |= 4;
+            }
+            if (last != 0)
+                *(s32 *)TRANSFERS[core]->stream |= 0x40;
         }
-        transfer = TRANSFERS[core];
-        if ((*(s32 *)transfer->stream & 0x1A) && (*(s32 *)transfer->stream & 0x420) != 0x20) {
-            if (flags & 0x20)
-                transfer->flags |= 0x40;
-            if (!(TRANSFERS[core]->flags & 0x800) && func_16E44(TRANSFERS[core]) == 0)
-                (*(u8 **)((u8 *)TRANSFERS[core]->stream + 0xD0))[0x16] |= 4;
-        }
-        if (last != 0)
-            *(s32 *)TRANSFERS[core]->stream |= 0x40;
     }
     TRANSFERS[core] = 0;
     SignalSema(D_1E36C);
@@ -11927,13 +11955,14 @@ void func_18D60(s32 voice, s32 noise)
         CpuResumeIntr(state);
 }
 
-/* @0x254c func_0254C: advance one LFO by two ticks and apply it to what it moves. Retail has
-   func_02B24's body (with ticks = 2) written out in every case; here it is a call. Targets:
+/* @0x254c func_0254C: advance one LFO by two ticks and apply it to what it moves. func_02B24 is
+   declared inline, so its body (with ticks = 2) is expanded in every case, as in retail. Targets:
    1 = volume offset (+0x38 of the owner; the wave only lowers it), 2 = pan offset (+0x3c),
    3 = pitch modifier part (+0x44), 4 = pitch bend part (+0x40), 5 = the rate of another LFO
    of the same sound (number in byte 3), 6 = the depth of another LFO. Returns 1 if volume or
-   pan changed, 2 if pitch changed, else 0; the caller then updates the voices.
-   [not matched: size 516 (retail 1120), 110 words differ] */
+   pan changed, 2 if pitch changed, else 0; the caller then updates the voices. Left: in cases 5 and 6 the base value and the depth sit in
+   each other's registers (retail loads the other LFO's word into a0 / v0 first).
+   [not matched: 16 words differ] */
 s32 func_0254C(Lfo *lfo)
 {
     u8 *owner = (u8 *)lfo->owner;
@@ -11945,7 +11974,8 @@ s32 func_0254C(Lfo *lfo)
     switch (lfo->target) {
     case 1:
         level = func_02B24(lfo, 2);
-        value = (lfo->range * (level - 0x7FFF)) >> 16;
+        level -= 0x7FFF;
+        value = (lfo->range * level) >> 16;
         if (*(s16 *)(owner + 0x38) != value) {
             *(s16 *)(owner + 0x38) = value;
             changed = 1;
@@ -11978,14 +12008,16 @@ s32 func_0254C(Lfo *lfo)
     case 5:
         other = (Lfo *)(owner + 0x5C + lfo->unk03 * 0x30);
         level = func_02B24(lfo, 2);
-        value = *(s32 *)other->unk14;              /* the other LFO's base rate */
-        other->rate = value + (((s32)((((u32)((value >> 8) * lfo->depth)) >> 10) * level) >> 15) << 8);
+        /* the other LFO's base rate, read again for the sum */
+        other->rate = *(u32 *)other->unk14
+                      + (((s32)(((lfo->depth * (*(u32 *)other->unk14 >> 8)) >> 10) * level) >> 15) << 8);
         break;
     case 6:
         other = (Lfo *)(owner + 0x5C + lfo->unk03 * 0x30);
         level = func_02B24(lfo, 2);
-        value = *(s32 *)other->unk08;              /* the other LFO's base depth */
-        other->depth = (u16)value + ((s32)((((u32)(value * lfo->depth)) >> 10) * level) >> 15);
+        /* the other LFO's base depth, read as a word for the product and as 16 bits for the sum */
+        other->depth = *(u16 *)other->unk08
+                       + ((s32)((((u32)(*(s32 *)other->unk08 * lfo->depth)) >> 10) * level) >> 15);
         func_02A48(other);
         break;
     }
@@ -12156,16 +12188,20 @@ s32 func_13964(s32 offset, u32 size, s32 sectors, s32 source)
    is loaded with func_09180 and stored in front of the bank (flag 8). Returns the bank or 0.
    Errors: 0xe short read, 0x54 bad type (load_error 0x107), 0xf / 0x10 no memory (0x102),
    0x11 short bank read, 0x71 block bank older than version 2, 0x12 SPU send failed, 0x13
-   embedded block failed.
-   [not matched: size 1244 (retail 1256), 304 words differ] */
+   embedded block failed. The header is read through a pointer to it; a header of the wrong
+   type falls through to the final `return bank` with bank still 0. Left: retail fills the delay slot of the data-size test
+   with the seek's `move a1,zero` and sets the piece count after it; here the two are in the
+   other order.
+   [not matched: 2 words differ] */
 s32 func_084F0(s32 spu_address, s32 spu_size)
 {
     BankFile file;
+    BankFile *header;
     s32 *memory;
-    Bank *bank;
+    Bank *bank = 0;
     s32 *words;
     s32 buffer = 0;
-    s32 piece;
+    u32 piece;
     s32 size;
     s32 pieces;
     s32 sent;
@@ -12177,105 +12213,106 @@ s32 func_084F0(s32 spu_address, s32 spu_size)
         func_020E8(0xE, load_error, 0, 0, 0);
         return 0;
     }
-    if (file.type != 1 && file.type != 3) {
-        func_020E8(0x54, &file, D_1D954, D_1D998, 0);
-        D_1D998 = -1;
-        load_error = 0x107;
-        return 0;
-    }
-    size = file.bank_size;
-    if (file.version >= 3)
-        size += 4;
-    memory = (s32 *)D_1D980(size, 1, 0);
-    if (memory == 0) {
-        func_020E8(0xF, size, 0, 0, 0);
-        load_error = 0x102;
-        return 0;
-    }
-    bank = (Bank *)memory;
-    if (file.version == 3)
-        bank = (Bank *)(memory + 1);
-    words = (s32 *)bank;
-    if (file.data_size != 0) {
-        buffer = D_1D980(file.data_size, 8, &piece);
-        if (file.data_size < piece)
-            piece = file.data_size;
-        if (buffer == 0) {
-            func_020E8(0x10, 0, 0, 0, 0);
-            D_1D984(memory);
+    header = &file;
+    if (header->type == 1 || header->type == 3) {
+        size = header->bank_size;
+        if (header->version >= 3)
+            size += 4;
+        memory = (s32 *)D_1D980(size, 1, 0);
+        if (memory == 0) {
+            func_020E8(0xF, size, 0, 0, 0);
             load_error = 0x102;
             return 0;
         }
-    }
-    func_07B64(file.bank_offset, 0);
-    if (func_07EB4(bank, file.bank_size) != file.bank_size) {
-        D_1D998 = 0;
-        func_020E8(0x11, load_error, 0, 0, 0);
-        D_1D984(memory);
-        D_1D984(buffer);
-        return 0;
-    }
-    if (bank->magic == 0x6B6C4253 && (u32)words[1] < 2) {
-        func_020E8(0x71, 0, 0, 0, 0);
-        D_1D984(memory);
-        D_1D984(buffer);
-        return 0;
-    }
-    if (file.data_size != 0) {
-        pieces = 0;
-        sent = 0;
-        func_07B64(file.data_offset, 0);
-        while (file.data_size != 0) {
-            got = func_07EB4(buffer, piece);
-            if (got != piece) {
-                D_1D998 = 0;
-                func_020E8(0xE, load_error, 0, 0, 0);
+        bank = (Bank *)memory;
+        if (header->version == 3)
+            bank = (Bank *)(memory + 1);
+        words = (s32 *)bank;
+        if (header->data_size != 0) {
+            buffer = D_1D980(header->data_size, 8, &piece);
+            if (piece > header->data_size)
+                piece = header->data_size;
+            if (buffer == 0) {
+                func_020E8(0x10, 0, 0, 0, 0);
                 D_1D984(memory);
-                D_1D984(buffer);
+                load_error = 0x102;
                 return 0;
             }
-            if (pieces == 0)
-                result = func_093AC(bank, buffer, got, 0, 0, spu_address, spu_size, 0);
-            else
-                result = func_093AC(bank, buffer, got, sent, 1, spu_address, spu_size, 0);
-            if (result < 0) {
-                func_020E8(0x12, 0, 0, 0, 0);
-                D_1D984(memory);
-                D_1D984(buffer);
-                return 0;
-            }
-            func_097AC(1);
-            pieces++;
-            sent += piece;
-            file.data_size -= piece;
-            if (file.data_size < piece)
-                piece = file.data_size;
         }
-        func_097E0(bank);
-        D_1D984(buffer);
-    } else {
-        if (bank->magic == 0x32764253) {
-            words[7] += (s32)bank;
-            words[8] += (s32)bank;
-            words[9] += (s32)bank;
-            words[2] |= 1;
-        } else {
-            words[7] += (s32)bank;
-            words[8] += (s32)bank;
-            words[2] |= 1;
-        }
-        func_097E0(bank);
-    }
-    if (file.version == 3) {
-        func_07B64(file.embedded_offset, 0);
-        *memory = func_09180();
-        if (*memory == 0) {
-            func_09A88(bank);
+        func_07B64(header->bank_offset, 0);
+        if (func_07EB4(bank, header->bank_size) != header->bank_size) {
+            D_1D998 = 0;
+            func_020E8(0x11, load_error, 0, 0, 0);
             D_1D984(memory);
-            func_020E8(0x13, 0, 0, 0, 0);
+            D_1D984(buffer);
             return 0;
         }
-        words[2] |= 8;
+        if (bank->magic == 0x6B6C4253 && (u32)words[1] < 2) {
+            func_020E8(0x71, 0, 0, 0, 0);
+            D_1D984(memory);
+            D_1D984(buffer);
+            return 0;
+        }
+        if (header->data_size != 0) {
+            pieces = 0;
+            func_07B64(header->data_offset, 0);
+            sent = 0;
+            while (header->data_size != 0) {
+                got = func_07EB4(buffer, piece);
+                if (got != piece) {
+                    D_1D998 = 0;
+                    func_020E8(0xE, load_error, 0, 0, 0);
+                    D_1D984(memory);
+                    D_1D984(buffer);
+                    return 0;
+                }
+                if (pieces == 0)
+                    result = func_093AC(bank, buffer, got, 0, 0, spu_address, spu_size, 0);
+                else
+                    result = func_093AC(bank, buffer, got, sent, 1, spu_address, spu_size, 0);
+                if (result < 0) {
+                    func_020E8(0x12, 0, 0, 0, 0);
+                    D_1D984(memory);
+                    D_1D984(buffer);
+                    return 0;
+                }
+                func_097AC(1);
+                pieces++;
+                sent += piece;
+                header->data_size -= piece;
+                if (header->data_size < piece)
+                    piece = header->data_size;
+            }
+            func_097E0(bank);
+            D_1D984(buffer);
+        } else {
+            if (bank->magic == 0x32764253) {
+                words[7] += (s32)bank;
+                words[8] += (s32)bank;
+                words[9] += (s32)bank;
+                words[2] |= 1;
+            } else {
+                words[7] += (s32)bank;
+                words[8] += (s32)bank;
+                words[2] |= 1;
+            }
+            func_097E0(bank);
+        }
+        if (header->version == 3) {
+            func_07B64(header->embedded_offset, 0);
+            *memory = func_09180();
+            if (*memory == 0) {
+                func_09A88(bank);
+                D_1D984(memory);
+                func_020E8(0x13, 0, 0, 0, 0);
+                return 0;
+            }
+            words[2] |= 8;
+        }
+    } else {
+        func_020E8(0x54, header, D_1D954, D_1D998, 0);
+        D_1D998 = -1;
+        load_error = 0x107;
     }
     return (s32)bank;
 }
@@ -12392,74 +12429,81 @@ s32 grain01_TONE(BlockSoundHandler *handler, BlockSoundHeader *sound, Grain *gra
      voice's envelope has reached 0. If the voice never gets going within 121 ticks the
      stream is killed (-2).
    The byte count is then updated (func_127E0). Finally a channel waiting to start (flags 6
-   without pause) is marked playing. Returns 0, -1 or -2.
-   [not matched: size 1216 (retail 1308), 280 words differ] */
+   without pause) is marked playing. Returns 0, -1 or -2. The channel's handler pointer
+   (+0xd0) is read again at every use, the voice's core and number are variables kept from
+   the top and set again for the envelope read. */
 s32 func_122C4(StreamChan *channel, s32 *signal)
 {
-    u8 *handler = *(u8 **)((u8 *)channel + 0xD0);
+#define HANDLER (*(u8 **)((u8 *)channel + 0xD0))
     s32 result = 0;
     s32 wake = 0;
     s32 state;
     s32 nested;
+    s32 core;
+    s32 number;
     s32 id;
-    s32 reg;
-    u32 a;
     u32 b;
     u32 c;
     u32 pos;
     s32 which;
-    s32 round;
 
     if ((channel->flags & 0x18) == 8) {
-        id = (CHAN_VOICE(channel) / 24) | ((CHAN_VOICE(channel) % 24) * 2);
-        reg = (id | 0x2240) & 0xFFFF;
-        pos = CHU32(channel, 0x6C);
-        for (round = 0; round < 2; round++) {
+        core = CHAN_VOICE(channel) / 24;
+        number = CHAN_VOICE(channel) % 24;
+        /* Two rounds of three readings, written out. pos takes the first reading; the
+           inner test `pos != b || pos == c` changes nothing (pos ends up equal to b
+           whenever it is reached) but it is what gives retail's branch at 0x12400; the
+           bytes cannot show how it was spelled. */
+        nested = CpuSuspendIntr(&state);
+        pos = sceSdGetAddr(core | (number << 1) | 0x2240);
+        b = sceSdGetAddr(core | (number << 1) | 0x2240);
+        c = sceSdGetAddr(core | (number << 1) | 0x2240);
+        if (nested == 0)
+            CpuResumeIntr(state);
+        if (pos == b || b == c) {
+            if (pos != b || pos == c)
+                pos = b;
+        } else {
             nested = CpuSuspendIntr(&state);
-            a = sceSdGetAddr(reg);
-            b = sceSdGetAddr(reg);
-            c = sceSdGetAddr(reg);
+            pos = sceSdGetAddr(core | (number << 1) | 0x2240);
+            b = sceSdGetAddr(core | (number << 1) | 0x2240);
+            c = sceSdGetAddr(core | (number << 1) | 0x2240);
             if (nested == 0)
                 CpuResumeIntr(state);
-            if (a == b || b == c) {
+            if (pos != b && b != c)
+                pos = CHU32(channel, 0x6C);
+            else if (pos != b || pos == c)
                 pos = b;
-                break;
-            }
         }
         if (CHU32(channel, 0x18) - 1 < pos && pos < CHU32(channel, 0x44)) {
             which = 0;
         } else if (CHU32(channel, 0x44) - 1 < pos && pos < CHU32(channel, 0x44) + (CHU32(channel, 0x0C) >> 1)) {
             which = 1;
-        } else {
-            CH32(channel, 0x74)++;
-            if (CH32(channel, 0x74) >= 9) {
-                func_020E8(0x34, *(s32 *)handler, 0, 0, 0);
-                return -2;
-            }
-            if (CH32(channel, 0xB4) != 0 && CH32(channel, 0x6C) != 0) {
-                func_020E8(0x35, *(s32 *)handler, pos, 0, 0);
-                return -2;
-            }
+        } else if (++CH32(channel, 0x74) >= 9) {
+            func_020E8(0x34, *(s32 *)HANDLER, 0, 0, 0);
+            return -2;
+        } else if (CH32(channel, 0xB4) == 0 || CH32(channel, 0x6C) == 0) {
             pos = CHU32(channel, 0x18);
             which = 0;
+        } else {
+            func_020E8(0x35, *(s32 *)HANDLER, pos, 0, 0);
+            return -2;
         }
         if (channel->flags & 0x200) {
-            s32 extra;
-
             nested = CpuSuspendIntr(&state);
-            sceSdSetAddr(id | 0x2140, CH32(channel, 0x44));
-            extra = *(s32 *)(handler + 0x38);
-            if (extra != -1)
-                sceSdSetAddr((extra / 24) | ((extra % 24) * 2) | 0x2140, CH32(channel, 0x44));
+            sceSdSetAddr(core | (number << 1) | 0x2140, CH32(channel, 0x44));
+            if (*(s32 *)(HANDLER + 0x38) != -1)
+                sceSdSetAddr((*(s32 *)(HANDLER + 0x38) / 24) | ((*(s32 *)(HANDLER + 0x38) % 24) << 1) | 0x2140,
+                             CH32(channel, 0x44));
             channel->flags &= ~0x200;
             if (nested == 0)
                 CpuResumeIntr(state);
         }
         if (!(channel->flags & 0x40)) {
             if (which != CH32(channel, 0x68)) {
-                if (CH32(channel, 0x70) == 0 || (u32)(CH32(channel, 0x70) + 10) < (u32)snd989_export70()) {
+                if (CH32(channel, 0x70) == 0 || (u32)snd989_export70() > (u32)(CH32(channel, 0x70) + 10)) {
                     if ((CH32(channel, 0x10) & 0x300) != 0x100
-                     && func_16DA8((u8 *)channel + 0x10 + CH32(channel, 0x68) * 0x2C) == 0) {
+                     && func_16DA8((u8 *)channel + (0x10 + CH32(channel, 0x68) * 0x2C)) == 0) {
                         result = -2;
                     } else {
                         wake = 1;
@@ -12469,20 +12513,22 @@ s32 func_122C4(StreamChan *channel, s32 *signal)
                 } else {
                     CH32(channel, 0x74)++;
                     if (CH32(channel, 0x74) >= 9) {
-                        func_020E8(0x36, *(s32 *)handler, 0, 0, 0);
+                        func_020E8(0x36, *(s32 *)HANDLER, 0, 0, 0);
                         return -2;
                     }
                 }
             } else if (CH32(channel, 0x6C) != 0 && pos < CHU32(channel, 0x6C) && !(CH32(channel, 0x10) & 0x800)) {
+                func_020E8(0x37, *(s32 *)HANDLER, 0, 0, 0);
                 result = -2;
-                func_020E8(0x37, *(s32 *)handler, 0, 0, 0);
             }
             CHU32(channel, 0x6C) = pos;
         } else {
             if (CHU32(channel, 0xB4) > 0x20) {
                 s32 envelope;
 
-                id = (CHAN_VOICE(channel) / 24) | ((CHAN_VOICE(channel) % 24) * 2);
+                core = CHAN_VOICE(channel) / 24;
+                number = CHAN_VOICE(channel) % 24;
+                id = core | (number << 1);
                 envelope = sceSdGetParam(id | 0x500);
                 pos = sceSdGetAddr(id | 0x2240);
                 if (envelope == 0)
@@ -12499,11 +12545,14 @@ s32 func_122C4(StreamChan *channel, s32 *signal)
         if (result == 0)
             func_127E0(channel, pos);
     }
-    if ((channel->flags & 6) == 6 && !(channel->flags & 0x10))
-        channel->flags = (channel->flags & ~2) | 8;
+    if ((channel->flags & 6) == 6) {
+        if (!(channel->flags & 0x10))
+            channel->flags = (channel->flags & ~2) | 8;
+    }
     if (wake != 0)
         *signal = 1;
     return result;
+#undef HANDLER
 }
 
 /* @0xfc68 snd_InitVAGStreamingEx: set streaming up for `count` stream channels with `size`

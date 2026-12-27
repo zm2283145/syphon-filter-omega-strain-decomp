@@ -659,8 +659,10 @@ int dma_busy(u32 id)
     return sceSifDmaStat(id) >= 0;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-20): 1 words differ; an unverified reading. */
-/* @0x023e0 bind_ee: binds the client for NETCNF's file call-backs to the EE's server 0x80001101
+/* Matched (forty-first network pass; was 1 word): the wait between bind attempts counts down
+ * from 0x10000 (retail loads 0xffff, gcc's i - 1 of the post-decrement test); the reading had
+ * 0xffff, one count short.
+ * @0x023e0 bind_ee: binds the client for NETCNF's file call-backs to the EE's server 0x80001101
  * (the EE side made by sceNetcnfifCreateMc2Thread); waits until the EE has registered it. */
 void bind_ee(void)
 {
@@ -674,16 +676,20 @@ void bind_ee(void)
             ;
         if (ee_client_server != 0)
             break;
-        i = 0xffff;
+        i = 0x10000;
         while (i-- != 0)
             ;
     }
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 46 words differ; an unverified reading (registers:
- * retail keeps strlen(path) without the +1 in s0 and forms the size as s0 + dlen + 0x50, and
- * the second copy's address as (dlen + buffer) + 0x10). Tried: the size as 0x10 + dlen +
- * plen + 0x3f (61), the path length kept without +1 (63), a char pointer to the buffer (57). */
+/* NOT MATCHED (forty-first network pass: 41 words differ; was 46); an unverified reading
+ * (registers: retail keeps strlen(path) without the +1 in s0 and forms the size as s0 + dlen +
+ * 0x50, and the second copy's address as (dlen + buffer) + 0x10, where gcc here reuses the
+ * first copy's buffer + 0x10). Tried: the size as 0x10 + dlen + plen + 0x3f (61), the path
+ * length kept without +1 (63), a char pointer to the buffer (57). Forty-first pass: the size
+ * sum with plen first (plen + dlen + 0x4f) 41, kept; the lengths as chained assignments into
+ * the buffer words 47 (44 with plen first); the raw length with + 0x50 61, with + 1 + ... +
+ * 0x4f 66; the second address as &ee_buffer[4] + dlen 41; through a block-local pointer 55. */
 /* @0x02464 ee_callback_open: NETCNF's open call-back, sent to the EE as RPC function 12
  * (flags, mode, the two string lengths, then the device and path strings); the EE's reply:
  * word 0 the result, word 1 the file size */
@@ -699,14 +705,15 @@ int ee_callback_open(const char *device, const char *path, int flags, int mode, 
     ee_buffer[3] = plen;
     memcpy(&ee_buffer[4], device, dlen);
     memcpy((char *)ee_buffer + dlen + 0x10, path, plen);
-    if (sceSifCallRpc(ee_client, 12, 0, ee_buffer, (dlen + plen + 0x4f) & ~0x3f, ee_buffer, 0x40, 0, 0) < 0)
+    if (sceSifCallRpc(ee_client, 12, 0, ee_buffer, (plen + dlen + 0x4f) & ~0x3f, ee_buffer, 0x40, 0, 0) < 0)
         return -1;
     *filesize = ee_buffer[1];
     return ee_buffer[0];
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 30 words differ; the same register difference as
- * ee_callback_open; an unverified reading. */
+/* NOT MATCHED (forty-first network pass: 24 words differ; was 30): the same register
+ * difference as ee_callback_open; the size sum with plen first, as there (24); an unverified
+ * reading. */
 /* @0x02558 ee_callback_read: NETCNF's read call-back, RPC function 13 (fd, the two string
  * lengths, offset, size, the strings); the EE returns the result in word 0 and the data from
  * word 1 on */
@@ -723,7 +730,7 @@ int ee_callback_read(int fd, const char *device, const char *path, void *buf, in
     ee_buffer[4] = size;
     memcpy(&ee_buffer[5], device, dlen);
     memcpy((char *)ee_buffer + dlen + 0x14, path, plen);
-    if (sceSifCallRpc(ee_client, 13, 0, ee_buffer, (dlen + plen + 0x53) & ~0x3f, ee_buffer, (size + 0x43) & ~0x3f, 0, 0) < 0)
+    if (sceSifCallRpc(ee_client, 13, 0, ee_buffer, (plen + dlen + 0x53) & ~0x3f, ee_buffer, (size + 0x43) & ~0x3f, 0, 0) < 0)
         return -1;
     memcpy(buf, &ee_buffer[1], size);
     return ee_buffer[0];

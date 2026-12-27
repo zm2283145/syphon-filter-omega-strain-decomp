@@ -1,1 +1,1 @@
-linked check NETCNFIF: 24 of 31 functions (7020 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 3604 bytes of retail filler; strings 88 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad
+linked check NETCNFIF: 25 of 31 functions (7152 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 3472 bytes of retail filler; strings 88 ok / 0 bad / 0 not referenced by code; jump tables 0 ok / 0 bad

@@ -696,10 +696,10 @@ int modem_stop(void *priv, int flags)
     return 0;
 }
 
-/* NOT MATCHED: 12 words differ, register allocation only: retail has the packet in s1 and
- * the length in s0, here the other way round (declaration order and both placements of n = 0
- * tried; thirty-fourth pass: a block-local length clamped in place and copied to n 30, len
- * clamped in place 36, "n > len" 12, n preset to len 13).
+/* Matched (forty-first network pass; was 12 words): the zero result is set in an else branch
+ * after the packet test (retail sets it in the test's delay slot). With n = 0 before the test
+ * gcc gave the packet and the length each other's registers; "if (p == NULL) n = 0; else ..."
+ * matches too, so the bytes cannot tell the two spellings apart.
  * @0x018d8 modem_recv: one queued session payload (the rest of a longer one is lost) */
 int modem_recv(void *priv, void *buf, int len)
 {
@@ -710,7 +710,6 @@ int modem_recv(void *priv, void *buf, int len)
 
     GP_ENTER(gp);
     p = sceInetPktDeQ(&rec->rxq);
-    n = 0;
     if (p != NULL) {
         n = p->wp - p->rp;
         if (len < n)
@@ -718,7 +717,8 @@ int modem_recv(void *priv, void *buf, int len)
         bcopy(p->rp, buf, n);
         rec->rx_bytes += n;
         pkt_free_chain(rec->ifp, p);
-    }
+    } else
+        n = 0;
     GP_LEAVE(gp);
     return n;
 }

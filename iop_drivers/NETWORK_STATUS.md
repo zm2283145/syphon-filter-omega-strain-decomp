@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fortieth network pass, `v81.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-first network pass, `v83.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -21,7 +21,7 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
 | DEV9 | dev9 2.05 (0x205) | 48 | 46 (7,008 bytes) | 2 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
-| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 24 (7,020 bytes) | 7 | 0 |
+| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 25 (7,152 bytes) | 6 | 0 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 38 (10,180 bytes) | 8 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
@@ -29,8 +29,22 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | NETCNF | NET_configuration 1.20 (0x114) | 131 | 114 (24,596 bytes) | 15 | 2 (the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
 | INET | INET_service 2.01 (0x201) | 329 | 256 (69,212 bytes) | 40 | 33 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 143 (42,340 bytes) | 15 | 13 (the debug printers' 11, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
-| PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 37 (7,684 bytes) | 4 | 0 |
-| **Total** | | **930** | **785** | **97** | **48** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 38 (7,868 bytes) | 3 | 0 |
+| **Total** | | **930** | **787** | **95** | **48** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Forty-first pass: NETCNFIF 24 -> 25, PPPOE 37 -> 38 (**787 of 930**, `v82.log` at the start =
+`v81.log`'s handed-over counts, final `v83.log`; every module's `.text` identical). Matched:
+PPPOE `modem_recv` (was 12 words) with the other driver agent's hint, **the zero result set
+after the packet test** (in an else branch) instead of before it; NETCNFIF `bind_ee` (was 1
+word): **CORRECTED: its wait between bind attempts counts down from 0x10000, not 0xffff**
+(retail loads 0xffff, gcc's i - 1 of the post-decrement test). Near misses improved (installed,
+not matched): NETCNFIF `ee_callback_open` 46 -> 41 and `ee_callback_read` 30 -> 24 (the RPC
+size sum with the path length first; the twenty-eighth pass's reassociation cause). The
+fortieth pass's cause (a side effect split into its own statement) and the hints were tried
+without gain on PPPOE `start`, `pppoeds_rcv`, `pppoe_control`, INETCTL's three, LIBNETB
+`slot_init`, `async_send_block_thread`, `block_send`, INET `res_strcasecmp`, `tcp_recv`,
+`tcp_usend`, PPP `ser_flush` (see the pass section). The session was cut off once by a server
+restart; the state was checked and found clean before going on.
 
 Fortieth pass: INET 255 -> 256, PPPOE 36 -> 37 (**785 of 930**, `v80.log` at the start = `v79.log`'s
 handed-over counts, final `v81.log`; every module's `.text` identical). Matched: INET
@@ -570,7 +584,9 @@ from the game's EE code in `src/`.
    [matched] With call-backs installed (11), NETCNF's file access goes back to the EE: the IOP
    binds the EE's server 0x80001101 (made by the EE's `sceNetcnfifCreateMc2Thread`) and calls
    12 open / 13 read / 14 close (`ee_callback_close`, matched; the reply word, or -1); the
-   binding loop spins until the EE server exists (`bind_ee`, 1 word off).
+   binding loop spins until the EE server exists (`bind_ee`, **[matched] since the forty-first
+   pass, tag changed from unmatched**; between bind attempts it counts down from 0x10000:
+   CORRECTED from 0xffff, which was one count short; not wire-relevant).
    NETCNFIF's own start [matched]: thread priority 123, stack 0x2000 by default; options
    `thpri=` (9..123), `thstack=` (decimal, "KB" multiplies by 1024), `-help`; a bad option
    prints the usage and the module does not stay resident (returns 1).
@@ -1819,7 +1835,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      (Ethernet padding after it is cut off). PPP protocol 0x0021 (IP) goes **straight to the PPP
      interface's input queue** when the PPP layer's phase (word 0x1e8) is 7, nothing is queued
      for the modem path and the PPP record's word 0x1c is 0; everything else is queued for the
-     PPP layer's receive call (`modem_recv` 0x18d8 [unmatched, registers only]: one frame per
+     PPP layer's receive call (`modem_recv` 0x18d8 [**matched since the forty-first pass, tag
+     changed from unmatched**]: one frame per
      call, cut to the caller's buffer, **the rest of a longer frame is lost**). Sending
      (`modem_send` 0x1990): each frame from the PPP layer becomes one session frame (code 0,
      the session id); **outside the session nothing is sent but the length is still
@@ -3555,6 +3572,74 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Forty-first network pass (2026-12-27, early morning; resumed once after a server restart)
+
+- Start (04:30): rerun of `verify_net.sh` before any change gave the handed-over counts
+  (`v82.log`: 785 of 930, every `.text` identical). The shared `try_match.py` (20 December) and
+  `link_module.py` (21 December, 20:45) are older than this agent's copies (`mk_tools.py`, 21
+  December, 22:37); `iop_audio/DRIVER_DECOMP_STATUS.md` notes no newer tool change: no
+  regeneration. Snapshot `net-20261227-0432.zip` before the first edit. Every WSL job started
+  hidden (`Start-Process -WindowStyle Hidden`), one at a time.
+- Work order item 1 (side effects split into statements; the other agent's hints):
+  - **PPPOE `modem_recv` matched** (was 12): `if (p != NULL) { ... } else n = 0;` (retail sets
+    n's zero in the delay slot of the packet test). `if (p == NULL) n = 0; else ...` matches too
+    (the bytes cannot tell them apart). Also tried: `n = p != NULL ? (min) : 0` with a second
+    test 37, `n = 0; if ((p = sceInetPktDeQ(...)) != NULL)` 33, a block-local length and a
+    ternary min 12, the min as the bcopy argument with the assignment inside it 12.
+  - **NETCNFIF `bind_ee` matched** (was 1): the delay counter starts at 0x10000 (the reading
+    had 0xffff; retail's `li v0,0xffff` is gcc's i - 1 for `while (i-- != 0)`). Also tried
+    with 0xffff: `while (i != 0) i--;` 10, a for loop 10, a do-while 31.
+  - PPPOE `start` (1): the argv increment inside the first strncmp (`*++argv`), the argc
+    decrement as its own statement before `while (argc > 0)`, both together: 1 each (the
+    undo `addiu s2,s2,-4` after the loop stays).
+  - PPPOE `pppoeds_rcv` (334): the six zero initialisations as two chained assignments, after
+    the `end` computation, in reverse order: 334 each.
+  - PPPOE `pppoe_control` (173): the three tag cases (Service-Name, AC-Name, Host-Uniq) through
+    an inline helper, `r = set_tag(...); break;` 196, `return set_tag(...)` 209.
+  - INETCTL `ppp_setup` (39): `m = rec->dial_mem` before the env reads, the two env stores as
+    one chained assignment, `env->mem_base = m = rec->dial_mem`, the allocation inside the
+    test: 39 each. `sceInetCtlSetDialingData` (13): the same three forms 13; `m` first 13;
+    the `dial_pair->ctl` store after the env reads 11 (not kept: retail stores it first, so
+    the form is further from retail's order); four declaration orders of base / ptr / last /
+    m 13 each (retail: last s2, base s3, ptr s4). `load_conf`: not tried (the note's forms).
+  - EZNETCTL: both misses are the `$at` assembler case; skipped as the work order says.
+  - LIBNETB `slot_init` (17): an inline helper for the stores with `return slot_set(s, size -
+    64)`, the size test inside the helper, the helper's result through a local: 17 each.
+    `async_send_block_thread` (13): kind set in the error branch only (three placements) 96.
+    `block_send` (113): both `if ((err = ...) != 0)` tests split into statements 113, flags
+    set after the argument test 131 (also with the splits). The other four (152, 90, 199,
+    166): no side effect inside an expression; not tried.
+  - NETCNFIF `ee_callback_open` 46 -> 41 (installed): the RPC size as `(plen + dlen + 0x4f)`.
+    Also: the lengths as chained assignments into the buffer words 47 (44 with plen first),
+    the path length without + 1 and `+ 0x50` 61, `plen + 1 + dlen + 0x4f` 66, the second
+    copy's address as `&ee_buffer[4] + dlen` 41, a block-local pointer 55, the size as
+    `0x10 + dlen + plen + 0x3f` 61. Left: retail keeps strlen(path) without the + 1 and builds
+    the second address as (dlen + buffer) + 0x10; here buffer + 0x10 is shared with the first
+    copy. `ee_callback_read` 30 -> 24 (installed) with the same sum order.
+  - INET `res_strcasecmp` (11): the increments as statements of their own, three forms: 35,
+    23, 25.
+  - PPP `ser_flush` (3): `n = m->snd_len` as its own statement 3; the clamp written in place
+    (`if (r->count < n) n = r->count;`) 119 (8 bytes short), with both 119.
+- Work order item 2: INET `tcp_recv` (19): the min as a ternary 108; the three counter updates
+  after sb_drop in two other orders 20 and 19. `tcp_usend` (34): the room through a block-local
+  after the error test 34; the error test with ret set inside the if 198.
+  `sceInetControl` (7): nothing new (the fortieth pass found no form left that is not dead
+  code); not tried.
+- Work order item 3 (NETCNF's formatter and keyword writer 0x6f2c, INET's and PPP's debug
+  printers): not started.
+- Every install was linked-checked as the same file first (PPPOE 38 of 41, `.text` identical,
+  strings 35 ok; NETCNFIF 25 of 31 twice, `.text` identical, strings 88 ok) and copied through a
+  temporary name, SHA-256 compared. Final rerun `v83.log`: 787 of 930, every module's `.text`
+  identical.
+- Facts: `modem_recv` (fact on the PPPoE modem path: one frame per call, the rest lost) and
+  `bind_ee` changed from unmatched to matched; `bind_ee`'s delay count corrected (not
+  wire-relevant). No wire fact's content changed.
+
+### Corrections to earlier notes
+
+- NETCNFIF `bind_ee`: the delay between bind attempts counts 0x10000, not 0xffff (the source,
+  the function's note and the fact are corrected).
+
 ## Fortieth network pass (2026-12-27, night)
 
 - Start (03:55): rerun of `verify_net.sh` before any change gave the handed-over counts
@@ -5204,7 +5289,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-0. The fortieth pass's cause where it fits: a value passed to a call computed into a local in
+0. The forty-first pass's cause where it fits: a result or variable set after the test that
+   guards it (in an else branch) rather than before (`modem_recv`); and check each countdown
+   constant against retail's load (`bind_ee`'s 0x10000). Then the fortieth pass's cause where it fits: a value passed to a call computed into a local in
    its own statement, with a counter's increment (`x->count++`) as a statement of its own,
    where retail reads a field through a different pointer than gcc does here; and the earlier
    passes' (a statement at the end of each branch, goto loops where retail loads constants
@@ -5223,14 +5310,31 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 3. PPP: `vj_uncompress` (332: which case's tail gcc cross-jumps with DELTA32's), `vj_compress`
    (430), `dll_input`, `cfg_get`, `ser_flush`, `cfg_set`, `ser_fill`, `dll_tx`, `ppp_bcopy`,
    `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`, `sha1_block` / `des_block`.
-4. DEV9 `smap_init` (260) and `pcic_set_intr` (3); NETCNFIF the two EE call-backs (46 / 30),
+4. DEV9 `smap_init` (260) and `pcic_set_intr` (3); NETCNFIF the two EE call-backs (41 / 24),
    `ifc_init` (7), `add_ns` (10); LIBNETB `ip_cksum` (2), `slot_init` (17),
-   `async_send_block_thread` (13); SMAP `smap_attach` (18); PPPOE's other four (334, 12, 173
+   `async_send_block_thread` (13); SMAP `smap_attach` (18); PPPOE's other three (334, 173
    and 1 words; the notes in `pppoe.c`).
 5. INET's and PPP's debug printers last. INETCTL's and EZNETCTL's `$at` cases and the
    gcc-merged returns (NETCNF `delete_all`, PPPOE / PPP `start`, `sceInetHtons`) stay last.
 
 ## Housekeeping
+
+Forty-first pass: snapshots `net-20261227-0432.zip` (before the first edit),
+`net-20261227-0504.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest (`net-20261227-0350.zip`, `-0353`) removed to keep five. Files
+changed: `iop_drivers/PPPOE/pppoe.c` (installed once: `modem_recv` matched and its note; 38),
+`iop_drivers/NETCNFIF/netcnfif.c` (installed twice: `bind_ee` matched, then the two EE
+call-backs and their notes; 25), this file; none created. Each install was linked-checked as
+the same file in `build/iop_drivers/net/t/p41/<MODULE>/i<n>/` and copied through a temporary
+name, SHA-256 compared (`inst.ps1`). Variants were made on the PC with `mkvar.py` (guarded
+replacements, every replaced text asserted to occur once, LF) and checked with `vt.sh` /
+`jobs.sh` (one hidden WSL job per batch, `go.ps1`) in `t/p41/`. Scratch: logs `v82.log` (first
+rerun) and `v83.log` (final); the working folder `t/p41/` removed at the end; `lkl.sh` runs
+rewrote `t/lk_PPPOE.txt` and `t/lk_NETCNFIF.txt` (scratch); no temporary link folder was made.
+`verify_net.sh` rewrote the `link_result.txt` of every network module (tool output). Read on
+the PC: the network sources, listings and this file; `iop_audio/DRIVER_DECOMP_STATUS.md` (tool
+notes only). Nothing staged to the cloud workspace; Sony's SDK not opened. Nothing downloaded
+or installed on the PC; no git command.
 
 Fortieth pass: snapshots `net-20261227-0356.zip` (before the first edit), `net-20261227-0426.zip`
 (before this file's scripted edit) and a final one (the newest `net-*.zip` by time); the oldest

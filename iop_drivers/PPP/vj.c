@@ -231,8 +231,11 @@ static inline u32 vj_swap32(u32 x)
         } \
     } while (0)
 
-/* NOT MATCHED (thirty-fifth network pass: 338 words differ, same size as retail, 1,864 bytes;
- * thirty-fourth: 1,868 bytes, first written from retail's bytes). The logic and block order
+/* NOT MATCHED (thirty-sixth network pass: 332 words differ, same size as retail, 1,864 bytes;
+ * thirty-fifth: 338; thirty-fourth: 1,868 bytes, first written from retail's bytes). Thirty-sixth
+ * pass: the checksum stored through s->tcp and th set after it (332; the s0 / s1 exchange and
+ * case 0xb's shared tail remain); th set before the checksum but after ip 332; the 0x2f path's
+ * header from ip + hlen 1,860 bytes; cp declared first 1,860 bytes. The logic and block order
  * read as retail's. Differences: retail keeps the TCP header pointer in s0 and cp in s1 (here
  * exchanged, in both paths: declaration orders change nothing; block-local header variables in
  * the 0x2f path 343 words, all four of them block-local 1,860 bytes); the TCP checksum's swap:
@@ -294,13 +297,13 @@ struct pkt *vj_uncompress(struct ppp *ppp, struct pkt *p, u16 proto)
             goto bad;
     }
     s = &ppp->vj_rx[ppp->vj_last_recv];
-    th = s->tcp;
     {
         short x = cp[0] << 8 | cp[1];       /* the TCP checksum (thirty-fifth pass) */
 
-        H16(th, 16) = (x & 0xff) << 8 | (x >> 8 & 0xff);
+        H16(s->tcp, 16) = (x & 0xff) << 8 | (x >> 8 & 0xff);
     }
     cp += 2;
+    th = s->tcp;
     ip = s->ip;
     hlen = (ip[0] & 0xf) << 2;
     thlen = (th[12] >> 4) << 2;

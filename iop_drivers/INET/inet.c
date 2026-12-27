@@ -557,6 +557,122 @@ struct pkt *ether_rcv(struct netif *ifp, struct pkt *p)
 }
 
 
+/* arp_snd belongs to arp.c's object file (0x1108 lies between ether_rcv 0x1004 and
+ * arp_ifdown 0x14dc); moved here from among the ip.c code in the thirty-sixth network
+ * pass, so that its messages pass arp.c's file name and format as retail's do. */
+int is_multicast(struct netif *ifp, u32 addr);
+
+/* Matched (thirty-sixth network pass), after the move into the arp.c part. Shapes the bytes
+ * decided: the "no ops" error frees p and returns on its own (with a goto to the shared drop
+ * label gcc gives p and bc each other's registers, s7 / s6 for retail's s6 / s7; the "no space"
+ * error after inet_alloc written the same way is exact too, the one after pkt_alloc is not), and
+ * the queued packet stored as hdr first, then p when there is no header buffer (an if / else
+ * adds a jump: 63 words). gcc merges the early free with the drop label's, so the bytes cannot
+ * show which errors had their own free. Not exact: the declaration and initialisation orders
+ * (16-122 words), the header link stores reordered (19-98), the send test's order (18), the
+ * send written with two calls or through p (33-87), an unsigned bc, ip not kept (16). */
+/* @0x01108 arp_snd: sends an IP packet (p->rp = IP header) on an Ethernet interface. The
+ * 14-byte header goes in front of the packet when it has room (flag 0x400 in field0c), else
+ * into a buffer of its own chained in front. Destination MAC: for a multicast address
+ * 01:00:5e + the low 23 bits of the group; for a broadcast address (is_broadcast)
+ * ff:ff:ff:ff:ff:ff; otherwise, off the subnet, the gateway of the matching route (when the
+ * route lookup gives 0 or -1 the address itself is used), then the ARP cache: a resolved
+ * entry gives its MAC; an unresolved one queues the packet (the first queued packet sends
+ * the first request and starts the 1 s retry timer). Source MAC = the interface's; type
+ * 0x0800. Frames-sent counter ether_tx_count. */
+void arp_snd(struct netif *ifp, struct pkt *p)
+{
+    u32 dst, my_ip, mask, gw;
+    struct pkt *hdr;
+    struct ether_header *eh;
+    struct arp_entry *e = 0;
+    struct pktq *q, *last;
+    int bc = 0;
+    int mc;
+    u8 *ip;
+
+    if (ifp == 0) {
+        ERR(334, "arp_snd - no ops");
+        pkt_free(p);
+        return;
+    }
+    ip = p->rp;
+    my_ip = ifp->ip_addr;
+    mask = ifp->netmask;
+    dst = ((u16 *)ip)[8] | (((u16 *)ip)[9] << 16);
+    dst = swap32(dst);
+    if (p->field0c & 0x400) {
+        hdr = 0;
+        p->rp -= sizeof(struct ether_header);
+        eh = (struct ether_header *)p->rp;
+    } else {
+        hdr = pkt_alloc(0, sizeof(struct ether_header));
+        if (hdr == 0) {
+            ERR(347, "arp_snd - no space");
+            goto drop;
+        }
+        eh = (struct ether_header *)hdr->wp;
+    }
+    ether_tx_count++;
+    mc = is_multicast(ifp, dst);
+    if (mc > 0) {
+        MAC_COPY(eh->dst, ether_ipmcast_addr);
+        ((u8 *)eh->dst)[3] = (dst >> 16) & 0x7f;
+        ((u8 *)eh->dst)[4] = dst >> 8;
+        ((u8 *)eh->dst)[5] = dst;
+    } else {
+        bc = is_broadcast(ifp, dst);
+        if (!bc && (dst & mask) != (my_ip & mask)) {
+            gw = route_lookup(dst);
+            if (gw != 0 && gw != -1)
+                dst = gw;
+        }
+        e = arp_lookup(ifp, dst);
+        if (e == 0) {
+            if (!bc)
+                goto drop;
+            MAC_COPY(eh->dst, arp_bcast_addr);
+        } else if (e->flags & 1)
+            MAC_COPY(eh->dst, e->hw_addr);
+    }
+    MAC_COPY(eh->src, IF_HWADDR(ifp));
+    eh->type = 0x0008;          /* 0x0800 in network order */
+    if (hdr != 0) {
+        hdr->next = p;
+        hdr->wp += sizeof(struct ether_header);
+        p->prev = hdr;
+    }
+    if (bc || mc > 0 || (e->flags & 1)) {
+        netif_output(ifp, hdr != 0 ? hdr : p);
+        return;
+    }
+    q = inet_alloc(sizeof(struct pktq));
+    if (q == 0) {
+        ERR(389, "arp_snd - no space");
+        goto drop;
+    }
+    q->pkt = hdr;
+    if (hdr == 0)
+        q->pkt = p;
+    last = e->queue_tail;
+    q->prev = last;
+    if (last != 0)
+        last->next = q;
+    else
+        e->queue = q;
+    q->next = 0;
+    e->queue_tail = q;
+    if (e->retries == 0) {
+        e->retries = 1;
+        arp_snd_request(ifp, dst);
+        e->timer = timer_start(arp_timeout, e, 1000);
+    }
+    return;
+drop:
+    pkt_free(p);
+}
+
+
 /* @0x00cac arp_init */
 void arp_init(void)
 {
@@ -2372,109 +2488,6 @@ out:
 bad:
     ifp->inet->ip_in_drop++;
     goto out;
-}
-
-/* NOT MATCHED: 63 words differ, register allocation only: retail keeps p in s6 and bc in s7,
- * here they are swapped (orders of declaration and initialisation tried). */
-/* @0x01108 arp_snd: sends an IP packet (p->rp = IP header) on an Ethernet interface. The
- * 14-byte header goes in front of the packet when it has room (flag 0x400 in field0c), else
- * into a buffer of its own chained in front. Destination MAC: for a multicast address
- * 01:00:5e + the low 23 bits of the group; for a broadcast address (is_broadcast)
- * ff:ff:ff:ff:ff:ff; otherwise, off the subnet, the gateway of the matching route (when the
- * route lookup gives 0 or -1 the address itself is used), then the ARP cache: a resolved
- * entry gives its MAC; an unresolved one queues the packet (the first queued packet sends
- * the first request and starts the 1 s retry timer). Source MAC = the interface's; type
- * 0x0800. Frames-sent counter ether_tx_count. */
-void arp_snd(struct netif *ifp, struct pkt *p)
-{
-    u32 dst, my_ip, mask, gw;
-    struct pkt *hdr;
-    struct ether_header *eh;
-    struct arp_entry *e = 0;
-    struct pktq *q, *last;
-    int bc = 0;
-    int mc;
-    u8 *ip;
-
-    if (ifp == 0) {
-        ERR(334, "arp_snd - no ops");
-        goto drop;
-    }
-    ip = p->rp;
-    my_ip = ifp->ip_addr;
-    mask = ifp->netmask;
-    dst = ((u16 *)ip)[8] | (((u16 *)ip)[9] << 16);
-    dst = swap32(dst);
-    if (p->field0c & 0x400) {
-        hdr = 0;
-        p->rp -= sizeof(struct ether_header);
-        eh = (struct ether_header *)p->rp;
-    } else {
-        hdr = pkt_alloc(0, sizeof(struct ether_header));
-        if (hdr == 0) {
-            ERR(347, "arp_snd - no space");
-            goto drop;
-        }
-        eh = (struct ether_header *)hdr->wp;
-    }
-    ether_tx_count++;
-    mc = is_multicast(ifp, dst);
-    if (mc > 0) {
-        MAC_COPY(eh->dst, ether_ipmcast_addr);
-        ((u8 *)eh->dst)[3] = (dst >> 16) & 0x7f;
-        ((u8 *)eh->dst)[4] = dst >> 8;
-        ((u8 *)eh->dst)[5] = dst;
-    } else {
-        bc = is_broadcast(ifp, dst);
-        if (!bc && (dst & mask) != (my_ip & mask)) {
-            gw = route_lookup(dst);
-            if (gw != 0 && gw != -1)
-                dst = gw;
-        }
-        e = arp_lookup(ifp, dst);
-        if (e == 0) {
-            if (!bc)
-                goto drop;
-            MAC_COPY(eh->dst, arp_bcast_addr);
-        } else if (e->flags & 1)
-            MAC_COPY(eh->dst, e->hw_addr);
-    }
-    MAC_COPY(eh->src, IF_HWADDR(ifp));
-    eh->type = 0x0008;          /* 0x0800 in network order */
-    if (hdr != 0) {
-        hdr->next = p;
-        hdr->wp += sizeof(struct ether_header);
-        p->prev = hdr;
-    }
-    if (bc || mc > 0 || (e->flags & 1)) {
-        netif_output(ifp, hdr != 0 ? hdr : p);
-        return;
-    }
-    q = inet_alloc(sizeof(struct pktq));
-    if (q == 0) {
-        ERR(389, "arp_snd - no space");
-        goto drop;
-    }
-    if (hdr != 0)
-        q->pkt = hdr;
-    else
-        q->pkt = p;
-    last = e->queue_tail;
-    q->prev = last;
-    if (last != 0)
-        last->next = q;
-    else
-        e->queue = q;
-    q->next = 0;
-    e->queue_tail = q;
-    if (e->retries == 0) {
-        e->retries = 1;
-        arp_snd_request(ifp, dst);
-        e->timer = timer_start(arp_timeout, e, 1000);
-    }
-    return;
-drop:
-    pkt_free(p);
 }
 
 /* @0x06e70 is_multicast: 1 for a class D address (224.0.0.0/4) on a multicast-capable
@@ -7199,8 +7212,11 @@ int timer_start(void (*fn)(void *), void *arg, int ms)
     return timer_add(fn, arg, ms);
 }
 
-/* NOT MATCHED: 25 words differ, two temporaries only: retail holds the timer in t0 and
- * the next one in a3, gcc here the other way round (logic and block order are retail's).
+/* NOT MATCHED: 23 words differ (thirty-sixth network pass; was 25), two temporaries only:
+ * retail holds the timer in t0 and the next one in a3, gcc here the other way round (logic and
+ * block order are retail's). Thirty-sixth pass: t declared before m gives retail's copy of the
+ * argument before m's address (23); t and m assigned by statements in that order 23, the null
+ * test on id with t assigned after it 66, m assigned after the test 69.
  * Tried (nineteenth pass, 5 forms): next and prev as locals or reloaded, the timer
  * assigned in its declaration or after, declaration orders. Thirty-fourth pass: "p == t" 25,
  * the new-list unlink through p 69 (either compare order), the search loop with a break and
@@ -7209,8 +7225,8 @@ int timer_start(void (*fn)(void *), void *arg, int ms)
  * time to the one after it and the thread is woken. Returns 0 (the caller's new id). */
 int timer_stop(int id)
 {
-    struct timer_mgr *m = &timer_mgr;
     struct timer *t = (struct timer *)id, *p, *prev;
+    struct timer_mgr *m = &timer_mgr;
 
     if (t == 0)
         return 0;

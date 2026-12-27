@@ -46,13 +46,20 @@ void *netcnf_alloc(sceNetCnfEnv_t *e, unsigned int size, int align)
 
 /* @0x041c8 unquote: a "quoted" word decoded into e->dbuf (C escapes, octal, \x, Shift-JIS pairs);
  * an unquoted word is returned as it is, NULL after a syntax error 
- * NOT MATCHED: 908 bytes (retail 912): the loop entry reloads *p where retail compares the
- * byte it already has, and the escape test gets an extra andi; logic read instruction for instruction
+ * NOT MATCHED: 169 words differ (thirty-eighth network pass; was 908 bytes, retail 912, about 210
+ * words): the "invalid extra chars" error printed and returned on its own (not through the
+ * goto to the shared error tail) gives retail's size, and d declared before p retail's
+ * prologue (e->dbuf into s3 before s + 1 into s0). Left: retail's loop entry reads s[1]
+ * and compares it with the register that holds *s (gcc knows it is '"'), then reloads *p
+ * for c; here *p is read through p and c reuses it. Tried this pass: the other three errors
+ * with their own return, alone and all four 908 bytes; the loop test through c 173; the quote
+ * test inside the loop 169; p set after the first test 908 bytes; `*p++ != '"'` 169.
+ * Logic read instruction for instruction.
  */
 u8 *unquote(sceNetCnfEnv_t *e, u8 *s)
 {
-    u8 *p = s + 1;
     u8 *d = e->dbuf;
+    u8 *p = s + 1;
     int c, i;
 
     if (*s != '"')
@@ -120,7 +127,9 @@ u8 *unquote(sceNetCnfEnv_t *e, u8 *s)
     if (p[1] != 0) {
         ERROR_HEAD(e);
         printf("invalid extra chars (%s)", s);
-        goto error;
+        printf("\n");
+        e->syntax_err++;
+        return 0;
     }
     *d = 0;
     return e->dbuf;

@@ -154,10 +154,11 @@ int dns_from_data(sceNetCnfEnv_t *e, sceNetcnfifData_t *d)
     return r;
 }
 
-/* NOT MATCHED (verify_net.sh, 2026-12-22): 62 words differ; an unverified reading (the logic
- * follows retail's branches; block order and registers differ: retail keeps e->ifc in a0 from
- * the first test and jumps to one shared "return 0"). Tried: the root test inverted (72), a
- * label for the shared return (62-75). */
+/* Shape the bytes decided (thirty-eighth network pass; 62 words before): the existing-pair case
+ * leaves through a goto to the function's last statement (`done: return 0;`, the return the
+ * new-pair path ends with), so both share one `move v0,zero`. Not exact: its own return 62, the
+ * pair head read twice without p 61, e->ifc in a local 43 (retail reloads it after the stores
+ * and calls); earlier the root test inverted 72 and a shared-return label elsewhere 62-75. */
 /* @0x01b0c attach_pair: hangs the environment's interface record (type 1) or device record
  * (type 2) on the first pair, making the root and a pair when there are none */
 int attach_pair(sceNetCnfEnv_t *e, int type)
@@ -172,7 +173,7 @@ int attach_pair(sceNetCnfEnv_t *e, int type)
                 p->ifc = e->ifc;
             if (type == 2)
                 e->root->pair_head->dev = e->ifc;
-            return 0;
+            goto done;
         }
     } else {
         if ((e->root = sceNetCnfAllocMem(e, sizeof(sceNetCnfRoot_t), 2)) == 0)
@@ -194,6 +195,7 @@ int attach_pair(sceNetCnfEnv_t *e, int type)
         e->root->pair_head = p;
     p->forw = 0;
     e->root->pair_tail = p;
+done:
     return 0;
 }
 

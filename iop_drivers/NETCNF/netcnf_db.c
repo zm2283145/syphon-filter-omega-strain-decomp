@@ -318,11 +318,11 @@ int get_field(char *dst, char *p, int n)
  * memory card every other file but SYS_NET.ICO (0x8398 bytes), icon.sys (0x3c4 bytes) and
  * BWNETCNF is removed (a wrong-sized icon file too) and missing icon files are copied again; on
  * the hard disk every other file but net.db is removed. -18 when the device reports -5. */
-/* NOT MATCHED: 844 bytes (retail 884): retail merges the removes of the 10-character names, the
- * hard-disk case and the unlisted entry files into the first copy (here into the last), keeps the
- * directory handle in s4 and the constant -5 in s5 (here exchanged), and is 10 words longer.
- * Also tried: each kind's remove followed by continue, the 10-character case as if / else, the
- * declarations in three orders (all 844 bytes). */
+/* Shape the bytes decided (thirty-eighth network pass; 844 bytes before, retail 884): each
+ * failed remove (-5) closes the directory and returns -18 on its own, not through a goto to
+ * the shared fail block (which only the read error, r == -5 after the loop, still reaches).
+ * Not exact: own returns for the two 10-character removes only 56 words, the hard-disk one
+ * only 70, the three memory-card ones 868 bytes, the first or second alone 95-132. */
 int clean_dir(char *path, char *db, char *icon, char *iconsys)
 {
     char dir[256], file[256];
@@ -349,12 +349,12 @@ int clean_dir(char *path, char *db, char *icon, char *iconsys)
                 if (remove_it) {
                     path_join(file, 256, dir, de.name);
                     if (file_remove(file) == -5)
-                        goto fail;
+                        { file_dclose(dd); return -18; }
                 }
             } else {
                 path_join(file, 256, dir, de.name);
                 if (file_remove(file) == -5)
-                    goto fail;
+                    { file_dclose(dd); return -18; }
             }
         } else {
             if (strncmp(path, "mc", 2) == 0) {
@@ -364,24 +364,24 @@ int clean_dir(char *path, char *db, char *icon, char *iconsys)
                     if (st.size == 0x8398)
                         no_icon = 0;
                     else if (file_remove(file) == -5)
-                        goto fail;
+                        { file_dclose(dd); return -18; }
                 } else if (strcmp(de.name, "icon.sys") == 0) {
                     path_join(file, 256, dir, de.name);
                     file_getstat(file, &st);
                     if (st.size == 0x3c4)
                         no_iconsys = 0;
                     else if (file_remove(file) == -5)
-                        goto fail;
+                        { file_dclose(dd); return -18; }
                 } else if (strcmp(de.name, "BWNETCNF") != 0) {
                     path_join(file, 256, dir, de.name);
                     if (file_remove(file) == -5)
-                        goto fail;
+                        { file_dclose(dd); return -18; }
                 }
             }
             if (strncmp(path, "pfs", 3) == 0 && strcmp(de.name, "net.db") != 0) {
                 path_join(file, 256, dir, de.name);
                 if (file_remove(file) == -5)
-                    goto fail;
+                    { file_dclose(dd); return -18; }
             }
         }
     }

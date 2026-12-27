@@ -775,14 +775,20 @@ void dhcp_snd(struct dhcp *d, u32 src, u32 dst, u32 xid, u8 *opts, int len);
 void dhcp_init(struct dhcp *d);
 void dhcp_snd_request(struct dhcp *d, u32 addr, u32 server, u32 xid);
 
-/* NOT MATCHED: 66 words differ, register allocation: retail keeps d a second time in s2 for
- * the resend and &d->rex in s0 (frame 0x30, s0-s3); gcc here folds both into d (frame 0x28).
- * An inlined helper for the resend part and an explicit second pointer were tried. */
+/* NOT MATCHED: 23 words differ (thirty-eighth network pass; was 66): the argument and a local
+ * copy d of it, as retail (the timer's call-back argument is a void *; the copy, not the
+ * type, is what counts: a typed parameter with the copy gives the same 23), keep the
+ * pointer twice (the argument for the first tests and dhcp_init, d for the resend) and r in
+ * a third register, in retail's frame (0x30, s0-s3). Left: retail has the argument in s1 and
+ * r in s0 (here s0 and s1), and reads the count for the delay through r (here through d).
+ * Tried: r declared first from the argument 66, both set by statements 23. Earlier: an
+ * inlined helper for the resend part, an explicit second pointer. */
 /* @0x03780 dhcp_retransmit: sends the REQUEST (first call from the reply handler) and arms
  * the next try: 4 sends in all, 4, 8, 16 and 32 s apart (each +-1 s at random); when the last
  * wait ends the client starts over (dhcp_init). */
-void dhcp_retransmit(struct dhcp *d)
+void dhcp_retransmit(void *arg)
 {
+    struct dhcp *d = arg;
     struct dhcp_rex *r = &d->rex;
 
     if (inet_debug & 0x20)
@@ -2875,15 +2881,16 @@ int raw_send(struct raw_sock *s, u8 *buf, u32 count)
     return count + 20;
 }
 
-/* NOT MATCHED: 21 words differ, register allocation only: retail keeps s in s2 and len in s3,
- * here they are swapped (declaration orders, an unsigned len, a for loop and the checks
- * after the loop written as one if tried). The logic was read instruction for instruction. */
+/* Shape the bytes decided (thirty-eighth network pass; 21 words before): the socket comes in
+ * as a void * (the ops table's type) and is converted in a typed local; with a typed
+ * parameter gcc swapped s and len (s2 / s3). The parameter's name is a reading. */
 /* @0x0b7d0 raw_recv: sceInetRecv on a raw socket: waits (ms as for TCP) for a datagram, then
  * copies at most count bytes of it (header and data, see raw_rcv) and DROPS THE REST; one
  * datagram per call. count <= 0 returns 0 at once. Returns the bytes copied (0 with buf ==
  * 0), the wait's error, or the error set by raw_abort. The flags are not used. */
-int raw_recv(struct raw_sock *s, u8 *buf, int count, int *pflags, int ms)
+int raw_recv(void *so, u8 *buf, int count, int *pflags, int ms)
 {
+    struct raw_sock *s = so;
     int len, n;
     struct pkt *q;
 
@@ -2975,18 +2982,19 @@ int raw_info(struct raw_sock *s, struct inet_info *info)
     return 1;
 }
 
-/* NOT MATCHED: 4 words differ (thirty-seventh network pass; was 6), only the prologue order:
- * retail copies len (a3) into s2, then s (a0) into s0, then ptr (a2) into s3; here s comes
- * first. The record pointer as a pointer of its own (p = ptr, one 0x4c-byte record per step) puts ptr's
- * copy last as in retail (6 -> 4; the same cause in udp_control and tcp_control). Earlier:
- * u32 / int len, int / void ptr, u32 code and declaration orders. */
+/* Shape the bytes decided (thirty-eighth network pass; 6 words before the thirty-seventh, 4
+ * after it): retail copies len (a3) into s2, then the socket (a0) into s0, then ptr (a2) into
+ * s3. The socket comes in as a void * (the type of the ops table's control slot) and is
+ * converted in a typed local declared before the record pointer p = ptr: each local's copy is
+ * made after the parameters', in declaration order. The parameter's name `so` is a reading. */
 /* @0x0ba50 raw_control: sceInetControl on a raw socket. GET_INFO (1): this socket, or with
  * s == 0 every raw socket (0x4c bytes each; returns the count); GET_RCVBUF (14, len 4) and
  * SET_RCVBUF (15, only before the open: -513; negative: -512; len not checked); the send
  * buffer codes (12, 13) and every other code: -512. */
-int raw_control(struct raw_sock *s, int code, void *ptr, int len)
+int raw_control(void *so, int code, void *ptr, int len)
 {
     int n, v;
+    struct raw_sock *s = so;
     struct inet_info *p = ptr;
 
     /* Two tests: `code == 12 || code == 13` becomes one range test, a switch a jump table. */
@@ -6619,8 +6627,12 @@ static inline int sb_space(struct sockbuf *sb)
     return sb->hiwat - sb->cc;
 }
 
-/* NOT MATCHED: 228 words differ, register allocation: retail keeps n in fp and urg on the
- * stack, here n goes to the stack and len to fp, and the others move by one register;
+/* NOT MATCHED: 160 words differ (thirty-eighth network pass; was 228): with the socket as a
+ * void * parameter converted in a typed local tp (as udp_sendto) n is in fp and urg on the
+ * stack as in retail; left: retail keeps ptr in s7 and count in s6 (here s6 / s5), and the
+ * function is one word longer in retail from the first state test on (most of the 160 are
+ * branch offsets). Before this pass: n went to the stack and len to fp, the others one
+ * register further;
  * retail reloads hiwat and cc after the "room" error test (here they are kept from the
  * test before), and adds the 20 bytes of header room in another order in the two
  * pkt_alloc sizes (20u and variable orders tried). The logic was read instruction for
@@ -6641,8 +6653,9 @@ static inline int sb_space(struct sockbuf *sb)
  * memory: -504. Flags out: URG (2) as given, TIM (8) for a time-out (-500); returns the
  * bytes queued for 0 or -500, else the error; -501 (aborted) returns at once, flags unset.
  * Shapes the bytes decided are commented where they stand. */
-int tcp_usend(struct tcb *tp, u8 *ptr, int count, int *pflags, int ms)
+int tcp_usend(void *so, u8 *ptr, int count, int *pflags, int ms)
 {
+    struct tcb *tp = so;
     int n, ret, urg, len, done, k, f, skip;
     struct pkt *p, *q;
 
@@ -6821,11 +6834,11 @@ out:
     return ret;
 }
 
-/* NOT MATCHED: 4 words differ (thirty-seventh network pass; was 7), the prologue order only:
- * retail copies len (a3, s1), then tp (a0, s0), then ptr (a2, s2); here tp comes first. A copy
- * p of ptr used for GET_INFO (the one record and the walk) gives retail's reads of *ptr through
- * the incoming a2 (the earlier codes use ptr, the copy is made after them): 7 -> 4; the copy
- * used for the walk only 5, a u8 copy stepped by 0x4c 4. */
+/* Shape the bytes decided (thirty-seventh and thirty-eighth network passes; was 7 words): a
+ * copy p of ptr used for GET_INFO (the one record and the walk) gives retail's reads of *ptr
+ * through the incoming a2 (the earlier codes use ptr, the copy is made after them); the socket
+ * as a void * parameter with the typed local tp declared before p gives retail's prologue
+ * (len into s1, then the socket into s0, then ptr into s2), as in raw_control / udp_control. */
 /* @0x16b0c tcp_control: sceInetControl for TCP sockets (codes as in Sony's inet.h). 2
  * GET_FLAGS: only the no-delay bit (sic: URPRFC is not reported); 3 SET_FLAGS: bit 0
  * (sceINETC_FLAGS_NODELAY) = flag 0x40000 (Nagle off), bit 1 (URPRFC) = flag 0x80000 (the
@@ -6834,9 +6847,10 @@ out:
  * 0xffff, else -512); 16 SEND_FIN (tcp_sendfin, the word is its time-out); 1 GET_INFO: the
  * 0x4c-byte sceInetInfo of this socket, or with no socket of every block in turn (the count
  * returned). Every word argument must be 4 bytes long; anything else -512. */
-int tcp_control(struct tcb *tp, int code, int *ptr, int len)
+int tcp_control(void *so, int code, int *ptr, int len)
 {
     int n;
+    struct tcb *tp = so;
     int *p = ptr;
 
     if (code == 2) {
@@ -7605,10 +7619,13 @@ drop:
     return pkt_free(p);
 }
 
-/* NOT MATCHED: 242 words differ, register allocation: retail keeps the socket in s8 (fp)
- * and spills ptr to its argument slot; here gcc keeps ptr in s8 and spills the socket (also
- * with a local pointer to the multicast options and with a for loop). The logic was read
- * instruction for instruction from retail. */
+/* Shape the bytes decided (thirty-eighth network pass; 241 words before): the socket as a
+ * void * parameter converted in a typed local u (241 -> 198: retail keeps it in s8); a
+ * block-local pointer mo to the multicast options in the multicast branch (198 -> 15;
+ * function-wide and used for the loop-back list too: 254); the buffer's header fields
+ * updated as wp, rp, then the flags (15 -> 8; the other orders 8-149); the length n set
+ * before the memory test, and that test written `mem_free <= mem_reserve` (8 -> 0;
+ * `!(mem_reserve < mem_free)` or `mem_reserve >= mem_free` there: 2). */
 /* @0x187cc udp_sendto: the socket call SendTo (udp_ops[7]). Errors: socket not open -508, no local port -505,
  * foreign address or port 0 -506, no route -514 (multicast: the interface of the socket's
  * multicast address, else the route; it must be multicast capable, flag 0x400), INET's
@@ -7622,9 +7639,10 @@ drop:
  * the destination group, a complete UDP datagram (checksum included) is handed to udp_rcv
  * as if received on that interface. Returns the bytes sent. pflags and ms are not used
  * (ms: the seventh argument udp_send passes, tenth pass). */
-int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, int fport,
+int udp_sendto(void *so, u8 *ptr, int count, int *pflags, u32 faddr, int fport,
                int ms)
 {
+    struct udp_sock *u = so;
     struct netif *ifp;
     struct pkt *p, *c;
     struct ip_memb *m;
@@ -7643,7 +7661,9 @@ int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, i
     if (faddr == 0 || fport == 0)
         return -506;
     if ((faddr & 0xf0000000) == 0xe0000000) {
-        ifp = netif_by_addr(u->mopt.ifaddr);
+        struct ip_mopt *mo = &u->mopt;
+
+        ifp = netif_by_addr(mo->ifaddr);
         if (ifp == 0) {
             ifp = route_ifp(faddr);
             if (ifp == 0)
@@ -7651,8 +7671,8 @@ int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, i
         }
         if (!(ifp->flags & 0x400))
             return -514;
-        ttl = u->mopt.ttl;
-        loop = u->mopt.loop;
+        ttl = mo->ttl;
+        loop = mo->loop;
     } else if (faddr != 0xffffffff) {
         ifp = route_ifp(faddr);
         if (ifp == 0)
@@ -7660,9 +7680,9 @@ int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, i
     }
     laddr = ifp != 0 ? ifp->ip_addr : 0;
     while (sent < count) {
-        if (!(mem_reserve < mem_free))
-            return -504;
         n = count - sent;
+        if (mem_free <= mem_reserve)
+            return -504;
         mtu = ifp != 0 ? ifp->mtu : 0;
         if (mtu <= 0)
             mtu = 1500;
@@ -7681,8 +7701,8 @@ int udp_sendto(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 faddr, i
             if (p == 0)
                 return -504;
             p->wp += hdr;
-            p->field0c |= pf;
             p->rp += hdr;
+            p->field0c |= pf;
             inet_bcopy(ptr, p->wp, n);
             p->wp += n;
         } else {
@@ -8055,7 +8075,8 @@ int sceInetClose(int cid, int ms)
 }
 
 /* NOT MATCHED: 11 words differ, register allocation: retail keeps ptr and count in s2/s3
- * and the caller's $gp in s4, here s3/s4 and s2 (declaration orders tried). */
+ * and the caller's $gp in s4, here s3/s4 and s2 (declaration orders tried; thirty-eighth
+ * network pass: gp first, between, `register`, ops first: 11 each, as sceInetSend). */
 /* @0x0f648 sceInetRecv (export 9): ptr 0 or count < 0: -512. */
 int sceInetRecv(int cid, void *ptr, int count, int *pflags, int ms)
 {
@@ -8223,16 +8244,16 @@ int sceInetAbort(int cid, int flags)
 /* ---- sceInetControl, sceInetPoll and the small exports (15-24), retail 0x0fcdc-0x10240
  * (eleventh pass; names from Sony's inet.ilb, the rest are readings). ---- */
 
-int raw_control(struct raw_sock *s, int code, void *ptr, int len);
-int udp_control(struct udp_sock *u, int code, void *ptr, int len);
-int tcp_control(struct tcb *tp, int code, int *ptr, int len);
+int raw_control(void *so, int code, void *ptr, int len);
+int udp_control(void *so, int code, void *ptr, int len);
+int tcp_control(void *so, int code, int *ptr, int len);
 
-/* NOT MATCHED: 11 words differ (thirty-seventh network pass; was 15): the prologue is now
- * retail's (ptr's walk in a copy p of its own, made after the argument test reads ptr: retail
- * copies len into s1 first); left: retail adds the UDP count into total in place (s2, in the
- * branch delay slot after the UDP test), here the sum goes into s0 in the last call's delay
- * slot. Tried: p tested too 11, p assigned after the test 28, total += n after the raw call 18,
- * the UDP call and test as two statements 11. Name and reading are the twenty-first pass's. */
+/* Shape the bytes decided (thirty-seventh and thirty-eighth network passes; was 15 words):
+ * ptr's walk in a copy p of its own, made after the argument test reads ptr (retail copies len
+ * into s1 first); the UDP count added into total before its error test (retail adds it in
+ * place, in the branch delay slot after the test; added after the test, gcc put the sum in
+ * another register in the last call's delay slot, 11 words). Name and reading are the
+ * twenty-first pass's. */
 /* @0x0fcdc info_all: sceInetControl's GET_INFO (code 1) with cid 0: one 0x4c-byte
  * sceInetInfo record for every TCP, then every UDP, then every raw socket; returns the
  * number of records or the first error. */
@@ -8248,17 +8269,21 @@ int info_all(char *ptr, int len)
     total = n;
     p += n * 0x4c;
     len -= n * 0x4c;
-    if ((n = udp_control(0, 1, p, len)) < 0)
-        return n;
+    n = udp_control(0, 1, p, len);
     total += n;
+    if (n < 0)
+        return n;
     if ((n = raw_control(0, 1, p + n * 0x4c, len - n * 0x4c)) < 0)
         return n;
     return total + n;
 }
 
-/* NOT MATCHED: 15 words differ: len and the caller's $gp swap registers (s4/s5), and
- * retail places the cid-0 block before the "ptr == 0" exit (here after it; an if/else-if
- * chain and a hoisted ret = -512 put them further from retail). */
+/* NOT MATCHED: 7 words differ (thirty-eighth network pass; was 15): only len and the caller's
+ * $gp swap registers (s4 / s5). `cid != 0 && ptr != 0` as the first test with the cid-0 block
+ * as its else-if (gcc threads the two jumps) gives retail's block order (cid-0 block before the
+ * "ptr == 0" exit). Tried this pass: cid == 0 first 48-49, a nested ptr test inverted 50, the
+ * ptr == 0 block as the else-if 15; gp declared first, between, with `register`, ops first: 7
+ * (sceInetRecv / sceInetSend's $gp register is the same question, 11 words, unchanged). */
 /* @0x0fdb4 sceInetControl (export 15): cid 0 only for GET_INFO (code 1, info_all), other
  * codes -512; ptr 0: -512; else the socket's control call (ops 0x20; none: -513). */
 int sceInetControl(int cid, int code, void *ptr, int len)
@@ -8270,23 +8295,21 @@ int sceInetControl(int cid, int code, void *ptr, int len)
     GP_ENTER(gp);
     ret = api_enter();
     if (ret == 0) {
-        if (cid != 0) {
-            if (ptr != 0) {
-                ops = cid_ops(cid);
-                ret = -512;
-                if (ops != 0) {
-                    if (ops->control == 0)
-                        ret = -513;
-                    else
-                        ret = ops->control((void *)cid, code, ptr, len);
-                }
-            } else
-                ret = -512;
-        } else {
+        if (cid != 0 && ptr != 0) {
+            ops = cid_ops(cid);
+            ret = -512;
+            if (ops != 0) {
+                if (ops->control == 0)
+                    ret = -513;
+                else
+                    ret = ops->control((void *)cid, code, ptr, len);
+            }
+        } else if (cid == 0) {
             ret = -512;
             if (code == 1)
                 ret = info_all(ptr, len);
-        }
+        } else
+            ret = -512;
         api_leave();
     }
     GP_LEAVE(gp);
@@ -10055,18 +10078,19 @@ int udp_send(struct udp_sock *u, u8 *ptr, int count, int *pflags, int ms)
     return udp_sendto(u, ptr, count, pflags, u->faddr, u->fport, ms);
 }
 
-/* NOT MATCHED: 35 words differ, register allocation only: retail keeps u in s1, q in s2,
- * pfaddr in s6 and pflags in s7; here u/q and pfaddr/pflags are swapped (declaration
- * orders tried; raw_recv has the same kind of swap). */
+/* Shape the bytes decided (thirty-eighth network pass; 35 words before): the socket as a
+ * void * parameter converted in a typed local u, as raw_recv (with a typed parameter u / q
+ * and pfaddr / pflags swapped registers). */
 /* @0x18bec udp_recvfrom: waits (ms) for a datagram, then copies at most count bytes of it
  * and DROPS THE REST; one datagram per call; count <= 0 returns 0 at once. Stores flags 0,
  * the sender's address and port where asked. Returns the bytes copied (0 with ptr == 0),
  * the wait's error or the error set by udp_abort. RETAIL SLIP: rcv_cc goes down by the bytes
  * copied, not by the datagram's length (udp_recv_one resets it when it overflows with an
  * empty queue). */
-int udp_recvfrom(struct udp_sock *u, u8 *ptr, int count, int *pflags, u32 *pfaddr,
+int udp_recvfrom(void *so, u8 *ptr, int count, int *pflags, u32 *pfaddr,
                  int *pfport, int ms)
 {
+    struct udp_sock *u = so;
     struct udpq *q;
     struct pkt *p;
     int n, len;
@@ -10171,20 +10195,20 @@ int udp_info(struct udp_sock *u, struct inet_info *info)
     return 1;
 }
 
-/* NOT MATCHED: 5 words differ (thirty-seventh network pass; was 7), only the prologue order:
- * retail copies code, len (a3, s2), u (a0, s0), then ptr (a2, s3); here u comes before len.
- * The record pointer p = ptr gave 7 -> 5 (as raw_control). Tried this pass: p declared before n
- * and v, or assigned as a statement 5; a copy of len as well 7; a copy of u (s = u, the walk
- * through s) 81; a separate walk variable 18; a switch on code 79 (one range test). Earlier:
- * a K&R definition and `register len`. */
+/* Shape the bytes decided (thirty-seventh and thirty-eighth network passes; was 7 words):
+ * retail copies code, len (a3, s2), the socket (a0, s0), then ptr (a2, s3). The record pointer
+ * p = ptr (7 -> 5) and the socket as a void * parameter converted in a typed local u declared
+ * before p (5 -> 0), as raw_control. Not exact: a typed u parameter with p (5), a copy of the
+ * typed parameter used for the walk (81), a separate walk variable (18), a switch (79). */
 /* @0x18f08 udp_control: sceInetControl on a UDP socket. GET_INFO (1): this socket, or with
  * u == 0 every UDP socket (returns the count; RETAIL SLIP: for the list only len > 0 is
  * checked before each 0x4c-byte record); GET_RCVBUF (14, len 4); SET_RCVBUF (15) only while
  * created, not yet open (-513); the send buffer codes (12, 13): -512; every other code goes
  * to the multicast options (mopt_control). */
-int udp_control(struct udp_sock *u, int code, void *ptr, int len)
+int udp_control(void *so, int code, void *ptr, int len)
 {
     int n, v;
+    struct udp_sock *u = so;
     struct inet_info *p = ptr;
 
     /* Two tests: `code == 12 || code == 13` becomes one range test. */
@@ -10358,9 +10382,14 @@ void tcp_ifdown(struct netif *ifp)
     }
 }
 
-/* NOT MATCHED: 31 words differ, register allocation only: retail keeps n in s3, left in s2,
- * took in s4 and p in s5; here n s2, left s3, took s5, p s4 (declaration orders tried). The
- * logic was read instruction for instruction (block order is retail's). */
+/* NOT MATCHED: 20 words differ (thirty-eighth network pass; was 31), register allocation
+ * only: retail keeps n in s3 and left in s2, here the other way round. The socket as a void *
+ * parameter converted in a typed local tp (31 -> 26) and p initialised from ptr in its
+ * declaration (26 -> 20; ptr as void * too 20, p declared last 20, p = ptr as a statement
+ * after took 26) give retail's took (s4) and p (s5). Tried for n / left: the declaration
+ * orders left-n-took, n-left, took-n, the counters last; left set first; n and took as
+ * initialisers: 20 each. The logic was read instruction for instruction (block order is
+ * retail's). */
 /* @0x16598 tcp_recv: Recv on a TCP socket (tcp_ops). Copies up to count bytes from the
  * receive buffer, waiting (ms) while it is empty; returns as soon as something was copied
  * and the buffer ran dry. States 1-3 wait for the connection; state 0 (or no block): -508,
@@ -10370,15 +10399,15 @@ void tcp_ifdown(struct netif *ifp)
  * update (flag 0x8000, tcp_send) unless a FIN arrived (flag 0x100). Flags out: URG (2), FIN
  * (4: FIN arrived and nothing left), TIM (8: the wait timed out, -500); the call returns the
  * bytes copied for 0 or -500, else the error; -501 (aborted) returns at once, flags unset. */
-int tcp_recv(struct tcb *tp, u8 *ptr, int count, int *pflags, int ms)
+int tcp_recv(void *so, u8 *ptr, int count, int *pflags, int ms)
 {
+    struct tcb *tp = so;
+    u8 *p = ptr;
     int n, took, ret, left, flags, first, len, k, f;
     struct pkt *q;
-    u8 *p;
 
     n = 0;
     took = 0;
-    p = ptr;
     left = count;
     flags = 0;
     if (tp != 0)

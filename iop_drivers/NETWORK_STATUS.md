@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the thirty-seventh network pass, `v75.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the thirty-eighth network pass, `v77.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -21,16 +21,36 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
 | DEV9 | dev9 2.05 (0x205) | 48 | 46 (7,008 bytes) | 2 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
-| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 23 (6,676 bytes) | 8 | 0 |
+| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 24 (7,020 bytes) | 7 | 0 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 38 (10,180 bytes) | 8 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
-| NETCNF | NET_configuration 1.20 (0x114) | 131 | 113 (23,712 bytes) | 15 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 248 (65,744 bytes) | 48 | 33 (the assembler routine and the 2 export-table stubs among them) |
+| NETCNF | NET_configuration 1.20 (0x114) | 131 | 114 (24,596 bytes) | 14 | 3 (the formatter 0x6960, the keyword writer 0x6f2c, the 8-byte export stub 0xd08) |
+| INET | INET_service 2.01 (0x201) | 329 | 255 (68,920 bytes) | 41 | 33 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 171 | 143 (42,340 bytes) | 15 | 13 (the debug printers' 11, the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 36 (7,440 bytes) | 5 | 0 |
-| **Total** | | **930** | **774** | **107** | **49** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **930** | **783** | **98** | **49** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Thirty-eighth pass: INET 248 -> 255, NETCNF 113 -> 114, NETCNFIF 23 -> 24 (**783 of 930**,
+`v76.log` at the start = `v75.log`, final `v77.log`; every module's `.text` identical). Matched:
+INET `udp_control`, `raw_control`, `tcp_control`, `info_all`, `raw_recv`, `udp_recvfrom`,
+`udp_sendto` (was 241 words); NETCNF `clean_dir` (was 40 bytes short); NETCNFIF `attach_pair`
+(was 62 words). **Three new shared causes**: **a socket call's socket comes in as a `void *`
+(the type of the ops table's slot) and is converted in a typed local** (the local's copy is
+made after the other parameters', which is the prologue order retail has; the seven INET
+functions and, partly, `tcp_recv` 31 -> 20, `tcp_usend` 228 -> 160, and a timer call-back
+argument copied the same way in `dhcp_retransmit` 66 -> 23); **each failed step returning on
+its own instead of a goto to the shared fail block** (`clean_dir`: all six removes; the
+thirty-sixth pass's cause, which had not helped elsewhere); **an early exit written as a goto
+to the function's last `return 0`** (`attach_pair`: both paths share one `move v0,zero`).
+Smaller ones: a value computed before a test it does not depend on (`udp_sendto`'s n), the
+order of three header-field updates, a block-local pointer to a sub-structure (`udp_sendto`'s
+multicast options), a sum added before its error test (`info_all`). Near misses improved
+(installed, not matched): INET `sceInetControl` 15 -> 7, NETCNF `unquote` (now retail's size,
+169 words). The work order's `-Wimplicit-function-declaration` check found no undeclared call
+in any network source except INETLOG's three file calls (all in matched functions). See the
+pass section.
 
 Thirty-seventh pass: no count changed (**774 of 930**, `v74.log` at the start and the final
 `v75.log`; every module's `.text` identical). **New shared cause: a pointer parameter walked or
@@ -984,8 +1004,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    abort (-501) a closed block is freed and an open one has its buffers emptied. [unmatched, 4
    words; `tcp_hdr_init` matched in the thirty-second pass, tag changed] Per-interface segment room (`tcp_hdr_init` 0x15ae0): 40 bytes + 14 on Ethernet (+2
    alignment). Receive, info, poll and interface down: fact 45f (tenth pass).
-43. [helpers matched; sendto unmatched, 242 words of register allocation, read instruction for
-   instruction in the eighth pass] UDP sockets (`udp_ops` 0x1ac90). **TTL: 64 for unicast and
+43. [**matched, thirty-eighth pass** (sendto `udp_sendto` was unmatched, 241 words of register
+   allocation, read instruction for instruction in the eighth pass); helpers matched] UDP sockets (`udp_ops` 0x1ac90). **TTL: 64 for unicast and
    broadcast datagrams; a multicast destination uses the socket's multicast TTL, default 1,
    and its loop-back flag, default on** (`mopt_init` 0x8ca8 [matched]; `udp_sendto` 0x187cc).
    DF never set. sendto errors: socket not open -508, no local port -505, foreign address or
@@ -1004,7 +1024,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    fport) (-507 when it exists); states 0 new, 1 created, 2 open (`udp_open`/`udp_close`
    [matched]); a socket is 0x58 bytes (`udp_new` [matched]). Input: fact 29 [matched]; receive,
    info, control and poll: fact 45f (tenth pass).
-44. [unmatched, 4 words: prologue order] sceInetControl for TCP (`tcp_control` 0x16b0c):
+44. [**matched, thirty-eighth pass**; was unmatched, 4 words: prologue order] sceInetControl for TCP (`tcp_control` 0x16b0c):
    **SET_FLAGS (3): bit 0 sceINETC_FLAGS_NODELAY = flag 0x40000 (Nagle off, fact 36); bit 1
    URPRFC = flag 0x80000 (the urgent pointer points at the last urgent byte, facts 32 and
    41c)**; GET_FLAGS (2) reports only the NODELAY bit (slip); 12-15 get/set the send/receive
@@ -1116,7 +1136,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      address, port and flags, ready = ready2 = 1; the unused rest becomes an empty slot; data (with
      the new empty header) and then the header are DMAed to the EE's copy at the same offset.
 45c. [**INET side raised to matched in the tenth pass** (`raw_send` 0xb594, `raw_rcv` 0xb1f0 and
-   the rest of the raw socket matched; `raw_recv` 0xb7d0 unmatched, 21 words, registers only);
+   the rest of the raw socket matched; `raw_recv` 0xb7d0 **matched in the thirty-eighth pass**);
    LIBNETB side unmatched: `ping_send` 166 words, `ping_recv` 199, `ip_cksum` 11, logic read
    instruction for instruction] **RAW records (type 3) are an ICMP echo ("ping") facility.**
    - Request (`ping_send`): a 28-byte packet (IP header + 8-byte ICMP header, **no payload**) sent
@@ -1136,7 +1156,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      data): one buffer = **the 20-byte IP header converted back to network order (as on the
      wire, except that IP options are not copied; the header-length nibble still says what the
      sender sent) followed by the IP payload**. The first failed allocation stops the copying.
-   - INET's raw receive (`raw_recv` 0xb7d0, unmatched, registers only): one datagram per call,
+   - INET's raw receive (`raw_recv` 0xb7d0, **matched, thirty-eighth pass**; was unmatched): one datagram per call,
      at most count bytes, **the rest of that datagram is dropped**; count <= 0 returns 0 at once.
      So **the 28 bytes a ping reply delivers are the reply's IP header (20 bytes, network order)
      and its 8-byte ICMP header** (type, code, checksum, identifier, sequence; options never
@@ -1193,7 +1213,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    make a PS2 peer's EE code do that, and should not copy the hang itself**. Abort: flags 0x52534c56 ("RSLV") aborts a name lookup of that id (0xd114) instead.
 45f. [matched unless marked, tenth pass, **new**] Receiving, polling and socket information.
    - UDP (`udp_ops`): Send on a connected socket = `udp_sendto` to its foreign address and port
-     (`udp_send` 0x18bb8). Receive (`udp_recvfrom` 0x18bec, unmatched, registers only; `udp_recv`
+     (`udp_send` 0x18bb8). Receive (`udp_recvfrom` 0x18bec, **matched, thirty-eighth pass**; `udp_recv`
      0x18d88 matched): **one datagram per call, at most count bytes, the rest of the datagram is
      dropped**; waits (ms) while the queue is empty; count <= 0 returns 0; flags out 0; the
      sender's address word and port are stored when asked. RETAIL SLIP: the queued-bytes count
@@ -1202,13 +1222,13 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      returns the abort's error (-501 through sceInetAbort). Info (`udp_info` 0x18e2c): proto 2,
      queued bytes, local and foreign address and port, state 1 (closed) when new, 2 created, 3
      opened. Control
-     (`udp_control` 0x18f08, unmatched, 5 words, prologue order only): GET/SET_RCVBUF (14/15; set only
+     (`udp_control` 0x18f08, **matched, thirty-eighth pass**; was 5 words): GET/SET_RCVBUF (14/15; set only
      while created and not yet open, -513; negative -512), the send-buffer codes 12/13 -512,
      GET_INFO (1; with no socket every UDP socket, but **only len > 0 is checked before each
      0x4c-byte record: retail slip, a short buffer is overrun**), every other code to the
      multicast options (0x8d28). Poll (`udp_poll` 0x1904c): POLLIN while anything is queued.
    - RAW (`raw_ops`, fact 45c): the same shapes; control: only GET/SET_RCVBUF (set before the
-     open; `raw_control` 0xba50 unmatched, prologue order only), GET_INFO with len checked
+     open; `raw_control` 0xba50 **matched, thirty-eighth pass**), GET_INFO with len checked
      against 0x4c; info proto 3, local port = the IP protocol, state 1 before the open, 3 after.
    - TCP: Info (`tcp_info` 0x169c4): proto 1; receive queue = bytes held; send queue = bytes not
      sent + not acknowledged; **INET's TCP states map to Sony's sceINETI_STATE numbers: 0 closed
@@ -1226,7 +1246,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      (`tcp_ifdown` 0x16eb4): every connection on that interface loses its route and interface
      and gets error -503 (sceINETE_LINK_DOWN); one in TIME-WAIT is freed, the others go to state
      0 and their callers are woken.
-   - TCP receive (`tcp_recv` 0x16598, unmatched, 31 words, registers only): states SYN-SENT and
+   - TCP receive (`tcp_recv` 0x16598, unmatched, 20 words (was 31), registers only): states SYN-SENT and
      SYN-RECEIVED (and LISTEN) wait for the connection; ESTABLISHED to CLOSE-WAIT deliver;
      CLOSING, LAST-ACK and TIME-WAIT: -509; closed: the connection's error, else -508. Copies up
      to count bytes; **returns as soon as something was copied and the buffer is empty** (no
@@ -1246,10 +1266,10 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      the number of entries with revents set. Nothing ready: the call sleeps (ms) on one wait
      channel (0x1b278) that every socket event wakes (`sock_poll` 0xfef0, matched); **a
      time-out returns 0, not -500**.
-   - [unmatched, 15 words: two registers and one block's place] **sceInetControl (export 15,
+   - [unmatched, 7 words (was 15): two registers] **sceInetControl (export 15,
      0xfdb4)**: cid 0 is allowed only for GET_INFO (code 1, else -512): one 0x4c-byte record
-     for every TCP, then every UDP, then every raw socket (`info_all` 0xfcdc, unmatched 11
-     words; len < 0 or ptr NULL: -512; the first error stops it); otherwise **ptr NULL is
+     for every TCP, then every UDP, then every raw socket (`info_all` 0xfcdc, **matched, thirty-eighth
+     pass**; len < 0 or ptr NULL: -512; the first error stops it); otherwise **ptr NULL is
      refused with -512 before the socket's control call** (ops 0x20; none: -513). So
      LIBNETB's Control (id 19) with len 0, which passes NULL (fact 45), always fails with
      -512: a control code without data does nothing through that path. **[EE source, twelfth
@@ -1265,7 +1285,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    - [unmatched, 2-3 words each, registers or lwl/lwr order] exports 17/18 (one function:
      16-bit byte swap, sceInetHtons/Ntohs), 19/20 (32-bit swap, Htonl/Ntohl), 21 (an
      unaligned 32-bit load in host order) and 22 (an unaligned 32-bit store, returns p + 4).
-45h. [unmatched, eleventh pass, **new**: `tcp_usend` 0x15f50, 228 words of register
+45h. [unmatched, eleventh pass, **new**: `tcp_usend` 0x15f50, 160 words (thirty-eighth pass; was 228) of register
    allocation, logic read instruction for instruction, block order retail's; was not written]
    TCP Send (tcp_ops[4], sceInetSend). Wire-relevant first.
    - **How written bytes become segments**: the data are queued in pieces of at most the
@@ -1323,7 +1343,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      random**, then a DISCOVER. After a DISCOVER the client waits **5 s for the first
      discover_ms / 5000 = 6 DISCOVERs, then discover_ms (30 s) each**, and starts over (new
      random wait, new xid). The **first OFFER is taken** (later ones ignored) and the REQUEST is
-     sent at once; [unmatched `dhcp_retransmit` 0x3780, registers only] it is **sent 4 times in
+     sent at once; [unmatched `dhcp_retransmit` 0x3780, registers only, 23 words (was 66)] it is **sent 4 times in
      all, 4, 8, 16 and 32 s apart (each +-1 s at random)**, and when the last wait ends the
      client starts over. After the ACK an **ARP request for the offered address from 0.0.0.0**
      (fact 22) and a wait of arp_ms (**500 ms**): an ARP reply from that address while the
@@ -1997,8 +2017,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       returns -513 (`inet_nosys` 0x11d6c).
 51. [**matched, twenty-first pass**; was disassembly only; `mopt_control` 0x8d28, `mopt_init`,
     `mopt_free`, `udp_free`, `udp_new` all matched; **CORRECTED (thirty-seventh pass): the caller
-    `udp_control` is not matched** (5 words, prologue order; this list had it as matched); what it
-    passes to `mopt_control` reads the same either way] **Multicast socket options
+    `udp_control` was not matched** (5 words, prologue order; this list had it as matched); **it is
+    matched since the thirty-eighth pass**; what it passes to `mopt_control` reads the same either way] **Multicast socket options
     (UDP sockets; sceInetControl codes as Sony's inet.h).** NULL or a non-word-aligned buffer
     -512 for every code. 4 / 5 SET / GET_MULTICAST_IF (16-byte sceInetAddress, checked as fact
     45e; the stored word picks the interface by `netif_by_addr`: **a value below 2^24 is taken
@@ -2086,7 +2106,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      the line handlers' results.
    - Values: numbers are decimal, octal with a leading 0, or hexadecimal with 0x and **lower-case
      digits only** (a bad digit is a syntax error, -1). Quoted words take C escapes, octal (3),
-     \x (2 hex digits) and Shift-JIS pairs ([unmatched `unquote`, 1 word of entry test]).
+     \x (2 hex digits) and Shift-JIS pairs ([unmatched `unquote`, its loop entry; retail's size since the
+     thirty-eighth pass]).
      sceNetCnfName2Address(NULL) gives 0.0.0.0 (reserved word 0); sceNetCnfAddress2String refuses a
      non-zero reserved word (-1). **[matched, twenty-third pass; was not read] The dotted-string
      parser** (`parse_address` 0x7e20, `netcnf_conv.c`): 1 to 4 parts separated by '.', each decimal,
@@ -2156,8 +2177,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      front (written only when they were not first; the result is their count); Delete drops the line
      and removes the file; Edit writes the record over the file through "<file>.tmp", makes it the
      latest and renames it when a new name is given; on the hard disk every change ends with a sync.
-   - Every Add / Edit / Delete first cleans the directory ([unmatched `clean_dir`, layout of the
-     removes]): a 10-character ".cnf" / ".dat" name the list does not name is removed, so is any
+   - Every Add / Edit / Delete first cleans the directory ([**matched, thirty-eighth pass**: `clean_dir`;
+     was unmatched, layout of the removes]): a 10-character ".cnf" / ".dat" name the list does not name is removed, so is any
      other 10-character name; on a memory card every other file except **SYS_NET.ICO (33,688 bytes)**,
      **icon.sys (964 bytes)** and BWNETCNF is removed (a wrong-sized icon file too) and missing icon
      files are copied again from the module's icon= / iconsys= files (the game: the disc's
@@ -2540,7 +2561,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    Write side: without DHCP one route command is added (default route through the gateway
    when it is set and not all '0' / '.', else an empty one; `add_route`), name servers 1 and 2
    (`add_ns` [unmatched, 10 words]; retail has no check of the server number), the record
-   hung on the first pair (`attach_pair` [unmatched, 62 words]); the work pointer is rounded
+   hung on the first pair (`attach_pair` [**matched, thirty-eighth pass**; was 62 words]); the work pointer is rounded
    up to 4 afterwards. [**matched, thirtieth pass, new**] `ifc_from_data` 0x1c64: the record
    (allocated as 0x160 bytes, NETCNF's `sceNetCnfInitIFC`, then the "not set" values) takes
    only the fields that are set (int not -1, byte not 0xff, string not empty; f_auth when not
@@ -3494,6 +3515,103 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Thirty-eighth network pass (2026-12-27, night)
+
+- Start (02:05): rerun of `verify_net.sh` before any change gave the handed-over counts
+  (`v76.log` = `v75.log`, 774 of 930, every `.text` identical). The shared `try_match.py` (20
+  December) and `link_module.py` (21 December, 20:45) are older than this agent's copies (21
+  December, 22:37); DRIVER_DECOMP_STATUS.md (through the other agent's fifty-seventh pass)
+  notes no shared tool change: no regeneration. Snapshot `net-20261227-0205.zip` before any
+  edit. Every WSL job was started hidden (`Start-Process -WindowStyle Hidden`).
+- Work order item 1 (`t/p38/impl.sh`: cpp and IOP GCC 2.8.1 with
+  `-Wimplicit-function-declaration` and each module's -G over all 42 network source files):
+  the only implicit declarations are INETLOG's `io_write` / `io_close` / `io_open` (in
+  `log_thread` / `start_log`, both matched). Two other warnings: NETCNF `do_keyword` passes
+  `&e->av[1]` to `get_flags` as an incompatible pointer type (no effect on code), INET declares
+  `memcpy` with an int length (log_write / log_read, matched). Declared return types of the
+  imports checked against the SDK's thread.h names: INET / PPP / PPPOE declare `ExitThread` and
+  INET `DelayThread` void, INETCTL `GetSystemTime` void (the SDK: int); none of their callers is
+  an unmatched function except LIBNETB's `async_send_block_thread`, whose `ExitThread` is
+  already int. No prototype to fix; the cause explains no network near miss.
+- Work order item 2, the socket pointer: **new shared cause**. The ops table's slots take the
+  socket as `void *` (struct sock_ops); written as `int udp_control(void *so, ...)` with
+  `struct udp_sock *u = so;` declared first (before `p = ptr`), the socket's copy comes after
+  len's, as in retail: **`udp_control` (5 -> 0), `raw_control` (4 -> 0), `tcp_control` (4 -> 0)
+  matched**. With the typed local declared after p: 4 each. Then **`info_all` (11 -> 0)**: the
+  UDP count added into total before the error test (`n = udp_control(...); total += n; if (n <
+  0) return n;`); tried: void * ptr, int total / n orders, total = 0 with += for TCP, the add
+  in an if / else: 11 each. The same cause on the other socket calls: **`raw_recv` (21 -> 0),
+  `udp_recvfrom` (35 -> 0)**, `tcp_recv` 31 -> 26 (then p initialised from ptr in its
+  declaration 20; n / left orders, initialisers, void * ptr: 20), `tcp_usend` 228 -> 160 (ptr
+  and count one register off, the function one word longer in retail from the first state
+  test), `udp_sendto` 241 -> 198, then a block-local `struct ip_mopt *mo = &u->mopt;` in the
+  multicast branch 15 (function-wide and used for the loop-back list 254), the header updates
+  as wp, rp, flags 8 (other orders 8-149), n set before the memory test and that test written
+  `mem_free <= mem_reserve` **0: matched** (the other spellings 2). `tcp_open` with a void *
+  socket 45 (unchanged, not kept). The timer call-back `dhcp_retransmit`'s argument as void *
+  with the copy d: 66 -> 23 (a typed parameter with the copy also 23: the copy counts, not the
+  type; r declared first from the argument 66, both set by statements 23). Installed, linked
+  check 252, then 255, then 255 (with `dhcp_retransmit`).
+- `sceInetControl` (15 -> 7, installed): `if (cid != 0 && ptr != 0) {...} else if (cid == 0)
+  {...} else ret = -512;` gives retail's block order (gcc threads the jumps); left: len and the
+  caller's $gp in s5 / s4 (retail s4 / s5). cid == 0 first 48-49, the nested ptr test inverted
+  50, the ptr == 0 block as the else-if 15; gp declared first / between / `register` / ops
+  first 7. `sceInetRecv` / `sceInetSend` (11): the same four declaration orders 11.
+- Other near misses (fixed budget each):
+  - LIBNETB `async_send_block_thread` (13) with a void * thread argument and a typed local:
+    13 (local first), 15 (last). Not kept. `block_send`'s `move a0,a1` (kind in a0) is register
+    choice; not tried further.
+  - PPPOE `pppoe_control` (173) with a void * record and a typed local first / last / second:
+    171 each (registers r / len / ptr). Not kept.
+  - NETCNF `merge_ifc` (7): nothing new to try (the retail loop: walk pointers a0 / a1,
+    counter a2, value v1; the earlier forms are in the source). Not retried.
+  - NETCNF `unquote` (about 210 words, 908 bytes): the thirty-sixth pass's cause on its four
+    errors: "invalid extra chars" with its own printf / return gives retail's 912 bytes (173
+    words); the others alone or all four 908 bytes; then d declared before p 169 (installed,
+    not matched); left: the loop entry (retail reads s[1] and compares with the register that
+    holds *s). The loop test through c 173, the quote test inside the loop 169, p set after
+    the first test 908 bytes, `*p++ != '"'` 169.
+  - NETCNF `do_keyword` (413 words, 1,936 bytes): every `goto bad` with its own syntax error
+    and return, or the first one or two: 401, size unchanged. Not kept.
+  - **NETCNF `clean_dir` (844 bytes, retail 884) matched**: every failed remove (-5) with its
+    own `file_dclose(dd); return -18;` (the read error after the loop keeps the fail block).
+    The two 10-character removes only 56 words, the hard-disk one 70, the three memory-card
+    ones 868 bytes, the first or second alone 95-132.
+  - INETCTL `ppp_setup` (39): the no-dial-file and no-memory exits with their own return 312.
+    Not kept.
+  - INET `dhcp_control` (17): gotos to a shared final `return -512` (from the ifp, client and
+    value tests, as the note describes), with the switch kept or as an if chain: 17, 17, 35.
+    `wchan_wait` (105): the r < 0 test with a goto to a shared `return r` placed after it or at
+    the end: 105. `netif_by_ipaddr` (13): while, do-while, goto loop, goto out: 13-18.
+- Work order item 4: **NETCNFIF `attach_pair` matched** (62 -> 0): the existing-pair case
+  leaves through `goto done;` to the function's last statement (`done: return 0;`). e->ifc in
+  a local 43; the pair head read twice without p 61. DEV9 `smap_init` and the EE call-backs:
+  not started.
+- Work order items 3 (PPP `vj_uncompress` / `vj_compress`) and 5 (NETCNF 0x6960 / 0x6f2c, the
+  debug printers): not started.
+- Every install was linked-checked as the same file first (INET 252, 255, 255; NETCNF 114;
+  NETCNFIF 24; `.text` identical; strings: INET 159 ok, NETCNF 89 ok (was 85: the matched
+  functions now reach more of retail's strings), NETCNFIF 88 ok). Final rerun `v77.log`.
+- Facts: **43 (UDP sockets, sendto; wire-relevant: TTL, multicast loop-back, errors) tag
+  changed to matched**; **44 (`tcp_control`) matched**; 45c's `raw_recv`, 45f's `udp_recvfrom`,
+  `udp_control`, `raw_control`, 45g's `info_all`, 51's caller `udp_control`, the NETCNF
+  directory cleaning (`clean_dir`) and NETCNFIF's `attach_pair`: tags changed to matched;
+  word counts updated in 45f (`tcp_recv` 20), 45g (`sceInetControl` 7), 45h (`tcp_usend` 160),
+  45i (`dhcp_retransmit` 23). No fact's content changed.
+
+### Corrections to earlier notes
+
+- Facts 44 / 45f / 51 and the sources' notes called what was left in the three control calls
+  "the prologue order only", as if register allocation; it came from how the socket parameter
+  was written (a `void *` converted in a typed local), which the bytes now confirm by matching.
+- `do_keyword`'s note gives 1,940 bytes; the unlinked check gives 1,936 (retail 1,948) with the
+  installed source (the note was not changed this pass; the size is recorded here).
+- The fact for `unquote` called its difference "1 word of entry test"; the source's note said
+  908 bytes (retail 912); the unlinked check gave about 210 differing words. Now 912 bytes,
+  169 words (the fact and the note rewritten).
+- The thirty-seventh pass found that an error path with its own return did not help on six near
+  misses; it does on `clean_dir` (all six removes), so the cause is not limited to `arp_snd`.
 
 ## Thirty-seventh network pass (2026-12-27, night)
 
@@ -4891,42 +5009,55 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
-0. The thirty-seventh pass's cause (a pointer parameter's walk in a local copy made after the
-   earlier code read the parameter) on any near miss where retail copies the parameters in
-   another order or reads a parameter through its incoming register: first the socket-pointer
-   copy left in INET `udp_control` / `raw_control` / `tcp_control` (retail copies a0 after len),
-   then `info_all`'s total, INET `sceInetSend` / `sceInetRecv`, `raw_recv`. Then PPP
-   `vj_uncompress` / `vj_compress`, DEV9 `smap_init`, NETCNFIF `attach_pair` and the call-backs,
-   which the thirty-sixth and thirty-seventh passes did not reach.
-1. The thirty-sixth pass's cause (an early error path with its own free / return instead of a
-   goto to a shared label): tried in the thirty-seventh pass on `add_entry`, `pppoeds_rcv`,
-   `dll_tx`, `dll_input`, `cfg_get` and `sceInetCtlSetDialingData`, no gain; left untried:
-   NETCNF `unquote`, `do_keyword`, `clean_dir`, INETCTL `ppp_setup`, LIBNETB's.
-2. The earlier passes' and the last passes' causes on the near misses not yet tried with them: a
-   block-local variable for one step's value and one variable per value (INET `raw_recv` (21),
-   `udp_recvfrom` (35), `tcp_recv` (31), NETCNF `netcnf_special` (67), PPP `cfg_get` (4), `dll_tx`
-   (52)); a value in its own variable and then copied (any "the and / the value goes into the
-   delay slot directly" note); the order of independent stores (INET `dhcp_snd_*`); the clamp in
-   place then copied (PPP `ser_fill`, `dll_input`, INET `udp_recvfrom`, `tcp_recv`); a backward goto
-   where retail hoists nothing out of a loop (LIBNETB `block_send` / `block_recv`, INET
-   `dhcp_retransmit`); the other agent's u16 / u8 local of a field's own width. Then the
-   thirty-third pass's causes and the earlier ones.
-3. PPP: `vj_uncompress` (the cp / th registers, the checksum's andi, the 0x2f read order), then
-   `vj_compress` (430 words; start with what keeps p out of a register), PPP's other near misses
-   (`dll_input`, `sha1_block` / `des_block`, `cfg_get`, `ser_flush`, `cfg_set`, `ser_fill`, `dll_tx`,
-   `ppp_bcopy`, `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`).
-4. Left in the modules of the last passes: DEV9 `pcic_set_intr` (3: the branch polarity / the u8's
-   andi) and its `smap_init` (260: a loop whose test gcc does not copy is needed); NETCNFIF
-   `ifc_init` (7: 4 / -1 registers), `add_ns` (10; 4 with the check idiom, not installed),
-   `attach_pair` (62), the two call-backs, `rpc_dispatch` / `send_to_ee` / `bind_ee` (assembler
-   output); SMAP `smap_attach` (18); LIBNETB `ip_cksum` (2), `slot_init` (17),
-   `async_send_block_thread` (13); NETCNF `delete_all` (1), `merge_ifc` (7), `check_free` (14),
-   `add_entry` (11); INET `sceInetHtons` / `sceInetHtonl` (3 / 2), `tcp_route_get` (3),
-   `netif_by_ipaddr` (13), `tcp_ack` (5), `timer_stop` (25); PPPOE's.
-5. NETCNF: the formatter 0x6960 and keyword writer 0x6f2c; INET's and PPP's debug printers last.
+0. The thirty-eighth pass's causes where they fit: (a) a function reached through a pointer
+   (ops tables, call-backs, thread entries) whose first argument the source may have taken as
+   `void *` and converted in a typed local: left in INET `tcp_usend` (160), `tcp_recv` (20);
+   look for others in PPP / PPPOE / SMAP / DEV9 call-backs whose prologue copies the
+   parameters in another order; (b) each failed step with its own cleanup and return instead
+   of a goto to a shared fail block, and the reverse, an exit through a goto to the function's
+   last return (NETCNF `add_entry` / `check_free` / `netcnf_load`, PPPOE `pppoeds_rcv`, PPP
+   `ser_fill`, INET `tcp_rcv`, NETCNFIF `add_ns` / `ifc_init`, EZNETCTL); (c) a value computed
+   before a test it does not depend on, and the order of independent field updates, on the
+   near misses whose differences sit around a test.
+1. INET: `tcp_usend` (one word longer in retail from the first state test), `tcp_recv` (n /
+   left), `sceInetControl` / `sceInetRecv` / `sceInetSend` (the caller's $gp register),
+   `dhcp_retransmit` (23: the argument / r registers), `raw_*`-style near misses elsewhere.
+2. PPP: `vj_uncompress` (332: the cp / th registers, case 0xb's shared tail), then
+   `vj_compress` (430), PPP's other near misses (`dll_input`, `cfg_get`, `ser_flush`,
+   `cfg_set`, `ser_fill`, `dll_tx`, `ppp_bcopy`, `ppp_bcmp`, `lcp_rcv`, `ipcp_rcv`,
+   `sha1_block` / `des_block`). Not started in the thirty-sixth to thirty-eighth passes.
+3. DEV9 `smap_init` (260: a loop whose test gcc does not copy) and `pcic_set_intr` (3); NETCNFIF
+   the two EE call-backs, `ifc_init` (7), `add_ns` (10; 4 with the check idiom, not installed:
+   the constant 1 of the switch's first test in v1); NETCNF `unquote` (169: the loop entry),
+   `merge_ifc` (7), `delete_all` (1), `check_free` (14), `add_entry` (11), `do_keyword`;
+   LIBNETB `ip_cksum` (2), `slot_init` (17), `async_send_block_thread` (13); SMAP `smap_attach`
+   (18); INET `sceInetHtons` / `sceInetHtonl` (3 / 2), `tcp_route_get` (3), `netif_by_ipaddr`
+   (13), `tcp_ack` (5), `timer_stop` (23); PPPOE's.
+4. NETCNF: the formatter 0x6960 and keyword writer 0x6f2c; INET's and PPP's debug printers last.
    INETCTL's and EZNETCTL's `$at` cases and the gcc-merged returns (NETCNF `delete_all`,
    PPPOE / PPP `start`, `sceInetHtons`) stay last.
 ## Housekeeping
+
+Thirty-eighth pass: snapshots `net-20261227-0205.zip` (before the first edit),
+`net-20261227-0253.zip` (hourly) and a final one (the newest `net-*.zip` by time); the oldest
+removed to keep five. Files changed: `iop_drivers/INET/inet.c` (installed three times: 252,
+255, 255), `iop_drivers/NETCNF/netcnf_db.c` and `iop_drivers/NETCNF/netcnf_load.c` (114),
+`iop_drivers/NETCNFIF/netcnfif_write.c` (24), this file; none created. Each install was
+linked-checked as the same file in `build/iop_drivers/net/t/p38/<MODULE>/c<n>/` and copied
+through a temporary name, SHA-256 compared (`inst.ps1`). The variants were made in the cloud
+workspace with a guarded-replacement script (every replaced text asserted to occur once, LF)
+and copied to `t/p38/<MODULE>/<variant>/` with the device commit tool; `vt.sh` (unlinked check
+of each variant folder, the module's other files copied in), `impl.sh`, `v.sh`, and the hidden
+launchers `hj.ps1` / `rj.ps1` (one new job file per run) in `t/p38/`. Scratch: logs `v76.log`
+(first rerun) and `v77.log` (final); the working folder `t/p38/` removed at the end; `lkl.sh`
+runs rewrote `t/lk_INET.txt`, `t/lk_NETCNF.txt`, `t/lk_NETCNFIF.txt` (scratch); no temporary
+link folder was made. `verify_net.sh` rewrote the `link_result.txt` of every network module
+(tool output). Staged to the cloud workspace (read only): this file and the network sources
+(`.c` / `.h` of the eleven compiled modules, not the drafts). Read on the PC:
+`iop_audio/DRIVER_DECOMP_STATUS.md` (read only), `build/iop_drivers/scratch57/impl.sh` (the
+other agent's, read only, as the model for `impl.sh`), the return types of eight thread
+functions in Sony's `iop/include/thread.h` (read only; names and types only). Nothing
+downloaded or installed on the PC; no git command.
 
 Thirty-seventh pass: snapshots `net-20261227-0116.zip` (before the first edit),
 `net-20261227-0201.zip` (before this file's scripted edit) and a final one (the newest `net-*.zip`

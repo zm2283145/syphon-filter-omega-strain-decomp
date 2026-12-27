@@ -753,16 +753,19 @@ int split_line(sceNetCnfEnv_t *e, u8 *p, line_func func, void *arg)
     return func(e, arg);
 }
 
-/* @0x05e78 read_file: a whole file into memory (decoded when asked and allowed) 
- * NOT MATCHED: 116 bytes (retail 108): retail keeps the result in v0 and counts the error
- * in v1; here the result moves to v1 (if / else and conditional forms tried)
+/* @0x05e78 read_file: a whole file into memory (decoded when asked and allowed)
+ * Matched (forty-ninth network pass; was 116 bytes against 108): success returns at once and
+ * the failure counts the error before its own `return r` (one `return r` after the count: the
+ * result moves to v1; the decode choice as two calls with their own returns: 11 words; as an
+ * if / else with a goto past the count: 12 words).
  */
 int read_file(sceNetCnfEnv_t *e, char *path, u8 **buf, int decode)
 {
     int r;
 
-    if ((r = (decode && e->f_no_decode == 0) ? read_decoded(path, buf) : read_plain(path, buf)) < 0)
-        e->file_err++;
+    if ((r = (decode && e->f_no_decode == 0) ? read_decoded(path, buf) : read_plain(path, buf)) >= 0)
+        return r;
+    e->file_err++;
     return r;
 }
 

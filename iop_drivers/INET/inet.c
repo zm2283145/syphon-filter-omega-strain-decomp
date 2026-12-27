@@ -5132,14 +5132,14 @@ static inline void tcp_route_link(struct tcp_route *e)
     tcp_route_head = e;
 }
 
-/* NOT MATCHED: 3 words differ, register use at the end: retail stores through v1 and moves
- * the result to v0 last; here v0 is copied first and used for the two stores (also with the
- * link step written inline, and with "return tcp_route_head"; thirty-third pass: the link
- * step returning e and its result returned 3, the head read once into a local 3, a
- * block-local copy of r passed to it 4; thirty-fourth pass: "return 0" when mtu <= 0 5,
- * "return tcp_route_head" 3, the link written inline with the head stored before prev 3, a
- * block-local result copied before the link 16, the next store as *(struct tcp_route **)e 21,
- * r read back from the head after the link 3). */
+/* Matched (forty-ninth network pass; was 3 words): the function's last statement is a label
+ * of its own, `out: return r;`, after the link step, reached by the early exits that return r
+ * (the 48th pass's shared-exit cause; with a return of its own after the link gcc copied r to
+ * v0 before the link's stores). The bytes cannot tell which early exit goes through the label:
+ * either one or both give the same code; written for both. Earlier forms (3-21 words): the
+ * link step inline or returning e, "return tcp_route_head", the head read once into a local, a
+ * block-local copy of r, "return 0" when mtu <= 0, the head stored before prev, a block-local
+ * result copied before the link, r read back from the head after the link. */
 /* @0x12ca0 tcp_route_get: the entry for (laddr, faddr, tos), moved to the front; made when
  * missing and mtu > 0 (mtu0 = mtu = the given MTU, 10-minute timer); 0 otherwise. */
 struct tcp_route *tcp_route_get(u32 laddr, u32 faddr, u8 tos, int mtu)
@@ -5149,13 +5149,13 @@ struct tcp_route *tcp_route_get(u32 laddr, u32 faddr, u8 tos, int mtu)
     for (r = tcp_route_head; r != 0; r = r->next) {
         if (r->laddr == laddr && r->faddr == faddr && r->tos == tos) {
             if (r == tcp_route_head)
-                return r;
+                goto out;
             UNLINK(r, tcp_route_head, tcp_route_tail);
             goto front;
         }
     }
     if (mtu <= 0)
-        return r;
+        goto out;
     r = inet_alloc(0x24);
     if (r == 0)
         return 0;
@@ -5167,6 +5167,7 @@ struct tcp_route *tcp_route_get(u32 laddr, u32 faddr, u8 tos, int mtu)
     r->timer = 600000;
 front:
     tcp_route_link(r);
+out:
     return r;
 }
 
@@ -7897,9 +7898,11 @@ int sceInetAddress2Name(int flags, char *name, int len, struct inet_address *pad
     return ret;
 }
 
-/* NOT MATCHED: 78 words differ, block order: retail places the -504 exit and the
- * reserved-word loop's "found" exit right after the first test, here they come later;
- * registers are retail's (if/else, !(a < b), gotos and a flag loop tried). */
+/* Matched (forty-ninth network pass; was 78 words): the -504 exit sets ret inside its test,
+ * and the two -512 failures (bad remote address, reserved words not 0) go to one shared
+ * `bad: ret = -512;` placed after the success path's `goto out` (the 48th pass's shared-exit
+ * cause): retail fills each failure branch's delay slot with that block's li. ret = -512 set
+ * before each test: 78; set inside each test: 75. */
 /* @0x0f30c sceInetCreate (export 6): -504 while INET's free memory is at a quarter of
  * inet_mem_size or below; -512 for a bad remote address (reserved words not 0) or reserved
  * words not 0 or an unknown type. The address word goes to the protocol as it is. */
@@ -7914,12 +7917,10 @@ int sceInetCreate(struct inet_param *param)
         ret = -504;
         goto out;
     }
-    ret = -512;
     if (addr_check(ra) != 0)
-        goto out;
-    ret = -512;
+        goto bad;
     if (any_nonzero(param->reserved, &param->reserved[9]) != 0)
-        goto out;
+        goto bad;
     ret = api_enter();
     if (ret != 0)
         goto out;
@@ -7939,6 +7940,9 @@ int sceInetCreate(struct inet_param *param)
         break;
     }
     api_leave();
+    goto out;
+bad:
+    ret = -512;
 out:
     GP_LEAVE(gp);
     return ret;
@@ -9710,11 +9714,12 @@ void inet_export2(void)
 {
 }
 
-/* NOT MATCHED: 2 words: retail sets busy = 1 in the delay slot of the branch after the netdev
- * release (gcc emitted it after the call); this compile puts it before the call (the jal's
- * delay slot). Tried: busy = 1 before the call, inside the if, busy++, the result in a
- * variable with busy = 1 after it, busy as the result, busy set in each if, nested ifs
- * (8 forms, 2 to 94 words).
+/* Matched (forty-ninth network pass; was 2 words): the netdev release's failure goes to a
+ * label of its own, `busy1: busy = 1;`, placed after the success's `return 1` and falling
+ * into the shared refusal (the 48th pass's shared-exit cause); retail's branch then takes
+ * busy = 1 into its delay slot from that block. Earlier forms (busy = 1 before the call,
+ * inside the if, busy++, the result in a variable with busy = 1 after it, busy as the
+ * result, busy set in each if, nested ifs): 2 to 94 words.
  * @0x11de4 inet_unload: start with argc < 0. Refused (2, "can't unload (busy0)" or
  * "(busy1)") while the inet or the netdev export table is still in use; else INET's thread,
  * both semaphores and both wait channels go, every interface's event flag and thread,
@@ -9731,10 +9736,8 @@ int inet_unload(void)
     CpuSuspendIntr(&state);
     if (ReleaseLibraryEntries(inet_exports) != 0)
         goto refused;
-    if (ReleaseLibraryEntries(netdev_exports) != 0) {
-        busy = 1;
-        goto refused;
-    }
+    if (ReleaseLibraryEntries(netdev_exports) != 0)
+        goto busy1;
     TerminateThread(inet_sys.thread);
     DeleteThread(inet_sys.thread);
     DeleteSema(inet_sys.api_sema);
@@ -9756,6 +9759,8 @@ int inet_unload(void)
     FreeSysMemory(inet_pool);
     CpuResumeIntr(state);
     return 1;
+busy1:
+    busy = 1;
 refused:
     CpuResumeIntr(state);
     printf("inet: can't unload (busy%d)\n", busy);

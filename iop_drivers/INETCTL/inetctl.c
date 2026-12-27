@@ -540,11 +540,14 @@ u8 *add_str(u8 *d, u8 *s, int *left)
     return d;
 }
 
-/* NOT MATCHED: 39 words differ, register allocation only: in the dial-file load retail
- * holds env_ptr in v1 and the work memory in v0 (here the other way round), and the two
- * final `r += ifctl(...); return r;` share retail's tail `addu s1,s1,v0; move v0,s1` (here
- * `addu v0,s1,v0`). Tried: a goto to one shared call, a chained assignment, a block-local
- * env pointer, the statement order of the env set-up. */
+/* NOT MATCHED (forty-ninth network pass: 11 words differ, was 39): register allocation in
+ * the dial-file load only: retail holds env_ptr in v1 and the work memory in v0 (here the
+ * other way round). The answer-mode path leaving through `goto out` to the function's one
+ * `return r` gives retail's shared tail `addu s1,s1,v0; move v0,s1` (with a return of its
+ * own: 39). Tried for the registers: a goto to one shared call, a chained assignment, a
+ * block-local env pointer (also this pass), the statement order of the env set-up, the
+ * work memory read before the env loads, rec->dial_mem used in place of m, dial_mem as a
+ * `char *` field, m declared first (all 11). */
 /* @0x00a4c ppp_setup: the PPP settings of a modem / PPPoE interface. Codes 0x9000xxxx go to
  * the PPP device; 0xc0000200 reads the device's dial file name into work_buf. Returns the
  * sum of the results (0 = all set), -1 on a failure in the chat / dial part. */
@@ -716,7 +719,7 @@ have_dial:
         while (work_buf < p && p[-1] == ' ')
             *--p = 0;
         r += ifctl(id, 0x90004001, work_buf, p - work_buf + 1);
-        return r;
+        goto out;
     }
     s = dial->chat_dial;
     if (s != 0) {
@@ -765,6 +768,7 @@ have_dial:
         return -1;
     *p = 0;
     r += ifctl(id, 0x90004003, work_buf, p - work_buf + 2);
+out:
     return r;
 }
 

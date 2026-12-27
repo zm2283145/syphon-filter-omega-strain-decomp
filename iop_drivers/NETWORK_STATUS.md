@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-eighth network pass, `v98.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-ninth network pass, `v100.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -26,11 +26,27 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
-| NETCNF | NET_configuration 1.20 (0x114) | 131 | 116 (26,852 bytes) | 14 | 1 (the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 284 (79,328 bytes) | 40 | 5 (the assembler routine and the 2 export-table stubs among them) |
+| NETCNF | NET_configuration 1.20 (0x114) | 131 | 117 (26,960 bytes) | 13 | 1 (the 8-byte export stub 0xd08) |
+| INET | INET_service 2.01 (0x201) | 329 | 287 (80,404 bytes) | 37 | 5 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 174 | 160 (50,432 bytes) | 12 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
-| **Total** | | **933** | **836** | **89** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **840** | **85** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Forty-ninth pass: NETCNF 116 -> 117, INET 284 -> 287 (**840 of 933**, `v99.log` at the start =
+`v98.log`'s handed-over counts, final `v100.log`; every module's `.text` identical). **The
+forty-eighth pass's shared-exit cause found four more matches and three closer functions**:
+**INET `sceInetCreate`** (was 78 words: the -504 exit sets ret inside its test and the two -512
+failures go to one `bad: ret = -512;` placed after the success path's `goto out`), **INET
+`inet_unload`** (2: the netdev release's failure to its own `busy1: busy = 1;` after the
+`return 1`, falling into the shared refusal), **INET `tcp_route_get`** (3: a last `out: return
+r;` label after the link step), **NETCNF `read_file`** (116 bytes against 108: success returns at
+once, the failure counts the error before its own return). Closer: INETCTL `ppp_setup` 39 -> 11
+words (the answer-mode path as `goto out` to the one `return r`; left: env_ptr / work memory
+registers), LIBNETB `block_send` 113 -> 75 (each argument check with its own `return 2`), NETCNF
+`func_06960` 1,448 -> 1,440 bytes, retail's size, 347 -> 331 words (PUTC's full exit as `goto
+full` to one `full: return -2;` after `return 0`). No change: `load_conf`, `add_ns`,
+`libnetb_ex_dispatch`, `sceInetRegisterNetDevice`, `inet_loop`, `ping_send` (3, item 2). Not
+started: `log_vprintf`, `res_getanswer`, `vj_uncompress`, `print_pkt`. See the pass section.
 
 Forty-eighth pass: NETCNF 115 -> 116, INET 283 -> 284, PPP 158 -> 160, PPPOE 38 -> 39 (**836 of
 933**, `v97.log` at the start = `v96.log`'s handed-over counts, final `v98.log`; every module's
@@ -1089,7 +1105,8 @@ TCP (sixth pass). Wire-relevant first. Function and field names are readings.
    is forgotten (no DF, MSS 536 from then on)**; ssthresh = max(ssthresh / 2, 2 x maxseg),
    cwnd = maxseg; then **everything from snd_una to snd_nxt is sent again at once (go-back-N)**
    in path-MSS segments within min(cwnd, snd_wnd), SYN/FIN again where they were.
-39. [matched, sixth pass, except `tcp_route_get` 3 words, registers only] Path MTU discovery
+39. [matched, sixth pass; `tcp_route_get` matched in the forty-ninth pass (tag CHANGED from
+   unmatched, 3 words)] Path MTU discovery
    (RFC 1191): a per-destination entry (list 0x1b290; 0x24 bytes: laddr, faddr, tos (0 from
    TCP), MTU at creation, current path MTU, 10-minute timer, used flag) is made on first need
    with the interface MTU when that is > 0. ICMP "fragmentation needed" (type 3 code 4,
@@ -1366,7 +1383,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      read); accepted when protocol 1, ICMP type 0 and identifier 0xa5a5 (sequence and source are
      not checked); anything else is read and dropped.
    - Address byte order: fact 45d (**resolved against the EE code in the tenth pass**).
-45d. [EE source; INET side disassembly only (sceInetCreate / SendTo / RecvFrom unmatched, logic
+45d. [EE source; INET side disassembly only (SendTo / RecvFrom unmatched; sceInetCreate matched
+   in the forty-ninth pass, tag CHANGED), logic
    read instruction for instruction) and matched (`raw_send`, `tcp_info`, `udp_info`); tenth pass,
    **new**] **IPv4 addresses in sceInetAddress are a host-order (little-endian) 32-bit word, not
    network-order bytes.** INET's sceInetAddress is 16 bytes: a reserved word (must be 0), then
@@ -2113,8 +2131,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
       with the start time (both clock words) + the clock seed (`inet_srand` 0xaf70), INET's
       thread, the API and log semaphores, the pool (AllocSysMemory), the "inet" and "netdev"
       export tables, then timer / ARP / IP / UDP / TCP / raw / IGMP initialisation; returns 2
-      (removable) when modload answers, else 0. [unmatched C, 2 words of one delay slot]
-      Unload (`inet_unload` 0x11de4, start with argc < 0) releases the "inet" table, then the
+      (removable) when modload answers, else 0. [matched, forty-ninth pass; tag CHANGED from
+      unmatched C, 2 words of one delay slot] Unload (`inet_unload` 0x11de4, start with argc < 0) releases the "inet" table, then the
       "netdev" table, and refuses (2, "inet: can't unload (busy0/1)") when either is still in
       use; else it ends INET's thread, both semaphores and wait channels, every interface's
       event flag and thread, wakes the sockets, stops the timers and frees the pool (1).
@@ -2323,7 +2341,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    MergeConf hand INETCTL and EZNETCNF; wire-relevant only through the values, facts 45k / 45o).
    Names other than the sceNetCnf* exports are readings.
    - Files: **a NET_CNF file is always read as plain text; an ATTACH_CNF (interface or device)
-     file is decoded unless `f_no_decode`** (`load_file` matched; `read_file` [unmatched, 2
+     file is decoded unless `f_no_decode`** (`load_file` matched; `read_file` [matched, forty-ninth pass;
+     tag CHANGED from unmatched, 2
      registers] calls the decoding reader 0xda8 only when the handler is the ATTACH one). Unless
      `f_no_check_magic`, a file must start with "# <Sony Computer Entertainment Inc.>" (36 bytes),
      else -15 after printing the first 36 bytes. '\n' ends a line, a line ending in a backslash goes
@@ -3761,6 +3780,106 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Forty-ninth network pass (2026-12-27, midday)
+
+- Start: rerun of `verify_net.sh` before any change gave the handed-over counts (`v99.log`: 836
+  of 933, every `.text` identical, the same as `v98.log`). The shared `try_match.py` (20
+  December) and `link_module.py` (21 December, 20:45) are older than this agent's copies
+  (`mk_tools.py`, 21 December, 22:37): no regeneration. Snapshot `net-20261227-1228.zip` before
+  the first edit, `net-20261227-1242.zip` before the installs, `net-20261227-1248.zip` before
+  this file's scripted edit. Every WSL job was started hidden (`Start-Process -WindowStyle
+  Hidden`), one at a time, through `t/p49/job.sh NAME` (runs `NAME.cmd`, output in `NAME.out`
+  ending in DONE); variants were made on the PC from the device Linux VM as copies under
+  `t/p49/<MODULE>/<variant>/` with guarded replacements (`t/p49/ed.py`: every replaced text
+  asserted to occur once, LF) and checked unlinked (`nt.sh`, `-d` for side-by-side listings).
+- **Work order item 1, the shared-exit cause and the `void *` record parameter:**
+  - **INETCTL `ppp_setup` 0xa4c: 39 -> 11 words, installed.** The listing shows retail ends
+    with `addu s1,s1,v0; move v0,s1` falling into the epilogue, and the answer-mode path jumps
+    there; with `goto out` from the answer-mode path to an `out:` label on the function's one
+    `return r` gcc gives that tail (a `return r` in the answer-mode path: 39). CORRECTION: the
+    old note read retail's tail as shared by "the two final `r += ifctl(...)`"; it is the
+    single return reached by a jump. Left (11 words): the dial-file load gives env_ptr v1 and
+    the work memory v0 in retail, here the other way round. Tried for it (all 11): the work
+    memory read before the env loads, `rec->dial_mem` used in place of m (compile failed
+    through a `void *` sum; not pursued), dial_mem as a `char *` field, m declared first, a
+    block-local env pointer. Worse: the `fail:` label moved to the end with the allocation
+    failure as a goto (312), the last `add_str` failure as `goto fail` (60, gcc then moves the
+    "phone number not found" block to the end), every `return -1` as `goto fail` (60), the last
+    block as `if (p != 0) { ...; return r; } return -1;` (36), `return r + ifctl(...)` (39).
+  - INETCTL `load_conf` (24): the two error returns as `goto fail` with `fail: return -1;` after
+    `return 0` (69); nested if / else with one `return -1` at the end (45). Not changed.
+    `sceInetCtlSetDialingData` (13): the same env_ptr / dial_ctl register exchange as
+    `ppp_setup`'s rest; not retried.
+  - EZNETCTL: both unmatched functions are assembler output (`$at` family); skipped as
+    instructed.
+  - NETCNFIF `add_ns` (10): the environment as a `void *` converted in a typed local, with and
+    without the file's check idiom: the prologue gets worse (retail saves s2 / copies a1 and
+    loads the 1 before s0's save; here an extra copy first). Not changed. The other five
+    (`rpc_dispatch` assembler output, `send_to_ee` assembler output, the two EE call-backs'
+    size sums, `ifc_init`'s constant registers) have no several-exit shape; not retried.
+  - **LIBNETB `block_send` 0x2804: 113 -> 75 words, installed.** Each argument check with its
+    own `return 2` (one `||` test: 113): retail's first test then branches straight to the
+    epilogue with 2 in its delay slot. Left: retail copies kind from a1 to a0 at the start (gcc
+    here keeps it in a1 and puts the RAW test's 1 in a delay slot) and returns ping_send's and
+    the first dma_to_ee's results straight from v0 (here through v1). Tried: a switch on kind
+    with each case ending in break (125), ret reused for ping_send's result (113), TRY for
+    ping_send and the first or every dma_to_ee (117), TRY for ping_send only (92), the record as
+    a `void *` in a typed local (77).
+  - LIBNETB `libnetb_ex_dispatch` (152): cases 100 / 101 with the allocation failure as an
+    early `break` in one, the other or both (152 each) or as `return w` (151). Not changed.
+    The other LIBNETB misses (`async_send_block_thread`, `slot_init`, `ip_cksum`, `block_recv`)
+    have no several-exit shape left untried; not retried.
+  - **NETCNF `read_file` 0x5e78: matched** (was 116 bytes against 108): `if ((r = ...) >= 0)
+    return r; e->file_err++; return r;`. The decode choice as two calls with returns of their
+    own: 11 words; if / else with a goto past the count to one return: 12.
+  - NETCNF `delete_all` (1 word) is the explained gcc-merged return; `read_plain` was tried in
+    the forty-eighth pass; skipped.
+  - SMAP `smap_attach` (18), DEV9 `pcic_set_intr` (3) / `smap_init`, PPPOE `start` (1, the
+    explained argv undo) / `pppoeds_rcv` (forty-eighth pass): no several-exit shape that the
+    cause fits; not retried.
+  - **INET `sceInetCreate` 0xf30c: matched** (was 78 words): the -504 exit sets ret inside its
+    test (`{ ret = -504; goto out; }`, as before) and the two -512 failures go to one `bad: ret =
+    -512;` placed after the success path's `goto out`; retail fills each failure branch's delay
+    slot with that block's li. ret = -512 set before each test: 78; set inside each test: 75.
+  - **INET `inet_unload` 0x11de4: matched** (was 2 words): the netdev release's failure goes to
+    `busy1: busy = 1;` placed after `return 1` and falling into the shared `refused:` block.
+  - **INET `tcp_route_get` 0x12ca0: matched** (was 3 words): an `out: return r;` label after the
+    link step, reached by the early exits that return r. Either early exit through the label,
+    or both, gives the same bytes; written for both (the bytes cannot tell).
+  - INET `sceInetRegisterNetDevice` (4 bytes short): the -512 failures to one shared `bad:`
+    after the success's `goto out` (704 bytes against 696, 64 words) or only the "neither
+    Ethernet nor PPP" one (692 bytes, 63 words). Not changed. `inet_loop` (13): the SetAlarm
+    test inverted with the print and a return or a goto after it (13). Not changed.
+  - PPP: `ser_flush`, `ser_fill`, `dll_input` were tried with the cause in the forty-eighth pass;
+    the others are register allocation in single-exit code; not retried this pass.
+- **Item 2, LIBNETB `ping_send` (3 words):** the send's tail as `if (ret >= 0) { ...; return 0;
+  }` before the error (15), the two `return 2` checks through one `bad: return 2;` at the end
+  (162). Not changed.
+- **Item 3:** **NETCNF `func_06960`: 1,448 -> 1,440 bytes (retail's size), 347 -> 331 words,
+  installed**: PUTC's full exit as `goto full` to one `full: return -2;` after the final
+  `return 0` (the shared-exit cause; before, each PUTC had a return of its own and gcc kept the
+  last copy). INET `log_vprintf` (LOG_PUTC has no exit), `res_getanswer` (GA_ERR already goes
+  to one `out`), PPP `vj_uncompress`, `print_pkt`: not started.
+- Every install was linked-checked as the same files first in `build/iop_drivers/net/t/p49/
+  <MODULE>/inst*/` (`lkl.sh`: INETCTL 50, INET 285 / 286 / 287, LIBNETB 39, NETCNF 117 twice,
+  each `.text` identical) and copied through a temporary name, SHA-256 compared. Final rerun
+  `v100.log`: 840 of 933, every module's `.text` identical.
+- Facts: 39 (`tcp_route_get` unmatched -> matched), 45d (`sceInetCreate` unmatched -> matched),
+  INET unload (`inet_unload` unmatched -> matched), NETCNF's file reading (`read_file` unmatched
+  -> matched). No fact's content changed: the matched code confirms what the facts said (the
+  -504 / -512 checks of sceInetCreate, the busy0 / busy1 refusal, the route entry's
+  move-to-front, the error count on a failed read).
+
+### Corrections to earlier notes
+
+- `ppp_setup`'s note said the two final `r += ifctl(...); return r;` share retail's tail; the
+  listing shows one return block that the answer-mode path jumps to (`goto out`).
+- `sceInetCreate`'s note read the difference as block order of the -504 and "found" exits; the
+  cause was where ret = -512 is set (one shared block after the success path, not before each
+  test).
+- `inet_unload`'s note read `busy = 1` as something gcc emitted after the call; it is the first
+  statement of a block of its own that the branch reaches.
 
 ## Forty-eighth network pass (2026-12-27, midday)
 
@@ -6054,6 +6173,19 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Forty-ninth pass: the shared-exit cause found four more (an error value set in one block placed
+after the success path, a flag set in a block that falls into a shared exit, a last `out:`
+label on the return, a failure counted before its own return). Next:
+- the same cause in the remaining PPP near misses (`ser_fill`'s flush block placement,
+  `dll_input`, `ipcp_rcv` / `lcp_rcv`'s exits) and INET's (`tcp_ack`'s early returns,
+  `sceInetRegisterNetDevice`'s repeated -512, `netif_by_ipaddr`'s loop-entry test);
+- INETCTL `ppp_setup` / `sceInetCtlSetDialingData` (11 / 13: env_ptr and the work memory or
+  dial_ctl in v0 / v1 exchanged), `load_conf` (24);
+- LIBNETB `block_send` (75: kind copied to a0, ping_send's result straight from v0),
+  `ping_send` (3);
+- NETCNF `func_06960` (now retail's size, 331 words: registers), INET `log_vprintf`,
+  `res_getanswer`, PPP `vj_uncompress`, `print_pkt`.
+
 Forty-eighth pass: the exits cause (one shared exit instead of a return in each case or branch;
 a shared success label) and the `void *` record parameter found four matches among control
 functions; check every remaining near miss with several returns or with a parameter copied in
@@ -6123,6 +6255,24 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
    gcc-merged returns (NETCNF `delete_all`, PPPOE / PPP `start`, `sceInetHtons`) stay last.
 
 ## Housekeeping
+
+Forty-ninth pass: snapshots `net-20261227-1228.zip` (before the first edit),
+`net-20261227-1242.zip` (before the installs), `net-20261227-1248.zip` (before this file's
+scripted edit) and a final one (the newest `net-*.zip` by time); the oldest removed to keep
+five. Files changed: `iop_drivers/INETCTL/inetctl.c` (`ppp_setup` 39 -> 11), `iop_drivers/INET/
+inet.c` (installed three times: `sceInetCreate`, `inet_unload`, `tcp_route_get` matched; 285,
+286, 287), `iop_drivers/LIBNETB/libnetb_ex.c` (`block_send` 113 -> 75),
+`iop_drivers/NETCNF/netcnf_load.c` (`read_file` matched; 117), `iop_drivers/NETCNF/
+netcnf_save.c` (`func_06960`'s PUTC exit; 117), this file; none created. Variants were made on
+the PC with the device Linux VM and checked by hidden WSL jobs (`t/p49/job.sh`, one `.cmd` per
+job, one at a time); the working folder `t/p49/` removed at the end by a hidden WSL job. Scratch:
+logs `v99.log` (first rerun) and `v100.log` (final). `verify_net.sh` and `lkl.sh` rewrote the
+`link_result.txt` of the network modules and `t/lk_*.txt` (tool output). Nothing staged to the
+cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL
+processes started by this agent: 27696, 24752, 7824, 27708, 7452, 34036, 29464, 31556, 37632,
+31568, 33248, 35588, 20204, 24952, 36956, 27836, 22880, 33204, 24960, 36348, 36228, 33468,
+27820, 30444, 14724, 956, 34924, 35604, 18108, 37488, 36920, 5576, 20420, 36244, 12528, 14812
+and the final clean-up job (all finished); none other stopped.
 
 Forty-eighth pass: snapshots `net-20261227-1127.zip` (before the first edit),
 `net-20261227-1203.zip` (hourly), one before this file's scripted edit and a final one (the

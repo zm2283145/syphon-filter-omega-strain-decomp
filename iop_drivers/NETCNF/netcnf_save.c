@@ -22,22 +22,26 @@ extern struct keyword ifc_keywords[];   /* @0xabd4 ifc_keywords */
 int put(sceNetCnfEnv_t *e, char *fmt, ...);
 int write_file(sceNetCnfEnv_t *e, char *name, int attach);
 
-/* One byte into the work area; -2 when it is full. Plain braces, not do { } while (0)
- * (forty-seventh pass: with the loop form gcc lays the byte stores out differently: 1,468
- * against 1,448 bytes; one call site needs braces before its else). */
+/* One byte into the work area; -2 when it is full (through the function's one `full:
+ * return -2;` after its `return 0`, forty-ninth pass: 1,448 -> 1,440 bytes, retail's size).
+ * Plain braces, not do { } while (0) (forty-seventh pass: with the loop form gcc lays the
+ * byte stores out differently: 1,468 against 1,448 bytes; one call site needs braces before
+ * its else). */
 #define PUTC(c) \
     { \
         if ((u8 *)e->mem_ptr >= (u8 *)e->mem_last) \
-            return -2; \
+            goto full; \
         *((u8 *)e->mem_ptr)++ = (c); \
     }
 
 /* The next argument (gcc's MIPS va_arg for a word). */
 #define VA_ARG(ap, t) (((t *)((ap) = (char *)(((int)(ap) + 3) & ~3) + 4))[-1])
 
-/* NOT MATCHED (forty-seventh network pass: 1,448 bytes against retail's 1,440, 347 words
- * differ, 263 differing listing rows; with PUTC in a do { } while (0) 1,468 bytes and 329
- * rows; first written in the thirty-ninth pass). The logic and block
+/* NOT MATCHED (forty-ninth network pass: retail's size, 1,440 bytes, 331 words differ; was
+ * 1,448 bytes and 347 words: PUTC's full exit now jumps to one shared `full: return -2;`
+ * after the final `return 0`, the 48th pass's shared-exit cause, instead of a return in each
+ * PUTC). Forty-seventh pass: 263 differing listing rows; with PUTC in a do { } while (0)
+ * 1,468 bytes and 329 rows; first written in the thirty-ninth pass. The logic and block
  * order are read as retail's; left: registers (retail keeps e in s1, fmt in s2, width in s3
  * and p in s0; here s0, s3, s2, s1), the first PUTC's full exit (retail's shared "return -2"
  * stands right after it; here gcc keeps the last copy), the top's character (retail loads it
@@ -191,6 +195,8 @@ test:
     if (*fmt != 0)
         goto top;
     return 0;
+full:
+    return -2;
 }
 
 /* @0x06f00 put: printf into the work area */

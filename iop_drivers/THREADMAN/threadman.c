@@ -1803,15 +1803,20 @@ s32 DeleteEventFlag(s32 evfid)
 
 /* 0x02f78, thevent export 6: wakes every waiter whose condition holds, in queue order;
    one woken thread may run at once (func_005D8), more ask for a new choice. */
-/* NOT MATCHED (480 against 472 bytes, 56 words; was 484 and 87 words before the
-   forty-first pass): with the any / all test as one conditional expression (what matches
-   iSetEventFlag) the registers of evfid, bits and the flag are now retail's; what is left:
-   retail holds t in a1 (here a0) and copies it to "last" after the waiting count's load,
-   and places the "CpuResumeIntr; return 0" block between the n == 1 block and the n > 0
-   block (bgtz), where this source puts it at the end (blez). Tried in the forty-first
-   pass, no change (cross-jumping gives the same layout): the n > 0 block with its own
-   CpuResumeIntr / return, "if (n <= 0)", "if (n == 0)", "else if (n > 0)". Tried before:
-   the condition as if / else, the wait bits in their own variable. */
+/* NOT MATCHED (476 against 472 bytes; sixty-third pass, was 480): retail's block layout
+   now: the n > 0 case jumps (bgtz) to the wake-up code placed after the shared
+   "CpuResumeIntr; return 0" (written as `goto wake`; the bytes cannot tell a goto from
+   another spelling that gives this layout). Left: retail holds t in a1 (here a0), so it
+   copies t to a0 for func_066C0 in the delay slot of the wait_mode & 0x10 test and t to
+   "last" in the waiting count's load delay slot; here "last = t" needs a slot of its own
+   (one word longer). Tried in the sixty-third pass, no change in t's register: "last = t"
+   after the count or after the call, func_066C0(&last->queue), t used for the status
+   and func_0049C, five declaration orders, the walk as a while loop with both tests, the
+   next pointer read as t->queue.next. Layout forms tried: "n = 0" at the top with the
+   n == 1 / n <= 0 (or n == 0) tests after the if (484 bytes). Tried in the forty-first
+   pass, no change: the n > 0 block with its own CpuResumeIntr / return, "if (n <= 0)",
+   "if (n == 0)", "else if (n > 0)". Tried before: the condition as if / else, the wait
+   bits in their own variable. */
 s32 SetEventFlag(s32 evfid, u32 bits)
 {
     u32 ok;
@@ -1861,13 +1866,14 @@ s32 SetEventFlag(s32 evfid, u32 bits)
             func_00568(last, last->priority);
             return func_005D8(last, state);
         }
-        if (n > 0) {
-            th.next = 0;
-            return func_00474(0, 0, state, 0);
-        }
+        if (n > 0)
+            goto wake;   /* puts the wake-up after the shared return, as retail */
     }
     CpuResumeIntr(state);
     return 0;
+wake:
+    th.next = 0;
+    return func_00474(0, 0, state, 0);
 }
 
 /* 0x03150, thevent export 7. */

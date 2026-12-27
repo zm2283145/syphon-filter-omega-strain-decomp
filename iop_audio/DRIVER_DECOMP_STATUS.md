@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-27, sixty-second pass (989NOMID 498 -> 499 of 521 matched linked: `func_0A0C0`, from a new cause: after a walk loop that ends when `walk->next == block`, the unlink written under a test of that same field (`if (walk->next == block) walk->next = block->next;`); ProDG drops the always-true test but, having read the field again in it, takes the next pointer from the block's own register and keeps the load after the loop; the sixtieth and sixty-first passes' causes tried on THREADMAN's four C near misses, DBCMAN's two, FILEIO `func_00744`, LOADCORE `func_00030`, CDVDMAN `func_076A8` / `func_0287C`, 989NOMID `grain40_ADD_REGISTER` / `snd989_export58` / `func_0EE48`, CDVDFSV `func_02568`, SYSMEM `func_00060`: no other match; the other twenty-eight counts unchanged; THREADMAN's header comment corrected; no shared tool changed; see "Sixty-second pass").
+Last updated: 2026-12-27, sixty-third pass (no count changed: all twenty-nine handed-over counts confirmed at the start and unchanged at the end; the sixty-second pass's cause (a re-test of the field a walk stopped on) tried on every near miss that ends a walk and then uses or unlinks the node: MSIFRPC `sceSifMEntryLoop`, THREADMAN `SetEventFlag`, DBCMAN `func_0153C`, USBD `func_04A34`; no match; THREADMAN `SetEventFlag` installed closer, NOT MATCHED (480 -> 476 of 472 bytes, retail's block layout from a `goto wake`; left: t's register); the orchestrator's decision on plausible redundant checks recorded under "Decisions taken"; no shared tool changed; see "Sixty-third pass").
+Sixty-second pass (989NOMID 498 -> 499 of 521 matched linked: `func_0A0C0`, from a new cause: after a walk loop that ends when `walk->next == block`, the unlink written under a test of that same field (`if (walk->next == block) walk->next = block->next;`); ProDG drops the always-true test but, having read the field again in it, takes the next pointer from the block's own register and keeps the load after the loop; the sixtieth and sixty-first passes' causes tried on THREADMAN's four C near misses, DBCMAN's two, FILEIO `func_00744`, LOADCORE `func_00030`, CDVDMAN `func_076A8` / `func_0287C`, 989NOMID `grain40_ADD_REGISTER` / `snd989_export58` / `func_0EE48`, CDVDFSV `func_02568`, SYSMEM `func_00060`: no other match; the other twenty-eight counts unchanged; THREADMAN's header comment corrected; no shared tool changed; see "Sixty-second pass").
 Sixty-first pass (SIFCMD 45 -> 46 of 48 matched linked: `func_00A74`, from a new cause: the id taken from the counter in each arm of the test on it (`rpc->pid++; if (rpc->pid == 1) pid = rpc->pid++; else pid = rpc->pid;`), so that in the wrap arm the compiler knows the counter is 1 and loads the constant (retail's `li v1,1`); the shared causes through the sixtieth pass tried on CDVDFSV, USBD, MC2_S1, SYSMEM, SYSCLIB, CDVDMAN `sceCdInit`, SIFCMD `func_006E8` / `func_00D18`, LOADCORE `ApplyElfRelSection` and FILEIO `func_00328`: no other match; the other twenty-eight counts unchanged; no shared tool changed; see "Sixty-first pass").
 Sixtieth pass (CDVDMAN 131 -> 133 of 142 and DNAS280 CDVDMAN 138 -> 140 of 150 matched linked: the cdrom0: devctl `func_02A54` (case 0x4327's value from an inline helper, so it reaches the result through the `move s1,v0` shared with func_0AF84's calls; case 0x4395's p set from arg after the -16 test) and `sceCdRV` (the chunk as one conditional expression assigned to dma.chunk and cdvd.unk54 together, inner test `chunk > nsec`); SIFCMD `func_006E8` installed closer, NOT MATCHED (27 -> 17 words); the one-walk-variable cause tried on TIMEMANI, SIFCMD, FILEIO, THREADMAN and CDVDMAN near misses: no other match; the other twenty-seven counts unchanged; no shared tool changed; see "Sixtieth pass").
 Fifty-ninth pass (MODLOAD 65 -> 68 of 69 matched linked: `func_02CDC` installed with the `nop` in its `mfc0` asm statement (the orchestrator's decision), `func_01188` and `func_01444` from a new shared cause (one variable, buf, walks the argument strings to count them and later the copy; with a pointer of its own the compiler forms the loop end from the parameter's register); CDVDMAN `func_02A54` installed closer, NOT MATCHED (retail's size, 54 words, was 202), with `dev_trycount` now defined in `cdrom_dev.c`; the pointer-parameter copy cause tried on LOADCORE `func_00030` / `ApplyElfRelSection`, CDVDMAN `func_076A8` / `sceCdRV`, SIFCMD's three and 989NOMID `func_0A0C0`: no change; the other twenty-eight counts unchanged; no shared tool changed; see "Fifty-ninth pass").
@@ -7971,6 +7972,117 @@ now byte-verified; no fact text depended on it.
   pass's job scripts `q1`-`q20`, the specs named above, `pre/`, logs.
 - Snapshots: kept `drivers-20261220-1230`, `-20261227-0209` and the newest five.
 
+## Sixty-third pass (27 December, after 5.35 a.m.)
+
+State found at the start (`build/iop_drivers/scratch63/v0.log`): equal line for line to
+`scratch62/verify.log`, so all twenty-nine handed-over counts were confirmed. The run's
+`mark_unmatched.py` step changed no source: every `.c` / `.h` under `iop_audio/` and
+`iop_drivers/` compared equal to `scratch63/pre/src.tar` except `snd989.c` (time stamp
+only) and the network agent's `PPP/ppp.c` (changed by that agent during the run; not
+mine), `cmp0.log`. The final run against `pre/src2.tar` (`cmp2.log`): `snd989.c` time
+stamp only. Final rerun: `build/iop_drivers/scratch63/verify.log`, equal line for line to
+`v0.log`. Snapshots: `drivers-20261227-0538.zip` (before the first edit), `-0607`
+(after the install and the final run, before this file's edit) and the final one.
+
+No count changed this pass.
+
+**Orchestrator decision recorded** (see "Decisions taken"): 989NOMID `func_0A0C0`'s
+guarded unlink (`if (walk->next == block) walk->next = block->next;` after a walk that
+can only end with that field equal to block) stays accepted. A redundant but sensible
+check that a programmer could have written (a guard, a re-test, a defensive null check)
+is allowed when it is what matches, with a comment saying the bytes cannot confirm it;
+code with no purpose at all (empty or dead loops, dead stores, statements that exist only
+to move registers) is not. `snd989.c`'s comment on `func_0A0C0` already says the bytes
+cannot show the test.
+
+**Work order 1: the sixty-second pass's cause on every unmatched function that ends a
+walk and then uses, links or unlinks the node** (both compilers). Candidates found by
+reading every NOT MATCHED function's loops (`scratch63/walks.py` lists them):
+- MSIFRPC `sceSifMEntryLoop` (walk to the list's end, then link; `m1`): the re-test
+  `if (last->next == 0)` after the goto walk: 9 words, unchanged; the walk as a while
+  loop with the re-test: 180 words; re-test against the entry: 178.
+- THREADMAN `SetEventFlag` (walk that unlinks the threads it wakes): no field re-test
+  fits (the walk does not stop on a field's value); see below for what was found.
+- DBCMAN `func_0153C` (slot search, then the pair stored; `db1`): the 1 returned from a
+  flag `ok = func_00E38(socket) == 1` (12 words, 212 bytes), `return slot != -1` and
+  `return socket >= 0` (17 each). `func_013EC` has the same cause (not tried
+  separately). The residue is still the 2.8.1 first scheduling pass's (twenty-fifth pass).
+- USBD `func_04A34` (takes a request off done_list, then calls its done function; `us1`):
+  the done function read from the copy in one call and from the local in the other, in
+  both assignments, with the null test on the field or on the local (four forms): 2 words
+  each, the same two (retail's `move a3,v1` in the null test's delay slot and `jalr a3`
+  on the one-packet path). cse merges every copy of the value; what makes retail keep a
+  second register is not found.
+- SYSMEM `func_00580` case 0 / 1 (search, then use the block) and 989NOMID `func_11EFC`,
+  `func_16068`, `func_0254C`, `func_03FA8`, `func_084F0` read: their residues are not
+  after a search that stops on a field's value (not tried).
+
+**THREADMAN `SetEventFlag`: closer, installed, NOT MATCHED** (`t2` V2 / `te1`; 480 -> 476
+bytes against 472)
+- Retail's layout: `if (n > 0) goto wake;` at the end of the bits block, the shared
+  `CpuResumeIntr(state); return 0;` after it, and `wake: th.next = 0; return
+  func_00474(0, 0, state, 0);` last. This gives retail's `bgtz` and block order (the
+  forty-first pass's forms all gave `blez`). `n = 0` at the top with the n == 1 / n <= 0
+  (or n == 0) tests after the bits block: 484 bytes, 113 words.
+- Left (unlinked listing, `q4.log`): retail keeps the woken thread t in a1, this compiler
+  in a0; so retail copies it to a0 for `func_066C0` in a delay slot and to "last" in the
+  load delay slot of the waiting count, where here "last = t" takes a word of its own.
+  Tried without any change to t's register (`t1`, `t3`, `t4`, `t5`): "last = t" after the
+  count or after the call; `func_066C0(&last->queue)`; t for the status store and
+  `func_0049C`; five declaration orders; the walk as a while loop with both tests; the
+  next pointer read as `t->queue.next`; the step in the `for` statement (492 bytes).
+- Linked check of the exact file before installing: 132 of 139, unchanged.
+
+**Work order 2 (fixed budget, listings in `scratch63/q*.log`)**
+- MC2_S1 `func_02AB0` (`q13.log`): listing read; the four words are the two
+  accumulators' registers as recorded (retail t0 for the i accumulator). No new form
+  beyond the twenty-fifth pass's list was found worth a run.
+- CDVDMAN `sceCdInit` (`in2`): retail forms +0x80's address in a register
+  (`addiu v0,v0,124; sw zero,0(v0)`) from the base it set for end_result (cdvd + 4),
+  and loads cdvd_ef and 0x29 after the four stores. A volatile pointer local for +0x80,
+  set before or after the other stores: 37 words (unchanged); with
+  `cdvd.end_result = cdvd.unk58 = 1` as well: 14 words (as the sixtieth pass's V4 / V5).
+  Not installed.
+- SIFCMD `func_006E8` (`q17.log`): listing read: retail keeps size and count in v1 and
+  the counter in a1 and adds index + table at the join; no new form run.
+- 989NOMID's other 18: not started (each is 100 to 964 words).
+
+**Work order 3**
+- THREADMAN `func_064D8` (`q18.log`, `tm2` V2 rerun): 64 bytes, 13 words. Retail's second
+  product is `multu` + `mflo` only; every 64-bit form tried here keeps the dead `mfhi` (the
+  move from HI/LO is one insn for the whole 64-bit value in 2.8.1) and the 32-bit forms
+  give `mult`. No new form found.
+- Not reached: the rest.
+
+### Facts established (see "RPC facts for the port")
+
+No EE-visible fact changed.
+
+### Corrections
+
+None.
+
+### Not started this pass
+
+989NOMID's other 18; DBCMAN `func_013EC` separately; MC2_S1 `func_02AB0` and SIFCMD
+`func_006E8` beyond reading their listings; THREADMAN `func_06514`,
+`GetThreadStackFreeSize`; the rest of work order 3.
+
+### Housekeeping
+
+- Shared tools: nothing under `iop_drivers/tools/` or `iop_audio/` changed (the 989NOMID
+  step of `verify_all.sh` rewrote `snd989.c`'s time stamp only).
+- Source installed (copied to `.new`, then renamed, after the linked check of that exact
+  file): `iop_drivers/THREADMAN/threadman.c` (MD5 ad96aa17aae15137b5edf380ae428fc6).
+- Scratch `build/iop_drivers/scratch63/`: the sixty-second pass's helpers pointed at
+  scratch63 / `tmp/t63` (numbered job scripts not copied), `fv.sh` (full listing per V,
+  differing non-branch lines only), `walks.py`, job scripts `q1`-`q20`, the specs named
+  above, `pre/`, logs.
+- Processes started (all hidden WSL, all finished): 12904 (start run), 11304, 22744,
+  23756, 3832, 21920, 4748, 29636, 9560, 30368, 16932, 6172, 28336, 22424, 14860, 5080,
+  11776, 20660, 4724, 28204, 31452, 10112, 30668, 28668, 30236 (final run).
+- Snapshots: kept `drivers-20261220-1230`, `-20261227-0209` and the newest five.
+
 ## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
@@ -8019,6 +8131,24 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the sixty-third pass (`build/iop_drivers/scratch63/verify.log`): all
+twenty-nine unchanged (989NOMID 499/521, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,
+SIO2MAN 49/49, SIO2D 25/26 in the tool's line = 25 of 25 C + 1 stub, USBKB 24/24, USBD
+114/120, CDVDFSV 43/47, CDVDMAN 133/142, DNAS280 CDVDMAN 140/150, DNAS280 CDVDFSV 46/50,
+EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO 15/15, MSIFRPC 20/21, SYSMEM 18/20,
+TIMEMANI 29/31, LOADFILE 32/32, SIFMAN 37/38, IOMAN 45/45, SYSCLIB 41/47, SIFCMD 46/48,
+FILEIO 50/52, LOADCORE 42/54, MODLOAD 68/69, THREADMAN 132/139, LGAUD 17/129 counted). Next:
+1. THREADMAN `SetEventFlag`: only t's register is left (a1 in retail). Look for what
+   makes t conflict with a0 in global allocation (a use of t after the a0 copy for
+   `func_066C0`, or an argument set early), e.g. with `rtl.sh ... g` / the `.greg` dump.
+2. USBD `func_04A34`: find what keeps a second register for the done function (retail
+   `move a3,v1`); the RTL after cse would show whether the source had two variables.
+3. CDVDMAN `sceCdInit`: +0x80's address in a register of its own (from the end_result
+   base): something that takes the field's address as a value (an inline helper
+   storing through a pointer argument, a call that is expanded in line).
+4. Not started: 989NOMID's other 18, DBCMAN `func_013EC` alone, THREADMAN `func_06514`
+   / `GetThreadStackFreeSize`, MC2_S1 `func_02AB0` and SIFCMD `func_006E8` with new forms.
 
 Counts after the sixty-second pass (`build/iop_drivers/scratch62/verify.log`): 989NOMID
 **499/521**, the twenty-eight others unchanged (DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76,
@@ -8678,6 +8808,15 @@ accumulators) rather than at more statement orders. The order below still holds.
   `main` (commit 987745b85, at Zach's request). `.gitignore` is not edited; the driver agents
   commit nothing themselves (the orchestrating session does).
 - archive.org was not searched: the compiler 989NOMID needs was already on the PC.
+- Plausible-source forms (orchestrator, 27 December, sixty-third pass; the owner may
+  overrule): 989NOMID `func_0A0C0`'s guarded unlink after its walk is accepted. A
+  redundant but sensible check a programmer could plausibly have written (a guard, a
+  re-test, a defensive null check) is allowed when it is what matches, with a comment
+  saying the bytes cannot confirm it. Code with no purpose at all (empty or dead loops
+  such as USBD `func_05728`'s, dead stores, statements that only move registers) is not.
+  Already allowed before: an empty case for a real value, a sibling function's check
+  idiom, a hazard nop after `mfc0` inside a needed asm statement, an inline helper where
+  the bytes cannot tell it from code written out.
 
 ## Open questions for Zach
 

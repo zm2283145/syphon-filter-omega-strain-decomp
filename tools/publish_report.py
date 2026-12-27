@@ -14,6 +14,11 @@ baselines only for overlays listed in config/overlays.json; none are listed
 now (see docs/overlay_progress.md). The report holds only
 unit/function names, sizes and match percentages - no game code or data.
 Build verification receipts are not ByteMatch reports.
+
+Publishing also adds the detailed ByteMatch categories (owner, subsystem,
+data and hand ids, the scheme of the PSP Syphon Filter decomps) with
+tools/report_categories.py; totals and the main / game / libs / sdk numbers
+are copied unchanged (docs/BYTEMATCH_CATEGORIES.md).
 """
 import argparse
 import json
@@ -22,6 +27,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import report_categories  # noqa: E402
 SRC = ROOT / "build" / "report.json"
 OK = ROOT / "build" / "SCUS_972.64.ok"
 DST = ROOT / "progress" / "report.json"
@@ -48,6 +56,16 @@ def check_us_report(path):
     if missing:
         raise ValueError(f"{path}: missing or empty categories: {', '.join(sorted(missing))}")
     return measures
+
+
+def check_detailed_categories(path):
+    """The published report carries the detailed categories, up to date."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report_categories.check(report, path)
+    expected = report_categories.apply(json.loads(json.dumps(report)))
+    if expected["categories"] != report["categories"] or [u["metadata"] for u in expected["units"]] != [
+            u["metadata"] for u in report["units"]]:
+        raise ValueError(f"{path}: detailed categories missing or stale; run tools/report_categories.py {path}")
 
 
 def print_summary(path, measures):
@@ -87,13 +105,20 @@ def main():
             sys.exit("build/report.json is older than the last verified build; run `ninja report`.")
     try:
         measures = check_us_report(args.check or SRC)
+        if args.check is not None:
+            check_detailed_categories(args.check)
     except ValueError as exc:
         sys.exit(str(exc))
     if args.check is not None:
         print_summary(args.check, measures)
         return
     DST.parent.mkdir(exist_ok=True)
-    shutil.copyfile(SRC, DST)
+    report = report_categories.apply(json.loads(SRC.read_text(encoding="utf-8")))
+    try:
+        report_categories.check(report, SRC)
+        report_categories.write_report(DST, report)
+    except ValueError as exc:
+        sys.exit(str(exc))
     print_summary("progress/report.json", measures)
     publish_components()
 

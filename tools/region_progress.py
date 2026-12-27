@@ -1749,6 +1749,13 @@ def add_image_progress(report, receipts, audit, source_names):
 def write_outputs(root, serial, blocks, report):
     out = root / "progress" / serial / "report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
+    # The detailed ByteMatch categories (PSP Syphon Filter scheme); totals and
+    # the existing categories' numbers are not changed (docs/BYTEMATCH_CATEGORIES.md).
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools import report_categories
+    report_categories.apply(report)
+    report_categories.check(report, out)
     out.write_text(json.dumps(report, separators=(",", ":")) + "\n", newline="\n")
     lines = [f"// {serial}: region address of each US function and its carry-over status",
              "// (source/compiled: matched by compiling the region source, tools/region_match.py;",

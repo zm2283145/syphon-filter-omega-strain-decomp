@@ -1326,14 +1326,29 @@ int ping_recv(int cid, u16 *seq, sceInetAddress_t *addr, u8 *got, char *name)
     return 0;
 }
 
-/* NOT MATCHED (forty-seventh pass: 74 words differ, same size; was 166). Rewritten with
- * ping_recv's forms: the packet a 28-byte buffer filled with memcpy (retail's lwl / swl), the
- * swaps through the inline functions, and the address word read before the TTL and protocol
- * are set (retail's load comes first). What is left is the ICMP header: retail stores the id
- * twice (0xa5a5, then its swap, each with its own li) and the type before the sequence number;
- * here gcc folds the swapped constant early and drops the second store, which moves the rest
- * (the forms with SW16(PING_ID) give the same). The argument setup of the second memset and
- * of ip_cksum before the swaps (sllv by the 8 in a2 / a1) is reproduced. */
+/* The ICMP header's two 16-bit fields to network order, through the header's pointer
+ * (forty-eighth pass). Retail stores the id twice (0xa5a5, then its swap, which is 0xa5a5
+ * again, each with its own li). With the swaps written on g_ps_icmp's fields in place, cc1's
+ * flow dump shows the first id store deleted as a dead store (the same address is stored again
+ * with no read between); through the helper's pointer both stores stay, as in retail (read: the
+ * two addresses are not the same expression at that point). The swapped id is still folded to
+ * the constant. */
+static __inline__ void icmp_hton(struct icmp_hdr *h)
+{
+    h->id = SW16(h->id);
+    h->seq = SW16(h->seq);
+}
+
+/* NOT MATCHED (forty-eighth pass, unlinked check: 3 words differ, same size; was 74, and 166
+ * before the forty-seventh pass). Rewritten with ping_recv's forms: the packet a 28-byte
+ * buffer filled with memcpy (retail's lwl / swl), the swaps through the inline functions, the
+ * address word read before the TTL and protocol are set (retail's load comes first), and the
+ * ICMP header's swaps through icmp_hton after the code is set (the double id store, see
+ * there; the swaps in the caller, or the code set inside the helper or after it, give 66-74).
+ * What is left is the order of the argument set-up after ip_cksum: retail loads the packet's
+ * address into a1 (lui / addiu) before cid's move into a0; here the move comes first. Tried
+ * without a change (3): the packet through a pointer local, &g_ps_pkt[0] / [20] and a plain 28,
+ * the length in a block-local; worse: the two copies in an inline helper (64). */
 /* @0x03044 ping_send: sends an ICMP echo request (type 8, code 0, id 0xa5a5, sequence number
  * seq, no data) to addr through the RAW socket: a 28-byte packet with an IP header of TTL 64,
  * protocol 1, source 0, the rest 0 (filled in by INET). *sent = 1 when it went out. */
@@ -1360,9 +1375,8 @@ int ping_send(int cid, u16 seq, sceInetAddress_t *addr, u8 *sent, char *name)
     g_ps_icmp.type = 8;
     g_ps_icmp.seq = seq;
     g_ps_icmp.id = PING_ID;
-    g_ps_icmp.id = SW16(g_ps_icmp.id);
     g_ps_icmp.code = 0;
-    g_ps_icmp.seq = SW16(g_ps_icmp.seq);
+    icmp_hton(&g_ps_icmp);
     g_ps_icmp.cksum = ip_cksum((u16 *)&g_ps_icmp, sizeof(g_ps_icmp));
     memcpy(g_ps_pkt, &g_ps_ip, sizeof(g_ps_ip));
     memcpy(g_ps_pkt + sizeof(g_ps_ip), &g_ps_icmp, sizeof(g_ps_icmp));

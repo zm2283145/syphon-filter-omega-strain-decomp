@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-seventh network pass, `v96.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the forty-eighth network pass, `v98.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -26,11 +26,33 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INETCTL | INET_control 2.01 (0x201) | 53 | 50 (11,424 bytes) | 3 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
 | EZNETCNF | eznetcnf 1.16 (0x110) | 22 | 22 (4,268 bytes) | 0 | 0 |
-| NETCNF | NET_configuration 1.20 (0x114) | 131 | 115 (26,432 bytes) | 15 | 1 (the 8-byte export stub 0xd08) |
-| INET | INET_service 2.01 (0x201) | 329 | 283 (79,092 bytes) | 41 | 5 (the assembler routine and the 2 export-table stubs among them) |
-| PPP | INET_PPP 2.01 (0x201) | 174 | 158 (49,592 bytes) | 14 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
-| PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 38 (7,868 bytes) | 3 | 0 |
-| **Total** | | **933** | **831** | **94** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| NETCNF | NET_configuration 1.20 (0x114) | 131 | 116 (26,852 bytes) | 14 | 1 (the 8-byte export stub 0xd08) |
+| INET | INET_service 2.01 (0x201) | 329 | 284 (79,328 bytes) | 40 | 5 (the assembler routine and the 2 export-table stubs among them) |
+| PPP | INET_PPP 2.01 (0x201) | 174 | 160 (50,432 bytes) | 12 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
+| PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
+| **Total** | | **933** | **836** | **89** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Forty-eighth pass: NETCNF 115 -> 116, INET 283 -> 284, PPP 158 -> 160, PPPOE 38 -> 39 (**836 of
+933**, `v97.log` at the start = `v96.log`'s handed-over counts, final `v98.log`; every module's
+`.text` identical). **Two shared causes, both about the function's exits**: (1) **success paths
+that leave through one shared exit** (a `break` to the switch's one `return r`, or a `goto` to
+the function's last `return`) instead of a `return` in each case: the copies change gcc's
+register allocation or keep blocks apart that retail shares. Matched with it: **PPPOE
+`pppoe_control`** (was 173 words), **NETCNF `netcnf_load`** (30: the two -15 / -14 exits as
+`goto out`), **INET `dhcp_control`** (17: a `goto ok` to one `return 0` placed after the final
+`return -512`), **PPP `cfg_set`** (62); (2) the thirty-eighth pass's **record parameter as a
+`void *` converted in a typed local** applied to control functions reached through INET's
+interface control: `pppoe_control` (with (1)), **PPP `cfg_get`** (was 4) and `cfg_set` (with
+(1)). **LIBNETB `ping_send` 74 -> 3 words: the ICMP id's double store explained**: with the
+swaps on `g_ps_icmp`'s fields in place, cc1's flow dump shows the first id store deleted as a
+dead store; written through an inline helper taking the header's pointer (`icmp_hton`) both
+stores stay, as in retail (left: the argument set-up order after `ip_cksum`). Tried without a
+count change (forms in the pass section): `vj_uncompress` (17 forms, 87 best), `res_getanswer`
+(the TTL / rdata copies, worse), `print_pkt`'s two do-while macros in braces (worse or equal),
+DEV9 `smap_init`'s EMAC3 read (a union local 260 -> 137 words but the value leaves its stack
+slot: not retail's shape), `pppoeds_rcv` (72 declaration orders, three `void *` forms: no
+change), `read_plain`, `timer_stop`, `netif_control`, `ser_flush` / `ser_fill` / `dll_input`.
+Not started: `log_vprintf`, `func_06960`. See the pass section.
 
 Forty-seventh pass: LIBNETB 38 -> 39, PPP 156 -> 158 (**831 of 933**, `v94.log` at the start =
 `v93.log`'s handed-over counts; after the server restart `v95.log`, final `v96.log` = `v95.log`;
@@ -1315,8 +1337,9 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 45c. [**INET side raised to matched in the tenth pass** (`raw_send` 0xb594, `raw_rcv` 0xb1f0 and
    the rest of the raw socket matched; `raw_recv` 0xb7d0 **matched in the thirty-eighth pass**);
    LIBNETB side: **`ping_recv` matched in the forty-seventh pass (tag change: unmatched ->
-   matched)**; `ping_send` unmatched (74 words), `ip_cksum` 11, logic read instruction for
-   instruction] **RAW records (type 3) are an ICMP echo ("ping") facility.**
+   matched)**; `ping_send` unmatched (3 words since the forty-eighth pass, was 74: only the
+   argument set-up order before sceInetSend differs; the ICMP id's double store is reproduced),
+   `ip_cksum` 11, logic read instruction for instruction] **RAW records (type 3) are an ICMP echo ("ping") facility.**
    - Request (`ping_send`): a 28-byte packet (IP header + 8-byte ICMP header, **no payload**) sent
      with sceInetSend on the RAW socket (500 ms): IP header TTL 64, protocol 1, source 0, the rest
      0; ICMP type 8, code 0, **identifier 0xa5a5 (the same for every PS2), sequence number = the
@@ -1492,7 +1515,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 45i. [**twelfth pass, new**; matched where marked, else disassembly only; **eighteenth pass: `dhcp_snd` and
    `dhcp_udp_input` matched, so every line below is from matched code except the four option
-   senders and `dhcp_retransmit` / `dhcp_control` (unmatched C, registers only)**] **The DHCP client**
+   senders and `dhcp_retransmit` (unmatched C, registers only); `dhcp_control` matched in the
+   forty-eighth pass**] **The DHCP client**
    (dhcp.c, 0x3780-0x6040; names are readings). Wire-relevant first.
    - **Every message** (`dhcp_snd` 0x38a4, **matched, eighteenth pass**; was disassembly only): UDP from
      port 68 to port 67, IP TTL 64, DF off (TOS 0 and the ID counter as fact 25). BOOTP header:
@@ -1530,8 +1554,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      (`dhcp_arp_timeout` 0x4754): the interface gets address, mask, gateway and two DNS
      servers, a **gratuitous ARP** (fact 22) goes out, the lease timers start.
      Interface control codes **0x10f / 0x110** (4-byte value >= 0, else -512; reached from the
-     interface control worker at 0x10918) set discover_ms and arp_ms [unmatched
-     `dhcp_control` 0x5f48, branch layout only]. **Settled in the thirteenth pass
+     interface control worker at 0x10918) set discover_ms and arp_ms [`dhcp_control` 0x5f48
+     **matched in the forty-eighth pass (tag change: unmatched -> matched)**]. **Settled in the thirteenth pass
      [disassembly only + EE source]: nothing the game loads sets them**: INETCTL and EZNETCTL
      never pass 0x10f / 0x110 to sceInetInterfaceControl (every call site read, fact 45k), and
      the game's EE code only uses the get codes 2, 3, 8 and 0xb (`GuiOnlineConnect.c`,
@@ -1978,7 +2002,7 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      version 0x100 (PPP over Ethernet), implementation 0. Start (`modem_start` 0x17dc) returns 0
      only in session (and sets 0x01 StartDone, 0x10 Connect); else it starts discovery (or finds
      another record of the interface in discovery) and returns -1. Control (`pppoe_control`
-     0x1a30 [unmatched, registers only]): 0xc0000100 interface type 0 (generic), 0xc0010000 /
+     0x1a30 [**matched in the forty-eighth pass (tag change: unmatched -> matched)**]): 0xc0000100 interface type 0 (generic), 0xc0010000 /
      0xc0010001 received / sent byte counts, 0xc0000200 dial file "" (none); PPPoE's own codes,
      **only while idle** (else -502): 0xd0000001 Service-Name, 0xd0000002 AC-Name, 0xd0000003
      Host-Uniq (bytes as given), 0xd0000004 Host-Uniq on (the 4 bytes above) / off (a 1-byte
@@ -2343,7 +2367,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      interface's type comes from the interface file. A field is copied when it is set: numbers
      unless -1, strings unless NULL, flags unless 0xff, want / allow mru, accm and auth only with
      their f_ flag, each phone number that is set ([unmatched `merge_ifc`, 7 words, registers]).
-   - sceNetCnfLoadConf (`netcnf_load` [unmatched, 30 words: two registers exchanged]): req 1 loads
+   - sceNetCnfLoadConf (`netcnf_load` [**matched in the forty-eighth pass (tag change: unmatched
+     -> matched)**]): req 1 loads
      the NET_CNF file and each pair's interface and device files (a NET_CNF path with ':' becomes
      the directory for the others); -15 or -14 from a part stops at once; another error of a part
      is reported as -21, **but a later successful part sets the result back to 0** (retail slip);
@@ -2673,7 +2698,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
      within 9-123, else -403), the interface type 2 and five counters (three more always 0); bit
      30 goes to the modem device's control; bit 14 / 15 write / read the configuration through a
      table of 122 items (code, type, record offset; codes 0x9000400x and 0x9000800x name the same
-     items) [`cfg_get` unmatched by 4 words, `cfg_set` by 62; logic read]. Writes are refused
+     items) [`cfg_get` and `cfg_set` **matched in the forty-eighth pass (tag change: unmatched ->
+     matched)**]. Writes are refused
      (-502) once dialling has started; strings are copied.
    - Timers (`ppp_timer.c`, the same list as PPPOE's): 100 ms ticks, records of 32 bytes in
      blocks of 16.
@@ -3735,6 +3761,111 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Forty-eighth network pass (2026-12-27, midday)
+
+- Start: rerun of `verify_net.sh` before any change gave the handed-over counts (`v97.log`: 831
+  of 933, every `.text` identical, identical to `v96.log`). The shared `try_match.py` (20
+  December) and `link_module.py` (21 December, 20:45) are older than
+  this agent's copies (`mk_tools.py`, 21 December, 22:37): no regeneration. Snapshot
+  `net-20261227-1127.zip` before the first edit, `net-20261227-1203.zip` hourly. Every WSL job
+  was started hidden (`Start-Process -WindowStyle Hidden`), one at a time, through a job file
+  (`t/p48/job.sh NAME` runs `NAME.cmd`); variants were written on the PC from the device Linux VM
+  (guarded replacements, every replaced text asserted to occur once, LF) as `-D` define sets in
+  copies under `t/p48/<MODULE>/`, checked unlinked with a stub main file naming one unit.
+- **PPP `vj_uncompress` (87 words, work order item 1): not matched, no gain.** The left
+  difference is local register allocation inside each DELTA32 arm: retail gives the loaded field
+  a0 and the inner swap's result v1 (the outer swap then into a0), here the other way round;
+  because of it gcc's cross-jumping joins case 0xf with the sequence delta's tail in retail and
+  case 0xb here. Forms tried (words): outer swap as the macro with the inner as the inline
+  function (152), both as the function with a (u32) cast of the byte (87), the sum in a
+  block-local before the outer swap (87), the swap and add through one inline helper (232,
+  1,784 bytes), the 3-byte delta read as cp[1] / cp[2] before `cp += 3` (RFC 1144's order; 243,
+  1,856 bytes), the operands of the 3-byte sum exchanged (97), the byte read into a local first
+  (87), the fully masked swap ((x & 0xff) << 24 ...) as macro (87) or function (303, 1,908 bytes),
+  a reversed-order macro (95) or function (294), the field through a pointer (87), a delta
+  helper taking the field's pointer and returning cp (306) or taking &cp (446).
+- **LIBNETB `ping_send` (74 words, item 1): 3 words, installed.** Retail's two id stores are
+  0xa5a5 and the swap of 0xa5a5 (which is 0xa5a5 again), each with its own `li`. cc1's RTL dumps
+  of the old form (`-ds -df`) show why only one was left here: cse folds the swap to the
+  constant, then flow deletes the first store as dead (the same address stored again with no read
+  between); the sequence number's first store survives because its swap still reads the field
+  (cse does not tie the zero-extending read to the stored subreg). **With the two swaps in an
+  inline helper that takes the header's pointer (`icmp_hton(&g_ps_icmp)`), called after the code
+  is set, both id stores stay and the whole ICMP block is retail's** (the swaps in the caller 74;
+  the code store inside the helper or after the call 74; the code stored in both places 66; the
+  struct reached through a pointer local 73-80; the second store written through a byte-offset
+  cast 74). Left (3 words): after `ip_cksum`, retail loads the packet's address into a1 (lui /
+  addiu) before cid's `move a0,s4`; here the move comes first (no change: the packet through a
+  pointer local, `&g_ps_pkt[0]` / `[20]` with a plain 28, the length in a block-local; the two
+  copies in an inline helper 64).
+- **Work order item 2.** INET `res_getanswer` (301): retail keeps ret on the stack because nine
+  saved registers are taken, among them a copy of cp after the TTL (s6) and a second copy of
+  rdata (s2; the A record's first byte is read through the TTL copy + 2). Both copies written
+  as locals: 340 words (worse; not kept). `log_vprintf`, NETCNF `func_06960`: not started.
+- **Work order item 3, statement macros.** Every multi-statement macro of the network sources was
+  listed (ERR_F, UNLINK, TCP_RELISTEN, LOG_PUTC, GA_ERR, CHECK, SWAP32_AT, SEND_TO_EE,
+  SYNTAX_ERROR, PUTC, PUT_ESC, STEP / STEP1-3, VJ_FIELD, CHAIN_LEN, DUMP_BYTES, ROUND, ENCODE /
+  ENCODEZ, DELTA16 / DELTA32, TRY). Only PPP's CHAIN_LEN and DUMP_BYTES (both in `print_pkt`)
+  and LIBNETB's TRY (kept on the forty-seventh pass's evidence) are still do-while: CHAIN_LEN in
+  braces 1,340 -> 1,359 words, DUMP_BYTES in braces 1,340 (no change); both kept as do-while.
+  The swaps: LIBNETB's and vj.c's are inline functions already; no other macro swap is used by
+  an unmatched function where retail keeps a mask.
+- **Work order item 4.**
+  - **PPPOE `pppoe_control` 0x1a30: matched** (was 173 words). Each case that succeeds ends with
+    `break` to the switch's one `return r` (with `return r` in each case: 173; the -504 / -512
+    blocks written once with a goto or in each case: the same 8 words), and the record comes in
+    as a `void *` (the type of the modem ops table's control slot) converted in a typed local:
+    its copy into s0 then comes last in the prologue, as retail (8 -> exact).
+  - DEV9 `smap_init` (260): the EMAC3-reset wait's read is scheduled differently because the
+    value's two halves are stored through a pointer (gcc's struct / scalar alias rule lets the
+    first store move after the word's load here). A union for the value: 137 words in
+    `smap_init` but the value then lives in a register (retail keeps it in a stack slot reached
+    through a hoisted pointer), and the same union in the shared `emac3_get` breaks
+    `smap_read_phy` / `smap_write_phy`; pointer-arithmetic spellings and an out-pointer helper
+    260-269. Not changed.
+  - PPPOE `pppoeds_rcv` (334): all 72 declaration orders of the three tag pointers and lengths
+    give 334 (declaration order plays no part here); ifp or pkt as a `void *` in a typed local
+    345-346, src that way 324. Retail reloads ifp from its stack home for the first call
+    (`lw a0,80(sp)`); not reproduced. Not changed.
+- **The causes applied to other near misses:**
+  - **PPP `cfg_get` 0x0dbc8 (was 4 words) and `cfg_set` 0x0dda8 (was 62): matched.** `cfg_set`'s
+    '2', '4' and 'i' cases end with the loop's `break` to the one `return 0` (gcc then merges
+    the '2' / '4' length tests as retail: 62 -> 3); both take the interface record as a `void *`
+    converted in a typed local (the code's copy into t1 first in the prologue; 3 -> exact, and
+    `cfg_get` 4 -> exact). `cfg_get`'s -512 returns as `r = -512; break;`: 76 (not kept).
+  - **NETCNF `netcnf_load` 0x6740 (was 30): matched** with the two "stop at once" exits (-15 /
+    -14 from an attach) as `goto out` to the function's one `return r` (the first error as a
+    break: 1 word; both: 1 word; the declaration order: 30).
+  - **INET `dhcp_control` 0x5f48 (was 17): matched**: retail's two success paths share one
+    `return 0` block placed after the final `return -512`; written as `goto ok` with `ok: return
+    0;` after it (a result variable: 57).
+  - Tried without gain: PPP `dll_input` (83 -> 111), `ser_flush` (3 -> 7) and `ser_fill` (166 ->
+    167) with the record as a `void *`; INET `netif_control` (409 -> 415) and `dhcp_control`
+    (17) the same way; INET `timer_stop` with the in-loop return as a goto to the last return
+    (26), the null test too (67), the id as a `void *` (23); NETCNF `read_plain` (the read
+    failure behind a goto after the return 19 as before; with the declarations exchanged, the
+    size and read results assigned outside their tests 19; ?: returns 31-50).
+- Every install was linked-checked as the same files first in `build/iop_drivers/net/t/p48/
+  <MODULE>/inst/` (`lkl.sh`: LIBNETB 39, PPPOE 39, PPP 160, NETCNF 116, INET 284, each `.text`
+  identical) and copied through a temporary name, SHA-256 compared (one copy was refused by its
+  own size guard, written too high for `inet.c`; nothing was written, the guard was corrected and
+  the copy repeated). Final rerun `v98.log`: 836 of 933, every module's `.text` identical.
+- Facts: 45c (`ping_send` 74 -> 3 words, the double id store reproduced), 45i (`dhcp_control`
+  unmatched -> matched), 46 (`pppoe_control` unmatched -> matched), 55 (`netcnf_load` unmatched
+  -> matched), 67 (`cfg_get` / `cfg_set` unmatched -> matched). No fact's content changed: the
+  matched code confirms what the facts already said (PPPoE control codes, NETCNF's load order and
+  its result slip, the PPP configuration table, the DHCP time controls).
+
+### Corrections to earlier notes
+
+- `ping_send`'s note said "here gcc folds the swapped constant early and drops the second
+  store"; cc1's dumps show flow deleting the **first** id store as dead once cse has folded the
+  swap (the stored value is the same either way; the kept store is the second).
+- `pppoe_control`'s note read its difference as register allocation alone; the cause was the
+  function's exits (a return in each case) and the record parameter's type.
+- `cfg_set`'s note read the merged '2' / '4' tails as something the source could not show; they
+  follow from the cases ending in `break` rather than `return 0`.
 
 ## Forty-seventh network pass (2026-12-27, morning; resumed once after a server restart)
 
@@ -5923,6 +6054,18 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Forty-eighth pass: the exits cause (one shared exit instead of a return in each case or branch;
+a shared success label) and the `void *` record parameter found four matches among control
+functions; check every remaining near miss with several returns or with a parameter copied in
+another prologue order for both, then:
+- LIBNETB `ping_send` (3: the argument set-up order after `ip_cksum`), PPP `vj_uncompress` (87:
+  the DELTA32 field / swap register exchange; seventeen forms in the pass section),
+  `res_getanswer` (301: the TTL / rdata copies that fill all nine saved registers),
+  `log_vprintf` (328), `func_06960` (1,448 bytes), `print_pkt`.
+- DEV9 `smap_init` (the EMAC3 read's value in a stack slot with the stores kept in order),
+  PPPOE `pppoeds_rcv` (ifp reloaded from its stack home for the first call).
+- The forty-seventh pass's list below.
+
 Forty-seventh pass: check every remaining near miss for the two new shared causes first
 (statement macros in plain braces rather than do-while; swaps as inline functions where retail
 keeps a mask), then:
@@ -5980,6 +6123,28 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
    gcc-merged returns (NETCNF `delete_all`, PPPOE / PPP `start`, `sceInetHtons`) stay last.
 
 ## Housekeeping
+
+Forty-eighth pass: snapshots `net-20261227-1127.zip` (before the first edit),
+`net-20261227-1203.zip` (hourly), one before this file's scripted edit and a final one (the
+newest `net-*.zip` by time); the oldest removed to keep five. Files changed:
+`iop_drivers/LIBNETB/libnetb_ex.c` (`ping_send`, `icmp_hton`; 39), `iop_drivers/PPPOE/pppoe.c`
+(`pppoe_control` matched; 39), `iop_drivers/PPP/ppp_module.c` (`cfg_get`, `cfg_set` matched;
+160), `iop_drivers/NETCNF/netcnf_load.c` (`netcnf_load` matched; 116), `iop_drivers/INET/inet.c`
+(`dhcp_control` matched; 284), this file; none created. Each install was linked-checked as the
+same files in `build/iop_drivers/net/t/p48/<MODULE>/inst/` and copied through a temporary name,
+SHA-256 compared. Variants were made on the PC with the device Linux VM (guarded replacements,
+every replaced text asserted to occur once, LF) and checked by hidden WSL jobs (`t/p48/job.sh`
+with one `.cmd` file per job, one at a time); the working folder `t/p48/` removed at the end.
+Scratch: logs `v97.log` (first rerun) and `v98.log` (final). `verify_net.sh` and `lkl.sh`
+rewrote the `link_result.txt` of the network modules and `t/lk_*.txt` (tool output). Staged to
+the cloud workspace (read only): this file, `verify_net.sh`, `run_v.sh`, `vd.sh`, `lkl.sh`,
+`v96.log`; this file's edit was written there and copied back with the device commit tool.
+Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL processes started by
+this agent: 26204, 13856 and 32848 (both started a job file that was not there yet; they ended
+at once), 9576, 36660, 17948, 636, 37460, 30792, 35164, 34784, 13200, 30752, 29272, 3792, 12876,
+36292, 37676, 19636, 17200, 5488, 11584, 29164, 4664, 4268, 36040, 35936, 14648, 33300, 37832,
+24244, 30388, 14936, 36732, 27756, 27268, 21924, 18128, 35804 (twice, the id reused), 23996,
+2236, 17784 and the final clean-up job (all finished); none other stopped.
 
 Forty-seventh pass: snapshots `net-20261227-0839.zip` (before the first edit),
 `net-20261227-0919.zip` (hourly, before the NETCNF / INET installs), `net-20261227-1121.zip`

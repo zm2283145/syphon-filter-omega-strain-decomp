@@ -961,7 +961,9 @@ int merge_conf(sceNetCnfEnv_t *e)
 
 /* @0x06740 netcnf_load: req 1 a NET_CNF file and each pair's interface and device files,
  * req 2 one ATTACH_CNF file 
- * NOT MATCHED: 30 words: r and p exchange s0 / s1 (retail p = s0); everything else as retail
+ * Forty-eighth pass: matched (was 30 words: r and p exchanged s0 / s1). The two failed
+ * attaches that end the load (-15, -14) leave through a goto to the function's one "return r"
+ * (each with its own return r gave retail's code with r and p's registers exchanged).
  */
 int netcnf_load(sceNetCnfEnv_t *e)
 {
@@ -986,7 +988,7 @@ int netcnf_load(sceNetCnfEnv_t *e)
                     p->ifc = 0;
                     if (r == -15 || r == -14) {
                         p->dev = 0;
-                        return r;
+                        goto out;
                     }
                     r = -21;
                 } else
@@ -1000,7 +1002,7 @@ int netcnf_load(sceNetCnfEnv_t *e)
                     printf("netcnf: load_attach dev(%d)\n", r);
                     p->dev = 0;
                     if (r == -15 || r == -14)
-                        return r;
+                        goto out;
                     r = -21;
                 } else
                     p->dev = e->ifc;
@@ -1014,6 +1016,7 @@ int netcnf_load(sceNetCnfEnv_t *e)
         r = -1;
         break;
     }
+out:
     return r;
 }
 

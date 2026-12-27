@@ -530,13 +530,14 @@ char *str_dup(struct ppp *ppp, const char *s)
     return p;
 }
 
-/* NOT MATCHED: 4 words differ: the pointer to the entries' type and offset words is in a2 here,
- * a3 in retail (the rest is exact; tried: the entry loop by index, 128 words; type read before
- * the offset, 91 words; one length variable for the 's' case, 91 words).
+/* Forty-eighth pass: matched (was 4 words: the pointer to the entries' type and offset words in
+ * a2, retail a3). The interface record comes in as a void * and is converted in a typed local
+ * (the thirty-eighth pass's cause; INET's interface control passes it on as its void *).
  * @0x0dbc8 cfg_get: reads a configuration item into buf (len bytes); -512 when buf does not
  * fit; an unknown code gives 0 */
-int cfg_get(struct ppp *ppp, int code, u8 *buf, int len)
+int cfg_get(void *dev, int code, u8 *buf, int len)
 {
+    struct ppp *ppp = dev;
     struct cfg_ent *e;
     u8 *field;
     int r = 0;
@@ -606,15 +607,16 @@ int cfg_get(struct ppp *ppp, int code, u8 *buf, int len)
     return r;
 }
 
-/* NOT MATCHED: 62 words differ: retail keeps the code in t1 and the table pointer in a0 (a
- * second pointer at the entries' type word in v1), hoists only 'p' and '1', and shares one
- * length test and copy for '2' and '4' with the length in v0 (the compiler's merge of two
- * equal tails); here the code is in t0, the table pointer in v1 and the two copies stay
- * apart. Tried: the entry loop by index (75 words), a shared copy through a goto (65).
+/* Forty-eighth pass: matched (was 62 words). The '2', '4' and 'i' cases end with the loop's
+ * break and the one "return 0" (with a return 0 in each, gcc did not merge the '2' / '4'
+ * length tests and kept the code in t0; 3 words), and the interface record comes in as a
+ * void * converted in a typed local (cfg_get's cause: code's copy into t1 then comes first in
+ * the prologue, as retail).
  * @0x0dda8 cfg_set: writes a configuration item, only before dialling (phase 0 or Dead, else
  * -502); strings are copied (-504 when there is no memory) */
-int cfg_set(struct ppp *ppp, int code, u8 *buf, int len)
+int cfg_set(void *dev, int code, u8 *buf, int len)
 {
+    struct ppp *ppp = dev;
     struct cfg_ent *e;
     u8 *field;
     char *s;
@@ -641,17 +643,14 @@ int cfg_set(struct ppp *ppp, int code, u8 *buf, int len)
             if (len != 2)
                 return -512;
             ppp_bcopy(buf, field, 2);
-            return 0;
         } else if (type == '4') {
             if (len != 4)
                 return -512;
             ppp_bcopy(buf, field, 4);
-            return 0;
         } else if (type == 'i') {
             if (len != 16)
                 return -512;
             ppp_bcopy(buf + 4, field, 4);
-            return 0;
         }
         break;
     }

@@ -745,13 +745,19 @@ int modem_send(void *priv, void *buf, int len)
     return len;
 }
 
-/* NOT MATCHED: 173 words differ: register allocation (retail: s1 len, s2 ptr, s3 r; here
- * s1 r, s2 len, s3 ptr) and with it where gcc merges the three allocate-and-copy tails (retail
- * keeps the Host-Uniq case's copy and jumps to it). The cases and results read as retail.
+/* Forty-eighth pass: matched (was 173 words). Two causes, each confirmed by the bytes: the
+ * record comes in as a void * (the type of the modem ops table's control slot) and is converted
+ * in a typed local, so its copy into s0 is the last of the prologue (the thirty-eighth pass's
+ * cause); and each case that succeeds leaves with break to the one "return r" (a return r in
+ * each case gave other registers: len, ptr and r in s2, s3, s1 instead of retail's s1, s2,
+ * s3; read as gcc's allocation priorities). The bytes cannot tell the -504 / -512 blocks
+ * written in each case from one shared block reached by goto (both forms gave the same
+ * unlinked result; gcc cross-jumps the copies).
  * @0x01a30 pppoe_control: the modem control codes; 0xd000000x are PPPoE's own and only
  * allowed while idle */
-int pppoe_control(struct pppoe *rec, int code, void *ptr, int len)
+int pppoe_control(void *dev, int code, void *ptr, int len)
 {
+    struct pppoe *rec = dev;
     int r = 0;
     int zero;
     u8 *hu;
@@ -767,17 +773,17 @@ int pppoe_control(struct pppoe *rec, int code, void *ptr, int len)
             return -512;
         zero = 0;
         bcopy(&zero, ptr, 4);
-        return r;
+        break;
     case 0xc0010000:            /* sceModemCC_GET_RX_COUNT */
         if (len != 4)
             return -512;
         bcopy(&rec->rx_bytes, ptr, 4);
-        return r;
+        break;
     case 0xc0010001:            /* sceModemCC_GET_TX_COUNT */
         if (len != 4)
             return -512;
         bcopy(&rec->tx_bytes, ptr, 4);
-        return r;
+        break;
     case 0xc0000200:            /* sceModemCC_GET_DIALCONF: none */
         *(char *)ptr = 0;
         break;
@@ -786,12 +792,13 @@ int pppoe_control(struct pppoe *rec, int code, void *ptr, int len)
             sceInetFreeMem(rec->ifp, rec->svc);
         rec->svc_len = len;
         if (len != 0) {
-            if ((rec->svc = sceInetAllocMem(rec->ifp, len)) == NULL) {
+            if ((rec->svc = sceInetAllocMem(rec->ifp, len)) == NULL)
+                {
                 r = -504;
                 break;
             }
             bcopy(ptr, rec->svc, len);
-            return r;
+            break;
         }
         rec->svc = NULL;
         break;
@@ -800,12 +807,13 @@ int pppoe_control(struct pppoe *rec, int code, void *ptr, int len)
             sceInetFreeMem(rec->ifp, rec->ac);
         rec->ac_len = len;
         if (len != 0) {
-            if ((rec->ac = sceInetAllocMem(rec->ifp, len)) == NULL) {
+            if ((rec->ac = sceInetAllocMem(rec->ifp, len)) == NULL)
+                {
                 r = -504;
                 break;
             }
             bcopy(ptr, rec->ac, len);
-            return r;
+            break;
         }
         rec->ac = NULL;
         break;
@@ -814,12 +822,13 @@ int pppoe_control(struct pppoe *rec, int code, void *ptr, int len)
             sceInetFreeMem(rec->ifp, rec->hu);
         rec->hu_len = len;
         if (len != 0) {
-            if ((rec->hu = sceInetAllocMem(rec->ifp, len)) == NULL) {
+            if ((rec->hu = sceInetAllocMem(rec->ifp, len)) == NULL)
+                {
                 r = -504;
                 break;
             }
             bcopy(ptr, rec->hu, len);
-            return r;
+            break;
         }
         rec->hu = NULL;
         break;
@@ -849,20 +858,21 @@ int pppoe_control(struct pppoe *rec, int code, void *ptr, int len)
             break;
         }
         bcopy(ptr, &rec->etype_disc, 4);
-        return r;
+        break;
     case 0xd0000006:            /* session Ethernet type and the next two bytes */
         if (ptr == NULL || len != 4) {
             r = -512;
             break;
         }
         bcopy(ptr, &rec->etype_sess, 4);
-        return r;
+        break;
     default:
         r = -513;
         break;
     }
     return r;
 }
+
 
 /* @0x01da0 modem_control */
 int modem_control(struct pppoe *rec, int code, void *ptr, int len)

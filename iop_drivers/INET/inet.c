@@ -1540,7 +1540,9 @@ void dhcp_stop(struct netif *ifp)
     inet_free(d);
 }
 
-/* NOT MATCHED: 17 words differ, branch layout only: retail returns -512 through one shared
+/* Forty-eighth pass: matched (was 17 words, branch layout). Retail has one "return 0" block
+ * after the final "return -512", which both cases reach on success: written as a goto to a
+ * label there (a return 0 in each case gives each its own copy). -512 comes through the end's
  * block from the ifp, client and value tests and directly from the others. */
 /* @0x05f48 dhcp_control: interface control codes 0x10f (discover_ms) and 0x110 (arp_ms),
  * a 4-byte value >= 0; anything else -512. */
@@ -1561,14 +1563,14 @@ int dhcp_control(struct netif *ifp, int code, void *ptr, int len)
                 inet_bcopy(ptr, &v, 4);
                 if (v >= 0) {
                     d->discover_ms = v;
-                    return 0;
+                    goto ok;
                 }
                 break;
             case 0x110:
                 inet_bcopy(ptr, &v, 4);
                 if (v >= 0) {
                     d->arp_ms = v;
-                    return 0;
+                    goto ok;
                 }
                 break;
             default:
@@ -1577,6 +1579,8 @@ int dhcp_control(struct netif *ifp, int code, void *ptr, int len)
         }
     }
     return -512;
+ok:
+    return 0;
 }
 
 /* Data of icmp.c: its own copy of the "# ERR #" format (see ERR_FMT). */

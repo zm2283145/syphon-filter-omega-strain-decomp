@@ -683,10 +683,70 @@ void arp_init(void)
     ether_tx_count = 0;
 }
 
-/* ---- The debug printers, retail 0x01530-0x0377c (forty-third pass: the first five written;
- * names are readings; the first eight written). The same printers as PPP's ppp_debug.c (the dump is PPP's hex_dump
- * with each line indented). This object file has its own copies of "%s: ", " " and "\n" (small data);
- * in this single file gcc would share them with later users, so they are named objects. ---- */
+/* The IP, TCP and UDP headers (moved here in the forty-fourth pass: the debug printers below
+ * read them; the bytes do not depend on where a type is declared). */
+
+/* IPv4 header. The addresses are reached as bytes and halfwords only (the header may be at
+ * any halfword address). */
+struct iphdr {
+    u8 vhl;                     /* 0x00: version 4, header length in words */
+    u8 tos;                     /* 0x01: always 0 */
+    u16 len;                    /* 0x02: total length */
+    u16 id;                     /* 0x04 */
+    u16 off;                    /* 0x06: 0x4000 DF, 0x2000 MF, offset in 8-byte units */
+    u8 ttl;                     /* 0x08 */
+    u8 proto;                   /* 0x09 */
+    u16 sum;                    /* 0x0a */
+    u8 src[4];                  /* 0x0c */
+    u8 dst[4];                  /* 0x10 */
+};
+
+/* TCP header as built on the stack (host order until just before the checksum). */
+struct tcphdr {
+    u16 sport;                  /* 0x00 */
+    u16 dport;                  /* 0x02 */
+    u8 seq[4];                  /* 0x04: reached as halfwords and bytes */
+    u8 ack[4];                  /* 0x08 */
+    u8 off;                     /* 0x0c: header length in bytes << 2 */
+    u8 flags;                   /* 0x0d: 1 FIN, 2 SYN, 4 RST, 8 PSH, 0x10 ACK, 0x20 URG */
+    u16 win;                    /* 0x0e */
+    u16 sum;                    /* 0x10 */
+    u16 urp;                    /* 0x12 */
+    u8 opt[4];                  /* 0x14: the MSS option, SYN only */
+};
+
+struct udphdr {
+    u16 sport;                  /* 0x00 */
+    u16 dport;                  /* 0x02 */
+    u16 len;                    /* 0x04 */
+    u16 sum;                    /* 0x06 */
+};
+
+/* The DNS message header (RFC 1035 4.1.1); the flags as BSD's little-endian HEADER bit
+ * fields (they are not byte-swapped: the bits are laid out as on the wire). */
+struct dns_header {
+    u16 id;                     /* 0x00 */
+    u16 rd : 1;                 /* 0x02: recursion desired */
+    u16 tc : 1;                 /* truncated */
+    u16 aa : 1;
+    u16 opcode : 4;
+    u16 qr : 1;                 /* a reply */
+    u16 rcode : 4;
+    u16 z : 3;
+    u16 ra : 1;
+    u16 qdcount;                /* 0x04 */
+    u16 ancount;                /* 0x06 */
+    u16 nscount;                /* 0x08 */
+    u16 arcount;                /* 0x0a */
+};
+
+/* ---- The debug printers, retail 0x01530-0x0377c (forty-third pass: the first eight written;
+ * forty-fourth pass: the rest, from the ICMP printer 0x1a94 to the DNS message printer 0x32fc).
+ * Names are readings. The same printers as PPP's ppp_debug.c (the dump is PPP's hex_dump with
+ * each line indented). This object file has its own copies of "%s: ", " ", "\n", ",", "" and
+ * "R" (small data); in this single file gcc would share them with later users, so they are
+ * named objects. A named object defined in the file is not hoisted out of a loop by gcc (a
+ * string literal is): see inet_print_dns. ---- */
 
 static const char dbg_title_fmt[] = "%s: ";                 /* @0x1ad2c dbg_title_fmt */
 static const char dbg_space[] = " ";                        /* @0x1ad3c dbg_space */
@@ -844,6 +904,687 @@ void inet_print_proto(int proto)
     default:
         sceInetPrintf("0x%x ", proto);
         break;
+    }
+}
+
+
+/* An address stored big-endian, byte by byte (the printers read packets in network order;
+ * an inline function of the pointer, as PPP's GET32: retail keeps the field's address in a
+ * register). */
+/* More of this object file's small-data literals that later parts of inet.c also use (named
+ * objects at retail's addresses, as dbg_nl). */
+static const char dbg_comma[] = ",";                        /* @0x1adc8 dbg_comma */
+static const char dbg_empty[] = "";                         /* @0x1ae30 dbg_empty */
+static const char dbg_rarp[] = "R";                         /* @0x1ae50 dbg_rarp */
+
+static inline u32 dbg_get32(u8 *p)
+{
+    return (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+}
+
+/* @0x01a94 inet_print_icmp: an ICMP message (type, and the code of a DEST_UNREACH), from the
+ * IP header and the ICMP header; len is the IP payload's length. Names are readings. */
+void inet_print_icmp(struct iphdr *ip, void *data, int len)
+{
+    u8 *icmp = data;     /* converted in a typed local (the copy is made last, as in retail) */
+
+    sceInetPrintf("ICMP");
+    if (inet_debug & 2) {
+        sceInetPrintf(dbg_space);
+        inet_print_addr(dbg_get32(ip->dst));
+        sceInetPrintf("<-");
+        inet_print_addr(dbg_get32(ip->src));
+    }
+    switch (icmp[0]) {
+    case 0:
+        sceInetPrintf(" ECHO_REPLY-0x%04x", swap16(((u16 *)icmp)[3]));
+        break;
+    case 8:
+        sceInetPrintf(" ECHO_REQUEST-0x%04x", swap16(((u16 *)icmp)[3]));
+        break;
+    case 11:
+        sceInetPrintf(" TIME_EXCEEDED");
+        break;
+    case 3:
+        sceInetPrintf(" DEST_UNREACH,");
+        switch (icmp[1]) {
+        case 0:
+            sceInetPrintf("NET_UNREACH");
+            break;
+        case 1:
+            sceInetPrintf("HOST_UNREACH");
+            break;
+        case 2:
+            sceInetPrintf("PROTO_UNREACH");
+            break;
+        case 3:
+            sceInetPrintf("PORT_UNREACH");
+            break;
+        case 4:
+            sceInetPrintf("FRAG_AND_DF");
+            sceInetPrintf(" Next-Hop-MTU=%d\n", swap16(((u16 *)icmp)[3]));
+            break;
+        case 5:
+            sceInetPrintf("SRC_HOST_FAILED");
+            break;
+        case 6:
+            sceInetPrintf("DST_NET_UNKNOWN");
+            break;
+        case 7:
+            sceInetPrintf("DST_HOST_UNKNOWN");
+            break;
+        case 8:
+            sceInetPrintf("SRC_HOST_ISOLATED");
+            break;
+        case 9:
+            sceInetPrintf("NET_ADMIN_PROHIBITED");
+            break;
+        case 10:
+            sceInetPrintf("NET_HOST_PROHIBITED");
+            break;
+        case 11:
+            sceInetPrintf("NET_TOS");
+            break;
+        case 12:
+            sceInetPrintf("HOST_TOS");
+            break;
+        default:
+            sceInetPrintf("0x%x", icmp[1]);
+            break;
+        }
+        break;
+    default:
+        sceInetPrintf(" 0x%x", icmp[0]);
+        break;
+    }
+    len -= 8;
+    if (len > 0)
+        sceInetPrintf(" %dB", len);
+}
+
+/* @0x01da8 inet_print_igmp: an IGMP message */
+void inet_print_igmp(struct iphdr *ip, void *data, int len)
+{
+    u8 *igmp = data;     /* converted in a typed local, as inet_print_icmp */
+
+    sceInetPrintf("IGMP");
+    if (inet_debug & 2) {
+        sceInetPrintf(dbg_space);
+        inet_print_addr(dbg_get32(ip->dst));
+        sceInetPrintf("<-");
+        inet_print_addr(dbg_get32(ip->src));
+    }
+    switch (igmp[0]) {
+    case 0x11:
+        sceInetPrintf(" MEMBERSHIP_QUERY");
+        break;
+    case 0x12:
+        sceInetPrintf(" V1_MEMBERSHIP_REPORT");
+        break;
+    case 0x16:
+        sceInetPrintf(" V2_MEMBERSHIP_REPORT");
+        break;
+    case 0x17:
+        sceInetPrintf(" LEAVE_GROUP");
+        break;
+    default:
+        sceInetPrintf(" 0x%x", igmp[0]);
+        break;
+    }
+    if (igmp[1] != 0)
+        sceInetPrintf(" code=%d", igmp[1]);
+    sceInetPrintf(" group=%<IADR>", dbg_get32(igmp + 4));
+    len -= 8;
+    if (len > 0)
+        sceInetPrintf(" %dB", len);
+}
+
+/* @0x01f88 inet_print_tcp: a TCP segment: ports (and addresses), sequence, ack, urgent
+ * pointer, flags, window, the MSS option */
+void inet_print_tcp(struct iphdr *ip, void *data, int len)
+{
+    struct tcphdr *th = data;    /* converted in a typed local, as inet_print_icmp */
+    u8 *p, *end;
+    int n;
+
+    sceInetPrintf("TCP ");
+    if (inet_debug & 2) {
+        inet_print_addr(dbg_get32(ip->dst));
+        sceInetPrintf(dbg_comma);
+    }
+    inet_print_port(swap16(th->dport));
+    sceInetPrintf("<-");
+    if (inet_debug & 2) {
+        inet_print_addr(dbg_get32(ip->src));
+        sceInetPrintf(dbg_comma);
+    }
+    inet_print_port(swap16(th->sport));
+    sceInetPrintf(" s=%08x", dbg_get32(th->seq));
+    if (th->flags & 0x10)
+        sceInetPrintf(" a=%08x", dbg_get32(th->ack));
+    if (th->flags & 0x20)
+        sceInetPrintf(" u=%d", swap16(th->urp));
+    if (th->flags & 8)
+        sceInetPrintf(" PSH");
+    if (th->flags & 4)
+        sceInetPrintf(" RST");
+    if (th->flags & 2)
+        sceInetPrintf(" SYN");
+    if (th->flags & 1)
+        sceInetPrintf(" FIN");
+    sceInetPrintf(" w=%04x", swap16(th->win));
+    p = th->opt;
+    end = p + (th->off >> 4) * 4;
+    while (p < end) {
+        if (*p == 0)
+            break;
+        if (*p == 1) {
+            p++;
+            continue;
+        }
+        n = end - p;
+        if (n < 2 || p[1] < 2 || n < p[1])
+            break;
+        if (*p == 2 && p[1] == 4)
+            sceInetPrintf(" m=%04x", (p[2] << 8) | p[3]);
+        p += p[1];
+    }
+    len -= (th->off >> 4) * 4;
+    if (len > 0)
+        sceInetPrintf(" %dB", len);
+}
+
+/* @0x022f4 inet_print_udp: a UDP datagram's ports (and addresses) */
+void inet_print_udp(struct iphdr *ip, struct udphdr *uh, int len)
+{
+    sceInetPrintf("UDP ");
+    if (inet_debug & 2) {
+        inet_print_addr(dbg_get32(ip->dst));
+        sceInetPrintf(dbg_comma);
+    }
+    inet_print_port(swap16(uh->dport));
+    sceInetPrintf("<-");
+    if (inet_debug & 2) {
+        inet_print_addr(dbg_get32(ip->src));
+        sceInetPrintf(dbg_comma);
+    }
+    inet_print_port(swap16(uh->sport));
+    len -= 8;
+    if (len > 0)
+        sceInetPrintf(" %dB", len);
+}
+
+/* @0x02428 inet_print_pkt: an IP datagram: the DF / MF flags, the TTL (inet_debug bit 8), the
+ * options ("[RA]" for router alert alone, else their bytes), then either a fragment's
+ * protocol, offset and length or the protocol's own printer. Without a header pointer the
+ * header is the packet's first buffer's data; when that buffer holds the header only, the
+ * payload is the next buffer's data. inet_print_chain passes the header, its buffer, that
+ * buffer's length from the header on and the frame's total length; the other callers pass 0,
+ * the packet, 0, 0 (CORRECTED forty-fourth pass: the first parameter is the header, read as
+ * flags before, and the fourth is the total length). Without a header the total is summed
+ * over the chain as in inet_print_chain, then not used: the bytes keep only the walk. The
+ * header pointer and the payload pointer are one variable (retail keeps both in one
+ * register), and the datagram length is read before the header length. */
+void inet_print_pkt(u8 *data, struct pkt *p, int n, int total)
+{
+    struct iphdr *ip;
+    struct pkt *q;
+    u8 *o;
+    int hlen, len, off;
+
+    if (data == 0) {
+        data = p->rp;
+        n = p->wp - p->rp;
+        total = 0;
+        for (q = p; q != 0; q = q->next)
+            total += q->wp - q->rp;
+    }
+    ip = (struct iphdr *)data;
+    len = swap16(ip->len);
+    hlen = (ip->vhl & 0xf) << 2;
+    len -= hlen;
+    data += hlen;
+    off = swap16(ip->off);
+    n -= hlen;
+    if (n <= 0) {
+        p = p->next;
+        data = p->rp;
+    }
+    if (off & 0x4000)
+        sceInetPrintf("D ");
+    else if (off & 0x2000)
+        sceInetPrintf("M ");
+    if (inet_debug & 0x100)
+        sceInetPrintf("ttl=%d ", ip->ttl);
+    hlen -= 20;
+    if (hlen > 0) {
+        o = (u8 *)ip + 20;
+        if (hlen == 4 && o[0] == 0x94 && o[1] == hlen && o[2] == 0 && o[3] == 0)
+            sceInetPrintf("[RA] ");
+        else {
+            sceInetPrintf("[");
+            while (hlen-- > 0)
+                sceInetPrintf("%02x%s", *o++, hlen > 0 ? dbg_space : dbg_empty);
+            sceInetPrintf("] ");
+        }
+    }
+    if (off & 0x1fff) {
+        switch (ip->proto) {
+        case 1:
+            sceInetPrintf("ICMP");
+            break;
+        case 6:
+            sceInetPrintf("TCP");
+            break;
+        case 0x11:
+            sceInetPrintf("UDP");
+            break;
+        default:
+            sceInetPrintf("IP-0x%x", ip->proto);
+            break;
+        }
+        sceInetPrintf(" off=%d %dB", (off & 0x1fff) << 3, len);
+        if (inet_debug & 2) {
+            sceInetPrintf(dbg_space);
+            inet_print_addr(dbg_get32(ip->dst));
+            sceInetPrintf("<-");
+            inet_print_addr(dbg_get32(ip->src));
+        }
+    } else {
+        switch (ip->proto) {
+        case 1:
+            inet_print_icmp(ip, data, len);
+            break;
+        case 2:
+            inet_print_igmp(ip, data, len);
+            break;
+        case 6:
+            inet_print_tcp(ip, data, len);
+            break;
+        case 0x11:
+            inet_print_udp(ip, (struct udphdr *)data, len);
+            break;
+        default:
+            sceInetPrintf("IP-0x%x %dB", ip->proto, len);
+            break;
+        }
+    }
+}
+
+/* @0x027d8 inet_print_arp: an ARP (or RARP, type 0x8035) packet: the operation, the sender
+ * (always for a reply) and the target (always for a request) */
+void inet_print_arp(u16 type, void *data)
+{
+    struct arphdr *ah = data;    /* converted in a typed local, as inet_print_icmp */
+
+    sceInetPrintf("%sARP ", type == 0x8035 ? dbg_rarp : dbg_empty);
+    switch (swap16(ah->op)) {
+    case 1:
+        sceInetPrintf("REQ");
+        break;
+    case 2:
+        sceInetPrintf("REP");
+        break;
+    case 3:
+        sceInetPrintf("REQ_REV");
+        break;
+    case 4:
+        sceInetPrintf("REP_REV");
+        break;
+    default:
+        sceInetPrintf("0x%x", swap16(ah->op));
+        break;
+    }
+    if (swap16(ah->op) == 2 || (inet_debug & 2)) {
+        sceInetPrintf(" src=");
+        inet_print_mac((u8 *)ah->sha);
+        sceInetPrintf(dbg_comma);
+        inet_print_addr(dbg_get32(ah->spa));
+    }
+    if (swap16(ah->op) == 1 || (inet_debug & 2)) {
+        sceInetPrintf(" targ=");
+        inet_print_mac((u8 *)ah->tha);
+        sceInetPrintf(dbg_comma);
+        inet_print_addr(dbg_get32(ah->tpa));
+        sceInetPrintf(dbg_space);
+    }
+}
+
+/* @0x029f8 inet_print_chain: a frame (a packet chain with its Ethernet header): the tag, the
+ * MAC addresses (inet_debug bit 1), then the IP datagram or the ARP packet, or the type and
+ * the length */
+void inet_print_chain(char *tag, struct pkt *p)
+{
+    struct ether_header *eh;
+    struct pkt *q;
+    u8 *data;
+    int total = 0, n;
+    u16 type;
+
+    eh = (struct ether_header *)(data = p->rp);
+    for (q = p; q != 0; q = q->next)
+        total += q->wp - q->rp;
+    sceInetPrintf("%<TIME> %s ", tag);
+    n = p->wp - p->rp;
+    if (inet_debug & 2) {
+        inet_print_mac((u8 *)eh->dst);
+        sceInetPrintf("<-");
+        inet_print_mac((u8 *)eh->src);
+        sceInetPrintf(dbg_space);
+    }
+    total -= 14;
+    n -= 14;
+    data += 14;
+    if (n <= 0) {
+        p = p->next;
+        n = p->wp - p->rp;
+        data = p->rp;
+    }
+    type = swap16(eh->type);
+    switch ((u16)type) {
+    case 0x800:
+        inet_print_pkt((struct iphdr *)data, p, n, total);
+        break;
+    case 0x806:
+    case 0x8035:
+        inet_print_arp(type, data);
+        break;
+    default:
+        sceInetPrintf("0x%x %dB", type, total);
+        break;
+    }
+    sceInetPrintf(dbg_nl);
+}
+
+/* @0x02b88 inet_print_err: an error code's name (the resolver's and TCP's codes) */
+void inet_print_err(int err)
+{
+    switch (err) {
+    case 0:
+        sceInetPrintf("ok");
+        break;
+    case -500:
+        sceInetPrintf("timeout");
+        break;
+    case -501:
+        sceInetPrintf("abort");
+        break;
+    case -503:
+        sceInetPrintf("link-down");
+        break;
+    case -504:
+        sceInetPrintf("insufficient-resources");
+        break;
+    case -505:
+        sceInetPrintf("local-socket-unspecified");
+        break;
+    case -506:
+        sceInetPrintf("foreign-socket-unspecified");
+        break;
+    case -507:
+        sceInetPrintf("connection-already-exists");
+        break;
+    case -508:
+        sceInetPrintf("connection-does-not-exist");
+        break;
+    case -509:
+        sceInetPrintf("connection-closing");
+        break;
+    case -510:
+        sceInetPrintf("connection-reset");
+        break;
+    case -511:
+        sceInetPrintf("connection-refused");
+        break;
+    case -515:
+        sceInetPrintf("host-not-found");
+        break;
+    case -516:
+        sceInetPrintf("try-again");
+        break;
+    case -517:
+        sceInetPrintf("no-recovery");
+        break;
+    case -518:
+        sceInetPrintf("no-data");
+        break;
+    default:
+        sceInetPrintf("0x%x", err);
+        break;
+    }
+}
+
+/* @0x02dbc inet_print_dname: a domain name of a DNS message (labels, following compression
+ * pointers into msg); returns the position after the name */
+u8 *inet_print_dname(u8 *msg, u8 *p)
+{
+    int n;
+
+    while ((n = *p++) != 0) {
+        if ((n & 0xc0) == 0xc0) {
+            inet_print_dname(msg, msg + (((n & ~0xc0) << 8) | *p++));
+            return p;
+        }
+        while (n-- > 0)
+            inet_print_char(*p++);
+        if (*p != 0)
+            inet_print_char('.');
+    }
+    return p;
+}
+
+/* NOT MATCHED: 3 words. Retail builds the type in v0, copies it to v1 for the switch and
+ * stores v0 through out; here gcc stores the value and switches on it reloaded with an
+ * `andi 0xffff` (`switch (*out)`; a local int or u16 copy, before or after the store, and
+ * `switch (*out = ...)` give 181 words). Everything else is exact.
+ * @0x02e90 inet_print_dtype: a resource record's type; stored through out, returns p + 2 */
+u8 *inet_print_dtype(u8 *p, u16 *out)
+{
+    *out = (p[0] << 8) | p[1];
+    switch (*out) {
+    case 1:
+        sceInetPrintf("A");
+        break;
+    case 2:
+        sceInetPrintf("NS");
+        break;
+    case 3:
+        sceInetPrintf("MD");
+        break;
+    case 4:
+        sceInetPrintf("MF");
+        break;
+    case 5:
+        sceInetPrintf("CNAME");
+        break;
+    case 6:
+        sceInetPrintf("SOA");
+        break;
+    case 7:
+        sceInetPrintf("MB");
+        break;
+    case 8:
+        sceInetPrintf("MG");
+        break;
+    case 9:
+        sceInetPrintf("MR");
+        break;
+    case 10:
+        sceInetPrintf("NULL");
+        break;
+    case 11:
+        sceInetPrintf("WRK");       /* retail's spelling (WKS) */
+        break;
+    case 12:
+        sceInetPrintf("PTR");
+        break;
+    case 13:
+        sceInetPrintf("HINFO");
+        break;
+    case 14:
+        sceInetPrintf("MINFO");
+        break;
+    case 15:
+        sceInetPrintf("MX");
+        break;
+    case 16:
+        sceInetPrintf("TXT");
+        break;
+    case 252:
+        sceInetPrintf("AXFR");
+        break;
+    case 253:
+        sceInetPrintf("MAILB");
+        break;
+    case 254:
+        sceInetPrintf("MAILA");
+        break;
+    case 255:
+        sceInetPrintf("ANY");
+        break;
+    default:
+        sceInetPrintf("%d", (p[0] << 8) | p[1]);
+        break;
+    }
+    return p + 2;
+}
+
+/* NOT MATCHED: 3 words, inet_print_dtype's difference.
+ * @0x03184 inet_print_dclass: a resource record's class; stored through out, returns p + 2 */
+u8 *inet_print_dclass(u8 *p, u16 *out)
+{
+    *out = (p[0] << 8) | p[1];
+    switch (*out) {
+    case 1:
+        sceInetPrintf("IN");
+        break;
+    case 2:
+        sceInetPrintf("CS");
+        break;
+    case 3:
+        sceInetPrintf("CH");
+        break;
+    case 4:
+        sceInetPrintf("HS");
+        break;
+    case 255:
+        sceInetPrintf("ANY");
+        break;
+    default:
+        sceInetPrintf("%d", (p[0] << 8) | p[1]);
+        break;
+    }
+    return p + 2;
+}
+
+/* @0x03284 inet_print_hex: n bytes as hex after a space; returns the position after them */
+u8 *inet_print_hex(u8 *p, int n)
+{
+    sceInetPrintf(dbg_space);
+    while (n-- > 0)
+        sceInetPrintf("%02x%s", *p++, n > 0 ? dbg_space : dbg_empty);
+    return p;
+}
+
+/* NOT MATCHED: 150 words, registers and one loop constant. Retail keeps " " in a saved register
+ * through both record loops (s0, then s3); gcc does that here only with a string literal (127
+ * words, not kept: the literal would be shared with a later object file's own " "), not with
+ * the named dbg_space (also tried: a non-const array, a local pointer to it, 268). Retail has
+ * msg in s4, h in s2 and the question count in s3; here msg s3, h s4, the count s0 (the
+ * parameter as a void * converted in typed locals and h set by a statement after the length
+ * test: no gain).
+ * @0x032fc inet_print_dns: a DNS message: the header, the questions, then every resource
+ * record (an A record's address, an NS or CNAME record's name, else the data as hex)
+ * (CORRECTED forty-fourth pass: read as a hex dump, `inet_hexdump`, before) */
+void inet_print_dns(void *data, int len)
+{
+    u8 *msg = data;
+    struct dns_header *h = data;
+    u8 *p;
+    int qd, an, ns, ar, n, rdlen;
+    u32 addr;
+    u16 type, class;
+
+    len -= 12;
+    if (len < 0)
+        return;
+    p = msg + 12;
+    qd = swap16(h->qdcount);
+    an = swap16(h->ancount);
+    ns = swap16(h->nscount);
+    ar = swap16(h->arcount);
+    sceInetPrintf(" ID=%d", swap16(h->id));
+    sceInetPrintf(" %s", h->qr ? "response" : "query");
+    switch (h->opcode) {
+    case 0:
+        sceInetPrintf(" squery");
+        break;
+    case 1:
+        sceInetPrintf(" iquery");
+        break;
+    case 2:
+        sceInetPrintf(" status");
+        break;
+    }
+    sceInetPrintf("%s", h->aa ? " AA" : dbg_empty);
+    sceInetPrintf("%s", h->tc ? " TC" : dbg_empty);
+    sceInetPrintf("%s", h->rd ? " RD" : dbg_empty);
+    sceInetPrintf("%s", h->ra ? " RA" : dbg_empty);
+    switch (h->rcode) {
+    case 0:
+        break;
+    case 1:
+        sceInetPrintf(" format-err");
+        break;
+    case 2:
+        sceInetPrintf(" server-fail");
+        break;
+    case 3:
+        sceInetPrintf(" name-err");
+        break;
+    case 4:
+        sceInetPrintf(" not-impl");
+        break;
+    case 5:
+        sceInetPrintf(" refused");
+        break;
+    default:
+        sceInetPrintf(" %d", h->rcode);
+        break;
+    }
+    sceInetPrintf(" QDC=%d ANC=%d NSC=%d ARC=%d\n", qd, an, ns, ar);
+    n = an + ns + ar;
+    while (qd-- > 0) {
+        sceInetPrintf(dbg_space);
+        p = inet_print_dname(msg, p);
+        sceInetPrintf(dbg_space);
+        p = inet_print_dtype(p, &type);
+        sceInetPrintf(dbg_space);
+        p = inet_print_dclass(p, &class);
+        sceInetPrintf(dbg_nl);
+    }
+    while (n-- > 0) {
+        sceInetPrintf(dbg_space);
+        p = inet_print_dname(msg, p);
+        sceInetPrintf(dbg_space);
+        p = inet_print_dtype(p, &type);
+        sceInetPrintf(dbg_space);
+        p = inet_print_dclass(p, &class);
+        sceInetPrintf(" ttl=%d", dbg_get32(p));
+        p += 4;
+        rdlen = (p[0] << 8) | p[1];
+        p += 2;
+        if (class == 1 && type == 1 && rdlen == 4) {
+            addr = dbg_get32(p);
+            p += 4;
+            sceInetPrintf(dbg_space);
+            inet_print_addr(addr);
+        } else if (class == 1 && (type == 2 || type == 5)) {
+            sceInetPrintf(dbg_space);
+            p = inet_print_dname(msg, p);
+        } else
+            p = inet_print_hex(p, rdlen);
+        sceInetPrintf(dbg_nl);
     }
 }
 
@@ -2139,20 +2880,6 @@ void igmp_init(void)
     igmp_timer_id = timer_start(igmp_timeout, 0, 100);
 }
 
-/* IPv4 header. The addresses are reached as bytes and halfwords only (the header may be at
- * any halfword address). */
-struct iphdr {
-    u8 vhl;                     /* 0x00: version 4, header length in words */
-    u8 tos;                     /* 0x01: always 0 */
-    u16 len;                    /* 0x02: total length */
-    u16 id;                     /* 0x04 */
-    u16 off;                    /* 0x06: 0x4000 DF, 0x2000 MF, offset in 8-byte units */
-    u8 ttl;                     /* 0x08 */
-    u8 proto;                   /* 0x09 */
-    u16 sum;                    /* 0x0a */
-    u8 src[4];                  /* 0x0c */
-    u8 dst[4];                  /* 0x10 */
-};
 
 /* Data of ip.c. */
 int ip_reasm_mem = 0;           /* @0x1aff0 ip_reasm_mem: bytes held by reassembly */
@@ -3373,7 +4100,7 @@ int look_ctype_table(char c);
 int res_id = 1;                 /* @0x1b100 res_id: the next query id */
 
 u32 *ns_copy(void);                                         /* @0x0e52c ns_copy */
-void inet_hexdump(u8 *p, int len);                          /* @0x032fc inet_hexdump */
+void inet_print_dns(void *data, int len);                   /* @0x032fc inet_print_dns */
 void inet_print_err(int err);                               /* @0x02b88 inet_print_err */
 int udp_create(int unused, int lport, u32 faddr, u32 fport);
 int sprintf(char *buf, const char *fmt, ...);
@@ -3384,23 +4111,6 @@ u8 *res_get16(u16 *out, u8 *p, u8 *end);
 int res_strcasecmp(char *a, char *b);
 void res_unlabel(char *dst, char *src);
 
-/* The DNS message header (RFC 1035 4.1.1); the flags as BSD's little-endian HEADER bit
- * fields (they are not byte-swapped: the bits are laid out as on the wire). */
-struct dns_header {
-    u16 id;                     /* 0x00 */
-    u16 rd : 1;                 /* 0x02: recursion desired */
-    u16 tc : 1;                 /* truncated */
-    u16 aa : 1;
-    u16 opcode : 4;
-    u16 qr : 1;                 /* a reply */
-    u16 rcode : 4;
-    u16 z : 3;
-    u16 ra : 1;
-    u16 qdcount;                /* 0x04 */
-    u16 ancount;                /* 0x06 */
-    u16 nscount;                /* 0x08 */
-    u16 arcount;                /* 0x0a */
-};
 
 /* The header's counts and id to network order (the flags are kept as they are). */
 static inline void dns_hton(struct dns_header *hp)
@@ -3717,7 +4427,7 @@ int res_udp(struct res_ctx *r, u32 server, int ms)
     }
     if (inet_debug & 4) {
         sceInetPrintf("resolv-ans:\n");
-        inet_hexdump(r->reply, r->reply_len);
+        inet_print_dns(r->reply, r->reply_len);
     }
     ret = res_getanswer(r->paddr, r->reply, r->reply_len, r->name, r->qname, r->id, r->ptr_len);
     if (inet_debug & 4)
@@ -3782,7 +4492,7 @@ int res_lookup(u32 *paddr, char *name, int ms, int nretry, int ptr_len, int abor
     }
     if (inet_debug & 4) {
         sceInetPrintf("resolv-req:\n");
-        inet_hexdump(r->query, r->query_len);
+        inet_print_dns(r->query, r->query_len);
     }
     for (i = 0; i < nretry; i++) {
         for (j = 0; r->servers[j] != 0; j++) {
@@ -4251,7 +4961,7 @@ static const char sysdep_err_fmt[] = "# ERR # %s:%d: %s\n";  /* @0x1a4d0 sysdep_
 /* sysdep.c's own "\n" (small data); in this single file gcc would share an earlier one. */
 static const char sysdep_nl[] = "\n";                       /* @0x1b16c sysdep_nl */
 
-void inet_print_pkt(int flags, struct pkt *p, int a, int b);    /* @0x02428 inet_print_pkt */
+void inet_print_pkt(u8 *data, struct pkt *p, int n, int total);   /* @0x02428 inet_print_pkt */
 void inet_print_chain(char *tag, struct pkt *p);                /* @0x029f8 inet_print_chain */
 void arp_snd(struct netif *ifp, struct pkt *p);
 
@@ -5144,19 +5854,6 @@ struct tcb {
     struct tcp_route *route;    /* 0xd4 */
 };
 
-/* TCP header as built on the stack (host order until just before the checksum). */
-struct tcphdr {
-    u16 sport;                  /* 0x00 */
-    u16 dport;                  /* 0x02 */
-    u8 seq[4];                  /* 0x04: reached as halfwords and bytes */
-    u8 ack[4];                  /* 0x08 */
-    u8 off;                     /* 0x0c: header length in bytes << 2 */
-    u8 flags;                   /* 0x0d: 1 FIN, 2 SYN, 4 RST, 8 PSH, 0x10 ACK, 0x20 URG */
-    u16 win;                    /* 0x0e */
-    u16 sum;                    /* 0x10 */
-    u16 urp;                    /* 0x12 */
-    u8 opt[4];                  /* 0x14: the MSS option, SYN only */
-};
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -7622,12 +8319,6 @@ static const char udp_err_fmt[] = "# ERR # %s:%d: %s\n";     /* @0x1a950 udp_err
 #undef ERR
 #define ERR(line, msg) ERR_F("udp.c", line, msg)
 
-struct udphdr {
-    u16 sport;                  /* 0x00 */
-    u16 dport;                  /* 0x02 */
-    u16 len;                    /* 0x04 */
-    u16 sum;                    /* 0x06 */
-};
 
 struct netif *netif_by_addr(u32 addr);                        /* @0x088ac netif_by_addr */
 struct pkt *dhcp_udp_input(struct netif *ifp, int dport, int sport, struct pkt *p);
@@ -11307,8 +11998,9 @@ int sb_drop(struct pkt **q, u8 *dst, int len, int *flags, int keep_urg)
 
 
 /* ---- INET's log ring (what sceInetGetLog and INETLOG read), retail 0x0953c-0x09734 and
- * 0x09df8 (twenty-first pass; names are readings). The formatter log_vprintf (0x09738) and
- * its %<TAG> printers (0x090f0-0x094a0, table 0x1aac0) are not written. ---- */
+ * 0x09df8 (twenty-first pass; names are readings), with its %<TAG> printers 0x09170-0x094a0
+ * (forty-fourth pass). Not written: the %<DUMP> printer 0x090f0 and the formatter log_vprintf
+ * (0x09738). ---- */
 
 void *memcpy(void *dst, const void *src, int n);
 
@@ -11320,6 +12012,123 @@ struct inet_log {
     char buf[0x2000];           /* 0x0c */
 };
 extern struct inet_log inet_log;    /* @0x1b2e0 inet_log (bss) */
+
+/* The %<TAG> printers (log_vprintf's table, 0x1aac0) and the table lookup; names are
+ * readings. This object file's own copies of literals that the debug printers above also
+ * use are named objects at retail's addresses (in this single file gcc would share them).
+ * Not written: the hex dump %<DUMP> 0x090f0 (retail keeps its format in a saved register
+ * through the loop; gcc does that for a string literal, not for a named object defined in
+ * the file, so it needs this object file as a source of its own). */
+static const char log_iadr_fmt[] = "%d.%d.%d.%d";              /* @0x1a0e8 log_iadr_fmt */
+static const char log_eadr_fmt[] = "%02x:%02x:%02x:%02x:%02x:%02x"; /* @0x1a0f4 log_eadr_fmt */
+static const char log_esc_b[] = "\\b";                         /* @0x1b0b4 log_esc_b */
+static const char log_esc_t[] = "\\t";                         /* @0x1b0b8 log_esc_t */
+static const char log_esc_n[] = "\\n";                         /* @0x1b0bc log_esc_n */
+static const char log_esc_r[] = "\\r";                         /* @0x1b0c0 log_esc_r */
+static const char log_esc_x[] = "\\x%02x";                     /* @0x1b0d0 log_esc_x */
+static const char log_chr_fmt[] = "%c";                        /* @0x1b0d8 log_chr_fmt */
+
+int log_printf(const char *fmt, ...);                       /* @0x09df8 log_printf */
+
+/* @0x09170 log_print_time: %<TIME>, the time since boot as [days+][hh:]mm:ss.uuuuuu (hours
+ * and minutes only when not zero); returns the characters written */
+int log_print_time(void)
+{
+    u32 clock[2];
+    int n, sec, usec, d, h, m;
+
+    GetSystemTime(clock);
+    SysClock2USec(clock, &sec, &usec);
+    d = sec / 86400;
+    sec -= d * 86400;
+    h = sec / 3600;
+    sec -= h * 3600;
+    m = sec / 60;
+    sec -= m * 60;
+    n = 0;
+    if (d > 0)
+        n += log_printf("%d+", d);
+    if (h > 0)
+        n += log_printf("%02d:", h);
+    if (h > 0 || m > 0)
+        n += log_printf("%02d:", m);
+    return n + log_printf("%02d.%06d", sec, usec);
+}
+
+/* @0x092c8 log_print_iadr: %<IADR>, an address in host order, dotted */
+int log_print_iadr(u32 addr)
+{
+    return log_printf(log_iadr_fmt, addr >> 24, (addr >> 16) & 0xff, (addr >> 8) & 0xff,
+        addr & 0xff);
+}
+
+/* @0x0930c log_print_eadr: %<EADR>, a MAC address */
+int log_print_eadr(u8 *mac)
+{
+    return log_printf(log_eadr_fmt, mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+}
+
+/* NOT MATCHED: 18 words. Retail's default case ends with three printf calls that gcc
+ * cross-jumps into one; retail loads the "\x%02x" format in the block that falls into the
+ * shared call, gcc here loads it before the `< 0x7f` test and overwrites it for "%c" (the
+ * same with a string literal instead of log_esc_x). The switch itself is exact.
+ * @0x09358 log_print_char: one character, C-escaped (control characters as ^X) */
+int log_print_char(int c)
+{
+    switch (c) {
+    case 0:
+        return log_printf("\\0");
+    case '\b':
+        return log_printf(log_esc_b);
+    case '\t':
+        return log_printf(log_esc_t);
+    case '\n':
+        return log_printf(log_esc_n);
+    case '\r':
+        return log_printf(log_esc_r);
+    case 0x1b:
+        return log_printf("\\e");
+    case 0x7f:
+        return log_printf("\\?");
+    default:
+        if ((u8)c < 0x20)
+            return log_printf("^%c", c + 0x40);
+        if ((u8)c < 0x7f)
+            return log_printf(log_chr_fmt, c);
+        return log_printf(log_esc_x, (u8)c);
+    }
+}
+
+/* The %<TAG> table, 0x14 bytes an entry, ended by an entry without a name. */
+struct log_tag {
+    void *arg;                  /* 0x00: PROTO and PORT: a value table's data */
+    char *name;                 /* 0x04: "PROTO", "PORT", "DUMP", "TIME", "IADR", "EADR" */
+    void *table;                /* 0x08: PROTO and PORT: a value -> name table */
+    int (*fn)();                /* 0x0c: DUMP, TIME, IADR, EADR: the printer */
+    int conv;                   /* 0x10: the conversion ('d', 'v', 'u', 'p'; 3 and 11 for
+                                 * the two tables) */
+};
+extern struct log_tag log_tags[];   /* @0x1aac0 log_tags (.data) */
+
+/* @0x094a0 log_tag_find: the table entry whose name stands between '<' and '>' at fmt (fmt
+ * points at the '<'), or 0 */
+struct log_tag *log_tag_find(char *fmt)
+{
+    struct log_tag *t;
+    char *s, *name;
+
+    for (t = log_tags; t->name != 0; t++) {
+        s = fmt + 1;
+        name = t->name;
+        while (*s == *name) {
+            s++;
+            name++;
+        }
+        if (*s == '>' && *name == 0)
+            return t;
+    }
+    return 0;
+}
 
 /* Both ring addresses are written as (char *)l + offset + 12, 12 being buf's offset in the
  * record (matches: retail adds the ring offset to the base first and the 12 last, the add

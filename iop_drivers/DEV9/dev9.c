@@ -624,29 +624,20 @@ void pcic_set_mode(int mode)
     DEV9_1460 = mode & 3;
 }
 
-/* NOT MATCHED (thirty-fifth network pass: 3 words differ; was 34); an unverified reading.
- * Bit 0 in a variable of its own (m) and the result chosen from it by a ternary gives retail's
- * and into v1 before the first test and the copy to the result register; left: retail tests
- * with beqz (the copy in the delay slot, then li 1), here bnez, and the u8 m adds an andi 0xff
- * (with an int m, 4 words: gcc then shares the constant 1 with the and). Forms of this pass:
- * the clamp in place and copied after the test (9 words, the and after the branch), the copy
- * before the test (34), if / else (34 with an int m, 3 with a u8 m), "!(mask & 0x10) ? m : 1",
- * "== 0", "!= 0" (4 with int, 3 with u8), u32 m (4), u8 v (4). Twenty-ninth pass: v as u8,
- * u16, u32, a separate statement, "v = 0; v |= mask & 1", an else branch, a ternary, a copy of
- * mask, "!= 0" in the test, a (u8) cast at the store (34 each). Fifty-third pass:
- * "v = mask & 1; if (mask & 0x10) v = 1;" 34, the same through a u8 or u32 m 34, the
- * parameter as u32 3. Fifty-fourth pass (retail: and into v1, beqz with the copy to the result
- * in the delay slot, then li 1): "v = 0; if (mask & 1) v = 1; if (mask & 0x10) v = 1;" with an
- * int or a u8 v, "(mask & 1) ? 1 : 0", "(mask & 1) != 0", an int m copied to v before the
- * test: 34 each. Fifty-fifth pass: v = m with the 0x10 case as a goto past "v = 1" (u8 or
- * int m) 34, "if (!(mask & 0x10)) v = m; else v = 1;" with a u8 m 3. */
+/* Matched in the fifty-ninth network pass (3 words differed since the thirty-fifth pass): bit 0
+ * goes into a u8 v first and bit 4 is or-ed into it like every other bit below ("v |= 1"),
+ * which gives retail's "andi v1,a0,1", the copy to the result in the branch's delay slot and
+ * "li a1,1" (the or comes out as a load of 1). With an int v the same lines give
+ * "ori a1,a1,1" (34 words); every "v = 1" or ?: form tried in earlier passes left 3 or more.
+ * The store takes v as it is (with "v & 0xff" the bytes are the same; the bytes cannot tell). */
 /* @0x00fc0 pcic_set_intr: translates the dev9 interrupt mask to the PCIC's bits */
 void pcic_set_intr(int mask)
 {
-    int v;
-    u8 m = mask & 1;
+    u8 v;
 
-    v = (mask & 0x10) ? 1 : m;
+    v = mask & 1;
+    if (mask & 0x10)
+        v |= 1;
     if (mask & 2)
         v |= 2;
     if (mask & 0x20)
@@ -663,7 +654,7 @@ void pcic_set_intr(int mask)
         v |= 0x80;
     if (mask & 0x800)
         v |= 4;
-    DEV9_1476 = v & 0xff;
+    DEV9_1476 = v;
 }
 
 /* @0x0104c pcic_ssbus_mode (matched in the thirtieth pass: the store to 0xBF801418 written

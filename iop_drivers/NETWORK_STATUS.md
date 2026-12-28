@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-eighth network pass, `v118.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-ninth network pass, `v120.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -19,7 +19,7 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | Module | Name, version (game) | Functions | Matched linked | Written, not matched | Not written |
 |---|---|---|---|---|---|
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
-| DEV9 | dev9 2.05 (0x205) | 48 | 47 (8,268 bytes) | 1 | 0 |
+| DEV9 | dev9 2.05 (0x205) | 48 | 48 (8,408 bytes) | 0 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
 | NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 27 (7,696 bytes) | 4 | 0 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 41 (12,288 bytes) | 5 | 0 |
@@ -30,7 +30,29 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INET | INET_service 2.01 (0x201) | 329 | 292 (82,340 bytes) | 32 | 5 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
-| **Total** | | **933** | **853** | **72** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **854** | **71** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-ninth pass: **one new match, DEV9 `pcic_set_intr`** (3 words since the thirty-fifth
+pass; DEV9 now 48 of 48): **854 of 933** (`v119.log` at the start = `v118.log`'s handed-over
+counts, final `v120.log`). The form that matches: `u8 v; v = mask & 1; if (mask & 0x10) v |= 1;`
+(bit 4 or-ed in like every other bit of the function; the or comes out as `li a1,1`, with m's
+`andi` kept in v1 and copied in the delay slot, as retail); with an int v the same lines give
+`ori` (34). Work order item 1 (matched siblings), pairings tried: NETCNF `delete_all` with
+`save_conf` (matched, same file group: its `default: return -1` beside an end that finishes with
+`v0 = -1`) and `file_size`; DEV9 `pcic_set_intr` with `pcic_set_power` (u16 v built up with
+ifs: 34 / 3, no gain; the match came from the function's own `|=` lines); INET `netif_by_ipaddr`
+with `igmp_rcv` (matched: the same `x == (ifp != 0 ? ifp->ip_addr : 0)` test gives the
+in-place test, not retail's copy; no form); SMAP `smap_attach` with `smap_init`'s block-local
+swap (6); LIBNETB `block_recv` with `block_send`'s `s = ...; hdr = s;` (43, 168); LIBNETB
+`slot_init` with `free_run` / `block_send`'s separate checks (17) and as an inline helper (17 /
+16); INET `arp_gratuitous` with `arp_snd_request`'s `ah->` pointer (49 / 47); PPP `print_pkt`'s
+dump loop with `hex_dump`'s `for (..; i++)` (1,340, unchanged). **New reading (RTL dumps, not a
+confirmed cause)**: in this build `save_conf`'s `return -1` is also cross-jumped by the second
+jump pass and the delay-slot pass then fills that jump from its target, which gives retail's
+`j end; li v0,-1`; so a kept-looking pair in retail's bytes does not show that the merge did not
+happen. For `delete_all` the one difference is that this build's jump pass also sends the failed
+open's branch to the merged label, where retail's goes to the card's jump. Not started: INET
+`tcp_open` (listing only), `res_getanswer` (budget).
 
 Fifty-eighth pass: no count changed (**853 of 933**, `v117.log` at the start = `v116.log`'s
 handed-over counts, final `v118.log` = `v117.log`); no source changed. Work order item 1 read
@@ -801,7 +823,11 @@ from the game's EE code in `src/`.
    with it first; then, while `stat & mask` (0xb0000028 & 0xb000002a) is non-zero, the
    handler of each set bit (0-15) is called. Handlers are registered with export 4,
    `SpdIntrEnable`/`SpdIntrDisable` (exports 7/8, matched) set or clear mask bits with
-   interrupts suspended.
+   interrupts suspended. [**matched since the fifty-ninth pass**; was unmatched] On the PC-card
+   (PCMCIA) path, `pcic_set_intr` (0xfc0) writes the mask to the PCIC's 16-bit register
+   0xbf801476 as: bit 0 or bit 4 -> 0x01, bit 1 or bit 5 -> 0x02, bit 2 -> 0x08, bit 3 -> 0x10,
+   bit 9 -> 0x20, bit 8 -> 0x40, bit 10 -> 0x80, bit 11 -> 0x04 (the expansion-bay path,
+   `bay_set_intr`, writes `mask & 0x3f` to 0xbf801464). Hardware only; nothing on the wire.
 7. [matched] INETLOG (not loaded by the game): argument `thpri=` 9..123 (default 123),
    `thstack=` (decimal, "KB" suffix multiplies by 1024; default 0x1000), a file name (default
    "tty0:"); a thread copies `sceInetGetLog` output (1 KB blocks, wait forever) into the file
@@ -3969,6 +3995,69 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fifty-ninth network pass (2026-12-27, evening)
+
+- Start: the fifty-eighth pass's clean-up job id (33716) added to its Housekeeping entry. The
+  shared `try_match.py` / `link_module.py` are older than this agent's `mk_tools.py`: no
+  regeneration. Snapshot `net-20261227-1932.zip` before the first edit. Rerun of
+  `verify_net.sh` before any change: `v119.log`, the handed-over counts (853 of 933, identical
+  to `v118.log`). Every WSL job was started hidden, one at a time, through `t/p59/job.sh NAME`
+  (runs `NAME.cmd`, output `NAME.out` ending in DONE); variants were copies of a module folder
+  under `t/p59/` made by `t/p59/mkv.py` (each replaced text asserted to occur once, LF, written
+  through a temporary name) and checked unlinked (`t/p59/tryv.sh`, flags from `verify_net.sh`'s
+  row); RTL dumps by `t/p59/rtl.sh` (cc1 `-dr -dj -dJ -dg -dd`, the check's flags). A scan
+  (`t/p59/xj.py`) listed every `j L` in the retail listings whose delay slot equals the
+  instruction just before L, to find matched functions with the same tail shape. Counts are
+  differing words in the unlinked check.
+- **Matched: DEV9 `pcic_set_intr`** (3 -> 0). `u8 v; v = mask & 1; if (mask & 0x10) v |= 1;`
+  then the other bits as before, stored as `DEV9_1476 = v;` (with `v & 0xff` the bytes are the
+  same; the bytes cannot tell which was written). Forms of this pass: `v = mask & 1; v |= 1`
+  with an int v 34 (`ori a1,a1,1` after the branch), `v = 0; if (mask & 1) v |= 1; if (mask &
+  0x10) v |= 1;` with an int v 34, an int v copied from a u8 m 34, a u16 v with `v = m; if (..) v
+  = 1` (int m) 34, a u16 v with the ?: 3, a u16 v with `v = mask & 1; if (..) v = 1` 34. Linked
+  check of the exact file (`lkl.sh`): DEV9 48 of 48; installed.
+- **NETCNF `delete_all` (1)**, sibling `save_conf` (0x7c9c, matched; `switch` with `default:
+  return -1`, then `if (r == 0) return 0; return -1;`): retail's bytes show `j end; li v0,-1`
+  beside an end that finishes with `li v0,-1`. In this build's dumps the second jump pass
+  cross-jumps that `return -1` too (its jump goes to a new label before the end's `v0 = -1`) and
+  the delay-slot pass then fills the jump from its target and moves it to the end, which gives
+  retail's bytes. CORRECTION to the reading of the fifty-seventh / fifty-eighth passes (that
+  retail kept the card's own `v0 = 0`): retail's `j end; move v0,zero` at 0x3db4 fits the merge
+  as well. What differs in `delete_all` is the failed open's branch: here the jump pass also
+  redirects it to the new label (it pointed at the card's `v0 = 0`, which the merge removed),
+  while retail's branch goes to the card's jump (0x3db4). Why retail's was not redirected is not
+  found. Form: the end with `r = ioman_27(..)` as a statement, then `if (r == -5)` 3.
+  `file_size` (matched) shows the same pair in its bytes (`j end; li v0,-6` beside a
+  fall-through `li v0,-6`).
+- **INET `netif_by_ipaddr` (2)**, sibling `igmp_rcv` (matched, the same test `src == (ifp != 0
+  ? ifp->ip_addr : 0)`): retail's `igmp_rcv` tests src in place (`bnez s5`), as this build does
+  in `netif_by_ipaddr`; retail's `netif_by_ipaddr` copies addr first (`move v0,s1; beqz v0`).
+  So the sibling's idiom does not give the copy; no form.
+- **SMAP `smap_attach` (6)**, sibling `smap_init` (the address swap in a block-local `u32 t`):
+  the high word read raw into a block-local and swapped into hi 6.
+- **LIBNETB `block_recv` (32)**, sibling `block_send` (`s = (struct slot *)(...); hdr = s;`):
+  that order 43; the same with need set by its own statement 168. **`slot_init` (17)**, siblings
+  `free_run` / `block_send` (each check with its own `return 2`): the three checks separate 17,
+  `size < 128 || s == NULL` 17; the last check and the stores as an inline helper 17, the whole
+  body as one 16. Retail copies s to v1 and tests the copy (the same copy-then-test shape as
+  `netif_by_ipaddr`'s).
+- **INET `arp_gratuitous` (28)**, sibling `arp_snd_request` / `arp_snd_reply` (fields through
+  `ah`): every field through `struct arphdr *ah = &req` 49, with ah set after the ifp test 47.
+- **PPP `print_pkt` (1,340)**: the dump macro as `hex_dump`'s loop (`for (i = 0; i < max;
+  i++)`, `rp[i]`) 1,340 (no change).
+- INET `tcp_open` (45): listing taken; its two `tp->error = 0` stores are the same tail shape
+  as `delete_all`'s (one copy in a jump's delay slot); no form (budget). Not started: INET
+  `res_getanswer` (budget).
+- Final rerun `v120.log`: DEV9 48 of 48, the rest unchanged (854 of 933).
+- Facts: fact 6 gains the PCIC interrupt mask translation (`pcic_set_intr`, newly matched).
+
+### Corrections to earlier notes
+
+- Fifty-seventh / fifty-eighth passes: "retail kept the card's own `v0 = 0`" (NETCNF
+  `delete_all`) is not shown by the bytes: `save_conf` shows that a merged jump comes out with
+  the same `j end; move v0,zero` shape after the delay-slot pass. The difference left is where
+  the failed open's branch points.
+
 ## Fifty-eighth network pass (2026-12-27, evening; resumed once after a server restart)
 
 - Start: the fifty-seventh pass's clean-up job id (18332) added to its Housekeeping entry. The
@@ -7022,6 +7111,18 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-ninth pass: DEV9 matched (`pcic_set_intr`: bit 4 or-ed in with `|=`). Next:
+- look in the other near misses for a constant store or load where the source may have been an
+  `|=` / `+=` on a known value (the `pcic_set_intr` lesson), e.g. NETCNFIF `ifc_init`'s 4 / -1
+  registers;
+- `delete_all`: find why retail's failed-open branch was not redirected to the merged label
+  after the cross-jump (compare the `.jump2` order of another matched function with a branch to
+  a merged tail); the same question for INET `tcp_open`;
+- the copy-then-test shape (`slot_init`, `netif_by_ipaddr`): find a matched function whose
+  retail bytes test a copy of a parameter and compare its source;
+- not started: INET `res_getanswer`; `tcp_open` forms;
+- the fifty-eighth pass's list below otherwise stands.
+
 Fifty-eighth pass: nothing new matched; the dumps place `delete_all`'s merge in the card's tail
 (retail's end has the same store-flag shape as this build's). Next:
 - `delete_all`: look for what can keep the card's `v0 = 0; jump end` from being cross-jumped
@@ -7212,6 +7313,19 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fifty-ninth pass: snapshots `net-20261227-1932.zip` (before the first edit),
+`net-20261227-2003.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest removed to keep five. Files changed:
+`iop_drivers/DEV9/dev9.c` (`pcic_set_intr` matched and its note), this file (also the
+fifty-eighth pass's clean-up id 33716); none created. Scratch: logs `v119.log` (first rerun)
+and `v120.log` (final); `lkl.sh` rewrote `t/lk_DEV9.txt`; `verify_net.sh` rewrote the
+`link_result.txt` of the network modules (tool output). The working folder `t/p59/` (variants,
+RTL dumps, job outputs, scripts) removed at the end by a hidden WSL job. Nothing staged to the
+cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL
+processes started by this agent, one at a time: 22336 (first rerun), 33592, 38032, 36704, 13444,
+23004, 22540, 36264, 40108, 22684, 32912, 33760, 15132 (final rerun) and the final clean-up job
+(its id is in the pass report; to be added next pass); all finished; none other stopped.
+
 Fifty-eighth pass: snapshots `net-20261227-1830.zip` (before the first edit),
 `net-20261227-1901.zip` (before this file's scripted edit) and a final one (the newest
 `net-*.zip` by time); the oldest removed to keep five. Files changed: this file only (also the
@@ -7222,7 +7336,7 @@ RTL dumps, job outputs) removed at the end by a hidden WSL job. Nothing staged t
 workspace; Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL
 processes started by this agent, one at a time: 24556 (first rerun), 14252, 33036, 30420,
 35452, 35224, 37656, 34764, 9384, 39452, 18152, 8680, 22540, 39244, 34412 (final rerun) and the
-final clean-up job (its id is in the pass report; to be added next pass); all finished; none
+final clean-up job 33716 (its id added in the fifty-ninth pass); all finished; none
 other stopped.
 
 Fifty-seventh pass: snapshots `net-20261227-1734.zip` (before the first edit),

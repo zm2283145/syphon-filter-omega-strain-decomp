@@ -1,1 +1,1 @@
-linked check IOPRP280/SIFMAN: 37 of 38 functions (3760 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 400 bytes of retail filler; strings 0 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad
+linked check IOPRP280/SIFMAN: 38 of 38 functions (3868 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 292 bytes of retail filler; strings 0 ok / 0 bad / 1 not referenced by code; jump tables 0 ok / 0 bad

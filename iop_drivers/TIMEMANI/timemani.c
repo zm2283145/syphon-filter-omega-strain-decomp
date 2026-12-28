@@ -117,17 +117,17 @@ HardTimer *GetTimersTable(void)
 
 /* 0x00090, export 4: takes a free counter that accepts the clock source, has the given width
    and allows the prescale. -100 in an interrupt, -150 if none is free.
-   NOT MATCHED (5 words): only one register differs. Retail computes t - timers into a2 (the
-   register that held &timers), this C into a0 (the loop counter's); the four instructions of
-   that calculation and nothing else differ. Tried without effect: id as s32 or with a cast,
-   id declared first or inside the block, "id = ...; id <<= 28", "i = t - timers",
-   t = timers + alloc_order[i], a local copy of &timers. */
+   Matched in the seventy-eighth pass by writing the handle as the matched ReferHardTimer
+   below writes it, `(t->base >> 4) | ((t - timers + 1) << 28)` in full at both uses (the
+   compiler computes it once). With the index part in a local `id` (and tries before: id as
+   s32 or with a cast, declared first or inside the block, "id = ...; id <<= 28", "i = t -
+   timers", t = timers + alloc_order[i], a local copy of &timers) t - timers went to a0, not
+   retail's a2 (5 words); with the whole handle in a local, 81 words. */
 s32 AllocHardTimer(s32 source, s32 size, s32 prescale)
 {
     s32 state;
     s32 i;
     HardTimer *t;
-    u32 id;
 
     if (QueryIntrContext())
         return -100;
@@ -136,8 +136,7 @@ s32 AllocHardTimer(s32 source, s32 size, s32 prescale)
         t = &timers[alloc_order[i]];
         if (t->users == 0 && (source & t->sources) && t->size == size
             && t->max_prescale >= prescale) {
-            id = (t - timers + 1) << 28;
-            SetTimerMode((t->base >> 4) | id, 0);
+            SetTimerMode((t->base >> 4) | ((t - timers + 1) << 28), 0);
             DisableIntr(t->intr, 0);
             t->users++;
             t->setup = 0;
@@ -146,7 +145,7 @@ s32 AllocHardTimer(s32 source, s32 size, s32 prescale)
             t->handler = 0;
             t->overflow = 0;
             CpuResumeIntr(state);
-            return (t->base >> 4) | id;
+            return (t->base >> 4) | ((t - timers + 1) << 28);
         }
     }
     CpuResumeIntr(state);

@@ -909,23 +909,27 @@ void cmd105_StreamSafeCdSearchFile(s32 *args)
     *D_1C63C = result;
 }
 
-/* 0x01810: NOT MATCHED (256 bytes built, 252 in retail, 35 words). Settled in the seventeenth
-   pass: the rounding is `up = size + 4; size = up - size % 4;` in two statements (in one
-   expression the compiler folds it to size / 4 * 4 + 4; retail keeps the subtraction), and
-   the entry pointer is moved on after the call (that keeps the size in s0 as retail does).
-   Still different: retail copies the data pointer to a0 and moves the entry pointer on
-   BEFORE the jalr, and loads args[0] for the loop test before it stores D_1C63C + 1 (here
-   the store comes first). Moving the entry pointer on before the call in the source loses
-   the size register again.
-   Command 77 runs a batch. args[0] is the count; each entry is a 16-bit command
-   number, a 16-bit data size (rounded up to a multiple of 4) and the data. Every command gets
-   its own result slot. */
+/* 0x01810: command 77 runs a batch. The first word is the count; each entry is a 16-bit
+   command number, a 16-bit data size (rounded up to a multiple of 4) and the data. Every
+   command gets its own result slot.
+   Matched in the seventy-eighth pass. Settled in the seventeenth pass: the rounding is
+   `up = size + 4; size = up - size % 4;` in two statements (in one expression the compiler
+   folds it to size / 4 * 4 + 4; retail keeps the subtraction), and the entry pointer is moved
+   on after the call. What decided the rest: the arguments are read as a record (`Batch`, a
+   name of this reading) through a local pointer, the count and the entries as its members
+   (as func_10D7C and func_16068 matched with a record member and a typed table). Read as
+   `args[0]` the count was loaded after the store of D_1C63C + 1 and the entry pointer moved
+   on after the call (35 words, 4 bytes long); with the record cast in the loop test only,
+   or the record as the parameter type, the same code with two registers swapped (9 words). */
+typedef struct { s32 count; s16 data[1]; } Batch;
+
 void cmd077(s32 *args)
 {
-    s16 *entry = (s16 *)(args + 1);
+    Batch *batch = (Batch *)args;
+    s16 *entry = batch->data;
     s32 i;
 
-    for (i = 0; i < args[0]; i++) {
+    for (i = 0; i < batch->count; i++) {
         s16 command = *entry++;
         s16 size = *entry++;
         s32 up;
@@ -9939,7 +9943,12 @@ void func_134AC(void)
 }
 
 typedef struct QueuedPart { s32 flags; s32 location; s32 length; s8 volume; s8 channel; s16 pan; struct QueuedPart *next; } QueuedPart;
-#define HANDLER_NEXT_UP(h) (*(StreamChan **)((u8 *)(h) + 0x4C))
+/* The next-up stream pointer is reached as a member of a record (seventy-eighth pass): with
+   the plain cast `*(StreamChan **)((u8 *)h + 0x4C)` func_10D7C stored it before loading
+   D_1E368 for SignalSema; as a record member it matches (as func_16068 matched with a typed
+   table, and the record view func_15B98 uses). The other uses compile the same either way. */
+typedef struct { u8 unk00[0x4C]; StreamChan *next_up; } NextUpView;
+#define HANDLER_NEXT_UP(h) (((NextUpView *)(h))->next_up)
 #define HANDLER_PARTS(h)   (*(QueuedPart **)((u8 *)(h) + 0x50))
 
 /* @0x10d7c func_10D7C: start loading a stream sound's next queued part (the list at +0x50)
@@ -9953,11 +9962,13 @@ typedef struct QueuedPart { s32 flags; s32 location; s32 length; s8 volume; s8 c
    bytes short): retail has no loop over the channels: the block for the first channel is
    written out, and the same block again for the second under `if (stereo)`; the queued part
    is read again through the handler at every use (no `part` local); the two channels are
-   two locals whose addresses are passed (an array gave a base register). Left: the last
-   three statements, where retail loads D_1E368 before storing the next-up pointer and puts
-   the store in SignalSema's delay slot; this compiler stores first (one word longer, 756
-   bytes against 752). Tried: the store through a `void *` and a `u32` lvalue (no change).
-   [not matched: size 756 (retail 752), 15 words differ] */
+   two locals whose addresses are passed (an array gave a base register). Matched in the
+   seventy-eighth pass: the last store (the next-up pointer) was the one difference (retail
+   loads D_1E368 before the store and puts the store in SignalSema's delay slot); with the
+   pointer reached as a record member (HANDLER_NEXT_UP above) instead of through a cast
+   pointer it matches. Earlier tries, the store through a `void *` and a `u32` lvalue, gave
+   no change. Why the member form lets the load move first is not confirmed (a guess: this
+   compiler's alias rules treat a record member and a plain global as not overlapping). */
 void func_10D7C(SoundHandler *handler, s32 flags)
 {
     StreamChan *ch0;
@@ -11823,11 +11834,16 @@ u32 func_03FA8(Bank *bank, s32 index, s16 volume, s16 pan, PlayParams *params)
    of their own before the flag word is cut down to 0xF00, and TRANSFERS[core] is read again
    at every use (retail reloads it after each call and store). For an interleaved stream
    the buffer's SPU address word is reached from the first buffer's word, kept in a pointer
-   across the two calls (retail's (channel + 0x18) + which * 0x2C). Left: the address of
-   TRANSFERS is formed one instruction before retail's `sll` of the core in the prologue.
-   [not matched: 4 words differ] */
+   across the two calls (retail's (channel + 0x18) + which * 0x2C). Matched in the
+   seventy-eighth pass by the shape the matched func_15B98 uses for the same table: a second
+   name for D_1E35C declared in the function, here as a plain array of Transfer pointers
+   (D_1E35C_t; through the TRANSFERS cast of the u8 * array the core was shifted one
+   instruction before the table's address was formed, 4 words; the one-member-record form
+   func_15B98 uses gives 225 words here). Which spelling the original had is not known: the
+   bytes only show that the element type is a pointer, not a cast. */
 void func_16068(s32 core)
 {
+    extern Transfer *D_1E35C_t[2];   /* @0x1e35c D_1E35C_t */
     u8 *stream;
     u8 *handler;
     s32 flags;
@@ -11844,36 +11860,36 @@ void func_16068(s32 core)
     s32 number;
     s32 id;
 
-    if (TRANSFERS[core] == 0) {
+    if (D_1E35C_t[core] == 0) {
         spu_dma_in_use[core] = 0;
         return;
     }
-    if (*(s32 *)TRANSFERS[core]->stream & 0x800)
-        func_15D3C(TRANSFERS[core]);
-    transfer = TRANSFERS[core];
+    if (*(s32 *)D_1E35C_t[core]->stream & 0x800)
+        func_15D3C(D_1E35C_t[core]);
+    transfer = D_1E35C_t[core];
     flags = transfer->flags;
     no_loop = flags & 1;
     start = flags & 4;
     start_head = flags & 0x1000;
     requeue_mark = flags & 0x20;
     transfer->flags = flags & 0xF00;
-    stream = (u8 *)TRANSFERS[core]->stream;
+    stream = (u8 *)D_1E35C_t[core]->stream;
     last = *(s32 *)((u8 *)transfer + 0x14);
     if (!(*(s32 *)stream & 1)) {
         handler = *(u8 **)(stream + 0xD0);
         if (!(handler[0x16] & 4)) {
             if (start) {
                 handler[0x16] |= 8;
-                func_16460(TRANSFERS[core]->stream, 1);
+                func_16460(D_1E35C_t[core]->stream, 1);
             } else if (start_head) {
                 handler[0x16] |= 8;
-                func_16460(*(void **)(*(u8 **)((u8 *)TRANSFERS[core]->stream + 0xD0) + 4), 1);
+                func_16460(*(void **)(*(u8 **)((u8 *)D_1E35C_t[core]->stream + 0xD0) + 4), 1);
             } else if (!no_loop) {
                 extra = *(s32 *)(handler + 0x38);
                 nested = CpuSuspendIntr(&state);
-                if (TRANSFERS[core]->flags & 0x100) {
-                    u8 *channel = (u8 *)TRANSFERS[core]->stream;
-                    s32 which = (u8 *)TRANSFERS[core] != channel + 0x10;
+                if (D_1E35C_t[core]->flags & 0x100) {
+                    u8 *channel = (u8 *)D_1E35C_t[core]->stream;
+                    s32 which = (u8 *)D_1E35C_t[core] != channel + 0x10;
                     s32 *first;
                     s32 *addr;
 
@@ -11892,27 +11908,27 @@ void func_16068(s32 core)
                     if (extra != -1) {
                         vcore = extra / 24;
                         number = extra % 24;
-                        sceSdSetAddr(vcore | (number * 2) | 0x2140, TRANSFERS[core]->spu_address);
+                        sceSdSetAddr(vcore | (number * 2) | 0x2140, D_1E35C_t[core]->spu_address);
                     }
-                    vcore = CH32(TRANSFERS[core]->stream, 0x7C) / 24;
-                    number = CH32(TRANSFERS[core]->stream, 0x7C) % 24;
-                    sceSdSetAddr(vcore | (number * 2) | 0x2140, TRANSFERS[core]->spu_address);
+                    vcore = CH32(D_1E35C_t[core]->stream, 0x7C) / 24;
+                    number = CH32(D_1E35C_t[core]->stream, 0x7C) % 24;
+                    sceSdSetAddr(vcore | (number * 2) | 0x2140, D_1E35C_t[core]->spu_address);
                 }
                 if (nested == 0)
                     CpuResumeIntr(state);
             }
-            if ((*(s32 *)TRANSFERS[core]->stream & 0x1A)
-                && (*(s32 *)TRANSFERS[core]->stream & 0x420) != 0x20) {
+            if ((*(s32 *)D_1E35C_t[core]->stream & 0x1A)
+                && (*(s32 *)D_1E35C_t[core]->stream & 0x420) != 0x20) {
                 if (requeue_mark)
-                    TRANSFERS[core]->flags |= 0x40;
-                if (!(TRANSFERS[core]->flags & 0x800) && func_16E44(TRANSFERS[core]) == 0)
-                    (*(u8 **)((u8 *)TRANSFERS[core]->stream + 0xD0))[0x16] |= 4;
+                    D_1E35C_t[core]->flags |= 0x40;
+                if (!(D_1E35C_t[core]->flags & 0x800) && func_16E44(D_1E35C_t[core]) == 0)
+                    (*(u8 **)((u8 *)D_1E35C_t[core]->stream + 0xD0))[0x16] |= 4;
             }
             if (last != 0)
-                *(s32 *)TRANSFERS[core]->stream |= 0x40;
+                *(s32 *)D_1E35C_t[core]->stream |= 0x40;
         }
     }
-    TRANSFERS[core] = 0;
+    D_1E35C_t[core] = 0;
     SignalSema(D_1E36C);
     SignalSema(D_1E368);
 }

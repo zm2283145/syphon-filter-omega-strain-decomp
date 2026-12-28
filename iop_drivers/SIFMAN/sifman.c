@@ -400,19 +400,22 @@ u32 sceSifSetDmaIntr(SifDmaTransfer *t, s32 n, void (*func)(void *), void *arg)
 }
 
 /* 0x008a4, export 8: 1 still queued, 0 being sent, -1 done (or nothing in flight).
-   NOT MATCHED (100 against 108 bytes): retail loads sif.id twice (once per compare, from
-   one address register) and puts "return 1" after "return -1"; this C loads it once.
-   Tried without effect: the compares reversed, an early "return -1", a local for
-   id >> 16, a queue pointer, if / else if / else, nested != tests, a result variable,
-   a volatile id (breaks the queue functions). */
+   Matched in the seventy-eighth pass. Retail reads sif.id from memory for each compare,
+   through one address register: the first read is a volatile read (the id is moved on by
+   the DMA code, sif.id++ above); the second, plain, is then not merged with it. With both
+   reads volatile the function is 116 bytes; with none, 100 bytes (sif.id read once); a
+   volatile field (earlier pass) breaks the queue functions. The early `return -1` decides
+   the block order (retail's `return 1` after `return -1`); with the tests nested in the
+   busy test the same instructions come out in the other order (10 words). Shape chosen
+   because it matches: why only the first read is volatile cannot be told from the bytes. */
 s32 sceSifDmaStat(u32 id)
 {
-    if ((DMA9_CHCR & CHCR_BUSY) || DMA9_1560 != 0) {
-        if (sif.id == id >> 16)
-            return 1;
-        if (sif.id == (u16)((id >> 16) + 1))
-            return 0;
-    }
+    if (!(DMA9_CHCR & CHCR_BUSY) && DMA9_1560 == 0)
+        return -1;
+    if (*(volatile u16 *)&sif.id == id >> 16)
+        return 1;
+    if (sif.id == (u16)((id >> 16) + 1))
+        return 0;
     return -1;
 }
 

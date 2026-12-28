@@ -1,6 +1,7 @@
 # IOP driver decompilation status
 
-Last updated: 2026-12-27, seventy-seventh pass (989NOMID 503 -> 505 of 521 matched linked: `snd_PlayVAGStreamByLocEx` and `grain40_ADD_REGISTER`, both by copying the source shape that matched functions of the same file use for the same idiom; the other twenty-eight counts unchanged; CDVDMAN `func_01254`: delayed-branch dump read, a reading of the cause recorded as not confirmed; no gain on CDVDFSV `func_02568`, USBD `func_018C8`, 989NOMID `func_0EE48`, `snd989_export58`; read-only data-side check (new `scratch77/dchk.py`): every named initialised data object agrees with retail; what no check covers is listed; no shared tool changed; see "Seventy-seventh pass").
+Last updated: 2026-12-27, seventy-eighth pass (989NOMID 505 -> 508 of 521, SIFMAN 37 -> 38 of 38 and TIMEMANI 29 -> 30 of 31 matched linked: 989NOMID `func_16068`, `func_10D7C` and `cmd077` from a value reached as a record member or a typed-array element instead of through a cast pointer (as the matched `func_15B98` does), SIFMAN `sceSifDmaStat` from an early `return -1` and a volatile first read of the queue id (form flagged for review), TIMEMANI `AllocHardTimer` from the handle written in full as the matched `ReferHardTimer` writes it; the other twenty-six counts unchanged; no gain on 989NOMID `func_0254C`, CDVDMAN `sceCdDiskReady`, MC2_S1 `func_00764`, SYSMEM `func_00060`, THREADMAN `GetThreadStackFreeSize`; no shared tool changed; see "Seventy-eighth pass").
+Seventy-seventh pass (989NOMID 503 -> 505 of 521 matched linked: `snd_PlayVAGStreamByLocEx` and `grain40_ADD_REGISTER`, both by copying the source shape that matched functions of the same file use for the same idiom; the other twenty-eight counts unchanged; CDVDMAN `func_01254`: delayed-branch dump read, a reading of the cause recorded as not confirmed; no gain on CDVDFSV `func_02568`, USBD `func_018C8`, 989NOMID `func_0EE48`, `snd989_export58`; read-only data-side check (new `scratch77/dchk.py`): every named initialised data object agrees with retail; what no check covers is listed; no shared tool changed; see "Seventy-seventh pass").
 Seventy-sixth pass (no count changed: all twenty-nine handed-over counts confirmed at the start and unchanged at the end; no source changed; LOADCORE `func_00030`: CONFIRMED that the reboot_notify store gets the lc + 16 register only through cse's skip-blocks path (with `-fno-cse-skip-blocks`, a diagnostic, the store takes retail's absolute form and the function drops to 61 words; the flag loses matches in SYSMEM, MODLOAD, THREADMAN and SIFMAN, so the cause is a source shape, not found); RTL dumps read for SIFCMD `func_00D18` (global allocation's a1 preference and priority), CDVDFSV `func_02568` (retail's constant in reload's first spill register), USBD `func_018C8` (the tree folder distributes the OR over the `?:`) and `func_04A34` (one pseudo for both calls); no gain from 40-odd forms; WSL stopped twice from outside the pass; no shared tool changed; see "Seventy-sixth pass").
 Seventy-fifth pass (no count changed: all twenty-nine handed-over counts confirmed at the start and unchanged at the end; no source changed; the error-block-in-each-arm cause tried on CDVDMAN `func_01254`, `func_0287C`, `sceCdDiskReady` and THREADMAN `GetThreadStackFreeSize`, the struct-field cause on 989NOMID `func_13F2C`, and new forms on SIFMAN `sceSifDmaStat` (14 forms, best still 112 bytes / 14 words), SYSMEM `func_00060` and USBD `func_00814`: no gain; read from retail's bytes: sceCdDiskReady's two ready tests are not register-identical, sceSifDmaStat's block order is -1, 1, end; LOADCORE `func_00030`'s RTL dumps show cse rewriting the reboot_notify store through the lc + 16 pseudo across three skipped if blocks (what broke retail's path is not found); no shared tool changed; see "Seventy-fifth pass").
 Seventy-fourth pass (CDVDMAN 134 -> 135 of 142 and DNAS280 CDVDMAN 141 -> 142 of 150 matched linked: `func_076A8`, from the failure handling written in each arm after that arm's read call (the jump pass merges the two copies into retail's one block, and each copy addresses the state from the register the chunk store set up; with one block after the join the compiler forms the state's address again), found from the RTL dumps; SIFCMD `func_006E8`'s register-preference reading CONFIRMED in the RTL dumps (the two sums differ only in operand order, and global allocation's preference follows the first operand), comment updated; the integer-sum and walking-pointer causes tried on SYSCLIB `prnt`, MSIFRPC, TIMEMANI, SYSMEM, MC2_S1's two, USBD `func_03678`, THREADMAN `GetThreadStackFreeSize`, CDVDFSV `func_02A10` and SIFMAN `sceSifDmaStat` (a volatile view of sif.id gives retail's reload but not yet its layout, 112 bytes / 14 words, not installed): no other gain; the integer-sum decision recorded; the other twenty-seven counts unchanged; no shared tool changed; see "Seventy-fourth pass").
@@ -220,7 +221,7 @@ A machine draft is not counted as decompiled anywhere in this file.
 | LIBSD.IRX | 59 (+1 empty stub at 0xa0) | 59, whole file rebuilds byte-identical | 0 | 0 |
 | SDRDRV.IRX | 12 (+1 empty stub at 0x10b0) | 12, whole file rebuilds byte-identical | 0 | 0 |
 | LGAUD.IRX (Logitech USB headset) | 129 | 17 counted (plain C); 59 byte-identical in `run_match.sh`'s linked check, 42 of them only with register pinning or empty asm statements (not counted; forty-second pass) | 70 (`lg_device.c`) | 0 |
-| 989NOMID.IRX (989snd sound engine) | 521 | 505 (93,968 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 16 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
+| 989NOMID.IRX (989snd sound engine) | 521 | 508 (95,988 of 111,708 code bytes), all from hand-written source in `snd989.c`, matched linked (`nomid989/link989.py`) | 13 (written from the disassembly, each marked `[not matched: ...]` in `snd989.c`; unverified, see the warning above) | 0 (0 bytes) |
 
 Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 December): 146 exact functions, 29,492 bytes, no lost matches; unchanged from the eleventh pass. Output kept in `build/iop_audio/scratch/run_match_last.txt` (`rm.sh` reruns it).
 
@@ -285,7 +286,7 @@ Check result of `run_match.sh`, rerun at the end of the twelfth pass (20 Decembe
 - First result: all 413 functions that were exact unlinked are also exact linked (44,536 bytes),
   the whole `.text` equals retail with 68,956 bytes of filler, and 38 strings are equal.
 
-Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 505 matched linked (`nomid989/link989.py`) (93,968 bytes), 16 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
+Current counts (rewritten by `nomid989/update_status.py`): <!-- 989counts -->521 functions written, 508 matched linked (`nomid989/link989.py`) (95,988 bytes), 13 not matched, 0 still machine draft only (0 bytes)<!-- /989counts -->.
 - **Every one of the 521 functions is now written by hand** in `iop_audio/nomid989/snd989.c`
   (about 13,000 lines): the RPC side, the tick, block sounds and their grains, LFOs, glides, the
   loader and bank handling, the SPU memory allocator, voices, duckers, reverb, movie audio and the
@@ -548,13 +549,13 @@ hand-written source.
 | SYSMEM | System_Memory_Manager (IOPRP280 = DNAS280) | 20 | 18 (matched linked) | 2 | see note | see note |
 | LOADCORE | Module_Manager (IOPRP280 = DNAS280) | 54 | 42 (matched linked) | 2 | see note | see note |
 | SIFCMD | IOP_SIF_rpc_interface (IOPRP280 = DNAS280) | 48 | 47 (matched linked) | 1 | see note | see note |
-| SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 37 (matched linked) | 1 | see note | see note |
+| SIFMAN | IOP_SIF_manager (IOPRP280 = DNAS280) | 38 | 38 (matched linked) | 0 | see note | see note |
 | THREADMAN | Multi_Thread_Manager (IOPRP280 = DNAS280) | 139 | 132 (matched linked) | 2 (and 5 hand-written assembler) | see note | see note |
 | IOMAN | IO/File_Manager (IOPRP280 = DNAS280) | 45 | 45 (matched linked) | 0 | see note | see note |
 | MODLOAD | Moldule_File_loader (IOPRP280 = DNAS280) | 69 | 68 (matched linked) | 0 | see note | see note |
 | FILEIO | FILEIO_service (IOPRP280 = DNAS280) | 52 | 50 (matched linked) | 2 | see note | see note |
 | LOADFILE | LoadModuleByEE (IOPRP280 = DNAS280) | 32 | 32 (matched linked) | 0 | see note | see note |
-| TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 29 (matched linked) | 2 | see note | see note |
+| TIMEMANI | Timer_Manager (IOPRP280 = DNAS280) | 31 | 30 (matched linked) | 1 | see note | see note |
 | ROMDRV | ROM_file_driver (IOPRP280 = DNAS280) | 15 | 15 (matched linked) | 0 | see note | see note |
 | EESYNC | SyncEE (IOPRP280) | 4 | 4 (matched linked) | 0 | see note | see note |
 | SYSCLIB | System_C_lib (IOPRP280 = DNAS280) | 47 | 41 (matched linked) | 1 | see note | see note |
@@ -4231,7 +4232,7 @@ smallest first: TIMEMANI and LOADFILE written, both checked linked and added to
 
 | Module (folder) | Source | Matched linked | Not matched |
 |---|---|---|---|
-| TIMEMANI (`TIMEMANI`) | `timemani.c` | 29 of 31 | `AllocHardTimer` (5 words: one register), `timrman_export19` (the -1 stub: retail uses `addi`, which IOP GCC never emits; hand-written assembler, documented, not expected from C) |
+| TIMEMANI (`TIMEMANI`) | `timemani.c` | 30 of 31 (`AllocHardTimer` matched in the seventy-eighth pass) | `timrman_export19` (the -1 stub: retail uses `addi`, which IOP GCC never emits; hand-written assembler, documented, not expected from C) |
 | LOADFILE (`LOADFILE`) | `loadfile.c` | 32 of 32 | - |
 
 - **Toolchain**: both as the other Sony kernel modules: IOP GCC 2.8.1 `cc1 -O2 -G0`, no
@@ -9993,12 +9994,140 @@ relocated words masked (`q5.log`, `q6.log`). Results:
   (q4), 6960 and 30380 (q5, data check and its rerun), 24072 (q6), 35308 (q7), 35540 (q8),
   34984 (snapshot 2000), 38356 (q9), 17964 (q10 install), 29356 (q11), 22356 (q12), 39864
   (q13 install), 35956 (q14), 40168 (q15), 35120 (final run and source compare), then the job
-  that installs this edit and takes the final snapshot (started after this edit; its id and
-  the snapshot's name are in the report to the orchestrator).
+  34292, which installed this edit and then took the final snapshot (its id recorded in the
+  seventy-eighth pass).
 - Snapshots: `drivers-20261227-1932` (at the start), `drivers-20261227-2000` (before the first
-  edit), and a final one named from the PC clock, taken after this edit; kept
+  edit), and the final one, `drivers-20261227-2016` (named in the seventy-eighth pass), taken
+  after this edit; kept
   `drivers-20261220-1230`, `-20261227-0209` and the newest five.
-## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
+## Seventy-eighth pass (27 December, after 8.15 p.m.)
+
+State found at the start (`build/iop_drivers/scratch78/v0.log`, run after the snapshot
+`drivers-20261227-2019`): all twenty-nine handed-over counts confirmed. The run's
+`mark_unmatched.py` step changed no source: every `.c` / `.h` compared equal to
+`scratch78/pre/src.tar` except `snd989.c` (time stamp only), `cmp0.log`. Final run
+(`scratch78/verify.log`, after the last install and before this edit): **989NOMID 505 -> 508
+of 521**, **SIFMAN 37 -> 38 of 38**, **TIMEMANI 29 -> 30 of 31** matched linked; the other
+twenty-six counts unchanged. Its source compare (`cmp2.log`): only `snd989.c`'s time stamp: the run's `mark_unmatched.py` step changed no
+source.
+
+Approach, as asked: the matched-sibling one (copy the shape a matched function of the same
+file uses for the same idiom). Three of the five matches came from one shape: a value
+reached as a member of a record or as an element of a typed array, where the source read or
+wrote it through a cast pointer. Why that changes the code is NOT CONFIRMED (no RTL dump
+read this pass); a guess is that this compiler's alias rules let a load move past a store
+when one of the two is a record or array access and the other a plain global. Counts below
+are words differing in the unlinked check, retail's size unless a size is given. Specs and
+jobs are in `scratch78/` (specs `a1`-`a11`, `b1`-`b4`, `c1`, `m1`, `t1`, `t2`, `y1`, `y2`,
+`h1`; jobs `r1`-`r41`, each a `.cmd` run by `qq.sh`).
+
+**989NOMID: three new matches (each installed after the linked check of the exact file).**
+- `func_16068` (4 -> 0). Sibling: the matched `func_15B98`, which reads the same table
+  (D_1E35C) under a second name declared in the function. Here the second name is a plain
+  array of `Transfer` pointers (`D_1E35C_t`, `a1.spec` V1); through the `TRANSFERS` cast of
+  the `u8 *` array: 4 words; with `func_15B98`'s one-member-record form: 1124 bytes, 225
+  words; with `&D_1E35C[0]` cast: 4. Linked check `r3.log` (506, MD5 b060...87b9).
+- `func_10D7C` (15 words, 756 bytes -> 0). The next-up pointer (+0x4c) written as a record
+  member: `HANDLER_NEXT_UP` now reads `((NextUpView *)h)->next_up` instead of
+  `*(StreamChan **)((u8 *)h + 0x4C)`; the other three uses compile the same. Also matching
+  (`a6.spec`): `StreamHandler`'s own `unk4c` member, a local view type. Linked check
+  `r16.log` (507, MD5 2284...09e0).
+- `cmd077` (35 words, 256 bytes -> 0). The arguments read as a record (`Batch`, a name of
+  this reading) through a local pointer: count and entries as members. Forms tried: the
+  store of D_1C63C + 1 and the entry advance in either order, `D_1C63C = D_1C63C + 1`,
+  the store as an `s32`, the data pointer copied before the advance (60 words), the call's
+  argument as `entry - size` (53), the record cast in the loop test only (9 words: two
+  registers swapped), the record as the parameter type (9), the record pointer as a local
+  with `entry = (s16 *)(args + 1)` (exact too) or `entry = batch->data` (exact, installed).
+  Linked check `r21.log` (508, MD5 043e...1d7a).
+- `func_0254C` (16, no gain): the two "other LFO" cases with the base value in a local, the
+  factors of each product swapped, the level first, the shifted part in a local (`a2.spec`,
+  eight forms: 16 or 17), and the base fields read as members of a typed view
+  (`a11.spec`, four forms: 16). The listing (retail is the left column of `nd.sh`'s
+  output) shows retail keeps the base word in a0 and the product in v0 in case 5.
+- `snd989_export58`, `func_0EE48`: listing read again, nothing new tried (19, 28).
+- Not reached: `func_16460`, `func_13964`, `func_13F2C`, the pan functions, the rest.
+
+**SIFMAN `sceSifDmaStat` (12 words, 100 bytes -> 0).** Retail reads the id through one
+address register, once per compare. Matching form (`b2.spec` V4): the busy test first with
+an early `return -1`, then the first compare through a volatile read
+(`*(volatile u16 *)&sif.id`), the second a plain read. Forms tried: both reads volatile
+(116 bytes, 27 words, also with the early return), a volatile queue pointer (116), the
+first read volatile inside the busy test (10 words: retail's code with `return 1` placed
+inline), the same with if / else, else-if, a result variable (112 bytes, 14 / 27 words), a
+goto to a final `return 1` (exact too), none volatile with the early return (100 bytes, 13
+words). Why only the first read is volatile cannot be told from the bytes; the shape is
+used because it matches, with a comment (FOR THE ORCHESTRATOR: a volatile read on one of two
+reads of the same field; review under "Decisions taken"). Linked check `r30.log` (38/38,
+MD5 d2cd...2a4b).
+
+**TIMEMANI `AllocHardTimer` (5 -> 0).** Sibling: the matched `ReferHardTimer`, which writes
+the handle `(t->base >> 4) | ((t - timers + 1) << 28)` in full. Written so at both uses (no
+`id` local) it matches (`t1.spec` V1); the whole handle in a local: 404 -> 396 bytes, 81
+words. Linked check `r37.log` (30/31, MD5 47a4...ab54).
+
+**No gain (forms recorded):**
+- CDVDMAN `sceCdDiskReady` (436 bytes): the loop as a goto with the test written twice,
+  before the label and after the body, or the first test around the labelled body
+  (`c1.spec`): 352 bytes, 61 words (the copies are merged, as with the earlier goto form).
+  Retail (listing) has the do-while layout with the register addresses formed in the loop.
+- MC2_S1 `func_00764` (13): the command word's constant by `|=` (folded-constant lesson):
+  `word = port & 3; word |= 0x70;`, `word = 0x70; word |= port & 3;`, from 0 with two `|=`:
+  13 each; `|= 0x70` after the length parts: 23 (`m1.spec`). `func_02AB0` (4): its matched
+  sibling `func_02B4C` builds no accumulators the same way; not compiled.
+- SYSMEM `func_00060` (10): the size masked by `&=` before or after the table (13), the
+  mask in a local (10), the table masked in a second statement (10), the size test written
+  four other ways (10) (`y1`, `y2`). Retail: table in v0, mask then size in v1.
+- THREADMAN `GetThreadStackFreeSize` (10): the stack read through `t` in the loop (13),
+  the size test in the loop (27, 188 bytes), both (41, 180 bytes), the two loads swapped
+  (10), the scan as an empty-bodied `for` (10) (`h1.spec`).
+- DBCMAN `func_013EC` / `func_0153C`: no new form (no matched sibling with the same
+  compare-then-return-1 tail; the stores are already record members).
+- Not reached: THREADMAN's 476-byte function, SYSMEM's 1020-byte one, LOADCORE
+  `func_00030` and `ApplyElfRelSection`.
+
+### Facts established (see "RPC facts for the port")
+
+- None changed (the five matches change no behaviour already described).
+
+### Corrections
+
+- The seventy-seventh pass's housekeeping did not name its final job and snapshot: they are
+  job 34292 and `drivers-20261227-2016` (filled in there).
+- `func_16068`'s note said the table's address was formed one instruction early "in the
+  prologue" as the only difference; with the typed array the function matches (note
+  replaced in the source).
+- `cmd077`'s old note said moving the entry pointer on before the call loses the size
+  register; with the record read that question does not arise (the installed loop advances
+  after the call). Note replaced.
+- SIFMAN `sceSifDmaStat`'s old note listed "an early return -1" and "a volatile id" as tried
+  without effect; each alone does not match, together (volatile on the first read only)
+  they do. Note replaced.
+
+### Housekeeping
+
+- Installed (each after its linked check, `.new` then rename): `iop_audio/nomid989/snd989.c`
+  (MD5 b060...87b9 from `r3`, then 2284...09e0 from `r16`, then 043e...1d7a from `r21`),
+  `iop_drivers/SIFMAN/sifman.c` (d2cd...2a4b, `r30`), `iop_drivers/TIMEMANI/timemani.c`
+  (47a4...ab54, `r37`). No shared tool changed.
+- Scratch `build/iop_drivers/scratch78/` (new): helpers copied from scratch77 and pointed at
+  scratch78 / `tmp/t78` (`setup0.sh`; `go78.sh`, `fin78.sh`, `fin_snap78.sh`), new `mk16.py`,
+  the specs and jobs above, logs, `st78_section.md`, `st78.py`, `inst_st78.sh` (this edit).
+- Processes started (all hidden WSL, ids printed and polled; all finished): 7120 (set-up,
+  snapshot, start run, source compare), 38024 (r1), 38612 (r2), 36016 (r3), 20064 (r4
+  install), 31420 (r5), 40228 (r6), 33532 (r7), 33676 (r8), 38892 (r9), 34760 (r10), 38132
+  (r11), 40308 (r12), 38624 (r13), 40360 (r14), 32848 (r15), 30944 (r16), 3172 (r17
+  install), 40032 (r18), 30640 (r19), 35248 (r20), 34068 (r21), 40584 (r22 install), 22228
+  (r23), 13672 (r24), 40728 (r25), 36432 (r26), 23620 (r27), 11688 (r28), 40440 (r29),
+  30216 (r30), 39960 (r31 install), 11304 (r32), 2392 (r33), 1204 (r34), 20336 (r35), 39304
+  (r36), 8992 (r37), 40632 (r38 install), 7024 (snapshot 2101), 19984 (r39), 35940 (r40),
+  37568 (r41), 9280 (final run and source compare), then the job that installs this edit
+  and takes the final snapshot (started after this edit; its id and the snapshot's name are
+  in the report to the orchestrator).
+- Snapshots: `drivers-20261227-2019` (at the start, before the first edit),
+  `drivers-20261227-2101` (after the TIMEMANI install), and a final one named from the PC
+  clock, taken after this edit; kept `drivers-20261220-1230`, `-20261227-0209` and the
+  newest five.## The Sony SDK on this PC (`D:\usr\local\sce`, release 3.0.3) - read-only reference
 
 - Its `iop/gcc/.../2.8.1/cc1` and `iop/gcc/bin/iop-as` are byte-identical (same MD5) to the copies in
   `build/iop_audio/iop281/` that every check here already uses. So it adds no new compiler.
@@ -10046,6 +10175,24 @@ those are probably workarounds for this and could be removed by assembling with 
 yet. LGAUD is different: its delay slots do show assembler swaps, so it was not assembled with `-g`.
 
 ## Next step
+
+Counts after the seventy-eighth pass (`build/iop_drivers/scratch78/verify.log`): **989NOMID
+508/521**, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in the tool's
+line = 25 of 25 C + 1 stub, USBKB 24/24, USBD 115/120, CDVDFSV 43/47, CDVDMAN 135/142, DNAS280
+CDVDMAN 142/150, DNAS280 CDVDFSV 46/50, EESYNC 4/4, DNAS280 EESYNC 4/4, ROMDRV 15/15, STDIO
+15/15, MSIFRPC 20/21, SYSMEM 18/20, **TIMEMANI 30/31**, LOADFILE 32/32, **SIFMAN 38/38**, IOMAN
+45/45, SYSCLIB 41/47, SIFCMD 47/48, FILEIO 50/52, LOADCORE 42/54, MODLOAD 68/69, THREADMAN
+132/139, LGAUD 17/129 counted. Next:
+1. The orchestrator: review SIFMAN `sceSifDmaStat`'s volatile first read (see the
+   seventy-eighth pass); if it is rejected the module goes back to 37/38.
+2. 989NOMID: look in every remaining near miss for a field or table reached through a cast
+   pointer (`*(T *)((u8 *)p + n)`, `CH32`, `(T **)` casts) next to a store or load whose
+   order differs from retail, and try the record-member or typed-array form (three matches
+   this pass): `func_11EFC` (37), `func_13F2C` (54), `func_16460`, `func_13964`, the pan
+   functions; `snd989_export58` (19) and `func_0254C` (16) are register-only.
+3. The same check on the GCC near misses where a load and a store are out of retail's order
+   (DBCMAN `func_013EC` / `func_0153C` are scheduling, not tried with it).
+4. LOADCORE `func_00030` and `ApplyElfRelSection`, not reached this pass.
 
 Counts after the seventy-seventh pass (`build/iop_drivers/scratch77/verify.log`): **989NOMID
 505/521**, DBCMAN 74/76, DS2U_S1 47/47, MC2_S1 74/76, SIO2MAN 49/49, SIO2D 25/26 in the tool's

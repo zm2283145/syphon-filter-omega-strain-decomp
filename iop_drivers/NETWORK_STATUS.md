@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the sixtieth network pass, `v122.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the sixty-first network pass, `v124.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -21,7 +21,7 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INETLOG | INET_log 1.58 (0x13a) | 5 | 5 (2,164 bytes) | 0 | 0 |
 | DEV9 | dev9 2.05 (0x205) | 48 | 48 (8,408 bytes) | 0 | 0 |
 | SMAP | INET_SMAP_driver 2.01 (0x201) | 27 | 26 (10,096 bytes) | 1 | 0 |
-| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 27 (7,696 bytes) | 4 | 0 |
+| NETCNFIF | Netcnf_Interface 1.21 (0x115) | 31 | 28 (7,852 bytes) | 3 | 0 |
 | LIBNETB | Libnet 1.20 (0x114; libnetb 1.10) | 46 | 41 (12,288 bytes) | 5 | 0 |
 | INETCTL | INET_control 2.01 (0x201) | 53 | 52 (14,864 bytes) | 1 | 0 |
 | EZNETCTL | eznetctl_inet 1.16 (0x110) | 26 | 24 (6,296 bytes) | 2 | 0 |
@@ -30,7 +30,18 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | INET | INET_service 2.01 (0x201) | 329 | 292 (82,340 bytes) | 32 | 5 (the assembler routine and the 2 export-table stubs among them) |
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
-| **Total** | | **933** | **854** | **71** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+| **Total** | | **933** | **855** | **70** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Sixty-first pass: **one new match, NETCNFIF `ifc_init`** (5 words at the start of the pass):
+**855 of 933** (`v123.log` at the start = `v122.log`'s handed-over counts, final `v124.log`).
+Found by a scripted search of statement orders that moves blocks of up to four consecutive
+statements (the sixtieth pass moved single statements only): the four clears auth_name,
+auth_key, peer_name and allow.f_auth written between pppoe and allow.auth (five orders of the
+same blocks give the same bytes; which one the source had cannot be told). The same kind of
+search for SMAP `smap_attach` (1,520 orders, blocks of up to three of its 24 statements) found
+nothing better than the installed order. Matched-sibling pairings (no gain): LIBNETB `ip_cksum`
+with INET's / PPP's checksum fold, NETCNF `check_free` with the same file's `tmp[i] != ':'` scan,
+NETCNFIF `add_ns` with `add_route`, PPPOE `start` with other argv-loop spellings.
 
 Sixtieth pass: no count changed (**854 of 933**, `v121.log` at the start = `v120.log`'s
 handed-over counts, final `v122.log` = `v121.log`). One closer: NETCNFIF `ifc_init` 7 -> 5
@@ -3050,7 +3061,12 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    (`add_ns` [unmatched, 10 words]; retail has no check of the server number), the record
    hung on the first pair (`attach_pair` [**matched, thirty-eighth pass**; was 62 words]); the work pointer is rounded
    up to 4 afterwards. [**matched, thirtieth pass, new**] `ifc_from_data` 0x1c64: the record
-   (allocated as 0x160 bytes, NETCNF's `sceNetCnfInitIFC`, then the "not set" values) takes
+   (allocated as 0x160 bytes, NETCNF's `sceNetCnfInitIFC`, then the "not set" values of
+   `ifc_init` 0x1740 [**matched, sixty-first pass**; was unmatched, not tagged before]: type,
+   mtu, phy_config, dialing_type and idle_timeout -1; dhcp, want.dns1/dns2/prc/acc/accm_nego and
+   pppoe 0xff; allow.auth 4; vendor, product, dhcp_host_name, address, netmask, chat_additional,
+   outside_number / delay, auth_name / key, peer_name, the command list, phone numbers 1-3 and
+   allow.f_auth 0) takes
    only the fields that are set (int not -1, byte not 0xff, string not empty; f_auth when not
    0; allow.auth always); a record with nothing set is dropped (-100). `root_from_data`
    0x20bc (type 0): both attach_ifc and attach_dev must be set (else -100); the root gets
@@ -4002,6 +4018,66 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Sixty-first network pass (2026-12-27, evening)
+
+- Start: the sixtieth pass's clean-up job id (20256) added to its Housekeeping entry. The
+  shared `try_match.py` (20 Dec) / `link_module.py` (21 Dec) are older than this agent's copies
+  (21 Dec, 22:37) and `DRIVER_DECOMP_STATUS.md` notes no newer change: no regeneration.
+  Snapshot `net-20261227-2042.zip` before the first edit. Rerun of `verify_net.sh` before any
+  source change: `v123.log`, the handed-over counts (854 of 933, identical to `v122.log`). Every
+  WSL job was started hidden, one at a time, through `t/p61/job.sh NAME` (runs `NAME.cmd`, output
+  `NAME.out` ending in DONE). Variants: copies of a module folder made by `t/p61/mkv.py` (each
+  replaced text asserted to occur once, LF, written through a temporary name), checked unlinked
+  with `nt.sh` (counts below are its differing words unless noted).
+- **NETCNFIF `ifc_init` (5 -> matched, installed)**. `t/p61/srch.py`: cc1 only, the function
+  compiled alone after the preprocessed `netcnfif.h`, each order scored by a diff of normalised
+  instructions against retail's 0x1740-0x17d8 (0 = the same instruction sequence). Moving every
+  block of 1-4 consecutive statements of the part after the phone-number loop to every other
+  place (1,300 orders): five orders scored 0, all with the four clears auth_name, auth_key,
+  peer_name, allow.f_auth placed between pppoe and allow.auth (or, in four of them, the same
+  block or part of the 0xff group moved before them); 62 orders scored 2 (the sixtieth pass's
+  5 words). Installed the first (dns1, dns2, pppoe, the four clears, allow.auth, prc, acc, accm,
+  then the rest as before): linked check of the exact files (`lkl.sh`, `t/p61/v1`) NETCNFIF 28
+  of 31, `.text` identical; installed atomically. Reading, not a confirmed cause: with allow.auth
+  right after allow.f_auth in the source, gcc's scheduler keeps its store after f_auth's while
+  its constant still shares the 0xff stores' stretch (v1). The source's exact line order is a
+  reading (bytes cannot choose among the five).
+- **SMAP `smap_attach` (6, unchanged)**. Retail listing made in the cloud workspace with
+  capstone from a staged copy of `SMAP.IRX` only (`t/p61/SMAP.lst`). `t/p61/srch_sa.py`: cc1 on
+  the preprocessed `smap.c` with every other function body removed (`t/p61/trim.py`, the inline
+  `emac3_read` / `emac3_write` kept), scored against retail 0x1d44-0x1e30 the same way. All 1,520
+  moves of blocks of 1-3 of the 24 statements from `ops->module_name` to `hw_addr[5]`: the best
+  score is the installed order's (4; 51 orders reach it, all moving only ops field stores that
+  give the same code); none puts hw_addr[0]'s shift and store before the low word's swap as
+  retail does. Statement order is ruled out for this difference.
+- **Matched-sibling pairings** (work order item 2; each sibling matched in the linked check):
+  - LIBNETB `ip_cksum` (2) with INET `in_cksum` / PPP `cksum.c`'s fold (`while (sum >> 16) sum =
+    (u16)sum + (sum >> 16);`) 11; the first fold with that cast `(u16)sum + (sum >> 16)` 4; PPP
+    `vj.c`'s two identical folds 14; both folds with the cast 14; `return ~sum` after the folds 11.
+  - NETCNF `check_free` (14) with the same file's matched `tmp[i] != ':'` scans (indexing instead
+    of a walking pointer): `path[i]` throughout 42 words (236 bytes, retail 232); the same ending
+    `dev[i] = ':'` 54 (228 bytes); `path++` in the for statement 14.
+  - NETCNFIF `add_ns` (10) with `add_route` (matched; same file): its check idiom with the cases
+    in the other order 39; two ifs 52; `if / else if` with `bzero(ns = ..)` and the idiom 41; the
+    cases exchanged without the idiom 38; the idiom alone 4 (as the thirty-fifth pass; not used,
+    see its note).
+  - PPPOE `start` (1; PPP `start` has the same cause): `*++argv` in the first strncmp 1,
+    `++argv; .. argv[0]` 1, `argv += 1` with `argc--` as the last statement of the loop body 1.
+    No matched sibling has this do-while loop (DEV9, SMAP and INET use `for (argc--, argv++; ..)`,
+    which the earlier passes found duplicates the test).
+  - Not paired this pass (budget): NETCNF's other near misses (`delete_all`, the
+    `netcnf_load.c` / `netcnf_save.c` / `netcnf_special.c` / `netcnf_crypt.c` ones, `merge_ifc`),
+    LIBNETB's other four, NETCNFIF `rpc_dispatch` / `send_to_ee` (the explained assembler cases),
+    PPPOE `pppoeds_rcv`, INET and PPP.
+- Not started (budget): INET `tcp_open`, `res_getanswer`; PPP `print_pkt`.
+- Final rerun `v124.log`: NETCNFIF 28 of 31, every other module as `v123.log` (855 of 933).
+- Facts for the port: `ifc_init`'s "not set" values listed and tagged matched (they were
+  described without a tag; the values did not change).
+
+### Corrections to earlier notes
+
+- None.
 
 ## Sixtieth network pass (2026-12-27, evening)
 
@@ -7176,6 +7252,16 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Sixty-first pass: NETCNFIF `ifc_init` matched by a scripted block-move search of its statement
+orders. Next:
+- use the same block-move search (`srch.py` / `srch_sa.py` shape: cc1 only, a normalised
+  instruction diff) on the other near misses whose difference is where a store or a computation
+  is scheduled (INET `arp_gratuitous`, LIBNETB `slot_init` / `block_recv`, NETCNF `merge_ifc`);
+- SMAP `smap_attach`: statement order is ruled out; look at expression forms of the swap and the
+  shift (e.g. the high byte taken from the raw read) with the same search;
+- pair the near misses not paired this pass (list in the pass section); INET `tcp_open`,
+  `res_getanswer`, PPP `print_pkt` not started;
+- the sixtieth pass's list below otherwise stands.
 Sixtieth pass: NETCNFIF `ifc_init` 7 -> 5 (allow.auth's constant placed among the 0xff stores).
 Next:
 - `ifc_init`: find what puts allow.auth's store after f_auth while its constant keeps the life
@@ -7389,6 +7475,20 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Sixty-first pass: snapshots `net-20261227-2042.zip` (before the first edit),
+`net-20261227-2102.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest removed to keep five. Files changed:
+`iop_drivers/NETCNFIF/netcnfif_write.c` (`ifc_init` matched: statement order and its note),
+this file (also the sixtieth pass's clean-up id 20256); none created. Scratch: logs `v123.log`
+(first rerun) and `v124.log` (final); `lkl.sh` rewrote `t/lk_NETCNFIF.txt`; `verify_net.sh`
+rewrote the `link_result.txt` of the network modules (tool output). The working folder `t/p61/`
+(variants, search scripts, `SMAP.lst`, job outputs) removed at the end by a hidden WSL job.
+Staged to the cloud workspace: `build/iop_drivers/irx/SMAP.IRX` only (for the capstone listing);
+Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL processes started
+by this agent, one at a time: 22836 (first rerun), 29360, 3864, 40064, 5144, 38580, 23408,
+30000, 20336, 21180, 20240, 33880, 38192, 18620 (final rerun), the status-file edit job and the
+final clean-up job (their ids are in the pass report; to be added next pass); all finished;
+none other stopped.
 Sixtieth pass: snapshots `net-20261227-2010.zip` (before the first edit),
 `net-20261227-2036.zip` (before this file's scripted edit) and a final one (the newest
 `net-*.zip` by time); the oldest removed to keep five. Files changed:
@@ -7400,7 +7500,7 @@ the `link_result.txt` of the network modules (tool output). The working folder `
 staged to the cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git
 command. WSL processes started by this agent, one at a time: 40484 (first rerun), 34620, 39856,
 39168, 33076, 28524, 9256, 39904, 29452, 39316, 39876, 36744, 3544, 12144, 39960, 31044, 5640,
-17908 (final rerun) and the final clean-up job (its id is in the pass report; to be added next
+17908 (final rerun) and the final clean-up job 20256 (added at the start of the sixty-first
 pass); all finished; none other stopped.
 Fifty-ninth pass: snapshots `net-20261227-1932.zip` (before the first edit),
 `net-20261227-2003.zip` (before this file's scripted edit) and a final one (the newest

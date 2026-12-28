@@ -1174,8 +1174,17 @@ int block_send(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     return 0;
 }
 
-/* NOT MATCHED: 32 words differ (fifty-seventh network pass; 42 from the forty-fifth pass, 90
- * before). What the bytes decided in the fifty-seventh pass: the argument checks are three ifs,
+/* NOT MATCHED: 30 words differ (sixty-second network pass; 32 from the fifty-seventh pass, 42
+ * from the forty-fifth pass, 90 before). Sixty-second pass: the statement-order search
+ * (ordsearch.py) found data_off's sum written before `s = hdr` and the ee_addr store before
+ * ready2 (32 -> 30; the first move alone 31, the second was tried only on top of it; orders
+ * that differ only in statements giving the same code score the same, so which one the source
+ * had cannot be told). Left now (listing): &size is set
+ * before need's load (retail after); at 0x2ae8 retail copies hdr to s1 and forms data_off and
+ * total + 64 in another order (with data_off's stack store); the header stores from 0x2c14 on
+ * are scheduled differently and the rest's sum is in v0 here, v1 in retail. A further three
+ * rounds of moves from this order found nothing better (959 orders). Older notes:
+ * What the bytes decided in the fifty-seventh pass: the argument checks are three ifs,
  * each with its own `return 2` (each branch then goes to the epilogue with the 2 in its delay
  * slot and got's store stays above the first test, as retail; joined by `||` the checks share
  * one return block, which gcc's second jump pass cross-jumps into the RAW arm's `return 2`, and
@@ -1231,10 +1240,10 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     }
     hdr = (struct slot *)(a->buffer_start + a->write_loc);
     off = a->write_loc;
+    data_off = off + 64;
     s = hdr;
     data = (char *)hdr + 64;
     total = s->capacity + 64;
-    data_off = off + 64;
     if (kind == BLOCK_UDP) {
         ret = sceInetRecvFrom(a->cid, data, need, &flags, &addr, &port, -1);
         if (ret < 0) {
@@ -1273,8 +1282,8 @@ int block_recv(sceaInetSimpleAsyncInfo *a, enum block_kind kind, char *name)
     s->ready = 1;
     s->skip = 0;
     s->addr = addr;
-    s->ready2 = 1;
     s->ee_addr = hdr;
+    s->ready2 = 1;
     s->port = port;
     s->flags = flags;
     rest = total - sizeof(struct slot);

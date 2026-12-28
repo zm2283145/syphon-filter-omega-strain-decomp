@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the sixty-first network pass, `v124.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the sixty-second network pass, `v126.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -31,6 +31,16 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
 | **Total** | | **933** | **855** | **70** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Sixty-second pass: no count changed (**855 of 933**, `v125.log` at the start = `v124.log`'s
+handed-over counts, final `v126.log` = `v125.log`). The sixty-first pass's statement-order search
+is now a general tool, `build/iop_drivers/net/ordsearch.py` (how it works and how it decides
+dependences: the pass section and the script's own header). Run on 39 unmatched functions under
+about 60 differing words (smallest first): **one closer, LIBNETB `block_recv` 32 -> 30 words**
+(installed after a linked check; data_off's sum before `s = hdr`, the ee_addr store before
+ready2); every other function: no order better than the installed one, and for 16 of them the
+conservative dependence rules allow no move at all. Check of the tool: on NETCNFIF `ifc_init`
+(matched) it scores the installed order 0 and finds 37 orders with the same code.
 
 Sixty-first pass: **one new match, NETCNFIF `ifc_init`** (5 words at the start of the pass):
 **855 of 933** (`v123.log` at the start = `v122.log`'s handed-over counts, final `v124.log`).
@@ -1556,7 +1566,8 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
    [EE source] The game's EE library (`src/lib/libnet`, `sceBInet*`) calls 0x64, 0x65 and 0x66
      with 0x50/0x10-byte buffers.
 45b. [`block_send` **matched in the fiftieth pass: tag change unmatched -> matched** (113 words,
-   75 after the forty-ninth pass); unmatched: `block_recv` 42 (forty-fifth pass, was 90), `slot_init` 17, all
+   75 after the forty-ninth pass); unmatched: `block_recv` 30 (sixty-second pass; 32 after the fifty-seventh, 42 after the
+   forty-fifth, 90 before; CORRECTED in the sixty-second pass from a stale 42), `slot_init` 17, all
    register allocation or branch layout, logic read instruction for instruction; matched:
    `free_run`, `ring_next_ready`, `check_pending`, the threads, and `ring_alloc` (thirty-fourth
    pass, tag changed from unmatched: the receive-side cut below is now byte-verified)] The UDP/RAW slot ring, the same
@@ -4018,6 +4029,101 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 - Not a correction, an open point: `inet.c`'s resolver section header says resolv.c covers
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
+
+## Sixty-second network pass (2026-12-27, evening)
+
+- Start: the sixty-first pass's status-file edit and clean-up job ids (10348, 37668) added to its
+  Housekeeping entry. The shared `try_match.py` (20 Dec) / `link_module.py` (21 Dec) are older
+  than this agent's copies (21 Dec, 22:37) and `DRIVER_DECOMP_STATUS.md` notes no newer change:
+  no regeneration. Snapshot `net-20261227-2107.zip` before the first edit. Rerun of
+  `verify_net.sh` before any change: `v125.log`, the handed-over counts (855 of 933, identical to
+  `v124.log`). Every WSL job started hidden, one at a time, through `t/p62/job.sh NAME`.
+- **The order-search tool, `build/iop_drivers/net/ordsearch.py`** (usage and rules in its
+  header). Given a module, the source file that holds the function, the function's name and
+  retail's range (or `+ +`: the address from the source's `@0x` note, the size from
+  `*.functions.txt`), it:
+  1. parses the function body in the original source (comments and macros kept) into statement
+     lists: the body and every nested block (if / else / for / while / do / switch bodies);
+     each statement keeps its leading comments and a comment on its own line's end;
+  2. decides for each pair of statements of a list whether they may be exchanged (below);
+  3. tries every move of a run of 1-4 consecutive statements to any other place of its list that
+     crosses only statements independent of every moved one; round 2 applies more moves to the
+     six best orders of round 1 (options for more rounds, a wider beam, a compile budget);
+  4. compiles each order with cc1 alone (cpp and cc1 options as `net_try_match.py`) with the
+     unit's other non-inline function bodies replaced by prototypes (the original order is also
+     compiled from the whole unit and the tool falls back to it if the function's code differs;
+     it never did this pass), assembles with iop-as and scores the function's words against
+     retail's with relocated fields masked: score = instructions not in common in a difflib
+     alignment, ties broken by the positional differing-word count (the unlinked check's
+     count); 0 = the same masked instruction sequence, still to be proved by `lkl.sh`;
+  5. writes a report (each list's statements with the ones each may cross, the scores, the
+     moves of the best orders) and the best orders as whole source files and diffs.
+  **How it decides dependences (conservative; when in doubt, dependent):** declarations,
+  labels, case / default and any statement holding return, goto, break, continue, asm,
+  volatile or a preprocessor line are barriers (never moved, nothing crosses them). Scalars:
+  every identifier counts as read, a whole-variable lvalue of =, op=, ++ or -- as written; a
+  write of a name the other statement reads or writes makes the pair dependent. Memory: each
+  access is keyed by its base and member path (`p->a.b` = p, a.b; `p[i]`, `*p` = p, any); a
+  step through a loaded pointer (`e->ifc->tail`) starts a new base named by its text and counts
+  as a read of the pointer; two accesses, one a write, conflict unless they are two different
+  named members of the same base (a member name declared in any union body counts as overlapping
+  everything), two different named globals, or one is a local array / struct of the function
+  that never escapes (no `&`, not passed to a call outside the string functions, not assigned
+  to a pointer). Calls (also through pointers, function-like macros, and `)(` which may be a
+  cast) read and write all memory and every address-taken local, and two calls are always
+  dependent; memset / bzero / strcpy / strncpy / memcpy / bcopy / strcat / strncat write only
+  their destination's key (an array member keeps its member; a pointer member or `&x` means
+  anything through it) and read their source's; strlen / strcmp / strncmp / memcmp only read.
+  Constants (enum names, object-like macros that expand to numbers) are not globals.
+- **Check of the tool on a matched function:** NETCNFIF `ifc_init` (matched in the sixty-first
+  pass): 1,100 legal single moves (the sixty-first pass's ad hoc script made 1,300, with no
+  dependence check) and 398 more in round 2; the installed order scores 0 and 37 orders score 0
+  (orders whose statements give the same code).
+- **Runs (work order item 2), 39 functions, smallest first** (score = the tool's alignment
+  score of the installed order; words = the unlinked check's differing words; moves = legal
+  orders tried in rounds 1 / 2):
+  - **LIBNETB `block_recv` (32 -> 30 words, installed)**: 69 / 361 orders, 44 better than the
+    installed order; the best two moves together: data_off's sum (`data_off = off + 64`) written
+    before `s = hdr` (31 alone) and the `s->ee_addr = hdr` store before `s->ready2 = 1` (tried
+    only on top of the first): 30 words in the unlinked check. Three more rounds from that order
+    (959 orders): nothing better. Linked check of the exact files (`lkl.sh`, `t/p62/v_br0`):
+    LIBNETB 41 of 46, `.text` identical; installed atomically with the note brought up to date
+    (left: &size before need's load; the order of hdr's copy, data_off and total + 64 at
+    0x2ae8; the header stores' schedule from 0x2c14 and the rest's register). Orders that
+    differ only in statements that give the same code score the same; the source's exact order
+    is a reading.
+  - No order better than the installed one (moves tried in brackets): PPPOE `start` (1 word;
+    16), PPP `start` (1; 16), PPP `ser_flush` (3; 5 / 4), SMAP `smap_attach` (6; 40: the
+    sixty-first pass's result again), LIBNETB `ip_cksum` (2; 1), INET `sceInetSendTo` (7; 1),
+    `sceInetControl` (7; 1), `sceInetAddress2Name` (11; 5), `sceInetRecv` (11; 2), `sceInetSend`
+    (11; 2), LIBNETB `async_send_block_thread` (13; 2 / 1), INET `inet_loop` (13; 12), LIBNETB
+    `slot_init` (17; 20 / 51), INET `tcp_recv` (19; 40 / 176), INETCTL `load_conf` (24; 4 / 1),
+    INET `arp_gratuitous` (28; 20), INET `tcp_usend` (34; 105 / 502), `tcp_open` (45; 2 / 1),
+    NETCNF `mark_number` (46; 2 / 1), INET `tcp_rexmt` (47; 6 / 5), `ip_loopback` (49; 1),
+    `tcp_create` (53; 10 / 9).
+  - No legal move at all under the rules above (every statement a barrier, a call, or
+    dependent on its neighbours): NETCNF `delete_all` (1), `merge_ifc` (7), `add_entry` (11),
+    `check_free` (14), `read_plain` (30), `write_file` (30); INET `netif_by_ipaddr` (2),
+    `res_strcasecmp` (11), `res_expand` (18), `poll_scan` (22), `timer_stop` (23), `tcp_seq_ok`
+    (27), `ip_reasm` (39); NETCNFIF `add_ns` (10); EZNETCTL `event_handler` (20),
+    `register_handler` (29). For these statement order is not tested by this pass (the rules
+    would have to be loosened, which the owner's rule on dependences does not allow without
+    proof).
+  - Not run: the explained `$at` / merged-return cases (INET `sceInetHtons`, `sceInetHtonl`,
+    `inet_get32`, `inet_put32`; NETCNFIF `send_to_ee`), and every function over about 60 words.
+- **Matched-sibling pairings (work order item 3): not started (budget)**; NETCNF `merge_ifc`'s
+  phone-number loop was compared with the matched loops of the same shape (NETCNFIF's
+  redial count, NETCNF `netcnf_save.c`'s phone-number writer): the spellings they suggest (one
+  test with the assignment in it, a local for the value) are among the forms earlier passes
+  already tried; no variant compiled.
+- Final rerun `v126.log`: every module as `v125.log` (855 of 933).
+- Facts for the port: fact 45b's word count of `block_recv` corrected (it still said 42, the
+  forty-fifth pass's figure; now 30); no tag changed.
+
+### Corrections to earlier notes
+
+- Fact 45b gave LIBNETB `block_recv` as 42 words; it was 32 after the fifty-seventh pass and is
+  30 now (stale count, not a change of reading).
 
 ## Sixty-first network pass (2026-12-27, evening)
 
@@ -7252,6 +7358,18 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Sixty-second pass: the statement-order search is a general tool (`ordsearch.py`); one closer
+(LIBNETB `block_recv` 32 -> 30). Next:
+- run `ordsearch.py` on the larger near misses (60-400 words: INET `wchan_wait`, `tcp_rcv`,
+  `tcp_reass`, PPP `ppp_bcopy`, `sha1_block`, `vj_uncompress`, LIBNETB `libnetb_ex_dispatch`,
+  NETCNF `ifc_line`, `check_file`, PPPOE `pppoeds_rcv`) with a compile budget;
+- the functions where the rules allow no move (list in the pass section) need another kind of
+  search (expression forms, declaration orders); a declaration-order mode for the tool is
+  untried;
+- `block_recv` (30): the head's order of hdr's copy, data_off and total + 64 is still not
+  retail's; try expression forms of those three with the tool's scoring;
+- the matched-sibling pairings of the sixty-first pass's list (not started this pass);
+- the sixty-first pass's list below otherwise stands.
 Sixty-first pass: NETCNFIF `ifc_init` matched by a scripted block-move search of its statement
 orders. Next:
 - use the same block-move search (`srch.py` / `srch_sa.py` shape: cc1 only, a normalised
@@ -7475,6 +7593,22 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Sixty-second pass: snapshots `net-20261227-2107.zip` (before the first edit),
+`net-20261227-2143.zip` (before installing `libnetb_ex.c`), `net-20261227-2147.zip` (before
+this file's scripted edit) and a final one (the newest `net-*.zip` by time); the oldest removed to keep five (2038, 2042 so far). Files changed:
+`iop_drivers/LIBNETB/libnetb_ex.c` (`block_recv`: two statement moves and its note), this file
+(also the sixty-first pass's job ids 10348, 37668). Created: `build/iop_drivers/net/ordsearch.py`
+(the order-search tool, kept). Scratch: logs `v125.log` (first rerun) and `v126.log` (final);
+`lkl.sh` rewrote `t/lk_LIBNETB.txt`; `verify_net.sh` rewrote the `link_result.txt` of the
+network modules (tool output). The working folder `t/p62/` (job script, command files, job
+outputs, the tool's reports and best orders under `os/`, variant folders, this edit script)
+removed at the end by a hidden WSL job. Nothing staged to the cloud workspace (the tool was
+written there and copied over); Sony's SDK not opened. Nothing downloaded or installed; no git
+command. WSL processes started by this agent, one at a time: 14812 (first rerun), 36796, 15020,
+39816, 15196, 16932, 39272, 39952, 3984, 37668 (final rerun; the number was reused by Windows,
+the sixty-first pass's clean-up job of the same id had ended long before), the status-file edit
+job and the final clean-up job (their ids are in the pass report; to be added next pass); all
+finished; none other stopped.
 Sixty-first pass: snapshots `net-20261227-2042.zip` (before the first edit),
 `net-20261227-2102.zip` (before this file's scripted edit) and a final one (the newest
 `net-*.zip` by time); the oldest removed to keep five. Files changed:
@@ -7486,9 +7620,9 @@ rewrote the `link_result.txt` of the network modules (tool output). The working 
 Staged to the cloud workspace: `build/iop_drivers/irx/SMAP.IRX` only (for the capstone listing);
 Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL processes started
 by this agent, one at a time: 22836 (first rerun), 29360, 3864, 40064, 5144, 38580, 23408,
-30000, 20336, 21180, 20240, 33880, 38192, 18620 (final rerun), the status-file edit job and the
-final clean-up job (their ids are in the pass report; to be added next pass); all finished;
-none other stopped.
+30000, 20336, 21180, 20240, 33880, 38192, 18620 (final rerun), 10348 (the status-file edit job)
+and 37668 (the final clean-up job; both ids added in the sixty-second pass); all finished; none
+other stopped.
 Sixtieth pass: snapshots `net-20261227-2010.zip` (before the first edit),
 `net-20261227-2036.zip` (before this file's scripted edit) and a final one (the newest
 `net-*.zip` by time); the oldest removed to keep five. Files changed:

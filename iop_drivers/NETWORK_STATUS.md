@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-ninth network pass, `v120.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the sixtieth network pass, `v122.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -31,6 +31,14 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
 | **Total** | | **933** | **854** | **71** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Sixtieth pass: no count changed (**854 of 933**, `v121.log` at the start = `v120.log`'s
+handed-over counts, final `v122.log` = `v121.log`). One closer: NETCNFIF `ifc_init` 7 -> 5
+(`allow.auth = 4` written among the 0xff stores gives retail's registers; the store's place is
+what is left). Readings of this pass, not confirmed causes: INET `tcp_open`'s goto form in a
+`.jump2` dump (the cross-jump leaves the active branch jumping to the very next instruction and
+the same pass deletes that jump; retail kept it); INET `res_getanswer`'s listing (retail keeps
+ret in a stack slot and qname in its argument slot; this build keeps both in saved registers).
 
 Fifty-ninth pass: **one new match, DEV9 `pcic_set_intr`** (3 words since the thirty-fifth
 pass; DEV9 now 48 of 48): **854 of 933** (`v119.log` at the start = `v118.log`'s handed-over
@@ -3995,6 +4003,63 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Sixtieth network pass (2026-12-27, evening)
+
+- Start: the fifty-ninth pass's clean-up job id (32204) added to its Housekeeping entry. The
+  shared `try_match.py` (20 Dec) / `link_module.py` (21 Dec) are older than this agent's
+  copies (21 Dec, 22:37): no regeneration. Snapshot `net-20261227-2010.zip` before the first
+  edit. Rerun of `verify_net.sh` before any change: `v121.log`, the handed-over counts (854 of
+  933, identical to `v120.log`). Every WSL job was started hidden, one at a time, through
+  `t/p60/job.sh NAME` (runs `NAME.cmd`, output `NAME.out` ending in DONE); variants were copies
+  of a module folder under `t/p60/` made by `t/p60/mkv.py` (each replaced text asserted to
+  occur once, LF, written through a temporary name) and checked unlinked with `nt.sh` (the
+  flags of `verify_net.sh`'s row). Counts are differing words in the unlinked check.
+- **NETCNFIF `ifc_init` (7 -> 5, installed; not matched)**. The folded-constant lesson does not
+  fit here (no value is computed); what decides the registers is which constant shares a life
+  with the second 0xff constant. With `ifc->allow.auth = 4;` written among the 0xff stores
+  (anywhere from after `dns2_nego` to before `accm_nego`, all 5; installed after `pppoe`) the
+  4 lives across the 0xff stores and takes v1, the -1 takes v0 and is loaded after the 0xff
+  stores, as in retail. Left: retail stores allow.auth after f_auth (0x17b0); here its store
+  comes right after the 0xff group, before auth_name. A scripted search (`t/p60/srch.py`:
+  cc1 only, each order compared with retail by its sequence of stores and constant loads, then
+  the best checked with `nt.sh`) of every single move of one statement of the tail (182 orders)
+  and every second move after three placements of allow.auth (546 orders) found nothing better.
+  Other orders of this pass (`nt.sh`): auth after phy_config 7, the -1 stores grouped (12, 12,
+  20), auth first of the tail 13, auth last 22, dialing_type / idle_timeout exchanged 7, auth
+  before f_auth 13, before mtu 13, as the first 0xff store 14, after accm_nego or later 13.
+  Linked check of the exact files (`lkl.sh`): NETCNFIF 27 of 31 (unchanged); installed.
+- **INET `netif_by_ipaddr` (2)**, no constant involved (retail copies addr into v0 and tests the
+  copy in the "no interface" arm). Forms: the test as an inline `ip_match(addr, ifp)` (its
+  parameter a copy of addr) 9, the same with the operands the other way round 9, `u32 a = addr;
+  if (ifp) a ^= ifp->ip_addr; if (a == 0)` 19, `u32 a = 0; if (ifp) a = ifp->ip_addr; if (addr
+  == a)` 16.
+- **SMAP `smap_attach` (6)**: no constant is loaded or computed differently (the difference is
+  where hi >> 8 is computed and stored); not tried again.
+- **LIBNETB `slot_init` (17)**: no constant involved; one more parameter form, the slot given as
+  `void *buf` and assigned to a `struct slot *` local, 17.
+- **INET `tcp_open` (45)**: `.jump2` / `.dbr` dumps (cc1 `-dJ -dd`, the check's flags) of the
+  fifty-third pass's goto form (the active branch ending `tp->error = 0; goto wait;`, the store
+  before `wait:`): the second jump pass cross-jumps the active branch's store into the join's
+  store, so the active branch's jump goes to the instruction right after it, and the same pass
+  then deletes that jump. Retail's bytes (`j 0x15c28` with the store in its delay slot, beside a
+  store at 0x15c24 that the listening branch jumps to) are what the delay-slot pass makes of
+  such a jump if it survives. So in retail something stood between the active branch's jump and
+  the join when the jump pass ran, or the merge came at another point; which one is not found.
+  The same may hold for NETCNF `delete_all`'s failed-open branch (not checked this pass).
+- **INET `res_getanswer` (301)**: listing read. Retail: msg in s7, name in fp (both copied at
+  entry), ret (-517) in t0 and kept in a stack slot (0x14(sp)), paddr stored to its argument
+  slot, qname and the id left in their argument slots (the id read with `lhu 0x54(sp)`), the
+  error messages sharing one call tail at 0xc968. This build: msg in s5, name in s6, ret in s8,
+  qname loaded into s7 at entry. So retail has one more value that needs a saved register for
+  the whole function (or one fewer free); which one is not found. No form tried (budget).
+- PPP `print_pkt`: not started (budget).
+- Final rerun `v122.log`: identical to `v121.log` (854 of 933).
+- Facts for the port: no change (the `ifc_init` reordering stores the same values).
+
+### Corrections to earlier notes
+
+- None.
+
 ## Fifty-ninth network pass (2026-12-27, evening)
 
 - Start: the fifty-eighth pass's clean-up job id (33716) added to its Housekeeping entry. The
@@ -7111,6 +7176,17 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Sixtieth pass: NETCNFIF `ifc_init` 7 -> 5 (allow.auth's constant placed among the 0xff stores).
+Next:
+- `ifc_init`: find what puts allow.auth's store after f_auth while its constant keeps the life
+  it has now (e.g. the constant in a local set early, or the 0xff group written another way);
+- `tcp_open` / `delete_all`: find what keeps an instruction between the cross-jumped branch's
+  jump and the join until after the second jump pass (look at the `.jump2` dump of a matched
+  function whose retail bytes show a `j` with its delay slot filled from the target right
+  before that target);
+- `res_getanswer`: find the extra long-lived value (count retail's saved-register users
+  against this build's: a pointer such as `end` or `hp` kept apart from msg is a candidate);
+- not started: PPP `print_pkt`; the fifty-ninth pass's list below otherwise stands.
 Fifty-ninth pass: DEV9 matched (`pcic_set_intr`: bit 4 or-ed in with `|=`). Next:
 - look in the other near misses for a constant store or load where the source may have been an
   `|=` / `+=` on a known value (the `pcic_set_intr` lesson), e.g. NETCNFIF `ifc_init`'s 4 / -1
@@ -7313,6 +7389,19 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Sixtieth pass: snapshots `net-20261227-2010.zip` (before the first edit),
+`net-20261227-2036.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest removed to keep five. Files changed:
+`iop_drivers/NETCNFIF/netcnfif_write.c` (`ifc_init`: statement order and its note), this file
+(also the fifty-ninth pass's clean-up id 32204); none created. Scratch: logs `v121.log` (first
+rerun) and `v122.log` (final); `lkl.sh` rewrote `t/lk_NETCNFIF.txt`; `verify_net.sh` rewrote
+the `link_result.txt` of the network modules (tool output). The working folder `t/p60/`
+(variants, RTL dumps, job outputs, scripts) removed at the end by a hidden WSL job. Nothing
+staged to the cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git
+command. WSL processes started by this agent, one at a time: 40484 (first rerun), 34620, 39856,
+39168, 33076, 28524, 9256, 39904, 29452, 39316, 39876, 36744, 3544, 12144, 39960, 31044, 5640,
+17908 (final rerun) and the final clean-up job (its id is in the pass report; to be added next
+pass); all finished; none other stopped.
 Fifty-ninth pass: snapshots `net-20261227-1932.zip` (before the first edit),
 `net-20261227-2003.zip` (before this file's scripted edit) and a final one (the newest
 `net-*.zip` by time); the oldest removed to keep five. Files changed:
@@ -7324,7 +7413,7 @@ RTL dumps, job outputs, scripts) removed at the end by a hidden WSL job. Nothing
 cloud workspace; Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL
 processes started by this agent, one at a time: 22336 (first rerun), 33592, 38032, 36704, 13444,
 23004, 22540, 36264, 40108, 22684, 32912, 33760, 15132 (final rerun) and the final clean-up job
-(its id is in the pass report; to be added next pass); all finished; none other stopped.
+32204 (id added in the sixtieth pass); all finished; none other stopped.
 
 Fifty-eighth pass: snapshots `net-20261227-1830.zip` (before the first edit),
 `net-20261227-1901.zip` (before this file's scripted edit) and a final one (the newest

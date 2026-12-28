@@ -7,8 +7,14 @@
  * Toolchain: as netcnfif.c (IOP GCC 2.8.1 cc1 -O2 -G0, iop-as). */
 #include "netcnfif.h"
 
-/* NOT MATCHED (thirty-fifth network pass: 7 words differ; was 13); an unverified reading.
- * allow.auth's store written between mtu's and phy_config's gives retail's early load of the
+/* NOT MATCHED (sixtieth network pass: 5 words differ; was 7); an unverified reading.
+ * Sixtieth pass: allow.auth = 4 written among the 0xff stores (after pppoe; anywhere from
+ * after dns2_nego to before accm_nego gives the same 5) gives retail's registers (4 in v1, -1 in
+ * v0, the -1 loaded after the 0xff stores); left: retail stores allow.auth after f_auth, here
+ * it is stored right after the 0xff group, before auth_name. Every single move of one
+ * statement of the tail and every second move after this one gave nothing better (a scripted
+ * search of about 700 orders, compared by their stores and constant loads).
+ * Thirty-fifth pass: allow.auth's store written between mtu's and phy_config's gives retail's early load of the
  * constant 4 and its store after f_auth's; left: retail has 4 in v1 and -1 in v0, here the two
  * are exchanged. Forms of this pass: auth before f_auth or first of the group (13), after
  * phy_config (7), mtu first (11), mtu before f_auth (8), auth after outside_delay (12), at the
@@ -35,6 +41,7 @@ void ifc_init(sceNetCnfInterface_t *ifc)
     ifc->want.dns1_nego = 0xff;
     ifc->want.dns2_nego = 0xff;
     ifc->pppoe = 0xff;
+    ifc->allow.auth = 4;
     ifc->want.prc_nego = 0xff;
     ifc->want.acc_nego = 0xff;
     ifc->want.accm_nego = 0xff;
@@ -43,7 +50,6 @@ void ifc_init(sceNetCnfInterface_t *ifc)
     ifc->peer_name = 0;
     ifc->allow.f_auth = 0;
     ifc->mtu = -1;
-    ifc->allow.auth = 4;
     ifc->phy_config = -1;
     ifc->vendor = 0;
     ifc->product = 0;

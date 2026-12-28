@@ -11,7 +11,7 @@ Counting rule: a function counts only when it is byte-identical to retail in the
 whole-module check (`build/iop_drivers/net/verify_net.sh`). Functions marked
 `NOT MATCHED` in a source are unverified readings. Machine drafts (`<MODULE>.m2c.c`) do not count.
 
-## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-seventh network pass, `v116.log`)
+## Counts (verify_net.sh, rerun 2026-12-27 at the end of the fifty-eighth network pass, `v118.log`)
 
 Versions in Sony's notation ((major << 8) | minor, minor in decimal; ninth pass: every row
 rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
@@ -31,6 +31,25 @@ rechecked from the `.iopmod` headers, see the corrections of the ninth pass).
 | PPP | INET_PPP 2.01 (0x201) | 174 | 161 (51,192 bytes) | 11 | 2 (the modem-export stub 0x11988 and the assembler routine 0x0bcd8) |
 | PPPOE | INET_PPPoE_driver 2.01 (0x201) | 41 | 39 (8,748 bytes) | 2 | 0 |
 | **Total** | | **933** | **853** | **72** | **8** (INET's assembler routine and 2 stubs, NETCNF's stub, PPP's stub and assembler routine among them) |
+
+Fifty-eighth pass: no count changed (**853 of 933**, `v117.log` at the start = `v116.log`'s
+handed-over counts, final `v118.log` = `v117.log`); no source changed. Work order item 1 read
+again with this pass's RTL dumps and listings: **NETCNF `delete_all`**: retail's end is itself
+the jump pass's store-flag form (`move v1,v0` copies ioman_27's result so that v0 can take -18
+before the `beq`), so the end finished with `v0 = 0` before the return label in retail too; the
+dumps (`-dg` against `-dJ`) show this build's second jump pass deleting the card's `v0 = 0` and
+sending its jump to a new label before the end's; what kept retail's pair is still not found
+(forms: a `goto` to one `return -18` after the end's `return 0` 3, the rmdir's -5 case through
+the same label 5, the end as a ?: value 80 words / 840 bytes either spelling). **DEV9
+`pcic_set_intr`** (3): six more forms (int m with the ?: either way round or as if / else: gcc
+then loads the constant 1 first and computes m after the branch, 4; `v = m; if (..) v = 1` with
+an int, u8 or u8-v: gcc folds m into v's own `andi`, 34; u8 v with the ?: worse). **LIBNETB
+`slot_init`** (17): the parameter as `void *` with the slot pointer as a local, set before or
+after the checks: 17 each. **NETCNFIF `ifc_init`**, **INET `netif_by_ipaddr`**: listings
+reread (retail: 4 loaded first into v1 and auth stored before mtu; addr copied to v0 before its
+test), no new form (budget). Not started: SMAP `smap_attach`, LIBNETB `block_recv`, INET
+`tcp_open`, `arp_gratuitous` (listings taken, no form), PPP `print_pkt`, INET `res_getanswer`
+(budget). No fact changed.
 
 Fifty-seventh pass: no count changed (**853 of 933**, `v115.log` at the start = `v114.log`'s
 handed-over counts, final `v116.log` = `v115.log`). **Closer, installed: LIBNETB `block_recv`
@@ -3950,6 +3969,58 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
   0xc0dc-0xd1c0; `res_mkquery` (0xbee0), used only by the resolver, now sits at the top of that
   section, so the file probably starts at or before 0xbee0 (not settled; header left as it was).
 
+## Fifty-eighth network pass (2026-12-27, evening; resumed once after a server restart)
+
+- Start: the fifty-seventh pass's clean-up job id (18332) added to its Housekeeping entry. The
+  shared `try_match.py` (20 December) / `link_module.py` (21 December) are older than this
+  agent's `mk_tools.py` (21 December, 22:37): no regeneration. Snapshot `net-20261227-1830.zip`
+  before the first edit. Rerun of `verify_net.sh` before any change: `v117.log`, the
+  handed-over counts (853 of 933, identical to `v116.log`). Every WSL job was started hidden,
+  one at a time, through `t/p58/job.sh NAME` (runs `NAME.cmd`, output `NAME.out` ending in
+  DONE); variants were copies of a module folder under `t/p58/` made by `t/p58/mkv.py` (each
+  replaced text asserted to occur once, LF, written through a temporary name) and checked
+  unlinked (`t/p58/tryv.sh`, flags from `verify_net.sh`'s row); RTL dumps by `t/p58/rtl.sh`
+  (cc1 `-dj -dJ -dg -dd`, the check's flags). Counts are differing words in the unlinked check.
+  Around 18:41 the desktop app restarted (one call was lost); on resuming, the module folders
+  were compared with `net-20261227-1830.zip` (identical; this file differed only by the
+  housekeeping id) and none of this agent's jobs was running.
+- **NETCNF `delete_all` (1)**: RTL dumps of the current source. Before the second jump pass
+  (`.greg`) the card's tail is `v0 = 0; jump end` (label 514, the failed open's target) and the
+  end is `v1 = v0; v0 = -18; if (v1 == s2) jump end; v0 = 0; end:`, the jump pass's
+  store-flag form. Retail's bytes have the same end (`move v1,v0` exists only because v0 takes
+  -18 before the test), so retail's end also finished with `v0 = 0` before the return label
+  when its second jump pass ran. In `.jump2` this build deletes the card's `v0 = 0` (insn 240),
+  sends its jump to a new label (654) before the end's `v0 = 0`, and the failed open's branch
+  follows it there; retail kept the card's own `v0 = 0`. Forms: `if (ioman_27(..) == -5) goto
+  busy; return 0; busy: return -18;` 3 (gcc makes the same store-flag form with 0 first: `bne`,
+  `move v0,zero` in the slot, `li v0,-18` last); the same label used by the rmdir's -5 case
+  too 5; `r = ioman_27(..); return r == -5 ? -18 : 0;` and the ?: of the call directly 80 each
+  (840 bytes against 844). What stopped retail's merge is not found; not a confirmed cause.
+- **DEV9 `pcic_set_intr` (3)**: retail is `andi v1,a0,1; andi v0,a0,0x10; beqz v0` with
+  `move a1,v1` in the delay slot, then `li a1,1`. Forms (m is `mask & 1`): an int m with
+  `(mask & 0x10) ? 1 : m`, with `!(mask & 0x10) ? m : 1`, as `if (!(..)) v = m; else v = 1;`:
+  4 each, all the same code (gcc loads 1 into a1 first, tests with `bnez` and computes m after
+  the branch as `and v1,a0,a1`, sharing the constant); `if (mask & 0x10) v = 1; else v = m;`
+  with an int m, `v = m; if (mask & 0x10) v = 1;` with an int or a u8 m, and `u8 v = mask & 1;
+  if (..) v = 1;`: 34 each (m folded into v's own `andi a1,a0,1`, placed in the delay slot);
+  u8 v and u8 m with the ?: worse (1 loaded first). Not changed.
+- **LIBNETB `slot_init` (17)**: retail copies the slot pointer to v1 at entry and puts size - 64
+  in a0. The parameter as `void *buf` with `struct slot *s = buf;` before the checks, and with
+  the checks on buf and `s = buf;` after them: 17 each. Not changed.
+- **NETCNFIF `ifc_init` (7)**: listing reread (retail loads 4 into v1 before the 0xff stores
+  and -1 into v0 after them, and stores auth before mtu; here -1 is loaded first); no new form.
+  **INET `netif_by_ipaddr` (2)**: listing reread (retail `move v0,s1; beqz v0` where this build
+  tests s1 in place); no new form. **INET `tcp_open` (45), `arp_gratuitous` (28)**: listings
+  taken with the same job, no form (budget).
+- Not started: SMAP `smap_attach`, LIBNETB `block_recv`, PPP `print_pkt`, INET
+  `res_getanswer` (budget).
+- No source installed. Final rerun `v118.log` = `v117.log`.
+- Facts: none changed.
+
+### Corrections to earlier notes
+
+- None.
+
 ## Fifty-seventh network pass (2026-12-27, evening)
 
 - Start: the fifty-sixth pass's clean-up job id (1836) added to its Housekeeping entry. The
@@ -6951,6 +7022,19 @@ Socket layer (seventh pass). Names are readings; codes and error numbers as in S
 
 ## Next step
 
+Fifty-eighth pass: nothing new matched; the dumps place `delete_all`'s merge in the card's tail
+(retail's end has the same store-flag shape as this build's). Next:
+- `delete_all`: look for what can keep the card's `v0 = 0; jump end` from being cross-jumped
+  into the end's `v0 = 0` while the end keeps that shape (e.g. compare with a matched function
+  whose `.jump2` keeps such a jump beside a fall-through copy; the card part's block layout);
+- `pcic_set_intr`: retail keeps m in its own register and copies it; every C form so far either
+  folds m into v or loads 1 first; a form where m is used again (or not single-use) is untried;
+- `slot_init`: the parameter-copy forms are exhausted; look at what else could make the
+  incoming a0 free for size - 64;
+- not started: SMAP `smap_attach`, LIBNETB `block_recv`, INET `tcp_open`, `arp_gratuitous`,
+  PPP `print_pkt`, INET `res_getanswer`;
+- the fifty-seventh pass's list below otherwise stands.
+
 Fifty-seventh pass: one closer (LIBNETB `block_recv` 42 -> 32: separate checks each with its own
 return, need set inside the call); the global-array cause had no candidate. Next:
 - `block_recv` (32): &size before need's load, total / data_off (s8 / stack), the RAW copy's
@@ -7128,6 +7212,19 @@ line buffer's end for s8, the width loop's and the %c case's registers; see the 
 
 ## Housekeeping
 
+Fifty-eighth pass: snapshots `net-20261227-1830.zip` (before the first edit),
+`net-20261227-1901.zip` (before this file's scripted edit) and a final one (the newest
+`net-*.zip` by time); the oldest removed to keep five. Files changed: this file only (also the
+fifty-seventh pass's clean-up id 18332); no source changed; none created. Scratch: logs
+`v117.log` (first rerun) and `v118.log` (final); `verify_net.sh` rewrote the
+`link_result.txt` of the network modules (tool output). The working folder `t/p58/` (variants,
+RTL dumps, job outputs) removed at the end by a hidden WSL job. Nothing staged to the cloud
+workspace; Sony's SDK not opened. Nothing downloaded or installed; no git command. WSL
+processes started by this agent, one at a time: 24556 (first rerun), 14252, 33036, 30420,
+35452, 35224, 37656, 34764, 9384, 39452, 18152, 8680, 22540, 39244, 34412 (final rerun) and the
+final clean-up job (its id is in the pass report; to be added next pass); all finished; none
+other stopped.
+
 Fifty-seventh pass: snapshots `net-20261227-1734.zip` (before the first edit),
 `net-20261227-1821.zip` (hourly, before the installs), one before this file's scripted edit and
 a final one (the newest `net-*.zip` by time); the oldest removed to keep five. Files changed:
@@ -7143,7 +7240,7 @@ started by this agent, one at a time: 22732 (first rerun), 37404, 9812, 32836, 1
 without output by an outside `wsl --shutdown` at 17:40), 5176 (its rerun), 34724, 12004, 30464,
 2432, 34828, 12068 (none ran: WSL could not attach its disk, held by an outside process), 29512,
 37564, 6384, 38008, 18128, 35176, 28884, 26348, 20368, 28328, 25744, 37000, 33584, 36240, 36728
-(final rerun) and the final clean-up job (its id is in the pass report; to be added next pass);
+(final rerun) and the final clean-up job 18332 (its id added in the fifty-eighth pass);
 all finished; none other stopped.
 
 Fifty-sixth pass: snapshots `net-20261227-1645.zip` (before the first edit),

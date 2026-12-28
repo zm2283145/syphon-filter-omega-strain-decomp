@@ -3300,27 +3300,32 @@ s32 grain30_SET_REGISTER(BlockSoundHandler *handler, SoundEffect *effect, s8 *gr
 
 /* @0x5a08 grain40_ADD_REGISTER: byte 0 = amount, byte 1 = register; the sum is kept in
    -128..127.
-   NOT MATCHED: 15 words, registers only (retail keeps handler + 0x4c in v0 and forms the sum
-   in a0; this source keeps the base in a0 and the sum in a2). 13 shapes tried in the
-   thirteenth stretch; in the seventeenth, the base written inside the branch in three ways
-   (member array, pointer sum, byte offset): 18 words each, because the compiler then adds
-   0x4c to the index instead of to the handler.
-   [not matched: 15 words differ] */
+   Matched in the seventy-seventh pass (15 -> 0 words) by writing it the way the matched
+   grain32_INC_REGISTER and grain33_DEC_REGISTER are written: each arm reads, clamps and
+   stores its own register. Retail has one shared tail (clamps and store, the address in
+   a1), so the compiler merges the two arms' identical tails. Before (15 words, registers
+   only): one register pointer set in an if / else and the tail written once; the
+   seventy-seventh pass also tried that pointer without the `base` local and with the sum
+   written `grain[0] + *reg` (18 each). */
 s32 grain40_ADD_REGISTER(BlockSoundHandler *handler, SoundEffect *effect, s8 *grain)
 {
-    s8 *base = handler->registers;
-    s8 *reg;
     s32 value;
-    if (grain[1] >= 0)
-        reg = base + grain[1];
-    else
-        reg = &D_1D810[~grain[1]];
-    value = *reg + grain[0];
-    if (value >= 0x80)
-        value = 0x7F;
-    if (value < -0x80)
-        value = -0x80;
-    *reg = value;
+
+    if (grain[1] >= 0) {
+        value = handler->registers[grain[1]] + grain[0];
+        if (value >= 0x80)
+            value = 0x7F;
+        if (value < -0x80)
+            value = -0x80;
+        handler->registers[grain[1]] = value;
+    } else {
+        value = D_1D810[~grain[1]] + grain[0];
+        if (value >= 0x80)
+            value = 0x7F;
+        if (value < -0x80)
+            value = -0x80;
+        D_1D810[~grain[1]] = value;
+    }
     return 0;
 }
 
@@ -12918,19 +12923,15 @@ void func_16460(StreamChan *channel, s32 all)
    shared base; the bytes cannot tell this from an array the compiler did not cse); the
    group goes to func_18A58 uncast (retail passes the word as it is); the two-part
    queueing jumps to the one-part queueing's unlock and return. Seventieth pass (229 -> 23
-   words, now retail's size): each voice-bit update computes the voice's number (the
-   remainder) before its core (the quotient), in two locals of their own; with the
-   quotient first ProDG computes it straight into the core's register, where retail
-   computes it into a temporary, copies it (move) and reuses the temporary for the
-   remainder. The bytes cannot tell these locals from a macro with temporaries of its own
-   (same 23 words). Left: register choice only (retail's sign temporary is v1 and the
-   number a2 where this gives a0; in the third update the core's copy goes to v1, here
-   a0; in the second the voice is loaded into a0, here a2). Tried for it: the locals
-   declared first and assigned after, at function scope (26), the store written as
-   `x = x | bit`, the bit in a variable (35), the quotient left in the index, the number
-   as u32 (23 each) or u8 (192), a voice-mask pointer local set before the updates (237,
-   245); with the quotient first, an inline function or a macro (229 or 230).
-   [not matched: 23 words differ] */
+   words): each voice-bit update in two locals of its own, the number (remainder) first.
+   Matched in the seventy-seventh pass (23 -> 0) by writing the three updates as this
+   module's matched functions write them (grain01_TONE, func_06A00's siblings at the
+   handler's +0x38 voice): `core` and `number` declared once at function scope, the
+   quotient assigned first and the remainder second, each from the voice expression
+   itself (no voice local). Forms tried on the way (seventy-seventh pass): a block-local
+   voice copy with the quotient first (230 words, 12 bytes short) or the remainder first
+   (23); function-scope voice, core and number with the quotient first (4) or the
+   remainder first (19); function-scope core and number with the remainder first (26). */
 u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 length2, s32 volume, s32 pan,
                              s32 group, u32 queue_to, s32 channel_number, s32 flags)
 {
@@ -12942,6 +12943,8 @@ u32 snd_PlayVAGStreamByLocEx(s32 location1, s32 location2, s32 length1, s32 leng
     u8 *raw;
     s32 kind;
     s32 i;
+    s32 core;
+    s32 number;
 
 retry:
     chan0 = 0;
@@ -13058,11 +13061,9 @@ retry:
     handler->unk17 = group;
     handler->voices[0] = 0;
     handler->voices[1] = 0;
-    {
-        s32 number = CHAN_VOICE(chan0) % 24;
-        s32 core = CHAN_VOICE(chan0) / 24;
-        handler->voices[core] |= 1 << number;
-    }
+    core = CHAN_VOICE(chan0) / 24;
+    number = CHAN_VOICE(chan0) % 24;
+    handler->voices[core] |= 1 << number;
     if ((flags & 0x20) && location2 == 0) {
         if (*(s32 *)(raw + 0x38) != -1)
             printf("WOW! doubling voice is allocated 1!\n");
@@ -13071,11 +13072,9 @@ retry:
         if (*(s32 *)(raw + 0x38) != -1) {
             D_2535C[*(s32 *)(raw + 0x38)].unk08 = 4;
             D_2535C[*(s32 *)(raw + 0x38)].unk0c = (s32)handler;
-            {
-                s32 number = *(s32 *)(raw + 0x38) % 24;
-                s32 core = *(s32 *)(raw + 0x38) / 24;
-                handler->voices[core] |= 1 << number;
-            }
+            core = *(s32 *)(raw + 0x38) / 24;
+            number = *(s32 *)(raw + 0x38) % 24;
+            handler->voices[core] |= 1 << number;
         }
         snd989_export74();
     } else if (*(s32 *)(raw + 0x38) != -1) {
@@ -13091,11 +13090,9 @@ retry:
     for (i = 0; i < 16; i++)
         raw[0x3C + i] = 0x7F;
     if (location2 != 0) {
-        {
-            s32 number = CHAN_VOICE(chan1) % 24;
-            s32 core = CHAN_VOICE(chan1) / 24;
-            handler->voices[core] |= 1 << number;
-        }
+        core = CHAN_VOICE(chan1) / 24;
+        number = CHAN_VOICE(chan1) % 24;
+        handler->voices[core] |= 1 << number;
         *(s32 *)(raw + 0x34) += 1;
     }
     kind = flags & 0x1F800;

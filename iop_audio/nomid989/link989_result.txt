@@ -1,1 +1,1 @@
-linked check: 503 functions (91964 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 21528 bytes of retail filler; strings 70 ok / 0 bad / 0 unplaced; jump tables 0 ok / 0 bad
+linked check: 505 functions (93968 bytes) matched linked; 0 exact unlinked but different after linking; .text identical with 19524 bytes of retail filler; strings 72 ok / 0 bad / 0 unplaced; jump tables 0 ok / 0 bad
